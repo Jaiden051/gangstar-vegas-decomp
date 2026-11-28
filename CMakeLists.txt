@@ -13,7 +13,9 @@ set(CMAKE_C_USE_RESPONSE_FILE_FOR_LIBRARIES 1)
 set(CMAKE_CXX_USE_RESPONSE_FILE_FOR_LIBRARIES 1)
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
-    add_compile_options(-fpermissive -w -fno-strict-aliasing)
+    # Decompiled code relies on two's-complement wraparound (e.g. "-1431655765 * (bytes >> 4)" is an
+    # exact divide by 48 that overflows by design); without -fwrapv clang treats that as UB.
+    add_compile_options(-fpermissive -w -fno-strict-aliasing -fwrapv)
     if(CMAKE_SYSTEM_PROCESSOR MATCHES "i686|i386|x86_64|AMD64|x86")
         add_compile_options(-msse3)
     endif()
