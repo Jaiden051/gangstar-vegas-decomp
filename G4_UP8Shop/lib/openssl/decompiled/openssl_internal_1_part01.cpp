@@ -26721,7 +26721,7 @@ int sub_1A23640(uint8_t *a1, int a2)
     if ( !v16 )
     {
       ERR_put_error(36, 100, 100, &unk_1B15112, 0);
-      ERR_add_error_data(1, (uint8_t)(uintptr_t)(&(aYouNeedToReadT[-34316276])) /* "You need to read the OpenSSL FAQ, http://www...." */ + (uint8_t)(uintptr_t)(&dword_20B9FF4));
+      ERR_add_error_data(1, aYouNeedToReadT /* "You need to read the OpenSSL FAQ, http://www...." */);
       return 0;
     }
   }
