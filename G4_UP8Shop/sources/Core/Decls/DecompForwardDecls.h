@@ -84125,7 +84125,7 @@ namespace sociallib { namespace CDynamicMemoryStream {
   inline void Destroy() { sociallib::CDynamicMemoryStream::Destroy(g4_arg_cast<sociallib::CDynamicMemoryStream::Self *>(0)); }
 } }
 namespace vox { namespace DataHandle {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline vox::DataHandle::Self * Construct(A1 a1, A2 a2, A3, A4, A5, A6) { return vox::DataHandle::Construct(g4_arg_cast<vox::DataHandle::Self *>(a1), g4_arg_cast<const vox::DataHandle::Self *>(a2)); }
+  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline vox::DataHandle::Self * Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((vox::DataHandle::Self *(*)(vox::DataHandle::Self *, int64_t, vox::VoxEngineInternal::Self **, vox::Handlable::Self *, unsigned int, unsigned int))vox::DataHandle::Construct)(g4_arg_cast<vox::DataHandle::Self *>(a1), (int64_t)(a2), g4_arg_cast<vox::VoxEngineInternal::Self **>(a3), g4_arg_cast<vox::Handlable::Self *>(a4), g4_arg_cast<unsigned int>(a5), g4_arg_cast<unsigned int>(a6)); }
 } }
 namespace chatv2 { namespace Core { namespace ArionExecutor {
   template <typename A1> inline chatv2::Core::ArionExecutor::Self * GetRequestFactory(A1 a1) { return chatv2::Core::ArionExecutor::GetRequestFactory(g4_arg_cast<chatv2::Core::ArionExecutor::Self *>(a1), g4_arg_cast<int>(0)); }
@@ -89637,7 +89637,7 @@ namespace sociallib {
 }
 namespace sociallib { namespace CMemoryStream {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, sociallib::CMemoryStream::Self *>::value && g4_can_pass<A2, const sociallib::CMemoryStream::Self *>::value)), int>::type = 0> inline sociallib::CMemoryStream::Self * Construct(A1 a1, A2 a2) { return sociallib::CMemoryStream::Construct(g4_arg_cast<sociallib::CMemoryStream::Self *>(a1), g4_arg_cast<const sociallib::CMemoryStream::Self *>(a2)); }
-  template <typename A1, typename A2, typename A3> inline sociallib::CMemoryStream::Self * Construct(A1 a1, A2 a2, A3) { return sociallib::CMemoryStream::Construct(g4_arg_cast<sociallib::CMemoryStream::Self *>(a1), g4_arg_cast<const sociallib::CMemoryStream::Self *>(a2)); }
+  template <typename A1, typename A2, typename A3> inline sociallib::CMemoryStream::Self * Construct(A1 a1, A2 a2, A3 a3) { return (sociallib::CMemoryStream::Self *)(uintptr_t)sociallib::CMemoryStream::Construct(g4_arg_cast<sociallib::CMemoryStream::Self *>(a1), g4_arg_cast<const uint8_t *>(a2), g4_arg_cast<size_t>(a3)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, void **>::value)), int>::type = 0> inline void Destroy(A1 a1) { sociallib::CMemoryStream::Destroy(g4_arg_cast<void **>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, sociallib::CMemoryStream::Self *>::value)), int>::type = 0> inline int getSize(A1 a1) { return sociallib::CMemoryStream::getSize(g4_arg_cast<sociallib::CMemoryStream::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, sociallib::CMemoryStream::Self *>::value && g4_can_pass<A2, const sociallib::CMemoryStream::Self *>::value)), int>::type = 0> inline sociallib::CMemoryStream::Self * opAssign(A1 a1, A2 a2) { return sociallib::CMemoryStream::opAssign(g4_arg_cast<sociallib::CMemoryStream::Self *>(a1), g4_arg_cast<const sociallib::CMemoryStream::Self *>(a2)); }
@@ -90369,7 +90369,7 @@ namespace vox {
   template <typename A1> inline char * atoi(A1 a1) { return vox::atoi(g4_arg_cast<vox::Self *>(a1), g4_arg_cast<char *>(0), g4_arg_cast<char *>(0)); }
 }
 namespace vox { namespace EmitterHandle {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline vox::EmitterHandle::Self * Construct(A1 a1, A2 a2, A3, A4, A5, A6) { return vox::EmitterHandle::Construct(g4_arg_cast<vox::EmitterHandle::Self *>(a1), g4_arg_cast<const vox::EmitterHandle::Self *>(a2)); }
+  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline vox::EmitterHandle::Self * Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((vox::EmitterHandle::Self *(*)(vox::EmitterHandle::Self *, int64_t, vox::VoxEngineInternal::Self **, vox::Handlable::Self *, unsigned int, unsigned int))vox::EmitterHandle::Construct)(g4_arg_cast<vox::EmitterHandle::Self *>(a1), (int64_t)(a2), g4_arg_cast<vox::VoxEngineInternal::Self **>(a3), g4_arg_cast<vox::Handlable::Self *>(a4), g4_arg_cast<unsigned int>(a5), g4_arg_cast<unsigned int>(a6)); }
 } }
 namespace vox { namespace NativePlaylistsManager {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline void AddGroup(A1 a1, A2 a2) { vox::NativePlaylistsManager::AddGroup(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
@@ -101517,16 +101517,16 @@ namespace glitch { namespace collada { namespace ps { namespace CParticleSystemF
   template <typename A1> inline void Destroy(A1 a1) { glitch::collada::ps::CParticleSystemForcesModel::Destroy(g4_arg_cast<glitch::collada::ps::CParticleSystemForcesModel::Self *>(a1), g4_arg_cast<int *>(0)); }
 } } } }
 namespace glitch { namespace collada { namespace ps { namespace CParticleSystemGenerationModel {
-  template <typename A1, typename A2> inline glitch::collada::ps::CParticleSystemGenerationModel::Self * Construct(A1 a1, A2) { return glitch::collada::ps::CParticleSystemGenerationModel::Construct(g4_arg_cast<glitch::collada::ps::CParticleSystemGenerationModel::Self *>(a1)); }
+  template <typename A1, typename A2> inline glitch::collada::ps::CParticleSystemGenerationModel::Self * Construct(A1 a1, A2 a2) { return (glitch::collada::ps::CParticleSystemGenerationModel::Self *)(uintptr_t)glitch::collada::ps::CParticleSystemGenerationModel::Construct(g4_arg_cast<glitch::collada::ps::CParticleSystemGenerationModel::Self *>(a1), g4_arg_cast<int *>(a2)); }
 } } } }
 namespace glitch { namespace collada { namespace ps { namespace CParticleSystemLifeModel {
-  template <typename A1, typename A2> inline glitch::collada::ps::CParticleSystemLifeModel::Self * Construct(A1 a1, A2) { return glitch::collada::ps::CParticleSystemLifeModel::Construct(g4_arg_cast<glitch::collada::ps::CParticleSystemLifeModel::Self *>(a1)); }
+  template <typename A1, typename A2> inline glitch::collada::ps::CParticleSystemLifeModel::Self * Construct(A1 a1, A2 a2) { return (glitch::collada::ps::CParticleSystemLifeModel::Self *)(uintptr_t)glitch::collada::ps::CParticleSystemLifeModel::Construct(g4_arg_cast<glitch::collada::ps::CParticleSystemLifeModel::Self *>(a1), g4_arg_cast<int *>(a2)); }
 } } } }
 namespace glitch { namespace collada { namespace ps { namespace CParticleSystemMotionModel {
-  template <typename A1, typename A2> inline glitch::collada::ps::CParticleSystemMotionModel::Self * Construct(A1 a1, A2) { return glitch::collada::ps::CParticleSystemMotionModel::Construct(g4_arg_cast<glitch::collada::ps::CParticleSystemMotionModel::Self *>(a1)); }
+  template <typename A1, typename A2> inline glitch::collada::ps::CParticleSystemMotionModel::Self * Construct(A1 a1, A2 a2) { return (glitch::collada::ps::CParticleSystemMotionModel::Self *)(uintptr_t)glitch::collada::ps::CParticleSystemMotionModel::Construct(g4_arg_cast<glitch::collada::ps::CParticleSystemMotionModel::Self *>(a1), g4_arg_cast<int *>(a2)); }
 } } } }
 namespace glitch { namespace collada { namespace ps { namespace CParticleSystemRenderDataModel {
-  template <typename A1, typename A2> inline int Construct(A1 a1, A2) { return glitch::collada::ps::CParticleSystemRenderDataModel::Construct(g4_arg_cast<glitch::collada::ps::CParticleSystemRenderDataModel::Self *>(a1)); }
+  template <typename A1, typename A2> inline int Construct(A1 a1, A2 a2) { return (int)(uintptr_t)glitch::collada::ps::CParticleSystemRenderDataModel::Construct(g4_arg_cast<glitch::collada::ps::CParticleSystemRenderDataModel::Self *>(a1), g4_arg_cast<int *>(a2)); }
 } } } }
 namespace glitch { namespace collada { namespace ps { namespace CParticleSystemSpinModel {
   // [Step 2: glitch::collada::ps::CParticleSystemSpinModel::Construct wired at end of header]

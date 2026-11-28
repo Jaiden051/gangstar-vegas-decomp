@@ -30111,7 +30111,7 @@ int sub_A47850(int a1)
   *(uint8_t *)(a1 + 52) = 1;
   v1 = (char)off_20C1774[0];
   Instance = (const char *)SecureStorageManager::GetInstance(v15);
-  SecureStorageManager::GetValueFromKeychain((SecureStorageManager::Self *)v21, Instance, v1);
+  SecureStorageManager::GetValueFromKeychain((SecureStorageManager::Self *)v21, Instance, (DataSharingGangstar::Self *)off_20C1774[0]);
   v3 = *(uint32_t *)(v21[0] - 12);
   if ( v3 == 0 )
     return ((g4_std::string::Destroy(v21)), (int)0);
@@ -31165,7 +31165,7 @@ int sub_A48B90(int a1)
 
   v1 = (char)off_20C1774[0];
   Instance = (const char *)SecureStorageManager::GetInstance(v16);
-  SecureStorageManager::GetValueFromKeychain((SecureStorageManager::Self *)v22, Instance, v1);
+  SecureStorageManager::GetValueFromKeychain((SecureStorageManager::Self *)v22, Instance, (DataSharingGangstar::Self *)off_20C1774[0]);
   v3 = *(uint32_t *)(v22[0] - 12);
   if ( v3 == 0 )
     return ((g4_std::string::Destroy(v22)), (int)0);

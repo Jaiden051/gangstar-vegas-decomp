@@ -16686,7 +16686,7 @@ int sub_564040(uint32_t *a1)
   {
     v2 = (char *)(uintptr_t)(off_20BACEC[i]);
     Instance = (const char *)SecureStorageManager::GetInstance(v24);
-    SecureStorageManager::GetValueFromKeychain((SecureStorageManager::Self *)&v30[1], Instance, (bool)v2);
+    SecureStorageManager::GetValueFromKeychain((SecureStorageManager::Self *)&v30[1], Instance, (DataSharingGangstar::Self *)v2);
     v4 = *(uint32_t *)(*(uint32_t *)&v30[1] - 12);
     if ( v4 == 0 )
       goto LABEL_2;
@@ -16749,7 +16749,7 @@ LABEL_2:
   }
   v9 = (char)off_20BACE8[0];
   v10 = (const char *)SecureStorageManager::GetInstance(v24);
-  SecureStorageManager::GetValueFromKeychain((SecureStorageManager::Self *)&v33, v10, v9);
+  SecureStorageManager::GetValueFromKeychain((SecureStorageManager::Self *)&v33, v10, (DataSharingGangstar::Self *)off_20BACE8[0]);
   v11 = *((uint32_t *)v33 - 3);
   if ( v11 == 0 )
     return ((g4_std::string::Destroy(&v33)), (int)0);
