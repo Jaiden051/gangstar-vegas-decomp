@@ -38072,8 +38072,8 @@ LABEL_20:
     *(uint32_t *)(v136 + 180) = 0;
     *(uint32_t *)(v136 + 188) = v136 + 176;
     *(uint32_t *)(v136 + 192) = 0;
-    Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Labels"));
-    Json::Value::getMemberNames((Json::Value::Self *)&v147);
+    // x86: v147 = v149["Labels"].getMemberNames(); Hex-Rays dropped the this argument.
+    Json::Value::getMemberNames(0, (Json::Value::Self *)(&v147), (uint8_t *)(Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Labels"))));
     v144 = -1;
     v89 = (int)(uintptr_t)(g4_std::map_int_string_4b92f9::opIndex((std::map<int,std::string> *)(v136 + 172), &v144));
     g4_std_compat::string_assign(v89, (void *)"-", 1u);
@@ -41509,7 +41509,8 @@ int sub_5DE220(char *a1, Json::Value::Self *a2)
       *((uint32_t *)v2 + 4) = v24;
       v9 = (const Json::Value::Self *)Json::Value::opIndex(v26, (char *)("Reward"));
       Json::Value::Construct((Json::Value::Self *)v32, v9);
-      Json::Value::getMemberNames((Json::Value::Self *)v31);
+      // x86: names = v32.getMemberNames() (sret v31, this v32); Hex-Rays kept only the sret.
+      Json::Value::getMemberNames(0, (Json::Value::Self *)(v31), (uint8_t *)(v32));
       v10 = v31[0];
       v11 = (int)(uintptr_t)(v2 + 12);
       v21 = (v31[1] - v31[0]) >> 2;
@@ -41520,7 +41521,7 @@ int sub_5DE220(char *a1, Json::Value::Self *a2)
         v12 = 0;
         while ( 1 )
         {
-          v13 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v32, 4 * v12 + v10);
+          v13 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v32, (char **)(uintptr_t)(4 * v12 + v10)); // operator[](const std::string&)
           Json::Value::Construct((Json::Value::Self *)v33, v13);
           g4_std::string::construct_copy(&s, v31[0] + 4 * v12);
           v25 = sub_5A5890(s, 0x45909814u);

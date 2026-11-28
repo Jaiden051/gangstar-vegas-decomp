@@ -7987,7 +7987,7 @@ LABEL_11:
       Json::StyledStreamWriter::writeArrayValue(self, a3);
       return;
     case 7:
-      Json::Value::getMemberNames((Json::Value::Self *)&s);
+      Json::Value::getMemberNames(0, (Json::Value::Self *)(&s), (uint8_t *)(a3)); // x86: s = a3->getMemberNames()
       if ( v51 == s )
       {
         g4_std::string::construct_from_cstr((int)(uintptr_t)(&v46), "{}", (int)(uintptr_t)(&v39));
@@ -8653,7 +8653,7 @@ LABEL_11:
       Json::StyledWriter::writeArrayValue(self, a3);
       return;
     case 7:
-      Json::Value::getMemberNames((Json::Value::Self *)&s);
+      Json::Value::getMemberNames(0, (Json::Value::Self *)(&s), (uint8_t *)(a3)); // x86: s = a3->getMemberNames()
       if ( v52 == s )
       {
         g4_std::string::construct_from_cstr((int)(uintptr_t)(&v47), "{}", (int)(uintptr_t)(&v40));
