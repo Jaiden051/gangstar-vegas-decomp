@@ -18785,7 +18785,7 @@ int sub_5BD9C0(int a1)
   SecureStorageManager::GetValueFromKeychain(
     (SecureStorageManager::Self *)&v35,
     Instance,
-    (uint8_t)(uintptr_t)(&(aG4vPau[-34316276])) /* "G4V_PAU" */ + (uint8_t)(uintptr_t)(&dword_20B9FF4));
+    (DataSharingGangstar::Self *)aG4vPau /* "G4V_PAU" */);
   v2 = *((uint32_t *)v35 - 3);
   if ( v2 != 0 )
   {
@@ -18881,7 +18881,7 @@ LABEL_3:
   SecureStorageManager::GetValueFromKeychain(
     (SecureStorageManager::Self *)v36,
     v3,
-    (uint8_t)(uintptr_t)(&(aG4vOldUser[-34316276])) /* "G4V_OLD_USER" */ + (uint8_t)(uintptr_t)(&dword_20B9FF4));
+    (DataSharingGangstar::Self *)aG4vOldUser /* "G4V_OLD_USER" */);
   v4 = *(uint32_t *)(v36[0] - 12);
   if ( v4 != 0 )
   {
