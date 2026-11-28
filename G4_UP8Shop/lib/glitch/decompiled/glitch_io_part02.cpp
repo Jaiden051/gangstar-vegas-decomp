@@ -629,7 +629,7 @@ int glitch::io::CXMLAttributesReader::read(glitch::io::CXMLAttributesReader::Sel
     *a4 = *v8;
     v9 = a4;
 LABEL_28:
-    if ( v9 - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+    if ( v9 - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
     {
       *(v9 - 1) = 0;
       *(v9 - 3) = v35;
@@ -6205,7 +6205,7 @@ LABEL_13:
   if ( v27 != v28 )
     goto LABEL_13;
 LABEL_14:
-  if ( v26 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+  if ( v26 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
   {
     v26[2] = 0;
     *v26 = v29;
@@ -7240,7 +7240,7 @@ wchar_t ** glitch::io::CNumbersAttribute::getStringW(wchar_t **self, int a2)
           else
             wmemcpy(v15, v13, nb);
           v16 = *v33;
-          if ( *v33 - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+          if ( *v33 - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
           {
             *(v16 - 1) = 0;
             *(v16 - 3) = v36;
@@ -7343,7 +7343,7 @@ LABEL_12:
         else
           wmemcpy(v8, v6, na);
         v9 = *v33;
-        if ( *v33 - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+        if ( *v33 - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
         {
           *(v9 - 1) = 0;
           *(v9 - 3) = v35;
@@ -7405,7 +7405,7 @@ LABEL_66:
               *s1 = *v19;
 LABEL_41:
               v20 = *v33;
-              if ( *v33 - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+              if ( *v33 - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
               {
                 *(v20 - 1) = 0;
                 *(v20 - 3) = v32;
@@ -7705,7 +7705,7 @@ LABEL_17:
     }
     while ( v3 != v2 );
 LABEL_15:
-    if ( v26 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+    if ( v26 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
     {
       v26[2] = 0;
       *v26 = v29;
@@ -8837,7 +8837,7 @@ glitch::core::Self * glitch::io::CTextureAttribute::getStringW(glitch::io::CText
       if ( v28 == v27 )
       {
 LABEL_15:
-        if ( v26 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+        if ( v26 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
         {
           v26[2] = 0;
           *v26 = v29;
@@ -12722,7 +12722,7 @@ void glitch::io::CBinaryAttributesReader::readStringImpl_wchar_t_char_traits_wch
       else
         wmemset(v17, 0, v29);
       v9 = (wchar_t *)(*a2);
-      if ( *a2 - 3 == (const wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+      if ( *a2 - 3 == (const wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
       {
         v8 = a8;
       }
@@ -12739,7 +12739,7 @@ void glitch::io::CBinaryAttributesReader::readStringImpl_wchar_t_char_traits_wch
   v11 = *((uint32_t *)self + 1);
   v30 = *(void (**)(int, const wchar_t *, uint32_t))(*(uint32_t *)v11 + 12);
   if ( *(v9 - 1) >= 0
-    && v9 - 3 != (const wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+    && v9 - 3 != (const wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
   {
     if ( *(v9 - 1) != 0 )
     {
@@ -12764,7 +12764,7 @@ void glitch::io::CBinaryAttributesReader::readStringImpl_wchar_t_char_traits_wch
       v14 = *(*a2 - 1);
       v31 = (wchar_t *)&(*a2)[i];
       if ( v14 >= 0
-        && v13 - 3 != (const wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+        && v13 - 3 != (const wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
       {
         if ( v14 != 0 )
         {
@@ -12780,7 +12780,7 @@ void glitch::io::CBinaryAttributesReader::readStringImpl_wchar_t_char_traits_wch
         v31 = (wchar_t *)&(*a2)[i];
         v15 = *(*a2 - 1);
         if ( v15 >= 0
-          && v13 - 3 != (const wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+          && v13 - 3 != (const wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
         {
           if ( v15 != 0 )
           {
@@ -12997,7 +12997,7 @@ LABEL_13:
   *v26 = *s;
   v26 = *((wchar_t **)self + 5);
 LABEL_31:
-  if ( v26 - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+  if ( v26 - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
   {
     *(v26 - 1) = 0;
     *(v26 - 3) = v25;
@@ -14233,7 +14233,7 @@ void glitch::io::CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::parseOpeningXML
           v29 = v57;
           v30 = v52;
         }
-        if ( v29 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+        if ( v29 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
         {
           v29[2] = 0;
           *v29 = v30;
@@ -14289,7 +14289,7 @@ void glitch::io::CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::parseOpeningXML
           v39 = v59;
           v38 = v53;
         }
-        if ( v38 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+        if ( v38 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
         {
           v38[2] = 0;
           *v38 = v32;
@@ -14476,7 +14476,7 @@ LABEL_126:
       v21 = v56;
       v20 = v51;
     }
-    if ( v20 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+    if ( v20 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
     {
       v20[2] = 0;
       *v20 = v14;
@@ -14817,7 +14817,7 @@ LABEL_17:
         v14 = v42;
         v13 = v43;
       }
-      if ( v13 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+      if ( v13 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
       {
         v13[2] = 0;
         *v13 = n;

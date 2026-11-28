@@ -66,13 +66,13 @@ void vox::VoxFolderArchive::Destroy(vox::VoxFolderArchive::Self *self)
 
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D768);
   v1 = *((uint32_t *)self + 8);
-  if ( (void *)(v1 - 12) != (void *)g4_empty_string_rep
+  if ( (void *)(v1 - 12) != (void *)g4_empty_rep_vox
     && __sync_fetch_and_add((volatile int32_t *)(v1 - 4), 0xFFFFFFFF) <= 0 )
   {
     VoxFreeInternal((void *)(v1 - 12));
   }
   v2 = *((uint32_t *)self + 7);
-  if ( (void *)(v2 - 12) != (void *)g4_empty_string_rep
+  if ( (void *)(v2 - 12) != (void *)g4_empty_rep_vox
     && __sync_fetch_and_add((volatile int32_t *)(v2 - 4), 0xFFFFFFFF) <= 0 )
   {
     VoxFreeInternal((void *)(v2 - 12));
@@ -512,8 +512,8 @@ vox::VoxFolderArchive::Self * vox::VoxFolderArchive::Construct(vox::VoxFolderArc
 LABEL_309:
     sub_1900180("basic_string::assign");
   if ( s >= (char *)(byte_20E1FB4)
-    && s <= (char *)(&byte_20E1FB4[g4_empty_string_rep[0]])
-    && *(int32_t *)&g4_empty_string_rep[8] <= 0 )
+    && s <= (char *)(&byte_20E1FB4[g4_empty_rep_vox[0]])
+    && *(int32_t *)&g4_empty_rep_vox[8] <= 0 )
   {
     if ( n <= s - (char *)(byte_20E1FB4) )
     {
@@ -537,7 +537,7 @@ LABEL_309:
     }
     byte_20E1FB4[0] = *s;
 LABEL_22:
-    if ( v6 - 12 != (char *)g4_empty_string_rep )
+    if ( v6 - 12 != (char *)g4_empty_rep_vox )
     {
       *((uint32_t *)v6 - 1) = 0;
       *((uint32_t *)v6 - 3) = n;
@@ -545,21 +545,21 @@ LABEL_22:
     }
     goto LABEL_24;
   }
-  if ( n > g4_empty_string_rep[1] )
+  if ( n > g4_empty_rep_vox[1] )
   {
     v8 = 2
-       * g4_empty_string_rep[1];
+       * g4_empty_rep_vox[1];
     if ( n >= 2
-            * g4_empty_string_rep[1] )
+            * g4_empty_rep_vox[1] )
       v8 = n;
     goto LABEL_6;
   }
   v8 = n;
-  if ( g4_empty_string_rep[2] > 0 )
+  if ( g4_empty_rep_vox[2] > 0 )
   {
 LABEL_6:
     if ( v8 + 29 > 0x1000
-      &(void *)g4_empty_string_rep[1] < (void *)(intptr_t)(v8) )
+      &(void *)g4_empty_rep_vox[1] < (void *)(intptr_t)(v8) )
     {
       v9 = v8 + 4096 - (((uint16_t)v8 + 29) & 0xFFF);
       v8 = 1073741820;
@@ -571,7 +571,7 @@ LABEL_6:
     v11 = v10;
     *(uint32_t *)(v10 + 8) = 0;
     v12 = *((uint32_t *)self + 7);
-    if ( (uint32_t *)(v12 - 12) != (uint32_t *)(g4_empty_string_rep)
+    if ( (uint32_t *)(v12 - 12) != (uint32_t *)(g4_empty_rep_vox)
       && __sync_fetch_and_add((volatile int32_t *)(v12 - 4), 0xFFFFFFFF) <= 0 )
     {
       v156 = v11;
@@ -584,7 +584,7 @@ LABEL_6:
   }
   v13 = (char *)(byte_20E1FB4);
 LABEL_12:
-  if ( v13 - 12 != (char *)g4_empty_string_rep )
+  if ( v13 - 12 != (char *)g4_empty_rep_vox )
   {
     *((uint32_t *)v13 - 1) = 0;
     *((uint32_t *)v13 - 3) = n;
@@ -612,7 +612,7 @@ LABEL_24:
       if ( *((int *)result - 1) <= 0 )
       {
 LABEL_37:
-        if ( (uint32_t *)((char *)result - 12) != (uint32_t *)(g4_empty_string_rep) )
+        if ( (uint32_t *)((char *)result - 12) != (uint32_t *)(g4_empty_rep_vox) )
         {
           *((uint32_t *)result - 1) = 0;
           *((uint32_t *)result - 3) = v15;
@@ -647,7 +647,7 @@ LABEL_37:
     v21 = v20;
     *(uint32_t *)(v20 + 8) = 0;
     v22 = *((uint32_t *)self + 8);
-    if ( (uint32_t *)(v22 - 12) != (uint32_t *)(g4_empty_string_rep)
+    if ( (uint32_t *)(v22 - 12) != (uint32_t *)(g4_empty_rep_vox)
       && __sync_fetch_and_add((volatile int32_t *)(v22 - 4), 0xFFFFFFFF) <= 0 )
     {
       v155 = v21;
@@ -681,7 +681,7 @@ LABEL_37:
   *(uint8_t *)result = *a6;
   result = *((vox::VoxFolderArchive::Self **)self + 8);
 LABEL_259:
-  if ( (uint32_t *)((char *)result - 12) != (uint32_t *)(g4_empty_string_rep) )
+  if ( (uint32_t *)((char *)result - 12) != (uint32_t *)(g4_empty_rep_vox) )
   {
     *((uint32_t *)result - 1) = 0;
     *((uint32_t *)result - 3) = v15;
@@ -761,7 +761,7 @@ LABEL_59:
   }
   *(uint8_t *)(v33 + 12) = *s;
 LABEL_60:
-  if ( (uint32_t *)v33 != (uint32_t *)(uintptr_t)(g4_empty_string_rep) )
+  if ( (uint32_t *)v33 != (uint32_t *)(uintptr_t)(g4_empty_rep_vox) )
   {
     *(uint32_t *)(v33 + 8) = 0;
     *(uint32_t *)v33 = v30;
@@ -774,7 +774,7 @@ LABEL_62:
     goto LABEL_63;
   v128 = *((uint32_t *)dest - 1);
   if ( v128 < 0
-    || dest - 12 == (char *)g4_empty_string_rep )
+    || dest - 12 == (char *)g4_empty_rep_vox )
   {
     v42 = *((uint32_t *)dest - 3);
     v137 = dest;
@@ -824,7 +824,7 @@ LABEL_62:
       }
       if ( __sync_fetch_and_add(v136 - 1, 0xFFFFFFFF) <= 0 )
         VoxFreeInternal(v135);
-      if ( (uint32_t *)v133 == (uint32_t *)(uintptr_t)(g4_empty_string_rep) )
+      if ( (uint32_t *)v133 == (uint32_t *)(uintptr_t)(g4_empty_rep_vox) )
       {
         dest = v134;
       }
@@ -852,7 +852,7 @@ LABEL_63:
     {
 LABEL_73:
       dest[v35] = 47;
-      if ( dest - 12 != (char *)g4_empty_string_rep )
+      if ( dest - 12 != (char *)g4_empty_rep_vox )
       {
         *((uint32_t *)dest - 3) = v36;
         *((uint32_t *)dest - 1) = 0;
@@ -892,13 +892,13 @@ LABEL_73:
           memcpy((void *)(v39 + 12), dest, v41);
         v40 = *((uint32_t *)dest - 3);
       }
-      if ( (uint32_t *)v39 != (uint32_t *)(uintptr_t)(g4_empty_string_rep) )
+      if ( (uint32_t *)v39 != (uint32_t *)(uintptr_t)(g4_empty_rep_vox) )
       {
         *(uint32_t *)(v39 + 8) = 0;
         *(uint32_t *)v39 = v40;
         *(uint8_t *)(v39 + v40 + 12) = 0;
       }
-      if ( dest - 12 != (char *)g4_empty_string_rep
+      if ( dest - 12 != (char *)g4_empty_rep_vox
         && __sync_fetch_and_add((volatile int32_t *)dest - 1, 0xFFFFFFFF) <= 0 )
       {
         VoxFreeInternal(dest - 12);
@@ -961,7 +961,7 @@ LABEL_76:
     v48 = *((uint32_t *)dest - 1);
     if ( v48 >= 0 )
     {
-      if ( dest - 12 == (char *)g4_empty_string_rep )
+      if ( dest - 12 == (char *)g4_empty_rep_vox )
       {
         v47 = dest;
       }
@@ -1018,7 +1018,7 @@ LABEL_76:
             v54 = v157;
           }
           dest = (char *)v165;
-          if ( (uint32_t *)v54 != (uint32_t *)(uintptr_t)(g4_empty_string_rep) )
+          if ( (uint32_t *)v54 != (uint32_t *)(uintptr_t)(g4_empty_rep_vox) )
           {
             *(uint32_t *)(v54 + 8) = 0;
             *(uint32_t *)v54 = v49;
@@ -1433,7 +1433,7 @@ LABEL_140:
   }
 LABEL_159:
   result = (vox::VoxFolderArchive::Self *)(dest - 12);
-  if ( dest - 12 != (char *)g4_empty_string_rep
+  if ( dest - 12 != (char *)g4_empty_rep_vox
     && __sync_fetch_and_add((volatile int32_t *)dest - 1, 0xFFFFFFFF) <= 0 )
   {
     return (vox::VoxFolderArchive::Self *)VoxFreeInternal(result);

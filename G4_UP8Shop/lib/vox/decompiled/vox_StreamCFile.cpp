@@ -49,8 +49,8 @@ vox::StreamCFile::Self * vox::StreamCFile::Construct(vox::StreamCFile::Self *sel
   if ( n > 0x3FFFFFFC )
     sub_1900180("basic_string::assign");
   if ( s >= (char *)(byte_20E1FB4)
-    && s <= (char *)(&byte_20E1FB4[g4_empty_string_rep[0]])
-    && (int)g4_empty_string_rep[2] <= 0 )
+    && s <= (char *)(&byte_20E1FB4[g4_empty_rep_vox[0]])
+    && (int)g4_empty_rep_vox[2] <= 0 )
   {
     if ( n <= s - (char *)(byte_20E1FB4) )
     {
@@ -80,7 +80,7 @@ vox::StreamCFile::Self * vox::StreamCFile::Construct(vox::StreamCFile::Self *sel
     v4 = *((char **)self + 2);
 LABEL_27:
     result = (vox::StreamCFile::Self *)(v4 - 12);
-    if ( v4 - 12 != (char *)g4_empty_string_rep )
+    if ( v4 - 12 != (char *)g4_empty_rep_vox )
     {
       *((uint32_t *)v4 - 1) = 0;
       *((uint32_t *)v4 - 3) = n;
@@ -88,7 +88,7 @@ LABEL_27:
     }
     return result;
   }
-  v5 = g4_empty_string_rep[1];
+  v5 = g4_empty_rep_vox[1];
   if ( n > v5 )
   {
     v6 = 2 * v5;
@@ -98,7 +98,7 @@ LABEL_27:
     goto LABEL_8;
   }
   v15 = (void *)n;
-  if ( (int)g4_empty_string_rep[2] > 0 )
+  if ( (int)g4_empty_rep_vox[2] > 0 )
   {
 LABEL_8:
     if ( (unsigned int)(uintptr_t)(v15) + 29 <= 0x1000 || v5 >= (unsigned int)(uintptr_t)(v15) )
@@ -120,7 +120,7 @@ LABEL_8:
     v14 = v9;
     v10 = *((uint32_t *)self + 2);
     n = v11;
-    if ( (uint32_t *)(v10 - 12) != (uint32_t *)(g4_empty_string_rep)
+    if ( (uint32_t *)(v10 - 12) != (uint32_t *)(g4_empty_rep_vox)
       && __sync_fetch_and_add((volatile int32_t *)(v10 - 4), 0xFFFFFFFF) <= 0 )
     {
       VoxFreeInternal((void *)(v10 - 12));
@@ -132,7 +132,7 @@ LABEL_8:
   }
   result = (vox::StreamCFile::Self *)byte_20E1FB4;
 LABEL_15:
-  if ( (uint32_t *)((char *)result - 12) != (uint32_t *)(g4_empty_string_rep) )
+  if ( (uint32_t *)((char *)result - 12) != (uint32_t *)(g4_empty_rep_vox) )
   {
     *((uint32_t *)result - 1) = 0;
     *((uint32_t *)result - 3) = n;
@@ -213,7 +213,7 @@ void vox::StreamCFile::Destroy(vox::StreamCFile::Self *self)
 
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D9A8);
   v1 = *((uint32_t *)self + 2);
-  if ( (uint32_t *)(v1 - 12) != (uint32_t *)(g4_empty_string_rep)
+  if ( (uint32_t *)(v1 - 12) != (uint32_t *)(g4_empty_rep_vox)
     && __sync_fetch_and_add((volatile int32_t *)(v1 - 4), 0xFFFFFFFF) <= 0 )
   {
     VoxFreeInternal((void *)(v1 - 12));
@@ -231,7 +231,7 @@ void vox::StreamCFile::Destroy_ea103c1c0(vox::StreamCFile::Self *self)
 
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D9A8);
   v1 = *((uint32_t *)self + 2);
-  if ( (uint32_t *)(v1 - 12) != (uint32_t *)(g4_empty_string_rep)
+  if ( (uint32_t *)(v1 - 12) != (uint32_t *)(g4_empty_rep_vox)
     && __sync_fetch_and_add((volatile int32_t *)(v1 - 4), 0xFFFFFFFF) <= 0 )
   {
     VoxFreeInternal((void *)(v1 - 12));

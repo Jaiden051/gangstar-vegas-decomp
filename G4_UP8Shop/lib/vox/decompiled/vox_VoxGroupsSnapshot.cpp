@@ -59,7 +59,7 @@ void vox::VoxGroupsSnapshot::Destroy(vox::VoxGroupsSnapshot::Self *self)
     }
   }
   v4 = (uint32_t *)(*(uint32_t *)self - 12);
-  if ( v4 != (uint32_t *)(g4_empty_string_rep)
+  if ( v4 != (uint32_t *)(g4_empty_rep_vox)
     && __sync_fetch_and_add((volatile int32_t *)(*(uint32_t *)self - 4), 0xFFFFFFFF) <= 0 )
   {
     VoxFreeInternal(v4);

@@ -9379,7 +9379,7 @@ uint32_t * g4_std::Rb_tree_basic_string_char_char_t_fd25b5::M_erase(int a1, uint
                                         *(void **)(v3 + 12));
                                       v4 = *(uint32_t *)(v3 + 16);
                                       v5 = *(uint32_t *)(v3 + 8);
-                                      if ( (void *)(v4 - 12) != (void *)g4_empty_string_rep
+                                      if ( (void *)(v4 - 12) != (void *)g4_empty_rep_vox
                                         && __sync_fetch_and_add((volatile int32_t *)(v4 - 4), 0xFFFFFFFF) <= 0 )
                                       {
                                         VoxFreeInternal((void *)(v4 - 12));
@@ -9392,7 +9392,7 @@ uint32_t * g4_std::Rb_tree_basic_string_char_char_t_fd25b5::M_erase(int a1, uint
                                   }
                                   v6 = (uint32_t *)v22[2];
                                   v7 = v22[4];
-                                  if ( (void *)(v7 - 12) != (void *)g4_empty_string_rep
+                                  if ( (void *)(v7 - 12) != (void *)g4_empty_rep_vox
                                     && __sync_fetch_and_add((volatile int32_t *)(v7 - 4), 0xFFFFFFFF) <= 0 )
                                   {
                                     VoxFreeInternal((void *)(v7 - 12));
@@ -9405,7 +9405,7 @@ uint32_t * g4_std::Rb_tree_basic_string_char_char_t_fd25b5::M_erase(int a1, uint
                               }
                               v8 = v23[4];
                               v9 = (uint32_t *)v23[2];
-                              if ( (void *)(v8 - 12) != (void *)g4_empty_string_rep
+                              if ( (void *)(v8 - 12) != (void *)g4_empty_rep_vox
                                 && __sync_fetch_and_add((volatile int32_t *)(v8 - 4), 0xFFFFFFFF) <= 0 )
                               {
                                 VoxFreeInternal((void *)(v8 - 12));
@@ -9418,7 +9418,7 @@ uint32_t * g4_std::Rb_tree_basic_string_char_char_t_fd25b5::M_erase(int a1, uint
                           }
                           v10 = v28[4];
                           v11 = (uint32_t *)v28[2];
-                          if ( (void *)(v10 - 12) != (void *)g4_empty_string_rep
+                          if ( (void *)(v10 - 12) != (void *)g4_empty_rep_vox
                             && __sync_fetch_and_add((volatile int32_t *)(v10 - 4), 0xFFFFFFFF) <= 0 )
                           {
                             VoxFreeInternal((void *)(v10 - 12));
@@ -9431,7 +9431,7 @@ uint32_t * g4_std::Rb_tree_basic_string_char_char_t_fd25b5::M_erase(int a1, uint
                       }
                       v12 = v27[4];
                       v13 = (uint32_t *)v27[2];
-                      if ( (void *)(v12 - 12) != (void *)g4_empty_string_rep
+                      if ( (void *)(v12 - 12) != (void *)g4_empty_rep_vox
                         && __sync_fetch_and_add((volatile int32_t *)(v12 - 4), 0xFFFFFFFF) <= 0 )
                       {
                         VoxFreeInternal((void *)(v12 - 12));
@@ -9444,7 +9444,7 @@ uint32_t * g4_std::Rb_tree_basic_string_char_char_t_fd25b5::M_erase(int a1, uint
                   }
                   v16 = v26[4];
                   v17 = (uint32_t *)v26[2];
-                  if ( (void *)(v16 - 12) != (void *)g4_empty_string_rep
+                  if ( (void *)(v16 - 12) != (void *)g4_empty_rep_vox
                     && __sync_fetch_and_add((volatile int32_t *)(v16 - 4), 0xFFFFFFFF) <= 0 )
                   {
                     VoxFreeInternal((void *)(v16 - 12));
@@ -9457,7 +9457,7 @@ uint32_t * g4_std::Rb_tree_basic_string_char_char_t_fd25b5::M_erase(int a1, uint
               }
               v18 = v25[4];
               v19 = (uint32_t *)v25[2];
-              if ( (void *)(v18 - 12) != (void *)g4_empty_string_rep
+              if ( (void *)(v18 - 12) != (void *)g4_empty_rep_vox
                 && __sync_fetch_and_add((volatile int32_t *)(v18 - 4), 0xFFFFFFFF) <= 0 )
               {
                 VoxFreeInternal((void *)(v18 - 12));
@@ -9470,7 +9470,7 @@ uint32_t * g4_std::Rb_tree_basic_string_char_char_t_fd25b5::M_erase(int a1, uint
           }
           v14 = v24[4];
           v15 = (uint32_t *)v24[2];
-          if ( (void *)(v14 - 12) != (void *)g4_empty_string_rep
+          if ( (void *)(v14 - 12) != (void *)g4_empty_rep_vox
             && __sync_fetch_and_add((volatile int32_t *)(v14 - 4), 0xFFFFFFFF) <= 0 )
           {
             VoxFreeInternal((void *)(v14 - 12));
@@ -9483,7 +9483,7 @@ uint32_t * g4_std::Rb_tree_basic_string_char_char_t_fd25b5::M_erase(int a1, uint
       }
       v20 = a2[4];
       v21 = (uint32_t *)a2[2];
-      if ( (void *)(v20 - 12) != (void *)g4_empty_string_rep
+      if ( (void *)(v20 - 12) != (void *)g4_empty_rep_vox
         && __sync_fetch_and_add((volatile int32_t *)(v20 - 4), 0xFFFFFFFF) <= 0 )
       {
         VoxFreeInternal((void *)(v20 - 12));
@@ -9667,7 +9667,7 @@ LABEL_18:
             v36 = v45;
           }
         }
-        if ( (void *)v36 != (void *)g4_empty_string_rep )
+        if ( (void *)v36 != (void *)g4_empty_rep_vox )
         {
           *(uint32_t *)(v36 + 8) = 0;
           *(uint32_t *)v36 = v37;
@@ -9675,7 +9675,7 @@ LABEL_18:
         }
         v23 = (uint8_t *)(destb);
       }
-      else if ( v23 - 12 != (uint8_t *)(void *)g4_empty_string_rep )
+      else if ( v23 - 12 != (uint8_t *)(void *)g4_empty_rep_vox )
       {
         __sync_add_and_fetch((volatile int32_t *)v23 - 1, 1u);
       }
@@ -9727,7 +9727,7 @@ LABEL_13:
   v29 = *(volatile int32_t **)a3;
   if ( *(int *)(*(uint32_t *)a3 - 4) >= 0 )
   {
-    if ( v29 - 3 != (volatile int32_t *)(void *)g4_empty_string_rep )
+    if ( v29 - 3 != (volatile int32_t *)(void *)g4_empty_rep_vox )
       __sync_add_and_fetch(v29 - 1, 1u);
     goto LABEL_44;
   }
@@ -9767,7 +9767,7 @@ LABEL_76:
       v32 = v44;
     }
   }
-  if ( (void *)v32 != (void *)g4_empty_string_rep )
+  if ( (void *)v32 != (void *)g4_empty_rep_vox )
   {
     *(uint32_t *)(v32 + 8) = 0;
     *(uint32_t *)v32 = v33;
@@ -10041,7 +10041,7 @@ int * g4_std::Rb_tree_basic_string_char_char_t_fd25b5::M_insert_unique(int *a1, 
                 v64 = (uint8_t *)(v61 + 12);
               }
             }
-            if ( (void *)v61 == (void *)g4_empty_string_rep )
+            if ( (void *)v61 == (void *)g4_empty_rep_vox )
             {
               v31 = v64;
             }
@@ -10053,7 +10053,7 @@ int * g4_std::Rb_tree_basic_string_char_char_t_fd25b5::M_insert_unique(int *a1, 
               *(uint8_t *)(v61 + v63 + 12) = 0;
             }
           }
-          else if ( v31 - 12 != (uint8_t *)(void *)g4_empty_string_rep )
+          else if ( v31 - 12 != (uint8_t *)(void *)g4_empty_rep_vox )
           {
             __sync_add_and_fetch((volatile int32_t *)v31 - 1, 1u);
           }
@@ -10130,7 +10130,7 @@ LABEL_38:
               memcpy((void *)(v81 + 12), v95, v112);
             v82 = *((uint32_t *)v95 - 3);
           }
-          if ( (void *)v81 != (void *)g4_empty_string_rep )
+          if ( (void *)v81 != (void *)g4_empty_rep_vox )
           {
             *(uint32_t *)(v81 + 8) = 0;
             *(uint32_t *)v81 = v82;
@@ -10138,7 +10138,7 @@ LABEL_38:
           }
           v44 = (uint32_t *)(v81 + 12);
         }
-        else if ( v44 - 3 != (uint32_t *)(void *)g4_empty_string_rep )
+        else if ( v44 - 3 != (uint32_t *)(void *)g4_empty_rep_vox )
         {
           __sync_add_and_fetch(v44 - 1, 1u);
         }
@@ -10210,7 +10210,7 @@ LABEL_38:
                 memcpy((void *)(v68 + 12), v41, v69);
               v70 = *((uint32_t *)v41 - 3);
             }
-            if ( (void *)v68 != (void *)g4_empty_string_rep )
+            if ( (void *)v68 != (void *)g4_empty_rep_vox )
             {
               *(uint32_t *)(v68 + 8) = 0;
               *(uint32_t *)v68 = v70;
@@ -10218,7 +10218,7 @@ LABEL_38:
             }
             v41 = (uint8_t *)(v68 + 12);
           }
-          else if ( v41 - 12 != (uint8_t *)(void *)g4_empty_string_rep )
+          else if ( v41 - 12 != (uint8_t *)(void *)g4_empty_rep_vox )
           {
             __sync_add_and_fetch((volatile int32_t *)v41 - 1, 1u);
           }
@@ -10241,7 +10241,7 @@ LABEL_20:
       v15 = *(volatile int32_t **)a4;
       if ( *(int *)(*(uint32_t *)a4 - 4) >= 0 )
       {
-        if ( v15 - 3 != (volatile int32_t *)(void *)g4_empty_string_rep )
+        if ( v15 - 3 != (volatile int32_t *)(void *)g4_empty_rep_vox )
           __sync_add_and_fetch(v15 - 1, 1u);
 LABEL_18:
         *(uint32_t *)(v14 + 16) = (uint32_t)(uintptr_t)(v15);
@@ -10287,7 +10287,7 @@ LABEL_18:
             v38 = (volatile int32_t *)(v35 + 12);
           }
         }
-        if ( (void *)v35 == (void *)g4_empty_string_rep )
+        if ( (void *)v35 == (void *)g4_empty_rep_vox )
         {
           v15 = v38;
         }
@@ -10374,7 +10374,7 @@ LABEL_197:
                 v51 = (uint8_t *)(v48 + 12);
               }
             }
-            if ( (void *)v48 == (void *)g4_empty_string_rep )
+            if ( (void *)v48 == (void *)g4_empty_rep_vox )
             {
               v23 = v51;
             }
@@ -10386,7 +10386,7 @@ LABEL_197:
               *(uint8_t *)(v48 + v50 + 12) = 0;
             }
           }
-          else if ( v23 - 12 != (uint8_t *)(void *)g4_empty_string_rep )
+          else if ( v23 - 12 != (uint8_t *)(void *)g4_empty_rep_vox )
           {
             __sync_add_and_fetch((volatile int32_t *)v23 - 1, 1u);
           }
@@ -10445,7 +10445,7 @@ LABEL_197:
               v77 = (uint8_t *)(v74 + 12);
             }
           }
-          if ( (void *)v74 == (void *)g4_empty_string_rep )
+          if ( (void *)v74 == (void *)g4_empty_rep_vox )
           {
             v43 = v77;
           }
@@ -10457,7 +10457,7 @@ LABEL_197:
             *(uint8_t *)(v74 + v76 + 12) = 0;
           }
         }
-        else if ( v43 - 12 != (uint8_t *)(void *)g4_empty_string_rep )
+        else if ( v43 - 12 != (uint8_t *)(void *)g4_empty_rep_vox )
         {
           __sync_add_and_fetch((volatile int32_t *)v43 - 1, 1u);
         }
@@ -10526,7 +10526,7 @@ LABEL_197:
         }
         v113 = *((uint32_t *)v96 - 3);
       }
-      if ( (void *)v86 != (void *)g4_empty_string_rep )
+      if ( (void *)v86 != (void *)g4_empty_rep_vox )
       {
         *(uint32_t *)(v86 + 8) = 0;
         *(uint32_t *)v86 = v113;
@@ -10534,7 +10534,7 @@ LABEL_197:
       }
       v57 = (uint32_t *)(v86 + 12);
     }
-    else if ( v57 - 3 != (uint32_t *)(void *)g4_empty_string_rep )
+    else if ( v57 - 3 != (uint32_t *)(void *)g4_empty_rep_vox )
     {
       __sync_add_and_fetch(v57 - 1, 1u);
     }
@@ -13321,7 +13321,7 @@ uint32_t * sub_10117F0(uint32_t *a1, int a2, int a3, int a4, int a5)
           memcpy(v54, src, *((uint32_t *)src - 3));
         dest = *((uint8_t **)src - 3);
       }
-      if ( (uint32_t *)v43 != (uint32_t *)(uintptr_t)(g4_empty_string_rep) )
+      if ( (uint32_t *)v43 != (uint32_t *)(uintptr_t)(g4_empty_rep_vox) )
       {
         *(uint32_t *)(v43 + 8) = 0;
         *(uint32_t *)v43 = (uint32_t)(uintptr_t)(dest);
@@ -13332,21 +13332,21 @@ uint32_t * sub_10117F0(uint32_t *a1, int a2, int a3, int a4, int a5)
       if ( *((int *)v8 - 1) >= 0 )
       {
 LABEL_7:
-        if ( v8 - 3 != (volatile int32_t *)(uintptr_t)(g4_empty_string_rep) )
+        if ( v8 - 3 != (volatile int32_t *)(uintptr_t)(g4_empty_rep_vox) )
           __sync_add_and_fetch(v8 - 1, 1u);
         v6[5] = (uint32_t)(uintptr_t)(v8);
         v9 = *(volatile int32_t **)(a5 + 8);
         if ( *((int *)v9 - 1) >= 0 )
         {
 LABEL_10:
-          if ( v9 - 3 != (volatile int32_t *)(uintptr_t)(g4_empty_string_rep) )
+          if ( v9 - 3 != (volatile int32_t *)(uintptr_t)(g4_empty_rep_vox) )
             __sync_add_and_fetch(v9 - 1, 1u);
           v6[6] = (uint32_t)(uintptr_t)(v9);
           v10 = *(volatile int32_t **)(a5 + 12);
           if ( *((int *)v10 - 1) >= 0 )
           {
 LABEL_13:
-            if ( v10 - 3 != (volatile int32_t *)(uintptr_t)(g4_empty_string_rep) )
+            if ( v10 - 3 != (volatile int32_t *)(uintptr_t)(g4_empty_rep_vox) )
               __sync_add_and_fetch(v10 - 1, 1u);
 LABEL_15:
             v6[7] = (uint32_t)(uintptr_t)(v10);
@@ -13403,7 +13403,7 @@ LABEL_49:
             memcpy(destb, (const void *)srcb, v47);
           v31 = *((uint32_t *)srcb - 3);
         }
-        if ( v56 != (uint8_t *)g4_empty_string_rep )
+        if ( v56 != (uint8_t *)g4_empty_rep_vox )
         {
           *((uint32_t *)v56 + 2) = 0;
           *(uint32_t *)v56 = v31;
@@ -13453,7 +13453,7 @@ LABEL_63:
               memcpy(v57, (const void *)srcc, v49);
             v37 = *((uint32_t *)srcc - 3);
           }
-          if ( (uint32_t *)v52 != (uint32_t *)(uintptr_t)(g4_empty_string_rep) )
+          if ( (uint32_t *)v52 != (uint32_t *)(uintptr_t)(g4_empty_rep_vox) )
           {
             *(uint32_t *)(v52 + 8) = 0;
             *(uint32_t *)v52 = v37;
@@ -13468,7 +13468,7 @@ LABEL_96:
     }
     else
     {
-      if ( v7 - 3 != (uint32_t *)(uintptr_t)(g4_empty_string_rep) )
+      if ( v7 - 3 != (uint32_t *)(uintptr_t)(g4_empty_rep_vox) )
         __sync_add_and_fetch(v7 - 1, 1u);
       v6[4] = (uint32_t)(uintptr_t)(v7);
       v8 = *(volatile int32_t **)(a5 + 4);
@@ -13514,7 +13514,7 @@ LABEL_96:
         memcpy(desta, (const void *)srca, v45);
       v25 = *((uint32_t *)srca - 3);
     }
-    if ( v55 != (uint8_t *)g4_empty_string_rep )
+    if ( v55 != (uint8_t *)g4_empty_rep_vox )
     {
       *((uint32_t *)v55 + 2) = 0;
       *(uint32_t *)v55 = v25;
@@ -13832,7 +13832,7 @@ LABEL_16:
           memcpy((void *)(v43 + 12), v115, *((uint32_t *)v115 - 3));
         v44 = *((uint32_t *)v115 - 3);
       }
-      if ( (uint32_t *)v43 != (uint32_t *)(uintptr_t)(g4_empty_string_rep) )
+      if ( (uint32_t *)v43 != (uint32_t *)(uintptr_t)(g4_empty_rep_vox) )
       {
         *(uint32_t *)(v43 + 8) = 0;
         *(uint32_t *)v43 = v44;
@@ -13840,11 +13840,11 @@ LABEL_16:
       }
       v115 = (uint8_t *)(v43 + 12);
     }
-    else if ( v115 - 12 != (uint8_t *)g4_empty_string_rep )
+    else if ( v115 - 12 != (uint8_t *)g4_empty_rep_vox )
     {
       __sync_add_and_fetch((volatile int32_t *)v115 - 1, 1u);
     }
-    v12 = g4_empty_string_rep[2];
+    v12 = g4_empty_rep_vox[2];
     v120 = (uint32_t *)(v115);
     if ( v12 >= 0 )
     {
@@ -13855,12 +13855,12 @@ LABEL_21:
       v13 = (char *)(byte_20E1FB4);
       goto LABEL_22;
     }
-    v46 = g4_empty_string_rep[0];
-    v47 = g4_empty_string_rep[1];
-    if ( g4_empty_string_rep[0] <= 0x3FFFFFFCu )
+    v46 = g4_empty_rep_vox[0];
+    v47 = g4_empty_rep_vox[1];
+    if ( g4_empty_rep_vox[0] <= 0x3FFFFFFCu )
     {
-      if ( g4_empty_string_rep[0] > v47
-        &(void *)g4_empty_string_rep[0] < (void *)(intptr_t)(2 * v47) )
+      if ( g4_empty_rep_vox[0] > v47
+        &(void *)g4_empty_rep_vox[0] < (void *)(intptr_t)(2 * v47) )
       {
         v46 = 2 * v47;
       }
@@ -13875,9 +13875,9 @@ LABEL_21:
       *(uint32_t *)(v49 + 4) = v46;
       *(uint32_t *)(v49 + 8) = 0;
       v50 = 0;
-      if ( g4_empty_string_rep[0] != 0 )
+      if ( g4_empty_rep_vox[0] != 0 )
       {
-        if ( g4_empty_string_rep[0] == 1 )
+        if ( g4_empty_rep_vox[0] == 1 )
         {
           *(uint8_t *)(v49 + 12) = byte_20E1FB4[0];
           v50 = 1;
@@ -13887,25 +13887,25 @@ LABEL_21:
           memcpy(
             (void *)(v49 + 12),
             byte_20E1FB4,
-            g4_empty_string_rep[0]);
-          v50 = g4_empty_string_rep[0];
+            g4_empty_rep_vox[0]);
+          v50 = g4_empty_rep_vox[0];
         }
       }
-      if ( (uint32_t *)v49 != (uint32_t *)(uintptr_t)(g4_empty_string_rep) )
+      if ( (uint32_t *)v49 != (uint32_t *)(uintptr_t)(g4_empty_rep_vox) )
       {
         *(uint32_t *)(v49 + 8) = 0;
         *(uint32_t *)v49 = v50;
         *(uint8_t *)(v49 + v50 + 12) = 0;
       }
       v121 = (char *)(v49 + 12);
-      if ( (int)g4_empty_string_rep[2] >= 0 )
+      if ( (int)g4_empty_rep_vox[2] >= 0 )
         goto LABEL_21;
-      v51 = g4_empty_string_rep[0];
-      v52 = g4_empty_string_rep[1];
-      if ( g4_empty_string_rep[0] <= 0x3FFFFFFCu )
+      v51 = g4_empty_rep_vox[0];
+      v52 = g4_empty_rep_vox[1];
+      if ( g4_empty_rep_vox[0] <= 0x3FFFFFFCu )
       {
-        if ( g4_empty_string_rep[0] > v52
-          &(void *)g4_empty_string_rep[0] < (void *)(intptr_t)(2 * v52) )
+        if ( g4_empty_rep_vox[0] > v52
+          &(void *)g4_empty_rep_vox[0] < (void *)(intptr_t)(2 * v52) )
         {
           v51 = 2 * v52;
         }
@@ -13925,9 +13925,9 @@ LABEL_21:
         *(uint32_t *)(v54 + 4) = v51;
         *(uint32_t *)(v54 + 8) = 0;
         v55 = 0;
-        if ( g4_empty_string_rep[0] != 0 )
+        if ( g4_empty_rep_vox[0] != 0 )
         {
-          if ( g4_empty_string_rep[0] == 1 )
+          if ( g4_empty_rep_vox[0] == 1 )
           {
             *(uint8_t *)(v54 + 12) = byte_20E1FB4[0];
             v55 = 1;
@@ -13937,29 +13937,29 @@ LABEL_21:
             memcpy(
               (void *)(v54 + 12),
               byte_20E1FB4,
-              g4_empty_string_rep[0]);
-            v55 = g4_empty_string_rep[0];
+              g4_empty_rep_vox[0]);
+            v55 = g4_empty_rep_vox[0];
           }
         }
-        if ( (uint32_t *)v54 != (uint32_t *)(uintptr_t)(g4_empty_string_rep) )
+        if ( (uint32_t *)v54 != (uint32_t *)(uintptr_t)(g4_empty_rep_vox) )
         {
           *(uint32_t *)(v54 + 8) = 0;
           *(uint32_t *)v54 = v55;
           *(uint8_t *)(v54 + v55 + 12) = 0;
         }
         v122 = (char *)(v54 + 12);
-        if ( (int)g4_empty_string_rep[2] >= 0 )
+        if ( (int)g4_empty_rep_vox[2] >= 0 )
         {
           v108 = (char *)(byte_20E1FB4);
           v13 = (char *)(byte_20E1FB4);
           goto LABEL_22;
         }
-        v56 = g4_empty_string_rep[0];
-        v57 = g4_empty_string_rep[1];
-        if ( g4_empty_string_rep[0] <= 0x3FFFFFFCu )
+        v56 = g4_empty_rep_vox[0];
+        v57 = g4_empty_rep_vox[1];
+        if ( g4_empty_rep_vox[0] <= 0x3FFFFFFCu )
         {
-          if ( g4_empty_string_rep[0] > v57
-            &(void *)g4_empty_string_rep[0] < (void *)(intptr_t)(2 * v57) )
+          if ( g4_empty_rep_vox[0] > v57
+            &(void *)g4_empty_rep_vox[0] < (void *)(intptr_t)(2 * v57) )
           {
             v56 = 2 * v57;
           }
@@ -13979,9 +13979,9 @@ LABEL_21:
           *(uint32_t *)(v59 + 4) = v56;
           *(uint32_t *)(v59 + 8) = 0;
           v60 = 0;
-          if ( g4_empty_string_rep[0] != 0 )
+          if ( g4_empty_rep_vox[0] != 0 )
           {
-            if ( g4_empty_string_rep[0] == 1 )
+            if ( g4_empty_rep_vox[0] == 1 )
             {
               *(uint8_t *)(v59 + 12) = byte_20E1FB4[0];
               v60 = 1;
@@ -13991,11 +13991,11 @@ LABEL_21:
               memcpy(
                 (void *)(v59 + 12),
                 byte_20E1FB4,
-                g4_empty_string_rep[0]);
-              v60 = g4_empty_string_rep[0];
+                g4_empty_rep_vox[0]);
+              v60 = g4_empty_rep_vox[0];
             }
           }
-          if ( (uint32_t *)v59 != (uint32_t *)(uintptr_t)(g4_empty_string_rep) )
+          if ( (uint32_t *)v59 != (uint32_t *)(uintptr_t)(g4_empty_rep_vox) )
           {
             *(uint32_t *)(v59 + 8) = 0;
             *(uint32_t *)v59 = v60;
@@ -14119,25 +14119,25 @@ LABEL_36:
                   v108 = v123;
                 }
 LABEL_37:
-                if ( v108 - 12 != (char *)g4_empty_string_rep
+                if ( v108 - 12 != (char *)g4_empty_rep_vox
                   && __sync_fetch_and_add((volatile int32_t *)v108 - 1, 0xFFFFFFFF) <= 0 )
                 {
                   VoxFreeInternal(v108 - 12);
                 }
                 v23 = v122 - 12;
-                if ( v122 - 12 != (char *)g4_empty_string_rep
+                if ( v122 - 12 != (char *)g4_empty_rep_vox
                   && __sync_fetch_and_add((volatile int32_t *)v122 - 1, 0xFFFFFFFF) <= 0 )
                 {
                   VoxFreeInternal(v23);
                 }
                 v24 = v121 - 12;
-                if ( v121 - 12 != (char *)g4_empty_string_rep
+                if ( v121 - 12 != (char *)g4_empty_rep_vox
                   && __sync_fetch_and_add((volatile int32_t *)v121 - 1, 0xFFFFFFFF) <= 0 )
                 {
                   VoxFreeInternal(v24);
                 }
                 v25 = (char *)(v120 - 3);
-                if ( v120 - 3 != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                if ( v120 - 3 != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                  && __sync_fetch_and_add(v120 - 1, 0xFFFFFFFF) <= 0 )
                 {
                   VoxFreeInternal(v25);
@@ -14380,7 +14380,7 @@ void ** g4_std::basic_string_char_char_traits_char_vo_fb0ee3::opAssign(void **se
     *v3 = *s;
     v3 = (char *)*self;
 LABEL_23:
-    if ( v3 - 12 != (char *)g4_empty_string_rep )
+    if ( v3 - 12 != (char *)g4_empty_rep_vox )
     {
       *((uint32_t *)v3 - 1) = 0;
       *((uint32_t *)v3 - 3) = n;
@@ -14413,7 +14413,7 @@ LABEL_6:
     *(uint32_t *)(v8 + 4) = v11;
     v12 = v8;
     v13 = (char *)*self - 12;
-    if ( v13 != (char *)g4_empty_string_rep
+    if ( v13 != (char *)g4_empty_rep_vox
       && __sync_fetch_and_add((volatile int32_t *)*self - 1, 0xFFFFFFFF) <= 0 )
     {
       VoxFreeInternal(v13);
@@ -14421,7 +14421,7 @@ LABEL_6:
     v3 = (char *)(v12 + 12);
     *self = (void *)(v12 + 12);
   }
-  if ( v3 - 12 != (char *)g4_empty_string_rep )
+  if ( v3 - 12 != (char *)g4_empty_rep_vox )
   {
     *((uint32_t *)v3 - 1) = 0;
     *((uint32_t *)v3 - 3) = n;
@@ -14550,25 +14550,25 @@ uint32_t * g4_std::Rb_tree_basic_string_char_char_t_31aa61::M_erase(int a1, uint
                                         *(void **)(v4 + 12));
                                       v5 = *(uint32_t *)(v4 + 28);
                                       v6 = *(uint32_t *)(v4 + 8);
-                                      if ( (uint32_t *)(v5 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                                      if ( (uint32_t *)(v5 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                                        && __sync_fetch_and_add((volatile int32_t *)(v5 - 4), 0xFFFFFFFF) <= 0 )
                                       {
                                         VoxFreeInternal((void *)(v5 - 12));
                                       }
                                       v7 = *(uint32_t *)(v4 + 24);
-                                      if ( (uint32_t *)(v7 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                                      if ( (uint32_t *)(v7 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                                        && __sync_fetch_and_add((volatile int32_t *)(v7 - 4), 0xFFFFFFFF) <= 0 )
                                       {
                                         VoxFreeInternal((void *)(v7 - 12));
                                       }
                                       v8 = *(uint32_t *)(v4 + 20);
-                                      if ( (uint32_t *)(v8 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                                      if ( (uint32_t *)(v8 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                                        && __sync_fetch_and_add((volatile int32_t *)(v8 - 4), 0xFFFFFFFF) <= 0 )
                                       {
                                         VoxFreeInternal((void *)(v8 - 12));
                                       }
                                       v9 = *(uint32_t *)(v4 + 16);
-                                      if ( (uint32_t *)(v9 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                                      if ( (uint32_t *)(v9 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                                        && __sync_fetch_and_add((volatile int32_t *)(v9 - 4), 0xFFFFFFFF) <= 0 )
                                       {
                                         VoxFreeInternal((void *)(v9 - 12));
@@ -14581,25 +14581,25 @@ uint32_t * g4_std::Rb_tree_basic_string_char_char_t_31aa61::M_erase(int a1, uint
                                   }
                                   v10 = v50[7];
                                   v11 = (uint32_t *)v50[2];
-                                  if ( (uint32_t *)(v10 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                                  if ( (uint32_t *)(v10 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                                    && __sync_fetch_and_add((volatile int32_t *)(v10 - 4), 0xFFFFFFFF) <= 0 )
                                   {
                                     VoxFreeInternal((void *)(v10 - 12));
                                   }
                                   v12 = v50[6];
-                                  if ( (uint32_t *)(v12 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                                  if ( (uint32_t *)(v12 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                                    && __sync_fetch_and_add((volatile int32_t *)(v12 - 4), 0xFFFFFFFF) <= 0 )
                                   {
                                     VoxFreeInternal((void *)(v12 - 12));
                                   }
                                   v13 = v50[5];
-                                  if ( (uint32_t *)(v13 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                                  if ( (uint32_t *)(v13 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                                    && __sync_fetch_and_add((volatile int32_t *)(v13 - 4), 0xFFFFFFFF) <= 0 )
                                   {
                                     VoxFreeInternal((void *)(v13 - 12));
                                   }
                                   v14 = v50[4];
-                                  if ( (uint32_t *)(v14 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                                  if ( (uint32_t *)(v14 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                                    && __sync_fetch_and_add((volatile int32_t *)(v14 - 4), 0xFFFFFFFF) <= 0 )
                                   {
                                     VoxFreeInternal((void *)(v14 - 12));
@@ -14612,25 +14612,25 @@ uint32_t * g4_std::Rb_tree_basic_string_char_char_t_31aa61::M_erase(int a1, uint
                               }
                               v15 = v51[7];
                               v16 = (uint32_t *)v51[2];
-                              if ( (uint32_t *)(v15 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                              if ( (uint32_t *)(v15 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                                && __sync_fetch_and_add((volatile int32_t *)(v15 - 4), 0xFFFFFFFF) <= 0 )
                               {
                                 VoxFreeInternal((void *)(v15 - 12));
                               }
                               v17 = v51[6];
-                              if ( (uint32_t *)(v17 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                              if ( (uint32_t *)(v17 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                                && __sync_fetch_and_add((volatile int32_t *)(v17 - 4), 0xFFFFFFFF) <= 0 )
                               {
                                 VoxFreeInternal((void *)(v17 - 12));
                               }
                               v18 = v51[5];
-                              if ( (uint32_t *)(v18 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                              if ( (uint32_t *)(v18 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                                && __sync_fetch_and_add((volatile int32_t *)(v18 - 4), 0xFFFFFFFF) <= 0 )
                               {
                                 VoxFreeInternal((void *)(v18 - 12));
                               }
                               v19 = v51[4];
-                              if ( (uint32_t *)(v19 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                              if ( (uint32_t *)(v19 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                                && __sync_fetch_and_add((volatile int32_t *)(v19 - 4), 0xFFFFFFFF) <= 0 )
                               {
                                 VoxFreeInternal((void *)(v19 - 12));
@@ -14643,25 +14643,25 @@ uint32_t * g4_std::Rb_tree_basic_string_char_char_t_31aa61::M_erase(int a1, uint
                           }
                           v20 = v56[7];
                           v21 = (uint32_t *)v56[2];
-                          if ( (uint32_t *)(v20 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                          if ( (uint32_t *)(v20 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                            && __sync_fetch_and_add((volatile int32_t *)(v20 - 4), 0xFFFFFFFF) <= 0 )
                           {
                             VoxFreeInternal((void *)(v20 - 12));
                           }
                           v22 = v56[6];
-                          if ( (uint32_t *)(v22 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                          if ( (uint32_t *)(v22 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                            && __sync_fetch_and_add((volatile int32_t *)(v22 - 4), 0xFFFFFFFF) <= 0 )
                           {
                             VoxFreeInternal((void *)(v22 - 12));
                           }
                           v23 = v56[5];
-                          if ( (uint32_t *)(v23 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                          if ( (uint32_t *)(v23 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                            && __sync_fetch_and_add((volatile int32_t *)(v23 - 4), 0xFFFFFFFF) <= 0 )
                           {
                             VoxFreeInternal((void *)(v23 - 12));
                           }
                           v24 = v56[4];
-                          if ( (uint32_t *)(v24 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                          if ( (uint32_t *)(v24 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                            && __sync_fetch_and_add((volatile int32_t *)(v24 - 4), 0xFFFFFFFF) <= 0 )
                           {
                             VoxFreeInternal((void *)(v24 - 12));
@@ -14674,25 +14674,25 @@ uint32_t * g4_std::Rb_tree_basic_string_char_char_t_31aa61::M_erase(int a1, uint
                       }
                       v25 = v55[7];
                       v26 = (uint32_t *)v55[2];
-                      if ( (uint32_t *)(v25 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                      if ( (uint32_t *)(v25 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                        && __sync_fetch_and_add((volatile int32_t *)(v25 - 4), 0xFFFFFFFF) <= 0 )
                       {
                         VoxFreeInternal((void *)(v25 - 12));
                       }
                       v27 = v55[6];
-                      if ( (uint32_t *)(v27 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                      if ( (uint32_t *)(v27 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                        && __sync_fetch_and_add((volatile int32_t *)(v27 - 4), 0xFFFFFFFF) <= 0 )
                       {
                         VoxFreeInternal((void *)(v27 - 12));
                       }
                       v28 = v55[5];
-                      if ( (uint32_t *)(v28 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                      if ( (uint32_t *)(v28 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                        && __sync_fetch_and_add((volatile int32_t *)(v28 - 4), 0xFFFFFFFF) <= 0 )
                       {
                         VoxFreeInternal((void *)(v28 - 12));
                       }
                       v29 = v55[4];
-                      if ( (uint32_t *)(v29 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                      if ( (uint32_t *)(v29 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                        && __sync_fetch_and_add((volatile int32_t *)(v29 - 4), 0xFFFFFFFF) <= 0 )
                       {
                         VoxFreeInternal((void *)(v29 - 12));
@@ -14705,25 +14705,25 @@ uint32_t * g4_std::Rb_tree_basic_string_char_char_t_31aa61::M_erase(int a1, uint
                   }
                   v30 = v54[7];
                   v31 = (uint32_t *)v54[2];
-                  if ( (uint32_t *)(v30 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                  if ( (uint32_t *)(v30 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                    && __sync_fetch_and_add((volatile int32_t *)(v30 - 4), 0xFFFFFFFF) <= 0 )
                   {
                     VoxFreeInternal((void *)(v30 - 12));
                   }
                   v32 = v54[6];
-                  if ( (uint32_t *)(v32 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                  if ( (uint32_t *)(v32 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                    && __sync_fetch_and_add((volatile int32_t *)(v32 - 4), 0xFFFFFFFF) <= 0 )
                   {
                     VoxFreeInternal((void *)(v32 - 12));
                   }
                   v33 = v54[5];
-                  if ( (uint32_t *)(v33 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                  if ( (uint32_t *)(v33 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                    && __sync_fetch_and_add((volatile int32_t *)(v33 - 4), 0xFFFFFFFF) <= 0 )
                   {
                     VoxFreeInternal((void *)(v33 - 12));
                   }
                   v34 = v54[4];
-                  if ( (uint32_t *)(v34 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+                  if ( (uint32_t *)(v34 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                    && __sync_fetch_and_add((volatile int32_t *)(v34 - 4), 0xFFFFFFFF) <= 0 )
                   {
                     VoxFreeInternal((void *)(v34 - 12));
@@ -14736,25 +14736,25 @@ uint32_t * g4_std::Rb_tree_basic_string_char_char_t_31aa61::M_erase(int a1, uint
               }
               v35 = v53[7];
               v36 = (uint32_t *)v53[2];
-              if ( (uint32_t *)(v35 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+              if ( (uint32_t *)(v35 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                && __sync_fetch_and_add((volatile int32_t *)(v35 - 4), 0xFFFFFFFF) <= 0 )
               {
                 VoxFreeInternal((void *)(v35 - 12));
               }
               v37 = v53[6];
-              if ( (uint32_t *)(v37 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+              if ( (uint32_t *)(v37 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                && __sync_fetch_and_add((volatile int32_t *)(v37 - 4), 0xFFFFFFFF) <= 0 )
               {
                 VoxFreeInternal((void *)(v37 - 12));
               }
               v38 = v53[5];
-              if ( (uint32_t *)(v38 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+              if ( (uint32_t *)(v38 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                && __sync_fetch_and_add((volatile int32_t *)(v38 - 4), 0xFFFFFFFF) <= 0 )
               {
                 VoxFreeInternal((void *)(v38 - 12));
               }
               v39 = v53[4];
-              if ( (uint32_t *)(v39 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+              if ( (uint32_t *)(v39 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )                && __sync_fetch_and_add((volatile int32_t *)(v39 - 4), 0xFFFFFFFF) <= 0 )
               {
                 VoxFreeInternal((void *)(v39 - 12));
@@ -14767,25 +14767,25 @@ uint32_t * g4_std::Rb_tree_basic_string_char_char_t_31aa61::M_erase(int a1, uint
           }
           v40 = v52[7];
           v41 = (uint32_t *)v52[2];
-          if ( (uint32_t *)(v40 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+          if ( (uint32_t *)(v40 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )            && __sync_fetch_and_add((volatile int32_t *)(v40 - 4), 0xFFFFFFFF) <= 0 )
           {
             VoxFreeInternal((void *)(v40 - 12));
           }
           v42 = v52[6];
-          if ( (uint32_t *)(v42 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+          if ( (uint32_t *)(v42 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )            && __sync_fetch_and_add((volatile int32_t *)(v42 - 4), 0xFFFFFFFF) <= 0 )
           {
             VoxFreeInternal((void *)(v42 - 12));
           }
           v43 = v52[5];
-          if ( (uint32_t *)(v43 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+          if ( (uint32_t *)(v43 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )            && __sync_fetch_and_add((volatile int32_t *)(v43 - 4), 0xFFFFFFFF) <= 0 )
           {
             VoxFreeInternal((void *)(v43 - 12));
           }
           v44 = v52[4];
-          if ( (uint32_t *)(v44 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+          if ( (uint32_t *)(v44 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )            && __sync_fetch_and_add((volatile int32_t *)(v44 - 4), 0xFFFFFFFF) <= 0 )
           {
             VoxFreeInternal((void *)(v44 - 12));
@@ -14798,25 +14798,25 @@ uint32_t * g4_std::Rb_tree_basic_string_char_char_t_31aa61::M_erase(int a1, uint
       }
       v45 = a2[7];
       v46 = (uint32_t *)a2[2];
-      if ( (uint32_t *)(v45 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+      if ( (uint32_t *)(v45 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )        && __sync_fetch_and_add((volatile int32_t *)(v45 - 4), 0xFFFFFFFF) <= 0 )
       {
         VoxFreeInternal((void *)(v45 - 12));
       }
       v47 = a2[6];
-      if ( (uint32_t *)(v47 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+      if ( (uint32_t *)(v47 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )        && __sync_fetch_and_add((volatile int32_t *)(v47 - 4), 0xFFFFFFFF) <= 0 )
       {
         VoxFreeInternal((void *)(v47 - 12));
       }
       v48 = a2[5];
-      if ( (uint32_t *)(v48 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+      if ( (uint32_t *)(v48 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )        && __sync_fetch_and_add((volatile int32_t *)(v48 - 4), 0xFFFFFFFF) <= 0 )
       {
         VoxFreeInternal((void *)(v48 - 12));
       }
       v49 = a2[4];
-      if ( (uint32_t *)(v49 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+      if ( (uint32_t *)(v49 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )        && __sync_fetch_and_add((volatile int32_t *)(v49 - 4), 0xFFFFFFFF) <= 0 )
       {
         VoxFreeInternal((void *)(v49 - 12));

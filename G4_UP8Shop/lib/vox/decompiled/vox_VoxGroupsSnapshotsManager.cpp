@@ -42,7 +42,7 @@ void vox::VoxGroupsSnapshotsManager::Destroy(vox::VoxGroupsSnapshotsManager::Sel
   vox::VoxGroupsSnapshotsManager::Self *v7;
 
   v1 = *((uint32_t *)self + 7);
-  if ( (uint32_t *)(v1 - 12) != (uint32_t *)(g4_empty_string_rep)
+  if ( (uint32_t *)(v1 - 12) != (uint32_t *)(g4_empty_rep_vox)
     && __sync_fetch_and_add((volatile int32_t *)(v1 - 4), 0xFFFFFFFF) <= 0 )
   {
     VoxFreeInternal((void *)(v1 - 12));
@@ -1295,7 +1295,7 @@ int vox::VoxGroupsSnapshotsManager::LoadPresetsConfiguration(vox::VoxGroupsSnaps
             }
             v22 = *((uint32_t *)src - 3);
           }
-          if ( v16 != (int *)(uintptr_t)(g4_empty_string_rep) )
+          if ( v16 != (int *)(uintptr_t)(g4_empty_rep_vox) )
           {
             v16[2] = 0;
             *v16 = v22;
@@ -1303,7 +1303,7 @@ int vox::VoxGroupsSnapshotsManager::LoadPresetsConfiguration(vox::VoxGroupsSnaps
           }
           src = (uint8_t *)(dest);
         }
-        else if ( (char *)v23[0] - 12 != (char *)g4_empty_string_rep )
+        else if ( (char *)v23[0] - 12 != (char *)g4_empty_rep_vox )
         {
           __sync_add_and_fetch((volatile int32_t *)v23[0] - 1, 1u);
         }

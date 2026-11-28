@@ -15,7 +15,7 @@ void vox::EmitterObj::Destroy(vox::EmitterObj::Self *self)
 
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D8E0);
   v1 = *((uint32_t *)self + 106);
-  if ( (uint32_t *)(v1 - 12) != (uint32_t *)(g4_empty_string_rep)
+  if ( (uint32_t *)(v1 - 12) != (uint32_t *)(g4_empty_rep_vox)
     && __sync_fetch_and_add((volatile int32_t *)(v1 - 4), 0xFFFFFFFF) <= 0 )
   {
     VoxFreeInternal((void *)(v1 - 12));
@@ -27,7 +27,7 @@ void vox::EmitterObj::Destroy(vox::EmitterObj::Self *self)
     {
       v3 = v2[2];
       v4 = *v2;
-      if ( (uint32_t *)((char *)v3 - 12) != (uint32_t *)(g4_empty_string_rep)
+      if ( (uint32_t *)((char *)v3 - 12) != (uint32_t *)(g4_empty_rep_vox)
         && __sync_fetch_and_add((volatile int32_t *)v3 - 1, 0xFFFFFFFF) <= 0 )
       {
         VoxFreeInternal((char *)v3 - 12);
@@ -41,7 +41,7 @@ void vox::EmitterObj::Destroy(vox::EmitterObj::Self *self)
   if ( *((uint32_t *)self + 81) != 0 )
     VoxFreeInternal(*((void **)self + 81));
   v5 = *((uint32_t *)self + 59);
-  if ( (uint32_t *)(v5 - 12) != (uint32_t *)(g4_empty_string_rep)
+  if ( (uint32_t *)(v5 - 12) != (uint32_t *)(g4_empty_rep_vox)
     && __sync_fetch_and_add((volatile int32_t *)(v5 - 4), 0xFFFFFFFF) <= 0 )
   {
     VoxFreeInternal((void *)(v5 - 12));
@@ -119,7 +119,7 @@ void vox::EmitterObj::CleanUp(vox::EmitterObj::Self *self)
     {
       v5 = v4[2];
       v6 = *v4;
-      if ( (uint32_t *)((char *)v5 - 12) != (uint32_t *)(g4_empty_string_rep)
+      if ( (uint32_t *)((char *)v5 - 12) != (uint32_t *)(g4_empty_rep_vox)
         && __sync_fetch_and_add((volatile int32_t *)v5 - 1, 0xFFFFFFFF) <= 0 )
       {
         VoxFreeInternal((char *)v5 - 12);
@@ -258,7 +258,7 @@ void vox::EmitterObj::ProcessNativeData(vox::EmitterObj::Self *self, float a2)
         {
           v29 = *((uint32_t *)v28 + 2);
           v30 = *(char **)v28;
-          if ( (uint32_t *)(v29 - 12) != (uint32_t *)(g4_empty_string_rep)
+          if ( (uint32_t *)(v29 - 12) != (uint32_t *)(g4_empty_rep_vox)
             && __sync_fetch_and_add((volatile int32_t *)(v29 - 4), 0xFFFFFFFF) <= 0 )
           {
             VoxFreeInternal((void *)(v29 - 12));
@@ -279,7 +279,7 @@ void vox::EmitterObj::ProcessNativeData(vox::EmitterObj::Self *self, float a2)
         *(uint32_t *)(v32 + 4) = 0;
         *(uint32_t *)(v32 + 8) = 0;
         v33 = *((uint32_t *)v2 + 106);
-        if ( (uint32_t *)(v33 - 12) != (uint32_t *)(g4_empty_string_rep)
+        if ( (uint32_t *)(v33 - 12) != (uint32_t *)(g4_empty_rep_vox)
           && __sync_fetch_and_add((volatile int32_t *)(v33 - 4), 0xFFFFFFFF) <= 0 )
         {
           v49 = v32;
@@ -289,7 +289,7 @@ void vox::EmitterObj::ProcessNativeData(vox::EmitterObj::Self *self, float a2)
         v31 = (int *)(v32 + 12);
         *((uint32_t *)v2 + 106) = (uint32_t)(uintptr_t)(v31);
       }
-      if ( v31 - 3 != (int *)(g4_empty_string_rep) )
+      if ( v31 - 3 != (int *)(g4_empty_rep_vox) )
       {
         *(v31 - 1) = 0;
         *(v31 - 3) = 0;
@@ -344,7 +344,7 @@ void vox::EmitterObj::ProcessNativeData(vox::EmitterObj::Self *self, float a2)
               memcpy(v51, v47, *((uint32_t *)v47 - 3));
             v43 = *((uint32_t *)v47 - 3);
           }
-          if ( v52 != (char *)g4_empty_string_rep )
+          if ( v52 != (char *)g4_empty_rep_vox )
           {
             *((uint32_t *)v52 + 2) = 0;
             *(uint32_t *)v52 = v43;
@@ -355,7 +355,7 @@ void vox::EmitterObj::ProcessNativeData(vox::EmitterObj::Self *self, float a2)
         else
         {
           v52 = v6 - 12;
-          if ( v6 - 12 != (char *)g4_empty_string_rep )
+          if ( v6 - 12 != (char *)g4_empty_rep_vox )
             __sync_add_and_fetch((volatile int32_t *)v6 - 1, 1u);
         }
         v44 = v6;
@@ -372,7 +372,7 @@ void vox::EmitterObj::ProcessNativeData(vox::EmitterObj::Self *self, float a2)
         sub_1901940(v9);
         v10 = v45;
         v11 = v9[2];
-        if ( (uint32_t *)(v11 - 12) != (uint32_t *)(g4_empty_string_rep)
+        if ( (uint32_t *)(v11 - 12) != (uint32_t *)(g4_empty_rep_vox)
           && __sync_fetch_and_add((volatile int32_t *)(v11 - 4), 0xFFFFFFFF) <= 0 )
         {
           VoxFreeInternal((void *)(v11 - 12));
@@ -380,7 +380,7 @@ void vox::EmitterObj::ProcessNativeData(vox::EmitterObj::Self *self, float a2)
         }
         v46 = v10;
         VoxFreeInternal(v9);
-        if ( v52 != (char *)g4_empty_string_rep
+        if ( v52 != (char *)g4_empty_rep_vox
           && __sync_fetch_and_add((volatile int32_t *)v46 - 1, 0xFFFFFFFF) <= 0 )
         {
           VoxFreeInternal(v52);
@@ -397,7 +397,7 @@ void vox::EmitterObj::ProcessNativeData(vox::EmitterObj::Self *self, float a2)
     }
     else if ( *(v13 - 1) <= 0 )
     {
-      if ( v13 - 3 == (int *)(g4_empty_string_rep) )
+      if ( v13 - 3 == (int *)(g4_empty_rep_vox) )
         goto LABEL_14;
       goto LABEL_60;
     }
@@ -405,7 +405,7 @@ void vox::EmitterObj::ProcessNativeData(vox::EmitterObj::Self *self, float a2)
     *(uint32_t *)(v34 + 4) = 0;
     *(uint32_t *)(v34 + 8) = 0;
     v35 = *((uint32_t *)self + 106);
-    if ( (uint32_t *)(v35 - 12) != (uint32_t *)(g4_empty_string_rep)
+    if ( (uint32_t *)(v35 - 12) != (uint32_t *)(g4_empty_rep_vox)
       && __sync_fetch_and_add((volatile int32_t *)(v35 - 4), 0xFFFFFFFF) <= 0 )
     {
       v50 = v34;
@@ -415,7 +415,7 @@ void vox::EmitterObj::ProcessNativeData(vox::EmitterObj::Self *self, float a2)
     v13 = (int *)(v34 + 12);
     *((uint32_t *)self + 106) = (uint32_t)(uintptr_t)(v13);
 LABEL_59:
-    if ( v13 - 3 == (int *)(g4_empty_string_rep) )
+    if ( v13 - 3 == (int *)(g4_empty_rep_vox) )
     {
 LABEL_14:
       if ( *((uint8_t *)self + 412) == 0 )
@@ -1950,7 +1950,7 @@ void vox::EmitterObj::ResetInteractiveMusicState(vox::EmitterObj::Self *self)
       {
         v4 = *((uint32_t *)v3 + 2);
         v5 = *(char **)v3;
-        if ( (uint32_t *)(v4 - 12) != (uint32_t *)(g4_empty_string_rep)
+        if ( (uint32_t *)(v4 - 12) != (uint32_t *)(g4_empty_rep_vox)
           && __sync_fetch_and_add((volatile int32_t *)(v4 - 4), 0xFFFFFFFF) <= 0 )
         {
           VoxFreeInternal((void *)(v4 - 12));
@@ -1970,7 +1970,7 @@ void vox::EmitterObj::ResetInteractiveMusicState(vox::EmitterObj::Self *self)
       *(uint32_t *)(v7 + 4) = 0;
       *(uint32_t *)(v7 + 8) = 0;
       v8 = *((uint32_t *)self + 106);
-      if ( (uint32_t *)(v8 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+      if ( (uint32_t *)(v8 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )        && __sync_fetch_and_add((volatile int32_t *)(v8 - 4), 0xFFFFFFFF) <= 0 )
       {
         v9 = v7;
@@ -1980,7 +1980,7 @@ void vox::EmitterObj::ResetInteractiveMusicState(vox::EmitterObj::Self *self)
       v6 = (int *)(v7 + 12);
       *((uint32_t *)self + 106) = (uint32_t)(uintptr_t)(v6);
     }
-    if ( v6 - 3 != (int *)(uintptr_t)(g4_empty_string_rep) )
+    if ( v6 - 3 != (int *)(uintptr_t)(g4_empty_rep_vox) )
     {
       *(v6 - 1) = 0;
       *(v6 - 3) = 0;
@@ -2612,7 +2612,7 @@ pthread_mutex_t * vox::EmitterObj::Parametrize(vox::EmitterObj::Self *self, cons
     *v4 = *src;
     v4 = *((uint8_t **)self + 59);
 LABEL_27:
-    if ( v4 - 12 != (uint8_t *)g4_empty_string_rep )
+    if ( v4 - 12 != (uint8_t *)g4_empty_rep_vox )
     {
       *((uint32_t *)v4 - 1) = 0;
       *((uint32_t *)v4 - 3) = n;
@@ -2646,7 +2646,7 @@ LABEL_14:
     v18 = v10;
     v11 = *((uint32_t *)self + 59);
     n = v14;
-    if ( (uint32_t *)(v11 - 12) != (uint32_t *)(uintptr_t)(g4_empty_string_rep
+    if ( (uint32_t *)(v11 - 12) != (uint32_t *)(uintptr_t)(g4_empty_rep_vox
 )      && __sync_fetch_and_add((volatile int32_t *)(v11 - 4), 0xFFFFFFFF) <= 0 )
     {
       VoxFreeInternal((void *)(v11 - 12));
@@ -2660,7 +2660,7 @@ LABEL_14:
   if ( *((int *)v4 - 1) > 0 )
     goto LABEL_40;
 LABEL_16:
-  if ( v4 - 12 != (uint8_t *)g4_empty_string_rep )
+  if ( v4 - 12 != (uint8_t *)g4_empty_rep_vox )
   {
     *((uint32_t *)v4 - 1) = 0;
     *((uint32_t *)v4 - 3) = n;
@@ -4455,7 +4455,7 @@ LABEL_25:
 LABEL_30:
             v28 = v16;
             sub_1901920(v14, (char *)self + 416);
-            if ( v28 != (char *)g4_empty_string_rep
+            if ( v28 != (char *)g4_empty_rep_vox
               && __sync_fetch_and_add((volatile int32_t *)dest - 1, 0xFFFFFFFF) <= 0 )
             {
               VoxFreeInternal(v28);
@@ -4465,7 +4465,7 @@ LABEL_30:
           if ( *((int *)dest - 1) >= 0 )
           {
             v16 = dest - 12;
-            if ( dest - 12 == (char *)g4_empty_string_rep )
+            if ( dest - 12 == (char *)g4_empty_rep_vox )
               v13 = dest;
             else
               __sync_add_and_fetch((volatile int32_t *)dest - 1, 1u);
@@ -4512,7 +4512,7 @@ LABEL_29:
               }
               v22 = *((uint32_t *)dest - 3);
             }
-            if ( (uint32_t *)v32 != (uint32_t *)(uintptr_t)(g4_empty_string_rep) )
+            if ( (uint32_t *)v32 != (uint32_t *)(uintptr_t)(g4_empty_rep_vox) )
             {
               *(uint32_t *)(v32 + 8) = 0;
               *(uint32_t *)v32 = v22;
@@ -4572,7 +4572,7 @@ LABEL_52:
         n = v24;
         v10 = v27;
 LABEL_22:
-        if ( v10 != (size_t *)(uintptr_t)(g4_empty_string_rep) )
+        if ( v10 != (size_t *)(uintptr_t)(g4_empty_rep_vox) )
         {
           v10[2] = 0;
           *v10 = n;

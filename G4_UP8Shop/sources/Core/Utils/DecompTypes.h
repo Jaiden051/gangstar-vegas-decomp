@@ -19,6 +19,13 @@ inline float fsqrt(float x) { return std::sqrt(x); }
 inline double fsqrt(double x) { return std::sqrt(x); }
 inline long double fsqrt(long double x) { return std::sqrt(x); }
 extern "C" uint8_t g4_empty_string_rep[32];
+// x86 basic_string<...>::_Rep::_S_empty_rep_storage objects (in the copied .bss image). Each string type
+// has its own; comparing against the wrong one makes COW code free a static address.
+extern "C" uint8_t g4_empty_rep_ci[32]; // 0x20dda80 std::basic_string<char, ci_traits>
+extern "C" uint8_t g4_empty_rep_glw[32]; // 0x20df954 glitch wchar_t SAllocator string
+extern "C" uint8_t g4_empty_rep_glt[32]; // 0x20e13a0 glitch unsigned short SAllocator string
+extern "C" uint8_t g4_empty_rep_glm[32]; // 0x20e13b0 glitch unsigned long SAllocator string
+extern "C" uint8_t g4_empty_rep_vox[32]; // 0x20e1fa8 vox char SAllocator string
 #include <cstdarg>
 #include <cstddef>
 #include <cstdint>
