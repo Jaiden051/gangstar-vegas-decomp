@@ -2214,339 +2214,47 @@ LABEL_34:
       v39 = Json::Value::size((Json::Value::Self *)v55);
       v43 = (int)(uintptr_t)(&dword_213B814);
       Json::Value::getMemberNames(v5, (Json::Value::Self *)&v52, v55);
-      if ( v39 == 0 )
-        goto LABEL_24;
-      v38 = 0;
-      while ( 1 )
+      // Rewritten from x86 0x140b0b0: Hex-Rays merged the inlined
+      // s_supportedSNSDeviceConfigData[a3].insert(sns) paths and dropped
+      // the tree/hint/value operands of their _M_insert_unique/_M_insert calls.
+      for ( v38 = 0; v38 != v39; ++v38 )
       {
+        int sns = -1;
         g4_std::string::assign_str(&v43, (char *)v52 + 4 * v38);
-        if ( g4_std::string::compare((int)(uintptr_t)(&v43), "Test") != 0 )
+        if ( g4_std::string::compare((int)(uintptr_t)(&v43), "Test") == 0 )
+          sns = 2;
+        else if ( g4_std::string::compare((int)(uintptr_t)(&v43), "Ldap") == 0 )
+          sns = 3;
+        else if ( g4_std::string::compare((int)(uintptr_t)(&v43), "Facebook") == 0 )
+          sns = 4;
+        else if ( g4_std::string::compare((int)(uintptr_t)(&v43), "GameAPI") == 0 )
         {
-          if ( g4_std::string::compare((int)(uintptr_t)(&v43), "Ldap") == 0 )
-          {
-            v45 = 3;
-            v17 = (uint32_t *)(*(uint8_t **)unk_2119850);
-            if ( (*(uint8_t **)unk_2119850) != 0 )
-            {
-              v18 = a3;
-              v19 = (uint32_t *)(&unk_211984C);
-              do
-              {
-                while ( v17[4] >= a3 )
-                {
-                  v19 = v17;
-                  v17 = (uint32_t *)v17[2];
-                  if ( v17 == nullptr )
-                    goto LABEL_45;
-                }
-                v17 = (uint32_t *)v17[3];
-              }
-              while ( v17 != nullptr );
-LABEL_45:
-              if ( v19 == (uint32_t *)&unk_211984C || v19[4] > a3 )
-              {
-LABEL_47:
-                v68 = &v66;
-                v69 = &v66;
-                v84 = v18;
-                v88 = &v86;
-                v89 = &v86;
-                v66 = 0;
-                v67 = nullptr;
-                v70 = 0;
-                v86 = 0;
-                v87 = nullptr;
-                v90 = 0;
-                g4_std::Rb_tree_sociallib_SNSInterfaceDe_a7dff7::M_insert_unique(v41);
-                v19 = (uint32_t *)v41[0];
-                g4_std::Rb_tree_sociallib_ClientSNSEnum_867a4c::M_erase(
-                  (int)(uintptr_t)(&v85),
-                  v87);
-                g4_std::Rb_tree_sociallib_ClientSNSEnum_867a4c::M_erase(
-                  (int)(uintptr_t)(&v65),
-                  v67);
-              }
-              v20 = (uint32_t *)v19[7];
-              v21 = v45;
-              if ( v20 == nullptr )
-              {
-                v20 = v19 + 6;
-                goto LABEL_81;
-              }
-              while ( 1 )
-              {
-                v24 = v20[4];
-                if ( v45 < v24 )
-                {
-                  v22 = (uint32_t *)v20[2];
-                  v23 = 1;
-                  if ( v22 == nullptr )
-                    goto LABEL_54;
-                }
-                else
-                {
-                  v22 = (uint32_t *)v20[3];
-                  v23 = 0;
-                  if ( v22 == nullptr )
-                  {
-LABEL_54:
-                    if ( v23 == 0 )
-                    {
-LABEL_55:
-                      if ( v21 > v24 )
-                        goto LABEL_56;
-                      goto LABEL_23;
-                    }
-LABEL_81:
-                    if ( (uint32_t *)v19[8] == v20 )
-                      goto LABEL_56;
-                    v24 = *(uint32_t *)(sub_19048F0(v20) + 16);
-                    v21 = v45;
-                    goto LABEL_55;
-                  }
-                }
-                v20 = v22;
-              }
-            }
-            v18 = a3;
-            goto LABEL_47;
-          }
-          if ( g4_std::string::compare((int)(uintptr_t)(&v43), "Facebook") != 0 )
-          {
-            if ( g4_std::string::compare((int)(uintptr_t)(&v43), "GameAPI") != 0 )
-            {
-              if ( g4_std::string::compare((int)(uintptr_t)(&v43), "GameCenter") != 0 && g4_std::string::compare((int)(uintptr_t)(&v43), "GLLive") != 0 )
-              {
-                if ( g4_std::string::compare((int)(uintptr_t)(&v43), "Twitter") != 0 )
-                {
-                  if ( g4_std::string::compare((int)(uintptr_t)(&v43), "EmailPhonebook") != 0 )
-                    g4_std::string::compare((int)(uintptr_t)(&v43), "NumberPhonebook");
-                }
-                else
-                {
-                  v48 = 7;
-                  g4_std::map_sociallib_SNSInterfaceDe_2a3f71::opIndex(
-                    &sociallib::ClientSNSInterface::s_supportedSNSDeviceConfigData,
-                    &a3);
-                  g4_std::set_sociallib_ClientSNSEnum_c5a1e1::insert(v40);
-                  Json::Value::get((Json::Value::Self *)v56, v55, (const Json::Value::Self **)&v43, (Json::Value::Self *)v55);
-                  v34 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v56, (char *)("apiKey")));
-                  Json::Value::asString((Json::Value::Self *)v49, v34);
-                  Json::Value::Destroy((Json::Value::Self *)v56);
-                  Json::Value::get((Json::Value::Self *)v57, v55, (const Json::Value::Self **)&v43, (Json::Value::Self *)v55);
-                  v35 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v57, (char *)("consumerKey")));
-                  Json::Value::asString((Json::Value::Self *)v50, v35);
-                  Json::Value::Destroy((Json::Value::Self *)v57);
-                  Json::Value::get((Json::Value::Self *)v58, v55, (const Json::Value::Self **)&v43, (Json::Value::Self *)v55);
-                  v36 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v58, (char *)("consumerSecret")));
-                  Json::Value::asString((Json::Value::Self *)v51, v36);
-                  Json::Value::Destroy((Json::Value::Self *)v58);
-                  g4_std::string::Destroy(v51);
-                  g4_std::string::Destroy(v50);
-                  g4_std::string::Destroy(v49);
-                }
-              }
-            }
-            else if ( a3 == 2 )
-            {
-              v47 = 13;
-              g4_std::map_sociallib_SNSInterfaceDe_2a3f71::opIndex(
-                &sociallib::ClientSNSInterface::s_supportedSNSDeviceConfigData,
-                &a3);
-              g4_std::set_sociallib_ClientSNSEnum_c5a1e1::insert(v40);
-            }
-            goto LABEL_23;
-          }
-          v46 = 4;
-          v26 = (uint32_t *)(*(uint8_t **)unk_2119850);
-          if ( (*(uint8_t **)unk_2119850) != 0 )
-          {
-            v27 = a3;
-            v28 = (uint32_t *)(&unk_211984C);
-            do
-            {
-              while ( a3 <= v26[4] )
-              {
-                v28 = v26;
-                v26 = (uint32_t *)v26[2];
-                if ( v26 == nullptr )
-                  goto LABEL_66;
-              }
-              v26 = (uint32_t *)v26[3];
-            }
-            while ( v26 != nullptr );
-LABEL_66:
-            if ( v28 == (uint32_t *)&unk_211984C || a3 < v28[4] )
-            {
-LABEL_68:
-              v74 = &v72;
-              v75 = &v72;
-              v91 = v27;
-              v95 = &v93;
-              v96 = &v93;
-              v72 = 0;
-              v73 = nullptr;
-              v76 = 0;
-              v93 = 0;
-              v94 = nullptr;
-              v97 = 0;
-              g4_std::Rb_tree_sociallib_SNSInterfaceDe_a7dff7::M_insert_unique(v41);
-              v28 = (uint32_t *)v41[0];
-              g4_std::Rb_tree_sociallib_ClientSNSEnum_867a4c::M_erase(
-                (int)(uintptr_t)(&v92),
-                v94);
-              g4_std::Rb_tree_sociallib_ClientSNSEnum_867a4c::M_erase(
-                (int)(uintptr_t)(&v71),
-                v73);
-            }
-            v29 = (uint32_t *)v28[7];
-            v30 = v46;
-            if ( v29 == nullptr )
-            {
-              v29 = v28 + 6;
-              goto LABEL_83;
-            }
-            while ( 1 )
-            {
-              v33 = v29[4];
-              if ( v46 < v33 )
-              {
-                v31 = (uint32_t *)v29[2];
-                v32 = 1;
-                if ( v31 == nullptr )
-                  goto LABEL_75;
-              }
-              else
-              {
-                v31 = (uint32_t *)v29[3];
-                v32 = 0;
-                if ( v31 == nullptr )
-                {
-LABEL_75:
-                  if ( v32 == 0 )
-                  {
-LABEL_76:
-                    if ( v33 < v30 )
-                      goto LABEL_56;
-                    goto LABEL_23;
-                  }
-LABEL_83:
-                  if ( (uint32_t *)v28[8] == v29 )
-                    goto LABEL_56;
-                  v33 = *(uint32_t *)(sub_19048F0(v29) + 16);
-                  v30 = v46;
-                  goto LABEL_76;
-                }
-              }
-              v29 = v31;
-            }
-          }
-          v27 = a3;
-          goto LABEL_68;
+          if ( a3 == 2 )
+            sns = 13;
         }
-        v44 = 2;
-        v6 = (uint32_t *)(*(uint8_t **)unk_2119850);
-        if ( (*(uint8_t **)unk_2119850) == 0 )
-          break;
-        v7 = a3;
-        v8 = (uint32_t *)(&unk_211984C);
-        do
+        else if ( g4_std::string::compare((int)(uintptr_t)(&v43), "Twitter") == 0 )
+          sns = 7;
+        if ( sns >= 0 )
         {
-          while ( v6[4] >= a3 )
-          {
-            v8 = v6;
-            v6 = (uint32_t *)v6[2];
-            if ( v6 == nullptr )
-              goto LABEL_12;
-          }
-          v6 = (uint32_t *)v6[3];
-        }
-        while ( v6 != nullptr );
-LABEL_12:
-        if ( v8 == (uint32_t *)&unk_211984C || v8[4] > a3 )
-          goto LABEL_14;
-LABEL_15:
-        v9 = (uint32_t *)v8[7];
-        if ( v9 == nullptr )
-        {
-          v9 = v8 + 6;
-LABEL_57:
-          if ( (uint32_t *)v8[8] == v9 )
-            goto LABEL_56;
-          v25 = sub_19048F0(v9);
-          if ( v44 > *(uint32_t *)(v25 + 16) )
-            goto LABEL_56;
-          goto LABEL_23;
-        }
-        while ( 1 )
-        {
-          v12 = v9[4];
-          if ( v44 >= v12 )
-            break;
-          v10 = (uint32_t *)v9[2];
-          v11 = 1;
-          if ( v10 == nullptr )
-            goto LABEL_21;
-LABEL_18:
-          v9 = v10;
-        }
-        v10 = (uint32_t *)v9[3];
-        v11 = 0;
-        if ( v10 != nullptr )
-          goto LABEL_18;
-LABEL_21:
-        if ( v11 != 0 )
-          goto LABEL_57;
-        if ( v44 > v12 )
-LABEL_56:
-          g4_std::Rb_tree_sociallib_ClientSNSEnum_867a4c::M_insert(v41);
-LABEL_23:
-        if ( ++v38 == v39 )
-        {
-LABEL_24:
-          v13 = v53;
-          v14 = (uint32_t *)(v52);
-          if ( v53 != v52 )
-          {
-            do
-            {
-              v15 = (uint32_t *)(*v14 - 12);
-              if ( v15 != dword_213B808 && __sync_fetch_and_add((volatile int32_t *)(*v14 - 4), 0xFFFFFFFF) <= 0 )
-                g4_std::string::Rep::M_destroy(v15);
-              ++v14;
-            }
-            while ( v13 != v14 );
-            v14 = (uint32_t *)(v52);
-          }
-          if ( v14 != nullptr )
-            opDelete(v14);
-          g4_std::string::Destroy(&v43);
-          Json::Value::Destroy((Json::Value::Self *)v55);
-          goto LABEL_31;
+          int inserted[2];
+          int set = g4_std::map_sociallib_SNSInterfaceDe_2a3f71::opIndex(
+            (uint32_t *)&sociallib::ClientSNSInterface::s_supportedSNSDeviceConfigData,
+            &a3);
+          g4_std::set_sociallib_ClientSNSEnum_c5a1e1::insert((int)(uintptr_t)inserted, set, &sns);
         }
       }
-      v7 = a3;
-LABEL_14:
-      v62 = &v60;
-      v63 = &v60;
-      v77 = v7;
-      v81 = &v79;
-      v82 = &v79;
-      v60 = 0;
-      v61 = nullptr;
-      v64 = 0;
-      v79 = 0;
-      v80 = nullptr;
-      v83 = 0;
-      g4_std::Rb_tree_sociallib_SNSInterfaceDe_a7dff7::M_insert_unique(v41);
-      v8 = (uint32_t *)v41[0];
-      g4_std::Rb_tree_sociallib_ClientSNSEnum_867a4c::M_erase(
-        (int)(uintptr_t)(&v78),
-        v80);
-      g4_std::Rb_tree_sociallib_ClientSNSEnum_867a4c::M_erase(
-        (int)(uintptr_t)(&v59),
-        v61);
-      goto LABEL_15;
+      v13 = v53;
+      v14 = (uint32_t *)(v52);
+      for ( ; v14 != v13; ++v14 )
+      {
+        v15 = (uint32_t *)(*v14 - 12);
+        if ( v15 != dword_213B808 && __sync_fetch_and_add((volatile int32_t *)(*v14 - 4), 0xFFFFFFFF) <= 0 )
+          g4_std::string::Rep::M_destroy(v15);
+      }
+      if ( v52 != nullptr )
+        opDelete(v52);
+      g4_std::string::Destroy(&v43);
+      Json::Value::Destroy((Json::Value::Self *)v55);
     }
 LABEL_31:
     g4_std::string::Destroy(&v42);
@@ -3018,7 +2726,7 @@ LABEL_113:
     v124 = 0;
     v125 = nullptr;
     v128 = 0;
-    g4_std::Rb_tree_sociallib_SNSInterfaceDe_a7dff7::M_insert_unique(v59);
+    g4_std::Rb_tree_sociallib_SNSInterfaceDe_a7dff7::M_insert_unique((int *)v59, (uint32_t *)&sociallib::ClientSNSInterface::s_supportedSNSDeviceConfigData, (int)(uintptr_t)(v2), (int *)&v122);
     v2 = (char *)v59[0];
     g4_std::Rb_tree_sociallib_ClientSNSEnum_867a4c::M_erase(
       (int)(uintptr_t)(&v123),
@@ -3099,7 +2807,7 @@ LABEL_114:
     v131 = 0;
     v132 = nullptr;
     v135 = 0;
-    g4_std::Rb_tree_sociallib_SNSInterfaceDe_a7dff7::M_insert_unique(v59);
+    g4_std::Rb_tree_sociallib_SNSInterfaceDe_a7dff7::M_insert_unique((int *)v59, (uint32_t *)&sociallib::ClientSNSInterface::s_supportedSNSDeviceConfigData, (int)(uintptr_t)(v8), (int *)&v129);
     v8 = (char *)v59[0];
     g4_std::Rb_tree_sociallib_ClientSNSEnum_867a4c::M_erase(
       (int)(uintptr_t)(&v130),
@@ -3180,7 +2888,7 @@ LABEL_115:
     v138 = 0;
     v139 = nullptr;
     v142 = 0;
-    g4_std::Rb_tree_sociallib_SNSInterfaceDe_a7dff7::M_insert_unique(v59);
+    g4_std::Rb_tree_sociallib_SNSInterfaceDe_a7dff7::M_insert_unique((int *)v59, (uint32_t *)&sociallib::ClientSNSInterface::s_supportedSNSDeviceConfigData, (int)(uintptr_t)(v13), (int *)&v136);
     v13 = (char *)v59[0];
     g4_std::Rb_tree_sociallib_ClientSNSEnum_867a4c::M_erase(
       (int)(uintptr_t)(&v137),
@@ -3261,7 +2969,7 @@ LABEL_116:
     v145 = 0;
     v146 = nullptr;
     v149 = 0;
-    g4_std::Rb_tree_sociallib_SNSInterfaceDe_a7dff7::M_insert_unique(v59);
+    g4_std::Rb_tree_sociallib_SNSInterfaceDe_a7dff7::M_insert_unique((int *)v59, (uint32_t *)&sociallib::ClientSNSInterface::s_supportedSNSDeviceConfigData, (int)(uintptr_t)(v18), (int *)&v143);
     v18 = (char *)v59[0];
     g4_std::Rb_tree_sociallib_ClientSNSEnum_867a4c::M_erase(
       (int)(uintptr_t)(&v144),
@@ -3342,7 +3050,7 @@ LABEL_112:
     v152 = 0;
     v153 = nullptr;
     v156 = 0;
-    g4_std::Rb_tree_sociallib_SNSInterfaceDe_a7dff7::M_insert_unique(v59);
+    g4_std::Rb_tree_sociallib_SNSInterfaceDe_a7dff7::M_insert_unique((int *)v59, (uint32_t *)&sociallib::ClientSNSInterface::s_supportedSNSDeviceConfigData, (int)(uintptr_t)(v23), (int *)&v150);
     v23 = (char *)v59[0];
     g4_std::Rb_tree_sociallib_ClientSNSEnum_867a4c::M_erase(
       (int)(uintptr_t)(&v151),
@@ -3543,7 +3251,7 @@ LABEL_6:
 LABEL_8:
     v5[3] = a2;
     v6 = 0;
-    result = (void *)g4_std::Rb_tree_sociallib_ClientSNSEnum_63e07f::M_insert_unique(v5);
+    result = (void *)g4_std::Rb_tree_sociallib_ClientSNSEnum_63e07f::M_insert_unique((int *)v5, (uint32_t *)&sociallib::ClientSNSInterface::s_isSnsInitializedMap, (int)(uintptr_t)(v3), (int *)&v5[3]);
     v3 = (uint32_t *)v5[0];
   }
   *((uint8_t *)v3 + 20) = 1;
@@ -3591,7 +3299,7 @@ LABEL_6:
 LABEL_8:
     v5[3] = a2;
     v6 = 0;
-    g4_std::Rb_tree_sociallib_ClientSNSEnum_63e07f::M_insert_unique(v5);
+    g4_std::Rb_tree_sociallib_ClientSNSEnum_63e07f::M_insert_unique((int *)v5, (uint32_t *)&sociallib::ClientSNSInterface::s_isSnsInitializedMap, (int)(uintptr_t)(v3), (int *)&v5[3]);
     v3 = (uint32_t *)v5[0];
   }
   return *((uint8_t *)v3 + 20);
@@ -5795,7 +5503,7 @@ LABEL_10:
         v31 = (char *)self + 4;
         v38[0] = v1;
         v38[1] = 0;
-        g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique(v37);
+        g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique((int *)v37, (uint32_t *)v31, (int)(uintptr_t)(v32), (int *)v33);
         v4 = (char *)v37[0];
         v2 = *((char **)self + 3);
       }
@@ -5825,7 +5533,7 @@ LABEL_19:
           v39[0] = v1;
           v39[1] = 0;
           v31 = (char *)self + 4;
-          g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique(v37);
+          g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique((int *)v37, (uint32_t *)v31, (int)(uintptr_t)(v32), (int *)v33);
           v6 = (char *)v37[0];
         }
         v7 = *((uint32_t *)v6 + 5);
@@ -5856,7 +5564,7 @@ LABEL_29:
           v40[0] = v1;
           v40[1] = 0;
           v31 = (char *)self + 4;
-          g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique(v37);
+          g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique((int *)v37, (uint32_t *)v31, (int)(uintptr_t)(v32), (int *)v33);
           v9 = (char *)v37[0];
         }
         *((uint32_t *)v9 + 5) = 0;
@@ -6266,7 +5974,7 @@ LABEL_97:
     v59 = 0;
     v60 = nullptr;
     v63 = 0;
-    g4_std::Rb_tree_sociallib_SNSInterfaceDe_a7dff7::M_insert_unique(v30);
+    g4_std::Rb_tree_sociallib_SNSInterfaceDe_a7dff7::M_insert_unique((int *)v30, (uint32_t *)&sociallib::ClientSNSInterface::s_supportedSNSDeviceConfigData, (int)(uintptr_t)(v2), (int *)&v57);
     v2 = (int *)v30[0];
     g4_std::Rb_tree_sociallib_ClientSNSEnum_867a4c::M_erase(
       (int)(uintptr_t)(&v58),
@@ -6333,7 +6041,7 @@ LABEL_23:
 LABEL_25:
       v33[1] = *(uint32_t *)(v6 + 16);
       v34 = 0;
-      g4_std::Rb_tree_sociallib_ClientSNSEnum_63e07f::M_insert_unique(v30);
+      g4_std::Rb_tree_sociallib_ClientSNSEnum_63e07f::M_insert_unique((int *)v30, (uint32_t *)&sociallib::ClientSNSInterface::s_isSnsInitializedMap, (int)(uintptr_t)(v9), (int *)&v33[1]);
       v9 = (uint32_t *)v30[0];
     }
     *((uint8_t *)v9 + 20) = 0;
@@ -6576,7 +6284,7 @@ LABEL_89:
       v38 = 0;
 LABEL_30:
       v20 = v11;
-      g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique(v30);
+      g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique((int *)v30, (uint32_t *)((char *)self + 4), (int)(uintptr_t)(v10), (int *)&v37);
       v10 = (int *)v30[0];
       v11 = v20;
     }
@@ -6675,7 +6383,7 @@ LABEL_6:
 LABEL_8:
     v5[3] = 4;
     v5[4] = 0;
-    g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique(v5);
+    g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique((int *)v5, (uint32_t *)(a2 + 4), (int)(uintptr_t)(v3), (int *)&v5[3]);
     v3 = (uint32_t *)v5[0];
   }
   (*(void (**)(sociallib::ClientSNSInterface::Self *))(*(uint32_t *)v3[5] + 228))(self);
