@@ -2177,7 +2177,7 @@ void sociallib::ClientSNSInterface::loadDeviceConfigFromJson(int a1, Json::Value
 
   if ( Json::Value::isMember(a2, "snsConfig") )
   {
-    v3 = (const Json::Value::Self *)Json::Value::opIndex(a2, "snsConfig");
+    v3 = (const Json::Value::Self *)Json::Value::opIndex(a2, (char *)("snsConfig"));
     Json::Value::Construct((Json::Value::Self *)v54, v3);
     v42 = (int)(uintptr_t)(&dword_213B814);
     switch ( a3 )
@@ -2330,15 +2330,15 @@ LABEL_81:
                     &a3);
                   g4_std::set_sociallib_ClientSNSEnum_c5a1e1::insert(v40);
                   Json::Value::get((Json::Value::Self *)v56, v55, (const Json::Value::Self **)&v43, (Json::Value::Self *)v55);
-                  v34 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v56, "apiKey"));
+                  v34 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v56, (char *)("apiKey")));
                   Json::Value::asString((Json::Value::Self *)v49, v34);
                   Json::Value::Destroy((Json::Value::Self *)v56);
                   Json::Value::get((Json::Value::Self *)v57, v55, (const Json::Value::Self **)&v43, (Json::Value::Self *)v55);
-                  v35 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v57, "consumerKey"));
+                  v35 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v57, (char *)("consumerKey")));
                   Json::Value::asString((Json::Value::Self *)v50, v35);
                   Json::Value::Destroy((Json::Value::Self *)v57);
                   Json::Value::get((Json::Value::Self *)v58, v55, (const Json::Value::Self **)&v43, (Json::Value::Self *)v55);
-                  v36 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v58, "consumerSecret"));
+                  v36 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v58, (char *)("consumerSecret")));
                   Json::Value::asString((Json::Value::Self *)v51, v36);
                   Json::Value::Destroy((Json::Value::Self *)v58);
                   g4_std::string::Destroy(v51);

@@ -131,10 +131,10 @@ gaia::CrmAction::Self * gaia::CrmAction::Serialize(gaia::CrmAction::Self *self, 
      + ((((*(uint32_t *)(a2 + 136) - *(uint32_t *)(a2 + 120)) >> 2) - 1) << 7) != 0 )
   {
     Json::Value::Construct((int)(uintptr_t)(v44), nullptr);
-    v2 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a2 + 52), &gaia::k_szCampaignID));
+    v2 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a2 + 52), (char **)(&gaia::k_szCampaignID)));
     Json::Value::asString((Json::Value::Self *)&v43, v2);
     Json::Value::Construct((int)(uintptr_t)(v45), &v43);
-    v3 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v44, &gaia::k_szID);
+    v3 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v44, (char **)(&gaia::k_szID));
     Json::Value::opAssign(v3, (const Json::Value::Self *)v45);
     Json::Value::Destroy((Json::Value::Self *)v45);
     g4_std::string::Destroy(&v43);
@@ -178,7 +178,7 @@ gaia::CrmAction::Self * gaia::CrmAction::Serialize(gaia::CrmAction::Self *self, 
     }
     for ( i = 0; i < Json::Value::size((Json::Value::Self *)v46); ++i )
     {
-      v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v46, i);
+      v11 = (Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v46, i);
       v12 = Json::Value::asInt(v11);
       v13 = *(int **)(a2 + 124);
       if ( v13 == (int *)(*(uint32_t *)(a2 + 132) - 4) )
@@ -275,7 +275,7 @@ gaia::CrmAction::Self * gaia::CrmAction::Serialize(gaia::CrmAction::Self *self, 
         *(uint32_t *)(a2 + 124) = v10 + 4;
       }
     }
-    v17 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v44, &gaia::k_szImpressions);
+    v17 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v44, (char **)(&gaia::k_szImpressions));
     Json::Value::opAssign(v17, (const Json::Value::Self *)v46);
     Json::Value::Construct(self, (const Json::Value::Self *)v44);
     Json::Value::Destroy((Json::Value::Self *)v46);
@@ -740,7 +740,7 @@ int gaia::CrmAction::Update(gaia::CrmAction::Self *self)
   {
     *((uint8_t *)self + 140) = 0;
     Json::Value::Construct((int)(uintptr_t)(v27), (uint32_t *)self + 10);
-    v2 = (Json::Value::Self *)Json::Value::opIndex((gaia::CrmAction::Self *)((char *)self + 52), &gaia::k_szPointcutArguments);
+    v2 = (Json::Value::Self *)Json::Value::opIndex((gaia::CrmAction::Self *)((char *)self + 52), (char **)(&gaia::k_szPointcutArguments));
     Json::Value::opAssign(v2, (const Json::Value::Self *)v27);
     Json::Value::Destroy((Json::Value::Self *)v27);
     switch ( *((uint32_t *)self + 7) )
@@ -770,27 +770,27 @@ int gaia::CrmAction::Update(gaia::CrmAction::Self *self)
         Json::Value::Destroy((Json::Value::Self *)v34);
         Json::Value::Construct((int)(uintptr_t)(v35), nullptr);
         Json::Value::Construct((Json::Value::Self *)v36, 51855);
-        v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v35, &gaia::k_szType);
+        v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v35, (char **)(&gaia::k_szType));
         Json::Value::opAssign(v5, (const Json::Value::Self *)v36);
         Json::Value::Destroy((Json::Value::Self *)v36);
         Json::Value::Construct((int)(uintptr_t)(v37), (char *)&loc_6 + 1);
-        v6 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v35, &gaia::k_szData);
+        v6 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v35, (char **)(&gaia::k_szData));
         Json::Value::opAssign(v6, (const Json::Value::Self *)v37);
         Json::Value::Destroy((Json::Value::Self *)v37);
-        v21 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v35, &gaia::k_szData);
-        v11 = (Json::Value::Self *)Json::Value::opIndex((gaia::CrmAction::Self *)((char *)self + 52), &gaia::k_szPointcutId);
-        v7 = (Json::Value::Self *)Json::Value::opIndex(v21, &gaia::k_szPointcutId);
+        v21 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v35, (char **)(&gaia::k_szData));
+        v11 = (Json::Value::Self *)Json::Value::opIndex((gaia::CrmAction::Self *)((char *)self + 52), (char **)(&gaia::k_szPointcutId));
+        v7 = (Json::Value::Self *)Json::Value::opIndex(v21, (char **)(&gaia::k_szPointcutId));
         Json::Value::opAssign(v7, v11);
-        v12 = (Json::Value::Self *)Json::Value::opIndex((gaia::CrmAction::Self *)((char *)self + 52), &gaia::k_szItem);
-        v8 = (Json::Value::Self *)Json::Value::opIndex(v21, &gaia::k_szRewardName);
+        v12 = (Json::Value::Self *)Json::Value::opIndex((gaia::CrmAction::Self *)((char *)self + 52), (char **)(&gaia::k_szItem));
+        v8 = (Json::Value::Self *)Json::Value::opIndex(v21, (char **)(&gaia::k_szRewardName));
         Json::Value::opAssign(v8, v12);
-        v13 = (Json::Value::Self *)Json::Value::opIndex((gaia::CrmAction::Self *)((char *)self + 52), &gaia::k_szQuantity);
-        v9 = (Json::Value::Self *)Json::Value::opIndex(v21, &gaia::k_szRewardAmount);
+        v13 = (Json::Value::Self *)Json::Value::opIndex((gaia::CrmAction::Self *)((char *)self + 52), (char **)(&gaia::k_szQuantity));
+        v9 = (Json::Value::Self *)Json::Value::opIndex(v21, (char **)(&gaia::k_szRewardAmount));
         Json::Value::opAssign(v9, v13);
         v14 = (Json::Value::Self *)Json::Value::opIndex(
                                (gaia::CrmAction::Self *)((char *)self + 52),
                                &gaia::k_szPointcutArguments);
-        v10 = (Json::Value::Self *)Json::Value::opIndex(v21, &gaia::k_szPointcutArguments);
+        v10 = (Json::Value::Self *)Json::Value::opIndex(v21, (char **)(&gaia::k_szPointcutArguments));
         Json::Value::opAssign(v10, v14);
         v22 = *(Json::Value::Self **)(*(uint32_t *)self + 8);
         Json::Value::Construct((Json::Value::Self *)v38, (const Json::Value::Self *)v35);
@@ -841,7 +841,7 @@ LABEL_7:
     }
     g4_std_compat::string_assign((int)(uintptr_t)(self) + 40, &unk_1B15112, 0);
     Json::Value::Construct((Json::Value::Self *)v42, (const char *)&unk_1B15112);
-    v3 = (Json::Value::Self *)Json::Value::opIndex((gaia::CrmAction::Self *)((char *)self + 52), &gaia::k_szPointcutId);
+    v3 = (Json::Value::Self *)Json::Value::opIndex((gaia::CrmAction::Self *)((char *)self + 52), (char **)(&gaia::k_szPointcutId));
     Json::Value::opAssign(v3, (const Json::Value::Self *)v42);
     Json::Value::Destroy((Json::Value::Self *)v42);
   }
@@ -1769,7 +1769,7 @@ int gaia::CrmAction::CheckIfActionIsAvailable(gaia::CrmAction::Self *self)
 
   Json::Value::Construct((int)(uintptr_t)(v7), nullptr);
   Json::Value::Construct((int)(uintptr_t)(v8), &gaia::k_szTrue);
-  v1 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v7, &gaia::k_szCheckingOfflineValue);
+  v1 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v7, (char **)(&gaia::k_szCheckingOfflineValue));
   Json::Value::opAssign(v1, (const Json::Value::Self *)v8);
   Json::Value::Destroy((Json::Value::Self *)v8);
   g4_std::string::construct_copy(&v5, &gaia::k_szCheckingOfflineValue);
@@ -1780,7 +1780,7 @@ int gaia::CrmAction::CheckIfActionIsAvailable(gaia::CrmAction::Self *self)
   {
     Json::Value::Construct((int)(uintptr_t)(v9), nullptr);
     Json::Value::Construct((int)(uintptr_t)(v10), &gaia::k_szTrue);
-    v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v9, &gaia::k_szCheckingIsPopupAvailable);
+    v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v9, (char **)(&gaia::k_szCheckingIsPopupAvailable));
     Json::Value::opAssign(v2, (const Json::Value::Self *)v10);
     Json::Value::Destroy((Json::Value::Self *)v10);
     g4_std::string::construct_copy(&v6, &gaia::k_szCheckingIsPopupAvailable);
@@ -1835,7 +1835,7 @@ int gaia::CrmAction::ExtractLimitData(gaia::CrmAction::Self *self, const Json::V
   _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 40u);
   _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 44u);
 
-  v9 = (Json::Value::Self *)Json::Value::opIndex(a2, &gaia::k_szLimit);
+  v9 = (Json::Value::Self *)Json::Value::opIndex(a2, (const char **)(&gaia::k_szLimit));
   if ( !Json::Value::isNull(v9) && Json::Value::type(v9) == 6 )
   {
     Json::Value::begin((Json::Value::Self *)v11, v9);
@@ -1845,9 +1845,9 @@ int gaia::CrmAction::ExtractLimitData(gaia::CrmAction::Self *self, const Json::V
       if ( Json::ValueIteratorBase::isEqual((Json::ValueIteratorBase::Self *)v11, (const Json::ValueIteratorBase::Self *)v12) != 0 )
         break;
       v3 = (Json::Value::Self *)Json::ValueIteratorBase::deref((Json::ValueIteratorBase::Self *)v11);
-      v8 = (Json::Value::Self *)Json::Value::opIndex(v3, &gaia::k_szMax);
+      v8 = (Json::Value::Self *)Json::Value::opIndex(v3, (const char **)(&gaia::k_szMax));
       v4 = (Json::Value::Self *)Json::ValueIteratorBase::deref((Json::ValueIteratorBase::Self *)v11);
-      v10 = (Json::Value::Self *)Json::Value::opIndex(v4, &gaia::k_szInterval);
+      v10 = (Json::Value::Self *)Json::Value::opIndex(v4, (const char **)(&gaia::k_szInterval));
       if ( Json::Value::isNull(v8)
         || Json::Value::isConvertibleTo(v8, 1) == 0
         || Json::Value::isNull(v10)
@@ -2652,7 +2652,7 @@ int gaia::CrmAction::Trigger(gaia::CrmAction::Self *a1, uint32_t *a2, Json::Valu
   {
     Json::Value::Construct((int)(uintptr_t)(v49), nullptr);
     Json::Value::Construct((int)(uintptr_t)(v50), &gaia::k_szTrue);
-    v23 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v49, &gaia::k_szFatigueGroupLimitFailed);
+    v23 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v49, (char **)(&gaia::k_szFatigueGroupLimitFailed));
     Json::Value::opAssign(v23, (const Json::Value::Self *)v50);
     v24 = &v45;
     Json::Value::Destroy((Json::Value::Self *)v50);
@@ -2667,7 +2667,7 @@ LABEL_26:
   {
     Json::Value::Construct((int)(uintptr_t)(v49), nullptr);
     Json::Value::Construct((int)(uintptr_t)(v48), &gaia::k_szTrue);
-    v25 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v49, &gaia::k_szPopupCooldownNotReady);
+    v25 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v49, (char **)(&gaia::k_szPopupCooldownNotReady));
     Json::Value::opAssign(v25, (const Json::Value::Self *)v48);
     v24 = (int *)v44;
     Json::Value::Destroy((Json::Value::Self *)v48);
@@ -2678,7 +2678,7 @@ LABEL_26:
   {
     *((uint8_t *)a1 + 140) = 1;
     Json::Value::Construct((int)(uintptr_t)(v46), a2);
-    v5 = (Json::Value::Self *)Json::Value::opIndex((gaia::CrmAction::Self *)((char *)a1 + 52), &gaia::k_szPointcutId);
+    v5 = (Json::Value::Self *)Json::Value::opIndex((gaia::CrmAction::Self *)((char *)a1 + 52), (char **)(&gaia::k_szPointcutId));
     Json::Value::opAssign(v5, (const Json::Value::Self *)v46);
     Json::Value::Destroy((Json::Value::Self *)v46);
     if ( *((uint32_t *)a1 + 23) != *((uint32_t *)a1 + 22) )
@@ -2805,7 +2805,7 @@ LABEL_26:
   {
     Json::Value::Construct((int)(uintptr_t)(v49), nullptr);
     Json::Value::Construct((int)(uintptr_t)(v47), &gaia::k_szTrue);
-    v26 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v49, &gaia::k_szPopupNotAvailable);
+    v26 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v49, (char **)(&gaia::k_szPopupNotAvailable));
     Json::Value::opAssign(v26, (const Json::Value::Self *)v47);
     Json::Value::Destroy((Json::Value::Self *)v47);
     g4_std::string::construct_copy(&v43, &gaia::k_szPopupNotAvailable);

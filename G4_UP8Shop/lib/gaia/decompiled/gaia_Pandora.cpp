@@ -118,11 +118,11 @@ void gaia::Pandora::setFinalServicesUrls(gaia::Pandora::Self *self, char *a2, ga
       if ( v4 != 0 )
       {
         g4_std::string::clear(v5, 0, *(uint32_t *)(*((uint32_t *)self + 13) - 12), 0);
-        Json::Value::opIndex((Json::Value::Self *)v11, "pandora");
+        Json::Value::opIndex((Json::Value::Self *)v11, (char *)("pandora"));
         Json::Value::asString((Json::Value::Self *)v9);
         g4_std::string::append_str(v5, v9);
         g4_std::string::Destroy(v9);
-        Json::Value::opIndex((Json::Value::Self *)v11, "status");
+        Json::Value::opIndex((Json::Value::Self *)v11, (char *)("status"));
         Json::Value::asString((Json::Value::Self *)v10);
         g4_std::string::append_str((char *)self + 184, v10);
         g4_std::string::Destroy(v10);
@@ -422,9 +422,9 @@ int gaia::Pandora::GetPandoraUrlFromDataCenter(int a1, const char **a2, int a3, 
     Json::Value::Construct((int)(uintptr_t)(v17), nullptr);
     if ( (uint8_t)Json::Reader::parse(v18, (int)(uintptr_t)(&v15), (Json::Value::Self *)v17, 1) != 0
       && Json::Value::isMember((Json::Value::Self *)v17, "pandora")
-      && (v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v17, "pandora"), Json::Value::type(v7) == 4) )
+      && (v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v17, (char *)("pandora")), Json::Value::type(v7) == 4) )
     {
-      v8 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v17, "pandora"));
+      v8 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v17, (char *)("pandora")));
       Json::Value::asString((Json::Value::Self *)v16, v8);
       g4_std::string::assign_str(a3, v16);
       g4_std::string::Destroy(v16);
@@ -498,9 +498,9 @@ int gaia::Pandora::GetPandoraUrl(int a1, int a2, gaia::GaiaRequest::Self *a3)
     Json::Value::Construct((int)(uintptr_t)(v13), nullptr);
     if ( (uint8_t)Json::Reader::parse(v14, (int)(uintptr_t)(&v11), (Json::Value::Self *)v13, 1) != 0
       && Json::Value::isMember((Json::Value::Self *)v13, "pandora")
-      && (v6 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v13, "pandora"), Json::Value::type(v6) == 4) )
+      && (v6 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v13, (char *)("pandora")), Json::Value::type(v6) == 4) )
     {
-      v7 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v13, "pandora"));
+      v7 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v13, (char *)("pandora")));
       Json::Value::asString((Json::Value::Self *)v12, v7);
       g4_std::string::assign_str(a2, v12);
       g4_std::string::Destroy(v12);

@@ -43,7 +43,7 @@ int gaia::CrmPointcut::Initialize(gaia::CrmPointcut::Self *self, const Json::Val
   uint8_t v5[4];
 
   v2 = -34;
-  v3 = (Json::Value::Self *)Json::Value::opIndex(a2, &gaia::k_szName);
+  v3 = (Json::Value::Self *)Json::Value::opIndex(a2, (const char **)(&gaia::k_szName));
   if ( !Json::Value::isNull(v3) && Json::Value::type(v3) == 4 )
   {
     Json::Value::asString((Json::Value::Self *)v5, (int)(uintptr_t)(v3));

@@ -236,7 +236,7 @@ int glwebtools::SecureBuffer::read(glwebtools::Codec::Self **self, const glwebto
     LOWORD(v2) = 2;
     if ( (uint8_t)glwebtools::Json::Value::isMember(a2, (int)(uintptr_t)(&v18)) != 0 )
     {
-      v3 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(a2, (int)(uintptr_t)(&v18));
+      v3 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(a2, (const char **)(&v18));
       glwebtools::JsonReader::Construct((glwebtools::JsonReader::Self *)v22, v3);
       v4 = (unsigned int *)v19;
       if ( (unsigned int)glwebtools::JsonReader::size((glwebtools::JsonReader::Self *)v22) <= 2 )

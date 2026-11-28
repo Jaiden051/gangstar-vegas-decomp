@@ -859,45 +859,45 @@ void sub_54F970(int a1, Json::Value::Self *a2)
   *(uint32_t *)(a1 + 44) = (uint32_t)(uintptr_t)(&unk_213B814);
   *(uint32_t *)(a1 + 48) = (uint32_t)(uintptr_t)(&unk_213B814);
   *(uint32_t *)(a1 + 68) = (uint32_t)(uintptr_t)(&unk_213B814);
-  v4 = (Json::Value::Self *)Json::Value::opIndex(a2, "rank");
+  v4 = (Json::Value::Self *)Json::Value::opIndex(a2, (char *)("rank"));
   *(uint32_t *)(a1 + 4) = Json::Value::asInt(v4);
-  v5 = (Json::Value::Self *)Json::Value::opIndex(a2, "vipStatus");
+  v5 = (Json::Value::Self *)Json::Value::opIndex(a2, (char *)("vipStatus"));
   *(uint32_t *)(a1 + 8) = Json::Value::asInt(v5);
-  v6 = (Json::Value::Self *)Json::Value::opIndex(a2, "missionStars");
+  v6 = (Json::Value::Self *)Json::Value::opIndex(a2, (char *)("missionStars"));
   *(uint32_t *)(a1 + 12) = Json::Value::asInt(v6);
-  v7 = (Json::Value::Self *)Json::Value::opIndex(a2, "kills");
+  v7 = (Json::Value::Self *)Json::Value::opIndex(a2, (char *)("kills"));
   *(uint32_t *)(a1 + 16) = Json::Value::asInt(v7);
-  v8 = (Json::Value::Self *)Json::Value::opIndex(a2, "realEstate");
+  v8 = (Json::Value::Self *)Json::Value::opIndex(a2, (char *)("realEstate"));
   *(uint32_t *)(a1 + 20) = Json::Value::asInt(v8);
-  Json::Value::opIndex(a2, (const char *)&off_1B162EF);
+  Json::Value::opIndex(a2, (char *)((const char *)&off_1B162EF));
   Json::Value::asString((Json::Value::Self *)v17);
   g4_std::string::assign_str(a1 + 24, v17);
   g4_std::string::Destroy(v17);
-  Json::Value::opIndex(a2, "exoskeleton");
+  Json::Value::opIndex(a2, (char *)("exoskeleton"));
   Json::Value::asString((Json::Value::Self *)v16);
   g4_std::string::assign_str(a1 + 28, v16);
   g4_std::string::Destroy(v16);
-  Json::Value::opIndex(a2, "vehicle");
+  Json::Value::opIndex(a2, (char *)("vehicle"));
   Json::Value::asString((Json::Value::Self *)v15);
   g4_std::string::assign_str(a1 + 32, v15);
   g4_std::string::Destroy(v15);
-  Json::Value::opIndex(a2, "head");
+  Json::Value::opIndex(a2, (char *)("head"));
   Json::Value::asString((Json::Value::Self *)v14);
   g4_std::string::assign_str(a1 + 36, v14);
   g4_std::string::Destroy(v14);
-  Json::Value::opIndex(a2, "torso");
+  Json::Value::opIndex(a2, (char *)("torso"));
   Json::Value::asString((Json::Value::Self *)v13);
   g4_std::string::assign_str(a1 + 40, v13);
   g4_std::string::Destroy(v13);
-  Json::Value::opIndex(a2, "legs");
+  Json::Value::opIndex(a2, (char *)("legs"));
   Json::Value::asString((Json::Value::Self *)v12);
   g4_std::string::assign_str(a1 + 44, v12);
   g4_std::string::Destroy(v12);
-  Json::Value::opIndex(a2, "clanId");
+  Json::Value::opIndex(a2, (char *)("clanId"));
   Json::Value::asString((Json::Value::Self *)v11);
   g4_std::string::assign_str(a1 + 48, v11);
   g4_std::string::Destroy(v11);
-  v9 = (Json::Value::Self *)Json::Value::opIndex(a2, "clanScore");
+  v9 = (Json::Value::Self *)Json::Value::opIndex(a2, (char *)("clanScore"));
   *(uint32_t *)(a1 + 52) = Json::Value::asInt(v9);
   Json::Value::Construct((Json::Value::Self *)v24, -1);
   Json::Value::get((Json::Value::Self *)v25, (const char *)a2, (const Json::Value::Self *)"rares");
@@ -5190,23 +5190,23 @@ int sub_5549B0(int a1, int a2)
   if ( (uint8_t)Json::Reader::parse((Json::Reader::Self *)v16, a2, (Json::Value::Self *)v13, 0) != 0 )
   {
     if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v13, "items") != 0
-      && (v3 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v13, "items"),
+      && (v3 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v13, (char *)("items")),
           (uint8_t)Json::Value::isArray(v3) != 0) )
     {
-      v4 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v13, "items");
+      v4 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v13, (char *)("items"));
       v5 = 0;
       Json::Value::Construct((Json::Value::Self *)v14, v4);
       v11 = 0;
       while ( v5 < Json::Value::size((Json::Value::Self *)v14) )
       {
-        v6 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v14, v5);
+        v6 = (const Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v14, v5);
         Json::Value::Construct((Json::Value::Self *)v15, v6);
         if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v15, "type") != 0
           && (uint8_t)Json::Value::isMember((Json::Value::Self *)v15, "amount") != 0 )
         {
-          Json::Value::opIndex((Json::Value::Self *)v15, "type");
+          Json::Value::opIndex((Json::Value::Self *)v15, (char *)("type"));
           Json::Value::asString((Json::Value::Self *)v12);
-          v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v15, "amount");
+          v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v15, (char *)("amount"));
           v10 = (char *)Json::Value::asInt(v7);
           if ( g4_std_compat::string_find(v12, dword_20D4064, 0, *(uint32_t *)(dword_20D4064 - 12)) != -1 && sub_8F0680(v8) != 0 )
           {
@@ -11082,7 +11082,7 @@ int sub_55CAD0(int a1, int a2)
       {
         while ( v12 < Json::Value::size((Json::Value::Self *)v16) )
         {
-          v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v16, v12);
+          v5 = (Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v16, v12);
           if ( (uint8_t)Json::Value::isObject(v5) != 0 )
           {
             Json::Value::getMemberNames((Json::Value::Self *)&v14);
@@ -13775,12 +13775,12 @@ int sub_560270(uint32_t *a1)
   Json::Reader::parse((Json::Reader::Self *)v22, (int)(uintptr_t)(v16), (Json::Value::Self *)v20, 1);
   while ( v5 < Json::Value::size((Json::Value::Self *)v20) )
   {
-    v6 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v20, v5);
-    v7 = (Json::Value::Self *)Json::Value::opIndex(v6, "score");
+    v6 = (Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v20, v5);
+    v7 = (Json::Value::Self *)Json::Value::opIndex(v6, (char *)("score"));
     v8 = Json::Value::asInt(v7);
     if ( (v8 >= 0 || (v8 & 0x40000000) == 0) && v8 != 0 && (v8 & 7u) <= 4 )
     {
-      v12 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v20, v5);
+      v12 = (const Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v20, v5);
       v9 = opNew(0x18u);
       if ( v9 != -8 )
       {
@@ -15402,7 +15402,7 @@ int sub_5627F0(int a1, int a2)
       {
         while ( v14 < Json::Value::size((Json::Value::Self *)v19) )
         {
-          v6 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v19, v14);
+          v6 = (Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v19, v14);
           if ( (uint8_t)Json::Value::isObject(v6) != 0 )
           {
             Json::Value::getMemberNames((Json::Value::Self *)&v17);
@@ -15619,7 +15619,7 @@ Json::Value::Self * sub_562C00(Json::Value::Self *a1, int a2, int a3)
     {
       while ( v15 < Json::Value::size((Json::Value::Self *)v20) )
       {
-        v6 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v20, v15);
+        v6 = (Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v20, v15);
         if ( (uint8_t)Json::Value::isObject(v6) != 0 )
         {
           Json::Value::getMemberNames((Json::Value::Self *)&v18);
@@ -15654,8 +15654,8 @@ Json::Value::Self * sub_562C00(Json::Value::Self *a1, int a2, int a3)
                 goto LABEL_23;
               }
             }
-            v8 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v20, v15);
-            Json::Value::opIndex(v8, (int)(uintptr_t)(&v17));
+            v8 = (Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v20, v15);
+            Json::Value::opIndex(v8, (char **)(&v17));
             Json::Value::asString(v14);
             g4_std::string::Destroy(&v17);
             v9 = v19;
@@ -15760,7 +15760,7 @@ int sub_562ED0(int a1, uint32_t *a2)
               v5 = 0;
               goto LABEL_3;
             }
-            Json::Value::opIndex((Json::Value::Self *)v13, i);
+            Json::Value::opIndex_ea11a4430((Json::Value::Self *)v13, i);
             Json::Value::asString((Json::Value::Self *)v12);
             v9 = g4_std::opEq_35f83b(v12, v11);
             g4_std::string::Destroy(v12);
@@ -17149,7 +17149,7 @@ int sub_564900(int a1, int a2)
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), v11, (int)(uintptr_t)(v21));
     if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v28, (const char *)v23) != 0 )
     {
-      v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v28, (const char *)v23);
+      v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v28, (char *)((const char *)v23));
       v15 = (char *)Json::Value::asCString(v12);
       v16 = &v21[1];
       v13 = &v24;
@@ -19121,19 +19121,19 @@ bool sub_567880(int a1, uint32_t *a2)
   sub_193A6F0(v24, a2, v20 + 1, -1);
   Json::Value::Construct(v31, 0);
   Json::Value::Construct((Json::Value::Self *)v32, "clan_kick_notification");
-  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v31, "type");
+  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v31, (char *)("type"));
   Json::Value::opAssign(v2, (const Json::Value::Self *)v32);
   Json::Value::Destroy((Json::Value::Self *)v32);
   Json::Value::Construct(v33, *(uint32_t *)(a1 + 48));
-  v3 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v31, "groupId");
+  v3 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v31, (char *)("groupId"));
   Json::Value::opAssign(v3, (const Json::Value::Self *)v33);
   Json::Value::Destroy((Json::Value::Self *)v33);
   Json::Value::Construct(v34, *(uint32_t *)(a1 + 48) + 4);
-  v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v31, "groupName");
+  v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v31, (char *)("groupName"));
   Json::Value::opAssign(v4, (const Json::Value::Self *)v34);
   Json::Value::Destroy((Json::Value::Self *)v34);
   Json::Value::Construct((Json::Value::Self *)v35, *(uint32_t *)(*(uint32_t *)(a1 + 48) + 48));
-  v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v31, "groupMembersCount");
+  v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v31, (char *)("groupMembersCount"));
   Json::Value::opAssign(v5, (const Json::Value::Self *)v35);
   Json::Value::Destroy((Json::Value::Self *)v35);
   v6 = sub_54A7C0();
@@ -21781,7 +21781,7 @@ int sub_56BD80(int a1, int a2, Json::Value::Self *a3)
   v42 = (glf::Mutex::Self *)(a3);
   if ( a1 == 0 )
     return 0;
-  v4 = (Json::Value::Self *)Json::Value::opIndex(a3, "crm_action_type");
+  v4 = (Json::Value::Self *)Json::Value::opIndex(a3, (char *)("crm_action_type"));
   v5 = Json::Value::asInt(v4) - 6;
   v45 = (int)(uintptr_t)(&unk_213B814);
   v44[0] = (uint32_t)(uintptr_t)(&unk_213B814);
@@ -21887,11 +21887,11 @@ int sub_56BD80(int a1, int a2, Json::Value::Self *a3)
       Json::Value::Destroy((Json::Value::Self *)v50);
       break;
     case 3:
-      Json::Value::opIndex(v42, "item");
+      Json::Value::opIndex(v42, (char *)("item"));
       Json::Value::asString((Json::Value::Self *)v48);
       g4_std::string::assign_str(&v45, v48);
       g4_std::string::Destroy(v48);
-      v12 = (Json::Value::Self *)Json::Value::opIndex(v42, "quantity");
+      v12 = (Json::Value::Self *)Json::Value::opIndex(v42, (char *)("quantity"));
       v43 = (glf::Mutex::Self *)Json::Value::asInt(v12);
       g4_std::string::construct_copy(v49, &v45);
       if ( byte_20D2C40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2C40) != 0 )
@@ -23843,7 +23843,7 @@ bool sub_56ED50(int a1, const char **a2)
 
   Json::Value::Construct(v7, 0);
   Json::Value::Construct((Json::Value::Self *)v8, *a2);
-  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v7, (int)(uintptr_t)(&gaia::k_szSection));
+  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v7, (char **)(&gaia::k_szSection));
   Json::Value::opAssign(v2, (const Json::Value::Self *)v8);
   Json::Value::Destroy((Json::Value::Self *)v8);
   Json::Value::Construct((Json::Value::Self *)v9, (const Json::Value::Self *)v7);
@@ -24577,7 +24577,7 @@ char * sub_56F1F0(gaia::GaiaRequest::Self *a1)
           && (uint8_t)Json::Value::isMember((Json::Value::Self *)v104, "type") != 0 )
         {
           Json::Value::Construct((Json::Value::Self *)v105, "membership_approval");
-          v28 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v104, "type");
+          v28 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v104, (char *)("type"));
           v59 = Json::Value::opEq(v28, (const Json::Value::Self *)v105);
           Json::Value::Destroy((Json::Value::Self *)v105);
           if ( v59 != 0 )
@@ -24598,19 +24598,19 @@ char * sub_56F1F0(gaia::GaiaRequest::Self *a1)
               sub_193A770(v81);
               Json::Value::Construct(v106, 0);
               Json::Value::Construct((Json::Value::Self *)v107, "clan_accept_notification");
-              v30 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v106, "type");
+              v30 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v106, (char *)("type"));
               Json::Value::opAssign(v30, (const Json::Value::Self *)v107);
               Json::Value::Destroy((Json::Value::Self *)v107);
               Json::Value::Construct(v108, v62);
-              v31 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v106, "groupId");
+              v31 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v106, (char *)("groupId"));
               Json::Value::opAssign(v31, (const Json::Value::Self *)v108);
               Json::Value::Destroy((Json::Value::Self *)v108);
               Json::Value::Construct(v109, (char *)v62 + 4);
-              v32 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v106, "groupName");
+              v32 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v106, (char *)("groupName"));
               Json::Value::opAssign(v32, (const Json::Value::Self *)v109);
               Json::Value::Destroy((Json::Value::Self *)v109);
               Json::Value::Construct(v110, (char *)v62 + 12);
-              v33 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v106, "groupLogo");
+              v33 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v106, (char *)("groupLogo"));
               Json::Value::opAssign(v33, (const Json::Value::Self *)v110);
               Json::Value::Destroy((Json::Value::Self *)v110);
               v34 = sub_5667F0();
@@ -26093,7 +26093,7 @@ int sub_572170(int a1)
     *(uint32_t *)(a1 + 112) = (uint32_t)(uintptr_t)(v11);
     while ( v7 < Json::Value::size((Json::Value::Self *)v13) )
     {
-      Json::Value::opIndex((Json::Value::Self *)v13, v7);
+      Json::Value::opIndex_ea11a4430((Json::Value::Self *)v13, v7);
       Json::Value::asString((Json::Value::Self *)v12);
       v8 = *(uint32_t *)(a1 + 112);
       if ( v8 == *(uint32_t *)(a1 + 116) )
@@ -27564,7 +27564,7 @@ int sub_574B60(int a1, Json::Value::Self *a2)
   result = Json::Value::isMember(a2, "id");
   if ( (uint8_t)result != 0 )
   {
-    Json::Value::opIndex(a2, "id");
+    Json::Value::opIndex(a2, (char *)("id"));
     Json::Value::asString((Json::Value::Self *)v8);
     v3 = *(uint32_t **)(a1 + 20);
     v7 = *(uint32_t **)(a1 + 24);
@@ -28859,10 +28859,10 @@ void sub_576470(gaia::GaiaRequest::Self *a1)
             goto LABEL_20;
         }
         g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "_shared_profile", (int)(uintptr_t)(&v12) + 1);
-        v5 = (const Json::Value::Self *)Json::Value::opIndex(JSONMessage, (int)(uintptr_t)(&v15));
+        v5 = (const Json::Value::Self *)Json::Value::opIndex(JSONMessage, (const char **)(&v15));
         Json::Value::Construct((Json::Value::Self *)v19, v5);
         sub_54F970((int)(uintptr_t)(v20), (Json::Value::Self *)v19);
-        Json::Value::opIndex(JSONMessage, (int)(uintptr_t)(&unk_20D4078));
+        Json::Value::opIndex(JSONMessage, (const char **)(&unk_20D4078));
         Json::Value::asString((Json::Value::Self *)v14);
         sub_59D040(v21, v20);
         g4_std::string::construct_copy(v22, v14);
@@ -29410,17 +29410,17 @@ void sub_577410(gaia::GaiaRequest::Self *a1)
     if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)&v57, "_logo") != 0 )
     {
       v24 = sub_8F0680(v9);
-      Json::Value::opIndex((Json::Value::Self *)&v57, "id");
+      Json::Value::opIndex((Json::Value::Self *)&v57, (char *)("id"));
       Json::Value::asString((Json::Value::Self *)v40);
       LOBYTE(v24) = g4_std::opEq_35f83b(v24 + 5432, v40);
       g4_std::string::Destroy(v40);
       if ( (uint8_t)v24 != 0 )
       {
-        Json::Value::opIndex((Json::Value::Self *)&v57, "_logo");
+        Json::Value::opIndex((Json::Value::Self *)&v57, (char *)("_logo"));
         Json::Value::asString((Json::Value::Self *)v41);
         g4_std::string::assign_str(Caller + 72, v41);
         g4_std::string::Destroy(v41);
-        Json::Value::opIndex((Json::Value::Self *)&v57, "name");
+        Json::Value::opIndex((Json::Value::Self *)&v57, (char *)("name"));
         Json::Value::asString((Json::Value::Self *)v42);
         g4_std::string::assign_str(Caller + 72, v42);
         g4_std::string::Destroy(v42);
@@ -29436,11 +29436,11 @@ void sub_577410(gaia::GaiaRequest::Self *a1)
           v32 = 0;
           if ( v25 != 0 )
           {
-            Json::Value::opIndex((Json::Value::Self *)&v57, "_logo");
+            Json::Value::opIndex((Json::Value::Self *)&v57, (char *)("_logo"));
             Json::Value::asString((Json::Value::Self *)v43);
             g4_std::string::assign_str(v25 + 12, v43);
             g4_std::string::Destroy(v43);
-            Json::Value::opIndex((Json::Value::Self *)&v57, "name");
+            Json::Value::opIndex((Json::Value::Self *)&v57, (char *)("name"));
             Json::Value::asString((Json::Value::Self *)v44);
             g4_std::string::assign_str(v25 + 8, v44);
             g4_std::string::Destroy(v44);
@@ -29450,13 +29450,13 @@ void sub_577410(gaia::GaiaRequest::Self *a1)
         }
       }
     }
-    v10 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v57, "members");
+    v10 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v57, (char *)("members"));
     v35 = (g4_cxa_guard_t *)v10;
     v11 = 0;
     while ( v11 < Json::Value::size(v10) )
     {
-      v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v35, v11++);
-      Json::Value::opIndex(v12, "credential");
+      v12 = (Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v35, v11++);
+      Json::Value::opIndex(v12, (char *)("credential"));
       Json::Value::asString((Json::Value::Self *)v45);
       g4_std::string::construct_copy(&v46, v45);
       g4_std::string::append((int)(uintptr_t)(&v46), ",", 1u);
@@ -32456,11 +32456,11 @@ int sub_57B670(int a1, int a2, int a3)
   {
     *(uint32_t *)(a1 + 84) = 11;
     Json::Value::Construct(v7, a2);
-    v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a1 + 88), "event_id");
+    v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a1 + 88), (char *)("event_id"));
     Json::Value::opAssign(v4, (const Json::Value::Self *)v7);
     Json::Value::Destroy((Json::Value::Self *)v7);
     Json::Value::Construct(v8, a3);
-    v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a1 + 88), "participant_id");
+    v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a1 + 88), (char *)("participant_id"));
     Json::Value::opAssign(v5, (const Json::Value::Self *)v8);
     Json::Value::Destroy((Json::Value::Self *)v8);
     v6 = (uint32_t *)(sub_548590());
@@ -32776,16 +32776,16 @@ int sub_57BE90(int a1, int a2, unsigned int a3, unsigned int a4)
     *(uint32_t *)(a1 + 84) = 5;
     Json::Value::clear((Json::Value::Self *)(a1 + 88));
     Json::Value::Construct(v10, a2);
-    v6 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a1 + 88), "groupId");
+    v6 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a1 + 88), (char *)("groupId"));
     Json::Value::opAssign(v6, (const Json::Value::Self *)v10);
     Json::Value::Destroy((Json::Value::Self *)v10);
     Json::Value::Construct((Json::Value::Self *)v11, a3);
-    v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a1 + 88), "offset");
+    v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a1 + 88), (char *)("offset"));
     Json::Value::opAssign(v7, (const Json::Value::Self *)v11);
     Json::Value::Destroy((Json::Value::Self *)v11);
     Json::Value::Construct((Json::Value::Self *)v12, a4);
     v4 = 1;
-    v8 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a1 + 88), "limit");
+    v8 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a1 + 88), (char *)("limit"));
     Json::Value::opAssign(v8, (const Json::Value::Self *)v12);
     Json::Value::Destroy((Json::Value::Self *)v12);
     v9 = (uint32_t *)(sub_548590());
@@ -32912,7 +32912,7 @@ int sub_57C270(int a1, int a2, int a3)
     *(uint32_t *)(a1 + 84) = 6;
     Json::Value::clear((Json::Value::Self *)(a1 + 88));
     Json::Value::Construct(v6, a3);
-    v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a1 + 88), "credential");
+    v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a1 + 88), (char *)("credential"));
     Json::Value::opAssign(v4, (const Json::Value::Self *)v6);
     Json::Value::Destroy((Json::Value::Self *)v6);
     v5 = (uint32_t *)(sub_548590());
@@ -33341,7 +33341,7 @@ uint32_t * sub_57CB50(uint32_t *a1)
   while ( 1 )
   {
     v19 = (Json::Value::Self *)(result + 2);
-    Json::Value::opIndex((Json::Value::Self *)(result + 2), "eventId");
+    Json::Value::opIndex((Json::Value::Self *)(result + 2), (char *)("eventId"));
     Json::Value::asString((Json::Value::Self *)&v21);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), v21, (int)(uintptr_t)(&v20));
     if ( byte_20D33C0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D33C0) != 0 )
@@ -33432,7 +33432,7 @@ uint32_t * sub_57CB50(uint32_t *a1)
         Json::Value::append((Json::Value::Self *)v32, (const Json::Value::Self *)(j + 2));
       goto LABEL_15;
     }
-    v8 = (Json::Value::Self *)Json::Value::opIndex(v19, "score");
+    v8 = (Json::Value::Self *)Json::Value::opIndex(v19, (char *)("score"));
     v9 = Json::Value::asInt(v8);
     if ( v9 >= 0 )
       break;
@@ -33440,7 +33440,7 @@ uint32_t * sub_57CB50(uint32_t *a1)
     {
       v13 = v9;
       a1[21] = 15;
-      Json::Value::opIndex(v19, "eventId");
+      Json::Value::opIndex(v19, (char *)("eventId"));
       Json::Value::asString((Json::Value::Self *)&v26);
       v27 = (int)(uintptr_t)(&unk_213B814);
       sub_1939B80(&v27, *(uint32_t *)(v26 - 12) + 7);
@@ -33448,7 +33448,7 @@ uint32_t * sub_57CB50(uint32_t *a1)
       g4_std::string::append_str(&v27, &v26);
       g4_std::string::construct_copy(&v28, &v27);
       g4_std::string::append((int)(uintptr_t)(&v28), "_score", 6u);
-      Json::Value::opIndex(v19, "clanId");
+      Json::Value::opIndex(v19, (char *)("clanId"));
       Json::Value::asString((Json::Value::Self *)v25);
       v15 = (char *)sub_548590();
       if ( (uint8_t)sub_564840(v15, 25) == 0 )
@@ -33493,7 +33493,7 @@ LABEL_15:
   v14 = v9;
   a1[21] = 15;
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), "score", (int)(uintptr_t)(&v20) + 1);
-  Json::Value::opIndex(v19, "clanId");
+  Json::Value::opIndex(v19, (char *)("clanId"));
   Json::Value::asString((Json::Value::Self *)v23);
   v16 = (char *)sub_548590();
   if ( (uint8_t)sub_564840(v16, 25) == 0 )
@@ -33572,15 +33572,15 @@ int sub_57D330(uint32_t *a1, int a2, unsigned int a3)
     {
       Json::Value::Construct(v26, 0);
       Json::Value::Construct(v27, &v25);
-      v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v26, "clanId");
+      v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v26, (char *)("clanId"));
       Json::Value::opAssign(v7, (const Json::Value::Self *)v27);
       Json::Value::Destroy((Json::Value::Self *)v27);
       Json::Value::Construct(v28, a2);
-      v8 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v26, "eventId");
+      v8 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v26, (char *)("eventId"));
       Json::Value::opAssign(v8, (const Json::Value::Self *)v28);
       Json::Value::Destroy((Json::Value::Self *)v28);
       Json::Value::Construct((Json::Value::Self *)v29, a3);
-      v9 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v26, "score");
+      v9 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v26, (char *)("score"));
       Json::Value::opAssign(v9, (const Json::Value::Self *)v29);
       Json::Value::Destroy((Json::Value::Self *)v29);
       v10 = a1[1];
@@ -34652,7 +34652,7 @@ int sub_57EFB0(int a1, int a2)
   {
     *(uint32_t *)(a1 + 84) = 9;
     Json::Value::Construct(v6, a2);
-    v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a1 + 88), "groupId");
+    v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a1 + 88), (char *)("groupId"));
     Json::Value::opAssign(v4, (const Json::Value::Self *)v6);
     v2 = 1;
     Json::Value::Destroy((Json::Value::Self *)v6);
@@ -36244,7 +36244,7 @@ int sub_581520(uint32_t *a1, int a2)
     {
       a1[21] = 13;
       Json::Value::Construct(v21, a2);
-      v9 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a1 + 22), "requestId");
+      v9 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a1 + 22), (char *)("requestId"));
       Json::Value::opAssign(v9, (const Json::Value::Self *)v21);
       Json::Value::Destroy((Json::Value::Self *)v21);
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20), "_shared_profile", (int)(uintptr_t)(&v18));
@@ -37101,7 +37101,7 @@ int sub_582950(int a1, uint32_t *a2)
     *(uint32_t *)(a1 + 84) = 6;
     Json::Value::clear((Json::Value::Self *)(a1 + 88));
     Json::Value::Construct(v29, &v25);
-    v6 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a1 + 88), "credential");
+    v6 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a1 + 88), (char *)("credential"));
     Json::Value::opAssign(v6, (const Json::Value::Self *)v29);
     Json::Value::Destroy((Json::Value::Self *)v29);
     v7 = (uint32_t *)(sub_548590());
@@ -38163,7 +38163,7 @@ void sub_584300(int a1, int a2, char a3)
         goto LABEL_5;
     }
   }
-  v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v10, "item");
+  v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v10, (char *)("item"));
   Json::Value::opAssign(v7, v6);
   Json::Value::Destroy(v6);
 LABEL_5:
@@ -38237,7 +38237,7 @@ void sub_584580(int a1, const char **a2)
 
   Json::Value::Construct(v8, 0);
   Json::Value::Construct((Json::Value::Self *)v9, *a2);
-  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v8, "mission");
+  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v8, (char *)("mission"));
   Json::Value::opAssign(v2, (const Json::Value::Self *)v9);
   Json::Value::Destroy((Json::Value::Self *)v9);
   Json::Value::Construct((Json::Value::Self *)v10, (const Json::Value::Self *)v8);
@@ -38323,11 +38323,11 @@ void sub_5846F0(int a1, bool a2, bool a3)
 
   Json::Value::Construct(v16, 0);
   Json::Value::Construct((Json::Value::Self *)v17, a2);
-  v3 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v16, "first_time");
+  v3 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v16, (char *)("first_time"));
   Json::Value::opAssign(v3, (const Json::Value::Self *)v17);
   Json::Value::Destroy((Json::Value::Self *)v17);
   Json::Value::Construct((Json::Value::Self *)v18, a3);
-  v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v16, "resumed");
+  v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v16, (char *)("resumed"));
   Json::Value::opAssign(v4, (const Json::Value::Self *)v18);
   Json::Value::Destroy((Json::Value::Self *)v18);
   Json::Value::Construct((Json::Value::Self *)v19, (const Json::Value::Self *)v16);
@@ -38810,7 +38810,7 @@ void sub_585420(int a1, const char **a2)
 
   Json::Value::Construct(v7, 0);
   Json::Value::Construct((Json::Value::Self *)v8, *a2);
-  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v7, (int)(uintptr_t)(&gaia::k_szSection));
+  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v7, (char **)(&gaia::k_szSection));
   Json::Value::opAssign(v2, (const Json::Value::Self *)v8);
   Json::Value::Destroy((Json::Value::Self *)v8);
   Json::Value::Construct((Json::Value::Self *)v9, (const Json::Value::Self *)v7);
@@ -38878,7 +38878,7 @@ void sub_5855A0(int a1, const char **a2)
 
   Json::Value::Construct(v8, 0);
   Json::Value::Construct((Json::Value::Self *)v9, *a2);
-  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v8, (int)(uintptr_t)(&gaia::k_szSection));
+  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v8, (char **)(&gaia::k_szSection));
   Json::Value::opAssign(v2, (const Json::Value::Self *)v9);
   Json::Value::Destroy((Json::Value::Self *)v9);
   Json::Value::Construct((Json::Value::Self *)v10, (const Json::Value::Self *)v8);
@@ -39010,7 +39010,7 @@ void sub_585860(int a1, const char **a2)
 
   Json::Value::Construct(v8, 0);
   Json::Value::Construct((Json::Value::Self *)v9, *a2);
-  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v8, "popup_id");
+  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v8, (char *)("popup_id"));
   Json::Value::opAssign(v2, (const Json::Value::Self *)v9);
   Json::Value::Destroy((Json::Value::Self *)v9);
   Json::Value::Construct((Json::Value::Self *)v10, (const Json::Value::Self *)v8);
@@ -39089,18 +39089,18 @@ void sub_5859D0(int a1, const char **a2, int a3, char a4)
 
   Json::Value::Construct(v13, 0);
   Json::Value::Construct((Json::Value::Self *)v14, *a2);
-  v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v13, "item");
+  v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v13, (char *)("item"));
   Json::Value::opAssign(v4, (const Json::Value::Self *)v14);
   Json::Value::Destroy((Json::Value::Self *)v14);
   Json::Value::Construct((Json::Value::Self *)v15, a3);
-  v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v13, "quantity");
+  v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v13, (char *)("quantity"));
   Json::Value::opAssign(v5, (const Json::Value::Self *)v15);
   Json::Value::Destroy((Json::Value::Self *)v15);
   v6 = "online";
   if ( a4 == 0 )
     v6 = "offline";
   Json::Value::Construct((Json::Value::Self *)v16, v6);
-  v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v13, "store");
+  v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v13, (char *)("store"));
   Json::Value::opAssign(v7, (const Json::Value::Self *)v16);
   Json::Value::Destroy((Json::Value::Self *)v16);
   Json::Value::Construct((Json::Value::Self *)v17, (const Json::Value::Self *)v13);
@@ -39170,7 +39170,7 @@ void sub_585BE0(int a1, const char **a2)
 
   Json::Value::Construct(v8, 0);
   Json::Value::Construct((Json::Value::Self *)v9, *a2);
-  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v8, "item");
+  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v8, (char *)("item"));
   Json::Value::opAssign(v2, (const Json::Value::Self *)v9);
   Json::Value::Destroy((Json::Value::Self *)v9);
   Json::Value::Construct((Json::Value::Self *)v10, (const Json::Value::Self *)v8);
@@ -39240,7 +39240,7 @@ void sub_585D50(int a1, const char **a2)
 
   Json::Value::Construct(v8, 0);
   Json::Value::Construct((Json::Value::Self *)v9, *a2);
-  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v8, "item");
+  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v8, (char *)("item"));
   Json::Value::opAssign(v2, (const Json::Value::Self *)v9);
   Json::Value::Destroy((Json::Value::Self *)v9);
   Json::Value::Construct((Json::Value::Self *)v10, (const Json::Value::Self *)v8);
@@ -39310,7 +39310,7 @@ void sub_585EC0(int a1, const char **a2)
 
   Json::Value::Construct(v8, 0);
   Json::Value::Construct((Json::Value::Self *)v9, *a2);
-  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v8, "mission");
+  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v8, (char *)("mission"));
   Json::Value::opAssign(v2, (const Json::Value::Self *)v9);
   Json::Value::Destroy((Json::Value::Self *)v9);
   Json::Value::Construct((Json::Value::Self *)v10, (const Json::Value::Self *)v8);
@@ -39384,11 +39384,11 @@ void sub_586030(int a1, const char **a2)
 
   Json::Value::Construct(v9, 0);
   Json::Value::Construct((Json::Value::Self *)v10, *a2);
-  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v9, "mission");
+  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v9, (char *)("mission"));
   Json::Value::opAssign(v2, (const Json::Value::Self *)v10);
   Json::Value::Destroy((Json::Value::Self *)v10);
   Json::Value::Construct((Json::Value::Self *)v11, false);
-  v3 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v9, "success");
+  v3 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v9, (char *)("success"));
   Json::Value::opAssign(v3, (const Json::Value::Self *)v11);
   Json::Value::Destroy((Json::Value::Self *)v11);
   Json::Value::Construct((Json::Value::Self *)v12, (const Json::Value::Self *)v9);
@@ -39458,7 +39458,7 @@ void sub_5861E0(int a1, const char **a2)
 
   Json::Value::Construct(v8, 0);
   Json::Value::Construct((Json::Value::Self *)v9, *a2);
-  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v8, "mission");
+  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v8, (char *)("mission"));
   Json::Value::opAssign(v2, (const Json::Value::Self *)v9);
   Json::Value::Destroy((Json::Value::Self *)v9);
   Json::Value::Construct((Json::Value::Self *)v10, (const Json::Value::Self *)v8);
@@ -39532,11 +39532,11 @@ void sub_586350(int a1, const char **a2)
 
   Json::Value::Construct(v9, 0);
   Json::Value::Construct((Json::Value::Self *)v10, *a2);
-  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v9, "mission");
+  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v9, (char *)("mission"));
   Json::Value::opAssign(v2, (const Json::Value::Self *)v10);
   Json::Value::Destroy((Json::Value::Self *)v10);
   Json::Value::Construct((Json::Value::Self *)v11, true);
-  v3 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v9, "success");
+  v3 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v9, (char *)("success"));
   Json::Value::opAssign(v3, (const Json::Value::Self *)v11);
   Json::Value::Destroy((Json::Value::Self *)v11);
   Json::Value::Construct((Json::Value::Self *)v12, (const Json::Value::Self *)v9);
@@ -39606,7 +39606,7 @@ void sub_586500(int a1, const char **a2)
 
   Json::Value::Construct(v8, 0);
   Json::Value::Construct((Json::Value::Self *)v9, *a2);
-  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v8, "mission");
+  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v8, (char *)("mission"));
   Json::Value::opAssign(v2, (const Json::Value::Self *)v9);
   Json::Value::Destroy((Json::Value::Self *)v9);
   Json::Value::Construct((Json::Value::Self *)v10, (const Json::Value::Self *)v8);
@@ -39676,7 +39676,7 @@ void sub_586670(int a1, int a2)
 
   Json::Value::Construct(v8, 0);
   Json::Value::Construct((Json::Value::Self *)v9, a2);
-  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v8, "level");
+  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v8, (char *)("level"));
   Json::Value::opAssign(v2, (const Json::Value::Self *)v9);
   Json::Value::Destroy((Json::Value::Self *)v9);
   Json::Value::Construct((Json::Value::Self *)v10, (const Json::Value::Self *)v8);
@@ -39750,11 +39750,11 @@ void sub_5867E0(int a1, int a2, bool a3)
 
   Json::Value::Construct(v10, 0);
   Json::Value::Construct(v11, a2);
-  v3 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v10, "trophy");
+  v3 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v10, (char *)("trophy"));
   Json::Value::opAssign(v3, (const Json::Value::Self *)v11);
   Json::Value::Destroy((Json::Value::Self *)v11);
   Json::Value::Construct((Json::Value::Self *)v12, a3);
-  v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v10, "first_time");
+  v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v10, (char *)("first_time"));
   Json::Value::opAssign(v4, (const Json::Value::Self *)v12);
   Json::Value::Destroy((Json::Value::Self *)v12);
   Json::Value::Construct((Json::Value::Self *)v13, (const Json::Value::Self *)v10);
@@ -40319,15 +40319,15 @@ LABEL_16:
   sub_548590();
   Json::Value::Construct(v104, 0);
   Json::Value::Construct((Json::Value::Self *)v105, v93);
-  v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v104, "item");
+  v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v104, (char *)("item"));
   Json::Value::opAssign(v12, (const Json::Value::Self *)v105);
   Json::Value::Destroy((Json::Value::Self *)v105);
   Json::Value::Construct((Json::Value::Self *)v106, Amount);
-  v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v104, "quantity");
+  v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v104, (char *)("quantity"));
   Json::Value::opAssign(v13, (const Json::Value::Self *)v106);
   Json::Value::Destroy((Json::Value::Self *)v106);
   Json::Value::Construct((Json::Value::Self *)v107, "online");
-  v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v104, "store");
+  v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v104, (char *)("store"));
   Json::Value::opAssign(v14, (const Json::Value::Self *)v107);
   Json::Value::Destroy((Json::Value::Self *)v107);
   Json::Value::Construct((Json::Value::Self *)v108, (const Json::Value::Self *)v104);
@@ -41025,7 +41025,7 @@ int * sub_588A10(int a1)
     sub_548590();
     Json::Value::Construct(v18, 0);
     Json::Value::Construct((Json::Value::Self *)v19, *(const char **)&v17[1]);
-    v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v18, (int)(uintptr_t)(&gaia::k_szSection));
+    v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v18, (char **)(&gaia::k_szSection));
     Json::Value::opAssign(v11, (const Json::Value::Self *)v19);
     Json::Value::Destroy((Json::Value::Self *)v19);
     Json::Value::Construct((Json::Value::Self *)v20, (const Json::Value::Self *)v18);
@@ -41177,7 +41177,7 @@ LABEL_9:
         Json::Value::Destroy((Json::Value::Self *)v11);
         return;
     }
-    v8 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v11, "item");
+    v8 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v11, (char *)("item"));
     Json::Value::opAssign(v8, v7);
     Json::Value::Destroy(v7);
     goto LABEL_9;
@@ -46558,7 +46558,7 @@ void sub_592250(uint32_t *a1, Json::Value::Self *a2)
       {
         while ( v2 < Json::Value::size((Json::Value::Self *)v36) )
         {
-          Json::Value::opIndex((Json::Value::Self *)v36, v2);
+          Json::Value::opIndex_ea11a4430((Json::Value::Self *)v36, v2);
           Json::Value::asString((Json::Value::Self *)v35);
           v13 = g4_std::string::compare_str(v35, &v34);
           g4_std::string::Destroy(v35);
@@ -49926,7 +49926,7 @@ LABEL_57:
                         else
                         {
                           g4_std::string::construct_from_cstr((int)(uintptr_t)(&v435), "_shared_profile", (int)(uintptr_t)(&v403) + 2);
-                          v74 = (const Json::Value::Self *)Json::Value::opIndex(v356, (int)(uintptr_t)(&v435));
+                          v74 = (const Json::Value::Self *)Json::Value::opIndex(v356, (const char **)(&v435));
                           Json::Value::Construct((Json::Value::Self *)v672, v74);
                           sub_54F970((int)(uintptr_t)(&s), (Json::Value::Self *)v672);
                           Json::Value::Destroy((Json::Value::Self *)v672);
@@ -51271,7 +51271,7 @@ LABEL_149:
                       if ( v331 != 0 )
                       {
                         g4_std::string::construct_from_cstr((int)(uintptr_t)(&v468), "_shared_profile", (int)(uintptr_t)(v404));
-                        v226 = (const Json::Value::Self *)Json::Value::opIndex(v386, (int)(uintptr_t)(&v468));
+                        v226 = (const Json::Value::Self *)Json::Value::opIndex(v386, (const char **)(&v468));
                         Json::Value::Construct((Json::Value::Self *)v674, v226);
                         sub_54F970((int)(uintptr_t)(&s), (Json::Value::Self *)v674);
                         Json::Value::Destroy((Json::Value::Self *)v674);
@@ -51601,7 +51601,7 @@ LABEL_167:
           goto LABEL_277;
         }
         g4_std::string::construct_from_cstr((int)(uintptr_t)(&v478), "_shared_profile", (int)(uintptr_t)(&v404[3]));
-        v296 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v675, (int)(uintptr_t)(&v478));
+        v296 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v675, (const char **)(&v478));
         Json::Value::Construct((Json::Value::Self *)v678, v296);
         sub_54F970((int)(uintptr_t)(&s), (Json::Value::Self *)v678);
         Json::Value::Destroy((Json::Value::Self *)v678);

@@ -2826,7 +2826,7 @@ int glwebtools::opShr_63f692(glwebtools::Json::Value::Self *a1, int a2)
     LOWORD(v2) = 2;
     if ( (uint8_t)glwebtools::Json::Value::isMember(a1, (int)(uintptr_t)(&v6)) != 0 )
     {
-      v3 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(a1, (int)(uintptr_t)(&v6));
+      v3 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(a1, (const char **)(&v6));
       glwebtools::JsonReader::Construct((glwebtools::JsonReader::Self *)v8, v3);
       v2 = glwebtools::JsonReader::read((glwebtools::Json::Value::Self *)v8, v7);
       glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v8);

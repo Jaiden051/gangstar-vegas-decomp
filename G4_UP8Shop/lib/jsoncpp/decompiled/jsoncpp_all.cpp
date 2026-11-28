@@ -3130,7 +3130,7 @@ LABEL_25:
       goto LABEL_25;
     }
     v7 = (Json::Value::Self *)Json::Reader::currentValue((Json::Reader::Self *)a1);
-    v20 = (Json::Value::Self *)Json::Value::opIndex(v7, (int)(uintptr_t)(&v18));
+    v20 = (Json::Value::Self *)Json::Value::opIndex(v7, (char **)(&v18));
     g4_std::deque_Json_Value_be3ad0::push_back((std::deque<Json::Value::Self *> *)a1, &v20);
     Value = Json::Reader::readValue((Json::Reader::Self *)a1);
     v9 = (char *)a1[6];
@@ -3354,7 +3354,7 @@ int Json::Reader::readArray(void **a1)
     {
       v11 = v2++;
       v3 = (Json::Value::Self *)Json::Reader::currentValue((Json::Reader::Self *)a1);
-      *(uint32_t *)&v14[1] = (uint32_t)(uintptr_t)(Json::Value::opIndex(v3, v11));
+      *(uint32_t *)&v14[1] = (uint32_t)(uintptr_t)(Json::Value::opIndex_ea11a4430(v3, v11));
       g4_std::deque_Json_Value_be3ad0::push_back((std::deque<Json::Value::Self *> *)a1, (Json::Value::Self *const *)&v14[1]);
       Value = Json::Reader::readValue((Json::Reader::Self *)a1);
       v5 = (char *)a1[6];
@@ -6460,7 +6460,8 @@ LABEL_8:
 LABEL_10:
     Json::Value::CZString::Construct((Json::Value::CZString::Self *)v11, (const Json::Value::CZString::Self *)v9);
     Json::Value::Construct((Json::Value::Self *)v12, (const Json::Value::Self *)&Json::Value::null);
-    g4_std::Rb_tree_Json_Value_CZString_pair_bd5427::M_insert_unique(&v8);
+    // x86 0x11a42fe: _M_insert_unique_(sret, tree, hint, value); Hex-Rays dropped all but the sret.
+    g4_std::Rb_tree_Json_Value_CZString_pair_bd5427::M_insert_unique((int *)&v8, *(int **)self, v5, (const char **)v11);
     v6 = v8 + 24;
     Json::Value::Destroy((Json::Value::Self *)v12);
     Json::Value::CZString::Destroy((Json::Value::CZString::Self *)v11);
@@ -6558,7 +6559,8 @@ LABEL_8:
 LABEL_10:
     Json::Value::CZString::Construct((Json::Value::CZString::Self *)v9, (const Json::Value::CZString::Self *)v7);
     Json::Value::Construct((Json::Value::Self *)v10, (const Json::Value::Self *)&Json::Value::null);
-    g4_std::Rb_tree_Json_Value_CZString_pair_bd5427::M_insert_unique(&v6);
+    // x86 0x11a44fe: _M_insert_unique_(sret, tree, hint, value); Hex-Rays dropped all but the sret.
+    g4_std::Rb_tree_Json_Value_CZString_pair_bd5427::M_insert_unique((int *)&v6, *(int **)self, v3, (const char **)v9);
     v4 = v6 + 24;
     Json::Value::Destroy((Json::Value::Self *)v10);
     Json::Value::CZString::Destroy((Json::Value::CZString::Self *)v9);
@@ -6587,7 +6589,7 @@ Json::Value::Self * Json::Path::make(Json::Path::Self *self, Json::Value::Self *
       Json::Value::isArray(a2);
       v6 = *(uint32_t *)(i + 4);
       i += 12;
-      a2 = (Json::Value::Self *)Json::Value::opIndex(a2, v6);
+      a2 = (Json::Value::Self *)Json::Value::opIndex_ea11a4430(a2, v6);
       if ( *((uint32_t *)self + 1) == i )
         return a2;
     }
@@ -6610,7 +6612,7 @@ Json::Value::Self * Json::Value::append(Json::Value::Self *self, const Json::Val
   Json::Value::Self *v3;
 
   v2 = Json::Value::size(self);
-  v3 = (Json::Value::Self *)Json::Value::opIndex(self, v2);
+  v3 = (Json::Value::Self *)Json::Value::opIndex_ea11a4430(self, v2);
   return Json::Value::opAssign(v3, a2);
 }
 
@@ -6761,7 +6763,7 @@ int Json::Value::resize(Json::Value::Self *self, unsigned int a2)
   if ( a2 == 0 )
     return (int)(uintptr_t)(Json::Value::clear(self));
   if ( v2 < a2 )
-    return (int)(uintptr_t)(Json::Value::opIndex(self, a2 - 1));
+    return (int)(uintptr_t)(Json::Value::opIndex_ea11a4430(self, a2 - 1));
   v13 = a2;
   if ( v2 > a2 )
   {

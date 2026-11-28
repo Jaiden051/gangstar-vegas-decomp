@@ -229,68 +229,68 @@ gaia::InputOutputDataContainer::Self * gaia::InputOutputDataContainer::Serialize
   v2 = a2;
   Json::FastWriter::Construct((Json::FastWriter::Self *)&v52);
   Json::Value::Construct((int)(uintptr_t)(v54), nullptr);
-  v3 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_params");
+  v3 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_params"));
   Json::Value::opAssign(v3, a2);
   for ( i = *((uint32_t *)a2 + 7); (Json::Value::Self *)i != (Json::Value::Self *)((char *)a2 + 20); i = sub_1904890(i) )
   {
     Json::Value::Construct((int)(uintptr_t)(v55), (uint32_t *)(i + 20));
-    v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_CustomParams");
+    v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_CustomParams"));
     v6 = (Json::Value::Self *)Json::Value::opIndex(v5, (char **)(i + 16));
     Json::Value::opAssign(v6, (const Json::Value::Self *)v55);
     Json::Value::Destroy((Json::Value::Self *)v55);
   }
   Json::Value::Construct((Json::Value::Self *)v56, *((uint32_t *)a2 + 10));
-  v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_statusCode");
+  v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_statusCode"));
   Json::Value::opAssign(v7, (const Json::Value::Self *)v56);
   Json::Value::Destroy((Json::Value::Self *)v56);
   Json::Value::Construct((int)(uintptr_t)(v57), (uint32_t *)a2 + 11);
-  v8 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_AccessToken");
+  v8 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_AccessToken"));
   Json::Value::opAssign(v8, (const Json::Value::Self *)v57);
   Json::Value::Destroy((Json::Value::Self *)v57);
   Json::Value::Construct((int)(uintptr_t)(v58), (uint32_t *)a2 + 12);
-  v9 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_ServiceScope");
+  v9 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_ServiceScope"));
   Json::Value::opAssign(v9, (const Json::Value::Self *)v58);
   Json::Value::Destroy((Json::Value::Self *)v58);
   if ( *((uint32_t *)a2 + 13) != 0 )
   {
     Json::Value::Construct((int)(uintptr_t)(v60), *((uint32_t **)a2 + 13));
-    v10 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_BaseMessage");
-    v11 = (Json::Value::Self *)Json::Value::opIndex(v10, "m_from");
+    v10 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_BaseMessage"));
+    v11 = (Json::Value::Self *)Json::Value::opIndex(v10, (char *)("m_from"));
     Json::Value::opAssign(v11, (const Json::Value::Self *)v60);
     Json::Value::Destroy((Json::Value::Self *)v60);
     Json::Value::Construct((int)(uintptr_t)(v61), *((uint32_t **)a2 + 13));
-    v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_BaseMessage");
-    v13 = (Json::Value::Self *)Json::Value::opIndex(v12, "m_body");
+    v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_BaseMessage"));
+    v13 = (Json::Value::Self *)Json::Value::opIndex(v12, (char *)("m_body"));
     Json::Value::opAssign(v13, (const Json::Value::Self *)v61);
     Json::Value::Destroy((Json::Value::Self *)v61);
     Json::Value::Construct((int)(uintptr_t)(v62), *((uint32_t **)a2 + 13));
-    v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_BaseMessage");
-    v15 = (Json::Value::Self *)Json::Value::opIndex(v14, "m_reply_to");
+    v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_BaseMessage"));
+    v15 = (Json::Value::Self *)Json::Value::opIndex(v14, (char *)("m_reply_to"));
     Json::Value::opAssign(v15, (const Json::Value::Self *)v62);
     Json::Value::Destroy((Json::Value::Self *)v62);
     Json::Value::Construct((int)(uintptr_t)(v63), (uint32_t *)(*((uint32_t *)a2 + 13) + 12));
-    v16 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_BaseMessage");
-    v17 = (Json::Value::Self *)Json::Value::opIndex(v16, "m_attachment");
+    v16 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_BaseMessage"));
+    v17 = (Json::Value::Self *)Json::Value::opIndex(v16, (char *)("m_attachment"));
     Json::Value::opAssign(v17, (const Json::Value::Self *)v63);
     Json::Value::Destroy((Json::Value::Self *)v63);
     Json::Value::Construct((int)(uintptr_t)(v64), (uint32_t *)(*((uint32_t *)a2 + 13) + 16));
-    v18 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_BaseMessage");
-    v19 = (Json::Value::Self *)Json::Value::opIndex(v18, "m_sound");
+    v18 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_BaseMessage"));
+    v19 = (Json::Value::Self *)Json::Value::opIndex(v18, (char *)("m_sound"));
     Json::Value::opAssign(v19, (const Json::Value::Self *)v64);
     Json::Value::Destroy((Json::Value::Self *)v64);
     Json::Value::Construct((int)(uintptr_t)(v65), (uint32_t *)(*((uint32_t *)a2 + 13) + 20));
-    v20 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_BaseMessage");
-    v21 = (Json::Value::Self *)Json::Value::opIndex(v20, "m_launch_button");
+    v20 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_BaseMessage"));
+    v21 = (Json::Value::Self *)Json::Value::opIndex(v20, (char *)("m_launch_button"));
     Json::Value::opAssign(v21, (const Json::Value::Self *)v65);
     Json::Value::Destroy((Json::Value::Self *)v65);
     Json::Value::Construct((int)(uintptr_t)(v66), (uint32_t *)(*((uint32_t *)a2 + 13) + 24));
-    v22 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_BaseMessage");
-    v23 = (Json::Value::Self *)Json::Value::opIndex(v22, "m_template");
+    v22 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_BaseMessage"));
+    v23 = (Json::Value::Self *)Json::Value::opIndex(v22, (char *)("m_template"));
     Json::Value::opAssign(v23, (const Json::Value::Self *)v66);
     Json::Value::Destroy((Json::Value::Self *)v66);
     Json::Value::Construct((int)(uintptr_t)(v67), (uint32_t *)(*((uint32_t *)a2 + 13) + 28));
-    v24 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_BaseMessage");
-    v25 = (Json::Value::Self *)Json::Value::opIndex(v24, "m_template_args");
+    v24 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_BaseMessage"));
+    v25 = (Json::Value::Self *)Json::Value::opIndex(v24, (char *)("m_template_args"));
     Json::Value::opAssign(v25, (const Json::Value::Self *)v67);
     Json::Value::Destroy((Json::Value::Self *)v67);
     v26 = *((uint32_t *)a2 + 13);
@@ -302,8 +302,8 @@ gaia::InputOutputDataContainer::Self * gaia::InputOutputDataContainer::Serialize
       {
         v49 = v28;
         Json::Value::Construct((int)(uintptr_t)(v68), (uint32_t *)(v27 + 20));
-        v29 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_BaseMessage");
-        v30 = (Json::Value::Self *)Json::Value::opIndex(v29, "m_custom_attributes");
+        v29 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_BaseMessage"));
+        v30 = (Json::Value::Self *)Json::Value::opIndex(v29, (char *)("m_custom_attributes"));
         v31 = (Json::Value::Self *)Json::Value::opIndex(v30, (char **)(v27 + 16));
         Json::Value::opAssign(v31, (const Json::Value::Self *)v68);
         Json::Value::Destroy((Json::Value::Self *)v68);
@@ -318,16 +318,16 @@ gaia::InputOutputDataContainer::Self * gaia::InputOutputDataContainer::Serialize
   else
   {
     Json::Value::Construct((int)(uintptr_t)(v59), nullptr);
-    v47 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_BaseMessage");
+    v47 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_BaseMessage"));
     Json::Value::opAssign(v47, (const Json::Value::Self *)v59);
     Json::Value::Destroy((Json::Value::Self *)v59);
   }
   Json::Value::Construct((Json::Value::Self *)v69, *((uint32_t *)v2 + 14));
-  v33 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_eOperationCode");
+  v33 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_eOperationCode"));
   Json::Value::opAssign(v33, (const Json::Value::Self *)v69);
   Json::Value::Destroy((Json::Value::Self *)v69);
   Json::Value::Construct((Json::Value::Self *)v70, *((uint8_t *)v2 + 60));
-  v34 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_isAsync");
+  v34 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_isAsync"));
   Json::Value::opAssign(v34, (const Json::Value::Self *)v70);
   Json::Value::Destroy((Json::Value::Self *)v70);
   if ( *((uint32_t *)v2 + 16) != 0 )
@@ -340,7 +340,7 @@ gaia::InputOutputDataContainer::Self * gaia::InputOutputDataContainer::Serialize
     v35 = (const Json::Value::Self *)v71;
     Json::Value::Construct((Json::Value::Self *)v71, false);
   }
-  v36 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "caller");
+  v36 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("caller"));
   Json::Value::opAssign(v36, v35);
   Json::Value::Destroy(v35);
   if ( *((uint32_t *)v2 + 17) != 0 )
@@ -353,25 +353,25 @@ gaia::InputOutputDataContainer::Self * gaia::InputOutputDataContainer::Serialize
     v37 = (const Json::Value::Self *)v73;
     Json::Value::Construct((Json::Value::Self *)v73, false);
   }
-  v38 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_pUserDataPtr");
+  v38 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_pUserDataPtr"));
   Json::Value::opAssign(v38, v37);
   Json::Value::Destroy(v37);
   Json::Value::Construct((Json::Value::Self *)v75, *((uint32_t *)v2 + 19));
-  v39 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_pDataSize");
+  v39 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_pDataSize"));
   Json::Value::opAssign(v39, (const Json::Value::Self *)v75);
   Json::Value::Destroy((Json::Value::Self *)v75);
   Json::Value::Construct((Json::Value::Self *)v76, *((uint32_t *)v2 + 20));
-  v40 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_timeStamp");
+  v40 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_timeStamp"));
   Json::Value::opAssign(v40, (const Json::Value::Self *)v76);
   Json::Value::Destroy((Json::Value::Self *)v76);
   sub_193A970((int)(uintptr_t)(&v51[1]), *((void **)v2 + 18), *((uint32_t *)v2 + 19), (int)(uintptr_t)(v51));
   Json::Value::Construct((int)(uintptr_t)(v77), &v51[1]);
-  v41 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_pData");
+  v41 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_pData"));
   Json::Value::opAssign(v41, (const Json::Value::Self *)v77);
   Json::Value::Destroy((Json::Value::Self *)v77);
   g4_std::string::Destroy(&v51[1]);
   Json::Value::Construct((int)(uintptr_t)(v78), (uint32_t *)v2 + 21);
-  v42 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_DataString");
+  v42 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_DataString"));
   Json::Value::opAssign(v42, (const Json::Value::Self *)v78);
   Json::Value::Destroy((Json::Value::Self *)v78);
   v43 = *((Json::Value::Self **)v2 + 22);
@@ -383,7 +383,7 @@ gaia::InputOutputDataContainer::Self * gaia::InputOutputDataContainer::Serialize
       v48 = v43;
       v43 = (Json::Value::Self *)((char *)v43 + 20);
       JSONMessage = gaia::BaseJSONServiceResponse::GetJSONMessage(v48);
-      v45 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, "m_jsonArray");
+      v45 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v54, (char *)("m_jsonArray"));
       Json::Value::append(v45, JSONMessage);
     }
     while ( v43 != *((Json::Value::Self **)v50 + 23) );

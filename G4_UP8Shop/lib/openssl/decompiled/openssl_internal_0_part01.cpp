@@ -18109,31 +18109,31 @@ Json::Value::Self *sub_1960EF0(Json::Value::Self *a1, int a2)
 
   Json::Value::Construct((int)(uintptr_t)(a1), nullptr);
   Json::Value::Construct((int)(uintptr_t)(v10), (uint32_t *)(a2 + 4));
-  v2 = (Json::Value::Self *)Json::Value::opIndex(a1, "popup_id");
+  v2 = (Json::Value::Self *)Json::Value::opIndex(a1, (char *)("popup_id"));
   Json::Value::opAssign(v2, (const Json::Value::Self *)v10);
   Json::Value::Destroy((Json::Value::Self *)v10);
   Json::Value::Construct((int)(uintptr_t)(v11), (uint32_t *)a2);
-  v3 = (Json::Value::Self *)Json::Value::opIndex(a1, "pointcut_id");
+  v3 = (Json::Value::Self *)Json::Value::opIndex(a1, (char *)("pointcut_id"));
   Json::Value::opAssign(v3, (const Json::Value::Self *)v11);
   Json::Value::Destroy((Json::Value::Self *)v11);
   Json::Value::Construct((int)(uintptr_t)(v12), (uint32_t *)(a2 + 12));
-  v4 = (Json::Value::Self *)Json::Value::opIndex(a1, "campaign_id");
+  v4 = (Json::Value::Self *)Json::Value::opIndex(a1, (char *)("campaign_id"));
   Json::Value::opAssign(v4, (const Json::Value::Self *)v12);
   Json::Value::Destroy((Json::Value::Self *)v12);
   Json::Value::Construct((int)(uintptr_t)(v13), (uint32_t *)(a2 + 8));
-  v5 = (Json::Value::Self *)Json::Value::opIndex(a1, "pointcut_arguments");
+  v5 = (Json::Value::Self *)Json::Value::opIndex(a1, (char *)("pointcut_arguments"));
   Json::Value::opAssign(v5, (const Json::Value::Self *)v13);
   Json::Value::Destroy((Json::Value::Self *)v13);
   Json::Value::Construct((Json::Value::Self *)v14, *(uint32_t *)(a2 + 16));
-  v6 = (Json::Value::Self *)Json::Value::opIndex(a1, "crm_action_type");
+  v6 = (Json::Value::Self *)Json::Value::opIndex(a1, (char *)("crm_action_type"));
   Json::Value::opAssign(v6, (const Json::Value::Self *)v14);
   Json::Value::Destroy((Json::Value::Self *)v14);
   Json::Value::Construct((Json::Value::Self *)v15, *(uint8_t *)(a2 + 20));
-  v7 = (Json::Value::Self *)Json::Value::opIndex(a1, "offline");
+  v7 = (Json::Value::Self *)Json::Value::opIndex(a1, (char *)("offline"));
   Json::Value::opAssign(v7, (const Json::Value::Self *)v15);
   Json::Value::Destroy((Json::Value::Self *)v15);
   Json::Value::Construct((Json::Value::Self *)v16, *(uint32_t *)(a2 + 24));
-  v8 = (Json::Value::Self *)Json::Value::opIndex(a1, "priority");
+  v8 = (Json::Value::Self *)Json::Value::opIndex(a1, (char *)("priority"));
   Json::Value::opAssign(v8, (const Json::Value::Self *)v16);
   Json::Value::Destroy((Json::Value::Self *)v16);
   return a1;
@@ -39319,7 +39319,7 @@ LABEL_14:
           v8 = v92 - 3;
           if ( v92 - 3 != (volatile int32_t *)(uintptr_t)(dword_213B808) && __sync_fetch_and_add(v92 - 1, 0xFFFFFFFF) <= 0 )
             g4_std::string::Rep::M_destroy((void *)v8);
-          Json::Value::opIndex((Json::Value::Self *)v70, "layout");
+          Json::Value::opIndex((Json::Value::Self *)v70, (char *)("layout"));
           sub_197EBA0(v78);
           v9 = v65;
           if ( *v65 == 0 )
@@ -39368,7 +39368,7 @@ LABEL_14:
           }
           v78[0] = 0;
 LABEL_22:
-          Json::Value::opIndex((Json::Value::Self *)v70, "promoted_game");
+          Json::Value::opIndex((Json::Value::Self *)v70, (char *)("promoted_game"));
           sub_197F230(v74);
           v10 = v65;
           if ( *v65 == 0 )
@@ -39492,9 +39492,9 @@ LABEL_28:
                 "boost::optional<T>::reference_type boost::optional<T>::get() [with T = PopUpsLib::PopUpConfig, boost::op"
                 "tional<T>::reference_type = PopUpsLib::PopUpConfig&]",
                 "this->is_initialized()");
-            v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v70, "animated");
+            v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v70, (char *)("animated"));
             v65[5] = Json::Value::asBool(v14);
-            v15 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v70, "dynamic_pricing");
+            v15 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v70, (char *)("dynamic_pricing"));
             Json::Value::Construct((Json::Value::Self *)&v120, v15);
             Json::Value::Construct(v72, 0);
             v16 = Json::Value::opNe((const char **)&v120, (const Json::Value::Self *)v72);
@@ -39508,9 +39508,9 @@ LABEL_28:
                   "boost::optional<T>::reference_type boost::optional<T>::get() [with T = PopUpsLib::PopUpConfig, boost::"
                   "optional<T>::reference_type = PopUpsLib::PopUpConfig&]",
                   "this->is_initialized()");
-              v39 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v120, "is_dynamic");
+              v39 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v120, (char *)("is_dynamic"));
               v65[6] = Json::Value::asBool(v39);
-              Json::Value::opIndex((Json::Value::Self *)&v120, "entry_id");
+              Json::Value::opIndex((Json::Value::Self *)&v120, (char *)("entry_id"));
               Json::Value::asString((Json::Value::Self *)&v69);
               if ( *v65 == 0 )
                 __assert2(
