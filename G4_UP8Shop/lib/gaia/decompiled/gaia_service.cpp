@@ -1614,7 +1614,7 @@ gaia::Self * gaia::JsonToBundleMap(gaia::Self *self, const Json::Value::Self *a2
   {
     do
     {
-      v4 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v16, v2);
+      v4 = (const Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v16, v2);
       Json::Value::Construct((Json::Value::Self *)v17, v4);
       v5 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v17, "identifier"));
       Json::Value::asString((Json::Value::Self *)v13, v5);

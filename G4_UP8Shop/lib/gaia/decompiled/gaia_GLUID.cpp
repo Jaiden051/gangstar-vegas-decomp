@@ -185,10 +185,10 @@ int gaia::GLUID::Deserialize(int *a1, int a2)
     a1[4] = 0;
     if ( Json::Value::isMember((Json::Value::Self *)v53, "data") )
     {
-      v20 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v53, "data");
+      v20 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v53, (char *)("data"));
       if ( Json::Value::type(v20) == 4 )
       {
-        v21 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v53, "data"));
+        v21 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v53, (char *)("data")));
         Json::Value::asString((Json::Value::Self *)v52, v21);
         size = glwebtools::Codec::GetDecodedBase64DataSize((int *)v52, 0);
         ptr = (uint8_t *)(malloc(size));
@@ -206,10 +206,10 @@ int gaia::GLUID::Deserialize(int *a1, int a2)
         g4_std::string::Destroy(v52);
         if ( Json::Value::isMember((Json::Value::Self *)v53, "password") )
         {
-          v23 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v53, "password");
+          v23 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v53, (char *)("password"));
           if ( Json::Value::type(v23) == 4 )
           {
-            v24 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v53, "password"));
+            v24 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v53, (char *)("password")));
             Json::Value::asString((Json::Value::Self *)&v47, v24);
             DecodedBase64DataSize = glwebtools::Codec::GetDecodedBase64DataSize((int *)&v47, 0);
             v48 = malloc(DecodedBase64DataSize);
@@ -228,26 +228,26 @@ int gaia::GLUID::Deserialize(int *a1, int a2)
             g4_std::string::Destroy(&v47);
             if ( Json::Value::isMember((Json::Value::Self *)v53, "ver") )
             {
-              v25 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v53, "ver");
+              v25 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v53, (char *)("ver"));
               if ( Json::Value::type(v25) == 1 )
               {
-                v26 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v53, "ver");
+                v26 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v53, (char *)("ver"));
                 *a1 = Json::Value::asInt(v26);
                 if ( Json::Value::isMember((Json::Value::Self *)v53, "gen") )
                 {
-                  v27 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v53, "gen");
+                  v27 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v53, (char *)("gen"));
                   v45 = 0;
                   if ( Json::Value::type(v27) == 1 )
                   {
-                    v28 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v53, "gen");
+                    v28 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v53, (char *)("gen"));
                     a1[7] = Json::Value::asInt(v28);
                     sub_1938F10((int)(uintptr_t)(a1 + 5), (char *)&unk_1B15112);
                     if ( Json::Value::isMember((Json::Value::Self *)v53, "pck_name") )
                     {
-                      v29 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v53, "pck_name");
+                      v29 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v53, (char *)("pck_name"));
                       if ( Json::Value::type(v29) != 4 )
                         goto LABEL_2;
-                      v30 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v53, "pck_name"));
+                      v30 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v53, (char *)("pck_name")));
                       Json::Value::asString((Json::Value::Self *)v50, v30);
                       g4_std::string::assign_str(a1 + 5, v50);
                       g4_std::string::Destroy(v50);
@@ -256,11 +256,11 @@ int gaia::GLUID::Deserialize(int *a1, int a2)
                     v45 = 1;
                     if ( Json::Value::isMember((Json::Value::Self *)v53, "time") )
                     {
-                      v31 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v53, "time");
+                      v31 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v53, (char *)("time"));
                       v45 = 0;
                       if ( Json::Value::type(v31) == 4 )
                       {
-                        v32 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v53, "time"));
+                        v32 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v53, (char *)("time")));
                         Json::Value::asString((Json::Value::Self *)v51, v32);
                         g4_std::string::assign_str(a1 + 8, v51);
                         g4_std::string::Destroy(v51);

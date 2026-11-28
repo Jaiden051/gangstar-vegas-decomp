@@ -4606,7 +4606,7 @@ glwebtools::Json::Value::Self * glwebtools::Json::Path::make(glwebtools::Json::P
       glwebtools::Json::Value::isArray(a2);
       v6 = *(uint32_t *)(i + 4);
       i += 12;
-      a2 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(a2, v6);
+      a2 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex_ea13fa890(a2, v6);
       if ( *((uint32_t *)self + 1) == i )
         return a2;
     }
@@ -4629,7 +4629,7 @@ glwebtools::Json::Value::Self * glwebtools::Json::Value::append(glwebtools::Json
   glwebtools::Json::Value::Self *v3;
 
   v2 = glwebtools::Json::Value::size(self);
-  v3 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(self, v2);
+  v3 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex_ea13fa890(self, v2);
   return glwebtools::Json::Value::opAssign(v3, a2);
 }
 
@@ -4778,7 +4778,7 @@ int glwebtools::Json::Value::resize(glwebtools::Json::Value::Self *self, unsigne
   if ( a2 == 0 )
     return (int)(uintptr_t)(glwebtools::Json::Value::clear(self));
   if ( v13 < a2 )
-    return (int)(uintptr_t)(glwebtools::Json::Value::opIndex(self, a2 - 1));
+    return (int)(uintptr_t)(glwebtools::Json::Value::opIndex_ea13fa890(self, a2 - 1));
   for ( i = a2; v13 > i; ++i )
   {
     glwebtools::Json::Value::CZString::Construct((glwebtools::Json::Value::CZString::Self *)v15, i);
@@ -8801,7 +8801,7 @@ int glwebtools::Json::Reader::readArray(void **a1)
     {
       v11 = v2++;
       v3 = (glwebtools::Json::Value::Self *)glwebtools::Json::Reader::currentValue((glwebtools::Json::Reader::Self *)a1);
-      *(uint32_t *)&v14[1] = (uint32_t)(uintptr_t)(glwebtools::Json::Value::opIndex(v3, v11));
+      *(uint32_t *)&v14[1] = (uint32_t)(uintptr_t)(glwebtools::Json::Value::opIndex_ea13fa890(v3, v11));
       g4_std::deque_glwebtools_Json_Value_766a9a::push_back(
         (std::deque<glwebtools::Json::Value::Self *> *)a1,
         (glwebtools::Json::Value::Self *const *)&v14[1]);

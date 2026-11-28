@@ -1316,15 +1316,15 @@ Json::Value::Self * gaia::Gaia::InternalInitialize(gaia::BaseServiceManager::Sel
     v30[15] = 0;
     v30[16] = 0;
     Json::Value::Construct((int)(uintptr_t)(v60), a2);
-    v31 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v30 + 3), "clientID");
+    v31 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v30 + 3), (char *)("clientID"));
     Json::Value::opAssign(v31, (const Json::Value::Self *)v60);
     Json::Value::Destroy((Json::Value::Self *)v60);
     Json::Value::Construct((int)(uintptr_t)(v61), a3);
-    v32 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v30 + 3), "dataCenterName");
+    v32 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v30 + 3), (char *)("dataCenterName"));
     Json::Value::opAssign(v32, (const Json::Value::Self *)v61);
     Json::Value::Destroy((Json::Value::Self *)v61);
     Json::Value::Construct((int)(uintptr_t)(v62), a4);
-    v33 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v30 + 3), "dataCenterCountry");
+    v33 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v30 + 3), (char *)("dataCenterCountry"));
     Json::Value::opAssign(v33, (const Json::Value::Self *)v62);
     Json::Value::Destroy((Json::Value::Self *)v62);
     Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(desta));
@@ -1665,7 +1665,7 @@ LABEL_3:
   v10[15] = 0;
   v10[16] = 0;
   Json::Value::Construct((int)(uintptr_t)(v17), a2);
-  v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), "clientID");
+  v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), (char *)("clientID"));
   Json::Value::opAssign(v11, (const Json::Value::Self *)v17);
   Json::Value::Destroy((Json::Value::Self *)v17);
   Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v14));
@@ -5782,14 +5782,14 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
   v3 = a3[2];
   if ( v3 == 3509 )
   {
-    v351 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "unsubscribe");
+    v351 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("unsubscribe"));
     v352 = Json::Value::asBool(v351);
     v612 = (Json::Value::Self *)(a3 + 3);
     if ( v352 != 0 )
     {
-      v353 = (int)(uintptr_t)(Json::Value::opIndex(v612, "listName"));
+      v353 = (int)(uintptr_t)(Json::Value::opIndex(v612, (char *)("listName")));
       Json::Value::asString((Json::Value::Self *)&v976, v353);
-      v354 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+      v354 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
       v355 = Json::Value::asInt(v354);
       Instance = gaia::Gaia::GetInstance();
       LOBYTE(v357) = gaia::Gaia_Hermes::UnSubscribeFromList(*(gaia::Gaia::Self **)(Instance + 572), v355, &v976, 0, 0, 0);
@@ -5798,9 +5798,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     }
     else
     {
-      v598 = (int)(uintptr_t)(Json::Value::opIndex(v612, "listName"));
+      v598 = (int)(uintptr_t)(Json::Value::opIndex(v612, (char *)("listName")));
       Json::Value::asString((Json::Value::Self *)&v977, v598);
-      v599 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+      v599 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
       v600 = Json::Value::asInt(v599);
       v601 = gaia::Gaia::GetInstance();
       LOBYTE(v602) = gaia::Gaia_Hermes::SubscribeToList(*(gaia::Gaia::Self **)(v601 + 572), v600, &v977, 0, 0, 0);
@@ -5812,16 +5812,16 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
   {
     if ( v3 == 2005 )
     {
-      v358 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "offset");
+      v358 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("offset"));
       v681 = (Json::Value::Self *)Json::Value::asInt(v358);
-      v359 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "limit");
+      v359 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("limit"));
       v741 = (Json::Value::Self *)Json::Value::asInt(v359);
-      v360 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "isAscendent");
+      v360 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("isAscendent"));
       v801 = Json::Value::asBool(v360);
       v843 = (Json::Value::Self *)a3[7];
-      v361 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "leaderboard_name"));
+      v361 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("leaderboard_name")));
       Json::Value::asString((Json::Value::Self *)&v979, v361);
-      v362 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+      v362 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
       v363 = Json::Value::asInt(v362);
       v364 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia_Olympus::RetrieveFriendLeaderboard(
@@ -5842,7 +5842,7 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       if ( v3 == 1014 )
       {
         v629 = (Json::Value::Self *)a3[7];
-        v190 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v190 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v191 = Json::Value::asInt(v190);
         v192 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Seshat::ListMatchers(
@@ -5857,19 +5857,19 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       {
         if ( v3 == 1005 )
         {
-          v76 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "visibility");
+          v76 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("visibility"));
           v709 = (Json::Value::Self *)Json::Value::asInt(v76);
-          v77 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "forUsername"));
+          v77 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("forUsername")));
           Json::Value::asString((Json::Value::Self *)&v939, v77);
-          v78 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "forCredentials");
+          v78 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("forCredentials"));
           v774 = (gaia::Gaia::Self *)Json::Value::asInt(v78);
-          v79 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+          v79 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
           v825 = (Json::Value::Self *)Json::Value::asInt(v79);
-          v80 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "data"));
+          v80 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("data")));
           Json::Value::asString((Json::Value::Self *)&v938, v80);
-          v81 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "Etag"));
+          v81 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("Etag")));
           Json::Value::asString((Json::Value::Self *)&v937, v81);
-          v82 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "key"));
+          v82 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("key")));
           Json::Value::asString((Json::Value::Self *)&v936, v82);
           v861 = gaia::Gaia::GetInstance();
           LOBYTE(v83) = gaia::Gaia_Seshat::PutDataCheckEtag(
@@ -5894,7 +5894,7 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         {
           if ( v3 == 1009 )
           {
-            v344 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+            v344 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
             v345 = Json::Value::asInt(v344);
             v346 = gaia::Gaia::GetInstance();
             Matches = (Json::Value::Self *)gaia::Gaia_Seshat::DeleteProfile(*(gaia::Gaia::Self **)(v346 + 568), v345, 0, 0, 0);
@@ -5904,14 +5904,14 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
             if ( v3 == 1012 )
             {
               v742 = (Json::Value::Self *)a3[8];
-              v380 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "limit");
+              v380 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("limit"));
               v802 = (gaia::Gaia::Self *)Json::Value::asUInt(v380);
-              v381 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "include_fields"));
+              v381 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("include_fields")));
               Json::Value::asString((Json::Value::Self *)&v962, v381);
-              v382 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "matcherName"));
+              v382 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("matcherName")));
               Json::Value::asString((Json::Value::Self *)&v961, v382);
               v844 = (Json::Value::Self *)a3[7];
-              v383 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+              v383 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
               v872 = Json::Value::asInt(v383);
               v384 = gaia::Gaia::GetInstance();
               Matches = (Json::Value::Self *)gaia::Gaia_Seshat::GetMatches(
@@ -5930,9 +5930,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
             }
             else if ( v3 > 1012 )
             {
-              v385 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "matcherName"));
+              v385 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("matcherName")));
               Json::Value::asString((Json::Value::Self *)&v963, v385);
-              v386 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+              v386 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
               v642 = (Json::Value::Self *)Json::Value::asInt(v386);
               v387 = gaia::Gaia::GetInstance();
               LOBYTE(v388) = gaia::Gaia_Seshat::DeleteMatcher(*(gaia::Gaia::Self **)(v387 + 568), (int)(uintptr_t)(v642), &v963, 0, 0, 0);
@@ -5941,11 +5941,11 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
             }
             else if ( v3 == 1011 )
             {
-              v375 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "condition"));
+              v375 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("condition")));
               Json::Value::asString((Json::Value::Self *)&v960, v375);
-              v376 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "matcherName"));
+              v376 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("matcherName")));
               Json::Value::asString((Json::Value::Self *)&v959, v376);
-              v377 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+              v377 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
               v641 = (Json::Value::Self *)Json::Value::asInt(v377);
               v378 = gaia::Gaia::GetInstance();
               LOBYTE(v379) = gaia::Gaia_Seshat::CreateMatcher(
@@ -5963,16 +5963,16 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
           }
           else if ( v3 == 1007 )
           {
-            v338 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "operation"));
+            v338 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("operation")));
             Json::Value::asString((Json::Value::Self *)&v953, v338);
-            v339 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "selector"));
+            v339 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("selector")));
             Json::Value::asString((Json::Value::Self *)&v952, v339);
-            v340 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "forCredential"));
+            v340 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("forCredential")));
             Json::Value::asString((Json::Value::Self *)&v951, v340);
-            v341 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "visibility");
+            v341 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("visibility"));
             v739 = (Json::Value::Self *)Json::Value::asInt(v341);
-            v800 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "profile");
-            v342 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+            v800 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("profile"));
+            v342 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
             v842 = (Json::Value::Self *)Json::Value::asInt(v342);
             v343 = gaia::Gaia::GetInstance();
             Matches = (Json::Value::Self *)gaia::Gaia_Seshat::SetProfile(
@@ -5993,17 +5993,17 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
           }
           else if ( v3 <= 1007 )
           {
-            v333 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "forUsername"));
+            v333 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("forUsername")));
             Json::Value::asString((Json::Value::Self *)&v942, v333);
-            v334 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "forCredentials");
+            v334 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("forCredentials"));
             v738 = (Json::Value::Self *)Json::Value::asInt(v334);
-            v335 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+            v335 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
             v799 = (gaia::Gaia::Self *)Json::Value::asInt(v335);
             v841 = (Json::Value::Self *)a3[16];
             v871 = a3[15];
-            v336 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "Etag"));
+            v336 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("Etag")));
             Json::Value::asString((Json::Value::Self *)&v941, v336);
-            v337 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "key"));
+            v337 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("key")));
             Json::Value::asString((Json::Value::Self *)&v940, v337);
             v883 = gaia::Gaia::GetInstance();
             Matches = (Json::Value::Self *)gaia::Gaia_Seshat::GetDataCheckEtag(
@@ -6024,14 +6024,14 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
           }
           else
           {
-            v69 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "selector"));
+            v69 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("selector")));
             Json::Value::asString((Json::Value::Self *)&v956, v69);
-            v70 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "include_fields"));
+            v70 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("include_fields")));
             Json::Value::asString((Json::Value::Self *)&v955, v70);
-            v71 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "forCredential"));
+            v71 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("forCredential")));
             Json::Value::asString((Json::Value::Self *)&v954, v71);
             v708 = (Json::Value::Self *)a3[7];
-            v72 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+            v72 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
             v773 = (gaia::Gaia::Self *)Json::Value::asInt(v72);
             v73 = gaia::Gaia::GetInstance();
             Matches = (Json::Value::Self *)gaia::Gaia_Seshat::GetProfile(
@@ -6051,17 +6051,17 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         }
         else if ( v3 == 1001 )
         {
-          v119 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "visibility");
+          v119 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("visibility"));
           v714 = (Json::Value::Self *)Json::Value::asInt(v119);
-          v120 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "forUsername"));
+          v120 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("forUsername")));
           Json::Value::asString((Json::Value::Self *)&v945, v120);
-          v121 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "forCredentials");
+          v121 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("forCredentials"));
           v779 = (gaia::Gaia::Self *)Json::Value::asInt(v121);
-          v122 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+          v122 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
           v828 = (Json::Value::Self *)Json::Value::asInt(v122);
-          v123 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "data"));
+          v123 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("data")));
           Json::Value::asString((Json::Value::Self *)&v944, v123);
-          v124 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "key"));
+          v124 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("key")));
           Json::Value::asString((Json::Value::Self *)&v943, v124);
           v862 = gaia::Gaia::GetInstance();
           LOBYTE(v125) = gaia::Gaia_Seshat::PutData(
@@ -6084,15 +6084,15 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         {
           if ( v3 == 1003 )
           {
-            v491 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "forUsername"));
+            v491 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("forUsername")));
             Json::Value::asString((Json::Value::Self *)&v949, v491);
-            v492 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "forCredentials");
+            v492 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("forCredentials"));
             v689 = (Json::Value::Self *)Json::Value::asInt(v492);
-            v493 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+            v493 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
             v753 = (Json::Value::Self *)Json::Value::asInt(v493);
             v811 = (int *)a3[16];
             v850 = (void **)a3[15];
-            v494 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "key"));
+            v494 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("key")));
             Json::Value::asString((Json::Value::Self *)&v948, v494);
             v495 = gaia::Gaia::GetInstance();
             LOBYTE(v496) = gaia::Gaia_Seshat::DeprecatedGetData(
@@ -6114,9 +6114,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
           {
             v754 = (void **)a3[15];
             v690 = (int *)a3[16];
-            v497 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "janusToken"));
+            v497 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("janusToken")));
             Json::Value::asString((Json::Value::Self *)&v947, v497);
-            v498 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "key"));
+            v498 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("key")));
             Json::Value::asString((Json::Value::Self *)&v946, v498);
             v499 = gaia::Gaia::GetInstance();
             Matches = gaia::Gaia_Seshat::GetData(*(gaia::Gaia_Seshat::Self **)(v499 + 568), &v946, &v947, v754, v690, 0, 0, 0);
@@ -6125,9 +6125,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
           }
           else
           {
-            v487 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+            v487 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
             v655 = (Json::Value::Self *)Json::Value::asInt(v487);
-            v488 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "key"));
+            v488 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("key")));
             Json::Value::asString((Json::Value::Self *)&v950, v488);
             v489 = gaia::Gaia::GetInstance();
             LOBYTE(v490) = gaia::Gaia_Seshat::DeleteData(*(gaia::Gaia::Self **)(v489 + 568), &v950, (int)(uintptr_t)(v655), 0, 0, 0);
@@ -6137,7 +6137,7 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         }
         else if ( v3 == 501 )
         {
-          v184 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "clientID"));
+          v184 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("clientID")));
           Json::Value::asString((Json::Value::Self *)&v932, v184);
           v185 = (gaia::Gaia::Self *)gaia::Gaia::GetInstance();
           Matches = gaia::Gaia::InternalInitialize(v185, &v932, (int)(uintptr_t)(&v892), 0, 0, 0);
@@ -6145,11 +6145,11 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         }
         else if ( v3 == 502 )
         {
-          v24 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "dataCenterCountry"));
+          v24 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("dataCenterCountry")));
           Json::Value::asString((Json::Value::Self *)&v935, v24);
-          v25 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "dataCenterName"));
+          v25 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("dataCenterName")));
           Json::Value::asString((Json::Value::Self *)&v934, v25);
-          v26 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "clientID"));
+          v26 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("clientID")));
           Json::Value::asString((Json::Value::Self *)&v933, v26);
           v27 = (gaia::BaseServiceManager::Self ***)gaia::Gaia::GetInstance();
           Matches = gaia::Gaia::InternalInitialize(v27, &v933, &v934, &v935, (int)(uintptr_t)(&v892), 0, 0, 0);
@@ -6160,7 +6160,7 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else if ( v3 == 1023 )
       {
-        v135 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "newProfileField");
+        v135 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("newProfileField"));
         gaia::Gaia::GetInstance();
         StandardUserProfile = (gaia::UserProfile::Self *)gaia::Gaia_Seshat::GetStandardUserProfile();
         Matches = (Json::Value::Self *)gaia::UserProfile::SetProfileField(StandardUserProfile, v135, 4, 0, 0, 0);
@@ -6169,18 +6169,18 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       {
         if ( v3 == 2001 )
         {
-          v195 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "for_entry_id"));
+          v195 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("for_entry_id")));
           Json::Value::asString((Json::Value::Self *)&v996, v195);
-          v196 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "limit");
+          v196 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("limit"));
           v722 = (Json::Value::Self *)Json::Value::asInt(v196);
-          v197 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "offset");
+          v197 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("offset"));
           v786 = (gaia::Gaia::Self *)Json::Value::asInt(v197);
-          v198 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "isAscendent");
+          v198 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("isAscendent"));
           v832 = Json::Value::asBool(v198);
           v864 = a3[7];
-          v199 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "leaderboard_name"));
+          v199 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("leaderboard_name")));
           Json::Value::asString((Json::Value::Self *)&v995, v199);
-          v200 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+          v200 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
           v880 = Json::Value::asInt(v200);
           v201 = gaia::Gaia::GetInstance();
           Matches = (Json::Value::Self *)gaia::Gaia_Olympus::RetriveTopOfLeaderboard(
@@ -6202,14 +6202,14 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         {
           if ( v3 == 2003 )
           {
-            v560 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "limit");
+            v560 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("limit"));
             v698 = (Json::Value::Self *)Json::Value::asInt(v560);
-            v561 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "isAscendent");
+            v561 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("isAscendent"));
             v761 = Json::Value::asBool(v561);
             v817 = (gaia::Gaia::Self *)a3[7];
-            v562 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "leaderboard_name"));
+            v562 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("leaderboard_name")));
             Json::Value::asString((Json::Value::Self *)&v978, v562);
-            v563 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+            v563 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
             v564 = Json::Value::asInt(v563);
             v565 = gaia::Gaia::GetInstance();
             Matches = (Json::Value::Self *)gaia::Gaia_Olympus::RetrieveLeaderboardAroundCurrentUser(
@@ -6226,16 +6226,16 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
           }
           else if ( v3 <= 2003 )
           {
-            v566 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "limit");
+            v566 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("limit"));
             v762 = (Json::Value::Self *)Json::Value::asInt(v566);
-            v567 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "isAscendent");
+            v567 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("isAscendent"));
             v818 = Json::Value::asBool(v567);
-            v568 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "entry_name"));
+            v568 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("entry_name")));
             Json::Value::asString((Json::Value::Self *)&v993, v568);
             v855 = (Json::Value::Self *)a3[7];
-            v569 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "leaderboard_name"));
+            v569 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("leaderboard_name")));
             Json::Value::asString((Json::Value::Self *)&v992, v569);
-            v570 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+            v570 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
             v876 = Json::Value::asInt(v570);
             v571 = gaia::Gaia::GetInstance();
             Matches = (Json::Value::Self *)gaia::Gaia_Olympus::RetrieveLeaderboardAroundArbitraryEntry(
@@ -6254,9 +6254,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
           }
           else
           {
-            v557 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "leaderboard_name"));
+            v557 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("leaderboard_name")));
             Json::Value::asString((Json::Value::Self *)&v994, v557);
-            v558 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+            v558 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
             v661 = (Json::Value::Self *)Json::Value::asInt(v558);
             v559 = gaia::Gaia::GetInstance();
             Matches = (Json::Value::Self *)gaia::Gaia_Olympus::ClearLeaderboard(
@@ -6290,12 +6290,12 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else if ( v3 == 1018 )
       {
-        v137 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "include_fields"));
+        v137 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("include_fields")));
         Json::Value::asString((Json::Value::Self *)&v958, v137);
-        v138 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "credentials"));
+        v138 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("credentials")));
         Json::Value::asString((Json::Value::Self *)&v957, v138);
         v716 = (Json::Value::Self *)a3[7];
-        v139 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v139 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v781 = (gaia::Gaia::Self *)Json::Value::asInt(v139);
         v140 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Seshat::GetBatchProfiles(
@@ -6314,11 +6314,11 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       {
         if ( v3 == 1021 )
         {
-          v503 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "selector"));
+          v503 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("selector")));
           Json::Value::asString((Json::Value::Self *)&v964, v503);
-          v504 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "visibility");
+          v504 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("visibility"));
           v691 = (Json::Value::Self *)Json::Value::asInt(v504);
-          v656 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "newProfile");
+          v656 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("newProfile"));
           gaia::Gaia::GetInstance();
           v505 = (gaia::UserProfile::Self *)gaia::Gaia_Seshat::GetStandardUserProfile();
           Matches = (Json::Value::Self *)gaia::UserProfile::UpdateProfile(v505, v656, 0, 0, 0, (int)(uintptr_t)(v691), (int)(uintptr_t)(&v964));
@@ -6326,11 +6326,11 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         }
         else if ( v3 > 1021 )
         {
-          v506 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "selector"));
+          v506 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("selector")));
           Json::Value::asString((Json::Value::Self *)&v965, v506);
-          v507 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "visibility");
+          v507 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("visibility"));
           v692 = (Json::Value::Self *)Json::Value::asInt(v507);
-          v657 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "newProfile");
+          v657 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("newProfile"));
           gaia::Gaia::GetInstance();
           v508 = (gaia::UserProfile::Self *)gaia::Gaia_Seshat::GetStandardUserProfile();
           Matches = (Json::Value::Self *)gaia::UserProfile::MergeProfile(v508, v657, 0, 0, 0, (int)(uintptr_t)(v692), (int)(uintptr_t)(&v965));
@@ -6338,7 +6338,7 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         }
         else if ( v3 == 1020 )
         {
-          v500 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+          v500 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
           v501 = Json::Value::asInt(v500);
           gaia::Gaia::GetInstance();
           v502 = (gaia::UserProfile::Self *)gaia::Gaia_Seshat::GetStandardUserProfile();
@@ -6347,9 +6347,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else if ( v3 == 1016 )
       {
-        v636 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "visibility");
-        v679 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "selector");
-        v317 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v636 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("visibility"));
+        v679 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("selector"));
+        v317 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v318 = Json::Value::asInt(v317);
         v319 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Seshat::SetProfileVisibilitySelector(
@@ -6364,8 +6364,8 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else if ( v3 <= 1016 )
       {
-        v635 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "visibility");
-        v314 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v635 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("visibility"));
+        v314 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v315 = Json::Value::asInt(v314);
         v316 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Seshat::SetProfileVisibility(
@@ -6380,7 +6380,7 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       else
       {
         v614 = (Json::Value::Self *)a3[7];
-        v18 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v18 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v19 = Json::Value::asInt(v18);
         v20 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Seshat::GetProfileVisibility(
@@ -6394,13 +6394,13 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     }
     else if ( v3 == 2516 )
     {
-      v179 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "scopes"));
+      v179 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("scopes")));
       Json::Value::asString((Json::Value::Self *)&v917, v179);
-      v180 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "credentialsToLinkTo");
+      v180 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("credentialsToLinkTo"));
       v674 = (Json::Value::Self *)Json::Value::asInt(v180);
-      v181 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+      v181 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
       v720 = (Json::Value::Self *)Json::Value::asInt(v181);
-      v182 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "username"));
+      v182 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("username")));
       Json::Value::asString((Json::Value::Self *)&v916, v182);
       v183 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia::AddPermission(v183, (uint32_t *)(&v916), (int)(uintptr_t)(v720), (int)(uintptr_t)(v674), &v917, 0, 0, 0);
@@ -6411,11 +6411,11 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     {
       if ( v3 == 3501 )
       {
-        v167 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "transport");
+        v167 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("transport"));
         v673 = (Json::Value::Self *)Json::Value::asInt(v167);
-        v168 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "endpoint"));
+        v168 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("endpoint")));
         Json::Value::asString((Json::Value::Self *)&v966, v168);
-        v169 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v169 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v627 = (Json::Value::Self *)Json::Value::asInt(v169);
         v170 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Hermes::RegisterEndpoint(
@@ -6432,12 +6432,12 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       {
         if ( v3 == 3505 )
         {
-          v234 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "deleteAfterRetrieval");
+          v234 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("deleteAfterRetrieval"));
           v726 = Json::Value::asBool(v234);
           v632 = (Json::Value::Self *)a3[7];
-          v235 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "forTransport");
+          v235 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("forTransport"));
           v789 = (gaia::Gaia::Self *)Json::Value::asInt(v235);
-          v236 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+          v236 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
           v237 = Json::Value::asInt(v236);
           v238 = gaia::Gaia::GetInstance();
           Matches = (Json::Value::Self *)gaia::Gaia_Hermes::RetrieveMessages(
@@ -6454,11 +6454,11 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         {
           if ( v3 == 3507 )
           {
-            v531 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "msgid"));
+            v531 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("msgid")));
             Json::Value::asString((Json::Value::Self *)&v974, v531);
-            v532 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "forTransport");
+            v532 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("forTransport"));
             v695 = (Json::Value::Self *)Json::Value::asInt(v532);
-            v533 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+            v533 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
             v659 = (Json::Value::Self *)Json::Value::asInt(v533);
             v534 = gaia::Gaia::GetInstance();
             LOBYTE(v535) = gaia::Gaia_Hermes::DeleteMessage(
@@ -6474,14 +6474,14 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
           }
           else if ( v3 <= 3507 )
           {
-            v536 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "deleteAfterRetrieval");
+            v536 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("deleteAfterRetrieval"));
             v758 = Json::Value::asBool(v536);
             v814 = (gaia::Gaia::Self *)a3[7];
-            v537 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "msgid"));
+            v537 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("msgid")));
             Json::Value::asString((Json::Value::Self *)&v973, v537);
-            v538 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "forTransport");
+            v538 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("forTransport"));
             v853 = (Json::Value::Self *)Json::Value::asInt(v538);
-            v539 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+            v539 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
             v540 = Json::Value::asInt(v539);
             v541 = gaia::Gaia::GetInstance();
             Matches = (Json::Value::Self *)gaia::Gaia_Hermes::RetrieveMessage(
@@ -6498,11 +6498,11 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
           }
           else
           {
-            v527 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "msgids"));
+            v527 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("msgids")));
             Json::Value::asString((Json::Value::Self *)&v975, v527);
-            v528 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "forTransport");
+            v528 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("forTransport"));
             v694 = (Json::Value::Self *)Json::Value::asInt(v528);
-            v529 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+            v529 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
             v658 = (Json::Value::Self *)Json::Value::asInt(v529);
             v530 = gaia::Gaia::GetInstance();
             Matches = (Json::Value::Self *)gaia::Gaia_Hermes::DeleteAllMessages(
@@ -6518,26 +6518,26 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         }
         else if ( v3 == 3503 )
         {
-          v224 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "alert_kairos");
+          v224 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("alert_kairos"));
           v725 = Json::Value::asBool(v224);
-          v225 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "payload"));
+          v225 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("payload")));
           Json::Value::asString((Json::Value::Self *)&v970, v225);
           v788 = *(gaia::Gaia::Self **)(v970 - 12);
-          v226 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "payload"));
+          v226 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("payload")));
           Json::Value::asString((Json::Value::Self *)&v969, v226);
           v834 = (Json::Value::Self *)a3[15];
           v889 = v969;
-          v227 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "delay");
+          v227 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("delay"));
           v866 = Json::Value::asInt(v227);
-          v228 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "replace_label"));
+          v228 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("replace_label")));
           Json::Value::asString((Json::Value::Self *)&v968, v228);
-          v229 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "receiver_credential_type");
+          v229 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("receiver_credential_type"));
           v882 = Json::Value::asInt(v229);
-          v230 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "receiver_username"));
+          v230 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("receiver_username")));
           Json::Value::asString((Json::Value::Self *)&v967, v230);
-          v231 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "transport");
+          v231 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("transport"));
           v886 = Json::Value::asInt(v231);
-          v232 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+          v232 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
           v888 = Json::Value::asInt(v232);
           v233 = gaia::Gaia::GetInstance();
           Matches = (Json::Value::Self *)gaia::Gaia_Hermes::SendMessageToUser(
@@ -6562,9 +6562,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         }
         else if ( v3 <= 3503 )
         {
-          v220 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "transport");
+          v220 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("transport"));
           v631 = (Json::Value::Self *)Json::Value::asInt(v220);
-          v221 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+          v221 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
           v222 = Json::Value::asInt(v221);
           v223 = gaia::Gaia::GetInstance();
           Matches = (Json::Value::Self *)gaia::Gaia_Hermes::UnregisterDevices(
@@ -6577,15 +6577,15 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         }
         else
         {
-          v47 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "payload"));
+          v47 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("payload")));
           Json::Value::asString((Json::Value::Self *)&v972, v47);
           v704 = *(Json::Value::Self **)(v972 - 12);
-          v48 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "payload"));
+          v48 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("payload")));
           Json::Value::asString((Json::Value::Self *)&v971, v48);
           v860 = v971;
           v770 = (gaia::Gaia::Self *)a3[15];
-          v824 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "credentials");
-          v49 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+          v824 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("credentials"));
+          v49 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
           v878 = Json::Value::asInt(v49);
           v50 = gaia::Gaia::GetInstance();
           Matches = (Json::Value::Self *)gaia::Gaia_Hermes::SendMessageToMultipleUsers(
@@ -6605,10 +6605,10 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else if ( v3 == 2521 )
       {
-        v164 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "alias"));
+        v164 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("alias")));
         Json::Value::asString((Json::Value::Self *)&v910, v164);
         v672 = (Json::Value::Self *)a3[15];
-        v165 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v165 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v626 = (Json::Value::Self *)Json::Value::asInt(v165);
         v166 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia::FindUserByAlias(v166, (int)(uintptr_t)(v626), (int)(uintptr_t)(v672), (uint32_t *)(&v910), 0, 0, 0);
@@ -6619,27 +6619,27 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         switch ( v3 )
         {
           case 3002:
-            v476 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "serviceName");
+            v476 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("serviceName"));
             v477 = (char *)Json::Value::asCString(v476);
             g4_std::string::construct_from_cstr((int)(uintptr_t)(&v893), v477, (int)(uintptr_t)(&v890) + 1);
             a3[2] = gaia::Pandora::GetOpCode(&v893);
             g4_std::string::Destroy(&v893);
             v478 = a3[15];
-            v479 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "serviceName");
+            v479 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("serviceName"));
             v653 = (char *)Json::Value::asCString(v479);
             v480 = gaia::Gaia::GetInstance();
             Matches = (Json::Value::Self *)gaia::Gaia::GetServiceUrl(v480, v653, v478, 0, 0, 0);
             break;
           case 3003:
-            v481 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "serviceName");
+            v481 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("serviceName"));
             v482 = (char *)Json::Value::asCString(v481);
             g4_std::string::construct_from_cstr((int)(uintptr_t)(&v894), v482, (int)(uintptr_t)(&v890) + 2);
             a3[2] = gaia::Pandora::GetOpCode(&v894);
             g4_std::string::Destroy(&v894);
             v752 = (Json::Value::Self *)a3[15];
-            v483 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "serviceName");
+            v483 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("serviceName"));
             v654 = (char *)Json::Value::asCString(v483);
-            v484 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+            v484 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
             v485 = Json::Value::asInt(v484);
             v486 = gaia::Gaia::GetInstance();
             Matches = (Json::Value::Self *)gaia::Gaia::GetServiceUrl(v486, v485, v654, (int)(uintptr_t)(v752), 0, 0, 0);
@@ -6655,11 +6655,11 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else if ( v3 == 2519 )
       {
-        v287 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "scope"));
+        v287 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("scope")));
         Json::Value::asString((Json::Value::Self *)&v922, v287);
-        v288 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "refresh_token"));
+        v288 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("refresh_token")));
         Json::Value::asString((Json::Value::Self *)&v921, v288);
-        v289 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "grant_type"));
+        v289 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("grant_type")));
         Json::Value::asString((Json::Value::Self *)&v920, v289);
         v732 = (Json::Value::Self *)a3[15];
         v290 = gaia::Gaia::GetInstance();
@@ -6671,7 +6671,7 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       else if ( v3 > 2519 )
       {
         v633 = (Json::Value::Self *)a3[15];
-        v284 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v284 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v285 = Json::Value::asInt(v284);
         v286 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia::AddAlias(v286, v285, (int)(uintptr_t)(v633), 0, 0, 0);
@@ -6680,9 +6680,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       {
         v664 = (int *)a3[16];
         v701 = (void **)a3[15];
-        v21 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "nonce"));
+        v21 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("nonce")));
         Json::Value::asString((Json::Value::Self *)&v919, v21);
-        v22 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "token"));
+        v22 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("token")));
         Json::Value::asString((Json::Value::Self *)&v918, v22);
         v23 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia::EncryptToken(v23, (uint32_t *)(&v918), (uint32_t *)(&v919), v701, v664, 0, 0, 0);
@@ -6693,13 +6693,13 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     else if ( v3 == 2506 )
     {
       v713 = (Json::Value::Self *)a3[7];
-      v107 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "password2"));
+      v107 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("password2")));
       Json::Value::asString((Json::Value::Self *)&v898, v107);
-      v108 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "username2"));
+      v108 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("username2")));
       Json::Value::asString((Json::Value::Self *)&v897, v108);
-      v109 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType2");
+      v109 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType2"));
       v778 = (gaia::Gaia::Self *)Json::Value::asInt(v109);
-      v110 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType1");
+      v110 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType1"));
       v827 = (Json::Value::Self *)Json::Value::asInt(v110);
       v111 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia_Janus::CheckForConflictingCredentials(
@@ -6719,15 +6719,15 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     {
       if ( v3 == 2511 )
       {
-        v308 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "language"));
+        v308 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("language")));
         Json::Value::asString((Json::Value::Self *)&v909, v308);
-        v309 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "contact_address"));
+        v309 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("contact_address")));
         Json::Value::asString((Json::Value::Self *)&v908, v309);
-        v310 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "password"));
+        v310 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("password")));
         Json::Value::asString((Json::Value::Self *)&v907, v310);
-        v311 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "credentialType");
+        v311 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("credentialType"));
         v735 = (Json::Value::Self *)Json::Value::asInt(v311);
-        v312 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "username"));
+        v312 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("username")));
         Json::Value::asString((Json::Value::Self *)&v906, v312);
         v313 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia::CreateAccount(v313, (uint32_t *)(&v906), (int)(uintptr_t)(v735), &v907, &v908, &v909, 0, 0, 0);
@@ -6740,15 +6740,15 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       {
         if ( v3 == 2513 )
         {
-          v401 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "if_exists"));
+          v401 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("if_exists")));
           Json::Value::asString((Json::Value::Self *)&v914, v401);
-          v402 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "credentialsToLinkTo");
+          v402 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("credentialsToLinkTo"));
           v743 = (Json::Value::Self *)Json::Value::asInt(v402);
-          v403 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "credential_type");
+          v403 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("credential_type"));
           v803 = (gaia::Gaia::Self *)Json::Value::asInt(v403);
-          v404 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "password"));
+          v404 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("password")));
           Json::Value::asString((Json::Value::Self *)&v913, v404);
-          v405 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "username"));
+          v405 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("username")));
           Json::Value::asString((Json::Value::Self *)&v912, v405);
           v406 = gaia::Gaia::GetInstance();
           Matches = (Json::Value::Self *)gaia::Gaia::AddCredential(v406, (uint32_t *)(&v912), &v913, (int)(uintptr_t)(v803), (int)(uintptr_t)(v743), &v914, 0, 0, 0);
@@ -6758,9 +6758,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         }
         else if ( v3 < 2513 )
         {
-          v407 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+          v407 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
           v646 = (Json::Value::Self *)Json::Value::asInt(v407);
-          v408 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "username"));
+          v408 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("username")));
           Json::Value::asString((Json::Value::Self *)&v911, v408);
           v409 = gaia::Gaia::GetInstance();
           Matches = (Json::Value::Self *)gaia::Gaia::RetrievePassword(v409, (uint32_t *)(&v911), (int)(uintptr_t)(v646), 0, 0, 0);
@@ -6768,11 +6768,11 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         }
         else if ( v3 == 2515 )
         {
-          v397 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "credential_username"));
+          v397 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("credential_username")));
           Json::Value::asString((Json::Value::Self *)&v915, v397);
-          v398 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "credential_type");
+          v398 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("credential_type"));
           v684 = (Json::Value::Self *)Json::Value::asInt(v398);
-          v399 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "account_type");
+          v399 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("account_type"));
           v645 = (Json::Value::Self *)Json::Value::asInt(v399);
           v400 = gaia::Gaia::GetInstance();
           Matches = (Json::Value::Self *)gaia::Gaia_Janus::RemoveCredential(
@@ -6788,11 +6788,11 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else if ( v3 == 2508 )
       {
-        v304 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "credentialType");
+        v304 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("credentialType"));
         v678 = (Json::Value::Self *)Json::Value::asInt(v304);
-        v305 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "password"));
+        v305 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("password")));
         Json::Value::asString((Json::Value::Self *)&v905, v305);
-        v306 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "username"));
+        v306 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("username")));
         Json::Value::asString((Json::Value::Self *)&v904, v306);
         v307 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia::SendAuthentificate(v307, (uint32_t *)(&v904), &v905, (int)(uintptr_t)(v678), 0, 0, 0);
@@ -6802,11 +6802,11 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       else if ( v3 < 2508 )
       {
         v734 = (Json::Value::Self *)a3[7];
-        v300 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "password"));
+        v300 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("password")));
         Json::Value::asString((Json::Value::Self *)&v896, v300);
-        v301 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "username"));
+        v301 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("username")));
         Json::Value::asString((Json::Value::Self *)&v895, v301);
-        v302 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v302 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v796 = (gaia::Gaia::Self *)Json::Value::asInt(v302);
         v303 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Janus::GetCredentialListForAccount(
@@ -6823,15 +6823,15 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else if ( v3 == 2509 )
       {
-        v56 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "language"));
+        v56 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("language")));
         Json::Value::asString((Json::Value::Self *)&v926, v56);
-        v57 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "country"));
+        v57 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("country")));
         Json::Value::asString((Json::Value::Self *)&v925, v57);
-        v58 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "carrier"));
+        v58 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("carrier")));
         Json::Value::asString((Json::Value::Self *)&v924, v58);
-        v59 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "model"));
+        v59 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("model")));
         Json::Value::asString((Json::Value::Self *)&v923, v59);
-        v60 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v60 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v706 = (Json::Value::Self *)Json::Value::asInt(v60);
         v61 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia::SetDeviceInfo(v61, (int)(uintptr_t)(v706), (uint32_t *)(&v923), &v924, &v925, &v926, 0, 0, 0);
@@ -6843,9 +6843,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     }
     else if ( v3 == 2502 )
     {
-      v116 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+      v116 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
       v621 = (Json::Value::Self *)Json::Value::asInt(v116);
-      v117 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "serviceName"));
+      v117 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("serviceName")));
       Json::Value::asString((Json::Value::Self *)&v899, v117);
       v118 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia::Authorize(v118, &v899, (int)(uintptr_t)(v621), 0, 0, 0);
@@ -6855,13 +6855,13 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     {
       if ( v3 == 2504 )
       {
-        v455 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "password"));
+        v455 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("password")));
         Json::Value::asString((Json::Value::Self *)&v902, v455);
-        v456 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "username"));
+        v456 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("username")));
         Json::Value::asString((Json::Value::Self *)&v901, v456);
-        v457 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v457 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v750 = (Json::Value::Self *)Json::Value::asInt(v457);
-        v458 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "scope"));
+        v458 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("scope")));
         Json::Value::asString((Json::Value::Self *)&v900, v458);
         v810 = (gaia::Gaia::Self *)a3[15];
         v849 = (Json::Value::Self *)gaia::Gaia::GetInstance();
@@ -6882,9 +6882,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else if ( v3 <= 2504 )
       {
-        v460 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v460 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v650 = (Json::Value::Self *)Json::Value::asInt(v460);
-        v461 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "scope"));
+        v461 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("scope")));
         Json::Value::asString((Json::Value::Self *)&v903, v461);
         v688 = (Json::Value::Self *)a3[15];
         v462 = gaia::Gaia::GetInstance();
@@ -6908,21 +6908,21 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     else if ( v3 == 2007 )
     {
       v728 = (Json::Value::Self *)a3[15];
-      v256 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "expiration_duration"));
+      v256 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("expiration_duration")));
       Json::Value::asString((Json::Value::Self *)&v984, v256);
-      v257 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "expiration_date"));
+      v257 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("expiration_date")));
       Json::Value::asString((Json::Value::Self *)&v983, v257);
-      v258 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "replaceScoreIf"));
+      v258 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("replaceScoreIf")));
       Json::Value::asString((Json::Value::Self *)&v982, v258);
-      v259 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "isAscendent");
+      v259 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("isAscendent"));
       v791 = Json::Value::asBool(v259);
-      v260 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "score");
+      v260 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("score"));
       v836 = (Json::Value::Self *)Json::Value::asInt(v260);
-      v261 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "display_name"));
+      v261 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("display_name")));
       Json::Value::asString((Json::Value::Self *)&v981, v261);
-      v262 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "leaderboard_name"));
+      v262 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("leaderboard_name")));
       Json::Value::asString((Json::Value::Self *)&v980, v262);
-      v263 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+      v263 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
       v868 = Json::Value::asInt(v263);
       v264 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia_Olympus::PostEntry(
@@ -6948,25 +6948,25 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     else if ( v3 < 2007 )
     {
       v727 = (Json::Value::Self *)a3[15];
-      v245 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "expiration_duration"));
+      v245 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("expiration_duration")));
       Json::Value::asString((Json::Value::Self *)&v991, v245);
-      v246 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "expiration_date"));
+      v246 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("expiration_date")));
       Json::Value::asString((Json::Value::Self *)&v990, v246);
-      v247 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "replaceScoreIf"));
+      v247 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("replaceScoreIf")));
       Json::Value::asString((Json::Value::Self *)&v989, v247);
-      v248 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "isAscendent");
+      v248 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("isAscendent"));
       v790 = Json::Value::asBool(v248);
-      v249 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "score");
+      v249 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("score"));
       v835 = (Json::Value::Self *)Json::Value::asInt(v249);
-      v250 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "display_name"));
+      v250 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("display_name")));
       Json::Value::asString((Json::Value::Self *)&v988, v250);
-      v251 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "entry_name"));
+      v251 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("entry_name")));
       Json::Value::asString((Json::Value::Self *)&v987, v251);
-      v252 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "for_credential"));
+      v252 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("for_credential")));
       Json::Value::asString((Json::Value::Self *)&v986, v252);
-      v253 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "leaderboard_name"));
+      v253 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("leaderboard_name")));
       Json::Value::asString((Json::Value::Self *)&v985, v253);
-      v254 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+      v254 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
       v867 = Json::Value::asInt(v254);
       v255 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia_Olympus::PostArbitraryEntry(
@@ -6995,14 +6995,14 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     }
     else if ( v3 == 2501 )
     {
-      v239 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "scope");
+      v239 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("scope"));
       if ( Json::Value::isNull(v239) )
       {
-        v240 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "password"));
+        v240 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("password")));
         Json::Value::asString((Json::Value::Self *)&v928, v240);
-        v241 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "username"));
+        v241 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("username")));
         Json::Value::asString((Json::Value::Self *)&v927, v241);
-        v242 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v242 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v243 = Json::Value::asInt(v242);
         v244 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia::Login(v244, v243, &v927, &v928, 0, 0, 0);
@@ -7011,13 +7011,13 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else
       {
-        v607 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "scope"));
+        v607 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("scope")));
         Json::Value::asString((Json::Value::Self *)&v931, v607);
-        v608 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "password"));
+        v608 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("password")));
         Json::Value::asString((Json::Value::Self *)&v930, v608);
-        v609 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "username"));
+        v609 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("username")));
         Json::Value::asString((Json::Value::Self *)&v929, v609);
-        v610 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v610 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v765 = (Json::Value::Self *)Json::Value::asInt(v610);
         v611 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia::Login(v611, (int)(uintptr_t)(v765), &v929, &v930, &v931, 0, 0, 0);
@@ -7029,10 +7029,10 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
   }
   else if ( v3 == 4031 )
   {
-    v372 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "eventId"));
+    v372 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("eventId")));
     Json::Value::asString((Json::Value::Self *)&v1070, v372);
     v682 = (Json::Value::Self *)a3[7];
-    v373 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+    v373 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
     v640 = (Json::Value::Self *)Json::Value::asInt(v373);
     v374 = gaia::Gaia::GetInstance();
     Matches = (Json::Value::Self *)gaia::Gaia_Osiris::ShowEvent(
@@ -7049,12 +7049,12 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
   {
     if ( v3 == 4014 )
     {
-      v347 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetUsername"));
+      v347 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetUsername")));
       Json::Value::asString((Json::Value::Self *)&v1021, v347);
-      v348 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetAccountType");
+      v348 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetAccountType"));
       v680 = (Json::Value::Self *)Json::Value::asInt(v348);
       v740 = (Json::Value::Self *)a3[7];
-      v349 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+      v349 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
       v637 = (Json::Value::Self *)Json::Value::asInt(v349);
       v350 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia_Osiris::GetProfile(
@@ -7072,14 +7072,14 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     {
       if ( v3 == 4023 )
       {
-        v171 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetUsername"));
+        v171 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetUsername")));
         Json::Value::asString((Json::Value::Self *)&v1044, v171);
-        v172 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetAccountType");
+        v172 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetAccountType"));
         v719 = (Json::Value::Self *)Json::Value::asInt(v172);
-        v173 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_id"));
+        v173 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_id")));
         Json::Value::asString((Json::Value::Self *)&v1043, v173);
         v784 = (gaia::Gaia::Self *)a3[7];
-        v174 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v174 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v831 = (Json::Value::Self *)Json::Value::asInt(v174);
         v175 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Osiris::MembershipCheck(
@@ -7099,16 +7099,16 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       {
         if ( v3 == 4027 )
         {
-          v277 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "owners");
+          v277 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("owners"));
           v731 = Json::Value::asBool(v277);
-          v278 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "offset");
+          v278 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("offset"));
           v794 = (gaia::Gaia::Self *)Json::Value::asInt(v278);
-          v279 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "limit");
+          v279 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("limit"));
           v837 = (Json::Value::Self *)Json::Value::asInt(v279);
-          v280 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_id"));
+          v280 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_id")));
           Json::Value::asString((Json::Value::Self *)&v1053, v280);
           v869 = a3[7];
-          v281 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+          v281 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
           v282 = Json::Value::asInt(v281);
           v283 = gaia::Gaia::GetInstance();
           Matches = (Json::Value::Self *)gaia::Gaia_Osiris::ListGroupMembers(
@@ -7129,24 +7129,24 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
           if ( v3 == 4029 )
           {
             v763 = (Json::Value::Self *)a3[8];
-            v575 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "tournamentObj"));
+            v575 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("tournamentObj")));
             Json::Value::asString((Json::Value::Self *)&v1068, v575);
-            v576 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_id"));
+            v576 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_id")));
             Json::Value::asString((Json::Value::Self *)&v1067, v576);
-            v577 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "endDate"));
+            v577 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("endDate")));
             Json::Value::asString((Json::Value::Self *)&v1066, v577);
-            v578 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "startDate"));
+            v578 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("startDate")));
             Json::Value::asString((Json::Value::Self *)&v1065, v578);
-            v579 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "event_category"));
+            v579 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("event_category")));
             Json::Value::asString((Json::Value::Self *)&v1064, v579);
-            v580 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "event_description"));
+            v580 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("event_description")));
             Json::Value::asString((Json::Value::Self *)&v1063, v580);
-            v581 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "event_name"));
+            v581 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("event_name")));
             Json::Value::asString((Json::Value::Self *)&v1062, v581);
-            v582 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "eventId"));
+            v582 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("eventId")));
             Json::Value::asString((Json::Value::Self *)&v1061, v582);
             v819 = (gaia::Gaia::Self *)a3[7];
-            v583 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+            v583 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
             v856 = (Json::Value::Self *)Json::Value::asInt(v583);
             v584 = gaia::Gaia::GetInstance();
             Matches = (Json::Value::Self *)gaia::Gaia_Osiris::UpdateEvent(
@@ -7177,22 +7177,22 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
           else if ( v3 <= 4029 )
           {
             v764 = (Json::Value::Self *)a3[8];
-            v585 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "tournamentObj"));
+            v585 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("tournamentObj")));
             Json::Value::asString((Json::Value::Self *)&v1060, v585);
-            v586 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_id"));
+            v586 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_id")));
             Json::Value::asString((Json::Value::Self *)&v1059, v586);
-            v587 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "endDate"));
+            v587 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("endDate")));
             Json::Value::asString((Json::Value::Self *)&v1058, v587);
-            v588 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "startDate"));
+            v588 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("startDate")));
             Json::Value::asString((Json::Value::Self *)&v1057, v588);
-            v589 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "event_category"));
+            v589 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("event_category")));
             Json::Value::asString((Json::Value::Self *)&v1056, v589);
-            v590 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "event_description"));
+            v590 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("event_description")));
             Json::Value::asString((Json::Value::Self *)&v1055, v590);
-            v591 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "event_name"));
+            v591 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("event_name")));
             Json::Value::asString((Json::Value::Self *)&v1054, v591);
             v820 = (gaia::Gaia::Self *)a3[7];
-            v592 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+            v592 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
             v857 = (Json::Value::Self *)Json::Value::asInt(v592);
             v593 = gaia::Gaia::GetInstance();
             Matches = (Json::Value::Self *)gaia::Gaia_Osiris::CreateEvent(
@@ -7220,9 +7220,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
           }
           else
           {
-            v572 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "eventId"));
+            v572 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("eventId")));
             Json::Value::asString((Json::Value::Self *)&v1069, v572);
-            v573 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+            v573 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
             v662 = (Json::Value::Self *)Json::Value::asInt(v573);
             v574 = gaia::Gaia::GetInstance();
             Matches = (Json::Value::Self *)gaia::Gaia_Osiris::DeleteEvent(
@@ -7237,19 +7237,19 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         }
         else if ( v3 == 4025 )
         {
-          v271 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetUsername"));
+          v271 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetUsername")));
           Json::Value::asString((Json::Value::Self *)&v1049, v271);
           v677 = *(Json::Value::Self **)(v1049 - 12);
           g4_std::string::Destroy(&v1049);
           if ( v677 != nullptr )
           {
-            v272 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetUsername"));
+            v272 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetUsername")));
             Json::Value::asString((Json::Value::Self *)&v1051, v272);
-            v273 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetAccountType");
+            v273 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetAccountType"));
             v730 = (Json::Value::Self *)Json::Value::asInt(v273);
-            v274 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_id"));
+            v274 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_id")));
             Json::Value::asString((Json::Value::Self *)&v1050, v274);
-            v275 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+            v275 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
             v793 = (gaia::Gaia::Self *)Json::Value::asInt(v275);
             v276 = gaia::Gaia::GetInstance();
             Matches = (Json::Value::Self *)gaia::Gaia_Osiris::DeleteMemberFromGroup(
@@ -7266,9 +7266,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
           }
           else
           {
-            v594 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_id"));
+            v594 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_id")));
             Json::Value::asString((Json::Value::Self *)&v1052, v594);
-            v595 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+            v595 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
             v596 = Json::Value::asInt(v595);
             v597 = gaia::Gaia::GetInstance();
             Matches = (Json::Value::Self *)gaia::Gaia_Osiris::LeaveGroup(*(gaia::Gaia::Self **)(v597 + 580), v596, &v1052, 0, 0, 0);
@@ -7277,19 +7277,19 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         }
         else if ( v3 <= 4025 )
         {
-          v265 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetUsername"));
+          v265 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetUsername")));
           Json::Value::asString((Json::Value::Self *)&v1045, v265);
           v676 = *(Json::Value::Self **)(v1045 - 12);
           g4_std::string::Destroy(&v1045);
           if ( v676 != nullptr )
           {
-            v266 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetUsername"));
+            v266 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetUsername")));
             Json::Value::asString((Json::Value::Self *)&v1047, v266);
-            v267 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetAccountType");
+            v267 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetAccountType"));
             v729 = (Json::Value::Self *)Json::Value::asInt(v267);
-            v268 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_id"));
+            v268 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_id")));
             Json::Value::asString((Json::Value::Self *)&v1046, v268);
-            v269 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+            v269 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
             v792 = (gaia::Gaia::Self *)Json::Value::asInt(v269);
             v270 = gaia::Gaia::GetInstance();
             Matches = (Json::Value::Self *)gaia::Gaia_Osiris::AddMemberToGroup(
@@ -7306,9 +7306,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
           }
           else
           {
-            v603 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_id"));
+            v603 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_id")));
             Json::Value::asString((Json::Value::Self *)&v1048, v603);
-            v604 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+            v604 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
             v605 = Json::Value::asInt(v604);
             v606 = gaia::Gaia::GetInstance();
             Matches = (Json::Value::Self *)gaia::Gaia_Osiris::JoinGroup(*(gaia::Gaia::Self **)(v606 + 580), v605, &v1048, 0, 0, 0);
@@ -7317,14 +7317,14 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         }
         else
         {
-          v51 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetUsername"));
+          v51 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetUsername")));
           Json::Value::asString((Json::Value::Self *)&v1082, v51);
-          v52 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetAccountType");
+          v52 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetAccountType"));
           v665 = (Json::Value::Self *)Json::Value::asInt(v52);
-          v53 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+          v53 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
           v705 = (Json::Value::Self *)Json::Value::asInt(v53);
           v771 = (gaia::Gaia::Self *)a3[8];
-          v54 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_id"));
+          v54 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_id")));
           Json::Value::asString((Json::Value::Self *)&v1081, v54);
           v55 = gaia::Gaia::GetInstance();
           Matches = (Json::Value::Self *)gaia::Gaia_Osiris::MemberUpdateCustomFields(
@@ -7343,9 +7343,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else if ( v3 == 4018 )
       {
-        v176 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_id"));
+        v176 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_id")));
         Json::Value::asString((Json::Value::Self *)&v1038, v176);
-        v177 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v177 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v628 = (Json::Value::Self *)Json::Value::asInt(v177);
         v178 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Osiris::DeleteGroup(
@@ -7361,14 +7361,14 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       {
         if ( v3 == 4020 )
         {
-          v548 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "offset");
+          v548 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("offset"));
           v696 = (Json::Value::Self *)Json::Value::asInt(v548);
-          v549 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "limit");
+          v549 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("limit"));
           v760 = (Json::Value::Self *)Json::Value::asInt(v549);
-          v550 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_category"));
+          v550 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_category")));
           Json::Value::asString((Json::Value::Self *)&v1040, v550);
           v816 = (gaia::Gaia::Self *)a3[7];
-          v551 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+          v551 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
           v552 = Json::Value::asInt(v551);
           v553 = gaia::Gaia::GetInstance();
           Matches = (Json::Value::Self *)gaia::Gaia_Osiris::SearchGroups(
@@ -7385,10 +7385,10 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         }
         else if ( v3 < 4020 )
         {
-          v554 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_id"));
+          v554 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_id")));
           Json::Value::asString((Json::Value::Self *)&v1039, v554);
           v697 = (Json::Value::Self *)a3[7];
-          v555 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+          v555 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
           v660 = (Json::Value::Self *)Json::Value::asInt(v555);
           v556 = gaia::Gaia::GetInstance();
           Matches = (Json::Value::Self *)gaia::Gaia_Osiris::ShowGroup(
@@ -7403,16 +7403,16 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         }
         else if ( v3 == 4021 )
         {
-          v542 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "limit");
+          v542 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("limit"));
           v759 = (Json::Value::Self *)Json::Value::asInt(v542);
-          v543 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "filter"));
+          v543 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("filter")));
           Json::Value::asString((Json::Value::Self *)&v1042, v543);
-          v544 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "score");
+          v544 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("score"));
           v815 = (gaia::Gaia::Self *)Json::Value::asInt(v544);
-          v545 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_category"));
+          v545 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_category")));
           Json::Value::asString((Json::Value::Self *)&v1041, v545);
           v854 = (Json::Value::Self *)a3[7];
-          v546 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+          v546 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
           v875 = Json::Value::asInt(v546);
           v547 = gaia::Gaia::GetInstance();
           Matches = (Json::Value::Self *)gaia::Gaia_Osiris::SearchClansByRecommendationScore(
@@ -7433,22 +7433,22 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       else if ( v3 == 4016 )
       {
         v724 = (Json::Value::Self *)a3[8];
-        v211 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "membership");
+        v211 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("membership"));
         v787 = (gaia::Gaia::Self *)Json::Value::asInt(v211);
-        v212 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_id"));
+        v212 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_id")));
         Json::Value::asString((Json::Value::Self *)&v1033, v212);
-        v213 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "member_limit");
+        v213 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("member_limit"));
         v833 = (Json::Value::Self *)Json::Value::asInt(v213);
-        v214 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_description"));
+        v214 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_description")));
         Json::Value::asString((Json::Value::Self *)&v1032, v214);
-        v215 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_category"));
+        v215 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_category")));
         Json::Value::asString((Json::Value::Self *)&v1031, v215);
-        v216 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_name"));
+        v216 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_name")));
         Json::Value::asString((Json::Value::Self *)&v1030, v216);
-        v217 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_type");
+        v217 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_type"));
         v865 = Json::Value::asInt(v217);
         v881 = a3[7];
-        v218 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v218 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v885 = Json::Value::asInt(v218);
         v219 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Osiris::CreateGroup(
@@ -7473,9 +7473,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else if ( v3 <= 4016 )
       {
-        v208 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "statusLine"));
+        v208 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("statusLine")));
         Json::Value::asString((Json::Value::Self *)&v1020, v208);
-        v209 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v209 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v630 = (Json::Value::Self *)Json::Value::asInt(v209);
         v210 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Osiris::UpdateStatusLine(
@@ -7489,23 +7489,23 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else
       {
-        v703 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "demote_owners");
-        v769 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "promote_owners");
+        v703 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("demote_owners"));
+        v769 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("promote_owners"));
         v823 = (Json::Value::Self *)a3[8];
-        v35 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "membership");
+        v35 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("membership"));
         v859 = Json::Value::asInt(v35);
-        v36 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_id"));
+        v36 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_id")));
         Json::Value::asString((Json::Value::Self *)&v1037, v36);
-        v37 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "member_limit");
+        v37 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("member_limit"));
         v877 = Json::Value::asInt(v37);
-        v38 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_description"));
+        v38 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_description")));
         Json::Value::asString((Json::Value::Self *)&v1036, v38);
-        v39 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_category"));
+        v39 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_category")));
         Json::Value::asString((Json::Value::Self *)&v1035, v39);
-        v40 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_name"));
+        v40 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_name")));
         Json::Value::asString((Json::Value::Self *)&v1034, v40);
         v884 = a3[7];
-        v41 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v41 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v887 = Json::Value::asInt(v41);
         v42 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Osiris::UpdateGroup(
@@ -7532,20 +7532,20 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     }
     else if ( v3 == 4006 )
     {
-      v126 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "seconds_since_last_login");
+      v126 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("seconds_since_last_login"));
       v668 = (Json::Value::Self *)Json::Value::asInt(v126);
-      v127 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "online");
+      v127 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("online"));
       v715 = Json::Value::asBool(v127);
-      v128 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "game_name"));
+      v128 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("game_name")));
       Json::Value::asString((Json::Value::Self *)&v1001, v128);
-      v129 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "offset");
+      v129 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("offset"));
       v780 = (gaia::Gaia::Self *)Json::Value::asInt(v129);
-      v130 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "limit");
+      v130 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("limit"));
       v829 = (Json::Value::Self *)Json::Value::asInt(v130);
       v863 = a3[7];
-      v131 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "connection_type");
+      v131 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("connection_type"));
       v879 = Json::Value::asInt(v131);
-      v132 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+      v132 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
       v133 = Json::Value::asInt(v132);
       v134 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia_Osiris::ListConnections(
@@ -7567,9 +7567,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     {
       if ( v3 == 4010 )
       {
-        v154 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "request_id"));
+        v154 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("request_id")));
         Json::Value::asString((Json::Value::Self *)&v1011, v154);
-        v155 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v155 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v623 = (Json::Value::Self *)Json::Value::asInt(v155);
         v156 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Osiris::AcceptRequest(
@@ -7585,9 +7585,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       {
         if ( v3 == 4012 )
         {
-          v468 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "request_id"));
+          v468 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("request_id")));
           Json::Value::asString((Json::Value::Self *)&v1013, v468);
-          v469 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+          v469 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
           v651 = (Json::Value::Self *)Json::Value::asInt(v469);
           v470 = gaia::Gaia::GetInstance();
           Matches = (Json::Value::Self *)gaia::Gaia_Osiris::IgnoreRequest(
@@ -7601,9 +7601,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         }
         else if ( v3 <= 4012 )
         {
-          v471 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "request_id"));
+          v471 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("request_id")));
           Json::Value::asString((Json::Value::Self *)&v1012, v471);
-          v472 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+          v472 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
           v652 = (Json::Value::Self *)Json::Value::asInt(v472);
           v473 = gaia::Gaia::GetInstance();
           Matches = (Json::Value::Self *)gaia::Gaia_Osiris::RejectRequest(
@@ -7617,13 +7617,13 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         }
         else
         {
-          v463 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "country"));
+          v463 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("country")));
           Json::Value::asString((Json::Value::Self *)&v1019, v463);
-          v464 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "lang"));
+          v464 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("lang")));
           Json::Value::asString((Json::Value::Self *)&v1018, v464);
-          v465 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "username"));
+          v465 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("username")));
           Json::Value::asString((Json::Value::Self *)&v1017, v465);
-          v466 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+          v466 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
           v751 = (Json::Value::Self *)Json::Value::asInt(v466);
           v467 = gaia::Gaia::GetInstance();
           Matches = (Json::Value::Self *)gaia::Gaia_Osiris::UpdateProfile(
@@ -7642,14 +7642,14 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else if ( v3 == 4008 )
       {
-        v148 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "offset");
+        v148 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("offset"));
         v622 = (Json::Value::Self *)Json::Value::asInt(v148);
-        v149 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "limit");
+        v149 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("limit"));
         v670 = (Json::Value::Self *)Json::Value::asInt(v149);
-        v150 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "request_type");
+        v150 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("request_type"));
         v718 = (Json::Value::Self *)Json::Value::asInt(v150);
         v783 = (gaia::Gaia::Self *)a3[7];
-        v151 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v151 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v152 = Json::Value::asInt(v151);
         v153 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Osiris::ListSentRequests(
@@ -7665,16 +7665,16 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else if ( v3 <= 4008 )
       {
-        v141 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "status"));
+        v141 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("status")));
         Json::Value::asString((Json::Value::Self *)&v1009, v141);
-        v142 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "offset");
+        v142 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("offset"));
         v669 = (Json::Value::Self *)Json::Value::asInt(v142);
-        v143 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "limit");
+        v143 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("limit"));
         v717 = (Json::Value::Self *)Json::Value::asInt(v143);
-        v144 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "request_type");
+        v144 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("request_type"));
         v782 = (gaia::Gaia::Self *)Json::Value::asInt(v144);
         v830 = (Json::Value::Self *)a3[7];
-        v145 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v145 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v146 = Json::Value::asInt(v145);
         v147 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Osiris::ListRequests(
@@ -7692,9 +7692,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else
       {
-        v43 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "request_id"));
+        v43 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("request_id")));
         Json::Value::asString((Json::Value::Self *)&v1010, v43);
-        v44 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v44 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v615 = (Json::Value::Self *)Json::Value::asInt(v44);
         v45 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Osiris::CancelSentRequest(
@@ -7709,13 +7709,13 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     }
     else if ( v3 == 4002 )
     {
-      v202 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetUsername"));
+      v202 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetUsername")));
       Json::Value::asString((Json::Value::Self *)&v1002, v202);
-      v203 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetAccountType");
+      v203 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetAccountType"));
       v675 = (Json::Value::Self *)Json::Value::asInt(v203);
-      v204 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "connection_type");
+      v204 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("connection_type"));
       v723 = (Json::Value::Self *)Json::Value::asInt(v204);
-      v205 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+      v205 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
       v206 = Json::Value::asInt(v205);
       v207 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia_Osiris::DeleteConnection(
@@ -7733,16 +7733,16 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     {
       if ( v3 == 4004 )
       {
-        v515 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "secret"));
+        v515 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("secret")));
         Json::Value::asString((Json::Value::Self *)&v1005, v515);
-        v516 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetUsername"));
+        v516 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetUsername")));
         Json::Value::asString((Json::Value::Self *)&v1004, v516);
-        v517 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetAccountType");
+        v517 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetAccountType"));
         v756 = (Json::Value::Self *)Json::Value::asInt(v517);
-        v518 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "connection_type");
+        v518 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("connection_type"));
         v813 = (gaia::Gaia::Self *)Json::Value::asInt(v518);
         v852 = (Json::Value::Self *)a3[7];
-        v519 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v519 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v874 = Json::Value::asInt(v519);
         v520 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Osiris::ImportFriends(
@@ -7761,13 +7761,13 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else if ( v3 <= 4004 )
       {
-        v521 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetUsername"));
+        v521 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetUsername")));
         Json::Value::asString((Json::Value::Self *)&v1003, v521);
-        v522 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetAccountType");
+        v522 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetAccountType"));
         v693 = (Json::Value::Self *)Json::Value::asInt(v522);
-        v523 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "connection_type");
+        v523 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("connection_type"));
         v757 = (Json::Value::Self *)Json::Value::asInt(v523);
-        v524 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v524 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v525 = Json::Value::asInt(v524);
         v526 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Osiris::ConnectionExists(
@@ -7783,16 +7783,16 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else
       {
-        v509 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "import_type"));
+        v509 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("import_type")));
         Json::Value::asString((Json::Value::Self *)&v1008, v509);
-        v510 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "secret"));
+        v510 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("secret")));
         Json::Value::asString((Json::Value::Self *)&v1007, v510);
-        v511 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetUsername"));
+        v511 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetUsername")));
         Json::Value::asString((Json::Value::Self *)&v1006, v511);
-        v512 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetAccountType");
+        v512 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetAccountType"));
         v755 = (Json::Value::Self *)Json::Value::asInt(v512);
         v812 = (gaia::Gaia::Self *)a3[7];
-        v513 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v513 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v851 = (Json::Value::Self *)Json::Value::asInt(v513);
         v514 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Osiris::Import(
@@ -7814,9 +7814,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     else if ( v3 == 3511 )
     {
       v625 = (Json::Value::Self *)a3[7];
-      v160 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "forTransport");
+      v160 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("forTransport"));
       v671 = (Json::Value::Self *)Json::Value::asInt(v160);
-      v161 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+      v161 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
       v162 = Json::Value::asInt(v161);
       v163 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia_Hermes::ListRegisteredDevices(
@@ -7831,7 +7831,7 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     else if ( v3 < 3511 )
     {
       v624 = (Json::Value::Self *)a3[7];
-      v157 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+      v157 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
       v158 = Json::Value::asInt(v157);
       v159 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia_Hermes::ShowSubscriptions(
@@ -7844,17 +7844,17 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     }
     else if ( v3 == 4001 )
     {
-      v11 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "required_approval"));
+      v11 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("required_approval")));
       Json::Value::asString((Json::Value::Self *)&v1000, v11);
-      v12 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "requester_credential"));
+      v12 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("requester_credential")));
       Json::Value::asString((Json::Value::Self *)&v999, v12);
-      v13 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetUsername"));
+      v13 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetUsername")));
       Json::Value::asString((Json::Value::Self *)&v998, v13);
-      v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetAccountType");
+      v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetAccountType"));
       v700 = (Json::Value::Self *)Json::Value::asInt(v14);
-      v15 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "connection_type");
+      v15 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("connection_type"));
       v767 = (gaia::Gaia::Self *)Json::Value::asInt(v15);
-      v16 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+      v16 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
       v821 = (Json::Value::Self *)Json::Value::asInt(v16);
       v17 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia_Osiris::AddConnection(
@@ -7875,12 +7875,12 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
   }
   else if ( v3 == 4048 )
   {
-    v186 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "participantId"));
+    v186 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("participantId")));
     Json::Value::asString((Json::Value::Self *)&v1016, v186);
-    v187 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "eventId"));
+    v187 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("eventId")));
     Json::Value::asString((Json::Value::Self *)&v1015, v187);
     v721 = (Json::Value::Self *)a3[7];
-    v188 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+    v188 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
     v785 = (gaia::Gaia::Self *)Json::Value::asInt(v188);
     v189 = gaia::Gaia::GetInstance();
     Matches = (Json::Value::Self *)gaia::Gaia_Osiris::DeliverParticipantAwards(
@@ -7899,9 +7899,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
   {
     if ( v3 == 4040 )
     {
-      v84 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "trophy_id"));
+      v84 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("trophy_id")));
       Json::Value::asString((Json::Value::Self *)&v1095, v84);
-      v85 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+      v85 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
       v617 = (Json::Value::Self *)Json::Value::asInt(v85);
       v86 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia_Osiris::RecordAchievement(
@@ -7917,14 +7917,14 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     {
       if ( v3 == 4044 )
       {
-        v102 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_field_value"));
+        v102 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_field_value")));
         Json::Value::asString((Json::Value::Self *)&v1029, v102);
-        v103 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_field_name"));
+        v103 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_field_name")));
         Json::Value::asString((Json::Value::Self *)&v1028, v103);
-        v104 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_id"));
+        v104 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_id")));
         Json::Value::asString((Json::Value::Self *)&v1027, v104);
         v712 = (Json::Value::Self *)a3[7];
-        v105 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v105 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v777 = (gaia::Gaia::Self *)Json::Value::asInt(v105);
         v106 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Osiris::SetGroupField(
@@ -7945,16 +7945,16 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       {
         if ( v3 == 4046 )
         {
-          v432 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "object"));
+          v432 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("object")));
           Json::Value::asString((Json::Value::Self *)&v1024, v432);
-          v433 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "field"));
+          v433 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("field")));
           Json::Value::asString((Json::Value::Self *)&v1023, v433);
-          v434 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "groupID"));
+          v434 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("groupID")));
           Json::Value::asString((Json::Value::Self *)&v1022, v434);
-          v435 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "type");
+          v435 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("type"));
           v747 = (Json::Value::Self *)Json::Value::asInt(v435);
           v807 = (gaia::Gaia::Self *)a3[7];
-          v436 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+          v436 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
           v847 = (Json::Value::Self *)Json::Value::asInt(v436);
           v437 = gaia::Gaia::GetInstance();
           Matches = (Json::Value::Self *)gaia::Gaia_Osiris::IncrementDecrementGroupField(
@@ -7974,12 +7974,12 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         }
         else if ( v3 <= 4046 )
         {
-          v438 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_field_name"));
+          v438 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_field_name")));
           Json::Value::asString((Json::Value::Self *)&v1026, v438);
-          v439 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "group_id"));
+          v439 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("group_id")));
           Json::Value::asString((Json::Value::Self *)&v1025, v439);
           v748 = (Json::Value::Self *)a3[15];
-          v440 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+          v440 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
           v808 = (gaia::Gaia::Self *)Json::Value::asInt(v440);
           v441 = gaia::Gaia::GetInstance();
           Matches = (Json::Value::Self *)gaia::Gaia_Osiris::GetGroupField(
@@ -7996,10 +7996,10 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
         }
         else
         {
-          v429 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "eventId"));
+          v429 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("eventId")));
           Json::Value::asString((Json::Value::Self *)&v1014, v429);
           v685 = (Json::Value::Self *)a3[7];
-          v430 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+          v430 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
           v647 = (Json::Value::Self *)Json::Value::asInt(v430);
           v431 = gaia::Gaia::GetInstance();
           Matches = (Json::Value::Self *)gaia::Gaia_Osiris::DeliverAwards(
@@ -8015,15 +8015,15 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else if ( v3 == 4042 )
       {
-        v96 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "activity_type"));
+        v96 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("activity_type")));
         Json::Value::asString((Json::Value::Self *)&v1088, v96);
-        v97 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "activity_id"));
+        v97 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("activity_id")));
         Json::Value::asString((Json::Value::Self *)&v1087, v97);
-        v98 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "object_id"));
+        v98 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("object_id")));
         Json::Value::asString((Json::Value::Self *)&v1086, v98);
-        v99 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "object_type");
+        v99 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("object_type"));
         v711 = (Json::Value::Self *)Json::Value::asInt(v99);
-        v100 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v100 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v776 = (gaia::Gaia::Self *)Json::Value::asInt(v100);
         v101 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Osiris::UpvoteWallPost(
@@ -8042,14 +8042,14 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else if ( v3 <= 4042 )
       {
-        v91 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "game"));
+        v91 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("game")));
         Json::Value::asString((Json::Value::Self *)&v1097, v91);
-        v92 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetUsername"));
+        v92 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetUsername")));
         Json::Value::asString((Json::Value::Self *)&v1096, v92);
-        v93 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetAccountType");
+        v93 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetAccountType"));
         v710 = (Json::Value::Self *)Json::Value::asInt(v93);
         v775 = (gaia::Gaia::Self *)a3[7];
-        v94 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v94 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v826 = (Json::Value::Self *)Json::Value::asInt(v94);
         v95 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Osiris::ListAchievements(
@@ -8069,7 +8069,7 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       {
         v666 = (void **)a3[15];
         v616 = (int *)a3[16];
-        v74 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "URL"));
+        v74 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("URL")));
         Json::Value::asString((Json::Value::Self *)&v997, v74);
         v75 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Osiris::GetPictureFromUrl(
@@ -8085,11 +8085,11 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     }
     else if ( v3 == 4036 )
     {
-      v87 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "start_rank");
+      v87 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("start_rank"));
       v667 = (Json::Value::Self *)Json::Value::asInt(v87);
-      v88 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "eventId"));
+      v88 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("eventId")));
       Json::Value::asString((Json::Value::Self *)&v1080, v88);
-      v89 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+      v89 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
       v618 = (Json::Value::Self *)Json::Value::asInt(v89);
       v90 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia_Osiris::DeleteEventAward(
@@ -8106,16 +8106,16 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     {
       if ( v3 == 4038 )
       {
-        v417 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "language"));
+        v417 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("language")));
         Json::Value::asString((Json::Value::Self *)&v1091, v417);
-        v418 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "sort_type"));
+        v418 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("sort_type")));
         Json::Value::asString((Json::Value::Self *)&v1090, v418);
-        v419 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "object_id"));
+        v419 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("object_id")));
         Json::Value::asString((Json::Value::Self *)&v1089, v419);
-        v420 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "object_type");
+        v420 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("object_type"));
         v745 = (Json::Value::Self *)Json::Value::asInt(v420);
         v805 = (gaia::Gaia::Self *)a3[7];
-        v421 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v421 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v846 = (Json::Value::Self *)Json::Value::asInt(v421);
         v422 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Osiris::ViewWall(
@@ -8135,15 +8135,15 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else if ( v3 <= 4038 )
       {
-        v423 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "language"));
+        v423 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("language")));
         Json::Value::asString((Json::Value::Self *)&v1085, v423);
-        v424 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "text"));
+        v424 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("text")));
         Json::Value::asString((Json::Value::Self *)&v1084, v424);
-        v425 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "object_id"));
+        v425 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("object_id")));
         Json::Value::asString((Json::Value::Self *)&v1083, v425);
-        v426 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "object_type");
+        v426 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("object_type"));
         v746 = (Json::Value::Self *)Json::Value::asInt(v426);
-        v427 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v427 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v806 = (gaia::Gaia::Self *)Json::Value::asInt(v427);
         v428 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Osiris::PostOnWall(
@@ -8162,18 +8162,18 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       }
       else
       {
-        v410 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "sort_type"));
+        v410 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("sort_type")));
         Json::Value::asString((Json::Value::Self *)&v1094, v410);
-        v411 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "language"));
+        v411 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("language")));
         Json::Value::asString((Json::Value::Self *)&v1093, v411);
-        v412 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetUsername"));
+        v412 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetUsername")));
         Json::Value::asString((Json::Value::Self *)&v1092, v412);
-        v413 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "targetAccountType");
+        v413 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("targetAccountType"));
         v744 = (Json::Value::Self *)Json::Value::asInt(v413);
-        v414 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "connection_type");
+        v414 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("connection_type"));
         v804 = (gaia::Gaia::Self *)Json::Value::asInt(v414);
         v845 = (Json::Value::Self *)a3[7];
-        v415 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v415 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v873 = Json::Value::asInt(v415);
         v416 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Osiris::ViewFeed(
@@ -8195,16 +8195,16 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     }
     else if ( v3 == 4034 )
     {
-      v327 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "deliveryType");
+      v327 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("deliveryType"));
       v737 = (Json::Value::Self *)Json::Value::asInt(v327);
-      v328 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "leaderboard"));
+      v328 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("leaderboard")));
       Json::Value::asString((Json::Value::Self *)&v1076, v328);
-      v329 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "event_type"));
+      v329 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("event_type")));
       Json::Value::asString((Json::Value::Self *)&v1075, v329);
-      v330 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "eventId"));
+      v330 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("eventId")));
       Json::Value::asString((Json::Value::Self *)&v1074, v330);
       v798 = (gaia::Gaia::Self *)a3[7];
-      v331 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+      v331 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
       v840 = (Json::Value::Self *)Json::Value::asInt(v331);
       v332 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia_Osiris::SetTournamentInfo(
@@ -8224,17 +8224,17 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     }
     else if ( v3 > 4034 )
     {
-      v320 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "percentile"));
+      v320 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("percentile")));
       Json::Value::asString((Json::Value::Self *)&v1079, v320);
-      v321 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "gift"));
+      v321 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("gift")));
       Json::Value::asString((Json::Value::Self *)&v1078, v321);
-      v322 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "end_rank");
+      v322 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("end_rank"));
       v736 = (Json::Value::Self *)Json::Value::asInt(v322);
-      v323 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "start_rank");
+      v323 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("start_rank"));
       v797 = (gaia::Gaia::Self *)Json::Value::asInt(v323);
-      v324 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "eventId"));
+      v324 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("eventId")));
       Json::Value::asString((Json::Value::Self *)&v1077, v324);
-      v325 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+      v325 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
       v839 = (Json::Value::Self *)Json::Value::asInt(v325);
       v326 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia_Osiris::AddEventAward(
@@ -8254,18 +8254,18 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     }
     else if ( v3 == 4033 )
     {
-      v28 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "offset");
+      v28 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("offset"));
       v702 = (Json::Value::Self *)Json::Value::asInt(v28);
-      v29 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "limit");
+      v29 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("limit"));
       v768 = (gaia::Gaia::Self *)Json::Value::asInt(v29);
-      v30 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "keywords"));
+      v30 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("keywords")));
       Json::Value::asString((Json::Value::Self *)&v1073, v30);
-      v31 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "status"));
+      v31 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("status")));
       Json::Value::asString((Json::Value::Self *)&v1072, v31);
-      v32 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "event_category"));
+      v32 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("event_category")));
       Json::Value::asString((Json::Value::Self *)&v1071, v32);
       v822 = (Json::Value::Self *)a3[7];
-      v33 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+      v33 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
       v858 = Json::Value::asInt(v33);
       v34 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia_Osiris::SearchEvents(
@@ -8288,7 +8288,7 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
   else if ( v3 == 4509 )
   {
     v619 = (Json::Value::Self *)a3[15];
-    v112 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "asset_name"));
+    v112 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("asset_name")));
     Json::Value::asString((Json::Value::Self *)&v1099, v112);
     v113 = gaia::Gaia::GetInstance();
     Matches = (Json::Value::Self *)gaia::Gaia_Iris::GetAssetETag(*(gaia::Gaia::Self **)(v113 + 584), &v1099, (int)(uintptr_t)(v619), 0, 0, 0);
@@ -8312,7 +8312,7 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       if ( v3 == 6506 )
       {
         v644 = (Json::Value::Self *)a3[7];
-        v392 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v392 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v393 = Json::Value::asInt(v392);
         v394 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Hestia::GetClusters(*(gaia::Gaia::Self **)(v394 + 588), v393, (int)(uintptr_t)(v644), 0, 0, 0);
@@ -8326,9 +8326,9 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
       else if ( v3 == 6507 )
       {
         v683 = (Json::Value::Self *)a3[7];
-        v389 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "credential"));
+        v389 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("credential")));
         Json::Value::asString((Json::Value::Self *)v1111, v389);
-        v390 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+        v390 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
         v643 = (Json::Value::Self *)Json::Value::asInt(v390);
         v391 = gaia::Gaia::GetInstance();
         Matches = (Json::Value::Self *)gaia::Gaia_Hestia::GetClustersByUser(
@@ -8345,7 +8345,7 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     else if ( v3 == 6502 )
     {
       v639 = (Json::Value::Self *)a3[15];
-      v367 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "number");
+      v367 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("number"));
       v368 = Json::Value::asInt(v367);
       v369 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia_Hestia::RefreshConfigs(
@@ -8373,18 +8373,18 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     }
     else if ( v3 == 6501 )
     {
-      v62 = Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)&off_1B673D3);
+      v62 = Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)((char *)&off_1B673D3));
       Json::Value::asString((Json::Value::Self *)&v1110, v62);
-      v63 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "selector"));
+      v63 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("selector")));
       Json::Value::asString((Json::Value::Self *)&v1109, v63);
-      v64 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "clusters_space"));
+      v64 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("clusters_space")));
       Json::Value::asString((Json::Value::Self *)&v1108, v64);
-      v65 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "profile_name"));
+      v65 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("profile_name")));
       Json::Value::asString((Json::Value::Self *)&v1107, v65);
       v707 = (Json::Value::Self *)a3[7];
-      v66 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "Etag"));
+      v66 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("Etag")));
       Json::Value::asString((Json::Value::Self *)&v1106, v66);
-      v67 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+      v67 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
       v772 = (gaia::Gaia::Self *)Json::Value::asInt(v67);
       v68 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia_Hestia::GetClientConfig(
@@ -8409,7 +8409,7 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
   else if ( v3 == 4505 )
   {
     v620 = (Json::Value::Self *)a3[7];
-    v114 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "asset_name"));
+    v114 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("asset_name")));
     Json::Value::asString((Json::Value::Self *)&v1101, v114);
     v115 = gaia::Gaia::GetInstance();
     Matches = (Json::Value::Self *)gaia::Gaia_Iris::GetAssetSize(
@@ -8427,7 +8427,7 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     {
       v686 = (void **)a3[15];
       v649 = (int *)a3[16];
-      v444 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "coupon_code"));
+      v444 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("coupon_code")));
       Json::Value::asString((Json::Value::Self *)&v1105, v444);
       v445 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia_Iris::RedeemCoupon(*(gaia::Gaia::Self **)(v445 + 584), &v1105, v686, v649, 0, 0, 0);
@@ -8435,16 +8435,16 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     }
     else if ( v3 <= 4507 )
     {
-      v446 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "coupon_uses");
+      v446 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("coupon_uses"));
       v687 = (Json::Value::Self *)Json::Value::asUInt(v446);
-      v447 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "number_of_coupons");
+      v447 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("number_of_coupons"));
       v749 = (Json::Value::Self *)Json::Value::asUInt(v447);
-      v448 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "coupon_length");
+      v448 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("coupon_length"));
       v809 = (gaia::Gaia::Self *)Json::Value::asUInt(v448);
       v848 = (Json::Value::Self *)a3[15];
-      v449 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "data"));
+      v449 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("data")));
       Json::Value::asString((Json::Value::Self *)&v1104, v449);
-      v450 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+      v450 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
       v451 = Json::Value::asInt(v450);
       v452 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia_Iris::CreateCoupons(
@@ -8463,7 +8463,7 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
     else
     {
       v648 = (Json::Value::Self *)a3[15];
-      v442 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "asset_name"));
+      v442 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("asset_name")));
       Json::Value::asString((Json::Value::Self *)&v1102, v442);
       v443 = gaia::Gaia::GetInstance();
       Matches = (Json::Value::Self *)gaia::Gaia_Iris::GetAssetURL(*(gaia::Gaia::Self **)(v443 + 584), &v1102, (int)(uintptr_t)(v648), 0, 0, 0);
@@ -8472,16 +8472,16 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
   }
   else if ( v3 == 4503 )
   {
-    v293 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "only_this_client");
+    v293 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("only_this_client"));
     v733 = Json::Value::asBool(v293);
-    v294 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "_override");
+    v294 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("_override"));
     v795 = Json::Value::asBool(v294);
-    v295 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "dataSize");
+    v295 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("dataSize"));
     v838 = (Json::Value::Self *)Json::Value::asUInt(v295);
     v870 = (void *)a3[15];
-    v296 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "asset_name"));
+    v296 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("asset_name")));
     Json::Value::asString((Json::Value::Self *)&v1103, v296);
-    v297 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "accountType");
+    v297 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("accountType"));
     v298 = Json::Value::asInt(v297);
     v299 = gaia::Gaia::GetInstance();
     Matches = (Json::Value::Self *)gaia::Gaia_Iris::UploadAsset(
@@ -8500,7 +8500,7 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
   else if ( v3 > 4503 )
   {
     v634 = (Json::Value::Self *)a3[7];
-    v291 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "asset_name"));
+    v291 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("asset_name")));
     Json::Value::asString((Json::Value::Self *)&v1100, v291);
     v292 = gaia::Gaia::GetInstance();
     Matches = (Json::Value::Self *)gaia::Gaia_Iris::GetAssetHash(
@@ -8514,14 +8514,14 @@ int gaia::Gaia::PerformAsyncAction(long double a1, gaia::Gaia::Self *self, uint3
   }
   else if ( v3 == 4501 )
   {
-    v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "toOffset");
+    v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("toOffset"));
     v613 = (Json::Value::Self *)Json::Value::asInt(v4);
-    v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "fromOffset");
+    v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("fromOffset"));
     v6 = Json::Value::asInt(v5);
     v699 = (int *)a3[16];
     v766 = (void **)a3[15];
     v663 = (Json::Value::Self *)v6;
-    v7 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), "asset_name"));
+    v7 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a3 + 3), (char *)("asset_name")));
     Json::Value::asString((Json::Value::Self *)&v1098, v7);
     v8 = gaia::Gaia::GetInstance();
     Matches = (Json::Value::Self *)gaia::Gaia_Iris::GetAsset(

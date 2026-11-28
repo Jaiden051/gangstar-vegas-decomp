@@ -2795,7 +2795,7 @@ LABEL_4:
     v18[1] = a5;
     *v18 = a6;
     Json::Value::Construct((int)(uintptr_t)(v29), a2);
-    v19 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v18 + 3), "saveFileName");
+    v19 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v18 + 3), (char *)("saveFileName"));
     Json::Value::opAssign(v19, (const Json::Value::Self *)v29);
     Json::Value::Destroy((Json::Value::Self *)v29);
     savemanager::CloudSave::opAssign((char **)v18 + 11, a3);
@@ -3691,15 +3691,15 @@ LABEL_4:
     v10[1] = a6;
     *v10 = a7;
     Json::Value::Construct((int)(uintptr_t)(v48), a2);
-    v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), "saveFileName");
+    v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), (char *)("saveFileName"));
     Json::Value::opAssign(v11, (const Json::Value::Self *)v48);
     Json::Value::Destroy((Json::Value::Self *)v48);
     Json::Value::Construct((Json::Value::Self *)v49, a3);
-    v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), "credentials");
+    v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), (char *)("credentials"));
     Json::Value::opAssign(v12, (const Json::Value::Self *)v49);
     Json::Value::Destroy((Json::Value::Self *)v49);
     Json::Value::Construct((int)(uintptr_t)(v50), a4);
-    v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), "seshatKeyValue");
+    v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), (char *)("seshatKeyValue"));
     Json::Value::opAssign(v13, (const Json::Value::Self *)v50);
     Json::Value::Destroy((Json::Value::Self *)v50);
     v39 = (Json::Value::Self *)opNew(0x18u);
@@ -3730,12 +3730,12 @@ LABEL_4:
   TableOfContents = savemanager::SaveGameManager::RetrieveTableOfContents((int)(uintptr_t)(a1), (Json::Value::Self *)v51, a3);
   if ( TableOfContents == 0 )
   {
-    v14 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v51, "TOC");
+    v14 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v51, (char *)("TOC"));
     Json::Value::Construct((Json::Value::Self *)v52, v14);
     if ( Json::Value::isMember((Json::Value::Self *)v52, a4)
       && (v15 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v52, a4), Json::Value::isMember(v15, "GLUID"))
       && (v16 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v52, a4),
-          v17 = (Json::Value::Self *)Json::Value::opIndex(v16, "GLUID"),
+          v17 = (Json::Value::Self *)Json::Value::opIndex(v16, (char *)("GLUID")),
           Json::Value::type(v17) == 4) )
     {
       v53 = 2;
@@ -3753,11 +3753,11 @@ LABEL_4:
       v57 = 0;
       v59[1] = 0;
       v18 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v52, a4);
-      v19 = (int)(uintptr_t)(Json::Value::opIndex(v18, "GLUID"));
+      v19 = (int)(uintptr_t)(Json::Value::opIndex(v18, (char *)("GLUID")));
       Json::Value::asString((Json::Value::Self *)&v43, v19);
       v20 = (const char *)strlen(v43);
       v21 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v52, a4);
-      v22 = (int)(uintptr_t)(Json::Value::opIndex(v21, "GLUID"));
+      v22 = (int)(uintptr_t)(Json::Value::opIndex(v21, (char *)("GLUID")));
       Json::Value::asString((Json::Value::Self *)&v42, v22);
       glwebtools::Codec::DecodeBase64(v42, v20, (unsigned int)(uintptr_t)(v62), nullptr, v38);
       v23 = (char *)v42 - 12;
@@ -4064,40 +4064,40 @@ int savemanager::SaveGameManager::GetFreeSpaceAvailableOnSeshat(savemanager::Sav
       JSONMessage = (const Json::Value::Self *)gaia::BaseJSONServiceResponse::GetJSONMessage(v42);
       Json::Value::Construct((Json::Value::Self *)v46, JSONMessage);
       if ( !Json::Value::isMember((Json::Value::Self *)v46, "@quota")
-        || (v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v46, "@quota"), Json::Value::type(v12) != 7) )
+        || (v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v46, (char *)("@quota")), Json::Value::type(v12) != 7) )
       {
         Profile = 0;
         Json::Value::Destroy((Json::Value::Self *)v46);
         goto LABEL_6;
       }
-      v13 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v46, "@quota");
+      v13 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v46, (char *)("@quota"));
       Json::Value::Construct((Json::Value::Self *)v47, v13);
       if ( !Json::Value::isMember((Json::Value::Self *)v47, "@savegamelib") || Json::Value::type((Json::Value::Self *)v47) != 7 )
         goto LABEL_17;
-      v20 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v47, "@savegamelib");
+      v20 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v47, (char *)("@savegamelib"));
       Json::Value::Construct((Json::Value::Self *)v48, v20);
       if ( Json::Value::isMember((Json::Value::Self *)v48, "max") )
       {
-        v21 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v48, "max");
+        v21 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v48, (char *)("max"));
         if ( Json::Value::type(v21) == 1 )
         {
-          v22 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v48, "max");
+          v22 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v48, (char *)("max"));
           *a2 = Json::Value::asInt(v22);
         }
       }
       if ( Json::Value::isMember((Json::Value::Self *)v48, "remaining") )
       {
-        v23 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v48, "remaining");
+        v23 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v48, (char *)("remaining"));
         if ( Json::Value::type(v23) == 1 )
         {
-          v24 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v48, "remaining");
+          v24 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v48, (char *)("remaining"));
           *a3 = Json::Value::asInt(v24);
           if ( Json::Value::isMember((Json::Value::Self *)v48, "total") )
           {
-            v25 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v48, "total");
+            v25 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v48, (char *)("total"));
             if ( Json::Value::type(v25) == 1 )
             {
-              v26 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v48, "total");
+              v26 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v48, (char *)("total"));
               *a4 = Json::Value::asInt(v26);
             }
           }
@@ -4327,7 +4327,7 @@ char * savemanager::SaveGameManager::ResetCloud(savemanager::SaveGameManager::Se
 
   Json::Value::Construct((int)(uintptr_t)(v37), nullptr);
   Json::Value::Construct((int)(uintptr_t)(v38), nullptr);
-  v1 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v37, "TOC");
+  v1 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v37, (char *)("TOC"));
   Json::Value::opAssign(v1, (const Json::Value::Self *)v38);
   Json::Value::Destroy((Json::Value::Self *)v38);
   v34 = nullptr;
@@ -4671,7 +4671,7 @@ int savemanager::SaveGameManager::UploadSaveToCloud(savemanager::SaveGameManager
         if ( TableOfContents != 404 )
           goto LABEL_51;
         Json::Value::Construct((int)(uintptr_t)(v93), nullptr);
-        v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v91, "TOC");
+        v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v91, (char *)("TOC"));
         Json::Value::opAssign(v5, (const Json::Value::Self *)v93);
         Json::Value::Destroy((Json::Value::Self *)v93);
       }
@@ -4680,7 +4680,7 @@ int savemanager::SaveGameManager::UploadSaveToCloud(savemanager::SaveGameManager
         TableOfContents = FreeSpaceAvailableOnSeshat;
         goto LABEL_51;
       }
-      v6 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v91, "TOC");
+      v6 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v91, (char *)("TOC"));
       Json::Value::opAssign((Json::Value::Self *)v92, v6);
       if ( Json::Value::size((Json::Value::Self *)v92) == 0 && v79 <= 0 )
       {
@@ -4695,37 +4695,37 @@ int savemanager::SaveGameManager::UploadSaveToCloud(savemanager::SaveGameManager
         Json::Value::Construct((int)(uintptr_t)(&v98), nullptr);
         Description = savemanager::CloudSave::GetDescription(a2);
         Json::Value::Construct((int)(uintptr_t)(v100), Description);
-        v49 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v98, "Description");
+        v49 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v98, (char *)("Description"));
         Json::Value::opAssign(v49, (const Json::Value::Self *)v100);
         Json::Value::Destroy((Json::Value::Self *)v100);
         GameSpecificData = savemanager::CloudSave::GetGameSpecificData(a2);
-        v51 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v98, "GameSpecificData");
+        v51 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v98, (char *)("GameSpecificData"));
         Json::Value::opAssign(v51, (const Json::Value::Self *)GameSpecificData);
         Json::Value::Construct((int)(uintptr_t)(v101), &v80);
-        v52 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v98, "SeshatFileKey");
+        v52 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v98, (char *)("SeshatFileKey"));
         Json::Value::opAssign(v52, (const Json::Value::Self *)v101);
         Json::Value::Destroy((Json::Value::Self *)v101);
         savemanager::CloudSave::SetSeshatFileKey((int *)a2, (int)(uintptr_t)(&v80));
         TimeStamp = savemanager::CloudSave::GetTimeStamp(a2);
         sprintf(s, "%ld", TimeStamp);
         Json::Value::Construct((Json::Value::Self *)v102, s);
-        v54 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v98, "Date");
+        v54 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v98, (char *)("Date"));
         Json::Value::opAssign(v54, (const Json::Value::Self *)v102);
         Json::Value::Destroy((Json::Value::Self *)v102);
         v85 = &dword_213B814;
         savemanager::CloudSave::GetGLUID((savemanager::CloudSave::Self *)v106, (uint32_t *)(a2));
         glwebtools::Codec::EncodeBase64(v107, 16, &v85, 0);
         Json::Value::Construct((int)(uintptr_t)(v103), &v85);
-        v55 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v98, "GLUID");
+        v55 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v98, (char *)("GLUID"));
         Json::Value::opAssign(v55, (const Json::Value::Self *)v103);
         Json::Value::Destroy((Json::Value::Self *)v103);
         SaveVersion = savemanager::CloudSave::GetSaveVersion(a2);
         Json::Value::Construct((int)(uintptr_t)(v104), SaveVersion);
-        v57 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v98, "Version");
+        v57 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v98, (char *)("Version"));
         Json::Value::opAssign(v57, (const Json::Value::Self *)v104);
         Json::Value::Destroy((Json::Value::Self *)v104);
         v58 = v80;
-        v59 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v91, "TOC");
+        v59 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v91, (char *)("TOC"));
         v60 = (Json::Value::Self *)Json::Value::opIndex(v59, v58);
         Json::Value::opAssign(v60, (const Json::Value::Self *)&v98);
         v61 = (void *)(v111 - 12);
@@ -4766,7 +4766,7 @@ int savemanager::SaveGameManager::UploadSaveToCloud(savemanager::SaveGameManager
         if ( Json::Value::isMember(v7, "Date") )
         {
           v66 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v92, (char **)v98);
-          v67 = (int)(uintptr_t)(Json::Value::opIndex(v66, "Date"));
+          v67 = (int)(uintptr_t)(Json::Value::opIndex(v66, (char *)("Date")));
           Json::Value::asString((Json::Value::Self *)&v82, v67);
           g4_std::string::assign_str(v81, &v82);
           v68 = (void *)(v82 - 12);
@@ -4784,11 +4784,11 @@ int savemanager::SaveGameManager::UploadSaveToCloud(savemanager::SaveGameManager
           v10 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v92, v9);
           if ( Json::Value::isMember(v10, "Date")
             && (v42 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v92, v9),
-                v43 = (Json::Value::Self *)Json::Value::opIndex(v42, "Date"),
+                v43 = (Json::Value::Self *)Json::Value::opIndex(v42, (char *)("Date")),
                 Json::Value::type(v43) == 4) )
           {
             v44 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v92, v9);
-            v45 = (int)(uintptr_t)(Json::Value::opIndex(v44, "Date"));
+            v45 = (int)(uintptr_t)(Json::Value::opIndex(v44, (char *)("Date")));
             Json::Value::asString((Json::Value::Self *)&v83, v45);
             g4_std::string::assign_str(v81, &v83);
             v46 = (void *)(v83 - 12);
@@ -4812,33 +4812,33 @@ int savemanager::SaveGameManager::UploadSaveToCloud(savemanager::SaveGameManager
         v12 = savemanager::CloudSave::GetTimeStamp(a2);
         sprintf(s, "%ld", v12);
         v13 = (char **)((char *)v98 + 4 * i);
-        v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v91, "TOC");
+        v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v91, (char *)("TOC"));
         v15 = (Json::Value::Self *)Json::Value::opIndex(v14, v13);
         Json::Value::Construct((Json::Value::Self *)v94, s);
-        v16 = (Json::Value::Self *)Json::Value::opIndex(v15, "Date");
+        v16 = (Json::Value::Self *)Json::Value::opIndex(v15, (char *)("Date"));
         Json::Value::opAssign(v16, (const Json::Value::Self *)v94);
         Json::Value::Destroy((Json::Value::Self *)v94);
         v17 = savemanager::CloudSave::GetDescription(a2);
         Json::Value::Construct((int)(uintptr_t)(v95), v17);
-        v18 = (Json::Value::Self *)Json::Value::opIndex(v15, "Description");
+        v18 = (Json::Value::Self *)Json::Value::opIndex(v15, (char *)("Description"));
         Json::Value::opAssign(v18, (const Json::Value::Self *)v95);
         Json::Value::Destroy((Json::Value::Self *)v95);
         v19 = savemanager::CloudSave::GetGameSpecificData(a2);
-        v20 = (Json::Value::Self *)Json::Value::opIndex(v15, "GameSpecificData");
+        v20 = (Json::Value::Self *)Json::Value::opIndex(v15, (char *)("GameSpecificData"));
         Json::Value::opAssign(v20, (const Json::Value::Self *)v19);
         v21 = savemanager::CloudSave::GetSaveVersion(a2);
         Json::Value::Construct((int)(uintptr_t)(v96), v21);
-        v22 = (Json::Value::Self *)Json::Value::opIndex(v15, "Version");
+        v22 = (Json::Value::Self *)Json::Value::opIndex(v15, (char *)("Version"));
         Json::Value::opAssign(v22, (const Json::Value::Self *)v96);
         Json::Value::Destroy((Json::Value::Self *)v96);
         savemanager::CloudSave::GetGLUID((savemanager::CloudSave::Self *)v106, (uint32_t *)(a2));
         v85 = &dword_213B814;
         glwebtools::Codec::EncodeBase64(v107, 16, &v85, 0);
         Json::Value::Construct((int)(uintptr_t)(v97), &v85);
-        v23 = (Json::Value::Self *)Json::Value::opIndex(v15, "GLUID");
+        v23 = (Json::Value::Self *)Json::Value::opIndex(v15, (char *)("GLUID"));
         Json::Value::opAssign(v23, (const Json::Value::Self *)v97);
         Json::Value::Destroy((Json::Value::Self *)v97);
-        v24 = (int)(uintptr_t)(Json::Value::opIndex(v15, "SeshatFileKey"));
+        v24 = (int)(uintptr_t)(Json::Value::opIndex(v15, (char *)("SeshatFileKey")));
         Json::Value::asString((Json::Value::Self *)&v84, v24);
         savemanager::CloudSave::SetSeshatFileKey((int *)a2, (int)(uintptr_t)(&v84));
         v25 = (void *)(v84 - 12);
@@ -5180,7 +5180,7 @@ LABEL_37:
                           *((uint32_t *)v63 + v54));
       if ( TableOfContents != 0 )
         break;
-      v12 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v67, "TOC");
+      v12 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v67, (char *)("TOC"));
       v13 = 0;
       Json::Value::Construct((Json::Value::Self *)v68, v12);
       Json::Value::getMemberNames(v14, (Json::Value::Self *)v66, v68);
@@ -5194,10 +5194,10 @@ LABEL_37:
         *((uint32_t *)v17 + 24) = *((uint32_t *)v63 + v54);
         if ( Json::Value::isMember((Json::Value::Self *)v69, "SeshatFileKey") )
         {
-          v18 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v69, "SeshatFileKey");
+          v18 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v69, (char *)("SeshatFileKey"));
           if ( Json::Value::type(v18) == 4 )
           {
-            v19 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v69, "SeshatFileKey"));
+            v19 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v69, (char *)("SeshatFileKey")));
             Json::Value::asString((Json::Value::Self *)&v57, v19);
             savemanager::CloudSave::SetSeshatFileKey((int *)v56, (int)(uintptr_t)(&v57));
             v20 = (void *)(v57 - 12);
@@ -5210,10 +5210,10 @@ LABEL_37:
         }
         if ( Json::Value::isMember((Json::Value::Self *)v69, "Description") )
         {
-          v29 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v69, "Description");
+          v29 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v69, (char *)("Description"));
           if ( Json::Value::type(v29) == 4 )
           {
-            v30 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v69, "Description"));
+            v30 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v69, (char *)("Description")));
             Json::Value::asString((Json::Value::Self *)&v58, v30);
             savemanager::CloudSave::SetDescription((int)(uintptr_t)(v56), (int)(uintptr_t)(&v58));
             v31 = (void *)(v58 - 12);
@@ -5226,15 +5226,15 @@ LABEL_37:
         }
         if ( Json::Value::isMember((Json::Value::Self *)v69, "GameSpecificData") )
         {
-          v28 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v69, "GameSpecificData");
+          v28 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v69, (char *)("GameSpecificData"));
           savemanager::CloudSave::SetGameSpecificData(v56, v28);
         }
         if ( Json::Value::isMember((Json::Value::Self *)v69, "Date") )
         {
-          v46 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v69, "Date");
+          v46 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v69, (char *)("Date"));
           if ( Json::Value::type(v46) == 4 )
           {
-            v47 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v69, "Date"));
+            v47 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v69, (char *)("Date")));
             Json::Value::asString((Json::Value::Self *)&v59, v47);
             v48 = savemanager::SaveGameManager::StringToUnixTimestamp((int)(uintptr_t)(a1), &v59);
             savemanager::CloudSave::SetTimeStamp(v56, v48);
@@ -5247,7 +5247,7 @@ LABEL_37:
           }
         }
         if ( Json::Value::isMember((Json::Value::Self *)v69, "GLUID")
-          && (v32 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v69, "GLUID"), Json::Value::type(v32) == 4) )
+          && (v32 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v69, (char *)("GLUID")), Json::Value::type(v32) == 4) )
         {
           v70 = 2;
           v75 = (int)(uintptr_t)(&dword_213B814);
@@ -5263,10 +5263,10 @@ LABEL_37:
           v73 = 0;
           v74 = 0;
           v76[1] = 0;
-          v33 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v69, "GLUID"));
+          v33 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v69, (char *)("GLUID")));
           Json::Value::asString((Json::Value::Self *)&s, v33);
           v34 = (const char *)strlen(s);
-          v35 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v69, "GLUID"));
+          v35 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v69, (char *)("GLUID")));
           Json::Value::asString((Json::Value::Self *)&v60, v35);
           glwebtools::Codec::DecodeBase64(v60, v34, (unsigned int)(uintptr_t)(v79), nullptr, v50);
           v36 = (char *)v60 - 12;
@@ -5506,19 +5506,19 @@ int savemanager::SaveGameManager::PerformAsyncAction(glwebtools::Thread::Self **
       v5 = (Json::Value::Self *)(a2 + 3);
       if ( !Json::Value::isMember((Json::Value::Self *)(a2 + 3), "saveFileName") )
         goto LABEL_18;
-      v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a2 + 3), "saveFileName");
+      v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a2 + 3), (char *)("saveFileName"));
       if ( Json::Value::type(v11) != 4 )
         goto LABEL_18;
       if ( !Json::Value::isMember((Json::Value::Self *)(a2 + 3), "seshatKeyValue") )
         goto LABEL_18;
-      v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a2 + 3), "seshatKeyValue");
+      v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a2 + 3), (char *)("seshatKeyValue"));
       if ( Json::Value::type(v12) != 4 )
         goto LABEL_18;
-      v13 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a2 + 3), "seshatKeyValue"));
+      v13 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a2 + 3), (char *)("seshatKeyValue")));
       Json::Value::asString((Json::Value::Self *)&v36, v13);
-      v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a2 + 3), "credentials");
+      v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a2 + 3), (char *)("credentials"));
       v28 = Json::Value::asInt(v14);
-      v15 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a2 + 3), "saveFileName"));
+      v15 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a2 + 3), (char *)("saveFileName")));
       Json::Value::asString((Json::Value::Self *)&v35, v15);
       v26 = savemanager::SaveGameManager::RestoreCloudSave(self, &v35, v28, &v36, 0, nullptr, nullptr);
       v16 = (void *)(v35 - 12);
@@ -5539,10 +5539,10 @@ int savemanager::SaveGameManager::PerformAsyncAction(glwebtools::Thread::Self **
     case 4:
       v5 = (Json::Value::Self *)(a2 + 3);
       if ( Json::Value::isMember((Json::Value::Self *)(a2 + 3), "saveFileName")
-        && (v9 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a2 + 3), "saveFileName"),
+        && (v9 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a2 + 3), (char *)("saveFileName")),
             Json::Value::type(v9) == 4) )
       {
-        v10 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a2 + 3), "saveFileName"));
+        v10 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a2 + 3), (char *)("saveFileName")));
         Json::Value::asString((Json::Value::Self *)&v34, v10);
         v4 = (void **)(a2 + 11);
         v26 = savemanager::SaveGameManager::RestoreCloudSave(self, &v34, (char **)a2 + 11, 0, nullptr, nullptr);
@@ -5581,10 +5581,10 @@ LABEL_5:
       v5 = (Json::Value::Self *)(a2 + 3);
       g4_std::string::construct_from_cstr((int)(uintptr_t)(v37), (char *)&unk_1B15112, (int)(uintptr_t)(&v30) + 1);
       if ( Json::Value::isMember((Json::Value::Self *)(a2 + 3), "CCMessage")
-        && (v22 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a2 + 3), "CCMessage"),
+        && (v22 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a2 + 3), (char *)("CCMessage")),
             Json::Value::type(v22) == 7) )
       {
-        v23 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a2 + 3), "CCMessage");
+        v23 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a2 + 3), (char *)("CCMessage"));
         Instance = (glwebtools::Thread::Self **)savemanager::SaveGameManager::GetInstance();
         v26 = (int)(uintptr_t)(uintptr_t)(savemanager::SaveGameManager::RestoreCustomerCareSave(Instance, v23, (int)(uintptr_t)(v37), 0, nullptr, nullptr));
       }

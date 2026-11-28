@@ -2695,11 +2695,11 @@ int gaia::Gaia_Hermes::ListRegisteredDevices(gaia::Gaia::Self *a1, int a2, int a
         v11[15] = 0;
         v11[16] = 0;
         Json::Value::Construct((Json::Value::Self *)v22, a2);
-        v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), "accountType");
+        v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), (char *)("accountType"));
         Json::Value::opAssign(v12, (const Json::Value::Self *)v22);
         Json::Value::Destroy((Json::Value::Self *)v22);
         Json::Value::Construct((Json::Value::Self *)v23, a3);
-        v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), "forTransport");
+        v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), (char *)("forTransport"));
         Json::Value::opAssign(v13, (const Json::Value::Self *)v23);
         Json::Value::Destroy((Json::Value::Self *)v23);
         v11[7] = a4;
@@ -2802,7 +2802,7 @@ int gaia::Gaia_Hermes::ShowSubscriptions(gaia::Gaia::Self *a1, int a2, int a3, c
         v10[16] = 0;
         v10[7] = a3;
         Json::Value::Construct((Json::Value::Self *)v20, a2);
-        v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), "accountType");
+        v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), (char *)("accountType"));
         Json::Value::opAssign(v11, (const Json::Value::Self *)v20);
         Json::Value::Destroy((Json::Value::Self *)v20);
         v12 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(ptr));
@@ -2914,15 +2914,15 @@ char gaia::Gaia_Hermes::UpdateListSubscription(gaia::Gaia::Self *a1, int a2, uin
           v11[15] = 0;
           v11[16] = 0;
           Json::Value::Construct((Json::Value::Self *)v24, a2);
-          v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), "accountType");
+          v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), (char *)("accountType"));
           Json::Value::opAssign(v12, (const Json::Value::Self *)v24);
           Json::Value::Destroy((Json::Value::Self *)v24);
           Json::Value::Construct((int)(uintptr_t)(v25), a3);
-          v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), "listName");
+          v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), (char *)("listName"));
           Json::Value::opAssign(v13, (const Json::Value::Self *)v25);
           Json::Value::Destroy((Json::Value::Self *)v25);
           Json::Value::Construct((Json::Value::Self *)v26, a4);
-          v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), "unsubscribe");
+          v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), (char *)("unsubscribe"));
           Json::Value::opAssign(v14, (const Json::Value::Self *)v26);
           Json::Value::Destroy((Json::Value::Self *)v26);
           v15 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v19));
@@ -3064,15 +3064,15 @@ int gaia::Gaia_Hermes::DeleteAllMessages(gaia::Gaia::Self *a1, int a2, int a3, u
       v14[15] = 0;
       v14[16] = 0;
       Json::Value::Construct((Json::Value::Self *)v24, a2);
-      v15 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v14 + 3), "accountType");
+      v15 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v14 + 3), (char *)("accountType"));
       Json::Value::opAssign(v15, (const Json::Value::Self *)v24);
       Json::Value::Destroy((Json::Value::Self *)v24);
       Json::Value::Construct((Json::Value::Self *)v25, a3);
-      v16 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v14 + 3), "forTransport");
+      v16 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v14 + 3), (char *)("forTransport"));
       Json::Value::opAssign(v16, (const Json::Value::Self *)v25);
       Json::Value::Destroy((Json::Value::Self *)v25);
       Json::Value::Construct((int)(uintptr_t)(v26), a4);
-      v17 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v14 + 3), "msgids");
+      v17 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v14 + 3), (char *)("msgids"));
       Json::Value::opAssign(v17, (const Json::Value::Self *)v26);
       Json::Value::Destroy((Json::Value::Self *)v26);
       v18 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v19));
@@ -3183,15 +3183,15 @@ char gaia::Gaia_Hermes::DeleteMessage(gaia::Gaia::Self *a1, int a2, int a3, uint
           v11[15] = 0;
           v11[16] = 0;
           Json::Value::Construct((Json::Value::Self *)v24, a2);
-          v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), "accountType");
+          v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), (char *)("accountType"));
           Json::Value::opAssign(v12, (const Json::Value::Self *)v24);
           Json::Value::Destroy((Json::Value::Self *)v24);
           Json::Value::Construct((Json::Value::Self *)v25, a3);
-          v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), "forTransport");
+          v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), (char *)("forTransport"));
           Json::Value::opAssign(v13, (const Json::Value::Self *)v25);
           Json::Value::Destroy((Json::Value::Self *)v25);
           Json::Value::Construct((int)(uintptr_t)(v26), a4);
-          v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), "msgid");
+          v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), (char *)("msgid"));
           Json::Value::opAssign(v14, (const Json::Value::Self *)v26);
           Json::Value::Destroy((Json::Value::Self *)v26);
           v15 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v19));
@@ -3300,20 +3300,20 @@ int gaia::Gaia_Hermes::RetrieveMessage(gaia::Gaia::Self *a1, int a2, int a3, uin
           v13[15] = 0;
           v13[16] = 0;
           Json::Value::Construct((Json::Value::Self *)v26, a2);
-          v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v13 + 3), "accountType");
+          v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v13 + 3), (char *)("accountType"));
           Json::Value::opAssign(v14, (const Json::Value::Self *)v26);
           Json::Value::Destroy((Json::Value::Self *)v26);
           Json::Value::Construct((Json::Value::Self *)v27, a3);
-          v15 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v13 + 3), "forTransport");
+          v15 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v13 + 3), (char *)("forTransport"));
           Json::Value::opAssign(v15, (const Json::Value::Self *)v27);
           Json::Value::Destroy((Json::Value::Self *)v27);
           Json::Value::Construct((int)(uintptr_t)(v28), a4);
-          v16 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v13 + 3), "msgid");
+          v16 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v13 + 3), (char *)("msgid"));
           Json::Value::opAssign(v16, (const Json::Value::Self *)v28);
           Json::Value::Destroy((Json::Value::Self *)v28);
           v13[7] = a5;
           Json::Value::Construct((Json::Value::Self *)v29, a6);
-          v17 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v13 + 3), "deleteAfterRetrieval");
+          v17 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v13 + 3), (char *)("deleteAfterRetrieval"));
           Json::Value::opAssign(v17, (const Json::Value::Self *)v29);
           Json::Value::Destroy((Json::Value::Self *)v29);
           v18 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(ptr));
@@ -3425,15 +3425,15 @@ int gaia::Gaia_Hermes::RetrieveMessages(gaia::Gaia::Self *a1, int a2, int a3, in
         v12[15] = 0;
         v12[16] = 0;
         Json::Value::Construct((Json::Value::Self *)v24, a2);
-        v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v12 + 3), "accountType");
+        v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v12 + 3), (char *)("accountType"));
         Json::Value::opAssign(v13, (const Json::Value::Self *)v24);
         Json::Value::Destroy((Json::Value::Self *)v24);
         Json::Value::Construct((Json::Value::Self *)v25, a3);
-        v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v12 + 3), "forTransport");
+        v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v12 + 3), (char *)("forTransport"));
         Json::Value::opAssign(v14, (const Json::Value::Self *)v25);
         Json::Value::Destroy((Json::Value::Self *)v25);
         Json::Value::Construct((Json::Value::Self *)v26, a5);
-        v15 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v12 + 3), "deleteAfterRetrieval");
+        v15 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v12 + 3), (char *)("deleteAfterRetrieval"));
         Json::Value::opAssign(v15, (const Json::Value::Self *)v26);
         Json::Value::Destroy((Json::Value::Self *)v26);
         v16 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(ptr));
@@ -3627,17 +3627,17 @@ int gaia::Gaia_Hermes::SendMessageToMultipleUsers(long double a1, gaia::Gaia::Se
           v14[15] = 0;
           v14[16] = 0;
           Json::Value::Construct((Json::Value::Self *)v36, a3);
-          v15 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v14 + 3), "accountType");
+          v15 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v14 + 3), (char *)("accountType"));
           Json::Value::opAssign(v15, (const Json::Value::Self *)v36);
           Json::Value::Destroy((Json::Value::Self *)v36);
-          v16 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v14 + 3), "credentials");
+          v16 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v14 + 3), (char *)("credentials"));
           Json::Value::opAssign(v16, a4);
           v14[15] = a5;
           if ( a7 != 0 && a6 != nullptr )
           {
             sub_193A970((int)(uintptr_t)(&v29[3]), a6, a7, (int)(uintptr_t)(&v28));
             Json::Value::Construct((int)(uintptr_t)(v38), &v29[3]);
-            v23 = (Json::Value::Self *)Json::Value::opIndex(v27, "payload");
+            v23 = (Json::Value::Self *)Json::Value::opIndex(v27, (char *)("payload"));
             Json::Value::opAssign(v23, (const Json::Value::Self *)v38);
             Json::Value::Destroy((Json::Value::Self *)v38);
             g4_std::string::Destroy(&v29[3]);
@@ -3645,7 +3645,7 @@ int gaia::Gaia_Hermes::SendMessageToMultipleUsers(long double a1, gaia::Gaia::Se
           else
           {
             Json::Value::Construct((Json::Value::Self *)v37, (const char *)&unk_1B15112);
-            v17 = (Json::Value::Self *)Json::Value::opIndex(v27, "payload");
+            v17 = (Json::Value::Self *)Json::Value::opIndex(v27, (char *)("payload"));
             Json::Value::opAssign(v17, (const Json::Value::Self *)v37);
             Json::Value::Destroy((Json::Value::Self *)v37);
           }
@@ -3862,27 +3862,27 @@ int gaia::Gaia_Hermes::SendMessageToUser(gaia::Gaia::Self *a1, int a2, int a3, u
           v18[15] = 0;
           v18[16] = 0;
           Json::Value::Construct((Json::Value::Self *)v37, a2);
-          v19 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v18 + 3), "accountType");
+          v19 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v18 + 3), (char *)("accountType"));
           Json::Value::opAssign(v19, (const Json::Value::Self *)v37);
           Json::Value::Destroy((Json::Value::Self *)v37);
           Json::Value::Construct((Json::Value::Self *)v38, a3);
-          v20 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v18 + 3), "transport");
+          v20 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v18 + 3), (char *)("transport"));
           Json::Value::opAssign(v20, (const Json::Value::Self *)v38);
           Json::Value::Destroy((Json::Value::Self *)v38);
           Json::Value::Construct((Json::Value::Self *)v39, a5);
-          v21 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v18 + 3), "receiver_credential_type");
+          v21 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v18 + 3), (char *)("receiver_credential_type"));
           Json::Value::opAssign(v21, (const Json::Value::Self *)v39);
           Json::Value::Destroy((Json::Value::Self *)v39);
           Json::Value::Construct((int)(uintptr_t)(v40), a4);
-          v22 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v18 + 3), "receiver_username");
+          v22 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v18 + 3), (char *)("receiver_username"));
           Json::Value::opAssign(v22, (const Json::Value::Self *)v40);
           Json::Value::Destroy((Json::Value::Self *)v40);
           Json::Value::Construct((int)(uintptr_t)(v41), a6);
-          v23 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v18 + 3), "replace_label");
+          v23 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v18 + 3), (char *)("replace_label"));
           Json::Value::opAssign(v23, (const Json::Value::Self *)v41);
           Json::Value::Destroy((Json::Value::Self *)v41);
           Json::Value::Construct((Json::Value::Self *)v42, a7);
-          v24 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v18 + 3), "delay");
+          v24 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v18 + 3), (char *)("delay"));
           Json::Value::opAssign(v24, (const Json::Value::Self *)v42);
           Json::Value::Destroy((Json::Value::Self *)v42);
           v18[15] = a8;
@@ -3890,7 +3890,7 @@ int gaia::Gaia_Hermes::SendMessageToUser(gaia::Gaia::Self *a1, int a2, int a3, u
           {
             sub_193A970((int)(uintptr_t)(&v34[3]), a9, a10, (int)(uintptr_t)(v34));
             Json::Value::Construct((int)(uintptr_t)(v44), &v34[3]);
-            v30 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v18 + 3), "payload");
+            v30 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v18 + 3), (char *)("payload"));
             Json::Value::opAssign(v30, (const Json::Value::Self *)v44);
             Json::Value::Destroy((Json::Value::Self *)v44);
             g4_std::string::Destroy(&v34[3]);
@@ -3898,14 +3898,14 @@ int gaia::Gaia_Hermes::SendMessageToUser(gaia::Gaia::Self *a1, int a2, int a3, u
           else
           {
             Json::Value::Construct((Json::Value::Self *)v43, (const char *)&unk_1B15112);
-            v25 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v18 + 3), "payload");
+            v25 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v18 + 3), (char *)("payload"));
             Json::Value::opAssign(v25, (const Json::Value::Self *)v43);
             Json::Value::Destroy((Json::Value::Self *)v43);
           }
           if ( a11 != 0 )
           {
             Json::Value::Construct((Json::Value::Self *)v45, "True");
-            v26 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v18 + 3), "alert_kairos");
+            v26 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v18 + 3), (char *)("alert_kairos"));
             Json::Value::opAssign(v26, (const Json::Value::Self *)v45);
             Json::Value::Destroy((Json::Value::Self *)v45);
           }
@@ -4018,11 +4018,11 @@ int gaia::Gaia_Hermes::UnregisterDevices(gaia::Gaia::Self *a1, int a2, int a3, c
         v10[15] = 0;
         v10[16] = 0;
         Json::Value::Construct((Json::Value::Self *)v21, a2);
-        v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), "accountType");
+        v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), (char *)("accountType"));
         Json::Value::opAssign(v11, (const Json::Value::Self *)v21);
         Json::Value::Destroy((Json::Value::Self *)v21);
         Json::Value::Construct((Json::Value::Self *)v22, a3);
-        v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), "transport");
+        v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), (char *)("transport"));
         Json::Value::opAssign(v12, (const Json::Value::Self *)v22);
         Json::Value::Destroy((Json::Value::Self *)v22);
         v13 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v16));
@@ -4127,15 +4127,15 @@ int gaia::Gaia_Hermes::RegisterEndpoint(gaia::Gaia::Self *a1, int a2, uint32_t *
           v11[15] = 0;
           v11[16] = 0;
           Json::Value::Construct((Json::Value::Self *)v22, a2);
-          v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), "accountType");
+          v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), (char *)("accountType"));
           Json::Value::opAssign(v12, (const Json::Value::Self *)v22);
           Json::Value::Destroy((Json::Value::Self *)v22);
           Json::Value::Construct((Json::Value::Self *)v23, a4);
-          v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), "transport");
+          v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), (char *)("transport"));
           Json::Value::opAssign(v13, (const Json::Value::Self *)v23);
           Json::Value::Destroy((Json::Value::Self *)v23);
           Json::Value::Construct((int)(uintptr_t)(v24), a3);
-          v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), "endpoint");
+          v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v11 + 3), (char *)("endpoint"));
           Json::Value::opAssign(v14, (const Json::Value::Self *)v24);
           Json::Value::Destroy((Json::Value::Self *)v24);
           v15 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v18));

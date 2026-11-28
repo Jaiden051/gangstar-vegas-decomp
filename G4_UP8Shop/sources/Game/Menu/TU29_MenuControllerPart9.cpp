@@ -4059,15 +4059,15 @@ void sub_C09DC0(int a1, Json::Value::Self *a2, std::map<int,int> *a3, int a4)
     {
       v11 = 1;
       v10 = (uint32_t *)g4_std::map_int_int_f837c9::opIndex(a3, &v11);
-      v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v14, "bronze");
+      v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v14, (char *)("bronze"));
       *v10 = Json::Value::asInt(v5);
       v12 = 2;
       v6 = (uint32_t *)g4_std::map_int_int_f837c9::opIndex(a3, &v12);
-      v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v14, "silver");
+      v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v14, (char *)("silver"));
       *v6 = Json::Value::asInt(v7);
       v13 = 3;
       v8 = (uint32_t *)g4_std::map_int_int_f837c9::opIndex(a3, &v13);
-      v9 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v14, "gold");
+      v9 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v14, (char *)("gold"));
       *v8 = Json::Value::asInt(v9);
     }
     Json::Value::Destroy((Json::Value::Self *)v14);
@@ -4115,15 +4115,15 @@ void sub_C09F40(Json::Value::Self *a1, std::map<int,int> *a2, int a3)
   {
     v11 = 1;
     v10 = (uint32_t *)g4_std::map_int_int_f837c9::opIndex(a2, &v11);
-    v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v14, "bronze");
+    v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v14, (char *)("bronze"));
     *v10 = Json::Value::asInt(v5);
     v12 = 2;
     v6 = (uint32_t *)g4_std::map_int_int_f837c9::opIndex(a2, &v12);
-    v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v14, "silver");
+    v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v14, (char *)("silver"));
     *v6 = Json::Value::asInt(v7);
     v13 = 3;
     v8 = (uint32_t *)g4_std::map_int_int_f837c9::opIndex(a2, &v13);
-    v9 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v14, "gold");
+    v9 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v14, (char *)("gold"));
     *v8 = Json::Value::asInt(v9);
   }
   Json::Value::Destroy((Json::Value::Self *)v14);
