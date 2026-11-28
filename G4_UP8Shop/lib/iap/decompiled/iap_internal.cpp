@@ -2733,7 +2733,7 @@ void SecureStorageManager::Construct(SecureStorageManager::Self *self)
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v4), ".com.gameloft.SingleSignonGames", (int)(uintptr_t)(&v1) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v3), "A4QBZ46HAP", (int)(uintptr_t)(&v1));
-  sub_134F3A0(&v2);
+  sub_134F3A0((int)(uintptr_t)(&v2), (int)(uintptr_t)(&v3), (int)(uintptr_t)(v4)); // x86: v2 = v3 + v4 (operator+ sret); Hex-Rays dropped the operands
   g4_std::string::Destroy(&v3);
   g4_std::string::Destroy(v4);
   g4_std::string::Destroy(&v2);
@@ -2784,7 +2784,7 @@ int LoginManager::SetAppId(LoginManager::Self *self, char *a2)
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v5), ".com.gameloft.SingleSignonGames", (int)(uintptr_t)(&v3) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v4), a2, (int)(uintptr_t)(&v3));
-  sub_134F3A0(v6);
+  sub_134F3A0((int)(uintptr_t)(v6), (int)(uintptr_t)(&v4), (int)(uintptr_t)(&v5)); // x86: v6 = appId + ".com.gameloft.SingleSignonGames"
   g4_std::string::assign_str(self, v6);
   g4_std::string::Destroy(v6);
   g4_std::string::Destroy(&v4);
