@@ -346,7 +346,7 @@ glitch::core::Self * glitch::core::stringc2stringw(glitch::core::Self *self, cha
       if ( v38 == v31 - s )
       {
 LABEL_17:
-        if ( (void *)v35 != (void *)g4_empty_string_rep )
+        if ( (void *)v35 != (void *)g4_empty_rep_glw )
         {
           *(uint32_t *)(v35 + 8) = 0;
           *(uint32_t *)v35 = v40;
@@ -374,11 +374,11 @@ LABEL_17:
     goto LABEL_17;
   }
   v12 = (wchar_t *)((const wchar_t *)&unk_20DF960);
-  v24 = (const wchar_t *)(void *)g4_empty_string_rep;
+  v24 = (const wchar_t *)(void *)g4_empty_rep_glw;
   if ( (intptr_t)(*(int32_t *)unk_20DF95C) >= 0 )
   {
 LABEL_20:
-    if ( v24 == (const wchar_t *)(void *)g4_empty_string_rep )
+    if ( v24 == (const wchar_t *)(void *)g4_empty_rep_glw )
     {
       *(uint32_t *)self = (uint32_t)(uintptr_t)(v12);
       return self;
@@ -431,14 +431,14 @@ LABEL_48:
     }
     v37 = *(v12 - 3);
   }
-  if ( v42 != (uint32_t *)(void *)g4_empty_string_rep )
+  if ( v42 != (uint32_t *)(void *)g4_empty_rep_glw )
   {
     v42[2] = 0;
     *v42 = v37;
     v42[v37 + 3] = 0;
   }
   *(uint32_t *)self = (uint32_t)(uintptr_t)(v39);
-  if ( v24 != (const wchar_t *)(void *)g4_empty_string_rep )
+  if ( v24 != (const wchar_t *)(void *)g4_empty_rep_glw )
     goto LABEL_45;
   return self;
 }

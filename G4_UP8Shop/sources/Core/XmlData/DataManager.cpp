@@ -11939,7 +11939,7 @@ LABEL_3:
           do
           {
             v46 = *(uint32_t *)(v45 + 4);
-            if ( (void *)(v46 - 12) != (void *)g4_empty_string_rep
+            if ( (void *)(v46 - 12) != (void *)g4_empty_rep_ci
               && __sync_fetch_and_add((volatile int32_t *)(v46 - 4), 0xFFFFFFFF) <= 0 )
             {
               opDelete((void *)(v46 - 12));
@@ -11969,7 +11969,7 @@ LABEL_3:
     do
     {
       v48 = *(uint32_t *)(v47 + 4);
-      if ( (void *)(v48 - 12) != (void *)g4_empty_string_rep
+      if ( (void *)(v48 - 12) != (void *)g4_empty_rep_ci
         && __sync_fetch_and_add((volatile int32_t *)(v48 - 4), 0xFFFFFFFF) <= 0 )
       {
         opDelete((void *)(v48 - 12));
@@ -12053,7 +12053,7 @@ LABEL_18:
         &v130);
       v28 = v131;
       v32 = (char *)(v131 - 3);
-      if ( v131 - 3 != (volatile int32_t *)(void *)g4_empty_string_rep )
+      if ( v131 - 3 != (volatile int32_t *)(void *)g4_empty_rep_ci )
         goto LABEL_58;
 LABEL_39:
       g4_std::string::Destroy(&v130);
@@ -12136,7 +12136,7 @@ LABEL_39:
         do
         {
           v31 = *(uint32_t *)(v114 + v30 - v117);
-          if ( (void *)(v31 - 12) != (void *)g4_empty_string_rep
+          if ( (void *)(v31 - 12) != (void *)g4_empty_rep_ci
             && __sync_fetch_and_add((volatile int32_t *)(v31 - 4), 0xFFFFFFFF) <= 0 )
           {
             opDelete((void *)(v31 - 12));
@@ -12151,7 +12151,7 @@ LABEL_39:
       *(uint32_t *)(v108 + 12) = v117;
     }
     v32 = (char *)(v28 - 3);
-    if ( v28 - 3 == (volatile int32_t *)(void *)g4_empty_string_rep )
+    if ( v28 - 3 == (volatile int32_t *)(void *)g4_empty_rep_ci )
       goto LABEL_39;
 LABEL_58:
     if ( __sync_fetch_and_add(v28 - 1, 0xFFFFFFFF) <= 0 )

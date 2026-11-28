@@ -45,7 +45,7 @@ void vox::FileInterface::Destroy(vox::FileInterface::Self *self)
   if ( v1 != nullptr )
   {
     v2 = (void *)(*v1 - 12);
-    if ( v2 != (void *)g4_empty_string_rep )
+    if ( v2 != (void *)g4_empty_rep_vox )
     {
       if ( __sync_fetch_and_add((volatile int32_t *)(*v1 - 4), 0xFFFFFFFF) <= 0 )
         VoxFreeInternal(v2);
@@ -286,7 +286,7 @@ vox::FileInterface::Self * vox::FileInterface::Construct(vox::FileInterface::Sel
     *(uint8_t *)result = *s;
     result = *v14;
 LABEL_27:
-    if ( (void *)((char *)result - 12) != (void *)g4_empty_string_rep )
+    if ( (void *)((char *)result - 12) != (void *)g4_empty_rep_vox )
     {
       *((uint32_t *)result - 1) = 0;
       *((uint32_t *)result - 3) = n;
@@ -325,7 +325,7 @@ LABEL_8:
     v6 = v14;
     v17 = v13;
     v16 = (char *)*v14 - 12;
-    if ( v16 != (char *)(void *)g4_empty_string_rep
+    if ( v16 != (char *)(void *)g4_empty_rep_vox
       && __sync_fetch_and_add((volatile int32_t *)*v14 - 1, 0xFFFFFFFF) <= 0 )
     {
       VoxFreeInternal(v16);
@@ -334,7 +334,7 @@ LABEL_8:
     result = (vox::FileInterface::Self *)(v17 + 12);
     *v6 = (vox::FileInterface::Self *)(v17 + 12);
   }
-  if ( (void *)((char *)result - 12) != (void *)g4_empty_string_rep )
+  if ( (void *)((char *)result - 12) != (void *)g4_empty_rep_vox )
   {
     *((uint32_t *)result - 1) = 0;
     *((uint32_t *)result - 3) = n;

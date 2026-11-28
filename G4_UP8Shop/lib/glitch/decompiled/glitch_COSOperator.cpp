@@ -67,7 +67,7 @@ void glitch::COSOperator::Destroy(glitch::COSOperator::Self *self)
 
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_206EB28);
   v1 = *((uint32_t *)self + 2);
-  if ( (void *)(v1 - 12) != (void *)g4_empty_string_rep
+  if ( (void *)(v1 - 12) != (void *)g4_empty_rep_glw
     && __sync_fetch_and_add((volatile int32_t *)(v1 - 4), 0xFFFFFFFF) <= 0 )
   {
     gll_operator_delete_arr(v1 - 12);
@@ -85,7 +85,7 @@ void glitch::COSOperator::Destroy_eacef830(glitch::COSOperator::Self *self)
 
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_206EB28);
   v1 = *((uint32_t *)self + 2);
-  if ( (void *)(v1 - 12) != (void *)g4_empty_string_rep
+  if ( (void *)(v1 - 12) != (void *)g4_empty_rep_glw
     && __sync_fetch_and_add((volatile int32_t *)(v1 - 4), 0xFFFFFFFF) <= 0 )
   {
     gll_operator_delete_arr(v1 - 12);

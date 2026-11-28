@@ -821,7 +821,7 @@ int vox::DecoderNativeCursor::IsStateChangeValid(vox::VoxNativeSubDecoder::Self 
       {
         *(uint8_t *)(v8 + 12) = *s;
 LABEL_12:
-        if ( (void *)v8 != (void *)g4_empty_string_rep )
+        if ( (void *)v8 != (void *)g4_empty_rep_vox )
         {
           *(uint32_t *)(v8 + 8) = 0;
           *(uint32_t *)v8 = n;
@@ -900,7 +900,7 @@ LABEL_23:
   }
   vox::Mutex::Unlock((vox::Mutex::Self *)(self + 28));
   v2 = vox::VoxNativeSubDecoder::IsStateChangeValid(*(self + 19), CurrentState, v9);
-  if ( dest - 12 != (uint8_t *)(void *)g4_empty_string_rep
+  if ( dest - 12 != (uint8_t *)(void *)g4_empty_rep_vox
     && __sync_fetch_and_add((volatile int32_t *)dest - 1, 0xFFFFFFFF) <= 0 )
   {
     VoxFreeInternal(dest - 12);
@@ -1274,7 +1274,7 @@ void vox::DecoderNativeCursor::SetInteractiveMusicState(vox::VoxNativeSubDecoder
       {
         *(uint8_t *)(v6 + 12) = *src;
 LABEL_11:
-        if ( (void *)v6 != (void *)g4_empty_string_rep )
+        if ( (void *)v6 != (void *)g4_empty_rep_vox )
         {
           *(uint32_t *)(v6 + 8) = 0;
           *(uint32_t *)v6 = n;
@@ -1339,7 +1339,7 @@ LABEL_22:
     }
   }
   vox::Mutex::Unlock(v24);
-  if ( dest - 12 != (uint8_t *)(void *)g4_empty_string_rep
+  if ( dest - 12 != (uint8_t *)(void *)g4_empty_rep_vox
     && __sync_fetch_and_add((volatile int32_t *)dest - 1, 0xFFFFFFFF) <= 0 )
   {
     VoxFreeInternal(dest - 12);
@@ -2333,10 +2333,10 @@ LABEL_132:
           if ( v132 <= 0 )
           {
             ng = (int *)&unk_20E1FB4;
-            v85 = (int *)(void *)g4_empty_string_rep;
+            v85 = (int *)(void *)g4_empty_rep_vox;
 LABEL_198:
             vox::DecoderNative::CreateTransitionsContainer(v61, v132);
-            if ( v85 != (int *)(void *)g4_empty_string_rep
+            if ( v85 != (int *)(void *)g4_empty_rep_vox
               && __sync_fetch_and_add(ng - 1, 0xFFFFFFFF) <= 0 )
             {
               VoxFreeInternal(v85);
@@ -2422,14 +2422,14 @@ LABEL_198:
                       }
                       v153 = (uint8_t *)*(ng - 3);
                     }
-                    if ( (void *)v70 != (void *)g4_empty_string_rep )
+                    if ( (void *)v70 != (void *)g4_empty_rep_vox )
                     {
                       *(uint32_t *)(v70 + 8) = 0;
                       *(uint32_t *)v70 = (uint32_t)(uintptr_t)(v153);
                       v153[v70 + 12] = 0;
                     }
                     v173 = (size_t)v130;
-                    if ( ng - 3 != (int *)(void *)g4_empty_string_rep
+                    if ( ng - 3 != (int *)(void *)g4_empty_rep_vox
                       && __sync_fetch_and_add(ng - 1, 0xFFFFFFFF) <= 0 )
                     {
                       v126 = v70;
@@ -2508,13 +2508,13 @@ LABEL_266:
                 }
                 v155 = (uint8_t *)*(ng - 3);
               }
-              if ( (void *)v92 != (void *)g4_empty_string_rep )
+              if ( (void *)v92 != (void *)g4_empty_rep_vox )
               {
                 *(uint32_t *)(v92 + 8) = 0;
                 *(uint32_t *)v92 = (uint32_t)(uintptr_t)(v155);
                 v155[v92 + 12] = 0;
               }
-              if ( ng - 3 != (int *)(void *)g4_empty_string_rep
+              if ( ng - 3 != (int *)(void *)g4_empty_rep_vox
                 && __sync_fetch_and_add(ng - 1, 0xFFFFFFFF) <= 0 )
               {
                 v128 = v92;
@@ -2529,7 +2529,7 @@ LABEL_167:
                 *v152 = *(uint8_t *)v74;
               else
                 memcpy(v152, v74, v62);
-              if ( ng - 3 != (int *)(void *)g4_empty_string_rep )
+              if ( ng - 3 != (int *)(void *)g4_empty_rep_vox )
               {
                 *(ng - 1) = 0;
                 *(ng - 3) = v65;
@@ -2615,7 +2615,7 @@ LABEL_186:
                     memcpy((void *)(v98 + 12), ng, *(ng - 3));
                   v99 = *(ng - 3);
                 }
-                if ( (void *)v98 != (void *)g4_empty_string_rep )
+                if ( (void *)v98 != (void *)g4_empty_rep_vox )
                 {
                   *(uint32_t *)(v98 + 8) = 0;
                   *(uint32_t *)v98 = v99;
@@ -2627,7 +2627,7 @@ LABEL_186:
               else
               {
                 v85 = ng - 3;
-                if ( ng - 3 != (int *)(void *)g4_empty_string_rep )
+                if ( ng - 3 != (int *)(void *)g4_empty_rep_vox )
                   __sync_add_and_fetch(ng - 1, 1u);
                 v86 = ng;
               }
@@ -2636,7 +2636,7 @@ LABEL_186:
               g4_std::Rb_tree_basic_string_char_char_t_fd25b5::M_insert_unique(&v193);
               v174 = v193;
               v87 = v196 - 3;
-              if ( v196 - 3 != (int *)(void *)g4_empty_string_rep
+              if ( v196 - 3 != (int *)(void *)g4_empty_rep_vox
                 && __sync_fetch_and_add(v196 - 1, 0xFFFFFFFF) <= 0 )
               {
                 VoxFreeInternal(v87);
@@ -2653,7 +2653,7 @@ LABEL_186:
                       181);
               *(uint32_t *)(v88 + 4) = 0;
               *(uint32_t *)(v88 + 8) = 0;
-              if ( v85 != (int *)(void *)g4_empty_string_rep
+              if ( v85 != (int *)(void *)g4_empty_rep_vox
                 && __sync_fetch_and_add(ng - 1, 0xFFFFFFFF) <= 0 )
               {
                 v127 = v88;
@@ -2663,7 +2663,7 @@ LABEL_186:
               ng = (int *)(v88 + 12);
               v85 = (int *)v88;
             }
-            if ( v85 != (int *)(void *)g4_empty_string_rep )
+            if ( v85 != (int *)(void *)g4_empty_rep_vox )
             {
               *(ng - 1) = 0;
               *(ng - 3) = 0;

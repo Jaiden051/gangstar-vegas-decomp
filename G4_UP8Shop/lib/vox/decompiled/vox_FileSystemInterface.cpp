@@ -157,7 +157,7 @@ void vox::FileSystemInterface::Destroy(vox::FileSystemInterface::Self *self)
     {
       v8 = v7[2];
       v9 = (uint32_t *)*v7;
-      if ( (void *)(v8 - 12) != (void *)g4_empty_string_rep
+      if ( (void *)(v8 - 12) != (void *)g4_empty_rep_vox
         && __sync_fetch_and_add((volatile int32_t *)(v8 - 4), 0xFFFFFFFF) <= 0 )
       {
         VoxFreeInternal((void *)(v8 - 12));
@@ -380,7 +380,7 @@ int vox::FileSystemInterface::PopDirectory(vox::FileSystemInterface::Self *self)
       v4 = (vox::Mutex::Self *)v1[1];
       sub_1901940(v4);
       v5 = *((uint32_t *)v4 + 2);
-      if ( (void *)(v5 - 12) != (void *)g4_empty_string_rep
+      if ( (void *)(v5 - 12) != (void *)g4_empty_rep_vox
         && __sync_fetch_and_add((volatile int32_t *)(v5 - 4), 0xFFFFFFFF) <= 0 )
       {
         VoxFreeInternal((void *)(v5 - 12));
@@ -776,7 +776,7 @@ LABEL_10:
   }
   *(uint8_t *)(v7 + 12) = *src;
 LABEL_11:
-  if ( (void *)v7 != (void *)g4_empty_string_rep )
+  if ( (void *)v7 != (void *)g4_empty_rep_vox )
   {
     *(uint32_t *)(v7 + 8) = 0;
     *(uint32_t *)v7 = n;
@@ -788,7 +788,7 @@ LABEL_13:
     sub_1900210("basic_string::at");
   v10 = *((uint32_t *)v8 - 1);
   if ( v10 >= 0
-    && v8 - 12 != (uint8_t *)(void *)g4_empty_string_rep )
+    && v8 - 12 != (uint8_t *)(void *)g4_empty_rep_vox )
   {
     if ( v10 != 0 )
     {
@@ -841,7 +841,7 @@ LABEL_13:
         v9 = v43;
       }
       v8 = (uint8_t *)(desta);
-      if ( (void *)v13 != (void *)g4_empty_string_rep )
+      if ( (void *)v13 != (void *)g4_empty_rep_vox )
       {
         *(uint32_t *)(v13 + 8) = 0;
         *(uint32_t *)v13 = v9;
@@ -905,13 +905,13 @@ LABEL_13:
             v22 = v42;
           }
         }
-        if ( (void *)v22 != (void *)g4_empty_string_rep )
+        if ( (void *)v22 != (void *)g4_empty_rep_vox )
         {
           *(uint32_t *)(v22 + 8) = 0;
           *(uint32_t *)v22 = v45;
           *(uint8_t *)(v22 + v45 + 12) = 0;
         }
-        if ( v8 - 12 != (uint8_t *)(void *)g4_empty_string_rep
+        if ( v8 - 12 != (uint8_t *)(void *)g4_empty_rep_vox
           && __sync_fetch_and_add((volatile int32_t *)v8 - 1, 0xFFFFFFFF) <= 0 )
         {
           v44 = v22;
@@ -922,7 +922,7 @@ LABEL_13:
         v8 = (uint8_t *)(v55);
       }
       v8[v15] = destb;
-      if ( v8 - 12 != (uint8_t *)(void *)g4_empty_string_rep )
+      if ( v8 - 12 != (uint8_t *)(void *)g4_empty_rep_vox )
       {
         *((uint32_t *)v8 - 1) = 0;
         *((uint32_t *)v8 - 3) = v52;
@@ -975,7 +975,7 @@ LABEL_13:
           v24 = v41;
         }
       }
-      if ( (void *)v32 != (void *)g4_empty_string_rep )
+      if ( (void *)v32 != (void *)g4_empty_rep_vox )
       {
         *(uint32_t *)(v32 + 8) = 0;
         *(uint32_t *)v32 = v54;
@@ -989,14 +989,14 @@ LABEL_96:
     sub_1900180("basic_string::_S_create");
   }
   v23 = v8 - 12;
-  if ( v8 - 12 != (uint8_t *)(void *)g4_empty_string_rep )
+  if ( v8 - 12 != (uint8_t *)(void *)g4_empty_rep_vox )
     __sync_add_and_fetch((volatile int32_t *)v8 - 1, 1u);
   v25 = v8;
 LABEL_58:
   *(uint32_t *)(v24 + 8) = (uint32_t)(uintptr_t)(v25);
 LABEL_59:
   sub_1901920(v24, v46);
-  if ( v23 == (uint8_t *)(void *)g4_empty_string_rep )
+  if ( v23 == (uint8_t *)(void *)g4_empty_rep_vox )
   {
     v26 = 0;
   }
@@ -1110,7 +1110,7 @@ int vox::FileSystemInterface::AddFolderArchive(vox::FileSystemInterface::Self *s
         v9 = (uint32_t *)*v9;
       while ( v8 != v9 );
       v10 = *(uint32_t *)(v8[1] + 8);
-      if ( (void *)(v10 - 12) != (void *)g4_empty_string_rep )
+      if ( (void *)(v10 - 12) != (void *)g4_empty_rep_vox )
       {
         if ( *(int *)(v10 - 4) < 0 )
         {
@@ -1154,7 +1154,7 @@ int vox::FileSystemInterface::AddFolderArchive(vox::FileSystemInterface::Self *s
             }
             v70 = *(uint32_t *)(v10 - 12);
           }
-          if ( (void *)v43 != (void *)g4_empty_string_rep )
+          if ( (void *)v43 != (void *)g4_empty_rep_vox )
           {
             *(uint32_t *)(v43 + 8) = 0;
             *(uint32_t *)v43 = v70;
@@ -1246,14 +1246,14 @@ LABEL_25:
                 n = v48;
               }
             }
-            if ( (void *)v14 != (void *)g4_empty_string_rep )
+            if ( (void *)v14 != (void *)g4_empty_rep_vox )
             {
               *(uint32_t *)(v14 + 8) = 0;
               *(uint32_t *)v14 = v67;
               *(uint8_t *)(v14 + v67 + 12) = 0;
             }
             v77 = (size_t)destb;
-            if ( (void *)(v10 - 12) != (void *)g4_empty_string_rep
+            if ( (void *)(v10 - 12) != (void *)g4_empty_rep_vox
               && __sync_fetch_and_add((volatile int32_t *)(v10 - 4), 0xFFFFFFFF) <= 0 )
             {
               v52 = n;
@@ -1320,13 +1320,13 @@ LABEL_126:
               n = v49;
             }
           }
-          if ( (void *)v27 != (void *)g4_empty_string_rep )
+          if ( (void *)v27 != (void *)g4_empty_rep_vox )
           {
             *(uint32_t *)(v27 + 8) = 0;
             *(uint32_t *)v27 = v68;
             *(uint8_t *)(v27 + v68 + 12) = 0;
           }
-          if ( (void *)(v10 - 12) != (void *)g4_empty_string_rep
+          if ( (void *)(v10 - 12) != (void *)g4_empty_rep_vox
             && __sync_fetch_and_add((volatile int32_t *)(v10 - 4), 0xFFFFFFFF) <= 0 )
           {
             v53 = n;
@@ -1349,7 +1349,7 @@ LABEL_26:
     else
       memcpy(dest, src, n);
     destc = (void *)(v10 - 12);
-    if ( (void *)(v10 - 12) != (void *)g4_empty_string_rep )
+    if ( (void *)(v10 - 12) != (void *)g4_empty_rep_vox )
     {
       *(uint32_t *)(v10 - 4) = 0;
       *(uint32_t *)(v10 - 12) = v74;
@@ -1469,7 +1469,7 @@ LABEL_31:
     v22 = -1;
     *(uint32_t *)(v19 + 12) = v20 - 4;
   }
-  if ( destc != (void *)g4_empty_string_rep
+  if ( destc != (void *)g4_empty_rep_vox
     && __sync_fetch_and_add((volatile int32_t *)(v10 - 4), 0xFFFFFFFF) <= 0 )
   {
     VoxFreeInternal(destc);
@@ -1555,7 +1555,7 @@ int vox::FileSystemInterface::IsDirectory(vox::FileSystemInterface::Self *self, 
         v5 = (uint32_t *)*v5;
       while ( v4 != v5 );
       v6 = *(char **)(v4[1] + 8);
-      if ( v6 - 12 != (char *)(void *)g4_empty_string_rep )
+      if ( v6 - 12 != (char *)(void *)g4_empty_rep_vox )
       {
         if ( *((int *)v6 - 1) < 0 )
         {
@@ -1598,7 +1598,7 @@ int vox::FileSystemInterface::IsDirectory(vox::FileSystemInterface::Self *self, 
               v29 = v34;
             }
           }
-          if ( (void *)v29 == (void *)g4_empty_string_rep )
+          if ( (void *)v29 == (void *)g4_empty_rep_vox )
           {
             v6 = v32;
           }
@@ -1626,7 +1626,7 @@ int vox::FileSystemInterface::IsDirectory(vox::FileSystemInterface::Self *self, 
   {
     v16 = v6 - 12;
     result = ((int (*)(char *, bool *))dword_20E2078[0])(v6, a3);
-    if ( v6 - 12 == (char *)(void *)g4_empty_string_rep )
+    if ( v6 - 12 == (char *)(void *)g4_empty_rep_vox )
       return result;
     goto LABEL_94;
   }
@@ -1693,14 +1693,14 @@ LABEL_26:
         }
         v53 = *((uint8_t **)v6 - 3);
       }
-      if ( (void *)v49 != (void *)g4_empty_string_rep )
+      if ( (void *)v49 != (void *)g4_empty_rep_vox )
       {
         *(uint32_t *)(v49 + 8) = 0;
         *(uint32_t *)v49 = (uint32_t)(uintptr_t)(v53);
         v53[v49 + 12] = 0;
       }
       v15 = (char *)v21;
-      if ( v6 - 12 != (char *)(void *)g4_empty_string_rep
+      if ( v6 - 12 != (char *)(void *)g4_empty_rep_vox
         && __sync_fetch_and_add((volatile int32_t *)v6 - 1, 0xFFFFFFFF) <= 0 )
       {
         v36 = (char *)v21;
@@ -1770,14 +1770,14 @@ LABEL_91:
     }
     v52 = *((uint8_t **)v6 - 3);
   }
-  if ( (void *)v47 != (void *)g4_empty_string_rep )
+  if ( (void *)v47 != (void *)g4_empty_rep_vox )
   {
     *(uint32_t *)(v47 + 8) = 0;
     *(uint32_t *)v47 = (uint32_t)(uintptr_t)(v52);
     v52[v47 + 12] = 0;
   }
   v15 = (char *)v14;
-  if ( v6 - 12 != (char *)(void *)g4_empty_string_rep
+  if ( v6 - 12 != (char *)(void *)g4_empty_rep_vox
     && __sync_fetch_and_add((volatile int32_t *)v6 - 1, 0xFFFFFFFF) <= 0 )
   {
     v35 = (char *)v14;
@@ -1801,7 +1801,7 @@ LABEL_24:
   *v10 = *src;
 LABEL_29:
   v16 = v15 - 12;
-  if ( v15 - 12 == (char *)(void *)g4_empty_string_rep )
+  if ( v15 - 12 == (char *)(void *)g4_empty_rep_vox )
     return ((int (*)(char *, bool *))dword_20E2078[0])(v15, a3);
   *((uint32_t *)v15 - 1) = 0;
   *((uint32_t *)v15 - 3) = v45;
@@ -2008,7 +2008,7 @@ vox::FileLimited::Self * vox::FileSystemInterface::OpenArchiveFile(int a1, char 
       v6 = (uint32_t *)*v6;
     while ( v5 != v6 );
     v7 = *(uint32_t *)(v5[1] + 8);
-    if ( (void *)(v7 - 12) != (void *)g4_empty_string_rep )
+    if ( (void *)(v7 - 12) != (void *)g4_empty_rep_vox )
     {
       if ( *(int *)(v7 - 4) < 0 )
       {
@@ -2051,7 +2051,7 @@ vox::FileLimited::Self * vox::FileSystemInterface::OpenArchiveFile(int a1, char 
             v31 = v39;
           }
         }
-        if ( (void *)v31 == (void *)g4_empty_string_rep )
+        if ( (void *)v31 == (void *)g4_empty_rep_vox )
         {
           v7 = v34;
         }
@@ -2143,14 +2143,14 @@ LABEL_23:
             }
             v45 = *(uint32_t *)(v7 - 12);
           }
-          if ( (void *)v15 != (void *)g4_empty_string_rep )
+          if ( (void *)v15 != (void *)g4_empty_rep_vox )
           {
             *(uint32_t *)(v15 + 8) = 0;
             *(uint32_t *)v15 = v45;
             *(uint8_t *)(v15 + v45 + 12) = 0;
           }
           v46 = (size_t)dest;
-          if ( (void *)(v7 - 12) != (void *)g4_empty_string_rep
+          if ( (void *)(v7 - 12) != (void *)g4_empty_rep_vox
             && __sync_fetch_and_add((volatile int32_t *)(v7 - 4), 0xFFFFFFFF) <= 0 )
           {
             v40 = v15;
@@ -2213,13 +2213,13 @@ LABEL_98:
           }
           desta = *(uint8_t **)(v7 - 12);
         }
-        if ( (void *)v23 != (void *)g4_empty_string_rep )
+        if ( (void *)v23 != (void *)g4_empty_rep_vox )
         {
           *(uint32_t *)(v23 + 8) = 0;
           *(uint32_t *)v23 = (uint32_t)(uintptr_t)(desta);
           desta[v23 + 12] = 0;
         }
-        if ( (void *)(v7 - 12) != (void *)g4_empty_string_rep
+        if ( (void *)(v7 - 12) != (void *)g4_empty_rep_vox
           && __sync_fetch_and_add((volatile int32_t *)(v7 - 4), 0xFFFFFFFF) <= 0 )
         {
           v41 = v23;
@@ -2240,7 +2240,7 @@ LABEL_24:
   else
     memcpy(v11, src, n);
   v17 = (void *)(v7 - 12);
-  if ( (void *)(v7 - 12) != (void *)g4_empty_string_rep )
+  if ( (void *)(v7 - 12) != (void *)g4_empty_rep_vox )
   {
     *(uint32_t *)(v7 - 4) = 0;
     *(uint32_t *)(v7 - 12) = (uint32_t)(uintptr_t)(v42);
@@ -2277,7 +2277,7 @@ LABEL_29:
   {
     v18 = nullptr;
   }
-  if ( v17 != (void *)g4_empty_string_rep
+  if ( v17 != (void *)g4_empty_rep_vox
     && __sync_fetch_and_add((volatile int32_t *)(v7 - 4), 0xFFFFFFFF) <= 0 )
   {
     VoxFreeInternal(v17);
@@ -2602,7 +2602,7 @@ vox::FileLimited::Self * vox::FileSystemInterface::OpenFile(int a1, char *s, int
         v4 = (uint32_t *)*v4;
       while ( v3 != v4 );
       src = *(uint8_t **)(v3[1] + 8);
-      if ( src - 12 != (uint8_t *)(void *)g4_empty_string_rep )
+      if ( src - 12 != (uint8_t *)(void *)g4_empty_rep_vox )
       {
         if ( *((int *)src - 1) < 0 )
         {
@@ -2645,7 +2645,7 @@ vox::FileLimited::Self * vox::FileSystemInterface::OpenFile(int a1, char *s, int
               v38 = (int)(uintptr_t)(v53);
             }
           }
-          if ( (void *)v38 == (void *)g4_empty_string_rep )
+          if ( (void *)v38 == (void *)g4_empty_rep_vox )
           {
             src = v41;
           }
@@ -2738,14 +2738,14 @@ vox::FileLimited::Self * vox::FileSystemInterface::OpenFile(int a1, char *s, int
               v11 = v52;
             }
           }
-          if ( v11 != (uint32_t *)(void *)g4_empty_string_rep )
+          if ( v11 != (uint32_t *)(void *)g4_empty_rep_vox )
           {
             v11[2] = 0;
             *v11 = v62;
             *((uint8_t *)v11 + v62 + 12) = 0;
           }
           v71 = (size_t)destb;
-          if ( src - 12 != (uint8_t *)(void *)g4_empty_string_rep
+          if ( src - 12 != (uint8_t *)(void *)g4_empty_rep_vox
             && __sync_fetch_and_add((volatile int32_t *)src - 1, 0xFFFFFFFF) <= 0 )
           {
             v54 = v11;
@@ -2770,7 +2770,7 @@ LABEL_64:
           v8 = v58;
 LABEL_65:
           v74 = src - 12;
-          if ( src - 12 != (uint8_t *)(void *)g4_empty_string_rep )
+          if ( src - 12 != (uint8_t *)(void *)g4_empty_rep_vox )
           {
             *((uint32_t *)src - 1) = 0;
             *((uint32_t *)src - 3) = v8;
@@ -2839,13 +2839,13 @@ LABEL_70:
           v28 = v51;
         }
       }
-      if ( v28 != (uint32_t *)(void *)g4_empty_string_rep )
+      if ( v28 != (uint32_t *)(void *)g4_empty_rep_vox )
       {
         v28[2] = 0;
         *v28 = v64;
         *((uint8_t *)v28 + v64 + 12) = 0;
       }
-      if ( src - 12 != (uint8_t *)(void *)g4_empty_string_rep
+      if ( src - 12 != (uint8_t *)(void *)g4_empty_rep_vox
         && __sync_fetch_and_add((volatile int32_t *)src - 1, 0xFFFFFFFF) <= 0 )
       {
         v55 = v28;
@@ -3037,7 +3037,7 @@ LABEL_112:
     G4_MEM_CALL((uintptr_t)((*(uintptr_t *)unk_20E2074)), v16);
     v72 = nullptr;
   }
-  if ( v74 != (uint8_t *)(void *)g4_empty_string_rep
+  if ( v74 != (uint8_t *)(void *)g4_empty_rep_vox
     && __sync_fetch_and_add((volatile int32_t *)src - 1, 0xFFFFFFFF) <= 0 )
   {
     VoxFreeInternal(v74);

@@ -1615,7 +1615,7 @@ LABEL_5:
       v102 = *(uint32_t *)(*(uint32_t *)v11 - 12) - 1;
       v13 = *(uint32_t *)(*(uint32_t *)v11 - 4);
       if ( v13 >= 0
-        && (wchar_t *)(v12 - 12) != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+        && (wchar_t *)(v12 - 12) != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
       {
         if ( v13 != 0 )
         {
@@ -1699,7 +1699,7 @@ LABEL_75:
 LABEL_95:
               *v60 = *v56;
               v61 = v109[0];
-              if ( v109[0] - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+              if ( v109[0] - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
                 goto LABEL_96;
               goto LABEL_79;
             }
@@ -1708,7 +1708,7 @@ LABEL_95:
           wmemcpy(v60, v56, v57);
           v61 = v109[0];
           v59 = v88;
-          if ( v109[0] - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+          if ( v109[0] - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
           {
 LABEL_96:
             *(v61 - 1) = 0;
@@ -1752,7 +1752,7 @@ LABEL_79:
           if ( v86 == 1 )
           {
             v54[3] = *v94;
-            if ( v54 == (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+            if ( v54 == (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
               goto LABEL_75;
             goto LABEL_100;
           }
@@ -1770,7 +1770,7 @@ LABEL_79:
           v107 = 0;
           wmemcpy(v77 + 3, &v100[v98], 0);
         }
-        if ( v55 == (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+        if ( v55 == (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
           goto LABEL_75;
 LABEL_100:
         v55[2] = 0;
@@ -1807,7 +1807,7 @@ LABEL_23:
         v105 = 0;
         wmemcpy(v78 + 3, &v100[v98], 0);
 LABEL_39:
-        if ( v29 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+        if ( v29 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
           goto LABEL_91;
         goto LABEL_40;
       }
@@ -1845,7 +1845,7 @@ LABEL_39:
       goto LABEL_39;
     }
     v28[3] = *v83;
-    if ( v28 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+    if ( v28 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
     {
 LABEL_91:
       v29[2] = 0;
@@ -1873,7 +1873,7 @@ LABEL_43:
       wmemcpy(v34, v30, v31);
       v35 = v109[0];
       v33 = v85;
-      if ( v109[0] - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+      if ( v109[0] - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
         goto LABEL_88;
       goto LABEL_44;
     }
@@ -1883,7 +1883,7 @@ LABEL_43:
 LABEL_87:
     *v34 = *v30;
     v35 = v109[0];
-    if ( v109[0] - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+    if ( v109[0] - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
     {
 LABEL_88:
       *(v35 - 1) = 0;
@@ -1898,7 +1898,7 @@ LABEL_44:
     v37 = *(wchar_t **)v36;
     v38 = *(uint32_t *)(*(uint32_t *)v36 - 4);
     if ( v38 >= 0
-      && v37 - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+      && v37 - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
     {
       if ( v38 != 0 )
       {
@@ -1930,7 +1930,7 @@ LABEL_44:
 LABEL_52:
       wmemcpy(v41, v39, v40);
       v42 = v109[0];
-      if ( v109[0] - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+      if ( v109[0] - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
         goto LABEL_84;
       goto LABEL_53;
     }
@@ -1940,7 +1940,7 @@ LABEL_52:
 LABEL_83:
     *v41 = *v39;
     v42 = v109[0];
-    if ( v109[0] - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+    if ( v109[0] - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
     {
 LABEL_84:
       *(v42 - 1) = 0;
@@ -2013,7 +2013,7 @@ LABEL_116:
 LABEL_128:
             *v75 = *v71;
             v76 = v109[0];
-            if ( v109[0] - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+            if ( v109[0] - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
               goto LABEL_129;
             goto LABEL_120;
           }
@@ -2022,7 +2022,7 @@ LABEL_128:
         wmemcpy(v75, v71, v72);
         v76 = v109[0];
         v74 = v91;
-        if ( v109[0] - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+        if ( v109[0] - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
         {
 LABEL_129:
           *(v76 - 3) = v74;
@@ -2065,13 +2065,13 @@ LABEL_120:
           if ( v95 == 1 )
           {
             v69[3] = *v89;
-            if ( v69 == (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+            if ( v69 == (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
               goto LABEL_116;
             goto LABEL_125;
           }
           wmemcpy(v71, v89, v108);
 LABEL_115:
-          if ( v70 == (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+          if ( v70 == (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
             goto LABEL_116;
 LABEL_125:
           v70[2] = 0;
@@ -2117,7 +2117,7 @@ void g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::Destroy(std::basic_st
   wchar_t *v1;
 
   v1 = (wchar_t *)(*(uint32_t *)self - 12);
-  if ( v1 != (wchar_t *)(uintptr_t)(g4_empty_string_rep
+  if ( v1 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw
 )    && __sync_fetch_and_add((volatile int32_t *)(*(uint32_t *)self - 4), 0xFFFFFFFF) <= 0 )
   {
     gll_operator_delete_arr((int)(uintptr_t)(v1));
@@ -2172,7 +2172,7 @@ std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<w
         wmemcpy(v9 + 3, s2, n);
       v11 = *(s2 - 3);
     }
-    if ( v9 == (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+    if ( v9 == (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
     {
       s2 = v9 + 3;
     }
@@ -2184,7 +2184,7 @@ std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<w
       v9[v11 + 3] = 0;
     }
   }
-  else if ( s2 - 3 != (const wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+  else if ( s2 - 3 != (const wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
   {
     __sync_add_and_fetch((volatile int32_t *)s2 - 1, 1u);
   }
@@ -2359,7 +2359,7 @@ std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<w
           v12 = v16;
         }
       }
-      if ( v12 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+      if ( v12 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
       {
         v12[2] = 0;
         *v12 = v14;
@@ -2369,13 +2369,13 @@ std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<w
       v3 = *(uint32_t *)self;
       v5 = (wchar_t *)(*(uint32_t *)self - 12);
     }
-    else if ( v4 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+    else if ( v4 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
     {
       __sync_add_and_fetch((volatile int32_t *)s2 - 1, 1u);
       v3 = *(uint32_t *)self;
       v5 = (wchar_t *)(*(uint32_t *)self - 12);
     }
-    if ( v5 != (wchar_t *)(uintptr_t)(g4_empty_string_rep
+    if ( v5 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw
 )      && __sync_fetch_and_add((volatile int32_t *)(v3 - 4), 0xFFFFFFFF) <= 0 )
     {
       gll_operator_delete_arr((int)(uintptr_t)(v5));
@@ -7809,7 +7809,7 @@ const wchar_t * g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::M_mutate(c
       }
     }
     v14 = *v13;
-    if ( *v13 - 3 != (const wchar_t *)(uintptr_t)(g4_empty_string_rep
+    if ( *v13 - 3 != (const wchar_t *)(uintptr_t)(g4_empty_rep_glw
 )      && __sync_fetch_and_add((volatile int32_t *)v14 - 1, 0xFFFFFFFF) <= 0 )
     {
       v21 = v13;
@@ -7830,7 +7830,7 @@ const wchar_t * g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::M_mutate(c
     v4 = (wchar_t *)(*self);
   }
   result = v4 - 3;
-  if ( v4 - 3 != (const wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+  if ( v4 - 3 != (const wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
   {
     *((uint32_t *)v4 - 1) = 0;
     *((uint32_t *)v4 - 3) = v7;
@@ -7882,7 +7882,7 @@ const wchar_t ** g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::opAssign(
     *v3 = *s;
     v3 = (wchar_t *)*self;
 LABEL_11:
-    if ( v3 - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+    if ( v3 - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
     {
       *(v3 - 1) = 0;
       *(v3 - 3) = n;
@@ -13382,7 +13382,7 @@ uint32_t * sub_F24210(uint32_t *a1, const wchar_t *s)
       wmemcpy(v10 + 3, s, n);
       v12 = v15;
     }
-    if ( v11 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+    if ( v11 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
     {
       v11[2] = 0;
       *v11 = n;
