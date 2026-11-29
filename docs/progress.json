@@ -1,39 +1,25 @@
 {
   "summary": {
-    "native_compiling": 56694,
+    "native_compiling": 57749,
     "native_total": 58075,
-    "native_percent": 97.62,
+    "native_percent": 99.44,
     "compile_errors_remaining": 78,
-    "failing_tus": [
-      "JNI_ExternalBridges.cpp",
-      "TU32_MenuControllerPart12.cpp",
-      "chatv2_Connectivity.cpp",
-      "gameswf_runtime.cpp",
-      "glf_ThreadMgr.cpp",
-      "glitch_IDevice.cpp",
-      "glitch_collada_part02.cpp",
-      "glitch_collada_part03.cpp",
-      "glitch_scene_part02.cpp",
-      "havok_internal_0.cpp",
-      "iap_Command.cpp",
-      "vox_VoxArchive.cpp",
-      "vox_vs.cpp"
-    ]
+    "failing_tus": []
   },
   "engine_libraries": [
     {
       "name": "havok",
       "refactored": 597,
-      "compiled": 9171,
-      "sync": 173,
+      "compiled": 9315,
+      "sync": 29,
       "missing": 95,
       "total": 10036
     },
     {
       "name": "glitch",
       "refactored": 40,
-      "compiled": 5612,
-      "sync": 349,
+      "compiled": 5955,
+      "sync": 6,
       "missing": 88,
       "total": 6089
     },
@@ -48,24 +34,24 @@
     {
       "name": "gameswf",
       "refactored": 3,
-      "compiled": 2369,
-      "sync": 260,
+      "compiled": 2629,
+      "sync": 0,
       "missing": 26,
       "total": 2658
     },
     {
       "name": "vox",
       "refactored": 59,
-      "compiled": 1539,
-      "sync": 79,
+      "compiled": 1618,
+      "sync": 0,
       "missing": 12,
       "total": 1689
     },
     {
       "name": "glf",
       "refactored": 44,
-      "compiled": 1533,
-      "sync": 13,
+      "compiled": 1546,
+      "sync": 0,
       "missing": 18,
       "total": 1608
     },
@@ -112,8 +98,8 @@
     {
       "name": "iap",
       "refactored": 0,
-      "compiled": 558,
-      "sync": 14,
+      "compiled": 572,
+      "sync": 0,
       "missing": 4,
       "total": 576
     },
@@ -128,8 +114,8 @@
     {
       "name": "ChatLibv2",
       "refactored": 20,
-      "compiled": 343,
-      "sync": 79,
+      "compiled": 422,
+      "sync": 0,
       "missing": 4,
       "total": 446
     },
@@ -298,8 +284,8 @@
     {
       "name": "Menu",
       "refactored": 0,
-      "compiled": 438,
-      "sync": 123,
+      "compiled": 561,
+      "sync": 0,
       "missing": 0,
       "total": 561
     },
@@ -356,8 +342,8 @@
     {
       "name": "JNI Bridges",
       "refactored": 291,
-      "compiled": 628,
-      "sync": 46,
+      "compiled": 674,
+      "sync": 0,
       "missing": 4,
       "total": 969
     },
