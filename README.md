@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 <a href="https://jaiden051.github.io/gangstar-vegas-decomp/progress.html" title="Open Interactive Progress Explorer">
   <img src=".github/assets/hero.svg" alt="Gangstar Vegas v1.8.2f Decompilation Banner" width="100%" />
@@ -57,7 +57,7 @@
 </p>
 
 > [!WARNING]
-> **Work-in-Progress Build Status** — All C++ translation units now compile for `armeabi-v7a` (NDK r27c, Clang 18), and `libGangstar4.so` / `libgenerator.so` link cleanly with `--no-undefined`, exporting every JNI entry point of the original library. The output has **not** been runtime-tested on a device yet. The module tables and compiler-error table below predate this and still list the 13 TUs that used to fail.
+> **Work-in-Progress Build Status** — All C++ translation units now compile for `armeabi-v7a` (NDK r27c, Clang 18), and `libGangstar4.so` / `libgenerator.so` link cleanly with `--no-undefined`, exporting every JNI entry point of the original library. The output has **not** been runtime-tested on a device yet. The module tables below predate the build fix and may undercount compiling TUs.
 
 ---
 
@@ -176,30 +176,8 @@
 
 </details>
 
-<details>
-<summary><b>Compiler Errors by Failing Translation Unit (<code>78</code> total across <code>13</code> TUs)</b></summary>
-<br/>
-
-<table>
-  <thead><tr><th align="left">Failing Translation Unit</th><th align="left">Share</th><th align="right">Errors</th></tr></thead>
-  <tbody>
-    <tr><td><a href="https://jaiden051.github.io/gangstar-vegas-decomp/progress.html#mod-glf"><code>glf_ThreadMgr.cpp</code></a></td><td><img src=".github/assets/bars/err_39.svg" width="120" height="10" alt="39" /></td><td align="right"><b>39</b></td></tr>
-    <tr><td><a href="https://jaiden051.github.io/gangstar-vegas-decomp/progress.html#mod-gameswf"><code>gameswf_runtime.cpp</code></a></td><td><img src=".github/assets/bars/err_26.svg" width="120" height="10" alt="26" /></td><td align="right"><b>26</b></td></tr>
-    <tr><td><a href="https://jaiden051.github.io/gangstar-vegas-decomp/progress.html#mod-glitch"><code>glitch_scene_part02.cpp</code></a></td><td><img src=".github/assets/bars/err_2.svg" width="120" height="10" alt="2" /></td><td align="right"><b>2</b></td></tr>
-    <tr><td><a href="https://jaiden051.github.io/gangstar-vegas-decomp/progress.html#mod-chatlibv2"><code>chatv2_Connectivity.cpp</code></a></td><td><img src=".github/assets/bars/err_2.svg" width="120" height="10" alt="2" /></td><td align="right"><b>2</b></td></tr>
-    <tr><td><a href="https://jaiden051.github.io/gangstar-vegas-decomp/progress.html#mod-menu"><code>TU32_MenuControllerPart12.cpp</code></a></td><td><img src=".github/assets/bars/err_1.svg" width="120" height="10" alt="1" /></td><td align="right"><b>1</b></td></tr>
-    <tr><td><a href="https://jaiden051.github.io/gangstar-vegas-decomp/progress.html#mod-glitch"><code>glitch_IDevice.cpp</code></a></td><td><img src=".github/assets/bars/err_1.svg" width="120" height="10" alt="1" /></td><td align="right"><b>1</b></td></tr>
-    <tr><td><a href="https://jaiden051.github.io/gangstar-vegas-decomp/progress.html#mod-glitch"><code>glitch_collada_part02.cpp</code></a></td><td><img src=".github/assets/bars/err_1.svg" width="120" height="10" alt="1" /></td><td align="right"><b>1</b></td></tr>
-    <tr><td><a href="https://jaiden051.github.io/gangstar-vegas-decomp/progress.html#mod-glitch"><code>glitch_collada_part03.cpp</code></a></td><td><img src=".github/assets/bars/err_1.svg" width="120" height="10" alt="1" /></td><td align="right"><b>1</b></td></tr>
-    <tr><td><a href="https://jaiden051.github.io/gangstar-vegas-decomp/progress.html#mod-havok"><code>havok_internal_0.cpp</code></a></td><td><img src=".github/assets/bars/err_1.svg" width="120" height="10" alt="1" /></td><td align="right"><b>1</b></td></tr>
-    <tr><td><a href="https://jaiden051.github.io/gangstar-vegas-decomp/progress.html#mod-iap"><code>iap_Command.cpp</code></a></td><td><img src=".github/assets/bars/err_1.svg" width="120" height="10" alt="1" /></td><td align="right"><b>1</b></td></tr>
-    <tr><td><a href="https://jaiden051.github.io/gangstar-vegas-decomp/progress.html#mod-vox"><code>vox_VoxArchive.cpp</code></a></td><td><img src=".github/assets/bars/err_1.svg" width="120" height="10" alt="1" /></td><td align="right"><b>1</b></td></tr>
-    <tr><td><a href="https://jaiden051.github.io/gangstar-vegas-decomp/progress.html#mod-vox"><code>vox_vs.cpp</code></a></td><td><img src=".github/assets/bars/err_1.svg" width="120" height="10" alt="1" /></td><td align="right"><b>1</b></td></tr>
-    <tr><td><a href="https://jaiden051.github.io/gangstar-vegas-decomp/progress.html#mod-jni-bridges"><code>JNI_ExternalBridges.cpp</code></a></td><td><img src=".github/assets/bars/err_1.svg" width="120" height="10" alt="1" /></td><td align="right"><b>1</b></td></tr>
-  </tbody>
-</table>
-
-</details>
+> [!NOTE]
+> **All translation units now compile** (previously 13 TUs / 78 errors; fixed in PR #1). Remaining work is runtime correctness on device: dropped operands, truncated pointers and shadowing stub templates.
 
 ---
 
