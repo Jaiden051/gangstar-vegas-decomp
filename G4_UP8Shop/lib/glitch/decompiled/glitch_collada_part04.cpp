@@ -13109,7 +13109,7 @@ volatile int32_t *** glitch::collada::CResFileManager::get(glitch::collada::CRes
   v6 = *(uint32_t *)(*((uint32_t *)a2 + 8) + 32);
   v40 = *(void (**)(char **, int, char **, int, int, int, int, char **, glitch::collada::CColladaDatabase::Self *, int, uint32_t, glitch::collada::CResFileManager::Self *, uint32_t, volatile int32_t **, volatile int32_t **, volatile int32_t **))(*(uint32_t *)v6 + 56);
   sub_D8D940(&v49, (const char *)a3);
-  v40(&v44, v6, &v49, v26, v27, v28, v29, &v49, v36, v38, (uint32_t)(uintptr_t)(v40), v41, 0, v43[1], v43[2], v43[3]);
+  ((void (*)(void *, int, void *))v40)(&v44, v6, &v49);
   v7 = v49 - 12;
   if ( v49 - 12 != (char *)&dword_20D3E6C && __sync_fetch_and_add((volatile int32_t *)v49 - 1, 0xFFFFFFFF) <= 0 )
     gll_operator_delete_arr((int)(uintptr_t)v7);
@@ -13163,7 +13163,7 @@ volatile int32_t *** glitch::collada::CResFileManager::get(glitch::collada::CRes
       v15 = **(uint32_t **)(*((uint32_t *)v5 + 8) + 32);
       v52 = *(uint32_t *)(*((uint32_t *)v5 + 8) + 32);
       v53 = v44;
-      (*(void (**)(volatile int32_t **))(v15 + 12))(&v48);
+      (*(void (**)(volatile int32_t **, uint32_t, void *))(v15 + 12))(&v48, v52, (void *)(uintptr_t)v44);
       v16 = v48;
       if ( v48 != nullptr )
       {
