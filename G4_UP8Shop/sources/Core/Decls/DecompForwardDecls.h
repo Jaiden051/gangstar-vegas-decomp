@@ -48456,7 +48456,7 @@ namespace vox {
     int PlayInteractiveMusic(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, char *a3, float a4);
     int Play(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, bool a3, float a4);
     void UpdateSources(void **self);
-    void UpdateEmitters(long double a1, vox::VoxEngineInternal::Self *self, float a3);
+    void UpdateEmitters(vox::VoxEngineInternal::Self *self, float a3);
     void ** ReleaseAllDatasource(void **self);
     void Destroy(vox::VoxEngineInternal::Self *self);
   } // namespace VoxEngineInternal
@@ -93556,7 +93556,7 @@ namespace vox { namespace ReverbHQ {
 namespace vox { namespace VoxEngineInternal {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, vox::VoxEngineInternal::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> inline int DebugStreamSendCommand(A1 a1, A2 a2, A3 a3) { return vox::VoxEngineInternal::DebugStreamSendCommand(g4_arg_cast<vox::VoxEngineInternal::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char *>(a3)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, vox::DataHandle::Self *>::value && g4_can_pass<A2, vox::VoxEngineInternal::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, unsigned int>::value && g4_can_pass<A8, uint16_t>::value)), int>::type = 0> inline vox::DataHandle::Self * LoadDataSourceAsync(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return vox::VoxEngineInternal::LoadDataSourceAsync(g4_arg_cast<vox::DataHandle::Self *>(a1), g4_arg_cast<vox::VoxEngineInternal::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<unsigned int>(a7), g4_arg_cast<uint16_t>(a8)); }
-  template <typename A1, typename A2> inline void UpdateEmitters(A1 a1, A2 a2) { vox::VoxEngineInternal::UpdateEmitters(g4_arg_cast<long double>(a1), g4_arg_cast<vox::VoxEngineInternal::Self *>(a2), g4_arg_cast<float>(0)); }
+  template <typename A1, typename A2> inline void UpdateEmitters(A1 a1, A2 a2) { vox::VoxEngineInternal::UpdateEmitters(g4_arg_cast<vox::VoxEngineInternal::Self *>(a1), g4_arg_cast<float>(a2)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, void **>::value)), int>::type = 0> inline void UpdateSources(A1 a1) { vox::VoxEngineInternal::UpdateSources(g4_arg_cast<void **>(a1)); }
 } }
 
