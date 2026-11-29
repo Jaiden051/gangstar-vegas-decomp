@@ -7083,7 +7083,7 @@ void vox::VoxEngineInternal::UpdateSources(void **self)
 // Function: vox::VoxEngineInternal::UpdateEmitters  (binary VA: 0x1036fb0)
 // Original: vox::VoxEngineInternal::UpdateEmitters
 // ----------------------------------------------------------------------------
-void vox::VoxEngineInternal::UpdateEmitters(long double a1, vox::VoxEngineInternal::Self *self, float a3)
+void vox::VoxEngineInternal::UpdateEmitters(vox::VoxEngineInternal::Self *self, float a3)
 {
   int v3;
   int v4;
@@ -7229,12 +7229,10 @@ void vox::VoxEngineInternal::UpdateEmitters(long double a1, vox::VoxEngineIntern
         if ( *((uint32_t *)self + 54) != 0 )
         {
           Group = vox::EmitterObj::GetGroup(*(pthread_mutex_t ***)(v4 + 24));
-          vox::GroupManager::GetEffectiveVolume(*((vox::GroupManager::Self **)self + 54), Group);
-          v21 = a1;
+          v21 = (float)vox::GroupManager::GetEffectiveVolume(*((vox::GroupManager::Self **)self + 54), Group);
           vox::EmitterObj::SetGainModifier(*(vox::EmitterObj::Self **)(v4 + 24), v21);
           v6 = vox::EmitterObj::GetGroup(*(pthread_mutex_t ***)(v4 + 24));
-          vox::GroupManager::GetEffectivePitch(*((vox::GroupManager::Self **)self + 54), v6);
-          v22 = a1;
+          v22 = (float)vox::GroupManager::GetEffectivePitch(*((vox::GroupManager::Self **)self + 54), v6);
           vox::EmitterObj::SetPitchModifier(*(vox::EmitterObj::Self **)(v4 + 24), v22);
         }
         vox::EmitterObj::Update(*(pthread_mutex_t ***)(v4 + 24), v26);
