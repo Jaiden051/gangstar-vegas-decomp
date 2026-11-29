@@ -3895,7 +3895,7 @@ int gameswf::render_handler_glitch::drawImpl(gameswf::RenderHandler::Self *a1, i
 // Function: gameswf::render_handler_glitch::Construct  (binary VA: 0x10cee10)
 // Original: gameswf::render_handler_glitch::render_handler_glitch
 // ----------------------------------------------------------------------------
-void gameswf::render_handler_glitch::Construct(__m128d a1, uint32_t *a2, glitch::video::IVideoDriver::Self **a3)
+void gameswf::render_handler_glitch::Construct(uint32_t *a2, glitch::video::IVideoDriver::Self **a3)
 {
   uint32_t *v3;
   uint16_t *v4;
@@ -4824,7 +4824,7 @@ LABEL_86:
   sub_10C4960(
     (int)(uintptr_t)(v137),
     (volatile int32_t **)&v142,
-    a1,
+    __m128d{},
     0,
     (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"default");
   v52 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self ***)v142;
