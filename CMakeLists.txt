@@ -16,6 +16,9 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
     # Decompiled code relies on two's-complement wraparound (e.g. "-1431655765 * (bytes >> 4)" is an
     # exact divide by 48 that overflows by design); without -fwrapv clang treats that as UB.
     add_compile_options(-fpermissive -w -fno-strict-aliasing -fwrapv)
+    # The sources were lifted from the x86 build, where plain char is signed; ARM defaults to unsigned,
+    # which silently breaks checks like "(char)flag == -1" (e.g. gameswf::String heap marker).
+    add_compile_options(-fsigned-char)
     if(CMAKE_SYSTEM_PROCESSOR MATCHES "i686|i386|x86_64|AMD64|x86")
         add_compile_options(-msse3)
     endif()
