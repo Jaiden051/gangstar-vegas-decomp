@@ -249,7 +249,7 @@ LABEL_13:
     v56[3] = 0;
     v57 = 1;
     v58 = 1;
-    (*(void (**)(int *, glitch::video::IVideoDriver::Self *))(v14 + 88))(v52, v50);
+    (*(void (**)(int *, glitch::video::IVideoDriver::Self *, uint32_t *))(v14 + 88))(v52, v50, &v53[2]);
     v15 = v52[0];
     if ( v52[0] != 0 )
       __sync_add_and_fetch((volatile int32_t *)(v52[0] + 4), 1u);
