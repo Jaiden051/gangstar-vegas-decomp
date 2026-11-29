@@ -4804,11 +4804,11 @@ LABEL_86:
     (glitch::collada::CColladaDatabase::Self *)"gameswf_effects.bdae",
     nullptr);
   v162 = nullptr;
-  glitch::collada::CColladaDatabase::constructEffect(
+  glitch::collada::CColladaDatabase::constructEffectByName(
     (int)(uintptr_t)(&v139),
     (glitch::collada::CColladaDatabase::Self *)v167,
     v134[90],
-    "gameswf-fx");
+    (char *)"gameswf-fx", (uint32_t *)&v162);
   if ( v162 != nullptr )
   {
     v50 = (volatile int32_t *)((uint32_t *)((char *)v162 + *(uint32_t *)(*v162 - 16)));
@@ -4924,11 +4924,11 @@ LABEL_86:
     gll_operator_delete_arr((int)(uintptr_t)(v64));
   }
   v163 = nullptr;
-  glitch::collada::CColladaDatabase::constructEffect(
+  glitch::collada::CColladaDatabase::constructEffectByName(
     (int)(uintptr_t)(&v140),
     (glitch::collada::CColladaDatabase::Self *)v167,
     v134[90],
-    "gameswf-video-fx");
+    (char *)"gameswf-video-fx", (uint32_t *)&v163);
   v65 = v163;
   if ( v163 != nullptr )
   {

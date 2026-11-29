@@ -82563,6 +82563,9 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
   int getNode(int a1, char *s2, int a3);
   int getExternalLightSceneNode(int a1, int a2);
   int constructEffect(int a1, int a2);
+  int constructEffectBase(int a1, glitch::collada::CColladaDatabase::Self *a2, int a3, int a4, uint32_t *a5);
+  int constructEffectByIndex(int a1, glitch::collada::CColladaDatabase::Self *a2, int a3, int a4, uint32_t *a5);
+  int constructEffectByName(int a1, glitch::collada::CColladaDatabase::Self *a2, int a3, char *a4, uint32_t *a5);
   int constructAnimatorNode(int a1, int a2);
   int constructIKSolver(int a1, int a2);
   void Destroy(volatile int32_t ***self);
