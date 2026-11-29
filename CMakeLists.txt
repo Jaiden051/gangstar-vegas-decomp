@@ -13,7 +13,9 @@ set(CMAKE_C_USE_RESPONSE_FILE_FOR_LIBRARIES 1)
 set(CMAKE_CXX_USE_RESPONSE_FILE_FOR_LIBRARIES 1)
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
-    add_compile_options(-fpermissive -w -fno-strict-aliasing)
+    # Decompiled code relies on two's-complement wraparound (e.g. "-1431655765 * (bytes >> 4)" is an
+    # exact divide by 48 that overflows by design); without -fwrapv clang treats that as UB.
+    add_compile_options(-fpermissive -w -fno-strict-aliasing -fwrapv)
     if(CMAKE_SYSTEM_PROCESSOR MATCHES "i686|i386|x86_64|AMD64|x86")
         add_compile_options(-msse3)
     endif()
@@ -55,6 +57,14 @@ file(GLOB_RECURSE G4_LIB_C_SOURCES
 )
 # mpc_decoder.c / mpc_demux.c include Core/Utils/DecompTypes.h (C++ helpers)
 set_source_files_properties(${G4_LIB_C_SOURCES} PROPERTIES LANGUAGE CXX)
+# Force C++ mode explicitly: when the toolchain lives under a path with spaces,
+# CMake/Ninja on Windows invoke clang++ by its 8.3 short name (CLANG_~1.EXE),
+# which loses the "++" and makes clang treat .c inputs as C.
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    set_source_files_properties(${G4_LIB_C_SOURCES} PROPERTIES COMPILE_OPTIONS "-xc++")
+    # Same issue at link time: without g++ driver mode libc++ is not linked.
+    add_link_options("--driver-mode=g++")
+endif()
 
 add_library(Gangstar4Core STATIC
     ${G4_CORE_SOURCES}

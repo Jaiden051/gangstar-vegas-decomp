@@ -19744,11 +19744,11 @@ int sub_8F5D00(int a1)
     v22 = (int)(uintptr_t)(&dword_213B814);
     g4_std_compat::string_assign((int)(uintptr_t)(&v22), "android", 7u);
     if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)GameSpecificValues, (int)(uintptr_t)(&unk_20D7164)) != 0
-      && (v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)GameSpecificValues, (int)(uintptr_t)(&unk_20D7164)),
+      && (v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)GameSpecificValues, (const char **)(&unk_20D7164)),
           (uint8_t)Json::Value::isMember(v4, (int)(uintptr_t)(&v22)) != 0) )
     {
-      v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)GameSpecificValues, (int)(uintptr_t)(&unk_20D7164));
-      Json::Value::opIndex(v5, (int)(uintptr_t)(&v22));
+      v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)GameSpecificValues, (const char **)(&unk_20D7164));
+      Json::Value::opIndex(v5, (const char **)(&v22));
       Json::Value::asString((Json::Value::Self *)&s1);
       v20 = (g4_cxa_guard_t *)*(s1 - 3);
       n = *((uint32_t *)s2 - 3);

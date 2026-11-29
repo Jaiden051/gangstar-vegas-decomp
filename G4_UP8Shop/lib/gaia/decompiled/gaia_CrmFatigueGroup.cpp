@@ -187,7 +187,7 @@ gaia::CrmFatigueGroup::Self * gaia::CrmFatigueGroup::Serialize(gaia::CrmFatigueG
   Json::Value::Construct((int)(uintptr_t)(self), nullptr);
   Name = gaia::CrmFatigueGroup::GetName(a2);
   Json::Value::Construct((int)(uintptr_t)(v10), Name);
-  v3 = (Json::Value::Self *)Json::Value::opIndex(self, "GroupName");
+  v3 = (Json::Value::Self *)Json::Value::opIndex(self, (char *)("GroupName"));
   Json::Value::opAssign(v3, (const Json::Value::Self *)v10);
   Json::Value::Destroy((Json::Value::Self *)v10);
   Json::Value::Construct((int)(uintptr_t)(v11), &loc_6);
@@ -212,7 +212,7 @@ gaia::CrmFatigueGroup::Self * gaia::CrmFatigueGroup::Serialize(gaia::CrmFatigueG
     }
   }
 LABEL_5:
-  v5 = (Json::Value::Self *)Json::Value::opIndex(self, "ImpressionArray");
+  v5 = (Json::Value::Self *)Json::Value::opIndex(self, (char *)("ImpressionArray"));
   Json::Value::opAssign(v5, (const Json::Value::Self *)v11);
   Json::Value::Destroy((Json::Value::Self *)v11);
   return self;

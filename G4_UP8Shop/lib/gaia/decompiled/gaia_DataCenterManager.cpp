@@ -421,21 +421,21 @@ int gaia::DataCenterManager::ProcessDataCenterMessage(gaia::DataCenterManager::S
   v2 = 0;
   if ( Json::Value::isMember(a2, "type") )
   {
-    v4 = (Json::Value::Self *)Json::Value::opIndex(a2, "type");
+    v4 = (Json::Value::Self *)Json::Value::opIndex(a2, (char *)("type"));
     if ( Json::Value::isString(v4) )
     {
-      v5 = (int)(uintptr_t)(Json::Value::opIndex(a2, "type"));
+      v5 = (int)(uintptr_t)(Json::Value::opIndex(a2, (char *)("type")));
       Json::Value::asString((Json::Value::Self *)&v16, v5);
       if ( g4_std::string::compare((int)(uintptr_t)(&v16), "gift") == 0
         && Json::Value::isMember(a2, "gift_type")
-        && (v10 = (Json::Value::Self *)Json::Value::opIndex(a2, "gift_type"), Json::Value::isString(v10)) )
+        && (v10 = (Json::Value::Self *)Json::Value::opIndex(a2, (char *)("gift_type")), Json::Value::isString(v10)) )
       {
-        v11 = (int)(uintptr_t)(Json::Value::opIndex(a2, "gift_type"));
+        v11 = (int)(uintptr_t)(Json::Value::opIndex(a2, (char *)("gift_type")));
         Json::Value::asString((Json::Value::Self *)&v17, v11);
         isString = false;
         if ( g4_std::string::compare((int)(uintptr_t)(&v17), "alter_DC") == 0 && Json::Value::isMember(a2, "action") )
         {
-          v12 = (Json::Value::Self *)Json::Value::opIndex(a2, "action");
+          v12 = (Json::Value::Self *)Json::Value::opIndex(a2, (char *)("action"));
           isString = Json::Value::isString(v12);
         }
         g4_std::string::Destroy(&v17);
@@ -447,24 +447,24 @@ int gaia::DataCenterManager::ProcessDataCenterMessage(gaia::DataCenterManager::S
       g4_std::string::Destroy(&v16);
       if ( isString )
       {
-        v6 = (int)(uintptr_t)(Json::Value::opIndex(a2, "action"));
+        v6 = (int)(uintptr_t)(Json::Value::opIndex(a2, (char *)("action")));
         Json::Value::asString((Json::Value::Self *)&v18, v6);
         v13 = g4_std::string::compare((int)(uintptr_t)(&v18), "reset");
         g4_std::string::Destroy(&v18);
         if ( v13 != 0 )
         {
-          v7 = (int)(uintptr_t)(Json::Value::opIndex(a2, "action"));
+          v7 = (int)(uintptr_t)(Json::Value::opIndex(a2, (char *)("action")));
           Json::Value::asString((Json::Value::Self *)&v19, v7);
           v14 = g4_std::string::compare((int)(uintptr_t)(&v19), "switch");
           g4_std::string::Destroy(&v19);
           v2 = 0;
           if ( v14 == 0 && Json::Value::isMember(a2, "dataCenterName") )
           {
-            v8 = (Json::Value::Self *)Json::Value::opIndex(a2, "dataCenterName");
+            v8 = (Json::Value::Self *)Json::Value::opIndex(a2, (char *)("dataCenterName"));
             if ( Json::Value::isString(v8) )
             {
               gaia::DataCenterConfig::Construct((gaia::DataCenterConfig::Self *)v21);
-              v9 = (int)(uintptr_t)(Json::Value::opIndex(a2, "dataCenterName"));
+              v9 = (int)(uintptr_t)(Json::Value::opIndex(a2, (char *)("dataCenterName")));
               Json::Value::asString((Json::Value::Self *)v20, v9);
               g4_std::string::assign_str(v22, v20);
               g4_std::string::Destroy(v20);

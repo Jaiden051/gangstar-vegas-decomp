@@ -18785,7 +18785,7 @@ int sub_5BD9C0(int a1)
   SecureStorageManager::GetValueFromKeychain(
     (SecureStorageManager::Self *)&v35,
     Instance,
-    (uint8_t)(uintptr_t)(&(aG4vPau[-34316276])) /* "G4V_PAU" */ + (uint8_t)(uintptr_t)(&dword_20B9FF4));
+    (DataSharingGangstar::Self *)aG4vPau /* "G4V_PAU" */);
   v2 = *((uint32_t *)v35 - 3);
   if ( v2 != 0 )
   {
@@ -18881,7 +18881,7 @@ LABEL_3:
   SecureStorageManager::GetValueFromKeychain(
     (SecureStorageManager::Self *)v36,
     v3,
-    (uint8_t)(uintptr_t)(&(aG4vOldUser[-34316276])) /* "G4V_OLD_USER" */ + (uint8_t)(uintptr_t)(&dword_20B9FF4));
+    (DataSharingGangstar::Self *)aG4vOldUser /* "G4V_OLD_USER" */);
   v4 = *(uint32_t *)(v36[0] - 12);
   if ( v4 != 0 )
   {
@@ -37932,137 +37932,137 @@ LABEL_20:
     Json::Reader::Construct((Json::Reader::Self *)v152);
     Json::Value::Construct(v149, 0);
     Json::Reader::parse((Json::Reader::Self *)v152, (int)(uintptr_t)(v139), (Json::Value::Self *)v149, 0);
-    v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v12 = (Json::Value::Self *)Json::Value::opIndex(v11, "BTN_SECOND_ACTION");
+    v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v12 = (Json::Value::Self *)Json::Value::opIndex(v11, (char *)("BTN_SECOND_ACTION"));
     *(uint32_t *)v136 = Json::Value::asInt(v12);
-    v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v14 = (Json::Value::Self *)Json::Value::opIndex(v13, "BTN_ACTION_START_JS");
+    v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v14 = (Json::Value::Self *)Json::Value::opIndex(v13, (char *)("BTN_ACTION_START_JS"));
     *(uint32_t *)(v136 + 4) = Json::Value::asInt(v14);
-    v15 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v16 = (Json::Value::Self *)Json::Value::opIndex(v15, "BTN_ACTION_BACK_JS");
+    v15 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v16 = (Json::Value::Self *)Json::Value::opIndex(v15, (char *)("BTN_ACTION_BACK_JS"));
     *(uint32_t *)(v136 + 8) = Json::Value::asInt(v16);
-    v17 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v18 = (Json::Value::Self *)Json::Value::opIndex(v17, "BTN_ACTION_INVITE_FBOOK_JS");
+    v17 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v18 = (Json::Value::Self *)Json::Value::opIndex(v17, (char *)("BTN_ACTION_INVITE_FBOOK_JS"));
     *(uint32_t *)(v136 + 12) = Json::Value::asInt(v18);
-    v19 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v20 = (Json::Value::Self *)Json::Value::opIndex(v19, "BTN_ACTION_INVITE_GPLUS_JS");
+    v19 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v20 = (Json::Value::Self *)Json::Value::opIndex(v19, (char *)("BTN_ACTION_INVITE_GPLUS_JS"));
     *(uint32_t *)(v136 + 16) = Json::Value::asInt(v20);
-    v21 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v22 = (Json::Value::Self *)Json::Value::opIndex(v21, "BTN_ACTION_UP_MENU");
+    v21 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v22 = (Json::Value::Self *)Json::Value::opIndex(v21, (char *)("BTN_ACTION_UP_MENU"));
     *(uint32_t *)(v136 + 20) = Json::Value::asInt(v22);
-    v23 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v24 = (Json::Value::Self *)Json::Value::opIndex(v23, "BTN_ACTION_DOWN_MENU");
+    v23 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v24 = (Json::Value::Self *)Json::Value::opIndex(v23, (char *)("BTN_ACTION_DOWN_MENU"));
     *(uint32_t *)(v136 + 24) = Json::Value::asInt(v24);
-    v25 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v26 = (Json::Value::Self *)Json::Value::opIndex(v25, "BTN_ACTION_LEFT_MENU");
+    v25 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v26 = (Json::Value::Self *)Json::Value::opIndex(v25, (char *)("BTN_ACTION_LEFT_MENU"));
     *(uint32_t *)(v136 + 28) = Json::Value::asInt(v26);
-    v27 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v28 = (Json::Value::Self *)Json::Value::opIndex(v27, "BTN_ACTION_RIGHT_MENU");
+    v27 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v28 = (Json::Value::Self *)Json::Value::opIndex(v27, (char *)("BTN_ACTION_RIGHT_MENU"));
     *(uint32_t *)(v136 + 32) = Json::Value::asInt(v28);
-    v29 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v30 = (Json::Value::Self *)Json::Value::opIndex(v29, "BTN_ACTION_OK_MENU");
+    v29 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v30 = (Json::Value::Self *)Json::Value::opIndex(v29, (char *)("BTN_ACTION_OK_MENU"));
     *(uint32_t *)(v136 + 36) = Json::Value::asInt(v30);
-    v31 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v32 = (Json::Value::Self *)Json::Value::opIndex(v31, "BTN_ACTION_Y_MENU");
+    v31 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v32 = (Json::Value::Self *)Json::Value::opIndex(v31, (char *)("BTN_ACTION_Y_MENU"));
     *(uint32_t *)(v136 + 40) = Json::Value::asInt(v32);
-    v33 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v34 = (Json::Value::Self *)Json::Value::opIndex(v33, "BTN_ACTION_X_MENU");
+    v33 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v34 = (Json::Value::Self *)Json::Value::opIndex(v33, (char *)("BTN_ACTION_X_MENU"));
     *(uint32_t *)(v136 + 44) = Json::Value::asInt(v34);
-    v35 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v36 = (Json::Value::Self *)Json::Value::opIndex(v35, "BTN_ACTION_L1_MENU");
+    v35 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v36 = (Json::Value::Self *)Json::Value::opIndex(v35, (char *)("BTN_ACTION_L1_MENU"));
     *(uint32_t *)(v136 + 48) = Json::Value::asInt(v36);
-    v37 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v38 = (Json::Value::Self *)Json::Value::opIndex(v37, "BTN_ACTION_R1_MENU");
+    v37 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v38 = (Json::Value::Self *)Json::Value::opIndex(v37, (char *)("BTN_ACTION_R1_MENU"));
     *(uint32_t *)(v136 + 52) = Json::Value::asInt(v38);
-    v39 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v40 = (Json::Value::Self *)Json::Value::opIndex(v39, "BTN_ACTION_L2_MENU");
+    v39 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v40 = (Json::Value::Self *)Json::Value::opIndex(v39, (char *)("BTN_ACTION_L2_MENU"));
     *(uint32_t *)(v136 + 56) = Json::Value::asInt(v40);
-    v41 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v42 = (Json::Value::Self *)Json::Value::opIndex(v41, "BTN_ACTION_RESET_CAMERA");
+    v41 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v42 = (Json::Value::Self *)Json::Value::opIndex(v41, (char *)("BTN_ACTION_RESET_CAMERA"));
     *(uint32_t *)(v136 + 60) = Json::Value::asInt(v42);
-    v43 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v44 = (Json::Value::Self *)Json::Value::opIndex(v43, "BTN_ACTION_MAP");
+    v43 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v44 = (Json::Value::Self *)Json::Value::opIndex(v43, (char *)("BTN_ACTION_MAP"));
     *(uint32_t *)(v136 + 64) = Json::Value::asInt(v44);
-    v45 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v46 = (Json::Value::Self *)Json::Value::opIndex(v45, "BTN_ACTION_ADD_PROTECTION");
+    v45 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v46 = (Json::Value::Self *)Json::Value::opIndex(v45, (char *)("BTN_ACTION_ADD_PROTECTION"));
     *(uint32_t *)(v136 + 68) = Json::Value::asInt(v46);
-    v47 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v48 = (Json::Value::Self *)Json::Value::opIndex(v47, "BTN_ACTION_FIRST_AID");
+    v47 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v48 = (Json::Value::Self *)Json::Value::opIndex(v47, (char *)("BTN_ACTION_FIRST_AID"));
     *(uint32_t *)(v136 + 72) = Json::Value::asInt(v48);
-    v49 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v50 = (Json::Value::Self *)Json::Value::opIndex(v49, "BTN_ACTION_NEXT_WEAPON");
+    v49 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v50 = (Json::Value::Self *)Json::Value::opIndex(v49, (char *)("BTN_ACTION_NEXT_WEAPON"));
     *(uint32_t *)(v136 + 76) = Json::Value::asInt(v50);
-    v51 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v52 = (Json::Value::Self *)Json::Value::opIndex(v51, "BTN_ACTION_PREV_WEAPON");
+    v51 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v52 = (Json::Value::Self *)Json::Value::opIndex(v51, (char *)("BTN_ACTION_PREV_WEAPON"));
     *(uint32_t *)(v136 + 80) = Json::Value::asInt(v52);
-    v53 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v54 = (Json::Value::Self *)Json::Value::opIndex(v53, "BTN_ACTION_FIRE_FOOT");
+    v53 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v54 = (Json::Value::Self *)Json::Value::opIndex(v53, (char *)("BTN_ACTION_FIRE_FOOT"));
     *(uint32_t *)(v136 + 84) = Json::Value::asInt(v54);
-    v55 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v56 = (Json::Value::Self *)Json::Value::opIndex(v55, "BTN_ACTION_GRANADE");
+    v55 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v56 = (Json::Value::Self *)Json::Value::opIndex(v55, (char *)("BTN_ACTION_GRANADE"));
     *(uint32_t *)(v136 + 88) = Json::Value::asInt(v56);
-    v57 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v58 = (Json::Value::Self *)Json::Value::opIndex(v57, "BTN_ACTION_COVER");
+    v57 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v58 = (Json::Value::Self *)Json::Value::opIndex(v57, (char *)("BTN_ACTION_COVER"));
     *(uint32_t *)(v136 + 92) = Json::Value::asInt(v58);
-    v59 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v60 = (Json::Value::Self *)Json::Value::opIndex(v59, "BTN_ACTION_GET_VEICULE");
+    v59 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v60 = (Json::Value::Self *)Json::Value::opIndex(v59, (char *)("BTN_ACTION_GET_VEICULE"));
     *(uint32_t *)(v136 + 96) = Json::Value::asInt(v60);
-    v61 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v62 = (Json::Value::Self *)Json::Value::opIndex(v61, "BTN_ACTION_RUN");
+    v61 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v62 = (Json::Value::Self *)Json::Value::opIndex(v61, (char *)("BTN_ACTION_RUN"));
     *(uint32_t *)(v136 + 100) = Json::Value::asInt(v62);
-    v63 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v64 = (Json::Value::Self *)Json::Value::opIndex(v63, "BTN_ACTION_FIRE_SNIPING");
+    v63 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v64 = (Json::Value::Self *)Json::Value::opIndex(v63, (char *)("BTN_ACTION_FIRE_SNIPING"));
     *(uint32_t *)(v136 + 104) = Json::Value::asInt(v64);
-    v65 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v66 = (Json::Value::Self *)Json::Value::opIndex(v65, "BTN_ACTION_FIRE_EXIT_SNIPING");
+    v65 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v66 = (Json::Value::Self *)Json::Value::opIndex(v65, (char *)("BTN_ACTION_FIRE_EXIT_SNIPING"));
     *(uint32_t *)(v136 + 108) = Json::Value::asInt(v66);
-    v67 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v68 = (Json::Value::Self *)Json::Value::opIndex(v67, "BTN_ACTION_NEXT_GUN");
+    v67 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v68 = (Json::Value::Self *)Json::Value::opIndex(v67, (char *)("BTN_ACTION_NEXT_GUN"));
     *(uint32_t *)(v136 + 112) = Json::Value::asInt(v68);
-    v69 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v70 = (Json::Value::Self *)Json::Value::opIndex(v69, "BTN_ACTION_PREV_GUN");
+    v69 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v70 = (Json::Value::Self *)Json::Value::opIndex(v69, (char *)("BTN_ACTION_PREV_GUN"));
     *(uint32_t *)(v136 + 116) = Json::Value::asInt(v70);
-    v71 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v72 = (Json::Value::Self *)Json::Value::opIndex(v71, "BTN_ACTION_NEXT_RADIO");
+    v71 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v72 = (Json::Value::Self *)Json::Value::opIndex(v71, (char *)("BTN_ACTION_NEXT_RADIO"));
     *(uint32_t *)(v136 + 120) = Json::Value::asInt(v72);
-    v73 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v74 = (Json::Value::Self *)Json::Value::opIndex(v73, "BTN_ACTION_PREV_RADIO");
+    v73 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v74 = (Json::Value::Self *)Json::Value::opIndex(v73, (char *)("BTN_ACTION_PREV_RADIO"));
     *(uint32_t *)(v136 + 124) = Json::Value::asInt(v74);
-    v75 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v76 = (Json::Value::Self *)Json::Value::opIndex(v75, "BTN_ACTION_ADD_PROTECTION_CAR");
+    v75 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v76 = (Json::Value::Self *)Json::Value::opIndex(v75, (char *)("BTN_ACTION_ADD_PROTECTION_CAR"));
     *(uint32_t *)(v136 + 128) = Json::Value::asInt(v76);
-    v77 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v78 = (Json::Value::Self *)Json::Value::opIndex(v77, "BTN_ACTION_FIRST_AID_CAR");
+    v77 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v78 = (Json::Value::Self *)Json::Value::opIndex(v77, (char *)("BTN_ACTION_FIRST_AID_CAR"));
     *(uint32_t *)(v136 + 132) = Json::Value::asInt(v78);
-    v79 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v80 = (Json::Value::Self *)Json::Value::opIndex(v79, "BTN_ACTION_FIRE_CAR");
+    v79 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v80 = (Json::Value::Self *)Json::Value::opIndex(v79, (char *)("BTN_ACTION_FIRE_CAR"));
     *(uint32_t *)(v136 + 136) = Json::Value::asInt(v80);
-    v81 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v82 = (Json::Value::Self *)Json::Value::opIndex(v81, "BTN_ACTION_REPAIR_KIT_CAR");
+    v81 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v82 = (Json::Value::Self *)Json::Value::opIndex(v81, (char *)("BTN_ACTION_REPAIR_KIT_CAR"));
     *(uint32_t *)(v136 + 140) = Json::Value::asInt(v82);
-    v83 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v84 = (Json::Value::Self *)Json::Value::opIndex(v83, "BTN_ACTION_GET_OUT_CAR");
+    v83 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v84 = (Json::Value::Self *)Json::Value::opIndex(v83, (char *)("BTN_ACTION_GET_OUT_CAR"));
     *(uint32_t *)(v136 + 144) = Json::Value::asInt(v84);
-    v85 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v86 = (Json::Value::Self *)Json::Value::opIndex(v85, "BTN_ACTION_BRAKE_CAR");
+    v85 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v86 = (Json::Value::Self *)Json::Value::opIndex(v85, (char *)("BTN_ACTION_BRAKE_CAR"));
     *(uint32_t *)(v136 + 148) = Json::Value::asInt(v86);
-    v87 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-    v88 = (Json::Value::Self *)Json::Value::opIndex(v87, "BTN_ACTION_ACELERATE_CAR");
+    v87 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+    v88 = (Json::Value::Self *)Json::Value::opIndex(v87, (char *)("BTN_ACTION_ACELERATE_CAR"));
     *(uint32_t *)(v136 + 152) = Json::Value::asInt(v88);
     if ( g4_std::string::compare((int)(uintptr_t)(v135), "KeyboardDefault.json") == 0 )
     {
       *(uint8_t *)(v136 + 196) = 1;
-      v99 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-      v100 = (Json::Value::Self *)Json::Value::opIndex(v99, "BTN_ACTION_MOVE_FORWARD");
+      v99 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+      v100 = (Json::Value::Self *)Json::Value::opIndex(v99, (char *)("BTN_ACTION_MOVE_FORWARD"));
       *(uint32_t *)(v136 + 156) = Json::Value::asInt(v100);
-      v101 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-      v102 = (Json::Value::Self *)Json::Value::opIndex(v101, "BTN_ACTION_MOVE_REVERSE");
+      v101 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+      v102 = (Json::Value::Self *)Json::Value::opIndex(v101, (char *)("BTN_ACTION_MOVE_REVERSE"));
       *(uint32_t *)(v136 + 160) = Json::Value::asInt(v102);
-      v103 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-      v104 = (Json::Value::Self *)Json::Value::opIndex(v103, "BTN_ACTION_TURN_LEFT");
+      v103 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+      v104 = (Json::Value::Self *)Json::Value::opIndex(v103, (char *)("BTN_ACTION_TURN_LEFT"));
       *(uint32_t *)(v136 + 164) = Json::Value::asInt(v104);
-      v105 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Buttons");
-      v106 = (Json::Value::Self *)Json::Value::opIndex(v105, "BTN_ACTION_TURN_RIGHT");
+      v105 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Buttons"));
+      v106 = (Json::Value::Self *)Json::Value::opIndex(v105, (char *)("BTN_ACTION_TURN_RIGHT"));
       *(uint32_t *)(v136 + 168) = Json::Value::asInt(v106);
     }
     g4_std::Rb_tree_int_pair_int_const_strin_314bef::M_erase(
@@ -38072,8 +38072,8 @@ LABEL_20:
     *(uint32_t *)(v136 + 180) = 0;
     *(uint32_t *)(v136 + 188) = v136 + 176;
     *(uint32_t *)(v136 + 192) = 0;
-    Json::Value::opIndex((Json::Value::Self *)v149, "Labels");
-    Json::Value::getMemberNames((Json::Value::Self *)&v147);
+    // x86: v147 = v149["Labels"].getMemberNames(); Hex-Rays dropped the this argument.
+    Json::Value::getMemberNames(0, (Json::Value::Self *)(&v147), (uint8_t *)(Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Labels"))));
     v144 = -1;
     v89 = (int)(uintptr_t)(g4_std::map_int_string_4b92f9::opIndex((std::map<int,std::string> *)(v136 + 172), &v144));
     g4_std_compat::string_assign(v89, (void *)"-", 1u);
@@ -38087,7 +38087,7 @@ LABEL_20:
         v93 = (int)(uintptr_t)(v91) + 4 * (uint32_t)(uintptr_t)(v92);
         srca = v92;
         nb = v90;
-        v94 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, "Labels");
+        v94 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Labels"));
         Json::Value::opIndex(v94, v93);
         Json::Value::asString((Json::Value::Self *)v146);
         v145 = atoi(*((const char **)*nb + (uint32_t)(uintptr_t)(srca)));
@@ -41507,9 +41507,10 @@ int sub_5DE220(char *a1, Json::Value::Self *a2)
       }
       *((uint32_t *)v2 + 10) = 0;
       *((uint32_t *)v2 + 4) = v24;
-      v9 = (const Json::Value::Self *)Json::Value::opIndex(v26, "Reward");
+      v9 = (const Json::Value::Self *)Json::Value::opIndex(v26, (char *)("Reward"));
       Json::Value::Construct((Json::Value::Self *)v32, v9);
-      Json::Value::getMemberNames((Json::Value::Self *)v31);
+      // x86: names = v32.getMemberNames() (sret v31, this v32); Hex-Rays kept only the sret.
+      Json::Value::getMemberNames(0, (Json::Value::Self *)(v31), (uint8_t *)(v32));
       v10 = v31[0];
       v11 = (int)(uintptr_t)(v2 + 12);
       v21 = (v31[1] - v31[0]) >> 2;
@@ -41520,13 +41521,13 @@ int sub_5DE220(char *a1, Json::Value::Self *a2)
         v12 = 0;
         while ( 1 )
         {
-          v13 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v32, 4 * v12 + v10);
+          v13 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v32, (char **)(uintptr_t)(4 * v12 + v10)); // operator[](const std::string&)
           Json::Value::Construct((Json::Value::Self *)v33, v13);
           g4_std::string::construct_copy(&s, v31[0] + 4 * v12);
           v25 = sub_5A5890(s, 0x45909814u);
-          v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v33, "amount");
+          v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v33, (char *)("amount"));
           v20 = Json::Value::asInt(v14);
-          v15 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v33, "probability");
+          v15 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v33, (char *)("probability"));
           v23 = Json::Value::asInt(v15);
           if ( v25 != -1 )
           {
@@ -41577,14 +41578,14 @@ int sub_5DE220(char *a1, Json::Value::Self *a2)
     }
     if ( (uint8_t)Json::Value::isMember(v26, "AdultAge") != 0 )
     {
-      v5 = (Json::Value::Self *)Json::Value::opIndex(v26, "AdultAge");
+      v5 = (Json::Value::Self *)Json::Value::opIndex(v26, (char *)("AdultAge"));
       *((uint32_t *)v2 + 17) = Json::Value::asInt(v5);
       sub_5BD410((int)(uintptr_t)(v2));
     }
     result = Json::Value::isMember(v26, "energy");
     if ( (uint8_t)result != 0 )
     {
-      v4 = (Json::Value::Self *)Json::Value::opIndex(v26, "energy");
+      v4 = (Json::Value::Self *)Json::Value::opIndex(v26, (char *)("energy"));
       result = Json::Value::asInt(v4);
       if ( result > 0 )
         *((uint32_t *)v2 + 18) = result;
@@ -41750,7 +41751,7 @@ void sub_5DE820(int a1)
   if ( (uint8_t)Json::Value::isNull((Json::Value::Self *)v9) == 0
     && (uint8_t)Json::Value::isMember((Json::Value::Self *)v9, "Ads") != 0 )
   {
-    v5 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v9, "Ads");
+    v5 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v9, (char *)("Ads"));
     Json::Value::Construct((Json::Value::Self *)v10, v5);
     sub_5DE220((char *)a1, (Json::Value::Self *)v10);
     Json::Value::Destroy((Json::Value::Self *)v10);
@@ -43025,7 +43026,7 @@ void sub_5E0F30(uint32_t *a1)
           {
             while ( 1 )
             {
-              v10 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v104, (int)(uintptr_t)(&v85));
+              v10 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v104, (char **)(&v85));
               if ( v76 >= Json::Value::asInt(v10) )
                 break;
               g4_std::string::construct_copy(&v86, v72);
@@ -43438,7 +43439,7 @@ LABEL_56:
               ++v76;
             }
             Json::Value::Construct((Json::Value::Self *)v105, 0);
-            v51 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v104, (int)(uintptr_t)(&v85));
+            v51 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v104, (char **)(&v85));
             Json::Value::opAssign(v51, (const Json::Value::Self *)v105);
             Json::Value::Destroy((Json::Value::Self *)v105);
           }
@@ -43451,7 +43452,7 @@ LABEL_56:
         if ( v8 != 0 )
         {
           Json::Value::Construct(v129, 0);
-          v59 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v129, "_inventory");
+          v59 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v129, (char *)("_inventory"));
           Json::Value::opAssign(v59, (const Json::Value::Self *)v104);
           gaia::UserProfile::SetProfileField(v73, (Json::Value::Self *)v129, 1, 1, 0, 0);
           Json::Value::Destroy((Json::Value::Self *)v129);

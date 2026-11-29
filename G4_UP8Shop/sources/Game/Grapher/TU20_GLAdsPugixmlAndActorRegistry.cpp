@@ -47658,7 +47658,7 @@ void sub_BA8D90(long double a1, int a2, char a3)
     Json::Value::Construct(v160, 0);
     Json::Reader::parse((Json::Reader::Self *)v163, (int)(uintptr_t)(v158), (Json::Value::Self *)v160, 1);
     v53 = false;
-    v54 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v160, "pn_launch_game");
+    v54 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v160, (char *)("pn_launch_game"));
     Json::Value::asInt(v54);
     if ( (uint8_t)Json::Value::isObject((Json::Value::Self *)v160) != 0 )
       v53 = (uint8_t)Json::Value::isMember((Json::Value::Self *)v160, "type") != 0;
@@ -47672,7 +47672,7 @@ void sub_BA8D90(long double a1, int a2, char a3)
     }
     else if ( v53 )
     {
-      Json::Value::opIndex((Json::Value::Self *)v160, "type");
+      Json::Value::opIndex((Json::Value::Self *)v160, (char *)("type"));
       Json::Value::asString((Json::Value::Self *)v123);
       g4_std::string::assign_str(v116 + 800, v123);
       g4_std::string::Destroy(v123);
@@ -47681,7 +47681,7 @@ void sub_BA8D90(long double a1, int a2, char a3)
     *(uint32_t *)(v116 + 788) = 5;
     if ( v114 )
     {
-      Json::Value::opIndex((Json::Value::Self *)v160, "itype");
+      Json::Value::opIndex((Json::Value::Self *)v160, (char *)("itype"));
       Json::Value::asString((Json::Value::Self *)v124);
       sub_19329C0(v175, v124, 8);
       sub_1914710(v175, v121);
@@ -65343,7 +65343,7 @@ int sub_BC2A60(int a1)
   if ( (uint8_t)glf::Thread::IsMain(Current) == 0 )
   {
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v7) + 1, "physics update", (int)(uintptr_t)(&v7));
-    v4 = glf::Thread::GetCurrent(v6);
+    v4 = (int)(uintptr_t)glf::Thread::GetCurrent(v6);
     glf::Thread::SetName(v4, (char *)&v7 + 1);
     g4_std::string::Destroy((char *)&v7 + 1);
   }

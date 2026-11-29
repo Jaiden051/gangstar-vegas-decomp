@@ -62,19 +62,19 @@ void vox::VoxArchive::Destroy(vox::VoxArchive::Self *self)
 
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208DC08);
   v1 = *((uint32_t *)self + 12);
-  if ( (uint32_t *)(v1 - 12) != (uint32_t *)(g4_empty_string_rep)
+  if ( (uint32_t *)(v1 - 12) != (uint32_t *)(g4_empty_rep_vox)
     && __sync_fetch_and_add((volatile int32_t *)(v1 - 4), 0xFFFFFFFF) <= 0 )
   {
     VoxFreeInternal((void *)(v1 - 12));
   }
   v2 = *((uint32_t *)self + 10);
-  if ( (uint32_t *)(v2 - 12) != (uint32_t *)(g4_empty_string_rep)
+  if ( (uint32_t *)(v2 - 12) != (uint32_t *)(g4_empty_rep_vox)
     && __sync_fetch_and_add((volatile int32_t *)(v2 - 4), 0xFFFFFFFF) <= 0 )
   {
     VoxFreeInternal((void *)(v2 - 12));
   }
   v3 = *((uint32_t *)self + 9);
-  if ( (uint32_t *)(v3 - 12) != (uint32_t *)(g4_empty_string_rep)
+  if ( (uint32_t *)(v3 - 12) != (uint32_t *)(g4_empty_rep_vox)
     && __sync_fetch_and_add((volatile int32_t *)(v3 - 4), 0xFFFFFFFF) <= 0 )
   {
     VoxFreeInternal((void *)(v3 - 12));
@@ -504,7 +504,7 @@ static void g4_vox_cow_str_assign(uint32_t *slot, const char *s, size_t n)
   uint32_t newData;
   if ( n == 0 || s == nullptr )
   {
-    newData = (uint32_t)(uintptr_t)(g4_empty_string_rep + 12);
+    newData = (uint32_t)(uintptr_t)(g4_empty_rep_vox + 12);
   }
   else
   {
@@ -524,7 +524,7 @@ static void g4_vox_cow_str_assign(uint32_t *slot, const char *s, size_t n)
   }
   uint32_t oldData = *slot;
   if ( oldData != 0
-    && (uint8_t *)(uintptr_t)(oldData - 12) != g4_empty_string_rep
+    && (uint8_t *)(uintptr_t)(oldData - 12) != g4_empty_rep_vox
     && __sync_fetch_and_add((volatile int32_t *)(uintptr_t)(oldData - 4), -1) <= 0 )
   {
     VoxFreeInternal((void *)(uintptr_t)(oldData - 12));
@@ -536,6 +536,7 @@ static void g4_vox_cow_str_assign(uint32_t *slot, const char *s, size_t n)
 // Function: vox::VoxArchive::Construct  (binary VA: 0x1056bf0)
 // Original: vox::VoxArchive::VoxArchive
 // ----------------------------------------------------------------------------
+namespace vox { namespace VoxArchive { vox::VoxArchive::Self * Construct( vox::VoxArchive::Self *self, vox::FileInterface::Self *a2, const vox::FileArchive::FileRange::Self *a3, bool a4, bool a5, bool a6, const char *a7); } }
 vox::VoxArchive::Self * vox::VoxArchive::Construct(
     vox::VoxArchive::Self *self,
     vox::FileInterface::Self *a2,
@@ -548,7 +549,7 @@ vox::VoxArchive::Self * vox::VoxArchive::Construct(
   *(uint32_t *)self = (uint32_t)(uintptr_t)&off_208DC08;
   vox::LinAlloc::Self *linAlloc = (vox::LinAlloc::Self *)((char *)self + 12);
   vox::LinAlloc::LinAlloc(linAlloc);
-  uint32_t emptyRepData = (uint32_t)(uintptr_t)(g4_empty_string_rep + 12);
+  uint32_t emptyRepData = (uint32_t)(uintptr_t)(g4_empty_rep_vox + 12);
   *((uint32_t *)self + 9) = emptyRepData;
   *((uint32_t *)self + 10) = emptyRepData;
   *((uint32_t *)self + 12) = emptyRepData;

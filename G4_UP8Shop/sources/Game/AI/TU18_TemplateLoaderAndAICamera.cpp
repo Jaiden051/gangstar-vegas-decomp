@@ -29317,21 +29317,21 @@ uint32_t * sub_A463F0(uint32_t *a1, int a2)
       && Json::Value::type((Json::Value::Self *)v24) == 7
       && (uint8_t)Json::Value::isMember((Json::Value::Self *)v24, (int)(uintptr_t)(v21)) != 0 )
     {
-      v9 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v24, (int)(uintptr_t)(v21));
+      v9 = (const Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v24, (int)(uintptr_t)(v21));
       Json::Value::Construct((Json::Value::Self *)v25, v9);
       v16 = v4;
       v10 = v17;
       v18 = v2;
       for ( i = 0; i < Json::Value::size((Json::Value::Self *)v25); ++i )
       {
-        v12 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v25, i);
+        v12 = (const Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v25, i);
         Json::Value::Construct((Json::Value::Self *)v26, v12);
-        v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v26, "lang_id");
+        v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v26, (char *)("lang_id"));
         if ( v10 == Json::Value::asInt(v13) && (uint8_t)Json::Value::isMember((Json::Value::Self *)v26, (int)(uintptr_t)(v20)) != 0 )
         {
           v4 = v16;
           v2 = v18;
-          Json::Value::opIndex((Json::Value::Self *)v26, (int)(uintptr_t)(v20));
+          Json::Value::opIndex_ea11a4430((Json::Value::Self *)v26, (int)(uintptr_t)(v20));
           Json::Value::asString((Json::Value::Self *)v23);
           g4_std::string::assign_str(v22, v23);
           g4_std::string::Destroy(v23);
@@ -30111,7 +30111,7 @@ int sub_A47850(int a1)
   *(uint8_t *)(a1 + 52) = 1;
   v1 = (char)off_20C1774[0];
   Instance = (const char *)SecureStorageManager::GetInstance(v15);
-  SecureStorageManager::GetValueFromKeychain((SecureStorageManager::Self *)v21, Instance, v1);
+  SecureStorageManager::GetValueFromKeychain((SecureStorageManager::Self *)v21, Instance, (DataSharingGangstar::Self *)off_20C1774[0]);
   v3 = *(uint32_t *)(v21[0] - 12);
   if ( v3 == 0 )
     return ((g4_std::string::Destroy(v21)), (int)0);
@@ -30725,14 +30725,14 @@ int sub_A48260(int a1, int a2, int a3)
       v42[0] = (uint32_t)(uintptr_t)(&dword_213B814);
       while ( v9 < Json::Value::size((Json::Value::Self *)v45) )
       {
-        v10 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v45, v9);
+        v10 = (const Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v45, v9);
         Json::Value::Construct((Json::Value::Self *)v46, v10);
-        v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v46, "lang_id");
+        v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v46, (char *)("lang_id"));
         if ( v39 == Json::Value::asInt(v11) )
         {
           if ( v35 == 2 )
           {
-            Json::Value::opIndex((Json::Value::Self *)v46, "update_optional");
+            Json::Value::opIndex((Json::Value::Self *)v46, (char *)("update_optional"));
             v27 = (Json::Value::Self *)&v44;
 LABEL_39:
             v30 = v27;
@@ -30744,7 +30744,7 @@ LABEL_39:
           {
             if ( v35 >= 2 && v35 <= 4 )
             {
-              Json::Value::opIndex((Json::Value::Self *)v46, "update_mandatory");
+              Json::Value::opIndex((Json::Value::Self *)v46, (char *)("update_mandatory"));
               v27 = (Json::Value::Self *)&v43;
               goto LABEL_39;
             }
@@ -31165,7 +31165,7 @@ int sub_A48B90(int a1)
 
   v1 = (char)off_20C1774[0];
   Instance = (const char *)SecureStorageManager::GetInstance(v16);
-  SecureStorageManager::GetValueFromKeychain((SecureStorageManager::Self *)v22, Instance, v1);
+  SecureStorageManager::GetValueFromKeychain((SecureStorageManager::Self *)v22, Instance, (DataSharingGangstar::Self *)off_20C1774[0]);
   v3 = *(uint32_t *)(v22[0] - 12);
   if ( v3 == 0 )
     return ((g4_std::string::Destroy(v22)), (int)0);

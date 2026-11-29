@@ -219,7 +219,7 @@ LABEL_32:
                   wmemcpy(v20, v11, v10);
 LABEL_17:
                   v13 = v23[0];
-                  if ( v23[0] - 3 != (wchar_t *)(g4_empty_string_rep) )
+                  if ( v23[0] - 3 != (wchar_t *)(g4_empty_rep_glw) )
                   {
                     *(v23[0] - 1) = 0;
                     *(v13 - 3) = v21;
@@ -297,7 +297,7 @@ LABEL_21:
     G4_VCALL<void>(result, 12, v4, 4 * *(v4 - 3));
     result = v23[0];
     v14 = v23[0] - 3;
-    v6 = v23[0] - 3 == (wchar_t *)(g4_empty_string_rep);
+    v6 = v23[0] - 3 == (wchar_t *)(g4_empty_rep_glw);
     *((uint8_t *)self + 16) = 1;
     if ( !v6 && __sync_fetch_and_add(result - 1, 0xFFFFFFFF) <= 0 )
       return (wchar_t *)gll_operator_delete_arr((int)(uintptr_t)(v14));
@@ -3020,7 +3020,8 @@ glitch::io::Self * glitch::io::fromString(glitch::io::Self *self, const void **a
       g4_std_compat::basic_string_substr(
         (std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)&v10,
         (unsigned int)(uintptr_t)(a2),
-        0);
+        0,
+        v9 != 0 ? (size_t)(v9 - 1) : (size_t)-1); // x86: n = pos of ';' or npos
       g4_std_compat::basic_string_substr(
         (std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)&v11,
         (unsigned int)(uintptr_t)(a2),
@@ -4765,6 +4766,24 @@ LABEL_16:
   return self;
 }
 
+// SAllocator string substr (x86 0xe955d0), GNU COW layout: data pointer with the
+// length stored 12 bytes before it.
+extern "C" int g4_compat_sa_string_substr(void *dst, const void *src, size_t pos, size_t n)
+{
+  const char *data = *(const char *const *)src;
+  size_t len = *(const uint32_t *)(data - 12);
+  if (pos > len)
+    pos = len;
+  if (n > len - pos)
+    n = len - pos;
+  *(void **)dst = unk_20D3E78;
+  if (n != 0)
+    g4_std::basic_string_char_char_traits_char_SA_77cf59::assign(
+      (std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)dst,
+      data + pos, n);
+  return 0;
+}
+
 // ----------------------------------------------------------------------------
 // Function: glitch::io::CZipReader::extractFilename  (binary VA: 0xe91580)
 // Original: glitch::io::CZipReader::extractFilename
@@ -4820,7 +4839,8 @@ LABEL_6:
       g4_std_compat::basic_string_substr(
         (std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)v11,
         (unsigned int)(uintptr_t)(a2),
-        0);
+        0,
+        (size_t)(v10 - *(const char **)a2)); // x86 passes n = (s + 1) - data; Hex-Rays dropped it
       g4_std::basic_string_char_char_traits_char_SA_77cf59::opAssign(
         (std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)((char *)a2 + 8),
         (const std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)v11);
@@ -5692,7 +5712,7 @@ int glitch::io::createIrrXMLReaderUTF16(glitch::io::Self *self)
           v4 = sub_E86E90((int)(uintptr_t)(v5));
           v2 = v31;
         }
-        else if ( v5 != (void *)g4_empty_string_rep )
+        else if ( v5 != (void *)g4_empty_rep_glt )
         {
           __sync_add_and_fetch((volatile int32_t *)(v39[0] - 4), 1u);
         }
@@ -5726,7 +5746,7 @@ int glitch::io::createIrrXMLReaderUTF16(glitch::io::Self *self)
           v8 = sub_E86E90((int)(uintptr_t)(v9));
           v6 = v32;
         }
-        else if ( v9 != (void *)g4_empty_string_rep )
+        else if ( v9 != (void *)g4_empty_rep_glt )
         {
           __sync_add_and_fetch((volatile int32_t *)(v40[0] - 4), 1u);
         }
@@ -5760,7 +5780,7 @@ int glitch::io::createIrrXMLReaderUTF16(glitch::io::Self *self)
           v12 = sub_E86E90((int)(uintptr_t)(v13));
           v10 = v33;
         }
-        else if ( v13 != (void *)g4_empty_string_rep )
+        else if ( v13 != (void *)g4_empty_rep_glt )
         {
           __sync_add_and_fetch((volatile int32_t *)(v41[0] - 4), 1u);
         }
@@ -5794,7 +5814,7 @@ int glitch::io::createIrrXMLReaderUTF16(glitch::io::Self *self)
           v16 = sub_E86E90((int)(uintptr_t)(v17));
           v14 = v34;
         }
-        else if ( v17 != (void *)g4_empty_string_rep )
+        else if ( v17 != (void *)g4_empty_rep_glt )
         {
           __sync_add_and_fetch((volatile int32_t *)(v42[0] - 4), 1u);
         }
@@ -5828,7 +5848,7 @@ int glitch::io::createIrrXMLReaderUTF16(glitch::io::Self *self)
           v20 = sub_E86E90((int)(uintptr_t)(v21));
           v18 = v35;
         }
-        else if ( v21 != (void *)g4_empty_string_rep )
+        else if ( v21 != (void *)g4_empty_rep_glt )
         {
           __sync_add_and_fetch((volatile int32_t *)(v43[0] - 4), 1u);
         }
@@ -5862,7 +5882,7 @@ int glitch::io::createIrrXMLReaderUTF16(glitch::io::Self *self)
           v24 = sub_E86E90((int)(uintptr_t)(v25));
           v22 = v36;
         }
-        else if ( v25 != (void *)g4_empty_string_rep )
+        else if ( v25 != (void *)g4_empty_rep_glt )
         {
           __sync_add_and_fetch((volatile int32_t *)(v44[0] - 4), 1u);
         }
@@ -5896,7 +5916,7 @@ int glitch::io::createIrrXMLReaderUTF16(glitch::io::Self *self)
           v28 = sub_E86E90((int)(uintptr_t)(v29));
           v26 = v37;
         }
-        else if ( v29 != (void *)g4_empty_string_rep )
+        else if ( v29 != (void *)g4_empty_rep_glt )
         {
           __sync_add_and_fetch((volatile int32_t *)(v45[0] - 4), 1u);
         }
@@ -6088,7 +6108,7 @@ int glitch::io::createIrrXMLReaderUTF32(glitch::io::Self *self)
           v4 = sub_E86A20(v5);
           v2 = v31;
         }
-        else if ( v5 != (unsigned int *)(void *)g4_empty_string_rep )
+        else if ( v5 != (unsigned int *)(void *)g4_empty_rep_glm )
         {
           __sync_add_and_fetch((volatile int32_t *)(v39[0] - 4), 1u);
         }
@@ -6122,7 +6142,7 @@ int glitch::io::createIrrXMLReaderUTF32(glitch::io::Self *self)
           v8 = sub_E86A20(v9);
           v6 = v32;
         }
-        else if ( v9 != (unsigned int *)(void *)g4_empty_string_rep )
+        else if ( v9 != (unsigned int *)(void *)g4_empty_rep_glm )
         {
           __sync_add_and_fetch((volatile int32_t *)(v40[0] - 4), 1u);
         }
@@ -6156,7 +6176,7 @@ int glitch::io::createIrrXMLReaderUTF32(glitch::io::Self *self)
           v12 = sub_E86A20(v13);
           v10 = v33;
         }
-        else if ( v13 != (unsigned int *)(void *)g4_empty_string_rep )
+        else if ( v13 != (unsigned int *)(void *)g4_empty_rep_glm )
         {
           __sync_add_and_fetch((volatile int32_t *)(v41[0] - 4), 1u);
         }
@@ -6190,7 +6210,7 @@ int glitch::io::createIrrXMLReaderUTF32(glitch::io::Self *self)
           v16 = sub_E86A20(v17);
           v14 = v34;
         }
-        else if ( v17 != (unsigned int *)(void *)g4_empty_string_rep )
+        else if ( v17 != (unsigned int *)(void *)g4_empty_rep_glm )
         {
           __sync_add_and_fetch((volatile int32_t *)(v42[0] - 4), 1u);
         }
@@ -6224,7 +6244,7 @@ int glitch::io::createIrrXMLReaderUTF32(glitch::io::Self *self)
           v20 = sub_E86A20(v21);
           v18 = v35;
         }
-        else if ( v21 != (unsigned int *)(void *)g4_empty_string_rep )
+        else if ( v21 != (unsigned int *)(void *)g4_empty_rep_glm )
         {
           __sync_add_and_fetch((volatile int32_t *)(v43[0] - 4), 1u);
         }
@@ -6258,7 +6278,7 @@ int glitch::io::createIrrXMLReaderUTF32(glitch::io::Self *self)
           v24 = sub_E86A20(v25);
           v22 = v36;
         }
-        else if ( v25 != (unsigned int *)(void *)g4_empty_string_rep )
+        else if ( v25 != (unsigned int *)(void *)g4_empty_rep_glm )
         {
           __sync_add_and_fetch((volatile int32_t *)(v44[0] - 4), 1u);
         }
@@ -6292,7 +6312,7 @@ int glitch::io::createIrrXMLReaderUTF32(glitch::io::Self *self)
           v28 = sub_E86A20(v29);
           v26 = v37;
         }
-        else if ( v29 != (unsigned int *)(void *)g4_empty_string_rep )
+        else if ( v29 != (unsigned int *)(void *)g4_empty_rep_glm )
         {
           __sync_add_and_fetch((volatile int32_t *)(v45[0] - 4), 1u);
         }
@@ -9499,7 +9519,7 @@ void glitch::io::CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d::parseOpeningXML
         v34 = v81;
         v26 = v87;
       }
-      if ( v99 != (int *)(void *)g4_empty_string_rep )
+      if ( v99 != (int *)(void *)g4_empty_rep_glm )
       {
         v99[2] = 0;
         *v99 = v34;
@@ -9519,13 +9539,13 @@ void glitch::io::CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d::parseOpeningXML
         v100 = v116;
         v37 = (char *)(v116 - 3);
       }
-      else if ( v36 != (unsigned int *)(void *)g4_empty_string_rep )
+      else if ( v36 != (unsigned int *)(void *)g4_empty_rep_glm )
       {
         __sync_add_and_fetch((volatile int32_t *)v26 - 1, 1u);
         v100 = v116;
         v37 = (char *)(v116 - 3);
       }
-      if ( v37 != (char *)(void *)g4_empty_string_rep
+      if ( v37 != (char *)(void *)g4_empty_rep_glm
         && __sync_fetch_and_add(v100 - 1, 0xFFFFFFFF) <= 0 )
       {
         v96 = v26;
@@ -9579,7 +9599,7 @@ void glitch::io::CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d::parseOpeningXML
         v46 = v83;
         v45 = v88;
       }
-      if ( v45 != (unsigned int *)(void *)g4_empty_string_rep )
+      if ( v45 != (unsigned int *)(void *)g4_empty_rep_glm )
       {
         v45[2] = 0;
         *v45 = v39;
@@ -9604,7 +9624,7 @@ void glitch::io::CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d::parseOpeningXML
         {
           v49 = sub_E86A20(v50);
         }
-        else if ( v50 != (unsigned int *)(void *)g4_empty_string_rep )
+        else if ( v50 != (unsigned int *)(void *)g4_empty_rep_glm )
         {
           __sync_add_and_fetch(v116 - 1, 1u);
         }
@@ -9615,7 +9635,7 @@ void glitch::io::CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d::parseOpeningXML
         {
           v51 = sub_E86A20(v52);
         }
-        else if ( v52 != (unsigned int *)(void *)g4_empty_string_rep )
+        else if ( v52 != (unsigned int *)(void *)g4_empty_rep_glm )
         {
           __sync_add_and_fetch((volatile int32_t *)(v117[0] - 4), 1u);
         }
@@ -9646,7 +9666,7 @@ void glitch::io::CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d::parseOpeningXML
         v55 = sub_E86A20((unsigned int *)v116 - 3);
         v54 = (int *)(v108 + 8 * v89);
       }
-      else if ( v116 - 3 != (volatile int32_t *)(void *)g4_empty_string_rep )
+      else if ( v116 - 3 != (volatile int32_t *)(void *)g4_empty_rep_glm )
       {
         __sync_add_and_fetch(v116 - 1, 1u);
       }
@@ -9658,7 +9678,7 @@ void glitch::io::CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d::parseOpeningXML
         v56 = sub_E86A20((unsigned int *)(v117[0] - 12));
         v54 = v85;
       }
-      else if ( (void *)(v117[0] - 12) != (void *)g4_empty_string_rep )
+      else if ( (void *)(v117[0] - 12) != (void *)g4_empty_rep_glm )
       {
         __sync_add_and_fetch((volatile int32_t *)(v117[0] - 4), 1u);
       }
@@ -9678,7 +9698,7 @@ void glitch::io::CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d::parseOpeningXML
         v63 = (unsigned int *)(*v57 - 12);
         if ( *(int *)(*v57 - 4) >= 0 )
         {
-          if ( v63 != (unsigned int *)(void *)g4_empty_string_rep )
+          if ( v63 != (unsigned int *)(void *)g4_empty_rep_glm )
             __sync_add_and_fetch((volatile int32_t *)(v62 - 4), 1u);
           *v59 = v62;
           v60 = v57[1];
@@ -9686,7 +9706,7 @@ void glitch::io::CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d::parseOpeningXML
           if ( *(int *)(v60 - 4) >= 0 )
           {
 LABEL_119:
-            if ( v61 != (unsigned int *)(void *)g4_empty_string_rep )
+            if ( v61 != (unsigned int *)(void *)g4_empty_rep_glm )
               __sync_add_and_fetch((volatile int32_t *)(v60 - 4), 1u);
             goto LABEL_121;
           }
@@ -9735,7 +9755,7 @@ LABEL_122:
         v73 = (unsigned int *)(*v47 - 12);
         if ( *(int *)(*v47 - 4) >= 0 )
         {
-          if ( v73 != (unsigned int *)(void *)g4_empty_string_rep )
+          if ( v73 != (unsigned int *)(void *)g4_empty_rep_glm )
             __sync_add_and_fetch((volatile int32_t *)(v72 - 4), 1u);
           *v68 = v72;
           v70 = v47[1];
@@ -9762,7 +9782,7 @@ LABEL_146:
             goto LABEL_147;
           }
         }
-        if ( v71 != (unsigned int *)(void *)g4_empty_string_rep )
+        if ( v71 != (unsigned int *)(void *)g4_empty_rep_glm )
           __sync_add_and_fetch((volatile int32_t *)(v70 - 4), 1u);
         goto LABEL_146;
       }
@@ -9864,7 +9884,7 @@ LABEL_169:
     v21 = v84;
     v20 = v95;
   }
-  if ( v20 != (int *)(void *)g4_empty_string_rep )
+  if ( v20 != (int *)(void *)g4_empty_rep_glm )
   {
     v20[2] = 0;
     *v20 = v14;
@@ -10188,7 +10208,7 @@ LABEL_17:
         dest = v40;
         v13 = v41;
       }
-      if ( v13 != (unsigned int *)(void *)g4_empty_string_rep )
+      if ( v13 != (unsigned int *)(void *)g4_empty_rep_glm )
       {
         v13[2] = 0;
         *v13 = v7;
@@ -10619,7 +10639,7 @@ void glitch::io::CXMLReaderImpl_unsigned_short_io_IXMLBa_8d8a8e::parseOpeningXML
         v30 = v89;
         v31 = v77;
       }
-      if ( (void *)v30 != (void *)g4_empty_string_rep )
+      if ( (void *)v30 != (void *)g4_empty_rep_glt )
       {
         *(uint32_t *)(v30 + 8) = 0;
         *(uint32_t *)v30 = v31;
@@ -10675,7 +10695,7 @@ void glitch::io::CXMLReaderImpl_unsigned_short_io_IXMLBa_8d8a8e::parseOpeningXML
         v40 = v91;
         v39 = v78;
       }
-      if ( (void *)v39 != (void *)g4_empty_string_rep )
+      if ( (void *)v39 != (void *)g4_empty_rep_glt )
       {
         *(uint32_t *)(v39 + 8) = 0;
         *(uint32_t *)v39 = v33;
@@ -10701,7 +10721,7 @@ LABEL_91:
       v42 = v117;
       if ( *((int *)v117 - 1) >= 0 )
       {
-        if ( v117 - 3 != (volatile int32_t *)(void *)g4_empty_string_rep )
+        if ( v117 - 3 != (volatile int32_t *)(void *)g4_empty_rep_glt )
           __sync_add_and_fetch(v117 - 1, 1u);
 LABEL_87:
         *v41 = v42;
@@ -10711,7 +10731,7 @@ LABEL_87:
         {
           v43 = sub_E86E90((int)(uintptr_t)(v44));
         }
-        else if ( v44 != (void *)g4_empty_string_rep )
+        else if ( v44 != (void *)g4_empty_rep_glt )
         {
           __sync_add_and_fetch((volatile int32_t *)(v118[0] - 4), 1u);
         }
@@ -10756,7 +10776,7 @@ LABEL_87:
             v62 = *((uint32_t *)v82 - 3);
           }
         }
-        if ( (void *)v112 != (void *)g4_empty_string_rep )
+        if ( (void *)v112 != (void *)g4_empty_rep_glt )
         {
           *(uint32_t *)(v112 + 8) = 0;
           *(uint32_t *)v112 = v62;
@@ -10789,7 +10809,7 @@ LABEL_183:
         v48 = sub_E86E90((int)(uintptr_t)(v117 - 3));
         v47 = (int *)(v107 + 8 * v79);
       }
-      else if ( v117 - 3 != (volatile int32_t *)(void *)g4_empty_string_rep )
+      else if ( v117 - 3 != (volatile int32_t *)(void *)g4_empty_rep_glt )
       {
         __sync_add_and_fetch(v117 - 1, 1u);
       }
@@ -10801,7 +10821,7 @@ LABEL_183:
         v49 = sub_E86E90(v118[0] - 12);
         v47 = v87;
       }
-      else if ( (void *)(v118[0] - 12) != (void *)g4_empty_string_rep )
+      else if ( (void *)(v118[0] - 12) != (void *)g4_empty_rep_glt )
       {
         __sync_add_and_fetch((volatile int32_t *)(v118[0] - 4), 1u);
       }
@@ -10821,7 +10841,7 @@ LABEL_183:
         v56 = (void *)(*v50 - 12);
         if ( *(int *)(*v50 - 4) >= 0 )
         {
-          if ( v56 != (void *)g4_empty_string_rep )
+          if ( v56 != (void *)g4_empty_rep_glt )
             __sync_add_and_fetch((volatile int32_t *)(v55 - 4), 1u);
           *v52 = v55;
           v53 = v50[1];
@@ -10829,7 +10849,7 @@ LABEL_183:
           if ( *(int *)(v53 - 4) >= 0 )
           {
 LABEL_112:
-            if ( v54 != (void *)g4_empty_string_rep )
+            if ( v54 != (void *)g4_empty_rep_glt )
               __sync_add_and_fetch((volatile int32_t *)(v53 - 4), 1u);
             goto LABEL_114;
           }
@@ -10878,7 +10898,7 @@ LABEL_115:
         v71 = *v41 - 3;
         if ( *((int *)*v41 - 1) >= 0 )
         {
-          if ( v71 != (volatile int32_t *)(void *)g4_empty_string_rep )
+          if ( v71 != (volatile int32_t *)(void *)g4_empty_rep_glt )
             __sync_add_and_fetch((volatile int32_t *)(v70 - 4), 1u);
           *v66 = v70;
           v68 = (int)(uintptr_t)(v41[1]);
@@ -10905,7 +10925,7 @@ LABEL_150:
             goto LABEL_151;
           }
         }
-        if ( v69 != (void *)g4_empty_string_rep )
+        if ( v69 != (void *)g4_empty_rep_glt )
           __sync_add_and_fetch((volatile int32_t *)(v68 - 4), 1u);
         goto LABEL_150;
       }
@@ -10928,7 +10948,7 @@ LABEL_157:
       {
         g4_noop_dtor((std::basic_string<unsigned short, std::char_traits<unsigned short>, glitch::core::SAllocator<unsigned short, (glitch::memory::E_MEMORY_HINT)0>> *)(v73 + 1));
         v75 = *v73 - 3;
-        if ( v75 != (volatile int32_t *)(void *)g4_empty_string_rep
+        if ( v75 != (volatile int32_t *)(void *)g4_empty_rep_glt
           && __sync_fetch_and_add(*v73 - 1, 0xFFFFFFFF) <= 0 )
         {
           gll_operator_delete_arr((int)(uintptr_t)(v75));
@@ -11012,7 +11032,7 @@ LABEL_33:
     v22 = v93;
     v21 = v86;
   }
-  if ( (void *)v21 != (void *)g4_empty_string_rep )
+  if ( (void *)v21 != (void *)g4_empty_rep_glt )
   {
     *(uint32_t *)(v21 + 8) = 0;
     *(uint32_t *)v21 = v15;
@@ -11333,7 +11353,7 @@ LABEL_17:
         dest = v40;
         v13 = v41;
       }
-      if ( (void *)v13 != (void *)g4_empty_string_rep )
+      if ( (void *)v13 != (void *)g4_empty_rep_glt )
       {
         *(uint32_t *)(v13 + 8) = 0;
         *(uint32_t *)v13 = v7;
@@ -19190,7 +19210,7 @@ LABEL_31:
         else
           wmemcpy(v55, v52, v54);
         v53 = v89[0];
-        if ( v89[0] - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+        if ( v89[0] - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
         {
           *(v89[0] - 1) = 0;
           *(v53 - 3) = v79;
@@ -19627,7 +19647,7 @@ int glitch::io::CXMLAttributesWriter::writeGroup(glitch::io::CXMLAttributesWrite
       if ( s1b == v84 )
       {
 LABEL_91:
-        if ( v87 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+        if ( v87 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
         {
           v87[2] = 0;
           *v87 = v99;
@@ -19873,7 +19893,7 @@ LABEL_46:
         else
           wmemcpy(s1a, s2a, v22);
         v19 = v107[0];
-        if ( v107[0] - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+        if ( v107[0] - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
         {
           *(v107[0] - 1) = 0;
           *(v19 - 3) = v95;
@@ -20352,7 +20372,8 @@ LABEL_29:
 LABEL_4:
   if ( v22 )
   {
-    (*(void (**)(uint32_t *))(**(uint32_t **)v5 + 28))(v26);
+    // IReadFile::clone(sret, this, bool) via vtable slot 7; Hex-Rays dropped this and the flag (x86 0xee444f).
+    (*(void (**)(uint32_t *, uint32_t, int))(**(uint32_t **)v5 + 28))(v26, *(uint32_t *)v5, 1);
     v10 = v26[0];
     if ( v26[0] != 0 )
       sub_8B1B00((volatile int32_t *)(v26[0] + 4));

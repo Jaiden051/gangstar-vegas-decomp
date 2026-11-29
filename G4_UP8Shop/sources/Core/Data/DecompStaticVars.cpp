@@ -2418,17 +2418,7 @@ extern "C" {
     0xFF,0x00, 0x00,0x00                                                                    // 255, tail
   };
   int _page_size = 4096;
-  uint8_t algn_20D408C[64] = {0};
-  uint8_t algn_2033ECC[64] = {0};
   uint8_t algn_1000002[64] = {0};
-  uint8_t algn_20C69F8[64] = {0};
-  uint8_t algn_20BB218[64] = {0};
-  uint8_t algn_20D2B70[64] = {0};
-  uint8_t algn_20D2CA4[64] = {0};
-  uint8_t algn_20D31FC[64] = {0};
-  uint8_t algn_20D3EB5[64] = {0};
-  uint8_t algn_20D4B14[64] = {0};
-  uint8_t algn_20D5BD0[64] = {0};
   uint8_t algn_FFFF64[64] = {0};
   // Bionic _ctype_ bitmask table indexed via ctype_[ch + 1] (0 = EOF, 1..256 = bytes 0..255)
   const uint8_t ctype_[516] = {
@@ -2827,7 +2817,6 @@ uintptr_t g4_fnstatic_feeaa548c4 = 0;
 uintptr_t hkpWorldOperationUtil::BiggestOperation = 0;
 // [relocated -> GlobalSymbols @ 0x2142840 (_ZN31hkDefaultMemoryTrackerAllocator11s_allocatorE)] uintptr_t hkDefaultMemoryTrackerAllocator::s_allocator = 0;
 uint8_t algn_98967A[64] = {};
-uint8_t algn_20C1BFC[64] = {};
 
 // Batch 16A: added static data variables
 // [Batch 17B] uintptr_t rapidjson::GenericStringBuffer = 0;

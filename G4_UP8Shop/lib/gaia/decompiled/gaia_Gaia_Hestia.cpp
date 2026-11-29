@@ -1051,7 +1051,7 @@ unsigned int gaia::Gaia_Hestia::SaveConfigTable(long double a1, gaia::Gaia_Hesti
     }
     sub_193A9B0((int)(uintptr_t)(&v28), 0, dword_213B808[0], (char *)v3 - 1, (char *)&v42 - ((char *)v3 - 1));
     Json::Value::Construct((int)(uintptr_t)(v37), &v28);
-    v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v36, "key");
+    v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v36, (char *)("key"));
     Json::Value::opAssign(v5, (const Json::Value::Self *)v37);
     Json::Value::Destroy((Json::Value::Self *)v37);
     v6 = (void *)(v28 - 12);
@@ -1061,19 +1061,19 @@ unsigned int gaia::Gaia_Hestia::SaveConfigTable(long double a1, gaia::Gaia_Hesti
       g4_std::string::Rep::M_destroy(v6);
     }
     Json::Value::Construct((Json::Value::Self *)v38, *(const char **)(i + 20));
-    v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v36, "fileName");
+    v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v36, (char *)("fileName"));
     Json::Value::opAssign(v7, (const Json::Value::Self *)v38);
     Json::Value::Destroy((Json::Value::Self *)v38);
     Json::Value::Construct((Json::Value::Self *)v39, *(const char **)(i + 24));
-    v8 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v36, "etag");
+    v8 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v36, (char *)("etag"));
     Json::Value::opAssign(v8, (const Json::Value::Self *)v39);
     Json::Value::Destroy((Json::Value::Self *)v39);
     Json::Value::Construct((Json::Value::Self *)v40, *(uint32_t *)(i + 28));
-    v9 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v36, "UTC");
+    v9 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v36, (char *)("UTC"));
     Json::Value::opAssign(v9, (const Json::Value::Self *)v40);
     Json::Value::Destroy((Json::Value::Self *)v40);
     Json::Value::Construct((Json::Value::Self *)v41, *(double *)(i + 32));
-    v10 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v36, "monotonic");
+    v10 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v36, (char *)("monotonic"));
     Json::Value::opAssign(v10, (const Json::Value::Self *)v41);
     Json::Value::Destroy((Json::Value::Self *)v41);
     Json::Value::append((Json::Value::Self *)v35, (const Json::Value::Self *)v36);
@@ -1492,11 +1492,11 @@ int gaia::Gaia_Hestia::storeNewConfig(long double a1, gaia::Gaia_Hestia::Self *a
   Json::Value::Construct((Json::Value::Self *)v36, JSONMessage);
   if ( Json::Value::isMember((Json::Value::Self *)v36, "expiry") )
   {
-    v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v36, "expiry");
+    v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v36, (char *)("expiry"));
     v8 = Json::Value::type(v7);
     if ( v8 == 0 || v8 == 4 )
     {
-      v9 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v36, "expiry"));
+      v9 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v36, (char *)("expiry")));
       Json::Value::asString((Json::Value::Self *)&v27[1], v9);
       Json::StyledWriter::Construct((Json::StyledWriter::Self *)&v55);
       Json::StyledWriter::write(a1, (Json::StyledWriter::Self *)&v28, (const Json::Value::Self *)&v55, (Json::Value::Self *)v36);
@@ -1917,23 +1917,23 @@ LABEL_17:
         v67 = &dword_213B814;
         v69 = 0.0;
         v15 = (Json::Value::Self *)Json::ValueIteratorBase::deref((Json::ValueIteratorBase::Self *)v60);
-        v16 = (int)(uintptr_t)(Json::Value::opIndex(v15, "fileName"));
+        v16 = (int)(uintptr_t)(Json::Value::opIndex(v15, (char *)("fileName")));
         Json::Value::asString((Json::Value::Self *)v57, v16);
         g4_std::string::assign_str(&v66, v57);
         g4_std::string::Destroy(v57);
         v17 = (Json::Value::Self *)Json::ValueIteratorBase::deref((Json::ValueIteratorBase::Self *)v60);
-        v18 = (int)(uintptr_t)(Json::Value::opIndex(v17, "etag"));
+        v18 = (int)(uintptr_t)(Json::Value::opIndex(v17, (char *)("etag")));
         Json::Value::asString((Json::Value::Self *)v58, v18);
         g4_std::string::assign_str(&v67, v58);
         g4_std::string::Destroy(v58);
         v19 = (Json::Value::Self *)Json::ValueIteratorBase::deref((Json::ValueIteratorBase::Self *)v60);
-        v20 = (Json::Value::Self *)Json::Value::opIndex(v19, "UTC");
+        v20 = (Json::Value::Self *)Json::Value::opIndex(v19, (char *)("UTC"));
         v68 = Json::Value::asUInt(v20);
         v21 = (Json::Value::Self *)Json::ValueIteratorBase::deref((Json::ValueIteratorBase::Self *)v60);
-        v22 = (Json::Value::Self *)Json::Value::opIndex(v21, "monotonic");
+        v22 = (Json::Value::Self *)Json::Value::opIndex(v21, (char *)("monotonic"));
         v69 = Json::Value::asDouble(v22);
         v23 = (Json::Value::Self *)Json::ValueIteratorBase::deref((Json::ValueIteratorBase::Self *)v60);
-        v24 = (int)(uintptr_t)(Json::Value::opIndex(v23, "key"));
+        v24 = (int)(uintptr_t)(Json::Value::opIndex(v23, (char *)("key")));
         Json::Value::asString((Json::Value::Self *)&v59, v24);
         g4_std::string::construct_copy(v70, &v66);
         g4_std::string::construct_copy(v71, &v67);
@@ -2252,11 +2252,11 @@ int gaia::Gaia_Hestia::GetClustersByUser(gaia::Gaia::Self *a1, int a2, uint32_t 
     v13[15] = 0;
     v13[16] = 0;
     Json::Value::Construct((Json::Value::Self *)v31, a2);
-    v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v13 + 3), "accountType");
+    v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v13 + 3), (char *)("accountType"));
     Json::Value::opAssign(v14, (const Json::Value::Self *)v31);
     Json::Value::Destroy((Json::Value::Self *)v31);
     Json::Value::Construct((int)(uintptr_t)(v32), a3);
-    v15 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v13 + 3), "credential");
+    v15 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v13 + 3), (char *)("credential"));
     Json::Value::opAssign(v15, (const Json::Value::Self *)v32);
     Json::Value::Destroy((Json::Value::Self *)v32);
     v13[7] = a4;
@@ -2395,7 +2395,7 @@ int gaia::Gaia_Hestia::GetClusters(gaia::Gaia::Self *a1, int a2, int a3, char a4
     v12[15] = 0;
     v12[16] = 0;
     Json::Value::Construct((Json::Value::Self *)v29, a2);
-    v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v12 + 3), "accountType");
+    v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v12 + 3), (char *)("accountType"));
     Json::Value::opAssign(v13, (const Json::Value::Self *)v29);
     Json::Value::Destroy((Json::Value::Self *)v29);
     v12[7] = a3;
@@ -2836,27 +2836,27 @@ int gaia::Gaia_Hestia::GetClientConfig(gaia::Gaia::Self *a1, int a2, uint32_t *a
     v17[15] = 0;
     v17[16] = 0;
     Json::Value::Construct((Json::Value::Self *)v37, a2);
-    v18 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v17 + 3), "accountType");
+    v18 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v17 + 3), (char *)("accountType"));
     Json::Value::opAssign(v18, (const Json::Value::Self *)v37);
     Json::Value::Destroy((Json::Value::Self *)v37);
     Json::Value::Construct((int)(uintptr_t)(v38), a5);
-    v19 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v17 + 3), "profile_name");
+    v19 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v17 + 3), (char *)("profile_name"));
     Json::Value::opAssign(v19, (const Json::Value::Self *)v38);
     Json::Value::Destroy((Json::Value::Self *)v38);
     Json::Value::Construct((int)(uintptr_t)(v39), a6);
-    v20 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v17 + 3), "clusters_space");
+    v20 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v17 + 3), (char *)("clusters_space"));
     Json::Value::opAssign(v20, (const Json::Value::Self *)v39);
     Json::Value::Destroy((Json::Value::Self *)v39);
     Json::Value::Construct((int)(uintptr_t)(v40), a7);
-    v21 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v17 + 3), "selector");
+    v21 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v17 + 3), (char *)("selector"));
     Json::Value::opAssign(v21, (const Json::Value::Self *)v40);
     Json::Value::Destroy((Json::Value::Self *)v40);
     Json::Value::Construct((int)(uintptr_t)(v41), a8);
-    v22 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v17 + 3), (char *)&off_1B673D3);
+    v22 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v17 + 3), (char *)((char *)&off_1B673D3));
     Json::Value::opAssign(v22, (const Json::Value::Self *)v41);
     Json::Value::Destroy((Json::Value::Self *)v41);
     Json::Value::Construct((int)(uintptr_t)(v42), a3);
-    v23 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v17 + 3), "Etag");
+    v23 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v17 + 3), (char *)("Etag"));
     Json::Value::opAssign(v23, (const Json::Value::Self *)v42);
     Json::Value::Destroy((Json::Value::Self *)v42);
     v17[7] = a4;
@@ -3058,7 +3058,7 @@ int gaia::Gaia_Hestia::RefreshConfigs(long double a1, gaia::Gaia_Hestia::Self *a
     v28[15] = 0;
     v28[16] = 0;
     Json::Value::Construct((Json::Value::Self *)v59, a3);
-    v29 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v28 + 3), "number");
+    v29 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v28 + 3), (char *)("number"));
     Json::Value::opAssign(v29, (const Json::Value::Self *)v59);
     Json::Value::Destroy((Json::Value::Self *)v59);
     v28[15] = a4;
@@ -3957,7 +3957,7 @@ int gaia::Gaia_Hestia::InitializeCRM(long double a1, gaia::Gaia::Self *a2, int a
         gaia::Gaia::GetCredentialDetails(v64, v63, 2, (gaia::Gaia::Self *)s1);
         Json::Value::Construct((int)(uintptr_t)(v147), nullptr);
         gaia::UserProfile::GetProfile(*((gaia::UserProfile::Self **)a2 + 23), (Json::Value::Self *)v147);
-        v65 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v147, "credential"));
+        v65 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v147, (char *)("credential")));
         Json::Value::asString((Json::Value::Self *)&v137, v65);
         g4_std::string::assign_str(s2, &v137);
         v66 = (void *)(v137 - 12);
