@@ -29670,7 +29670,7 @@ int glitch::video::CTextureManager::addTexture(char *a1, int *a2, int16_t a3, in
   }
   else
   {
-    glitch::video::CTextureManager::findTexture((glitch::video::CTextureManager::Self *)v12, a1);
+    glitch::video::CTextureManager::findTexture((glitch::video::CTextureManager::Self *)v12, (pthread_mutex_t **)a1, *(char **)(*a2 + 12));
     sub_5ED480(v12);
     v6 = sub_E428D0((int *)a1, *(const char **)(*a2 + 12), a2);
   }
