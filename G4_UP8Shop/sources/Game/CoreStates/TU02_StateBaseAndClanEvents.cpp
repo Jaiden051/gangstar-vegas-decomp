@@ -22989,7 +22989,7 @@ LABEL_38:
         if ( g4_std_compat::string_find(&v41, "event_flag_", 0, 11) == -1 )
         {
           sub_562680(&v36, (int)(uintptr_t)(a1));
-          sub_59E340(v37);
+          sub_59E340((uint32_t *)v37, (char *)"event_flag_", (uint32_t *)&v36);
           g4_std::string::construct_copy(v47, v37);
           g4_std::string::append_str(v47, &unk_20D4074);
           g4_std::string::Destroy(v37);
@@ -49250,7 +49250,7 @@ LABEL_57:
             v264 = (int **)sub_548500();
             chatv2::ChatLib::Initialize(v264[45], (int)(uintptr_t)(Instance) + 240, (int)(uintptr_t)(v263) + 184);
             v308 = v469[0];
-            sub_59E340(v420);
+            sub_59E340((uint32_t *)v420, (char *)"g4_chat_", (uint32_t *)(uintptr_t)v308);
             v398 = *((std::vector<gaia::BaseJSONServiceResponse::Self> **)sub_548500() + 45);
             g4_std::string::construct_copy(v479, v420);
             g4_std::string::assign_str((char *)v398 + 44, v479);
@@ -50229,7 +50229,7 @@ LABEL_441:
             sub_19398F0(&v399);
             sub_19393F0(&v399);
             g4_std::string::construct_from_cstr((int)(uintptr_t)(&v430), "_shared_profile", (int)(uintptr_t)(&v403));
-            sub_59E340(v431);
+            sub_59E340((uint32_t *)v431, (char *)"credential,", (uint32_t *)&v430);
             LOBYTE(v286) = sub_5667F0();
             v390 = v286;
             v287 = (gaia::Gaia::Self **)sub_548590();
@@ -51472,7 +51472,7 @@ LABEL_149:
             byte_20D40E5 = 1;
             *(uint32_t *)(v415[0] - 4) = -1;
             g4_std::string::construct_from_cstr((int)(uintptr_t)(&v472), "_shared_profile", (int)(uintptr_t)(&v404[1]));
-            sub_59E340(v473);
+            sub_59E340((uint32_t *)v473, (char *)"credential,", (uint32_t *)&v472);
             LOBYTE(v150) = sub_5667F0();
             v372 = v150;
             v395 = (std::vector<gaia::BaseJSONServiceResponse::Self> *)sub_548590();
