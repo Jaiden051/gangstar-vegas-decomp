@@ -30280,6 +30280,7 @@ static const uint32_t kRelocTextOff[] = {
   0x9f8e0u, 0x9f8e4u, 0x9f908u, 0x9f90cu, 0x9f910u, 0x9f914u, 0x9f918u, 0x9f91cu, 0x9f920u, 0x9f924u,
 };
 
+extern "C" uint32_t *g4_CColladaFactory_createMaterialRenderer(uint32_t *, uint32_t, uint32_t, uint32_t, uint32_t, char *, char *, uint32_t);
 struct G4FnMapEntry { uint32_t orig_va; const void *target; };
 static const G4FnMapEntry kFnMap[] = {
   { 0x4bf520u, reinterpret_cast<const void *>(&g4_relfn_9777) },
@@ -38952,7 +38953,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xd218c0u, reinterpret_cast<const void *>(&g4_relfn_16882) },
   { 0xd21ab0u, reinterpret_cast<const void *>(&g4_relfn_18058) },
   { 0xd21c90u, reinterpret_cast<const void *>(&g4_relfn_20660) },
-  { 0xd23b40u, reinterpret_cast<const void *>(&g4_relfn_20209) },
+  { 0xd23b40u, reinterpret_cast<const void *>(&g4_CColladaFactory_createMaterialRenderer) },
   { 0xd24760u, reinterpret_cast<const void *>(&g4_relfn_18197) },
   { 0xd28380u, reinterpret_cast<const void *>(&g4_relfn_16880) },
   { 0xd28490u, reinterpret_cast<const void *>(&g4_relfn_20210) },
@@ -52595,6 +52596,31 @@ static void *g4_sp_get_untyped_deleter_plus16(void *self) {
   return reinterpret_cast<uint8_t *>(self) + 16u;
 }
 
+// ---------------------------------------------------------------------------
+// Hand-ported vtable targets that IDA never turned into functions (loc_*),
+// so the decompiled sources have no body for them. Ported from x86 asm.
+// ---------------------------------------------------------------------------
+
+// x86 loc_A20BB0: slot 0 (reset) of anon vtable off_2068618 (xmldata table
+// entry loaded by sub_A28F70 / freed by sub_A34AE0).
+static void g4_loc_A20BB0(uint8_t *self) {
+  self[4] = 0;
+  uint32_t *w = reinterpret_cast<uint32_t *>(self);
+  w[2] = 0x6a4;
+  w[3] = 0xbb8;
+  w[4] = 0x3e80;
+  w[5] = 0x3e80;
+  w[6] = 0x190;
+  for (int i = 7; i <= 16; ++i) w[i] = 0;
+}
+
+static const void *lookup_manual_fn_target(uint32_t orig_va) {
+  switch (orig_va) {
+    case 0xa20bb0u: return reinterpret_cast<const void *>(&g4_loc_A20BB0);
+    default: return nullptr;
+  }
+}
+
 static const void *lookup_fn_target(uint32_t orig_va) {
   size_t lo = 0, hi = sizeof(kFnMap) / sizeof(kFnMap[0]);
   while (lo < hi) {
@@ -52648,6 +52674,7 @@ static const void *lookup_fn_target(uint32_t orig_va) {
     default:
       break;
   }
+  if (const void *m = lookup_manual_fn_target(orig_va)) return m;
   return reinterpret_cast<const void *>(&g4_unmapped_vslot_ret0);
 }
 
