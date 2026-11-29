@@ -8093,7 +8093,19 @@ int glitch::collada::CColladaDatabase::getDefaultValue_ead9a80(glitch::collada::
 // ============================================================================
 int glitch::collada::CColladaDatabase::constructEffect(int a1, int a2)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 52))(a1);
+  return glitch::collada::CColladaDatabase::constructEffectBase(a1, (glitch::collada::CColladaDatabase::Self *)(uintptr_t)a2, 0, 0, nullptr);
+}
+
+// x86 0xda9ac0: factory->createEffect(sret, factory, db, driver, effect, effectName, resFileName, root)
+int glitch::collada::CColladaDatabase::constructEffectBase(int a1, glitch::collada::CColladaDatabase::Self *a2, int a3, int a4, uint32_t *a5)
+{
+  uint32_t factory = *((uint32_t *)a2 + 1);
+  uint32_t res = *(uint32_t *)a2;
+  int resName = res != 0 ? *(int *)(res + 12) : 0;
+  const char *effName = a4 != 0 ? *(const char **)(uintptr_t)a4 : "";
+  uint32_t root = a5 != nullptr ? *a5 : 0;
+  (*(void (**)(int, uint32_t, glitch::collada::CColladaDatabase::Self *, int, int, const char *, int, uint32_t))(*(uint32_t *)factory + 52))(
+    a1, factory, a2, a3, a4, effName, resName, root);
   return a1;
 }
 
@@ -8103,15 +8115,15 @@ int glitch::collada::CColladaDatabase::constructEffect(int a1, int a2)
 // Symbol:    _ZNK6glitch7collada16CColladaDatabase15constructEffectEPNS_5video12IVideoDriverEiRKN5boost13intrusive_ptrINS0_14CRootSceneNodeEEE
 // Demangled: glitch::collada::CColladaDatabase::constructEffect(glitch::video::IVideoDriver *,int,boost::intrusive_ptr<glitch::collada::CRootSceneNode> const&)const
 // ============================================================================
-int glitch::collada::CColladaDatabase::constructEffect(
+int glitch::collada::CColladaDatabase::constructEffectByIndex(
         int a1,
         glitch::collada::CColladaDatabase::Self *a2,
         int a3,
-        int a4)
+        int a4,
+        uint32_t *a5)
 {
-  glitch::collada::CColladaDatabase::getEffect(a2, a4);
-  glitch::collada::CColladaDatabase::constructEffect(a1, (int)(uintptr_t)a2);
-  return a1;
+  int eff = (int)(uintptr_t)glitch::collada::CColladaDatabase::getEffect(a2, a4);
+  return glitch::collada::CColladaDatabase::constructEffectBase(a1, a2, a3, eff, a5);
 }
 
 
@@ -8120,23 +8132,24 @@ int glitch::collada::CColladaDatabase::constructEffect(
 // Symbol:    _ZNK6glitch7collada16CColladaDatabase15constructEffectEPNS_5video12IVideoDriverEPKcRKN5boost13intrusive_ptrINS0_14CRootSceneNodeEEE
 // Demangled: glitch::collada::CColladaDatabase::constructEffect(glitch::video::IVideoDriver *,char const*,boost::intrusive_ptr<glitch::collada::CRootSceneNode> const&)const
 // ============================================================================
-int glitch::collada::CColladaDatabase::constructEffect(
+int glitch::collada::CColladaDatabase::constructEffectByName(
         int a1,
         glitch::collada::CColladaDatabase::Self *a2,
         int a3,
-        char *a4)
+        char *a4,
+        uint32_t *a5)
 {
   int v5;
+  int eff = (int)(uintptr_t)glitch::collada::CColladaDatabase::getEffect(a2, a4);
 
-  if ( glitch::collada::CColladaDatabase::getEffect(a2, a4) == nullptr )
+  if ( eff == 0 )
   {
     v5 = 0;
     if ( *(uint32_t *)a2 != 0 )
       v5 = *(uint32_t *)(*(uint32_t *)a2 + 12);
     glitch::os::Printer::logf(3, (int)(uintptr_t)"Effect \"%s\" not found in databease \"%s\", using pink wireframe.", a4, v5);
   }
-  glitch::collada::CColladaDatabase::constructEffect(a1, (int)(uintptr_t)a2);
-  return a1;
+  return glitch::collada::CColladaDatabase::constructEffectBase(a1, a2, a3, eff, a5);
 }
 
 
