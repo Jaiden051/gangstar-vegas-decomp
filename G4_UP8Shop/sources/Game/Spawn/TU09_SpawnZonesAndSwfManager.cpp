@@ -20927,7 +20927,7 @@ int sub_733020(int a1)
   v78 = &v49;
   v77 = (int *)"SwfPostProcess";
   v76 = (uint32_t *)v9[114];
-  glitch::video::CTextureManager::addTexture(v48);
+  glitch::video::CTextureManager::addTexture((int *)v48, (char *)(uintptr_t)v9[114], (char *)"SwfPostProcess", (int)(uintptr_t)&v49, 1);
   v11 = 0;
   v45 = v48[0];
   if ( v48[0] != 0 )

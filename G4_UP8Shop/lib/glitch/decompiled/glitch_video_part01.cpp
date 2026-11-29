@@ -8270,7 +8270,7 @@ LABEL_24:
 uint32_t * glitch::video::IVideoDriver::createTexture(uint32_t *a1, int a2, int a3, int *a4)
 {
   if ( (uint8_t)glitch::video::IVideoDriver::isValidTextureDescription(a2, a3, a4) != 0 )
-    (*(void (**)(uint32_t *))(*(uint32_t *)a2 + 212))(a1);
+    (*(void (**)(uint32_t *, int, int, int *))(*(uint32_t *)a2 + 212))(a1, a2, a3, a4);
   else
     *a1 = 0;
   return a1;
