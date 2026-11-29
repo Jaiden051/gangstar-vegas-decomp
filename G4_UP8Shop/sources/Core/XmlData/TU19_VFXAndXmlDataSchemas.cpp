@@ -24098,7 +24098,7 @@ int sub_ABDEE0(char *a1, int a2)
     if ( v4 == 0 )
     {
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), v2, (int)(uintptr_t)(&v8) + 1);
-      sub_59E340(v13);
+      sub_59E340((uint32_t *)v13, (char *)"./sync_data/build_data/sounds/", (uint32_t *)&v12);
       g4_std::string::assign_str(v9, v13);
       g4_std::string::Destroy(v13);
       g4_std::string::Destroy(&v12);
