@@ -22884,7 +22884,7 @@ namespace gameswf {
     int drawVideoBitmap(uint32_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
     int drawLineStrip(gameswf::render_handler_glitch::Self *self, float *a2, int a3);
     int drawImpl(gameswf::RenderHandler::Self *a1, int a2);
-    void Construct(__m128d a1, uint32_t *a2, glitch::video::IVideoDriver::Self **a3);
+    void Construct(uint32_t *a2, glitch::video::IVideoDriver::Self **a3);
     int drawAlphaMask(gameswf::RenderHandler::Self *a1, int a2, int a3, float *a4, float *a5, gameswf::Matrix::Self *a6, gameswf::Matrix::Self *a7);
     void setTargetImpl(gameswf::render_handler_glitch::Self *self, gameswf::BitmapInfo::Self *a2);
   } // namespace render_handler_glitch
@@ -98369,7 +98369,7 @@ namespace gameswf { namespace render {
   template <typename A1, typename A2, typename A3> inline gameswf::render::DummyBitmapInfo::Self * createBitmapInfoRGBA(A1 a1, A2 a2, A3) { return gameswf::render::createBitmapInfoRGBA(g4_arg_cast<gameswf::render::Self *>(a1), g4_arg_cast<gameswf::ImageRGBA::Self *>(a2)); }
 } }
 namespace gameswf { namespace render_handler_glitch {
-  template <typename A1, typename A2> inline void Construct(A1 a1, A2 a2) { gameswf::render_handler_glitch::Construct(g4_arg_cast<__m128d>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<glitch::video::IVideoDriver::Self **>(0)); }
+  template <typename A1, typename A2> inline void Construct(A1 a1, A2 a2) { gameswf::render_handler_glitch::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<glitch::video::IVideoDriver::Self **>(a2)); }
 } }
 namespace glf {
   template <typename A1, typename A2, typename A3, typename A4> inline int Crc32(A1 a1, A2 a2, A3 a3, A4) { return glf::Crc32(g4_arg_cast<glf::Self *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<const char *>(a3)); }
