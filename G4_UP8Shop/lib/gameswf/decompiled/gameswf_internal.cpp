@@ -3890,7 +3890,7 @@ void ** g4_std::basic_string_char_char_traits_char_vo_fb0ee3::assign(void **self
       if ( *((int *)v3 - 1) <= 0 )
       {
 LABEL_14:
-        if ( v3 - 12 != (char *)g4_empty_string_rep )
+        if ( v3 - 12 != (char *)g4_empty_rep_vox )
         {
           *((uint32_t *)v3 - 1) = 0;
           *((uint32_t *)v3 - 3) = n;
@@ -3926,7 +3926,7 @@ LABEL_14:
     *(uint32_t *)(v7 + 4) = v10;
     v11 = v7;
     v12 = (char *)*self - 12;
-    if ( v12 != (char *)g4_empty_string_rep
+    if ( v12 != (char *)g4_empty_rep_vox
       && __sync_fetch_and_add((volatile int32_t *)*self - 1, 0xFFFFFFFF) <= 0 )
     {
       VoxFreeInternal(v12);
@@ -3958,7 +3958,7 @@ LABEL_14:
   *v3 = *src;
   v3 = (char *)*self;
 LABEL_24:
-  if ( v3 - 12 != (char *)g4_empty_string_rep )
+  if ( v3 - 12 != (char *)g4_empty_rep_vox )
   {
     *((uint32_t *)v3 - 1) = 0;
     *((uint32_t *)v3 - 3) = n;

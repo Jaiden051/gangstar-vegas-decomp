@@ -15264,7 +15264,7 @@ int sub_6E7730(int a1, char *a2, Json::Value::Self *a3)
   Json::Value::opAssign(v109, (const Json::Value::Self *)v453);
   Json::Value::Destroy((Json::Value::Self *)v453);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v377), "_shared_profile", (int)(uintptr_t)(&v366) + 2);
-  v110 = (Json::Value::Self *)Json::Value::opIndex(v3, (int)(uintptr_t)(&v377));
+  v110 = (Json::Value::Self *)Json::Value::opIndex(v3, (char **)(&v377));
   Json::Value::opAssign(v110, (const Json::Value::Self *)v425);
   g4_std::string::Destroy(&v377);
   Json::Value::Destroy((Json::Value::Self *)v425);

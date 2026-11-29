@@ -764,7 +764,7 @@ gaia::GaiaRequest::Self * gaia::GaiaRequest::Serialize(gaia::GaiaRequest::Self *
     v4 = (const Json::Value::Self *)v39;
     Json::Value::Construct((int)(uintptr_t)(v39), nullptr);
   }
-  v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, "m_refCount");
+  v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("m_refCount"));
   Json::Value::opAssign(v5, v4);
   Json::Value::Destroy(v4);
   v6 = *(int **)(a2 + 64);
@@ -778,14 +778,14 @@ gaia::GaiaRequest::Self * gaia::GaiaRequest::Serialize(gaia::GaiaRequest::Self *
     v7 = (const Json::Value::Self *)v41;
     Json::Value::Construct((int)(uintptr_t)(v41), nullptr);
   }
-  v8 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, "m_eResponseType");
+  v8 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("m_eResponseType"));
   Json::Value::opAssign(v8, v7);
   Json::Value::Destroy(v7);
   if ( *(uint32_t *)(a2 + 4) != 0 )
   {
     gaia::InputOutputDataContainer::Serialize((gaia::InputOutputDataContainer::Self *)&v35, *(Json::Value::Self **)(a2 + 4));
     Json::Value::Construct((int)(uintptr_t)(v44), &v35);
-    v9 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, "container");
+    v9 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("container"));
     Json::Value::opAssign(v9, (const Json::Value::Self *)v44);
     Json::Value::Destroy((Json::Value::Self *)v44);
     g4_std::string::Destroy(&v35);
@@ -800,7 +800,7 @@ LABEL_7:
   else
   {
     Json::Value::Construct((int)(uintptr_t)(v43), nullptr);
-    v32 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, "container");
+    v32 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("container"));
     Json::Value::opAssign(v32, (const Json::Value::Self *)v43);
     Json::Value::Destroy((Json::Value::Self *)v43);
     if ( *(uint32_t *)(a2 + 16) != 0 )
@@ -809,7 +809,7 @@ LABEL_7:
   v10 = (const Json::Value::Self *)v45;
   Json::Value::Construct((Json::Value::Self *)v45, false);
 LABEL_8:
-  v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, "m_callbackFct");
+  v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("m_callbackFct"));
   Json::Value::opAssign(v11, v10);
   Json::Value::Destroy(v10);
   if ( *(uint32_t *)(a2 + 36) != 0 )
@@ -822,7 +822,7 @@ LABEL_8:
     v12 = (const Json::Value::Self *)v47;
     Json::Value::Construct((Json::Value::Self *)v47, false);
   }
-  v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, "m_old_callbackFct");
+  v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("m_old_callbackFct"));
   Json::Value::opAssign(v13, v12);
   Json::Value::Destroy(v12);
   v14 = *(bool **)(a2 + 48);
@@ -836,7 +836,7 @@ LABEL_8:
     v15 = (const Json::Value::Self *)v49;
     Json::Value::Construct((int)(uintptr_t)(v49), nullptr);
   }
-  v16 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, "m_isValid");
+  v16 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("m_isValid"));
   Json::Value::opAssign(v16, v15);
   Json::Value::Destroy(v15);
   if ( *(uint32_t *)(a2 + 56) != 0 )
@@ -849,7 +849,7 @@ LABEL_8:
     v17 = (const Json::Value::Self *)v51;
     Json::Value::Construct((int)(uintptr_t)(v51), nullptr);
   }
-  v18 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, "m_stringOutput");
+  v18 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("m_stringOutput"));
   Json::Value::opAssign(v18, v17);
   Json::Value::Destroy(v17);
   v19 = *(int **)(a2 + 60);
@@ -865,9 +865,9 @@ LABEL_8:
       {
         v34 = v23;
         JSONMessage = gaia::BaseJSONServiceResponse::GetJSONMessage((gaia::BaseJSONServiceResponse::Self *)(v21 + 20 * v20));
-        v25 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, "m_jsonArrayOutput");
+        v25 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("m_jsonArrayOutput"));
         ++v22;
-        v26 = (Json::Value::Self *)Json::Value::opIndex(v25, "values");
+        v26 = (Json::Value::Self *)Json::Value::opIndex(v25, (char *)("values"));
         Json::Value::append(v26, JSONMessage);
         v23 = v34;
         v20 = v22;
@@ -881,7 +881,7 @@ LABEL_8:
   else
   {
     Json::Value::Construct((int)(uintptr_t)(v53), nullptr);
-    v33 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, "m_jsonArrayOutput");
+    v33 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("m_jsonArrayOutput"));
     Json::Value::opAssign(v33, (const Json::Value::Self *)v53);
     Json::Value::Destroy((Json::Value::Self *)v53);
   }
@@ -896,7 +896,7 @@ LABEL_8:
     v29 = (const Json::Value::Self *)v54;
     Json::Value::Construct((int)(uintptr_t)(v54), nullptr);
   }
-  v30 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, "m_eResponseType");
+  v30 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("m_eResponseType"));
   Json::Value::opAssign(v30, v29);
   Json::Value::Destroy(v29);
   Json::FastWriter::write(self, (const Json::Value::Self *)&v36, (Json::Value::Self *)v38);

@@ -19280,7 +19280,7 @@ unsigned int sub_AB66D0(int a1, int a2, unsigned int a3)
               *(uint32_t *)(v11 + 4) = 0;
               *(uint32_t *)(v11 + 8) = 0;
               v12 = *(uint32_t *)(v9 + 4);
-              if ( (void *)(v12 - 12) != (void *)g4_empty_string_rep
+              if ( (void *)(v12 - 12) != (void *)g4_empty_rep_ci
                 && __sync_fetch_and_add((volatile int32_t *)(v12 - 4), 0xFFFFFFFF) <= 0 )
               {
                 v13 = v11;
@@ -19290,7 +19290,7 @@ unsigned int sub_AB66D0(int a1, int a2, unsigned int a3)
               v10 = (int *)(v11 + 12);
               *(uint32_t *)(v9 + 4) = (uint32_t)(uintptr_t)(v10);
             }
-            if ( v10 - 3 != (int *)(void *)g4_empty_string_rep )
+            if ( v10 - 3 != (int *)(void *)g4_empty_rep_ci )
             {
               *(v10 - 1) = 0;
               *(v10 - 3) = 0;
@@ -27393,7 +27393,7 @@ LABEL_70:
             v13 = *(char **)(v30 + 4);
           }
 LABEL_66:
-          if ( v13 - 12 != (char *)(void *)g4_empty_string_rep )
+          if ( v13 - 12 != (char *)(void *)g4_empty_rep_ci )
           {
             *((uint32_t *)v13 - 1) = 0;
             *((uint32_t *)v13 - 3) = v12;
@@ -27408,7 +27408,7 @@ LABEL_66:
         if ( *((int *)v13 - 1) > 0 )
           goto LABEL_25;
 LABEL_31:
-        if ( v13 - 12 != (char *)(void *)g4_empty_string_rep )
+        if ( v13 - 12 != (char *)(void *)g4_empty_rep_ci )
         {
           *((uint32_t *)v13 - 1) = 0;
           *((uint32_t *)v13 - 3) = v12;
@@ -27446,7 +27446,7 @@ LABEL_25:
       v18 = v17;
       *(uint32_t *)(v17 + 8) = 0;
       v19 = *(uint32_t *)(v30 + 4);
-      if ( (void *)(v19 - 12) != (void *)g4_empty_string_rep
+      if ( (void *)(v19 - 12) != (void *)g4_empty_rep_ci
         && __sync_fetch_and_add((volatile int32_t *)(v19 - 4), 0xFFFFFFFF) <= 0 )
       {
         v28 = v18;
@@ -43522,7 +43522,7 @@ int sub_ADABF0(int a1)
                   *(uint32_t *)(v13 + 4) = 0;
                   *(uint32_t *)(v13 + 8) = 0;
                   v14 = *(uint32_t *)(v11 + 4);
-                  if ( (void *)(v14 - 12) != (void *)g4_empty_string_rep
+                  if ( (void *)(v14 - 12) != (void *)g4_empty_rep_ci
                     && __sync_fetch_and_add((volatile int32_t *)(v14 - 4), 0xFFFFFFFF) <= 0 )
                   {
                     v24 = v13;
@@ -43532,7 +43532,7 @@ int sub_ADABF0(int a1)
                   v12 = (int *)(v13 + 12);
                   *(uint32_t *)(v11 + 4) = (uint32_t)(uintptr_t)(v12);
                 }
-                if ( v12 - 3 != (int *)(void *)g4_empty_string_rep )
+                if ( v12 - 3 != (int *)(void *)g4_empty_rep_ci )
                 {
                   *(v12 - 1) = 0;
                   *(v12 - 3) = 0;
@@ -43583,7 +43583,7 @@ LABEL_23:
         do
         {
           v18 = *(uint32_t *)(v17 + 4);
-          if ( (void *)(v18 - 12) != (void *)g4_empty_string_rep
+          if ( (void *)(v18 - 12) != (void *)g4_empty_rep_ci
             && __sync_fetch_and_add((volatile int32_t *)(v18 - 4), 0xFFFFFFFF) <= 0 )
           {
             opDelete((void *)(v18 - 12));
@@ -55525,7 +55525,7 @@ int sub_AFC830(uint32_t *a1, int a2)
       if ( *((int *)src - 1) >= 0 )
       {
         result = (int)(uintptr_t)(src - 3);
-        if ( src - 3 != (volatile int32_t *)(void *)g4_empty_string_rep )
+        if ( src - 3 != (volatile int32_t *)(void *)g4_empty_rep_ci )
           __sync_add_and_fetch(src - 1, 1u);
       }
       else
@@ -55567,7 +55567,7 @@ int sub_AFC830(uint32_t *a1, int a2)
           }
           v14 = *((uint32_t *)src - 3);
         }
-        if ( (void *)v12 != (void *)g4_empty_string_rep )
+        if ( (void *)v12 != (void *)g4_empty_rep_ci )
         {
           result = v14;
           *(uint32_t *)(v12 + 8) = 0;
@@ -67882,7 +67882,7 @@ LABEL_285:
           v87 = v105;
         }
       }
-      if ( (void *)v87 == (void *)g4_empty_string_rep )
+      if ( (void *)v87 == (void *)g4_empty_rep_ci )
       {
         v38 = v90;
       }
@@ -67894,7 +67894,7 @@ LABEL_285:
         *(uint8_t *)(v87 + v89 + 12) = 0;
       }
     }
-    else if ( v38 - 12 != (uint8_t *)(void *)g4_empty_string_rep )
+    else if ( v38 - 12 != (uint8_t *)(void *)g4_empty_rep_ci )
     {
       __sync_add_and_fetch((volatile int32_t *)v38 - 1, 1u);
     }
@@ -67920,7 +67920,7 @@ LABEL_285:
             v46 = v164;
             if ( *((int *)v164 - 1) >= 0 )
             {
-              if ( v164 - 12 != (uint8_t *)(void *)g4_empty_string_rep )
+              if ( v164 - 12 != (uint8_t *)(void *)g4_empty_rep_ci )
                 __sync_add_and_fetch((volatile int32_t *)v164 - 1, 1u);
             }
             else
@@ -67959,7 +67959,7 @@ LABEL_285:
                 }
                 v144 = *((uint32_t *)v46 - 3);
               }
-              if ( (void *)v51 != (void *)g4_empty_string_rep )
+              if ( (void *)v51 != (void *)g4_empty_rep_ci )
               {
                 *(uint32_t *)(v51 + 8) = 0;
                 *(uint32_t *)v51 = v144;
@@ -67990,7 +67990,7 @@ LABEL_285:
             v56 = *(volatile int32_t **)(v55 + 4);
             if ( *((int *)v56 - 1) >= 0 )
             {
-              if ( v56 - 3 != (volatile int32_t *)(void *)g4_empty_string_rep )
+              if ( v56 - 3 != (volatile int32_t *)(void *)g4_empty_rep_ci )
                 __sync_add_and_fetch(v56 - 1, 1u);
             }
             else
@@ -68024,7 +68024,7 @@ LABEL_285:
                   memcpy(v121, v101, *((uint32_t *)v101 - 3));
                 v146 = *((uint32_t *)v101 - 3);
               }
-              if ( (void *)v130 != (void *)g4_empty_string_rep )
+              if ( (void *)v130 != (void *)g4_empty_rep_ci )
               {
                 *(uint32_t *)(v130 + 8) = 0;
                 *(uint32_t *)v130 = v146;
@@ -68051,7 +68051,7 @@ LABEL_285:
               {
                 if ( *((int *)v164 - 1) >= 0 )
                 {
-                  if ( v164 - 12 != (uint8_t *)(void *)g4_empty_string_rep )
+                  if ( v164 - 12 != (uint8_t *)(void *)g4_empty_rep_ci )
                   {
                     __sync_add_and_fetch((volatile int32_t *)v164 - 1, 1u);
                     v91 = *(uint32_t *)(v135 + v157);
@@ -68094,7 +68094,7 @@ LABEL_285:
                     }
                     v147 = *((uint32_t *)v61 - 3);
                   }
-                  if ( (void *)v66 != (void *)g4_empty_string_rep )
+                  if ( (void *)v66 != (void *)g4_empty_rep_ci )
                   {
                     *(uint32_t *)(v66 + 8) = 0;
                     *(uint32_t *)v66 = v147;
@@ -68104,7 +68104,7 @@ LABEL_285:
                   v91 = *(uint32_t *)(v135 + v157);
                   v92 = (void *)(v91 - 12);
                 }
-                if ( v92 != (void *)g4_empty_string_rep
+                if ( v92 != (void *)g4_empty_rep_ci
                   && __sync_fetch_and_add((volatile int32_t *)(v91 - 4), 0xFFFFFFFF) <= 0 )
                 {
                   opDelete(v92);
@@ -68141,7 +68141,7 @@ LABEL_285:
             v41 = *(volatile int32_t **)(v39 + 4);
             if ( *((int *)v41 - 1) >= 0 )
             {
-              if ( v41 - 3 != (volatile int32_t *)(void *)g4_empty_string_rep )
+              if ( v41 - 3 != (volatile int32_t *)(void *)g4_empty_rep_ci )
                 __sync_add_and_fetch(v41 - 1, 1u);
             }
             else
@@ -68175,7 +68175,7 @@ LABEL_285:
                   memcpy(v129, v99, *((uint32_t *)v99 - 3));
                 v143 = *((uint32_t *)v99 - 3);
               }
-              if ( (void *)v155 != (void *)g4_empty_string_rep )
+              if ( (void *)v155 != (void *)g4_empty_rep_ci )
               {
                 *(uint32_t *)(v155 + 8) = 0;
                 *(uint32_t *)v155 = v143;
@@ -68218,7 +68218,7 @@ LABEL_187:
         }
         if ( *((int *)v73 - 1) >= 0 )
         {
-          if ( v73 - 3 == (volatile int32_t *)(void *)g4_empty_string_rep )
+          if ( v73 - 3 == (volatile int32_t *)(void *)g4_empty_rep_ci )
             goto LABEL_185;
           __sync_add_and_fetch(v73 - 1, 1u);
         }
@@ -68258,7 +68258,7 @@ LABEL_187:
             }
             v149 = *((uint32_t *)v73 - 3);
           }
-          if ( (void *)v133 != (void *)g4_empty_string_rep )
+          if ( (void *)v133 != (void *)g4_empty_rep_ci )
           {
             *(uint32_t *)(v133 + 8) = 0;
             *(uint32_t *)v133 = v149;
@@ -68269,7 +68269,7 @@ LABEL_187:
         v132 = *(uint32_t *)(v136 + v124 + 8);
         v116 = (void *)(v132 - 12);
 LABEL_185:
-        if ( v116 != (void *)g4_empty_string_rep
+        if ( v116 != (void *)g4_empty_rep_ci
           && __sync_fetch_and_add((volatile int32_t *)(v132 - 4), 0xFFFFFFFF) <= 0 )
         {
           v106 = v71;
@@ -68295,7 +68295,7 @@ LABEL_204:
           {
             if ( *((int *)v164 - 1) >= 0 )
             {
-              if ( v164 - 12 != (uint8_t *)(void *)g4_empty_string_rep )
+              if ( v164 - 12 != (uint8_t *)(void *)g4_empty_rep_ci )
               {
                 __sync_add_and_fetch((volatile int32_t *)v164 - 1, 1u);
                 v93 = *(uint32_t *)(v137 + v159);
@@ -68338,7 +68338,7 @@ LABEL_204:
                 }
                 v150 = *((uint32_t *)v78 - 3);
               }
-              if ( (void *)v83 != (void *)g4_empty_string_rep )
+              if ( (void *)v83 != (void *)g4_empty_rep_ci )
               {
                 *(uint32_t *)(v83 + 8) = 0;
                 *(uint32_t *)v83 = v150;
@@ -68348,7 +68348,7 @@ LABEL_204:
               v93 = *(uint32_t *)(v137 + v159);
               v94 = (void *)(v93 - 12);
             }
-            if ( v94 != (void *)g4_empty_string_rep
+            if ( v94 != (void *)g4_empty_rep_ci
               && __sync_fetch_and_add((volatile int32_t *)(v93 - 4), 0xFFFFFFFF) <= 0 )
             {
               opDelete(v94);
@@ -68362,7 +68362,7 @@ LABEL_204:
     }
 LABEL_179:
     v67 = v164 - 12;
-    if ( v164 - 12 != (uint8_t *)(void *)g4_empty_string_rep
+    if ( v164 - 12 != (uint8_t *)(void *)g4_empty_rep_ci
       && __sync_fetch_and_add((volatile int32_t *)v164 - 1, 0xFFFFFFFF) <= 0 )
     {
       opDelete(v67);
@@ -68441,7 +68441,7 @@ LABEL_10:
           }
           v154 = *((uint32_t *)v14 - 3);
         }
-        if ( (void *)v36 != (void *)g4_empty_string_rep )
+        if ( (void *)v36 != (void *)g4_empty_rep_ci )
         {
           *(uint32_t *)(v36 + 8) = 0;
           *(uint32_t *)v36 = v154;
@@ -68449,7 +68449,7 @@ LABEL_10:
         }
         v14 = (uint8_t *)(v122);
       }
-      else if ( v14 - 12 != (uint8_t *)(void *)g4_empty_string_rep )
+      else if ( v14 - 12 != (uint8_t *)(void *)g4_empty_rep_ci )
       {
         __sync_add_and_fetch((volatile int32_t *)v14 - 1, 1u);
       }
@@ -68466,7 +68466,7 @@ LABEL_10:
       v17 = *(volatile int32_t **)(j + 4);
       if ( *((int *)v17 - 1) >= 0 )
       {
-        if ( v17 - 3 != (volatile int32_t *)(void *)g4_empty_string_rep )
+        if ( v17 - 3 != (volatile int32_t *)(void *)g4_empty_rep_ci )
           __sync_add_and_fetch(v17 - 1, 1u);
       }
       else
@@ -68501,7 +68501,7 @@ LABEL_10:
             memcpy(v152, v96, *((uint32_t *)v96 - 3));
           v138 = *((uint32_t *)v96 - 3);
         }
-        if ( (void *)v161 != (void *)g4_empty_string_rep )
+        if ( (void *)v161 != (void *)g4_empty_rep_ci )
         {
           *(uint32_t *)(v161 + 8) = 0;
           *(uint32_t *)v161 = v138;
@@ -68526,7 +68526,7 @@ LABEL_10:
         v27 = *(volatile int32_t **)(v26 + 4);
         if ( *((int *)v27 - 1) >= 0 )
         {
-          if ( v27 - 3 != (volatile int32_t *)(void *)g4_empty_string_rep )
+          if ( v27 - 3 != (volatile int32_t *)(void *)g4_empty_rep_ci )
             __sync_add_and_fetch(v27 - 1, 1u);
         }
         else
@@ -68561,7 +68561,7 @@ LABEL_10:
               memcpy(v141, v97, *((uint32_t *)v97 - 3));
             v134 = *((uint32_t *)v97 - 3);
           }
-          if ( (void *)v162 != (void *)g4_empty_string_rep )
+          if ( (void *)v162 != (void *)g4_empty_rep_ci )
           {
             *(uint32_t *)(v162 + 8) = 0;
             *(uint32_t *)v162 = v134;
@@ -68586,7 +68586,7 @@ LABEL_10:
     do
     {
       v23 = *(uint32_t *)(v22 + v21 - v139);
-      if ( (void *)(v23 - 12) != (void *)g4_empty_string_rep
+      if ( (void *)(v23 - 12) != (void *)g4_empty_rep_ci
         && __sync_fetch_and_add((volatile int32_t *)(v23 - 4), 0xFFFFFFFF) <= 0 )
       {
         opDelete((void *)(v23 - 12));
@@ -92489,7 +92489,7 @@ int sub_B62730(int a1, int a2)
           v19 = *((volatile int32_t **)v17 + 1);
           if ( *((int *)v19 - 1) >= 0 )
           {
-            if ( v19 - 3 != (volatile int32_t *)(void *)g4_empty_string_rep )
+            if ( v19 - 3 != (volatile int32_t *)(void *)g4_empty_rep_ci )
               __sync_add_and_fetch(v19 - 1, 1u);
           }
           else
@@ -92530,7 +92530,7 @@ LABEL_134:
               }
               v65 = *((uint32_t *)v19 - 3);
             }
-            if ( (void *)v24 != (void *)g4_empty_string_rep )
+            if ( (void *)v24 != (void *)g4_empty_rep_ci )
             {
               *(uint32_t *)(v24 + 8) = 0;
               *(uint32_t *)v24 = v65;
@@ -92553,7 +92553,7 @@ LABEL_134:
       do
       {
         v14 = v13[1];
-        if ( (void *)(v14 - 12) != (void *)g4_empty_string_rep
+        if ( (void *)(v14 - 12) != (void *)g4_empty_rep_ci
           && __sync_fetch_and_add((volatile int32_t *)(v14 - 4), 0xFFFFFFFF) <= 0 )
         {
           opDelete((void *)(v14 - 12));
@@ -92593,7 +92593,7 @@ LABEL_64:
         do
         {
           v27 = v26[1];
-          if ( (void *)(v27 - 12) != (void *)g4_empty_string_rep
+          if ( (void *)(v27 - 12) != (void *)g4_empty_rep_ci
             && __sync_fetch_and_add((volatile int32_t *)(v27 - 4), 0xFFFFFFFF) <= 0 )
           {
             opDelete((void *)(v27 - 12));
@@ -92628,7 +92628,7 @@ LABEL_9:
     }
     if ( *((int *)v7 - 1) >= 0 )
     {
-      if ( v7 - 3 == (volatile int32_t *)(void *)g4_empty_string_rep )
+      if ( v7 - 3 == (volatile int32_t *)(void *)g4_empty_rep_ci )
         goto LABEL_7;
       __sync_add_and_fetch(v7 - 1, 1u);
     }
@@ -92669,7 +92669,7 @@ LABEL_9:
         }
         v48 = *((uint8_t **)v7 - 3);
       }
-      if ( (void *)v70 != (void *)g4_empty_string_rep )
+      if ( (void *)v70 != (void *)g4_empty_rep_ci )
       {
         *(uint32_t *)(v70 + 8) = 0;
         *(uint32_t *)v70 = (uint32_t)(uintptr_t)(v48);
@@ -92680,7 +92680,7 @@ LABEL_9:
     v68 = *(uint32_t *)(v6 + v58);
     v47 = (void *)(v68 - 12);
 LABEL_7:
-    if ( v47 != (void *)g4_empty_string_rep
+    if ( v47 != (void *)g4_empty_rep_ci
       && __sync_fetch_and_add((volatile int32_t *)(v68 - 4), 0xFFFFFFFF) <= 0 )
     {
       v52 = v6;
@@ -92708,7 +92708,7 @@ LABEL_7:
       goto LABEL_70;
     if ( *((int *)src - 1) >= 0 )
     {
-      if ( src - 3 == (volatile int32_t *)(void *)g4_empty_string_rep )
+      if ( src - 3 == (volatile int32_t *)(void *)g4_empty_rep_ci )
         goto LABEL_68;
       __sync_add_and_fetch(src - 1, 1u);
     }
@@ -92749,7 +92749,7 @@ LABEL_7:
         }
         v72 = *((uint32_t *)src - 3);
       }
-      if ( (void *)v75 != (void *)g4_empty_string_rep )
+      if ( (void *)v75 != (void *)g4_empty_rep_ci )
       {
         *(uint32_t *)(v75 + 8) = 0;
         *(uint32_t *)v75 = v72;
@@ -92760,7 +92760,7 @@ LABEL_7:
     v74 = *(uint32_t *)(v31 + v60);
     v80 = (void *)(v74 - 12);
 LABEL_68:
-    if ( v80 != (void *)g4_empty_string_rep
+    if ( v80 != (void *)g4_empty_rep_ci
       && __sync_fetch_and_add((volatile int32_t *)(v74 - 4), 0xFFFFFFFF) <= 0 )
     {
       v51 = v31;
@@ -92790,7 +92790,7 @@ LABEL_87:
         v38 = *(volatile int32_t **)(v28 + 4);
         if ( *((int *)v38 - 1) >= 0 )
         {
-          if ( v38 - 3 != (volatile int32_t *)(void *)g4_empty_string_rep )
+          if ( v38 - 3 != (volatile int32_t *)(void *)g4_empty_rep_ci )
             __sync_add_and_fetch(v38 - 1, 1u);
         }
         else
@@ -92830,7 +92830,7 @@ LABEL_87:
             }
             v67 = *((uint32_t *)v38 - 3);
           }
-          if ( (void *)v43 != (void *)g4_empty_string_rep )
+          if ( (void *)v43 != (void *)g4_empty_rep_ci )
           {
             *(uint32_t *)(v43 + 8) = 0;
             *(uint32_t *)v43 = v67;
@@ -93235,7 +93235,7 @@ LABEL_10:
                 v16 = *(volatile int32_t **)(i + 4);
                 if ( *((int *)v16 - 1) >= 0 )
                 {
-                  if ( v16 - 3 != (volatile int32_t *)(void *)g4_empty_string_rep )
+                  if ( v16 - 3 != (volatile int32_t *)(void *)g4_empty_rep_ci )
                     __sync_add_and_fetch(v16 - 1, 1u);
                 }
                 else
@@ -93270,7 +93270,7 @@ LABEL_10:
                       memcpy(v105, v84, *((uint32_t *)v84 - 3));
                     v131 = *((uint32_t *)v84 - 3);
                   }
-                  if ( (void *)v137 != (void *)g4_empty_string_rep )
+                  if ( (void *)v137 != (void *)g4_empty_rep_ci )
                   {
                     *(uint32_t *)(v137 + 8) = 0;
                     *(uint32_t *)v137 = v131;
@@ -93329,7 +93329,7 @@ LABEL_10:
                   v28 = *(volatile int32_t **)(j + 4);
                   if ( *((int *)v28 - 1) >= 0 )
                   {
-                    if ( v28 - 3 != (volatile int32_t *)(void *)g4_empty_string_rep )
+                    if ( v28 - 3 != (volatile int32_t *)(void *)g4_empty_rep_ci )
                       __sync_add_and_fetch(v28 - 1, 1u);
                   }
                   else
@@ -93364,7 +93364,7 @@ LABEL_10:
                         memcpy(v110, v85, *((uint32_t *)v85 - 3));
                       v101 = *((uint32_t *)v85 - 3);
                     }
-                    if ( (void *)v138 != (void *)g4_empty_string_rep )
+                    if ( (void *)v138 != (void *)g4_empty_rep_ci )
                     {
                       *(uint32_t *)(v138 + 8) = 0;
                       *(uint32_t *)v138 = v101;
@@ -93429,7 +93429,7 @@ LABEL_10:
                   v39 = *(volatile int32_t **)(k + 4);
                   if ( *((int *)v39 - 1) >= 0 )
                   {
-                    if ( v39 - 3 != (volatile int32_t *)(void *)g4_empty_string_rep )
+                    if ( v39 - 3 != (volatile int32_t *)(void *)g4_empty_rep_ci )
                       __sync_add_and_fetch(v39 - 1, 1u);
                   }
                   else
@@ -93464,7 +93464,7 @@ LABEL_10:
                         memcpy(v119, v86, *((uint32_t *)v86 - 3));
                       v96 = *((uint32_t *)v86 - 3);
                     }
-                    if ( (void *)v145 != (void *)g4_empty_string_rep )
+                    if ( (void *)v145 != (void *)g4_empty_rep_ci )
                     {
                       *(uint32_t *)(v145 + 8) = 0;
                       *(uint32_t *)v145 = v96;
@@ -93501,7 +93501,7 @@ LABEL_10:
               do
               {
                 v47 = *(uint32_t *)(v46 + 4);
-                if ( (void *)(v47 - 12) != (void *)g4_empty_string_rep
+                if ( (void *)(v47 - 12) != (void *)g4_empty_rep_ci
                   && __sync_fetch_and_add((volatile int32_t *)(v47 - 4), 0xFFFFFFFF) <= 0 )
                 {
                   opDelete((void *)(v47 - 12));
@@ -93601,7 +93601,7 @@ LABEL_10:
               v74 = *(volatile int32_t **)(m + 4);
               if ( *((int *)v74 - 1) >= 0 )
               {
-                if ( v74 - 3 != (volatile int32_t *)(void *)g4_empty_string_rep )
+                if ( v74 - 3 != (volatile int32_t *)(void *)g4_empty_rep_ci )
                   __sync_add_and_fetch(v74 - 1, 1u);
               }
               else
@@ -93637,7 +93637,7 @@ LABEL_216:
                     memcpy(v115, v88, *((uint32_t *)v88 - 3));
                   v104 = *((uint32_t *)v88 - 3);
                 }
-                if ( (void *)v129 != (void *)g4_empty_string_rep )
+                if ( (void *)v129 != (void *)g4_empty_rep_ci )
                 {
                   *(uint32_t *)(v129 + 8) = 0;
                   *(uint32_t *)v129 = v104;
@@ -93714,7 +93714,7 @@ LABEL_216:
               v54 = *(volatile int32_t **)(n + 4);
               if ( *((int *)v54 - 1) >= 0 )
               {
-                if ( v54 - 3 != (volatile int32_t *)(void *)g4_empty_string_rep )
+                if ( v54 - 3 != (volatile int32_t *)(void *)g4_empty_rep_ci )
                   __sync_add_and_fetch(v54 - 1, 1u);
               }
               else
@@ -93749,7 +93749,7 @@ LABEL_216:
                     memcpy(v113, v87, *((uint32_t *)v87 - 3));
                   v103 = *((uint32_t *)v87 - 3);
                 }
-                if ( (void *)v128 != (void *)g4_empty_string_rep )
+                if ( (void *)v128 != (void *)g4_empty_rep_ci )
                 {
                   *(uint32_t *)(v128 + 8) = 0;
                   *(uint32_t *)v128 = v103;
@@ -93810,7 +93810,7 @@ LABEL_216:
     do
     {
       v23 = *(uint32_t *)(v143 + v22 - v21);
-      if ( (void *)(v23 - 12) != (void *)g4_empty_string_rep
+      if ( (void *)(v23 - 12) != (void *)g4_empty_rep_ci
         && __sync_fetch_and_add((volatile int32_t *)(v23 - 4), 0xFFFFFFFF) <= 0 )
       {
         opDelete((void *)(v23 - 12));

@@ -48,11 +48,11 @@ int gaia::Gaia_Pandora::GetServiceUrl(int a1, int a2, Json::Value::Self *a3, int
       v10[15] = 0;
       v10[16] = 0;
       Json::Value::Construct((Json::Value::Self *)v15, a2);
-      v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), "accountType");
+      v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), (char *)("accountType"));
       Json::Value::opAssign(v11, (const Json::Value::Self *)v15);
       Json::Value::Destroy((Json::Value::Self *)v15);
       Json::Value::Construct((Json::Value::Self *)v16, (const char *)a3);
-      v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), "serviceName");
+      v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), (char *)("serviceName"));
       Json::Value::opAssign(v12, (const Json::Value::Self *)v16);
       Json::Value::Destroy((Json::Value::Self *)v16);
       v10[15] = a4;
@@ -486,7 +486,7 @@ int gaia::Gaia_Pandora::GetServiceUrl(int a1, Json::Value::Self *a2, int a3, cha
       v9[15] = 0;
       v9[16] = 0;
       Json::Value::Construct((Json::Value::Self *)v13, (const char *)a2);
-      v10 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v9 + 3), "serviceName");
+      v10 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v9 + 3), (char *)("serviceName"));
       Json::Value::opAssign(v10, (const Json::Value::Self *)v13);
       Json::Value::Destroy((Json::Value::Self *)v13);
       v9[15] = a3;

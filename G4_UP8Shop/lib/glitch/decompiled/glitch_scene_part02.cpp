@@ -8646,7 +8646,7 @@ int g4_thunk_0xf2f5a0_26(
         glitch::scene::CBillboardSceneNode::Self *self,
         void *a2)
 {
-  return glitch::scene::CBillboardSceneNode::renderInternal(
+  return (int)(uintptr_t)glitch::scene::CBillboardSceneNode::renderInternal(
            (glitch::scene::CBillboardSceneNode::Self *)((char *)self - 4),
            a2);
 }
@@ -11244,19 +11244,19 @@ void glitch::scene::CSceneManager::Destroy(glitch::scene::CSceneManager::Self *s
   if ( v9 != nullptr )
     sub_5459C0((uint32_t *)((char *)v9 + *(uint32_t *)(*v9 - 12)));
   v10 = *((uint32_t *)self + 72);
-  if ( (wchar_t *)(v10 - 12) != (wchar_t *)(uintptr_t)(g4_empty_string_rep
+  if ( (wchar_t *)(v10 - 12) != (wchar_t *)(uintptr_t)(g4_empty_rep_glw
 )    && __sync_fetch_and_add((volatile int32_t *)(v10 - 4), 0xFFFFFFFF) <= 0 )
   {
     gll_operator_delete_arr(v10 - 12);
   }
   v11 = *((uint32_t *)self + 71);
-  if ( (wchar_t *)(v11 - 12) != (wchar_t *)(uintptr_t)(g4_empty_string_rep
+  if ( (wchar_t *)(v11 - 12) != (wchar_t *)(uintptr_t)(g4_empty_rep_glw
 )    && __sync_fetch_and_add((volatile int32_t *)(v11 - 4), 0xFFFFFFFF) <= 0 )
   {
     gll_operator_delete_arr(v11 - 12);
   }
   v12 = *((uint32_t *)self + 70);
-  if ( (wchar_t *)(v12 - 12) != (wchar_t *)(uintptr_t)(g4_empty_string_rep
+  if ( (wchar_t *)(v12 - 12) != (wchar_t *)(uintptr_t)(g4_empty_rep_glw
 )    && __sync_fetch_and_add((volatile int32_t *)(v12 - 4), 0xFFFFFFFF) <= 0 )
   {
     gll_operator_delete_arr(v12 - 12);
@@ -11514,19 +11514,19 @@ void glitch::scene::CSceneManager::Destroy(glitch::scene::CSceneManager::Self *s
   if ( v11 != nullptr )
     sub_5459C0((uint32_t *)((char *)v11 + *(uint32_t *)(*v11 - 12)));
   v12 = *((uint32_t *)self + 72);
-  if ( (wchar_t *)(v12 - 12) != (wchar_t *)(uintptr_t)(g4_empty_string_rep
+  if ( (wchar_t *)(v12 - 12) != (wchar_t *)(uintptr_t)(g4_empty_rep_glw
 )    && __sync_fetch_and_add((volatile int32_t *)(v12 - 4), 0xFFFFFFFF) <= 0 )
   {
     gll_operator_delete_arr(v12 - 12);
   }
   v13 = *((uint32_t *)self + 71);
-  if ( (wchar_t *)(v13 - 12) != (wchar_t *)(uintptr_t)(g4_empty_string_rep
+  if ( (wchar_t *)(v13 - 12) != (wchar_t *)(uintptr_t)(g4_empty_rep_glw
 )    && __sync_fetch_and_add((volatile int32_t *)(v13 - 4), 0xFFFFFFFF) <= 0 )
   {
     gll_operator_delete_arr(v13 - 12);
   }
   v14 = *((uint32_t *)self + 70);
-  if ( (wchar_t *)(v14 - 12) != (wchar_t *)(uintptr_t)(g4_empty_string_rep
+  if ( (wchar_t *)(v14 - 12) != (wchar_t *)(uintptr_t)(g4_empty_rep_glw
 )    && __sync_fetch_and_add((volatile int32_t *)(v14 - 4), 0xFFFFFFFF) <= 0 )
   {
     gll_operator_delete_arr(v14 - 12);
@@ -11837,7 +11837,7 @@ LABEL_49:
           wmemcpy(s1a, dword_1CB9ED4, v15);
           v19 = v25;
         }
-        if ( v19 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+        if ( v19 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
         {
           v19[2] = 0;
           *v19 = v15;
@@ -11852,7 +11852,7 @@ LABEL_49:
       v22 = wmemcmp(s1a, s, v21);
       if ( v22 == 0 )
         v22 = v33 - v20;
-      if ( s1a - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep
+      if ( s1a - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw
 )        && __sync_fetch_and_add(s1a - 1, 0xFFFFFFFF) <= 0 )
       {
         v25 = (wchar_t *)v22;
@@ -11869,7 +11869,7 @@ LABEL_49:
           n,
           v24,
           (int)(uintptr_t)(v25),
-          (int)(uintptr_t)(g4_empty_string_rep),
+          (int)(uintptr_t)(g4_empty_rep_glw),
           s1a);
         if ( a3 != 0 )
           (*(void (**)(int))(*(uint32_t *)a3 + 160))(a3);
@@ -11918,7 +11918,7 @@ LABEL_49:
           wmemcpy(s1, dword_1CB9F0C, v7);
           v11 = v26;
         }
-        if ( v11 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+        if ( v11 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
         {
           v11[2] = 0;
           *v11 = v7;
@@ -11933,7 +11933,7 @@ LABEL_49:
       result = wmemcmp(s1, s, v13);
       if ( result == 0 )
         result = v32 - v12;
-      if ( s1 - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep
+      if ( s1 - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw
 )        && __sync_fetch_and_add(s1 - 1, 0xFFFFFFFF) <= 0 )
       {
         v27 = (wchar_t *)result;
@@ -12078,7 +12078,7 @@ LABEL_49:
           wmemcpy(s1a, dword_1CB9ED4, v16);
           v20 = v29;
         }
-        if ( v20 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+        if ( v20 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
         {
           v20[2] = 0;
           *v20 = v16;
@@ -12093,7 +12093,7 @@ LABEL_49:
       v23 = wmemcmp(s1a, s, v22);
       if ( v23 == 0 )
         v23 = v38 - v21;
-      if ( s1a - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep
+      if ( s1a - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw
 )        && __sync_fetch_and_add(s1a - 1, 0xFFFFFFFF) <= 0 )
       {
         v31 = (wchar_t *)v23;
@@ -12152,7 +12152,7 @@ LABEL_49:
           wmemcpy(s1, dword_1CB9F34, v8);
           v12 = v30;
         }
-        if ( v12 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+        if ( v12 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
         {
           v12[2] = 0;
           *v12 = v8;
@@ -12167,7 +12167,7 @@ LABEL_49:
       result = wmemcmp(s1, s, v14);
       if ( result == 0 )
         result = v37 - v13;
-      if ( s1 - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep
+      if ( s1 - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw
 )        && __sync_fetch_and_add(s1 - 1, 0xFFFFFFFF) <= 0 )
       {
         v32 = (wchar_t *)result;
@@ -12530,7 +12530,7 @@ LABEL_17:
             wmemcpy(s1e, dword_1CB9ED4, (size_t)s2f);
             v28 = (wchar_t)(uintptr_t)(s2f);
           }
-          if ( v79 != (wchar_t *)(uintptr_t)(g4_empty_string_rep) )
+          if ( v79 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
           {
             v79[2] = 0;
             *v79 = v28;
@@ -12546,7 +12546,7 @@ LABEL_17:
         v31 = wmemcmp(s1e, sa, v30);
         if ( v31 == 0 )
           v31 = (char *)v80 - (char *)s2g;
-        if ( s1e - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep
+        if ( s1e - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw
 )          && __sync_fetch_and_add(s1e - 1, 0xFFFFFFFF) <= 0 )
         {
           s2g = (wchar_t *)v31;
@@ -12567,7 +12567,7 @@ LABEL_17:
           if ( v34 == 0 )
             v34 = (char *)s1f - (char *)s2h;
           s1g = v97 - 3;
-          if ( v97 - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep
+          if ( v97 - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw
 )            && __sync_fetch_and_add(v97 - 1, 0xFFFFFFFF) <= 0 )
           {
             s2p = (wchar_t *)v34;
@@ -12588,7 +12588,7 @@ LABEL_17:
             if ( v39 == 0 )
               v39 = (char *)s1i - (char *)s2k;
             s1j = v98 - 3;
-            if ( v98 - 3 != (wchar_t *)(uintptr_t)(g4_empty_string_rep
+            if ( v98 - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw
 )              && __sync_fetch_and_add(v98 - 1, 0xFFFFFFFF) <= 0 )
             {
               s2q = (wchar_t *)v39;
@@ -25917,7 +25917,7 @@ char glitch::scene::CSceneManager::writeSceneNode(int a1, int *a2, glitch::scene
         glitch::core::stringc2stringw((glitch::core::Self *)&v16, SceneNodeTypeName);
         v15(v5);
         v8 = (char *)v16 - 12;
-        if ( (wchar_t *)((char *)v16 - 12) != (wchar_t *)(uintptr_t)(g4_empty_string_rep
+        if ( (wchar_t *)((char *)v16 - 12) != (wchar_t *)(uintptr_t)(g4_empty_rep_glw
 )          && __sync_fetch_and_add((volatile int32_t *)v16 - 1, 0xFFFFFFFF) <= 0 )
         {
           gll_operator_delete_arr((int)(uintptr_t)(v8));
@@ -26537,7 +26537,7 @@ glitch::scene::ISceneNode::Self *glitch::scene::ISceneNode::updateAbsolutePositi
 // ============================================================================
 int g4_thunk_0xf4ab40_102(uint32_t *a1)
 {
-  return glitch::scene::CSceneManager::deserializeAttributes((char *)a1 + *(uint32_t *)(*a1 - 20));
+  return (int)(uintptr_t)glitch::scene::CSceneManager::deserializeAttributes((char *)a1 + *(uint32_t *)(*a1 - 20)); // G4_PTR32: pointer narrowed to int (32-bit only)
 }
 
 

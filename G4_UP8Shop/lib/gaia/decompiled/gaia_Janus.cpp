@@ -67,7 +67,7 @@ gaia::Janus::Self * gaia::Janus::ConstructJanusAuthScopesLog(gaia::Janus::Self *
     while ( v2[4] >= 0x14 )
     {
       Json::Value::Construct((Json::Value::Self *)v30, "Invalid Credential ");
-      v21 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v26, v2[4]);
+      v21 = (Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v26, v2[4]);
       Json::Value::opAssign(v21, (const Json::Value::Self *)v30);
       Json::Value::Destroy((Json::Value::Self *)v30);
       v2 = (unsigned int *)sub_1904890(v2);
@@ -85,8 +85,8 @@ gaia::Janus::Self * gaia::Janus::ConstructJanusAuthScopesLog(gaia::Janus::Self *
       if ( v4 < 0 )
         v4 = 0;
       Json::Value::Construct((Json::Value::Self *)v27, v4);
-      v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v26, off_2037D80[v2[4]]);
-      v6 = (Json::Value::Self *)Json::Value::opIndex(v5, "AuthScopes");
+      v5 = (Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v26, off_2037D80[v2[4]]);
+      v6 = (Json::Value::Self *)Json::Value::opIndex(v5, (char *)("AuthScopes"));
       v7 = (Json::Value::Self *)Json::Value::opIndex(v6, (char **)(j + 16));
       Json::Value::opAssign(v7, (const Json::Value::Self *)v27);
       Json::Value::Destroy((Json::Value::Self *)v27);
@@ -94,8 +94,8 @@ gaia::Janus::Self * gaia::Janus::ConstructJanusAuthScopesLog(gaia::Janus::Self *
     for ( k = v2[25]; v2 + 23 != (unsigned int *)k; k = sub_19048E0(k) )
     {
       Json::Value::Construct((Json::Value::Self *)v28, *(uint32_t *)(k + 20));
-      v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v26, off_2037D80[v2[4]]);
-      v12 = (Json::Value::Self *)Json::Value::opIndex(v11, "DeletedScopes");
+      v11 = (Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v26, off_2037D80[v2[4]]);
+      v12 = (Json::Value::Self *)Json::Value::opIndex(v11, (char *)("DeletedScopes"));
       v13 = (Json::Value::Self *)Json::Value::opIndex(v12, (char **)(k + 16));
       Json::Value::opAssign(v13, (const Json::Value::Self *)v28);
       Json::Value::Destroy((Json::Value::Self *)v28);
@@ -106,8 +106,8 @@ gaia::Janus::Self * gaia::Janus::ConstructJanusAuthScopesLog(gaia::Janus::Self *
       if ( v15 < 0 )
         v15 = 0;
       Json::Value::Construct((Json::Value::Self *)v29, v15);
-      v16 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v26, off_2037D80[v2[4]]);
-      v17 = (Json::Value::Self *)Json::Value::opIndex(v16, "TempBannedScopes");
+      v16 = (Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v26, off_2037D80[v2[4]]);
+      v17 = (Json::Value::Self *)Json::Value::opIndex(v16, (char *)("TempBannedScopes"));
       v18 = (Json::Value::Self *)Json::Value::opIndex(v17, (char **)(m + 16));
       Json::Value::opAssign(v18, (const Json::Value::Self *)v29);
       Json::Value::Destroy((Json::Value::Self *)v29);
@@ -2679,10 +2679,10 @@ LABEL_81:
         if ( v60 )
         {
           if ( Json::Value::isMember((Json::Value::Self *)v228, "scope")
-            && (v118 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v228, "scope"), Json::Value::type(v118) == 4) )
+            && (v118 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v228, (char *)("scope")), Json::Value::type(v118) == 4) )
           {
             v119 = 0;
-            v120 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v228, "scope"));
+            v120 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v228, (char *)("scope")));
             Json::Value::asString((Json::Value::Self *)&v215, v120);
             v216 = &dword_213B814;
             v180 = sub_1938090((int)(uintptr_t)(&v215), " ", 0, 1u);
@@ -2868,10 +2868,10 @@ LABEL_140:
             }
           }
           if ( !Json::Value::isMember((Json::Value::Self *)v228, "access_token")
-            || (v142 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v228, "access_token"),
+            || (v142 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v228, (char *)("access_token")),
                 Json::Value::type(v142) != 4)
             || !Json::Value::isMember((Json::Value::Self *)v228, "token_type")
-            || (v143 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v228, "token_type"),
+            || (v143 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v228, (char *)("token_type")),
                 Json::Value::type(v143) != 4) )
           {
             sub_545800((int)(uintptr_t)(v241));
@@ -2879,22 +2879,22 @@ LABEL_140:
             v174 = -34;
             goto LABEL_117;
           }
-          v144 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v228, "access_token"));
+          v144 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v228, (char *)("access_token")));
           Json::Value::asString((Json::Value::Self *)v219, v144);
           g4_std::string::assign_str(&v242, v219);
           g4_std::string::Destroy(v219);
-          v145 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v228, "token_type"));
+          v145 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v228, (char *)("token_type")));
           Json::Value::asString((Json::Value::Self *)v220, v145);
           g4_std::string::assign_str(&v243, v220);
           g4_std::string::Destroy(v220);
           g4_std::string::assign_str(&v248, a2);
           g4_std::string::assign_str(&v249, a3);
           if ( Json::Value::isMember((Json::Value::Self *)v228, "approvals")
-            && (v151 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v228, "approvals"),
+            && (v151 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v228, (char *)("approvals")),
                 Json::Value::type(v151) == 7) )
           {
             v146 = (Json::Value::Self *)v229;
-            v152 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v228, "approvals");
+            v152 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v228, (char *)("approvals"));
             v147 = (gaia::BaseJSONServiceResponse::Self *)v231;
             Json::Value::Construct((Json::Value::Self *)v229, v152);
             gaia::BaseJSONServiceResponse::Construct((Json::Value::Self *)v231, (Json::Value::Self *)v229);
@@ -2914,10 +2914,10 @@ LABEL_140:
           gaia::BaseJSONServiceResponse::Destroy(v147);
           Json::Value::Destroy(v146);
           if ( Json::Value::isMember((Json::Value::Self *)v228, "refresh_token")
-            && (v149 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v228, "refresh_token"),
+            && (v149 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v228, (char *)("refresh_token")),
                 Json::Value::type(v149) == 4) )
           {
-            v150 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v228, "refresh_token"));
+            v150 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v228, (char *)("refresh_token")));
             Json::Value::asString((Json::Value::Self *)v221, v150);
             g4_std::string::assign_str(&v244, v221);
             g4_std::string::Destroy(v221);
