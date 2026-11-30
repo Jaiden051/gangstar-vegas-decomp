@@ -19,6 +19,9 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
     # The sources were lifted from the x86 build, where plain char is signed; ARM defaults to unsigned,
     # which silently breaks checks like "(char)flag == -1" (e.g. gameswf::String heap marker).
     add_compile_options(-fsigned-char)
+    # Hex-Rays often drops the trailing return of non-void functions; without this clang treats
+    # falling off the end as unreachable and may delete the paths that lead there.
+    add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-fno-strict-return>)
     if(CMAKE_SYSTEM_PROCESSOR MATCHES "i686|i386|x86_64|AMD64|x86")
         add_compile_options(-msse3)
     endif()

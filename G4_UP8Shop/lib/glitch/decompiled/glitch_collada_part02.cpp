@@ -5534,7 +5534,8 @@ uint32_t *glitch::collada::CMesh::Construct(
     v118 = nullptr;
     if ( v13 != 0 )
     {
-      (*(void (**)(volatile int32_t **))(**(uint32_t **)(*(uint32_t *)(v90 + 444) + 32) + 12))(&v119);
+      { uint32_t fs = *(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(v90 + 444) + 32);
+        (*(void (**)(volatile int32_t **, uint32_t, const char *))(*(uint32_t *)(uintptr_t)fs + 12))(&v119, fs, *(const char **)(uintptr_t)v13); }
       v14 = v119;
       if ( v119 != nullptr )
       {
