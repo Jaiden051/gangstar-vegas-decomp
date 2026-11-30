@@ -20927,7 +20927,7 @@ int sub_733020(int a1)
   v78 = &v49;
   v77 = (int *)"SwfPostProcess";
   v76 = (uint32_t *)v9[114];
-  glitch::video::CTextureManager::addTexture(v48);
+  glitch::video::CTextureManager::addTexture((int *)v48, (char *)(uintptr_t)v9[114], (char *)"SwfPostProcess", (int)(uintptr_t)&v49, 1);
   v11 = 0;
   v45 = v48[0];
   if ( v48[0] != 0 )
@@ -20975,7 +20975,7 @@ int sub_733020(int a1)
   v78 = nullptr;
   v77 = (int *)(&dword_20D62D0);
   v76 = v9;
-  glitch::video::IVideoDriver::createRenderTarget(v42);
+  glitch::video::IVideoDriver::createRenderTarget((int)(uintptr_t)v42, (int)(uintptr_t)v9, (int)(uintptr_t)&dword_20D62D0, 0, 6);
   v15 = v42[0];
   if ( v42[0] != 0 )
     __sync_add_and_fetch((volatile int32_t *)(v42[0] + 4), 1u);
@@ -21006,7 +21006,7 @@ int sub_733020(int a1)
   v58 = dword_20D62E0;
   v60 = 2;
   v61 = 1;
-  if ( *(uint8_t *)(*v40 + 540 * *v41 + 301) == 0 )
+  if ( *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 301) == 0 )
   {
     gameswf::setFilterEnabled(1, 0);
     gameswf::setFilterEnabled(6, 0);

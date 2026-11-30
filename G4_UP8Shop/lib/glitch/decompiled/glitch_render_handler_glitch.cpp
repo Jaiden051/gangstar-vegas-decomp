@@ -3895,7 +3895,7 @@ int gameswf::render_handler_glitch::drawImpl(gameswf::RenderHandler::Self *a1, i
 // Function: gameswf::render_handler_glitch::Construct  (binary VA: 0x10cee10)
 // Original: gameswf::render_handler_glitch::render_handler_glitch
 // ----------------------------------------------------------------------------
-void gameswf::render_handler_glitch::Construct(__m128d a1, uint32_t *a2, glitch::video::IVideoDriver::Self **a3)
+void gameswf::render_handler_glitch::Construct(uint32_t *a2, glitch::video::IVideoDriver::Self **a3)
 {
   uint32_t *v3;
   uint16_t *v4;
@@ -4804,11 +4804,11 @@ LABEL_86:
     (glitch::collada::CColladaDatabase::Self *)"gameswf_effects.bdae",
     nullptr);
   v162 = nullptr;
-  glitch::collada::CColladaDatabase::constructEffect(
+  glitch::collada::CColladaDatabase::constructEffectByName(
     (int)(uintptr_t)(&v139),
     (glitch::collada::CColladaDatabase::Self *)v167,
     v134[90],
-    "gameswf-fx");
+    (char *)"gameswf-fx", (uint32_t *)&v162);
   if ( v162 != nullptr )
   {
     v50 = (volatile int32_t *)((uint32_t *)((char *)v162 + *(uint32_t *)(*v162 - 16)));
@@ -4824,7 +4824,7 @@ LABEL_86:
   sub_10C4960(
     (int)(uintptr_t)(v137),
     (volatile int32_t **)&v142,
-    a1,
+    __m128d{},
     0,
     (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"default");
   v52 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self ***)v142;
@@ -4924,11 +4924,11 @@ LABEL_86:
     gll_operator_delete_arr((int)(uintptr_t)(v64));
   }
   v163 = nullptr;
-  glitch::collada::CColladaDatabase::constructEffect(
+  glitch::collada::CColladaDatabase::constructEffectByName(
     (int)(uintptr_t)(&v140),
     (glitch::collada::CColladaDatabase::Self *)v167,
     v134[90],
-    "gameswf-video-fx");
+    (char *)"gameswf-video-fx", (uint32_t *)&v163);
   v65 = v163;
   if ( v163 != nullptr )
   {
