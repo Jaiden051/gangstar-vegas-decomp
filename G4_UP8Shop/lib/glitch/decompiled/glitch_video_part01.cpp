@@ -8270,7 +8270,7 @@ LABEL_24:
 uint32_t * glitch::video::IVideoDriver::createTexture(uint32_t *a1, int a2, int a3, int *a4)
 {
   if ( (uint8_t)glitch::video::IVideoDriver::isValidTextureDescription(a2, a3, a4) != 0 )
-    (*(void (**)(uint32_t *))(*(uint32_t *)a2 + 212))(a1);
+    (*(void (**)(uint32_t *, int, int, int *))(*(uint32_t *)a2 + 212))(a1, a2, a3, a4);
   else
     *a1 = 0;
   return a1;
@@ -9353,11 +9353,12 @@ int glitch::video::IVideoDriver::validateAntiAliasSetting(int a1, int a2)
 // ----------------------------------------------------------------------------
 int glitch::video::IVideoDriver::createRenderTarget(int a1, int a2, int a3, int a4, int a5)
 {
-  void (*v5)(int);
+  void (*v5)(int, int, int, int, int);
+  int aa;
 
-  v5 = *(void (**)(int))(*(uint32_t *)a2 + 104);
-  glitch::video::IVideoDriver::validateAntiAliasSetting(a2, a5);
-  v5(a1);
+  v5 = *(void (**)(int, int, int, int, int))(*(uint32_t *)a2 + 104);
+  aa = (int)glitch::video::IVideoDriver::validateAntiAliasSetting(a2, a5);
+  v5(a1, a2, a3, (uint8_t)a4, aa);
   return a1;
 }
 

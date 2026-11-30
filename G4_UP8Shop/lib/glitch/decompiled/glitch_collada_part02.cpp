@@ -3139,7 +3139,7 @@ glitch::video::CMaterialRenderer::Self **glitch::collada::createMaterialRenderer
   {
     if ( (v9 & 0x260) != 0 || (v9 & 0x180) != 0 || v9 != 0 )
       return v7;
-    glitch::collada::createMaterialRendererForProfile<glitch::collada::SProfileNullTraits>(v19);
+    glitch::collada::createMaterialRendererForProfile_collada_SProfileNullTrai_a259b7((glitch::video::CMaterialRenderer::Self **)v19, (int)(uintptr_t)a2, (glitch::video::CMaterialRendererManager::Self **)a3, (char *)a4, (uint32_t *)a5, (int)(uintptr_t)a6, (char *)a7);
     v14 = v19[0];
     if ( v19[0] != nullptr )
     {
@@ -3165,7 +3165,7 @@ LABEL_13:
     }
     return v7;
   }
-  glitch::collada::createMaterialRendererForProfile<glitch::collada::SProfileGLES2Traits>(&v18);
+  ((glitch::video::CMaterialRenderer::Self **(*)(glitch::video::CMaterialRenderer::Self **, int, void *, char *, uint32_t *, int, int))&glitch::collada::createMaterialRendererForProfile_collada_SProfileGLES2Tra_bac17a)((glitch::video::CMaterialRenderer::Self **)&v18, (int)(uintptr_t)a2, (void *)a3, (char *)a4, (uint32_t *)a5, (int)(uintptr_t)a6, (int)(uintptr_t)a7);
   v11 = v18;
   if ( v18 != nullptr )
   {
@@ -3192,6 +3192,142 @@ LABEL_13:
 // Symbol:    _ZN6glitch7collada15CColladaFactory22createMaterialRendererERKNS0_16CColladaDatabaseEPNS_5video12IVideoDriverEPNS0_7SEffectEPKcSB_PNS0_14CRootSceneNodeE
 // Demangled: glitch::collada::CColladaFactory::createMaterialRenderer(glitch::collada::CColladaDatabase const&,glitch::video::IVideoDriver *,glitch::collada::SEffect *,char const*,char const*,glitch::collada::CRootSceneNode *)
 // ============================================================================
+// Hex-Rays failed on this function, so it is hand-ported from the x86 asm.
+// x86 stack order: (sret, this, db, driver, effect, name, techName, root).
+extern "C" uint8_t g4_rwdata_image[];
+namespace {
+inline uint32_t g4cmr_rw(uint32_t va) { return (uint32_t)(uintptr_t)(g4_rwdata_image + (va - 0x20307e0u)); }
+typedef glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::CMaterialRenderer::Self>, unsigned short, false, glitch::video::detail::materialrenderermanager::SProperties::Self, glitch::core::detail::sidedcollection::SValueTraits, 1> g4cmr_coll;
+// mgr->collection entry for id, or SIDedCollection::Invalid (x86 0x20e0f04)
+uint32_t g4cmr_lookup(uint32_t mgr, unsigned id) {
+  uint32_t p = g4cmr_rw(0x20e0f04u);
+  uint32_t arr = *(uint32_t *)(uintptr_t)(mgr + 0x14);
+  if (id < ((*(uint32_t *)(uintptr_t)(mgr + 0x18) - arr) >> 2)) {
+    uint32_t e = *(uint32_t *)(uintptr_t)(arr + 4 * id);
+    if (e != 0) p = e + 0x18;
+  }
+  return *(uint32_t *)(uintptr_t)p;
+}
+}
+
+extern "C" uint32_t *g4_CColladaFactory_createMaterialRenderer(uint32_t *sret, uint32_t self, uint32_t db, uint32_t driver,
+                                                               uint32_t effect, char *name, char *techName, uint32_t root)
+{
+  (void)self;
+  uint32_t dbFactory = *(uint32_t *)(uintptr_t)(db + 4);
+  uint32_t mgr = *(uint32_t *)(uintptr_t)(driver + 0x1c4);
+
+  if ( (*(int (**)(uint32_t))(*(uint32_t *)(uintptr_t)driver + 0x40))(driver) == 0 )
+  {
+    // Driver has no shader support: build (or fetch) the "NULL" material renderer.
+    uint32_t ctx[4] = {0, 0, 0, 0};
+    unsigned id = (uint16_t)glitch::video::CMaterialRendererManager::beginMaterialRenderer(
+        (glitch::video::CMaterialRendererManager::Self *)(uintptr_t)mgr,
+        (glitch::video::CMaterialRendererManager::SCreationContext::Self *)ctx,
+        (glitch::video::IVideoDriver::Self *)(uintptr_t)driver, (char *)"NULL", true);
+    if ( ctx[0] != 0 )
+    {
+      glitch::video::CMaterialRendererManager::SCreationContext::beginTechnique(
+          (glitch::video::CMaterialRendererManager::SCreationContext::Self *)ctx, (char *)"NULL", true);
+      uint32_t rs[9];
+      rs[0] = 0x0fff0001u;
+      rs[1] = 0x0180003bu;
+      rs[2] = 0;
+      rs[3] = 0x3f800000u; rs[4] = 0x3f800000u; rs[5] = 0; rs[6] = 0x3f800000u; rs[7] = 0x3f800000u; rs[8] = 0;
+      uint32_t shader[4] = {0, 0, 0, 0};
+      glitch::video::CNullShaderManager::createShader(
+          (glitch::video::CNullShaderManager::Self *)shader,
+          *(glitch::video::IShaderManager::Self **)(uintptr_t)(driver + 0x1c0), (char *)"NULL");
+      int shaderRef = (int)shader[0];
+      if ( shaderRef != 0 )
+        sub_8B1B00((volatile int32_t *)(uintptr_t)(shaderRef + 4));
+      uint32_t matState[2] = {0, 0};
+      glitch::video::CMaterialRendererManager::SCreationContext::addRenderPass(
+          (glitch::video::CMaterialRendererManager::SCreationState::Self **)ctx, &shaderRef, rs, (int)(uintptr_t)matState);
+      if ( shaderRef != 0 )
+        sub_5459C0((volatile int32_t *)(uintptr_t)shaderRef);
+      if ( shader[0] != 0 )
+        sub_5459C0((volatile int32_t *)(uintptr_t)shader[0]);
+      uint32_t tech[4] = {0, 0, 0, 0};
+      glitch::video::CMaterialRendererManager::SCreationContext::endTechnique(
+          (glitch::video::CMaterialRendererManager::SCreationContext::Self *)tech, (int *)ctx, 0, 0);
+      id = (uint16_t)glitch::video::CMaterialRendererManager::endMaterialRenderer(
+          (glitch::video::CMaterialRendererManager::Self *)(uintptr_t)mgr,
+          (glitch::video::CMaterialRendererManager::SCreationContext::Self *)ctx);
+    }
+    uint32_t r = g4cmr_lookup(mgr, id);
+    *sret = r;
+    if ( r != 0 )
+      sub_8B1B00((volatile int32_t *)(uintptr_t)r);
+    glitch::video::CMaterialRendererManager::SCreationContext::Destroy(
+        (glitch::video::CMaterialRendererManager::SCreationContext::Self *)ctx);
+    return sret;
+  }
+
+  if ( effect == 0 )
+  {
+    glitch::video::CMaterialRendererManager::createPinkWireFrameMaterialRenderer(
+        (glitch::video::CMaterialRendererManager::Self *)sret, (glitch::video::IVideoDriver::Self *)(uintptr_t)mgr,
+        (glitch::video::IVideoDriver::Self *)(uintptr_t)driver, (char *)"Material PinkWireFrame");
+    return sret;
+  }
+
+  // effect name via factory->getEffectName(db, name, techName) (slot 0x20)
+  uint32_t effName = 0;
+  (*(void (**)(uint32_t *, uint32_t, uint32_t, char *, char *))(*(uint32_t *)(uintptr_t)dbFactory + 0x20))(&effName, dbFactory, db, name, techName);
+  unsigned id = (uint16_t)glitch::core::detail::SIDedCollection_intrusive_ptr_video_CMat_699848::getId((g4cmr_coll *)(uintptr_t)mgr, (char *)(uintptr_t)effName);
+  if ( id == 0xFFFF )
+  {
+    // SEffectList (intrusive list) seeded with this effect, extended by factory->getAdditionalEffects (slot 0x1c).
+    uint32_t list[2];
+    list[0] = list[1] = (uint32_t)(uintptr_t)list;
+    uint32_t tmp[6];
+    tmp[0] = *(uint32_t *)(uintptr_t)db;
+    if ( tmp[0] != 0 )
+      sub_8B1B00((volatile int32_t *)(uintptr_t)(tmp[0] + 4));
+    tmp[1] = dbFactory;
+    tmp[2] = tmp[3] = tmp[4] = 0;
+    tmp[5] = effect;
+    uint32_t *node = (uint32_t *)(uintptr_t)glitch::core::allocProcessBuffer(0x20u);
+    if ( node != (uint32_t *)(uintptr_t)-8 )
+    {
+      node[2] = tmp[0];
+      if ( tmp[0] != 0 )
+        sub_8B1B00((volatile int32_t *)(uintptr_t)(tmp[0] + 4));
+      node[3] = tmp[1];
+      node[4] = node[5] = node[6] = 0;
+      node[7] = tmp[5];
+    }
+    sub_1901920(node, (int)(uintptr_t)list);
+    glitch::collada::CColladaDatabase::Destroy((volatile int32_t ***)tmp);
+    (*(void (**)(uint32_t, uint32_t, uint32_t, uint32_t *))(*(uint32_t *)(uintptr_t)dbFactory + 0x1c))(dbFactory, db, effect, list);
+    glitch::collada::createMaterialRenderer(
+        (glitch::video::CMaterialRenderer::Self **)sret, (const glitch::collada::CColladaDatabase::Self *)(uintptr_t)db,
+        (glitch::video::IVideoDriver::Self *)(uintptr_t)driver, (const char *)(uintptr_t)effName,
+        (const glitch::collada::SEffectList *)list, (glitch::collada::CRootSceneNode::Self *)(uintptr_t)root,
+        (glitch::collada::CColladaFactory::Self *)(uintptr_t)dbFactory);
+    for ( uint32_t *n = (uint32_t *)(uintptr_t)list[0]; n != list; )
+    {
+      uint32_t *next = (uint32_t *)(uintptr_t)n[0];
+      glitch::collada::CColladaDatabase::Destroy((volatile int32_t ***)(n + 2));
+      glitch::core::releaseProcessBuffer((glitch::core::Self *)n);
+      n = next;
+    }
+  }
+  else
+  {
+    uint32_t r = g4cmr_lookup(mgr, id);
+    *sret = r;
+    if ( r != 0 )
+      sub_8B1B00((volatile int32_t *)(uintptr_t)r);
+  }
+  // release the COW effect-name string (empty rep at x86 0x20d3e6c)
+  uint32_t rep = effName - 12;
+  if ( rep != g4cmr_rw(0x20d3e6cu) && __sync_fetch_and_add((volatile int32_t *)(uintptr_t)(effName - 4), -1) <= 0 )
+    gll_operator_delete_arr((int)rep);
+  return sret;
+}
+
 
 
 // ============================================================================

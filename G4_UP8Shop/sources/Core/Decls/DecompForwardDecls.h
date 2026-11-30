@@ -22884,7 +22884,7 @@ namespace gameswf {
     int drawVideoBitmap(uint32_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
     int drawLineStrip(gameswf::render_handler_glitch::Self *self, float *a2, int a3);
     int drawImpl(gameswf::RenderHandler::Self *a1, int a2);
-    void Construct(__m128d a1, uint32_t *a2, glitch::video::IVideoDriver::Self **a3);
+    void Construct(uint32_t *a2, glitch::video::IVideoDriver::Self **a3);
     int drawAlphaMask(gameswf::RenderHandler::Self *a1, int a2, int a3, float *a4, float *a5, gameswf::Matrix::Self *a6, gameswf::Matrix::Self *a7);
     void setTargetImpl(gameswf::render_handler_glitch::Self *self, gameswf::BitmapInfo::Self *a2);
   } // namespace render_handler_glitch
@@ -48456,7 +48456,7 @@ namespace vox {
     int PlayInteractiveMusic(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, char *a3, float a4);
     int Play(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, bool a3, float a4);
     void UpdateSources(void **self);
-    void UpdateEmitters(long double a1, vox::VoxEngineInternal::Self *self, float a3);
+    void UpdateEmitters(vox::VoxEngineInternal::Self *self, float a3);
     void ** ReleaseAllDatasource(void **self);
     void Destroy(vox::VoxEngineInternal::Self *self);
   } // namespace VoxEngineInternal
@@ -82563,6 +82563,9 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
   int getNode(int a1, char *s2, int a3);
   int getExternalLightSceneNode(int a1, int a2);
   int constructEffect(int a1, int a2);
+  int constructEffectBase(int a1, glitch::collada::CColladaDatabase::Self *a2, int a3, int a4, uint32_t *a5);
+  int constructEffectByIndex(int a1, glitch::collada::CColladaDatabase::Self *a2, int a3, int a4, uint32_t *a5);
+  int constructEffectByName(int a1, glitch::collada::CColladaDatabase::Self *a2, int a3, char *a4, uint32_t *a5);
   int constructAnimatorNode(int a1, int a2);
   int constructIKSolver(int a1, int a2);
   void Destroy(volatile int32_t ***self);
@@ -93556,7 +93559,7 @@ namespace vox { namespace ReverbHQ {
 namespace vox { namespace VoxEngineInternal {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, vox::VoxEngineInternal::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> inline int DebugStreamSendCommand(A1 a1, A2 a2, A3 a3) { return vox::VoxEngineInternal::DebugStreamSendCommand(g4_arg_cast<vox::VoxEngineInternal::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char *>(a3)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, vox::DataHandle::Self *>::value && g4_can_pass<A2, vox::VoxEngineInternal::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, unsigned int>::value && g4_can_pass<A8, uint16_t>::value)), int>::type = 0> inline vox::DataHandle::Self * LoadDataSourceAsync(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return vox::VoxEngineInternal::LoadDataSourceAsync(g4_arg_cast<vox::DataHandle::Self *>(a1), g4_arg_cast<vox::VoxEngineInternal::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<unsigned int>(a7), g4_arg_cast<uint16_t>(a8)); }
-  template <typename A1, typename A2> inline void UpdateEmitters(A1 a1, A2 a2) { vox::VoxEngineInternal::UpdateEmitters(g4_arg_cast<long double>(a1), g4_arg_cast<vox::VoxEngineInternal::Self *>(a2), g4_arg_cast<float>(0)); }
+  template <typename A1, typename A2> inline void UpdateEmitters(A1 a1, A2 a2) { vox::VoxEngineInternal::UpdateEmitters(g4_arg_cast<vox::VoxEngineInternal::Self *>(a1), g4_arg_cast<float>(a2)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, void **>::value)), int>::type = 0> inline void UpdateSources(A1 a1) { vox::VoxEngineInternal::UpdateSources(g4_arg_cast<void **>(a1)); }
 } }
 
@@ -98369,7 +98372,7 @@ namespace gameswf { namespace render {
   template <typename A1, typename A2, typename A3> inline gameswf::render::DummyBitmapInfo::Self * createBitmapInfoRGBA(A1 a1, A2 a2, A3) { return gameswf::render::createBitmapInfoRGBA(g4_arg_cast<gameswf::render::Self *>(a1), g4_arg_cast<gameswf::ImageRGBA::Self *>(a2)); }
 } }
 namespace gameswf { namespace render_handler_glitch {
-  template <typename A1, typename A2> inline void Construct(A1 a1, A2 a2) { gameswf::render_handler_glitch::Construct(g4_arg_cast<__m128d>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<glitch::video::IVideoDriver::Self **>(0)); }
+  template <typename A1, typename A2> inline void Construct(A1 a1, A2 a2) { gameswf::render_handler_glitch::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<glitch::video::IVideoDriver::Self **>(a2)); }
 } }
 namespace glf {
   template <typename A1, typename A2, typename A3, typename A4> inline int Crc32(A1 a1, A2 a2, A3 a3, A4) { return glf::Crc32(g4_arg_cast<glf::Self *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<const char *>(a3)); }
