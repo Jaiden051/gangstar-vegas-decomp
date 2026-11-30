@@ -13222,7 +13222,7 @@ int glitch::video::sortParameters(glitch::video::Self *self, glitch::video::SSha
       while ( v47 != (char *)v7 );
 LABEL_18:
       v46 = (glitch::video::Self *)v8;
-      v49 = (v9 - v45) >> 4;
+      v49 = ((char *)v9 - (char *)v45) >> 4;
       v43 = (char *)v8 - (char *)self;
       v42 = ((char *)v8 - (char *)self) >> 4;
       v44 = v42;
