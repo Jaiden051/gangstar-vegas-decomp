@@ -18814,7 +18814,7 @@ glitch::video::CGLSLShaderCode::Self **glitch::video::CGLSLShaderManager::create
                                      v52,
                                      v11,
                                      nullptr);
-  glitch::video::ICodeShaderManager::getShaderCode((glitch::video::ICodeShaderManager::Self *)v59, (const char *)v54);
+  glitch::video::ICodeShaderManager::getShaderCode((glitch::video::ICodeShaderManager::Self *)v59, (const char *)v54, (char *)ShaderCodeName);
   v12 = v59[0];
   if ( v59[0] != 0 )
   {
@@ -18833,7 +18833,7 @@ glitch::video::CGLSLShaderCode::Self **glitch::video::CGLSLShaderManager::create
   else
   {
     v41 = *(void **)(*(uint32_t *)(*((uint32_t *)v54 + 11) + 444) + 32);
-    (*(void (**)(int *))(*(uint32_t *)v41 + 12))(&v55);
+    (*(void (**)(int *, void *, char *))(*(uint32_t *)v41 + 12))(&v55, v41, a3);
   }
   if ( v55 != 0 )
   {
@@ -26214,8 +26214,8 @@ volatile int32_t **glitch::video::CGLSLShaderManager::createShader(
   v10 = a1;
   v25 = a8;
   v22 = a9;
-  Id = glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>,unsigned short,false,glitch::video::detail::shadermanager::SShaderProperties,glitch::core::detail::sidedcollection::SValueTraits,1>::getId(
-         (glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>, unsigned short, false, glitch::video::detail::shadermanager::SShaderProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *)(a2 + 1),
+  Id = glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb73e::getId(
+         (glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>, unsigned short, false, glitch::video::detail::shadermanager::SShaderProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *)((char *)(uintptr_t)a2 + 4),
          a3);
   if ( Id != 0xFFFF )
   {
@@ -26388,8 +26388,8 @@ volatile int32_t **glitch::video::CGLSLShaderManager::createShader(
   v6 = a1;
   v27 = a4;
   v25 = a5;
-  Id = glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>,unsigned short,false,glitch::video::detail::shadermanager::SShaderProperties,glitch::core::detail::sidedcollection::SValueTraits,1>::getId(
-         (glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>, unsigned short, false, glitch::video::detail::shadermanager::SShaderProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *)(a2 + 4),
+  Id = glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb73e::getId(
+         (glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>, unsigned short, false, glitch::video::detail::shadermanager::SShaderProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *)((char *)(uintptr_t)a2 + 4),
          a3);
   if ( Id == 0xFFFF )
   {
