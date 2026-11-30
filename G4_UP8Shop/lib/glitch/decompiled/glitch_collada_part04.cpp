@@ -10015,7 +10015,7 @@ int glitch::collada::CResFileManager::unload(glitch::collada::CResFileManager::S
   glf::ReadWriteSpinLock::writeLockImpl((glf::ReadWriteSpinLock::Self *)((glitch::collada::CResFileManager::Self *)((char *)self + 40)), 0xFFFFFFFF);
   v13 = *(void (**)(void **))(**(uint32_t **)(*((uint32_t *)v3 + 8) + 32) + 56);
   sub_D8D940(&v15, v11);
-  v13(v16);
+  ((void (*)(void **, uint32_t, void *))v13)(v16, *(uint32_t *)(uintptr_t)(*((uint32_t *)v3 + 8) + 32), &v15); // x86: fs->getAbsolutePath(sret, fs, path)
   sub_D8D4D0((uint32_t *)&v14, (int)(uintptr_t)v3 + 8, v16);
   v4 = glitch::collada::CResFileManager::unload((int)(uintptr_t)v3, v14, v12);
   v5 = v9;
