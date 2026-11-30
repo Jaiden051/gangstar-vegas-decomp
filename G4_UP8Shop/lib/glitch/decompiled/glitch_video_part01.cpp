@@ -18903,7 +18903,7 @@ glitch::video::CGLSLShaderCode::Self **glitch::video::CGLSLShaderManager::create
     v65[5] = (uint32_t)(uintptr_t)(v26);
     v27 = (int16_t *)"#define lowp highp\n#define mediump highp\n";
     if ( (v21 & 0x200) == 0 )
-      v27 = (int16_t *)(&a0[1]);
+      v27 = (int16_t *)"\n"; // x86: a0 + 2
     v28 = "\n#define IS_MALI_T628\n";
     if ( !v20 )
       v28 = (const char *)&unk_1B15112;
@@ -18985,7 +18985,7 @@ LABEL_13:
       }
     }
     v44 = v30;
-    v38 = (glitch::video::CGLSLShaderCode::Self *)operator new(0x18u, 0);
+    v38 = (glitch::video::CGLSLShaderCode::Self *)(uintptr_t)opNew(0x18u, 0);
     glitch::video::CGLSLShaderCode::Construct(v38, (int)(uintptr_t)(ShaderCodeName), v44, v47, *((uint32_t *)v54 + 11), v45);
     if ( v38 != nullptr )
       sub_8B1B00((char *)v38 + 4);
