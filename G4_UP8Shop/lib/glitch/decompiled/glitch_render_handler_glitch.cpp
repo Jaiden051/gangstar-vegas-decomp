@@ -5000,11 +5000,11 @@ LABEL_86:
     gll_operator_delete_arr((int)(uintptr_t)(v73));
   }
   v164 = nullptr;
-  glitch::collada::CColladaDatabase::constructEffect(
+  glitch::collada::CColladaDatabase::constructEffectByName(
     (int)(uintptr_t)(&v141),
     (glitch::collada::CColladaDatabase::Self *)v167,
     v134[90],
-    "gameswf-post-fx");
+    (char *)"gameswf-post-fx", (uint32_t *)&v164);
   if ( v164 != nullptr )
   {
     v74 = (volatile int32_t *)((uint32_t *)((char *)v164 + *(uint32_t *)(*v164 - 16)));
