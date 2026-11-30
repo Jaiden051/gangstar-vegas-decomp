@@ -60383,7 +60383,7 @@ void sub_7E5AD0(glf::debugger::Tweakable::Self *a1);
 void sub_7E5B10(glf::Stream::Self *a1);
 int sub_7E5B90(int a1);
 void sub_7E5BE0(glf::Stream::Self *a1);
-int sub_7E5C70(int a1);
+int sub_7E5C70(int a1, const char *a2, const char *a3);
 int sub_7E5D80(int a1, void ***a2);
 bool sub_7E5E50(int a1, char *s2);
 gameswf::Self * sub_7E5E90(gameswf::Self **a1);
