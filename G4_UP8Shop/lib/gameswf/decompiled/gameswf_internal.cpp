@@ -7248,9 +7248,8 @@ void sub_10C4960(int a1, volatile int32_t **a2, __m128d a3, int a4, glitch::core
   glitch::video::CMaterial::allocate(&v14, a2, nullptr, 0);
   v12 = *a2;
   v15 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
-                                                                 a3,
                                                                  a5,
-                                                                 nullptr);
+                                                                 (const char *)nullptr); // x86: get(name, false)
   TechniqueID = glitch::video::CMaterialRenderer::getTechniqueID(
                   (glitch::video::CMaterialRenderer::Self *)v12,
                   (const glitch::core::SSharedString::Self *)&v15);
