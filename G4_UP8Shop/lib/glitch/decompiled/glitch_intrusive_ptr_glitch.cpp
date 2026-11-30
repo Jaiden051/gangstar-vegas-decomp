@@ -455,7 +455,7 @@ glitch::video::CMaterialRenderer::Self ** glitch::collada::createMaterialRendere
       v14 = v8[7];
       v93 = v123;
       v104 = v13;
-      G4_VCALL<void>(v126, 44);
+      G4_VCALL<void>(v126, 44, a2, v14, v14 + 80, v167);
       v13 = v104;
       if ( v104 < *(uint32_t *)(v14 + 64) )
         v13 = *(uint32_t *)(v14 + 64);
@@ -995,7 +995,7 @@ LABEL_62:
               v97 = 0;
               v96 = 0;
               v95 = v33;
-              glitch::video::CGLSLShaderManager::createShader(&v174);
+              glitch::video::CGLSLShaderManager::createShader((volatile int32_t **)&v174, (uint32_t *)(uintptr_t)((uint32_t *)a3)[112], (char *)(uintptr_t)v178[0], *(char **)(uintptr_t)(v42 + 4), (char *)src, *(char **)(uintptr_t)(v42 + 16), (char *)v177, 0, 0);
               v37 = v178[0] - 12;
               if ( (int *)(v178[0] - 12) != (int *)(uintptr_t)(&dword_20D3E6C
 )                && __sync_fetch_and_add((volatile int32_t *)(v178[0] - 4), 0xFFFFFFFF) <= 0 )
