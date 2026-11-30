@@ -13371,7 +13371,7 @@ extern "C" {
   void g4_relfn_3279(void) __asm__("_Z10sub_7E5B90i");
   void g4_relfn_328(void) __asm__("_Z10sub_59C9D0PPjS0_i");
   void g4_relfn_3280(void) __asm__("_Z10sub_7E5BE0PN3glf6Stream4SelfE");
-  void g4_relfn_3281(void) __asm__("_Z10sub_7E5C70i");
+  void g4_relfn_3281(void) __asm__("_Z10sub_7E5C70iPKcS0_");
   void g4_relfn_3282(void) __asm__("_Z10sub_7E6160i");
   void g4_relfn_3283(void) __asm__("_Z10sub_7E6170PN7gameswf8RenderFX4SelfE");
   void g4_relfn_3284(void) __asm__("_Z10sub_7E6260i");

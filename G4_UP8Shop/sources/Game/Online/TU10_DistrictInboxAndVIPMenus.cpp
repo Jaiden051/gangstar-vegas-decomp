@@ -79280,7 +79280,7 @@ void sub_7E5BE0(glf::Stream::Self *a1)
 // Function: sub_7E5C70  (binary VA: 0x7e5c70)
 // Original: sub_7E5C70
 // ----------------------------------------------------------------------------
-int sub_7E5C70(int a1)
+int sub_7E5C70(int a1, const char *a2, const char *a3)
 {
   int v1;
   int v2;
@@ -79293,7 +79293,8 @@ int sub_7E5C70(int a1)
   glf::IOStream::Construct((glf::IOStream::Self *)v1);
   *(uint32_t *)v1 = ((uint32_t)(uintptr_t)&off_205A4A8);
   *(uint32_t *)(v1 + 32) = 0;
-  (*(void (**)(uint32_t *))(**(uint32_t **)(*(uint32_t *)(dword_20DDDC0 + 832) + 32) + 12))(v6);
+  { uint32_t fs = *(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(dword_20DDDC0 + 832) + 32);
+    (*(void (**)(uint32_t *, uint32_t, const char *))(*(uint32_t *)(uintptr_t)fs + 12))(v6, fs, a2); } // x86: fs->createAndOpenFile(sret, fs, path)
   v2 = v6[0];
   if ( v6[0] != 0 )
     __sync_add_and_fetch((volatile int32_t *)(v6[0] + 4), 1u);
