@@ -1034,7 +1034,7 @@ LABEL_62:
               v180 = v174;
               if ( v174 != nullptr )
                 sub_8B1B00(v174 + 1);
-              glitch::video::CMaterialRendererManager::SCreationContext::addRenderPass(v179, (bool)&v180, v181, &v173);
+              glitch::video::CMaterialRendererManager::SCreationContext::addRenderPass((glitch::video::CMaterialRendererManager::SCreationState::Self **)v179, (int *)&v180, (uint32_t *)v181, (int)(uintptr_t)&v173);
               if ( v180 != nullptr )
                 sub_5459C0(v180);
               v40 = v155;
@@ -1049,8 +1049,8 @@ LABEL_62:
           }
           glitch::video::CMaterialRendererManager::SCreationContext::endTechnique(
             (glitch::video::CMaterialRendererManager::SCreationContext::Self *)v172,
-            (bool)v179,
-            0);
+            (int *)v179,
+            0, 0);
           *(uint32_t *)v130 = v172[0];
         }
 LABEL_37:
@@ -1942,7 +1942,7 @@ LABEL_41:
                 v151 = v148;
                 if ( v148 != nullptr )
                   sub_8B1B00(v148 + 1);
-                glitch::video::CMaterialRendererManager::SCreationContext::addRenderPass(v150, (bool)&v151, v153, &v147);
+                glitch::video::CMaterialRendererManager::SCreationContext::addRenderPass((glitch::video::CMaterialRendererManager::SCreationState::Self **)v150, (int *)&v151, (uint32_t *)v153, (int)(uintptr_t)&v147);
                 if ( v151 != nullptr )
                   sub_5459C0(v151);
                 v27 = v129;
@@ -1956,8 +1956,8 @@ LABEL_41:
             }
             glitch::video::CMaterialRendererManager::SCreationContext::endTechnique(
               (glitch::video::CMaterialRendererManager::SCreationContext::Self *)v146,
-              (bool)v150,
-              0);
+              (int *)v150,
+              0, 0);
             *(uint32_t *)v114 = v146[0];
           }
         }
