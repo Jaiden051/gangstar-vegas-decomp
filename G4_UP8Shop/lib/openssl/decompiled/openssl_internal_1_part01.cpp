@@ -26625,7 +26625,7 @@ int sub_1A23640(uint8_t *a1, int a2)
     EVP_MD_CTX_init(v21);
     CRYPTO_lock(9, 18, &unk_1B15112, 0);
     CRYPTO_lock(9, 19, &unk_1B15112, 0);
-    CRYPTO_THREADID_current(&unk_2141EC8);
+    CRYPTO_THREADID_current(0, 0, (uint32_t *)(&unk_2141EC8));
     CRYPTO_lock(10, 19, &unk_1B15112, 0);
     dword_2141EC4 = 1;
     if ( dword_2141ED0 == 0 )
@@ -26643,7 +26643,7 @@ int sub_1A23640(uint8_t *a1, int a2)
     if ( dword_2141EC0 == 0 )
     {
       for ( i = 52; i != 0; --i )
-        sub_1A23140("....................", 20, 0);
+        sub_1A23140(0, (int)(uintptr_t)("...................."), 20, 0.0);
       if ( v16 )
         dword_2141EC0 = 1;
     }

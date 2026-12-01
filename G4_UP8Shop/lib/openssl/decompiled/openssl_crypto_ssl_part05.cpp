@@ -18377,7 +18377,7 @@ int PKCS12_certbag2x509crl(int a1)
 // ============================================================================
 int (**RAND_SSLeay())(int, int)
 {
-  return (int (**)(int, int))(uintptr_t)(rand_ssleay_meth);
+  return (int (**)(int, int))(uintptr_t)(&rand_ssleay_meth);
 }
 // ----------------------------------------------------------------------------
 // Function: RAND_poll  (binary VA: 0x1a23df0)
