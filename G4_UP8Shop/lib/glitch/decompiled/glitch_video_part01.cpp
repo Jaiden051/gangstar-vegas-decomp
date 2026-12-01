@@ -12457,7 +12457,7 @@ void glitch::video::C2DDriver::init(glitch::video::C2DDriver::Self *self)
   if ( *((uint8_t *)self + 30) == 0 )
   {
     v8 = *(const glitch::video::CMaterial::Self **)(*((uint32_t *)self + 2) + 452);
-    glitch::video::CMaterialRendererManager::createMaterialInstance(&v15);
+    glitch::video::CMaterialRendererManager::createMaterialInstance((glitch::video::CMaterial::Self **)&v15, *(int *)(*((uint32_t *)v1 + 2) + 452), (int)*((uint32_t *)v1 + 2), 4, nullptr, nullptr);
     v2 = v15;
     if ( v15 != nullptr )
       sub_8B1B00((volatile int32_t *)v15);
@@ -12469,7 +12469,7 @@ void glitch::video::C2DDriver::init(glitch::video::C2DDriver::Self *self)
       glitch::video::intrusive_ptr_release(v15, v8);
     v11 = *((uint32_t *)v1 + 2);
     v9 = *(const glitch::video::CMaterial::Self **)(v11 + 452);
-    glitch::video::CMaterialRendererManager::createMaterialInstance(&v16);
+    glitch::video::CMaterialRendererManager::createMaterialInstance((glitch::video::CMaterial::Self **)&v16, *(int *)(*((uint32_t *)v1 + 2) + 452), (int)*((uint32_t *)v1 + 2), 10, nullptr, nullptr);
     v4 = v16;
     if ( v16 != nullptr )
       sub_8B1B00((volatile int32_t *)v16);
@@ -12496,7 +12496,7 @@ void glitch::video::C2DDriver::init(glitch::video::C2DDriver::Self *self)
                             0);
     v12 = *((uint32_t *)v1 + 2);
     v10 = *(const glitch::video::CMaterial::Self **)(v12 + 452);
-    glitch::video::CMaterialRendererManager::createMaterialInstance(&v17);
+    glitch::video::CMaterialRendererManager::createMaterialInstance((glitch::video::CMaterial::Self **)&v17, *(int *)(*((uint32_t *)v1 + 2) + 452), (int)*((uint32_t *)v1 + 2), 7, nullptr, nullptr);
     v6 = v17;
     if ( v17 != nullptr )
       sub_8B1B00((volatile int32_t *)v17);
