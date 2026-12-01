@@ -7461,7 +7461,7 @@ int sub_783330(const char *a1, int a2)
   sub_776320((gameswf::String::Self *)v18, (gameswf::Self *)"pushMenu");
   sub_776320((gameswf::String::Self *)v17, (gameswf::Self *)"Menus");
   sub_776320((gameswf::String::Self *)v16, (gameswf::Self *)"core");
-  gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v8, *v7, (const gameswf::String::Self *)v16);
+  gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v8, *v7, (const gameswf::String::Self *)v16, (gameswf::String::Self *)v17);
   gameswf::ASClassHandle::invokeStaticMethod(
     (gameswf::ASClassHandle::Self *)v9,
     (const gameswf::String::Self *)v8,
@@ -9457,7 +9457,7 @@ int sub_785D70(int a1, int a2)
     sub_776320((gameswf::String::Self *)v17, (gameswf::Self *)"getDialogBoxByType");
     sub_776320((gameswf::String::Self *)v16, (gameswf::Self *)"DialogsManager");
     sub_776320((gameswf::String::Self *)v15, (gameswf::Self *)"elements.dialogs");
-    gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v11, *v9, (const gameswf::String::Self *)v15);
+    gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v11, *v9, (const gameswf::String::Self *)v15, (gameswf::String::Self *)v16);
     gameswf::ASClassHandle::invokeStaticMethod(
       (gameswf::ASClassHandle::Self *)v14,
       (const gameswf::String::Self *)v11,
@@ -22098,7 +22098,7 @@ int sub_7998C0(int a1, const char *a2, gameswf::ASValue::Self *a3, int a4)
   sub_776320((gameswf::String::Self *)v22, (gameswf::Self *)"pushMenu");
   sub_776320((gameswf::String::Self *)v21, (gameswf::Self *)"Menus");
   sub_776320((gameswf::String::Self *)v20, (gameswf::Self *)"core");
-  gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v12, *v11, (const gameswf::String::Self *)v20);
+  gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v12, *v11, (const gameswf::String::Self *)v20, (gameswf::String::Self *)v21);
   gameswf::ASClassHandle::invokeStaticMethod(
     (gameswf::ASClassHandle::Self *)v19,
     (const gameswf::String::Self *)v12,
@@ -22162,7 +22162,7 @@ int sub_799C70(int a1, const char *a2)
   sub_776320((gameswf::String::Self *)v13, (gameswf::Self *)"popAllAbove");
   sub_776320((gameswf::String::Self *)v12, (gameswf::Self *)"Menus");
   sub_776320((gameswf::String::Self *)v11, (gameswf::Self *)"core");
-  gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v8, *v7, (const gameswf::String::Self *)v11);
+  gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v8, *v7, (const gameswf::String::Self *)v11, (gameswf::String::Self *)v12);
   gameswf::ASClassHandle::invokeStaticMethod(
     (gameswf::ASClassHandle::Self *)v10,
     (const gameswf::String::Self *)v8,
@@ -22218,7 +22218,7 @@ int sub_799DB0(int a1)
   sub_776320((gameswf::String::Self *)v11, (gameswf::Self *)"popMenu");
   sub_776320((gameswf::String::Self *)v10, (gameswf::Self *)"Menus");
   sub_776320((gameswf::String::Self *)v9, (gameswf::Self *)"core");
-  gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v7, *v6, (const gameswf::String::Self *)v9);
+  gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v7, *v6, (const gameswf::String::Self *)v9, (gameswf::String::Self *)v10);
   gameswf::ASClassHandle::invokeStaticMethod(
     (gameswf::ASClassHandle::Self *)v8,
     (const gameswf::String::Self *)v7,
@@ -22436,7 +22436,7 @@ LABEL_9:
       sub_776320((gameswf::String::Self *)v27, (gameswf::Self *)v9);
       sub_776320((gameswf::String::Self *)v26, (gameswf::Self *)"Menus");
       sub_776320((gameswf::String::Self *)v25, (gameswf::Self *)"core");
-      gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v15, *v5, (const gameswf::String::Self *)v25);
+      gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v15, *v5, (const gameswf::String::Self *)v25, (gameswf::String::Self *)v26);
       gameswf::ASClassHandle::invokeStaticMethod(
         (gameswf::ASClassHandle::Self *)v24,
         (const gameswf::String::Self *)v15,
@@ -22681,7 +22681,7 @@ LABEL_11:
     sub_776320((gameswf::String::Self *)v36, (gameswf::Self *)v9);
     sub_776320((gameswf::String::Self *)v35, (gameswf::Self *)"Menus");
     sub_776320((gameswf::String::Self *)v34, (gameswf::Self *)"core");
-    gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v17, *v15, (const gameswf::String::Self *)v34);
+    gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v17, *v15, (const gameswf::String::Self *)v34, (gameswf::String::Self *)v35);
     gameswf::ASClassHandle::invokeStaticMethod(
       (gameswf::ASClassHandle::Self *)v33,
       (const gameswf::String::Self *)v17,
@@ -23183,7 +23183,7 @@ LABEL_5:
   sub_776320((gameswf::String::Self *)v96, (gameswf::Self *)"saveConflictPrompt");
   sub_776320((gameswf::String::Self *)v95, (gameswf::Self *)"Menus");
   sub_776320((gameswf::String::Self *)v94, (gameswf::Self *)"core");
-  gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v51, *v45, (const gameswf::String::Self *)v94);
+  gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v51, *v45, (const gameswf::String::Self *)v94, (gameswf::String::Self *)v95);
   gameswf::ASClassHandle::invokeStaticMethod(
     (gameswf::ASClassHandle::Self *)v78,
     (const gameswf::String::Self *)v51,
@@ -23315,7 +23315,7 @@ const gameswf::String::Self ** sub_79B8C0(int a1, gameswf::Self **a2, char a3, g
     sub_776320((gameswf::String::Self *)v25, (gameswf::Self *)"showWait");
     sub_776320((gameswf::String::Self *)v24, (gameswf::Self *)"Menus");
     sub_776320((gameswf::String::Self *)v23, (gameswf::Self *)"core");
-    gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v14, *v7, (const gameswf::String::Self *)v23);
+    gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v14, *v7, (const gameswf::String::Self *)v23, (gameswf::String::Self *)v24);
     gameswf::ASClassHandle::invokeStaticMethod(
       (gameswf::ASClassHandle::Self *)v20,
       (const gameswf::String::Self *)v14,
@@ -23377,7 +23377,7 @@ const gameswf::String::Self ** sub_79BBA0(int a1)
     sub_776320((gameswf::String::Self *)v11, (gameswf::Self *)"hideWait");
     sub_776320((gameswf::String::Self *)v10, (gameswf::Self *)"Menus");
     sub_776320((gameswf::String::Self *)v9, (gameswf::Self *)"core");
-    gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v7, *v3, (const gameswf::String::Self *)v9);
+    gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v7, *v3, (const gameswf::String::Self *)v9, (gameswf::String::Self *)v10);
     gameswf::ASClassHandle::invokeStaticMethod(
       (gameswf::ASClassHandle::Self *)v8,
       (const gameswf::String::Self *)v7,
@@ -23438,7 +23438,7 @@ int sub_79BCE0(int a1)
     sub_776320((gameswf::String::Self *)v11, (gameswf::Self *)"refreshKeys");
     sub_776320((gameswf::String::Self *)v10, (gameswf::Self *)"IAPButtons");
     sub_776320((gameswf::String::Self *)v9, (gameswf::Self *)"elements.overlays");
-    gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v7, *v6, (const gameswf::String::Self *)v9);
+    gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v7, *v6, (const gameswf::String::Self *)v9, (gameswf::String::Self *)v10);
     gameswf::ASClassHandle::invokeStaticMethod(
       (gameswf::ASClassHandle::Self *)v8,
       (const gameswf::String::Self *)v7,
@@ -28158,7 +28158,7 @@ void sub_7A32E0(int a1, const gameswf::String::Self *a2, char a3)
     sub_776320((gameswf::String::Self *)v21, (gameswf::Self *)"getEventDispatcher");
     sub_776320((gameswf::String::Self *)v20, (gameswf::Self *)"MenusStack");
     sub_776320((gameswf::String::Self *)v19, (gameswf::Self *)"gluic.components.menus");
-    gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v17, v3, (const gameswf::String::Self *)v19);
+    gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v17, v3, (const gameswf::String::Self *)v19, (gameswf::String::Self *)v20);
     gameswf::ASClassHandle::invokeStaticMethod(
       (gameswf::ASClassHandle::Self *)v18,
       (const gameswf::String::Self *)v17,
@@ -69806,7 +69806,7 @@ void sub_7D9670(long double a1, const gameswf::String::Self **a2)
     sub_776320((gameswf::String::Self *)v36, (gameswf::Self *)"getMenuOnTopOfStack");
     sub_776320((gameswf::String::Self *)v35, (gameswf::Self *)"MenusStack");
     sub_776320((gameswf::String::Self *)v34, (gameswf::Self *)"gluic.components.menus");
-    gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v28, obj[10], (const gameswf::String::Self *)v34);
+    gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v28, obj[10], (const gameswf::String::Self *)v34, (gameswf::String::Self *)v35);
     gameswf::ASClassHandle::invokeStaticMethod(
       (gameswf::ASClassHandle::Self *)v32,
       (const gameswf::String::Self *)v28,
@@ -73787,7 +73787,7 @@ LABEL_24:
         sub_776320((gameswf::String::Self *)v129, (gameswf::Self *)"getEventDispatcher");
         sub_776320((gameswf::String::Self *)v130, (gameswf::Self *)"MenusStack");
         sub_776320((gameswf::String::Self *)v131, (gameswf::Self *)"gluic.components.menus");
-        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v117, v45, (const gameswf::String::Self *)v131);
+        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v117, (const gameswf::String::Self *)(uintptr_t)v45, (const gameswf::String::Self *)v131, (gameswf::String::Self *)v130);
         gameswf::ASClassHandle::invokeStaticMethod(
           (gameswf::ASClassHandle::Self *)v123,
           (const gameswf::String::Self *)v117,
@@ -76905,7 +76905,7 @@ LABEL_16:
                     sub_776320((gameswf::String::Self *)v28, (gameswf::Self *)"popAllMenus");
                     sub_776320((gameswf::String::Self *)v29, (gameswf::Self *)"Menus");
                     sub_776320((gameswf::String::Self *)v30, (gameswf::Self *)"core");
-                    gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v22, *obj, (const gameswf::String::Self *)v30);
+                    gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v22, *obj, (const gameswf::String::Self *)v30, (gameswf::String::Self *)v29);
                     gameswf::ASClassHandle::invokeStaticMethod(
                       (gameswf::ASClassHandle::Self *)v25,
                       (const gameswf::String::Self *)v22,

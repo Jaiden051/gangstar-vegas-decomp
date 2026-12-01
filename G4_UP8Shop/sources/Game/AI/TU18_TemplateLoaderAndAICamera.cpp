@@ -21189,7 +21189,7 @@ const gameswf::String::Self ** sub_A3BB70(int a1)
       v47 = -1;
       v48 = 127;
       v49 |= 1u;
-      gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v20, *v3, (const gameswf::String::Self *)&v43);
+      gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v20, *v3, (const gameswf::String::Self *)&v43, (gameswf::String::Self *)&v50);
       gameswf::ASClassHandle::invokeStaticMethod(
         (gameswf::ASClassHandle::Self *)v23,
         (const gameswf::String::Self *)v20,
@@ -21241,7 +21241,7 @@ const gameswf::String::Self ** sub_A3BB70(int a1)
       v28 = -1;
       v29 = 127;
       v30 |= 1u;
-      gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v19, *v3, (const gameswf::String::Self *)&v24);
+      gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v19, *v3, (const gameswf::String::Self *)&v24, (gameswf::String::Self *)&v31);
       gameswf::ASClassHandle::invokeStaticMethod(
         (gameswf::ASClassHandle::Self *)v22,
         (const gameswf::String::Self *)v19,

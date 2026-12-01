@@ -43289,7 +43289,7 @@ LABEL_107:
                   v126 = -1;
                   v127 = 127;
                   v128 |= 1u;
-                  gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v88, *obja, (const gameswf::String::Self *)&v122);
+                  gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v88, *obja, (const gameswf::String::Self *)&v122, (gameswf::String::Self *)&v115);
                   gameswf::ASClassHandle::invokeStaticMethod(
                     (gameswf::ASClassHandle::Self *)v98,
                     (const gameswf::String::Self *)v88,
