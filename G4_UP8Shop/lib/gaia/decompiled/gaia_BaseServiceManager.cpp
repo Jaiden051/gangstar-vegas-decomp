@@ -155,7 +155,7 @@ int gaia::BaseServiceManager::StartRequest(glwebtools::GlWebToolsCore::Self ***s
           glwebtools::UrlRequest::AddHeaders((glwebtools::UrlRequest::Self *)&v10, i + 4, i + 5);
       }
       g4_std::string::construct_copy(v8, self + 13);
-      gaia::ServiceRequest::GetFullUrl(&v7);
+      gaia::ServiceRequest::GetFullUrl((int)(uintptr_t)&v7, (int)(uintptr_t)a3, (int)(uintptr_t)v8);
       glwebtools::UrlRequest::SetUrl((glwebtools::UrlRequest::Self *)&v10, v7, 0);
       g4_std::string::Destroy(&v7);
       g4_std::string::Destroy(v8);
