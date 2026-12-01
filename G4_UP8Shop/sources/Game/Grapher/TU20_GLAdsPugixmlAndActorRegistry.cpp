@@ -38701,14 +38701,14 @@ int sub_B9ACB0(int a1)
         {
           v34 = (g4_cxa_guard_t *)dword_20DDDB0;
           obj = (float)*(int *)(a1 + 1076);
-          (*(void (**)(void))(*(uint32_t *)dword_20DDDB0 + 88))();
+          ((void (*)(void *, float, bool))(*(void ***)dword_20DDDB0)[22])((void *)(uintptr_t)dword_20DDDB0, obj, false);
         }
       }
       else
       {
         v34 = v38;
         obj = (float)*(int *)(a1 + 1076);
-        (*(void (**)(void))(*v38 + 88))();
+        ((void (*)(void *, float, bool))(*(void ***)v38)[22])((void *)v38, obj, false);
       }
       v15 = false;
       if ( byte_20D186E != 0 )
