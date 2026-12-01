@@ -30372,6 +30372,7 @@ namespace glitch {
       int * addTexture(int *a1, int a2, char *a3, uint32_t *a4, char a5, int a6);
       glitch::video::ITexture::Self * applyUsagePolicy(glitch::video::CTextureManager::Self *self, glitch::video::ITexture::Self *a2);
       int reloadTexture(glitch::video::ITexture::Self **a1, glitch::video::ITexture::Self **a2, int a3);
+      glitch::video::CTextureManager::Self * getTexture(glitch::video::CTextureManager::Self *self, const boost::intrusive_ptr<glitch::io::IReadFile> *a2, const char *a3, const char *a4, bool a5);
       glitch::video::CTextureManager::Self * getTexture(glitch::video::CTextureManager::Self *self, const boost::intrusive_ptr<glitch::io::IReadFile> *a2, const char *a3, const char *a4);
       glitch::video::CTextureManager::Self * getTexture(glitch::video::CTextureManager::Self *self, char *a2, const char *a3, const char *a4);
       int removeAll(glitch::video::CTextureManager::Self *self);
@@ -49789,6 +49790,7 @@ char * sub_4F7430();
 int sub_4F7C00(int a1, float *a2, float *a3, int a4);
 void sub_4F7FB0(char *a1);
 uint32_t * sub_4F8100(uint32_t *a1, glwebtools::Codec::Self **a2);
+int sub_4F87D0(int a1, int a2, int a3, int a4, int a5, const char *a6, const char *a7, int a8);
 int sub_4F87D0(int a1, int a2, int a3, int a4, int a5, const char *a6);
 int sub_4F8950(int a1, int a2, char *a3, char a4);
 int sub_4F8CC0(int a1, char *s);
@@ -93996,8 +93998,11 @@ namespace gameswf { namespace Font {
 namespace gameswf { namespace array_gameswf_render_handler_g_eea1b3 {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::array<gameswf::render_handler_glitch::PostProcessChain> *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline void resize(A1 a1, A2 a2) { gameswf::array_gameswf_render_handler_g_eea1b3::resize(g4_arg_cast<gameswf::array<gameswf::render_handler_glitch::PostProcessChain> *>(a1), g4_arg_cast<int>(a2)); }
 } }
+extern "C" uint32_t *g4_CColladaFactory_createMaterialRenderer(uint32_t *sret, uint32_t self, uint32_t db, uint32_t driver, uint32_t effect, char *name, char *techName, uint32_t root);
 namespace glitch { namespace collada { namespace CColladaFactory {
-  template <typename... Args> inline int createMaterialRenderer(Args...) { return 0; }
+  inline uint32_t *createMaterialRenderer(uint32_t *sret, uint32_t self, uint32_t db, uint32_t driver, uint32_t effect, char *name, char *techName, uint32_t root) {
+    return g4_CColladaFactory_createMaterialRenderer(sret, self, db, driver, effect, name, techName, root);
+  }
 } } }
 namespace glitch { namespace collada { namespace ps { namespace CBoxDomain {
   // [Step 2: glitch::collada::ps::CBoxDomain::update wired at end of header]

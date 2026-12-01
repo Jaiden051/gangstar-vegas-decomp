@@ -65751,9 +65751,10 @@ volatile int32_t * sub_8B2090(int a1, int a2, const boost::intrusive_ptr<glitch:
   if ( a5 != 0 )
   {
     glitch::scene::CPVSDatabaseManager::getPVSDatabase(
-      (glitch::scene::CPVSDatabaseManager::Self *)&v16,
-      *(const char **)(*(uint32_t *)(*(uint32_t *)(a1 + 4) + 444) + 40),
-      a2);
+      (void **)&v16,
+      *(glitch::scene::CPVSDatabaseManager::Self **)(*(uint32_t *)(*(uint32_t *)(a1 + 4) + 444) + 40),
+      (const char *)(uintptr_t)a2,
+      3);
     v12 = v16;
     if ( v16 != nullptr )
       sub_8B1B00(v16 + 1);
