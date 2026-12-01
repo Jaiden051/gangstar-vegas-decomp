@@ -4968,6 +4968,8 @@ void * Json::Value::opIndex(Json::Value::Self *self, unsigned int a2)
 
   if ( *((uint8_t *)self + 8) == 0 )
     return &Json::Value::null;
+  if ( *((uint8_t *)self + 8) == 7 && a2 >= 0x10000u )
+    return Json::Value::opIndex(self, (const char **)(uintptr_t)a2);
   Json::Value::CZString::Construct((Json::Value::CZString::Self *)v8, a2);
   v3 = *(uint32_t *)(*(uint32_t *)self + 8);
   v6 = *(uint32_t *)self + 4;

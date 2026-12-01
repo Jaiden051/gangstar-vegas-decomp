@@ -7574,7 +7574,7 @@ glitch::io::CFloatAttribute::Self * glitch::io::CFloatAttribute::getStringW(glit
   v12 = &dword_213B814;
   sub_19119D0(v13, v9);
   g4_std::ostream::op_shl_double(&v8, COERCE__INT64(*(float *)(v5 + 16)));
-  sub_1931AF0(&v7);
+  sub_1931AF0((uint32_t *)&v7, (int)(uintptr_t)v9);
   glitch::core::stringc2stringw(v6, v7);
   v2 = v7 - 12;
   if ( v7 - 12 != (char *)dword_213B808 && __sync_fetch_and_add((volatile int32_t *)v7 - 1, 0xFFFFFFFF) <= 0 )
@@ -11516,7 +11516,7 @@ int glitch::io::CStringAttribute::setFloat(glitch::io::CStringAttribute::Self *s
     v35 = &dword_213B814;
     sub_19119D0(v36, &v26);
     g4_std::ostream::op_shl_double(&v25, COERCE__INT64(src));
-    sub_1931AF0(&v19);
+    sub_1931AF0((uint32_t *)&v19, (int)(uintptr_t)&v26);
     sub_EA19F0(&v20, v19);
     g4_std::basic_string_char_char_traits_char_SA_77cf59::opAssign(
       (glitch::io::CStringAttribute::Self *)((char *)v17 + 16),

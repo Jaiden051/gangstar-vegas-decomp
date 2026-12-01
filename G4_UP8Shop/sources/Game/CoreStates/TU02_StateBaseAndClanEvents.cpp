@@ -19660,7 +19660,7 @@ int sub_568140(int a1, g4_cxa_guard_t *a2, int a3, char *a4, int a5)
     {
       g4_std::ostream::op_shl_int(&v76, v47);
       v40 = v60;
-      sub_1931AF0(v60);
+      sub_1931AF0((uint32_t *)v60, (int)(uintptr_t)v77);
     }
     g4_std::string::append_str(&v54, v40);
     g4_std::string::Destroy(v40);
@@ -19718,7 +19718,7 @@ int sub_568140(int a1, g4_cxa_guard_t *a2, int a3, char *a4, int a5)
           G4_VCALL<void>(obj, 12);
       }
     }
-    sub_1931AF0(v65);
+    sub_1931AF0((uint32_t *)v65, (int)(uintptr_t)v77);
     g4_std::string::append((int)(uintptr_t)(&v54), "&vipLevel=", 0xAu);
     g4_std::string::append_str(&v54, v65);
     g4_std::string::append((int)(uintptr_t)(&v54), "&event_category=", 0x10u);
@@ -22292,7 +22292,7 @@ LABEL_3:
   v111 = &unk_213B814;
   sub_19119D0(v112, v108);
   g4_std::ostream::op_shl_int(&v107, a9);
-  sub_1931AF0(&v89);
+  sub_1931AF0((uint32_t *)&v89, (int)(uintptr_t)v108);
   v61 = v89;
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v88), off_20BAC58[0], (int)(uintptr_t)(&v71));
   v66 = (int)(uintptr_t)(g4_std::map_string_string_7c7b5d::opIndex(v10, &v88));
@@ -33172,7 +33172,7 @@ int sub_57C5F0(int a1, int a2, int a3, int a4, int a5)
   Json::Value::Destroy((Json::Value::Self *)v30);
   sub_19337B0(v34, 24);
   g4_std::ostream::op_shl_int(&v35, a4);
-  sub_1931AF0(v24);
+  sub_1931AF0((uint32_t *)v24, (int)(uintptr_t)((char *)v34 + 12));
   Json::Value::Construct(v29, v24);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "object", (int)(uintptr_t)(v22));
   v13 = (Json::Value::Self *)gaia::GaiaRequest::opIndex(v33, &v23);

@@ -2577,7 +2577,7 @@ int sub_6D6920(int a1, uint32_t *a2)
   v7 = (int)(uintptr_t)(sub_192D8B0(v6, v12));
   v8 = (int)(uintptr_t)(sub_192D410(v7, " "));
   sub_192D8B0(v8, v11);
-  sub_1931AF0(a1);
+  sub_1931AF0((uint32_t *)(uintptr_t)a1, (int)(uintptr_t)v15);
   v14 = (int (**)(int))(uintptr_t)(&off_20AAEAC);
   v19[0] = (uint32_t)(uintptr_t)(&off_20AAEC0);
   v15[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
@@ -15588,7 +15588,7 @@ int sub_6E7730(int a1, char *a2, Json::Value::Self *a3)
   HIBYTE(v366) = 58;
   v275 = (int)(uintptr_t)(g4_std_compat::ostream_write(v274, (char *)&v366 + 3, 1));
   sub_192D8B0(v275, v354);
-  sub_1931AF0(&v378);
+  sub_1931AF0((uint32_t *)&v378, (int)(uintptr_t)v491);
   g4_std::string::construct_from_cstr(v337, v378, (int)(uintptr_t)(&v366) + 1);
   g4_std::string::Destroy(&v378);
   Json::Value::Destroy((Json::Value::Self *)v432);

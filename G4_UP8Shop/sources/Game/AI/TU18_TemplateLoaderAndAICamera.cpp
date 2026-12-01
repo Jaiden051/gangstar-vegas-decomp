@@ -19967,7 +19967,7 @@ uint32_t * sub_A3A5B0(uint32_t *a1, uint64_t *a2, char a3)
     v6[116] = 48;
     v7 = __builtin_llabs(v4);
     sub_192DD40(&v15, v7, HIDWORD(v7));
-    sub_1931AF0(a1);
+    sub_1931AF0((uint32_t *)(uintptr_t)a1, (int)(uintptr_t)v16);
     v15 = (int (**)(int))(uintptr_t)(&off_20AAEAC);
     v20[0] = (uint32_t)(uintptr_t)(&off_20AAEC0);
     v16[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
@@ -28203,7 +28203,7 @@ int sub_A44DC0(int a1, int a2)
   v9 = &dword_213B814;
   sub_19119D0(v10, v6);
   g4_std::ostream::op_shl_int(&v5, a2);
-  sub_1931AF0(a1);
+  sub_1931AF0((uint32_t *)(uintptr_t)a1, (int)(uintptr_t)v6);
   v3 = (int (**)(int))(uintptr_t)(&off_20AAFEC);
   v10[0] = (uint32_t)(uintptr_t)(&off_20AB014);
   v5 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
@@ -88594,7 +88594,7 @@ LABEL_359:
   sub_1902180(&v182);
 LABEL_7:
   *((uint32_t *)v146 + 3) = v136;
-  sub_1931AF0(&s1);
+  sub_1931AF0((uint32_t *)&s1, (int)(uintptr_t)v259);
   if ( *((uint32_t *)s1 - 3) == *((uint32_t *)*v139 - 3) && memcmp(s1, *v139, *((uint32_t *)s1 - 3)) == 0 )
   {
     g4_std::string::Destroy(&s1);
@@ -94731,11 +94731,11 @@ LABEL_20:
     while ( v85 != v7 );
   }
   sub_A8AE30(v86, "Faction A", (char *)v86 + 92);
-  sub_1931AF0(&v89);
+  sub_1931AF0((uint32_t *)&v89, (int)(uintptr_t)v94);
   sub_A3CE70(v89);
   g4_std::string::Destroy(&v89);
   sub_A8AE30(v86, "Faction B", (char *)v86 + 96);
-  sub_1931AF0(&v90);
+  sub_1931AF0((uint32_t *)&v90, (int)(uintptr_t)v108);
   sub_A3CE70(v90);
   g4_std::string::Destroy(&v90);
   sub_A14880(v86, "Set as hostile", v84);
@@ -96124,7 +96124,7 @@ void sub_A8E380(std::vector<GLFUtils::FileListEntry> **a1)
       }
       while ( v1 != &v15 );
     }
-    sub_1931AF0(&v13);
+    sub_1931AF0((uint32_t *)&v13, (int)(uintptr_t)v23);
     sub_A3CE70((int)(uintptr_t)(a1), (char *)a1[8 * i + 29], v13);
     g4_std::string::Destroy(&v13);
     glf::debugger::Tweakable::SendValues((glf::debugger::Tweakable::Self *)a1);
@@ -101135,7 +101135,7 @@ LABEL_62:
       {
         sub_1911530((char *)v29 + *(uint32_t *)(*v29 - 12), *(uint32_t *)((char *)v29 + *(uint32_t *)(*v29 - 12) + 20) | 1);
       }
-      sub_1931AF0(v136);
+      sub_1931AF0((uint32_t *)v136, (int)(uintptr_t)&v161);
       sub_A80C90();
       g4_std::string::Destroy(v136);
       v160 = (int)(uintptr_t)(&off_20AAEAC);
@@ -101210,7 +101210,7 @@ LABEL_62:
       {
         sub_1911530((char *)v34 + *(uint32_t *)(*v34 - 12), *(uint32_t *)((char *)v34 + *(uint32_t *)(*v34 - 12) + 20) | 1);
       }
-      sub_1931AF0(v139);
+      sub_1931AF0((uint32_t *)v139, (int)(uintptr_t)&v161);
       sub_A80C90();
       g4_std::string::Destroy(v139);
       v160 = (int)(uintptr_t)(&off_20AAEAC);

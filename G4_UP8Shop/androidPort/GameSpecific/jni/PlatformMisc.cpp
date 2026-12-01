@@ -16406,7 +16406,7 @@ int * sub_4ECC50()
     (const void **)(v1 + 2));
   sub_19337B0(v10, 24);
   g4_std::ostream::write(&v11, v1[1], *(uint32_t *)(v1[1] - 12));
-  sub_1931AF0(&v5);
+  sub_1931AF0((uint32_t *)&v5, (int)(uintptr_t)((char *)v10 + 12));
   g4_std::string::assign_str(&dword_20D1840, &v5);
   g4_std::string::Destroy(&v5);
   v10[0] = (uint32_t)(uintptr_t)(&off_20AAFEC);

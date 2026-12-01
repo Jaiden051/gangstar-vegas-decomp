@@ -5926,7 +5926,7 @@ bool sub_780CB0(int a1, int *a2)
   }
   v17 = a2[5];
   v21 = *(uint32_t *)(*(uint32_t *)&v24[1] - 12);
-  sub_1931AF0(&v28);
+  sub_1931AF0((uint32_t *)&v28, (int)(uintptr_t)((char *)v35 + 12));
   v13 = gaia::Gaia::GetInstance((gaia::Gaia::Self *)v16);
   v19 = (void *)gaia::Gaia_Hermes::SendMessageToUser(
                   *(gaia::Gaia::Self **)(v13 + 572),
@@ -8648,7 +8648,7 @@ LABEL_11:
   v14 = (int)(uintptr_t)(g4_std_compat::ostream_write(v13, v24[0], *(uint32_t *)(v24[0] - 12)));
   g4_std_compat::ostream_write(v14, "_crm_", 5);
   g4_std_compat::ostream_write(v14, v25[0], *(uint32_t *)(v25[0] - 12));
-  sub_1931AF0(v19);
+  sub_1931AF0((uint32_t *)v19, (int)(uintptr_t)((char *)v34 + 12));
   sub_1931290(v34);
   g4_std::string::Destroy(v25);
   g4_std::string::Destroy(v24);
@@ -10440,16 +10440,16 @@ int sub_786E70(uint32_t *a1, Json::Value::Self *a2)
         {
           ++v6;
           g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19) + 1, "d", (int)(uintptr_t)(&v19));
-          sub_A44DC0(v20);
+          sub_A44DC0((int)(uintptr_t)(v20), v6);
           g4_std::string::append_str((char *)&v19 + 1, v20);
           g4_std::string::Destroy(v20);
           v7 = (Json::Value::Self *)Json::Value::opIndex(a2, "RefillCostInDiamonds");
           v8 = (Json::Value::Self *)Json::Value::opIndex(v7, v6 - 1);
-          if ( (uint8_t)Json::Value::isMember(v8, (int)(uintptr_t)(&v19) + 1) != 0 )
+          if ( (uint8_t)Json::Value::isMember(v8, (char **)((uintptr_t)(&v19) + 1)) != 0 )
           {
             v9 = (Json::Value::Self *)Json::Value::opIndex(a2, "RefillCostInDiamonds");
             v10 = (Json::Value::Self *)Json::Value::opIndex(v9, v6 - 1);
-            v11 = (Json::Value::Self *)Json::Value::opIndex(v10, (int)(uintptr_t)(&v19) + 1);
+            v11 = (Json::Value::Self *)Json::Value::opIndex(v10, (const char **)((uintptr_t)(&v19) + 1));
             v12 = Json::Value::asInt(v11);
             v21[0] = v12;
             v13 = (uint32_t *)a1[6];
@@ -10535,7 +10535,7 @@ void sub_787150(uint32_t *a1)
       {
         if ( g4_std::string::compare((int)(uintptr_t)(&v3[4 * v4]), "EnergyCRM") == 0 )
         {
-          v5 = (const Json::Value::Self *)Json::Value::opIndex(GameSpecificValues, (int)(uintptr_t)(v12) + 4 * v4);
+          v5 = (const Json::Value::Self *)Json::Value::opIndex(GameSpecificValues, (const char **)((uintptr_t)(v12) + 4 * v4));
           Json::Value::Construct((Json::Value::Self *)v14, v5);
           sub_786E70(v9, (Json::Value::Self *)v14);
           Json::Value::Destroy((Json::Value::Self *)v14);
@@ -10655,7 +10655,7 @@ void sub_787280(uint32_t *a1)
         goto LABEL_7;
       v4 = v16;
     }
-    v6 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v18, (int)(uintptr_t)(v16) + 4 * v5);
+    v6 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v18, (const char **)((uintptr_t)(v16) + 4 * v5));
     Json::Value::Construct((Json::Value::Self *)v19, v6);
     sub_786E70(v10, (Json::Value::Self *)v19);
     Json::Value::Destroy((Json::Value::Self *)v19);
@@ -12678,7 +12678,7 @@ int sub_789A10(int a1, int a2)
     v8 = (int)(uintptr_t)(g4_std::ostream::op_shl_int(v15, v5 + 1));
     g4_std_compat::ostream_write(v8, ")", 1);
   }
-  sub_1931AF0(a1);
+  sub_1931AF0((uint32_t *)(uintptr_t)a1, (int)(uintptr_t)((char *)v14 + 12));
   sub_1931290(v14);
   return a1;
 }
@@ -46132,7 +46132,7 @@ LABEL_146:
         v19 = (int)(uintptr_t)(g4_std_compat::ostream_write(v18, v127[0], *(uint32_t *)(v127[0] - 12)));
         g4_std_compat::ostream_write(v19, "_crm_", 5);
         g4_std_compat::ostream_write(v19, v128[0], *(uint32_t *)(v128[0] - 12));
-        sub_1931AF0(v132);
+        sub_1931AF0((uint32_t *)v132, (int)(uintptr_t)((char *)s1 + 12));
         sub_1931290(s1);
         g4_std::string::Destroy(v128);
         g4_std::string::Destroy(v127);
@@ -46687,7 +46687,7 @@ void sub_7BCA40(int a1)
         {
           if ( g4_std::string::compare((int)(uintptr_t)(&v4[4 * v5]), "Bundles") == 0 )
           {
-            v6 = (const Json::Value::Self *)Json::Value::opIndex(GameSpecificValues, (int)(uintptr_t)(v13) + 4 * v5);
+            v6 = (const Json::Value::Self *)Json::Value::opIndex(GameSpecificValues, (const char **)((uintptr_t)(v13) + 4 * v5));
             Json::Value::Construct((Json::Value::Self *)v15, v6);
             Json::Value::Construct((Json::Value::Self *)v16, (const Json::Value::Self *)v15);
             sub_7BB2D0(v11);
@@ -62984,7 +62984,7 @@ LABEL_25:
     if ( (uint8_t)Json::Value::isMember(GameSpecificValues, "rarityLootTable") != 0 )
     {
       v24 = (Json::Value::Self *)Json::Value::opIndex(GameSpecificValues, "rarityLootTable");
-      if ( (uint8_t)Json::Value::isMember(v24, (int)(uintptr_t)(&v39)) != 0 )
+      if ( (uint8_t)Json::Value::isMember(v24, (char **)(&v39)) != 0 )
       {
         v25 = (Json::Value::Self *)Json::Value::opIndex(GameSpecificValues, "rarityLootTable");
         v26 = (const Json::Value::Self *)Json::Value::opIndex(v25, (const char **)(&v39));
@@ -72384,7 +72384,7 @@ LABEL_24:
                   v122 = (double)*v44;
                   v121[0] = 2;
                   v121[1] = 0;
-                  sub_1931AF0(&v115);
+                  sub_1931AF0((uint32_t *)&v115, (int)(uintptr_t)((char *)&v130 + 16));
                   sub_776320((gameswf::String::Self *)v126, v115);
                   v45 = gameswf::getStandardMemberID((gameswf::Self *)v126);
                   if ( v45 == -1
