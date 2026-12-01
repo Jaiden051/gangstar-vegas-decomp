@@ -162,8 +162,10 @@ int glf::FileLogger::GetInstance()
 // Function: glf::FileLogger::Println  (binary VA: 0xc87900)
 // Original: glf::FileLogger::Println
 // ----------------------------------------------------------------------------
-void glf::FileLogger::Println(glf::FileLogger::Self *self, const char *__varargs, ...)
+void glf::FileLogger::Println(glf::FileLogger::Self *self, ...)
 {
+  va_list g4_ap;
+  va_start(g4_ap, self);
   char *s;
   pthread_mutex_t **Instance;
   void *v4[257];
@@ -171,7 +173,7 @@ void glf::FileLogger::Println(glf::FileLogger::Self *self, const char *__varargs
   if ( glf::FileLogger::GetInstance() != 0 )
   {
     glf::ConsoleScopeBuffer::ConsoleScopeBuffer((glf::ConsoleScopeBuffer::Self *)v4);
-    s = (char *)glf::ConsoleScopeBuffer::VPrintln((glf::ConsoleScopeBuffer::Self **)v4, (char *)self, &__varargs);
+    s = (char *)glf::ConsoleScopeBuffer::VPrintln((glf::ConsoleScopeBuffer::Self **)v4, (char *)self, g4_ap);
     Instance = (pthread_mutex_t **)glf::FileLogger::GetInstance();
     glf::FileLogger::Write(Instance, s);
     glf::ConsoleScopeBuffer::Destroy(v4);
@@ -182,8 +184,10 @@ void glf::FileLogger::Println(glf::FileLogger::Self *self, const char *__varargs
 // Function: glf::FileLogger::Print  (binary VA: 0xc879a0)
 // Original: glf::FileLogger::Print
 // ----------------------------------------------------------------------------
-void glf::FileLogger::Print(glf::FileLogger::Self *self, const char *__varargs, ...)
+void glf::FileLogger::Print(glf::FileLogger::Self *self, ...)
 {
+  va_list g4_ap;
+  va_start(g4_ap, self);
   char *s;
   pthread_mutex_t **Instance;
   void *v4[257];
@@ -191,7 +195,7 @@ void glf::FileLogger::Print(glf::FileLogger::Self *self, const char *__varargs, 
   if ( glf::FileLogger::GetInstance() != 0 )
   {
     glf::ConsoleScopeBuffer::ConsoleScopeBuffer((glf::ConsoleScopeBuffer::Self *)v4);
-    s = (char *)glf::ConsoleScopeBuffer::VPrint((glf::ConsoleScopeBuffer::Self **)v4, (char *)self, &__varargs);
+    s = (char *)glf::ConsoleScopeBuffer::VPrint((glf::ConsoleScopeBuffer::Self **)v4, (char *)self, g4_ap);
     Instance = (pthread_mutex_t **)glf::FileLogger::GetInstance();
     glf::FileLogger::Write(Instance, s);
     glf::ConsoleScopeBuffer::Destroy(v4);

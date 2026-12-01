@@ -1215,18 +1215,22 @@ int hkString::vsnprintf(hkString::Self *self, size_t maxlen, char *format, __gnu
 // Function: hkString::snprintf  (binary VA: 0x157eec0)
 // Original: hkString::snprintf
 // ----------------------------------------------------------------------------
-int hkString::snprintf(hkString::Self *self, size_t maxlen, char *format, const char *__varargs, ...)
+int hkString::snprintf(hkString::Self *self, size_t maxlen, char *format, ...)
 {
-  return ::vsnprintf((char *)self, maxlen, format, &__varargs);
+  va_list g4_ap;
+  va_start(g4_ap, format);
+  return ::vsnprintf((char *)self, maxlen, format, g4_ap);
 }
 
 // ----------------------------------------------------------------------------
 // Function: hkString::sprintf  (binary VA: 0x157ef00)
 // Original: hkString::sprintf
 // ----------------------------------------------------------------------------
-int hkString::sprintf(hkString::Self *self, char *format, const char *__varargs, ...)
+int hkString::sprintf(hkString::Self *self, char *format, ...)
 {
-  return vsprintf((char *)self, format, &__varargs);
+  va_list g4_ap;
+  va_start(g4_ap, format);
+  return vsprintf((char *)self, format, g4_ap);
 }
 
 // ----------------------------------------------------------------------------

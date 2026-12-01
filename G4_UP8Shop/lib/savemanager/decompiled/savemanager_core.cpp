@@ -6088,14 +6088,16 @@ uint32_t * savemanager::Console::DecreaseIndent()
 // Function: savemanager::Console::Print  (binary VA: 0x1387720)
 // Original: savemanager::Console::Print
 // ----------------------------------------------------------------------------
-uint32_t * savemanager::Console::Print(savemanager::Console::Self *self, char *format, const char *__varargs, ...)
+uint32_t * savemanager::Console::Print(savemanager::Console::Self *self, char *format, ...)
 {
+  va_list g4_ap;
+  va_start(g4_ap, format);
   uint32_t *result;
 
   result = (uint32_t *)(savemanager::Console::m_logLevel);
   if ( savemanager::Console::m_logLevel[0] >= (unsigned int)(uintptr_t)(self) )
   {
-    vsnprintf(((char *)(&byte_2118E00)), 0x400u, format, &__varargs);
+    vsnprintf(((char *)(&byte_2118E00)), 0x400u, format, g4_ap);
     switch ( (unsigned int)(uintptr_t)(self) )
     {
       case 0u:
