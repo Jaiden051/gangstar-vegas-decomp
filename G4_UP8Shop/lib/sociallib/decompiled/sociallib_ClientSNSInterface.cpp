@@ -5379,7 +5379,7 @@ LABEL_13:
       v10[1] = 0;
       v6 = (char *)self + 4;
       v8 = v10;
-      g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique(&v9);
+      g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique((int *)&v9, (uint32_t *)v6, (int)(uintptr_t)(v7), (int *)v8);
       v5 = v9;
     }
     ++v2;
@@ -6075,8 +6075,8 @@ LABEL_25:
           if ( v29 != v10 && v10[4] <= 2 )
             goto LABEL_31;
         }
-        v43 = 2;
-        v44 = 0;
+        v37 = 2;
+        v38 = 0;
         goto LABEL_30;
       case 3:
         v24 = (sociallib::LdapWrapper::Self *)opNew(8u);
@@ -6102,8 +6102,8 @@ LABEL_63:
           if ( v29 != v10 && v10[4] <= 3 )
             goto LABEL_31;
         }
-        v45 = 3;
-        v46 = 0;
+        v37 = 3;
+        v38 = 0;
         goto LABEL_30;
       case 4:
         v26 = (sociallib::SNSWrapperBase::Self *)opNew(0x24u);
@@ -6136,8 +6136,8 @@ LABEL_79:
           if ( v10 != v29 && v10[4] <= 4 )
             goto LABEL_31;
         }
-        v35 = 4;
-        v36 = 0;
+        v37 = 4;
+        v38 = 0;
         goto LABEL_30;
       case 5:
         v22 = (sociallib::SNSWrapperBase::Self *)opNew(4u);
@@ -6164,8 +6164,8 @@ LABEL_47:
           if ( v10 != v29 && v10[4] <= 5 )
             goto LABEL_31;
         }
-        v39 = 5;
-        v40 = 0;
+        v37 = 5;
+        v38 = 0;
         goto LABEL_30;
       case 7:
         v23 = (sociallib::SNSWrapperBase::Self *)opNew(4u);
@@ -6192,8 +6192,8 @@ LABEL_55:
           if ( v10 != v29 && v10[4] <= 7 )
             goto LABEL_31;
         }
-        v41 = 7;
-        v42 = 0;
+        v37 = 7;
+        v38 = 0;
         goto LABEL_30;
       case 8:
         v25 = (sociallib::SNSWrapperBase::Self *)opNew(4u);
@@ -6220,8 +6220,8 @@ LABEL_71:
           if ( v10 != v29 && v10[4] <= 8 )
             goto LABEL_31;
         }
-        v47 = 8;
-        v48 = 0;
+        v37 = 8;
+        v38 = 0;
         goto LABEL_30;
       case 9:
         v21 = (sociallib::SNSWrapperBase::Self *)opNew(4u);
@@ -6248,8 +6248,8 @@ LABEL_39:
           if ( v10 != v29 && v10[4] <= 9 )
             goto LABEL_31;
         }
-        v49 = 9;
-        v50 = 0;
+        v37 = 9;
+        v38 = 0;
         goto LABEL_30;
       case 0xD:
         v27 = (sociallib::SNSWrapperBase::Self *)opNew(4u);
@@ -6345,7 +6345,7 @@ LABEL_8:
     v6 = v4;
     v9[1] = 0;
     v7 = v9;
-    g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique(&v8);
+    g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique((int *)&v8, (uint32_t *)(a1 + 4), (int)(uintptr_t)(v6), (int *)v7);
     v4 = v8;
   }
   return G4_VCALL<int>(v4[5], 292, a3, v6, v7);
@@ -6443,7 +6443,7 @@ LABEL_9:
       v6 = v5;
       v9[1] = 0;
       v7 = v9;
-      g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique(&v8);
+      g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique((int *)&v8, (uint32_t *)(a1 + 4), (int)(uintptr_t)(v6), (int *)v7);
       v5 = v8;
     }
     return G4_VCALL<int>(v5[5], 224, a3, v6, v7);
@@ -6509,7 +6509,7 @@ LABEL_9:
       v12[0] = a2;
       v12[1] = 0;
       v9 = v12;
-      g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique(&v10);
+      g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique((int *)&v10, (uint32_t *)(a1 + 4), (int)(uintptr_t)(v8), (int *)v9);
       v5 = v10;
     }
     v6 = v5[5];
@@ -6876,7 +6876,7 @@ LABEL_56:
           v44 = v36;
           v55[1] = 0;
           v45 = v55;
-          g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique(&v54);
+          g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique((int *)&v54, (uint32_t *)((char *)self + 4), (int)(uintptr_t)(v44), (int *)v45);
           v36 = v54;
         }
         v37 = (char *)v31[7];
@@ -6963,7 +6963,7 @@ LABEL_14:
       v14[1] = 0;
       v11 = v14;
       v9 = a1 + 4;
-      g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique(&v13);
+      g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique((int *)&v13, (uint32_t *)v9, (int)(uintptr_t)(v10), (int *)v11);
       v8 = v13;
     }
     return G4_VCALL<int>(v8[5], 212, v9, v10, v11);
@@ -7018,7 +7018,7 @@ int sociallib::ClientSNSInterface::GetAccessToken(int a1, int a2, int a3)
 LABEL_13:
       *(uint32_t *)&v7[1] = a3;
       v8 = 0;
-      g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique(&v6);
+      g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique((int *)&v6, (uint32_t *)(a2 + 4), (int)(uintptr_t)(v5), (int *)&v7[1]);
       v5 = v6;
     }
     (*(void (**)(int))(*(uint32_t *)v5[5] + 228))(a1);
@@ -7077,7 +7077,7 @@ int sociallib::ClientSNSInterface::GetSecret(int a1, int a2, int a3)
 LABEL_13:
       *(uint32_t *)&v7[1] = a3;
       v8 = 0;
-      g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique(&v6);
+      g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique((int *)&v6, (uint32_t *)(a2 + 4), (int)(uintptr_t)(v5), (int *)&v7[1]);
       v5 = v6;
     }
     (*(void (**)(int))(*(uint32_t *)v5[5] + 232))(a1);
