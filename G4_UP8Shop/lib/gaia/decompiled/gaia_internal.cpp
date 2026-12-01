@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_internal.h"
 extern "C" int g4_noop_ret0();
+namespace boost { namespace algorithm { template <> uint32_t *erase_all_copy<std::string, char[2]>(uint32_t *a1, char **a2, char *s); } }
 
 // ----------------------------------------------------------------------------
 // Function: ISingleton_gaia_GaiaActionsManager_b0d300::Destroy  (binary VA: 0x14a4d00)
@@ -2560,7 +2561,7 @@ identifiers::Self * identifiers::GetHDIDFVGeneratorVersion(identifiers::Self *se
 // Function: identifiers::Convert_HDIDFV_to4IntsSeparatedBySpace  (binary VA: 0x14a8400)
 // Original: identifiers::Convert_HDIDFV_to4IntsSeparatedBySpace
 // ----------------------------------------------------------------------------
-uint32_t * identifiers::Convert_HDIDFV_to4IntsSeparatedBySpace(uint32_t *a1)
+static uint32_t * Convert_HDIDFV_to4IntsSeparatedBySpace_impl(uint32_t *a1, char **a2)
 {
   char *v1;
   int v2;
@@ -2714,7 +2715,7 @@ uint32_t * identifiers::Convert_HDIDFV_to4IntsSeparatedBySpace(uint32_t *a1)
   _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 456u);
   _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 460u);
 
-  boost::algorithm::erase_all_copy<std::string,char [2]>(&v20);
+  boost::algorithm::erase_all_copy<std::string,char [2]>((uint32_t *)&v20, a2, (char *)"-");
   v1 = (char *)v20;
   v24 = 0;
   v25 = 0;
@@ -2736,7 +2737,7 @@ uint32_t * identifiers::Convert_HDIDFV_to4IntsSeparatedBySpace(uint32_t *a1)
       sub_19397C0(&v20);
       v1 = (char *)v20;
     }
-    if ( src == &v1[*((uint32_t *)v1 - 3)] )
+    if ( (size_t)(src - v1) + 8u > *((uint32_t *)v1 - 3) || v4 >= 4 )
       break;
     v16 = (char *)sub_1938930(8, 0);
     memcpy(v16 + 12, src, 8u);
@@ -2909,6 +2910,12 @@ LABEL_16:
   return a1;
 }
 
+uint32_t * identifiers::Convert_HDIDFV_to4IntsSeparatedBySpace(uint32_t *a1)
+{
+  uint32_t fallback = (uint32_t)(uintptr_t)(&dword_213B814);
+  return Convert_HDIDFV_to4IntsSeparatedBySpace_impl(a1, (char **)&fallback);
+}
+
 // ----------------------------------------------------------------------------
 // Function: identifiers::GetCurrentHDIDFV_to4IntsSeparatedBySpace  (binary VA: 0x14a8d70)
 // Original: identifiers::GetCurrentHDIDFV_to4IntsSeparatedBySpace
@@ -2925,7 +2932,7 @@ identifiers::Self * identifiers::GetCurrentHDIDFV_to4IntsSeparatedBySpace(identi
   _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
 
   identifiers::GetCurrentHDIDFV((identifiers::Self *)&v3);
-  identifiers::Convert_HDIDFV_to4IntsSeparatedBySpace((uint32_t *)(self));
+  Convert_HDIDFV_to4IntsSeparatedBySpace_impl((uint32_t *)(self), (char **)&v3);
   v1 = (void *)(v3 - 12);
   if ( (uint32_t *)(v3 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v3 - 4), 0xFFFFFFFF) <= 0 )
