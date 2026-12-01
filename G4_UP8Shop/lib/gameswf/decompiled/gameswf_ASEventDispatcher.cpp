@@ -1988,8 +1988,8 @@ LABEL_47:
   v52[1] = 0;
   G4_VCALL<void>(self, 100, a2, v52, v37, v38, v39, v40, v41, v42, v43, &v55, &v53, v44, v45, v46, v47, v48, &std::nothrow, v49, v50, v51);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v52);
-  sub_7E5E90(a6);
-  return sub_7E5E90(a7);
+  sub_7E5E90((gameswf::Self **)&v53); // x86 releases its two local weak refs, not args
+  return sub_7E5E90((gameswf::Self **)&v55);
 }
 
 // ----------------------------------------------------------------------------

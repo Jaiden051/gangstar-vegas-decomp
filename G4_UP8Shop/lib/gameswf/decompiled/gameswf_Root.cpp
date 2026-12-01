@@ -2136,13 +2136,13 @@ int gameswf::Root::advance(gameswf::Root::Self *self, float a2, bool a3)
         }
       }
       Stage = (glf::Mutex::Self *)gameswf::Root::getStage(self);
-      (*(void (**)(void))(*(uint32_t *)Stage + 96))();
+      (*(void (**)(void *, float))(*(uint32_t *)Stage + 96))(Stage, *((float *)self + 58)); // x86: stage->advance(delta)
       if ( *((uint8_t *)self + 220) == 0 )
       {
         v29 = *((glf::Mutex::Self **)self + 4);
         *((uint8_t *)self + 220) = 1;
         Stage = v29;
-        (*(void (**)(void))(*(uint32_t *)v29 + 64))();
+        { uint32_t ev[2] = {10u, 0u}; (*(void (**)(void *, void *))(*(uint32_t *)v29 + 64))(v29, ev); } // x86: on_event(event_id 10)
       }
       v16 = *((float *)self + 58);
       v17 = *((float *)self + 57) - v16;
@@ -2188,13 +2188,13 @@ int gameswf::Root::advance(gameswf::Root::Self *self, float a2, bool a3)
           }
         }
         Stage = (glf::Mutex::Self *)gameswf::Root::getStage(self);
-        (*(void (**)(void))(*(uint32_t *)Stage + 96))();
+        (*(void (**)(void *, float))(*(uint32_t *)Stage + 96))(Stage, *((float *)self + 58)); // x86: stage->advance(delta)
         if ( *((uint8_t *)self + 220) == 0 )
         {
           v38 = *((glf::Mutex::Self **)self + 4);
           *((uint8_t *)self + 220) = 1;
           Stage = v38;
-          (*(void (**)(void))(*(uint32_t *)v38 + 64))();
+          { uint32_t ev[2] = {10u, 0u}; (*(void (**)(void *, void *))(*(uint32_t *)v38 + 64))(v38, ev); } // x86: on_event(event_id 10)
         }
         *((float *)self + 57) = *((float *)self + 57) - *((float *)self + 58);
       }
