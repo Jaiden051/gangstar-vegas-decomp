@@ -6286,12 +6286,12 @@ LABEL_13:
       *((uint8_t *)self + 779) = 0;
 LABEL_14:
       G4_VCALL<void>(self, 224);
-      if ( ((1 << a3) & *((uint32_t *)a2 + (a3 >> 5) + 3)) != 0 )
+      if ( ((1u << (a3 & 31)) & *((uint32_t *)a2 + (a3 >> 5) + 3)) != 0 )
       {
         if ( v24 > 0x23 )
           sub_1900210("bitset::reset");
-        *((uint32_t *)a2 + (v24 >> 5) + 3) &= ~(1 << v24);
-        if ( ((1 << a3) & *((uint32_t *)a2 + (a3 >> 5) + 5)) != 0
+        *((uint32_t *)a2 + (v24 >> 5) + 3) &= ~(1u << (v24 & 31));
+        if ( ((1u << (a3 & 31)) & *((uint32_t *)a2 + (a3 >> 5) + 5)) != 0
           && *(uint8_t *)(*(uint32_t *)(*((uint32_t *)a2 + 1) + 24)
                       + 12 * (uint8_t)glitch::video::CMaterial::getTechnique(a2)
                       + 8) == 1 )
@@ -6319,7 +6319,7 @@ LABEL_14:
   if ( *(uint8_t *)(v11 + 8) > 1u )
     goto LABEL_12;
   Technique = glitch::video::CMaterial::getTechnique(a2);
-  if ( ((1 << Technique) & *((uint32_t *)a2 + (Technique >> 5) + 3)) != 0 || *((uint8_t *)self + 777) != 0 )
+  if ( ((1u << (Technique & 31)) & *((uint32_t *)a2 + (Technique >> 5) + 3)) != 0 || *((uint8_t *)self + 777) != 0 )
   {
     v8 = *((uint32_t *)a2 + 1);
     v16 = *(uint32_t *)(v8 + 24) + v28;
@@ -6897,7 +6897,7 @@ int glitch::video::IVideoDriver::setMaterial(glitch::video::IVideoDriver::Self *
     {
       v31 = *a2;
       v19 = glitch::video::CMaterial::getTechnique(*a2);
-      if ( ((1 << v19) & *((uint32_t *)v31 + (v19 >> 5) + 3)) == 0 && Technique == *((uint8_t *)a1 + 483) )
+      if ( ((1u << (v19 & 31)) & *((uint32_t *)v31 + (v19 >> 5) + 3)) == 0 && Technique == *((uint8_t *)a1 + 483) )
         v37 = true;
     }
     v5 = *((uint32_t *)a1 + 204);
@@ -8145,7 +8145,7 @@ int glitch::video::IVideoDriver::isValidTextureDescription(int a1, int a2, int *
   unsigned int v19;
 
   v3 = *a3;
-  if ( ((1 << (v3 + 3)) & *(uint32_t *)(a1 + 4 * ((unsigned int)(v3 + 3) >> 5) + 252)) == 0 )
+  if ( ((1u << ((v3 + 3) & 31)) & *(uint32_t *)(a1 + 4 * ((unsigned int)(v3 + 3) >> 5) + 252)) == 0 )
   {
     v4 = "unknown";
     if ( (uint16_t)v3 != 255 )
@@ -10649,7 +10649,7 @@ void glitch::video::CCommonGLDriverBase::initExtensions(glitch::video::CCommonGL
             goto LABEL_15;
         }
         *v7 = 0;
-        StringsInternal = glitch::video::getStringsInternal();
+        StringsInternal = glitch::video::getStringsInternal_ead9bd40();
         v9 = *StringsInternal;
         if ( *StringsInternal != nullptr )
         {
@@ -10667,7 +10667,7 @@ void glitch::video::CCommonGLDriverBase::initExtensions(glitch::video::CCommonGL
           }
           v2 = v21;
           if ( v10 != 0xFFFF )
-            *((uint32_t *)self + (v10 >> 5) + 700) |= 1 << v10;
+            *((uint32_t *)self + (v10 >> 5) + 700) |= 1u << (v10 & 31);
         }
 LABEL_14:
         ++v2;
@@ -11299,7 +11299,7 @@ int glitch::video::SFixedGLShaderFragmentState::deserializeAttributes(glitch::vi
   *((uint32_t *)self + 32) = *((uint32_t *)self + 32) & 0xFFFFFFFE
                          | G4_VCALL<uint8_t>(a2, 228, "AlphaTestEnable");
   v3 = *(int (**)(glitch::io::IAttributes::Self *, const char *, int))(*(uint32_t *)a2 + 256);
-  StringsInternal = (int)(uintptr_t)(glitch::video::getStringsInternal(0));
+  StringsInternal = (int)(uintptr_t)(glitch::video::getStringsInternal_eae25360());
   *((uint32_t *)self + 32) = *((uint32_t *)self + 32) & 0xFFFFFFF1 | (2 * (v3(a2, "AlphaFunc", StringsInternal) & 7));
   v5 = G4_VCALL<int>(a2, 88, "ActiveUnitCount");
   glitch::video::SFixedGLShaderFragmentState::setActiveUnitCount(self, v5);
@@ -11758,7 +11758,7 @@ int glitch::video::CGLSLShaderCode::deserializeAttributes(glitch::video::CGLSLSh
   v21[0] = v6;
   v21[1] = v8;
   v18 = *(int (**)(glitch::io::IAttributes::Self *, const char *, int))(v10 + 256);
-  StringsInternal = (int)(uintptr_t)(glitch::video::getStringsInternal(0));
+  StringsInternal = (int)(uintptr_t)(glitch::video::getStringsInternal_eae3a900());
   v12 = v18(a2, "Type", StringsInternal);
   *((uint8_t *)self + 20) = 0;
   result = glitch::video::CGLSLShaderCode::createShader(self, (glf::App::Self *)((v12 != 19) + 35632), (const char **)v21, 2);
@@ -12249,10 +12249,10 @@ int glitch::video::SShaderVertexAttributeDef::deserializeAttributes(glitch::vide
   G4_VCALL<void>(a2, 48, v2);
   G4_VCALL<void>(a2, 12);
   v3 = *(int (**)(glitch::io::IAttributes::Self *, const char *, char **))(*(uint32_t *)a2 + 256);
-  StringsInternal = glitch::video::getStringsInternal();
+  StringsInternal = glitch::video::getStringsInternal_ead9ea30();
   *((uint8_t *)self + 4) = v3(a2, "Type", StringsInternal);
   v5 = *(int (**)(glitch::io::IAttributes::Self *, const char *, char **))(*(uint32_t *)a2 + 256);
-  v6 = glitch::video::getStringsInternal();
+  v6 = glitch::video::getStringsInternal_ead9ea50();
   *((uint8_t *)self + 5) = v5(a2, "ValueType", v6);
   *((uint16_t *)self + 3) = G4_VCALL<int>(a2, 88, "ArraySize");
   *((uint16_t *)self + 4) = G4_VCALL<int>(a2, 88, "Index");
@@ -14762,8 +14762,8 @@ void glitch::video::CBatchDriver::Construct(glitch::video::IVideoDriver::Self *a
     while ( 1 )
     {
       v7 = i >> 5;
-      v8 = 1 << i;
-      if ( ((1 << i) & a4[(i >> 5) + 63]) != 0 )
+      v8 = 1u << (i & 31);
+      if ( ((1u << (i & 31)) & a4[(i >> 5) + 63]) != 0 )
         break;
       ++i;
       *((uint32_t *)a1 + v7 + 63) &= ~v8;
@@ -14832,8 +14832,8 @@ void glitch::video::CBatchDriver::Construct(glitch::video::IVideoDriver::Self *a
     while ( 1 )
     {
       v10 = i >> 5;
-      v11 = 1 << i;
-      if ( ((1 << i) & a5[(i >> 5) + 63]) != 0 )
+      v11 = 1u << (i & 31);
+      if ( ((1u << (i & 31)) & a5[(i >> 5) + 63]) != 0 )
         break;
       ++i;
       *((uint32_t *)a1 + v10 + 63) &= ~v11;
@@ -16131,7 +16131,7 @@ glitch::video::CCommonGLDriverBase::Self *glitch::video::CCommonGLDriverBase::Co
   *((uint32_t *)self + 242) = 0;
   *((uint32_t *)self + 243) = 0;
   v5 = (char *)self + 1040;
-  glitch::video::CCommonGLDriverBase::SCommonShadowState::Construct((glitch::video::CCommonGLDriverBase::Self *)((char *)self + 976));
+  glitch::video::CCommonGLDriverBase::SCommonShadowState::Construct((glitch::video::CCommonGLDriverBase::SCommonShadowState::Self *)((char *)self + 976));
   *((uint32_t *)self + 259) = 11;
   v6 = 64;
   if ( (((unsigned int)(uintptr_t)(self) + 1040) & 1) != 0 )
@@ -16418,7 +16418,7 @@ glitch::video::CCommonGLDriverBase::Self *glitch::video::CCommonGLDriverBase::Co
   *((uint32_t *)self + 241) = 0;
   *((uint32_t *)self + 242) = 0;
   *((uint32_t *)self + 243) = 0;
-  glitch::video::CCommonGLDriverBase::SCommonShadowState::Construct((glitch::video::CCommonGLDriverBase::Self *)((char *)self + 976));
+  glitch::video::CCommonGLDriverBase::SCommonShadowState::Construct((glitch::video::CCommonGLDriverBase::SCommonShadowState::Self *)((char *)self + 976));
   *((uint32_t *)self + 259) = 11;
   v7 = 64;
   if ( (((unsigned int)(uintptr_t)(self) + 1040) & 1) != 0 )

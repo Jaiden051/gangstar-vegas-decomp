@@ -5157,7 +5157,7 @@ LABEL_7:
         *(uint32_t *)(v5 + 8) = (uint32_t)(uintptr_t)(v4);
         __sync_add_and_fetch((volatile int32_t *)(v5 + 4), 1u);
         __sync_add_and_fetch(&dword_20DF694, 1u);
-        result = *(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_25694)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+        result = dword_20DF694;
         _mm_mfence();
         if ( result == 0 )
           return result;

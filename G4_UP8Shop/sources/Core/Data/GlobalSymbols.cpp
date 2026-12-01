@@ -397,18 +397,8 @@ uint8_t unk_1FFFFFF[16] = { 0xff, 0x4c, 0x17, 0x31, 0xff, 0x00, 0x48, 0xf0, 0xff
 uint8_t unk_2000000[16] = { 0x4c, 0x17, 0x31, 0xff, 0x00, 0x48, 0xf0, 0xff, 0xec, 0x18, 0x31, 0xff, 0x90, 0x48, 0xf0, 0xff }; // 0x2000000
 uint8_t unk_2010004[16] = { 0xe8, 0xea, 0xf5, 0xff, 0xdc, 0x0b, 0x69, 0xff, 0x28, 0xeb, 0xf5, 0xff, 0x9c, 0x10, 0x69, 0xff }; // 0x2010004
 uint8_t unk_2014B50[16] = { 0x3c, 0xf8, 0x76, 0xff, 0x20, 0x65, 0xf7, 0xff, 0x4c, 0xf8, 0x76, 0xff, 0x34, 0x65, 0xf7, 0xff }; // 0x2014b50
-uint8_t byte_8 = 0;
-// dword_0 is IDA's address-0 placeholder (&dword_0 + N == small constant N); provided as absolute 0 via --defsym.
-uint32_t dword_14 = 0;
-uint32_t dword_18 = 0;
-uint32_t dword_1C = 0;
-uint32_t dword_24 = 0;
-uint32_t dword_38 = 0;
-uint32_t dword_54 = 0;
-uint32_t dword_58 = 0;
-uint32_t dword_D8 = 0;
-uint32_t dword_E4 = 0;
-uint32_t dword_E8 = 0;
+// Note: dword_0 and the 16 small-address scalar symbols (byte_8, word_10, dword_14..off_FC)
+// are defined via G4ConstAddrSym macros in GlobalSymbols.h for C++.
 uint8_t loc_10B00E0[64] = {0};
 uint8_t loc_1335041[64] = {0};
 uint8_t loc_180003B[64] = {0};
@@ -424,11 +414,6 @@ uint8_t loc_82031F[64] = {0};
 uint8_t loc_905FFF[64] = {0};
 uint8_t loc_989680[64] = {0};
 uint8_t loc_FF3800[64] = {0};
-uint32_t off_7C = 0;
-uint32_t off_9C = 0;
-uint32_t off_FC = 0;
-uint16_t word_10 = 0;
-uint16_t word_28 = 0;
 
 #ifdef __cplusplus
 }
@@ -54631,6 +54616,8 @@ __asm__(
   ".globl off_209EE40\n  .set off_209EE40, g4_rwdata_image + 452192\n"
   ".globl off_209EEE8\n  .set off_209EEE8, g4_rwdata_image + 452360\n"
   ".globl off_209EF88\n  .set off_209EF88, g4_rwdata_image + 452520\n"
+  ".globl off_209F0C8\n  .set off_209F0C8, g4_rwdata_image + 452840\n"
+  ".globl off_209F108\n  .set off_209F108, g4_rwdata_image + 452904\n"
   ".globl off_209F128\n  .set off_209F128, g4_rwdata_image + 452936\n"
   ".globl off_209F140\n  .set off_209F140, g4_rwdata_image + 452960\n"
   ".globl off_209F1C8\n  .set off_209F1C8, g4_rwdata_image + 453096\n"
@@ -54647,6 +54634,10 @@ __asm__(
   ".globl off_209F5D4\n  .set off_209F5D4, g4_rwdata_image + 454132\n"
   ".globl off_209F5E8\n  .set off_209F5E8, g4_rwdata_image + 454152\n"
   ".globl off_209F620\n  .set off_209F620, g4_rwdata_image + 454208\n"
+  ".globl off_209FD48\n  .set off_209FD48, g4_rwdata_image + 456040\n"
+  ".globl off_209FD6C\n  .set off_209FD6C, g4_rwdata_image + 456076\n"
+  ".globl off_20A0768\n  .set off_20A0768, g4_rwdata_image + 458632\n"
+  ".globl off_20A078C\n  .set off_20A078C, g4_rwdata_image + 458668\n"
   ".globl off_209F680\n  .set off_209F680, g4_rwdata_image + 454304\n"
   ".globl off_209F728\n  .set off_209F728, g4_rwdata_image + 454472\n"
   ".globl off_209F7E0\n  .set off_209F7E0, g4_rwdata_image + 454656\n"

@@ -72,7 +72,7 @@ int hkpAgentRegisterUtil::registerTerminalAgents(hkpAgentRegisterUtil::Self *sel
   hkpCollisionDispatcher::Self *v13;
 
   hkpPredGskfAgent::registerAgent(self, v2);
-  hkPredGskAgent3::registerAgent3(self, (char *)&dword_14 + 3, 23);
+  hkPredGskAgent3::registerAgent3((int)(uintptr_t)self, 23, 23);
   hkPredGskCylinderAgent3::registerAgent3(self, v3);
   hkpBoxBoxAgent::registerAgent(self, v4);
   hkBoxBoxAgent3::registerAgent3(self, v5);

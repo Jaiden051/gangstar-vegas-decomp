@@ -18395,7 +18395,7 @@ LABEL_39:
           v81 = "unknown";
           v82 = *(uint16_t *)(v154 + 8);
           if ( v82 != 255 )
-            v81 = glitch::video::getStringsInternal()[v82];
+            v81 = glitch::video::getStringsInternal_ead9ea30()[v82];
           v26 = 0;
           glitch::os::Printer::logf(2, (int)(uintptr_t)("Cannot map input buffer for batching stream %s."), v81);
           goto LABEL_22;
@@ -19027,7 +19027,7 @@ LABEL_107:
       v79 = *(uint16_t *)(v37 + 8);
       v80 = "unknown";
       if ( v79 != 255 )
-        v80 = glitch::video::getStringsInternal()[v79];
+        v80 = glitch::video::getStringsInternal_ead9ea30()[v79];
       v26 = 0;
       glitch::os::Printer::logf(2, (int)(uintptr_t)("Cannot map output buffer for batching stream %s."), v80);
 LABEL_22:
@@ -19145,7 +19145,7 @@ LABEL_22:
 LABEL_19:
       v25 = "unknown";
       if ( (uint16_t)v17 != 255 )
-        v25 = glitch::video::getStringsInternal()[v17];
+        v25 = glitch::video::getStringsInternal_ead9ea30()[v17];
       v26 = 0;
       glitch::os::Printer::logf(2, (int)(uintptr_t)("Cannot batch an item with stream %s"), v25);
       goto LABEL_22;

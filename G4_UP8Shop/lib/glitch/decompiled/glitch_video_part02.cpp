@@ -4904,76 +4904,136 @@ LABEL_8:
 // Function: glitch::video::CImageLoaderTGA::loadTextureHeader  (binary VA: 0xe013a0)
 // Original: glitch::video::CImageLoaderTGA::loadTextureHeader
 // ----------------------------------------------------------------------------
-int glitch::video::CImageLoaderTGA::loadTextureHeader(int a1, int a2, uint32_t *a3, uint8_t a4)
+extern "C" int g4_CImageLoaderTGA_loadTextureHeader(int a1, int a2, uint32_t *a3) __asm__("_ZN6glitch5video15CImageLoaderTGA17loadTextureHeaderEiiPjh");
+extern "C" int g4_CImageLoaderTGA_loadTextureHeader(int a1, int a2, uint32_t *a3)
 {
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  void *retaddr;
-
-  if ( G4_VCALL<uint8_t>(a2, 24, 0, 0, v8, v9, v10, v11, v12, v13, v14, v15, v16) == 0
-    || (*(int (**)(void))(*(uint32_t *)a2 + 12))() != 18 )
+  (void)a1;
+  uint8_t hdr[18];
+  if ( G4_VCALL<uint8_t>(a2, 24, 0, 0) == 0
+    || G4_VCALL<int>(a2, 12, hdr, 18) != 18 )
   {
     return 0;
   }
-  if ( (uint8_t)(uintptr_t)(retaddr) != 0 )
-    (*(void (**)(void))(*(uint32_t *)a2 + 24))();
-  if ( (uint8_t)(BYTE2(retaddr) - 2) > 1u && BYTE2(retaddr) != 10 )
+  if ( hdr[0] != 0 )
+    G4_VCALL<void>(a2, 24, (int)hdr[0], 1);
+  if ( (uint8_t)(hdr[2] - 2) > 1u && hdr[2] != 10 )
   {
-    v6 = G4_VCALL<int>(a2, 40);
-    glitch::os::Printer::log((int)(uintptr_t)("Unsupported TGA file type"), v6, 3);
+    int fname = G4_VCALL<int>(a2, 40);
+    glitch::os::Printer::log((int)(uintptr_t)("Unsupported TGA file type"), fname, 3);
     return 0;
   }
-  if ( a4 == 16 )
+  int fmt;
+  switch ( hdr[16] )
   {
-    v5 = 9;
-    goto LABEL_12;
-  }
-  if ( a4 <= 0x10u )
-  {
-    if ( a4 == 8 )
+    case 8:  fmt = 0;  break;
+    case 16: fmt = 9;  break;
+    case 24: fmt = 12; break;
+    case 32: fmt = 14; break;
+    default:
     {
-      v5 = 0;
-      goto LABEL_12;
+      int fname = G4_VCALL<int>(a2, 40);
+      glitch::os::Printer::log((int)(uintptr_t)("Unsupported TGA format"), fname, 3);
+      return 0;
     }
   }
-  else
-  {
-    if ( a4 == 24 )
-    {
-      v5 = 12;
-      goto LABEL_12;
-    }
-    if ( a4 == 32 )
-    {
-      v5 = 14;
-LABEL_12:
-      a3[1] = v5;
-      a3[4] = (uint16_t)(uintptr_t)(a3);
-      a3[5] = HIWORD(a3);
-      return 1;
-    }
-  }
-  v7 = G4_VCALL<int>(a2, 40);
-  glitch::os::Printer::log((int)(uintptr_t)("Unsupported TGA format"), v7, 3);
-  return 0;
+  uint16_t w = 0, h = 0;
+  memcpy(&w, hdr + 12, 2);
+  memcpy(&h, hdr + 14, 2);
+  a3[1] = (uint32_t)fmt;
+  a3[4] = (uint32_t)w;
+  a3[5] = (uint32_t)h;
+  return 1;
 }
 
 // ----------------------------------------------------------------------------
-// Function: glitch::video::CImageLoaderKTX::loadTextureHeader  (binary VA: 0xe01530)
+// Function: glitch::video::CImageLoaderPng::loadTextureHeader  (binary VA: 0xe01530)
+// Original: glitch::video::CImageLoaderPng::loadTextureHeader
+// ----------------------------------------------------------------------------
+extern "C" int g4_CImageLoaderPng_loadTextureHeader(int a1, int a2, uint32_t *a3)
+{
+  (void)a1;
+  uint32_t *png_ptr = (uint32_t *)png_create_read_struct((char *)"1.4.4", 0, (int)(uintptr_t)&sub_DFD780, 0);
+  uint32_t *info_ptr = nullptr;
+  if ( G4_VCALL<uint8_t>(a2, 24, 0, 0) != 0 )
+  {
+    if ( png_ptr == nullptr )
+    {
+      int fname = G4_VCALL<int>(a2, 40);
+      glitch::os::Printer::logf(3, (int)(uintptr_t)("LOAD PNG \"%s\": Internal PNG create read struct failure"), fname);
+    }
+    else
+    {
+      info_ptr = (uint32_t *)png_create_info_struct((int)(uintptr_t)png_ptr);
+      if ( info_ptr == nullptr )
+      {
+        int fname = G4_VCALL<int>(a2, 40);
+        glitch::os::Printer::logf(3, (int)(uintptr_t)("LOAD PNG \"%s\": Internal PNG create info struct failure"), fname);
+      }
+      else
+      {
+        png_set_read_fn(png_ptr, a2, reinterpret_cast<void (*)(int, void *, size_t)>(&glitch::video::user_read_data_fcn));
+      }
+    }
+  }
+  int ret = 0;
+  if ( png_ptr != nullptr )
+  {
+    if ( info_ptr != nullptr )
+    {
+      struct __jmp_buf_tag *env = (struct __jmp_buf_tag *)png_set_longjmp_fn(
+        (int)(uintptr_t)png_ptr,
+        static_cast<void (*)(struct __jmp_buf_tag *, int)>(&longjmp),
+        40);
+      if ( setjmp(*reinterpret_cast<jmp_buf *>(env)) == 0 )
+      {
+        png_read_info((int)(uintptr_t)png_ptr, (int)(uintptr_t)info_ptr);
+        uint32_t w = 0, h = 0, bit_depth = 0, color_type = 0;
+        png_get_IHDR((int)(uintptr_t)png_ptr, (int)(uintptr_t)info_ptr, &w, &h, &bit_depth, &color_type, nullptr, nullptr, nullptr);
+        a3[0] = 1;
+        a3[2] = 0;
+        *((uint8_t *)a3 + 28) = 0;
+        a3[4] = w;
+        a3[5] = h;
+        a3[6] = 1;
+        switch ( color_type )
+        {
+          case 0:
+            a3[1] = png_get_valid((int)(uintptr_t)png_ptr, (int)(uintptr_t)info_ptr, 0x10) != 0 ? 4u : 0u;
+            ret = 1;
+            break;
+          case 2:
+          case 3:
+            a3[1] = png_get_valid((int)(uintptr_t)png_ptr, (int)(uintptr_t)info_ptr, 0x10) != 0 ? 15u : 11u;
+            ret = 1;
+            break;
+          case 4:
+            a3[1] = 4u;
+            ret = 1;
+            break;
+          case 6:
+            a3[1] = 15u;
+            ret = 1;
+            break;
+          default:
+            ret = 0;
+            break;
+        }
+      }
+    }
+    png_destroy_read_struct(&png_ptr, info_ptr != nullptr ? &info_ptr : nullptr, nullptr);
+  }
+  return ret;
+}
+
+// ----------------------------------------------------------------------------
+// Function: glitch::video::CImageLoaderKTX::loadTextureHeader  (binary VA: 0xe02b10)
 // Original: glitch::video::CImageLoaderKTX::loadTextureHeader
 // ----------------------------------------------------------------------------
-int glitch::video::CImageLoaderKTX::loadTextureHeader(int a1, int a2, int a3, int s1, int a5, int a6, char a7, unsigned int a8, int a9, unsigned int a10, unsigned int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18)
+extern "C" int g4_CImageLoaderKTX_loadTextureHeader(int a1, int a2, int a3) __asm__("_ZN6glitch5video15CImageLoaderKTX17loadTextureHeaderEiiiiiicjijjiiiiiii");
+extern "C" int g4_CImageLoaderKTX_loadTextureHeader(int a1, int a2, int a3)
 {
+  (void)a1;
+  uint32_t hdr[16];
   int v19;
   int v20;
   int v21;
@@ -4985,35 +5045,23 @@ int glitch::video::CImageLoaderKTX::loadTextureHeader(int a1, int a2, int a3, in
   int v27;
   int v28;
   int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  int v36;
-  int v37;
-  int v38;
-  int v39;
-  int v40;
-  int v41;
-  int v42;
-  int v43;
-  int v44;
-  int v45;
-  int v46;
-  int v47;
-  int v48;
-  int v49;
-  int v50;
 
-  G4_VCALL<void>(a2, 24, 0, 0, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50);
-  if ( (*(int (**)(void))(*(uint32_t *)a2 + 12))() != 64
-    || memcmp(&s1, &glitch::video::detail::KTXFileIdentifier, 0xCu) != 0
-    || (uint8_t)sub_E02870(a2, &s1) == 0 )
+  G4_VCALL<void>(a2, 24, 0, 0);
+  if ( G4_VCALL<int>(a2, 12, hdr, 64) != 64
+    || memcmp(hdr, &glitch::video::detail::KTXFileIdentifier, 0xCu) != 0
+    || (uint8_t)sub_E02870(a2, hdr) == 0 )
   {
     return 0;
   }
+  char a7 = (char)(hdr[3] & 0xFFu);
+  unsigned int a8 = hdr[4];
+  unsigned int a10 = hdr[6];
+  unsigned int a11 = hdr[7];
+  int a13 = (int)hdr[9];
+  int a14 = (int)hdr[10];
+  int a15 = (int)hdr[11];
+  int a17 = (int)hdr[13];
+  int a18 = (int)hdr[14];
   if ( a17 != 6 )
   {
     v19 = a14;
@@ -5981,250 +6029,103 @@ void glitch::video::CSimpleTexturePolicySelector::Destroy_eae1eb80(volatile int3
 // Function: glitch::video::CImageLoaderPVR::loadTextureHeader  (binary VA: 0xe1ebc0)
 // Original: glitch::video::CImageLoaderPVR::loadTextureHeader
 // ----------------------------------------------------------------------------
-int glitch::video::CImageLoaderPVR::loadTextureHeader(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, unsigned int a9, glitch::video::pixel_format::Self *a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, unsigned int a20)
+extern "C" int g4_CImageLoaderPVR_loadTextureHeader(int a1, int a2, int a3) __asm__("_ZN6glitch5video15CImageLoaderPVR17loadTextureHeaderEiiiiiiiijPNS0_12pixel_format4SelfEiiiiiiiiij");
+extern "C" int g4_CImageLoaderPVR_loadTextureHeader(int a1, int a2, int a3)
 {
-  unsigned int v20;
-  uint32_t *v21;
-  int v23;
-  unsigned int v24;
-  glitch::video::pixel_format::Self *v25;
-  uint32_t *v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  int v36;
-  int v37;
-  int v38;
-  int v39;
-  int v40;
-  int v41;
-  int v42;
-  int v43;
-  int v44;
-  int v45;
-  int v46;
-  int v47;
-  int v48;
-  int v49;
-  int v50;
-  int v51;
-  int v52;
-  int v53;
-  unsigned int savedregs;
-  int savedregsa;
-  unsigned int v56;
-  int MipmapCount;
-  uint32_t *v58;
-  uint8_t v59;
-
-  G4_VCALL<void>(a2, 24, 0, 0, v30, v31, v32, v33, a2, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53);
-  v20 = (*(int (**)(void))(*(uint32_t *)a3 + 12))();
-  v59 = 0;
-  v21 = (uint32_t *)a3;
-  if ( v20 == 52 )
+  (void)a1;
+  uint32_t hdr[13];
+  G4_VCALL<void>(a2, 24, 0, 0);
+  if ( G4_VCALL<uint32_t>(a2, 12, hdr, 52) != 52 )
+    return 0;
+  if ( memcmp(&hdr[11], "PVR!", 4u) != 0 || hdr[0] != 52 )
+    return 0;
+  unsigned int a9 = hdr[1];
+  glitch::video::pixel_format::Self *a10 = (glitch::video::pixel_format::Self *)(uintptr_t)hdr[2];
+  unsigned int a11 = hdr[3];
+  unsigned int a12 = hdr[4];
+  unsigned int a13 = hdr[5];
+  unsigned int a20 = hdr[12];
+  if ( (a12 & 0x100u) != 0 && a11 == 0 )
+    return 0;
+  if ( (a12 & 0x1000u) != 0 && a20 != 6 )
+    return 0;
+  if ( (a12 & 0x100u) != 0 )
   {
-    LOBYTE(v20) = 4;
-    if ( memcmp(&a19, "PVR!", v20) == 0 && a8 == 52 && ((a12 & 0x100) == 0 || a11 != 0) )
+    unsigned int depth = ((a12 & 0x4000u) != 0) ? a20 : 1u;
+    unsigned int mipCount = glitch::video::pixel_format::getMipmapCount(a10, a9, depth);
+    if ( mipCount != a11 + 1 )
     {
-      v23 = a12 & 0x1000;
-      if ( (a12 & 0x1000) == 0 || (v59 = 0, a20 == 6) )
-      {
-        if ( (a12 & 0x100) != 0 )
-        {
-          v24 = 1;
-          if ( (a12 & 0x4000) != 0 )
-            v24 = a20;
-          v56 = a9;
-          v25 = a10;
-          MipmapCount = glitch::video::pixel_format::getMipmapCount(a10, a9, v24, savedregs);
-          v21 = (uint32_t *)a3;
-          v23 = a12 & 0x1000;
-          if ( MipmapCount != a11 + 1 )
-          {
-            (*(void (**)(int, int))(*(uint32_t *)a3 + 40))(v23, a3);
-            glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: incomplete mipmap chain not supported"));
-            return 0;
-          }
-        }
-        else
-        {
-          v56 = a9;
-          v25 = a10;
-        }
-        if ( v23 != 0 )
-        {
-          v26 = (uint32_t *)a3;
-          v27 = 3;
-          *(uint32_t *)a3 = 3;
-        }
-        else
-        {
-          v26 = (uint32_t *)a3;
-          if ( (a12 & 0x4000) != 0 )
-          {
-            *(uint32_t *)a3 = 2;
-            v27 = 2;
-          }
-          else
-          {
-            v27 = 1;
-            *(uint32_t *)a3 = 1;
-          }
-        }
-        v26[4] = (uint32_t)(uintptr_t)(v25);
-        v26[2] = (a12 << 22 >> 31) & 3;
-        v26[5] = v56;
-        v28 = 1;
-        if ( v27 == 2 )
-          v28 = a20;
-        *(uint8_t *)(a3 + 28) = (a12 & 0x100) != 0;
-        *(uint32_t *)(a3 + 24) = v28;
-        v58 = v21;
-        if ( (*(int (**)(void))(*v21 + 32))() - 52 == a13 * a20 )
-        {
-          switch ( (char)a12 )
-          {
-            case 0:
-              v29 = 6;
-              v58[1] = 6;
-              goto LABEL_28;
-            case 1:
-              v58[1] = 9;
-              v29 = 9;
-              goto LABEL_28;
-            case 2:
-            case 19:
-              v29 = 5;
-              v58[1] = 5;
-              goto LABEL_28;
-            case 4:
-            case 21:
-              v29 = 11;
-              v58[1] = 11;
-              goto LABEL_28;
-            case 5:
-            case 26:
-              v58[1] = 14;
-              v29 = 14;
-              goto LABEL_28;
-            case 7:
-            case 22:
-              v29 = 0;
-              v58[1] = 0;
-              goto LABEL_28;
-            case 8:
-            case 23:
-              v29 = 4;
-              v58[1] = 4;
-              goto LABEL_28;
-            case 12:
-            case 24:
-              v58[1] = 24;
-              v29 = 24;
-              goto LABEL_28;
-            case 13:
-            case 25:
-              v29 = 26;
-              v58[1] = 26;
-              goto LABEL_28;
-            case 16:
-              v29 = 7;
-              v58[1] = 7;
-              goto LABEL_28;
-            case 17:
-              v58[1] = 10;
-              v29 = 10;
-              goto LABEL_28;
-            case 18:
-              v29 = 15;
-              v58[1] = 15;
-              goto LABEL_28;
-            case 28:
-              v29 = 28 - ((a12 & 0x8000) == 0);
-              v58[1] = v29;
-              goto LABEL_28;
-            case 29:
-              v29 = 30 - ((a12 & 0x8000) == 0);
-              v58[1] = v29;
-              goto LABEL_28;
-            case 32:
-              v29 = 20 - ((a12 & 0x8000) == 0);
-              v58[1] = v29;
-              goto LABEL_28;
-            case 33:
-            case 34:
-              v58[1] = 21;
-              v29 = 21;
-              goto LABEL_28;
-            case 35:
-            case 36:
-              v29 = 22;
-              v58[1] = 22;
-              goto LABEL_28;
-            case 42:
-              v29 = 18;
-              v58[1] = 18;
-              goto LABEL_28;
-            case 54:
-              v58[1] = 31;
-              v29 = 31;
-              goto LABEL_28;
-            case 57:
-              v29 = 2;
-              v58[1] = 2;
-              goto LABEL_28;
-            case 59:
-              v29 = 1;
-              v58[1] = 1;
-              goto LABEL_28;
-            case 80:
-              v58[1] = 43;
-              v29 = 43;
-              goto LABEL_28;
-            case 83:
-              v29 = 42;
-              v58[1] = 42;
-              goto LABEL_28;
-            case 86:
-              v29 = 41;
-              v58[1] = 41;
-              goto LABEL_28;
-            case 96:
-              v29 = 33 - ((a12 & 0x8000) == 0);
-              v58[1] = v29;
-LABEL_28:
-              v59 = 1;
-              if ( (a12 & 0x200) != 0 && (glitch::video::pixel_format::detail::PFDTable[40 * v29] & 8) == 0 )
-              {
-                G4_VCALL<void>(v58, 40);
-                glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: twiddled format not supported"));
-                v59 = 0;
-              }
-              break;
-            default:
-              G4_VCALL<void>(v58, 40);
-              savedregsa = (uint8_t)a12;
-              glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: pixel format %0x02u not supported"));
-              v59 = 0;
-              break;
-          }
-        }
-        else
-        {
-          G4_VCALL<void>(v58, 40);
-          glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: file size mismatches header info"));
-          return 0;
-        }
-      }
+      int fname = G4_VCALL<int>(a2, 40);
+      glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: incomplete mipmap chain not supported"), fname);
+      return 0;
     }
   }
-  return v59;
+  uint32_t *d = (uint32_t *)(uintptr_t)a3;
+  uint32_t texType = ((a12 & 0x1000u) != 0) ? 3u : (((a12 & 0x4000u) != 0) ? 2u : 1u);
+  d[0] = texType;
+  d[4] = (uint32_t)(uintptr_t)a10;
+  d[2] = ((int32_t)(a12 << 22) >> 31) & 3;
+  d[5] = a9;
+  d[6] = (texType == 2u) ? a20 : 1u;
+  *((uint8_t *)d + 28) = (a12 & 0x100u) != 0;
+  if ( (uint32_t)(G4_VCALL<int>(a2, 32) - 52) != a13 * a20 )
+  {
+    int fname = G4_VCALL<int>(a2, 40);
+    glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: file size mismatches header info"), fname);
+    return 0;
+  }
+  uint32_t pf = 0;
+  switch ( (uint8_t)a12 )
+  {
+    case 0:  pf = 6; break;
+    case 1:  pf = 9; break;
+    case 2:
+    case 19: pf = 5; break;
+    case 4:
+    case 21: pf = 11; break;
+    case 5:
+    case 26: pf = 14; break;
+    case 7:
+    case 22: pf = 0; break;
+    case 8:
+    case 23: pf = 4; break;
+    case 12:
+    case 24: pf = 24; break;
+    case 13:
+    case 25: pf = 26; break;
+    case 16: pf = 7; break;
+    case 17: pf = 10; break;
+    case 18: pf = 15; break;
+    case 28: pf = 28u - ((a12 & 0x8000u) == 0); break;
+    case 29: pf = 30u - ((a12 & 0x8000u) == 0); break;
+    case 32: pf = 20u - ((a12 & 0x8000u) == 0); break;
+    case 33:
+    case 34: pf = 21; break;
+    case 35:
+    case 36: pf = 22; break;
+    case 42: pf = 18; break;
+    case 54: pf = 31; break;
+    case 57: pf = 2; break;
+    case 59: pf = 1; break;
+    case 80: pf = 43; break;
+    case 83: pf = 42; break;
+    case 86: pf = 41; break;
+    case 96: pf = 33u - ((a12 & 0x8000u) == 0); break;
+    default:
+    {
+      int fname = G4_VCALL<int>(a2, 40);
+      glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: pixel format %0x02u not supported"), fname, (unsigned int)(uint8_t)a12);
+      return 0;
+    }
+  }
+  d[1] = pf;
+  if ( (a12 & 0x200u) != 0 && (glitch::video::pixel_format::detail::PFDTable[40 * pf] & 8) == 0 )
+  {
+    int fname = G4_VCALL<int>(a2, 40);
+    glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: twiddled format not supported"), fname);
+    return 0;
+  }
+  return 1;
 }
 
 
@@ -8737,7 +8638,7 @@ int glitch::video::CMaterial::updateHashCode(glitch::video::CMaterial::Self *sel
   if ( *(uint8_t *)(v4 + 12 * Technique + 8) <= 1u )
   {
     v5 = a2;
-    if ( ((1 << a2) & *((uint32_t *)self + (a2 >> 5) + 3)) != 0 )
+    if ( ((1u << (a2 & 31)) & *((uint32_t *)self + (a2 >> 5) + 3)) != 0 )
     {
       glitch::video::CMaterial::updateParametersHashCode(self, a2, a3);
       v4 = *(uint32_t *)(*((uint32_t *)self + 1) + 24);
@@ -11764,7 +11665,7 @@ int glitch::video::CLight::serializeAttributes(int a1, int a2)
   void (*v5)(int, const char *, uint32_t, uint32_t);
 
   v3 = *(uint16_t *)(a1 + 100);
-  StringsInternal = glitch::video::getStringsInternal();
+  StringsInternal = glitch::video::getStringsInternal_eae24f40();
   G4_VCALL<void>(a2, 244, "Type", v3, StringsInternal, 0);
   G4_VCALL<void>(a2, 304, "AmbientColor", a1 + 4, 0);
   G4_VCALL<void>(a2, 304, "DiffuseColor", a1 + 20, 0);
@@ -11853,7 +11754,7 @@ int glitch::video::CLight::deserializeAttributes(int a1, const char *a2)
   v2 = a2;
   v3 = a1;
   v14 = *(int (**)(const char *, const char *, char **, int, int, int, int, uint32_t, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)a2 + 256);
-  StringsInternal = glitch::video::getStringsInternal();
+  StringsInternal = glitch::video::getStringsInternal_eae24f40();
   *(uint16_t *)(v3 + 100) = v14(
                            v2,
                            "Type",
@@ -12351,15 +12252,15 @@ int glitch::video::SRenderPass::deserializeAttributes(int a1, int a2)
   G4_VCALL<void>(a2, 48, "Render States");
   v3 = -(G4_VCALL<uint8_t>(a2, 228, "BlendEnable") == 0);
   (*(void (**)(char *, int, const char *))(*(uint32_t *)a2 + 292))(v93, a2, "BlendColor");
-  v76 = *(int (**)(int))(*(uint32_t *)a2 + 256);
-  glitch::video::getStringsInternal();
-  v4 = ((v3 & 0x80000000) - 1879113727) | (v76(a2) << 28);
+  auto v76_fn = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
+  char **v76_strs = glitch::video::getStringsInternal_eae25300();
+  v4 = ((v3 & 0x80000000) - 1879113727) | (v76_fn(a2, "BlendEquation", v76_strs) << 28);
   v5 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
   v55 = v4;
-  StringsInternal = glitch::video::getStringsInternal();
+  StringsInternal = glitch::video::getStringsInternal_eae252e0();
   v77 = v5(a2, "BlendFactorSrc", StringsInternal);
   v7 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
-  v8 = glitch::video::getStringsInternal();
+  v8 = glitch::video::getStringsInternal_eae252e0();
   v9 = v7(a2, "BlendFactorDest", v8);
   v10 = v55;
   LOBYTE(v10) = 0;
@@ -12376,10 +12277,10 @@ int glitch::video::SRenderPass::deserializeAttributes(int a1, int a2)
   v14 = G4_VCALL<int>(a2, 228, "CullFaceEnable");
   v78 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
   v57 = v14 == 0 ? 25165883 : 27263035;
-  v15 = glitch::video::getStringsInternal();
+  v15 = glitch::video::getStringsInternal_eae25320();
   v58 = v57 | (v78(a2, "CullFace", v15) << 15);
   v79 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
-  v16 = glitch::video::getStringsInternal();
+  v16 = glitch::video::getStringsInternal_eae25340();
   v59 = (v79(a2, "FrontFace", v16) << 22) | v58 & 0xFFBFFFFF;
   v17 = G4_VCALL<int>(a2, 228, "DepthTestEnable");
   v18 = v59 | 0x800000;
@@ -12387,7 +12288,7 @@ int glitch::video::SRenderPass::deserializeAttributes(int a1, int a2)
     v18 = v59 & 0xFF7FFFFF;
   v60 = v18;
   v80 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
-  v19 = glitch::video::getStringsInternal();
+  v19 = glitch::video::getStringsInternal_eae25360();
   v61 = v60 & 0xFFFFFFF8 | v80(a2, "DepthFunc", v19);
   v20 = G4_VCALL<int>(a2, 228, "DepthMask");
   v21 = v61 | 0x1000000;
@@ -12397,11 +12298,11 @@ int glitch::video::SRenderPass::deserializeAttributes(int a1, int a2)
   v51 = ((long double (*)(int, const char *))*(uint32_t *)(*(uint32_t *)a2 + 112))(a2, "LineWidth");
   v52 = ((long double (*)(int, const char *))*(uint32_t *)(*(uint32_t *)a2 + 112))(a2, "PointSize");
   v81 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
-  v22 = glitch::video::getStringsInternal();
+  v22 = glitch::video::getStringsInternal_eae25380();
   v23 = v81(a2, "PolygonModeFront", v22);
   v82 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
   v63 = v62 & 0xFFF9FFFF | (v23 << 17);
-  v24 = glitch::video::getStringsInternal();
+  v24 = glitch::video::getStringsInternal_eae25380();
   v64 = (v82(a2, "PolygonModeBack", v24) << 19) | v63 & 0xFFE7FFFF;
   v25 = G4_VCALL<int>(a2, 228, "PolygonOffsetFillEnable");
   v26 = v64 | 0x2000000;
@@ -12442,7 +12343,7 @@ int glitch::video::SRenderPass::deserializeAttributes(int a1, int a2)
     v38 = v70 & 0x7FFFFFFF;
   v71 = v38;
   v83 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
-  v39 = glitch::video::getStringsInternal();
+  v39 = glitch::video::getStringsInternal_eae25360();
   v72 = v71 & 0xFFFFFFC7 | (8 * v83(a2, "StencilFunc", v39));
   v40 = G4_VCALL<int>(a2, 88, "StencilFuncRef");
   v41 = v13;
@@ -12451,16 +12352,16 @@ int glitch::video::SRenderPass::deserializeAttributes(int a1, int a2)
       | v41 & 0xFF00FFFF
       | (v40 << 8);
   v84 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
-  v43 = glitch::video::getStringsInternal();
+  v43 = glitch::video::getStringsInternal_eae253a0();
   v73 = (v84(a2, "StencilOpFail", v43) << 6) | v72 & 0xFFFFFE3F;
   v85 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
-  v44 = glitch::video::getStringsInternal();
+  v44 = glitch::video::getStringsInternal_eae253a0();
   v45 = v85(a2, "StencilOpZFail", v44);
   v46 = v73;
   BYTE1(v46) = BYTE1(v73) & 0xF1;
   v74 = (v45 << 9) | v46;
   v86 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
-  v47 = glitch::video::getStringsInternal();
+  v47 = glitch::video::getStringsInternal_eae253a0();
   v48 = v86(a2, "StencilOpZPass", v47);
   v49 = v74;
   *(uint32_t *)a1 = v42;
@@ -13456,7 +13357,8 @@ LABEL_59:
 LABEL_47:
       sub_18FFFD0("basic_string::_S_construct null not valid");
     }
-    v40 = *(void (**)(char **))(**((uint32_t **)a2 + 11) + 56);
+    using GetAbsPathFn = void (*)(char **, uint32_t, char **);
+    GetAbsPathFn getAbsPathFn = *(GetAbsPathFn *)(**((uint32_t **)a2 + 11) + 56);
     if ( a3 == nullptr )
       goto LABEL_47;
     v11 = strlen(a3);
@@ -13465,7 +13367,7 @@ LABEL_47:
       v42 = (char *)(uintptr_t)(byte_20D3E78);
 LABEL_26:
       v48 = v42;
-      v40(v3);
+      getAbsPathFn(v3, *((uint32_t *)a2 + 11), &v48);
       if ( v42 - 12 != (char *)&dword_20D3E6C
         && __sync_fetch_and_add((volatile int32_t *)v48 - 1, 0xFFFFFFFF) <= 0 )
       {
@@ -13513,7 +13415,7 @@ LABEL_24:
     memcpy(v42, v5, v14);
     goto LABEL_24;
   }
-  (*(void (**)(volatile int32_t **))(**((uint32_t **)a2 + 11) + 12))(&v47);
+  (*(void (**)(volatile int32_t **, uint32_t, const char *))(**((uint32_t **)a2 + 11) + 12))(&v47, *((uint32_t *)a2 + 11), v5);
   if ( v47 == nullptr )
   {
     sub_E01AB0(v3, v5);
@@ -14379,8 +14281,11 @@ int glitch::video::pixel_format::getFormat(glitch::video::pixel_format::Self *se
 // Function: glitch::video::CImageLoaderDDS::loadTextureHeader  (binary VA: 0xe2bca0)
 // Original: glitch::video::CImageLoaderDDS::loadTextureHeader
 // ----------------------------------------------------------------------------
-int glitch::video::CImageLoaderDDS::loadTextureHeader(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, unsigned int a26, unsigned int a27, int a28, int a29, unsigned int a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37, int a38, int a39, int a40, int a41, int a42, int a43, unsigned int a44, int a45, glitch::video::pixel_format::Self *a46, glitch::video::pixel_format::Self *a47, unsigned int a48, unsigned int a49, int a50, int a51)
+extern "C" int g4_CImageLoaderDDS_loadTextureHeader(int a1, int a2, int a3) __asm__("_ZN6glitch5video15CImageLoaderDDS17loadTextureHeaderEiiiiiiiiiiiiiiiiiiiiiiiiijjiijiiiiiiiiiiiiijiPNS0_12pixel_format4SelfES4_jjii");
+extern "C" int g4_CImageLoaderDDS_loadTextureHeader(int a1, int a2, int a3)
 {
+  (void)a1;
+  uint32_t hdr[31];
   int v51;
   int v52;
   unsigned int v54;
@@ -14399,77 +14304,30 @@ int glitch::video::CImageLoaderDDS::loadTextureHeader(int a1, int a2, int a3, in
   int v67;
   int v68;
   int v69;
-  int v70;
-  int v71;
-  int v72;
-  int v73;
-  int v74;
-  int v75;
-  int v76;
-  int v77;
-  int v78;
-  int v79;
-  int v80;
-  int v81;
-  int v82;
-  int v83;
-  int v84;
-  int v85;
-  int v86;
-  int v87;
-  int v88;
-  int v89;
-  int v90;
-  int v91;
-  int v92;
-  int v93;
-  int v94;
-  int v95;
-  int v96;
-  int v97;
-  int v98;
-  int v99;
-  int v100;
-  int v101;
-  int v102;
-  int v103;
-  int v104;
-  int v105;
-  int v106;
-  int v107;
-  int v108;
-  int v109;
-  int v110;
-  int v111;
-  int v112;
-  int v113;
-  int v114;
-  int v115;
-  int v116;
-  int v117;
-  int v118;
-  int v119;
-  int v120;
-  int v121;
-  int v122;
-  int v123;
-  int v124;
-  int v125;
-  int v126;
-  glitch::video::pixel_format::Self *retaddr;
   int v128;
   int v129;
-  int16_t v130;
   unsigned int v131;
   glitch::video::pixel_format::Self *v132;
   glitch::video::pixel_format::Self *v133;
   glitch::video::pixel_format::Self *v134;
   unsigned int v135;
 
-  G4_VCALL<void>(a2, 24, 4, 0, v70, v71, v72, v73, v74, v75, v76, v77, v78, v79, v80, v81, v82, v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97, v98, v99, v100, v101, v102, v103, v104, v105, v106, v107, v108, v109, v110, v111, v112, v113, v114, v115, v116, v117, v118, v119, v120, v121, v122, v123, v124, v125, v126);
-  v51 = G4_VCALL<int>(a2, 12, &a24, 124);
+  G4_VCALL<void>(a2, 24, 4, 0);
+  v51 = G4_VCALL<int>(a2, 12, hdr, 124);
+  int a25 = (int)hdr[1];
+  unsigned int a26 = hdr[2];
+  unsigned int a27 = hdr[3];
+  int a29 = (int)hdr[5];
+  unsigned int a30 = hdr[6];
+  int a43 = (int)hdr[19];
+  unsigned int a44 = hdr[20];
+  glitch::video::pixel_format::Self *a46 = (glitch::video::pixel_format::Self *)(uintptr_t)hdr[22];
+  glitch::video::pixel_format::Self *a47 = (glitch::video::pixel_format::Self *)(uintptr_t)hdr[23];
+  unsigned int a48 = hdr[24];
+  unsigned int a49 = hdr[25];
+  int a51 = (int)hdr[27];
   v52 = 0;
-  if ( v51 == a24 && a42 == 32 )
+  if ( v51 == (int)hdr[0] && hdr[18] == 32 )
   {
     if ( (a51 & 0x200) != 0 )
     {
@@ -14501,7 +14359,7 @@ int glitch::video::CImageLoaderDDS::loadTextureHeader(int a1, int a2, int a3, in
       v128 = a29;
       *(uint32_t *)(a3 + 24) = a29;
     }
-    v132 = (glitch::video::pixel_format::Self *)a30;
+    v132 = (glitch::video::pixel_format::Self *)(uintptr_t)a30;
     v56 = a30 <= 1;
     *(uint8_t *)(a3 + 28) = a30 > 1;
     if ( !v56 )
@@ -14546,22 +14404,22 @@ int glitch::video::CImageLoaderDDS::loadTextureHeader(int a1, int a2, int a3, in
       }
       if ( i < v135 )
         v66 = v135;
-      if ( v132 != (glitch::video::pixel_format::Self *)(v66 + 1) )
+      if ( v132 != (glitch::video::pixel_format::Self *)(uintptr_t)(v66 + 1) )
       {
         v129 = v66 + 1;
         v67 = G4_VCALL<int>(a2, 40);
-        retaddr = v132;
         glitch::os::Printer::logf(
           3,
           (int)(uintptr_t)("loading %s: only complete mipmap chains are supported; expected %u, got %u"),
           v67,
-          v129);
+          v129,
+          (unsigned int)(uintptr_t)v132);
         return 0;
       }
     }
     if ( (a43 & 4) != 0 )
     {
-      v57 = a44;
+      v57 = (int16_t)a44;
       if ( a44 == 844388420 )
         goto LABEL_60;
       if ( a44 <= 0x32545844 )
@@ -14602,11 +14460,17 @@ int glitch::video::CImageLoaderDDS::loadTextureHeader(int a1, int a2, int a3, in
               return 1;
             }
 LABEL_48:
+            (void)v57;
             *(uint32_t *)(a3 + 4) = 54;
-            v130 = v57;
             v69 = G4_VCALL<int>(a2, 40);
-            retaddr = (glitch::video::pixel_format::Self *)SHIBYTE(v130);
-            glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: unknown FourCC -- %c%c%c%c"), v69, (char)v130);
+            glitch::os::Printer::logf(
+              3,
+              (int)(uintptr_t)("loading %s: unknown FourCC -- %c%c%c%c"),
+              v69,
+              (int)(uint8_t)a44,
+              (int)(uint8_t)(a44 >> 8),
+              (int)(uint8_t)(a44 >> 16),
+              (int)(uint8_t)(a44 >> 24));
             return 0;
           }
 LABEL_60:
@@ -14655,8 +14519,14 @@ LABEL_60:
     if ( Format == 54 )
     {
       v61 = G4_VCALL<int>(a2, 40);
-      retaddr = v133;
-      glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: unknown pixel format (0x%08x, 0x%08x, 0x%08x, 0x%08x)"), v61, v134);
+      glitch::os::Printer::logf(
+        3,
+        (int)(uintptr_t)("loading %s: unknown pixel format (0x%08x, 0x%08x, 0x%08x, 0x%08x)"),
+        v61,
+        (unsigned int)(uintptr_t)v134,
+        (unsigned int)(uintptr_t)v133,
+        v58,
+        v59);
       return 0;
     }
   }
@@ -18665,7 +18535,7 @@ int glitch::video::ITexture::setDataDirty(glitch::video::ITexture::Self *self, u
     {
       v7 = *(uint32_t *)(v3 + 20) + 4 * (uint8_t)result + 4;
       ++v5;
-      *(uint32_t *)(v7 + 4 * (v4 >> 5)) |= 1 << v4;
+      *(uint32_t *)(v7 + 4 * (v4 >> 5)) |= 1u << (v4 & 31);
       v3 = *((uint32_t *)self + 4);
       result = *(uint8_t *)(v3 + 47);
       v4 += (uint8_t)result;
@@ -18784,7 +18654,7 @@ int glitch::video::ITexture::setDataDirty(uint32_t *a1, int a2, uint8_t a3, uint
     v5 = *(uint8_t *)(v4 + 47);
     v6 = a3 + v5 * a2;
     result = *(uint32_t *)(v4 + 20) + 4 * v5 + 4;
-    *(uint32_t *)(result + 4 * (v6 >> 5)) |= 1 << v6;
+    *(uint32_t *)(result + 4 * (v6 >> 5)) |= 1u << (v6 & 31);
   }
   return result;
 }
@@ -19432,29 +19302,29 @@ int glitch::video::ITexture::deserializeAttributes(glitch::video::ITexture::Self
 
   G4_VCALL<void>(a2, 48, "Sampling State");
   v3 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
-  StringsInternal = glitch::video::getStringsInternal();
+  StringsInternal = glitch::video::getStringsInternal_eae32a90();
   v5 = v3(a2, "Min Filter", StringsInternal);
   glitch::video::ITexture::setMinFilter((int)(uintptr_t)(a1), v5);
   v6 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
-  v7 = glitch::video::getStringsInternal();
+  v7 = glitch::video::getStringsInternal_eae32a90();
   v8 = v6(a2, "Max Filter", v7);
   glitch::video::ITexture::setMagFilter((int)(uintptr_t)(a1), v8);
   v9 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
-  v10 = glitch::video::getStringsInternal();
+  v10 = glitch::video::getStringsInternal_eae32ab0();
   v11 = v9(a2, "Wrap S", v10);
   glitch::video::ITexture::setWrap(a1, 0, v11);
   v12 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
-  v13 = glitch::video::getStringsInternal();
+  v13 = glitch::video::getStringsInternal_eae32ab0();
   v14 = v12(a2, "Wrap T", v13);
   glitch::video::ITexture::setWrap(a1, 1, v14);
   v15 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
-  v16 = glitch::video::getStringsInternal();
+  v16 = glitch::video::getStringsInternal_eae32ab0();
   v17 = v15(a2, "Wrap R", v16);
   glitch::video::ITexture::setWrap(a1, 2, v17);
   v18 = G4_VCALL<int>(a2, 228, "Compare R To Texture");
   glitch::video::ITexture::setCompareRToTexture(a1, v18);
   v19 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
-  v20 = glitch::video::getStringsInternal();
+  v20 = glitch::video::getStringsInternal_eae25360();
   v21 = v19(a2, "Compare Mode", v20);
   glitch::video::ITexture::setCompareMode((int)(uintptr_t)(a1), v21);
   v23 = ((long double (*)(int, const char *))*(uint32_t *)(*(uint32_t *)a2 + 112))(a2, "Anisotropy");
@@ -21508,44 +21378,615 @@ LABEL_2:
 }
 
 // ----------------------------------------------------------------------------
-// Function: glitch::video::CImageLoaderKTX::loadTextureData  (binary VA: 0xe38620)
+// Function: glitch::video::IImageLoader::loadData  (binary VA: 0xe38620)
+// Original: glitch::video::IImageLoader::loadData
+// ----------------------------------------------------------------------------
+static int g4_IImageLoader_loadData(void *reader_p, const uint32_t *desc, void *tex_ptr_p)
+{
+  uint8_t *reader = (uint8_t *)reader_p;
+  uint8_t *tex = *(uint8_t **)tex_ptr_p;
+  uint8_t *texInfo = *(uint8_t **)(tex + 16);
+  int srcW = *(int *)(reader + 8);
+  int srcH = *(int *)(reader + 12);
+  uint32_t srcD = *(uint32_t *)(reader + 16);
+  int texW = *(int *)(tex + 20);
+  int texH = *(int *)(tex + 24);
+  uint32_t texD = *(uint32_t *)(tex + 28);
+  uint8_t flipY = *(uint8_t *)(reader + 22);
+
+  if ( texW > srcW || texH > srcH || texD > srcD )
+  {
+    int file = *(int *)(reader + 4);
+    const char *fn = (const char *)(uintptr_t)G4_VCALL<int>(file, 40);
+    glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: requested texture size too large"), (int)(uintptr_t)fn);
+    return 0;
+  }
+
+  uint32_t logD = 0xFFFFFFFFu;
+  for ( uint32_t tmp = srcD; tmp != 0; tmp >>= 1 )
+    ++logD;
+  uint32_t logH = 0xFFFFFFFFu;
+  for ( uint32_t tmp = (uint32_t)srcH; tmp != 0; tmp >>= 1 )
+    ++logH;
+  uint8_t totalMips = 0;
+  if ( srcW != 0 )
+  {
+    uint32_t logW = 0xFFFFFFFFu;
+    for ( uint32_t tmp = (uint32_t)srcW; tmp != 0; tmp >>= 1 )
+      ++logW;
+    uint32_t maxLog = logH > logW ? logH : logW;
+    if ( maxLog < logD )
+      maxLog = logD;
+    totalMips = (uint8_t)(maxLog + 1u);
+  }
+
+  uint8_t startMip = 0;
+  int curW = srcW;
+  int curH = srcH;
+  uint32_t curD = srcD;
+  while ( curW != texW || curH != texH || curD != texD )
+  {
+    if ( curW <= 1 && curH <= 1 && curD <= 1 )
+    {
+      int file = *(int *)(reader + 4);
+      const char *fn = (const char *)(uintptr_t)G4_VCALL<int>(file, 40);
+      glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: requested texture size too large"), (int)(uintptr_t)fn);
+      return 0;
+    }
+    curW >>= 1;
+    if ( curW <= 0 ) curW = 1;
+    curH >>= 1;
+    if ( curH <= 0 ) curH = 1;
+    curD >>= 1;
+    if ( curD == 0 ) curD = 1;
+    ++startMip;
+    if ( texW > curW || texH > curH || texD > curD )
+    {
+      int file = *(int *)(reader + 4);
+      const char *fn = (const char *)(uintptr_t)G4_VCALL<int>(file, 40);
+      glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: requested texture size too large"), (int)(uintptr_t)fn);
+      return 0;
+    }
+  }
+
+  int mipCount = 1;
+  if ( (*(uint8_t *)(texInfo + 0x2C) & 2) == 0 && *(uint8_t *)(texInfo + 0x2F) != 1 )
+    mipCount = (int)totalMips - (int)startMip;
+  uint8_t range[2];
+  range[0] = startMip;
+  range[1] = (uint8_t)((int)startMip + mipCount);
+  if ( range[0] == range[1] )
+  {
+    int file = *(int *)(reader + 4);
+    const char *fn = (const char *)(uintptr_t)G4_VCALL<int>(file, 40);
+    glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: requested texture size too large"), (int)(uintptr_t)fn);
+    return 0;
+  }
+  if ( G4_VCALL<uint8_t>(reader, 8, range) == 0 )
+  {
+    return 0;
+  }
+
+  uint8_t *drv = *(uint8_t **)(texInfo + 0x18);
+  uint8_t *ctx = *(uint8_t **)(drv + 0x1C8);
+  bool hadCtxBit = false;
+  if ( ctx != nullptr )
+  {
+    uint32_t f = *(uint32_t *)(ctx + 0x94);
+    if ( (f & 0x200u) != 0 )
+    {
+      hadCtxBit = true;
+      *(uint32_t *)(ctx + 0x94) = f & ~0x200u;
+    }
+  }
+
+  auto restoreCtx = [&]() {
+    if ( ctx != nullptr )
+    {
+      uint32_t f = *(uint32_t *)(ctx + 0x94);
+      bool curBit = (f & 0x200u) != 0;
+      if ( curBit != hadCtxBit )
+      {
+        if ( hadCtxBit )
+          *(uint32_t *)(ctx + 0x94) = f | 0x200u;
+        else
+          *(uint32_t *)(ctx + 0x94) = f & ~0x200u;
+      }
+    }
+  };
+
+  bool canMapWhole = true;
+  if ( (*(uint8_t *)(drv + 0xFF) & 4) == 0 && G4_VCALL<int>(tex, 0x3C) == 0 )
+    canMapWhole = false;
+
+  uint8_t needSwap = *(uint8_t *)(reader + 23) ^ 1u;
+  uint32_t srcFmt = desc[1];
+  uint32_t dstFmt = (*(uint32_t *)(texInfo + 0x24) >> 6) & 0x3Fu;
+  bool fastPath = (*(uint8_t *)(reader + 24) != 0 && needSwap == 0 && canMapWhole && srcFmt == dstFmt && flipY == 0);
+
+  auto isDeferredNoCtx = [&]() -> bool {
+    return (*(uint8_t *)(texInfo + 0x2C) & 8) != 0
+        && G4_VCALL<int>(tex, 0x3C) == 0
+        && !glf::App::HasContext((glf::App::Self *)(uintptr_t)glf::App::GetInstance());
+  };
+  auto mapWhole = [&]() -> int {
+    return isDeferredNoCtx()
+      ? sub_E02710((int)(uintptr_t)tex, 0, 0)
+      : G4_VCALL<int>(tex, 0x34, 1, 0, 0);
+  };
+  auto unmapTex = [&]() {
+    if ( isDeferredNoCtx() )
+      sub_E025B0((int)(uintptr_t)tex);
+    else
+      glitch::video::ITexture::unmap((glitch::video::ITexture::Self *)tex);
+  };
+
+  if ( fastPath )
+  {
+    int ok = 0;
+    int buf = mapWhole();
+    if ( *(uint8_t *)(reader + 25) != 0 )
+    {
+      ok = G4_VCALL<uint8_t>(reader, 0x0C, buf) != 0;
+      if ( !ok )
+      {
+        int file = *(int *)(reader + 4);
+        glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: read error"), G4_VCALL<int>(file, 40));
+      }
+    }
+    else
+    {
+      int faces = ((*(uint32_t *)(texInfo + 0x24) & 7u) == 3u) ? 6 : 1;
+      ok = 1;
+      while ( G4_VCALL<uint8_t>(reader, 0x10, tex, buf) != 0 )
+      {
+        if ( faces == 0 )
+        {
+          int file = *(int *)(reader + 4);
+          glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: corrupt reader"), G4_VCALL<int>(file, 40));
+          ok = 0;
+          break;
+        }
+        --faces;
+      }
+      if ( ok && faces != 0 )
+      {
+        int file = *(int *)(reader + 4);
+        glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: read error"), G4_VCALL<int>(file, 40));
+        ok = 0;
+      }
+    }
+    unmapTex();
+    restoreCtx();
+    return ok;
+  }
+
+  uint32_t policy[6] = { 0, 0, 0, 0, 0, 0 };
+  uint32_t *vt_20324E8 = &off_20324E8;
+  uint32_t *vt_20324A8 = (uint32_t *)((char *)&off_20324E8 - 0x40);
+  uint32_t *vt_2032468 = (uint32_t *)((char *)&off_20324E8 - 0x80);
+
+  uint32_t srcBytes = glitch::video::pixel_format::computeSizeInBytes(srcFmt, texW, texH, (int)texD);
+  uint32_t lvl0Bytes = G4_VCALL<uint32_t>(tex, 0x1C, 0);
+  if ( srcBytes != lvl0Bytes )
+  {
+    policy[0] = (uint32_t)(uintptr_t)vt_20324E8;
+    policy[1] = (uint32_t)sub_4EBDC0(srcBytes);
+    policy[2] = (uint32_t)(uintptr_t)(vt_20324E8 + 6);
+    policy[3] = (uint32_t)(uintptr_t)tex;
+  }
+  else if ( canMapWhole )
+  {
+    policy[0] = (uint32_t)(uintptr_t)vt_2032468;
+    policy[1] = 0;
+    policy[2] = (uint32_t)(uintptr_t)(vt_2032468 + 6);
+    policy[3] = (uint32_t)(uintptr_t)tex;
+    if ( *(uint8_t *)(texInfo + 0x2D) != 0 )
+      unmapTex();
+    policy[4] = (uint32_t)mapWhole();
+  }
+  else
+  {
+    policy[0] = (uint32_t)(uintptr_t)vt_20324A8;
+    policy[1] = 0;
+    policy[2] = (uint32_t)(uintptr_t)(vt_20324A8 + 6);
+    policy[3] = (uint32_t)(uintptr_t)tex;
+  }
+
+  int faces = ((*(uint32_t *)(texInfo + 0x24) & 7u) == 3u) ? 6 : 1;
+  int remaining = ((int)range[1] - (int)range[0]) * faces;
+  int ok = 1;
+  uint32_t face = 0;
+  uint8_t mip = 0;
+  while ( G4_VCALL<uint8_t>(reader, 0x14, policy, &face, &mip) != 0 )
+  {
+    if ( remaining == 0 )
+    {
+      int file = *(int *)(reader + 4);
+      glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: corrupt reader"), G4_VCALL<int>(file, 40));
+      ok = 0;
+      break;
+    }
+    int mw = texW >> mip;
+    if ( mw <= 0 ) mw = 1;
+    int mh = texH >> mip;
+    if ( mh <= 0 ) mh = 1;
+    uint32_t md = texD >> mip;
+    if ( md == 0 ) md = 1;
+    uint32_t totalRows = md * (uint32_t)mh;
+    void *dstBuf = (void *)(uintptr_t)G4_VCALL<int>(&policy[2], 8, face, (uint32_t)mip);
+    void *srcBuf = (void *)(uintptr_t)policy[1];
+    if ( needSwap != 0 )
+    {
+      uint32_t sz = glitch::video::pixel_format::computeSizeInBytes(srcFmt, mw, (int)totalRows);
+      glitch::video::pixel_format::swapBytes(srcFmt, (unsigned int)(uintptr_t)srcBuf, (int)sz, (char)*(uint8_t *)(reader + 23), (unsigned int)(uintptr_t)srcBuf);
+    }
+    uint32_t dstPitch = G4_VCALL<uint32_t>(tex, 0x24, (uint32_t)mip);
+    if ( (uint8_t)glitch::video::pixel_format::convert(
+           (int)srcFmt,
+           (char *)srcBuf,
+           0,
+           (int)dstFmt,
+           (char *)dstBuf,
+           dstPitch,
+           mw,
+           (int)totalRows,
+           (char)flipY,
+           0) == 0 )
+    {
+      ok = 0;
+      break;
+    }
+    --remaining;
+  }
+  if ( ok && remaining != 0 )
+  {
+    int file = *(int *)(reader + 4);
+    glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: read error"), G4_VCALL<int>(file, 40));
+    ok = 0;
+  }
+  G4_VCALL<void>(policy, 4);
+  restoreCtx();
+  return ok;
+}
+
+int glitch::video::IImageLoader::loadData(void *reader, uint32_t *texDesc, void *texture)
+{
+  return g4_IImageLoader_loadData(reader, texDesc, texture);
+}
+
+// ----------------------------------------------------------------------------
+// Function: glitch::video::CImageLoaderKTX::loadTextureData  (binary VA: 0xe397f0)
 // Original: glitch::video::CImageLoaderKTX::loadTextureData
 // ----------------------------------------------------------------------------
 int glitch::video::CImageLoaderKTX::loadTextureData(int a1, int a2, uint32_t *a3, int a4)
 {
+  (void)a1;
   int Data;
   int v6;
   int v7;
   uint32_t v8[2];
-  uint32_t v9[9];
-  char v10;
-  char v11;
-  uint32_t s1[3];
-  char v13;
-  int v14;
+  uint32_t v9[10];
+  uint32_t s1[16];
 
   Data = 0;
   G4_VCALL<void>(a2, 24, 0, 0);
   if ( G4_VCALL<int>(a2, 12, s1, 64) == 64
     && memcmp(s1, &glitch::video::detail::KTXFileIdentifier, 0xCu) == 0
     && (uint8_t)sub_E02870(a2, s1) != 0
-    && G4_VCALL<uint8_t>(a2, 24, v14, 1) != 0 )
+    && G4_VCALL<uint8_t>(a2, 24, (int)s1[15], 1) != 0 )
   {
     v6 = a3[6];
     v7 = a3[5];
     v8[0] = a3[4];
     v8[1] = v7;
-    glitch::video::IImageLoader::IDataReader::Construct((int)(uintptr_t)(v9), a2, v8, v6, 0, v13 == 1, 0);
+    memset(v9, 0, sizeof(v9));
+    glitch::video::IImageLoader::IDataReader::Construct((int)(uintptr_t)(v9), a2, v8, v6, 0, ((char)(s1[3] & 0xFFu)) == 1, 0);
     v9[7] = (uint32_t)(uintptr_t)(s1);
     v9[8] = 0;
-    v10 = 0;
-    v11 = 0;
+    ((uint8_t *)v9)[36] = 0;
+    ((uint8_t *)v9)[37] = 0;
     v9[0] = ((uint32_t)(uintptr_t)&off_2080B28);
-    Data = glitch::video::IImageLoader::loadData(v9, a3, a4);
+    Data = g4_IImageLoader_loadData(v9, a3, (void *)(uintptr_t)a4);
     v9[0] = ((uint32_t)(uintptr_t)&off_2080B28);
     glitch::video::IImageLoader::IDataReader::Destroy((glitch::video::IImageLoader::IDataReader::Self *)v9);
   }
   return Data;
+}
+
+// ----------------------------------------------------------------------------
+// Function: glitch::video::CImageLoaderTGA::loadTextureData  (binary VA: 0xe38f70)
+// Original: glitch::video::CImageLoaderTGA::loadTextureData
+// ----------------------------------------------------------------------------
+extern "C" int g4_CImageLoaderTGA_loadTextureData(int a1, int a2, uint32_t *a3, int a4)
+{
+  (void)a1;
+  if ( G4_VCALL<uint8_t>(a2, 24, 0, 0) == 0 )
+    return 0;
+  uint8_t hdr[18];
+  if ( G4_VCALL<int>(a2, 12, hdr, 18) != 18 )
+    return 0;
+  if ( hdr[0] != 0 )
+    G4_VCALL<void>(a2, 24, (int)hdr[0], 1);
+  uint8_t imgType = hdr[2];
+  if ( (uint8_t)(imgType - 2) > 1u && imgType != 10 )
+  {
+    int fname = G4_VCALL<int>(a2, 40);
+    glitch::os::Printer::log((int)(uintptr_t)("Unsupported TGA file type"), fname, 3);
+    return 0;
+  }
+  uint16_t w = 0, h = 0, cmLen = 0;
+  memcpy(&w, hdr + 12, 2);
+  memcpy(&h, hdr + 14, 2);
+  memcpy(&cmLen, hdr + 5, 2);
+  if ( w != a3[4] || h != a3[5] )
+  {
+    int fname = G4_VCALL<int>(a2, 40);
+    glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: TGA Format does not support image scaling"), fname);
+    return 0;
+  }
+  if ( hdr[1] != 0 )
+  {
+    if ( G4_VCALL<uint8_t>(a2, 24, (int)(hdr[7] >> 3) * (int)cmLen, 1) == 0 )
+      return 0;
+  }
+  volatile int32_t *memFile = nullptr;
+  int readFile = a2;
+  if ( imgType == 10 )
+  {
+    signed int decompSize = 0;
+    int buf = sub_DFE1D0(a2, w, h, hdr[16], &decompSize);
+    int fname = G4_VCALL<int>(a2, 40);
+    memFile = (volatile int32_t *)opNew(0x24u);
+    glitch::io::CMemoryReadFile::Construct(
+      (glitch::io::CMemoryReadFile::Self *)memFile,
+      (const void *)(uintptr_t)buf,
+      decompSize,
+      (const char *)(uintptr_t)fname,
+      true,
+      false);
+    if ( memFile != nullptr )
+      __sync_add_and_fetch(memFile + 1, 1u);
+    readFile = (int)(uintptr_t)memFile;
+  }
+  uint8_t reader[44];
+  char flipY = (hdr[17] & 0x20u) == 0 ? 1 : 0;
+  glitch::video::IImageLoader::CPackedContiguousMipmapChainDataReader::Construct(
+    (int)(uintptr_t)reader,
+    readFile,
+    (int)(uintptr_t)a3,
+    flipY,
+    1);
+  int ok = g4_IImageLoader_loadData(reader, a3, (void *)(uintptr_t)a4);
+  *(uint32_t *)reader = ((uint32_t)(uintptr_t)&off_2080828);
+  glitch::video::IImageLoader::IDataReader::Destroy((glitch::video::IImageLoader::IDataReader::Self *)reader);
+  if ( memFile != nullptr )
+    sub_5459C0(memFile);
+  return ok;
+}
+
+// ----------------------------------------------------------------------------
+// Function: glitch::video::CImageLoaderPVR::loadTextureData  (binary VA: 0xe39220)
+// Original: glitch::video::CImageLoaderPVR::loadTextureData
+// ----------------------------------------------------------------------------
+extern "C" int g4_CImageLoaderPVR_loadTextureData(int a1, int a2, uint32_t *a3, int a4)
+{
+  (void)a1;
+  uint32_t hdr[13];
+  G4_VCALL<void>(a2, 24, 0, 0);
+  if ( G4_VCALL<int>(a2, 12, hdr, 52) != 52 )
+    return 0;
+  if ( memcmp(&hdr[11], "PVR!", 4u) != 0 || hdr[0] != 52 )
+    return 0;
+  unsigned int flags = hdr[4];
+  unsigned int mips = hdr[3];
+  if ( (flags & 0x100u) != 0 && mips == 0 )
+    return 0;
+  if ( (flags & 0x1000u) != 0 && hdr[12] != 6 )
+    return 0;
+  if ( (flags & 0x100u) != 0 )
+  {
+    unsigned int depth = ((flags & 0x4000u) != 0) ? hdr[12] : 1u;
+    unsigned int mipCount = glitch::video::pixel_format::getMipmapCount(
+      (glitch::video::pixel_format::Self *)(uintptr_t)hdr[2],
+      hdr[1],
+      depth);
+    if ( mipCount != mips + 1 )
+    {
+      int fname = G4_VCALL<int>(a2, 40);
+      glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: incomplete mipmap chain not supported"), fname);
+      return 0;
+    }
+  }
+  uint8_t reader[44];
+  glitch::video::IImageLoader::CPackedContiguousMipmapChainDataReader::Construct(
+    (int)(uintptr_t)reader,
+    a2,
+    (int)(uintptr_t)a3,
+    0,
+    1);
+  int ok = g4_IImageLoader_loadData(reader, a3, (void *)(uintptr_t)a4);
+  *(uint32_t *)reader = ((uint32_t)(uintptr_t)&off_2080828);
+  glitch::video::IImageLoader::IDataReader::Destroy((glitch::video::IImageLoader::IDataReader::Self *)reader);
+  return ok;
+}
+
+// ----------------------------------------------------------------------------
+// Function: glitch::video::CImageLoaderPng::loadTextureData  (binary VA: 0xe393c0)
+// Original: glitch::video::CImageLoaderPng::loadTextureData
+// ----------------------------------------------------------------------------
+extern "C" int g4_CImageLoaderPng_loadTextureData(int a1, int a2, uint32_t *a3, int a4)
+{
+  (void)a1;
+  uint32_t *png_ptr = (uint32_t *)png_create_read_struct((char *)"1.4.4", 0, (int)(uintptr_t)&sub_DFD780, 0);
+  uint32_t *info_ptr = nullptr;
+  if ( G4_VCALL<uint8_t>(a2, 24, 0, 0) != 0 )
+  {
+    if ( png_ptr == nullptr )
+    {
+      int fname = G4_VCALL<int>(a2, 40);
+      glitch::os::Printer::logf(3, (int)(uintptr_t)("LOAD PNG \"%s\": Internal PNG create read struct failure"), fname);
+    }
+    else
+    {
+      info_ptr = (uint32_t *)png_create_info_struct((int)(uintptr_t)png_ptr);
+      if ( info_ptr == nullptr )
+      {
+        int fname = G4_VCALL<int>(a2, 40);
+        glitch::os::Printer::logf(3, (int)(uintptr_t)("LOAD PNG \"%s\": Internal PNG create info struct failure"), fname);
+      }
+      else
+      {
+        png_set_read_fn(png_ptr, a2, reinterpret_cast<void (*)(int, void *, size_t)>(&glitch::video::user_read_data_fcn));
+      }
+    }
+  }
+  int ok = 0;
+  if ( png_ptr != nullptr )
+  {
+    if ( info_ptr != nullptr )
+    {
+      struct __jmp_buf_tag *env = (struct __jmp_buf_tag *)png_set_longjmp_fn(
+        (int)(uintptr_t)png_ptr,
+        static_cast<void (*)(struct __jmp_buf_tag *, int)>(&longjmp),
+        40);
+      if ( setjmp(*reinterpret_cast<jmp_buf *>(env)) == 0 )
+      {
+        png_read_info((int)(uintptr_t)png_ptr, (int)(uintptr_t)info_ptr);
+        uint32_t w = 0, h = 0;
+        png_get_IHDR((int)(uintptr_t)png_ptr, (int)(uintptr_t)info_ptr, &w, &h, nullptr, nullptr, nullptr, nullptr, nullptr);
+        if ( w != a3[4] || h != a3[5] )
+        {
+          int fname = G4_VCALL<int>(a2, 40);
+          glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: PNG Format does not support image scaling"), fname);
+        }
+        else
+        {
+          uint8_t reader[40];
+          glitch::video::IImageLoader::IDataReader::Construct(
+            (int)(uintptr_t)reader,
+            a2,
+            a3 + 4,
+            1,
+            0,
+            0,
+            0);
+          *(uint32_t *)reader = ((uint32_t)(uintptr_t)&off_2080B68);
+          *(uint32_t *)(reader + 28) = (uint32_t)(uintptr_t)a3;
+          *(uint32_t *)(reader + 32) = (uint32_t)(uintptr_t)png_ptr;
+          reader[36] = 0;
+          uint32_t bit_depth = 0, color_type = 0;
+          png_get_IHDR((int)(uintptr_t)png_ptr, (int)(uintptr_t)info_ptr, nullptr, nullptr, &bit_depth, &color_type, nullptr, nullptr, nullptr);
+          if ( png_get_valid((int)(uintptr_t)png_ptr, (int)(uintptr_t)info_ptr, 0x10) != 0 )
+            png_set_tRNS_to_alpha((int)(uintptr_t)png_ptr);
+          if ( bit_depth == 16 )
+          {
+            png_set_strip_16((int)(uintptr_t)png_ptr);
+          }
+          else if ( (int)bit_depth <= 7 )
+          {
+            if ( color_type == 0 || color_type == 4 )
+              png_set_expand_gray_1_2_4_to_8((int)(uintptr_t)png_ptr);
+            else
+              png_set_packing((int)(uintptr_t)png_ptr);
+          }
+          if ( color_type == 3 )
+            png_set_palette_to_rgb((int)(uintptr_t)png_ptr);
+          if ( a3[1] == 13u )
+            png_set_swap_alpha((int)(uintptr_t)png_ptr);
+          png_read_update_info((int)(uintptr_t)png_ptr, (int)(uintptr_t)info_ptr);
+          struct __jmp_buf_tag *env2 = (struct __jmp_buf_tag *)png_set_longjmp_fn(
+            (int)(uintptr_t)png_ptr,
+            static_cast<void (*)(struct __jmp_buf_tag *, int)>(&longjmp),
+            40);
+          if ( setjmp(*reinterpret_cast<jmp_buf *>(env2)) == 0 )
+            ok = g4_IImageLoader_loadData(reader, a3, (void *)(uintptr_t)a4);
+          *(uint32_t *)reader = ((uint32_t)(uintptr_t)&off_2080B68);
+          glitch::video::IImageLoader::IDataReader::Destroy((glitch::video::IImageLoader::IDataReader::Self *)reader);
+        }
+      }
+    }
+    png_destroy_read_struct(&png_ptr, info_ptr != nullptr ? &info_ptr : nullptr, nullptr);
+  }
+  return ok;
+}
+
+// ----------------------------------------------------------------------------
+// Function: glitch::video::CImageLoaderJPG::loadTextureData  (binary VA: 0xe39990)
+// Original: glitch::video::CImageLoaderJPG::loadTextureData
+// ----------------------------------------------------------------------------
+extern "C" int g4_CImageLoaderJPG_loadTextureData(int a1, int a2, uint32_t *a3, int a4)
+{
+  (void)a1;
+  if ( G4_VCALL<uint8_t>(a2, 24, 0, 0) == 0 )
+    return 0;
+  alignas(16) glitch::core::Self *cinfo[160];
+  memset(cinfo, 0, sizeof(cinfo));
+  unsigned int fsize = (unsigned int)G4_VCALL<int>(a2, 32);
+  sub_DFF6E0((int)(uintptr_t)cinfo, a2, fsize);
+  int ok = 0;
+  if ( cinfo[150] != nullptr )
+  {
+    if ( (uint32_t)(uintptr_t)cinfo[7] != a3[4] || (uint32_t)(uintptr_t)cinfo[8] != a3[5] )
+    {
+      int fname = G4_VCALL<int>(a2, 40);
+      glitch::os::Printer::logf(3, (int)(uintptr_t)("loading %s: JPG Format does not support image scaling"), fname);
+    }
+    else
+    {
+      uint8_t reader[40];
+      glitch::video::IImageLoader::IDataReader::Construct(
+        (int)(uintptr_t)reader,
+        a2,
+        a3 + 4,
+        1,
+        0,
+        1,
+        0);
+      *(uint32_t *)reader = ((uint32_t)(uintptr_t)&off_2080AE8);
+      *(uint32_t *)(reader + 28) = (uint32_t)(uintptr_t)a3;
+      *(uint32_t *)(reader + 32) = (uint32_t)(uintptr_t)cinfo;
+      reader[36] = 0;
+      if ( (uint32_t)(uintptr_t)cinfo[9] != 1u )
+      {
+        cinfo[11] = (glitch::core::Self *)2;
+        cinfo[25] = (glitch::core::Self *)3;
+      }
+      *((uint8_t *)cinfo + 0x48) = 0;
+      if ( setjmp(*reinterpret_cast<jmp_buf *>((char *)cinfo + 560)) == 0 )
+        ok = g4_IImageLoader_loadData(reader, a3, (void *)(uintptr_t)a4);
+      *(uint32_t *)reader = ((uint32_t)(uintptr_t)&off_2080AE8);
+      glitch::video::IImageLoader::IDataReader::Destroy((glitch::video::IImageLoader::IDataReader::Self *)reader);
+    }
+  }
+  jpeg_destroy_decompress((int)(uintptr_t)cinfo);
+  if ( cinfo[159] != nullptr )
+    glitch::core::releaseProcessBuffer(cinfo[159]);
+  return ok;
+}
+
+// ----------------------------------------------------------------------------
+// Function: glitch::video::CImageLoaderDDS::loadTextureData  (binary VA: 0xe39b50)
+// Original: glitch::video::CImageLoaderDDS::loadTextureData
+// ----------------------------------------------------------------------------
+extern "C" int g4_CImageLoaderDDS_loadTextureData(int a1, int a2, uint32_t *a3, int a4)
+{
+  (void)a1;
+  uint32_t hdr[31];
+  G4_VCALL<void>(a2, 24, 4, 0);
+  if ( G4_VCALL<int>(a2, 12, hdr, 124) != (int)hdr[0] || hdr[18] != 32 )
+    return 0;
+  uint8_t reader[44];
+  glitch::video::IImageLoader::CPackedContiguousMipmapChainDataReader::Construct(
+    (int)(uintptr_t)reader,
+    a2,
+    (int)(uintptr_t)a3,
+    0,
+    1);
+  int ok = g4_IImageLoader_loadData(reader, a3, (void *)(uintptr_t)a4);
+  *(uint32_t *)reader = ((uint32_t)(uintptr_t)&off_2080828);
+  glitch::video::IImageLoader::IDataReader::Destroy((glitch::video::IImageLoader::IDataReader::Self *)reader);
+  return ok;
 }
 
 // ----------------------------------------------------------------------------

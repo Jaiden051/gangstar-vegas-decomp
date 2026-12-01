@@ -79,7 +79,11 @@ int hkpTypedBroadPhaseDispatcher::addPairs(int a1, uint32_t *a2, int a3, int a4)
     {
       while ( 1 )
       {
-        result = (*(int (**)(uint8_t *))(*(uint32_t *)a4 + 8))(v9);
+        uint32_t hA = a2[0];
+        uint32_t hB = a2[1];
+        uint32_t colA = hA + (uint32_t)(int32_t)(*(const int8_t *)(uintptr_t)(hA + 5u));
+        uint32_t colB = hB + (uint32_t)(int32_t)(*(const int8_t *)(uintptr_t)(hB + 5u));
+        result = (*(int (**)(uint8_t *, int, uint32_t, uint32_t))(*(uint32_t *)(uintptr_t)a4 + 8))(v9, a4, colA, colB);
         if ( v9[0] != 0 )
           break;
         --v8;
@@ -87,7 +91,7 @@ int hkpTypedBroadPhaseDispatcher::addPairs(int a1, uint32_t *a2, int a3, int a4)
         if ( v8 == -1 )
           return result;
       }
-      v6 = *(uint32_t *)(a1 + 4 * (*(char *)(a2[1] + 4) + 8 * *(char *)(*a2 + 4)));
+      v6 = *(uint32_t *)(a1 + 4 * (*(const int8_t *)(a2[1] + 4) + 8 * *(const int8_t *)(*a2 + 4)));
       v7 = a2;
       a2 += 2;
       result = G4_VCALL<int>(v6, 8, v7);
@@ -115,7 +119,7 @@ int hkpTypedBroadPhaseDispatcher::removePairs(int a1, uint32_t *a2, int a3)
     do
     {
       --v3;
-      v5 = *(uint32_t *)(a1 + 4 * (*(char *)(a2[1] + 4) + 8 * *(char *)(*a2 + 4)));
+      v5 = *(uint32_t *)(a1 + 4 * (*(const int8_t *)(a2[1] + 4) + 8 * *(const int8_t *)(*a2 + 4)));
       v7 = a2;
       a2 += 2;
       result = G4_VCALL<int>(v5, 12, v7);

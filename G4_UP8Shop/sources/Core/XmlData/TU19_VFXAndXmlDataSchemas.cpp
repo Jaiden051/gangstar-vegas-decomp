@@ -52084,7 +52084,7 @@ void sub_AF8C90(uint32_t *a1, uint32_t *a2)
       v5 = (uint32_t *)(a1[3] + v3);
       if ( (uintptr_t)(v4) < 0x10000u && ((uintptr_t)(v4) & 1) != 0 )
         v4 = *(void (**)(int *))((char *)v4 + *v5 - 1);
-      v4(&v10);
+      ((void (*)(int *, uint32_t *))v4)(&v10, v5);
       *v2 = v10;
       v2[1] = v11;
       v2[2] = v12;
@@ -52096,7 +52096,7 @@ void sub_AF8C90(uint32_t *a1, uint32_t *a2)
       if ( v6 != nullptr )
       {
         v7 = (uint32_t *)(a1[5] + v3);
-        if ( ((uint8_t)(uintptr_t)(v6) & 1) != 0 )
+        if ( (uintptr_t)(v6) < 0x10000u && ((uintptr_t)(v6) & 1) != 0 )
           v6 = *(char **)&v6[*v7 - 1];
         ((void (*)(uint32_t *, uint32_t *, int, int, int, int, int))v6)(v7, a2, v8, v9, v10, v11, v12);
       }
@@ -52125,7 +52125,7 @@ int sub_AF8D20(uint32_t *a1, int a2)
     if ( v4 != nullptr )
     {
       v5 = (uint32_t *)(a1[15] + v3);
-      if ( ((uint8_t)(uintptr_t)(v4) & 1) != 0 )
+      if ( (uintptr_t)(v4) < 0x10000u && ((uintptr_t)(v4) & 1) != 0 )
         v4 = *(char **)&v4[*v5 - 1];
       return ((int (*)(uint32_t *, int, uint32_t))v4)(v5, a2, a1[16]);
     }
@@ -52135,7 +52135,7 @@ int sub_AF8D20(uint32_t *a1, int a2)
       if ( v6 != nullptr )
       {
         v7 = (uint32_t *)(a1[13] + v3);
-        if ( ((uint8_t)(uintptr_t)(v6) & 1) != 0 )
+        if ( (uintptr_t)(v6) < 0x10000u && ((uintptr_t)(v6) & 1) != 0 )
           v6 = *(char **)&v6[*v7 - 1];
         return ((int (*)(uint32_t *, int))v6)(v7, a2);
       }
@@ -52190,7 +52190,7 @@ void sub_AF8DA0(uint32_t *a1, uint32_t *a2)
       v5 = (uint32_t *)(a1[3] + v3);
       if ( (uintptr_t)(v4) < 0x10000u && ((uintptr_t)(v4) & 1) != 0 )
         v4 = *(void (**)(int *))((char *)v4 + *v5 - 1);
-      v4(&v10);
+      ((void (*)(int *, uint32_t *))v4)(&v10, v5);
       *v2 = v10;
       v2[1] = v11;
       v2[2] = v12;
@@ -52201,7 +52201,7 @@ void sub_AF8DA0(uint32_t *a1, uint32_t *a2)
       if ( v6 != nullptr )
       {
         v7 = (uint32_t *)(a1[5] + v3);
-        if ( ((uint8_t)(uintptr_t)(v6) & 1) != 0 )
+        if ( (uintptr_t)(v6) < 0x10000u && ((uintptr_t)(v6) & 1) != 0 )
           v6 = *(char **)&v6[*v7 - 1];
         ((void (*)(uint32_t *, uint32_t *, int, int, int, int, int))v6)(v7, a2, v8, v9, v10, v11, v12);
       }
@@ -52853,7 +52853,7 @@ void sub_AF9540(uint32_t *a1, int a2)
       v4 = (uint32_t *)(a1[3] + v2);
       if ( (uintptr_t)(v3) < 0x10000u && ((uintptr_t)(v3) & 1) != 0 )
         v3 = *(void (**)(int *))((char *)v3 + *v4 - 1);
-      v3(&v7);
+      ((void (*)(int *, uint32_t *))v3)(&v7, v4);
       g4_std::string::assign_str(a2, &v7);
       g4_std::string::Destroy(&v7);
     }
@@ -52863,7 +52863,7 @@ void sub_AF9540(uint32_t *a1, int a2)
       if ( v5 != nullptr )
       {
         v6 = (uint32_t *)(a1[5] + v2);
-        if ( ((uint8_t)(uintptr_t)(v5) & 1) != 0 )
+        if ( (uintptr_t)(v5) < 0x10000u && ((uintptr_t)(v5) & 1) != 0 )
           v5 = *(char **)&v5[*v6 - 1];
         ((void (*)(uint32_t *, int))v5)(v6, a2);
       }
@@ -52899,7 +52899,7 @@ void sub_AF95E0(uint32_t *a1, int a2)
       v4 = (uint32_t *)(a1[3] + v2);
       if ( (uintptr_t)(v3) < 0x10000u && ((uintptr_t)(v3) & 1) != 0 )
         v3 = *(void (**)(int *))((char *)v3 + *v4 - 1);
-      v3(&v7);
+      ((void (*)(int *, uint32_t *))v3)(&v7, v4);
       g4_std::string::assign_str(a2, &v7);
       g4_std::string::Destroy(&v7);
     }
@@ -52909,7 +52909,7 @@ void sub_AF95E0(uint32_t *a1, int a2)
       if ( v5 != nullptr )
       {
         v6 = (uint32_t *)(a1[5] + v2);
-        if ( ((uint8_t)(uintptr_t)(v5) & 1) != 0 )
+        if ( (uintptr_t)(v5) < 0x10000u && ((uintptr_t)(v5) & 1) != 0 )
           v5 = *(char **)&v5[*v6 - 1];
         ((void (*)(uint32_t *, int))v5)(v6, a2);
       }
@@ -52945,7 +52945,7 @@ void sub_AF9680(uint32_t *a1, int a2)
       v4 = (uint32_t *)(a1[3] + v2);
       if ( (uintptr_t)(v3) < 0x10000u && ((uintptr_t)(v3) & 1) != 0 )
         v3 = *(void (**)(int *))((char *)v3 + *v4 - 1);
-      v3(&v7);
+      ((void (*)(int *, uint32_t *))v3)(&v7, v4);
       g4_std::string::assign_str(a2, &v7);
       g4_std::string::Destroy(&v7);
     }
@@ -52955,7 +52955,7 @@ void sub_AF9680(uint32_t *a1, int a2)
       if ( v5 != nullptr )
       {
         v6 = (uint32_t *)(a1[5] + v2);
-        if ( ((uint8_t)(uintptr_t)(v5) & 1) != 0 )
+        if ( (uintptr_t)(v5) < 0x10000u && ((uintptr_t)(v5) & 1) != 0 )
           v5 = *(char **)&v5[*v6 - 1];
         ((void (*)(uint32_t *, int))v5)(v6, a2);
       }
@@ -52991,7 +52991,7 @@ void sub_AF9720(uint32_t *a1, int a2)
       v4 = (uint32_t *)(a1[3] + v2);
       if ( (uintptr_t)(v3) < 0x10000u && ((uintptr_t)(v3) & 1) != 0 )
         v3 = *(void (**)(int *))((char *)v3 + *v4 - 1);
-      v3(&v7);
+      ((void (*)(int *, uint32_t *))v3)(&v7, v4);
       g4_std::string::assign_str(a2, &v7);
       g4_std::string::Destroy(&v7);
     }
@@ -53001,7 +53001,7 @@ void sub_AF9720(uint32_t *a1, int a2)
       if ( v5 != nullptr )
       {
         v6 = (uint32_t *)(a1[5] + v2);
-        if ( ((uint8_t)(uintptr_t)(v5) & 1) != 0 )
+        if ( (uintptr_t)(v5) < 0x10000u && ((uintptr_t)(v5) & 1) != 0 )
           v5 = *(char **)&v5[*v6 - 1];
         ((void (*)(uint32_t *, int))v5)(v6, a2);
       }
@@ -53037,7 +53037,7 @@ void sub_AF97C0(uint32_t *a1, int a2)
       v4 = (uint32_t *)(a1[3] + v2);
       if ( (uintptr_t)(v3) < 0x10000u && ((uintptr_t)(v3) & 1) != 0 )
         v3 = *(void (**)(int *))((char *)v3 + *v4 - 1);
-      v3(&v7);
+      ((void (*)(int *, uint32_t *))v3)(&v7, v4);
       g4_std::string::assign_str(a2, &v7);
       g4_std::string::Destroy(&v7);
     }
@@ -53047,7 +53047,7 @@ void sub_AF97C0(uint32_t *a1, int a2)
       if ( v5 != nullptr )
       {
         v6 = (uint32_t *)(a1[5] + v2);
-        if ( ((uint8_t)(uintptr_t)(v5) & 1) != 0 )
+        if ( (uintptr_t)(v5) < 0x10000u && ((uintptr_t)(v5) & 1) != 0 )
           v5 = *(char **)&v5[*v6 - 1];
         ((void (*)(uint32_t *, int))v5)(v6, a2);
       }
@@ -53083,7 +53083,7 @@ void sub_AF9860(uint32_t *a1, int a2)
       v4 = (uint32_t *)(a1[3] + v2);
       if ( (uintptr_t)(v3) < 0x10000u && ((uintptr_t)(v3) & 1) != 0 )
         v3 = *(void (**)(int *))((char *)v3 + *v4 - 1);
-      v3(&v7);
+      ((void (*)(int *, uint32_t *))v3)(&v7, v4);
       g4_std::string::assign_str(a2, &v7);
       g4_std::string::Destroy(&v7);
     }
@@ -53093,7 +53093,7 @@ void sub_AF9860(uint32_t *a1, int a2)
       if ( v5 != nullptr )
       {
         v6 = (uint32_t *)(a1[5] + v2);
-        if ( ((uint8_t)(uintptr_t)(v5) & 1) != 0 )
+        if ( (uintptr_t)(v5) < 0x10000u && ((uintptr_t)(v5) & 1) != 0 )
           v5 = *(char **)&v5[*v6 - 1];
         ((void (*)(uint32_t *, int))v5)(v6, a2);
       }
@@ -53129,7 +53129,7 @@ void sub_AF9900(uint32_t *a1, int a2)
       v4 = (uint32_t *)(a1[3] + v2);
       if ( (uintptr_t)(v3) < 0x10000u && ((uintptr_t)(v3) & 1) != 0 )
         v3 = *(void (**)(int *))((char *)v3 + *v4 - 1);
-      v3(&v7);
+      ((void (*)(int *, uint32_t *))v3)(&v7, v4);
       g4_std::string::assign_str(a2, &v7);
       g4_std::string::Destroy(&v7);
     }
@@ -53139,7 +53139,7 @@ void sub_AF9900(uint32_t *a1, int a2)
       if ( v5 != nullptr )
       {
         v6 = (uint32_t *)(a1[5] + v2);
-        if ( ((uint8_t)(uintptr_t)(v5) & 1) != 0 )
+        if ( (uintptr_t)(v5) < 0x10000u && ((uintptr_t)(v5) & 1) != 0 )
           v5 = *(char **)&v5[*v6 - 1];
         ((void (*)(uint32_t *, int))v5)(v6, a2);
       }

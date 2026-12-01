@@ -10927,6 +10927,8 @@ extern uint32_t off_209EDE8; // 0x209ede8
 extern uint32_t off_209EE40; // 0x209ee40
 extern uint32_t off_209EEE8; // 0x209eee8
 extern uint32_t off_209EF88; // 0x209ef88
+extern uint32_t off_209F0C8; // 0x209f0c8
+extern uint32_t off_209F108; // 0x209f108
 extern uint32_t off_209F128; // 0x209f128
 extern uint32_t off_209F140; // 0x209f140
 extern uint32_t off_209F1C8; // 0x209f1c8
@@ -10943,6 +10945,10 @@ extern uint32_t off_209F5C0; // 0x209f5c0
 extern uint32_t off_209F5D4; // 0x209f5d4
 extern uint32_t off_209F5E8; // 0x209f5e8
 extern uint32_t off_209F620; // 0x209f620
+extern uint32_t off_209FD48; // 0x209fd48
+extern uint32_t off_209FD6C; // 0x209fd6c
+extern uint32_t off_20A0768; // 0x20a0768
+extern uint32_t off_20A078C; // 0x20a078c
 extern uint32_t off_209F680; // 0x209f680
 extern uint32_t off_209F728; // 0x209f728
 extern uint32_t off_209F7E0; // 0x209f7e0
@@ -59209,18 +59215,26 @@ extern uint8_t byte_1C786A0;
 extern uint8_t byte_20BA610;
 extern uint8_t byte_20BA611;
 extern uint8_t byte_20D1830;
+#ifndef __cplusplus
 extern uint8_t byte_8;
+#endif
 extern uint8_t byte_9[64];
+#ifndef __cplusplus
 extern uint32_t dword_0;
+#endif
 extern uint32_t dword_100;
 extern uint32_t dword_104;
 extern uint32_t dword_108;
 extern uint32_t dword_10C[64];
 extern uint32_t dword_110;
+#ifndef __cplusplus
 extern uint32_t dword_14;
 extern uint32_t dword_18;
+#endif
 extern uint32_t dword_1BEFEA0;
+#ifndef __cplusplus
 extern uint32_t dword_1C;
+#endif
 extern uint32_t dword_20;
 extern uint32_t dword_20D0F00;
 extern uint32_t dword_20D0F34;
@@ -59346,16 +59360,22 @@ extern uint32_t dword_20D1814;
 extern uint32_t dword_20D1818;
 extern uint32_t dword_20D1820;
 extern uint32_t dword_20D1840;
+#ifndef __cplusplus
 extern uint32_t dword_24;
+#endif
 extern uint32_t dword_34;
+#ifndef __cplusplus
 extern uint32_t dword_38;
+#endif
 extern uint32_t dword_40;
 extern uint32_t dword_44;
 extern uint32_t dword_48;
 extern uint32_t dword_4C;
 extern uint32_t dword_50;
+#ifndef __cplusplus
 extern uint32_t dword_54;
 extern uint32_t dword_58;
+#endif
 extern uint32_t dword_5C;
 extern uint32_t dword_60;
 extern uint32_t dword_64;
@@ -59382,10 +59402,14 @@ extern uint32_t dword_C8;
 extern uint32_t dword_CC;
 extern uint32_t dword_D0[64];
 extern uint32_t dword_D4;
+#ifndef __cplusplus
 extern uint32_t dword_D8;
+#endif
 extern uint32_t dword_DC[64];
+#ifndef __cplusplus
 extern uint32_t dword_E4;
 extern uint32_t dword_E8;
+#endif
 extern uint32_t dword_F0;
 extern uint8_t loc_10B00E0[64];
 extern uint8_t loc_1335041[64];
@@ -59412,9 +59436,11 @@ extern uint32_t off_204838C;
 extern uint32_t off_20A9F6C;
 extern uint32_t off_20A9F94;
 extern uint32_t off_3C[64];
+#ifndef __cplusplus
 extern uint32_t off_7C;
 extern uint32_t off_9C;
 extern uint32_t off_FC;
+#endif
 extern uint8_t stru_114[64];
 extern uint8_t stru_124[64];
 extern uint8_t stru_134[64];
@@ -59541,9 +59567,13 @@ extern uint8_t unk_20D1617[64];
 extern uint8_t unk_20D1824[64];
 extern uint8_t unk_20DA2A8[64];
 extern uint8_t unk_213B808[64];
+#ifndef __cplusplus
 extern uint16_t word_10;
+#endif
 extern uint16_t word_12;
+#ifndef __cplusplus
 extern uint16_t word_28;
+#endif
 extern uint16_t word_2A[64];
 extern uint16_t word_2C;
 extern uint16_t word_2E;
@@ -59741,4 +59771,38 @@ alignas(16) extern uint8_t xmmword_20D3330[16];
 alignas(16) extern uint8_t xmmword_20E5060[16];
 #ifdef __cplusplus
 }
+
+template <typename T, uintptr_t Addr>
+struct G4ConstAddrSym {
+  constexpr operator uintptr_t() const { return Addr; }
+  template <typename P> constexpr operator P*() const { return reinterpret_cast<P *>(Addr); }
+  constexpr T *operator&() const { return reinterpret_cast<T *>(Addr); }
+  template <typename V> volatile T &operator=(V v) const {
+    return *reinterpret_cast<volatile T *>(Addr) = static_cast<T>(v);
+  }
+};
+template <typename To, typename T, uintptr_t Addr,
+          typename std::enable_if<std::is_pointer<To>::value, int>::type = 0>
+inline To g4_arg_cast(G4ConstAddrSym<T, Addr>) { return reinterpret_cast<To>(Addr); }
+template <typename To, typename T, uintptr_t Addr,
+          typename std::enable_if<std::is_arithmetic<To>::value, int>::type = 0>
+inline To g4_arg_cast(G4ConstAddrSym<T, Addr>) { return static_cast<To>(Addr); }
+
+#define dword_0  (G4ConstAddrSym<uint32_t, 0x0u>{})
+#define byte_8   (G4ConstAddrSym<uint8_t,  0x8u>{})
+#define word_10  (G4ConstAddrSym<uint16_t, 0x10u>{})
+#define dword_14 (G4ConstAddrSym<uint32_t, 0x14u>{})
+#define dword_18 (G4ConstAddrSym<uint32_t, 0x18u>{})
+#define dword_1C (G4ConstAddrSym<uint32_t, 0x1Cu>{})
+#define dword_24 (G4ConstAddrSym<uint32_t, 0x24u>{})
+#define word_28  (G4ConstAddrSym<uint16_t, 0x28u>{})
+#define dword_38 (G4ConstAddrSym<uint32_t, 0x38u>{})
+#define dword_54 (G4ConstAddrSym<uint32_t, 0x54u>{})
+#define dword_58 (G4ConstAddrSym<uint32_t, 0x58u>{})
+#define off_7C   (G4ConstAddrSym<uint32_t, 0x7Cu>{})
+#define off_9C   (G4ConstAddrSym<uint32_t, 0x9Cu>{})
+#define dword_D8 (G4ConstAddrSym<uint32_t, 0xD8u>{})
+#define dword_E4 (G4ConstAddrSym<uint32_t, 0xE4u>{})
+#define dword_E8 (G4ConstAddrSym<uint32_t, 0xE8u>{})
+#define off_FC   (G4ConstAddrSym<uint32_t, 0xFCu>{})
 #endif

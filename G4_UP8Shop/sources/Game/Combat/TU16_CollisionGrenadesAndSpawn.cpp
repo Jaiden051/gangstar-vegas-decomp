@@ -22942,7 +22942,7 @@ void sub_8FA300(int a1)
   GameSpecificValues = (Json::Value::Self *)gaia::CrmManager::GetGameSpecificValues(Instance);
   if ( (uint8_t)Json::Value::isNull(GameSpecificValues) == 0 )
   {
-    Json::Value::getMemberNames((Json::Value::Self *)v10);
+    Json::Value::getMemberNames(0, (Json::Value::Self *)v10, (uint8_t *)GameSpecificValues);
     v2 = v10[0];
     v9 = (v10[1] - v10[0]) >> 2;
     if ( v9 > 0 )
@@ -23109,7 +23109,7 @@ void sub_8FA450(int *a1)
   v3 = &dest[Size];
   *((char *)v3) = 0;
   Json::Reader::parse((Json::Reader::Self *)v42, dest, v3, (Json::Value::Self *)v39, true);
-  Json::Value::getMemberNames((Json::Value::Self *)v38);
+  Json::Value::getMemberNames(0, (Json::Value::Self *)v38, (uint8_t *)v39);
   v4 = v38[0];
   v34 = (v38[1] - v38[0]) >> 2;
   if ( v34 > 0 )
@@ -32525,7 +32525,7 @@ void sub_909800(std::vector<int> *a1)
   GameSpecificValues = (Json::Value::Self *)gaia::CrmManager::GetGameSpecificValues(Instance);
   if ( (uint8_t)Json::Value::isNull(GameSpecificValues) == 0 )
   {
-    Json::Value::getMemberNames((Json::Value::Self *)v31);
+    Json::Value::getMemberNames(0, (Json::Value::Self *)v31, (uint8_t *)GameSpecificValues);
     v2 = v31[0];
     v22 = (v31[1] - v31[0]) >> 2;
     if ( v22 > 0 )

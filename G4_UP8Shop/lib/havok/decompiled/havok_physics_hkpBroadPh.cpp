@@ -172,4 +172,82 @@ uint32_t * hkpBroadphaseViewer::create(int a1)
     return nullptr;
 }
 
+// ----------------------------------------------------------------------------
+// Function: hkpBroadPhaseBorder::Construct  (binary VA: 0x172c090)
+// Original: hkpBroadPhaseBorder::hkpBroadPhaseBorder
+// ----------------------------------------------------------------------------
+int hkpBroadPhaseBorder::Construct(
+    hkpBroadPhaseBorder::Self *self,
+    hkpWorld::Self *world,
+    int behaviour,
+    int postSimulation)
+{
+  uint32_t v4;
+  uint32_t v5;
+  uint32_t *v6;
+  uint32_t minx, miny, minz, minw;
+  uint32_t maxx, maxy, maxz, maxw;
+  uint32_t *address;
+  alignas(16) uint32_t v28[8];
+
+  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209E888);
+  *((uint32_t *)self + 1) = (uint32_t)-65535;
+  *((uint32_t *)self + 2) = ((uint32_t)(uintptr_t)&off_209E8BC);
+  *((uint32_t *)self + 3) = ((uint32_t)(uintptr_t)&off_209E8D4);
+  *((uint32_t *)self + 4) = ((uint32_t)(uintptr_t)&off_209E8EC);
+  *((uint32_t *)self + 5) = (uint32_t)(uintptr_t)world;
+  *((uint32_t *)self + 12) = (uint32_t)behaviour;
+  *((uint32_t *)self + 14) = 0;
+  *((uint32_t *)self + 15) = 0;
+  *((uint32_t *)self + 16) = 0x80000000u;
+  *((uint8_t *)self + 52) = (uint8_t)postSimulation;
+  do
+  {
+    v5 = *((uint32_t *)self + 1);
+    v4 = v5 & 0xFFFF0000u;
+  }
+  while ( v5 != __sync_val_compare_and_swap((volatile int32_t *)self + 1, v5, v4 | (uint16_t)(v5 + 1)) );
+
+  hkpWorld::addWorldDeletionListener(
+    *((hkpWorld::Self **)self + 5),
+    (hkpWorldDeletionListener::Self *)((char *)self + 8));
+  hkpWorld::addWorldPostSimulationListener(
+    *((hkpWorld::Self **)self + 5),
+    (hkpWorldPostSimulationListener::Self *)((char *)self + 16));
+
+  v6 = *((uint32_t **)self + 5);
+  minx = v6[208];
+  miny = v6[209];
+  minz = v6[210];
+  minw = v6[211];
+  maxx = v6[212];
+  maxy = v6[213];
+  maxz = v6[214];
+  maxw = v6[215];
+
+  address = (uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
+
+  auto addBorderPhantom = [&](int slotOffset,
+                              uint32_t x0, uint32_t y0, uint32_t z0, uint32_t w0,
+                              uint32_t x1, uint32_t y1, uint32_t z1, uint32_t w1) -> hkpPhantom::Self *
+  {
+    v28[0] = x0; v28[1] = y0; v28[2] = z0; v28[3] = w0;
+    v28[4] = x1; v28[5] = y1; v28[6] = z1; v28[7] = w1;
+    uint32_t alloc = *(uint32_t *)(*address + 44);
+    hkpAabbPhantom::Self *p = (hkpAabbPhantom::Self *)(*(int (**)(uint32_t, int))(*(uint32_t *)(uintptr_t)alloc + 8))(alloc, 208);
+    hkpAabbPhantom::Construct(p, (const hkAabb::Self *)v28, 0u);
+    *((uint8_t *)p + 40) = 3;
+    hkpPhantom::addPhantomOverlapListener((hkpPhantom::Self *)p, (hkpPhantomOverlapListener::Self *)((char *)self + 12));
+    *((uint32_t *)self + slotOffset) = (uint32_t)(uintptr_t)p;
+    return hkpWorld::addPhantom(world, (hkpPhantom::Self *)p);
+  };
+
+  addBorderPhantom(6,  maxx, miny, minz, minw, maxx, maxy, maxz, maxw);
+  addBorderPhantom(7,  minx, miny, minz, minw, minx, maxy, maxz, maxw);
+  addBorderPhantom(8,  minx, maxy, minz, maxw, maxx, maxy, maxz, maxw);
+  addBorderPhantom(9,  minx, miny, minz, minw, maxx, miny, maxz, minw);
+  addBorderPhantom(10, minx, miny, maxz, maxw, maxx, maxy, maxz, maxw);
+  return (int)(uintptr_t)addBorderPhantom(11, minx, miny, minz, minw, maxx, maxy, minz, minw);
+}
+
 

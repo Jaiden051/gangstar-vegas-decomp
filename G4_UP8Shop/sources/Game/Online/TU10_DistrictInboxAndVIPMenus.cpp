@@ -10524,7 +10524,7 @@ void sub_787150(uint32_t *a1)
   GameSpecificValues = (Json::Value::Self *)gaia::CrmManager::GetGameSpecificValues(Instance);
   if ( (uint8_t)Json::Value::isNull(GameSpecificValues) == 0 )
   {
-    Json::Value::getMemberNames((Json::Value::Self *)&v12);
+    Json::Value::getMemberNames(0, (Json::Value::Self *)&v12, (uint8_t *)GameSpecificValues);
     v2 = v13;
     v3 = (char *)v12;
     v11 = (v13 - (char *)((uint8_t *)v12)) >> 2;
@@ -10643,7 +10643,7 @@ void sub_787280(uint32_t *a1)
   v3 = &dest[Size];
   *((char *)v3) = 0;
   Json::Reader::parse((Json::Reader::Self *)v21, dest, v3, (Json::Value::Self *)v18, true);
-  Json::Value::getMemberNames((Json::Value::Self *)&v16);
+  Json::Value::getMemberNames(0, (Json::Value::Self *)&v16, (uint8_t *)v18);
   v4 = v16;
   v13 = (v17 - (char *)((uint8_t *)v16)) >> 2;
   if ( v13 > 0 )
@@ -39959,7 +39959,7 @@ uint32_t * sub_7B3590(void *self, uint32_t *a2)
   sub_7ED240(v2 + 88, v2 + 2, (char *)v2[88]);
   sub_7E7EB0(v2 + 90, v2 + 2, "m_dbg_clearAllDebugVFX", v2, sub_78CD60, 0);
   v3 = *(uint32_t *)(sub_B97E00() + 16);
-  v29 = *(void (**)(uint32_t **, int, const char *, int, int, int, int, int, void *, uint32_t *, uint32_t, const char *, int, int, int, int, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *, uint32_t *))(*(uint32_t *)v3 + 96);
+  auto v29_fn = *(void (**)(uint32_t **, uint32_t, const char *, int))(*(uint32_t *)v3 + 96);
   if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
   {
     obj = &unk_20D4D80;
@@ -39971,51 +39971,7 @@ uint32_t * sub_7B3590(void *self, uint32_t *a2)
   if ( byte_20D4D84 == 0 )
     v4 = &unk_20D4D80;
   v5 = sub_5B9810((int)(uintptr_t)(v4));
-  v29(
-    &v42,
-    v3,
-    "empty",
-    v5,
-    v23,
-    v24,
-    v25,
-    v26,
-    obj,
-    v2 + 87,
-    (uint32_t)(uintptr_t)(v29),
-    "empty",
-    v31,
-    v32,
-    v33,
-    v34,
-    v35[0],
-    v35[1],
-    v35[2],
-    v35[3],
-    v36[0],
-    v36[1],
-    v36[2],
-    v36[3],
-    v37[0],
-    v37[1],
-    v37[2],
-    v37[3],
-    v38[0],
-    v38[1],
-    v38[2],
-    v38[3],
-    v39[0],
-    v39[1],
-    v39[2],
-    v39[3],
-    v40[0],
-    v40[1],
-    v40[2],
-    v40[3],
-    v41[0],
-    v41[1],
-    v41[2],
-    v41[3]);
+  v29_fn(&v42, v3, "empty", v5);
   v6 = nullptr;
   v44 = v42;
   if ( v42 != nullptr )
@@ -40081,10 +40037,10 @@ LABEL_32:
     goto LABEL_32;
 LABEL_13:
   v11 = sub_B97E00();
-  (*(void (**)(uint32_t **, uint32_t, g4_cxa_guard_t *, uint32_t))(**(uint32_t **)(v11 + 16) + 96))(
+  (*(void (**)(uint32_t **, uint32_t, const char *, uint32_t))(**(uint32_t **)(v11 + 16) + 96))(
     &v43,
     *(uint32_t *)(v11 + 16),
-    v30,
+    "empty",
     *(uint32_t *)(dword_20DDDB0 + 4));
   v12 = nullptr;
   v47 = v43;
@@ -46720,7 +46676,7 @@ void sub_7BCA40(int a1)
     GameSpecificValues = (Json::Value::Self *)gaia::CrmManager::GetGameSpecificValues(Instance);
     if ( (uint8_t)Json::Value::isNull(GameSpecificValues) == 0 )
     {
-      Json::Value::getMemberNames((Json::Value::Self *)&v13);
+      Json::Value::getMemberNames(0, (Json::Value::Self *)&v13, (uint8_t *)GameSpecificValues);
       v3 = v14;
       v4 = (char *)v13;
       v12 = (v14 - (char *)((uint8_t *)v13)) >> 2;
@@ -79111,7 +79067,7 @@ void sub_7E5910(uint32_t *a1, uint32_t *a2)
       v5 = (uint32_t *)(a1[3] + v3);
       if ( (uintptr_t)(v4) < 0x10000u && ((uintptr_t)(v4) & 1) != 0 )
         v4 = *(void (**)(int *))((char *)v4 + *v5 - 1);
-      v4(&v10);
+      ((void (*)(int *, uint32_t *))v4)(&v10, v5);
       *v2 = v10;
       v2[1] = v11;
       v2[2] = v12;
@@ -79122,7 +79078,7 @@ void sub_7E5910(uint32_t *a1, uint32_t *a2)
       if ( v6 != nullptr )
       {
         v7 = (uint32_t *)(a1[5] + v3);
-        if ( ((uint8_t)(uintptr_t)(v6) & 1) != 0 )
+        if ( (uintptr_t)(v6) < 0x10000u && ((uintptr_t)(v6) & 1) != 0 )
           v6 = *(char **)&v6[*v7 - 1];
         ((void (*)(uint32_t *, uint32_t *, int, int, int, int, int))v6)(v7, a2, v8, v9, v10, v11, v12);
       }

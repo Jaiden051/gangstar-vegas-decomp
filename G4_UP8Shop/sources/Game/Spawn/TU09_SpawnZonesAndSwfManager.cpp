@@ -23741,7 +23741,7 @@ void sub_736FE0(int a1)
   GameSpecificValues = (Json::Value::Self *)gaia::CrmManager::GetGameSpecificValues(Instance);
   if ( (uint8_t)Json::Value::isNull(GameSpecificValues) == 0 )
   {
-    Json::Value::getMemberNames((Json::Value::Self *)&v12);
+    Json::Value::getMemberNames(0, (Json::Value::Self *)&v12, (uint8_t *)GameSpecificValues);
     v2 = v13;
     v3 = (char *)v12;
     v11 = (v13 - (char *)((uint8_t *)v12)) >> 2;
