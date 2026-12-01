@@ -5723,23 +5723,19 @@ int gameswf::define_abc_loader(gameswf::Self *self, gameswf::Stream::Self *a2, g
       v9 = 0;
     }
   }
-  v11 = G4_VCALL<int>(a3, 8, 12, v16, v17, v18, v19, v20, v9, v21[0], v21[1], v21[2], v21[3], v22, v23, v24, v25);
+  // x86 0x109e200: abc_def(player, isMovieDefSub ? m->name(+0xf0) : *(String*)0xf0),
+  // read(in, m), then m->vcall(0x70)(&name, abc). The decomp passed the movie
+  // as the player and &a4 (a stack slot) as the name.
+  v11 = G4_VCALL<int>(a3, 8, 12);
   v12 = nullptr;
-  v27 = nullptr;
-  v26 = 176;
-  if ( v11 != 0 )
+  if ( (uint8_t)v11 != 0 )
     v12 = a3;
-  v13 = (gameswf::abc_def::Self *)opNew(v26);
-  v27 = (gameswf::Player::Self *)(a3);
-  v28 = (gameswf::MovieDefinitionSub::Self *)(v13);
-  gameswf::abc_def::Construct(v13, v27, (gameswf::MovieDefinitionSub::Self *)((char *)v12 + 240));
-  gameswf::abc_def::read(v28, self, a3);
-  result = G4_VCALL<int>(a3, 112, &a4, v28);
-  if ( (uint8_t)(uintptr_t)(a4) == 0xFF && (a8 & 0x1000000) != 0 )
-  {
-    v27 = a6;
-    return gameswf::free_internal(a7);
-  }
+  v13 = (gameswf::abc_def::Self *)opNew(0xB0u);
+  gameswf::abc_def::Construct(v13, (gameswf::Player::Self *)(uintptr_t)v9, (gameswf::MovieDefinitionSub::Self *)((char *)v12 + 240));
+  gameswf::abc_def::read(v13, self, a3);
+  result = G4_VCALL<int>(a3, 112, (uint32_t *)v21, v13);
+  if ( LOBYTE(v21[0]) == 0xFF && (v22 & 0x1000000) != 0 )
+    gameswf::free_internal((gameswf::Self *)(uintptr_t)v21[3]);
   return result;
 }
 

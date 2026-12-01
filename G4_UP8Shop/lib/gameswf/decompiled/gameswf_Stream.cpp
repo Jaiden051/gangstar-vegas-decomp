@@ -758,7 +758,7 @@ int gameswf::Stream::readStringWithLength(gameswf::Stream::Self *self, int a2, g
   *((uint32_t *)self + 8) = v7;
   v18 = v3;
   gameswf::Stream::align(self);
-  gameswf::File::readFully(*((gameswf::File::Self **)self + 1), *((void **)self + 7), a2);
+  gameswf::File::readFully(*((gameswf::File::Self **)self + 1), *((char **)self + 7), a2);
   *(uint8_t *)(*((uint32_t *)self + 7) + a2) = 0;
   v11 = *((uint32_t *)self + 8);
   v12 = *((uint32_t *)self + 7);
