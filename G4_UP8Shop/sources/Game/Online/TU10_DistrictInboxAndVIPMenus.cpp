@@ -61470,7 +61470,7 @@ LABEL_25:
       if ( v123 <= 2 )
       {
         v10 = (std::vector<std::vector<std::vector<int>>> *)v352;
-        sub_7CEB90(3 - v123, v352);
+        sub_7CEB90((std::vector<std::vector<std::vector<int>>> **)(v278 + 12), (const std::vector<std::vector<std::vector<int>>> *)(v261), 3 - v123, (std::vector<std::vector<std::vector<int>>> *)v352);
       }
       else
       {
@@ -61533,7 +61533,7 @@ LABEL_25:
         v153 = -1431655765 * ((v263 - *v280) >> 2);
         if ( v153 <= 8 )
         {
-          sub_7CEB90(9 - v153, v351);
+          sub_7CEB90((std::vector<std::vector<std::vector<int>>> **)(v280), (const std::vector<std::vector<std::vector<int>>> *)(v263), 9 - v153, (std::vector<std::vector<std::vector<int>>> *)v351);
         }
         else if ( v153 != 9 )
         {
@@ -61593,7 +61593,7 @@ LABEL_25:
         if ( v118 <= 6 )
         {
           v10 = (std::vector<std::vector<std::vector<int>>> *)v353;
-          sub_7CEB90(7 - v118, v353);
+          sub_7CEB90((std::vector<std::vector<std::vector<int>>> **)(v277 + 24), (const std::vector<std::vector<std::vector<int>>> *)(v260), 7 - v118, (std::vector<std::vector<std::vector<int>>> *)v353);
         }
         else
         {
@@ -61655,7 +61655,7 @@ LABEL_25:
         if ( v113 <= 5 )
         {
           v10 = (std::vector<std::vector<std::vector<int>>> *)v354;
-          sub_7CEB90(6 - v113, v354);
+          sub_7CEB90((std::vector<std::vector<std::vector<int>>> **)(v276 + 36), (const std::vector<std::vector<std::vector<int>>> *)(v259), 6 - v113, (std::vector<std::vector<std::vector<int>>> *)v354);
         }
         else
         {
@@ -61761,7 +61761,7 @@ LABEL_25:
     }
     else
     {
-      sub_7CEB90(1, v355);
+      sub_7CEB90((std::vector<std::vector<std::vector<int>>> **)(v266), (const std::vector<std::vector<std::vector<int>>> *)(v253), 1, (std::vector<std::vector<std::vector<int>>> *)v355);
     }
 LABEL_65:
     g4_std::vector_vector_vector_int_9d1c6c::Destroy(v10);
@@ -62715,7 +62715,7 @@ LABEL_169:
       v58 = *(uint32_t **)(v57 + 4);
       if ( v58 == *(uint32_t **)(v57 + 8) )
       {
-        sub_77DE80(v51, &v341);
+        sub_77DE80(v57, (uint32_t *)&v341);
         v270 = dword_20D7EA0;
         v51 = v341;
 LABEL_173:
