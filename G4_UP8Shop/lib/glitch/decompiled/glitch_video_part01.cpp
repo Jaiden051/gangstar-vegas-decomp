@@ -13222,7 +13222,7 @@ int glitch::video::sortParameters(glitch::video::Self *self, glitch::video::SSha
       while ( v47 != (char *)v7 );
 LABEL_18:
       v46 = (glitch::video::Self *)v8;
-      v49 = (v9 - v45) >> 4;
+      v49 = ((char *)v9 - (char *)v45) >> 4;
       v43 = (char *)v8 - (char *)self;
       v42 = ((char *)v8 - (char *)self) >> 4;
       v44 = v42;
@@ -18814,7 +18814,7 @@ glitch::video::CGLSLShaderCode::Self **glitch::video::CGLSLShaderManager::create
                                      v52,
                                      v11,
                                      nullptr);
-  glitch::video::ICodeShaderManager::getShaderCode((glitch::video::ICodeShaderManager::Self *)v59, (const char *)v54);
+  glitch::video::ICodeShaderManager::getShaderCode((glitch::video::ICodeShaderManager::Self *)v59, (const char *)v54, (char *)ShaderCodeName);
   v12 = v59[0];
   if ( v59[0] != 0 )
   {
@@ -18833,7 +18833,7 @@ glitch::video::CGLSLShaderCode::Self **glitch::video::CGLSLShaderManager::create
   else
   {
     v41 = *(void **)(*(uint32_t *)(*((uint32_t *)v54 + 11) + 444) + 32);
-    (*(void (**)(int *))(*(uint32_t *)v41 + 12))(&v55);
+    (*(void (**)(int *, void *, char *))(*(uint32_t *)v41 + 12))(&v55, v41, a3);
   }
   if ( v55 != 0 )
   {
@@ -18903,7 +18903,7 @@ glitch::video::CGLSLShaderCode::Self **glitch::video::CGLSLShaderManager::create
     v65[5] = (uint32_t)(uintptr_t)(v26);
     v27 = (int16_t *)"#define lowp highp\n#define mediump highp\n";
     if ( (v21 & 0x200) == 0 )
-      v27 = (int16_t *)(&a0[1]);
+      v27 = (int16_t *)"\n"; // x86: a0 + 2
     v28 = "\n#define IS_MALI_T628\n";
     if ( !v20 )
       v28 = (const char *)&unk_1B15112;
@@ -18985,7 +18985,7 @@ LABEL_13:
       }
     }
     v44 = v30;
-    v38 = (glitch::video::CGLSLShaderCode::Self *)operator new(0x18u, 0);
+    v38 = (glitch::video::CGLSLShaderCode::Self *)(uintptr_t)opNew(0x18u, 0);
     glitch::video::CGLSLShaderCode::Construct(v38, (int)(uintptr_t)(ShaderCodeName), v44, v47, *((uint32_t *)v54 + 11), v45);
     if ( v38 != nullptr )
       sub_8B1B00((char *)v38 + 4);
@@ -26214,8 +26214,8 @@ volatile int32_t **glitch::video::CGLSLShaderManager::createShader(
   v10 = a1;
   v25 = a8;
   v22 = a9;
-  Id = glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>,unsigned short,false,glitch::video::detail::shadermanager::SShaderProperties,glitch::core::detail::sidedcollection::SValueTraits,1>::getId(
-         (glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>, unsigned short, false, glitch::video::detail::shadermanager::SShaderProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *)(a2 + 1),
+  Id = glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb73e::getId(
+         (glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>, unsigned short, false, glitch::video::detail::shadermanager::SShaderProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *)((char *)(uintptr_t)a2 + 4),
          a3);
   if ( Id != 0xFFFF )
   {
@@ -26388,8 +26388,8 @@ volatile int32_t **glitch::video::CGLSLShaderManager::createShader(
   v6 = a1;
   v27 = a4;
   v25 = a5;
-  Id = glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>,unsigned short,false,glitch::video::detail::shadermanager::SShaderProperties,glitch::core::detail::sidedcollection::SValueTraits,1>::getId(
-         (glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>, unsigned short, false, glitch::video::detail::shadermanager::SShaderProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *)(a2 + 4),
+  Id = glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb73e::getId(
+         (glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>, unsigned short, false, glitch::video::detail::shadermanager::SShaderProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *)((char *)(uintptr_t)a2 + 4),
          a3);
   if ( Id == 0xFFFF )
   {

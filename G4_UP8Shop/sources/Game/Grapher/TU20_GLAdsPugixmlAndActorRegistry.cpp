@@ -55084,7 +55084,7 @@ void sub_B99A40(void *a1, void *a2)
   if (shaderPak != nullptr)
   {
     uint32_t fs = *(uint32_t *)(uintptr_t)(*(uint32_t *)(esi + 0x340) + 0x20);
-    (*(void (**)(uint32_t, const char *, int, int, unsigned int))(*(uint32_t *)(uintptr_t)fs + 0x1C))(
+    int g4r = (*(int (**)(uint32_t, const char *, int, int, unsigned int))(*(uint32_t *)(uintptr_t)fs + 0x1C))(
       fs, shaderPak, 1, 0, 1u);
   }
 

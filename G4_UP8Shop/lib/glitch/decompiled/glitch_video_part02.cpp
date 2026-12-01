@@ -13087,7 +13087,8 @@ glitch::video::CTextureManager::Self * glitch::video::CTextureManager::openTextu
   v12[6] = (uint32_t)(uintptr_t)(&self);
   v3 = a3;
   v4 = self;
-  (*(void (**)(uint32_t *))(**(uint32_t **)(*(uint32_t *)(*((uint32_t *)a2 + 10) + 444) + 32) + 12))(v12);
+  { uint32_t fs = *(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*((uint32_t *)a2 + 10) + 444) + 32);
+    (*(void (**)(uint32_t *, uint32_t, const char *))(*(uint32_t *)(uintptr_t)fs + 12))(v12, fs, **(const char ***)(uintptr_t)(*(uint32_t *)(uintptr_t)a3 + 16)); }
   v5 = v12[0];
   if ( v12[0] == 0 )
   {
@@ -22482,8 +22483,10 @@ void glitch::video::ICodeShaderManager::initAdditionalConfig(glitch::video::ICod
   v3 = a2;
   if ( *((uint32_t *)self + 28) == -1 )
   {
-    (*(void (**)(volatile int32_t **))(**(uint32_t **)(*(uint32_t *)(*((uint32_t *)self + 11) + 444) + 32)
-                                                      + 12))(v9);
+    {
+      uint32_t fs = *(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*((uint32_t *)self + 11) + 444) + 32);
+      (*(void (**)(volatile int32_t **, uint32_t, const char *))(*(uint32_t *)(uintptr_t)fs + 12))(v9, fs, a2);
+    }
     if ( v9[0] != nullptr )
     {
       v4 = (*(int (**)(volatile int32_t *))(*v9[0] + 32))(v9[0]);
@@ -22706,7 +22709,8 @@ const char * glitch::video::ICodeShaderManager::initShaderInfo(glitch::video::IC
   if ( *((uint8_t *)self + 140) != 0 )
     return result;
   snprintf((char *)s, 0x3Fu, "%s/file.map", a2);
-  (*(void (**)(volatile int32_t **))(**(uint32_t **)(*(uint32_t *)(*((uint32_t *)v39 + 11) + 444) + 32) + 12))(&v48);
+  { uint32_t fs = *(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*((uint32_t *)v39 + 11) + 444) + 32);
+    (*(void (**)(volatile int32_t **, uint32_t, const char *))(*(uint32_t *)(uintptr_t)fs + 12))(&v48, fs, (const char *)s); }
   result = (const char *)v48;
   if ( v48 == nullptr )
   {
