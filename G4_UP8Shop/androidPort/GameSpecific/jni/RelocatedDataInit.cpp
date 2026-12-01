@@ -20239,8 +20239,8 @@ extern "C" {
   void g4_relfn_9441(void) __asm__("_Z11sub_1A1E410Pjii");
   void g4_relfn_9442(void) __asm__("_Z11sub_1A1E4C0iiii");
   void g4_relfn_9443(void) __asm__("_Z11sub_1A1E680Pjii");
-  void g4_relfn_9444(void) __asm__("_Z11sub_1A23140iiid");
-  void g4_relfn_9445(void) __asm__("_Z11sub_1A23590iii");
+  void g4_relreal_9444(int, int, int, double) __asm__("_Z11sub_1A23140iiid");
+  void g4_relreal_9445(int, int, int) __asm__("_Z11sub_1A23590iii");
   void g4_relfn_9446(void) __asm__("_Z11sub_1A235C0v");
   void g4_relfn_9447(void) __asm__("_Z11sub_1A23640Phi");
   void g4_relfn_9448(void) __asm__("_Z11sub_1A23BC0ii");
@@ -21778,6 +21778,8 @@ static uint64_t g4_relfn_7192(uintptr_t a0, uintptr_t a1, uintptr_t a2) { return
 static uint64_t g4_relfn_7513(uintptr_t a0, uintptr_t a1, uintptr_t a2) { return g4_relreal_7513(g4_rel_m128{}, a0, a1, a2); }
 static uint64_t g4_relfn_901(uintptr_t a0, uintptr_t a1) { return g4_relreal_901(g4_rel_m128{}, a0, a1); }
 static uint64_t g4_relfn_20543(uintptr_t a0, uintptr_t a1) { return g4_relreal_20543(0.0L, a0, a1); }
+static void g4_relfn_9444(int buf, int num, double entropy) { g4_relreal_9444(0, buf, num, entropy); }
+static void g4_relfn_9445(int buf, int num) { g4_relreal_9445(0, buf, num); }
 
 // Forward declarations to C++-mangled JNI implementations / helpers
 extern "C" {
