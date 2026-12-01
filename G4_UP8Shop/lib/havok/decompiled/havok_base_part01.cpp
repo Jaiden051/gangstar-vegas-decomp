@@ -2340,7 +2340,63 @@ LABEL_9:
 }
 
 // ----------------------------------------------------------------------------
-// Function: hkFreeListAllocator::Construct  (binary VA: 0x15494b0)
+// Function: hkFreeListAllocator::_construct  (binary VA: 0x15494b0)
+// Original: hkFreeListAllocator::_construct
+// ----------------------------------------------------------------------------
+int hkFreeListAllocator::_construct(hkFreeListAllocator::Self *self, const hkFreeListAllocator::Cinfo::Self *a2)
+{
+  uint8_t softLimitRet[16];
+  uint32_t localCinfo[131] = {0};
+  const uint32_t *cinfoWords;
+  unsigned int maxSize = 1024u;
+  int result;
+
+  *((uint32_t *)self + 683) = 0;
+  *((uint32_t *)self + 4) = 0;
+  *((uint32_t *)self + 5) = 0;
+  (*(void (**)(void *, hkFreeListAllocator::Self *, int))(*(uint32_t *)self + 60))(softLimitRet, self, 0x7FFFFFFF);
+  if ( a2 == nullptr )
+  {
+    hkFreeListAllocator::setFixedSizeCinfo(
+      (hkFreeListAllocator::Self *)(uintptr_t)0x2000u,
+      (hkFreeListAllocator::Cinfo::Self *)localCinfo);
+    a2 = (const hkFreeListAllocator::Cinfo::Self *)localCinfo;
+  }
+  cinfoWords = (const uint32_t *)a2;
+  if ( cinfoWords[0] != 0 )
+    maxSize = cinfoWords[0];
+  hkFixedSizeAllocator::init(
+    (hkFixedSizeAllocator::Self *)((char *)self + 32),
+    16u,
+    4u,
+    maxSize,
+    *((hkMemoryAllocator::Self **)self + 6));
+  *((uint32_t *)self + 106) = (uint32_t)(uintptr_t)((char *)self + 432);
+  *((uint32_t *)self + 107) = (uint32_t)(uintptr_t)((char *)self + 2728);
+  memset((char *)self + 92, 0, 164u);
+  int count = (int)cinfoWords[1];
+  for ( int i = 0; i < count; ++i )
+  {
+    unsigned int elemSize = cinfoWords[3 * i + 2];
+    unsigned int align = cinfoWords[3 * i + 3];
+    unsigned int chunkSz = cinfoWords[3 * i + 4];
+    hkFreeList::Self *fl = hkFreeListAllocator::newFreeList(self, elemSize, align, chunkSz);
+    *((uint32_t *)self + (elemSize >> 4) + 23) = (uint32_t)(uintptr_t)fl;
+  }
+  uint32_t fill = *((uint32_t *)self + 63);
+  for ( result = 40; result >= 0; --result )
+  {
+    uint32_t cur = *((uint32_t *)self + result + 23);
+    if ( cur == 0 )
+      *((uint32_t *)self + result + 23) = fill;
+    else
+      fill = cur;
+  }
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: hkFreeListAllocator::Construct  (binary VA: 0x1549680)
 // Original: hkFreeListAllocator::hkFreeListAllocator
 // ----------------------------------------------------------------------------
 void hkFreeListAllocator::Construct(hkFreeListAllocator::Self *self, hkMemoryAllocator::Self *a2, hkMemoryAllocator::ExtendedInterface::Self *a3, const hkFreeListAllocator::Cinfo::Self *a4)

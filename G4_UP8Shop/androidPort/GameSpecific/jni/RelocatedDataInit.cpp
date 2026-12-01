@@ -5037,6 +5037,14 @@ extern "C" {
   void g4_relfn_14075(void) __asm__("_ZN3glf6thread8ImplBase7DestroyEPNS1_4SelfE");
   void g4_relfn_14076(void) __asm__("_ZN3glf6thread8ImplBase7SetNameEPNS1_4SelfEPc");
   void g4_relfn_14077(void) __asm__("_ZN3glf6thread8ImplBase7SuspendEv");
+  void g4_relfn_glf_thread_run(void) __asm__("_ZN3glf6Thread3RunEPNS0_4SelfE");
+  void g4_relfn_glf_thread_dtor(void) __asm__("_ZN3glf6Thread7DestroyEPl");
+  void g4_relfn_glf_thread_dtor_del(void) __asm__("_ZN3glf6Thread16Destroy_eac814e0EPl");
+  void g4_relfn_glf_thread_impl_get_aff(void) __asm__("_ZN3glf6Thread4Impl15GetCoreAffinityEPNS1_4SelfE");
+  void g4_relfn_glf_thread_impl_set_aff(void) __asm__("_ZN3glf6Thread4Impl15SetCoreAffinityEPNS1_4SelfEi");
+  void g4_relfn_glf_thread_impl_dtor(void) __asm__("_ZN3glf6Thread4Impl7DestroyEPNS1_4SelfE");
+  void g4_relfn_glf_thread_impl_dtor_del(void) __asm__("_ZN3glf6Thread4Impl16Destroy_eac82400EPNS1_4SelfE");
+  void g4_relfn_glf_thread_impl_set_prio(void) __asm__("_ZN3glf6Thread4Impl11SetPriorityEPNS1_4SelfEi");
   void g4_relfn_14078(void) __asm__("_ZN3glf7Gamepad12PreSendEventEPNS_11InputDevice4SelfEPs");
   void g4_relfn_14079(void) __asm__("_ZN3glf7Gamepad16Destroy_eacb4740EPNS0_4SelfE");
   void g4_relfn_1408(void) __asm__("_Z10sub_6847F0i");
@@ -38167,6 +38175,9 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xc7ce00u, reinterpret_cast<const void *>(&g4_relfn_13792) },
   { 0xc7fae0u, reinterpret_cast<const void *>(&g4_relfn_14035) },
   { 0xc80130u, reinterpret_cast<const void *>(&g4_relfn_14095) },
+  { 0xc80970u, reinterpret_cast<const void *>(&g4_relfn_glf_thread_run) },
+  { 0xc81450u, reinterpret_cast<const void *>(&g4_relfn_glf_thread_dtor) },
+  { 0xc814e0u, reinterpret_cast<const void *>(&g4_relfn_glf_thread_dtor_del) },
   { 0xc82080u, reinterpret_cast<const void *>(&g4_relfn_14064) },
   { 0xc82090u, reinterpret_cast<const void *>(&g4_relfn_14069) },
   { 0xc820a0u, reinterpret_cast<const void *>(&g4_relfn_14066) },
@@ -38178,11 +38189,16 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xc82100u, reinterpret_cast<const void *>(&g4_relfn_14073) },
   { 0xc82110u, reinterpret_cast<const void *>(&g4_relfn_13831) },
   { 0xc82140u, reinterpret_cast<const void *>(&g4_relfn_13826) },
+  { 0xc82170u, reinterpret_cast<const void *>(&g4_relfn_glf_thread_impl_get_aff) },
+  { 0xc821f0u, reinterpret_cast<const void *>(&g4_relfn_glf_thread_impl_set_aff) },
   { 0xc82280u, reinterpret_cast<const void *>(&g4_relfn_14074) },
   { 0xc822b0u, reinterpret_cast<const void *>(&g4_relfn_14077) },
+  { 0xc822e0u, reinterpret_cast<const void *>(&g4_relfn_glf_thread_impl_dtor) },
   { 0xc82340u, reinterpret_cast<const void *>(&g4_relfn_14076) },
   { 0xc82390u, reinterpret_cast<const void *>(&g4_relfn_14075) },
+  { 0xc82400u, reinterpret_cast<const void *>(&g4_relfn_glf_thread_impl_dtor_del) },
   { 0xc82470u, reinterpret_cast<const void *>(&g4_relfn_14071) },
+  { 0xc824d0u, reinterpret_cast<const void *>(&g4_relfn_glf_thread_impl_set_prio) },
   { 0xc83420u, reinterpret_cast<const void *>(&g4_relfn_14010) },
   { 0xc84800u, reinterpret_cast<const void *>(&g4_relfn_14009) },
   { 0xc855f0u, reinterpret_cast<const void *>(&g4_relfn_14019) },

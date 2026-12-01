@@ -83415,9 +83415,15 @@ namespace grapher { namespace ActorManager {
 namespace glf {
   namespace Thread {
     int sIsMain(int a1);
-    template <typename A1> inline int Join(A1) { return 0; }
-    template <typename A1> inline void Destroy(A1) {}
-    template <typename A1, typename A2> inline void * Thread(A1 a1, A2) { return (void *)(uintptr_t)a1; }
+    pthread_t Join(pthread_t *self);
+    void Destroy(pthread_t *self);
+    char Thread(glf::Thread::Self *self, unsigned int a2);
+    template <typename A1, typename std::enable_if<!g4_can_pass<A1, pthread_t *>::value, int>::type = 0>
+    inline pthread_t Join(A1 a1) { return ::glf::Thread::Join(g4_arg_cast<pthread_t *>(a1)); }
+    template <typename A1, typename std::enable_if<!g4_can_pass<A1, pthread_t *>::value, int>::type = 0>
+    inline void Destroy(A1 a1) { ::glf::Thread::Destroy(g4_arg_cast<pthread_t *>(a1)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, glf::Thread::Self *>::value && g4_can_pass<A2, unsigned int>::value), int>::type = 0>
+    inline char Thread(A1 a1, A2 a2) { return ::glf::Thread::Thread(g4_arg_cast<glf::Thread::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
   }
   namespace FileStreamImpl {
     /* Self already defined */
@@ -92216,7 +92222,7 @@ namespace hkDebugDisplay {
   template <typename... Args> inline int displayTriangle(Args...) { return 0; }
 }
 namespace hkFreeListAllocator {
-  template <typename... Args> inline int _construct(Args...) { return 0; }
+  int _construct(hkFreeListAllocator::Self *self, const hkFreeListAllocator::Cinfo::Self *a2);
 }
 namespace hkGeometryUtils {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkGeometryUtils::Self *>::value && g4_can_pass<A2, hkGeometry::Self *>::value)), int>::type = 0> inline int weldVertices(A1 a1, A2 a2) { return hkGeometryUtils::weldVertices(g4_arg_cast<hkGeometryUtils::Self *>(a1), g4_arg_cast<hkGeometry::Self *>(a2)); }
