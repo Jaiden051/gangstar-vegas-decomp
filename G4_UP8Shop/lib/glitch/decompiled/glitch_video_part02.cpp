@@ -24054,7 +24054,7 @@ LABEL_7:
     __sync_add_and_fetch((volatile int32_t *)(v6 + 4), 1u);
     return v2;
   }
-  (*(void (**)(volatile int32_t **))(*(uint32_t *)v4 + 20))(v13);
+  (*(void (**)(volatile int32_t **, int, int))(*(uint32_t *)v4 + 20))(v13, (int)v4, a2);
   v8 = v13[0];
   if ( v13[0] != nullptr )
     __sync_add_and_fetch(v13[0] + 1, 1u);
