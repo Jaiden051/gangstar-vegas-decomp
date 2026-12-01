@@ -9528,7 +9528,7 @@ void glitch::collada::CModularSkinnedMesh::findBiggestModules(int a1, int a2, ui
             if ( ((1 << v18) & *((uint32_t *)v70 + (v18 >> 5) + 5)) != 0 )
             {
               v50 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(*((uint32_t *)v70 + 1) + 24) + v68 + 4) + 32);
-              glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v83);
+              glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v83, (int)(uintptr_t)(v50));
               v41 = v83;
               if ( v83 != nullptr )
               {
@@ -9550,7 +9550,7 @@ void glitch::collada::CModularSkinnedMesh::findBiggestModules(int a1, int a2, ui
             if ( ((1 << v63[0]) & *((uint32_t *)v72 + (*(uint32_t *)v63 >> 5) + 5)) != 0 )
             {
               v49 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(*((uint32_t *)v72 + 1) + 24) + v67 + 4) + 32);
-              glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v84);
+              glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v84, (int)(uintptr_t)(v49));
               if ( v84 != nullptr )
               {
                 v54 = v84;

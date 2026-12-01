@@ -65649,7 +65649,7 @@ int sub_8B1D90(uint32_t *a1, int a2, int a3, int a4, char a5, int a6, int a7, in
                                 + 12 * (uint8_t)glitch::video::CMaterial::getTechnique(*v26)
                                 + 4)
                     + 32);
-    glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v34);
+    glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v34, (int)(uintptr_t)(v59));
     v28 = v34;
     if ( v34 != nullptr )
     {
@@ -67002,7 +67002,7 @@ int sub_8B35E0(glitch::video::CMaterial::Self *a1, uint8_t a2)
   if ( ((1 << a2) & *((uint32_t *)a1 + (a2 >> 5) + 5)) != 0 )
   {
     *(uint32_t *)v5 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(*((uint32_t *)a1 + 1) + 24) + 12 * a2 + 4) + 32);
-    glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v6);
+    glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v6, (int)(uintptr_t)(*(uint32_t *)v5));
     v3 = v6;
     if ( v6 != nullptr )
     {
@@ -67182,7 +67182,7 @@ int sub_8B3940(glitch::video::CMaterialRenderer::Self **a1)
   if ( ((1 << Technique) & (unsigned int)(uintptr_t)(a1[(Technique >> 5) + 5])) != 0 )
   {
     *(uint32_t *)v12 = *(uint32_t *)(*(uint32_t *)(*((uint32_t *)a1[1] + 6) + v3 + 4) + 32);
-    glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v16);
+    glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v16, (int)(uintptr_t)(*(uint32_t *)v12));
     if ( v16 != nullptr )
     {
       v14 = v16;
@@ -67289,7 +67289,7 @@ char sub_8B3AD0(glitch::video::CMaterialRenderer::Self **a1, glitch::video::CMat
   {
     v33 = 12 * Technique;
     *(uint32_t *)v29 = *(uint32_t *)(*(uint32_t *)(*((uint32_t *)a1[1] + 6) + 12 * Technique + 4) + 32);
-    glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v35);
+    glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v35, (int)(uintptr_t)(*(uint32_t *)v29));
     v24 = v35;
     if ( v35 != nullptr )
     {
@@ -67332,7 +67332,7 @@ char sub_8B3AD0(glitch::video::CMaterialRenderer::Self **a1, glitch::video::CMat
   {
     v34 = 12 * v30;
     *(uint32_t *)v28 = *(uint32_t *)(*(uint32_t *)(*((uint32_t *)a2[1] + 6) + v34 + 4) + 32);
-    glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v36);
+    glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v36, (int)(uintptr_t)(*(uint32_t *)v28));
     v22 = v36;
     if ( v36 != nullptr )
     {

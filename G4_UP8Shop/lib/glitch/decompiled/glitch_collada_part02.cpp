@@ -11715,7 +11715,7 @@ LABEL_199:
               if ( ((1 << v345) & *((uint32_t *)v320 + (v345 >> 5) + 5)) != 0 )
               {
                 srcb = *(void **)(*(uint32_t *)(*(uint32_t *)(*((uint32_t *)v320 + 1) + 24) + v329 + 4) + 32);
-                glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v404);
+                glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v404, (int)(uintptr_t)(srcb));
                 v73 = v404;
                 if ( v404 != nullptr )
                 {
@@ -11737,7 +11737,7 @@ LABEL_199:
               if ( ((1 << v313) & *((uint32_t *)v361 + (v313 >> 5) + 5)) != 0 )
               {
                 srca = *(void **)(*(uint32_t *)(*(uint32_t *)(*((uint32_t *)v361 + 1) + 24) + v324 + 4) + 32);
-                glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v405);
+                glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v405, (int)(uintptr_t)(srca));
                 if ( v405 != nullptr )
                 {
                   v224 = v405;

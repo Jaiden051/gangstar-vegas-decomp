@@ -30738,6 +30738,7 @@ namespace glitch {
       uint32_t * createTexture(uint32_t *a1, int a2, int a3, int *a4);
       int recreateTexture(int a1, int a2, int *a3);
       int clearImplementationDependentData(glitch::video::IVideoDriver::Self *self);
+      int initImplementationDependentData(glitch::video::IVideoDriver::Self *self);
       void clearBuffers(glitch::video::IVideoDriver::Self *self, int a2);
       void swapBuffersImpl(glitch::video::IVideoDriver::Self *self, int a2);
       int onDisplayConnected(int a1, int a2, int *a3);
