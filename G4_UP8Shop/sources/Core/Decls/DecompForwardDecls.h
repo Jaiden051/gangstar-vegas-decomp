@@ -84072,7 +84072,7 @@ namespace boost { namespace pool_default_user_allocator_n_6ecb77 {
   template <typename A1, typename std::enable_if<!(std::is_same<A1, boost::pool<boost::default_user_allocator_new_delete> *>::value), int>::type = 0> inline void Destroy(A1 a1) { boost::pool_default_user_allocator_n_6ecb77::Destroy(g4_arg_cast<boost::pool<boost::default_user_allocator_new_delete> *>(a1)); }
 } }
 namespace hkpShapeCollection {
-  template <typename A1, typename A2> inline int Construct(A1 a1, A2 a2) { return hkpShapeCollection::Construct(g4_arg_cast<int>(a1), g4_arg_cast<char>(a2), g4_arg_cast<char>(0)); }
+  // [Step 3: hkpShapeCollection::Construct wired at end of header]
 }
 namespace g4_std { namespace Rb_tree_sociallib_SNS_PERMISSION_6f95d1 {
   template <typename A1> inline int M_insert_unique(A1 a1) { return g4_std::Rb_tree_sociallib_SNS_PERMISSION_6f95d1::M_insert_unique(g4_arg_cast<int>(a1), g4_arg_cast<int>(0), g4_arg_cast<int *>(0)); }
@@ -84699,10 +84699,10 @@ namespace glwebtools { namespace Json { namespace Value {
   template <typename A1> inline glwebtools::Json::Value::Self * end(A1 a1) { return glwebtools::Json::Value::end(g4_arg_cast<glwebtools::Json::Value::Self *>(a1), g4_arg_cast<int>(0)); }
 } } }
 namespace glwebtools { namespace Json { namespace ValueIteratorBase {
-  template <typename A1> inline int Construct(A1 a1) { return glwebtools::Json::ValueIteratorBase::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int *>(0)); }
+  // [Step 3: glwebtools::Json::ValueIteratorBase::Construct wired at end of header]
 } } }
 namespace glwebtools { namespace Json { namespace ValueConstIterator {
-  template <typename A1> inline int Construct(A1 a1) { return glwebtools::Json::ValueConstIterator::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int *>(0)); }
+  // [Step 3: glwebtools::Json::ValueConstIterator::Construct wired at end of header]
 } } }
 namespace glwebtools { namespace UrlConnection { namespace CreationSettings {
   inline int Construct() { return glwebtools::UrlConnection::CreationSettings::Construct(g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<char>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<char>(0), g4_arg_cast<char *>(0)); }
@@ -85034,7 +85034,7 @@ namespace glf { namespace WaitForTime {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, glf::WaitForTime::Self *>::value && std::is_same<A2, int64_t>::value), int>::type = 0> inline int start(A1 a1, A2 a2) { return glf::WaitForTime::start(g4_arg_cast<glf::WaitForTime::Self *>(a1), g4_arg_cast<int64_t>(a2)); }
 } }
 namespace glf { namespace NotificationBase { namespace ConstIterator {
-  template <typename A1> inline glf::NotificationBase::ConstIterator::Self * Construct(A1 a1) { return glf::NotificationBase::ConstIterator::Construct(g4_arg_cast<glf::NotificationBase::ConstIterator::Self *>(a1), g4_arg_cast<const glf::NotificationBase::Self *>(0)); }
+  // [Step 3: glf::NotificationBase::ConstIterator::Construct wired at end of header]
 } } }
 namespace glf { namespace ThreadMgr {
   template <typename A1> inline uint32_t * Add(A1 a1) { return glf::ThreadMgr::Add(g4_arg_cast<glf::ThreadMgr::Self *>(a1), g4_arg_cast<glf::Thread::Self *>(0)); }
@@ -86443,7 +86443,7 @@ namespace glwebtools { namespace ThreadPool {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::ThreadPool::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { glwebtools::ThreadPool::Destroy(g4_arg_cast<glwebtools::ThreadPool::Self *>(a1)); }
 } }
 namespace glwebtools { namespace ThreadPool { namespace CreationSettings {
-  template <typename A1> inline uint32_t * Construct(A1 a1) { return glwebtools::ThreadPool::CreationSettings::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
+  // [Step 3: glwebtools::ThreadPool::CreationSettings::Construct wired at end of header]
 } } }
 namespace glwebtools { namespace Time {
   template <typename A1> inline int ConvertISOTimeUTCToTimestamp(A1 a1) { return glwebtools::Time::ConvertISOTimeUTCToTimestamp(g4_arg_cast<glwebtools::Time::Self *>(a1), g4_arg_cast<char *>(0)); }
@@ -86454,7 +86454,7 @@ namespace glwebtools { namespace UrlConnection {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::Self *>::value)), int>::type = 0> inline int HasDataPacket(A1 a1) { return glwebtools::UrlConnection::HasDataPacket(g4_arg_cast<glwebtools::UrlConnection::Self *>(a1)); }
 } }
 namespace glwebtools { namespace UrlConnection { namespace CreationSettings {
-  template <typename A1> inline int Construct(A1 a1) { return glwebtools::UrlConnection::CreationSettings::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<char>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<char>(0), g4_arg_cast<char *>(0)); }
+  // [Step 3: glwebtools::UrlConnection::CreationSettings::Construct wired at end of header]
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, char>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, char>::value && g4_can_pass<A9, char *>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return glwebtools::UrlConnection::CreationSettings::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<char>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<char>(a8), g4_arg_cast<char *>(a9)); }
 } } }
 namespace glwebtools { namespace UrlConnection_CurlCB {
@@ -88240,7 +88240,7 @@ namespace gameswf { namespace DisplayList {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, gameswf::DisplayList::Self *>::value && g4_can_pass<A2, gameswf::Character::Self **>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, const gameswf::CxForm::Self *>::value && g4_can_pass<A5, const gameswf::Matrix::Self *>::value && g4_can_pass<A6, const gameswf::Effect::Self *>::value && g4_can_pass<A7, float>::value && g4_can_pass<A8, uint16_t>::value)), int>::type = 0> inline gameswf::Self * replaceDisplayObject(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return gameswf::DisplayList::replaceDisplayObject(g4_arg_cast<gameswf::DisplayList::Self *>(a1), g4_arg_cast<gameswf::Character::Self **>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<const gameswf::CxForm::Self *>(a4), g4_arg_cast<const gameswf::Matrix::Self *>(a5), g4_arg_cast<const gameswf::Effect::Self *>(a6), g4_arg_cast<float>(a7), g4_arg_cast<uint16_t>(a8)); }
 } }
 namespace gameswf { namespace Edge {
-  template <typename A1> inline gameswf::Edge::Self * Construct(A1 a1) { return gameswf::Edge::Construct(g4_arg_cast<gameswf::Edge::Self *>(a1), g4_arg_cast<unsigned int>(0), g4_arg_cast<unsigned int>(0), g4_arg_cast<unsigned int>(0), g4_arg_cast<unsigned int>(0)); }
+  // [Step 3: gameswf::Edge::Construct wired at end of header]
 } }
 namespace gameswf { namespace EditTextCharacter {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, long double>::value && g4_can_pass<A2, gameswf::EditTextCharacter::Self *>::value && g4_can_pass<A3, gameswf::Player::Self *>::value && g4_can_pass<A4, gameswf::Character::Self *>::value && g4_can_pass<A5, gameswf::EditTextCharacterDef::Self *>::value && g4_can_pass<A6, char *>::value)), int>::type = 0> inline gameswf::EditTextCharacter::Self * Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return gameswf::EditTextCharacter::Construct(g4_arg_cast<long double>(a1), g4_arg_cast<gameswf::EditTextCharacter::Self *>(a2), g4_arg_cast<gameswf::Player::Self *>(a3), g4_arg_cast<gameswf::Character::Self *>(a4), g4_arg_cast<gameswf::EditTextCharacterDef::Self *>(a5), g4_arg_cast<char *>(a6)); }
@@ -88614,7 +88614,7 @@ namespace glf { namespace fs2 { namespace FileSystem {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glf::fs2::FileSystem::Self *>::value && g4_can_pass<A2, glf::fs2::Path::Self *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline glf::RefCounted::Self * Open(A1 a1, A2 a2, A3 a3) { return glf::fs2::FileSystem::Open(g4_arg_cast<glf::fs2::FileSystem::Self *>(a1), g4_arg_cast<glf::fs2::Path::Self *>(a2), g4_arg_cast<int>(a3)); }
 } } }
 namespace glf { namespace fs2 { namespace Path {
-  template <typename A1> inline glf::fs2::Path::Self * Construct(A1 a1) { return glf::fs2::Path::Construct(g4_arg_cast<glf::fs2::Path::Self *>(a1), g4_arg_cast<const glf::fs2::Path::Self *>(0)); }
+  // [Step 3: glf::fs2::Path::Construct wired at end of header]
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glf::fs2::Path::Self *>::value && g4_can_pass<A2, const glf::fs2::Path::Self *>::value) || (g4_can_pass<A1, glf::fs2::Path::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline glf::fs2::Path::Self * Construct(A1 a1, A2 a2) { return glf::fs2::Path::Construct(g4_arg_cast<glf::fs2::Path::Self *>(a1), g4_arg_cast<const glf::fs2::Path::Self *>(a2)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glf::fs2::Path::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { glf::fs2::Path::Destroy(g4_arg_cast<glf::fs2::Path::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glf::fs2::Path::Self *>::value)), int>::type = 0> inline glf::fs2::Path::Self * Init(A1 a1) { return glf::fs2::Path::Init(g4_arg_cast<glf::fs2::Path::Self *>(a1)); }
@@ -88788,7 +88788,7 @@ namespace glwebtools { namespace Curl {
   template <typename A1> inline glwebtools::Curl::Self * Construct(A1) { return glwebtools::Curl::Construct(); }
 } }
 namespace glwebtools { namespace CustomArgument {
-  template <typename A1> inline glwebtools::CustomArgument::Self * Construct(A1 a1) { return glwebtools::CustomArgument::Construct(g4_arg_cast<glwebtools::CustomArgument::Self *>(a1), g4_arg_cast<const glwebtools::CustomArgument::Self *>(0)); }
+  // [Step 3: glwebtools::CustomArgument::Construct wired at end of header]
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::CustomArgument::Self *>::value)), int>::type = 0> inline bool IsBool(A1 a1) { return glwebtools::CustomArgument::IsBool(g4_arg_cast<glwebtools::CustomArgument::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::CustomArgument::Self *>::value)), int>::type = 0> inline bool IsDouble(A1 a1) { return glwebtools::CustomArgument::IsDouble(g4_arg_cast<glwebtools::CustomArgument::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::CustomArgument::Self *>::value)), int>::type = 0> inline bool IsInt(A1 a1) { return glwebtools::CustomArgument::IsInt(g4_arg_cast<glwebtools::CustomArgument::Self *>(a1)); }
@@ -88845,7 +88845,7 @@ namespace glwebtools { namespace Json { namespace Value {
   template <typename A1> inline glwebtools::Json::Value::Self * toStyledString(A1 a1) { return glwebtools::Json::Value::toStyledString(g4_arg_cast<glwebtools::Json::Value::Self *>(a1), g4_arg_cast<int>(0)); }
 } } }
 namespace glwebtools { namespace Json { namespace ValueIterator {
-  template <typename A1> inline int Construct(A1 a1) { return glwebtools::Json::ValueIterator::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int *>(0)); }
+  // [Step 3: glwebtools::Json::ValueIterator::Construct wired at end of header]
 } } }
 namespace glwebtools { namespace Json { namespace ValueIteratorBase {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::ValueIteratorBase::Self *>::value)), int>::type = 0> inline int decrement(A1 a1) { return glwebtools::Json::ValueIteratorBase::decrement(g4_arg_cast<glwebtools::Json::ValueIteratorBase::Self *>(a1)); }
@@ -88911,7 +88911,7 @@ namespace glwebtools { namespace ThreadPool {
 } }
 namespace glwebtools { namespace UrlConnection {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::Self *>::value)), int>::type = 0> inline int CancelRequest(A1 a1) { return glwebtools::UrlConnection::CancelRequest(g4_arg_cast<glwebtools::UrlConnection::Self *>(a1)); }
-  template <typename A1> inline glwebtools::UrlConnection::Self * Construct(A1 a1) { return glwebtools::UrlConnection::Construct(g4_arg_cast<glwebtools::UrlConnection::Self *>(a1), g4_arg_cast<const glwebtools::UrlConnection::Self *>(0)); }
+  // [Step 3: glwebtools::UrlConnection::Construct wired at end of header]
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { glwebtools::UrlConnection::Destroy(g4_arg_cast<glwebtools::UrlConnection::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::Self *>::value)), int>::type = 0> inline int IsHandleValid(A1 a1) { return glwebtools::UrlConnection::IsHandleValid(g4_arg_cast<glwebtools::UrlConnection::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::Self *>::value)), int>::type = 0> inline int Release(A1 a1) { return glwebtools::UrlConnection::Release(g4_arg_cast<glwebtools::UrlConnection::Self *>(a1)); }
@@ -88921,7 +88921,7 @@ namespace glwebtools { namespace UrlConnectionCore {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnectionCore::Self *>::value && g4_can_pass<A2, glwebtools::UrlRequestCore::Self *>::value)), int>::type = 0> inline int AttachRequest(A1 a1, A2 a2) { return glwebtools::UrlConnectionCore::AttachRequest(g4_arg_cast<glwebtools::UrlConnectionCore::Self *>(a1), g4_arg_cast<glwebtools::UrlRequestCore::Self *>(a2)); }
 } }
 namespace glwebtools { namespace UrlRequest {
-  template <typename A1> inline glwebtools::UrlRequest::Self * Construct(A1 a1) { return glwebtools::UrlRequest::Construct(g4_arg_cast<glwebtools::UrlRequest::Self *>(a1), g4_arg_cast<const glwebtools::UrlRequest::Self *>(0)); }
+  // [Step 3: glwebtools::UrlRequest::Construct wired at end of header]
 } }
 namespace glwebtools { namespace UrlRequestCore {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlRequestCore::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> inline int AddData(A1 a1, A2 a2, A3 a3) { return glwebtools::UrlRequestCore::AddData(g4_arg_cast<glwebtools::UrlRequestCore::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char *>(a3)); }
@@ -89586,7 +89586,7 @@ namespace iap { namespace Controller {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int ***>::value)), int>::type = 0> inline int Update(A1 a1) { return iap::Controller::Update(g4_arg_cast<int ***>(a1)); }
 } }
 namespace iap { namespace Event {
-  template <typename A1> inline iap::Event::Self * Construct(A1 a1) { return iap::Event::Construct(g4_arg_cast<iap::Event::Self *>(a1), g4_arg_cast<iap::EventData::Self *>(0)); }
+  // [Step 3: iap::Event::Construct wired at end of header]
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, iap::Event::Self *>::value && g4_can_pass<A2, iap::EventData::Self *>::value) || (g4_can_pass<A1, iap::Event::Self *>::value && g4_can_pass<A2, const iap::Event::Self *>::value)), int>::type = 0> inline iap::Event::Self * Construct(A1 a1, A2 a2) { return iap::Event::Construct(g4_arg_cast<iap::Event::Self *>(a1), g4_arg_cast<iap::EventData::Self *>(a2)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::EventData::Self **>::value)), int>::type = 0> inline void Destroy(A1 a1) { iap::Event::Destroy(g4_arg_cast<iap::EventData::Self **>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::Event::Self *>::value)), int>::type = 0> inline int GetData(A1 a1) { return iap::Event::GetData(g4_arg_cast<iap::Event::Self *>(a1)); }
@@ -89603,7 +89603,7 @@ namespace iap { namespace Result {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::Result::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { iap::Result::Destroy(g4_arg_cast<iap::Result::Self *>(a1)); }
 } }
 namespace iap { namespace Rule {
-  template <typename A1> inline iap::Rule::Self * Construct(A1 a1) { return iap::Rule::Construct(g4_arg_cast<iap::Rule::Self *>(a1), g4_arg_cast<char *>(0)); }
+  // [Step 3: iap::Rule::Construct wired at end of header]
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::Rule::Self *>::value)), int>::type = 0> inline int GetActionCount(A1 a1) { return iap::Rule::GetActionCount(g4_arg_cast<iap::Rule::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::Rule::Self *>::value)), int>::type = 0> inline int GetName(A1 a1) { return iap::Rule::GetName(g4_arg_cast<iap::Rule::Self *>(a1)); }
 } }
@@ -89729,14 +89729,14 @@ namespace vox { namespace Mutex {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t **>::value)), int>::type = 0> inline pthread_mutex_t * Unlock(A1 a1) { return vox::Mutex::Unlock(g4_arg_cast<pthread_mutex_t **>(a1)); }
 } }
 namespace vox { namespace NativePlaylistsManager {
-  template <typename A1> inline void Construct(A1 a1) { vox::NativePlaylistsManager::Construct(g4_arg_cast<vox::NativePlaylistsManager::Self *>(a1), g4_arg_cast<vox::NativePlaylistsManager::Self *>(0)); }
+  // [Step 3: vox::NativePlaylistsManager::Construct wired at end of header]
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, vox::NativePlaylistsManager::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline void Init(A1 a1, A2 a2) { vox::NativePlaylistsManager::Init(g4_arg_cast<vox::NativePlaylistsManager::Self *>(a1), g4_arg_cast<int>(a2)); }
 } }
 namespace vox { namespace NativeSubDecoderState {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, vox::NativeSubDecoderState::Self *>::value && g4_can_pass<A2, vox::NativePlaylistsManager::Self *>::value)), int>::type = 0> inline vox::NativeSubDecoderState::Self * Construct(A1 a1, A2 a2) { return vox::NativeSubDecoderState::Construct(g4_arg_cast<vox::NativeSubDecoderState::Self *>(a1), g4_arg_cast<vox::NativePlaylistsManager::Self *>(a2)); }
 } }
 namespace vox { namespace PlaylistElement {
-  template <typename A1> inline vox::PlaylistElement::Self * Construct(A1 a1) { return vox::PlaylistElement::Construct(g4_arg_cast<vox::PlaylistElement::Self *>(a1), g4_arg_cast<vox::PlaylistElement::Self *>(0)); }
+  // [Step 3: vox::PlaylistElement::Construct wired at end of header]
 } }
 namespace vox { namespace PriorityBankManager {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t **>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline int GetPriorityBankId(A1 a1, A2 a2) { return vox::PriorityBankManager::GetPriorityBankId(g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<char *>(a2)); }
@@ -89899,7 +89899,7 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, i
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, char>::value)), int>::type = 0> inline int * sub_192D490(A1 a1, A2 a2) { return ::sub_192D490(g4_arg_cast<int *>(a1), g4_arg_cast<char>(a2)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_19310B0(A1 a1) { return ::sub_19310B0(g4_arg_cast<int>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_1931290(A1 a1) { return ::sub_1931290(g4_arg_cast<int>(a1)); }
-template <typename A1> inline uint32_t * sub_1931AF0(A1 a1) { return ::sub_1931AF0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0)); }
+// [Step 3: sub_1931AF0 dead 1-arg pad-with-0 wrapper removed]
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline bool sub_19337B0(A1 a1, A2 a2) { return ::sub_19337B0(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, void **>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline bool sub_1933B30(A1 a1, A2 a2, A3 a3) { return ::sub_1933B30(g4_arg_cast<int>(a1), g4_arg_cast<void **>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, size_t **>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline size_t ** sub_1939F80(A1 a1, A2 a2) { return ::sub_1939F80(g4_arg_cast<size_t **>(a1), g4_arg_cast<char *>(a2)); }
@@ -90201,7 +90201,7 @@ namespace glitch { namespace video { namespace CTextureManager {
   template <typename A1, typename A2, typename A3> inline glitch::video::CTextureManager::Self * getTexture(A1 a1, A2 a2, A3 a3) { return glitch::video::CTextureManager::getTexture(g4_arg_cast<glitch::video::CTextureManager::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<const char *>(a3), g4_arg_cast<const char *>(0)); }
 } } }
 namespace glitch { namespace video { namespace SShaderParameterDef {
-  template <typename A1> inline int Construct(A1 a1) { return glitch::video::SShaderParameterDef::Construct(g4_arg_cast<int>(a1), g4_arg_cast<glitch::core::detail::SSharedStringHeapEntry::SData::Self *>(0), g4_arg_cast<char>(0), g4_arg_cast<char>(0), g4_arg_cast<int16_t>(0), g4_arg_cast<int>(0), g4_arg_cast<char>(0), g4_arg_cast<int16_t>(0), g4_arg_cast<uint8_t>(0)); }
+  // [Step 3: glitch::video::SShaderParameterDef::Construct wired at end of header]
 } } }
 namespace glitch { namespace video { namespace detail { namespace IMaterialParameters_video_CGlobalMaterialPar_81937e {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glitch::video::CGlobalMaterialParameterManager::Self *>::value && g4_can_pass<A2, uint16_t>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, int *>::value)), int>::type = 0> inline int setParameter_intrusive_ptr_video_ITex_4a91ce(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::video::detail::IMaterialParameters_video_CGlobalMaterialPar_81937e::setParameter_intrusive_ptr_video_ITex_4a91ce(g4_arg_cast<glitch::video::CGlobalMaterialParameterManager::Self *>(a1), g4_arg_cast<uint16_t>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<int *>(a4)); }
@@ -90213,7 +90213,7 @@ namespace glwebtools { namespace Codec {
   template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int DecodeBase64(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return glwebtools::Codec::DecodeBase64(g4_arg_cast<glwebtools::Codec::Self *>(a1), g4_arg_cast<const char *>(a2), g4_arg_cast<uint8_t *>(a3), g4_arg_cast<void *>(a4)); }
 } }
 namespace glwebtools { namespace GlWebTools {
-  template <typename A1> inline glwebtools::GlWebTools::Self * Construct(A1 a1) { return glwebtools::GlWebTools::Construct(g4_arg_cast<glwebtools::GlWebTools::Self *>(a1), g4_arg_cast<const glwebtools::GlWebTools::Self *>(0)); }
+  // [Step 3: glwebtools::GlWebTools::Construct wired at end of header]
 } }
 namespace glwebtools { namespace OpenSSL {
   template <typename A1> inline void Destroy(A1) { glwebtools::OpenSSL::Destroy(); }
@@ -92247,7 +92247,7 @@ namespace hkcdPlanarGeometrySimplifier {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkcdPlanarGeometry::Self *>::value && g4_can_pass<A2, const hkcdVertexGeometry::Self *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, hkcdPlanarSolid::Self *>::value)), int>::type = 0> inline int buildSimplifyingSolidForPolygonGroup(A1 a1, A2 a2, A3 a3, A4 a4) { return hkcdPlanarGeometrySimplifier::buildSimplifyingSolidForPolygonGroup(g4_arg_cast<hkcdPlanarGeometry::Self *>(a1), g4_arg_cast<const hkcdVertexGeometry::Self *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<hkcdPlanarSolid::Self *>(a4)); }
 }
 namespace hkcdPlanarSolid {
-  template <typename A1, typename A2, typename A3, typename A4> inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return hkcdPlanarSolid::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(0)); }
+  // [Step 3: hkcdPlanarSolid::Construct wired at end of header]
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int buildConvex(A1 a1, A2 a2, A3 a3) { return hkcdPlanarSolid::buildConvex(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 }
 namespace hkcdVertexGeometry {
@@ -93142,7 +93142,7 @@ namespace hkpStorageMeshShape { namespace SubpartStorage {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline uint32_t * Construct(A1 a1) { return hkpStorageMeshShape::SubpartStorage::Construct(g4_arg_cast<uint32_t *>(a1)); }
 } }
 namespace hkpTriSampledHeightFieldCollection {
-  template <typename A1, typename A2> inline void Construct(A1 a1, A2 a2) { hkpTriSampledHeightFieldCollection::Construct(g4_arg_cast<hkpTriSampledHeightFieldCollection::Self *>(a1), g4_arg_cast<const hkpSampledHeightFieldShape::Self *>(a2), g4_arg_cast<float>(0)); }
+  // [Step 3: hkpTriSampledHeightFieldCollection::Construct wired at end of header]
 }
 namespace hkpVehicleInstance {
   void (**Construct(uint32_t *a1, int a2))(Self * self);
@@ -98569,7 +98569,7 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
   // [Step 2: glitch::collada::CColladaDatabase::find wired at end of header]
   // [Step 2: glitch::collada::CColladaDatabase::constructImage wired at end of header]
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A3, glitch::collada::CColladaFactory::Self *>::value) || (g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, const boost::intrusive_ptr<glitch::io::IReadFile> *>::value && g4_can_pass<A3, glitch::collada::CColladaFactory::Self *>::value)), int>::type = 0> inline glitch::collada::CColladaDatabase::Self * constructAnimator(A1 a1, A2 a2, A3 a3) { return glitch::collada::CColladaDatabase::constructAnimator(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a2), g4_arg_cast<glitch::collada::CColladaFactory::Self *>(a3)); }
-  template <typename A1, typename A2> inline const char ** getMaterial(A1 a1, A2 a2) { return glitch::collada::CColladaDatabase::getMaterial(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a2), g4_arg_cast<char *>(0)); }
+  // [Step 3: glitch::collada::CColladaDatabase::getMaterial wired at end of header]
 } } }
 namespace glitch { namespace collada { namespace CColladaFactory {
   template <typename A1> inline glitch::video::CTextureManager::Self * createImage(A1 a1) { return glitch::collada::CColladaFactory::createImage(g4_arg_cast<int>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
@@ -98581,7 +98581,7 @@ namespace glitch { namespace collada { namespace CColladaFactory {
 namespace glitch { namespace collada { namespace CMeshSceneNode {
   template <typename... Args> inline int renderInternal(Args...) { return 0; }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, glitch::IObject::Self *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return glitch::collada::CMeshSceneNode::Construct(g4_arg_cast<glitch::IObject::Self *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(a8)); }
-  template <typename A1> inline void Destroy(A1 a1) { glitch::collada::CMeshSceneNode::Destroy(g4_arg_cast<volatile int32_t **>(a1), g4_arg_cast<volatile int32_t **>(0)); }
+  // [Step 3: glitch::collada::CMeshSceneNode::Destroy wired at end of header]
 } } }
 namespace glitch { namespace collada { namespace CModularSkinnedMesh {
   // [Step 2: glitch::collada::CModularSkinnedMesh::forceUpdateBuffer wired at end of header]
@@ -98626,7 +98626,7 @@ namespace glitch { namespace collada { namespace CSceneNodeAnimatorTrackBlender 
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value)), int>::type = 0> inline volatile int32_t * setTrackWeights(A1 a1, A2 a2) { return glitch::collada::CSceneNodeAnimatorTrackBlender::setTrackWeights(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2)); }
 } } }
 namespace glitch { namespace collada { namespace ISceneNodeAnimator {
-  template <typename A1> inline void Destroy(A1 a1) { glitch::collada::ISceneNodeAnimator::Destroy(g4_arg_cast<glitch::collada::ISceneNodeAnimator::Self *>(a1), g4_arg_cast<int *>(0)); }
+  // [Step 3: glitch::collada::ISceneNodeAnimator::Destroy wired at end of header]
 } } }
 namespace glitch { namespace collada { namespace animation_track { namespace CVisibilityEx {
   // [Step 2: glitch::collada::animation_track::CVisibilityEx::applyAddedValue wired at end of header]
@@ -98998,7 +98998,7 @@ namespace glitch { namespace video { namespace IMultipleRenderTarget {
 } } }
 namespace glitch { namespace video { namespace IMultipleRenderTarget { namespace SAttachment {
   Self *Construct( Self *self);
-  template <typename A1> inline glitch::video::IMultipleRenderTarget::SAttachment::Self * Construct(A1 a1) { return glitch::video::IMultipleRenderTarget::SAttachment::Construct(g4_arg_cast<glitch::video::IMultipleRenderTarget::SAttachment::Self *>(a1), g4_arg_cast<const glitch::video::IMultipleRenderTarget::SAttachment::Self *>(0)); }
+  // [Step 3: glitch::video::IMultipleRenderTarget::SAttachment::Construct wired at end of header]
 } } } }
 namespace glitch { namespace video { namespace IQuery {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint8_t>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return glitch::video::IQuery::Construct(g4_arg_cast<int>(a1), g4_arg_cast<uint8_t>(a2)); }
@@ -100172,7 +100172,7 @@ namespace glitch { namespace scene { namespace ISceneNode {
   // [Step 2: glitch::scene::ISceneNode::setRotation wired at end of header]
   // [Step 2: glitch::scene::ISceneNode::setScale wired at end of header]
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::scene::ISceneNode::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline unsigned int setName(A1 a1, A2 a2) { return glitch::scene::ISceneNode::setName(g4_arg_cast<glitch::scene::ISceneNode::Self *>(a1), g4_arg_cast<char *>(a2)); }
-  template <typename A1, typename A2> inline int setPosition(A1 a1, A2 a2) { return glitch::scene::ISceneNode::setPosition(g4_arg_cast<glitch::scene::ISceneNode::Self *>(a1), g4_arg_cast<float>(a2), g4_arg_cast<float>(0), g4_arg_cast<float>(0)); }
+  // [Step 3: glitch::scene::ISceneNode::setPosition wired at end of header]
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::scene::ISceneNode::Self *>::value && g4_can_pass<A2, bool>::value)), int>::type = 0> inline char setVisible(A1 a1, A2 a2) { return glitch::scene::ISceneNode::setVisible(g4_arg_cast<glitch::scene::ISceneNode::Self *>(a1), g4_arg_cast<bool>(a2)); }
 } } }
 namespace glitch { namespace streaming { namespace CLodCache {
@@ -100961,15 +100961,15 @@ namespace glitch { namespace collada { namespace CRootSceneNode {
 } } }
 namespace glitch { namespace collada { namespace ps { namespace CParticleSystemGenerationModel {
   void Destroy( Self *self);
-  template <typename A1> inline void Destroy(A1 a1) { glitch::collada::ps::CParticleSystemGenerationModel::Destroy(g4_arg_cast<glitch::collada::ps::CParticleSystemGenerationModel::Self *>(a1), g4_arg_cast<int *>(0)); }
+  // [Step 3: glitch::collada::ps::CParticleSystemGenerationModel::Destroy wired at end of header]
 } } } }
 namespace glitch { namespace collada { namespace ps { namespace CParticleSystemLifeModel {
   void Destroy( Self *self);
-  template <typename A1> inline void Destroy(A1 a1) { glitch::collada::ps::CParticleSystemLifeModel::Destroy(g4_arg_cast<glitch::collada::ps::CParticleSystemLifeModel::Self *>(a1), g4_arg_cast<int *>(0)); }
+  // [Step 3: glitch::collada::ps::CParticleSystemLifeModel::Destroy wired at end of header]
 } } } }
 namespace glitch { namespace collada { namespace ps { namespace CParticleSystemMotionModel {
   void Destroy( Self *self);
-  template <typename A1> inline void Destroy(A1 a1) { glitch::collada::ps::CParticleSystemMotionModel::Destroy(g4_arg_cast<glitch::collada::ps::CParticleSystemMotionModel::Self *>(a1), g4_arg_cast<int *>(0)); }
+  // [Step 3: glitch::collada::ps::CParticleSystemMotionModel::Destroy wired at end of header]
 } } } }
 
 // === Batch 26 declarations ===
@@ -101523,7 +101523,7 @@ namespace glitch { namespace collada { namespace ps { namespace CParticleSystemE
 } } } }
 namespace glitch { namespace collada { namespace ps { namespace CParticleSystemForcesModel {
   void Destroy( Self *self);
-  template <typename A1> inline void Destroy(A1 a1) { glitch::collada::ps::CParticleSystemForcesModel::Destroy(g4_arg_cast<glitch::collada::ps::CParticleSystemForcesModel::Self *>(a1), g4_arg_cast<int *>(0)); }
+  // [Step 3: glitch::collada::ps::CParticleSystemForcesModel::Destroy wired at end of header]
 } } } }
 namespace glitch { namespace collada { namespace ps { namespace CParticleSystemGenerationModel {
   template <typename A1, typename A2> inline glitch::collada::ps::CParticleSystemGenerationModel::Self * Construct(A1 a1, A2 a2) { return (glitch::collada::ps::CParticleSystemGenerationModel::Self *)(uintptr_t)glitch::collada::ps::CParticleSystemGenerationModel::Construct(g4_arg_cast<glitch::collada::ps::CParticleSystemGenerationModel::Self *>(a1), g4_arg_cast<int *>(a2)); }
@@ -102381,7 +102381,7 @@ namespace glitch { namespace collada { namespace CSkinnedMesh {
   template <typename A1, typename A2> inline int CSkinnedMesh(A1 a1, A2 a2) { return glitch::collada::CSkinnedMesh::CSkinnedMesh(g4_arg_cast<glitch::collada::IMesh::Self *>(a1), g4_arg_cast<const glitch::collada::CColladaDatabase::Self *>(a2), g4_arg_cast<glitch::video::IVideoDriver::Self *>(0), g4_arg_cast<int>(0), g4_arg_cast<glitch::collada::CRootSceneNode::Self *>(0), g4_arg_cast<char>(0)); }
 } } }
 namespace glitch { namespace collada { namespace ps { namespace CParticleSystem {
-  template <typename A1> inline Self * Construct(A1 a1) { return glitch::collada::ps::CParticleSystem::Construct(g4_arg_cast<Self *>(a1), g4_arg_cast<int *>(0)); }
+  // [Step 3: glitch::collada::ps::CParticleSystem::Construct wired at end of header]
 } } } }
 namespace glitch { namespace collada { namespace ps { namespace CParticleSystemBatchingManager {
   // [Step 2: glitch::collada::ps::CParticleSystemBatchingManager::unmapAllStreams wired at end of header]
@@ -106660,6 +106660,105 @@ namespace vox { namespace VoxFilter {
 namespace xmldata { namespace DataManager {
   template <typename A1, typename... Rest, typename std::enable_if<!((g4_can_pass<A1, char *>::value)), int>::type = 0> inline int LogError(A1 a1, Rest... rest) { return ::xmldata::DataManager::LogError(g4_arg_cast<char *>(a1), rest...); }
 } }
+// [Step 3: same-arity enable_if adapters for 30 previously shadowed definitions]
+namespace hkpShapeCollection {
+  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline auto Construct(A1 a1, A2 a2) { return ::hkpShapeCollection::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
+}
+namespace glwebtools { namespace Json { namespace ValueIteratorBase {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::ValueIteratorBase::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::glwebtools::Json::ValueIteratorBase::Construct(g4_arg_cast<glwebtools::Json::ValueIteratorBase::Self *>(a1)); }
+} } }
+namespace glwebtools { namespace Json { namespace ValueConstIterator {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::ValueConstIterator::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::glwebtools::Json::ValueConstIterator::Construct(g4_arg_cast<glwebtools::Json::ValueConstIterator::Self *>(a1)); }
+} } }
+namespace glf { namespace NotificationBase { namespace ConstIterator {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glf::NotificationBase::ConstIterator::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::glf::NotificationBase::ConstIterator::Construct(g4_arg_cast<glf::NotificationBase::ConstIterator::Self *>(a1)); }
+} } }
+namespace glwebtools { namespace ThreadPool { namespace CreationSettings {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::ThreadPool::CreationSettings::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::glwebtools::ThreadPool::CreationSettings::Construct(g4_arg_cast<glwebtools::ThreadPool::CreationSettings::Self *>(a1)); }
+} } }
+namespace glwebtools { namespace UrlConnection { namespace CreationSettings {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::CreationSettings::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::glwebtools::UrlConnection::CreationSettings::Construct(g4_arg_cast<glwebtools::UrlConnection::CreationSettings::Self *>(a1)); }
+} } }
+namespace gameswf { namespace Edge {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::Edge::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::gameswf::Edge::Construct(g4_arg_cast<gameswf::Edge::Self *>(a1)); }
+} }
+namespace glf { namespace fs2 { namespace Path {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glf::fs2::Path::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::glf::fs2::Path::Construct(g4_arg_cast<glf::fs2::Path::Self *>(a1)); }
+} } }
+namespace glwebtools { namespace CustomArgument {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::CustomArgument::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::glwebtools::CustomArgument::Construct(g4_arg_cast<glwebtools::CustomArgument::Self *>(a1)); }
+} }
+namespace glwebtools { namespace Json { namespace ValueIterator {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::ValueIterator::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::glwebtools::Json::ValueIterator::Construct(g4_arg_cast<glwebtools::Json::ValueIterator::Self *>(a1)); }
+} } }
+namespace glwebtools { namespace UrlConnection {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::glwebtools::UrlConnection::Construct(g4_arg_cast<glwebtools::UrlConnection::Self *>(a1)); }
+} }
+namespace glwebtools { namespace UrlRequest {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlRequest::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::glwebtools::UrlRequest::Construct(g4_arg_cast<glwebtools::UrlRequest::Self *>(a1)); }
+} }
+namespace iap { namespace Event {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::Event::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::iap::Event::Construct(g4_arg_cast<iap::Event::Self *>(a1)); }
+} }
+namespace iap { namespace Rule {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::Rule::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::iap::Rule::Construct(g4_arg_cast<iap::Rule::Self *>(a1)); }
+} }
+namespace vox { namespace NativePlaylistsManager {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::NativePlaylistsManager::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::vox::NativePlaylistsManager::Construct(g4_arg_cast<vox::NativePlaylistsManager::Self *>(a1)); }
+} }
+namespace vox { namespace PlaylistElement {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::PlaylistElement::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::vox::PlaylistElement::Construct(g4_arg_cast<vox::PlaylistElement::Self *>(a1)); }
+} }
+namespace glitch { namespace video { namespace SShaderParameterDef {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::video::SShaderParameterDef::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::glitch::video::SShaderParameterDef::Construct(g4_arg_cast<glitch::video::SShaderParameterDef::Self *>(a1)); }
+} } }
+namespace glwebtools { namespace GlWebTools {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::GlWebTools::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::glwebtools::GlWebTools::Construct(g4_arg_cast<glwebtools::GlWebTools::Self *>(a1)); }
+} }
+namespace hkcdPlanarSolid {
+  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline auto Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return ::hkcdPlanarSolid::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
+}
+namespace hkpTriSampledHeightFieldCollection {
+  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline auto Construct(A1 a1, A2 a2) { return ::hkpTriSampledHeightFieldCollection::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
+}
+namespace glitch { namespace collada { namespace CColladaDatabase {
+  const char **getMaterial(glitch::collada::CColladaDatabase::Self *self, char *s2);
+  int getMaterial(glitch::collada::CColladaDatabase::Self *self, int a2);
+  struct glitch_collada_CColladaDatabase_getMaterial_ovl2 {
+    template <typename A1, typename A2> static inline int call(std::true_type, A1 a1, A2 a2) { return ::glitch::collada::CColladaDatabase::getMaterial(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<int>(a2)); }
+    template <typename A1, typename A2> static inline const char ** call(std::false_type, A1 a1, A2 a2) { return ::glitch::collada::CColladaDatabase::getMaterial(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<char *>(a2)); }
+  };
+  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, char *>::value) || (g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline auto getMaterial(A1 a1, A2 a2) { return glitch_collada_CColladaDatabase_getMaterial_ovl2::call(std::integral_constant<bool, std::is_integral<typename std::decay<A2>::type>::value>{}, a1, a2); }
+} } }
+namespace glitch { namespace collada { namespace CMeshSceneNode {
+  void Destroy(glitch::collada::CMeshSceneNode::Self *self);
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CMeshSceneNode::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ::glitch::collada::CMeshSceneNode::Destroy(g4_arg_cast<glitch::collada::CMeshSceneNode::Self *>(a1)); }
+} } }
+namespace glitch { namespace collada { namespace ISceneNodeAnimator {
+  void Destroy(glitch::collada::ISceneNodeAnimator::Self *self);
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::ISceneNodeAnimator::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ::glitch::collada::ISceneNodeAnimator::Destroy(g4_arg_cast<glitch::collada::ISceneNodeAnimator::Self *>(a1)); }
+} } }
+namespace glitch { namespace video { namespace IMultipleRenderTarget { namespace SAttachment {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::video::IMultipleRenderTarget::SAttachment::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::glitch::video::IMultipleRenderTarget::SAttachment::Construct(g4_arg_cast<glitch::video::IMultipleRenderTarget::SAttachment::Self *>(a1)); }
+} } } }
+namespace glitch { namespace scene { namespace ISceneNode {
+  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, float *>::value)), int>::type = 0> inline auto setPosition(A1 a1, A2 a2) { return ::glitch::scene::ISceneNode::setPosition(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<float *>(a2)); }
+} } }
+namespace glitch { namespace collada { namespace ps { namespace CParticleSystemGenerationModel {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::ps::CParticleSystemGenerationModel::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ::glitch::collada::ps::CParticleSystemGenerationModel::Destroy(g4_arg_cast<glitch::collada::ps::CParticleSystemGenerationModel::Self *>(a1)); }
+} } } }
+namespace glitch { namespace collada { namespace ps { namespace CParticleSystemLifeModel {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::ps::CParticleSystemLifeModel::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ::glitch::collada::ps::CParticleSystemLifeModel::Destroy(g4_arg_cast<glitch::collada::ps::CParticleSystemLifeModel::Self *>(a1)); }
+} } } }
+namespace glitch { namespace collada { namespace ps { namespace CParticleSystemMotionModel {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::ps::CParticleSystemMotionModel::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ::glitch::collada::ps::CParticleSystemMotionModel::Destroy(g4_arg_cast<glitch::collada::ps::CParticleSystemMotionModel::Self *>(a1)); }
+} } } }
+namespace glitch { namespace collada { namespace ps { namespace CParticleSystemForcesModel {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::ps::CParticleSystemForcesModel::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ::glitch::collada::ps::CParticleSystemForcesModel::Destroy(g4_arg_cast<glitch::collada::ps::CParticleSystemForcesModel::Self *>(a1)); }
+} } } }
+namespace glitch { namespace collada { namespace ps { namespace CParticleSystem {
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::ps::CParticleSystem::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::glitch::collada::ps::CParticleSystem::Construct(g4_arg_cast<glitch::collada::ps::CParticleSystem::Self *>(a1)); }
+} } } }
 // x86 has a separate std::basic_string<..., SAllocator>::operator=(const basic_string&) (0xe95790);
 // Hex-Rays named call sites of both it and operator=(const char*) "opAssign", so string arguments
 // were copied as raw bytes. Route string-object arguments to the real string assignment.
