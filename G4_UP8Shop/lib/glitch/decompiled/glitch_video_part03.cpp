@@ -25907,7 +25907,7 @@ int glitch::video::guessShaderVertexAttribute(glitch::video::Self *self)
       *v4++ = v6;
     }
     while ( v5 != v2 );
-    v3 = &v14[v5 - self];
+    v3 = &v14[(char *)v5 - (char *)self];
   }
   *v3 = 0;
   v7 = 255;
