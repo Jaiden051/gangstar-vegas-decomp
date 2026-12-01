@@ -325,7 +325,7 @@ int * sub_C55FB0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Se
   void *obje;
   g4_cxa_guard_t *v61;
   g4_cxa_guard_t *v62;
-  g4_cxa_guard_t v63;
+  uint32_t v63;
   g4_cxa_guard_t *v64;
   g4_cxa_guard_t *v65;
   g4_cxa_guard_t *v66;

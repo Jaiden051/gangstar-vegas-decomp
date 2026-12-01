@@ -13884,7 +13884,7 @@ int * sub_C55FB0_eac55fb0(grapher::ActorBase::Self *a1, int a2, grapher::ActorCo
   typedef void *_g4_t_obje;
   typedef g4_cxa_guard_t *_g4_t_v61;
   typedef g4_cxa_guard_t *_g4_t_v62;
-  typedef g4_cxa_guard_t _g4_t_v63;
+  typedef uint32_t _g4_t_v63;
   typedef g4_cxa_guard_t *_g4_t_v64;
   typedef g4_cxa_guard_t *_g4_t_v65;
   typedef g4_cxa_guard_t *_g4_t_v66;

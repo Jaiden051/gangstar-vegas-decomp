@@ -403,7 +403,7 @@ chatv2::ChatLib::Self * chatv2::ChatLib::GetResponse(chatv2::ChatLib::Self *self
       "typename boost::detail::sp_member_access<T>::type boost::shared_ptr<T>::operator->() const [with T = chatv2::Core:"
       ":ChatLibEngine, typename boost::detail::sp_member_access<T>::type = chatv2::Core::ChatLibEngine::Self*]",
       "px != 0");
-  chatv2::Core::ChatLibEngine::GetResponse(self);
+  chatv2::Core::ChatLibEngine::GetResponse((chatv2::Core::ChatLibEngine::Self *)self, (int)*a2);
   return self;
 }
 

@@ -29507,7 +29507,7 @@ glitch::scene::ISceneNode::Self ** sub_87F170(glitch::scene::ISceneNode::Self **
   float v52; // xmm5_4
   float v53; // xmm4_4
   int v54;
-  g4_cxa_guard_t v55;
+  uint32_t v55;
   g4_cxa_guard_t *v56;
   int v57;
   typedef const char *_g4_t_v58;
@@ -51384,7 +51384,7 @@ unsigned int sub_8A06B0(int a1)
   uint32_t *v8;
   int v9;
   int v10;
-  g4_cxa_guard_t v11;
+  uint32_t v11;
   uint32_t *v12;
   int v13;
   int v14;
@@ -51393,11 +51393,11 @@ unsigned int sub_8A06B0(int a1)
   int *v17;
   int v18;
   int *v19;
-  g4_cxa_guard_t v20;
+  uint32_t v20;
   int v21;
   int *v22;
-  g4_cxa_guard_t v23;
-  g4_cxa_guard_t v24;
+  uint32_t v23;
+  uint32_t v24;
   unsigned int result;
   unsigned int v26;
   unsigned int v27;

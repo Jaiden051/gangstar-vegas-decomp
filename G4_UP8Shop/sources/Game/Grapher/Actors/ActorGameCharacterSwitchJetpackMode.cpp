@@ -216,7 +216,7 @@ int sub_858510(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self
   int v7;
   grapher::ActorVariable::Self *v8;
   int v9;
-  g4_cxa_guard_t v10;
+  uint32_t v10;
   bool v11;
   int v12;
   int v13;

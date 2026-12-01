@@ -8993,7 +8993,7 @@ int sub_7FEFF0(int *a1, int a2)
   int v10;
   float v11; // xmm1_4
   int v12;
-  g4_cxa_guard_t v13;
+  uint32_t v13;
   unsigned int v14;
   float *v15;
   float v16; // xmm1_4
