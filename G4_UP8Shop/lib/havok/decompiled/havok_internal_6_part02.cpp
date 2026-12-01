@@ -4459,11 +4459,11 @@ int sub_18B1680()
 {
   int32_t v0; // ett
 
-  *(uint16_t *)(unk_2139D74) = (uint16_t)(uintptr_t)(-65535);
+  *(uint32_t *)(unk_2139D74) = (uint32_t)(-65535);
   dword_2139D70 = (int)((uint32_t)(uintptr_t)&off_20A6F30);
   dword_2139D78 = 0;
   do
-    v0 = *(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_7FD74)->st_info + (uint32_t)(uintptr_t)(dword_20B9FF4));
+    v0 = *(volatile int32_t *)&unk_2139D74;
   while ( v0 != __sync_val_compare_and_swap((volatile int32_t *)&unk_2139D74, v0, (uint16_t)v0 | 0xC0000) );
   return __cxa_atexit((void (*)(void *))sub_18A7790, &dword_2139D70, &unk_20D1280);
 }
@@ -5434,7 +5434,7 @@ int * sub_18BACC0()
 
   if ( byte_2139DD0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_2139DD0) != 0 )
   {
-    *(uint16_t *)(unk_2139DB4) = (uint16_t)(uintptr_t)(-65535);
+    *(uint32_t *)(unk_2139DB4) = (uint32_t)(-65535);
     dword_2139DB0 = (int)((uint32_t)(uintptr_t)&off_20A7F08);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_2139DD0);
     __cxa_atexit((void (*)(void *))hkSerializeDeprecated::Destroy, &dword_2139DB0, &unk_20D1280);
@@ -5443,7 +5443,7 @@ int * sub_18BACC0()
   {
     do
     {
-      v1 = *(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_7FDB4)->st_info + (uint32_t)(uintptr_t)(dword_20B9FF4));
+      v1 = *(volatile int32_t *)&unk_2139DB4;
       HIWORD(v0) = HIWORD(v1);
       LOWORD(v0) = 0;
     }

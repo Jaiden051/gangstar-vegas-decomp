@@ -4130,7 +4130,7 @@ gaia::BaseJSONServiceResponse::Self * sub_4F3770(int a1, int a2, gaia::BaseJSONS
         v51 = -1;
         g4_std::string::construct_from_cstr((int)(uintptr_t)(v52), (char *)&unk_1B15112, (int)(uintptr_t)(&v27));
         JSONMessage = (Json::Value::Self *)gaia::BaseJSONServiceResponse::GetJSONMessage(v21);
-        Json::Value::getMemberNames((Json::Value::Self *)&v29);
+        Json::Value::getMemberNames(0, (Json::Value::Self *)&v29, (uint8_t *)JSONMessage);
         v5 = v29;
         v23 = (v30 - (char *)((uint8_t *)v29)) >> 2;
         if ( v23 > 0 )
@@ -4515,7 +4515,7 @@ LABEL_37:
         v82 = -1;
         g4_std::string::construct_from_cstr((int)(uintptr_t)(v83), (char *)&unk_1B15112, (int)(uintptr_t)(&v35) + 1);
         JSONMessage = (Json::Value::Self *)gaia::BaseJSONServiceResponse::GetJSONMessage(v27);
-        Json::Value::getMemberNames((Json::Value::Self *)&v41);
+        Json::Value::getMemberNames(0, (Json::Value::Self *)&v41, (uint8_t *)JSONMessage);
         g4_std::string::construct_from_cstr((int)(uintptr_t)(&v38), (char *)&unk_1B15112, (int)(uintptr_t)(&v35));
         HIDWORD(v37) = (uint32_t)(uintptr_t)(&unk_213B814);
         v9 = v41;
@@ -14750,7 +14750,7 @@ void sub_501770(int *a1)
   v2 = &dest[Size];
   *((char *)v2) = 0;
   Json::Reader::parse((Json::Reader::Self *)v34, dest, v2, (Json::Value::Self *)v32, true);
-  Json::Value::getMemberNames((Json::Value::Self *)&v30);
+  Json::Value::getMemberNames(0, (Json::Value::Self *)&v30, (uint8_t *)v32);
   v3 = (char *)v30;
   v21 = (v31 - (char *)((uint8_t *)v30)) >> 2;
   if ( v21 > 0 )

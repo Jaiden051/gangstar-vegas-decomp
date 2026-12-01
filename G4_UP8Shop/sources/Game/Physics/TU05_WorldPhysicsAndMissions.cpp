@@ -23292,7 +23292,7 @@ int sub_675010(int a1, char *s)
   v19 = 0;
   v17 = &v15;
   v18 = &v15;
-  sub_4EC1C0(&v14);
+  sub_4EC1C0((uint32_t *)&v14, "physics_aabbs.xml");
   v10 = nullptr;
   v11 = nullptr;
   v13[0] = (int)(uintptr_t)(&dword_213B814);
@@ -26091,7 +26091,8 @@ LABEL_7:
   {
 LABEL_10:
     if ( (uint32_t *)a1[16] == v3 )
-      return (int)(uintptr_t)(g4_std::Rb_tree_PhysicsBreakablePartList_9a7b38::M_insert(v11));
+      return (int)(uintptr_t)(g4_std::Rb_tree_PhysicsBreakablePartList_9a7b38::M_insert(
+        (int *)v11, (int)(uintptr_t)(a1 + 13), 0, (int)(uintptr_t)v3, &a2));
     result = sub_19048F0(v3);
     v2 = a2;
     if ( *(uint32_t *)(result + 16) < a2 )
@@ -28432,7 +28433,7 @@ int sub_67C6E0(float *a1)
   v195 = 0;
   v193 = (float *)&v191;
   v194 = &v191;
-  if ( (uint8_t)sub_4EC1C0(&v190) == 0 )
+  if ( (uint8_t)sub_4EC1C0((uint32_t *)&v190, "physics_aabbs.xml") == 0 )
     return ((g4_std::Rb_tree_string_pair_string_const_e14ce2::M_erase(
              (int)(uintptr_t)(&v190),
              v192)), (int)0);

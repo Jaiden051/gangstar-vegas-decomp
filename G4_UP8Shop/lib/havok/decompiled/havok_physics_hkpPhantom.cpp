@@ -2457,7 +2457,7 @@ LABEL_17:
         hkArrayUtil::reserveMore(
           (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
           (hkpPhantomDisplayViewer::Self *)((char *)v21 + 48),
-          &loc_4,
+          4,
           v30);
         v11 = *((uint32_t *)v21 + 13);
       }

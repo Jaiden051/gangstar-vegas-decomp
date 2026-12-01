@@ -15885,7 +15885,7 @@ int sub_4EC190(int a1)
 // Function: sub_4EC1C0  (binary VA: 0x4ec1c0)
 // Original: sub_4EC1C0
 // ----------------------------------------------------------------------------
-int sub_4EC1C0(uint32_t *a1)
+int sub_4EC1C0(uint32_t *a1, const char *a2)
 {
   char *v1;
   int v2;
@@ -16002,10 +16002,10 @@ int sub_4EC1C0(uint32_t *a1)
   _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 152u);
 
   sub_B7F7C0(v48);
-  sub_B80300(v40);
-  if ( v40[0] != 1 || (sub_B80100(v40), v40[0] != 1) )
+  sub_B80300(v40, (uint32_t **)v48, (int)(uintptr_t)a2, 0x74u, 0);
+  if ( v40[0] != 1 || (sub_B80100(v40, (uint32_t **)v48, (int)(uintptr_t)a2, 0x80u, 0x74u, 0), v40[0] != 1) )
   {
-    sub_B7CE80((char *)&v30 + 1);
+    sub_B7CE80((uint32_t *)((char *)&v30 + 1), (int)(uintptr_t)v48, (glf::Self *)"root");
     sub_B7C550(&v31);
     sub_B7C550(&v32);
     sub_B7C550(&v33);
@@ -16013,7 +16013,7 @@ int sub_4EC1C0(uint32_t *a1)
     sub_B7C550(&v35);
     sub_B7C550(&v36);
     sub_B7C550(&v37);
-    pugi::xml_node::first_child(&v38);
+    pugi::xml_node::first_child((uint32_t *)&v38, (int)(uintptr_t)((char *)&v30 + 1));
     v21 = 0;
     while ( 1 )
     {
@@ -16021,31 +16021,31 @@ int sub_4EC1C0(uint32_t *a1)
         goto LABEL_35;
       if ( strcmp((const char *)sub_B7CE00(&v38), "section") == 0 )
       {
-        pugi::xml_node::attribute(v29);
+        pugi::xml_node::attribute((uint32_t *)v29, (int)(uintptr_t)&v38, (glf::Self *)"district");
         v31 = v29[0];
         if ( pugi::xml_attribute::as_int(&v31) != -1 )
         {
-          pugi::xml_node::attribute(v29);
+          pugi::xml_node::attribute((uint32_t *)v29, (int)(uintptr_t)&v38, (glf::Self *)"xmin");
           v32 = v29[0];
           if ( pugi::xml_attribute::as_int(&v32) != -1 )
           {
-            pugi::xml_node::attribute(v29);
+            pugi::xml_node::attribute((uint32_t *)v29, (int)(uintptr_t)&v38, (glf::Self *)"ymin");
             v33 = v29[0];
             if ( pugi::xml_attribute::as_int(&v33) != -1 )
             {
-              pugi::xml_node::attribute(v29);
+              pugi::xml_node::attribute((uint32_t *)v29, (int)(uintptr_t)&v38, (glf::Self *)"zmin");
               v34 = v29[0];
               if ( pugi::xml_attribute::as_int(&v34) != -1 )
               {
-                pugi::xml_node::attribute(v29);
+                pugi::xml_node::attribute((uint32_t *)v29, (int)(uintptr_t)&v38, (glf::Self *)"xmax");
                 v35 = v29[0];
                 if ( pugi::xml_attribute::as_int(&v35) != -1 )
                 {
-                  pugi::xml_node::attribute(v29);
+                  pugi::xml_node::attribute((uint32_t *)v29, (int)(uintptr_t)&v38, (glf::Self *)"ymax");
                   v36 = v29[0];
                   if ( pugi::xml_attribute::as_int(&v36) != -1 )
                   {
-                    pugi::xml_node::attribute(v29);
+                    pugi::xml_node::attribute((uint32_t *)v29, (int)(uintptr_t)&v38, (glf::Self *)"zmax");
                     v37 = v29[0];
                     if ( pugi::xml_attribute::as_int(&v37) != -1 )
                     {
@@ -16194,7 +16194,7 @@ LABEL_50:
       }
       else if ( strcmp((const char *)sub_B7CE00(&v38), "version") == 0 )
       {
-        pugi::xml_node::attribute(v29);
+        pugi::xml_node::attribute((uint32_t *)v29, (int)(uintptr_t)&v38, (glf::Self *)"value");
         v31 = v29[0];
         if ( pugi::xml_attribute::as_int(&v31) != -1 )
         {
@@ -16204,7 +16204,7 @@ LABEL_50:
         }
       }
 LABEL_28:
-      pugi::xml_node::next_sibling(v29);
+      pugi::xml_node::next_sibling((uint32_t *)v29, (int)(uintptr_t)&v38);
       v38 = v29[0];
     }
   }

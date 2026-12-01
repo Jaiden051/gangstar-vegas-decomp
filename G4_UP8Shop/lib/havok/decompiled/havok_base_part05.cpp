@@ -18281,7 +18281,7 @@ hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> * hkDataW
   {
     do
     {
-      v8 = *(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_7FD74)->st_info + (uint32_t)(uintptr_t)(dword_20B9FF4));
+      v8 = *(volatile int32_t *)&unk_2139D74;
       HIWORD(v7) = HIWORD(v8);
       LOWORD(v7) = 0;
     }
@@ -18593,7 +18593,7 @@ void hkDataClassDict::Destroy(hkDataClassDict::Self *self)
   {
     do
     {
-      v11 = *(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_7FD74)->st_info + (uint32_t)(uintptr_t)(dword_20B9FF4));
+      v11 = *(volatile int32_t *)&unk_2139D74;
       HIWORD(v10) = HIWORD(v11);
       LOWORD(v10) = 0;
     }
@@ -18732,7 +18732,7 @@ void hkDataClassDict::Destroy_ea18ad3e0(hkDataClassDict::Self *self)
   {
     do
     {
-      v12 = *(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_7FD74)->st_info + (uint32_t)(uintptr_t)(dword_20B9FF4));
+      v12 = *(volatile int32_t *)&unk_2139D74;
       HIWORD(v11) = HIWORD(v12);
       LOWORD(v11) = 0;
     }
@@ -19071,7 +19071,7 @@ int * hkDataClassDict::selfDestruct(hkDataClassDict::Self *self)
   {
     do
     {
-      v11 = *(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_7FD74)->st_info + (uint32_t)(uintptr_t)(dword_20B9FF4));
+      v11 = *(volatile int32_t *)&unk_2139D74;
       HIWORD(v10) = HIWORD(v11);
       LOWORD(v10) = 0;
     }
@@ -21490,7 +21490,7 @@ hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> * hkDataW
   {
     do
     {
-      v7 = *(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_7FD74)->st_info + (uint32_t)(uintptr_t)(dword_20B9FF4));
+      v7 = *(volatile int32_t *)&unk_2139D74;
       HIWORD(v6) = HIWORD(v7);
       LOWORD(v6) = 0;
     }

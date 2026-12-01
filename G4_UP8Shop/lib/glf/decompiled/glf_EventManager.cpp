@@ -1713,7 +1713,7 @@ LABEL_120:
       }
 LABEL_38:
       ++v114;
-      *((uint32_t *)v23 + ((unsigned int)v116 >> 5)) |= 1 << v116;
+      *((uint32_t *)v23 + ((unsigned int)v116 >> 5)) |= 1u << (v116 & 31);
       v12 = *(uint32_t *)a4;
     }
     while ( v114 < (*((uint32_t *)a4 + 1) - *(uint32_t *)a4) >> 2 );

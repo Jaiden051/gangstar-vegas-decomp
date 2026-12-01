@@ -20078,10 +20078,12 @@ int sub_5BEF40(int a1)
   v13 = *(uint32_t *)(v11 + 40);
   dword_20BAD18 = v12;
   dword_20BAD1C = v13;
+  using G4AddSceneNodeFn = void *(*)(uint32_t **, uint32_t, const char *, uint32_t);
   v14 = *(uint32_t *)(sub_B97E00() + 16);
-  v24 = *(void (**)(void (**)(uint8_t *, int, const char *, uint32_t), int))(*(uint32_t *)v14 + 96);
-  sub_B97E00();
-  v24(&v25, v14);
+  G4AddSceneNodeFn addFn1 = *(G4AddSceneNodeFn *)(*(uint32_t *)v14 + 96);
+  uint32_t root1 = *(uint32_t *)(*(uint32_t *)(sub_B97E00() + 16) + 4);
+  v26 = nullptr;
+  addFn1(&v26, v14, "empty", root1);
   v15 = 0;
   v28[0] = (uint32_t)(uintptr_t)(v26);
   if ( v26 != nullptr )
@@ -20096,9 +20098,10 @@ int sub_5BEF40(int a1)
   sub_5EDFE0(&v26);
   (*(void (**)(uint32_t, const char *))(**(uint32_t **)(a1 + 176) + 52))(*(uint32_t *)(a1 + 176), "World::ObjectRoot");
   v17 = *(uint32_t *)(sub_B97E00() + 16);
-  v25 = *(void (**)(uint8_t *, int, const char *, uint32_t))(*(uint32_t *)v17 + 96);
+  G4AddSceneNodeFn addFn2 = *(G4AddSceneNodeFn *)(*(uint32_t *)v17 + 96);
   v18 = sub_B97E00();
-  v25(v27, v17, "empty", *(uint32_t *)(*(uint32_t *)(v18 + 16) + 4));
+  v26 = nullptr;
+  addFn2(&v26, v17, "empty", *(uint32_t *)(*(uint32_t *)(v18 + 16) + 4));
   v19 = 0;
   v28[0] = (uint32_t)(uintptr_t)(v26);
   if ( v26 != nullptr )
@@ -20602,14 +20605,19 @@ int sub_5BFE60(int a1)
   *(uint32_t *)(a1 + 28) = 0;
   *(uint8_t *)(a1 + 32) = 0;
   *(uint32_t *)(a1 + 36) = 0;
-  v1 = *(void (**)(uint32_t **))(**(uint32_t **)(sub_B97E00() + 16) + 96);
+  uint32_t sceneMgr = *(uint32_t *)(sub_B97E00() + 16);
+  using G4AddSceneNodeFn = void *(*)(uint32_t **, uint32_t, const char *, uint32_t);
+  G4AddSceneNodeFn addFn = *(G4AddSceneNodeFn *)(*(uint32_t *)sceneMgr + 96);
   if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
   {
     sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
     __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_5BEE10), &unk_20D4D80, &unk_20D1280);
   }
-  v1(&v5);
+  uint32_t worldObj = (*((uint8_t *)&unk_20D4D80 + 4) == 0) ? (uint32_t)(uintptr_t)(&unk_20D4D80) : 0u;
+  uint32_t parentNode = *(uint32_t *)(worldObj + 176);
+  v5 = nullptr;
+  addFn(&v5, sceneMgr, "empty", parentNode);
   v2 = nullptr;
   v6 = v5;
   if ( v5 != nullptr )

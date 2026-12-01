@@ -11085,7 +11085,7 @@ int sub_55CAD0(int a1, int a2)
           v5 = (Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v16, v12);
           if ( (uint8_t)Json::Value::isObject(v5) != 0 )
           {
-            Json::Value::getMemberNames((Json::Value::Self *)&v14);
+            Json::Value::getMemberNames(0, (Json::Value::Self *)&v14, (uint8_t *)v5);
             v6 = (char *)v14;
             if ( v14 != v15 )
             {
@@ -13527,7 +13527,7 @@ void sub_55FE10(int a1, Json::Value::Self *a2, int a3)
   v14 = &a1;
   v3 = a2;
   v8 = a3;
-  Json::Value::getMemberNames((Json::Value::Self *)&v12);
+  Json::Value::getMemberNames(0, (Json::Value::Self *)&v12, (uint8_t *)v3);
   if ( (uint8_t)Json::Value::isMember(v3, "credential") != 0 )
   {
     Json::Value::opIndex(v3, "credential");
@@ -14860,7 +14860,7 @@ Json::Value::Self * sub_561DB0(Json::Value::Self *a1, int a2, int a3)
   if ( (uint8_t)Json::Reader::parse((Json::Reader::Self *)v18, (int)(uintptr_t)(&v12), (Json::Value::Self *)v16, 1) != 0
     && (uint8_t)Json::Value::isObject((Json::Value::Self *)v16) != 0 )
   {
-    Json::Value::getMemberNames((Json::Value::Self *)&v14);
+    Json::Value::getMemberNames(0, (Json::Value::Self *)&v14, (uint8_t *)v16);
     v7 = v14;
     v9 = v15;
     if ( v14 != v15 )
@@ -15405,7 +15405,7 @@ int sub_5627F0(int a1, int a2)
           v6 = (Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v19, v14);
           if ( (uint8_t)Json::Value::isObject(v6) != 0 )
           {
-            Json::Value::getMemberNames((Json::Value::Self *)&v17);
+            Json::Value::getMemberNames(0, (Json::Value::Self *)&v17, (uint8_t *)v6);
             v7 = (char *)v17;
             if ( v17 != v18 )
             {
@@ -15622,7 +15622,7 @@ Json::Value::Self * sub_562C00(Json::Value::Self *a1, int a2, int a3)
         v6 = (Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v20, v15);
         if ( (uint8_t)Json::Value::isObject(v6) != 0 )
         {
-          Json::Value::getMemberNames((Json::Value::Self *)&v18);
+          Json::Value::getMemberNames(0, (Json::Value::Self *)&v18, (uint8_t *)v6);
           v7 = (char *)v18;
           if ( v18 != v19 )
           {
@@ -15923,7 +15923,7 @@ gaia::BaseJSONServiceResponse::Self * sub_563080(int a1, int a2, gaia::BaseJSONS
       do
       {
         JSONMessage = (Json::Value::Self *)gaia::BaseJSONServiceResponse::GetJSONMessage(v15);
-        Json::Value::getMemberNames((Json::Value::Self *)&v28);
+        Json::Value::getMemberNames(0, (Json::Value::Self *)&v28, (uint8_t *)JSONMessage);
         g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), (char *)&unk_1B15112, (int)(uintptr_t)(&v23));
         Json::Value::toStyledString((Json::Value::Self *)v25);
         v5 = v28;
@@ -45299,7 +45299,7 @@ void sub_590730(int a1, uint32_t *a2, Json::Value::Self *a3)
   Json::Value::Construct(v42, 0);
   if ( (uint8_t)Json::Reader::parse((Json::Reader::Self *)v48, (int)(uintptr_t)(&v38), (Json::Value::Self *)v42, 1) == 0 )
     goto LABEL_2;
-  Json::Value::getMemberNames((Json::Value::Self *)&v40);
+  Json::Value::getMemberNames(0, (Json::Value::Self *)&v40, (uint8_t *)v42);
   v4 = Json::Value::size((Json::Value::Self *)v42);
   v5 = v41;
   v6 = (uint32_t *)(v40);
@@ -45557,7 +45557,7 @@ void sub_590CE0(int a1, uint32_t *a2, Json::Value::Self *a3)
   Json::Value::Construct(v42, 0);
   if ( (uint8_t)Json::Reader::parse((Json::Reader::Self *)v43, (int)(uintptr_t)(&v35), (Json::Value::Self *)v42, 1) == 0 )
     goto LABEL_2;
-  Json::Value::getMemberNames((Json::Value::Self *)&v37);
+  Json::Value::getMemberNames(0, (Json::Value::Self *)&v37, (uint8_t *)v42);
   v4 = Json::Value::size((Json::Value::Self *)v42);
   v5 = v38;
   v6 = (uint32_t *)(v37);

@@ -4894,7 +4894,7 @@ LABEL_23:
     Json::Value::Construct((Json::Value::Self *)v129, v27);
     if ( (uint8_t)Json::Value::isObject((Json::Value::Self *)v129) != 0 )
     {
-      Json::Value::getMemberNames((Json::Value::Self *)&v127);
+      Json::Value::getMemberNames(0, (Json::Value::Self *)&v127, (uint8_t *)v129);
       for ( m = v127; m != v128; m += 4 )
       {
         v72 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v129, m);
@@ -5050,7 +5050,7 @@ void sub_C0B5A0(size_t a1)
   GameSpecificValues = (Json::Value::Self *)gaia::CrmManager::GetGameSpecificValues(Instance);
   if ( (uint8_t)Json::Value::isNull(GameSpecificValues) == 0 )
   {
-    Json::Value::getMemberNames((Json::Value::Self *)&v17);
+    Json::Value::getMemberNames(0, (Json::Value::Self *)&v17, (uint8_t *)GameSpecificValues);
     v2 = v18;
     v3 = (char *)v17;
     v14 = (v18 - (char *)((uint8_t *)v17)) >> 2;
@@ -5256,7 +5256,7 @@ void sub_C0B740(size_t a1)
   v3 = &dest[Size];
   *((char *)v3) = 0;
   Json::Reader::parse((Json::Reader::Self *)v45, dest, v3, (Json::Value::Self *)v42, true);
-  Json::Value::getMemberNames((Json::Value::Self *)&v40);
+  Json::Value::getMemberNames(0, (Json::Value::Self *)&v40, (uint8_t *)v42);
   v4 = v40;
   v36 = (v41 - (char *)((uint8_t *)v40)) >> 2;
   if ( v36 > 0 )

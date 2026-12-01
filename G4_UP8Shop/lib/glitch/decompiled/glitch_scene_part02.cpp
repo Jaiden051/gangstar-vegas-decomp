@@ -12,6 +12,15 @@ extern "C" void g4_CTextureAtlasCompilePass_Destroy_d0(glitch::scene::CTextureAt
 }
 
 // ----------------------------------------------------------------------------
+// Function: glitch::scene::getStringsInternal  (binary VA: 0xeb08d0)
+// Original: glitch::scene::getStringsInternal(glitch::scene::E_CULLING_TYPE *)
+// ----------------------------------------------------------------------------
+char ** glitch::scene::getStringsInternal()
+{
+  return (char **)(uintptr_t)&off_2033BC4;
+}
+
+// ----------------------------------------------------------------------------
 // Function: glitch::scene::CTextureAtlasCompilePass::SArrayChoiceTreeItem::Construct  (binary VA: 0xf0c4b0)
 // Original: glitch::scene::CTextureAtlasCompilePass::SArrayChoiceTreeItem::SArrayChoiceTreeItem
 // ----------------------------------------------------------------------------
@@ -9282,63 +9291,52 @@ char *glitch::scene::ISceneNode::removeAll(glitch::scene::ISceneNode::Self *self
 // Symbol:    _ZN6glitch5scene13CSceneManager12addSceneNodeEPKcPNS0_10ISceneNodeE
 // Demangled: glitch::scene::CSceneManager::addSceneNode(char const*,glitch::scene::ISceneNode *)
 // ============================================================================
-glitch::scene::CSceneManager::Self *glitch::scene::CSceneManager::addSceneNode(
-        glitch::scene::CSceneManager::Self *self,
-        const char *a2,
-        glitch::scene::ISceneNode::Self *a3)
-{
-  glitch::scene::CSceneManager::Self *v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  uint32_t *v8;
-  typedef const char *_g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef uint32_t _g4_t_v12[10];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v10)) > _g4_s0 ? (8u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v12)) > _g4_s2 ? (16u + sizeof(_g4_t_v12)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 16u);
+uint32_t *g4_CSceneManager_addSceneNode_str(
+        uint32_t *sret,
+        uint32_t *self,
+        const char *typeName,
+        void *parent)
+    __asm__("_ZN6glitch5scene13CSceneManager12addSceneNodeEPNS1_4SelfEPKcPNS0_10ISceneNode4SelfE");
 
-  v12[6] = (uint32_t)(uintptr_t)(&self);
-  v3 = self;
-  v10 = a2;
-  *(uint32_t *)self = 0;
-  v4 = *((uint32_t *)v10 + 54);
-  v5 = ((*((uint32_t *)v10 + 55) - v4) >> 2) - 1;
+uint32_t *g4_CSceneManager_addSceneNode_str(
+        uint32_t *sret,
+        uint32_t *self,
+        const char *typeName,
+        void *parent)
+{
+  *sret = 0;
+  if ( parent == nullptr )
+    parent = (void *)(uintptr_t)self[1];
+  uint32_t v4 = self[54];
+  int v5 = ((int)(self[55] - v4) >> 2) - 1;
   if ( v5 >= 0 )
   {
-    v6 = 4 * v5;
-    v11 = 4 * v5;
+    int v6 = 4 * v5;
     while ( 1 )
     {
-      (*(void (**)(uint32_t *))(**(uint32_t **)(v4 + v6) + 16))(v12);
-      v7 = v12[0];
-      if ( v12[0] != 0 )
-        __sync_add_and_fetch((volatile int32_t *)(v12[0] + *(uint32_t *)(*(uint32_t *)v12[0] - 16) + 4), 1u);
-      v8 = *(uint32_t **)v3;
-      *(uint32_t *)v3 = v7;
+      uint32_t *factory = *(uint32_t **)(v4 + v6);
+      using FactoryAddFn = void *(*)(uint32_t *, uint32_t *, const char *, void *);
+      FactoryAddFn addFn = *(FactoryAddFn *)(*(uint32_t *)factory + 16);
+      uint32_t tmpNode = 0;
+      addFn(&tmpNode, factory, typeName, parent);
+      uint32_t v7 = tmpNode;
+      if ( tmpNode != 0 )
+        __sync_add_and_fetch((volatile int32_t *)(tmpNode + *(uint32_t *)(*(uint32_t *)tmpNode - 16) + 4), 1u);
+      uint32_t *v8 = (uint32_t *)(uintptr_t)(*sret);
+      *sret = v7;
       if ( v8 != nullptr )
-        sub_5459C0((uint32_t *)((char *)v8 + *(uint32_t *)(*v8 - 16)));
-      if ( v12[0] != 0 )
-        sub_5459C0((volatile int32_t *)(*(uint32_t *)(*(uint32_t *)v12[0] - 16) + v12[0]));
+        sub_5459C0((volatile int32_t *)((char *)v8 + *(uint32_t *)(*v8 - 16)));
+      if ( tmpNode != 0 )
+        sub_5459C0((volatile int32_t *)(*(uint32_t *)(*(uint32_t *)tmpNode - 16) + tmpNode));
       if ( --v5 == -1 )
         break;
-      v11 -= 4;
-      if ( *(uint32_t *)v3 != 0 )
+      v6 -= 4;
+      if ( *sret != 0 )
         break;
-      v6 = v11;
-      v4 = *((uint32_t *)v10 + 54);
+      v4 = self[54];
     }
   }
-  return v3;
+  return sret;
 }
 
 
@@ -10850,17 +10848,24 @@ int glitch::scene::CDefaultSceneNodeFactory::getTypeFromName(
 // Symbol:    _ZN6glitch5scene24CDefaultSceneNodeFactory12addSceneNodeEPKcPNS0_10ISceneNodeE
 // Demangled: glitch::scene::CDefaultSceneNodeFactory::addSceneNode(char const*,glitch::scene::ISceneNode *)
 // ============================================================================
-glitch::scene::CDefaultSceneNodeFactory::Self *glitch::scene::CDefaultSceneNodeFactory::addSceneNode(
+void *g4_CDefaultSceneNodeFactory_addSceneNode_str(
+        void *sret,
         glitch::scene::CDefaultSceneNodeFactory::Self *self,
-        glitch::scene::CDefaultSceneNodeFactory::Self *a2,
-        glitch::scene::ISceneNode::Self *a3)
-{
-  void (*v3)(glitch::scene::CDefaultSceneNodeFactory::Self *);
+        const char *typeName,
+        void *parent)
+    __asm__("_ZN6glitch5scene24CDefaultSceneNodeFactory12addSceneNodeEPNS1_4SelfES3_PNS0_10ISceneNode4SelfE");
 
-  v3 = *(void (**)(glitch::scene::CDefaultSceneNodeFactory::Self *))(*(uint32_t *)a2 + 12);
-  glitch::scene::CDefaultSceneNodeFactory::getTypeFromName(a2, (char *)a3);
-  v3(self);
-  return self;
+void *g4_CDefaultSceneNodeFactory_addSceneNode_str(
+        void *sret,
+        glitch::scene::CDefaultSceneNodeFactory::Self *self,
+        const char *typeName,
+        void *parent)
+{
+  using AddByTypeFn = void *(*)(void *, void *, int, void *);
+  AddByTypeFn fn = *(AddByTypeFn *)(*(uint32_t *)self + 12);
+  int nodeType = glitch::scene::CDefaultSceneNodeFactory::getTypeFromName(self, (char *)typeName);
+  fn(sret, self, nodeType, parent);
+  return sret;
 }
 
 
@@ -29789,6 +29794,227 @@ void glitch::scene::CSceneManagerRootNode::DestroyDeleting(glitch::scene::CScene
   *((uint32_t *)self + 71) = (uint32_t)(uintptr_t)&off_208C30C;
   *((uint32_t *)self + 72) = (uint32_t)(uintptr_t)&off_20483C0;
   opDelete(self);
+}
+
+namespace glitch { namespace scene { namespace CTerrainSceneNode {
+  volatile int32_t *Construct(int a1, int *a2, int a3, unsigned int a4, int a5, int a6, float *a7, uint32_t *a8, int a9);
+} } }
+
+// ============================================================================
+// Address:   0xf56a60 (size: 2130 bytes)
+// Symbol:    _ZN6glitch5scene24CDefaultSceneNodeFactory12addSceneNodeENS0_17E_SCENE_NODE_TYPEEPNS0_10ISceneNodeE
+// Demangled: glitch::scene::CDefaultSceneNodeFactory::addSceneNode(glitch::scene::E_SCENE_NODE_TYPE,glitch::scene::ISceneNode *)
+// ============================================================================
+uint32_t **g4_CDefaultSceneNodeFactory_addSceneNode_type(
+        uint32_t **a1,
+        uint32_t *a2,
+        int a3,
+        int a4)
+    __asm__("_ZN6glitch5scene24CDefaultSceneNodeFactory12addSceneNodeENS0_17E_SCENE_NODE_TYPEEPNS0_10ISceneNodeE");
+
+uint32_t **g4_CDefaultSceneNodeFactory_addSceneNode_type(
+        uint32_t **a1,
+        uint32_t *a2,
+        int a3,
+        int a4)
+{
+  uint32_t **v4 = a1;
+  int v7 = a4;
+  uint32_t *v8 = nullptr;
+  volatile int32_t *v13 = nullptr;
+  volatile int32_t *v33[4];
+  volatile int32_t *v34[4];
+  int v35[4];
+  uint32_t *v36 = nullptr;
+  int v37, v38;
+  int v39, v40, v41, v42, v43, v44;
+  int v45[3], v46[3], v48[3], v49[3], v52[3], v53[3], v54[3], v55[3];
+  float v47[3], v50[3];
+  uint32_t v51[3], v56[4], v57[4], v58[4], v59[4];
+
+  *a1 = nullptr;
+  switch ( a3 )
+  {
+    case 1601003875: // 'cam_'
+    {
+      memset(v54, 0, sizeof(v54));
+      v55[0] = 0;
+      v55[1] = 0;
+      v55[2] = 1120403456;
+      uint32_t *v29 = (uint32_t *)opNew(0x350u);
+      glitch::scene::CCameraSceneNode::Construct((glitch::IObject::Self *)v29, -1, (float *)v54, (uint32_t *)v55, 0);
+      uint32_t *v19 = v29;
+      if ( v29 != nullptr )
+        __sync_add_and_fetch((volatile int32_t *)((char *)v29 + *(uint32_t *)(*v29 - 16) + 4), 1u);
+      uint32_t *v21 = *v4;
+      *v4 = v29;
+      if ( v21 != nullptr )
+      {
+        sub_5459C0((volatile int32_t *)((char *)v21 + *(uint32_t *)(*v21 - 16)));
+        v19 = *v4;
+      }
+      v36 = v19;
+      if ( v19 != nullptr )
+        __sync_add_and_fetch((volatile int32_t *)((char *)v19 + *(uint32_t *)(*v19 - 16) + 4), 1u);
+      glitch::scene::CSceneManager::setActiveCamera((uint32_t *)(uintptr_t)a2[5], &v36);
+      if ( v36 != nullptr )
+      {
+        sub_5459C0((volatile int32_t *)((char *)v36 + *(uint32_t *)(*v36 - 16)));
+        v8 = *v4;
+        goto LABEL_28;
+      }
+      goto LABEL_21;
+    }
+    case 1601792883: // 'sky_'
+    {
+      uint32_t v16 = a2[5];
+      v39 = 0; v40 = 0; v41 = 0; v42 = 0; v43 = 0; v44 = 0;
+      void *v31 = *(void **)(v16 + 16);
+      uint32_t *v26 = (uint32_t *)opNew(0x14Cu);
+      memset(v26, 0, 0x14Cu);
+      glitch::scene::CSkyBoxSceneNode::Construct(v26, v31, &v39, &v40, &v41, &v42, &v43, &v44, 0);
+      if ( v26 != nullptr && *v26 != 0 )
+        __sync_add_and_fetch((volatile int32_t *)((char *)v26 + *(uint32_t *)(*v26 - 16) + 4), 1u);
+      uint32_t *v17 = *v4;
+      *v4 = (*v26 != 0) ? v26 : nullptr;
+      if ( v17 != nullptr )
+        sub_5459C0((volatile int32_t *)((char *)v17 + *(uint32_t *)(*v17 - 16)));
+      sub_5ED480(&v44);
+      sub_5ED480(&v43);
+      sub_5ED480(&v42);
+      sub_5ED480(&v41);
+      sub_5ED480(&v40);
+      sub_5ED480(&v39);
+      v8 = *v4;
+      goto LABEL_28;
+    }
+    case 1700951395: // 'cube'
+    {
+      uint32_t v14 = a2[5];
+      v37 = -1;
+      v33[0] = nullptr;
+      glitch::scene::createCubeMesh(v33, 196611, *(int **)(v14 + 16), 1.0f, &v37, 4);
+      memset(v45, 0, sizeof(v45));
+      memset(v56, 0, 12);
+      v56[3] = 1065353216;
+      v46[0] = 1065353216; v46[1] = 1065353216; v46[2] = 1065353216;
+      uint32_t *v24 = (uint32_t *)opNew(0x118u);
+      glitch::scene::CMeshSceneNode::Construct((glitch::IObject::Self *)v24, (int *)v33, 0, (float *)v45, v56, (float *)v46);
+      if ( v24 != nullptr )
+        __sync_add_and_fetch((volatile int32_t *)((char *)v24 + *(uint32_t *)(*v24 - 16) + 4), 1u);
+      uint32_t *v15 = *v4;
+      *v4 = v24;
+      if ( v15 != nullptr )
+        sub_5459C0((volatile int32_t *)((char *)v15 + *(uint32_t *)(*v15 - 16)));
+      v13 = v33[0];
+      if ( v33[0] != nullptr )
+        goto LABEL_27;
+      goto LABEL_21;
+    }
+    case 1752393069: // 'mesh'
+    {
+      v35[0] = 0;
+      memset(v52, 0, sizeof(v52));
+      memset(v59, 0, 12);
+      v59[3] = 1065353216;
+      v53[0] = 1065353216; v53[1] = 1065353216; v53[2] = 1065353216;
+      uint32_t *v28 = (uint32_t *)opNew(0x118u);
+      glitch::scene::CMeshSceneNode::Construct((glitch::IObject::Self *)v28, v35, 0, (float *)v52, v59, (float *)v53);
+      if ( v28 != nullptr )
+        __sync_add_and_fetch((volatile int32_t *)((char *)v28 + *(uint32_t *)(*v28 - 16) + 4), 1u);
+      uint32_t *v18 = *v4;
+      *v4 = v28;
+      if ( v18 != nullptr )
+        sub_5459C0((volatile int32_t *)((char *)v18 + *(uint32_t *)(*v18 - 16)));
+      v13 = (volatile int32_t *)(uintptr_t)v35[0];
+      if ( v35[0] == 0 )
+      {
+        v8 = *v4;
+        goto LABEL_28;
+      }
+      goto LABEL_27;
+    }
+    case 1919447155: // 'sphr'
+    {
+      uint32_t v11 = a2[5];
+      v38 = -1;
+      v34[0] = nullptr;
+      memset(v47, 0, sizeof(v47));
+      glitch::scene::createSphereMesh(v34, 196611, *(int **)(v11 + 16), 5.0f, 0x10u, 0x10u, 4, v47, &v38);
+      memset(v48, 0, sizeof(v48));
+      memset(v57, 0, 12);
+      v57[3] = 1065353216;
+      v49[0] = 1065353216; v49[1] = 1065353216; v49[2] = 1065353216;
+      uint32_t *v23 = (uint32_t *)opNew(0x118u);
+      glitch::scene::CMeshSceneNode::Construct((glitch::IObject::Self *)v23, (int *)v34, 0, (float *)v48, v57, (float *)v49);
+      if ( v23 != nullptr )
+        __sync_add_and_fetch((volatile int32_t *)((char *)v23 + *(uint32_t *)(*v23 - 16) + 4), 1u);
+      uint32_t *v12 = *v4;
+      *v4 = v23;
+      if ( v12 != nullptr )
+        sub_5459C0((volatile int32_t *)((char *)v12 + *(uint32_t *)(*v12 - 16)));
+      v13 = v34[0];
+      if ( v34[0] == nullptr )
+        goto LABEL_21;
+      goto LABEL_27;
+    }
+    case 1920099700: // 'terr'
+    {
+      memset(v50, 0, sizeof(v50));
+      memset(v58, 0, 12);
+      v58[3] = 1065353216;
+      v51[0] = 1065353216; v51[1] = 1065353216; v51[2] = 1065353216;
+      uint32_t *v25 = (uint32_t *)opNew(0x1D8u);
+      glitch::scene::CTerrainSceneNode::Construct((int)(uintptr_t)v25, (int *)a2 + 6, -1, 4u, 17, 17, v50, v58, (int)(uintptr_t)v51);
+      v8 = v25;
+      if ( v25 == nullptr )
+        goto LABEL_9;
+      goto LABEL_8;
+    }
+    case 1952999276: // 'lght'
+    {
+      uint32_t *v27 = (uint32_t *)opNew(0x138u);
+      memset(v27, 0, 0x138u);
+      glitch::scene::CLightSceneNode::Construct(v27);
+      v8 = (v27 != nullptr && *v27 != 0) ? v27 : nullptr;
+      if ( v8 == nullptr )
+        goto LABEL_9;
+      goto LABEL_8;
+    }
+    case 2037673317: // 'emty'
+    {
+      uint32_t *v22 = (uint32_t *)opNew(0x128u);
+      glitch::scene::CEmptySceneNode::Construct((glitch::scene::CEmptySceneNode::Self *)v22, 0);
+      v8 = v22;
+      if ( v22 == nullptr )
+        goto LABEL_9;
+      goto LABEL_8;
+    }
+    default:
+      return v4;
+  }
+
+LABEL_8:
+  __sync_add_and_fetch((volatile int32_t *)((char *)v8 + *(uint32_t *)(*v8 - 16) + 4), 1u);
+LABEL_9:
+  {
+    uint32_t *v9 = *v4;
+    *v4 = v8;
+    if ( v9 != nullptr )
+    {
+      sub_5459C0((volatile int32_t *)((char *)v9 + *(uint32_t *)(*v9 - 16)));
+      v8 = *v4;
+    }
+    goto LABEL_28;
+  }
+LABEL_27:
+  sub_5459C0(v13);
+LABEL_21:
+  v8 = *v4;
+LABEL_28:
+  if ( v8 != nullptr && v7 != 0 )
+    (*(void (**)(int, uint32_t **))(*(uint32_t *)v7 + 104))(v7, v4);
+  return v4;
 }
 
 

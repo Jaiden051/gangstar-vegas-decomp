@@ -922,7 +922,7 @@ LABEL_212:
     }
     else
     {
-      LOWORD(dword_14) = 4;
+      *(volatile uint16_t *)&dword_14 = 4;
       word_10 = U16;
       *(uint16_t *)&byte_9[5] = v138;
       dword_1C = v76;

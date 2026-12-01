@@ -426,127 +426,87 @@ int hkpWorldOperationUtil::addEntityBP(hkpWorldOperationUtil::Self *self, hkpWor
 // ----------------------------------------------------------------------------
 int hkpWorldOperationUtil::addPhantomBP(hkpWorldOperationUtil::Self *self, hkpWorld::Self *a2, hkpPhantom::Self *a3, char *a4, int a5, int a6, char *a7, int a8)
 {
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  signed int v14;
-  int result;
-  hkLifoAllocator::Self **address;
-  hkLifoAllocator::Self *v17;
-  signed int v18;
-  int v19;
-  void *retaddr;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef hkLifoAllocator::Self **_g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef uint8_t _g4_t_v30[36];
-  typedef char *_g4_t_v31;
-  typedef int _g4_t_v32;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (8u + sizeof(_g4_t_v20)) > _g4_s0 ? (8u + sizeof(_g4_t_v20)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v21)) > _g4_s1 ? (12u + sizeof(_g4_t_v21)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v22)) > _g4_s2 ? (16u + sizeof(_g4_t_v22)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v23)) > _g4_s3 ? (20u + sizeof(_g4_t_v23)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v24)) > _g4_s4 ? (24u + sizeof(_g4_t_v24)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v25)) > _g4_s5 ? (28u + sizeof(_g4_t_v25)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v26)) > _g4_s6 ? (48u + sizeof(_g4_t_v26)) : _g4_s6,
-    _g4_s8 = (52u + sizeof(_g4_t_v27)) > _g4_s7 ? (52u + sizeof(_g4_t_v27)) : _g4_s7,
-    _g4_s9 = (56u + sizeof(_g4_t_v28)) > _g4_s8 ? (56u + sizeof(_g4_t_v28)) : _g4_s8,
-    _g4_s10 = (60u + sizeof(_g4_t_v29)) > _g4_s9 ? (60u + sizeof(_g4_t_v29)) : _g4_s9,
-    _g4_s11 = (64u + sizeof(_g4_t_v30)) > _g4_s10 ? (64u + sizeof(_g4_t_v30)) : _g4_s10,
-    _g4_s12 = (100u + sizeof(_g4_t_v31)) > _g4_s11 ? (100u + sizeof(_g4_t_v31)) : _g4_s11,
-    _g4_s13 = (104u + sizeof(_g4_t_v32)) > _g4_s12 ? (104u + sizeof(_g4_t_v32)) : _g4_s12
+  (void)a3;
+  (void)a4;
+  (void)a5;
+  (void)a6;
+  (void)a7;
+  (void)a8;
+  struct LocalPairs {
+    char *data;
+    int size;
+    int capacityAndFlags;
+    char *initialData;
+    int initialCapacity;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 8u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 16u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 20u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 24u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 28u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 48u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 52u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 56u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 60u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 64u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 100u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 104u);
+  LocalPairs pairs = { nullptr, 0, (int)0x80000000u, nullptr, (int)*((uint32_t *)self + 218) };
+  alignas(16) uint8_t aabb[36] = {};
+  hkLifoAllocator::Self **address = (hkLifoAllocator::Self **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
 
-  v26 = *((uint32_t *)self + 218);
-  v25 = v26;
-  if ( v26 != 0 )
+  if ( pairs.initialCapacity != 0 )
   {
-    address = (hkLifoAllocator::Self **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-    v17 = *address;
-    v8 = v26;
-    v24 = address;
-    v18 = (8 * v26 + 127) & 0xFFFFFF80;
-    v25 = *((uint32_t *)v17 + 3);
-    if ( v18 <= *((uint32_t *)v17 + 2) && (unsigned int)(v19 = v18 + *((uint32_t *)v17 + 3)) <= *((uint32_t *)v17 + 4) )
+    hkLifoAllocator::Self *lifo = *address;
+    uint32_t allocBytes = (uint32_t)((8 * pairs.initialCapacity + 127) & 0xFFFFFF80);
+    uint32_t cur = *((uint32_t *)lifo + 3);
+    char *buf;
+    if ( allocBytes <= *((uint32_t *)lifo + 2) && (cur + allocBytes) <= *((uint32_t *)lifo + 4) )
     {
-      *((uint32_t *)v17 + 3) = v19;
+      *((uint32_t *)lifo + 3) = cur + allocBytes;
+      buf = (char *)(uintptr_t)cur;
     }
     else
     {
-      v23 = v26;
-      v25 = hkLifoAllocator::allocateFromNewSlab(v17, v18);
-      v8 = v26;
+      buf = (char *)(uintptr_t)hkLifoAllocator::allocateFromNewSlab(lifo, (int)allocBytes);
     }
-    v9 = v25;
+    pairs.data = buf;
+    pairs.initialData = buf;
+    pairs.capacityAndFlags = pairs.initialCapacity | (int)0x80000000u;
   }
-  else
-  {
-    v24 = (hkLifoAllocator::Self **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-    v8 = 0;
-    v9 = 0;
-  }
-  LOBYTE(v25) = *((uint8_t *)a2 + 40) == 3;
-  G4_VCALL<void>(a2, 36, v30, v20, v21, v22, v23, v24, v25, v9, 0, v8 | 0x80000000, v9, v26, v27, v28, v29);
-  retaddr = (void *)(uint8_t)(uintptr_t)a3;
-  (*(void (**)(uint32_t, char *, uint8_t *, char **))(**((uint32_t **)self + 22) + 32))(
+
+  int isBorder = (*((uint8_t *)a2 + 40) == 3) ? 1 : 0;
+  (*(void (**)(hkpWorld::Self *, uint8_t *))(*(uint32_t *)a2 + 36))(a2, aabb);
+  (*(void (**)(uint32_t, char *, uint8_t *, LocalPairs *, int))(**((uint32_t **)self + 22) + 32))(
     *((uint32_t *)self + 22),
     (char *)a2 + 36,
-    v30,
-    &a4);
-  hkpPhantom::setBoundingVolumeData(a2, (const hkAabb::Self *)v30);
-  if ( a5 != 0 )
+    aabb,
+    &pairs,
+    isBorder);
+  hkpPhantom::setBoundingVolumeData(a2, (const hkAabb::Self *)aabb);
+  if ( pairs.size != 0 )
   {
-    v10 = 0;
-    v11 = *((uint32_t *)self + 29);
-    v32 = a5;
-    v31 = a4;
-    if ( v11 != 0 )
-      v10 = v11 + 8;
-    hkpTypedBroadPhaseDispatcher::addPairs(*((uint32_t *)self + 23), v31, v32, v10);
+    uint32_t filter = *((uint32_t *)self + 29);
+    hkpTypedBroadPhaseDispatcher::addPairs(
+      *((uint32_t *)self + 23),
+      pairs.data,
+      pairs.size,
+      filter != 0 ? (filter + 8u) : 0u);
   }
-  v12 = 0;
-  if ( a4 != a7 )
-    v12 = a5;
-  v13 = *(uint32_t *)a2;
-  a5 = v12;
-  v14 = (8 * a8 + 127) & 0xFFFFFF80;
-  if ( v14 > *(uint32_t *)(v13 + 8) || *(char **)(v13 + 12) != &a7[v14] || a7 == *(char **)(v13 + 20) )
-    hkLifoAllocator::slowBlockFree((hkLifoAllocator::Self *)v13, a7, v14);
-  else
-    *(uint32_t *)(v13 + 12) = (uint32_t)(uintptr_t)(a7);
-  result = a6;
-  a5 = 0;
-  if ( a6 >= 0 )
+  if ( pairs.data == pairs.initialData )
+    pairs.size = 0;
+  if ( pairs.initialCapacity != 0 )
+  {
+    hkLifoAllocator::Self *lifo = *address;
+    uint32_t freeBytes = (uint32_t)((8 * pairs.initialCapacity + 127) & 0xFFFFFF80);
+    if ( freeBytes > *((uint32_t *)lifo + 2)
+      || *((char **)lifo + 3) != (pairs.initialData + freeBytes)
+      || pairs.initialData == *((char **)lifo + 5) )
+    {
+      hkLifoAllocator::slowBlockFree(lifo, pairs.initialData, (int)freeBytes);
+    }
+    else
+    {
+      *((uint32_t *)lifo + 3) = (uint32_t)(uintptr_t)pairs.initialData;
+    }
+  }
+  pairs.size = 0;
+  int result = pairs.capacityAndFlags;
+  if ( result >= 0 )
+  {
     return (*(int (**)(uint32_t *, char *, int))(hkContainerHeapAllocator::s_alloc + 20))(
              (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-             a4,
-             8 * a6);
+             pairs.data,
+             8 * result);
+  }
   return result;
 }
 
@@ -777,94 +737,75 @@ int hkpWorldOperationUtil::removeEntityBP(hkpWorldOperationUtil::Self *self, hkp
 // ----------------------------------------------------------------------------
 int hkpWorldOperationUtil::removePhantomBP(hkpWorldOperationUtil::Self *self, hkpWorld::Self *a2, hkpPhantom::Self *a3, int a4, int a5, int a6, char *a7, int a8)
 {
-  hkLifoAllocator::Self **v8;
-  int v9;
-  int v10;
-  int v11;
-  hkLifoAllocator::Self *v12;
-  signed int v13;
-  int result;
-  hkLifoAllocator::Self *v15;
-  signed int v16;
-  int v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef hkLifoAllocator::Self **_g4_t_address;
-  typedef int _g4_t_v22;
-  typedef uint32_t _g4_t_v23[4];
-  typedef int _g4_t_v24;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v18)) > _g4_s0 ? (12u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v19)) > _g4_s1 ? (16u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v20)) > _g4_s2 ? (20u + sizeof(_g4_t_v20)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_address)) > _g4_s3 ? (24u + sizeof(_g4_t_address)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v22)) > _g4_s4 ? (28u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v23)) > _g4_s5 ? (32u + sizeof(_g4_t_v23)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v24)) > _g4_s6 ? (48u + sizeof(_g4_t_v24)) : _g4_s6
+  (void)a3;
+  (void)a4;
+  (void)a5;
+  (void)a6;
+  (void)a7;
+  (void)a8;
+  struct LocalPairs {
+    char *data;
+    int size;
+    int capacityAndFlags;
+    char *initialData;
+    int initialCapacity;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 20u);
-  _g4_t_address &address = *reinterpret_cast<_g4_t_address *>(_g4_sf + 24u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 28u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 32u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 48u);
+  LocalPairs pairs = { nullptr, 0, (int)0x80000000u, nullptr, (int)*((uint32_t *)self + 218) };
+  hkLifoAllocator::Self **address = (hkLifoAllocator::Self **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
 
-  v23[0] = 0;
-  v23[1] = 0;
-  v23[2] = 0x80000000;
-  v24 = *((uint32_t *)self + 218);
-  v22 = v24;
-  if ( v24 != 0 )
+  if ( pairs.initialCapacity != 0 )
   {
-    address = (hkLifoAllocator::Self **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-    v9 = v24;
-    v15 = *address;
-    v16 = (8 * v24 + 127) & 0xFFFFFF80;
-    v22 = *((uint32_t *)*address + 3);
-    if ( v16 <= *((uint32_t *)*address + 2)
-      && (unsigned int)(v17 = v16 + *((uint32_t *)*address + 3)) <= *((uint32_t *)v15 + 4) )
+    hkLifoAllocator::Self *lifo = *address;
+    uint32_t allocBytes = (uint32_t)((8 * pairs.initialCapacity + 127) & 0xFFFFFF80);
+    uint32_t cur = *((uint32_t *)lifo + 3);
+    char *buf;
+    if ( allocBytes <= *((uint32_t *)lifo + 2) && (cur + allocBytes) <= *((uint32_t *)lifo + 4) )
     {
-      *((uint32_t *)v15 + 3) = v17;
-      v10 = v22;
+      *((uint32_t *)lifo + 3) = cur + allocBytes;
+      buf = (char *)(uintptr_t)cur;
     }
     else
     {
-      v20 = v24;
-      v10 = hkLifoAllocator::allocateFromNewSlab(v15, v16);
-      v22 = v10;
-      v9 = v24;
+      buf = (char *)(uintptr_t)hkLifoAllocator::allocateFromNewSlab(lifo, (int)allocBytes);
     }
-    v8 = address;
+    pairs.data = buf;
+    pairs.initialData = buf;
+    pairs.capacityAndFlags = pairs.initialCapacity | (int)0x80000000u;
   }
-  else
+
+  uint32_t bp = *((uint32_t *)self + 22);
+  (*(void (**)(uint32_t, char *, LocalPairs *))(*(uint32_t *)(uintptr_t)bp + 40))(
+    bp,
+    (char *)a2 + 36,
+    &pairs);
+  if ( pairs.size != 0 )
+    hkpTypedBroadPhaseDispatcher::removePairs(*((uint32_t *)self + 23), (int)(uintptr_t)pairs.data, pairs.size);
+  if ( pairs.data == pairs.initialData )
+    pairs.size = 0;
+  if ( pairs.initialCapacity != 0 )
   {
-    v8 = (hkLifoAllocator::Self **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-    v9 = 0;
-    v10 = 0;
+    hkLifoAllocator::Self *lifo = *address;
+    uint32_t freeBytes = (uint32_t)((8 * pairs.initialCapacity + 127) & 0xFFFFFF80);
+    if ( freeBytes > *((uint32_t *)lifo + 2)
+      || *((char **)lifo + 3) != (pairs.initialData + freeBytes)
+      || pairs.initialData == *((char **)lifo + 5) )
+    {
+      hkLifoAllocator::slowBlockFree(lifo, pairs.initialData, (int)freeBytes);
+    }
+    else
+    {
+      *((uint32_t *)lifo + 3) = (uint32_t)(uintptr_t)pairs.initialData;
+    }
   }
-  v23[0] = v10;
-  v23[3] = v10;
-  v11 = *((uint32_t *)self + 22);
-  v23[2] = v9 | 0x80000000;
-  G4_VCALL<void>(v11, 40, (char *)a2 + 36, v23, v18, v19, v20, address, v22);
-  if ( a5 != 0 )
-    hkpTypedBroadPhaseDispatcher::removePairs(*((uint32_t *)self + 23), a4, a5);
-  v12 = *v8;
-  v13 = (8 * a8 + 127) & 0xFFFFFF80;
-  if ( v13 > *((uint32_t *)*v8 + 2) || *((char **)v12 + 3) != &a7[v13] || a7 == *((char **)v12 + 5) )
-    hkLifoAllocator::slowBlockFree(v12, a7, (8 * a8 + 127) & 0xFFFFFF80);
-  else
-    *((uint32_t *)v12 + 3) = (uint32_t)(uintptr_t)(a7);
-  result = a6;
-  if ( a6 >= 0 )
+  pairs.size = 0;
+  int result = pairs.capacityAndFlags;
+  if ( result >= 0 )
+  {
     return (*(int (**)(uint32_t *, int, int))(hkContainerHeapAllocator::s_alloc + 20))(
              (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-             a4,
-             8 * a6);
+             (int)(uintptr_t)pairs.data,
+             8 * result);
+  }
   return result;
 }
 

@@ -76227,7 +76227,8 @@ unsigned int sub_A757F0(glf::Self *a1, glf::InputManager::Self *a2)
     *(uint32_t *)v81 = ((uint32_t)(uintptr_t)&off_2068EE8);
     if ( dword_20D7764 == dword_20D7768 )
     {
-      sub_A37B40();
+      uint32_t _tmp = (uint32_t)v81;
+      sub_A37B40((int *)(uintptr_t)&dword_20D7760, &_tmp);
     }
     else
     {
@@ -76250,7 +76251,8 @@ unsigned int sub_A757F0(glf::Self *a1, glf::InputManager::Self *a2)
     *(uint8_t *)(v83 + 20) = 0;
     if ( v85 )
     {
-      sub_A37B40();
+      uint32_t _tmp = (uint32_t)v83;
+      sub_A37B40((int *)(uintptr_t)&dword_20D7760, &_tmp);
     }
     else
     {
@@ -76269,7 +76271,8 @@ unsigned int sub_A757F0(glf::Self *a1, glf::InputManager::Self *a2)
     *(uint32_t *)v87 = ((uint32_t)(uintptr_t)&off_2068F28);
     if ( dword_20D7764 == dword_20D7768 )
     {
-      sub_A37B40();
+      uint32_t _tmp = (uint32_t)v87;
+      sub_A37B40((int *)(uintptr_t)&dword_20D7760, &_tmp);
     }
     else
     {
@@ -76292,7 +76295,8 @@ unsigned int sub_A757F0(glf::Self *a1, glf::InputManager::Self *a2)
     *(uint32_t *)(v89 + 20) = 0;
     if ( v85 )
     {
-      sub_A37B40();
+      uint32_t _tmp = (uint32_t)v89;
+      sub_A37B40((int *)(uintptr_t)&dword_20D7760, &_tmp);
     }
     else
     {
@@ -76311,7 +76315,8 @@ unsigned int sub_A757F0(glf::Self *a1, glf::InputManager::Self *a2)
     *(uint32_t *)v92 = ((uint32_t)(uintptr_t)&off_2068F68);
     if ( dword_20D7764 == dword_20D7768 )
     {
-      sub_A37B40();
+      uint32_t _tmp = (uint32_t)v92;
+      sub_A37B40((int *)(uintptr_t)&dword_20D7760, &_tmp);
     }
     else
     {

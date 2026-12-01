@@ -29827,7 +29827,7 @@ namespace glitch {
       namespace CRenderBufferBase { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
       namespace CRenderTargetBase { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } void (**Construct(uint32_t *a1, int a2, int a3))(Self *self); template <typename... A> inline void Destroy(A...) {} }
       namespace CRenderTargetMSAABase { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
-      namespace SCommonShadowState { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+      namespace SCommonShadowState { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
       glitch::video::CCommonGLDriverBase::Self *Construct(glitch::video::CCommonGLDriverBase::Self *self, glitch::IDevice::Self *a2, glitch::video::IShaderManager::Self *a3);
       glitch::video::CCommonGLDriverBase::Self *Construct(glitch::video::CCommonGLDriverBase::Self *self, glitch::IDevice::Self *a2, glitch::video::IShaderManager::Self *a3, int a4);
       int getColorFormat(glitch::video::CCommonGLDriverBase::Self *self);
@@ -30371,6 +30371,8 @@ namespace glitch {
       glf::App::Self ** createTextureFromImage(glf::App::Self **a1, int a2, int a3, uint32_t *a4, int a5, int *a6);
       int * addTexture(int *a1, int a2, char *a3, uint32_t *a4, char a5, int a6);
       glitch::video::ITexture::Self * applyUsagePolicy(glitch::video::CTextureManager::Self *self, glitch::video::ITexture::Self *a2);
+      uint32_t * loadTextureFromFile(uint32_t *sret, glitch::video::CTextureManager::Self *self, glitch::io::IReadFile *file, const char *fileName, int fileOffset, const char *texName, uint32_t *outPixelFormat, uint32_t *outTextureLayout, bool generateMipMaps, const uint32_t *texOverride);
+      uint32_t * getTextureInternal(uint32_t *sret, glitch::video::CTextureManager::Self *self, glitch::io::IReadFile *file, void *hashNameStr, bool generateMipMaps, const uint32_t *texOverride, const uint32_t *alphaOverride);
       int reloadTexture(glitch::video::ITexture::Self **a1, glitch::video::ITexture::Self **a2, int a3);
       glitch::video::CTextureManager::Self * getTexture(glitch::video::CTextureManager::Self *self, const boost::intrusive_ptr<glitch::io::IReadFile> *a2, const char *a3, const char *a4, bool a5);
       glitch::video::CTextureManager::Self * getTexture(glitch::video::CTextureManager::Self *self, const boost::intrusive_ptr<glitch::io::IReadFile> *a2, const char *a3, const char *a4);
@@ -39907,6 +39909,7 @@ namespace hkpBridgeConstraintAtom {
 } // namespace hkpBridgeConstraintAtom
 namespace hkpBroadPhaseBorder {
   extern uintptr_t postSimulationCallback;
+  int Construct(hkpBroadPhaseBorder::Self *self, hkpWorld::Self *world, int behaviour, int postSimulation);
   hkpBroadPhaseBorder::Self * thunk_postSimulationCallback(hkpBroadPhaseBorder::Self *self);
 } // namespace hkpBroadPhaseBorder
 namespace hkpBroadphaseViewer {
@@ -44644,6 +44647,7 @@ namespace hkpWorld {
   extern uintptr_t m_forceMultithreadedSimulation[64];
   void * staticClass();
   int Construct(int a1);
+  void Construct(hkpWorld::Self *self, const hkpWorldCinfo::Self *info, char *sdkversion);
   int attachActionToEntity(hkpWorld::Self *self, hkpAction::Self *a2, hkpEntity::Self *a3);
   int detachActionFromEntity(hkpWorld::Self *self, hkpSimulationIsland::Self **a2, hkpEntity::Self *a3, int a4, int a5, int a6);
   hkpWorld::Self * setGravity(hkpWorld::Self *self, const hkVector4f::Self *a2);
@@ -66346,7 +66350,7 @@ int sub_4EC0E0(size_t a1);
 int sub_4EC120(int a1);
 int sub_4EC150(size_t a1);
 int sub_4EC190(int a1);
-int sub_4EC1C0(uint32_t *a1);
+int sub_4EC1C0(uint32_t *a1, const char *a2);
 uint32_t * sub_4ECA90(uint32_t *a1);
 int sub_4ECAB0(int a1);
 int sub_4ECAE0(int a1, int a2);
@@ -90194,7 +90198,7 @@ namespace glitch { namespace video { namespace CGlobalMaterialParameterManager {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::video::CGlobalMaterialParameterManager::Self *>::value && g4_can_pass<A2, glitch::io::IAttributes::Self *>::value && g4_can_pass<A3, uint8_t *>::value)), int>::type = 0> inline int serializeAttributes(A1 a1, A2 a2, A3 a3) { return glitch::video::CGlobalMaterialParameterManager::serializeAttributes(g4_arg_cast<glitch::video::CGlobalMaterialParameterManager::Self *>(a1), g4_arg_cast<glitch::io::IAttributes::Self *>(a2), g4_arg_cast<uint8_t *>(a3)); }
 } } }
 namespace glitch { namespace video { namespace CTextureManager {
-  template <typename A1, typename A2, typename A3> inline glitch::video::CTextureManager::Self * getTexture(A1 a1, A2 a2, A3 a3) { return glitch::video::CTextureManager::getTexture(g4_arg_cast<glitch::video::CTextureManager::Self *>(a1), g4_arg_cast<const boost::intrusive_ptr<glitch::io::IReadFile> *>(a2), g4_arg_cast<const char *>(a3), g4_arg_cast<const char *>(0)); }
+  template <typename A1, typename A2, typename A3> inline glitch::video::CTextureManager::Self * getTexture(A1 a1, A2 a2, A3 a3) { return glitch::video::CTextureManager::getTexture(g4_arg_cast<glitch::video::CTextureManager::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<const char *>(a3), g4_arg_cast<const char *>(0)); }
 } } }
 namespace glitch { namespace video { namespace SShaderParameterDef {
   template <typename A1> inline int Construct(A1 a1) { return glitch::video::SShaderParameterDef::Construct(g4_arg_cast<int>(a1), g4_arg_cast<glitch::core::detail::SSharedStringHeapEntry::SData::Self *>(0), g4_arg_cast<char>(0), g4_arg_cast<char>(0), g4_arg_cast<int16_t>(0), g4_arg_cast<int>(0), g4_arg_cast<char>(0), g4_arg_cast<int16_t>(0), g4_arg_cast<uint8_t>(0)); }
@@ -90511,9 +90515,6 @@ template <typename A1, typename A2, typename A3, typename A4, typename std::enab
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int th_info_init(A1 a1) { return ::th_info_init(g4_arg_cast<int>(a1)); }
 namespace Json { namespace StyledWriter {
   // [Step 2: Json::StyledWriter::Construct wired at end of header]
-} }
-namespace Json { namespace Value {
-  template <typename A1> inline Json::Value::Self * getMemberNames(A1 a1) { return Json::Value::getMemberNames(g4_arg_cast<int>(a1), g4_arg_cast<Json::Value::Self *>(0), g4_arg_cast<uint8_t *>(0)); }
 } }
 namespace Json { namespace Value { namespace CZString {
   Json::Value::CZString::Self *Construct(Json::Value::CZString::Self *self, int a2);
@@ -90966,7 +90967,6 @@ namespace hkpTransformShape {
   template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> inline void (**Construct(A1 a1, A2 a2))(hkpSingleShapeContainer::Self * self) { return Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 }
 namespace hkpWorld {
-  template <typename A1, typename A2, typename A3> inline int Construct(A1 a1, A2, A3) { return hkpWorld::Construct(g4_arg_cast<int>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value)), int>::type = 0> inline int * getWorldAsSystems(A1 a1, A2 a2) { return hkpWorld::getWorldAsSystems(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2)); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int updateCollisionFilterOnEntity(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpWorld::updateCollisionFilterOnEntity(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 }
@@ -91507,9 +91507,6 @@ namespace glitch { namespace video { namespace CMaterialRendererManager { namesp
 } } } }
 namespace glitch { namespace video { namespace CNullDriver {
   // [Step 2: glitch::video::CNullDriver::Destroy wired at end of header]
-} } }
-namespace glitch { namespace video { namespace CTextureManager {
-  template <typename... Args> inline int getTextureInternal(Args...) { return 0; }
 } } }
 namespace glitch { namespace video { namespace IBuffer { namespace CDirtyRangeSet { namespace CNode {
   extern uintptr_t PoolLock;
@@ -94929,7 +94926,6 @@ template <typename A1, typename A2> inline unsigned int sub_1A73350(A1 a1, A2 a2
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, float *>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, uint32_t *>::value)), int>::type = 0> inline float * sub_1ABEC10(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_1ABEC10(g4_arg_cast<float *>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<uint32_t *>(a5)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value)), int>::type = 0> inline float * sub_1ABFFC0(A1 a1, A2 a2) { return ::sub_1ABFFC0(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2)); }
 template <typename A1, typename A2> inline float * sub_1AC0B90(A1 a1, A2 a2) { return ::sub_1AC0B90(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
-template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline int sub_4EC1C0(A1 a1) { return ::sub_4EC1C0(g4_arg_cast<uint32_t *>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline uint32_t * sub_4ECA90(A1 a1) { return ::sub_4ECA90(g4_arg_cast<uint32_t *>(a1)); }
 inline int sub_4EEB30() { return ::sub_4EEB30(g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 template <typename A1> inline uint32_t * sub_4EF400(A1 a1) { return ::sub_4EF400(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<char *>(0), g4_arg_cast<uint32_t *>(0)); }
@@ -98091,7 +98087,7 @@ namespace g4_std { namespace vector_sociallib_SNSAchievement_e77c94 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int M_insert_aux(A1 a1, A2 a2, A3 a3) { return g4_std::vector_sociallib_SNSAchievement_e77c94::M_insert_aux(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 } }
 namespace g4_std { namespace vector_string_86c307 {
-  template <typename A1, typename A2> inline int Construct(A1 a1, A2 a2) { return g4_std::vector_string_86c307::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<std::vector<std::string> *>(0), g4_arg_cast<const std::vector<std::string> *>(0)); }
+  template <typename A1, typename A2> inline int Construct(A1 a1, A2 a2) { return g4_std::vector_string_86c307::Construct(0, 0, g4_arg_cast<std::vector<std::string> *>(a1), g4_arg_cast<const std::vector<std::string> *>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, std::vector<std::string> *>::value && g4_can_pass<A2, const std::vector<std::string> *>::value)), int>::type = 0> inline std::vector<std::string> * opAssign(A1 a1, A2 a2) { return g4_std::vector_string_86c307::opAssign(g4_arg_cast<std::vector<std::string> *>(a1), g4_arg_cast<const std::vector<std::string> *>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, std::vector<std::string> *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline unsigned int reserve(A1 a1, A2 a2) { return g4_std::vector_string_86c307::reserve(g4_arg_cast<std::vector<std::string> *>(a1), g4_arg_cast<unsigned int>(a2)); }
 } }
@@ -98992,7 +98988,7 @@ namespace glitch { namespace video { namespace ICodeShaderManager { namespace CS
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::video::ICodeShaderManager::CShaderCodeManager::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { glitch::video::ICodeShaderManager::CShaderCodeManager::Destroy(g4_arg_cast<glitch::video::ICodeShaderManager::CShaderCodeManager::Self *>(a1)); }
 } } } }
 namespace glitch { namespace video { namespace IImageLoader {
-  template <typename... Args> inline int loadData(Args...) { return 0; }
+  int loadData(void *reader, uint32_t *texDesc, void *texture);
 } } }
 namespace glitch { namespace video { namespace IImageLoader { namespace IDataReader {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::video::IImageLoader::IDataReader::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { glitch::video::IImageLoader::IDataReader::Destroy(g4_arg_cast<glitch::video::IImageLoader::IDataReader::Self *>(a1)); }
@@ -100705,7 +100701,6 @@ namespace glotv3 { namespace Writer {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t *>::value && g4_can_pass<A2, const glotv3::EventList::Self *>::value) || (g4_can_pass<A1, pthread_mutex_t *>::value && g4_can_pass<A2, glotv3::Event::Self **>::value)), int>::type = 0> inline int WriteNext(A1 a1, A2 a2) { return glotv3::Writer::WriteNext(g4_arg_cast<pthread_mutex_t *>(a1), g4_arg_cast<const glotv3::EventList::Self *>(a2)); }
 } }
 namespace hkpBroadPhaseBorder {
-  template <typename... Args> inline int Construct(Args...) { return 0; }
   template <typename... Args> inline int Destroy(Args...) { return 0; }
 }
 namespace hkpConvexTransformShape {
@@ -102711,7 +102706,7 @@ namespace glitch { namespace scene {
   volatile int32_t **createConeMesh( volatile int32_t **a1, int a2, int *a3, float a4, int a5, unsigned int a6, uint32_t *a7, uint32_t *a8, int a9, int a10);
   volatile int32_t **createPlaneMesh( volatile int32_t **a1, int a2, int *a3, float a4, uint32_t *a5, int a6);
   volatile int32_t **createFrustrumMesh( volatile int32_t **a1, int a2, int *a3, int a4, int a5, int a6, int a7, float a8, float a9, uint32_t *a10, int a11);
-  template <typename... Args> inline int getStringsInternal(Args...) { return 0; }
+  char **getStringsInternal();
 } }
 namespace glitch { namespace scene { namespace CBillboardSceneNode {
   // [Step 2: glitch::scene::CBillboardSceneNode::getMaterial wired at end of header]

@@ -367,9 +367,10 @@ uint32_t * sub_6823D0(uint32_t *a1)
 // Function: sub_682410  (binary VA: 0x682410)
 // Original: sub_682410
 // ----------------------------------------------------------------------------
-int sub_682410(int a1)
+uint8_t * g4_thunk_sub_682410(uint8_t *a1, int a2, int a3, int a4) __asm__("_Z10sub_682410i");
+uint8_t * g4_thunk_sub_682410(uint8_t *a1, int a2, int a3, int a4)
 {
-  return (int)(uintptr_t)(sub_682420(a1));
+  return sub_682420(a1, a2 - 8, a3, a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -390,9 +391,10 @@ uint8_t * sub_682420(uint8_t *a1, int a2, int a3, int a4)
 // Function: sub_682470  (binary VA: 0x682470)
 // Original: sub_682470
 // ----------------------------------------------------------------------------
-int sub_682470(int a1)
+uint8_t * g4_thunk_sub_682470(uint8_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9) __asm__("_Z10sub_682470i");
+uint8_t * g4_thunk_sub_682470(uint8_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9)
 {
-  return (int)(uintptr_t)(sub_682480(a1));
+  return sub_682480(a1, a2 - 12, a3, a4, a5, a6, a7, a8, a9);
 }
 
 // ----------------------------------------------------------------------------
@@ -426,9 +428,10 @@ uint8_t * sub_682480(uint8_t *a1, int a2, int a3, int a4, int a5, int a6, int a7
 // Function: sub_682520  (binary VA: 0x682520)
 // Original: sub_682520
 // ----------------------------------------------------------------------------
-int sub_682520(int a1)
+uint8_t * g4_thunk_sub_682520(uint8_t *a1, int a2, uint32_t *a3, uint32_t *a4, int a5, int a6, int a7) __asm__("_Z10sub_682520i");
+uint8_t * g4_thunk_sub_682520(uint8_t *a1, int a2, uint32_t *a3, uint32_t *a4, int a5, int a6, int a7)
 {
-  return (int)(uintptr_t)(sub_682530(a1));
+  return sub_682530(a1, a2 - 12, a3, a4, a5, a6, a7);
 }
 
 // ----------------------------------------------------------------------------
@@ -505,9 +508,10 @@ LABEL_18:
 // Function: sub_682660  (binary VA: 0x682660)
 // Original: sub_682660
 // ----------------------------------------------------------------------------
-int sub_682660(int a1)
+uint8_t * g4_thunk_sub_682660(uint8_t *a1, int a2, int a3, int a4, int a5) __asm__("_Z10sub_682660i");
+uint8_t * g4_thunk_sub_682660(uint8_t *a1, int a2, int a3, int a4, int a5)
 {
-  return (int)(uintptr_t)(sub_682670(a1));
+  return sub_682670(a1, a2 - 16, a3, a4, a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -527,9 +531,10 @@ uint8_t * sub_682670(uint8_t *a1, int a2, int a3, int a4, int a5)
 // Function: sub_6826C0  (binary VA: 0x6826c0)
 // Original: sub_6826C0
 // ----------------------------------------------------------------------------
-int sub_6826C0(int a1)
+uint8_t * g4_thunk_sub_6826C0(uint8_t *a1, int a2, int a3, int a4) __asm__("_Z10sub_6826C0i");
+uint8_t * g4_thunk_sub_6826C0(uint8_t *a1, int a2, int a3, int a4)
 {
-  return (int)(uintptr_t)(sub_6826D0(a1));
+  return sub_6826D0(a1, a2 - 20, a3, a4);
 }
 
 // ----------------------------------------------------------------------------

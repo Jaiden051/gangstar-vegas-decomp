@@ -45129,7 +45129,7 @@ LABEL_87:
   if ( v25 == 0 )
   {
     v26 = 1;
-    v29 = -1431655765 * ((a2 - (std::vector<std::string> *)v24) >> 2);
+    v29 = -1431655765 * (((char *)a2 - (char *)v24) >> 2);
 LABEL_82:
     v51 = v26;
     v28 = 12 * v26;
@@ -45138,7 +45138,7 @@ LABEL_82:
   v26 = 2 * v25;
   if ( v25 <= 2 * v25 && v26 <= 0x15555555 )
   {
-    v29 = -1431655765 * ((a2 - (std::vector<std::string> *)v24) >> 2);
+    v29 = -1431655765 * (((char *)a2 - (char *)v24) >> 2);
     if ( v26 == 0 )
     {
       v52 = 0;
@@ -45149,7 +45149,7 @@ LABEL_82:
     goto LABEL_82;
   }
   v51 = 357913941;
-  v27 = a2 - (std::vector<std::string> *)v24;
+  v27 = (char *)a2 - (char *)v24;
   v28 = 0xFFFFFFFC;
   v29 = -1431655765 * (v27 >> 2);
 LABEL_34:
@@ -45158,7 +45158,7 @@ LABEL_34:
 LABEL_35:
   v31 = (std::vector<std::string> *)(v30 + 12 * v29);
   if ( v31 != nullptr )
-    g4_std::vector_string_86c307::Construct(v31, a4);
+    g4_std::vector_string_86c307::Construct(0, 0, v31, a4);
   v32 = (int *)v52;
   if ( a2 != (std::vector<std::string> *)*a1 )
   {
@@ -47033,7 +47033,7 @@ LABEL_13:
     v74 = 0;
   }
 LABEL_14:
-  if ( a15 != 0 )
+  if ( a3 != 0 )
   {
     if ( byte_20D54E0 != 0 )
       goto LABEL_16;
@@ -47145,7 +47145,7 @@ g4_m128_lane<float>(v48, 0) = 1000.0 / *(float *)&dword_20DDDC8;
         v70);
     }
   }
-  if ( a15 == 0 )
+  if ( a3 == 0 )
   {
     if ( *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 372) != 0 && dword_20DDE00 != 0 )
     {
@@ -72802,7 +72802,7 @@ void sub_BCFA00(uint32_t *a1, int a2)
       v4 = (uint32_t *)(a1[3] + v2);
       if ( (uintptr_t)(v3) < 0x10000u && ((uintptr_t)(v3) & 1) != 0 )
         v3 = *(void (**)(int *))((char *)v3 + *v4 - 1);
-      v3(&v7);
+      ((void (*)(int *, uint32_t *))v3)(&v7, v4);
       g4_std::string::assign_str(a2, &v7);
       g4_std::string::Destroy(&v7);
     }
@@ -72812,7 +72812,7 @@ void sub_BCFA00(uint32_t *a1, int a2)
       if ( v5 != nullptr )
       {
         v6 = (uint32_t *)(a1[5] + v2);
-        if ( ((uint8_t)(uintptr_t)(v5) & 1) != 0 )
+        if ( (uintptr_t)(v5) < 0x10000u && ((uintptr_t)(v5) & 1) != 0 )
           v5 = *(char **)&v5[*v6 - 1];
         ((void (*)(uint32_t *, int))v5)(v6, a2);
       }
@@ -72848,7 +72848,7 @@ void sub_BCFAA0(uint32_t *a1, int a2)
       v4 = (uint32_t *)(a1[3] + v2);
       if ( (uintptr_t)(v3) < 0x10000u && ((uintptr_t)(v3) & 1) != 0 )
         v3 = *(void (**)(int *))((char *)v3 + *v4 - 1);
-      v3(&v7);
+      ((void (*)(int *, uint32_t *))v3)(&v7, v4);
       g4_std::string::assign_str(a2, &v7);
       g4_std::string::Destroy(&v7);
     }
@@ -72858,7 +72858,7 @@ void sub_BCFAA0(uint32_t *a1, int a2)
       if ( v5 != nullptr )
       {
         v6 = (uint32_t *)(a1[5] + v2);
-        if ( ((uint8_t)(uintptr_t)(v5) & 1) != 0 )
+        if ( (uintptr_t)(v5) < 0x10000u && ((uintptr_t)(v5) & 1) != 0 )
           v5 = *(char **)&v5[*v6 - 1];
         ((void (*)(uint32_t *, int))v5)(v6, a2);
       }

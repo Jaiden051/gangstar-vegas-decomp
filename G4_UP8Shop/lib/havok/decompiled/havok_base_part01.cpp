@@ -192,7 +192,7 @@ hkArrayUtil::Self * hkArrayUtil::reserve(hkArrayUtil::Self *self, hkMemoryAlloca
   if ( v7 != 0 )
   {
 LABEL_3:
-    v7 = a4 / a5;
+    v7 = (int)v17[0] / a5;
     v8 = 0;
   }
 LABEL_4:
@@ -253,8 +253,9 @@ int hkArrayUtil::reserveMore(hkArrayUtil::Self *self, hkMemoryAllocator::Self *a
   {
     *(uint32_t *)a2 = G4_VCALL<int>(self, 24, *(uint32_t *)a2, a3 * (v7 & 0x3FFFFFFF), v15, v11, v12, v13, v14);
   }
-  *((uint32_t *)a2 + 2) = a4 / a3;
-  return a4 / a3;
+  int cap = (int)v15[0] / a3;
+  *((uint32_t *)a2 + 2) = cap;
+  return cap;
 }
 
 // ----------------------------------------------------------------------------
@@ -309,8 +310,9 @@ int hkArrayUtil::reduce(int *a1, int *a2, int a3, int dest, int a5)
             v10,
             v11,
             v12);
-    a2[2] = dest / a3;
-    return dest / a3;
+    int cap = (int)v13[0] / a3;
+    a2[2] = cap;
+    return cap;
   }
 }
 
@@ -892,7 +894,9 @@ int hkFreeListAllocator::blockAlloc(hkFreeListAllocator::Self *self, ...)
   va_list va;
 
   va_start(va, self);
-  return G4_VCALL<int>(self, 16, g4_va_cast<char *>(va));
+  int numBytes = va_arg(va, int);
+  va_end(va);
+  return G4_VCALL<int>(self, 16, &numBytes);
 }
 
 // ----------------------------------------------------------------------------
@@ -6020,7 +6024,7 @@ int hkCachedHashMap_hkStringMapOperations_hk_b9db0c::resizeTable(hkCachedHashMap
   *(uint32_t *)self = (uint32_t)(uintptr_t)(v3);
   hkString::memSet(v3, (char *)off_FC + 3, 12 * a2, v7);
   v4 = 0;
-  v5 = v8;
+  v5 = v7;
   *((uint32_t *)self + 1) = 0;
   *((uint32_t *)self + 2) = a2 - 1;
   if ( v2 > 0 )
@@ -6039,7 +6043,7 @@ int hkCachedHashMap_hkStringMapOperations_hk_b9db0c::resizeTable(hkCachedHashMap
   }
   return (*(int (**)(uint32_t *, int, int))(hkContainerHeapAllocator::s_alloc + 12))(
            (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-           v8,
+           v7,
            12 * v2);
 }
 
@@ -10170,7 +10174,9 @@ uint8_t * hkOArchive::write32(hkOArchive::Self *self, ...)
   va_list va;
 
   va_start(va, self);
-  return hkOArchive::writeArrayGeneric(self, g4_va_cast<char *>(va), 4, 1);
+  int val = va_arg(va, int);
+  va_end(va);
+  return hkOArchive::writeArrayGeneric(self, (char *)&val, 4, 1);
 }
 
 // ----------------------------------------------------------------------------
@@ -10182,7 +10188,9 @@ uint8_t * hkOArchive::write32u(hkOArchive::Self *self, ...)
   va_list va;
 
   va_start(va, self);
-  return hkOArchive::writeArrayGeneric(self, g4_va_cast<char *>(va), 4, 1);
+  uint32_t val = va_arg(va, uint32_t);
+  va_end(va);
+  return hkOArchive::writeArrayGeneric(self, (char *)&val, 4, 1);
 }
 
 // ----------------------------------------------------------------------------
