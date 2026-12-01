@@ -760,7 +760,7 @@ bool sociallib::FacebookSNSWrapper::IsReadPermission(int a1, int a2)
 // Function: sociallib::FacebookSNSWrapper::initPermissionsMap  (binary VA: 0x1421e90)
 // Original: sociallib::FacebookSNSWrapper::initPermissionsMap
 // ----------------------------------------------------------------------------
-int sociallib::FacebookSNSWrapper::initPermissionsMap()
+static int FacebookSNSWrapper_initPermissionsMap_impl(sociallib::FacebookSNSWrapper::Self *self)
 {
   void *v0;
   void *v1;
@@ -872,7 +872,7 @@ int sociallib::FacebookSNSWrapper::initPermissionsMap()
   g4_std::string::construct_copy(v29, &v22);
   v29[1] = v28;
   g4_std::string::construct_copy(&v30, v29);
-  g4_std::Rb_tree_sociallib_SNS_PERMISSION_6f95d1::M_insert_unique(v19);
+  g4_std::Rb_tree_sociallib_SNS_PERMISSION_6f95d1::M_insert_unique((int)(uintptr_t)(v19), (int)(uintptr_t)((char *)self + 12), (int *)&v29[1]);
   v0 = (void *)(v30 - 12);
   if ( (uint32_t *)(v30 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v30 - 4), 0xFFFFFFFF) <= 0 )
@@ -896,7 +896,7 @@ int sociallib::FacebookSNSWrapper::initPermissionsMap()
   g4_std::string::construct_copy(v32, &v23);
   v32[1] = v31;
   g4_std::string::construct_copy(&v33, v32);
-  g4_std::Rb_tree_sociallib_SNS_PERMISSION_6f95d1::M_insert_unique(v19);
+  g4_std::Rb_tree_sociallib_SNS_PERMISSION_6f95d1::M_insert_unique((int)(uintptr_t)(v19), (int)(uintptr_t)((char *)self + 12), (int *)&v32[1]);
   v3 = (void *)(v33 - 12);
   if ( (uint32_t *)(v33 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v33 - 4), 0xFFFFFFFF) <= 0 )
@@ -920,7 +920,7 @@ int sociallib::FacebookSNSWrapper::initPermissionsMap()
   g4_std::string::construct_copy(v35, &v24);
   v35[1] = v34;
   g4_std::string::construct_copy(&v36, v35);
-  g4_std::Rb_tree_sociallib_SNS_PERMISSION_6f95d1::M_insert_unique(v19);
+  g4_std::Rb_tree_sociallib_SNS_PERMISSION_6f95d1::M_insert_unique((int)(uintptr_t)(v19), (int)(uintptr_t)((char *)self + 12), (int *)&v35[1]);
   v6 = (void *)(v36 - 12);
   if ( (uint32_t *)(v36 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v36 - 4), 0xFFFFFFFF) <= 0 )
@@ -944,7 +944,7 @@ int sociallib::FacebookSNSWrapper::initPermissionsMap()
   g4_std::string::construct_copy(v38, &v25);
   v38[1] = v37;
   g4_std::string::construct_copy(&v39, v38);
-  g4_std::Rb_tree_sociallib_SNS_PERMISSION_6f95d1::M_insert_unique(v19);
+  g4_std::Rb_tree_sociallib_SNS_PERMISSION_6f95d1::M_insert_unique((int)(uintptr_t)(v19), (int)(uintptr_t)((char *)self + 12), (int *)&v38[1]);
   v9 = (void *)(v39 - 12);
   if ( (uint32_t *)(v39 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v39 - 4), 0xFFFFFFFF) <= 0 )
@@ -968,7 +968,7 @@ int sociallib::FacebookSNSWrapper::initPermissionsMap()
   g4_std::string::construct_copy(v41, &v26);
   v41[1] = v40;
   g4_std::string::construct_copy(&v42, v41);
-  g4_std::Rb_tree_sociallib_SNS_PERMISSION_6f95d1::M_insert_unique(v19);
+  g4_std::Rb_tree_sociallib_SNS_PERMISSION_6f95d1::M_insert_unique((int)(uintptr_t)(v19), (int)(uintptr_t)((char *)self + 12), (int *)&v41[1]);
   v12 = (void *)(v42 - 12);
   if ( (uint32_t *)(v42 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v42 - 4), 0xFFFFFFFF) <= 0 )
@@ -992,7 +992,7 @@ int sociallib::FacebookSNSWrapper::initPermissionsMap()
   g4_std::string::construct_copy(v44, &v27);
   v44[1] = v43;
   g4_std::string::construct_copy(v45, v44);
-  g4_std::Rb_tree_sociallib_SNS_PERMISSION_6f95d1::M_insert_unique(v19);
+  g4_std::Rb_tree_sociallib_SNS_PERMISSION_6f95d1::M_insert_unique((int)(uintptr_t)(v19), (int)(uintptr_t)((char *)self + 12), (int *)&v44[1]);
   v15 = (void *)(v45[0] - 12);
   if ( (uint32_t *)(v45[0] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v45[0] - 4), 0xFFFFFFFF) <= 0 )
@@ -1014,6 +1014,7 @@ int sociallib::FacebookSNSWrapper::initPermissionsMap()
   }
   return result;
 }
+int sociallib::FacebookSNSWrapper::initPermissionsMap() { return 0; }
 
 // ----------------------------------------------------------------------------
 // Function: sociallib::FacebookSNSWrapper::init  (binary VA: 0x1422580)
@@ -1024,7 +1025,7 @@ void * sociallib::FacebookSNSWrapper::init(sociallib::FacebookSNSWrapper::Self *
   sociallib::ClientSNSInterface::Self *v2;
   void *result;
 
-  sociallib::FacebookSNSWrapper::initPermissionsMap();
+  FacebookSNSWrapper_initPermissionsMap_impl(self);
   *((uint32_t *)self + 1) = *((uint32_t *)a2 + 50);
   setFBWrapperAndroid(self);
   facebookAndroidGLSocialLib_init();
@@ -1114,7 +1115,7 @@ LABEL_14:
     v13[1] = -1;
     v13[0] = (uint32_t)(uintptr_t)(&dword_213B814);
     g4_std::string::construct_copy(v14, v13);
-    g4_std::Rb_tree_sociallib_SNS_PERMISSION_6f95d1::M_insert_unique(&v12);
+    g4_std::Rb_tree_sociallib_SNS_PERMISSION_6f95d1::M_insert_unique((int *)&v12, (uint32_t *)(a1 + 12), (int)(uintptr_t)(v6), (int *)&v13[1]);
     v6 = v12;
     v8 = (void *)(v14[0] - 12);
     if ( (uint32_t *)(v14[0] - 12) != dword_213B808
