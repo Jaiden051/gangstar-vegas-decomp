@@ -6617,7 +6617,7 @@ int glitch::video::IVideoDriver::setFramebufferScreen(int a1, int *a2)
 // Function: glitch::video::IVideoDriver::resetBatchMaterial  (binary VA: 0xd95f40)
 // Original: glitch::video::IVideoDriver::resetBatchMaterial
 // ----------------------------------------------------------------------------
-volatile int32_t * glitch::video::IVideoDriver::resetBatchMaterial(int a1, glitch::video::Self **a2)
+volatile int32_t * glitch::video::IVideoDriver::resetBatchMaterial(int a1, glitch::video::Self **a2, unsigned char a3)
 {
   int v2;
   volatile int32_t *v3;
@@ -6684,7 +6684,7 @@ volatile int32_t * glitch::video::IVideoDriver::resetBatchMaterial(int a1, glitc
     v3 = *(volatile int32_t **)(a1 + 812);
     if ( v3 != nullptr )
       sub_8B1B00(v3);
-    glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v24);
+    glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v24, *(int *)(*(uint32_t *)(*(uint32_t *)(*(uint32_t *)((uintptr_t)*a2 + 4) + 0x18) + 12 * a3 + 4) + 0x20));
     v4 = v24;
     if ( v24 != nullptr )
     {
@@ -6709,7 +6709,7 @@ volatile int32_t * glitch::video::IVideoDriver::resetBatchMaterial(int a1, glitc
       v6 = v17;
     }
     v16 = v6;
-    v22(&v26);
+    ((void (*)(void *, const void *, void *, unsigned))v22)(&v26, v6, &v25, a3);
     v8 = v26;
     if ( v26 != nullptr )
     {
@@ -6926,7 +6926,7 @@ int glitch::video::IVideoDriver::setMaterial(glitch::video::IVideoDriver::Self *
         {
           if ( (*((uint8_t *)a1 + 840) & 4) != 0 )
             G4_VCALL<void>(a1, 200, 1);
-          glitch::video::IVideoDriver::resetBatchMaterial((int)(uintptr_t)(a1), (glitch::video::Self **)(a2));
+          glitch::video::IVideoDriver::resetBatchMaterial((int)(uintptr_t)(a1), (glitch::video::Self **)(a2), *(void **)(a2) ? (unsigned char)glitch::video::CMaterial::getTechnique(*(glitch::video::CMaterial::Self **)(a2)) : 0xFF);
           goto LABEL_35;
         }
       }
@@ -6951,7 +6951,7 @@ int glitch::video::IVideoDriver::setMaterial(glitch::video::IVideoDriver::Self *
     }
     else
     {
-      glitch::video::IVideoDriver::resetBatchMaterial((int)(uintptr_t)(a1), (glitch::video::Self **)(a2));
+      glitch::video::IVideoDriver::resetBatchMaterial((int)(uintptr_t)(a1), (glitch::video::Self **)(a2), *(void **)(a2) ? (unsigned char)glitch::video::CMaterial::getTechnique(*(glitch::video::CMaterial::Self **)(a2)) : 0xFF);
     }
     if ( v37 )
     {
@@ -25283,7 +25283,7 @@ int glitch::video::CGLSLShader::linkProgram(glitch::video::CGLSLShader::Self *se
           v15 = nullptr;
           while ( 1 )
           {
-            glGetActiveAttrib(*((uint32_t *)self + 15));
+            { GLint g4sz = 0; glGetActiveAttrib(*((uint32_t *)self + 15), (GLuint)(uintptr_t)v15, (GLsizei)(v112 + 1), nullptr, &g4sz, (GLenum *)v116, (GLchar *)v103); }
             v18 = (glf::App::Self *)glf::App::GetInstance();
             glf::App::HasContext(v18);
             v19 = glitch::video::guessShaderVertexAttribute(v103, v15);
@@ -25298,7 +25298,7 @@ LABEL_16:
             }
             v75 = v103;
             v79 = v19;
-            AttribLocation = glGetAttribLocation(*((uint32_t *)self + 15));
+            AttribLocation = glGetAttribLocation(*((uint32_t *)self + 15), (const GLchar *)v103);
             LOBYTE(v19) = v79;
             if ( v116[0] == 35667 )
               goto LABEL_54;
@@ -25332,7 +25332,7 @@ LABEL_48:
               goto LABEL_16;
             glitch::video::SShaderVertexAttributeDef::Construct(
               v105,
-              v103,
+              (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)v103,
               v79,
               v98,
               v95,

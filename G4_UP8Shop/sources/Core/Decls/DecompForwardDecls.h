@@ -30714,7 +30714,7 @@ namespace glitch {
       uint32_t * createQuery(uint32_t *a1, uint32_t *a2, int a3);
       uint32_t * createSync(uint32_t *a1, uint8_t *a2, int a3);
       int setFramebufferScreen(int a1, int *a2);
-      volatile int32_t * resetBatchMaterial(int a1, glitch::video::Self **a2);
+      volatile int32_t * resetBatchMaterial(int a1, glitch::video::Self **a2, unsigned char a3);
       int setMaterial(glitch::video::IVideoDriver::Self *a1, glitch::video::CMaterial::Self **a2, volatile int32_t **a3);
       int releaseClearRenderStatesList(int a1, int a2);
       volatile int32_t * preDrawImpl(glitch::video::IVideoDriver::Self *self);
