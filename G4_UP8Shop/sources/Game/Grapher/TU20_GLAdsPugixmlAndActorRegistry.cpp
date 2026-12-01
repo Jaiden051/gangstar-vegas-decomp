@@ -49301,18 +49301,19 @@ int sub_BAB2B0(long double a1, g4_cxa_guard_t *a2, int16_t *a3)
   v271[11] = (uint32_t)(uintptr_t)(&a2);
   v194 = (glf::App::Self *)a2;
   v199 = a3;
-  if ( a2[208] != 0 )
+  uint32_t *a2_u32 = (uint32_t *)a2;
+  if ( a2_u32[208] != 0 )
   {
-    v4 = a2[206];
-    v218 = a2 + 206;
-    if ( (g4_cxa_guard_t *)v4 != a2 + 206 )
+    uint32_t v4_u32 = a2_u32[206];
+    uint32_t *v218_u32 = a2_u32 + 206;
+    if ( (uint32_t *)(uintptr_t)v4_u32 != v218_u32 )
     {
       do
       {
-        v3 |= (*(int (**)(uint32_t, int16_t *))(**(uint32_t **)(v4 + 8) + 8))(*(uint32_t *)(v4 + 8), v199);
-        v4 = *(uint32_t *)v4;
+        v3 |= (*(int (**)(uint32_t, int16_t *))(**(uint32_t **)(uintptr_t)(v4_u32 + 8) + 8))(*(uint32_t *)(uintptr_t)(v4_u32 + 8), v199);
+        v4_u32 = *(uint32_t *)(uintptr_t)v4_u32;
       }
-      while ( v218 != (g4_cxa_guard_t *)v4 );
+      while ( v218_u32 != (uint32_t *)(uintptr_t)v4_u32 );
     }
     sub_5BC940();
     v5 = *v199;
