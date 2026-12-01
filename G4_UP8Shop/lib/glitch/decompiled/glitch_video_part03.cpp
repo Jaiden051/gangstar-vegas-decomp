@@ -4923,11 +4923,12 @@ int glitch::video::CMaterialRendererManager::createMaterialRenderer(int a1, int 
         {
           v12 = nullptr;
           StringsInternal = glitch::video::getStringsInternal_eae252c0();
-          glitch::collada::CColladaDatabase::constructEffect(
+          glitch::collada::CColladaDatabase::constructEffectByName(
             (int)(uintptr_t)(&v11),
             (glitch::collada::CColladaDatabase::Self *)v13,
             a2,
-            StringsInternal[v5]);
+            (char *)StringsInternal[v5],
+            (uint32_t *)&v12);
           if ( v12 != nullptr )
             sub_5459C0((uint32_t *)((char *)v12 + *(uint32_t *)(*v12 - 16)));
           v7 = *((uint16_t *)v11 + 6);
