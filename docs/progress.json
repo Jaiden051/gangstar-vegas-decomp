@@ -1,27 +1,37 @@
 {
   "summary": {
-    "native_compiling": 57749,
-    "native_total": 58075,
-    "native_percent": 99.44,
-    "compile_errors_remaining": 78,
-    "failing_tus": []
+    "native_compiling": 57784,
+    "native_total": 57894,
+    "native_percent": 99.81,
+    "compile_errors_remaining": 0,
+    "failing_tus": [],
+    "tus_compiling": 1567,
+    "tus_total": 1567,
+    "stubs_remaining": 119,
+    "stubs_shadowing": 0,
+    "stub_breakdown": {
+      "glitch": 43,
+      "havok": 67,
+      "__cxxabiv1": 1,
+      "g4_std_compat": 8
+    }
   },
   "engine_libraries": [
     {
       "name": "havok",
       "refactored": 597,
-      "compiled": 9315,
-      "sync": 29,
-      "missing": 95,
-      "total": 10036
+      "compiled": 9344,
+      "sync": 0,
+      "missing": 67,
+      "total": 10008
     },
     {
       "name": "glitch",
       "refactored": 40,
-      "compiled": 5955,
-      "sync": 6,
-      "missing": 88,
-      "total": 6089
+      "compiled": 5961,
+      "sync": 0,
+      "missing": 43,
+      "total": 6044
     },
     {
       "name": "openssl",
@@ -36,32 +46,32 @@
       "refactored": 3,
       "compiled": 2629,
       "sync": 0,
-      "missing": 26,
-      "total": 2658
+      "missing": 0,
+      "total": 2632
     },
     {
       "name": "vox",
       "refactored": 59,
       "compiled": 1618,
       "sync": 0,
-      "missing": 12,
-      "total": 1689
+      "missing": 0,
+      "total": 1677
     },
     {
       "name": "glf",
       "refactored": 44,
       "compiled": 1546,
       "sync": 0,
-      "missing": 18,
-      "total": 1608
+      "missing": 0,
+      "total": 1590
     },
     {
       "name": "boost",
       "refactored": 0,
       "compiled": 1450,
       "sync": 0,
-      "missing": 14,
-      "total": 1464
+      "missing": 0,
+      "total": 1450
     },
     {
       "name": "gaia",
@@ -100,40 +110,40 @@
       "refactored": 0,
       "compiled": 572,
       "sync": 0,
-      "missing": 4,
-      "total": 576
+      "missing": 0,
+      "total": 572
     },
     {
       "name": "harfbuzz",
       "refactored": 29,
       "compiled": 483,
       "sync": 0,
-      "missing": 8,
-      "total": 520
+      "missing": 0,
+      "total": 512
     },
     {
       "name": "ChatLibv2",
       "refactored": 20,
       "compiled": 422,
       "sync": 0,
-      "missing": 4,
-      "total": 446
+      "missing": 0,
+      "total": 442
     },
     {
       "name": "grapher",
       "refactored": 19,
       "compiled": 389,
       "sync": 0,
-      "missing": 7,
-      "total": 415
+      "missing": 0,
+      "total": 408
     },
     {
       "name": "Glotv3",
       "refactored": 2,
       "compiled": 336,
       "sync": 0,
-      "missing": 6,
-      "total": 344
+      "missing": 0,
+      "total": 338
     },
     {
       "name": "tinyxml",
@@ -182,8 +192,8 @@
       "refactored": 970,
       "compiled": 2534,
       "sync": 0,
-      "missing": 6,
-      "total": 3510
+      "missing": 0,
+      "total": 3504
     },
     {
       "name": "Core/XmlData",
@@ -198,8 +208,8 @@
       "refactored": 0,
       "compiled": 1638,
       "sync": 0,
-      "missing": 3,
-      "total": 1641
+      "missing": 0,
+      "total": 1638
     },
     {
       "name": "AI",
@@ -341,11 +351,11 @@
     },
     {
       "name": "JNI Bridges",
-      "refactored": 291,
+      "refactored": 293,
       "compiled": 674,
       "sync": 0,
-      "missing": 4,
-      "total": 969
+      "missing": 0,
+      "total": 967
     },
     {
       "name": "dex:gameloft",
