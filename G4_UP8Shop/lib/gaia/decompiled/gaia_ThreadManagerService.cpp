@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_ThreadManagerService.h"
 
+static void g4_thunk_PerformAsyncActionDataContainerPtr(void *arg0, void *arg1) {
+  gaia::Gaia::PerformAsyncActionDataContainerPtr(0.0L, (gaia::Gaia::Self *)arg0, (gaia::GaiaRequest::Self *)arg1);
+}
+static void g4_thunk_PerformAsyncAction(void *arg0, void *arg1) {
+  gaia::Gaia::PerformAsyncAction(0.0L, (gaia::Gaia::Self *)arg0, (uint32_t *)arg1);
+}
+
 // ----------------------------------------------------------------------------
 // Function: gaia::ThreadManagerService::AddRequest  (binary VA: 0x14d3b70)
 // Original: gaia::ThreadManagerService::AddRequest
@@ -799,7 +806,7 @@ LABEL_14:
       v19 = (glwebtools::Thread::Self *)opNew(0x18u);
       glwebtools::Thread::Construct(
         v19,
-        (void (*)(void *, void *))gaia::Gaia::PerformAsyncActionDataContainerPtr,
+        g4_thunk_PerformAsyncActionDataContainerPtr,
         self,
         GaiaRequest,
         "Thread from ThreadManager");
@@ -815,7 +822,7 @@ LABEL_14:
     v19 = (glwebtools::Thread::Self *)opNew(0x18u);
     glwebtools::Thread::Construct(
       v19,
-      (void (*)(void *, void *))gaia::Gaia::PerformAsyncAction,
+      g4_thunk_PerformAsyncAction,
       self,
       AsyncRequest,
       "Thread from ThreadManager");
