@@ -57,7 +57,7 @@ int gaia::Gaia_Pandora::GetServiceUrl(int a1, int a2, Json::Value::Self *a3, int
       Json::Value::Destroy((Json::Value::Self *)v16);
       v10[15] = a4;
       Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v14));
-      return gaia::ThreadManager::pushTask(Instance, v10);
+      return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v10));
     }
     else
     {
@@ -491,7 +491,7 @@ int gaia::Gaia_Pandora::GetServiceUrl(int a1, Json::Value::Self *a2, int a3, cha
       Json::Value::Destroy((Json::Value::Self *)v13);
       v9[15] = a3;
       Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v12));
-      return gaia::ThreadManager::pushTask(Instance, v9);
+      return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v9));
     }
     else
     {
@@ -535,7 +535,7 @@ int gaia::Gaia_Pandora::getServerTimeStamp(int a1, int *a2, char a3, int a4, int
       v8[16] = 0;
       v8[15] = (uint32_t)(uintptr_t)(a2);
       Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v10));
-      return gaia::ThreadManager::pushTask(Instance, v8);
+      return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v8));
     }
     else
     {

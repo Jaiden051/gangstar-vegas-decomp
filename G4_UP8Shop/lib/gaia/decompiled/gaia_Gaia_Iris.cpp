@@ -145,7 +145,7 @@ int gaia::Gaia_Iris::RedeemCoupon(gaia::Gaia::Self *a1, uint32_t *a2, void **a3,
       v10[15] = (uint32_t)(uintptr_t)(a3);
       v10[16] = (uint32_t)(uintptr_t)(a4);
       Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v13));
-      return gaia::ThreadManager::pushTask(Instance, v10);
+      return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v10));
     }
     else
     {
@@ -322,7 +322,7 @@ int gaia::Gaia_Iris::GetAssetURL(gaia::Gaia::Self *a1, uint32_t *a2, int a3, cha
       Json::Value::Destroy((Json::Value::Self *)v13);
       v9[15] = a3;
       Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v12));
-      return gaia::ThreadManager::pushTask(Instance, v9);
+      return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v9));
     }
     else
     {
@@ -512,7 +512,7 @@ int gaia::Gaia_Iris::GetAssetSize(gaia::Gaia_Iris::Self *a1, uint32_t *a2, int a
       Json::Value::Destroy((Json::Value::Self *)v17);
       v10[7] = a3;
       Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(ptr));
-      return gaia::ThreadManager::pushTask(Instance, v10);
+      return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v10));
     }
     else
     {
@@ -598,7 +598,7 @@ int gaia::Gaia_Iris::GetAssetHash(gaia::Gaia_Iris::Self *a1, uint32_t *a2, int a
       Json::Value::Destroy((Json::Value::Self *)v17);
       v10[7] = a3;
       Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(ptr));
-      return gaia::ThreadManager::pushTask(Instance, v10);
+      return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v10));
     }
     else
     {
@@ -701,7 +701,7 @@ int gaia::Gaia_Iris::GetAsset(gaia::Gaia_Iris::Self *a1, uint32_t *a2, void **a3
       Json::Value::opAssign(v16, (const Json::Value::Self *)v23);
       Json::Value::Destroy((Json::Value::Self *)v23);
       Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v18));
-      return gaia::ThreadManager::pushTask(Instance, v13);
+      return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v13));
     }
     else
     {
@@ -1309,7 +1309,7 @@ int gaia::Gaia_Iris::GetAssetETag(gaia::Gaia::Self *a1, uint32_t *a2, int a3, ch
       Json::Value::Destroy((Json::Value::Self *)v14);
       v10[15] = a3;
       Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v13));
-      return gaia::ThreadManager::pushTask(Instance, v10);
+      return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v10));
     }
     else
     {
@@ -2619,7 +2619,7 @@ int gaia::Gaia_Iris::CreateCoupons(gaia::Gaia::Self *a1, int a2, uint32_t *a3, i
         Json::Value::opAssign(v19, (const Json::Value::Self *)v32);
         Json::Value::Destroy((Json::Value::Self *)v32);
         v20 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v23));
-        return gaia::ThreadManager::pushTask(v20, v14);
+        return gaia::ThreadManager::pushTask((int)(uintptr_t)(v20), (int)(uintptr_t)(v14));
       }
       else
       {
@@ -2750,7 +2750,7 @@ int gaia::Gaia_Iris::UploadAsset(gaia::Gaia::Self *a1, int a2, uint32_t *a3, voi
         Json::Value::opAssign(v19, (const Json::Value::Self *)v33);
         Json::Value::Destroy((Json::Value::Self *)v33);
         v20 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v23));
-        return gaia::ThreadManager::pushTask(v20, v14);
+        return gaia::ThreadManager::pushTask((int)(uintptr_t)(v20), (int)(uintptr_t)(v14));
       }
       else
       {

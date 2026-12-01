@@ -441,7 +441,7 @@ char gaia::Gaia_Janus::AuthorizeExclusive(int a1, gaia::Gaia::Self *a2, uint32_t
         Json::Value::Destroy((Json::Value::Self *)v25);
         v13[15] = (uint32_t)(uintptr_t)(a2);
         Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v19));
-        return gaia::ThreadManager::pushTask(Instance, v13);
+        return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v13));
       }
       else
       {
@@ -1124,7 +1124,7 @@ int gaia::Gaia_Janus::RefreshAccessToken(gaia::Gaia_Janus::Self *a1, int a2, uin
       Json::Value::opAssign(v16, (const Json::Value::Self *)v23);
       Json::Value::Destroy((Json::Value::Self *)v23);
       Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v18));
-      return gaia::ThreadManager::pushTask(Instance, v13);
+      return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v13));
     }
     else
     {
@@ -1206,7 +1206,7 @@ int gaia::Gaia_Janus::EncryptToken(gaia::Gaia::Self *a1, uint32_t *a2, uint32_t 
       v11[16] = (uint32_t)(uintptr_t)(a5);
       v11[15] = (uint32_t)(uintptr_t)(a4);
       Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v15));
-      return gaia::ThreadManager::pushTask(Instance, v11);
+      return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v11));
     }
     else
     {
@@ -1276,7 +1276,7 @@ int gaia::Gaia_Janus::RetrievePassword(gaia::Gaia::Self *a1, uint32_t *a2, int a
       Json::Value::opAssign(v11, (const Json::Value::Self *)v15);
       Json::Value::Destroy((Json::Value::Self *)v15);
       Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v13));
-      return gaia::ThreadManager::pushTask(Instance, v9);
+      return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v9));
     }
     else
     {
@@ -1370,7 +1370,7 @@ int gaia::Gaia_Janus::CreateAccount(gaia::Gaia::Self *a1, uint32_t *a2, int a3, 
       Json::Value::opAssign(v17, (const Json::Value::Self *)v24);
       Json::Value::Destroy((Json::Value::Self *)v24);
       Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v19));
-      return gaia::ThreadManager::pushTask(Instance, v12);
+      return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v12));
     }
     else
     {
@@ -1455,7 +1455,7 @@ int gaia::Gaia_Janus::SendAuthentificate(gaia::Gaia::Self *a1, uint32_t *a2, uin
       Json::Value::opAssign(v13, (const Json::Value::Self *)v18);
       Json::Value::Destroy((Json::Value::Self *)v18);
       Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v15));
-      return gaia::ThreadManager::pushTask(Instance, v10);
+      return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v10));
     }
     else
     {
@@ -5928,7 +5928,7 @@ int gaia::Gaia_Janus::Login(gaia::Gaia::Self *a1, int a2, uint32_t *a3, uint32_t
     Json::Value::opAssign(v21, (const Json::Value::Self *)v33);
     Json::Value::Destroy((Json::Value::Self *)v33);
     Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v23));
-    return gaia::ThreadManager::pushTask(Instance, v18);
+    return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v18));
   }
   else
   {
@@ -6211,7 +6211,7 @@ int gaia::Gaia_Janus::Authorize(gaia::Gaia_Janus::Self *a1, uint32_t *a2, int a3
         Json::Value::opAssign(v12, (const Json::Value::Self *)v45);
         Json::Value::Destroy((Json::Value::Self *)v45);
         v13 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v26));
-        return gaia::ThreadManager::pushTask(v13, v10);
+        return gaia::ThreadManager::pushTask((int)(uintptr_t)(v13), (int)(uintptr_t)(v10));
       }
       else
       {
@@ -6476,7 +6476,7 @@ int gaia::Gaia_Janus::AddPermission(gaia::Gaia_Janus::Self *a1, uint32_t *a2, in
         Json::Value::opAssign(v16, (const Json::Value::Self *)v27);
         Json::Value::Destroy((Json::Value::Self *)v27);
         v17 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v19));
-        return gaia::ThreadManager::pushTask(v17, v12);
+        return gaia::ThreadManager::pushTask((int)(uintptr_t)(v17), (int)(uintptr_t)(v12));
       }
       else
       {
@@ -6585,7 +6585,7 @@ int gaia::Gaia_Janus::RemoveCredential(gaia::Gaia_Janus::Self *a1, int a2, int a
         Json::Value::opAssign(v14, (const Json::Value::Self *)v24);
         Json::Value::Destroy((Json::Value::Self *)v24);
         v15 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v17));
-        return gaia::ThreadManager::pushTask(v15, v11);
+        return gaia::ThreadManager::pushTask((int)(uintptr_t)(v15), (int)(uintptr_t)(v11));
       }
       else
       {
@@ -6713,7 +6713,7 @@ int gaia::Gaia_Janus::AddCredential(gaia::Gaia_Janus::Self *a1, uint32_t *a2, ui
         Json::Value::opAssign(v18, (const Json::Value::Self *)v31);
         Json::Value::Destroy((Json::Value::Self *)v31);
         v19 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v21));
-        return gaia::ThreadManager::pushTask(v19, v13);
+        return gaia::ThreadManager::pushTask((int)(uintptr_t)(v19), (int)(uintptr_t)(v13));
       }
       else
       {
@@ -6820,7 +6820,7 @@ int gaia::Gaia_Janus::AddAlias(gaia::Gaia::Self *a1, int a2, int a3, char a4, in
       Json::Value::opAssign(v13, (const Json::Value::Self *)v20);
       Json::Value::Destroy((Json::Value::Self *)v20);
       Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v15));
-      return gaia::ThreadManager::pushTask(Instance, v12);
+      return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v12));
     }
     else
     {
@@ -6924,7 +6924,7 @@ int gaia::Gaia_Janus::FindUserByAlias(gaia::Gaia::Self *a1, int a2, int a3, uint
       Json::Value::opAssign(v15, (const Json::Value::Self *)v23);
       Json::Value::Destroy((Json::Value::Self *)v23);
       Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v17));
-      return gaia::ThreadManager::pushTask(Instance, v13);
+      return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v13));
     }
     else
     {
@@ -7052,7 +7052,7 @@ int gaia::Gaia_Janus::SetDeviceInfo(gaia::Gaia::Self *a1, int a2, uint32_t *a3, 
       Json::Value::opAssign(v20, (const Json::Value::Self *)v31);
       Json::Value::Destroy((Json::Value::Self *)v31);
       Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v22));
-      return gaia::ThreadManager::pushTask(Instance, v15);
+      return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v15));
     }
     else
     {
@@ -7234,7 +7234,7 @@ int gaia::Gaia_Janus::Login(gaia::Gaia::Self *a1, int a2, uint32_t *a3, uint32_t
       Json::Value::opAssign(v23, (const Json::Value::Self *)v37);
       Json::Value::Destroy((Json::Value::Self *)v37);
       Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v25));
-      return gaia::ThreadManager::pushTask(Instance, v19);
+      return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v19));
     }
     else
     {
@@ -7474,7 +7474,7 @@ int gaia::Gaia_Janus::GetCredentialListForAccount(gaia::Gaia_Janus::Self *a1, in
     Json::Value::Destroy((Json::Value::Self *)v41);
     v11[7] = a5;
     Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(s1));
-    return gaia::ThreadManager::pushTask(Instance, v11);
+    return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v11));
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), (char *)&unk_1B15112, (int)(uintptr_t)(&v31));
   result = gaia::Gaia_Janus::GetJanusStatus(a1);
@@ -8062,7 +8062,7 @@ LABEL_17:
   Json::Value::Destroy((Json::Value::Self *)v87);
   v17[7] = a6;
   v22 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(s1a));
-  return gaia::ThreadManager::pushTask(v22, v17);
+  return gaia::ThreadManager::pushTask((int)(uintptr_t)(v22), (int)(uintptr_t)(v17));
 }
 
 // ----------------------------------------------------------------------------
@@ -8226,7 +8226,7 @@ int gaia::Gaia_Janus::AuthorizeExclusive(gaia::Gaia_Janus::Self *a1, int a2, uin
         Json::Value::Destroy((Json::Value::Self *)v46);
         v11[15] = a2;
         v14 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v27));
-        return gaia::ThreadManager::pushTask(v14, v11);
+        return gaia::ThreadManager::pushTask((int)(uintptr_t)(v14), (int)(uintptr_t)(v11));
       }
       else
       {
@@ -9694,7 +9694,7 @@ int gaia::Gaia_Janus::GetMinimalFedAccountList(gaia::Gaia::Self *a1, int a2, cha
     v35[15] = 0;
     v35[16] = 0;
     Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(s1b));
-    return gaia::ThreadManager::pushTask(Instance, v35);
+    return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v35));
   }
   JanusStatus = gaia::Gaia_Janus::GetJanusStatus((gaia::Gaia_Janus::Self *)(a1));
   if ( JanusStatus != 0 )

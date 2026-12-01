@@ -531,7 +531,7 @@ int gaia::Gaia_Hestia::DispatchDefaultConfig(int a1, int a2, char a3, int a4, in
     v12[15] = a1 + 104;
     v12[16] = a2;
     Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(sb));
-    gaia::ThreadManager::pushTask(Instance, v12);
+    gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v12));
     return 0;
   }
   else
@@ -2261,7 +2261,7 @@ int gaia::Gaia_Hestia::GetClustersByUser(gaia::Gaia::Self *a1, int a2, uint32_t 
     Json::Value::Destroy((Json::Value::Self *)v32);
     v13[7] = a4;
     Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(ptr));
-    return gaia::ThreadManager::pushTask(Instance, v13);
+    return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v13));
   }
   else
   {
@@ -2400,7 +2400,7 @@ int gaia::Gaia_Hestia::GetClusters(gaia::Gaia::Self *a1, int a2, int a3, char a4
     Json::Value::Destroy((Json::Value::Self *)v29);
     v12[7] = a3;
     Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(ptr));
-    return gaia::ThreadManager::pushTask(Instance, v12);
+    return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v12));
   }
   else
   {
@@ -2861,7 +2861,7 @@ int gaia::Gaia_Hestia::GetClientConfig(gaia::Gaia::Self *a1, int a2, uint32_t *a
     Json::Value::Destroy((Json::Value::Self *)v42);
     v17[7] = a4;
     Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(ptr));
-    return gaia::ThreadManager::pushTask(Instance, v17);
+    return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v17));
   }
   else
   {
@@ -3063,7 +3063,7 @@ int gaia::Gaia_Hestia::RefreshConfigs(long double a1, gaia::Gaia_Hestia::Self *a
     Json::Value::Destroy((Json::Value::Self *)v59);
     v28[15] = a4;
     Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(sb));
-    gaia::ThreadManager::pushTask(Instance, v28);
+    gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v28));
     return 0;
   }
   v52 = 0;
@@ -3440,7 +3440,7 @@ int gaia::Gaia_Hestia::DispatchCurrentConfig(gaia::Gaia_Hestia::Self *a1, int a2
     v9[15] = (uint32_t)(uintptr_t)((char *)a1 + 104);
     v9[16] = a2;
     Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(sb));
-    gaia::ThreadManager::pushTask(Instance, v9);
+    gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v9));
     return 0;
   }
   else
@@ -3892,7 +3892,7 @@ int gaia::Gaia_Hestia::InitializeCRM(long double a1, gaia::Gaia::Self *a2, int a
       v60[13] = 0;
       v60[14] = 0;
       Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(sq));
-      gaia::ThreadManager::pushTask(Instance, v60);
+      gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v60));
       return 0;
     }
     else
