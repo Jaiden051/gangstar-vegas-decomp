@@ -77700,7 +77700,7 @@ LABEL_5:
       goto LABEL_19;
     goto LABEL_7;
   }
-  g4_std::Rb_tree_ITimeBasedEventListener_4be3a2::M_insert(v11);
+  g4_std::Rb_tree_ITimeBasedEventListener_4be3a2::M_insert((int *)(uintptr_t)v11, (int)(uintptr_t)(a1 + 5), 0, (int)(uintptr_t)v4, (uint32_t *)&a2);
   v3 = a2;
 LABEL_19:
   *(uint8_t *)(v3 + 4) = 1;
@@ -77850,7 +77850,7 @@ LABEL_17:
 LABEL_11:
   if ( (int *)v18[8] == v9 )
   {
-    result = (int *)g4_std::Rb_tree_ITimeBasedEventListener_4be3a2::M_insert(v19);
+    result = (int *)g4_std::Rb_tree_ITimeBasedEventListener_4be3a2::M_insert((int *)(uintptr_t)v19, (int)(uintptr_t)(v18 + 5), 0, (int)(uintptr_t)v9, (uint32_t *)&v20[1]);
     v15 = *(uint32_t **)&v20[1];
   }
   else
@@ -78002,7 +78002,7 @@ LABEL_8:
       goto LABEL_22;
     goto LABEL_10;
   }
-  result = (int *)g4_std::Rb_tree_ITimeBasedEventListener_4be3a2::M_insert(v12);
+  result = (int *)g4_std::Rb_tree_ITimeBasedEventListener_4be3a2::M_insert((int *)(uintptr_t)v12, (int)(uintptr_t)(v11 + 5), 0, (int)(uintptr_t)v3, (uint32_t *)&v13);
   v9 = v13;
 LABEL_22:
   *(uint8_t *)(v9 + 4) = 1;
