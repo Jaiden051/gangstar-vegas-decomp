@@ -3,6 +3,88 @@
 
 extern "C" uintptr_t g4_compat_map_int_typeinfo_index(void *map_ptr, const int *key_ptr);
 
+#include <algorithm>
+#include <cstring>
+#include <vector>
+
+namespace {
+struct G4EventReceiverListNode {
+  G4EventReceiverListNode *next;
+  G4EventReceiverListNode *prev;
+  uint8_t data[32];
+};
+
+static void glf_EventReceiverList_resize(void *list_head_ptr, size_t new_size, const void *val_ptr)
+{
+  auto *head = reinterpret_cast<G4EventReceiverListNode *>(list_head_ptr);
+  if (head == nullptr)
+    return;
+  if (head->next == nullptr) {
+    head->next = head;
+    head->prev = head;
+  }
+  size_t count = 0;
+  G4EventReceiverListNode *cur = head->next;
+  while (cur != head && count < new_size) {
+    cur = cur->next;
+    ++count;
+  }
+  if (cur != head) {
+    G4EventReceiverListNode *last_keep = cur->prev;
+    last_keep->next = head;
+    head->prev = last_keep;
+    while (cur != head) {
+      G4EventReceiverListNode *next = cur->next;
+      void *bit_buf = *reinterpret_cast<void **>(cur->data + 12);
+      if (bit_buf != nullptr)
+        opDelete(bit_buf);
+      opDelete(cur);
+      cur = next;
+    }
+    return;
+  }
+  while (count < new_size) {
+    auto *node = reinterpret_cast<G4EventReceiverListNode *>(opNew(0x28u));
+    std::memset(node, 0, sizeof(*node));
+    if (val_ptr != nullptr)
+      std::memcpy(node->data, val_ptr, 0x20u);
+    G4EventReceiverListNode *prev = head->prev;
+    node->next = head;
+    node->prev = prev;
+    prev->next = node;
+    head->prev = node;
+    ++count;
+  }
+}
+
+static void glf_EventReceiverList_sort(void *list_head_ptr)
+{
+  auto *head = reinterpret_cast<G4EventReceiverListNode *>(list_head_ptr);
+  if (head == nullptr || head->next == nullptr || head->next == head || head->next->next == head)
+    return;
+  std::vector<G4EventReceiverListNode *> nodes;
+  for (G4EventReceiverListNode *cur = head->next; cur != head; cur = cur->next)
+    nodes.push_back(cur);
+  std::stable_sort(nodes.begin(), nodes.end(), [](const G4EventReceiverListNode *a, const G4EventReceiverListNode *b) {
+    int32_t pa = *reinterpret_cast<const int32_t *>(a->data + 4);
+    int32_t pb = *reinterpret_cast<const int32_t *>(b->data + 4);
+    if (pa != pb)
+      return pa > pb;
+    int32_t oa = *reinterpret_cast<const int32_t *>(a->data + 8);
+    int32_t ob = *reinterpret_cast<const int32_t *>(b->data + 8);
+    return oa < ob;
+  });
+  G4EventReceiverListNode *prev = head;
+  for (G4EventReceiverListNode *n : nodes) {
+    prev->next = n;
+    n->prev = prev;
+    prev = n;
+  }
+  prev->next = head;
+  head->prev = prev;
+}
+} // namespace
+
 // ----------------------------------------------------------------------------
 // Function: glf::EventManager::PreSendEvent  (binary VA: 0xc72e20)
 // Original: glf::EventManager::PreSendEvent
@@ -1088,7 +1170,7 @@ LABEL_13:
     while ( v100 != (std::list<glf::EventManager::EventReceiverData> *)v5 );
     ++v7;
   }
-  g4_std_compat::list_resize(v100, v7, v135);
+  glf_EventReceiverList_resize(v100, (size_t)(unsigned int)v7, v135);
   v4 = a2;
   if ( v135[3] != nullptr )
   {
@@ -1718,7 +1800,7 @@ LABEL_38:
     }
     while ( v114 < (*((uint32_t *)a4 + 1) - *(uint32_t *)a4) >> 2 );
   }
-  g4_std_compat::list_sort_any(v100);
+  glf_EventReceiverList_sort(v100);
   return (int)(uintptr_t)(glf::SpinLock::Unlock((glf::EventManager::Self *)((char *)self + 104)));
 }
 
