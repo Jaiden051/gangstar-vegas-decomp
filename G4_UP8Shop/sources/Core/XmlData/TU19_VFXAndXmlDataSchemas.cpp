@@ -46061,7 +46061,7 @@ LABEL_302:
                     {
                       sub_19337B0(&v247, 24);
                       sub_AA2D50(v145, (int)(uintptr_t)(&v247));
-                      sub_1931AF0(&v199);
+                      sub_1931AF0((uint32_t *)&v199, (int)(uintptr_t)((char *)&v247 + 12));
                       snprintf(&s, 0x20u, "%s", v199);
                       g4_std::string::Destroy(&v199);
                       v247 = (int)(uintptr_t)(&off_20AAFEC);

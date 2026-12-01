@@ -12666,7 +12666,7 @@ LABEL_28:
       obj = (char *)sub_A449D0(13657);
       v17 = strlen(obj);
       g4_std::string::append((int)(uintptr_t)(v31), obj, v17);
-      sub_1931AF0(v38);
+      sub_1931AF0((uint32_t *)v38, (int)(uintptr_t)v44);
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v39), "^s1", (int)(uintptr_t)(&v28) + 1);
       sub_A442A0(v40);
       g4_std::string::assign_str(v31, v40);

@@ -4967,25 +4967,25 @@ LABEL_23:
     {
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v111), "per_mission", (int)(uintptr_t)(&v103));
       Json::Value::Construct((Json::Value::Self *)v131, (const Json::Value::Self *)v130);
-      if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v131, (int)(uintptr_t)(&v111)) != 0 )
+      if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v131, (char **)(&v111)) != 0 )
         sub_C09F40(&v111);
       Json::Value::Destroy((Json::Value::Self *)v131);
       g4_std::string::Destroy(&v111);
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v112), "daily", (int)(uintptr_t)(&v103) + 1);
       Json::Value::Construct((Json::Value::Self *)v132, (const Json::Value::Self *)v130);
-      if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v132, (int)(uintptr_t)(&v112)) != 0 )
+      if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v132, (char **)(&v112)) != 0 )
         sub_C09F40(&v112);
       Json::Value::Destroy((Json::Value::Self *)v132);
       g4_std::string::Destroy(&v112);
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v113), "iap", (int)(uintptr_t)(&v103) + 2);
       Json::Value::Construct((Json::Value::Self *)v133, (const Json::Value::Self *)v130);
-      if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v133, (int)(uintptr_t)(&v113)) != 0 )
+      if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v133, (char **)(&v113)) != 0 )
         sub_C09F40(&v113);
       Json::Value::Destroy((Json::Value::Self *)v133);
       g4_std::string::Destroy(&v113);
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v114), "missionRespectPercent", (int)(uintptr_t)(&v103) + 3);
       Json::Value::Construct((Json::Value::Self *)v134, (const Json::Value::Self *)v130);
-      if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v134, (int)(uintptr_t)(&v114)) != 0 )
+      if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v134, (char **)(&v114)) != 0 )
         sub_C09F40(&v114);
       Json::Value::Destroy((Json::Value::Self *)v134);
       g4_std::string::Destroy(&v114);
@@ -5067,7 +5067,7 @@ void sub_C0B5A0(size_t a1)
         }
         v3 = (char *)v17;
       }
-      v5 = (const Json::Value::Self *)Json::Value::opIndex(GameSpecificValues, (int)(uintptr_t)(v17) + 4 * v4);
+      v5 = (const Json::Value::Self *)Json::Value::opIndex(GameSpecificValues, (const char **)((uintptr_t)(v17) + 4 * v4));
       Json::Value::Construct((Json::Value::Self *)v19, v5);
       sub_C0A2A0(v12, (Json::Value::Self *)v19);
       if ( sub_8F0680() != 0 )
@@ -5268,7 +5268,7 @@ void sub_C0B740(size_t a1)
         goto LABEL_7;
       v4 = v40;
     }
-    v6 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v42, (int)(uintptr_t)(v40) + 4 * v5);
+    v6 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v42, (const char **)((uintptr_t)(v40) + 4 * v5));
     Json::Value::Construct((Json::Value::Self *)v43, v6);
     sub_C0A2A0(v29, (Json::Value::Self *)v43);
     Json::Value::Destroy((Json::Value::Self *)v43);

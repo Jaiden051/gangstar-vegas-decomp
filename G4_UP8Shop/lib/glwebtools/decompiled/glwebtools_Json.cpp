@@ -1335,6 +1335,8 @@ void * glwebtools::Json::Value::opIndex(glwebtools::Json::Value::Self *self, uns
 
   if ( *((uint8_t *)self + 8) == 0 )
     return &glwebtools::Json::Value::null_value;
+  if ( *((uint8_t *)self + 8) == 7 && a2 >= 0x10000u )
+    return glwebtools::Json::Value::opIndex(self, (const char **)(uintptr_t)a2);
   glwebtools::Json::Value::CZString::Construct((glwebtools::Json::Value::CZString::Self *)v8, a2);
   v3 = *(uint32_t *)(*(uint32_t *)self + 8);
   v6 = *(uint32_t *)self + 4;

@@ -23752,7 +23752,7 @@ void sub_736FE0(int a1)
       {
         if ( g4_std::string::compare((int)(uintptr_t)(&v3[4 * v4]), "IsNewYearEnabled") == 0 )
         {
-          v5 = (const Json::Value::Self *)Json::Value::opIndex(GameSpecificValues, (int)(uintptr_t)(v12) + 4 * v4);
+          v5 = (const Json::Value::Self *)Json::Value::opIndex(GameSpecificValues, (const char **)((uintptr_t)(v12) + 4 * v4));
           Json::Value::Construct((Json::Value::Self *)v14, v5);
           *(uint8_t *)(v9 + 136) = Json::Value::asBool((Json::Value::Self *)v14);
           Json::Value::Destroy((Json::Value::Self *)v14);
@@ -27736,7 +27736,7 @@ int sub_73C680(int a1)
               v14 = v21;
             }
             v22 = v14;
-            sub_1931AF0(&v37);
+            sub_1931AF0((uint32_t *)&v37, (int)(uintptr_t)((char *)v79 + 4));
             sub_776320((gameswf::String::Self *)v75, v37);
             sub_776540(v2, v75, &v38);
             sub_59CE50((int)(uintptr_t)(v75));
@@ -27808,7 +27808,7 @@ int sub_73C680(int a1)
             v40 = v34;
             if ( v34 != nullptr )
               gameswf::RefCounted::addRef(v34);
-            sub_1931AF0(&v37);
+            sub_1931AF0((uint32_t *)&v37, (int)(uintptr_t)((char *)v79 + 4));
             sub_776320((gameswf::String::Self *)v75, v37);
             sub_776540(v2, v75, &v38);
             sub_59CE50((int)(uintptr_t)(v75));
@@ -34441,7 +34441,7 @@ int sub_748000(int a1, int a2, int a3, char a4)
           v48 = v17;
           if ( v17 != nullptr )
             gameswf::RefCounted::addRef(v17);
-          sub_1931AF0(&v44);
+          sub_1931AF0((uint32_t *)&v44, (int)(uintptr_t)v99);
           sub_776320((gameswf::String::Self *)v92, v44);
           sub_776540(v38, v92, v47);
           sub_59CE50((int)(uintptr_t)(v92));
@@ -46803,7 +46803,7 @@ int sub_75A550(int a1)
     g4_std_compat::ostream_write(v43, "\n<b>", 4);
     v9 = (int)(uintptr_t)(g4_std_compat::ostream_write(v43, v26[0], *(uint32_t *)(v26[0] - 12)));
     g4_std_compat::ostream_write(v9, "</b>", 4);
-    sub_1931AF0(&s);
+    sub_1931AF0((uint32_t *)&s, (int)(uintptr_t)((char *)v42 + 12));
     v32[0] = 0;
     v32[1] = 0;
     gameswf::ASValue::setString((gameswf::ASValue::Self *)v32, s);
@@ -46850,7 +46850,7 @@ int sub_75A550(int a1)
     g4_std_compat::ostream_write(v43, "\n<b>", 4);
     v15 = (int)(uintptr_t)(g4_std_compat::ostream_write(v43, v26[0], *(uint32_t *)(v26[0] - 12)));
     g4_std_compat::ostream_write(v15, "</b>", 4);
-    sub_1931AF0(&v31);
+    sub_1931AF0((uint32_t *)&v31, (int)(uintptr_t)((char *)v42 + 12));
     v34[0] = 0;
     v34[1] = 0;
     gameswf::ASValue::setString((gameswf::ASValue::Self *)v34, v31);
@@ -65083,7 +65083,7 @@ int sub_774790(int a1, int a2, int a3)
   v3 = *(uint32_t *)(a2 + 4) + a3;
   sub_19337B0(v5, 24);
   sub_A6AFD0(v6, v3);
-  sub_1931AF0(a1);
+  sub_1931AF0((uint32_t *)(uintptr_t)a1, (int)(uintptr_t)((char *)v5 + 12));
   sub_1931290(v5);
   return a1;
 }
@@ -66263,7 +66263,7 @@ int sub_775FD0(int a1)
 
   sub_19337B0(v2, 24);
   sub_A6B9F0(&v3);
-  sub_1931AF0(a1);
+  sub_1931AF0((uint32_t *)(uintptr_t)a1, (int)(uintptr_t)&v4);
   v2[0] = (uint32_t)(uintptr_t)(&off_20AAFEC);
   v3 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
   v7 = (int (**)(int))(uintptr_t)(&off_20AB014);
@@ -66316,7 +66316,7 @@ int sub_7760F0(int a1, int a2, int a3)
   v3 = *(uint32_t *)(a2 + 4) + a3;
   sub_19337B0(v5, 24);
   sub_A6AE60(&v6, v3);
-  sub_1931AF0(a1);
+  sub_1931AF0((uint32_t *)(uintptr_t)a1, (int)(uintptr_t)&v7);
   v5[0] = (uint32_t)(uintptr_t)(&off_20AAFEC);
   v6 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
   v10 = (int (**)(int))(uintptr_t)(&off_20AB014);

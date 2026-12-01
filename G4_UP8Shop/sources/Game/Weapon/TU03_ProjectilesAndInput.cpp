@@ -16918,7 +16918,7 @@ int sub_5BAA10(int *a1, int *a2)
   g4_std::string::Destroy(v92);
   glf::FileStreamImpl::Construct((glf::IOStream::Self *)v97, v93, 19);
   v97[0] = ((uint32_t)(uintptr_t)&off_2048D28);
-  sub_1931AF0(&v95);
+  sub_1931AF0((uint32_t *)&v95, (int)(uintptr_t)((char *)v98 + 12));
   v96 = &dword_213B814;
   if ( (uint8_t)glf::Stream::IsOpened((glf::Stream::Self *)v97) != 0 )
   {
@@ -19223,7 +19223,7 @@ int sub_5BE030(int a1, int a2)
               }
               v33 = (int)(uintptr_t)(g4_std::ostream::put(v29, v32));
               g4_std_compat::ostream_flush(v33);
-              sub_1931AF0(a1);
+              sub_1931AF0((uint32_t *)(uintptr_t)a1, (int)(uintptr_t)((char *)v40 + 12));
               sub_1931290(v40);
               return a1;
             }
@@ -20250,7 +20250,7 @@ LABEL_23:
     goto LABEL_6;
   }
 LABEL_28:
-  sub_1931AF0(a1);
+  sub_1931AF0((uint32_t *)(uintptr_t)a1, (int)(uintptr_t)((char *)v20 + 12));
   sub_1931290(v20);
   return a1;
 }
@@ -50025,7 +50025,7 @@ int sub_5E7BA0(int a1, int a2, int a3)
   v3 = (uint32_t *)(*(uint32_t *)(a2 + 4) + a3);
   sub_19337B0(v5, 24);
   g4_std_compat::ostream_write(v6, *v3, *(uint32_t *)(*v3 - 12));
-  sub_1931AF0(a1);
+  sub_1931AF0((uint32_t *)(uintptr_t)a1, (int)(uintptr_t)((char *)v5 + 12));
   sub_1931290(v5);
   return a1;
 }
@@ -50110,7 +50110,7 @@ int sub_5E7DB0(int a1, int a2, int a3)
   v3 = (char *)(*(uint32_t *)(a2 + 4) + a3);
   sub_19337B0(v5, 24);
   sub_192DB00(v6, *v3);
-  sub_1931AF0(a1);
+  sub_1931AF0((uint32_t *)(uintptr_t)a1, (int)(uintptr_t)((char *)v5 + 12));
   sub_1931290(v5);
   return a1;
 }
@@ -50163,7 +50163,7 @@ int sub_5E7F30(int a1, int a2, int a3)
   v3 = (uint32_t *)(*(uint32_t *)(a2 + 4) + a3);
   sub_19337B0(v5, 24);
   g4_std::ostream::op_shl_int(v6, *v3);
-  sub_1931AF0(a1);
+  sub_1931AF0((uint32_t *)(uintptr_t)a1, (int)(uintptr_t)((char *)v5 + 12));
   sub_1931290(v5);
   return a1;
 }
@@ -50216,7 +50216,7 @@ int sub_5E80B0(int a1, int a2, int a3)
   v3 = (uint32_t *)(*(uint32_t *)(a2 + 4) + a3);
   sub_19337B0(v5, 24);
   sub_192D8B0(v6, *v3);
-  sub_1931AF0(a1);
+  sub_1931AF0((uint32_t *)(uintptr_t)a1, (int)(uintptr_t)((char *)v5 + 12));
   sub_1931290(v5);
   return a1;
 }
@@ -50269,7 +50269,7 @@ int sub_5E8230(int a1, int a2, int a3)
   v3 = (float *)(*(uint32_t *)(a2 + 4) + a3);
   sub_19337B0(v5, 24);
   g4_std::ostream::op_shl_double(v6, COERCE__INT64(*v3));
-  sub_1931AF0(a1);
+  sub_1931AF0((uint32_t *)(uintptr_t)a1, (int)(uintptr_t)((char *)v5 + 12));
   sub_1931290(v5);
   return a1;
 }
@@ -50394,7 +50394,7 @@ int sub_5E8560(int a1, int a2, int a3)
   v3 = *(uint32_t *)(a2 + 4) + a3;
   sub_19337B0(v5, 24);
   sub_A6B130(v6, v3);
-  sub_1931AF0(a1);
+  sub_1931AF0((uint32_t *)(uintptr_t)a1, (int)(uintptr_t)((char *)v5 + 12));
   sub_1931290(v5);
   return a1;
 }
@@ -50447,7 +50447,7 @@ int sub_5E86D0(int a1, int a2, int a3)
   v3 = *(uint32_t *)(a2 + 4) + a3;
   sub_19337B0(v5, 24);
   sub_A6B5A0(v6, v3);
-  sub_1931AF0(a1);
+  sub_1931AF0((uint32_t *)(uintptr_t)a1, (int)(uintptr_t)((char *)v5 + 12));
   sub_1931290(v5);
   return a1;
 }
@@ -50481,7 +50481,7 @@ int sub_5E87B0(int a1)
 
   sub_19337B0(v2, 24);
   sub_A6BBC0(v3);
-  sub_1931AF0(a1);
+  sub_1931AF0((uint32_t *)(uintptr_t)a1, (int)(uintptr_t)((char *)v2 + 12));
   sub_1931290(v2);
   return a1;
 }

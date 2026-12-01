@@ -22954,7 +22954,7 @@ void sub_8FA300(int a1)
           goto LABEL_12;
         v2 = v10[0];
       }
-      v4 = (const Json::Value::Self *)Json::Value::opIndex(GameSpecificValues, v10[0] + 4 * v3);
+      v4 = (const Json::Value::Self *)Json::Value::opIndex(GameSpecificValues, (const char **)((uintptr_t)(v10[0]) + 4 * v3));
       Json::Value::Construct((Json::Value::Self *)v11, v4);
       if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v11, "multiplier") != 0 )
       {
@@ -23121,7 +23121,7 @@ void sub_8FA450(int *a1)
         goto LABEL_11;
       v4 = v38[0];
     }
-    v6 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v39, v38[0] + 4 * v5);
+    v6 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v39, (const char **)((uintptr_t)(v38[0]) + 4 * v5));
     Json::Value::Construct((Json::Value::Self *)v40, v6);
     if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v40, "multiplier") != 0 )
     {
@@ -32537,7 +32537,7 @@ void sub_909800(std::vector<int> *a1)
           goto LABEL_9;
         v2 = v31[0];
       }
-      v4 = (const Json::Value::Self *)Json::Value::opIndex(GameSpecificValues, v31[0] + 4 * v3);
+      v4 = (const Json::Value::Self *)Json::Value::opIndex(GameSpecificValues, (const char **)((uintptr_t)(v31[0]) + 4 * v3));
       Json::Value::Construct((Json::Value::Self *)v32, v4);
       if ( *((uint8_t *)sub_59D770() + 36) != 0 )
       {
