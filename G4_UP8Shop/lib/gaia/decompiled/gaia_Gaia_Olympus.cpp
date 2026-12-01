@@ -2748,7 +2748,7 @@ int gaia::Gaia_Olympus::RetriveTopOfLeaderboard(gaia::Gaia::Self *a1, int a2, ui
         Json::Value::opAssign(v21, (const Json::Value::Self *)v39);
         Json::Value::Destroy((Json::Value::Self *)v39);
         v22 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(ptr));
-        return gaia::ThreadManager::pushTask(v22, v15);
+        return gaia::ThreadManager::pushTask((int)(uintptr_t)(v22), (int)(uintptr_t)(v15));
       }
       else
       {
@@ -2866,7 +2866,7 @@ int gaia::Gaia_Olympus::ClearLeaderboard(gaia::Gaia::Self *a1, int a2, uint32_t 
         Json::Value::opAssign(v12, (const Json::Value::Self *)v22);
         Json::Value::Destroy((Json::Value::Self *)v22);
         v13 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v16));
-        return gaia::ThreadManager::pushTask(v13, v10);
+        return gaia::ThreadManager::pushTask((int)(uintptr_t)(v13), (int)(uintptr_t)(v10));
       }
       else
       {
@@ -3008,7 +3008,7 @@ int gaia::Gaia_Olympus::RetrieveLeaderboardAroundArbitraryEntry(gaia::Gaia::Self
         Json::Value::opAssign(v19, (const Json::Value::Self *)v36);
         Json::Value::Destroy((Json::Value::Self *)v36);
         v20 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(ptr));
-        return gaia::ThreadManager::pushTask(v20, v14);
+        return gaia::ThreadManager::pushTask((int)(uintptr_t)(v20), (int)(uintptr_t)(v14));
       }
       else
       {
@@ -3198,7 +3198,7 @@ int gaia::Gaia_Olympus::PostArbitraryEntry(gaia::Gaia::Self *a1, int a2, uint32_
         Json::Value::Destroy((Json::Value::Self *)v49);
         v19[15] = a12;
         v30 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v33));
-        return gaia::ThreadManager::pushTask(v30, v19);
+        return gaia::ThreadManager::pushTask((int)(uintptr_t)(v30), (int)(uintptr_t)(v19));
       }
       else
       {
@@ -3370,7 +3370,7 @@ int gaia::Gaia_Olympus::PostEntry(gaia::Gaia::Self *a1, int a2, uint32_t *a3, ui
         Json::Value::Destroy((Json::Value::Self *)v41);
         v17[15] = a10;
         v26 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v29));
-        return gaia::ThreadManager::pushTask(v26, v17);
+        return gaia::ThreadManager::pushTask((int)(uintptr_t)(v26), (int)(uintptr_t)(v17));
       }
       else
       {
@@ -3525,7 +3525,7 @@ int gaia::Gaia_Olympus::RetrieveFriendLeaderboard(gaia::Gaia::Self *a1, int a2, 
         Json::Value::opAssign(v19, (const Json::Value::Self *)v38);
         Json::Value::Destroy((Json::Value::Self *)v38);
         v20 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(ptr));
-        return gaia::ThreadManager::pushTask(v20, v14);
+        return gaia::ThreadManager::pushTask((int)(uintptr_t)(v20), (int)(uintptr_t)(v14));
       }
       else
       {
@@ -3676,7 +3676,7 @@ int gaia::Gaia_Olympus::RetrieveLeaderboardAroundCurrentUser(gaia::Gaia::Self *a
         Json::Value::opAssign(v17, (const Json::Value::Self *)v33);
         Json::Value::Destroy((Json::Value::Self *)v33);
         v18 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(ptr));
-        return gaia::ThreadManager::pushTask(v18, v13);
+        return gaia::ThreadManager::pushTask((int)(uintptr_t)(v18), (int)(uintptr_t)(v13));
       }
       else
       {

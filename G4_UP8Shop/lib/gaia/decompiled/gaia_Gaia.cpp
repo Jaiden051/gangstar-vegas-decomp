@@ -1328,7 +1328,7 @@ Json::Value::Self * gaia::Gaia::InternalInitialize(gaia::BaseServiceManager::Sel
     Json::Value::opAssign(v33, (const Json::Value::Self *)v62);
     Json::Value::Destroy((Json::Value::Self *)v62);
     Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(desta));
-    gaia::ThreadManager::pushTask(Instance, v30);
+    gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v30));
     v35 = (gaia::ThreadManager::Self *)gaia::ThreadManager::GetInstance(destb);
     gaia::ThreadManager::Update(v35);
     glwebtools::Mutex::Unlock(v8);
@@ -1669,7 +1669,7 @@ LABEL_3:
   Json::Value::opAssign(v11, (const Json::Value::Self *)v17);
   Json::Value::Destroy((Json::Value::Self *)v17);
   Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v14));
-  gaia::ThreadManager::pushTask(Instance, v10);
+  gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v10));
   v13 = (gaia::ThreadManager::Self *)gaia::ThreadManager::GetInstance(v15);
   gaia::ThreadManager::Update(v13);
   glwebtools::Mutex::Unlock(v6);

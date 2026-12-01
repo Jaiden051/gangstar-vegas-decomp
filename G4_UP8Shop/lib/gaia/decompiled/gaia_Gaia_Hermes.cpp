@@ -2704,7 +2704,7 @@ int gaia::Gaia_Hermes::ListRegisteredDevices(gaia::Gaia::Self *a1, int a2, int a
         Json::Value::Destroy((Json::Value::Self *)v23);
         v11[7] = a4;
         v14 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(ptr));
-        return gaia::ThreadManager::pushTask(v14, v11);
+        return gaia::ThreadManager::pushTask((int)(uintptr_t)(v14), (int)(uintptr_t)(v11));
       }
       else
       {
@@ -2806,7 +2806,7 @@ int gaia::Gaia_Hermes::ShowSubscriptions(gaia::Gaia::Self *a1, int a2, int a3, c
         Json::Value::opAssign(v11, (const Json::Value::Self *)v20);
         Json::Value::Destroy((Json::Value::Self *)v20);
         v12 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(ptr));
-        return gaia::ThreadManager::pushTask(v12, v10);
+        return gaia::ThreadManager::pushTask((int)(uintptr_t)(v12), (int)(uintptr_t)(v10));
       }
       else
       {
@@ -2926,7 +2926,7 @@ char gaia::Gaia_Hermes::UpdateListSubscription(gaia::Gaia::Self *a1, int a2, uin
           Json::Value::opAssign(v14, (const Json::Value::Self *)v26);
           Json::Value::Destroy((Json::Value::Self *)v26);
           v15 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v19));
-          LOBYTE(InitializationAndLoginStatus) = gaia::ThreadManager::pushTask(v15, v11);
+          LOBYTE(InitializationAndLoginStatus) = gaia::ThreadManager::pushTask((int)(uintptr_t)(v15), (int)(uintptr_t)(v11));
         }
         else
         {
@@ -3076,7 +3076,7 @@ int gaia::Gaia_Hermes::DeleteAllMessages(gaia::Gaia::Self *a1, int a2, int a3, u
       Json::Value::opAssign(v17, (const Json::Value::Self *)v26);
       Json::Value::Destroy((Json::Value::Self *)v26);
       v18 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v19));
-      return gaia::ThreadManager::pushTask(v18, v14);
+      return gaia::ThreadManager::pushTask((int)(uintptr_t)(v18), (int)(uintptr_t)(v14));
     }
     else
     {
@@ -3195,7 +3195,7 @@ char gaia::Gaia_Hermes::DeleteMessage(gaia::Gaia::Self *a1, int a2, int a3, uint
           Json::Value::opAssign(v14, (const Json::Value::Self *)v26);
           Json::Value::Destroy((Json::Value::Self *)v26);
           v15 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v19));
-          LOBYTE(InitializationAndLoginStatus) = gaia::ThreadManager::pushTask(v15, v11);
+          LOBYTE(InitializationAndLoginStatus) = gaia::ThreadManager::pushTask((int)(uintptr_t)(v15), (int)(uintptr_t)(v11));
         }
         else
         {
@@ -3317,7 +3317,7 @@ int gaia::Gaia_Hermes::RetrieveMessage(gaia::Gaia::Self *a1, int a2, int a3, uin
           Json::Value::opAssign(v17, (const Json::Value::Self *)v29);
           Json::Value::Destroy((Json::Value::Self *)v29);
           v18 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(ptr));
-          return gaia::ThreadManager::pushTask(v18, v13);
+          return gaia::ThreadManager::pushTask((int)(uintptr_t)(v18), (int)(uintptr_t)(v13));
         }
         else
         {
@@ -3437,7 +3437,7 @@ int gaia::Gaia_Hermes::RetrieveMessages(gaia::Gaia::Self *a1, int a2, int a3, in
         Json::Value::opAssign(v15, (const Json::Value::Self *)v26);
         Json::Value::Destroy((Json::Value::Self *)v26);
         v16 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(ptr));
-        return gaia::ThreadManager::pushTask(v16, v12);
+        return gaia::ThreadManager::pushTask((int)(uintptr_t)(v16), (int)(uintptr_t)(v12));
       }
       else
       {
@@ -3650,7 +3650,7 @@ int gaia::Gaia_Hermes::SendMessageToMultipleUsers(long double a1, gaia::Gaia::Se
             Json::Value::Destroy((Json::Value::Self *)v37);
           }
           v18 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v24));
-          return gaia::ThreadManager::pushTask(v18, v14);
+          return gaia::ThreadManager::pushTask((int)(uintptr_t)(v18), (int)(uintptr_t)(v14));
         }
         else
         {
@@ -3910,7 +3910,7 @@ int gaia::Gaia_Hermes::SendMessageToUser(gaia::Gaia::Self *a1, int a2, int a3, u
             Json::Value::Destroy((Json::Value::Self *)v45);
           }
           v27 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v31));
-          return gaia::ThreadManager::pushTask(v27, v18);
+          return gaia::ThreadManager::pushTask((int)(uintptr_t)(v27), (int)(uintptr_t)(v18));
         }
         else
         {
@@ -4026,7 +4026,7 @@ int gaia::Gaia_Hermes::UnregisterDevices(gaia::Gaia::Self *a1, int a2, int a3, c
         Json::Value::opAssign(v12, (const Json::Value::Self *)v22);
         Json::Value::Destroy((Json::Value::Self *)v22);
         v13 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v16));
-        return gaia::ThreadManager::pushTask(v13, v10);
+        return gaia::ThreadManager::pushTask((int)(uintptr_t)(v13), (int)(uintptr_t)(v10));
       }
       else
       {
@@ -4139,7 +4139,7 @@ int gaia::Gaia_Hermes::RegisterEndpoint(gaia::Gaia::Self *a1, int a2, uint32_t *
           Json::Value::opAssign(v14, (const Json::Value::Self *)v24);
           Json::Value::Destroy((Json::Value::Self *)v24);
           v15 = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v18));
-          return gaia::ThreadManager::pushTask(v15, v11);
+          return gaia::ThreadManager::pushTask((int)(uintptr_t)(v15), (int)(uintptr_t)(v11));
         }
         else
         {
