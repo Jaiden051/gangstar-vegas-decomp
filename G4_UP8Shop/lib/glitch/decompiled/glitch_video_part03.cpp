@@ -3176,13 +3176,14 @@ LABEL_25:
   v19 = 0;
   if ( v50 != nullptr )
   {
-    retaddr = v44;
-    v54[5] = (int)(uintptr_t)(v50);
-    v54[4] = (int)(uintptr_t)(v41);
-    v54[6] = (int)(uintptr_t)(v45);
-    a1 = v46;
-    savedregs = 0;
-    glitch::video::CTextureManager::getTextureInternal(&v51);
+    glitch::video::CTextureManager::getTextureInternal(
+      (uint32_t *)&v51,
+      (glitch::video::CTextureManager::Self *)v40,
+      (glitch::io::IReadFile *)v50,
+      v45,
+      false,
+      (const uint32_t *)v43,
+      (const uint32_t *)v46);
     v20 = v51;
     LOBYTE(v20) = v51 != 0;
     v19 = v20;
@@ -3204,7 +3205,7 @@ LABEL_25:
 // Function: glitch::video::CTextureManager::getTexture  (binary VA: 0xe4a2b0)
 // Original: glitch::video::CTextureManager::getTexture
 // ----------------------------------------------------------------------------
-glitch::video::CTextureManager::Self * glitch::video::CTextureManager::getTexture(glitch::video::CTextureManager::Self *self, const boost::intrusive_ptr<glitch::io::IReadFile> *a2, const char *a3, const char *a4)
+glitch::video::CTextureManager::Self * glitch::video::CTextureManager::getTexture(glitch::video::CTextureManager::Self *self, const boost::intrusive_ptr<glitch::io::IReadFile> *a2, const char *a3, const char *a4, bool a5)
 {
   glitch::video::CTextureManager::Self *v4;
   const char *v5;
@@ -3372,7 +3373,14 @@ LABEL_14:
     {
       v32 = 0;
       v31 = 0;
-      glitch::video::CTextureManager::getTextureInternal(&v33);
+      glitch::video::CTextureManager::getTextureInternal(
+        (uint32_t *)&v33,
+        (glitch::video::CTextureManager::Self *)v26,
+        *(glitch::io::IReadFile **)v5,
+        &v28,
+        a5,
+        (const uint32_t *)&v32,
+        (const uint32_t *)&v31);
       boost::intrusive_ptr_video_ITexture_5540e8::opAssign(
         v4,
         (const boost::intrusive_ptr<glitch::video::ITexture::Self> *)&v33);
@@ -3386,6 +3394,11 @@ LABEL_14:
   if ( v28 - 12 != (char *)&dword_20D3E6C && __sync_fetch_and_add((volatile int32_t *)v28 - 1, 0xFFFFFFFF) <= 0 )
     gll_operator_delete_arr((int)(uintptr_t)(v15));
   return v4;
+}
+
+glitch::video::CTextureManager::Self * glitch::video::CTextureManager::getTexture(glitch::video::CTextureManager::Self *self, const boost::intrusive_ptr<glitch::io::IReadFile> *a2, const char *a3, const char *a4)
+{
+  return glitch::video::CTextureManager::getTexture(self, a2, a3, a4, true);
 }
 
 // ----------------------------------------------------------------------------
@@ -3566,7 +3579,14 @@ LABEL_13:
       {
         v33 = 0;
         v32 = 0;
-        glitch::video::CTextureManager::getTextureInternal(&v34);
+        glitch::video::CTextureManager::getTextureInternal(
+          (uint32_t *)&v34,
+          (glitch::video::CTextureManager::Self *)v26,
+          (glitch::io::IReadFile *)v29,
+          &v28,
+          false,
+          (const uint32_t *)&v33,
+          (const uint32_t *)&v32);
         boost::intrusive_ptr_video_ITexture_5540e8::opAssign(
           v4,
           (const boost::intrusive_ptr<glitch::video::ITexture::Self> *)&v34);

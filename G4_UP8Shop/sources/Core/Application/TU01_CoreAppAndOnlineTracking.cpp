@@ -7907,9 +7907,12 @@ LABEL_27:
 // Function: sub_4F87D0  (binary VA: 0x4f87d0)
 // Original: sub_4F87D0
 // ----------------------------------------------------------------------------
-int sub_4F87D0(int a1, int a2, int a3, int a4, int a5, const char *a6)
+int sub_4F87D0(int a1, int a2, int a3, int a4, int a5, const char *a6, const char *a7, int a8)
 {
   int v6;
+  const char *dbPath = a7;
+  const char *matName = a6;
+  int eff = a5;
   typedef int _g4_t_v8;
   typedef int _g4_t_v9;
   typedef void *_g4_t_v10;
@@ -7946,7 +7949,7 @@ int sub_4F87D0(int a1, int a2, int a3, int a4, int a5, const char *a6)
   v11 = 0;
   v12 = 0;
   v13 = 0;
-  if ( strstr(a6, "rio_water") != nullptr )
+  if ( a6 != nullptr && strstr(a6, "rio_water") != nullptr )
   {
     glitch::collada::CColladaDatabase::Construct(
       (glitch::collada::CColladaDatabase::Self *)v14,
@@ -7966,11 +7969,26 @@ int sub_4F87D0(int a1, int a2, int a3, int a4, int a5, const char *a6)
     v10 = (void *)v14[1];
     glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)v15);
     glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)v14);
-    glitch::collada::CColladaDatabase::getEffect((glitch::collada::CColladaDatabase::Self *)&v9, "wave-fx");
+    dbPath = (v9 != 0) ? *(const char **)(uintptr_t)(v9 + 12) : nullptr;
+    matName = "wave-fx";
+    eff = (int)(uintptr_t)glitch::collada::CColladaDatabase::getEffect((glitch::collada::CColladaDatabase::Self *)&v9, "wave-fx");
   }
-  glitch::collada::CColladaFactory::createMaterialRenderer(v8);
+  glitch::collada::CColladaFactory::createMaterialRenderer(
+    (uint32_t *)(uintptr_t)v8,
+    (uint32_t)a2,
+    (uint32_t)a3,
+    (uint32_t)a4,
+    (uint32_t)eff,
+    (char *)matName,
+    (char *)dbPath,
+    (uint32_t)a8);
   glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)&v9);
   return v8;
+}
+
+int sub_4F87D0(int a1, int a2, int a3, int a4, int a5, const char *a6)
+{
+  return sub_4F87D0(a1, a2, a3, a4, a5, a6, nullptr, 0);
 }
 
 // ----------------------------------------------------------------------------

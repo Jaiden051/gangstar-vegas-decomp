@@ -1249,7 +1249,7 @@ extern "C" {
   void g4_relfn_10697(void) __asm__("_ZN15hkpMoppSplitter7DestroyEPNS_4SelfE");
   void g4_relfn_10698(void) __asm__("_ZN15hkpPhantomAgent10linearCastEv");
   void g4_relfn_10699(void) __asm__("_ZN15hkpPhantomAgent15getPenetrationsEiiiii");
-  void g4_relfn_107(void) __asm__("_Z10sub_4F87D0iiiiiPKc");
+  void g4_relfn_107(void) __asm__("_Z10sub_4F87D0iiiiiPKcS0_i");
   void g4_relfn_1070(void) __asm__("_Z10sub_6536C0PN6glitch7collada15CColladaFactory4SelfE");
   void g4_relfn_10700(void) __asm__("_ZN15hkpPhantomAgent16getClosestPointsEv");
   void g4_relfn_10701(void) __asm__("_ZN15hkpPhantomAgent16processCollisionEv");

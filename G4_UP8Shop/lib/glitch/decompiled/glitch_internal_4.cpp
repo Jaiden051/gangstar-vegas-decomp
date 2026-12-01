@@ -627,27 +627,19 @@ int sub_EE3C80(int a1, volatile int32_t **a2, int a3, int a4, int a5, int a6, in
   _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 44u);
   _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 48u);
 
-  (*(void (**)(uint32_t, int *, int, int, int, int, int, int, int, int, int, int))(**(uint32_t **)(a1 + 4) + 12))(
+  (*(void (**)(uint32_t, int *, int))(**(uint32_t **)(a1 + 4) + 12))(
     *(uint32_t *)(a1 + 4),
     &v31,
-    4,
-    v22,
-    v23,
-    v24,
-    v25,
-    v26,
-    v27,
-    v28,
-    v29,
-    v30);
+    4);
   if ( *(uint8_t *)(a1 + 12) != 0 )
   {
-    v36 = __builtin_bswap32(a10);
+    v36 = __builtin_bswap32((uint32_t)v31);
     a10 = v36;
   }
   else
   {
-    v36 = a10;
+    v36 = (uint32_t)v31;
+    a10 = v36;
   }
   v12 = *a2;
   v13 = *((uint32_t *)*a2 - 3);
