@@ -588,7 +588,7 @@
 // [0xe885d0] (60 bytes) glitch::video::CFPSCounter::CFPSCounter(void)
 // struct glitch::video::CFPSCounter *glitch::video::CFPSCounter::CFPSCounter(glitch::video::CFPSCounter *this);
 // [0xe88610] (423 bytes) glitch::video::CFPSCounter::registerFrame(unsigned long long,unsigned int,unsigned int const*,unsigned int)
-// __m128i *glitch::video::CFPSCounter::registerFrame( __m128 a1, __m128i *this, uint64_t a3, unsigned int a4, const unsigned int *a5, unsigned int a6);
+// void glitch::video::CFPSCounter::registerFrame(void *self, uint64_t now, unsigned int primitives, const unsigned int *stats, unsigned int extra);
 // [0xe887c0] (122 bytes) glitch::video::CVertexAttributeMap::CVertexAttributeMap(boost::intrusive_ptr<glitch::video::CVertexStreams const> const&)
 // const boost::intrusive_ptr<glitch::video::CVertexStreams const> *glitch::video::CVertexAttributeMap::CVertexAttributeMap( glitch::video::CVertexAttributeMap *this, const boost::intrusive_ptr<glitch::video::CVertexStreams const> *a2);
 // [0xe88840] (69 bytes) glitch::video::CVertexAttributeMap::CVertexAttributeMap(unsigned char const*)

@@ -715,7 +715,7 @@ namespace glitch {
     struct SDefaultPoolAllocator;
   } // namespace memory
   namespace scene {
-    namespace CAppendMeshBuffer { struct Self { uint8_t opaque[256]; }; template <typename... A> inline int configureStream(A...) { return 0; } template <typename... A> inline int reset(A...) { return 0; } template <typename... A> inline int adjustStride(A...) { return 0; } template <typename... A> inline int clear(A...) { return 0; } template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+    namespace CAppendMeshBuffer { struct Self { uint8_t opaque[256]; }; Self *ConstructImpl(void *self, uint32_t vertexBytes, uint32_t indexBytes, void *driver, uint32_t usage, uint32_t streamMask, uint32_t indexType); void configureStreamImpl(Self *self, uint8_t slot, int offset, int valueType, uint16_t components); unsigned int reset(Self *self); void adjustStride(Self *self, uint16_t stride); Self *clear(Self *self); void resize(Self *self, unsigned int vertexBytes, unsigned int indexBytes); template <typename P, typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline Self *Construct(P p, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ConstructImpl((void *)(uintptr_t)p, (uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (void *)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6); } template <typename P, typename A1, typename A2, typename A3, typename A4> inline void configureStream(P p, A1 a1, A2 a2, A3 a3, A4 a4) { configureStreamImpl((Self *)(uintptr_t)p, (uint8_t)(uintptr_t)a1, (int)(uintptr_t)a2, (int)(uintptr_t)a3, (uint16_t)(uintptr_t)a4); } template <typename... A> inline void Destroy(A...) {} }
     namespace CLightSceneNode { struct Self { uint8_t opaque[256]; }; }
     struct CMeshBuffer {
       uint8_t opaque[256];
@@ -29898,7 +29898,7 @@ namespace glitch {
       void Destroy_eae54cb0(glitch::video::CExpLookupTableGenerator::Self *self);
     } // namespace CExpLookupTableGenerator
     namespace CFPSCounter {
-      __m128i * registerFrame(__m128 a1, __m128i *self, uint64_t a3, unsigned int a4, const unsigned int *a5, unsigned int a6);
+      void registerFrame(void *self, uint64_t now, unsigned int primitives, const unsigned int *stats, unsigned int extra);
     } // namespace CFPSCounter
     namespace CGLSLShader {
       int serializeAttributes(glitch::video::CGLSLShader::Self *self, glitch::io::IAttributes::Self *a2);
@@ -92510,7 +92510,7 @@ namespace glitch { namespace scene { namespace ISceneNode {
   template <typename A1> inline int getSceneNodeFromType(A1 a1) { return glitch::scene::ISceneNode::getSceneNodeFromType(g4_arg_cast<void *>(a1), g4_arg_cast<int>(0)); }
 } } }
 namespace glitch { namespace video { namespace CFPSCounter {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline __m128i * registerFrame(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return glitch::video::CFPSCounter::registerFrame(g4_arg_cast<__m128>(a1), g4_arg_cast<__m128i *>(a2), g4_arg_cast<uint64_t>(a3), g4_arg_cast<unsigned int>(a4), g4_arg_cast<const unsigned int *>(a5), g4_arg_cast<unsigned int>(0)); }
+  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline void registerFrame(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { glitch::video::CFPSCounter::registerFrame((void *)(uintptr_t)a1, (uint64_t)a2, (unsigned int)(uintptr_t)a3, (const unsigned int *)(uintptr_t)a4, (unsigned int)(uintptr_t)a5); }
 } } }
 namespace glitch { namespace video { namespace CGlobalMaterialParameterManager {
   template <typename A1> inline int addParameter(A1 a1) { return glitch::video::CGlobalMaterialParameterManager::addParameter(g4_arg_cast<int>(a1), g4_arg_cast<glitch::core::detail::SIDedCollection<glitch::video::SShaderParameterDef::Self, unsigned short, false, glitch::video::detail::globalmaterialparametermanager::SPropeties::Self, glitch::video::detail::globalmaterialparametermanager::SValueTraits, 1> *>(0), g4_arg_cast<char *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<char>(0)); }
