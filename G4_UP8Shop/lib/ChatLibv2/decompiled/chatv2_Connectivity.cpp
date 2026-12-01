@@ -5,6 +5,7 @@ int g4_asio_create_stream_socket_tcp(uint32_t a1);
 void g4_asio_resolver_basic_io_object_construct(void *self, void *io_svc);
 pthread_mutex_t *g4_asio_epoll_deregister_descriptor(void *self, int fd, void *a3, bool a4);
 int g4_asio_socket_ops_close(int a1, int a2, void *self, uint8_t *a4, uint8_t *a5, uint32_t *a6);
+int g4_asio_ssl_stream_construct(void *self, void *io_svc, void *ssl_ctx);
 
 // ----------------------------------------------------------------------------
 // Function: chatv2::Connectivity::HTTPHeaderOptions::Construct  (binary VA: 0x1259c60)
@@ -8479,10 +8480,10 @@ int chatv2::Connectivity::SSLSocket::Construct(uint32_t *a1, int a2, int a3)
   int v14;
 
   *a1 = (uint32_t)(uintptr_t)(&off_2092B88);
-  boost::asio::ssl::stream<boost::asio::basic_stream_socket<boost::asio::ip::tcp,boost::asio::stream_socket_service<boost::asio::ip::tcp>>>::Construct<boost::asio::io_service>(
-    a1 + 1,
-    a2,
-    a3);
+  g4_asio_ssl_stream_construct(
+    (void *)(a1 + 1),
+    (void *)(uintptr_t)a2,
+    (void *)(uintptr_t)a3);
   a1[39] = (uint32_t)(uintptr_t)(a1 + 1);
   sub_18F81E0(v4, v3);
   verify_callback = SSL_get_verify_callback(a1[6]);

@@ -30,6 +30,7 @@ int g4_asio_create_deadline_timer_ptime(uint32_t a1);
 uint32_t *sub_1281CD0(int a1, uint32_t *a2, int (*a3)(uint32_t));
 void sub_125F4B0(int *a1);
 int sub_12819D0(int *a1, uint16_t a2, uint16_t a3, uint16_t a4);
+void __noreturn sub_1283F30(int *a1, char *a2);
 
 namespace boost {
   namespace asio {
@@ -29893,7 +29894,7 @@ static int g4_boost_io_service__12863d0(
     error = ERR_get_error();
     v17 = (uint32_t *)(g4_fnstatic_5010b9ba22);
     if ( error != 0 && boost::system::error_code::unspecified_bool_true != nullptr )
-      sub_1283F30(&error, "engine");
+      sub_1283F30(&error, (char *)"engine");
     v4 = *(uint32_t *)(a1 + 20);
   }
   SSL_ctrl(v4, 33, 1, 0);
@@ -36318,6 +36319,10 @@ int g4_boost_counted_time_rep_construct(void *p_a1, unsigned int *a2, int a3) {
 }
 uint32_t *g4_boost_counted_time_get_time_rep(void *a1, int a2) {
   return g4_boost_get_time_rep_12861a0(a1, a2);
+}
+int g4_asio_ssl_stream_construct(void *self, void *io_svc, void *ssl_ctx) {
+  return g4_boost_io_service__12863d0(
+    (int)(uintptr_t)self, (int *)io_svc, (uint32_t *)ssl_ctx);
 }
 
 
