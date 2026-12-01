@@ -39,14 +39,14 @@
 
   <!-- Section Header -->
   <text x="32" y="42" fill="#f8fafc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="800">PROJECT PROGRESS TELEMETRY</text>
-  <text x="928" y="42" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">STATUS: COMPILING ALMOST EVERYTHING // LINK &amp; BOOT NEXT</text>
+  <text x="928" y="42" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">STATUS: 100% LINKED // ON-DEVICE BOOT IN PROGRESS</text>
 
   <!-- Overall Progress Box -->
   <rect x="28" y="60" width="904" height="78" rx="14" fill="url(#cardBg)" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>
   <text x="48" y="88" fill="#e2e8f0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="700">Overall Reconstruction &amp; Port Readiness</text>
-  <text x="912" y="88" text-anchor="end" fill="#f472b6" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="15" font-weight="800">78%</text>
+  <text x="912" y="88" text-anchor="end" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="15" font-weight="800">86%</text>
   <rect x="48" y="102" width="864" height="16" rx="8" fill="#090d16"/>
-  <rect x="48" y="102" width="674" height="16" rx="8" fill="url(#gradPinkOrange)"/>
+  <rect x="48" y="102" width="743" height="16" rx="8" fill="url(#gradPinkOrange)"/>
 
   <!-- Row 1 Left: Function Lifting -->
   <rect x="28" y="154" width="442" height="90" rx="14" fill="url(#cardBg)" stroke="#22d3ee" stroke-opacity="0.28" stroke-width="1"/>
@@ -67,26 +67,26 @@
   <!-- Row 2 Left: CMake / Ninja Build -->
   <rect x="28" y="260" width="442" height="90" rx="14" fill="url(#cardBg)" stroke="#c084fc" stroke-opacity="0.3" stroke-width="1"/>
   <text x="48" y="288" fill="#f1f5f9" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700">Android ARM32 C++ Compilation (Ninja)</text>
-  <text x="450" y="288" text-anchor="end" fill="#e879f9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="800">99.1%</text>
+  <text x="450" y="288" text-anchor="end" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="800">100%</text>
   <rect x="48" y="302" width="402" height="12" rx="6" fill="#090d16"/>
-  <rect x="48" y="302" width="398" height="12" rx="6" fill="url(#gradVioletCyan)"/>
-  <text x="48" y="335" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">~1,548 / 1,561 TUs pass // 13 TUs failing (78 errors left)</text>
+  <rect x="48" y="302" width="402" height="12" rx="6" fill="url(#gradVioletCyan)"/>
+  <text x="48" y="335" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">1,567 / 1,567 TUs pass // 0 errors (--no-undefined)</text>
 
   <!-- Row 2 Right: Engine Stubs & Call-Site Fixes -->
   <rect x="490" y="260" width="442" height="90" rx="14" fill="url(#cardBg)" stroke="#ff6b35" stroke-opacity="0.3" stroke-width="1"/>
   <text x="510" y="288" fill="#f1f5f9" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700">Engine Method Recovery &amp; Stub Wiring</text>
-  <text x="912" y="288" text-anchor="end" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="800">82%</text>
+  <text x="912" y="288" text-anchor="end" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="800">93%</text>
   <rect x="510" y="302" width="402" height="12" rx="6" fill="#090d16"/>
-  <rect x="510" y="302" width="330" height="12" rx="6" fill="url(#gradPinkOrange)"/>
-  <text x="510" y="335" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">VFS/glf/vox/gameswf/iap/chatv2 done // glitch &amp; havok next</text>
+  <rect x="510" y="302" width="374" height="12" rx="6" fill="url(#gradPinkOrange)"/>
+  <text x="510" y="335" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">119 stub templates left // 0 shadowing real defs</text>
 
   <!-- Row 3 Left: Runtime Boot & Rendering -->
   <rect x="28" y="366" width="442" height="84" rx="14" fill="url(#cardBg)" stroke="#f59e0b" stroke-opacity="0.25" stroke-width="1"/>
   <text x="48" y="393" fill="#f1f5f9" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700">Live Runtime Boot &amp; GLES2 Rendering</text>
-  <text x="450" y="393" text-anchor="end" fill="#fb923c" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="800">25%</text>
+  <text x="450" y="393" text-anchor="end" fill="#fb923c" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="800">55%</text>
   <rect x="48" y="406" width="402" height="12" rx="6" fill="#090d16"/>
-  <rect x="48" y="406" width="101" height="12" rx="6" fill="url(#gradAmberPink)"/>
-  <text x="48" y="436" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">16 KB ELF align + reloc init ready // awaiting final link</text>
+  <rect x="48" y="406" width="221" height="12" rx="6" fill="url(#gradAmberPink)"/>
+  <text x="48" y="436" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">OBB, GLSL shaders, fonts &amp; gameswf::init verified</text>
 
   <!-- Row 3 Right: Clean C++14 Refactor -->
   <rect x="490" y="366" width="442" height="84" rx="14" fill="url(#cardBg)" stroke="#ec4899" stroke-opacity="0.25" stroke-width="1"/>
