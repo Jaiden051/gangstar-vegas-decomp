@@ -5701,7 +5701,7 @@ gameswf::Self * sub_7FA610(int a1, void *a2, int a3)
         sub_776320((gameswf::String::Self *)v28, (gameswf::Self *)"INFINITY_SYMBOL");
         sub_776320((gameswf::String::Self *)v27, (gameswf::Self *)"Strings");
         sub_776320((gameswf::String::Self *)v26, (gameswf::Self *)"managers");
-        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v24, *v6, (const gameswf::String::Self *)v26);
+        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v24, *v6, (const gameswf::String::Self *)v26, (gameswf::String::Self *)v27);
         v23 = (gameswf::String::Self *)v28;
         gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v25, (const gameswf::String::Self *)v24);
         v7 = (gameswf::String::Self *)gameswf::ASValue::toCStr((gameswf::ASValue::Self *)v25);
@@ -5818,7 +5818,7 @@ gameswf::Self * sub_7FA710(int a1, int a2, int a3)
         sub_776320((gameswf::String::Self *)v23, (gameswf::Self *)"INFINITY_SYMBOL");
         sub_776320((gameswf::String::Self *)&v22, (gameswf::Self *)"Strings");
         sub_776320((gameswf::String::Self *)v21, (gameswf::Self *)"managers");
-        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v19, *v6, (const gameswf::String::Self *)v21);
+        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v19, *v6, (const gameswf::String::Self *)v21, (gameswf::String::Self *)&v22);
         v18 = v23;
         gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v20, (const gameswf::String::Self *)v19);
         v7 = (uint8_t *)gameswf::ASValue::toCStr((gameswf::ASValue::Self *)v20);
@@ -5951,7 +5951,7 @@ gameswf::Self * sub_7FA7B0(int a1, int a2, int a3)
           sub_776320((gameswf::String::Self *)v28, (gameswf::Self *)"INFINITY_SYMBOL");
           sub_776320((gameswf::String::Self *)&v27, (gameswf::Self *)"Strings");
           sub_776320((gameswf::String::Self *)v26, (gameswf::Self *)"managers");
-          gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v24, *v5, (const gameswf::String::Self *)v26);
+          gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v24, *v5, (const gameswf::String::Self *)v26, (gameswf::String::Self *)&v27);
           v23 = v28;
           gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v25, (const gameswf::String::Self *)v24);
           v6 = (uint8_t *)gameswf::ASValue::toCStr((gameswf::ASValue::Self *)v25);
@@ -6133,7 +6133,7 @@ gameswf::Self * sub_7FA880(int a1, int a2)
               sub_776320((gameswf::String::Self *)v38, (gameswf::Self *)"INFINITY_SYMBOL");
               sub_776320((gameswf::String::Self *)v34, (gameswf::Self *)"Strings");
               sub_776320((gameswf::String::Self *)v30, (gameswf::Self *)"managers");
-              gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v28, *v10, (const gameswf::String::Self *)v30);
+              gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v28, *v10, (const gameswf::String::Self *)v30, (gameswf::String::Self *)v34);
               v25 = v38;
               gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v29, (const gameswf::String::Self *)v28);
               v12 = (uint8_t *)gameswf::ASValue::toCStr((gameswf::ASValue::Self *)v29);
@@ -6395,7 +6395,7 @@ int sub_7FAF40(uint32_t *a1)
             sub_776320((gameswf::String::Self *)v30, (gameswf::Self *)"INFINITY_SYMBOL");
             sub_776320((gameswf::String::Self *)v34, (gameswf::Self *)"Strings");
             sub_776320((gameswf::String::Self *)v38, (gameswf::Self *)"managers");
-            gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v28, *v26, (const gameswf::String::Self *)v38);
+            gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v28, *v26, (const gameswf::String::Self *)v38, (gameswf::String::Self *)v34);
             v25 = v30;
             gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v29, (const gameswf::String::Self *)v28);
             v13 = (uint8_t *)gameswf::ASValue::toCStr((gameswf::ASValue::Self *)v29);
@@ -9425,7 +9425,7 @@ gameswf::Self * sub_7FF870(int a1, int a2, int a3)
         sub_776320((gameswf::String::Self *)v23, (gameswf::Self *)"INFINITY_SYMBOL");
         sub_776320((gameswf::String::Self *)&v22, (gameswf::Self *)"Strings");
         sub_776320((gameswf::String::Self *)v21, (gameswf::Self *)"managers");
-        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v19, *v6, (const gameswf::String::Self *)v21);
+        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v19, *v6, (const gameswf::String::Self *)v21, (gameswf::String::Self *)&v22);
         v18 = v23;
         gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v20, (const gameswf::String::Self *)v19);
         v7 = (uint8_t *)gameswf::ASValue::toCStr((gameswf::ASValue::Self *)v20);
