@@ -21863,7 +21863,7 @@ int glitch::scene::CTerrainSceneNode::preRenderLODCalculations(int self)
   v75 = v72;
   v74 = 0;
   v73 = (int *)v1;
-  (*(void (**)(int *))(v3 + 8))(v2);
+  ((void (*)(int *, int, int, void *, int, int, int, int))(*(void ***)v2)[2])(v2, v1, 0, (void *)v72, 1, 3, 0, 0x7FFFFFFF);
   sub_5ED4F0(v72);
   v4 = *(uint32_t *)(*(uint32_t *)(v1 + 232) + 228);
   v5 = (*(uint8_t *)(v4 + 245) & 8) == 0;
@@ -29506,7 +29506,7 @@ int glitch::scene::ISceneNode::updateAbsolutePositionInternal(glitch::scene::ISc
   if ( v1 != nullptr )
   {
     v2 = v1[61];
-    v3 = (glitch::core::detail::CMatrix4Base<float> *)(*(int (*)(uint32_t *))(*(uint32_t *)v1 + 72))(v1);
+    v3 = (glitch::core::detail::CMatrix4Base<float> *)(*(int (**)(uint32_t *))(*(uint32_t *)v1 + 72))(v1);
   }
   else
   {
@@ -29590,7 +29590,7 @@ glitch::scene::CCameraSceneNode::Self *glitch::scene::CCameraSceneNode::setProje
 // ============================================================================
 void glitch::scene::CCameraSceneNode::recalculateProjectionMatrix(glitch::scene::CCameraSceneNode::Self *self)
 {
-  if ( (*(uint8_t (*)(glitch::scene::CCameraSceneNode::Self *))(*(uint32_t *)self + 368))(self) != 0 )
+  if ( (*(uint8_t (**)(glitch::scene::CCameraSceneNode::Self *))(*(uint32_t *)self + 368))(self) != 0 )
   {
     float v11 = *((float *)self + 73);
     float v12 = *((float *)self + 75);
@@ -29644,7 +29644,7 @@ int glitch::scene::CCameraSceneNode::recalculateMatrices(glitch::scene::CCameraS
   float invMat[16];
 
   if ( (*((uint8_t *)self + 832) & 2u) != 0 )
-    (*(void (*)(glitch::scene::CCameraSceneNode::Self *))(*(uint32_t *)self + 388))(self);
+    (*(void (**)(glitch::scene::CCameraSceneNode::Self *))(*(uint32_t *)self + 388))(self);
   if ( (*((uint8_t *)self + 245) & 8u) != 0 )
   {
     float *bb = (*(float *(*)(glitch::scene::CCameraSceneNode::Self *))(*(uint32_t *)self + 64))(self);
@@ -29757,7 +29757,7 @@ int glitch::scene::CSceneManagerRootNode::getType(glitch::scene::CSceneManagerRo
 int glitch::scene::CSceneManagerRootNode::serializeAttributes(int a1, int a2, int a3)
 {
   uint32_t mgr = *(uint32_t *)(a1 + 232);
-  return (*(int (*)(uint32_t, int, int))(*(uint32_t *)mgr + 12))(mgr, a2, a3);
+  return (*(int (**)(uint32_t, int, int))(*(uint32_t *)mgr + 12))(mgr, a2, a3);
 }
 
 // ============================================================================
@@ -29766,7 +29766,7 @@ int glitch::scene::CSceneManagerRootNode::serializeAttributes(int a1, int a2, in
 int glitch::scene::CSceneManagerRootNode::deserializeAttributes(int a1, int a2, int a3)
 {
   uint32_t mgr = *(uint32_t *)(a1 + 232);
-  return (*(int (*)(uint32_t, int, int))(*(uint32_t *)mgr + 16))(mgr, a2, a3);
+  return (*(int (**)(uint32_t, int, int))(*(uint32_t *)mgr + 16))(mgr, a2, a3);
 }
 
 // ============================================================================
