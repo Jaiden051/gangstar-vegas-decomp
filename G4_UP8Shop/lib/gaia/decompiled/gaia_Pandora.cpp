@@ -104,7 +104,7 @@ void gaia::Pandora::setFinalServicesUrls(gaia::Pandora::Self *self, char *a2, ga
   {
     v5 = (char *)self + 52;
     g4_std::string::construct_copy((char *)&v6 + 1, (char *)self + 52);
-    gaia::ServiceRequest::GetFullUrl(v7);
+    gaia::ServiceRequest::GetFullUrl((int)(uintptr_t)&v7, (int)(uintptr_t)a3, (int)(uintptr_t)((char *)&v6 + 1));
     v3 = g4_std_compat::string_find(v7, "eve.gameloft.com:20001", 0, 22);
     g4_std::string::Destroy(v7);
     g4_std::string::Destroy((char *)&v6 + 1);
