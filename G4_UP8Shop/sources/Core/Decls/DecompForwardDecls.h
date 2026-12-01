@@ -79647,9 +79647,9 @@ namespace glf {
     void ReleaseSequentialThreadId(int id);
     void Sleep(unsigned int ms);
     inline void Sleep(glf::Thread::Self *ms) { Sleep(static_cast<unsigned int>(reinterpret_cast<uintptr_t>(ms))); }
-    inline void Sleep(glf::Thread::Self *s, unsigned int ms) { (void)s; Sleep(ms); }
+    inline void Sleep(glf::Thread::Self *ms, unsigned int) { Sleep(static_cast<unsigned int>(reinterpret_cast<uintptr_t>(ms))); }
     template <typename T> inline void Sleep(T ms) { Sleep(static_cast<unsigned int>((uintptr_t)ms)); }
-    template <typename T1, typename T2> inline void Sleep(T1, T2 ms) { Sleep(static_cast<unsigned int>((uintptr_t)ms)); }
+    template <typename T1, typename T2> inline void Sleep(T1 ms, T2) { Sleep(static_cast<unsigned int>((uintptr_t)ms)); }
     void Yield();
     template <typename T> inline void Yield(T) { Yield(); }
     bool IsMain();
