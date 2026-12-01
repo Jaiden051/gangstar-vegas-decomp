@@ -18997,7 +18997,7 @@ namespace gaia {
     uint32_t * SetLogLevel();
     uint32_t * IncreaseIndent();
     uint32_t * DecreaseIndent();
-    uint32_t * Print(gaia::Console::Self *self, char *format, const char *__varargs, ...);
+    uint32_t * Print(gaia::Console::Self *self, char *format, ...);
   } // namespace Console
   namespace CrmAction {
     __time_t GetUNIXSeconds();
@@ -23020,7 +23020,7 @@ namespace gameswf {
   inline int free_internal(T1 self, T2, T3) { return free_internal((gameswf::Self *)(uintptr_t)self); }
   void * realloc_internal(gameswf::Self *src, size_t a2, size_t a3);
   void * realloc_internal(gameswf::Self *src, size_t a2, size_t a3, int a4, int a5, int a6);
-  gameswf::Self * stringPrintf(gameswf::Self *self, char *format, char __varargs);
+  gameswf::Self * stringPrintf(gameswf::Self *self, char *format, ...);
   char validateTypes();
   int16_t decodeNextUnicodeCharacter(char **self);
   unsigned int encodeUnicodeCharacter(gameswf::Self *self, char *a2, unsigned int a3);
@@ -23108,11 +23108,11 @@ namespace gameswf {
   int substitute_bitmap_character(gameswf::Self *self, gameswf::String::Self *a2);
   int export_loader(gameswf::Self *self, gameswf::Stream::Self *a2, gameswf::BitmapCharacterDef::Self *a3);
   gameswf::String::Self * symbol_class_loader(gameswf::Self *self, gameswf::Stream::Self *a2, gameswf::BitmapCharacterDef::Self *a3);
-  int place_object_2_loader(long double a1, __m128 a2, gameswf::Self *self, gameswf::Stream::Self *a4, int a5);
+  int place_object_2_loader(gameswf::Self *self, gameswf::Stream::Self *a4, int a5);
   void logPush();
   void logPop();
-  int logMsg(gameswf::Self *self, const char *__varargs, ...);
-  int logError(gameswf::Self *self, const char *__varargs, ...);
+  int logMsg(gameswf::Self *self, ...);
+  int logError(gameswf::Self *self, ...);
   void clearsTagLoaders();
   int getTagLoader(gameswf::Self *self, uint32_t *a2);
   int movieDefLoader(gameswf::Stream::Self **self);
@@ -23161,7 +23161,7 @@ namespace gameswf {
   int preloadGlyphCodes(int a1, int a2, int a3);
   char * removeHTML(gameswf::Self *self);
   int define_edit_text_loader(gameswf::Self *self, gameswf::Stream::Self *a2, gameswf::MovieDefinitionSub::Self *a3);
-  int define_text_loader(__m128 a1, gameswf::Self *self, gameswf::Stream::Self *a3, gameswf::MovieDefinitionSub::Self *a4);
+  int define_text_loader(gameswf::Self *self, gameswf::Stream::Self *a3, gameswf::MovieDefinitionSub::Self *a4);
   gameswf::RefCounted::Self * attachVideo(int a1);
   void NativeSetWindowSize();
   void NativeAssert();
@@ -23428,15 +23428,15 @@ namespace glf {
     uint8_t * FileLoggerSetManualTimestamp(glf::Console::Self *self);
     int FileLoggerIsManualTimestamp();
     void VPrintRaw(glf::Console::Self *self, __gnuc_va_list __varargs);
-    void PrintRaw(glf::Console::Self *self, const char *__varargs, ...);
+    void PrintRaw(glf::Console::Self *self, ...);
     int PrintTimestamp();
     int EvalPrint(glf::Console::Self *self);
     int EnableFileLogger(glf::Console::Self *self);
     void PrintTimestampToFileLogger();
     void VPrintln(glf::Console::Self *self, __gnuc_va_list __varargs);
-    void Println(glf::Console::Self *self, const char *__varargs, ...);
+    void Println(glf::Console::Self *self, ...);
     void VPrint(glf::Console::Self *self, __gnuc_va_list __varargs);
-    void Print(glf::Console::Self *self, const char *__varargs, ...);
+    void Print(glf::Console::Self *self, ...);
   } // namespace Console
   namespace ConsoleScopeBuffer {
     void Destroy(void **self);
@@ -23541,8 +23541,8 @@ namespace glf {
     int GetCurrentLog(char **a1, void **a2);
     int GetLastLog(int a1, void **a2);
     int GetInstance();
-    void Println(glf::FileLogger::Self *self, const char *__varargs, ...);
-    void Print(glf::FileLogger::Self *self, const char *__varargs, ...);
+    void Println(glf::FileLogger::Self *self, ...);
+    void Print(glf::FileLogger::Self *self, ...);
     void PrintTimestamp();
   } // namespace FileLogger
   namespace FileStreamImpl {
@@ -37468,8 +37468,8 @@ namespace hkString {
   hkString::Self * toUpper(hkString::Self *self);
   hkString::Self * toLower(hkString::Self *self);
   int vsnprintf(hkString::Self *self, size_t maxlen, char *format, __gnuc_va_list __varargs);
-  int snprintf(hkString::Self *self, size_t maxlen, char *format, const char *__varargs, ...);
-  int sprintf(hkString::Self *self, char *format, const char *__varargs, ...);
+  int snprintf(hkString::Self *self, size_t maxlen, char *format, ...);
+  int sprintf(hkString::Self *self, char *format, ...);
   int strCmp(hkString::Self *self, char *s2);
   int strNcmp(hkString::Self *self, char *s2, size_t n);
   int strCasecmp(hkString::Self *self, const char *a2);
@@ -46249,7 +46249,7 @@ namespace savemanager {
     uint32_t * SetLogLevel();
     uint32_t * IncreaseIndent();
     uint32_t * DecreaseIndent();
-    uint32_t * Print(savemanager::Console::Self *self, char *format, const char *__varargs, ...);
+    uint32_t * Print(savemanager::Console::Self *self, char *format, ...);
   } // namespace Console
   namespace IStorageWrapper {
     int CloseFile(int a1, FILE *stream);
@@ -52013,7 +52013,7 @@ int sub_A43FF0(size_t *a1, int a2, uint32_t *a3, uint32_t *a4);
 bool sub_A44070(void **a1, uint32_t *a2);
 bool sub_A44130(void **a1, size_t *a2);
 int sub_A441D0();
-int sub_A441F0(int a1, char *format, char __varargs);
+int sub_A441F0(int a1, char *format, ...);
 int sub_A442A0(int a1, int a2, uint32_t *a3, void **a4);
 int sub_A44330(uint32_t *a1, char a2, int a3, int a4);
 bool sub_A44420(char *s1, char *s);

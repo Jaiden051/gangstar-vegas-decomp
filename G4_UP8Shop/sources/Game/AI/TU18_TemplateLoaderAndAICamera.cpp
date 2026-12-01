@@ -27688,12 +27688,14 @@ int sub_A441D0()
 // Function: sub_A441F0  (binary VA: 0xa441f0)
 // Original: sub_A441F0
 // ----------------------------------------------------------------------------
-int sub_A441F0(int a1, char *format, char __varargs)
+int sub_A441F0(int a1, char *format, ...)
 {
+  va_list g4_ap;
+  va_start(g4_ap, format);
   char s[2061];
 
   memset(&s[1], 0, 0x800u);
-  vsnprintf(&s[1], 0x800u, format, &__varargs);
+  vsnprintf(&s[1], 0x800u, format, g4_ap);
   g4_std::string::construct_from_cstr(a1, &s[1], (int)(uintptr_t)(s));
   return a1;
 }
