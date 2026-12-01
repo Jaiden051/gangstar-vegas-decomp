@@ -24460,66 +24460,32 @@ glitch::video::CFPSCounter::Self *glitch::video::CFPSCounter::Construct(glitch::
 // Function: glitch::video::CFPSCounter::registerFrame  (binary VA: 0xe88610)
 // Original: glitch::video::CFPSCounter::registerFrame
 // ----------------------------------------------------------------------------
-__m128i * glitch::video::CFPSCounter::registerFrame(__m128 a1, __m128i *self, uint64_t a3, unsigned int a4, const unsigned int *a5, unsigned int a6)
+// Hand port: the decomp signature had a phantom __m128 first param, which
+// shifted every argument. Layout (52 bytes): +0 u64 last sample time,
+// +8 fps, +12 last primitives, +16 frames, +20 primitives accum,
+// +24 primitives/s, +28 total primitives, +32..+44 stats[4], +48 extra.
+void glitch::video::CFPSCounter::registerFrame(void *self, uint64_t now, unsigned int primitives, const unsigned int *stats, unsigned int extra)
 {
-  __m128i *result;
-  int v7;
-  int v8;
-  unsigned int v9;
-  float v10; // xmm6_4
-  __m128 v11;
-  __m128 v12;
-  int v13;
-
-  result = self;
-  v7 = *((uint32_t *)self + 4);
-  *((uint32_t *)self + 7) += a4;
-g4_m128_lane<int32_t>(*(self), 3) = a4;
-  v13 = v7 + 1;
-  *((uint32_t *)self + 4) = v7 + 1;
-  v8 = a4 + *((uint32_t *)self + 5);
-  *((uint32_t *)self + 5) = v8;
-  if ( a5 + 4 < (const unsigned int *)self + 8 || a5 > (const unsigned int *)self + 12 )
+  uint8_t *d = (uint8_t *)self;
+  uint32_t *u = (uint32_t *)self;
+  u[7] += primitives;
+  u[3] = primitives;
+  unsigned int frames = u[4] + 1;
+  u[4] = frames;
+  unsigned int prims = u[5] + primitives;
+  u[5] = prims;
+  memmove(d + 32, stats, 16);
+  u[12] = extra;
+  unsigned int dt = (unsigned int)now - u[0];
+  if ( dt > 0x5DB )
   {
-g4_m128_raw(a1) = *(g4_int128_t *)a5;
-    *(self + 2) = *(__m128i *)a5;
+    float inv = 1.0f / (float)dt;
+    u[2] = (uint32_t)(int)ceilf((float)(1000u * frames) * inv);
+    u[6] = (uint32_t)(int)ceilf((float)(1000u * prims) * inv);
+    u[4] = 0;
+    u[5] = 0;
+    memcpy(d, &now, 8);
   }
-  else
-  {
-    *((uint32_t *)self + 8) = *a5;
-    *((uint32_t *)self + 9) = a5[1];
-    *((uint32_t *)self + 10) = a5[2];
-    *((uint32_t *)self + 11) = a5[3];
-  }
-  *((uint32_t *)self + 12) = a6;
-  v9 = a3 -g4_m128_lane<int32_t>(*(self), 0);
-  if ( v9 > 0x5DB )
-  {
-    v10 = 1.0 / (float)((float)((float)HIWORD(v9) * 65536.0) + (float)(uint16_t)v9);
-g4_m128_lane<float>(a1, 0) = (float)((float)((float)((unsigned int)(1000 * v13) >> 16) * 65536.0)
-                           + (float)(uint16_t)(1000 * v13))
-                   * v10;
-    if ( fabs(g4_m128_lane<float>(a1, 0)) < 8388608.0 )
-    {
-g4_m128_lane<float>(v12, 0) = (float)(int)g4_m128_lane<float>(a1, 0);
-      a1 = _mm_and_ps(g4_m128_u32(0x3F800000u), _mm_cmpgt_ss(a1, v12));
-g4_m128_lane<float>(a1, 0) =g4_m128_lane<float>(a1, 0) +g4_m128_lane<float>(v12, 0);
-    }
-g4_m128_lane<int32_t>(*(self), 2) = (int)g4_m128_lane<float>(a1, 0);
-g4_m128_lane<float>(a1, 0) = (float)((float)((float)((unsigned int)(1000 * v8) >> 16) * 65536.0)
-                           + (float)(uint16_t)(1000 * v8))
-                   * v10;
-    if ( fabs(g4_m128_lane<float>(a1, 0)) < 8388608.0 )
-    {
-g4_m128_lane<float>(v11, 0) = (float)(int)g4_m128_lane<float>(a1, 0);
-g4_m128_lane<float>(a1, 0) = COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_cmpgt_ss(a1, v11), 0) & 0x3F800000) +g4_m128_lane<float>(v11, 0);
-    }
-    *((uint32_t *)self + 6) = (int)g4_m128_lane<float>(a1, 0);
-    *((uint32_t *)self + 4) = 0;
-    *((uint32_t *)self + 5) = 0;
-g4_m128_lane<int64_t>(*(self), 0) = a3;
-  }
-  return result;
 }
 
 // ----------------------------------------------------------------------------

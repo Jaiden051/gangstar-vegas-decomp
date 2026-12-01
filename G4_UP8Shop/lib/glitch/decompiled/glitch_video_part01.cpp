@@ -957,7 +957,8 @@ int glitch::video::CGenericBaker::configureAppendBuffer(int a1, glitch::scene::C
     v8 = 1;
     v16 = 0;
   }
-  return glitch::scene::CAppendMeshBuffer::adjustStride(*v2, v16 + (v9 - (uint16_t)(v16 % v8)) % v9);
+  glitch::scene::CAppendMeshBuffer::adjustStride(*v2, v16 + (v9 - (uint16_t)(v16 % v8)) % v9);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -6749,7 +6750,7 @@ volatile int32_t * glitch::video::IVideoDriver::resetBatchMaterial(int a1, glitc
         v12 = v18;
       }
       v16 = (const glitch::video::CMaterial::Self *)v27;
-      v13(v12);
+      ((void (*)(uint32_t, uint32_t))v13)(v12, (uint32_t)(uintptr_t)v27);
       result = v27[0];
       if ( v27[0] != nullptr )
         result = (volatile int32_t *)sub_5459C0(v27[0]);
@@ -6944,7 +6945,7 @@ int glitch::video::IVideoDriver::setMaterial(glitch::video::IVideoDriver::Self *
           v16 = v30;
         }
         v20 = (glitch::video::Self **)&v41;
-        v17(v16);
+        ((void (*)(uint32_t, uint32_t))v17)(v16, (uint32_t)(uintptr_t)&v41);
         if ( v41 != nullptr )
           sub_5459C0(v41);
       }
@@ -8339,6 +8340,182 @@ static void g4_assign_streams(uint8_t *d, int off, uint8_t count)
   }
 }
 
+// ----------------------------------------------------------------------------
+// glitch::scene::CAppendMeshBuffer (x86 0xeabdb0 ctor, 0xeac0e0..0xeac24e,
+// 0xede5d0). Hand port: the decomp only had return-0 stub templates.
+// Layout: CMeshBuffer base (+0 vtable, +4 refcount, +8 CVertexStreams,
+// +0xc index buffer, +0x14..+0x1c primitive range, +0x20 u16 index type,
+// +0x22 u16 primitive type), then +0x2c vertex capacity, +0x30 vertex used,
+// +0x34 index capacity, +0x38 index used, +0x3c vertex stride,
+// +0x40 index size, +0x44/+0x48 lock state, +0x4c vertex IBuffer,
+// +0x50 index IBuffer, +0x54 owns-storage flag, +0x58 vector<u8> of slots.
+// ----------------------------------------------------------------------------
+namespace {
+static void *g4_amb_create_buffer(void *driver, uint32_t type, uint32_t usage, uint32_t size)
+{
+  struct { uint32_t type, usage, size, zero; uint8_t a, b, pad[2]; } desc = {type, usage, size, 0, 1, 1, {0, 0}};
+  typedef void (*CreateBufferFn)(void **, void *, void *);
+  CreateBufferFn createBuffer = (CreateBufferFn)(*(void ***)driver)[0x58 / 4];
+  void *buf = nullptr;
+  createBuffer(&buf, driver, &desc);
+  return buf; // returned reference is owned by the caller
+}
+
+static void g4_amb_init_storage(uint8_t *d, int off, uint32_t size)
+{
+  glitch::video::IBuffer::Self *buf = *(glitch::video::IBuffer::Self **)(d + off);
+  glitch::video::IBuffer::bind(buf, 6u, 0u);
+  if ( (*((uint8_t *)buf + 0x22) & 4) == 0 && size != 0 )
+  {
+    void *mem = (void *)(uintptr_t)gll_operator_new(size, 0, 0);
+    glitch::video::IBuffer::reset(buf, size, mem, true);
+    glitch::video::IBuffer::bind(buf, 6u, 0u);
+    d[0x54] = 1;
+  }
+}
+} // namespace
+
+glitch::scene::CAppendMeshBuffer::Self *glitch::scene::CAppendMeshBuffer::ConstructImpl(
+        void *self, uint32_t vertexBytes, uint32_t indexBytes, void *driver,
+        uint32_t usage, uint32_t streamMask, uint32_t indexType)
+{
+  uint8_t *d = (uint8_t *)self;
+  *(uint32_t *)(d + 0x04) = 0;
+  *(glitch::video::CVertexStreams::Self **)(d + 0x08) = nullptr;
+  glitch::video::CVertexStreams::allocate((glitch::video::CVertexStreams::Self **)(d + 0x08), streamMask);
+  *(uint32_t *)d = (uint32_t)(uintptr_t)&off_2047E88;
+  *(uint32_t *)(d + 0x0c) = 0;
+  *(uint32_t *)(d + 0x10) = 0;
+  *(uint32_t *)(d + 0x14) = 0;
+  *(uint32_t *)(d + 0x18) = 0;
+  *(uint32_t *)(d + 0x1c) = 0;
+  *(uint16_t *)(d + 0x20) = 0xff;
+  *(uint16_t *)(d + 0x22) = 6;
+  *(uint32_t *)(d + 0x24) = 0;
+  d[0x28] = 1;
+  d[0x29] = 1;
+  *(uint32_t *)(d + 0x2c) = vertexBytes;
+  *(uint32_t *)(d + 0x30) = 0;
+  *(uint32_t *)(d + 0x34) = indexBytes;
+  *(uint32_t *)(d + 0x38) = 0;
+  *(uint32_t *)(d + 0x3c) = 1;
+  *(uint32_t *)(d + 0x40) = dword_20C15D4[indexType];
+  *(uint32_t *)(d + 0x44) = 0;
+  *(uint32_t *)(d + 0x48) = 0;
+  *(uint32_t *)(d + 0x4c) = 0;
+  *(uint32_t *)(d + 0x50) = 0;
+  d[0x54] = 0;
+  *(uint32_t *)(d + 0x58) = 0;
+  *(uint32_t *)(d + 0x5c) = 0;
+  *(uint32_t *)(d + 0x60) = 0;
+
+  *(void **)(d + 0x4c) = g4_amb_create_buffer(driver, 0, usage, vertexBytes);
+  *(void **)(d + 0x50) = g4_amb_create_buffer(driver, 1, usage, indexBytes);
+  g4_amb_init_storage(d, 0x4c, vertexBytes);
+  g4_amb_init_storage(d, 0x50, indexBytes);
+
+  void *ib = *(void **)(d + 0x50);
+  if ( ib != nullptr )
+    sub_8B1B00((volatile int32_t *)((uint8_t *)ib + 4));
+  *(void **)(d + 0x0c) = ib;
+  *(uint32_t *)(d + 0x14) = 0;
+  *(uint16_t *)(d + 0x20) = (uint16_t)indexType;
+  *(uint32_t *)(d + 0x18) = 0;
+  *(uint32_t *)(d + 0x1c) = 0;
+  return (Self *)self;
+}
+
+glitch::scene::CAppendMeshBuffer::Self *glitch::scene::CAppendMeshBuffer::clear(Self *self)
+{
+  *((uint32_t *)self + 12) = 0;
+  *((uint32_t *)self + 14) = 0;
+  return self;
+}
+
+void glitch::scene::CAppendMeshBuffer::adjustStride(Self *self, uint16_t stride)
+{
+  uint8_t *d = (uint8_t *)self;
+  uint8_t *b = *(uint8_t **)(d + 0x58);
+  uint8_t *e = *(uint8_t **)(d + 0x5c);
+  uint8_t *streams = *(uint8_t **)(d + 0x08);
+  for ( uint8_t *p = b; p != e; ++p )
+    *(uint16_t *)(streams + 16 * *p + 34) = stride;
+  *(uint32_t *)(d + 0x3c) = stride;
+}
+
+unsigned int glitch::scene::CAppendMeshBuffer::reset(Self *self)
+{
+  uint8_t *d = (uint8_t *)self;
+  if ( *(uint32_t *)(d + 0x44) != 0 )
+  {
+    *(uint32_t *)(d + 0x44) = 0;
+    *(uint32_t *)(d + 0x48) = 0;
+  }
+  clear(self);
+  uint8_t *b = *(uint8_t **)(d + 0x58);
+  unsigned int n = (unsigned int)(*(uint8_t **)(d + 0x5c) - b);
+  for ( unsigned int i = 0; i < n; ++i )
+  {
+    // x86 clears entry i (not slot b[i]); kept as-is.
+    uint8_t *streams = *(uint8_t **)(d + 0x08);
+    void **ent = (void **)(streams + 16 * i + 20);
+    void *old = *ent;
+    *ent = nullptr;
+    if ( old != nullptr )
+      sub_5459C0((volatile int32_t *)old);
+    glitch::video::CVertexStreams::updateHomogeneityInternal((glitch::video::CVertexStreams::Self *)streams, false);
+  }
+  *(uint8_t **)(d + 0x5c) = b;
+  return n;
+}
+
+void glitch::scene::CAppendMeshBuffer::resize(Self *self, unsigned int vertexBytes, unsigned int indexBytes)
+{
+  uint8_t *d = (uint8_t *)self;
+  if ( *(uint32_t *)(d + 0x44) != 0 )
+  {
+    *(uint32_t *)(d + 0x44) = 0;
+    *(uint32_t *)(d + 0x48) = 0;
+  }
+  glitch::video::IBuffer::reset(*(glitch::video::IBuffer::Self **)(d + 0x4c), vertexBytes, nullptr, true);
+  glitch::video::IBuffer::reset(*(glitch::video::IBuffer::Self **)(d + 0x50), indexBytes, nullptr, true);
+}
+
+void glitch::scene::CAppendMeshBuffer::configureStreamImpl(Self *self, uint8_t slot, int offset, int valueType, uint16_t components)
+{
+  uint8_t *d = (uint8_t *)self;
+  void *vb = *(void **)(d + 0x4c);
+  uint8_t *streams = *(uint8_t **)(d + 0x08);
+  uint8_t *ent = streams + 16 * slot + 20;
+  if ( vb != nullptr )
+    sub_8B1B00((volatile int32_t *)((uint8_t *)vb + 4));
+  void *old = *(void **)ent;
+  *(void **)ent = vb;
+  if ( old != nullptr )
+    sub_5459C0((volatile int32_t *)old);
+  *(uint16_t *)(ent + 14) = 0;
+  *(uint32_t *)(ent + 4) = (uint32_t)offset;
+  *(uint16_t *)(ent + 10) = (uint16_t)valueType;
+  *(uint16_t *)(ent + 12) = components;
+  glitch::video::CVertexStreams::updateHomogeneityInternal((glitch::video::CVertexStreams::Self *)streams, false);
+
+  uint8_t **vec = (uint8_t **)(d + 0x58);
+  if ( vec[1] == vec[2] )
+  {
+    size_t size = (size_t)(vec[1] - vec[0]);
+    size_t cap = size ? size * 2 : 1;
+    uint8_t *nb = (uint8_t *)(uintptr_t)gll_operator_new(cap, 0, 0);
+    if ( size != 0 )
+      memcpy(nb, vec[0], size);
+    if ( vec[0] != nullptr )
+      gll_operator_delete_arr((int)(uintptr_t)vec[0]);
+    vec[0] = nb;
+    vec[1] = nb + size;
+    vec[2] = nb + cap;
+  }
+  *vec[1]++ = slot;
+}
+
 int glitch::video::IVideoDriver::initImplementationDependentData(glitch::video::IVideoDriver::Self *self)
 {
   uint8_t *d = (uint8_t *)self;
@@ -8401,8 +8578,29 @@ int glitch::video::IVideoDriver::initImplementationDependentData(glitch::video::
   g4_set_stream(*(uint8_t **)(d + 0x110), 1, quad, 0, 6, 2, 24);
   g4_set_stream(*(uint8_t **)(d + 0x110), 2, quad, 8, 1, 4, 24);
 
+  // Two CAppendMeshBuffers (x86 0xd98f56..0xd990f4), double-buffered via +0x318.
+  for ( int k = 0; k < 2; ++k )
+  {
+    uint8_t *cfg = *(uint8_t **)(d + 0x1bc);
+    void *amb = (void *)(uintptr_t)opNew(0x64u);
+    glitch::scene::CAppendMeshBuffer::ConstructImpl(amb, *(uint32_t *)(cfg + 0x48), *(uint32_t *)(cfg + 0x4c), self, 4, 0xFFFFFFFFu, 1);
+    volatile int32_t ***vec = (volatile int32_t ***)(d + 0x318);
+    volatile int32_t **end = vec[1];
+    sub_8B1B00((volatile int32_t *)((uint8_t *)amb + 4));
+    if ( end == vec[2] )
+    {
+      volatile int32_t *tmp = (volatile int32_t *)amb;
+      sub_D8ECD0(vec, end, &tmp);
+      sub_5459C0((volatile int32_t *)amb);
+    }
+    else
+    {
+      *end = (volatile int32_t *)amb;
+      vec[1] = end + 1;
+    }
+  }
   *(uint32_t *)(d + 0x324) = 0;
-  *(uint32_t *)(d + 0x328) = 0;
+  *(uint32_t *)(d + 0x328) = **(uint32_t **)(d + 0x318);
   return 0;
 }
 
