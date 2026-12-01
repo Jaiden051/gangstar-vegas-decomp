@@ -2388,7 +2388,7 @@ bool hkGeometryProcessing::generateUniformDistribution(hkGeometryProcessing::Sel
   char *v28;
   int v29;
   signed int v30;
-  g4_cxa_guard_t v31;
+  uint32_t v31;
   float *v32;
   float *v33;
   float *v34;
@@ -2405,11 +2405,11 @@ bool hkGeometryProcessing::generateUniformDistribution(hkGeometryProcessing::Sel
   g4_cxa_guard_t *v45;
   g4_cxa_guard_t *v46;
   g4_cxa_guard_t *v47;
-  g4_cxa_guard_t v48;
+  uint32_t v48;
   unsigned int v49;
   g4_cxa_guard_t *v50;
   g4_cxa_guard_t *v51;
-  g4_cxa_guard_t v52;
+  uint32_t v52;
   char *v53;
   __m128 v54;
   float *v55;
@@ -2437,11 +2437,11 @@ bool hkGeometryProcessing::generateUniformDistribution(hkGeometryProcessing::Sel
   unsigned int v78;
   g4_cxa_guard_t *v79;
   g4_cxa_guard_t *v80;
-  g4_cxa_guard_t v81;
-  g4_cxa_guard_t v82;
+  uint32_t v81;
+  uint32_t v82;
   int v83;
   int v84;
-  g4_cxa_guard_t v85;
+  uint32_t v85;
   int v86;
   g4_cxa_guard_t *v87;
   float v88; // xmm5_4

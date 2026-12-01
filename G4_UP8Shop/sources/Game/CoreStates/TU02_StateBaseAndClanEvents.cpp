@@ -20103,7 +20103,7 @@ LABEL_35:
 // ----------------------------------------------------------------------------
 void sub_5694D0(uint32_t *a1, int a2)
 {
-  g4_cxa_guard_t v2;
+  uint32_t v2;
   uint32_t *v3;
   int v4;
   void *v5;
@@ -21693,7 +21693,7 @@ int sub_56BD80(int a1, int a2, Json::Value::Self *a3)
   int v19;
   bool v20; // cc
   int v21;
-  g4_cxa_guard_t v22;
+  uint32_t v22;
   int v23;
   unsigned int v24;
   int v25;
@@ -31013,7 +31013,7 @@ int sub_579850(int a1)
   v16 = &a1;
   v1 = a1;
   v9 = a1;
-  chatv2::ChatLib::GetResponse((chatv2::ChatLib::Self *)&v14);
+  chatv2::ChatLib::GetResponse((chatv2::ChatLib::Self *)&v14, (uint32_t *)(uintptr_t)v1);
   if ( v14 != nullptr && chatv2::Responses::ClientResponse::GetType(v14) == 0 )
   {
     User = (chatv2::Core::ArionUser::Self *)chatv2::Responses::ClientResponse::GetUser(v14);
@@ -33687,7 +33687,7 @@ int sub_57D6A0(uint8_t *a1, int a2, int a3, char a4)
   typedef bool _g4_t_v23;
   typedef int _g4_t_v24;
   typedef int _g4_t_v25;
-  typedef g4_cxa_guard_t _g4_t_v26;
+  typedef uint32_t _g4_t_v26;
   typedef int _g4_t_v27;
   typedef uint8_t _g4_t_v28[4];
   typedef int _g4_t_v29[8];
@@ -33795,7 +33795,7 @@ LABEL_32:
         }
         goto LABEL_8;
       }
-      v6 = sub_568140((int)(uintptr_t)(a1), &v26, (int)(uintptr_t)(&v25), (char *)a2, a3);
+      v6 = sub_568140((int)(uintptr_t)(a1), (g4_cxa_guard_t *)&v26, (int)(uintptr_t)(&v25), (char *)a2, a3);
     }
     else
     {

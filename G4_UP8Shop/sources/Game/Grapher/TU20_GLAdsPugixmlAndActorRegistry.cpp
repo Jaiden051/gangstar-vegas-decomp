@@ -38576,7 +38576,7 @@ int sub_B9ACB0(int a1)
   uint32_t *v14;
   bool v15;
   char v16;
-  g4_cxa_guard_t v17;
+  uint32_t v17;
   volatile int32_t *v18;
   int *i;
   int *v20;
@@ -48783,7 +48783,7 @@ int sub_BAB110(int a1, char a2)
 int sub_BAB2B0(long double a1, g4_cxa_guard_t *a2, int16_t *a3)
 {
   int v3;
-  g4_cxa_guard_t v4;
+  uint32_t v4;
   int16_t v5;
   void *v7;
   int v8;

@@ -6974,8 +6974,8 @@ void sub_7829A0(int a1)
   int v13;
   int v14;
   int v15;
-  g4_cxa_guard_t v16;
-  g4_cxa_guard_t v17;
+  uint32_t v16;
+  uint32_t v17;
   typedef int _g4_t_v18;
   typedef int _g4_t_v19;
   typedef g4_cxa_guard_t *_g4_t_v20;
@@ -47761,7 +47761,7 @@ unsigned int sub_7BDFB0(uint32_t *a1)
   int v13;
   unsigned int v14;
   unsigned int i;
-  g4_cxa_guard_t v16;
+  uint32_t v16;
   uint32_t *v17;
   g4_cxa_guard_t *v18;
   int v19;
@@ -73075,7 +73075,7 @@ int sub_7DDF30(char a1)
   int v31;
   int v32;
   g4_cxa_guard_t *v33;
-  g4_cxa_guard_t v34;
+  uint32_t v34;
   void (*v35)(g4_cxa_guard_t *, uint32_t);
   int v36;
   int *v37;

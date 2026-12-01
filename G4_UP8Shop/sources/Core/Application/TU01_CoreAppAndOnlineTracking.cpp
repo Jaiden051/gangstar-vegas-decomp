@@ -2169,12 +2169,12 @@ LABEL_5:
 int sub_4F0F80(g4_cxa_guard_t **a1, char *a2)
 {
   char *v2;
-  g4_cxa_guard_t v3;
+  uint32_t v3;
   float *v4;
   float v5; // xmm1_4
   float v6; // xmm2_4
   float v7; // xmm3_4
-  g4_cxa_guard_t v8;
+  uint32_t v8;
   float *v9;
   float v10; // xmm1_4
   float v11; // xmm2_4
@@ -49002,7 +49002,7 @@ int sub_5352A0(int a1, int a2)
   typedef int _g4_t_v28;
   typedef char _g4_t_v29[4];
   typedef char _g4_t_v30[4];
-  typedef g4_cxa_guard_t _g4_t_v31;
+  typedef uint32_t _g4_t_v31;
   typedef uint8_t _g4_t_v32[12];
   typedef int _g4_t_v33[5];
   typedef int _g4_t_v34;
@@ -51722,10 +51722,10 @@ LABEL_12:
 void sub_539370(int a1)
 {
   int v1;
-  g4_cxa_guard_t v2;
+  uint32_t v2;
   int v3;
   void *v4;
-  g4_cxa_guard_t v5;
+  uint32_t v5;
   g4_cxa_guard_t *v6;
   typedef g4_cxa_guard_t *_g4_t_v7;
   typedef g4_cxa_guard_t *_g4_t_v8;
@@ -55349,7 +55349,7 @@ void sub_53E210(g4_cxa_guard_t *a1)
   typedef char *_g4_t_v69;
   typedef int _g4_t_v70;
   typedef char _g4_t_v71;
-  typedef g4_cxa_guard_t _g4_t_v72;
+  typedef uint32_t _g4_t_v72;
   typedef g4_cxa_guard_t *_g4_t_v73;
   typedef g4_cxa_guard_t *_g4_t_v74;
   typedef g4_cxa_guard_t *_g4_t_v75;
