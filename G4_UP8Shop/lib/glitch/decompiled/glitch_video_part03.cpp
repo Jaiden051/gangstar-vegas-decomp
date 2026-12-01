@@ -11280,7 +11280,7 @@ glitch::video::CTextureManager::Self * glitch::video::CTextureManager::findTextu
       v5 ^= (v5 << 6) + (v5 >> 2) - 1640531527 + v7;
     }
     while ( v6 != v4 );
-    v3 = 4 * (v5 & ((unsigned int)(uintptr_t)(&G4_MUTEX_ALIGN(&(a2[4][-1]))) + 23));
+    v3 = 4 * (v5 & ((unsigned int)(uintptr_t)a2[4] - 1));
   }
   v8 = 0xFFFF;
   v19 = a2[3];
@@ -11290,7 +11290,7 @@ glitch::video::CTextureManager::Self * glitch::video::CTextureManager::findTextu
     lock = *v9;
     if ( v9 != (pthread_mutex_t **)*v9 )
     {
-      while ( ((int32_t *)(lock))[1] != v5 || strcmp(s1, G4_MUTEX_SPINS((const char *)lock)) != 0 )
+      while ( ((int32_t *)(lock))[1] != v5 || strcmp(s1, *(const char * const *)((const uint8_t *)lock + 20)) != 0 )
       {
         lock = (pthread_mutex_t *)((int32_t *)(lock))[0];
         if ( v9 == (pthread_mutex_t **)lock )
@@ -11298,7 +11298,7 @@ glitch::video::CTextureManager::Self * glitch::video::CTextureManager::findTextu
       }
       if ( v19 != lock )
       {
-        v8 = *(uint16_t *)&G4_MUTEX_SIZE(reinterpret_cast<pthread_mutex_t *>((uintptr_t)(lock) + (24 * (1))))[2];
+        v8 = *(const uint16_t *)((const uint8_t *)lock + 26);
         goto LABEL_13;
       }
 LABEL_19:
