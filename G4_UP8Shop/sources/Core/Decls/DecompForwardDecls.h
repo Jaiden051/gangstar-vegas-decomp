@@ -60383,7 +60383,7 @@ void sub_7E5AD0(glf::debugger::Tweakable::Self *a1);
 void sub_7E5B10(glf::Stream::Self *a1);
 int sub_7E5B90(int a1);
 void sub_7E5BE0(glf::Stream::Self *a1);
-int sub_7E5C70(int a1);
+int sub_7E5C70(int a1, const char *a2, const char *a3);
 int sub_7E5D80(int a1, void ***a2);
 bool sub_7E5E50(int a1, char *s2);
 gameswf::Self * sub_7E5E90(gameswf::Self **a1);
@@ -106653,4 +106653,15 @@ namespace vox { namespace VoxFilter {
 } }
 namespace xmldata { namespace DataManager {
   template <typename A1, typename... Rest, typename std::enable_if<!((g4_can_pass<A1, char *>::value)), int>::type = 0> inline int LogError(A1 a1, Rest... rest) { return ::xmldata::DataManager::LogError(g4_arg_cast<char *>(a1), rest...); }
+} }
+// x86 has a separate std::basic_string<..., SAllocator>::operator=(const basic_string&) (0xe95790);
+// Hex-Rays named call sites of both it and operator=(const char*) "opAssign", so string arguments
+// were copied as raw bytes. Route string-object arguments to the real string assignment.
+namespace g4_std { namespace basic_string_char_char_traits_char_SA_77cf59 {
+  inline const void **opAssign(std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *self,
+                               const std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *a2)
+  { return (const void **)g4_std_compat::glitch_string_op_assign(self, a2); }
+  inline const void **opAssign(std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *self,
+                               std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *a2)
+  { return (const void **)g4_std_compat::glitch_string_op_assign(self, a2); }
 } }

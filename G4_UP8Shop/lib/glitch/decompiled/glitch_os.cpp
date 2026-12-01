@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include <stdarg.h>
 #include "glitch_os.h"
 
 // ----------------------------------------------------------------------------
