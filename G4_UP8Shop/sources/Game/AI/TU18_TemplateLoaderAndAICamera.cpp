@@ -73253,7 +73253,7 @@ int sub_A70DD0(char *a1)
   v2 = 0;
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), obj, (int)(uintptr_t)(&v21));
   GLFUtils::ToLowerCase(&v22, 0, -1);
-  sub_B80100(v27);
+  sub_B80100((uint32_t *)(uintptr_t)(v27), (uint32_t **)(uintptr_t)(v30), (int)(uintptr_t)(*(char **)&v22), 0, 116u, 0);
   if ( v27[0] == 0 )
   {
     sub_B7D2D0(v23);
