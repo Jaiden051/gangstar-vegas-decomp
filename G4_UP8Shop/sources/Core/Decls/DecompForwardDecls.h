@@ -20532,7 +20532,7 @@ namespace gameswf {
     char * thisAlive(gameswf::ASEventDispatcher::Self *self);
     gameswf::Self * removeEventListener(gameswf::ASEventDispatcher::Self *self, const gameswf::String::Self *a2, gameswf::ASFunction::Self *a3, bool a4);
     int removeEventListener(int a1);
-    gameswf::Self * addEventListener(gameswf::ASEventDispatcher::Self *self, const gameswf::String::Self *a2, gameswf::ASFunction::Self *a3, bool a4, int a5, gameswf::Self **a6, gameswf::Self **a7);
+    gameswf::Self * addEventListener(gameswf::ASEventDispatcher::Self *self, const gameswf::String::Self *a2, gameswf::ASFunction::Self *a3, bool a4, int a5, bool a6);
     int addEventListener(int a1);
     bool is(gameswf::ASEventDispatcher::Self *self, int a2);
     void Destroy(gameswf::ASEventDispatcher::Self *self);
@@ -84094,7 +84094,6 @@ namespace gameswf { namespace ASEventDispatcher {
   template <typename A1> inline bool hasCaptureEventListener(A1 a1) { return gameswf::ASEventDispatcher::hasCaptureEventListener(g4_arg_cast<gameswf::ASEventDispatcher::Self *>(a1), g4_arg_cast<const gameswf::String::Self *>(0)); }
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, gameswf::ASEventDispatcher::Self *>::value && std::is_same<A2, const gameswf::String::Self *>::value), int>::type = 0> inline bool hasEventListener(A1 a1, A2 a2) { return gameswf::ASEventDispatcher::hasEventListener(g4_arg_cast<gameswf::ASEventDispatcher::Self *>(a1), g4_arg_cast<const gameswf::String::Self *>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, gameswf::Self **>::value && std::is_same<A2, gameswf::ASEvent::Self *>::value), int>::type = 0> inline gameswf::Self * dispatchEvent(A1 a1, A2 a2) { return gameswf::ASEventDispatcher::dispatchEvent(g4_arg_cast<gameswf::Self **>(a1), g4_arg_cast<gameswf::ASEvent::Self *>(a2)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline int addEventListener(A1 a1, A2, A3, A4, A5, A6) { return gameswf::ASEventDispatcher::addEventListener(g4_arg_cast<int>(a1)); }
 } }
 namespace gameswf { namespace render { namespace DummyBitmapInfo {
   template <typename A1, typename std::enable_if<!(std::is_same<A1, gameswf::Self **>::value), int>::type = 0> inline auto DummyBitmapInfo(A1 a1) -> void (**)( ::gameswf::render::DummyBitmapInfo::Self * ) { return gameswf::render::DummyBitmapInfo::DummyBitmapInfo(g4_arg_cast<gameswf::Self **>(a1)); }
