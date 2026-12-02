@@ -1371,7 +1371,7 @@ int gameswf::CharacterHandle::addEventListener(gameswf::CharacterHandle::Self *s
     *(uint32_t *)v9 = ((uint32_t)(uintptr_t)&off_208E6A8);
     *((uint32_t *)v9 + 11) = (uint32_t)(uintptr_t)(a3);
     *((uint32_t *)v9 + 12) = (uint32_t)(uintptr_t)(a4);
-    return gameswf::ASEventDispatcher::addEventListener(v7, a2, v9, a5, a6, false);
+    return (int)(uintptr_t)gameswf::ASEventDispatcher::addEventListener(v7, a2, v9, a5, a6, false);
   }
   return result;
 }
