@@ -12363,7 +12363,7 @@ void sub_666030(int a1)
   glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)v50);
   glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)v48);
   sub_B97E20(v7);
-  glitch::collada::CColladaDatabase::constructEffect(&v35);
+  glitch::collada::CColladaDatabase::constructEffectByName((int)(uintptr_t)(&v35), (glitch::collada::CColladaDatabase::Self *)(&v42), sub_B97E20(), (char *)"PostEffects-fx", (uint32_t *)(&v41));
   v8 = v35;
   if ( v35 != nullptr )
     __sync_add_and_fetch((volatile int32_t *)v35, 1u);
@@ -13641,7 +13641,7 @@ void sub_667A80(uint32_t *a1)
   glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)v44);
   glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)v42);
   sub_B97E20(v7);
-  glitch::collada::CColladaDatabase::constructEffect(&v29);
+  glitch::collada::CColladaDatabase::constructEffectByName((int)(uintptr_t)(&v29), (glitch::collada::CColladaDatabase::Self *)(&v36), sub_B97E20(), (char *)"SkyMaterial-fx", (uint32_t *)(&v35));
   v8 = v29;
   if ( v29 != nullptr )
     __sync_add_and_fetch((volatile int32_t *)v29, 1u);

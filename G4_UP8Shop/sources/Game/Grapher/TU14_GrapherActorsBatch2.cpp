@@ -4753,7 +4753,7 @@ void sub_8550D0(uint32_t *a1, int a2, int a3, int a4, int a5, char *a6, int a7, 
   v47 = nullptr;
   v24 = sub_B97E20(v12);
   v25 = &v47;
-  glitch::collada::CColladaDatabase::constructEffect(&v45);
+  glitch::collada::CColladaDatabase::constructEffectByName((int)(uintptr_t)(&v45), (glitch::collada::CColladaDatabase::Self *)(v49), sub_B97E20(), (char *)"LensEffects-fx", (uint32_t *)(&v47));
   if ( v47 != nullptr )
   {
     v13 = (volatile int32_t *)((uint32_t *)((char *)v47 + *(uint32_t *)(*v47 - 16)));
