@@ -58819,11 +58819,11 @@ void sub_5F30F0(int a1, uint32_t *a2, int *a3, char a4, char a5, int a6, int a7,
   sub_5AC150(a2, a1 + 24, a4);
   if ( *(uint8_t *)(a1 + 168) != 0 )
   {
-    G4_VCALL<void>(*a2, 12, v84, 4, v68, v69, v70, v71, v72, v73, v74, v75, v76, v77, v78, v79, v84, v81, v82, v83);
+    G4_VCALL<void>(*a2, 12, &a15, 4);
     *(uint32_t *)(a1 + 48) = __builtin_bswap32(a15);
-    G4_VCALL<void>(*a2, 12, a11, 4);
+    G4_VCALL<void>(*a2, 12, &a15, 4);
     *(uint32_t *)(a1 + 52) = __builtin_bswap32(a15);
-    G4_VCALL<void>(*a2, 12, a11, 4);
+    G4_VCALL<void>(*a2, 12, &a15, 4);
     *(uint32_t *)(a1 + 56) = __builtin_bswap32(a15);
   }
   else
@@ -58831,7 +58831,7 @@ void sub_5F30F0(int a1, uint32_t *a2, int *a3, char a4, char a5, int a6, int a7,
     G4_VCALL<void>(*a2, 12, a1 + 48, 12, v68, v69, v70, v71, v72, v73, v74, v75, v76, v77, v78, v79, v80, v81, v82, v83, v84[0]);
   }
   v112 = *(uint32_t *)(a1 + 56) * *(uint32_t *)(a1 + 52) * *(uint32_t *)(a1 + 48);
-  v86 = (uint32_t *)v112;
+  v86 = a2;
   v17 = opNewArray(2 * v112, 0);
   v107 = (char *)v17;
   v18 = v112 - 1;
@@ -58967,7 +58967,7 @@ LABEL_32:
           G4_VCALL<void>(*v86, 12, &a15, 4);
           *(uint32_t *)(v108 + 4 * v34++ - 4) = __builtin_bswap32(a15);
         }
-        while ( (uint32_t *)v34 != (uint32_t *)((char *)v86 + 2) );
+        while ( (unsigned int)v34 != v101 + 1 );
       }
     }
     else
