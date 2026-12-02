@@ -2953,7 +2953,7 @@ int sub_5AA660(char *a1, int a2, void (*a3)(uint8_t *, char *, int, int, int, in
   v13 = 0;
   v12 = 116;
   v11 = 0;
-  sub_B80100(v18);
+  sub_B80100((uint32_t *)(uintptr_t)(v18), (uint32_t **)(uintptr_t)(v21), (int)(uintptr_t)(*(char **)((char *)&v15 + 1)), 0, 116u, 0);
   if ( v18[0] == 0 )
   {
     sub_B7D2D0(v16);
