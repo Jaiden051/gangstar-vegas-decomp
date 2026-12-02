@@ -85691,7 +85691,7 @@ LABEL_8:
   v153[0] = 0;
   {
     uint32_t fsObj = *(uint32_t *)(*(uint32_t *)(dword_20DDDC0 + 832) + 32);
-    (*(void (**)(uint32_t *, uint32_t, const char *))(*(uint32_t *)(uintptr_t)fsObj + 12))(v153, fsObj, (const char *)(uintptr_t)v139);
+    (*(void (**)(uint32_t *, uint32_t, const char *))(*(uint32_t *)(uintptr_t)fsObj + 12))(v153, fsObj, (const char *)v183);
   }
   result = v153[0];
   if ( v153[0] != 0 )
@@ -85716,18 +85716,19 @@ LABEL_8:
       sub_5459C0(v11);
       v10 = *(volatile int32_t **)(v1 + 20);
     }
+    v10 = *(volatile int32_t **)(v1 + 20);
     (*(void (**)(uint32_t *, volatile int32_t *, const char *, int))(*v10 + 12))(
       v154,
       v10,
       "stream_info.bin",
       v116);
-    (*(void (**)(uint32_t *))(**(uint32_t **)(v1 + 20) + 12))(v155);
-    (*(void (**)(uint32_t *))(**(uint32_t **)(v1 + 20) + 12))(v156);
-    (*(void (**)(uint32_t *))(**(uint32_t **)(v1 + 20) + 12))(v157);
-    (*(void (**)(uint32_t *))(**(uint32_t **)(v1 + 20) + 12))(v158);
-    (*(void (**)(uint32_t *))(**(uint32_t **)(v1 + 20) + 12))(v159);
-    (*(void (**)(uint32_t *))(**(uint32_t **)(v1 + 20) + 12))(v160);
-    (*(void (**)(uint32_t *))(**(uint32_t **)(v1 + 20) + 12))(v161);
+    (*(void (**)(uint32_t *, uint32_t, const char *))(**(uint32_t **)(v1 + 20) + 12))(v155, *(uint32_t *)(v1 + 20), (const char *)"bih_data.bin");
+    (*(void (**)(uint32_t *, uint32_t, const char *))(**(uint32_t **)(v1 + 20) + 12))(v156, *(uint32_t *)(v1 + 20), (const char *)"bih_struct.bin");
+    (*(void (**)(uint32_t *, uint32_t, const char *))(**(uint32_t **)(v1 + 20) + 12))(v157, *(uint32_t *)(v1 + 20), (const char *)"batch_info.bin");
+    (*(void (**)(uint32_t *, uint32_t, const char *))(**(uint32_t **)(v1 + 20) + 12))(v158, *(uint32_t *)(v1 + 20), (const char *)s);
+    (*(void (**)(uint32_t *, uint32_t, const char *))(**(uint32_t **)(v1 + 20) + 12))(v159, *(uint32_t *)(v1 + 20), (const char *)"lod_data.bin");
+    (*(void (**)(uint32_t *, uint32_t, const char *))(**(uint32_t **)(v1 + 20) + 12))(v160, *(uint32_t *)(v1 + 20), (const char *)"lod_selector.bin");
+    (*(void (**)(uint32_t *, uint32_t, const char *))(**(uint32_t **)(v1 + 20) + 12))(v161, *(uint32_t *)(v1 + 20), (const char *)"lod_table.bin");
     obja = (uint32_t *)sub_4EBBF0(0xB0u, 1);
     sub_5F30F0(obja, v156, v155, 0, 0);
     v12 = *(uint32_t **)(v1 + 44);
