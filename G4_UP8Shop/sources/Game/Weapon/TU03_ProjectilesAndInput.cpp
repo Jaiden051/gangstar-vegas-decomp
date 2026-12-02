@@ -85744,7 +85744,7 @@ LABEL_8:
     }
     if ( (uint32_t *)v13[40] == v13 + 40 )
     {
-      sub_5D8F10();
+      sub_5D8F10((uint32_t *)v13);
     }
     else
     {
