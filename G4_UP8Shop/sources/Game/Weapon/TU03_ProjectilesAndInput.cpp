@@ -85766,7 +85766,7 @@ LABEL_8:
     sub_BA0530((int)(uintptr_t)(v15), "doubleBufferedStreaming");
     v162 = v148;
     if ( v148 != nullptr )
-      __sync_add_and_fetch((g4_cxa_guard_t *)((char *)v148 + *(uint32_t *)(*v148 - 12) + 4), 1u);
+      __sync_add_and_fetch((volatile int32_t *)((char *)v148 + *(uint32_t *)(*v148 - 12) + 4), 1u);
     if ( byte_20D53C0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D53C0) != 0 )
     {
       dword_20D53C8 = (int)((uint32_t)(uintptr_t)&off_204A8A8);
@@ -85804,7 +85804,7 @@ LABEL_8:
       v18 = 0;
     v138 = v18;
     if ( v148 != nullptr )
-      __sync_add_and_fetch((g4_cxa_guard_t *)((char *)v148 + *(uint32_t *)(*v148 - 12) + 4), 1u);
+      __sync_add_and_fetch((volatile int32_t *)((char *)v148 + *(uint32_t *)(*v148 - 12) + 4), 1u);
     v19 = sub_4EBBF0(0x18Cu, 1);
     v145 = 4;
     if ( byte_20DDE29 == 0 )
@@ -85878,7 +85878,7 @@ LABEL_60:
     *((uint32_t *)v140 + 96) = ((uint32_t)(uintptr_t)&off_204AD90);
     *((uint32_t *)v140 + 72) = (uint32_t)(uintptr_t)(v148);
     if ( v148 != nullptr )
-      __sync_add_and_fetch((g4_cxa_guard_t *)((char *)v148 + *(uint32_t *)(*v148 - 12) + 4), 1u);
+      __sync_add_and_fetch((volatile int32_t *)((char *)v148 + *(uint32_t *)(*v148 - 12) + 4), 1u);
     *((uint32_t *)v140 + 73) = 2;
     *((uint32_t *)v140 + 74) = 0;
     *((uint32_t *)v140 + 75) = 0;
