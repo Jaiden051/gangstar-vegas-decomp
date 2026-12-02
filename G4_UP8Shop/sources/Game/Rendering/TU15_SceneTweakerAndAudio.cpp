@@ -29376,7 +29376,7 @@ int sub_87E990(const char **a1, int a2, char *a3)
   savedregs = &v51;
   v70 = "Multilight-fx";
   v68 = (glitch::video::CMaterialRenderer::Self **)v60;
-  glitch::collada::CColladaDatabase::constructEffect(&v50);
+  glitch::collada::CColladaDatabase::constructEffectByName((int)(uintptr_t)(&v50), (glitch::collada::CColladaDatabase::Self *)(v60), sub_B97E20(), (char *)"Multilight-fx", (uint32_t *)(&v51));
   if ( v51 != nullptr )
     sub_5459C0((uint32_t *)((char *)v51 + *(uint32_t *)(*v51 - 16)));
   v68 = &v50;

@@ -31858,7 +31858,7 @@ char sub_64D8C0(int a1)
           "CustomEffectsWithScaleOffset.bdae",
           nullptr);
         *(uint32_t *)&v107[3] = 0;
-        glitch::collada::CColladaDatabase::constructEffect(v108);
+        glitch::collada::CColladaDatabase::constructEffectByName((int)(uintptr_t)(v108), (glitch::collada::CColladaDatabase::Self *)(&v120), sub_B97E20(), (char *)"MultilightWithScaleOffset-fx", (uint32_t *)(&v107[3]));
         sub_655A30(v108);
         v42 = sub_655B90();
         sub_5E5120(v42, "gamedata/leveldesign/world.xml", v4, "MultilightWithScaleOffset-fx", &v107[3]);
@@ -31925,7 +31925,7 @@ char sub_64D8C0(int a1)
               *(const char **)(dword_20D9350 + 16 * v22 + 12),
               nullptr);
             v109[1] = 0;
-            glitch::collada::CColladaDatabase::constructEffect(v113);
+            glitch::collada::CColladaDatabase::constructEffectByName((int)(uintptr_t)(v113), (glitch::collada::CColladaDatabase::Self *)(&v120), sub_B97E20(), (char *)*(const char **)(dword_20D9350 + 16 * v22 + 8), (uint32_t *)(&v109[1]));
             v24 = (glitch::video::CMaterialRenderer::Self *)(v113[0]);
             if ( v113[0] != nullptr && __sync_fetch_and_add((volatile int32_t *)v113[0], 0xFFFFFFFF) == 1 )
             {
