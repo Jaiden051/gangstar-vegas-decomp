@@ -7768,7 +7768,7 @@ void sub_7839D0(int a1)
   v25[2] = v21;
   sub_7763C0((gameswf::String::Self *)v26, (char *)v22);
   v26[20] = v23;
-  gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v24);
+  gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v24, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)((uintptr_t)a1 + 40)), (char *)(uintptr_t)off_20BB610[3], (gameswf::CharacterHandle::Self *)v25);
   gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v25);
   sub_776320((gameswf::String::Self *)v13, (gameswf::Self *)"index");
   v8[0] = 0;
@@ -7950,7 +7950,7 @@ void sub_783D20(int a1)
   v28[2] = v24;
   sub_7763C0((gameswf::String::Self *)v29, (char *)v25);
   v29[20] = v26;
-  gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v27);
+  gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v27, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)((uintptr_t)a1 + 40)), (char *)(uintptr_t)off_20BB610[4], (gameswf::CharacterHandle::Self *)v28);
   gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v28);
   sub_776320((gameswf::String::Self *)v15, (gameswf::Self *)"index");
   v9[0] = 0;
@@ -8014,7 +8014,7 @@ LABEL_9:
     v36[2] = v32;
     sub_7763C0((gameswf::String::Self *)v37, (char *)v33);
     v37[20] = v34;
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v35);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v35, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)((uintptr_t)a1 + 40)), (char *)(uintptr_t)off_20BB610[3], (gameswf::CharacterHandle::Self *)v36);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v36);
     if ( byte_20D3530 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3530) != 0 )
     {
@@ -9376,7 +9376,7 @@ void sub_785C40(int a1, char a2)
   if ( v3 != nullptr && *v3 != 0 )
   {
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v7, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v6);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v6, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v3), (char *)(uintptr_t)a3, (gameswf::CharacterHandle::Self *)v7);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v7);
     if ( (uint8_t)gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v6) != 0 )
     {
@@ -15362,7 +15362,7 @@ void sub_78D210(int a1)
             v32[2] = v29;
             sub_7763C0((gameswf::String::Self *)v33, (char *)v30);
             v33[20] = v31;
-            gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v34);
+            gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v34, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)((uintptr_t)a1 + 40)), (char *)"image", (gameswf::CharacterHandle::Self *)v32);
             gameswf::CharacterHandle::setMember(
               (gameswf::CharacterHandle::Self *)v34,
               (const gameswf::String::Self *)v26,
@@ -18181,7 +18181,7 @@ void sub_7933D0(int a1, gameswf::Self *a2, void (*a3)(const gameswf::ASNativeEve
   {
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)&v7, nullptr);
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v12, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v13);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v13, (gameswf::Root::Self **)(uintptr_t)((uintptr_t)a4), (char *)(uintptr_t)a5, (gameswf::CharacterHandle::Self *)v12);
     gameswf::CharacterHandle::opAssign((int)(uintptr_t)(&v7), (gameswf::CharacterHandle::Self *)v13);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v13);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v12);
@@ -18229,7 +18229,7 @@ void sub_793580(int a1, gameswf::Self *a2, void (*a3)(const gameswf::ASNativeEve
 // Function: sub_793610  (binary VA: 0x793610)
 // Original: sub_793610
 // ----------------------------------------------------------------------------
-void sub_793610(int a1, gameswf::Self *a2, void (*a3)(const gameswf::ASNativeEventState::Self *), int a4)
+void sub_793610(int a1, gameswf::Self *a2, void (*a3)(const gameswf::ASNativeEventState::Self *), int a4, int a5)
 {
   typedef uint8_t _g4_t_v4[20];
   typedef int _g4_t_v5;
@@ -18270,7 +18270,7 @@ void sub_793610(int a1, gameswf::Self *a2, void (*a3)(const gameswf::ASNativeEve
   {
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)&v5, nullptr);
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v10, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v11);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v11, (gameswf::Root::Self **)(uintptr_t)((uintptr_t)a4), (char *)(uintptr_t)a5, (gameswf::CharacterHandle::Self *)v10);
     gameswf::CharacterHandle::opAssign((int)(uintptr_t)(&v5), (gameswf::CharacterHandle::Self *)v11);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v11);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v10);
@@ -18678,7 +18678,7 @@ void sub_793F20(int a1)
   v18[2] = v14;
   sub_7763C0((gameswf::String::Self *)v19, (char *)v15);
   v19[20] = v16;
-  gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v17);
+  gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v17, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)((uintptr_t)a1 + 40)), (char *)(uintptr_t)off_20BB610[4], (gameswf::CharacterHandle::Self *)v18);
   gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v18);
   sub_776320((gameswf::String::Self *)v9, (gameswf::Self *)"selectedIndex");
   gameswf::CharacterHandle::getMember((gameswf::CharacterHandle::Self *)v6, (const gameswf::String::Self *)v17);
@@ -18800,7 +18800,7 @@ void sub_794200(int a1)
   v21[2] = v16;
   sub_7763C0((gameswf::String::Self *)v22, (char *)v17);
   v22[20] = v18;
-  gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v20);
+  gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v20, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)((uintptr_t)a1 + 40)), (char *)(uintptr_t)off_20BB610[4], (gameswf::CharacterHandle::Self *)v21);
   gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v21);
   sub_776320((gameswf::String::Self *)v10, (gameswf::Self *)"index");
   v6[0] = 0;
@@ -27898,7 +27898,7 @@ void sub_7A2320(int a1)
     (int)(uintptr_t)("menu_debugswitches.switches"),
     10);
   gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v31, nullptr);
-  gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)&v26);
+  gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)&v26, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)((uintptr_t)a1 + 40)), (char *)(uintptr_t)off_20BB630[0], (gameswf::CharacterHandle::Self *)v31);
   gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v31);
   v32[0] = v26;
   v32[1] = (uint32_t)(uintptr_t)(v27);
@@ -27907,7 +27907,7 @@ void sub_7A2320(int a1)
   v32[2] = v28;
   sub_7763C0((gameswf::String::Self *)v33, (char *)v29);
   v33[20] = v30;
-  gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)&v19);
+  gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)&v19, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)((uintptr_t)a1 + 40)), (char *)(uintptr_t)off_20BB610[4], (gameswf::CharacterHandle::Self *)v32);
   gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v32);
   v34[0] = v19;
   v34[1] = (uint32_t)(uintptr_t)(v20);
@@ -34348,7 +34348,7 @@ void sub_7AC130(int a1, unsigned int a2, int a3, char a4)
       {
         sub_776320((gameswf::String::Self *)v9, (gameswf::Self *)"graphics");
         gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v10, nullptr);
-        gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v11);
+        gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v11, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v7), (char *)"gps_line_mc", (gameswf::CharacterHandle::Self *)v10);
         gameswf::CharacterHandle::getMember((gameswf::CharacterHandle::Self *)v8, (const gameswf::String::Self *)v11);
         gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(a1 + 96), (const gameswf::ASValue::Self *)v8);
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v8);
@@ -35360,7 +35360,7 @@ LABEL_17:
     {
       sub_776320((gameswf::String::Self *)v20, (gameswf::Self *)"graphics");
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v22, nullptr);
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v21);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v21, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v15), (char *)"gps_line_mc", (gameswf::CharacterHandle::Self *)v22);
       gameswf::CharacterHandle::getMember((gameswf::CharacterHandle::Self *)v19, (const gameswf::String::Self *)v21);
       gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(v13 + 24), (const gameswf::ASValue::Self *)v19);
       gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v19);
@@ -70068,17 +70068,17 @@ int sub_7DA250(void *a1, void *a2, void *a3, void *a4, int a5)
   v55 = *(uint32_t *)(v19 + 40);
   v25 = sub_59D9B0();
   v53 = (int)(uintptr_t)("stage");
-  sub_793610((int)(uintptr_t)(v25), v24, (void (*)(const gameswf::ASNativeEventState::Self *))sub_7B9F20, v55);
+  sub_793610((int)(uintptr_t)(v25), v24, (void (*)(const gameswf::ASNativeEventState::Self *))sub_7B9F20, v55, (int)(uintptr_t)"stage");
   v26 = (gameswf::Self *)off_20BB7F4[0];
   v55 = *(uint32_t *)(v19 + 40);
   v27 = sub_59D9B0();
   v53 = (int)(uintptr_t)("stage");
-  sub_793610((int)(uintptr_t)(v27), v26, (void (*)(const gameswf::ASNativeEventState::Self *))sub_7B9C80, v55);
+  sub_793610((int)(uintptr_t)(v27), v26, (void (*)(const gameswf::ASNativeEventState::Self *))sub_7B9C80, v55, (int)(uintptr_t)"stage");
   v28 = *(uint32_t *)(v19 + 40);
   v29 = (gameswf::Self *)off_20BCA68[0];
   v30 = sub_59D9B0();
   v53 = (int)(uintptr_t)("btn_view_all");
-  sub_793610((int)(uintptr_t)(v30), v29, (void (*)(const gameswf::ASNativeEventState::Self *))sub_79F120, v28);
+  sub_793610((int)(uintptr_t)(v30), v29, (void (*)(const gameswf::ASNativeEventState::Self *))sub_79F120, v28, (int)(uintptr_t)"btn_view_all");
   a5 = v19;
   v31 = v58;
   v32 = v59;
@@ -70330,7 +70330,7 @@ int sub_7DA380(int a1, int a2, int a3, int a4, int a5)
   v16 = (gameswf::Self *)off_20BCA68[0];
   v17 = sub_59D9B0();
   v31[2] = (int)(uintptr_t)("btn_view_all_iap");
-  sub_793610((int)(uintptr_t)(v17), v16, (void (*)(const gameswf::ASNativeEventState::Self *))sub_79F120, v15);
+  sub_793610((int)(uintptr_t)(v17), v16, (void (*)(const gameswf::ASNativeEventState::Self *))sub_79F120, v15, (int)(uintptr_t)"btn_view_all_iap");
   a5 = v10;
   v18 = v32;
   v19 = v33;
@@ -73975,7 +73975,7 @@ LABEL_24:
         sub_907310(v56);
       }
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v144, nullptr);
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)&v139);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)&v139, (gameswf::Root::Self **)(uintptr_t)((uintptr_t)v45), (char *)"WeaponSel_mc", (gameswf::CharacterHandle::Self *)v144);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v144);
       v150[0] = v139;
       v150[1] = (uint32_t)(uintptr_t)(v140);
@@ -73984,7 +73984,7 @@ LABEL_24:
       v150[2] = v141;
       sub_7763C0((gameswf::String::Self *)v151, (char *)v142);
       v151[20] = v143;
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)&v145);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)&v145, (gameswf::Root::Self **)(uintptr_t)((uintptr_t)v45), (char *)"weapons_list", (gameswf::CharacterHandle::Self *)v150);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v150);
       v152[0] = v145;
       v152[1] = (uint32_t)(uintptr_t)(v146);
@@ -74077,7 +74077,7 @@ LABEL_24:
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v120);
       }
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v163, nullptr);
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)&v158);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)&v158, (gameswf::Root::Self **)(uintptr_t)((uintptr_t)v45), (char *)"RadioAnimated_mc.Radio_mc", (gameswf::CharacterHandle::Self *)v163);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v163);
       v164[0] = v158;
       v164[1] = (uint32_t)(uintptr_t)(v159);
@@ -74157,13 +74157,13 @@ LABEL_24:
       v68 = sub_732CE0();
       sub_733A60(v68, 1u);
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v169, nullptr);
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v168);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v168, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v68, 1u)), (char *)"left_player_stick", (gameswf::CharacterHandle::Self *)v169);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v169);
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v171, nullptr);
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v170);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v170, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v68, 1u)), (char *)"left_player_stick_vehicle", (gameswf::CharacterHandle::Self *)v171);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v171);
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v173, nullptr);
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v172);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v172, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v68, 1u)), (char *)"left_player_stick_air", (gameswf::CharacterHandle::Self *)v173);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v173);
       if ( (uint8_t)gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v168) != 0 )
         gameswf::CharacterHandle::setAlpha((gameswf::CharacterHandle::Self *)v168, 0.0);

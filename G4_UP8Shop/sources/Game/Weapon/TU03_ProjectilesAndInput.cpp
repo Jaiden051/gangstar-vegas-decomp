@@ -25984,7 +25984,7 @@ LABEL_43:
       if ( *v17 != 0 )
       {
         gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v125, nullptr);
-        gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v120);
+        gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v120, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v17), (char *)"btn_skip", (gameswf::CharacterHandle::Self *)v125);
         gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v125);
         isVisible = gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v120);
         v19 = v82;

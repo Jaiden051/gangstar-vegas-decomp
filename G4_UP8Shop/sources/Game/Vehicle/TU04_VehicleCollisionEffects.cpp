@@ -18421,7 +18421,7 @@ void sub_638050(int a1)
     v6 = sub_732CE0();
     sub_733A60(v6, 1);
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v13, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v12);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v12, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v6, 1)), (char *)"hudFade_mc", (gameswf::CharacterHandle::Self *)v13);
     v1 = 255;
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v13);
     gameswf::CharacterHandle::gotoAndStop((gameswf::CharacterHandle::Self *)v12, "black");
@@ -18436,7 +18436,7 @@ void sub_638050(int a1)
     v3 = sub_732CE0();
     sub_733A60(v3, 1);
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v13, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v12);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v12, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v3, 1)), (char *)"hudFade_mc", (gameswf::CharacterHandle::Self *)v13);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v13);
     gameswf::CharacterHandle::gotoAndStop((gameswf::CharacterHandle::Self *)v12, "black");
     gameswf::CharacterHandle::setAlpha((gameswf::CharacterHandle::Self *)v12, 0.003921569f * v7);
