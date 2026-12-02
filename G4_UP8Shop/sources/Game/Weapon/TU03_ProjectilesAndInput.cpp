@@ -85786,7 +85786,7 @@ LABEL_8:
     v120 = byte_20BAD40 == 0 ? 1024 : 10240;
     v124 = v139;
     v121 = v144;
-    sub_610B30(v16, &v162, v154, v157, v158, &dword_20D53C8);
+    sub_610B30((uint32_t *)(uintptr_t)(v16), (int **)&v162, (uint32_t *)(v154), (int *)(v157), (boost::intrusive_ptr<glitch::io::IReadFile> *)(v158), (glitch::collada::CColladaFactory::Self *)&dword_20D53C8, (unsigned int)v120, (size_t)v121, (int)v122, (volatile int32_t **)(v163), (volatile int32_t **)(v164), (unsigned int)v123, (size_t)v124, (int)v125, (char)v138);
     if ( v16 != 0 )
       __sync_add_and_fetch((volatile int32_t *)(v16 + 4), 1u);
     v17 = *(uint32_t *)(v1 + 24);
