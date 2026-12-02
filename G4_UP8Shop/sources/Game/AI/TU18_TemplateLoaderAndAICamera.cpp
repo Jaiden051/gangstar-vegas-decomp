@@ -80479,7 +80479,7 @@ int sub_A7A910(int a1, char *a2, int a3)
     v12 = (uint32_t *)v17[2];
     do
     {
-      while ( v12[4] >= v16 )
+      while ( (int)v12[4] >= v16 )
       {
         v11 = v12;
         v12 = (uint32_t *)v12[2];
@@ -80491,14 +80491,14 @@ int sub_A7A910(int a1, char *a2, int a3)
     while ( v12 != nullptr );
 LABEL_9:
     if ( v8 == v11
-      || v11[4] > v16
+      || (int)v11[4] > v16
       || (v15 = v11[5]) == 0
       || ((*(void (**)(uint32_t))(*(uint32_t *)v15 + 4))(v11[5]), v9 = v16, (v10 = (uint32_t *)v17[2]) != nullptr) )
     {
       v13 = (int)(uintptr_t)(v17 + 1);
       do
       {
-        while ( v10[4] >= v9 )
+        while ( (int)v10[4] >= v9 )
         {
           v13 = (int)(uintptr_t)(v10);
           v10 = (uint32_t *)v10[2];
@@ -80509,7 +80509,7 @@ LABEL_9:
       }
       while ( v10 != nullptr );
 LABEL_15:
-      if ( v8 == (uint32_t *)v13 || *(uint32_t *)(v13 + 16) > v9 )
+      if ( v8 == (uint32_t *)v13 || *(int *)(v13 + 16) > v9 )
         goto LABEL_17;
 LABEL_18:
       *(uint32_t *)(v13 + 20) = a3;
@@ -80851,7 +80851,7 @@ bool sub_A7B200(int a1, char *a2)
     v10 = v8;
     do
     {
-      while ( v9[4] >= v2 )
+      while ( (int)v9[4] >= v2 )
       {
         v10 = v9;
         v9 = (uint32_t *)v9[2];
@@ -80862,7 +80862,7 @@ bool sub_A7B200(int a1, char *a2)
     }
     while ( v9 != nullptr );
 LABEL_10:
-    if ( v8 != v10 && v10[4] <= v2 )
+    if ( v8 != v10 && (int)v10[4] <= v2 )
       v8 = v10;
   }
   return v6 != (uint32_t)(uintptr_t)(v8);
@@ -80989,7 +80989,7 @@ int sub_A7B570(int a1, int a2, char a3)
       v22 = (uint32_t *)(a2 + 32);
       do
       {
-        while ( v21[4] >= v26 )
+        while ( (int)v21[4] >= v26 )
         {
           v22 = v21;
           v21 = (uint32_t *)v21[2];
@@ -81001,7 +81001,7 @@ int sub_A7B570(int a1, int a2, char a3)
       while ( v21 != nullptr );
 LABEL_40:
       v20 = (char **)&dword_20DA2AC;
-      if ( (uint32_t *)(a2 + 32) != v22 && v22[4] <= v26 )
+      if ( (uint32_t *)(a2 + 32) != v22 && (int)v22[4] <= v26 )
         v20 = (char **)(v22 + 6);
     }
     v23 = *v20;
@@ -81284,7 +81284,7 @@ int sub_A7BC00(int a1, int *a2, int a3)
   {
     do
     {
-      while ( v4[4] >= v5 )
+      while ( (int)v4[4] >= v5 )
       {
         v6 = (int)(uintptr_t)(v4);
         v4 = (uint32_t *)v4[2];
@@ -81295,7 +81295,7 @@ int sub_A7BC00(int a1, int *a2, int a3)
     }
     while ( v4 != nullptr );
 LABEL_7:
-    if ( v3 + 1 != (uint32_t *)v6 && *(uint32_t *)(v6 + 16) <= v5 )
+    if ( v3 + 1 != (uint32_t *)v6 && *(int *)(v6 + 16) <= v5 )
     {
       result = *(uint32_t *)(v6 + 20);
       if ( a3 != 0 )
@@ -81375,7 +81375,7 @@ int sub_A7BD90(int a1, char *a2)
     goto LABEL_11;
   do
   {
-    while ( v2 <= v7[4] )
+    while ( v2 <= (int)v7[4] )
     {
       v8 = (int)(uintptr_t)(v7);
       v7 = (uint32_t *)v7[2];
@@ -81386,7 +81386,7 @@ int sub_A7BD90(int a1, char *a2)
   }
   while ( v7 != nullptr );
 LABEL_9:
-  if ( v6 + 1 == (uint32_t *)v8 || v2 < *(uint32_t *)(v8 + 16) )
+  if ( v6 + 1 == (uint32_t *)v8 || v2 < *(int *)(v8 + 16) )
   {
 LABEL_11:
     v13[0] = v2;
@@ -81442,7 +81442,7 @@ uint32_t * sub_A7BF20(uint32_t *a1, int a2, int *a3)
     goto LABEL_9;
   do
   {
-    while ( v4[4] >= v5 )
+    while ( (int)v4[4] >= v5 )
     {
       v6 = (int)(uintptr_t)(v4);
       v4 = (uint32_t *)v4[2];
@@ -81453,7 +81453,7 @@ uint32_t * sub_A7BF20(uint32_t *a1, int a2, int *a3)
   }
   while ( v4 != nullptr );
 LABEL_7:
-  if ( v3 + 1 == (uint32_t *)v6 || *(uint32_t *)(v6 + 16) > v5 )
+  if ( v3 + 1 == (uint32_t *)v6 || *(int *)(v6 + 16) > v5 )
   {
 LABEL_9:
     v10[0] = *a3;
@@ -81523,7 +81523,7 @@ uint32_t * sub_A7C060(uint32_t *a1, int a2, char *a3)
     goto LABEL_11;
   do
   {
-    while ( v8[4] >= v3 )
+    while ( (int)v8[4] >= v3 )
     {
       v9 = (int)(uintptr_t)(v8);
       v8 = (uint32_t *)v8[2];
@@ -81534,7 +81534,7 @@ uint32_t * sub_A7C060(uint32_t *a1, int a2, char *a3)
   }
   while ( v8 != nullptr );
 LABEL_9:
-  if ( v7 + 1 == (uint32_t *)v9 || *(uint32_t *)(v9 + 16) > v3 )
+  if ( v7 + 1 == (uint32_t *)v9 || *(int *)(v9 + 16) > v3 )
   {
 LABEL_11:
     v14[0] = v3;
@@ -81605,7 +81605,7 @@ int sub_A7C210(int a1, char *a2, int a3)
   {
     do
     {
-      while ( v3 <= v8[4] )
+      while ( v3 <= (int)v8[4] )
       {
         v9 = (int)(uintptr_t)(v8);
         v8 = (uint32_t *)v8[2];
@@ -81616,7 +81616,7 @@ int sub_A7C210(int a1, char *a2, int a3)
     }
     while ( v8 != nullptr );
 LABEL_9:
-    if ( (uint32_t *)v9 != v7 + 1 && v3 >= *(uint32_t *)(v9 + 16) )
+    if ( (uint32_t *)v9 != v7 + 1 && v3 >= *(int *)(v9 + 16) )
     {
       result = *(uint32_t *)(v9 + 20);
       if ( a3 != 0 )
@@ -81861,7 +81861,7 @@ int sub_A7C810(int *a1)
   v3 = (int *)(&dword_20DCB14);
   do
   {
-    while ( v2[4] >= v1 )
+    while ( (int)v2[4] >= v1 )
     {
       v3 = v2;
       v2 = (int *)v2[2];
@@ -81872,7 +81872,7 @@ int sub_A7C810(int *a1)
   }
   while ( v2 != nullptr );
 LABEL_8:
-  if ( v3 == (int *)(uintptr_t)(&dword_20DCB14) || v3[4] > v1 )
+  if ( v3 == (int *)(uintptr_t)(&dword_20DCB14) || (int)v3[4] > v1 )
   {
 LABEL_31:
     G4_VCALL<void>(a1, 0);
@@ -82582,7 +82582,7 @@ LABEL_23:
     v25 = v23;
     do
     {
-      while ( v22 <= v25[4] )
+      while ( v22 <= (int)v25[4] )
       {
         v24 = v25;
         v25 = (int *)v25[2];
@@ -82595,7 +82595,7 @@ LABEL_23:
 LABEL_36:
     if ( v24 != (int *)(uintptr_t)(&dword_20DCB14) )
     {
-      if ( v22 < v24[4] )
+      if ( v22 < (int)v24[4] )
       {
         v122 = 0;
         v121 = &v118;
@@ -82603,7 +82603,7 @@ LABEL_36:
         v129 = 0;
         v127 = &v125;
         v128 = &v125;
-        v26 = v22 < v24[4];
+        v26 = v22 < (int)v24[4];
         v118 = 0;
         v119 = nullptr;
         v123 = v22;
@@ -82769,7 +82769,7 @@ LABEL_89:
       v101 = v18;
       while ( 1 )
       {
-        if ( v22 < v23[4] )
+        if ( v22 < (int)v23[4] )
         {
           v50 = (int *)v23[2];
           v51 = 1;
@@ -83156,7 +83156,7 @@ LABEL_7:
   v6 = (int *)(&dword_20DCB14);
   do
   {
-    while ( v5[4] >= v4 )
+    while ( (int)v5[4] >= v4 )
     {
       v6 = v5;
       v5 = (int *)v5[2];
@@ -83167,7 +83167,7 @@ LABEL_7:
   }
   while ( v5 != nullptr );
 LABEL_12:
-  if ( v6 == (int *)(uintptr_t)(&dword_20DCB14) || v6[4] > v4 )
+  if ( v6 == (int *)(uintptr_t)(&dword_20DCB14) || (int)v6[4] > v4 )
 LABEL_14:
     G4_VCALL<void>(v1, 0, v16, v17, v18, v19);
   v23 = v1[2];
