@@ -17571,7 +17571,7 @@ int sub_A37670(int a1)
 // Function: sub_A37690  (binary VA: 0xa37690)
 // Original: sub_A37690
 // ----------------------------------------------------------------------------
-int sub_A37690()
+int sub_A37690(int a1, char *a2, char *a3)
 {
   int v0;
   typedef uint8_t _g4_t_v2[4];
@@ -17585,11 +17585,11 @@ int sub_A37690()
   _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 8u);
   _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
 
-  sub_B7E810(v2);
+  sub_B7E810((uint32_t *)(uintptr_t)(v2), a1, (glf::Self *)"property", (glf::Self *)"name", (glf::Self *)a2);
   v0 = 0;
   if ( pugi::xml_node::child(v2) != -1 )
   {
-    pugi::xml_node::attribute(v3);
+    pugi::xml_node::attribute((uint32_t *)(uintptr_t)(v3), (int)(uintptr_t)(v2), (glf::Self *)a3);
     if ( pugi::xml_attribute::as_int(v3) != -1 )
       return (int)(uintptr_t)(pugi::xml_attribute::value(v3));
   }
@@ -82325,10 +82325,10 @@ int sub_A7CC40(int a1, int a2, int a3)
   _g4_t_v156 &v156 = *reinterpret_cast<_g4_t_v156 *>(_g4_sf + 368u);
 
   v156 = &a3;
-  pugi::xml_node::attribute(&s);
+  pugi::xml_node::attribute((uint32_t *)&s, (int)(uintptr_t)(a2), (glf::Self *)"parent-id");
   if ( pugi::xml_attribute::as_int(&s) != -1 && (v3 = (char *)pugi::xml_attribute::value(&s)) != nullptr
-    || (v73 = "name", v75 = "parent-id", sub_B7E810(&v130), pugi::xml_node::child(&v130) != -1)
-    && (pugi::xml_node::attribute(&s), pugi::xml_attribute::as_int(&s) != -1)
+    || (v73 = "name", v75 = "parent-id", sub_B7E810((uint32_t *)&v130, a2, (glf::Self *)"property", (glf::Self *)"name", (glf::Self *)"parent-id"), pugi::xml_node::child(&v130) != -1)
+    && (pugi::xml_node::attribute((uint32_t *)&s, (int)(uintptr_t)(&v130), (glf::Self *)"value"), pugi::xml_attribute::as_int(&s) != -1)
     && (v3 = (char *)pugi::xml_attribute::value(&s)) != nullptr )
   {
     if ( (uint8_t)sub_AB7A40() != 0 )
@@ -82349,14 +82349,14 @@ int sub_A7CC40(int a1, int a2, int a3)
         v36 = (int *)(&dword_20D50F8);
       if ( (uint8_t)sub_B7CD00(a2) == 0 && a1 != 0 )
       {
-        if ( (pugi::xml_node::attribute(&s), pugi::xml_attribute::as_int(&s) != -1) && (v37 = (char *)pugi::xml_attribute::value(&s)) != nullptr
-          || (v37 = (char *)sub_A37690()) != nullptr )
+        if ( (pugi::xml_node::attribute((uint32_t *)&s, (int)(uintptr_t)(a2), (glf::Self *)"parent-id"), pugi::xml_attribute::as_int(&s) != -1) && (v37 = (char *)pugi::xml_attribute::value(&s)) != nullptr
+          || (v37 = (char *)sub_A37690(a2, (char *)"parent-id", (char *)"value")) != nullptr )
         {
           if ( *v37 != 0 )
           {
             v38 = sub_A3F5C0((int)(uintptr_t)(v36), v37);
             if ( v38 != 0 && (uint8_t)pugi::xml_node::empty(v38 + 176) == 0 )
-              sub_A7CC40(1);
+              sub_A7CC40(a1, v38 + 176, 1);
           }
         }
       }
@@ -82538,13 +82538,13 @@ LABEL_23:
   do
   {
     v17 = *(char **)(*(uint32_t *)(v106 + 20) + 8);
-    pugi::xml_node::attribute(&s);
+    pugi::xml_node::attribute((uint32_t *)&s, (int)(uintptr_t)(a2), (glf::Self *)v17);
     if ( pugi::xml_attribute::as_int(&s) == -1 || (v99 = (std::map<int,std::map<int,Property *>> *)pugi::xml_attribute::value(&s)) == nullptr )
     {
-      sub_B7E810(&v130);
+      sub_B7E810((uint32_t *)&v130, a2, (glf::Self *)"property", (glf::Self *)"name", (glf::Self *)v17);
       if ( pugi::xml_node::child(&v130) == -1 )
         goto LABEL_85;
-      pugi::xml_node::attribute(&s);
+      pugi::xml_node::attribute((uint32_t *)&s, (int)(uintptr_t)(&v130), (glf::Self *)"value");
       if ( pugi::xml_attribute::as_int(&s) == -1 )
         goto LABEL_85;
       v99 = (std::map<int,std::map<int,Property *>> *)pugi::xml_attribute::value(&s);
@@ -83272,8 +83272,8 @@ int sub_A7E480(int a1, int a2, int a3)
     v3 = v4;
     if ( a2 != 0 )
     {
-      if ( (pugi::xml_node::attribute(v13), pugi::xml_attribute::as_int(v13) != -1) && (v5 = (char *)pugi::xml_attribute::value(v13)) != nullptr
-        || (v5 = (char *)sub_A37690(), v3 = 1, v5 != nullptr) )
+      if ( (pugi::xml_node::attribute((uint32_t *)(uintptr_t)(v13), a3, (glf::Self *)"parent-id"), pugi::xml_attribute::as_int(v13) != -1) && (v5 = (char *)pugi::xml_attribute::value(v13)) != nullptr
+        || (v5 = (char *)sub_A37690(a3, (char *)"parent-id", (char *)"value"), v3 = 1, v5 != nullptr) )
       {
         v3 = 1;
         if ( *v5 != 0 )

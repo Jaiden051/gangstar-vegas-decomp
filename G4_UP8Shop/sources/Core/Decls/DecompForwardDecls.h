@@ -51871,7 +51871,7 @@ void sub_A37490(int a1);
 void sub_A37560(int a1);
 int sub_A37650(int a1);
 int sub_A37670(int a1);
-int sub_A37690();
+int sub_A37690(int a1, char *a2, char *a3);
 void sub_A37740(int a1);
 gaia::Gaia_Iris::Self * sub_A378B0(uint32_t *a1);
 int sub_A37980(int a1, int a2);
