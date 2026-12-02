@@ -46885,7 +46885,7 @@ int sub_5E5120(uint32_t *a1, char *a2)
     v28 = &v43;
     v43 = 0;
     BYTE1(v47) = 1;
-    v35(&v41);
+    ((void (*)(volatile int32_t **, int, int *))v35)(&v41, (int)(uintptr_t)(v20), &v43);
     v22 = v41;
     v23 = (char)(uintptr_t)(v33);
     if ( v41 != nullptr )
@@ -46921,7 +46921,7 @@ int sub_5E5120(uint32_t *a1, char *a2)
       obj = &v42;
       v48 = 0;
       BYTE1(v52) = 1;
-      v35(&v42);
+      ((void (*)(volatile int32_t **, int, int *))v35)((volatile int32_t **)&v42, (int)(uintptr_t)sub_B97E20(), &v48);
       sub_5ED450(&dword_20D43A0, &v42);
       if ( v42 != nullptr )
         sub_5459C0(v42);
