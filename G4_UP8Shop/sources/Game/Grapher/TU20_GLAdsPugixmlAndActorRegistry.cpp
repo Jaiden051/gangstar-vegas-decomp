@@ -13063,7 +13063,7 @@ LABEL_7:
           *v9 = v10;
           v9[1] = v67;
         }
-        sub_B75DA0(a3);
+        sub_B75DA0(i, v61, a3);
         result = (char *)i - (char *)a1;
         if ( (char *)i - (char *)a1 <= 135 )
           return result;
@@ -80521,7 +80521,7 @@ int * sub_BD7300(int *a1, int a2, char *a3)
       sub_BD7300((int *)&v224, *(uint32_t *)(a2 + 8), a3);
       v218 = 0;
       sub_B81410(&v218, v226, v227);
-      sub_B775D0();
+      sub_B775D0((uint32_t *)&v218);
       v5 = (uint32_t *)(v168 + 3);
       *v168 = 0;
       v168[1] = 0;
@@ -80569,7 +80569,7 @@ int * sub_BD7300(int *a1, int a2, char *a3)
         goto LABEL_240;
       v67 = (char *)v227 - (char *)((uint8_t *)v226);
       _BitScanReverse(&v68, ((char *)v227 - (char *)((uint8_t *)v226)) >> 3);
-      sub_B75DA0(2 * (31 - (v68 ^ 0x1F)));
+      sub_B75DA0((int *)(uintptr_t)v226, (int *)(uintptr_t)v227, 2 * (31 - (v68 ^ 0x1F)));
       if ( v67 <= 135 )
       {
         LOBYTE(v117) = 0;
@@ -80727,7 +80727,7 @@ LABEL_26:
       {
         v227 = &v226;
         v225[0] = v14;
-        sub_BAEA00(0, a3);
+        sub_BAEA00((uint32_t *)(a2 + 8), (int)(uintptr_t)&v224, 0, (uint32_t *)a3);
         v7 = (char *)v226;
       }
       *v168 = 0;
@@ -80819,7 +80819,7 @@ LABEL_26:
             v181[0] = v52;
           }
 LABEL_185:
-          sub_BAEA00(v160, v163);
+          sub_BAEA00((uint32_t *)(a2 + 8), (int)(uintptr_t)&v218, (unsigned int)(v160), (uint32_t *)(v163));
           v149 = (glf::Self *)((char *)v149 + 8);
           if ( v149 == (glf::Self *)v227 )
             goto LABEL_52;
@@ -80902,7 +80902,7 @@ LABEL_185:
         v194 = *((uint32_t *)v86 + 2);
         v218 = 2;
         if ( v17 )
-          sub_B81770(&v218, &v194, &v169);
+          sub_B81770((char *)(a2 + 3), (const char **)(a2 + 16), (uint32_t *)(&v218), (int *)(&v194), (int *)(&v169));
         v87 = v169;
         v224 = v169;
         while ( v87 != nullptr )
@@ -80914,7 +80914,7 @@ LABEL_185:
           v224 = v87;
         }
 LABEL_278:
-        sub_BAEA00(0, v163);
+        sub_BAEA00((uint32_t *)(a2 + 8), (int)(uintptr_t)&v218, (unsigned int)(0), (uint32_t *)(v163));
         goto LABEL_56;
       }
       sub_BD7300((int *)&v224, *(uint32_t *)(a2 + 4), a3);
@@ -80965,7 +80965,7 @@ LABEL_278:
         v17 = *(uint8_t *)(v3 + 3) == 2;
         v218 = v153 == 0 ? 2 : 0;
         if ( v17 )
-          sub_B81770(&v218, &v195, v171);
+          sub_B81770((char *)(a2 + 3), (const char **)(a2 + 16), (uint32_t *)(&v218), (int *)(&v195), (int *)(v171));
         v18 = v171[0];
         v181[0] = v171[0];
         while ( v18 != 0 )
@@ -80977,7 +80977,7 @@ LABEL_278:
           v181[0] = v18;
         }
 LABEL_51:
-        sub_BAEA00(v153, v163);
+        sub_BAEA00((uint32_t *)(a2 + 8), (int)(uintptr_t)&v218, (unsigned int)(v153), (uint32_t *)(v163));
         v139 = (glf::Self *)((char *)v139 + 8);
         if ( v139 == (glf::Self *)v227 )
           goto LABEL_52;
@@ -81113,7 +81113,7 @@ LABEL_161:
                 }
               }
             }
-            sub_BAEA00(v147, v163);
+            sub_BAEA00((uint32_t *)(a2 + 8), (int)(uintptr_t)&v218, (unsigned int)(v147), (uint32_t *)(v163));
             v131 += 8;
           }
           while ( v131 != (char *)v227 );
@@ -81134,7 +81134,7 @@ LABEL_161:
       if ( v93 == 0 )
       {
 LABEL_349:
-        sub_BAEA00(0, v163);
+        sub_BAEA00((uint32_t *)(a2 + 8), (int)(uintptr_t)&v218, (unsigned int)(0), (uint32_t *)(v163));
         goto LABEL_56;
       }
       while ( 1 )
@@ -81267,7 +81267,7 @@ LABEL_348:
               }
             }
           }
-          sub_BAEA00(v157, v163);
+          sub_BAEA00((uint32_t *)(a2 + 8), (int)(uintptr_t)&v218, (unsigned int)(v157), (uint32_t *)(v163));
           v146 = (glf::Self *)((char *)v146 + 8);
         }
         while ( v146 != (glf::Self *)v227 );
@@ -81315,7 +81315,7 @@ LABEL_348:
             }
           }
 LABEL_166:
-          sub_BAEA00(v159, v163);
+          sub_BAEA00((uint32_t *)(a2 + 8), (int)(uintptr_t)&v218, (unsigned int)(v159), (uint32_t *)(v163));
           v148 = (glf::Self *)((char *)v148 + 8);
           if ( v148 == (glf::Self *)v227 )
             goto LABEL_52;
@@ -81456,7 +81456,7 @@ LABEL_325:
           v196 = *((uint32_t *)v88 + 2);
           v218 = 1;
           if ( v17 )
-            sub_B81770(&v218, &v196, v173);
+            sub_B81770((char *)(a2 + 3), (const char **)(a2 + 16), (uint32_t *)(&v218), (int *)(&v196), (int *)(v173));
           goto LABEL_283;
         }
         v174 = *((uint32_t **)a3 + 1);
@@ -81535,7 +81535,7 @@ LABEL_103:
           v17 = *(uint8_t *)(v3 + 3) == 2;
           v218 = v35 == 0;
           if ( v17 )
-            sub_B81770(&v218, &v197, v175);
+            sub_B81770((char *)(a2 + 3), (const char **)(a2 + 16), (uint32_t *)(&v218), (int *)(&v197), (int *)(v175));
           goto LABEL_105;
         }
         v176[0] = *(uint32_t *)v155;
@@ -81595,7 +81595,7 @@ LABEL_217:
           v181[0] = 0;
         }
 LABEL_105:
-        sub_BAEA00(v35, v163);
+        sub_BAEA00((uint32_t *)(a2 + 8), (int)(uintptr_t)&v218, (unsigned int)(v35), (uint32_t *)(v163));
         v155 += 8;
       }
       while ( v155 != (char *)v227 );
@@ -81604,7 +81604,7 @@ LABEL_267:
       if ( v143 != (glf::Self *)v225 && v143 != nullptr )
         opDeleteArray(v143);
 LABEL_56:
-      sub_B775D0();
+      sub_B775D0((uint32_t *)&v218);
       *v168 = 0;
       v168[1] = 0;
       v168[2] = 0;
@@ -81652,14 +81652,14 @@ LABEL_59:
           if ( *((uint32_t *)a3 + 1) != 0 )
           {
             v178[0] = *((uint32_t *)a3 + 1);
-            sub_B81C20(v178);
+            sub_B81C20(a2, (uint32_t *)&v218, (int *)(v178));
             goto LABEL_283;
           }
           v177[0] = 0;
         }
-        sub_B81CD0(v177);
+        sub_B81CD0(a2, (uint32_t *)&v218, (uint32_t *)(v177));
 LABEL_283:
-        sub_BAEA00(0, v163);
+        sub_BAEA00((uint32_t *)(a2 + 8), (int)(uintptr_t)&v218, (unsigned int)(0), (uint32_t *)(v163));
         goto LABEL_56;
       }
       sub_BD7300((int *)&v224, *(uint32_t *)(a2 + 4), a3);
@@ -81680,15 +81680,15 @@ LABEL_283:
           if ( *(uint32_t *)v40 != 0 )
           {
             v180[0] = *(uint32_t *)v40;
-            sub_B81C20(v180);
+            sub_B81C20(a2, (uint32_t *)&v218, (int *)(v180));
             goto LABEL_132;
           }
           v179[0] = 0;
         }
-        sub_B81CD0(v179);
+        sub_B81CD0(a2, (uint32_t *)&v218, (uint32_t *)(v179));
 LABEL_132:
         v40 += 8;
-        sub_BAEA00(v41, v163);
+        sub_BAEA00((uint32_t *)(a2 + 8), (int)(uintptr_t)&v218, (unsigned int)(v41), (uint32_t *)(v163));
         if ( v40 == (char *)v227 )
           goto LABEL_75;
       }
@@ -81722,7 +81722,7 @@ LABEL_132:
                 }
               }
             }
-            sub_BAEA00(v156, v163);
+            sub_BAEA00((uint32_t *)(a2 + 8), (int)(uintptr_t)&v218, (unsigned int)(v156), (uint32_t *)(v163));
             v144 = (glf::Self *)((char *)v144 + 8);
           }
           while ( v144 != (glf::Self *)v227 );
@@ -81793,7 +81793,7 @@ LABEL_53:
           v29 = v122;
 LABEL_84:
           v28 += 8;
-          sub_BAEA00(v29, v163);
+          sub_BAEA00((uint32_t *)(a2 + 8), (int)(uintptr_t)&v218, (unsigned int)(v29), (uint32_t *)(v163));
           if ( v28 == (char *)v227 )
             goto LABEL_75;
         }
@@ -81816,7 +81816,7 @@ LABEL_84:
 LABEL_289:
             sub_BD2920(a2, &v218, v81);
           }
-          sub_BAEA00(0, v163);
+          sub_BAEA00((uint32_t *)(a2 + 8), (int)(uintptr_t)&v218, (unsigned int)(0), (uint32_t *)(v163));
           goto LABEL_56;
         }
         v182 = 0;
@@ -81855,7 +81855,7 @@ LABEL_74:
           v121 = (v222 - (char *)((uint8_t *)v221)) >> 3;
           sub_BD71F0(v140, &v218, v27);
           v25 += 8;
-          sub_BAEA00(v121, v163);
+          sub_BAEA00((uint32_t *)(a2 + 8), (int)(uintptr_t)&v218, (unsigned int)(v121), (uint32_t *)(v163));
           if ( v25 == (char *)v227 )
             goto LABEL_75;
         }
@@ -81879,7 +81879,7 @@ LABEL_282:
       sub_BD71F0(a2, &v218, v78);
       goto LABEL_283;
     case 0xB:
-      sub_BAEB80(a3);
+      sub_BAEB80(a2, (uint32_t *)&v218, a3);
       goto LABEL_56;
     case 0xC:
       if ( *(uint32_t *)(a2 + 4) == 0 )
@@ -81903,7 +81903,7 @@ LABEL_282:
         v218 = 1;
         v198 = *((uint32_t *)a3 + 2);
         if ( v17 )
-          sub_B81770(&v218, &v198, v190);
+          sub_B81770((char *)(a2 + 3), (const char **)(a2 + 16), (uint32_t *)(&v218), (int *)(&v198), (int *)(v190));
         goto LABEL_283;
       }
       sub_BD7300((int *)&v224, *(uint32_t *)(a2 + 4), a3);
@@ -81929,7 +81929,7 @@ LABEL_93:
       v199 = *((uint32_t *)v32 + 1);
       v218 = v33 == 0;
       if ( *((uint8_t *)v136 + 3) == 2 )
-        sub_B81770(&v218, &v199, v192);
+        sub_B81770((char *)(a2 + 3), (const char **)(a2 + 16), (uint32_t *)(&v218), (int *)(&v199), (int *)(v192));
       goto LABEL_95;
     }
     v193 = *(uint32_t *)v32;
@@ -81937,7 +81937,7 @@ LABEL_93:
     sub_BD2920(v136, &v218, &v193);
 LABEL_95:
     v32 += 8;
-    sub_BAEA00(v33, v163);
+    sub_BAEA00((uint32_t *)(a2 + 8), (int)(uintptr_t)&v218, (unsigned int)(v33), (uint32_t *)(v163));
     if ( v32 == (char *)v227 )
     {
 LABEL_75:
