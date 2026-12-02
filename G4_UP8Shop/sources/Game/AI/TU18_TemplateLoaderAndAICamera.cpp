@@ -18392,7 +18392,7 @@ int * sub_A385D0(int *a1, int a2, int a3, int a4, int *a5)
   v12 = 1;
   v11 = v7;
   if ( a3 == 0 && a4 != v7 )
-    v12 = *a5 < *(uint32_t *)(a4 + 16);
+    v12 = *a5 < *(int *)(a4 + 16);
   v8 = opNew(0x18u);
   if ( v8 != -16 )
   {
@@ -20383,7 +20383,7 @@ LABEL_7:
 LABEL_14:
     v11 = 1;
     if ( v17 != v16 )
-      v11 = v16[4] > v6;
+      v11 = (int)v16[4] > v6;
     v12 = opNew(0x18u);
     if ( v12 != -16 )
     {
@@ -20410,7 +20410,7 @@ LABEL_12:
     v16 = v4;
     v4 = (uint32_t *)sub_19048F0(v4);
     v6 = *a3;
-    if ( v4[4] < *a3 )
+    if ( (int)v4[4] < *a3 )
       goto LABEL_14;
 LABEL_9:
     *(uint32_t *)a1 = (uint32_t)(uintptr_t)(v4);
@@ -80252,7 +80252,7 @@ uint32_t * sub_A7A580(uint32_t *a1, int a2, int a3, int a4, int *a5)
   v14 = 1;
   v13 = a2 + 4;
   if ( a3 == 0 && a4 != a2 + 4 )
-    v14 = *a5 < *(uint32_t *)(a4 + 16);
+    v14 = *a5 < *(int *)(a4 + 16);
   v6 = (uint32_t *)opNew(0x2Cu);
   if ( v6 != (uint32_t *)-16 )
   {
@@ -80354,7 +80354,7 @@ LABEL_11:
   }
   v12 = (int)(uintptr_t)(v4);
   v4 = (uint32_t *)sub_19048F0(v4);
-  if ( *a3 > v4[4] )
+  if ( *a3 > (int)v4[4] )
     goto LABEL_13;
 LABEL_9:
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(v4);
@@ -82620,7 +82620,7 @@ LABEL_36:
           v76 = (g4_cxa_guard_t *)(v24);
           obj = v23;
           v27 = sub_1904940(v24);
-          if ( v22 <= *(uint32_t *)(v27 + 16) )
+          if ( v22 <= *(int *)(v27 + 16) )
           {
             v34 = obj;
             v103 = v18;
@@ -82727,7 +82727,7 @@ LABEL_100:
         {
           v77 = (g4_cxa_guard_t *)(v24);
           v39 = sub_19048E0(v24);
-          if ( v22 >= *(uint32_t *)(v39 + 16) )
+          if ( v22 >= *(int *)(v39 + 16) )
           {
             sub_A7A690((int)(uintptr_t)(v108), (int)(uintptr_t)(&dword_20DCB14 - 1), &v123);
             v34 = (int *)v108[0];
@@ -82757,7 +82757,7 @@ LABEL_89:
     v125 = 0;
     v126 = nullptr;
     v129 = 0;
-    if ( dword_20DCB24 != 0 && v22 > *(uint32_t *)(dword_20DCB20 + 16) )
+    if ( dword_20DCB24 != 0 && v22 > *(int *)(dword_20DCB20 + 16) )
     {
       sub_A7A580(v109, (int)(uintptr_t)(&unk_20DCB10), 0, dword_20DCB20, &v123);
       v34 = (int *)v109[0];
@@ -82829,7 +82829,7 @@ LABEL_69:
     v42 = (uint32_t *)v24[7];
     do
     {
-      while ( v42[4] >= v18 )
+      while ( (int)v42[4] >= v18 )
       {
         v41 = (int)(uintptr_t)(v42);
         v42 = (uint32_t *)v42[2];
@@ -82850,7 +82850,7 @@ LABEL_117:
       if ( v56 != 0 )
       {
         v45 = (int *)v24[9];
-        if ( v45[4] < v18 )
+        if ( (int)v45[4] < v18 )
         {
           v98 = v100 == v45;
           goto LABEL_120;
@@ -82860,7 +82860,7 @@ LABEL_117:
       v41 = v108[0];
       goto LABEL_83;
     }
-    if ( *(uint32_t *)(v41 + 16) <= v18 )
+    if ( *(int *)(v41 + 16) <= v18 )
       goto LABEL_83;
     v90 = (int)(uintptr_t)(v24 + 5);
     v43 = v24[8];
@@ -82889,7 +82889,7 @@ LABEL_117:
     v44 = (int *)sub_1904940(v41);
     v91 = v44;
     v45 = objb;
-    if ( v44[4] < v18 )
+    if ( (int)v44[4] < v18 )
     {
       if ( v44[3] != 0 )
       {
@@ -82926,7 +82926,7 @@ LABEL_117:
     while ( 1 )
     {
       v60 = v45[4];
-      if ( v60 <= v18 )
+      if ( (int)v60 <= v18 )
         break;
       v58 = (int *)v45[2];
       v59 = 1;
@@ -82945,12 +82945,12 @@ LABEL_131:
     v41 = (int)(uintptr_t)(v45);
     if ( v61 )
     {
-      if ( v18 > v60 )
+      if ( v18 > (int)v60 )
       {
 LABEL_133:
         v98 = true;
         if ( v100 != v45 )
-          v98 = v45[4] > v18;
+          v98 = (int)v45[4] > v18;
 LABEL_120:
         v81 = (g4_cxa_guard_t *)(v24);
         obja = v45;
@@ -82985,7 +82985,7 @@ LABEL_82:
       v41 = sub_19048F0(v45);
       v45 = objd;
       v24 = (int *)(v79);
-      if ( v18 > *(uint32_t *)(v41 + 16) )
+      if ( v18 > *(int *)(v41 + 16) )
         goto LABEL_133;
     }
 LABEL_83:
@@ -99380,7 +99380,7 @@ uint32_t * g4_std::map_int_map_int_Property_0f3ef7::opIndex(std::map<int,std::ma
   {
     do
     {
-      while ( v3[4] >= v4 )
+      while ( (int)v3[4] >= v4 )
       {
         v5 = v3;
         v3 = (uint32_t *)v3[2];
@@ -99393,7 +99393,7 @@ uint32_t * g4_std::map_int_map_int_Property_0f3ef7::opIndex(std::map<int,std::ma
 LABEL_6:
     if ( (uint32_t *)((char *)self + 4) != v5 )
     {
-      if ( v5[4] > v4 )
+      if ( (int)v5[4] > v4 )
       {
         v19 = 0;
         v18 = &v15;
@@ -99401,7 +99401,7 @@ LABEL_6:
         v26 = 0;
         v24 = &v22;
         v25 = &v22;
-        v6 = v4 < v5[4];
+        v6 = v4 < (int)v5[4];
         v15 = 0;
         v16 = nullptr;
         v20 = v4;
@@ -99417,7 +99417,7 @@ LABEL_24:
           }
           v7 = sub_19048E0(v5);
           v2 = self;
-          if ( v4 < *(uint32_t *)(v7 + 16) )
+          if ( v4 < *(int *)(v7 + 16) )
           {
             if ( v5[3] != 0 )
             {
@@ -99445,7 +99445,7 @@ LABEL_23:
         {
           v10 = sub_1904940(v5);
           v2 = self;
-          if ( v4 <= *(uint32_t *)(v10 + 16) )
+          if ( v4 <= *(int *)(v10 + 16) )
             goto LABEL_23;
           if ( *(uint32_t *)(v10 + 12) == 0 )
           {
@@ -99480,7 +99480,7 @@ LABEL_22:
   if ( v11 == 0 )
     goto LABEL_23;
   v10 = *((uint32_t *)self + 4);
-  if ( v4 <= *(uint32_t *)(v10 + 16) )
+  if ( v4 <= *(int *)(v10 + 16) )
     goto LABEL_23;
   goto LABEL_21;
 }
