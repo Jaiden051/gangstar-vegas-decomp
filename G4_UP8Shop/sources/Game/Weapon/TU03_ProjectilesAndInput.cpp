@@ -2956,10 +2956,10 @@ int sub_5AA660(char *a1, int a2, void (*a3)(uint8_t *, char *, int, int, int, in
   sub_B80100((uint32_t *)(uintptr_t)(v18), (uint32_t **)(uintptr_t)(v21), (int)(uintptr_t)(*(char **)((char *)&v15 + 1)), 0, 116u, 0);
   if ( v18[0] == 0 )
   {
-    sub_B7D2D0(v16);
+    sub_B7D2D0((uint32_t *)(uintptr_t)(v16), (int *)(uintptr_t)(v21));
     sub_B811F0(v19);
     v10 = a2;
-    sub_BAF000(v20);
+    sub_BAF000((int *)(uintptr_t)(v20), (int *)(uintptr_t)(v16), (uint32_t *)(uintptr_t)(a2));
     sub_B81600(v19, v20);
     sub_B81220(v20);
     v14 = sub_B81260(v19);
@@ -2969,7 +2969,7 @@ int sub_5AA660(char *a1, int a2, void (*a3)(uint8_t *, char *, int, int, int, in
       do
       {
         v9 = (char *)sub_B81290(v19, v7);
-        sub_B810E0(v17);
+        sub_B810E0((uint32_t *)(uintptr_t)(v17), (uint32_t *)(uintptr_t)(v9));
         ++v7;
         a3(v17, v9, v10, v11, v12, v13);
       }

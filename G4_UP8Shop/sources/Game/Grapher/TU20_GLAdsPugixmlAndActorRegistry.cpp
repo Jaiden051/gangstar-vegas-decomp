@@ -16530,7 +16530,7 @@ LABEL_19:
     if ( *v17 != 0 )
     {
 LABEL_29:
-      if ( byte_1CA3EE0[v18] < 0 )
+      if ( (int8_t)byte_1CA3EE0[v18] < 0 )
       {
         v29 = sub_B7B000(v84, (int)(uintptr_t)(&v90), 2);
         v84 = (int)(uintptr_t)(v29);
