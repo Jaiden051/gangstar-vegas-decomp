@@ -14395,258 +14395,92 @@ LABEL_7:
 // ----------------------------------------------------------------------------
 volatile int32_t *** glitch::collada::CResFileManager::get(glitch::collada::CResFileManager::Self *self, const boost::intrusive_ptr<glitch::io::IReadFile> *a2, glitch::collada::CColladaDatabase::Self *a3, glitch::collada::CColladaDatabase::Self *a4, bool a5, char a6)
 {
-  const boost::intrusive_ptr<glitch::io::IReadFile> *v6;
-  int v7;
-  int v8;
-  const char *v9;
-  char *v10;
-  int v11;
-  volatile int32_t *v12;
-  char *v13;
-  volatile int32_t **v14;
-  volatile int32_t *v15;
-  int v16;
-  int v17;
-  glitch::collada::CResFile *v19;
-  const char *v20;
-  volatile int32_t **v21;
-  volatile int32_t *v22;
-  volatile int32_t **v23;
-  volatile int32_t **v24;
-  volatile int32_t *v25;
-  char *v26;
-  int Process;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef char *_g4_t_v31;
-  typedef char *_g4_t_v32;
-  typedef char *_g4_t_v33;
-  typedef char *_g4_t_v34;
-  typedef glitch::collada::CColladaDatabase::Self *_g4_t_v35;
-  typedef glitch::collada::CColladaDatabase::Self *_g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef bool _g4_t_v38;
-  typedef char _g4_t_v39;
-  typedef void (*_g4_t_v40)(uint32_t *, int, char **);
-  typedef boost::intrusive_ptr<glitch::io::IReadFile> *_g4_t_v41;
-  typedef boost::intrusive_ptr<glitch::io::IReadFile> *_g4_t_v42;
-  typedef glitch::collada::CResFileManager::Self *_g4_t_v43;
-  typedef volatile int32_t ***_g4_t_v44;
-  typedef glf::ReadWriteSpinLock::Self *_g4_t_v45;
-  typedef glf::ReadWriteSpinLock::Self *_g4_t_v46;
-  typedef const boost::intrusive_ptr<glitch::io::IReadFile> *_g4_t_v47;
-  typedef volatile int32_t **_g4_t_v48[4];
-  typedef uint32_t _g4_t_v49[4];
-  typedef const void *_g4_t_v50[4];
-  typedef const void *_g4_t_v51[2];
-  typedef char *_g4_t_v52;
-  typedef volatile int32_t *_g4_t_v53[7];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (4u + sizeof(_g4_t_v28)) > _g4_s0 ? (4u + sizeof(_g4_t_v28)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v29)) > _g4_s1 ? (8u + sizeof(_g4_t_v29)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v30)) > _g4_s2 ? (12u + sizeof(_g4_t_v30)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v31)) > _g4_s3 ? (16u + sizeof(_g4_t_v31)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v32)) > _g4_s4 ? (16u + sizeof(_g4_t_v32)) : _g4_s4,
-    _g4_s6 = (16u + sizeof(_g4_t_v33)) > _g4_s5 ? (16u + sizeof(_g4_t_v33)) : _g4_s5,
-    _g4_s7 = (16u + sizeof(_g4_t_v34)) > _g4_s6 ? (16u + sizeof(_g4_t_v34)) : _g4_s6,
-    _g4_s8 = (20u + sizeof(_g4_t_v35)) > _g4_s7 ? (20u + sizeof(_g4_t_v35)) : _g4_s7,
-    _g4_s9 = (20u + sizeof(_g4_t_v36)) > _g4_s8 ? (20u + sizeof(_g4_t_v36)) : _g4_s8,
-    _g4_s10 = (24u + sizeof(_g4_t_v37)) > _g4_s9 ? (24u + sizeof(_g4_t_v37)) : _g4_s9,
-    _g4_s11 = (26u + sizeof(_g4_t_v38)) > _g4_s10 ? (26u + sizeof(_g4_t_v38)) : _g4_s10,
-    _g4_s12 = (27u + sizeof(_g4_t_v39)) > _g4_s11 ? (27u + sizeof(_g4_t_v39)) : _g4_s11,
-    _g4_s13 = (28u + sizeof(_g4_t_v40)) > _g4_s12 ? (28u + sizeof(_g4_t_v40)) : _g4_s12,
-    _g4_s14 = (32u + sizeof(_g4_t_v41)) > _g4_s13 ? (32u + sizeof(_g4_t_v41)) : _g4_s13,
-    _g4_s15 = (32u + sizeof(_g4_t_v42)) > _g4_s14 ? (32u + sizeof(_g4_t_v42)) : _g4_s14,
-    _g4_s16 = (36u + sizeof(_g4_t_v43)) > _g4_s15 ? (36u + sizeof(_g4_t_v43)) : _g4_s15,
-    _g4_s17 = (36u + sizeof(_g4_t_v44)) > _g4_s16 ? (36u + sizeof(_g4_t_v44)) : _g4_s16,
-    _g4_s18 = (40u + sizeof(_g4_t_v45)) > _g4_s17 ? (40u + sizeof(_g4_t_v45)) : _g4_s17,
-    _g4_s19 = (40u + sizeof(_g4_t_v46)) > _g4_s18 ? (40u + sizeof(_g4_t_v46)) : _g4_s18,
-    _g4_s20 = (44u + sizeof(_g4_t_v47)) > _g4_s19 ? (44u + sizeof(_g4_t_v47)) : _g4_s19,
-    _g4_s21 = (48u + sizeof(_g4_t_v48)) > _g4_s20 ? (48u + sizeof(_g4_t_v48)) : _g4_s20,
-    _g4_s22 = (64u + sizeof(_g4_t_v49)) > _g4_s21 ? (64u + sizeof(_g4_t_v49)) : _g4_s21,
-    _g4_s23 = (80u + sizeof(_g4_t_v50)) > _g4_s22 ? (80u + sizeof(_g4_t_v50)) : _g4_s22,
-    _g4_s24 = (96u + sizeof(_g4_t_v51)) > _g4_s23 ? (96u + sizeof(_g4_t_v51)) : _g4_s23,
-    _g4_s25 = (104u + sizeof(_g4_t_v52)) > _g4_s24 ? (104u + sizeof(_g4_t_v52)) : _g4_s24,
-    _g4_s26 = (108u + sizeof(_g4_t_v53)) > _g4_s25 ? (108u + sizeof(_g4_t_v53)) : _g4_s25
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s26];
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 4u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 8u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 12u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 16u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 16u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 16u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 16u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 20u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 20u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 24u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 26u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 27u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 28u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 32u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 32u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 36u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 36u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 40u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 40u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 44u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 48u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 64u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 80u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 96u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 104u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 108u);
+  // Hand port of 0xdb9780 (Hex-Rays failed on it). x86 args: (sret, this, file, db, create, flag);
+  // the decompiled signature keeps that order, so self = sret, a2 = this, a3 = file.
+  volatile int32_t ***ret = (volatile int32_t ***)self;
+  char *mgr = (char *)a2;
+  boost::intrusive_ptr<glitch::io::IReadFile> *file = (boost::intrusive_ptr<glitch::io::IReadFile> *)a3;
+  glf::ReadWriteSpinLock::Self *lock = (glf::ReadWriteSpinLock::Self *)(mgr + 40);
+  volatile int32_t **res = nullptr;
+  char *name = nullptr;
+  char *path = nullptr;
+  char *key = nullptr;
+  uint32_t it = 0;
 
-  v53[3] = (volatile int32_t *)&self;
-  v6 = a2;
-  v43 = self;
-  v41 = (boost::intrusive_ptr<glitch::io::IReadFile> *)(a3);
-  v35 = a4;
-  BYTE2(v37) = a6;
-  HIBYTE(v37) = a5;
-  v45 = (glf::ReadWriteSpinLock::Self *)((const boost::intrusive_ptr<glitch::io::IReadFile> *)((char *)a2 + 40));
-  glf::ReadWriteSpinLock::writeLockImpl(
-    (glf::ReadWriteSpinLock::Self *)((const boost::intrusive_ptr<glitch::io::IReadFile> *)((char *)a2 + 40)),
-    0xFFFFFFFF);
-  v7 = *((uint32_t *)v6 + 8);
-  v48[0] = nullptr;
-  v8 = *(uint32_t *)(v7 + 32);
-  v9 = (const char *)(*(int (**)(uint32_t, int, int, int, char *, glitch::collada::CColladaDatabase::Self *, int, uint32_t, boost::intrusive_ptr<glitch::io::IReadFile> *, glitch::collada::CResFileManager::Self *, glf::ReadWriteSpinLock::Self *, const boost::intrusive_ptr<glitch::io::IReadFile> *, uint32_t, volatile int32_t **, volatile int32_t **, volatile int32_t **, uint32_t, uint32_t, uint32_t, uint32_t, const void *, const void *, const void *, const void *, const void *, const void *, char *, volatile int32_t *, volatile int32_t *, volatile int32_t *, glitch::collada::CResFileManager::Self **))(**(uint32_t **)v41 + 40))(
-                       *(uint32_t *)v41,
-                       v28,
-                       v29,
-                       v30,
-                       v31,
-                       v35,
-                       v37,
-                       *(uint32_t *)(*(uint32_t *)v8 + 56),
-                       v41,
-                       v43,
-                       v45,
-                       v47,
-                       0,
-                       v48[1],
-                       v48[2],
-                       v48[3],
-                       v49[0],
-                       v49[1],
-                       v49[2],
-                       v49[3],
-                       v50[0],
-                       v50[1],
-                       v50[2],
-                       v50[3],
-                       v51[0],
-                       v51[1],
-                       v52,
-                       v53[0],
-                       v53[1],
-                       v53[2],
-                       &self);
-  sub_D8D940(&v52, v9);
-  v40(v49, v8, &v52);
-  v10 = v52 - 12;
-  if ( v52 - 12 != (char *)&dword_20D3E6C && __sync_fetch_and_add((volatile int32_t *)v52 - 1, 0xFFFFFFFF) <= 0 )
-    gll_operator_delete_arr((int)(uintptr_t)v10);
-  sub_D8D4D0((uint32_t *)&v47, (int)(uintptr_t)v6 + 8, (void **)v49);
-  if ( (const boost::intrusive_ptr<glitch::io::IReadFile> *)((char *)v6 + 12) == v47 )
+  glf::ReadWriteSpinLock::writeLockImpl(lock, 0xFFFFFFFF);
+  uint32_t fs = *(uint32_t *)(*(uint32_t *)(mgr + 32) + 32);
+  uint32_t fileObj = *(uint32_t *)file;
+  const char *fileName = (*(const char *(**)(uint32_t))(*(uint32_t *)fileObj + 40))(fileObj);
+  sub_D8D940(&name, fileName);
+  (*(void (**)(char **, uint32_t, char **))(*(uint32_t *)fs + 56))(&path, fs, &name);
+  if ( name - 12 != (char *)&dword_20D3E6C && __sync_fetch_and_add((volatile int32_t *)name - 1, 0xFFFFFFFF) <= 0 )
+    gll_operator_delete_arr((int)(uintptr_t)(name - 12));
+  sub_D8D4D0(&it, (int)(uintptr_t)(mgr + 8), (void **)&path);
+  if ( (uintptr_t)(mgr + 12) != it )
   {
-    if ( v39 == 0 )
-      goto LABEL_30;
-    v53[4] = nullptr;
-    v32 = (char *)v49[0];
-    v19 = (glitch::collada::CResFile *)opNew(0x48u);
-    v20 = v32;
-    v33 = (char *)v19;
-    glitch::collada::CResFile::Construct(v19, v20, v42, v38);
-    v21 = (volatile int32_t **)v33;
-    if ( v33 != nullptr )
-    {
-      sub_8B1B00((volatile int32_t *)v33 + 1);
-      v21 = (volatile int32_t **)v33;
-    }
-    v22 = (volatile int32_t *)v48[0];
-    v48[0] = v21;
-    if ( v22 != nullptr )
-      sub_5459C0(v22);
-    sub_D8D940((char **)v50, (const char *)v49[0]);
-    v23 = (volatile int32_t **)sub_D8F3A0((uint32_t *)v6 + 2, v50);
-    v24 = v48[0];
-    if ( v48[0] != nullptr )
-    {
-      v34 = (char *)v23;
-      sub_8B1B00((volatile int32_t *)v48[0] + 1);
-      v23 = (volatile int32_t **)v34;
-    }
-    v25 = *v23;
-    *v23 = (volatile int32_t *)v24;
-    if ( v25 != nullptr )
-      sub_5459C0(v25);
-    v26 = (char *)v50[0] - 12;
-    if ( (char *)v50[0] - 12 != (char *)&dword_20D3E6C
-      && __sync_fetch_and_add((volatile int32_t *)v50[0] - 1, 0xFFFFFFFF) <= 0 )
-    {
-      gll_operator_delete_arr((int)(uintptr_t)v26);
-    }
-    v14 = v48[0];
-    if ( *((uint32_t *)v48[0][4] + 5) != 0 )
-      goto LABEL_9;
-    glitch::collada::CResFileManager::getReadFile((glitch::collada::CResFileManager::Self *)v53, v6, v42);
-    Process = glitch::collada::CResFileManager::postLoadProcess(
-                (glitch::collada::CResFileManager::Self *)(v6),
-                v48,
-                v36,
-                (const boost::intrusive_ptr<glitch::io::IReadFile> *)v53);
-    if ( v53[0] != nullptr )
-      sub_5459C0(v53[0]);
-    if ( Process != 0 )
-    {
-LABEL_30:
-      *v44 = nullptr;
-      goto LABEL_11;
-    }
-    v14 = v48[0];
+    sub_D8D940(&key, path);
+    volatile int32_t **found = *(volatile int32_t ***)(uintptr_t)sub_D8F3A0((uint32_t *)(mgr + 8), (const void **)&key);
+    if ( found != nullptr )
+      sub_8B1B00((volatile int32_t *)found + 1);
+    res = found;
+    if ( key - 12 != (char *)&dword_20D3E6C && __sync_fetch_and_add((volatile int32_t *)key - 1, 0xFFFFFFFF) <= 0 )
+      gll_operator_delete_arr((int)(uintptr_t)(key - 12));
+    uint32_t *hdr = (uint32_t *)res[4];
+    uint32_t idx = hdr[5] >> 31;
+    glitch::res::File::ExternalFilePtr[idx] = (uintptr_t)hdr;
+    glitch::res::File::ExternalFileOffsetTableSize[idx] = glitch::res::File::SizeOfHeader + 4 * hdr[4];
+    glitch::res::File::SizeOfHeader = hdr[2];
   }
   else
   {
-    sub_D8D940((char **)v51, (const char *)v49[0]);
-    v11 = *(uint32_t *)sub_D8F3A0((uint32_t *)v6 + 2, v51);
-    if ( v11 != 0 )
-      sub_8B1B00((volatile int32_t *)(v11 + 4));
-    v12 = (volatile int32_t *)v48[0];
-    v48[0] = (volatile int32_t **)v11;
-    if ( v12 != nullptr )
-      sub_5459C0(v12);
-    v13 = (char *)v51[0] - 12;
-    if ( (char *)v51[0] - 12 != (char *)&dword_20D3E6C
-      && __sync_fetch_and_add((volatile int32_t *)v51[0] - 1, 0xFFFFFFFF) <= 0 )
+    if ( !a5 )
     {
-      gll_operator_delete_arr((int)(uintptr_t)v13);
+      *ret = nullptr;
+      goto done;
     }
-    v14 = v48[0];
-    v15 = v48[0][4];
-    v16 = *((uint32_t *)v15 + 5) >> 31;
-    glitch::res::File::ExternalFilePtr[v16] = (uintptr_t)(uintptr_t)(v15);
-    glitch::res::File::ExternalFileOffsetTableSize[v16] = glitch::res::File::SizeOfHeader + 4 * *((uint32_t *)v15 + 4);
-    glitch::res::File::SizeOfHeader = *((uint32_t *)v15 + 2);
+    glitch::collada::CResFile *obj = (glitch::collada::CResFile *)opNew(0x48u);
+    glitch::collada::CResFile::Construct(obj, path, file, a6 != 0);
+    if ( obj != nullptr )
+      sub_8B1B00((volatile int32_t *)obj + 1);
+    res = (volatile int32_t **)obj;
+    sub_D8D940(&key, path);
+    volatile int32_t ***slot = (volatile int32_t ***)(uintptr_t)sub_D8F3A0((uint32_t *)(mgr + 8), (const void **)&key);
+    if ( res != nullptr )
+      sub_8B1B00((volatile int32_t *)res + 1);
+    volatile int32_t **old = *slot;
+    *slot = res;
+    if ( old != nullptr )
+      sub_5459C0((volatile int32_t *)old);
+    if ( key - 12 != (char *)&dword_20D3E6C && __sync_fetch_and_add((volatile int32_t *)key - 1, 0xFFFFFFFF) <= 0 )
+      gll_operator_delete_arr((int)(uintptr_t)(key - 12));
+    if ( *((uint32_t *)res[4] + 5) == 0 )
+    {
+      volatile int32_t *readFile[1] = { nullptr };
+      glitch::collada::CResFileManager::getReadFile((glitch::collada::CResFileManager::Self *)readFile, (const boost::intrusive_ptr<glitch::io::IReadFile> *)mgr, file);
+      int failed = glitch::collada::CResFileManager::postLoadProcess(
+                     (glitch::collada::CResFileManager::Self *)mgr,
+                     &res,
+                     a4,
+                     (const boost::intrusive_ptr<glitch::io::IReadFile> *)readFile);
+      if ( readFile[0] != nullptr )
+        sub_5459C0(readFile[0]);
+      if ( failed != 0 )
+      {
+        *ret = nullptr;
+        goto done;
+      }
+    }
   }
-LABEL_9:
-  *v44 = v14;
-  if ( v14 != nullptr )
-    sub_8B1B00((volatile int32_t *)v14 + 1);
-LABEL_11:
-  v17 = v49[0] - 12;
-  if ( (int *)(v49[0] - 12) != (int *)(&dword_20D3E6C)
-    && __sync_fetch_and_add((volatile int32_t *)(v49[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    gll_operator_delete_arr(v17);
-  }
-  if ( v48[0] != nullptr )
-    sub_5459C0((volatile int32_t *)v48[0]);
-  glf::ReadWriteSpinLock::writeUnlock(v46);
-  return v44;
+  *ret = res;
+  if ( res != nullptr )
+    sub_8B1B00((volatile int32_t *)res + 1);
+done:
+  if ( path - 12 != (char *)&dword_20D3E6C && __sync_fetch_and_add((volatile int32_t *)path - 1, 0xFFFFFFFF) <= 0 )
+    gll_operator_delete_arr((int)(uintptr_t)(path - 12));
+  if ( res != nullptr )
+    sub_5459C0((volatile int32_t *)res);
+  glf::ReadWriteSpinLock::writeUnlock(lock);
+  return ret;
 }
 
 // ----------------------------------------------------------------------------
