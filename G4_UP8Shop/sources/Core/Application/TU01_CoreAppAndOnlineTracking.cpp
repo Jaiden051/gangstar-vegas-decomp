@@ -52170,7 +52170,7 @@ int sub_539920(int a1, int a2)
             nativeInitInGameBrowserSN(4, (int)(uintptr_t)(dest));
             g4_std::string::construct_copy(&v55, &src);
             g4_std::string::construct_copy(v56, v49);
-            sub_4EFE00(&v55);
+            sub_4EFE00((int)(uintptr_t)(v46), 4, (int)(uintptr_t)(&v55));
             v57 = 0;
             v58[0] = 0;
             v58[1] = 0;
@@ -52248,8 +52248,8 @@ int sub_539920(int a1, int a2)
             gaia::Gaia::GetCredentialDetails(v26, 19, 1, (gaia::Gaia::Self *)&v55);
             g4_std::string::construct_copy(&v57, v53);
             g4_std::string::construct_copy(v58, &v55);
-            sub_4EFE00(&v57);
-            sub_4F8100();
+            sub_4EFE00((int)(uintptr_t)(v46), 64, (int)(uintptr_t)(&v57));
+            sub_4F8100((unsigned int *)(uintptr_t)(v54), (glwebtools::Codec::Self **)(uintptr_t)(v53));
             g4_std::string::assign_str(v46 + 216, v54);
             g4_std::string::Destroy(v54);
             g4_std::string::assign_str(v46 + 212, &v57);
