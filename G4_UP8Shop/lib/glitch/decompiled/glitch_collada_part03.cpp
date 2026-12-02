@@ -12,7 +12,7 @@ int glitch::collada::CMeshSceneNode::Construct(glitch::IObject::Self *a1, int *a
   *((uint32_t *)a1 + 70) = (uint32_t)(uintptr_t)(&off_207436C);
   *((uint32_t *)a1 + 69) = ((uint32_t)(uintptr_t)&off_207434C);
   *((uint32_t *)a1 + 71) = 0;
-  glitch::scene::IMeshSceneNode::Construct(a1, (int)(uintptr_t)(&off_2074684), a4, a5, a6, a7);
+  glitch::scene::IMeshSceneNode::Construct(a1, (int *)&off_2074684, a4, (float *)(uintptr_t)(a5), (uint32_t *)(uintptr_t)(a6), (float *)(uintptr_t)(a7));
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20746D0);
   *((uint32_t *)a1 + 70) = ((uint32_t)(uintptr_t)&off_207482C);
   *((uint32_t *)a1 + 65) = a3;

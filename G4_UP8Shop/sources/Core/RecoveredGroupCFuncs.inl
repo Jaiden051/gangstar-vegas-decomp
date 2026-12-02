@@ -6437,7 +6437,7 @@ volatile int32_t * sub_63B030(__m128d a1, int a2)
   v77[1] = 1065353216;
   v77[2] = 1065353216;
   v55 = (uint32_t *)sub_4EBBF0(0x118u, 1);
-  glitch::scene::CMeshSceneNode::Construct(v55, v68, 0, v76, v78, v77);
+  glitch::scene::CMeshSceneNode::Construct((glitch::IObject::Self *)v55, (int *)v68, 0, (float *)v76, (uint32_t *)v78, (float *)v77);
   if ( v55 != nullptr )
     __sync_add_and_fetch((uint32_t *)((char *)v55 + *(uint32_t *)(*v55 - 16) + 4), 1u);
   v41 = *(uint32_t **)(v2 + 100);
