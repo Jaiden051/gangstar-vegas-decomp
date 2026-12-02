@@ -9211,7 +9211,7 @@ __asm__(
   "  b _Z10sub_6567A0Pji\n"
   ".thumb\n"
 );
-// sub_939820(...) -> sub_939820(unsigned long long*, char)
+// sub_939820(...) -> sub_939820(unsigned int*, char)
 __asm__(
   ".section .text.g4_bridge_755,\"ax\",%progbits\n"
   ".syntax unified\n"
@@ -9220,7 +9220,7 @@ __asm__(
   ".globl _Z10sub_939820z\n"
   ".type _Z10sub_939820z, %function\n"
   "_Z10sub_939820z:\n"
-  "  b _Z10sub_939820Pyc\n"
+  "  b _Z10sub_939820Pjc\n"
   ".thumb\n"
 );
 // sub_656A10(...) -> sub_656A10(unsigned int*, int)
