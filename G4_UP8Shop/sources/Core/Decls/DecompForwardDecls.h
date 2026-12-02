@@ -21398,7 +21398,8 @@ namespace gameswf {
     bool opNe(gameswf::CharacterHandle::Self *self, const gameswf::Character::Self *a2);
     bool opEq(gameswf::CharacterHandle::Self *self, const gameswf::CharacterHandle::Self *a2);
     bool opEq(gameswf::CharacterHandle::Self *self, const gameswf::Character::Self *a2);
-    void opAssign(gameswf::CharacterHandle::Self *a1, gameswf::Self **a2);
+    void opAssign(gameswf::CharacterHandle::Self *a1, gameswf::CharacterHandle::Self *a2);
+    inline void opAssign(gameswf::CharacterHandle::Self *a1, gameswf::Self **a2) { opAssign(a1, (gameswf::CharacterHandle::Self *)a2); }
     char * getName(gameswf::CharacterHandle::Self *self);
     gameswf::CharacterHandle::Self * getTarget(gameswf::CharacterHandle::Self *self, gameswf::CharacterHandle::Self *a2);
     gameswf::CharacterHandle::Self * getParent(gameswf::CharacterHandle::Self *self, gameswf::CharacterHandle::Self *a2);
@@ -59837,7 +59838,7 @@ int sub_78DC40(int a1, int a2);
 int sub_793360(int a1);
 void sub_7933D0(int a1, gameswf::Self *a2, void (*a3)(const gameswf::ASNativeEventState::Self *), int a4, int a5, int a6);
 void sub_793580(int a1, gameswf::Self *a2, void (*a3)(const gameswf::ASNativeEventState::Self *), gameswf::CharacterHandle::Self *a4, int a5);
-void sub_793610(int a1, gameswf::Self *a2, void (*a3)(const gameswf::ASNativeEventState::Self *), int a4);
+void sub_793610(int a1, gameswf::Self *a2, void (*a3)(const gameswf::ASNativeEventState::Self *), int a4, int a5);
 int sub_7937A0(int a1, gameswf::Self *a2, void (*a3)(const gameswf::ASNativeEventState::Self *), gameswf::CharacterHandle::Self *a4);
 int sub_793820(int a1, int a2);
 int sub_793860(int a1);
@@ -88220,7 +88221,7 @@ namespace gameswf { namespace CharacterHandle {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, gameswf::CharacterHandle::Self *>::value && g4_can_pass<A2, gameswf::String::Self *>::value && g4_can_pass<A3, gameswf::Self *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline uint32_t * dispatchEvent(A1 a1, A2 a2, A3 a3, A4 a4) { return gameswf::CharacterHandle::dispatchEvent(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), g4_arg_cast<gameswf::String::Self *>(a2), g4_arg_cast<gameswf::Self *>(a3), g4_arg_cast<int>(a4)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::CharacterHandle::Self *>::value)), int>::type = 0> inline int getCharacter(A1 a1) { return gameswf::CharacterHandle::getCharacter(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::CharacterHandle::Self *>::value && g4_can_pass<A2, int>::value) || (g4_can_pass<A1, gameswf::CharacterHandle::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline int gotoAndStop(A1 a1, A2 a2) { return gameswf::CharacterHandle::gotoAndStop(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::CharacterHandle::Self *>::value && g4_can_pass<A2, gameswf::Character::Self *>::value) || (g4_can_pass<A1, gameswf::CharacterHandle::Self *>::value && g4_can_pass<A2, gameswf::Self **>::value)), int>::type = 0> inline int opAssign(A1 a1, A2 a2) { return gameswf::CharacterHandle::opAssign(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), g4_arg_cast<gameswf::Character::Self *>(a2)); }
+  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::CharacterHandle::Self *>::value && g4_can_pass<A2, gameswf::Character::Self *>::value) || (g4_can_pass<A1, gameswf::CharacterHandle::Self *>::value && g4_can_pass<A2, gameswf::CharacterHandle::Self *>::value) || (g4_can_pass<A1, gameswf::CharacterHandle::Self *>::value && g4_can_pass<A2, gameswf::Self **>::value)), int>::type = 0> inline int opAssign(A1 a1, A2 a2) { if constexpr (std::is_convertible<A2, gameswf::CharacterHandle::Self *>::value || std::is_convertible<A2, gameswf::Self **>::value) { gameswf::CharacterHandle::opAssign(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), (gameswf::CharacterHandle::Self *)a2); return 0; } else { return gameswf::CharacterHandle::opAssign(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), g4_arg_cast<gameswf::Character::Self *>(a2)); } }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::CharacterHandle::Self *>::value && g4_can_pass<A2, const gameswf::String::Self *>::value)), int>::type = 0> inline int setText(A1 a1, A2 a2) { return gameswf::CharacterHandle::setText(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), g4_arg_cast<const gameswf::String::Self *>(a2)); }
 } }
 namespace gameswf { namespace CustomArraySorter {

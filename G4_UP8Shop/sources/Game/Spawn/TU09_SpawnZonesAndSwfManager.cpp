@@ -21076,7 +21076,7 @@ int * sub_733680(long double a1, int a2, int a3)
         {
           gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v13, nullptr);
           v6 = v13;
-          gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v12);
+          gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v12, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)result), (char *)"Circle_mc", (gameswf::CharacterHandle::Self *)v13);
           gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v13);
           if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v12) != 0 )
           {

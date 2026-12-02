@@ -2107,7 +2107,7 @@ void sub_C1ECB0(int a1)
     if ( *v2 != nullptr )
     {
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v35, nullptr);
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v34);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v34, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v2), (char *)"menu_moga", (gameswf::CharacterHandle::Self *)v35);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v35);
       if ( (uint8_t)gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v34) != 0 )
       {

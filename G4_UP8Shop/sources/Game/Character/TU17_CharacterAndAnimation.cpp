@@ -77101,7 +77101,7 @@ LABEL_26:
       sub_733A60(v6, 1u);
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v30, nullptr);
       v20 = (gameswf::Self *)"EnterCar_mc";
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v29);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v29, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v6, 1u)), (char *)v20, (gameswf::CharacterHandle::Self *)v30);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v30);
       v31[0] = 1;
       v31[1] = 0;

@@ -519,8 +519,9 @@ bool gameswf::CharacterHandle::opEq(gameswf::CharacterHandle::Self *self, const 
 // Function: gameswf::CharacterHandle::opAssign  (binary VA: 0x1083620)
 // Original: gameswf::CharacterHandle::operator=
 // ----------------------------------------------------------------------------
-void gameswf::CharacterHandle::opAssign(gameswf::CharacterHandle::Self *a1, gameswf::Self **a2)
+void gameswf::CharacterHandle::opAssign(gameswf::CharacterHandle::Self *a1, gameswf::CharacterHandle::Self *a2_handle)
 {
+  gameswf::Self **a2 = (gameswf::Self **)a2_handle;
   gameswf::CharacterHandle::Self *v2;
   gameswf::RefCounted::Self *Character;
   gameswf::Self *WeakProxy;
