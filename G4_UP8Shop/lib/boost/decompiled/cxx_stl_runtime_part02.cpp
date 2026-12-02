@@ -12621,8 +12621,11 @@ int sub_19225E0(uint32_t *a1)
 // Function: sub_1922640  (binary VA: 0x1922640)
 // Original: sub_1922640
 // ----------------------------------------------------------------------------
-uint32_t * sub_1922640(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a6, int *a7, int a8, int a9, int a10, int a11, uint32_t *a12)
+uint32_t * sub_1922640(uint32_t *a1, int a2, uint32_t *g4_p3, int g4_p4, int g4_p5, int g4_p6, int *a7, int a8, int a9, int a10, int a11, uint32_t *a12)
 {
+  // istreambuf_iterator pairs (sbuf, cached char) are taken by address below; keep each pair contiguous
+  int g4_itb[2] = { (int)(uintptr_t)g4_p3, g4_p4 }, g4_ite[2] = { g4_p5, g4_p6 };
+  uint32_t *&a3 = *reinterpret_cast<uint32_t **>(&g4_itb[0]); int &a4 = g4_itb[1]; int &a5 = g4_ite[0]; int &a6 = g4_ite[1];
   int v12;
   int v13;
   int i;
@@ -12748,8 +12751,11 @@ uint32_t * sub_19227E0(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a
 // Function: sub_19228F0  (binary VA: 0x19228f0)
 // Original: sub_19228F0
 // ----------------------------------------------------------------------------
-uint32_t * sub_19228F0(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a6, int a7, uint32_t *a8, int a9)
+uint32_t * sub_19228F0(uint32_t *a1, int a2, uint32_t *g4_p3, int g4_p4, int g4_p5, int g4_p6, int a7, uint32_t *a8, int a9)
 {
+  // istreambuf_iterator pairs (sbuf, cached char) are taken by address below; keep each pair contiguous
+  int g4_itb[2] = { (int)(uintptr_t)g4_p3, g4_p4 }, g4_ite[2] = { g4_p5, g4_p6 };
+  uint32_t *&a3 = *reinterpret_cast<uint32_t **>(&g4_itb[0]); int &a4 = g4_itb[1]; int &a5 = g4_ite[0]; int &a6 = g4_ite[1];
   int v9;
   int *v10;
   int i;
@@ -13262,8 +13268,11 @@ LABEL_39:
 // Function: sub_1923580  (binary VA: 0x1923580)
 // Original: sub_1923580
 // ----------------------------------------------------------------------------
-uint32_t * sub_1923580(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a6, int a7, uint32_t *a8, int a9)
+uint32_t * sub_1923580(uint32_t *a1, int a2, uint32_t *g4_p3, int g4_p4, int g4_p5, int g4_p6, int a7, uint32_t *a8, int a9)
 {
+  // istreambuf_iterator pairs (sbuf, cached char) are taken by address below; keep each pair contiguous
+  int g4_itb[2] = { (int)(uintptr_t)g4_p3, g4_p4 }, g4_ite[2] = { g4_p5, g4_p6 };
+  uint32_t *&a3 = *reinterpret_cast<uint32_t **>(&g4_itb[0]); int &a4 = g4_itb[1]; int &a5 = g4_ite[0]; int &a6 = g4_ite[1];
   int v9;
   int *v10;
   int i;
@@ -13883,8 +13892,11 @@ uint32_t * sub_1924430(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a
 // Function: sub_1924580  (binary VA: 0x1924580)
 // Original: sub_1924580
 // ----------------------------------------------------------------------------
-uint32_t * sub_1924580(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a6, int *a7, int a8, int a9, int a10, uint32_t *a11)
+uint32_t * sub_1924580(uint32_t *a1, int a2, uint32_t *g4_p3, int g4_p4, int g4_p5, int g4_p6, int *a7, int a8, int a9, int a10, uint32_t *a11)
 {
+  // istreambuf_iterator pairs (sbuf, cached char) are taken by address below; keep each pair contiguous
+  int g4_itb[2] = { (int)(uintptr_t)g4_p3, g4_p4 }, g4_ite[2] = { g4_p5, g4_p6 };
+  uint32_t *&a3 = *reinterpret_cast<uint32_t **>(&g4_itb[0]); int &a4 = g4_itb[1]; int &a5 = g4_ite[0]; int &a6 = g4_ite[1];
   int *v11;
   void *v12;
   char v13; // si
@@ -14082,8 +14094,11 @@ LABEL_3:
 // Function: sub_1924850  (binary VA: 0x1924850)
 // Original: sub_1924850
 // ----------------------------------------------------------------------------
-uint32_t * sub_1924850(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a6, int a7, uint32_t *a8, int *a9, char *s)
+uint32_t * sub_1924850(uint32_t *a1, int a2, uint32_t *g4_p3, int g4_p4, int g4_p5, int g4_p6, int a7, uint32_t *a8, int *a9, char *s)
 {
+  // istreambuf_iterator pairs (sbuf, cached char) are taken by address below; keep each pair contiguous
+  int g4_itb[2] = { (int)(uintptr_t)g4_p3, g4_p4 }, g4_ite[2] = { g4_p5, g4_p6 };
+  uint32_t *&a3 = *reinterpret_cast<uint32_t **>(&g4_itb[0]); int &a4 = g4_itb[1]; int &a5 = g4_ite[0]; int &a6 = g4_ite[1];
   size_t v10;
   int v11;
   uint8_t *v12;
@@ -14679,8 +14694,11 @@ uint32_t * sub_1925A00(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a
 // Function: sub_1925AC0  (binary VA: 0x1925ac0)
 // Original: sub_1925AC0
 // ----------------------------------------------------------------------------
-uint32_t * sub_1925AC0(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a6, unsigned int *a7, int a8, unsigned int a9, int a10, uint32_t *a11)
+uint32_t * sub_1925AC0(uint32_t *a1, int a2, uint32_t *g4_p3, int g4_p4, int g4_p5, int g4_p6, unsigned int *a7, int a8, unsigned int a9, int a10, uint32_t *a11)
 {
+  // istreambuf_iterator pairs (sbuf, cached char) are taken by address below; keep each pair contiguous
+  int g4_itb[2] = { (int)(uintptr_t)g4_p3, g4_p4 }, g4_ite[2] = { g4_p5, g4_p6 };
+  uint32_t *&a3 = *reinterpret_cast<uint32_t **>(&g4_itb[0]); int &a4 = g4_itb[1]; int &a5 = g4_ite[0]; int &a6 = g4_ite[1];
   void *v11;
   char v12; // si
   unsigned int v13;
@@ -15055,8 +15073,11 @@ uint32_t * sub_1926010(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a
 // Function: sub_19261D0  (binary VA: 0x19261d0)
 // Original: sub_19261D0
 // ----------------------------------------------------------------------------
-uint32_t * sub_19261D0(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a6, int a7, uint32_t *a8, uint32_t *a9)
+uint32_t * sub_19261D0(uint32_t *a1, int a2, uint32_t *g4_p3, int g4_p4, int g4_p5, int g4_p6, int a7, uint32_t *a8, uint32_t *a9)
 {
+  // istreambuf_iterator pairs (sbuf, cached char) are taken by address below; keep each pair contiguous
+  int g4_itb[2] = { (int)(uintptr_t)g4_p3, g4_p4 }, g4_ite[2] = { g4_p5, g4_p6 };
+  uint32_t *&a3 = *reinterpret_cast<uint32_t **>(&g4_itb[0]); int &a4 = g4_itb[1]; int &a5 = g4_ite[0]; int &a6 = g4_ite[1];
   uint32_t *v9;
   int *v10;
   int v11;
@@ -15757,8 +15778,11 @@ uint32_t * sub_1926ED0(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a
 // Function: sub_1927040  (binary VA: 0x1927040)
 // Original: sub_1927040
 // ----------------------------------------------------------------------------
-uint32_t * sub_1927040(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a6, int a7, int a8, int a9)
+uint32_t * sub_1927040(uint32_t *a1, int a2, uint32_t *g4_p3, int g4_p4, int g4_p5, int g4_p6, int a7, int a8, int a9)
 {
+  // istreambuf_iterator pairs (sbuf, cached char) are taken by address below; keep each pair contiguous
+  int g4_itb[2] = { (int)(uintptr_t)g4_p3, g4_p4 }, g4_ite[2] = { g4_p5, g4_p6 };
+  uint32_t *&a3 = *reinterpret_cast<uint32_t **>(&g4_itb[0]); int &a4 = g4_itb[1]; int &a5 = g4_ite[0]; int &a6 = g4_ite[1];
   uint32_t *v9;
   int v10;
   char *v11;
@@ -15800,8 +15824,11 @@ uint32_t * sub_1927040(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a
 // Function: sub_19271B0  (binary VA: 0x19271b0)
 // Original: sub_19271B0
 // ----------------------------------------------------------------------------
-uint32_t * sub_19271B0(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a6, int a7, int a8, int a9)
+uint32_t * sub_19271B0(uint32_t *a1, int a2, uint32_t *g4_p3, int g4_p4, int g4_p5, int g4_p6, int a7, int a8, int a9)
 {
+  // istreambuf_iterator pairs (sbuf, cached char) are taken by address below; keep each pair contiguous
+  int g4_itb[2] = { (int)(uintptr_t)g4_p3, g4_p4 }, g4_ite[2] = { g4_p5, g4_p6 };
+  uint32_t *&a3 = *reinterpret_cast<uint32_t **>(&g4_itb[0]); int &a4 = g4_itb[1]; int &a5 = g4_ite[0]; int &a6 = g4_ite[1];
   uint32_t *v9;
   int v10;
   char *v11;
@@ -15843,8 +15870,11 @@ uint32_t * sub_19271B0(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a
 // Function: sub_1927320  (binary VA: 0x1927320)
 // Original: sub_1927320
 // ----------------------------------------------------------------------------
-uint32_t * sub_1927320(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a6, int a7, uint32_t *a8, int *a9)
+uint32_t * sub_1927320(uint32_t *a1, int a2, uint32_t *g4_p3, int g4_p4, int g4_p5, int g4_p6, int a7, uint32_t *a8, int *a9)
 {
+  // istreambuf_iterator pairs (sbuf, cached char) are taken by address below; keep each pair contiguous
+  int g4_itb[2] = { (int)(uintptr_t)g4_p3, g4_p4 }, g4_ite[2] = { g4_p5, g4_p6 };
+  uint32_t *&a3 = *reinterpret_cast<uint32_t **>(&g4_itb[0]); int &a4 = g4_itb[1]; int &a5 = g4_ite[0]; int &a6 = g4_ite[1];
   int v9;
   int *v10;
   int v11;
@@ -16309,8 +16339,11 @@ uint32_t * sub_1927BF0(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a
 // Function: sub_1927C50  (binary VA: 0x1927c50)
 // Original: sub_1927C50
 // ----------------------------------------------------------------------------
-uint32_t * sub_1927C50(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a6, int a7, int *a8, uint8_t *a9)
+uint32_t * sub_1927C50(uint32_t *a1, int a2, uint32_t *g4_p3, int g4_p4, int g4_p5, int g4_p6, int a7, int *a8, uint8_t *a9)
 {
+  // istreambuf_iterator pairs (sbuf, cached char) are taken by address below; keep each pair contiguous
+  int g4_itb[2] = { (int)(uintptr_t)g4_p3, g4_p4 }, g4_ite[2] = { g4_p5, g4_p6 };
+  uint32_t *&a3 = *reinterpret_cast<uint32_t **>(&g4_itb[0]); int &a4 = g4_itb[1]; int &a5 = g4_ite[0]; int &a6 = g4_ite[1];
   int v9;
   int *v10;
   char v11; // si
@@ -16506,8 +16539,11 @@ LABEL_5:
 // Function: sub_1928070  (binary VA: 0x1928070)
 // Original: sub_1928070
 // ----------------------------------------------------------------------------
-uint32_t * sub_1928070(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a6, int a7, uint32_t *a8, uint16_t *a9)
+uint32_t * sub_1928070(uint32_t *a1, int a2, uint32_t *g4_p3, int g4_p4, int g4_p5, int g4_p6, int a7, uint32_t *a8, uint16_t *a9)
 {
+  // istreambuf_iterator pairs (sbuf, cached char) are taken by address below; keep each pair contiguous
+  int g4_itb[2] = { (int)(uintptr_t)g4_p3, g4_p4 }, g4_ite[2] = { g4_p5, g4_p6 };
+  uint32_t *&a3 = *reinterpret_cast<uint32_t **>(&g4_itb[0]); int &a4 = g4_itb[1]; int &a5 = g4_ite[0]; int &a6 = g4_ite[1];
   int v9;
   int *v10;
   int v11;
@@ -16970,8 +17006,11 @@ uint32_t * sub_1928980(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a
 // Function: sub_19289E0  (binary VA: 0x19289e0)
 // Original: sub_19289E0
 // ----------------------------------------------------------------------------
-uint32_t * sub_19289E0(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a6, int a7, uint32_t *a8, int *a9)
+uint32_t * sub_19289E0(uint32_t *a1, int a2, uint32_t *g4_p3, int g4_p4, int g4_p5, int g4_p6, int a7, uint32_t *a8, int *a9)
 {
+  // istreambuf_iterator pairs (sbuf, cached char) are taken by address below; keep each pair contiguous
+  int g4_itb[2] = { (int)(uintptr_t)g4_p3, g4_p4 }, g4_ite[2] = { g4_p5, g4_p6 };
+  uint32_t *&a3 = *reinterpret_cast<uint32_t **>(&g4_itb[0]); int &a4 = g4_itb[1]; int &a5 = g4_ite[0]; int &a6 = g4_ite[1];
   int v9;
   int *v10;
   int v11;
@@ -17434,8 +17473,11 @@ uint32_t * sub_1929270(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a
 // Function: sub_19292D0  (binary VA: 0x19292d0)
 // Original: sub_19292D0
 // ----------------------------------------------------------------------------
-uint32_t * sub_19292D0(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a6, int a7, uint32_t *a8, int *a9)
+uint32_t * sub_19292D0(uint32_t *a1, int a2, uint32_t *g4_p3, int g4_p4, int g4_p5, int g4_p6, int a7, uint32_t *a8, int *a9)
 {
+  // istreambuf_iterator pairs (sbuf, cached char) are taken by address below; keep each pair contiguous
+  int g4_itb[2] = { (int)(uintptr_t)g4_p3, g4_p4 }, g4_ite[2] = { g4_p5, g4_p6 };
+  uint32_t *&a3 = *reinterpret_cast<uint32_t **>(&g4_itb[0]); int &a4 = g4_itb[1]; int &a5 = g4_ite[0]; int &a6 = g4_ite[1];
   int v9;
   int *v10;
   int v11;
@@ -17932,8 +17974,11 @@ uint32_t * sub_1929C10(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a
 // Function: sub_1929C70  (binary VA: 0x1929c70)
 // Original: sub_1929C70
 // ----------------------------------------------------------------------------
-uint32_t * sub_1929C70(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a6, int a7, uint32_t *a8, int *a9)
+uint32_t * sub_1929C70(uint32_t *a1, int a2, uint32_t *g4_p3, int g4_p4, int g4_p5, int g4_p6, int a7, uint32_t *a8, int *a9)
 {
+  // istreambuf_iterator pairs (sbuf, cached char) are taken by address below; keep each pair contiguous
+  int g4_itb[2] = { (int)(uintptr_t)g4_p3, g4_p4 }, g4_ite[2] = { g4_p5, g4_p6 };
+  uint32_t *&a3 = *reinterpret_cast<uint32_t **>(&g4_itb[0]); int &a4 = g4_itb[1]; int &a5 = g4_ite[0]; int &a6 = g4_ite[1];
   int v9;
   int *v10;
   int v11;
@@ -18490,8 +18535,11 @@ uint32_t * sub_192A750(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a
 // Function: sub_192A7B0  (binary VA: 0x192a7b0)
 // Original: sub_192A7B0
 // ----------------------------------------------------------------------------
-uint32_t * sub_192A7B0(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a6, int a7, uint32_t *a8, uint32_t *a9)
+uint32_t * sub_192A7B0(uint32_t *a1, int a2, uint32_t *g4_p3, int g4_p4, int g4_p5, int g4_p6, int a7, uint32_t *a8, uint32_t *a9)
 {
+  // istreambuf_iterator pairs (sbuf, cached char) are taken by address below; keep each pair contiguous
+  int g4_itb[2] = { (int)(uintptr_t)g4_p3, g4_p4 }, g4_ite[2] = { g4_p5, g4_p6 };
+  uint32_t *&a3 = *reinterpret_cast<uint32_t **>(&g4_itb[0]); int &a4 = g4_itb[1]; int &a5 = g4_ite[0]; int &a6 = g4_ite[1];
   int v9;
   int *v10;
   int v11;
