@@ -10338,7 +10338,7 @@ LABEL_74:
     v44 = v36;
     g4_std::string::construct_copy(v61, &v58[1]);
     v61[1] = 0;
-    sub_AA29F0(v44, v61);
+    sub_AA29F0(&v57, (uint32_t *)(uintptr_t)(a1 + 28), (int)(uintptr_t)(v44), (int)(uintptr_t)(v61));
     g4_std::string::Destroy(v61);
     v36 = v57;
 LABEL_67:
