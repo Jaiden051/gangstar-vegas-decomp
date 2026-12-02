@@ -18555,7 +18555,7 @@ int glitch::scene::SGetSceneNodesFromTypeTraversal::traverse(
         v9 = *((glitch::scene::ISceneNode::Self **)v10 + 53);
       }
       while ( v9 != (glitch::scene::ISceneNode::Self *)((char *)v10 + 212) );
-      if ( v37 == v10 )
+      if ( a2 == v10 )
         break;
       while ( 1 )
       {
@@ -18563,7 +18563,7 @@ int glitch::scene::SGetSceneNodesFromTypeTraversal::traverse(
         v10 = *((glitch::scene::ISceneNode::Self **)v10 + 52);
         if ( v9 != (glitch::scene::ISceneNode::Self *)((char *)v10 + 212) )
           break;
-        if ( v37 == v10 )
+        if ( a2 == v10 )
           return v38;
       }
     }
