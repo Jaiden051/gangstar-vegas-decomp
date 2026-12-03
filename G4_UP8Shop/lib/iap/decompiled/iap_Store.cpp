@@ -1015,10 +1015,10 @@ iap::Store::Self * iap::Store::Construct(iap::Store::Self *self)
   *((uint32_t *)self + 3) = 0;
   *((uint32_t *)self + 4) = 0;
   *((uint32_t *)self + 5) = 0;
-  glwebtools::SecureString::Set((unsigned int (*)[2])((unsigned int *)self + 3), nullptr, 0);
+  glwebtools::SecureString::Set((unsigned int (*)[2])((char *)self + 24), nullptr, 0);
   *((uint32_t *)self + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
   *((uint32_t *)self + 13) = (uint32_t)(uintptr_t)(&dword_213B814);
-  glwebtools::SecureString::Set((unsigned int (*)[2])((unsigned int *)self + 5), nullptr, 0);
+  glwebtools::SecureString::Set((unsigned int (*)[2])((char *)self + 40), nullptr, 0);
   *((uint32_t *)self + 17) = (uint32_t)(uintptr_t)(&dword_213B814);
   *((uint32_t *)self + 18) = (uint32_t)(uintptr_t)(&dword_213B814);
   *((uint32_t *)self + 14) = 0;
@@ -1039,7 +1039,7 @@ iap::Store::Self * iap::Store::Construct(iap::Store::Self *self)
   *((uint32_t *)self + 24) = (uint32_t)(uintptr_t)((char *)self + 92);
   *((uint32_t *)self + 28) = (uint32_t)(uintptr_t)((char *)self + 104);
   *((uint32_t *)self + 29) = (uint32_t)(uintptr_t)((char *)self + 104);
-  result = (iap::Store::Self *)glwebtools::SecureString::Set((unsigned int (*)[2])((unsigned int *)self + 17), nullptr, 0);
+  result = (iap::Store::Self *)glwebtools::SecureString::Set((unsigned int (*)[2])((char *)self + 136), nullptr, 0);
   *((uint8_t *)self + 152) = 0;
   *((uint8_t *)self + 153) = 0;
   *((uint32_t *)self + 39) = 51934;
@@ -4204,7 +4204,7 @@ void iap::Store::Destroy(iap::Store::Self *self)
   {
     g4_std::string::Rep::M_destroy((void *)(v2 - 12));
   }
-  glwebtools::SecureString::Set((unsigned int (*)[2])((unsigned int *)self + 17), nullptr, 0);
+  glwebtools::SecureString::Set((unsigned int (*)[2])((char *)self + 136), nullptr, 0);
   v3 = *((uint32_t *)self + 37);
   if ( (uint32_t *)(v3 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v3 - 4), 0xFFFFFFFF) <= 0 )
@@ -4385,7 +4385,7 @@ void iap::Store::Destroy(iap::Store::Self *self)
   {
     g4_std::string::Rep::M_destroy((void *)(v24 - 12));
   }
-  glwebtools::SecureString::Set((unsigned int (*)[2])((unsigned int *)v1 + 5), nullptr, 0);
+  glwebtools::SecureString::Set((unsigned int (*)[2])((char *)v1 + 40), nullptr, 0);
   v25 = *((uint32_t *)v1 + 13);
   if ( (uint32_t *)(v25 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v25 - 4), 0xFFFFFFFF) <= 0 )
@@ -4398,7 +4398,7 @@ void iap::Store::Destroy(iap::Store::Self *self)
   {
     g4_std::string::Rep::M_destroy((void *)(v26 - 12));
   }
-  glwebtools::SecureString::Set((unsigned int (*)[2])((unsigned int *)v1 + 3), nullptr, 0);
+  glwebtools::SecureString::Set((unsigned int (*)[2])((char *)v1 + 24), nullptr, 0);
   v27 = *((uint32_t *)v1 + 9);
   if ( (uint32_t *)(v27 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v27 - 4), 0xFFFFFFFF) <= 0 )
