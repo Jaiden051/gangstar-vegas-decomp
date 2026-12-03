@@ -8471,6 +8471,7 @@ extern uint32_t off_2062008; // 0x2062008
 extern uint32_t off_2062028; // 0x2062028
 extern uint32_t off_2062048; // 0x2062048
 extern uint32_t off_2062068; // 0x2062068
+extern uint32_t off_2062168; // 0x2062168
 extern uint32_t off_2062268; // 0x2062268
 extern uint32_t off_2062328; // 0x2062328
 extern uint32_t off_2062388; // 0x2062388
