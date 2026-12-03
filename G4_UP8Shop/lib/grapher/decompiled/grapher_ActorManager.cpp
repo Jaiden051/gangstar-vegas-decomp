@@ -3628,7 +3628,7 @@ LABEL_16:
       while ( pugi::xml_node::child(v68) != -1 )
       {
         v63[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-        if ( (uint8_t)grapher::GetAttr((int)(uintptr_t)(v63), (char)(uintptr_t)(v68)[0], (glf::Self *)"Name") != 0 )
+        if ( (uint8_t)grapher::GetAttr((int)(uintptr_t)(v63), (int)(v68)[0], (glf::Self *)"Name") != 0 )
         {
           if ( v70 == v71 )
           {
