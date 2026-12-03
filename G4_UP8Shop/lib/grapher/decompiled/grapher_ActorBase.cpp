@@ -3993,6 +3993,7 @@ void grapher::ActorBase::AddProperty(int a1, int a2, void **a3, grapher::ActorVa
     if ( v8 != 0 )
     {
       v24 = v8 + 52;
+      v23 = v8 + 52;
       v9 = *(uint32_t *)(*(uint32_t *)(a1 + 48) + 56);
       if ( v9 == 0 )
         goto LABEL_18;
@@ -4037,7 +4038,7 @@ LABEL_12:
 LABEL_18:
         g4_std::string::construct_copy(v26, a3);
         v26[1] = 0;
-        g4_std::Rb_tree_string_pair_string_const_b7b5a6::M_insert_unique(&v25);
+        g4_std::Rb_tree_string_pair_string_const_b7b5a6::M_insert_unique((int *)&v25, (uint32_t *)(uintptr_t)(v8 + 48), (int)v23, (int)(uintptr_t)v26);
         v23 = v25;
         v19 = (void *)(v26[0] - 12);
         if ( (uint32_t *)(v26[0] - 12) != dword_213B808
