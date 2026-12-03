@@ -479,8 +479,8 @@ namespace glitch {
       static inline int getBillboardType(A a) { return getBillboardType(g4_arg_cast<CBillboardSceneNode *>(a)); }
       template <typename A, typename std::enable_if<!std::is_convertible<A, CBillboardSceneNode *>::value, int>::type = 0>
       static inline int getBillboardOrientation(A a) { return getBillboardOrientation(g4_arg_cast<CBillboardSceneNode *>(a)); }
-      template <typename... A> static inline int Construct(A...) { return 0; }
-      template <typename... A> static inline void (**Construct_vf(A...))() { return nullptr; }
+      template <typename P, typename A2, typename A3, typename A4> static inline int Construct(P p, A2 a2, A3 a3, A4 a4) { return Construct((glitch::scene::ISceneNode::Self *)(uintptr_t)p, (int *)(uintptr_t)a2, (uint32_t *)(uintptr_t)a3, (int)(uintptr_t)a4); }
+      template <typename P, typename A2, typename A3> static inline int Construct(P p, A2 a2, A3 a3) { Construct_vf((glitch::scene::ISceneNode::Self *)(uintptr_t)p, (uint32_t *)(uintptr_t)a2, (int)(uintptr_t)a3); return 0; }
       static int getType();
       static int computeBoundingBox(CBillboardSceneNode *self);
       static char *getTransformedBoundingBox(CBillboardSceneNode *self);
@@ -500,8 +500,10 @@ namespace glitch {
       static int computeBoundingBox(glitch::scene::ISceneNode::Self *a1, float *a2);
       static int Construct(glitch::scene::ISceneNode::Self *a1, int *a2, uint32_t *a3, int a4);
       static int (**Construct_vf(glitch::scene::ISceneNode::Self *a1, int *a2, int a3))(glitch::scene::ISceneNode::Self *);
-      template <typename... A> static inline int Construct(A...) { return 0; }
-      template <typename... A> static inline int (**Construct_vf(A...))() { return nullptr; }
+      // base-object ctor (VTT, db, SNode*) and complete-object ctor (db, SNode*): forward any arg types
+      template <typename P, typename A2, typename A3, typename A4> static inline int Construct(P p, A2 a2, A3 a3, A4 a4) { return Construct((glitch::scene::ISceneNode::Self *)(uintptr_t)p, (int *)(uintptr_t)a2, (uint32_t *)(uintptr_t)a3, (int)(uintptr_t)a4); }
+      template <typename P, typename A2, typename A3> static inline int Construct(P p, A2 a2, A3 a3) { Construct_vf((glitch::scene::ISceneNode::Self *)(uintptr_t)p, (int *)(uintptr_t)a2, (int)(uintptr_t)a3); return 0; }
+      template <typename P, typename A2, typename A3> static inline int (**Construct_vf(P p, A2 a2, A3 a3))(glitch::scene::ISceneNode::Self *) { return Construct_vf((glitch::scene::ISceneNode::Self *)(uintptr_t)p, (int *)(uintptr_t)a2, (int)(uintptr_t)a3); }
       static int getType();
       static void *getUID(Self *self);
       static void *getScopeID(Self *self);
@@ -62105,7 +62107,7 @@ int sub_85BD60(int a1, int a2);
 void sub_85BD90(uint8_t *a1);
 int sub_85BDC0(int a1);
 int sub_85BEC0(int a1);
-int sub_85BFE0(int a1);
+int sub_85BFE0(int a1, int a2, int a3, int a4, int a5);
 int sub_85C040(uint32_t *a1);
 int sub_85C050(uint32_t *a1);
 int sub_85C0E0(int a1);
@@ -63127,8 +63129,8 @@ char sub_8B3AD0(glitch::video::CMaterialRenderer::Self **a1, glitch::video::CMat
 float * sub_8B3E70(float *a1, float *a2);
 int sub_8B3F60(int a1);
 int sub_8B3FA0(int a1);
-glitch::collada::CColladaFactory::Self * sub_8B3FF0(glitch::collada::CColladaFactory::Self *a1);
-int sub_8B4040(int a1);
+glitch::collada::CColladaFactory::Self * sub_8B3FF0(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
+int sub_8B4040(int a1, int a2, int a3, int a4, int a5);
 int sub_8B40A0(int a1);
 int sub_8B40D0(int a1);
 int sub_8B4100(int a1, int a2, int a3, int a4);
