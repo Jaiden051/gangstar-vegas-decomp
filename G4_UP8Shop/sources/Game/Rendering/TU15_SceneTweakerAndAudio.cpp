@@ -94397,7 +94397,7 @@ LABEL_49:
       if ( v266 != nullptr )
         sub_8B1B00(v266);
       v163 = *(uint32_t *)(v212 + 4) + 4;
-      glitch::video::CMaterialVertexAttributeMap::allocate(&v267);
+      glitch::video::CMaterialVertexAttributeMap::allocate(&v267, (glitch::video::CMaterialVertexAttributeMap::Self **)(uintptr_t)v163, (const boost::intrusive_ptr<glitch::video::CVertexStreams::Self const> *)&v266);
       v29 = v267;
       if ( v267 != nullptr )
         sub_8B1B00(v267);

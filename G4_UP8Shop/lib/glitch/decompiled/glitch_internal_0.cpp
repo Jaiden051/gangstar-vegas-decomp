@@ -6818,7 +6818,7 @@ LABEL_51:
   sub_8B1B00((volatile int32_t *)v68);
   v103 = &v91;
   v102 = *(uint32_t *)(a2 + 8) + 4;
-  glitch::video::CMaterialVertexAttributeMap::allocate(&v92);
+  glitch::video::CMaterialVertexAttributeMap::allocate(&v92, (glitch::video::CMaterialVertexAttributeMap::Self **)(uintptr_t)v102, (const boost::intrusive_ptr<glitch::video::CVertexStreams::Self const> *)v103);
   v42 = v92;
   if ( v92 != nullptr )
   {

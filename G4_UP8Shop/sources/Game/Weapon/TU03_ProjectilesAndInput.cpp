@@ -92768,7 +92768,7 @@ LABEL_16:
       glf::Task::Wait((glf::Task::Self *)v105, 0);
       glf::Task::Destroy((glf::Task::Self *)v105);
     }
-    glitch::video::CMaterialVertexAttributeMap::allocate(&v86[1]);
+    glitch::video::CMaterialVertexAttributeMap::allocate((volatile int32_t **)&v86[1], (glitch::video::CMaterialVertexAttributeMap::Self **)(uintptr_t)(*(uint32_t *)((uint32_t)(uintptr_t)v92[0] + 8) + 4));
     v10 = *(uint32_t *)&v86[1];
     v11 = v92[0];
     if ( *(uint32_t *)&v86[1] != 0 )
