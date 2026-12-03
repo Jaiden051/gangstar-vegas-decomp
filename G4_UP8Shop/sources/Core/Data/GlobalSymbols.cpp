@@ -52136,6 +52136,7 @@ __asm__(
 );
 __asm__(
   ".globl off_2062068\n  .set off_2062068, g4_rwdata_image + 202888\n"
+  ".globl off_2062168\n  .set off_2062168, g4_rwdata_image + 203144\n"
   ".globl off_2062268\n  .set off_2062268, g4_rwdata_image + 203400\n"
   ".globl off_2062328\n  .set off_2062328, g4_rwdata_image + 203592\n"
   ".globl off_2062388\n  .set off_2062388, g4_rwdata_image + 203688\n"

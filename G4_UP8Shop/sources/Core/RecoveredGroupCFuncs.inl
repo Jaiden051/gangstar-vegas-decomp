@@ -17,6 +17,7 @@ namespace g4_std { namespace string {
 } }
 
 // Local .bss / .data.rel.ro backing storage for Group C recovered functions:
+extern "C" uint32_t *g4r_8be200(uint32_t *, uint32_t *, int32_t, int32_t);
 alignas(8) static uint8_t byte_20D6CF0[8] = {};
 static uint32_t dword_20D6CF8 = 0;
 static uint32_t dword_20D5204 = 0;
@@ -24,7 +25,6 @@ static uint32_t dword_20D5208 = 0;
 static uint8_t byte_20D65F0[24] = {};
 static uint8_t unk_20D5504[16] = {};
 static void *off_204A250 = nullptr;
-static void *off_2062168 = reinterpret_cast<void *>(&sub_8AFBE0);
 static uint8_t g4_bss_20D51CC = 0;
 static uint8_t g4_bss_20D51F0 = 0;
 
@@ -6620,7 +6620,7 @@ volatile int32_t * sub_8A2990(uint32_t *a1, uint32_t *a2)
     sub_5459C0((uint32_t *)((char *)v73 + *(uint32_t *)(*v73 - 12)));
   if ( byte_20D6CF0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6CF0) != 0 )
   {
-    dword_20D6CF8 = (uint32_t)(uintptr_t)off_2062168;
+    dword_20D6CF8 = (uint32_t)(uintptr_t)&off_2062168;
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D6CF0);
     __cxa_atexit((void (*)(void *))sub_8AFBE0, &dword_20D6CF8, &unk_20D1280);
   }
@@ -6660,7 +6660,8 @@ volatile int32_t * sub_8A2990(uint32_t *a1, uint32_t *a2)
   v91 = v72;
   v92 = 0;
   v90 = &v83;
-  g4_std::vector_CCustomSceneManagerTweak_a90dd2::M_insert_aux((int)(uintptr_t)(&v78), (char *)v90, (int *)&v91);
+  // x86 0x8be200 (streaming functor builder): sret &var_4C, functor &var_38, &var_A8, 0.
+  g4r_8be200((uint32_t *)&v78, (uint32_t *)v90, (int32_t)(uintptr_t)v91, v92);
   v9 = nullptr;
   sub_5EDFE0(&v78);
   v79 = v88;
