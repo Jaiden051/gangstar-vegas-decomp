@@ -8663,207 +8663,39 @@ int SimplifiedPN::charToString(SimplifiedPN::Self *self)
 // ----------------------------------------------------------------------------
 int SimplifiedPN::SendMessage(SimplifiedPN::Self *self, std::map<std::string,std::string> *a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, SimplifiedPN::Self *a17, volatile int32_t *a18, volatile int32_t *a19, int (**a20)(int), int a21, int (**a22)(int), int (**a23)(int), int a24, int a25, uint8_t *a26, uint8_t *a27, uint8_t *a28, int a29, int a30, int a31, volatile int32_t *a32, int (**a33)(int), int a34, int a35, int a36, int a37, int a38, int a39, int a40, int a41, int a42, int a43, int a44, int a45, int a46, int a47, int a48, int a49, int a50, int a51, int a52, int a53, int a54, int a55, int a56, int a57, int a58, int a59, int a60, int a61, int16_t a62, int a63, int a64)
 {
-  int v64;
-  ABundle::Self **i;
-  volatile int32_t *v66;
-  volatile int32_t *v67;
-  int v68;
-  volatile int32_t *v69;
-  int v70;
-  char *v71;
-  volatile int32_t *v72;
-  uint32_t v74[55];
-  volatile int32_t *v75;
-  int v76;
-  ABundle::Self **v77;
-  uint8_t *v78;
-  int v79;
-  int v80;
-  size_t v81;
-  char v82;
-  size_t v83;
-  uint8_t *v84;
-
-  v74[0] = 0;
-  if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v74, 65542) == -2 )
+  // Rewritten from x86 0x4dc660. The lift turned the x86 stack frame into ~60
+  // fake params and built the ostringstream through x86 vtables at out-of-object
+  // offsets, which clang optimized into a null deref. Real signature:
+  //   int SendMessage(const std::map<std::string, std::string> &extras, long value, int type)
+  // -> GLGame.SendMessage(Bundle extras, String value, int type).
+  (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a9; (void)a10; (void)a11; (void)a12;
+  (void)a13; (void)a14; (void)a15; (void)a16; (void)a17; (void)a18; (void)a19; (void)a20;
+  (void)a21; (void)a22; (void)a23; (void)a24; (void)a25; (void)a26; (void)a27; (void)a28;
+  (void)a29; (void)a30; (void)a31; (void)a32; (void)a33; (void)a34; (void)a35; (void)a36;
+  (void)a37; (void)a38; (void)a39; (void)a40; (void)a41; (void)a42; (void)a43; (void)a44;
+  (void)a45; (void)a46; (void)a47; (void)a48; (void)a49; (void)a50; (void)a51; (void)a52;
+  (void)a53; (void)a54; (void)a55; (void)a56; (void)a57; (void)a58; (void)a59; (void)a60;
+  (void)a61; (void)a62; (void)a63; (void)a64;
+  uint32_t env[4] = {};
+  bool attached = false;
+  if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, env, 65542) == -2 )  // GetEnv(JNI_VERSION_1_6)
   {
-    G4_VCALL<void>(AndroidOS_JavaVM, 16, v74, 0);
-    v82 = 1;
+    G4_VCALL<void>(AndroidOS_JavaVM, 16, env, 0);                // AttachCurrentThread
+    attached = true;
   }
-  else
-  {
-    v82 = 0;
-  }
-  v64 = ABundle_New();
-  for ( i = *((ABundle::Self ***)self + 3); i != (ABundle::Self **)((char *)self + 4); i = (ABundle::Self **)sub_1904890(v77) )
-  {
-    v77 = i;
-    ABundle_PutString(i[4], i[5], v64);
-  }
-  sub_1900810(&a33);
-  a61 = 0;
-  a62 = 0;
-  a63 = 0;
-  a64 = 0;
-  STACK[0x114] = 0;
-  a33 = (int (**)(int))(&off_20AA2C0);
-  STACK[0x118] = 0;
-  a20 = (int (**)(int))(&off_20AAF2C);
-  *(int (***)(int))((char *)&a20 + (uint32_t)*(&off_20AAF2C - 3)) = (int (**)(int))(&off_20AAF40);
-  a21 = 0;
-  sub_19119D0((char *)&a20 + (uint32_t)(uintptr_t)*(a20 - 3), 0);
-  a22 = (int (**)(int))(&off_20AAEEC);
-  *(int (***)(int))((char *)&a22 + (uint32_t)*(&off_20AAEEC - 3)) = (int (**)(int))(&off_20AAF00);
-  sub_19119D0((char *)&a22 + (uint32_t)(uintptr_t)*(a22 - 3), 0);
-  a20 = (int (**)(int))(&off_20AAF6C);
-  *(int (***)(int))((char *)&a20 + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(&off_20AAF94);
-  a24 = 0;
-  a25 = 0;
-  a26 = nullptr;
-  a27 = nullptr;
-  a28 = nullptr;
-  a29 = 0;
-  a20 = (int (**)(int))(&off_20AAFEC);
-  a33 = (int (**)(int))(&off_20AB014);
-  a22 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
-  a23 = (int (**)(int))(&off_20AB2C8);
-  sub_1903A70(&a30);
-  a31 = 24;
-  a23 = (int (**)(int))(&off_20AADA8);
-  a32 = (volatile int32_t *)&unk_213B814;
-  sub_19119D0(&a33, &a23);
-  g4_std::ostream::op_shl_int(&a22, a2);
-  v66 = (volatile int32_t *)&unk_213B814;
-  a17 = (SimplifiedPN::Self *)&unk_213B814;
-  if ( a28 == nullptr )
-  {
-    g4_std::string::assign_str(&a17, &a32);
-    goto LABEL_23;
-  }
-  if ( a28 > a26 )
-  {
-    if ( a28 == a27 )
-    {
-LABEL_13:
-      a19 = v66;
-      g4_std::string::assign_str(&a17, &a19);
-      v67 = a19 - 3;
-      if ( a19 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(a19 - 1, 0xFFFFFFFF) <= 0 )
-      {
-        v74[53] = (uint32_t)(uintptr_t)(&a15);
-        g4_std::string::Rep::M_destroy((void *)v67);
-      }
-      goto LABEL_23;
-    }
-    if ( a27 != nullptr )
-    {
-      v78 = a27;
-      v83 = a28 - a27;
-      v74[54] = (uint32_t)(uintptr_t)((char *)&a14 + 3);
-      v80 = sub_1938930(a28 - a27, 0);
-      v66 = (volatile int32_t *)(v80 + 12);
-      if ( v83 == 1 )
-      {
-        *(uint8_t *)(v80 + 12) = *v78;
-      }
-      else
-      {
-        memcpy((void *)v66, v78, v83);
-        v66 = (volatile int32_t *)(v80 + 12);
-      }
-      if ( (void *)v80 != &unk_213B808 )
-      {
-        *(uint32_t *)(v80 + 8) = 0;
-        *(uint32_t *)v80 = v83;
-        *(uint8_t *)(v80 + v83 + 12) = 0;
-      }
-      goto LABEL_13;
-    }
-LABEL_31:
-    sub_18FFFD0("basic_string::_S_construct null not valid");
-  }
-  v84 = a27;
-  if ( a26 != a27 )
-  {
-    if ( a27 != nullptr )
-    {
-      v81 = a26 - a27;
-      v74[54] = (uint32_t)(uintptr_t)((char *)&a14 + 2);
-      v68 = sub_1938930(a26 - a27, 0);
-      v66 = (volatile int32_t *)(v68 + 12);
-      if ( v81 == 1 )
-      {
-        *(uint8_t *)(v68 + 12) = *v84;
-LABEL_20:
-        if ( (void *)v68 != &unk_213B808 )
-        {
-          *(uint32_t *)(v68 + 8) = 0;
-          *(uint32_t *)v68 = v81;
-          *((uint8_t *)v66 + v81) = 0;
-        }
-        goto LABEL_22;
-      }
-    }
-    else
-    {
-      if ( a26 != nullptr )
-        goto LABEL_31;
-      v74[54] = (uint32_t)(uintptr_t)((char *)&a14 + 2);
-      v68 = sub_1938930(0, 0);
-      v66 = (volatile int32_t *)(v68 + 12);
-      v81 = 0;
-    }
-    v75 = v66;
-    v79 = v68;
-    memcpy((void *)v66, v84, v81);
-    v68 = v79;
-    v66 = v75;
-    goto LABEL_20;
-  }
-LABEL_22:
-  a18 = v66;
-  g4_std::string::assign_str(&a17, &a18);
-  v69 = a18 - 3;
-  if ( a18 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(a18 - 1, 0xFFFFFFFF) <= 0 )
-  {
-    v74[53] = (uint32_t)(uintptr_t)((char *)&a15 + 1);
-    g4_std::string::Rep::M_destroy((void *)v69);
-  }
-LABEL_23:
-  v76 = SimplifiedPN::charToString(a17);
-  v70 = sub_4C17B0(a16, SimplifiedPN::mClassGLGame, SimplifiedPN::mSendMessage, v64);
-  G4_VCALL<void>(a16, 92, v76);
-  v71 = (char *)a17 - 12;
-  if ( (void *)((char *)a17 - 12) != &unk_213B808
-    && __sync_fetch_and_add((volatile int32_t *)a17 - 1, 0xFFFFFFFF) <= 0 )
-  {
-    v74[53] = (uint32_t)(uintptr_t)((char *)&a15 + 2);
-    g4_std::string::Rep::M_destroy(v71);
-  }
-  a20 = (int (**)(int))(&off_20AAFEC);
-  a33 = (int (**)(int))(&off_20AB014);
-  a22 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
-  a23 = (int (**)(int))(&off_20AADA8);
-  v72 = a32 - 3;
-  if ( a32 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(a32 - 1, 0xFFFFFFFF) <= 0 )
-  {
-    v74[53] = (uint32_t)(uintptr_t)((char *)&a15 + 3);
-    g4_std::string::Rep::M_destroy((void *)v72);
-  }
-  a23 = (int (**)(int))(&off_20AB2C8);
-  sub_1902180(&a30);
-  a20 = (int (**)(int))(&off_20AAF6C);
-  *(int (***)(int))((char *)&a20 + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(&off_20AAF94);
-  a22 = (int (**)(int))(&off_20AAEEC);
-  *(int (***)(int))((char *)&a22 + (uint32_t)*(&off_20AAEEC - 3)) = (int (**)(int))(&off_20AAF00);
-  a20 = (int (**)(int))(&off_20AAF2C);
-  *(int (***)(int))((char *)&a20 + (uint32_t)*(&off_20AAF2C - 3)) = (int (**)(int))(&off_20AAF40);
-  a21 = 0;
-  a33 = (int (**)(int))(&off_20AA2C0);
-  sub_1900B90(&a33);
-  if ( v82 != 0 )
-    G4_VCALL<void>(AndroidOS_JavaVM, 20);
-  return v70;
+  int bundle = ABundle_New();
+  // x86-layout std::map: header at +4, leftmost node at +0xC; node key/value at +0x10/+0x14
+  uint32_t *map = (uint32_t *)self;
+  for ( uint32_t *n = (uint32_t *)(uintptr_t)map[3]; n != map + 1; n = (uint32_t *)(uintptr_t)sub_1904890((int)(uintptr_t)n) )
+    ABundle_PutString((ABundle::Self *)(uintptr_t)n[4], (ABundle::Self *)(uintptr_t)n[5], bundle);
+  char text[24];
+  snprintf(text, sizeof(text), "%ld", (long)(intptr_t)a2);  // ostringstream << value
+  int jtext = SimplifiedPN::charToString((SimplifiedPN::Self *)text);
+  int result = sub_4C17B0((int)env[0], SimplifiedPN::mClassGLGame, SimplifiedPN::mSendMessage, bundle, jtext, a3);
+  G4_VCALL<void>(env[0], 92, jtext);                              // DeleteLocalRef
+  if ( attached )
+    G4_VCALL<void>(AndroidOS_JavaVM, 20);                          // DetachCurrentThread
+  return result;
 }
 
 // ----------------------------------------------------------------------------
