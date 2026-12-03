@@ -525,9 +525,12 @@ glitch::collada::CColladaFactoryWrapperBase::Self * glitch::collada::CColladaFac
 // Function: glitch::collada::CColladaFactoryWrapperBase::createLight  (binary VA: 0xcfbae0)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createLight
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createLight(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createLight(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 16))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 16))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -544,9 +547,12 @@ int glitch::collada::CColladaFactoryWrapperBase::useImageIDAsTextureHashName(int
 // Function: glitch::collada::CColladaFactoryWrapperBase::createImage  (binary VA: 0xcfbb50)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createImage
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createImage(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createImage(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 24))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 24))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -605,9 +611,12 @@ int glitch::collada::CColladaFactoryWrapperBase::getEffectPlatformTechniqueMap(i
 // Function: glitch::collada::CColladaFactoryWrapperBase::createMaterialRenderer  (binary VA: 0xcfbcc0)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createMaterialRenderer
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createMaterialRenderer(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createMaterialRenderer(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 52))(a1);
+  // (sret, this, db, driver, effect, name, techName, root): forward to the wrapped
+  // factory (this+4); the lift had dropped every arg but sret.
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 52))(a1, inner, a3, a4, a5, a6, a7, a8);
   return a1;
 }
 
@@ -615,9 +624,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createMaterialRenderer(int a1, 
 // Function: glitch::collada::CColladaFactoryWrapperBase::createMaterial  (binary VA: 0xcfbd20)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createMaterial
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createMaterial(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createMaterial(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 56))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 56))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -625,9 +637,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createMaterial(int a1, int a2)
 // Function: glitch::collada::CColladaFactoryWrapperBase::createMaterial_eacfbd70  (binary VA: 0xcfbd70)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createMaterial
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createMaterial_eacfbd70(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createMaterial_eacfbd70(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 60))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 60))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -635,9 +650,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createMaterial_eacfbd70(int a1,
 // Function: glitch::collada::CColladaFactoryWrapperBase::createMaterialVertexAttributeMap  (binary VA: 0xcfbdd0)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createMaterialVertexAttributeMap
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createMaterialVertexAttributeMap(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createMaterialVertexAttributeMap(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 64))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 64))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -645,9 +663,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createMaterialVertexAttributeMa
 // Function: glitch::collada::CColladaFactoryWrapperBase::getVertexBufferConfig  (binary VA: 0xcfbe30)
 // Original: glitch::collada::CColladaFactoryWrapperBase::getVertexBufferConfig
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::getVertexBufferConfig(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::getVertexBufferConfig(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 68))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 68))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -655,9 +676,12 @@ int glitch::collada::CColladaFactoryWrapperBase::getVertexBufferConfig(int a1, i
 // Function: glitch::collada::CColladaFactoryWrapperBase::getIndexBufferConfig  (binary VA: 0xcfbe70)
 // Original: glitch::collada::CColladaFactoryWrapperBase::getIndexBufferConfig
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::getIndexBufferConfig(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::getIndexBufferConfig(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 72))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 72))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -665,9 +689,12 @@ int glitch::collada::CColladaFactoryWrapperBase::getIndexBufferConfig(int a1, in
 // Function: glitch::collada::CColladaFactoryWrapperBase::getProcessBufferConfig  (binary VA: 0xcfbeb0)
 // Original: glitch::collada::CColladaFactoryWrapperBase::getProcessBufferConfig
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::getProcessBufferConfig(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::getProcessBufferConfig(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 76))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 76))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -675,9 +702,12 @@ int glitch::collada::CColladaFactoryWrapperBase::getProcessBufferConfig(int a1, 
 // Function: glitch::collada::CColladaFactoryWrapperBase::getProcessBufferConfig_eacfbef0  (binary VA: 0xcfbef0)
 // Original: glitch::collada::CColladaFactoryWrapperBase::getProcessBufferConfig
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::getProcessBufferConfig_eacfbef0(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::getProcessBufferConfig_eacfbef0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 84))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 84))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -696,9 +726,12 @@ int glitch::collada::CColladaFactoryWrapperBase::getResolveExternals(glitch::col
 // Function: glitch::collada::CColladaFactoryWrapperBase::getProcessBufferConfig_eacfbf50  (binary VA: 0xcfbf50)
 // Original: glitch::collada::CColladaFactoryWrapperBase::getProcessBufferConfig
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::getProcessBufferConfig_eacfbf50(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::getProcessBufferConfig_eacfbf50(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 88))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 88))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -764,9 +797,12 @@ int glitch::collada::CColladaFactoryWrapperBase::isOptimizingOutSceneNode(int a1
 // Function: glitch::collada::CColladaFactoryWrapperBase::createGeometry  (binary VA: 0xcfc0b0)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createGeometry
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createGeometry(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createGeometry(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 128))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 128))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -774,9 +810,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createGeometry(int a1, int a2)
 // Function: glitch::collada::CColladaFactoryWrapperBase::createMorph  (binary VA: 0xcfc100)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createMorph
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createMorph(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createMorph(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 132))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 132))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -784,9 +823,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createMorph(int a1, int a2)
 // Function: glitch::collada::CColladaFactoryWrapperBase::createNode  (binary VA: 0xcfc150)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createNode
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createNode(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createNode(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 136))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 136))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -794,9 +836,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createNode(int a1, int a2)
 // Function: glitch::collada::CColladaFactoryWrapperBase::createBillboard  (binary VA: 0xcfc190)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createBillboard
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createBillboard(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createBillboard(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 140))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 140))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -804,9 +849,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createBillboard(int a1, int a2)
 // Function: glitch::collada::CColladaFactoryWrapperBase::createCameraNode  (binary VA: 0xcfc1d0)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createCameraNode
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createCameraNode(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createCameraNode(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 144))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 144))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -814,9 +862,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createCameraNode(int a1, int a2
 // Function: glitch::collada::CColladaFactoryWrapperBase::createMeshNode  (binary VA: 0xcfc210)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createMeshNode
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createMeshNode(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createMeshNode(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 148))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 148))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -824,9 +875,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createMeshNode(int a1, int a2)
 // Function: glitch::collada::CColladaFactoryWrapperBase::createSkinNode  (binary VA: 0xcfc260)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createSkinNode
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createSkinNode(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createSkinNode(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 152))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 152))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -834,9 +888,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createSkinNode(int a1, int a2)
 // Function: glitch::collada::CColladaFactoryWrapperBase::createModularSkinNode  (binary VA: 0xcfc2b0)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createModularSkinNode
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createModularSkinNode(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createModularSkinNode(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 156))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 156))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -854,9 +911,12 @@ glitch::collada::CColladaFactoryWrapperBase::Self * glitch::collada::CColladaFac
 // Function: glitch::collada::CColladaFactoryWrapperBase::createSkin  (binary VA: 0xcfc340)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createSkin
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createSkin(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createSkin(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 164))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 164))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -864,9 +924,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createSkin(int a1, int a2)
 // Function: glitch::collada::CColladaFactoryWrapperBase::createLodSelector  (binary VA: 0xcfc390)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createLodSelector
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createLodSelector(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createLodSelector(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 168))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 168))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -874,9 +937,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createLodSelector(int a1, int a
 // Function: glitch::collada::CColladaFactoryWrapperBase::createModularSkin  (binary VA: 0xcfc3e0)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createModularSkin
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createModularSkin(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createModularSkin(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 176))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 176))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -884,9 +950,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createModularSkin(int a1, int a
 // Function: glitch::collada::CColladaFactoryWrapperBase::createCoronas  (binary VA: 0xcfc430)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createCoronas
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createCoronas(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createCoronas(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 180))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 180))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -894,9 +963,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createCoronas(int a1, int a2)
 // Function: glitch::collada::CColladaFactoryWrapperBase::createAnimationPackage  (binary VA: 0xcfc480)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createAnimationPackage
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createAnimationPackage(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createAnimationPackage(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 188))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 188))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -904,9 +976,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createAnimationPackage(int a1, 
 // Function: glitch::collada::CColladaFactoryWrapperBase::createAnimator  (binary VA: 0xcfc4c0)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createAnimator
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createAnimator(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createAnimator(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 192))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 192))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -914,9 +989,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createAnimator(int a1, int a2)
 // Function: glitch::collada::CColladaFactoryWrapperBase::createAnimationSet  (binary VA: 0xcfc510)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createAnimationSet
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createAnimationSet(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createAnimationSet(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 196))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 196))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -924,9 +1002,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createAnimationSet(int a1, int 
 // Function: glitch::collada::CColladaFactoryWrapperBase::createIKSolver  (binary VA: 0xcfc550)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createIKSolver
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createIKSolver(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createIKSolver(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 200))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 200))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -934,9 +1015,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createIKSolver(int a1, int a2)
 // Function: glitch::collada::CColladaFactoryWrapperBase::createGlitchNewParticleSystem  (binary VA: 0xcfc590)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createGlitchNewParticleSystem
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createGlitchNewParticleSystem(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createGlitchNewParticleSystem(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 204))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 204))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -944,9 +1028,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createGlitchNewParticleSystem(i
 // Function: glitch::collada::CColladaFactoryWrapperBase::createParticleSystemGravityForce  (binary VA: 0xcfc5f0)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createParticleSystemGravityForce
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createParticleSystemGravityForce(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createParticleSystemGravityForce(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 208))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 208))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -954,9 +1041,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createParticleSystemGravityForc
 // Function: glitch::collada::CColladaFactoryWrapperBase::createParticleSystemWindForce  (binary VA: 0xcfc630)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createParticleSystemWindForce
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createParticleSystemWindForce(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createParticleSystemWindForce(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 212))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 212))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -964,9 +1054,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createParticleSystemWindForce(i
 // Function: glitch::collada::CColladaFactoryWrapperBase::createParticleSystemDeflectorForce  (binary VA: 0xcfc670)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createParticleSystemDeflectorForce
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createParticleSystemDeflectorForce(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createParticleSystemDeflectorForce(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 216))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 216))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -974,9 +1067,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createParticleSystemDeflectorFo
 // Function: glitch::collada::CColladaFactoryWrapperBase::createParticleSystemVortexForce  (binary VA: 0xcfc6b0)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createParticleSystemVortexForce
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::createParticleSystemVortexForce(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::createParticleSystemVortexForce(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 220))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 220))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -984,9 +1080,12 @@ int glitch::collada::CColladaFactoryWrapperBase::createParticleSystemVortexForce
 // Function: glitch::collada::CColladaFactoryWrapperBase::getExternalLightSceneNode  (binary VA: 0xcfc6f0)
 // Original: glitch::collada::CColladaFactoryWrapperBase::getExternalLightSceneNode
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::getExternalLightSceneNode(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::getExternalLightSceneNode(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 224))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 224))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
@@ -994,9 +1093,12 @@ int glitch::collada::CColladaFactoryWrapperBase::getExternalLightSceneNode(int a
 // Function: glitch::collada::CColladaFactoryWrapperBase::getExternalLightSceneNode_eacfc750  (binary VA: 0xcfc750)
 // Original: glitch::collada::CColladaFactoryWrapperBase::getExternalLightSceneNode
 // ----------------------------------------------------------------------------
-int glitch::collada::CColladaFactoryWrapperBase::getExternalLightSceneNode_eacfc750(int a1, int a2)
+int glitch::collada::CColladaFactoryWrapperBase::getExternalLightSceneNode_eacfc750(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 228))(a1);
+  // Forwarder (sret, this, args...) -> wrapped factory (this+4), same slot. The lift
+  // dropped every arg but sret; forward 12 words (extra ones are ignored by the callee).
+  int inner = *(int *)(uintptr_t)(a2 + 4);
+  (*(void (**)(int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(uintptr_t)inner + 228))(a1, inner, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
   return a1;
 }
 
