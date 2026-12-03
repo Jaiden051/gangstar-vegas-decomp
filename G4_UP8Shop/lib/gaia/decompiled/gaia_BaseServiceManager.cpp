@@ -470,9 +470,17 @@ gaia::ServiceRequest::Self * gaia::BaseServiceManager::UpdateRunningRequests(gai
           {
             G4_VCALL<void>(self, 40, *((uint32_t *)self + 36) + v8);
           }
-          (**(void (***)(void))self)();
-          UnixTimeStampInMillisec = gaia::utils::GetUnixTimeStampInMillisec(self);
-          v4 = v3;
+          // x86 0x14ab12e: vtbl[0] = CompleteRequest(this, connection, request).
+          // Hex-Rays dropped the stack args.
+          (**(void (***)(void *, void *, void *))self)(
+            self,
+            (void *)(uintptr_t)(*((uint32_t *)self + 36) + v8),
+            (void *)(uintptr_t)*(uint32_t *)(*((uint32_t *)self + 37) + 4 * v7));
+          {
+            int64_t g4_ts = gaia::utils::GetUnixTimeStampInMillisec();
+            UnixTimeStampInMillisec = (int)g4_ts;
+            v4 = (int)(g4_ts >> 32);
+          }
           v5 = *(uint32_t *)(*((uint32_t *)self + 37) + 4 * v7);
           *(uint32_t *)(v5 + 144) = UnixTimeStampInMillisec;
           *(uint32_t *)(v5 + 148) = v4;
@@ -2461,11 +2469,11 @@ int gaia::BaseServiceManager::CompleteRequest(gaia::BaseServiceManager::Self *se
   _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 134u);
 
   v3 = (gaia::ServiceRequest::Self *)a3;
-  if ( a3[7] == (const char **)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_254)->st_size + 2) )
+  if ( a3[7] == (const char **)(uintptr_t)606 )
   {
     v8 = (pthread_mutex_t *)(a3 + 1);
     gaia::Condition::Acquire((pthread_mutex_t *)(a3 + 1));
-    a3[7] = (const char **)(&stru_254 + 10);
+    a3[7] = (const char **)(uintptr_t)606; // x86 0x14c3ca3: mov [esi+1Ch], 25Eh
     g4_std_compat::string_assign((int)(uintptr_t)(a3 + 13), "606", 3u);
     gaia::Condition::Release((pthread_mutex_t *)(a3 + 1));
     goto LABEL_13;
