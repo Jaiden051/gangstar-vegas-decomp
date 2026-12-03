@@ -33559,7 +33559,7 @@ namespace grapher {
   int NewActorUniqueId();
   int isFile(const char **a1);
   int isDir();
-  int GetAttr(int a1, char a2, glf::Self *a3);
+  int GetAttr(int a1, int a2, glf::Self *a3);
   int Stricmp(grapher::Self *self, const char *a2);
   int NewVariableUniqueId();
   grapher::Self * SetGrapherMode(grapher::Self *self);
