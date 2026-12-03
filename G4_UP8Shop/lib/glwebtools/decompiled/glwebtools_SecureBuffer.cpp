@@ -408,7 +408,7 @@ glwebtools::Self * glwebtools::SecureBuffer::write(glwebtools::SecureBuffer::Sel
   {
     v13 = (const glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v25);
     v14 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
-    v15 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v14, (int)(uintptr_t)(v22));
+    v15 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v14, (const char **)(v22));
     glwebtools::Json::Value::opAssign(v15, v13);
     v3 = nullptr;
   }
