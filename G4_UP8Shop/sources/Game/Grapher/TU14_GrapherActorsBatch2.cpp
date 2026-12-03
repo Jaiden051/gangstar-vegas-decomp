@@ -4961,7 +4961,7 @@ LABEL_18:
     v12 = v6;
     v14[0] = (uint32_t)(uintptr_t)((char *)a1 + 52);
     v14[1] = 0;
-    sub_8541D0(v9, v14);
+    sub_8541D0((int *)&v13, (uint32_t *)(uintptr_t)&dword_20D6724, (int)(uintptr_t)(v9), (int *)(v14));
     v9 = v13;
     v6 = v12;
   }

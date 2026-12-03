@@ -2637,7 +2637,7 @@ LABEL_54:
 LABEL_56:
     v40 = a2;
     v41 = 0;
-    sub_C1D160(v16, &v40);
+    sub_C1D160((int *)&v31, (uint32_t *)(uintptr_t)(a1 + 11), (int)(uintptr_t)(v16), (int *)(&v40));
     v16 = v31;
   }
   if ( *((uint8_t *)v16 + 20) == 0 )
