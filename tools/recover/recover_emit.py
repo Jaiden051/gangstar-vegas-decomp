@@ -225,7 +225,7 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
 
     # ---- frame + declarations ----
     stk = [lv for lv in f["lvars"] if "stk" in lv]
-    lo = min((lv["stk"] for lv in stk), default=0)
+    lo = min((lv["stk"] for lv in stk), default=0) & ~15  # keep x86 stack alignment of every local
     hi = max((lv["stk"] + max(lv["width"], 1) for lv in stk), default=0)
     fsize = (hi - lo + 15) & ~15
     decl = []
