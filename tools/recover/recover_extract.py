@@ -533,6 +533,10 @@ def obj_info(o):
     if o["kind"] == "data":
         o["ctype"] = cstr(tif) if has else None
         o["size"] = ida_bytes.get_item_size(ea)
+        if not has:
+            g = ida_typeinf.tinfo_t()
+            if ida_typeinf.guess_tinfo(g, ea) not in (ida_typeinf.GUESS_FUNC_FAILED,):
+                o["guess"] = cstr(g)
     # resolve PLT/extern to the imported name
     if o["kind"] == "plt":
         tgt = None
