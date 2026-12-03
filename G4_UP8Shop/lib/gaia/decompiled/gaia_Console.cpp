@@ -67,14 +67,16 @@ uint32_t * gaia::Console::DecreaseIndent()
 // Function: gaia::Console::Print  (binary VA: 0x14cf2e0)
 // Original: gaia::Console::Print
 // ----------------------------------------------------------------------------
-uint32_t * gaia::Console::Print(gaia::Console::Self *self, char *format, const char *__varargs, ...)
+uint32_t * gaia::Console::Print(gaia::Console::Self *self, char *format, ...)
 {
+  va_list g4_ap;
+  va_start(g4_ap, format);
   uint32_t *result;
 
   result = (uint32_t *)(&gaia::Console::m_logLevel);
   if ( gaia::Console::m_logLevel >= (unsigned int)(uintptr_t)(self) )
   {
-    vsnprintf(((char *)(&byte_2119E60)), 0x400u, format, &__varargs);
+    vsnprintf(((char *)(&byte_2119E60)), 0x400u, format, g4_ap);
     switch ( (unsigned int)(uintptr_t)(self) )
     {
       case 0u:

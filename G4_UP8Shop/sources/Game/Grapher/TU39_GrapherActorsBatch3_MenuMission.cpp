@@ -9743,7 +9743,7 @@ void sub_C3BD60(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Sel
   grapher::ActorVariable::Self *Variable;
   char v4; // si
   grapher::ActorVariable::Self *v5;
-  g4_cxa_guard_t v6;
+  uint32_t v6;
   float v7; // xmm1_4
   float v8; // xmm0_4
   float v9; // xmm2_4
@@ -11515,9 +11515,9 @@ void sub_C3DBE0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Sel
   typedef void *_g4_t_v99;
   typedef uint32_t *_g4_t_v100;
   typedef uint32_t *_g4_t_v101;
-  typedef g4_cxa_guard_t _g4_t_v102;
-  typedef g4_cxa_guard_t _g4_t_v103;
-  typedef g4_cxa_guard_t _g4_t_v104;
+  typedef uint32_t _g4_t_v102;
+  typedef uint32_t _g4_t_v103;
+  typedef uint32_t _g4_t_v104;
   typedef uint8_t _g4_t_v105[12];
   typedef char _g4_t_v106[12];
   typedef uint32_t _g4_t_v107[14];
@@ -11710,7 +11710,7 @@ LABEL_165:
     do
     {
       v67 = v10;
-      (*(void (**)(g4_cxa_guard_t *))(*(uint32_t *)v10[2] + 52))(&v102);
+      (*(void (**)(uint32_t *))(*(uint32_t *)v10[2] + 52))(&v102);
       v12 = v67;
       if ( v86 == v84 )
       {

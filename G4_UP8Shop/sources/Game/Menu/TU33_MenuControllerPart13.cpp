@@ -1598,7 +1598,7 @@ void sub_C1DF60(int a1, char a2)
       v52 = -1;
       v53 = 127;
       v54 |= 1u;
-      gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v42, *v38, (const gameswf::String::Self *)&v48);
+      gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v42, *v38, (const gameswf::String::Self *)&v48, (gameswf::String::Self *)&v55);
       gameswf::ASClassHandle::invokeStaticMethod(
         (gameswf::ASClassHandle::Self *)v46,
         (const gameswf::String::Self *)v42,
@@ -1702,7 +1702,7 @@ void sub_C1DF60(int a1, char a2)
       v71 = -1;
       v72 = 127;
       v73 |= 1u;
-      gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v43, *v38, (const gameswf::String::Self *)&v67);
+      gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v43, *v38, (const gameswf::String::Self *)&v67, (gameswf::String::Self *)&v74);
       gameswf::ASClassHandle::setMember(
         (gameswf::ASClassHandle::Self *)v43,
         (const gameswf::String::Self *)&v81,
@@ -2107,7 +2107,7 @@ void sub_C1ECB0(int a1)
     if ( *v2 != nullptr )
     {
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v35, nullptr);
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v34);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v34, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v2), (char *)"menu_moga", (gameswf::CharacterHandle::Self *)v35);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v35);
       if ( (uint8_t)gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v34) != 0 )
       {
@@ -2140,7 +2140,7 @@ void sub_C1ECB0(int a1)
         v19 = -1;
         v20 = 127;
         v21 |= 1u;
-        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v13, v3, (const gameswf::String::Self *)&v15);
+        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v13, v3, (const gameswf::String::Self *)&v15, (gameswf::String::Self *)&v22);
         gameswf::ASClassHandle::invokeStaticMethod(
           (gameswf::ASClassHandle::Self *)v14,
           (const gameswf::String::Self *)v13,
@@ -2455,7 +2455,7 @@ void sub_C1F070(uint32_t *a1, int a2)
     v49 = -1;
     v50 = 127;
     v51 |= 1u;
-    gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v38, *v30, (const gameswf::String::Self *)&v45);
+    gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v38, *v30, (const gameswf::String::Self *)&v45, (gameswf::String::Self *)&v52);
     v20 = v59;
     gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v42, (const gameswf::String::Self *)v38);
     if ( v42[0] == 3 || v42[0] == 4 )
@@ -2564,7 +2564,7 @@ LABEL_22:
             v68 = -1;
             v69 = 127;
             v70 |= 1u;
-            gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v39, *v30, (const gameswf::String::Self *)&v64);
+            gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v39, *v30, (const gameswf::String::Self *)&v64, (gameswf::String::Self *)&v71);
             gameswf::ASClassHandle::setMember(
               (gameswf::ASClassHandle::Self *)v39,
               (const gameswf::String::Self *)&v78,

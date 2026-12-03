@@ -484,8 +484,10 @@ int opNew(size_t a1, int a2, int a3, int a4)
 // Function: gameswf::stringPrintf  (binary VA: 0x1067ae0)
 // Original: gameswf::stringPrintf
 // ----------------------------------------------------------------------------
-gameswf::Self * gameswf::stringPrintf(gameswf::Self *self, char *format, char __varargs)
+gameswf::Self * gameswf::stringPrintf(gameswf::Self *self, char *format, ...)
 {
+  va_list g4_ap;
+  va_start(g4_ap, format);
   char *v3; // kr00_4
   gameswf::Self *v4;
   int v5;
@@ -500,7 +502,7 @@ gameswf::Self * gameswf::stringPrintf(gameswf::Self *self, char *format, char __
   _g4_t_arg &arg = *reinterpret_cast<_g4_t_arg *>(_g4_sf + 12u);
   _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 28u);
 
-  vsnprintf(s, 0x1F4u, format, &__varargs);
+  vsnprintf(s, 0x1F4u, format, g4_ap);
   *(uint8_t *)self = 1;
   *((uint8_t *)self + 1) = 0;
   v3 = &s[strlen(s)];
@@ -5721,23 +5723,19 @@ int gameswf::define_abc_loader(gameswf::Self *self, gameswf::Stream::Self *a2, g
       v9 = 0;
     }
   }
-  v11 = G4_VCALL<int>(a3, 8, 12, v16, v17, v18, v19, v20, v9, v21[0], v21[1], v21[2], v21[3], v22, v23, v24, v25);
+  // x86 0x109e200: abc_def(player, isMovieDefSub ? m->name(+0xf0) : *(String*)0xf0),
+  // read(in, m), then m->vcall(0x70)(&name, abc). The decomp passed the movie
+  // as the player and &a4 (a stack slot) as the name.
+  v11 = G4_VCALL<int>(a3, 8, 12);
   v12 = nullptr;
-  v27 = nullptr;
-  v26 = 176;
-  if ( v11 != 0 )
+  if ( (uint8_t)v11 != 0 )
     v12 = a3;
-  v13 = (gameswf::abc_def::Self *)opNew(v26);
-  v27 = (gameswf::Player::Self *)(a3);
-  v28 = (gameswf::MovieDefinitionSub::Self *)(v13);
-  gameswf::abc_def::Construct(v13, v27, (gameswf::MovieDefinitionSub::Self *)((char *)v12 + 240));
-  gameswf::abc_def::read(v28, self, a3);
-  result = G4_VCALL<int>(a3, 112, &a4, v28);
-  if ( (uint8_t)(uintptr_t)(a4) == 0xFF && (a8 & 0x1000000) != 0 )
-  {
-    v27 = a6;
-    return gameswf::free_internal(a7);
-  }
+  v13 = (gameswf::abc_def::Self *)opNew(0xB0u);
+  gameswf::abc_def::Construct(v13, (gameswf::Player::Self *)(uintptr_t)v9, (gameswf::MovieDefinitionSub::Self *)((char *)v12 + 240));
+  gameswf::abc_def::read(v13, self, a3);
+  result = G4_VCALL<int>(a3, 112, (uint32_t *)v21, v13);
+  if ( LOBYTE(v21[0]) == 0xFF && (v22 & 0x1000000) != 0 )
+    gameswf::free_internal((gameswf::Self *)(uintptr_t)v21[3]);
   return result;
 }
 
@@ -8160,8 +8158,11 @@ gameswf::String::Self * gameswf::symbol_class_loader(gameswf::Self *self, gamesw
 // Function: gameswf::place_object_2_loader  (binary VA: 0x10a3fc0)
 // Original: gameswf::place_object_2_loader
 // ----------------------------------------------------------------------------
-int gameswf::place_object_2_loader(long double a1, __m128 a2, gameswf::Self *self, gameswf::Stream::Self *a4, int a5)
+int gameswf::place_object_2_loader(gameswf::Self *self, gameswf::Stream::Self *a4, int a5)
 {
+  // a1/a2 were x87/xmm phantom params; real loader ABI is (stream, tag, movie).
+  long double a1 = 0.0L;
+  __m128 a2 = _mm_setzero_ps();
   int v5;
   int **v6;
   int v7;
@@ -8203,8 +8204,10 @@ void gameswf::logPop()
 // Function: gameswf::logMsg  (binary VA: 0x10a6840)
 // Original: gameswf::logMsg
 // ----------------------------------------------------------------------------
-int gameswf::logMsg(gameswf::Self *self, const char *__varargs, ...)
+int gameswf::logMsg(gameswf::Self *self, ...)
 {
+  va_list g4_ap;
+  va_start(g4_ap, self);
   int result;
   int v3;
   signed int v4;
@@ -8240,7 +8243,7 @@ int gameswf::logMsg(gameswf::Self *self, const char *__varargs, ...)
       while ( v3 > v4 );
     }
 LABEL_9:
-    vsnprintf((char *)xmmword_20E5060 + v3, 500 - v3, (const char *)self, &__varargs);
+    vsnprintf((char *)xmmword_20E5060 + v3, 500 - v3, (const char *)self, g4_ap);
     HostInterface = gameswf::getHostInterface();
     return G4_VCALL<int>(HostInterface, 28, 0, xmmword_20E5060);
   }
@@ -8251,15 +8254,17 @@ LABEL_9:
 // Function: gameswf::logError  (binary VA: 0x10a6920)
 // Original: gameswf::logError
 // ----------------------------------------------------------------------------
-int gameswf::logError(gameswf::Self *self, const char *__varargs, ...)
+int gameswf::logError(gameswf::Self *self, ...)
 {
+  va_list g4_ap;
+  va_start(g4_ap, self);
   int result;
   int HostInterface;
 
   result = gameswf::getHostInterface();
   if ( result != 0 )
   {
-    vsnprintf((char *)xmmword_20E5060 + dword_20E5040, 500 - dword_20E5040, (const char *)self, &__varargs);
+    vsnprintf((char *)xmmword_20E5060 + dword_20E5040, 500 - dword_20E5040, (const char *)self, g4_ap);
     HostInterface = gameswf::getHostInterface();
     return G4_VCALL<int>(HostInterface, 28, 1, xmmword_20E5060);
   }
@@ -16384,8 +16389,9 @@ int gameswf::define_edit_text_loader(gameswf::Self *self, gameswf::Stream::Self 
 // Function: gameswf::define_text_loader  (binary VA: 0x10fe630)
 // Original: gameswf::define_text_loader
 // ----------------------------------------------------------------------------
-int gameswf::define_text_loader(__m128 a1, gameswf::Self *self, gameswf::Stream::Self *a3, gameswf::MovieDefinitionSub::Self *a4)
+int gameswf::define_text_loader(gameswf::Self *self, gameswf::Stream::Self *a3, gameswf::MovieDefinitionSub::Self *a4)
 {
+  __m128 a1 = _mm_setzero_ps(); // phantom xmm param
   uint16_t U16;
   gameswf::Player::Self *v5;
   gameswf::Self *v6;

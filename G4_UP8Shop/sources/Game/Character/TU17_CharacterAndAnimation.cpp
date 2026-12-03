@@ -34966,7 +34966,7 @@ uint32_t * sub_9947E0(int a1)
   int *v1;
   g4_cxa_guard_t *v2;
   g4_cxa_guard_t *v3;
-  g4_cxa_guard_t v4;
+  uint32_t v4;
   uint32_t *v5;
   uint32_t *v6;
   int v7;
@@ -59493,7 +59493,7 @@ void sub_9BA920(int a1, int a2)
     nullptr);
   v54 = nullptr;
   sub_B97E20(v6);
-  glitch::collada::CColladaDatabase::constructEffect(&v49);
+  glitch::collada::CColladaDatabase::constructEffectByName((int)(uintptr_t)(&v49), (glitch::collada::CColladaDatabase::Self *)(v56), sub_B97E20(), (char *)"ShadowEffects-fx", (uint32_t *)(&v54));
   if ( v54 != nullptr )
     sub_5459C0((uint32_t *)((char *)v54 + *(uint32_t *)(*v54 - 16)));
   glitch::video::CMaterial::allocate(&v53);
@@ -62175,7 +62175,7 @@ int sub_9C18F0(int a1, uint8_t *a2)
 int sub_9C1B10()
 {
   int *v0;
-  g4_cxa_guard_t v1;
+  uint32_t v1;
   char *v2;
   int *v3;
   uint8_t *v4;
@@ -77101,7 +77101,7 @@ LABEL_26:
       sub_733A60(v6, 1u);
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v30, nullptr);
       v20 = (gameswf::Self *)"EnterCar_mc";
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v29);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v29, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v6, 1u)), (char *)v20, (gameswf::CharacterHandle::Self *)v30);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v30);
       v31[0] = 1;
       v31[1] = 0;
@@ -79136,10 +79136,10 @@ void sub_9DD280(int a1, int a2, int a3)
   float v8; // xmm5_4
   float v9; // xmm2_4
   int v10;
-  g4_cxa_guard_t v11;
+  uint32_t v11;
   uint32_t *v12;
   g4_cxa_guard_t *v13;
-  g4_cxa_guard_t v14;
+  uint32_t v14;
   int v15;
   int *v16;
   int v17;
@@ -79182,7 +79182,7 @@ void sub_9DD280(int a1, int a2, int a3)
   typedef g4_cxa_guard_t *_g4_t_v54;
   typedef g4_cxa_guard_t *_g4_t_v55;
   typedef g4_cxa_guard_t *_g4_t_v56;
-  typedef g4_cxa_guard_t _g4_t_v57;
+  typedef uint32_t _g4_t_v57;
   typedef g4_cxa_guard_t *_g4_t_v58;
   typedef g4_cxa_guard_t *_g4_t_v59;
   typedef bool _g4_t_v60;
@@ -79211,8 +79211,8 @@ void sub_9DD280(int a1, int a2, int a3)
   typedef uint32_t _g4_t_v83[16];
   typedef char _g4_t_v84;
   typedef bool _g4_t_v85;
-  typedef g4_cxa_guard_t _g4_t_v86;
-  typedef g4_cxa_guard_t _g4_t_v87;
+  typedef uint32_t _g4_t_v86;
+  typedef uint32_t _g4_t_v87;
   typedef int _g4_t_v88;
   typedef int *_g4_t_v89;
   enum : size_t {
@@ -82067,9 +82067,9 @@ int sub_9E28D0(g4_cxa_guard_t *a1, int a2, int a3, g4_cxa_guard_t a4, g4_cxa_gua
   int v22;
   bool v24;
   int v25;
-  g4_cxa_guard_t v26;
+  uint32_t v26;
   int *v27;
-  g4_cxa_guard_t v28;
+  uint32_t v28;
   int v29;
   int v30;
   int v31;
@@ -82079,9 +82079,9 @@ int sub_9E28D0(g4_cxa_guard_t *a1, int a2, int a3, g4_cxa_guard_t a4, g4_cxa_gua
   int v35;
   float *v36;
   int v37;
-  g4_cxa_guard_t v38;
-  g4_cxa_guard_t v39;
-  g4_cxa_guard_t v40;
+  uint32_t v38;
+  uint32_t v39;
+  uint32_t v40;
   int v41;
   int v42;
   int v43;
@@ -82099,11 +82099,11 @@ int sub_9E28D0(g4_cxa_guard_t *a1, int a2, int a3, g4_cxa_guard_t a4, g4_cxa_gua
   int v55;
   void *v56;
   unsigned int v57;
-  g4_cxa_guard_t v58;
+  uint32_t v58;
   uint32_t *v59;
   int v60;
   int v61;
-  g4_cxa_guard_t v62;
+  uint32_t v62;
   uint32_t *v63;
   uint32_t *v64;
   char v65;
@@ -82159,8 +82159,8 @@ int sub_9E28D0(g4_cxa_guard_t *a1, int a2, int a3, g4_cxa_guard_t a4, g4_cxa_gua
   typedef float _g4_t_v115;
   typedef float _g4_t_v116;
   typedef int _g4_t_v117;
-  typedef g4_cxa_guard_t _g4_t_v118;
-  typedef g4_cxa_guard_t _g4_t_v119;
+  typedef uint32_t _g4_t_v118;
+  typedef uint32_t _g4_t_v119;
   typedef int _g4_t_v120;
   typedef float _g4_t_v121;
   typedef float _g4_t_v122;
@@ -82190,7 +82190,7 @@ int sub_9E28D0(g4_cxa_guard_t *a1, int a2, int a3, g4_cxa_guard_t a4, g4_cxa_gua
   typedef float _g4_t_v146;
   typedef int _g4_t_v147;
   typedef int _g4_t_v148;
-  typedef g4_cxa_guard_t _g4_t_v149;
+  typedef uint32_t _g4_t_v149;
   typedef char _g4_t_v150;
   typedef int _g4_t_v151;
   typedef int _g4_t_v152;
@@ -82203,7 +82203,7 @@ int sub_9E28D0(g4_cxa_guard_t *a1, int a2, int a3, g4_cxa_guard_t a4, g4_cxa_gua
   typedef int _g4_t_v159;
   typedef int _g4_t_v160;
   typedef float _g4_t_v161;
-  typedef g4_cxa_guard_t _g4_t_v162;
+  typedef uint32_t _g4_t_v162;
   typedef int _g4_t_v163;
   typedef g4_cxa_guard_t *_g4_t_v164;
   typedef g4_cxa_guard_t *_g4_t_v165;
@@ -91234,7 +91234,7 @@ void sub_9F4A70(long double a1, int a2, char *a3, int a4, int a5, uint8_t a6)
   void *v78;
   char v79;
   glitch::scene::ISceneNode::Self *v80;
-  g4_cxa_guard_t v81;
+  uint32_t v81;
   volatile int32_t *v82;
   int v83;
   int MaskAllocationSize;
@@ -91322,7 +91322,7 @@ void sub_9F4A70(long double a1, int a2, char *a3, int a4, int a5, uint8_t a6)
   typedef char *_g4_t_v166;
   typedef char *_g4_t_v167;
   typedef unsigned int _g4_t_v168;
-  typedef g4_cxa_guard_t _g4_t_v169;
+  typedef uint32_t _g4_t_v169;
   typedef int _g4_t_v170;
   typedef glitch::scene::ISceneNode::Self *_g4_t_v171;
   typedef glitch::scene::ISceneNode::Self *_g4_t_v172;

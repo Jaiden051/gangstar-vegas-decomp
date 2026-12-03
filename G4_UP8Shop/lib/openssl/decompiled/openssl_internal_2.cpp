@@ -3009,7 +3009,7 @@ int sub_1A56CC0(int *a1, int a2)
   v5 = 0;
   if ( a2 != 0 )
   {
-    v6 = ((int (*)(uint32_t, int))Curl_cstrdup)(0, a2);
+    v6 = ((int (*)(int))Curl_cstrdup)(a2);
     v5 = 27;
     if ( v6 != 0 )
     {

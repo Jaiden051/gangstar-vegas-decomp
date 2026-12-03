@@ -1125,9 +1125,11 @@ int gameswf::AS3Engine::registerTopLevelPackage(gameswf::AS3Engine::Self *self, 
     v75 = v90;
   }
   G4_VCALL<void>(v72, 80, v75);
-  gameswf::ASPackage::registerClass(a7, a4);
-  LOWORD(a38) = 0;
-  gameswf::ASValue::setASCppFunction((gameswf::ASValue::Self *)&a38, (int)(uintptr_t)(gameswf::ASGlobal::trace));
+  gameswf::ASPackage::registerClass((gameswf::ASPackage::Self *)v99, (gameswf::ASClass::Self *)v75);
+  // a4/a6/a7/a38/a41 were x86 stack slots that IDA took for params (x86 0x117f927).
+  alignas(8) uint8_t asvTrace[16] = {0};
+  alignas(8) uint8_t asvInt[16] = {0};
+  gameswf::ASValue::setASCppFunction((gameswf::ASValue::Self *)asvTrace, (int)(uintptr_t)(gameswf::ASGlobal::trace));
   LOBYTE(STACK[0x450]) = 1;
   v154 = (gameswf::String::Self *)&STACK[0x450];
   LOBYTE(STACK[0x451]) = 0;
@@ -1140,17 +1142,16 @@ int gameswf::AS3Engine::registerTopLevelPackage(gameswf::AS3Engine::Self *self, 
   v155 = (const gameswf::String::Self *)&STACK[0x450];
   STACK[0x460] = v77;
   LOBYTE(STACK[0x463]) = HIBYTE(v77) | 1;
-  v156 = (const gameswf::ASValue::Self *)&a38;
+  v156 = (const gameswf::ASValue::Self *)asvTrace;
   LOBYTE(STACK[0x462]) = BYTE2(v77) & 0x7F;
-  gameswf::ASPackage::registerFunction(a7, v155, v156);
+  gameswf::ASPackage::registerFunction((gameswf::ASPackage::Self *)v99, v155, v156);
   if ( LOBYTE(STACK[0x450]) == 0xFF && (STACK[0x463] & 1) != 0 )
   {
     v155 = (const gameswf::String::Self *)STACK[0x458];
     gameswf::free_internal((gameswf::Self *)STACK[0x45C]);
   }
-  gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&a38);
-  LOWORD(a41) = 0;
-  gameswf::ASValue::setASCppFunction((gameswf::ASValue::Self *)&a41, (int)(uintptr_t)(gameswf::ASGlobal::toInt));
+  gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)asvTrace);
+  gameswf::ASValue::setASCppFunction((gameswf::ASValue::Self *)asvInt, (int)(uintptr_t)(gameswf::ASGlobal::toInt));
   LOBYTE(STACK[0x470]) = 1;
   v154 = (gameswf::String::Self *)&STACK[0x470];
   LOBYTE(STACK[0x471]) = 0;
@@ -1158,21 +1159,21 @@ int gameswf::AS3Engine::registerTopLevelPackage(gameswf::AS3Engine::Self *self, 
   v78 = (gameswf::Self *)&STACK[0x471];
   if ( LOBYTE(STACK[0x470]) == 0xFF )
     v78 = (gameswf::Self *)STACK[0x47C];
-  gameswf::Strcpy_s(v78, (char *)&loc_4, a6);
+  gameswf::Strcpy_s(v78, (char *)&loc_4, (gameswf::Self *)"int");
   v79 = STACK[0x480] | 0x7FFFFF;
   v155 = (const gameswf::String::Self *)&STACK[0x470];
   STACK[0x480] = v79;
   LOBYTE(STACK[0x483]) = HIBYTE(v79) | 1;
-  v156 = (const gameswf::ASValue::Self *)&a41;
+  v156 = (const gameswf::ASValue::Self *)asvInt;
   LOBYTE(STACK[0x482]) = BYTE2(v79) & 0x7F;
-  gameswf::ASPackage::registerFunction(a7, v155, v156);
+  gameswf::ASPackage::registerFunction((gameswf::ASPackage::Self *)v99, v155, v156);
   if ( LOBYTE(STACK[0x470]) == 0xFF && (STACK[0x483] & 1) != 0 )
   {
     v155 = (const gameswf::String::Self *)STACK[0x478];
     gameswf::free_internal((gameswf::Self *)STACK[0x47C]);
   }
-  gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&a41);
-  gameswf::ASClassManager::registerPackage(self, a7);
+  gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)asvInt);
+  gameswf::ASClassManager::registerPackage(self, (gameswf::ASPackage::Self *)v99);
   return gameswf::RefCounted::dropRef(v72);
 }
 

@@ -3887,7 +3887,7 @@ int sub_D8EB30(glitch::video::CMaterial::Self *a1, int a2)
 
   v2 = a2;
   *(uint32_t *)v7 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(*((uint32_t *)a1 + 1) + 24) + 12 * a2 + 4) + 32);
-  glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v8);
+  glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v8, *(int *)v7);
   v4 = v8;
   if ( v8 == nullptr )
     return glitch::video::CMaterial::updateParametersHashCode(a1, v2, 0x22000u);
@@ -6530,7 +6530,7 @@ LABEL_11:
         case 1:
           v8 += 2;
           LODWORD(v80) = *(uint16_t *)(v9 + 12);
-          glUniform1iv(*(uint32_t *)(v9 + 4));
+          glUniform1iv(*(uint32_t *)(v9 + 4), (GLsizei)LODWORD(v80), (const GLint *)(const void *)(uintptr_t)(*(uint32_t *)(v12 + 4) + v99));
           Instance = (glf::App::Self *)glf::App::GetInstance();
           glf::App::HasContext(Instance);
           if ( v8 != a6 )
@@ -6539,7 +6539,7 @@ LABEL_11:
         case 2:
           v8 += 2;
           LODWORD(v80) = *(uint16_t *)(v9 + 12);
-          glUniform2iv(*(uint32_t *)(v9 + 4));
+          glUniform2iv(*(uint32_t *)(v9 + 4), (GLsizei)LODWORD(v80), (const GLint *)(const void *)(uintptr_t)(*(uint32_t *)(v12 + 4) + v99));
           v44 = (glf::App::Self *)glf::App::GetInstance();
           glf::App::HasContext(v44);
           if ( v8 != a6 )
@@ -6548,7 +6548,7 @@ LABEL_11:
         case 3:
           v8 += 2;
           LODWORD(v80) = *(uint16_t *)(v9 + 12);
-          glUniform3iv(*(uint32_t *)(v9 + 4));
+          glUniform3iv(*(uint32_t *)(v9 + 4), (GLsizei)LODWORD(v80), (const GLint *)(const void *)(uintptr_t)(*(uint32_t *)(v12 + 4) + v99));
           v43 = (glf::App::Self *)glf::App::GetInstance();
           glf::App::HasContext(v43);
           if ( v8 != a6 )
@@ -6557,7 +6557,7 @@ LABEL_11:
         case 4:
           v8 += 2;
           LODWORD(v80) = *(uint16_t *)(v9 + 12);
-          glUniform4iv(*(uint32_t *)(v9 + 4));
+          glUniform4iv(*(uint32_t *)(v9 + 4), (GLsizei)LODWORD(v80), (const GLint *)(const void *)(uintptr_t)(*(uint32_t *)(v12 + 4) + v99));
           v42 = (glf::App::Self *)glf::App::GetInstance();
           glf::App::HasContext(v42);
           if ( v8 != a6 )
@@ -6566,7 +6566,7 @@ LABEL_11:
         case 5:
           v8 += 2;
           LODWORD(v80) = *(uint16_t *)(v9 + 12);
-          glUniform1fv(*(uint32_t *)(v9 + 4));
+          glUniform1fv(*(uint32_t *)(v9 + 4), (GLsizei)LODWORD(v80), (const GLfloat *)(const void *)(uintptr_t)(*(uint32_t *)(v12 + 4) + v99));
           v41 = (glf::App::Self *)glf::App::GetInstance();
           glf::App::HasContext(v41);
           if ( v8 != a6 )
@@ -6577,7 +6577,7 @@ LABEL_11:
           if ( a7 == 0 || (unsigned int)*(uint8_t *)(v9 + 8) - 55 > 2 )
           {
             LODWORD(v80) = *(uint16_t *)(v9 + 12);
-            glUniform2fv(*(uint32_t *)(v9 + 4));
+            glUniform2fv(*(uint32_t *)(v9 + 4), (GLsizei)LODWORD(v80), (const GLfloat *)v105);
             goto LABEL_16;
           }
           v39 = *(uint8_t *)(a8 + *(uint8_t *)(v9 + 10));
@@ -6659,18 +6659,18 @@ LABEL_11:
               }
             }
             LODWORD(v80) = 1;
-            glUniform3fv(*(uint32_t *)(v9 + 4));
+            glUniform3fv(*(uint32_t *)(v9 + 4), (GLsizei)LODWORD(v80), (const GLfloat *)&v111);
           }
           else if ( *(uint8_t *)(v9 + 9) == 6 )
           {
 LABEL_66:
             LODWORD(v80) = 1;
-            glUniform2fv(*(uint32_t *)(v9 + 4));
+            glUniform2fv(*(uint32_t *)(v9 + 4), 1, (const GLfloat *)(const void *)(uintptr_t)(*(uint32_t *)(v12 + 4) + v99));
           }
           else
           {
             LODWORD(v80) = *(uint16_t *)(v9 + 12);
-            glUniform3fv(*(uint32_t *)(v9 + 4));
+            glUniform3fv(*(uint32_t *)(v9 + 4), (GLsizei)LODWORD(v80), (const GLfloat *)(const void *)(uintptr_t)(*(uint32_t *)(v12 + 4) + v99));
           }
           goto LABEL_16;
         case 8:
@@ -6691,7 +6691,7 @@ LABEL_66:
           v81 = (float *)(*(uint32_t *)(v12 + 4) + v99);
           v8 += 2;
           LODWORD(v80) = *(uint16_t *)(v9 + 12);
-          glUniformMatrix2fv(*(uint32_t *)(v9 + 4));
+          glUniformMatrix2fv(*(uint32_t *)(v9 + 4), (GLsizei)LODWORD(v80), GL_FALSE, (const GLfloat *)v81);
           v35 = (glf::App::Self *)glf::App::GetInstance();
           glf::App::HasContext(v35);
           if ( v8 != a6 )
@@ -6735,7 +6735,7 @@ LABEL_66:
             v81 = (float *)(*(uint32_t *)(v12 + 4) + v99);
             LODWORD(v80) = *(uint16_t *)(v9 + 12);
           }
-          glUniformMatrix3fv(*(uint32_t *)(v9 + 4));
+          glUniformMatrix3fv(*(uint32_t *)(v9 + 4), (GLsizei)LODWORD(v80), GL_FALSE, (const GLfloat *)v81);
           goto LABEL_16;
         case 0xB:
           LODWORD(v103) = *(uint16_t *)(v9 + 12);
@@ -6770,7 +6770,7 @@ LABEL_66:
                   v115 = v115 * v20;
                   v112 = v21 * v112;
                   v116 = v20 * v116;
-                  glUniformMatrix4fv(*(uint32_t *)(v9 + 4));
+                  glUniformMatrix4fv(*(uint32_t *)(v9 + 4), (GLsizei)LODWORD(v80), GL_FALSE, (const GLfloat *)v81);
                   v22 = (glf::App::Self *)glf::App::GetInstance();
                   glf::App::HasContext(v22);
                   goto LABEL_11;
@@ -6779,7 +6779,7 @@ LABEL_66:
             }
             v81 = v106;
             LODWORD(v80) = 1;
-            glUniformMatrix4fv(*(uint32_t *)(v9 + 4));
+            glUniformMatrix4fv(*(uint32_t *)(v9 + 4), (GLsizei)LODWORD(v80), GL_FALSE, (const GLfloat *)v81);
           }
           else
           {
@@ -6820,7 +6820,7 @@ LABEL_66:
             }
             v81 = (float *)v98;
             v80 = v103;
-            glUniformMatrix4fv(*(uint32_t *)(v9 + 4));
+            glUniformMatrix4fv(*(uint32_t *)(v9 + 4), (GLsizei)LODWORD(v80), GL_FALSE, (const GLfloat *)v81);
             if ( v98 != nullptr )
               glitch::core::releaseProcessBuffer(v98, (void *)LODWORD(v103));
           }
@@ -6853,7 +6853,7 @@ LABEL_16:
             {
               case 0u:
                 v80 = *(float *)(*((uint32_t *)PlaceHolder + 4) + 52);
-                glUniform1f(*(uint32_t *)(v9 + 4));
+                glUniform1f(*(uint32_t *)(v9 + 4), (GLfloat)v80);
                 goto LABEL_11;
               case 1u:
                 v111 = (float)*((int *)PlaceHolder + 5);
@@ -6873,13 +6873,13 @@ LABEL_16:
                                + (float)(uint16_t)*((uint32_t *)PlaceHolder + 7));
 LABEL_106:
                   LODWORD(v80) = 1;
-                  glUniform3fv(*(uint32_t *)(v9 + 4));
+                  glUniform3fv(*(uint32_t *)(v9 + 4), (GLsizei)LODWORD(v80), (const GLfloat *)&v111);
                 }
                 else
                 {
 LABEL_123:
                   LODWORD(v80) = 1;
-                  glUniform2fv(*(uint32_t *)(v9 + 4));
+                  glUniform2fv(*(uint32_t *)(v9 + 4), (GLsizei)LODWORD(v80), (const GLfloat *)&v111);
                 }
                 break;
               case 3u:
@@ -6891,31 +6891,31 @@ LABEL_123:
                 goto LABEL_109;
               case 4u:
                 v80 = (float)*((int *)PlaceHolder + 5);
-                glUniform1f(*(uint32_t *)(v9 + 4));
+                glUniform1f(*(uint32_t *)(v9 + 4), (GLfloat)v80);
                 goto LABEL_11;
               case 5u:
                 v70 = (float)*((int *)PlaceHolder + 5);
                 goto LABEL_117;
               case 6u:
                 v80 = (float)*((int *)PlaceHolder + 6);
-                glUniform1f(*(uint32_t *)(v9 + 4));
+                glUniform1f(*(uint32_t *)(v9 + 4), (GLfloat)v80);
                 goto LABEL_11;
               case 7u:
                 v70 = (float)*((int *)PlaceHolder + 6);
 LABEL_117:
                 v80 = 1.0 / v70;
-                glUniform1f(*(uint32_t *)(v9 + 4));
+                glUniform1f(*(uint32_t *)(v9 + 4), (GLfloat)v80);
                 goto LABEL_11;
               case 8u:
                 v80 = (float)((float)HIWORD(*((uint32_t *)PlaceHolder + 7)) * 65536.0)
                     + (float)(uint16_t)*((uint32_t *)PlaceHolder + 7);
-                glUniform1f(*(uint32_t *)(v9 + 4));
+                glUniform1f(*(uint32_t *)(v9 + 4), (GLfloat)v80);
                 goto LABEL_11;
               case 9u:
                 v80 = 1.0
                     / (float)((float)((float)HIWORD(*((uint32_t *)PlaceHolder + 7)) * 65536.0)
                             + (float)(uint16_t)*((uint32_t *)PlaceHolder + 7));
-                glUniform1f(*(uint32_t *)(v9 + 4));
+                glUniform1f(*(uint32_t *)(v9 + 4), (GLfloat)v80);
                 goto LABEL_11;
               case 0xAu:
                 v69 = *(glitch::video::ITexture::Self **)(*((uint32_t *)PlaceHolder + 4) + 32);
@@ -6937,7 +6937,7 @@ LABEL_117:
               case 0xDu:
                 G4_VCALL<void>(PlaceHolder, 56, v109, &v111);
                 LODWORD(v80) = 1;
-                glUniform3fv(*(uint32_t *)(v9 + 4));
+                glUniform3fv(*(uint32_t *)(v9 + 4), (GLsizei)LODWORD(v80), (const GLfloat *)&v111);
                 goto LABEL_11;
               case 0xEu:
                 G4_VCALL<void>(PlaceHolder, 56, v109, &v111);
@@ -6950,7 +6950,7 @@ LABEL_117:
                 v114 = *(float *)&v109[1];
 LABEL_109:
                 LODWORD(v80) = 1;
-                glUniform4fv(*(uint32_t *)(v9 + 4));
+                glUniform4fv(*(uint32_t *)(v9 + 4), (GLsizei)LODWORD(v80), (const GLfloat *)&v111);
                 break;
               default:
                 goto LABEL_11;
@@ -7022,7 +7022,7 @@ LABEL_109:
             v9 = v92;
           }
           v80 = v95;
-          glUniform4fv(*(uint32_t *)(v9 + 4));
+          glUniform4fv(*(uint32_t *)(v9 + 4), (GLsizei)LODWORD(v80), (const GLfloat *)(const GLfloat *)v100);
           v25 = (glf::App::Self *)glf::App::GetInstance();
           glf::App::HasContext(v25);
           if ( v100 == nullptr )
@@ -7035,7 +7035,7 @@ LABEL_109:
         case 0x12:
 LABEL_15:
           LODWORD(v80) = *(uint16_t *)(v9 + 12);
-          glUniform4fv(*(uint32_t *)(v9 + 4));
+          glUniform4fv(*(uint32_t *)(v9 + 4), (GLsizei)LODWORD(v80), (const GLfloat *)(const void *)(uintptr_t)(*(uint32_t *)(v12 + 4) + v99));
           goto LABEL_16;
         case 0x13:
           v8 += 2;

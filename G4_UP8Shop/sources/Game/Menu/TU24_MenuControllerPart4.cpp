@@ -147,7 +147,7 @@ void sub_BFA060(int a1, char a2)
   if ( v4 != nullptr && *v4 != 0 )
   {
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v30, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v29);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v29, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v4), *(char **)((uintptr_t)a1 + 32), (gameswf::CharacterHandle::Self *)v30);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v30);
     if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v29) != 0 )
     {
@@ -275,7 +275,7 @@ LABEL_4:
     if ( v5 != nullptr && *v5 != 0 )
     {
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v13, nullptr);
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v12);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v12, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v5), *(char **)((uintptr_t)a1 + 32), (gameswf::CharacterHandle::Self *)v13);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v13);
       if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v12) != 0 )
       {

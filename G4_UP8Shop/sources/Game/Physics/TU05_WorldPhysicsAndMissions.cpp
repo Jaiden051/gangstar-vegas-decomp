@@ -12363,7 +12363,7 @@ void sub_666030(int a1)
   glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)v50);
   glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)v48);
   sub_B97E20(v7);
-  glitch::collada::CColladaDatabase::constructEffect(&v35);
+  glitch::collada::CColladaDatabase::constructEffectByName((int)(uintptr_t)(&v35), (glitch::collada::CColladaDatabase::Self *)(&v42), sub_B97E20(), (char *)"PostEffects-fx", (uint32_t *)(&v41));
   v8 = v35;
   if ( v35 != nullptr )
     __sync_add_and_fetch((volatile int32_t *)v35, 1u);
@@ -13641,7 +13641,7 @@ void sub_667A80(uint32_t *a1)
   glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)v44);
   glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)v42);
   sub_B97E20(v7);
-  glitch::collada::CColladaDatabase::constructEffect(&v29);
+  glitch::collada::CColladaDatabase::constructEffectByName((int)(uintptr_t)(&v29), (glitch::collada::CColladaDatabase::Self *)(&v36), sub_B97E20(), (char *)"SkyMaterial-fx", (uint32_t *)(&v35));
   v8 = v29;
   if ( v29 != nullptr )
     __sync_add_and_fetch((volatile int32_t *)v29, 1u);
@@ -15257,8 +15257,8 @@ int sub_6697C0(g4_cxa_guard_t *a1, char a2, g4_cxa_guard_t *a3, char a4)
   int v10;
   int v11;
   int v12;
-  g4_cxa_guard_t v13;
-  g4_cxa_guard_t v14;
+  uint32_t v13;
+  uint32_t v14;
   char v15;
   int v16;
   int v17;
@@ -15276,7 +15276,7 @@ int sub_6697C0(g4_cxa_guard_t *a1, char a2, g4_cxa_guard_t *a3, char a4)
   gameswf::Player::Self *v29;
   int v30;
   void *v31;
-  g4_cxa_guard_t v32;
+  uint32_t v32;
   int *v33;
   uint32_t *v34;
   int v35;
@@ -15357,13 +15357,13 @@ int sub_6697C0(g4_cxa_guard_t *a1, char a2, g4_cxa_guard_t *a3, char a4)
   int v110;
   gameswf::Player::Self *v111;
   int *v112;
-  g4_cxa_guard_t v113;
+  uint32_t v113;
   int *v114;
   int v115;
   int v116;
-  g4_cxa_guard_t v117;
+  uint32_t v117;
   int v118;
-  g4_cxa_guard_t v119;
+  uint32_t v119;
   int v120;
   int v121;
   int v122;
@@ -22963,7 +22963,7 @@ int sub_674AB0(uint32_t *a1)
   g4_cxa_guard_t *v8;
   unsigned int v9;
   unsigned int v10;
-  g4_cxa_guard_t v11;
+  uint32_t v11;
   g4_cxa_guard_t *v12;
   g4_cxa_guard_t *v13;
   g4_cxa_guard_t *v14;

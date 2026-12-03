@@ -17368,7 +17368,7 @@ int sub_6EE030(int a1, int a2)
   int *v8;
   int v9;
   int v10;
-  g4_cxa_guard_t v11;
+  uint32_t v11;
   typedef g4_cxa_guard_t *_g4_t_i;
   typedef uint8_t _g4_t_v14[16];
   typedef uint32_t _g4_t_v15[12];
@@ -28134,7 +28134,7 @@ int sub_6FE300(gaia::Gaia::Self *a1, char a2)
   bool v29; // di
   int *v30;
   int v31;
-  g4_cxa_guard_t v32;
+  uint32_t v32;
   uint32_t *v33;
   unsigned int k;
   unsigned int v35;
@@ -29003,11 +29003,11 @@ g4_cxa_guard_t * sub_6FFC00(int a1, int a2)
   bool v21;
   char v22;
   int v23;
-  g4_cxa_guard_t v24;
+  uint32_t v24;
   uint32_t *v25;
   int v26;
   int v27;
-  g4_cxa_guard_t v28;
+  uint32_t v28;
   int v29;
   int v30;
   char *v31;
@@ -29237,7 +29237,7 @@ g4_cxa_guard_t * sub_6FFC00(int a1, int a2)
   typedef int *_g4_t_v255;
   typedef uint32_t _g4_t_v256[7];
   typedef int _g4_t_v257;
-  typedef g4_cxa_guard_t _g4_t_v258;
+  typedef uint32_t _g4_t_v258;
   typedef char _g4_t_v259;
   typedef int _g4_t_v260;
   typedef int *_g4_t_v261;

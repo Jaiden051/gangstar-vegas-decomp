@@ -187,7 +187,7 @@ typedef uint8_t  _BOOL1;
 typedef uint16_t _BOOL2;
 typedef uint32_t _BOOL4;
 
-typedef uint64_t g4_cxa_guard_t;
+typedef uint32_t g4_cxa_guard_t;  // IDA __guard is 4 bytes on x86; bionic guards are 32-bit futexes
 typedef g4_cxa_guard_t __guard;
 
 template <typename T>

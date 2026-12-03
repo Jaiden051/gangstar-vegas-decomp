@@ -4753,7 +4753,7 @@ void sub_8550D0(uint32_t *a1, int a2, int a3, int a4, int a5, char *a6, int a7, 
   v47 = nullptr;
   v24 = sub_B97E20(v12);
   v25 = &v47;
-  glitch::collada::CColladaDatabase::constructEffect(&v45);
+  glitch::collada::CColladaDatabase::constructEffectByName((int)(uintptr_t)(&v45), (glitch::collada::CColladaDatabase::Self *)(v49), sub_B97E20(), (char *)"LensEffects-fx", (uint32_t *)(&v47));
   if ( v47 != nullptr )
   {
     v13 = (volatile int32_t *)((uint32_t *)((char *)v47 + *(uint32_t *)(*v47 - 16)));
@@ -7520,7 +7520,7 @@ int sub_858510_ea858510(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
   int v7;
   grapher::ActorVariable::Self *v8;
   int v9;
-  g4_cxa_guard_t v10;
+  uint32_t v10;
   bool v11;
   typedef int _g4_t_v12;
   typedef int _g4_t_v13;
@@ -8353,7 +8353,7 @@ int sub_859310_ea859310(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
   int v13;
   int v14;
   uint32_t *v15;
-  g4_cxa_guard_t v16;
+  uint32_t v16;
   int *v17;
   void ***v18;
   void **v19;
