@@ -2517,25 +2517,25 @@ glitch::collada::ps::CParticleSystem::Self *glitch::collada::ps::CParticleSystem
 
   glitch::collada::ps::CParticleSystemGenerationModel::Construct(self, a2 + 1);
   glitch::collada::ps::CParticleSystemEmitterModel::Construct(
-    (glitch::collada::ps::CParticleSystem::Self *)((char *)self + 44),
+    (glitch::collada::ps::CParticleSystemEmitterModel::Self *)((char *)self + 44),
     a2 + 3);
   glitch::collada::ps::CParticleSystemLifeModel::Construct(
-    (glitch::collada::ps::CParticleSystem::Self *)((char *)self + 76),
+    (glitch::collada::ps::CParticleSystemLifeModel::Self *)((char *)self + 76),
     a2 + 5);
   glitch::collada::ps::CParticleSystemSizeModel::Construct(
-    (glitch::collada::ps::CParticleSystem::Self *)((char *)self + 92),
+    (glitch::collada::ps::CParticleSystemSizeModel::Self *)((char *)self + 92),
     a2 + 7);
   glitch::collada::ps::CParticleSystemMotionModel::Construct(
-    (glitch::collada::ps::CParticleSystem::Self *)((char *)self + 160),
+    (glitch::collada::ps::CParticleSystemMotionModel::Self *)((char *)self + 160),
     a2 + 9);
   glitch::collada::ps::CParticleSystemSpinModel::Construct(
-    (glitch::collada::ps::CParticleSystem::Self *)((char *)self + 276),
+    (glitch::collada::ps::CParticleSystemSpinModel::Self *)((char *)self + 276),
     a2 + 11);
   glitch::collada::ps::CParticleSystemColorModel::Construct(
-    (glitch::collada::ps::CParticleSystem::Self *)((char *)self + 376),
+    (glitch::collada::ps::CParticleSystemColorModel::Self *)((char *)self + 376),
     a2 + 13);
   glitch::collada::ps::CParticleSystemRenderDataModel::Construct(
-    (glitch::collada::ps::CParticleSystem::Self *)((char *)self + 468),
+    (glitch::collada::ps::CParticleSystemRenderDataModel::Self *)((char *)self + 468),
     a2 + 15);
   glitch::collada::ps::CParticleSystemForcesModel::CParticleSystemForcesModel(
     (glitch::collada::ps::CParticleSystem::Self *)((char *)self + 616),
@@ -2570,25 +2570,25 @@ void (**glitch::collada::ps::CParticleSystem::Construct(
   glitch::collada::ps::IParticleContext::Construct((glitch::collada::ps::CParticleSystem::Self *)((char *)self + 656));
   glitch::collada::ps::CParticleSystemGenerationModel::Construct(self, (int *)((uint32_t)(uintptr_t)&off_20701A4));
   glitch::collada::ps::CParticleSystemEmitterModel::Construct(
-    (glitch::collada::ps::CParticleSystem::Self *)((char *)self + 44),
+    (glitch::collada::ps::CParticleSystemEmitterModel::Self *)((char *)self + 44),
     (int *)((uint32_t)(uintptr_t)&off_20701AC));
   glitch::collada::ps::CParticleSystemLifeModel::Construct(
-    (glitch::collada::ps::CParticleSystem::Self *)((char *)self + 76),
+    (glitch::collada::ps::CParticleSystemLifeModel::Self *)((char *)self + 76),
     (int *)((uint32_t)(uintptr_t)&off_20701B4));
   glitch::collada::ps::CParticleSystemSizeModel::Construct(
-    (glitch::collada::ps::CParticleSystem::Self *)((char *)self + 92),
+    (glitch::collada::ps::CParticleSystemSizeModel::Self *)((char *)self + 92),
     (int *)((uint32_t)(uintptr_t)&off_20701BC));
   glitch::collada::ps::CParticleSystemMotionModel::Construct(
-    (glitch::collada::ps::CParticleSystem::Self *)((char *)self + 160),
+    (glitch::collada::ps::CParticleSystemMotionModel::Self *)((char *)self + 160),
     (int *)((uint32_t)(uintptr_t)&off_20701C4));
   glitch::collada::ps::CParticleSystemSpinModel::Construct(
-    (glitch::collada::ps::CParticleSystem::Self *)((char *)self + 276),
+    (glitch::collada::ps::CParticleSystemSpinModel::Self *)((char *)self + 276),
     (int *)((uint32_t)(uintptr_t)&off_20701CC));
   glitch::collada::ps::CParticleSystemColorModel::Construct(
-    (glitch::collada::ps::CParticleSystem::Self *)((char *)self + 376),
+    (glitch::collada::ps::CParticleSystemColorModel::Self *)((char *)self + 376),
     (int *)((uint32_t)(uintptr_t)&off_20701D4));
   glitch::collada::ps::CParticleSystemRenderDataModel::Construct(
-    (glitch::collada::ps::CParticleSystem::Self *)((char *)self + 468),
+    (glitch::collada::ps::CParticleSystemRenderDataModel::Self *)((char *)self + 468),
     (int *)((uint32_t)(uintptr_t)&off_20701DC));
   glitch::collada::ps::CParticleSystemForcesModel::CParticleSystemForcesModel(
     (glitch::collada::ps::CParticleSystem::Self *)((char *)self + 616),
@@ -13508,9 +13508,7 @@ LABEL_36:
     v18 = v129;
     goto LABEL_36;
   }
-  glitch::collada::modularSkinnedMesh::SCategory::Construct(
-    (glitch::collada::modularSkinnedMesh::SCategory::Self *)v153,
-    (const glitch::collada::modularSkinnedMesh::SCategory::Self *)v151);
+  // SCategory copy constructor (v153 <- v151) was never lifted; this call was a no-op stub.
   v46 = *((uint32_t **)v4 + 46);
   v147 = (char *)v46;
   v106 = 954437177 * (((int)(uintptr_t)(v46) - v148) >> 2);
@@ -30784,7 +30782,7 @@ int glitch::collada::CMeshSceneNode::Construct(glitch::IObject::Self *a1, int *a
   int v9;
   bool v10;
 
-  glitch::scene::IMeshSceneNode::Construct(a1, (int)(uintptr_t)(a2 + 1), a5, a6, a7, a8);
+  glitch::scene::IMeshSceneNode::Construct(a1, a2 + 1, a5, (float *)(uintptr_t)(a6), (uint32_t *)(uintptr_t)(a7), (float *)(uintptr_t)(a8));
   v8 = *a2;
   *(uint32_t *)a1 = *a2;
   *(uint32_t *)((char *)a1 + *(uint32_t *)(v8 - 12)) = a2[7];

@@ -85821,11 +85821,11 @@ LABEL_8:
     memset(v181, 0, sizeof(v181));
     glitch::scene::IMeshSceneNode::Construct(
       (glitch::IObject::Self *)v19,
-      (int)(uintptr_t)(&off_204AC04),
+      (int *)&off_204AC04,
       v20,
-      (int)(uintptr_t)(v181),
-      (int)(uintptr_t)(v182),
-      (int)(uintptr_t)(v180));
+      (float *)(v181),
+      (uint32_t *)(v182),
+      (float *)(v180));
     v21 = *(uint32_t *)(v1 + 24);
     *(uint32_t *)(v19 + 260) = v21;
     if ( v21 != 0 )

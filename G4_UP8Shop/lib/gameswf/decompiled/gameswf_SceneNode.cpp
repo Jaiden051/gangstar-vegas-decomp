@@ -729,7 +729,7 @@ int gameswf::SceneNode::initCorners(gameswf::SceneNode::Self *self)
     __sync_add_and_fetch((volatile int32_t *)(v37[0] + 4), 1u);
   v44 = 0;
   v30 = (volatile int32_t *)opNew(0xA8u);
-  glitch::scene::CTriangleSelector::Construct((int)(uintptr_t)(v30), v38, 0, 0);
+  glitch::scene::CTriangleSelector::Construct((int)(uintptr_t)(v30), (int)(uintptr_t)(v38), 0, 0);
   if ( v30 != nullptr )
     __sync_add_and_fetch(v30 + 1, 1u);
   v2 = v38[0];
