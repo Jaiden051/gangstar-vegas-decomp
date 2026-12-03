@@ -166,8 +166,8 @@ int sub_833C80(grapher::ActorBase::Self *a1)
   grapher::ActorBase::Self **v14;
 
   v14 = &a1;
-  grapher::ActorBase::GetVariable(a1, 0);
-  sub_837C70(v7);
+
+  sub_837C70((uint32_t *)(v7), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), nullptr, 0, 0, 0, 0, 0, 0, 0);
   if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
   {
     sub_ADB4E0(&dword_20D4AC0);
@@ -241,8 +241,8 @@ int sub_834A80(grapher::ActorBase::Self *a1, char *a2, grapher::ActorContext::Se
   v3 = a1;
   v4 = a3;
   obj = a2;
-  grapher::ActorBase::GetVariable(a1, 0);
-  sub_837C70(v15);
+
+  sub_837C70((uint32_t *)(v15), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), a3, 0, 0, 0, 0, 0, 0, 0);
   if ( obj != nullptr )
   {
     if ( obj == (char *)((uint8_t *)&dword_0 + 1) )

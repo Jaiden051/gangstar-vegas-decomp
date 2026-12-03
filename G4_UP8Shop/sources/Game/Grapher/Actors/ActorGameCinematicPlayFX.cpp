@@ -317,8 +317,8 @@ int sub_848450(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self
   v43[10] = (uint32_t)(uintptr_t)(&a1);
   v33 = a1;
   v30 = a3;
-  grapher::ActorBase::GetVariable(a1, 3);
-  sub_837C70(&v39);
+
+  sub_837C70((uint32_t *)(&v39), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 3), a3, 0, 0, 0, 0, 0, 0, 0);
   Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v33, 0);
   v31 = (int)(uintptr_t)(sub_837200(v33, Variable, v30));
   v4 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v33, 2);
