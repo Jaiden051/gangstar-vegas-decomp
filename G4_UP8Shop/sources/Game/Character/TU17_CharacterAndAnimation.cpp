@@ -68460,7 +68460,7 @@ LABEL_27:
     v32 = &unk_20D4D80;
   v33 = sub_5B9810((int)(uintptr_t)(v32));
   v31((char *)&v53 + 1, v30, "camera", v33);
-  sub_5EDFE0((uint32_t **)LODWORD(v42));
+  sub_5EDFE0((uint32_t **)((char *)&v53 + 1)); // release the sret holder (x86 reloads its address)
   v34 = v30[57];
   *(uint32_t *)(a1 + 12) = v34;
   G4_VCALL<void>(v34, 336);

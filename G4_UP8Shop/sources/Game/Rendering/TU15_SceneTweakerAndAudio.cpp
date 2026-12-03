@@ -61657,9 +61657,10 @@ int sub_8AE020(int a1, int a2)
 // Function: sub_8AE0B0  (binary VA: 0x8ae0b0)
 // Original: sub_8AE0B0
 // ----------------------------------------------------------------------------
-int sub_8AE0B0(int a1, int a2)
+int sub_8AE0B0(int a1, int a2, int a3)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 272) + 24))(a1);
+  // x86: (sret, this, index) -> this[0x110]->vtbl[0x18](sret, obj, index)
+  (*(void (**)(int, uint32_t, int))(**(uint32_t **)(a2 + 272) + 24))(a1, *(uint32_t *)(a2 + 272), a3);
   return a1;
 }
 

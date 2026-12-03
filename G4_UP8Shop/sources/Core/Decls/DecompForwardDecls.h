@@ -62899,7 +62899,7 @@ int sub_8ADFC0(int a1, int a2);
 int sub_8ADFE0(int a1);
 int sub_8AE000(int a1);
 int sub_8AE020(int a1, int a2);
-int sub_8AE0B0(int a1, int a2);
+int sub_8AE0B0(int a1, int a2, int a3);
 int sub_8AE0F0(int a1);
 int sub_8AE110(int a1, int a2, int a3);
 int sub_8AE130(int a1);

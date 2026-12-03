@@ -6695,7 +6695,7 @@ volatile int32_t * sub_8A2990(uint32_t *a1, uint32_t *a2)
       v22 = *(uint32_t *)v62[88];
       v90 = (int ( ***)(int))v62[88];
       v91 = v11;
-      (*(void ( **)(glitch::video::CMaterial::Self **))(v22 + 156))(&v80);
+      (*(void ( **)(glitch::video::CMaterial::Self **, void *, void *))(v22 + 156))(&v80, (void *)v90, (void *)(uintptr_t)v91); // (sret, obj, index)
       ParameterID = glitch::video::CMaterialRenderer::getParameterID(
                       *((glitch::video::CMaterialRenderer::Self **)v80 + 1),
                       (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"Diffuse",
