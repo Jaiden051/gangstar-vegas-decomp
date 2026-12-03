@@ -80,6 +80,8 @@ namespace CColladaDatabase {
   glitch::video::Self ** constructMaterial(glitch::video::Self **a1, uint32_t **a2, int a3, int a4);
   glitch::video::Self ** constructMaterial(glitch::video::Self **a1, glitch::collada::CColladaDatabase::Self *a2, int a3, char *a4);
   glitch::video::Self ** constructMaterial(glitch::video::Self **a1, glitch::collada::CColladaDatabase::Self *a2, int a3, int a4);
+  glitch::video::Self ** constructMaterial_eada9c80(glitch::video::Self **a1, uint32_t **a2, int a3, int a4, int a5);
+  glitch::video::Self ** constructMaterial_eada9fe0(glitch::video::Self **a1, glitch::collada::CColladaDatabase::Self *a2, int a3, int a4, int a5);
   glitch::scene::CLightSceneNode::Self ** constructLight(glitch::scene::CLightSceneNode::Self **a1, int a2, int a3, glitch::collada::CRootSceneNode::Self **a4);
   glitch::scene::CLightSceneNode::Self ** constructLight(glitch::scene::CLightSceneNode::Self **a1, glitch::collada::CColladaDatabase::Self *a2, int a3, glitch::collada::CRootSceneNode::Self **a4);
   glitch::scene::CLightSceneNode::Self ** constructLight(glitch::scene::CLightSceneNode::Self **a1, glitch::collada::CColladaDatabase::Self *a2, char *a3, glitch::collada::CRootSceneNode::Self **a4);
@@ -8158,11 +8160,23 @@ int glitch::collada::CColladaDatabase::constructEffectByName(
 // Symbol:    _ZNK6glitch7collada16CColladaDatabase17constructMaterialEPNS_5video12IVideoDriverEPNS0_9SMaterialERKN5boost13intrusive_ptrINS0_14CRootSceneNodeEEE
 // Demangled: glitch::collada::CColladaDatabase::constructMaterial(glitch::video::IVideoDriver *,glitch::collada::SMaterial *,boost::intrusive_ptr<glitch::collada::CRootSceneNode> const&)const
 // ============================================================================
+// The lift dropped the 5th param (a5 = const intrusive_ptr<CRootSceneNode>&, i.e.
+// a pointer to the root pointer), which is passed on to the material factory.
 glitch::video::Self **glitch::collada::CColladaDatabase::constructMaterial(
         glitch::video::Self **a1,
         uint32_t **a2,
         int a3,
         int a4)
+{
+  return glitch::collada::CColladaDatabase::constructMaterial_eada9c80(a1, a2, a3, a4, 0);
+}
+
+glitch::video::Self **glitch::collada::CColladaDatabase::constructMaterial_eada9c80(
+        glitch::video::Self **a1,
+        uint32_t **a2,
+        int a3,
+        int a4,
+        int a5)
 {
   int v4;
   const char *v5;
@@ -8276,7 +8290,8 @@ glitch::video::Self **glitch::collada::CColladaDatabase::constructMaterial(
       }
       v21 = (*(int (**)(int, int, int, int))(*(uint32_t *)v4 + 32))(v4, v8, 1, 1);
       v17 = v26;
-      (*(void (**)(void))(*v22[1] + 56))();
+      // x86 0xda9d64 / 0xda9ed2: this->m_factory->vtbl[14](sret, factory, this, driver, material, root)
+      (*(void (**)(void *, void *, void *, int, int, int))(*v22[1] + 56))(v26, (void *)v22[1], (void *)v22, a3, a4, a5 ? *(int *)(uintptr_t)a5 : 0);
       if ( v21 != 0 )
       {
         v17 = (glitch::video::Self **)v25[0];
@@ -8286,7 +8301,8 @@ glitch::video::Self **glitch::collada::CColladaDatabase::constructMaterial(
     else
     {
       v17 = v26;
-      (*(void (**)(void))(*v22[1] + 56))();
+      // x86 0xda9d64 / 0xda9ed2: this->m_factory->vtbl[14](sret, factory, this, driver, material, root)
+      (*(void (**)(void *, void *, void *, int, int, int))(*v22[1] + 56))(v26, (void *)v22[1], (void *)v22, a3, a4, a5 ? *(int *)(uintptr_t)a5 : 0);
     }
     v10 = (volatile int32_t *)v26[0];
     v11 = v26[0] == nullptr;
@@ -8345,10 +8361,20 @@ glitch::video::Self **glitch::collada::CColladaDatabase::constructMaterial(
         int a3,
         int a4)
 {
+  return glitch::collada::CColladaDatabase::constructMaterial_eada9fe0(a1, a2, a3, a4, 0);
+}
+
+glitch::video::Self **glitch::collada::CColladaDatabase::constructMaterial_eada9fe0(
+        glitch::video::Self **a1,
+        glitch::collada::CColladaDatabase::Self *a2,
+        int a3,
+        int a4,
+        int a5)
+{
   int Material;
 
   Material = glitch::collada::CColladaDatabase::getMaterial(a2, a4);
-  glitch::collada::CColladaDatabase::constructMaterial(a1, (uint32_t **)a2, a3, Material);
+  glitch::collada::CColladaDatabase::constructMaterial_eada9c80(a1, (uint32_t **)a2, a3, Material, a5);
   return a1;
 }
 

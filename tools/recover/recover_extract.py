@@ -35,6 +35,7 @@ import ida_name  # noqa: E402
 import ida_nalt  # noqa: E402
 import ida_segment  # noqa: E402
 import ida_typeinf  # noqa: E402
+import ida_ua  # noqa: E402
 import idautils  # noqa: E402
 import idc  # noqa: E402
 
@@ -223,11 +224,12 @@ def fix_sp(ea):
 
 def outgoing_arg_words(call_ea):
     """Count the stack words written as outgoing args for the call at call_ea:
-    'mov [esp+disp], x' since the previous call, rebased to the sp at the call."""
-    import ida_ua
+    'mov [esp+disp], x' since the previous call, rebased to the sp at the call.
+    Only words written contiguously from [esp] count: esp-based locals further up
+    are not args."""
     f = ida_funcs.get_func(call_ea)
     sp_call = idc.get_spd(call_ea)
-    words = 0
+    written = set()
     h = call_ea
     for _ in range(40):
         h = idc.prev_head(h, f.start_ea)
@@ -245,9 +247,12 @@ def outgoing_arg_words(call_ea):
         disp = (op.addr if op.type == ida_ua.o_displ else 0) + (idc.get_spd(h) - sp_call)
         size = max(ida_ua.get_dtype_size(op.dtype), 1)
         if 0 <= disp < 0x40:
-            words = max(words, (disp + size + 3) // 4)
+            written.update(range(disp // 4, (disp + size + 3) // 4))
         if idc.get_first_cref_to(h) not in (ida_idaapi.BADADDR, idc.prev_head(h)):
             break  # block start: earlier stores may belong to another path
+    words = 0
+    while words in written:
+        words += 1
     return words
 
 
@@ -290,8 +295,23 @@ def fix_call_arity(cfunc):
             fa.type = int_t
             fa.name = "g4x%d" % i
             ftd.push_back(fa)
+        if ftd.get_cc() in (ida_typeinf.CM_CC_SPECIAL, ida_typeinf.CM_CC_SPECIALP, ida_typeinf.CM_CC_SPECIALE):
+            # stack-only __usercall/__userpurge (e.g. sret callees that 'retn 4'): the
+            # appended args have no argloc, so create_func fails. Rebuild it as
+            # __cdecl and let IDA lay the args out again.
+            ftd.set_cc(ida_typeinf.CM_CC_CDECL)
+            for a in ftd:
+                a.argloc = ida_typeinf.argloc_t()
+            ftd.retloc = ida_typeinf.argloc_t()
         nt = ida_typeinf.tinfo_t()
-        if nt.create_func(ftd) and ida_nalt.set_op_tinfo(ea, 0, nt):
+        if not nt.create_func(ftd):
+            continue
+        callee = idc.get_operand_value(ea, 0) if idc.get_operand_type(ea, 0) == ida_ua.o_near else ida_idaapi.BADADDR
+        if callee != ida_idaapi.BADADDR and ida_funcs.get_func(callee):
+            # direct call: Hex-Rays prefers the callee's own type to the call type
+            if ida_typeinf.apply_tinfo(callee, nt, ida_typeinf.TINFO_DEFINITE):
+                changed = True
+        elif ida_nalt.set_op_tinfo(ea, 0, nt):
             changed = True
     return changed
 
@@ -410,13 +430,16 @@ def fix_callee_types(cfunc):
     for ea in set(calls):
         if ea in _callee_done or seg_kind(ea) != "code" or not ida_funcs.get_func(ea):
             continue
-        _callee_done.add(ea)
         cur = ida_typeinf.tinfo_t()
         has = ida_nalt.get_tinfo(cur, ea)
         try:
             cc = ida_hexrays.decompile(ea)
         except Exception:
             cc = None
+        if cc:
+            # only once it decompiled: a failure here (e.g. while another caller's
+            # decompilation is in a bad state) must not hide the callee for good
+            _callee_done.add(ea)
         if not cc:
             continue
         nt = ida_typeinf.tinfo_t()
