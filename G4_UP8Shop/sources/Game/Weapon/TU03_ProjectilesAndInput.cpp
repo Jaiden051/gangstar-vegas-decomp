@@ -91547,7 +91547,7 @@ LABEL_16:
       v64 = 1;
       v65 = 1;
       v48 = v18;
-      (*(void (**)(volatile int32_t **))(v19 + 88))(&v62);
+      (*(void (**)(volatile int32_t **, uint32_t, void *))(v19 + 88))(&v62, *(uint32_t *)(v2 + 188), &v63[2]); // createBuffer(sret, driver, SBufferDesc*)
       v20 = **(uint32_t **)(v2 + 188);
       v66 = 1;
       v67 = 4;
@@ -91555,7 +91555,7 @@ LABEL_16:
       v69 = 0;
       v70 = 1;
       v71 = 1;
-      (*(void (**)(volatile int32_t **))(v20 + 88))(v63);
+      (*(void (**)(void *, uint32_t, void *))(v20 + 88))(v63, *(uint32_t *)(v2 + 188), &v66); // createBuffer(sret, driver, SBufferDesc*)
       v21 = *(uint16_t *)(v48 + 32);
       v54 = *(uint16_t *)(v48 + 34);
       v57 = v62;

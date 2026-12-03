@@ -10744,7 +10744,7 @@ int sub_867520(int a1, int **a2, int *a3, char a4, char a5)
   v17 = *v16;
   v48 = &v40;
   v47 = *a2;
-  (*(void (**)(volatile int32_t **))(v17 + 88))(v35);
+  (*(void (**)(volatile int32_t **, int *, int *))(v17 + 88))(v35, v47, v48); // createBuffer(sret, driver, SBufferDesc*)
   v18 = v35[0];
   if ( v35[0] != nullptr )
   {
@@ -80741,7 +80741,7 @@ LABEL_79:
           v68 = **(uint32_t **)(v98 + 4);
           v133 = *(uint32_t *)(v98 + 4);
           v134 = &v126;
-          (*(void (**)(volatile int32_t **))(v68 + 88))(&v120);
+          (*(void (**)(volatile int32_t **, uint32_t, void *))(v68 + 88))(&v120, (uint32_t)v133, (void *)v134); // createBuffer(sret, driver, SBufferDesc*)
           v69 = v120;
           if ( v120 != nullptr )
           {
@@ -94538,7 +94538,7 @@ LABEL_339:
       v275 = 1;
       v273[6] = v45;
       v273[8] = v240;
-      (*(void (**)(unsigned int *))(*(uint32_t *)v202 + 88))(v269);
+      (*(void (**)(void *, uint32_t, void *))(*(uint32_t *)v202 + 88))(v269, (uint32_t)(uintptr_t)v202, &v273[5]); // createBuffer(sret, driver, SBufferDesc*)
       v46 = v268;
       v47 = *(uint32_t *)&v244[v195];
       v48 = *((uint32_t *)v268 + 2);

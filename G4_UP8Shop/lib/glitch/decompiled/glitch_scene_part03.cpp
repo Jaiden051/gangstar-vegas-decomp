@@ -1687,7 +1687,7 @@ glitch::scene::CSkyCubeSceneNode::Self * glitch::scene::CSkyCubeSceneNode::Const
   v68[0] = 1;
   v73 = v52;
   v72 = v5;
-  (*(void (**)(glitch::video::IBuffer::Self **))(v18 + 88))(&v59);
+  (*(void (**)(void *, uint32_t, void *))(v18 + 88))(&v59, (uint32_t)(uintptr_t)v72, (void *)(uintptr_t)v73); // createBuffer(sret, driver, SBufferDesc*)
   v19 = *(uint32_t *)(*((uint32_t *)v4 + 71) + 8);
   v20 = v58;
   if ( v58 != nullptr )
@@ -2140,7 +2140,7 @@ glitch::scene::CSkyCubeSceneNode::Self * glitch::scene::CSkyCubeSceneNode::Const
   v70[0] = 1;
   v75 = v54;
   v74 = v6;
-  (*(void (**)(glitch::video::IBuffer::Self **))(v19 + 88))(&v61);
+  (*(void (**)(void *, uint32_t, void *))(v19 + 88))(&v61, (uint32_t)(uintptr_t)v74, (void *)(uintptr_t)v75); // createBuffer(sret, driver, SBufferDesc*)
   v20 = *(uint32_t *)(*((uint32_t *)v5 + 71) + 8);
   v21 = v60;
   if ( v60 != nullptr )

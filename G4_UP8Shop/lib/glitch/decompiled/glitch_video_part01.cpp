@@ -4761,7 +4761,7 @@ int glitch::video::CDriverBinding::allocateStaticProcessBuffer(int a1, int a2, g
       v25[4] = nullptr;
       v26 = 1;
       v25[2] = a5;
-      (*(void (**)(volatile int32_t **))(**(uint32_t **)(a1 + 32) + 88))(&v24);
+      (*(void (**)(volatile int32_t **, uint32_t, void *))(**(uint32_t **)(a1 + 32) + 88))(&v24, *(uint32_t *)(a1 + 32), &v25[1]); // createBuffer(sret, driver, SBufferDesc*)
       v17 = (glitch::video::IBuffer::Self *)v24;
       v11 = 8;
       if ( v24 == nullptr )
@@ -9304,7 +9304,7 @@ char glitch::video::IVideoDriver::getProcessBuffer(glitch::video::IVideoDriver::
         v55[2] = nullptr;
         v56 = 0;
         LOWORD(v57) = 257;
-        (*(void (**)(volatile int32_t **))(v30 + 88))(v54);
+        (*(void (**)(void *, uint32_t, void *))(v30 + 88))(v54, (uint32_t)(uintptr_t)a1, v55); // createBuffer(sret, driver, SBufferDesc*)
         v31 = *((volatile int32_t ***)v7 + 73);
         if ( v31 == *((volatile int32_t ***)v7 + 74) )
         {

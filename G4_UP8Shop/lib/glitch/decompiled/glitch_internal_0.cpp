@@ -6585,7 +6585,7 @@ int sub_D04C00(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a6, int a
   v98[1] = 4 * (*v87 == 4);
   if ( v85 != 0 )
   {
-    (*(void (**)(volatile int32_t **))(*(uint32_t *)v8 + 88))(&v94);
+    (*(void (**)(volatile int32_t **, uint32_t, void *))(*(uint32_t *)v8 + 88))(&v94, (uint32_t)(uintptr_t)v8, v98); // createBuffer(sret, driver, SBufferDesc*)
     v51 = v94;
     if ( v94 != nullptr )
     {
