@@ -2792,7 +2792,7 @@ glitch::scene::CCameraSceneNode::Self ** glitch::collada::CColladaFactory::creat
   glitch::scene::CCameraSceneNode::Self *v4;
 
   v4 = (glitch::scene::CCameraSceneNode::Self *)opNew(0x370u);
-  glitch::collada::CCameraFreeSceneNode::Construct(v4, a3, a4);
+  glitch::collada::CCameraFreeSceneNode::Construct(v4, (float **)(uintptr_t)(a3), (float *)(uintptr_t)(a4));
   *a1 = v4;
   if ( v4 != nullptr )
     sub_8B1B00((volatile int32_t *)((char *)v4 + *(uint32_t *)(*(uint32_t *)v4 - 16) + 4));
@@ -16664,7 +16664,7 @@ glitch::collada::ps::IParticleContext::Self *glitch::collada::ps::IParticleConte
   *((uint32_t *)self + 24) = 0;
   *((uint32_t *)self + 25) = 123456789;
   *((uint32_t *)self + 26) = 123456789;
-  glitch::collada::ps::CSmoothRandomGenerator::Construct((glitch::collada::ps::IParticleContext::Self *)((char *)self + 108));
+  glitch::collada::ps::CSmoothRandomGenerator::Construct((glitch::collada::ps::CSmoothRandomGenerator::Self *)((char *)self + 108));
   *((uint32_t *)self + 30) = 0;
   v2 = 64;
   if ( (((unsigned int)(uintptr_t)(self) + 124) & 1) != 0 )

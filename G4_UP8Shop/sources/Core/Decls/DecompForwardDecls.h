@@ -1030,7 +1030,7 @@ namespace glwebtools {
   typedef int MemHint;
   namespace Task { struct Self { uint8_t opaque[256]; }; }
   namespace GlWebTools {
-    namespace CreationSettings { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+    namespace CreationSettings { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
   } // namespace GlWebTools
   namespace Json {
     namespace Reader {
@@ -1149,7 +1149,7 @@ namespace hkgpAbstractMeshDefinitions {
 } // namespace hkgpAbstractMeshDefinitions
 namespace hkgpConvexHull {
   struct AbsoluteScaleConfig { uint8_t opaque[256]; };
-  namespace BuildConfig { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+  namespace BuildConfig { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
   struct SimplifyConfig { uint8_t opaque[256]; };
   struct Vertex {
     int16_t x;
@@ -16211,8 +16211,8 @@ namespace boost {
       int sleep_for(struct timespec *requested_time);
       int sleep_until(struct timespec *self);
     } // namespace hiden
-    namespace disable_interruption { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
-    namespace restore_interruption { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+    namespace disable_interruption { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
+    namespace restore_interruption { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
     int interruption_requested();
   } // namespace this_thread
   namespace thread {
@@ -27232,7 +27232,7 @@ namespace glitch {
         int update(glitch::collada::ps::CParticleSystem::Self *self, float a2);
       } // namespace CParticleSystem
       namespace CParticleSystemBatchingManager {
-        namespace SRegisteredBatch { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+        namespace SRegisteredBatch { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
         void Destroy(pthread_mutex_t **self);
         void Destroy_eacff260(pthread_mutex_t **self);
       } // namespace CParticleSystemBatchingManager
@@ -27332,14 +27332,14 @@ namespace glitch {
         void Destroy(glitch::collada::ps::IParticleSystemBaker::Self *self);
         void Destroy_eacfd900(glitch::collada::ps::IParticleSystemBaker::Self *self);
       } // namespace IParticleSystemBaker
-      namespace CConeDomain { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
-      namespace CCylinderDomain { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+      namespace CConeDomain { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
+      namespace CCylinderDomain { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
       namespace CDeflector { /* Self already defined */ }
 
       namespace CGravity { /* Self already defined */ }
       struct CParticleSystemBatcher;
-      namespace CParticleSystemColorModel { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
-      namespace CParticleSystemEmitterModel { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+      namespace CParticleSystemColorModel { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
+      namespace CParticleSystemEmitterModel { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
       namespace CParticleSystemGeometryBaker {
         struct Self { uint8_t opaque[256]; };
         void (**CParticleSystemGeometryBaker(Self *self))(Self *__hidden self);
@@ -27348,9 +27348,9 @@ namespace glitch {
         uint32_t * mapSource(int a1, int a2, int a3, int a4, uint32_t *a5, int a6, uint32_t *a7);
         int resetSourceIterators(int a1, int a2, uint32_t *a3, uint32_t *a4, uint32_t *a5, uint32_t *a6, int a7, int a8, int a9, int a10);
       }
-      namespace CParticleSystemSizeModel { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+      namespace CParticleSystemSizeModel { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
       extern uintptr_t CRandomGenerator;
-      namespace CSmoothRandomGenerator { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+      namespace CSmoothRandomGenerator { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
       namespace CVortex { /* Self already defined */ }
       struct CWind;
       namespace IEmissionDomain { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
@@ -27392,7 +27392,7 @@ namespace glitch {
     struct CAnimationPackage;
     struct CBillboardSceneNode;
     extern uintptr_t CBlendingUnit;
-    namespace CCameraFreeSceneNode { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+    namespace CCameraFreeSceneNode { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
     struct CCameraSceneNode {
       uint8_t opaque[256]; typedef CCameraSceneNode Self;
       static int getType();
@@ -27407,7 +27407,7 @@ namespace glitch {
       static void Destroy(Self *self);
       static void Destroy_ead355e0(Self *self);
       static Self *Construct( Self *self, bool (*a2)(const glitch::video::STechnique::Self *, unsigned int)); uint8_t opaque[256]; static glitch::collada::CRootSceneNode::Self *createMaterial(glitch::collada::CRootSceneNode::Self *a1, int a2, int a3, glf::Thread::Self *a4, int a5, glitch::collada::CRootSceneNode::Self *a6); };
-    namespace CColladaFactoryCommonSkinned { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+    namespace CColladaFactoryCommonSkinned { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
     namespace CCommandSceneNode { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
     namespace CCoronasSceneNode { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
 
@@ -27417,7 +27417,7 @@ namespace glitch {
 
     // [Batch 41] CSceneNode already defined above
     struct CSkinnedMeshSceneNode;
-    namespace CTimelineController { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+    namespace CTimelineController { struct Self { uint8_t opaque[256]; }; Self *Construct(Self *self, int *a2); Self *Construct(Self *self); template <typename... A> inline void Destroy(A...) {} }
     namespace CTimelineControllerClone { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
     extern uintptr_t E_PREPARE_BUFFER_STEP;
     extern uintptr_t GlitchMotionNodeUID;
@@ -29397,13 +29397,13 @@ namespace glitch {
     namespace CMesh { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} template <typename... A> inline void addMeshBuffer(A...) {} }
     struct CMeshBuffer;
     namespace CMeshConnectivity { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
-    namespace CMeshSceneNode { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
-    namespace CMetaTriangleSelector { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+    namespace CMeshSceneNode { struct Self { uint8_t opaque[256]; }; int Construct(glitch::IObject::Self *a1, int *a2, int a3, float *a4, uint32_t *a5, float *a6); int Construct(glitch::IObject::Self *a1, int *a2, int *a3, int a4, float *a5, uint32_t *a6, float *a7); template <typename... A> inline void Destroy(A...) {} }
+    namespace CMetaTriangleSelector { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
     namespace COctTreeTriangleSelector { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
     struct CPVSDatabase;
     namespace CPVSDatabaseManager { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
     namespace CPVSEvaluator { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
-    namespace CRegisterProxySceneNode { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+    namespace CRegisterProxySceneNode { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
     extern uintptr_t CRegularGridStreaming;
     namespace CRenderDataToCullingDataGatherer { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
     namespace CSceneCollisionManager {
@@ -29426,7 +29426,7 @@ namespace glitch {
     namespace CShadowVolumeStaticSceneNode { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
     namespace CSkyBoxSceneNode { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
     namespace CTriangle3DTree { struct Self { uint8_t opaque[256]; }; struct SData { uint8_t opaque[64]; typedef SData Self; static int Construct( Self *self, const boost::intrusive_ptr<glitch::video::CVertexStreams::Self const> *a2); static void Destroy(Self *self); template <typename... A> static inline Self *Construct(A...) { return nullptr; } template <typename... A> static inline void Destroy(A...) {} }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
-    namespace CTriangleSelector { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+    namespace CTriangleSelector { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
     extern uintptr_t E_CULLING_TYPE;
     extern uintptr_t E_SCENE_NODE_RENDER_PASS;
     extern uintptr_t E_SCENE_NODE_TYPE;
@@ -29437,7 +29437,7 @@ namespace glitch {
     namespace IEndOfBatchCallback { struct Self { uint8_t opaque[256]; }; }
     struct ILODSelector;
     extern uintptr_t IMesh;
-    namespace IMeshSceneNode { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+    namespace IMeshSceneNode { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
     namespace IRenderable { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
     namespace ISceneNode { /* Self already defined */ }
     namespace ISceneNodeAnimator { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
@@ -29826,8 +29826,8 @@ namespace glitch {
         int deferredBindImpl(glitch::video::CCommonGLDriverBase::CTextureBase::Self *self, unsigned int a2, unsigned int a3);
       } // namespace CTextureBase
       namespace CRenderBufferBase { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
-      namespace CRenderTargetBase { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } void (**Construct(uint32_t *a1, int a2, int a3))(Self *self); template <typename... A> inline void Destroy(A...) {} }
-      namespace CRenderTargetMSAABase { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+      namespace CRenderTargetBase { struct Self { uint8_t opaque[256]; }; void (**Construct(uint32_t *a1, int a2, int a3))(Self *self); template <typename... A> inline void Destroy(A...) {} }
+      namespace CRenderTargetMSAABase { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
       namespace SCommonShadowState { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
       glitch::video::CCommonGLDriverBase::Self *Construct(glitch::video::CCommonGLDriverBase::Self *self, glitch::IDevice::Self *a2, glitch::video::IShaderManager::Self *a3);
       glitch::video::CCommonGLDriverBase::Self *Construct(glitch::video::CCommonGLDriverBase::Self *self, glitch::IDevice::Self *a2, glitch::video::IShaderManager::Self *a3, int a4);
@@ -33062,7 +33062,7 @@ namespace glwebtools {
     int SHA256_Data(glwebtools::internal::Self *self, size_t a2, unsigned int a3);
   } // namespace internal
 
-  namespace HandleManagerNode { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+  namespace HandleManagerNode { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
   typedef int MemHint;
   extern uintptr_t NetInterfaceInfo;
   extern uintptr_t OptionalArgument;
@@ -37839,7 +37839,7 @@ namespace hkTrackerScanCalculator {
   hkTrackerScanSnapshot::Self * createSnapshot_ea1a96180(hkTrackerScanCalculator::Self *self, const hkTrackerSnapshot::Self *a2, hkTrackerLayoutCalculator::Self *a3);
 } // namespace hkTrackerScanCalculator
 namespace hkTrackerScanSnapshot {
-  namespace Block { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+  namespace Block { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
   void Construct(hkTrackerScanSnapshot::Self *self, const hkTrackerSnapshot::Self *a2, hkTrackerLayoutCalculator::Self *a3);
   void Construct(hkTrackerScanSnapshot::Self *self);
   int getTraceText(hkTrackerScanSnapshot::Self *self, unsigned int a2);
@@ -39232,7 +39232,7 @@ namespace hkcdVertexGeometry {
     hkcdVertexGeometry::VPolygonCollectionBase::Self * Construct(hkcdVertexGeometry::VPolygonCollectionBase::Self *self);
     hkcdVertexGeometry::VPolygonCollectionBase::Self * Construct(hkcdVertexGeometry::VPolygonCollectionBase::Self *self, const hkcdVertexGeometry::VPolygonCollectionBase::Self *a2);
   } // namespace VPolygonCollectionBase
-  namespace Edge { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+  namespace Edge { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
   namespace Line { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
   namespace Vertex { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
   void Destroy(hkcdVertexGeometry::Self *self);
@@ -40910,7 +40910,7 @@ namespace hkpConvexVerticesConnectivityUtil {
   hkpConvexVerticesShape::Self * cut(hkpConvexVerticesConnectivityUtil::Self *self, const hkpConvexVerticesShape::Self *a2, const hkVector4f::Self *a3, float a4);
 } // namespace hkpConvexVerticesConnectivityUtil
 namespace hkpConvexVerticesShape {
-  namespace BuildConfig { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+  namespace BuildConfig { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
   void * staticClass();
   int getSize();
   int calcSizeForSpu();
@@ -102587,7 +102587,7 @@ namespace glitch { namespace collada { namespace animation_track { namespace CWe
 namespace glitch { namespace collada { namespace detail { namespace CHardwareMatrixSkinTechnique {
 } } } }
 namespace glitch { namespace collada { namespace modularSkinnedMesh {
-  namespace SCategory { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+  namespace SCategory { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
 } } }
 namespace glitch { namespace collada { namespace ps { namespace CBlobDomain {
   void Destroy(Self *self);
@@ -102803,8 +102803,8 @@ namespace glitch { namespace scene { namespace CShadowProjectionSceneNode {
   int onRegisterSceneNodeInternal( Self *self, const void *a2);
 } } }
 namespace glitch { namespace scene { namespace CShadowVolumeSceneNode {
-  namespace CShadowVolume { struct Self { uint8_t opaque[128]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
-  namespace SSilhouette { struct Self { uint8_t opaque[128]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+  namespace CShadowVolume { struct Self { uint8_t opaque[128]; }; template <typename... A> inline void Destroy(A...) {} }
+  namespace SSilhouette { struct Self { uint8_t opaque[128]; }; template <typename... A> inline void Destroy(A...) {} }
   Self *clone( Self *self);
   int onRegisterSceneNodeInternal( Self *self, const void *a2);
   int save( Self *self, glf::CrcChecker::Self *a2, bool a3, const glitch::core::CMatrix4<float> *a4);

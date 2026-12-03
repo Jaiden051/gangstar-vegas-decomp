@@ -10650,11 +10650,11 @@ int sub_867520(int a1, int **a2, int *a3, char a4, char a5)
   memset(v37, 0, sizeof(v37));
   glitch::scene::IMeshSceneNode::Construct(
     (glitch::IObject::Self *)a1,
-    (int)(uintptr_t)(&off_2062984),
+    (int *)&off_2062984,
     -1,
-    (int)(uintptr_t)(v37),
-    (int)(uintptr_t)(v39),
-    (int)(uintptr_t)(v38));
+    (float *)(v37),
+    (uint32_t *)(v39),
+    (float *)(v38));
   *(uint32_t *)(a1 + 260) = 0;
   *(uint32_t *)(a1 + 264) = 0;
   *(uint32_t *)(a1 + 268) = 0;
@@ -80605,11 +80605,11 @@ LABEL_118:
           memset(v124, 0, sizeof(v124));
           glitch::scene::IMeshSceneNode::Construct(
             (glitch::IObject::Self *)v55,
-            (int)(uintptr_t)(&off_2062FC4),
+            (int *)&off_2062FC4,
             -1,
-            (int)(uintptr_t)(v124),
-            (int)(uintptr_t)(v125),
-            (int)(uintptr_t)(v123));
+            (float *)(v124),
+            (uint32_t *)(v125),
+            (float *)(v123));
           *(uint32_t *)(v55 + 260) = na;
           if ( na != 0 )
             sub_8B1B00((volatile int32_t *)(na + 4));
