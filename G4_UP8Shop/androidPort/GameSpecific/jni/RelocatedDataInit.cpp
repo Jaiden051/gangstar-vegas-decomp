@@ -52782,7 +52782,12 @@ static const void *lookup_manual_fn_target(uint32_t orig_va) {
   }
 }
 
+extern "C" const void *g4_recovered_fn_target(uint32_t va);
+
 static const void *lookup_fn_target(uint32_t orig_va) {
+  // Bodies recovered by tools/recover win over kFnMap, which maps some of
+  // these VAs to the wrong (neighbouring) function.
+  if (const void *r = g4_recovered_fn_target(orig_va)) return r;
   size_t lo = 0, hi = sizeof(kFnMap) / sizeof(kFnMap[0]);
   while (lo < hi) {
     size_t mid = lo + (hi - lo) / 2;
@@ -52840,6 +52845,19 @@ static const void *lookup_fn_target(uint32_t orig_va) {
 }
 
 extern "C" int g4_noop_ret0() { return 0; }
+
+// Used by the generated C in sources/Recovered (g4r_runtime.h).
+extern "C" const void *g4r_fn_lookup(uint32_t va) {
+  const void *t = lookup_fn_target(va);
+  if (t == reinterpret_cast<const void *>(&g4_unmapped_vslot_ret0))
+    __android_log_print(ANDROID_LOG_WARN, "G4Recovered", "unmapped call target 0x%x", va);
+  return t;
+}
+
+extern "C" void *g4r_data_bad(uint32_t va) {
+  __android_log_print(ANDROID_LOG_ERROR, "G4Recovered", "data VA 0x%x outside images", va);
+  return reinterpret_cast<void *>(static_cast<uintptr_t>(va));
+}
 
 static bool s_g4_relocs_applied = false;
 static bool s_g4_ctors_ran = false;
