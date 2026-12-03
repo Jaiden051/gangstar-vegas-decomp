@@ -28364,7 +28364,7 @@ uint32_t * sub_902F90(uint32_t *a1)
   if ( v59 != nullptr )
   {
     v67[8] = (uint32_t)(uintptr_t)("lensFlare");
-    glitch::scene::ISceneNode::getSceneNodeFromName((glitch::scene::ISceneNode::Self *)&v62, v59);
+    glitch::scene::ISceneNode::getSceneNodeFromName((glitch::scene::ISceneNode::Self *)&v62, (glitch::scene::ISceneNode::Self *)v59, (int)(uintptr_t)"lensFlare");
     v21 = nullptr;
     v66 = v62;
     if ( v62 != nullptr )
@@ -28385,7 +28385,7 @@ uint32_t * sub_902F90(uint32_t *a1)
     memset(v67, 0, 12);
     v67[3] = 1065353216;
     (*(void (**)(int *, uint32_t *))(v24 + 176))(v23, v67);
-    G4_VCALL<void>(v48[57], 104, v1 + 43);
+    G4_VCALL<void>((void *)(uintptr_t)((uint32_t *)v47)[57], 104, v1 + 43); // x86: var_6C = sub_B97E00()[4]
     G4_VCALL<void>(v1[43], 236, -2);
   }
   if ( *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 164) != 0 )
@@ -28763,7 +28763,7 @@ uint32_t * sub_9039A0(int a1)
   if ( v56 != nullptr )
   {
     v64[8] = (uint32_t)(uintptr_t)("lensFlare");
-    glitch::scene::ISceneNode::getSceneNodeFromName((glitch::scene::ISceneNode::Self *)&v58, v56);
+    glitch::scene::ISceneNode::getSceneNodeFromName((glitch::scene::ISceneNode::Self *)&v58, (glitch::scene::ISceneNode::Self *)v56, (int)(uintptr_t)"lensFlare");
     v22 = nullptr;
     v63 = v58;
     if ( v58 != nullptr )

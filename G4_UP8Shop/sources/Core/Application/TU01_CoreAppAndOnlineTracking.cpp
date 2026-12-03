@@ -36940,7 +36940,7 @@ uint32_t * sub_520C10(uint32_t *a1, const char **a2, int a3)
 
   if ( *a2 != nullptr && a3 != 0 )
   {
-    glitch::scene::ISceneNode::getSceneNodeFromName((glitch::scene::ISceneNode::Self *)&v7, *a2);
+    glitch::scene::ISceneNode::getSceneNodeFromName((glitch::scene::ISceneNode::Self *)&v7, (glitch::scene::ISceneNode::Self *)*a2, (int)(uintptr_t)a3);
     v3 = v7;
     v4 = v7 == nullptr;
     *a1 = (uint32_t)(uintptr_t)(v7);
