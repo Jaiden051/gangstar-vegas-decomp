@@ -9853,7 +9853,7 @@ LABEL_35:
     v21 = v6;
     v24[0] = a1 + 52;
     v24[1] = 0;
-    sub_C4E4B0(v11, v24);
+    sub_C4E4B0((int *)&v22, (uint32_t *)&dword_20D6724, (int)(uintptr_t)(v11), (int *)(v24));
     v11 = v22;
     v6 = v21;
   }

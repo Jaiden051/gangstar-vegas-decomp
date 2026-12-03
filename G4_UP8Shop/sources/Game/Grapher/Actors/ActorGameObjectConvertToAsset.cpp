@@ -118,7 +118,7 @@ LABEL_18:
     v10 = v5;
     v12[0] = (uint32_t)(uintptr_t)((char *)a1 + 52);
     v12[1] = 0;
-    result = (uint32_t *)sub_C37DE0(v8, v12);
+    result = (uint32_t *)sub_C37DE0((int *)&v11, (uint32_t *)(uintptr_t)&dword_20D6724, (int)(uintptr_t)(v8), (int *)(v12));
     v8 = v11;
     v5 = v10;
   }
