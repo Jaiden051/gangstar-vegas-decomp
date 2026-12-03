@@ -17571,7 +17571,7 @@ int sub_A37670(int a1)
 // Function: sub_A37690  (binary VA: 0xa37690)
 // Original: sub_A37690
 // ----------------------------------------------------------------------------
-int sub_A37690()
+int sub_A37690(int a1, char *a2, char *a3)
 {
   int v0;
   typedef uint8_t _g4_t_v2[4];
@@ -17585,11 +17585,11 @@ int sub_A37690()
   _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 8u);
   _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
 
-  sub_B7E810(v2);
+  sub_B7E810((uint32_t *)(uintptr_t)(v2), a1, (glf::Self *)"property", (glf::Self *)"name", (glf::Self *)a2);
   v0 = 0;
   if ( pugi::xml_node::child(v2) != -1 )
   {
-    pugi::xml_node::attribute(v3);
+    pugi::xml_node::attribute((uint32_t *)(uintptr_t)(v3), (int)(uintptr_t)(v2), (glf::Self *)a3);
     if ( pugi::xml_attribute::as_int(v3) != -1 )
       return (int)(uintptr_t)(pugi::xml_attribute::value(v3));
   }
@@ -18392,7 +18392,7 @@ int * sub_A385D0(int *a1, int a2, int a3, int a4, int *a5)
   v12 = 1;
   v11 = v7;
   if ( a3 == 0 && a4 != v7 )
-    v12 = *a5 < *(uint32_t *)(a4 + 16);
+    v12 = *a5 < *(int *)(a4 + 16);
   v8 = opNew(0x18u);
   if ( v8 != -16 )
   {
@@ -20383,7 +20383,7 @@ LABEL_7:
 LABEL_14:
     v11 = 1;
     if ( v17 != v16 )
-      v11 = v16[4] > v6;
+      v11 = (int)v16[4] > v6;
     v12 = opNew(0x18u);
     if ( v12 != -16 )
     {
@@ -20410,7 +20410,7 @@ LABEL_12:
     v16 = v4;
     v4 = (uint32_t *)sub_19048F0(v4);
     v6 = *a3;
-    if ( v4[4] < *a3 )
+    if ( (int)v4[4] < *a3 )
       goto LABEL_14;
 LABEL_9:
     *(uint32_t *)a1 = (uint32_t)(uintptr_t)(v4);
@@ -21155,7 +21155,7 @@ const gameswf::String::Self ** sub_A3BB70(int a1)
     v21[0] = 0;
     gameswf::ASValue::setString((gameswf::ASValue::Self *)v21, "menu_debugswitches");
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v63, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v62);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v62, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v3), (char *)"menu_debugswitches", (gameswf::CharacterHandle::Self *)v63);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v63);
     if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v62) != 0
       && (uint8_t)gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v62) != 0 )
@@ -21189,7 +21189,7 @@ const gameswf::String::Self ** sub_A3BB70(int a1)
       v47 = -1;
       v48 = 127;
       v49 |= 1u;
-      gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v20, *v3, (const gameswf::String::Self *)&v43);
+      gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v20, *v3, (const gameswf::String::Self *)&v43, (gameswf::String::Self *)&v50);
       gameswf::ASClassHandle::invokeStaticMethod(
         (gameswf::ASClassHandle::Self *)v23,
         (const gameswf::String::Self *)v20,
@@ -21241,7 +21241,7 @@ const gameswf::String::Self ** sub_A3BB70(int a1)
       v28 = -1;
       v29 = 127;
       v30 |= 1u;
-      gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v19, *v3, (const gameswf::String::Self *)&v24);
+      gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v19, *v3, (const gameswf::String::Self *)&v24, (gameswf::String::Self *)&v31);
       gameswf::ASClassHandle::invokeStaticMethod(
         (gameswf::ASClassHandle::Self *)v22,
         (const gameswf::String::Self *)v19,
@@ -27688,12 +27688,14 @@ int sub_A441D0()
 // Function: sub_A441F0  (binary VA: 0xa441f0)
 // Original: sub_A441F0
 // ----------------------------------------------------------------------------
-int sub_A441F0(int a1, char *format, char __varargs)
+int sub_A441F0(int a1, char *format, ...)
 {
+  va_list g4_ap;
+  va_start(g4_ap, format);
   char s[2061];
 
   memset(&s[1], 0, 0x800u);
-  vsnprintf(&s[1], 0x800u, format, &__varargs);
+  vsnprintf(&s[1], 0x800u, format, g4_ap);
   g4_std::string::construct_from_cstr(a1, &s[1], (int)(uintptr_t)(s));
   return a1;
 }
@@ -73251,7 +73253,7 @@ int sub_A70DD0(char *a1)
   v2 = 0;
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), obj, (int)(uintptr_t)(&v21));
   GLFUtils::ToLowerCase(&v22, 0, -1);
-  sub_B80100(v27);
+  sub_B80100((uint32_t *)(uintptr_t)(v27), (uint32_t **)(uintptr_t)(v30), (int)(uintptr_t)(*(char **)&v22), 0, 116u, 0);
   if ( v27[0] == 0 )
   {
     sub_B7D2D0(v23);
@@ -75660,7 +75662,7 @@ LABEL_4:
             v20 = sub_732CE0();
             sub_733A60(v20, 1);
             gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v136, nullptr);
-            gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v135);
+            gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v135, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v20, 1)), (char *)"btn_pause", (gameswf::CharacterHandle::Self *)v136);
             gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v136);
             if ( (uint8_t)gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v135) != 0 )
               sub_A73C40(v1, 12, 13);
@@ -75709,7 +75711,7 @@ LABEL_4:
     if ( v48 != nullptr )
     {
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v117, nullptr);
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v135);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v135, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v48), (char *)"item_reward_popup", (gameswf::CharacterHandle::Self *)v117);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v117);
       if ( (uint8_t)gameswf::CharacterHandle::opNe((gameswf::CharacterHandle::Self *)v135, (gameswf::Character::Self *)nullptr) != 0
         && (uint8_t)gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v135) != 0 )
@@ -75794,7 +75796,7 @@ LABEL_4:
         sub_59CE50(v105);
         sub_59CE50(v106);
         gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v118, nullptr);
-        gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v119);
+        gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v119, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v29), (char *)"confirm_alert_prompt", (gameswf::CharacterHandle::Self *)v118);
         gameswf::CharacterHandle::opAssign((int)(uintptr_t)(v135), (gameswf::CharacterHandle::Self *)v119);
         gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v119);
         gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v118);
@@ -75891,25 +75893,25 @@ LABEL_92:
     v34 = sub_732CE0();
     sub_733A60(v34, 1);
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v121, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v120);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v120, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v34, 1)), (char *)"btn_cancel", (gameswf::CharacterHandle::Self *)v121);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v121);
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v122, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v135);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v135, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v34, 1)), (char *)"btn_pause", (gameswf::CharacterHandle::Self *)v122);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v122);
     if ( (uint8_t)gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v135) != 0
       && (uint8_t)gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v135) != 0 )
     {
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v123, nullptr);
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v124);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v124, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v34, 1)), (char *)"dialog_mission_end", (gameswf::CharacterHandle::Self *)v123);
       isVisible = 1;
       if ( (uint8_t)gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v124) == 0 )
       {
         gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v125, nullptr);
-        gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v126);
+        gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v126, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v34, 1)), (char *)"dialog_mission_start", (gameswf::CharacterHandle::Self *)v125);
         if ( (uint8_t)gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v126) == 0 )
         {
           gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v127, nullptr);
-          gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v128);
+          gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v128, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v34, 1)), (char *)"dialog_property", (gameswf::CharacterHandle::Self *)v127);
           isVisible = gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v128);
           gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v128);
           gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v127);
@@ -75932,16 +75934,16 @@ LABEL_92:
         if ( byte_20D1866 != 0 )
           goto LABEL_137;
         gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v129, nullptr);
-        gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v130);
+        gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v130, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v34, 1)), (char *)"dialog_mission_end", (gameswf::CharacterHandle::Self *)v129);
         v46 = 1;
         if ( (uint8_t)gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v130) == 0 )
         {
           gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v131, nullptr);
-          gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v132);
+          gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v132, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v34, 1)), (char *)"dialog_mission_start", (gameswf::CharacterHandle::Self *)v131);
           if ( (uint8_t)gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v132) == 0 )
           {
             gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v133, nullptr);
-            gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v134);
+            gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v134, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v34, 1)), (char *)"dialog_property", (gameswf::CharacterHandle::Self *)v133);
             v46 = gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v134);
             gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v134);
             gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v133);
@@ -80250,7 +80252,7 @@ uint32_t * sub_A7A580(uint32_t *a1, int a2, int a3, int a4, int *a5)
   v14 = 1;
   v13 = a2 + 4;
   if ( a3 == 0 && a4 != a2 + 4 )
-    v14 = *a5 < *(uint32_t *)(a4 + 16);
+    v14 = *a5 < *(int *)(a4 + 16);
   v6 = (uint32_t *)opNew(0x2Cu);
   if ( v6 != (uint32_t *)-16 )
   {
@@ -80352,7 +80354,7 @@ LABEL_11:
   }
   v12 = (int)(uintptr_t)(v4);
   v4 = (uint32_t *)sub_19048F0(v4);
-  if ( *a3 > v4[4] )
+  if ( *a3 > (int)v4[4] )
     goto LABEL_13;
 LABEL_9:
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(v4);
@@ -80477,7 +80479,7 @@ int sub_A7A910(int a1, char *a2, int a3)
     v12 = (uint32_t *)v17[2];
     do
     {
-      while ( v12[4] >= v16 )
+      while ( (int)v12[4] >= v16 )
       {
         v11 = v12;
         v12 = (uint32_t *)v12[2];
@@ -80489,14 +80491,14 @@ int sub_A7A910(int a1, char *a2, int a3)
     while ( v12 != nullptr );
 LABEL_9:
     if ( v8 == v11
-      || v11[4] > v16
+      || (int)v11[4] > v16
       || (v15 = v11[5]) == 0
       || ((*(void (**)(uint32_t))(*(uint32_t *)v15 + 4))(v11[5]), v9 = v16, (v10 = (uint32_t *)v17[2]) != nullptr) )
     {
       v13 = (int)(uintptr_t)(v17 + 1);
       do
       {
-        while ( v10[4] >= v9 )
+        while ( (int)v10[4] >= v9 )
         {
           v13 = (int)(uintptr_t)(v10);
           v10 = (uint32_t *)v10[2];
@@ -80507,7 +80509,7 @@ LABEL_9:
       }
       while ( v10 != nullptr );
 LABEL_15:
-      if ( v8 == (uint32_t *)v13 || *(uint32_t *)(v13 + 16) > v9 )
+      if ( v8 == (uint32_t *)v13 || *(int *)(v13 + 16) > v9 )
         goto LABEL_17;
 LABEL_18:
       *(uint32_t *)(v13 + 20) = a3;
@@ -80849,7 +80851,7 @@ bool sub_A7B200(int a1, char *a2)
     v10 = v8;
     do
     {
-      while ( v9[4] >= v2 )
+      while ( (int)v9[4] >= v2 )
       {
         v10 = v9;
         v9 = (uint32_t *)v9[2];
@@ -80860,7 +80862,7 @@ bool sub_A7B200(int a1, char *a2)
     }
     while ( v9 != nullptr );
 LABEL_10:
-    if ( v8 != v10 && v10[4] <= v2 )
+    if ( v8 != v10 && (int)v10[4] <= v2 )
       v8 = v10;
   }
   return v6 != (uint32_t)(uintptr_t)(v8);
@@ -80987,7 +80989,7 @@ int sub_A7B570(int a1, int a2, char a3)
       v22 = (uint32_t *)(a2 + 32);
       do
       {
-        while ( v21[4] >= v26 )
+        while ( (int)v21[4] >= v26 )
         {
           v22 = v21;
           v21 = (uint32_t *)v21[2];
@@ -80999,7 +81001,7 @@ int sub_A7B570(int a1, int a2, char a3)
       while ( v21 != nullptr );
 LABEL_40:
       v20 = (char **)&dword_20DA2AC;
-      if ( (uint32_t *)(a2 + 32) != v22 && v22[4] <= v26 )
+      if ( (uint32_t *)(a2 + 32) != v22 && (int)v22[4] <= v26 )
         v20 = (char **)(v22 + 6);
     }
     v23 = *v20;
@@ -81282,7 +81284,7 @@ int sub_A7BC00(int a1, int *a2, int a3)
   {
     do
     {
-      while ( v4[4] >= v5 )
+      while ( (int)v4[4] >= v5 )
       {
         v6 = (int)(uintptr_t)(v4);
         v4 = (uint32_t *)v4[2];
@@ -81293,7 +81295,7 @@ int sub_A7BC00(int a1, int *a2, int a3)
     }
     while ( v4 != nullptr );
 LABEL_7:
-    if ( v3 + 1 != (uint32_t *)v6 && *(uint32_t *)(v6 + 16) <= v5 )
+    if ( v3 + 1 != (uint32_t *)v6 && *(int *)(v6 + 16) <= v5 )
     {
       result = *(uint32_t *)(v6 + 20);
       if ( a3 != 0 )
@@ -81373,7 +81375,7 @@ int sub_A7BD90(int a1, char *a2)
     goto LABEL_11;
   do
   {
-    while ( v2 <= v7[4] )
+    while ( v2 <= (int)v7[4] )
     {
       v8 = (int)(uintptr_t)(v7);
       v7 = (uint32_t *)v7[2];
@@ -81384,7 +81386,7 @@ int sub_A7BD90(int a1, char *a2)
   }
   while ( v7 != nullptr );
 LABEL_9:
-  if ( v6 + 1 == (uint32_t *)v8 || v2 < *(uint32_t *)(v8 + 16) )
+  if ( v6 + 1 == (uint32_t *)v8 || v2 < *(int *)(v8 + 16) )
   {
 LABEL_11:
     v13[0] = v2;
@@ -81440,7 +81442,7 @@ uint32_t * sub_A7BF20(uint32_t *a1, int a2, int *a3)
     goto LABEL_9;
   do
   {
-    while ( v4[4] >= v5 )
+    while ( (int)v4[4] >= v5 )
     {
       v6 = (int)(uintptr_t)(v4);
       v4 = (uint32_t *)v4[2];
@@ -81451,7 +81453,7 @@ uint32_t * sub_A7BF20(uint32_t *a1, int a2, int *a3)
   }
   while ( v4 != nullptr );
 LABEL_7:
-  if ( v3 + 1 == (uint32_t *)v6 || *(uint32_t *)(v6 + 16) > v5 )
+  if ( v3 + 1 == (uint32_t *)v6 || *(int *)(v6 + 16) > v5 )
   {
 LABEL_9:
     v10[0] = *a3;
@@ -81521,7 +81523,7 @@ uint32_t * sub_A7C060(uint32_t *a1, int a2, char *a3)
     goto LABEL_11;
   do
   {
-    while ( v8[4] >= v3 )
+    while ( (int)v8[4] >= v3 )
     {
       v9 = (int)(uintptr_t)(v8);
       v8 = (uint32_t *)v8[2];
@@ -81532,7 +81534,7 @@ uint32_t * sub_A7C060(uint32_t *a1, int a2, char *a3)
   }
   while ( v8 != nullptr );
 LABEL_9:
-  if ( v7 + 1 == (uint32_t *)v9 || *(uint32_t *)(v9 + 16) > v3 )
+  if ( v7 + 1 == (uint32_t *)v9 || *(int *)(v9 + 16) > v3 )
   {
 LABEL_11:
     v14[0] = v3;
@@ -81603,7 +81605,7 @@ int sub_A7C210(int a1, char *a2, int a3)
   {
     do
     {
-      while ( v3 <= v8[4] )
+      while ( v3 <= (int)v8[4] )
       {
         v9 = (int)(uintptr_t)(v8);
         v8 = (uint32_t *)v8[2];
@@ -81614,7 +81616,7 @@ int sub_A7C210(int a1, char *a2, int a3)
     }
     while ( v8 != nullptr );
 LABEL_9:
-    if ( (uint32_t *)v9 != v7 + 1 && v3 >= *(uint32_t *)(v9 + 16) )
+    if ( (uint32_t *)v9 != v7 + 1 && v3 >= *(int *)(v9 + 16) )
     {
       result = *(uint32_t *)(v9 + 20);
       if ( a3 != 0 )
@@ -81859,7 +81861,7 @@ int sub_A7C810(int *a1)
   v3 = (int *)(&dword_20DCB14);
   do
   {
-    while ( v2[4] >= v1 )
+    while ( (int)v2[4] >= v1 )
     {
       v3 = v2;
       v2 = (int *)v2[2];
@@ -81870,7 +81872,7 @@ int sub_A7C810(int *a1)
   }
   while ( v2 != nullptr );
 LABEL_8:
-  if ( v3 == (int *)(uintptr_t)(&dword_20DCB14) || v3[4] > v1 )
+  if ( v3 == (int *)(uintptr_t)(&dword_20DCB14) || (int)v3[4] > v1 )
   {
 LABEL_31:
     G4_VCALL<void>(a1, 0);
@@ -82323,10 +82325,10 @@ int sub_A7CC40(int a1, int a2, int a3)
   _g4_t_v156 &v156 = *reinterpret_cast<_g4_t_v156 *>(_g4_sf + 368u);
 
   v156 = &a3;
-  pugi::xml_node::attribute(&s);
+  pugi::xml_node::attribute((uint32_t *)&s, (int)(uintptr_t)(a2), (glf::Self *)"parent-id");
   if ( pugi::xml_attribute::as_int(&s) != -1 && (v3 = (char *)pugi::xml_attribute::value(&s)) != nullptr
-    || (v73 = "name", v75 = "parent-id", sub_B7E810(&v130), pugi::xml_node::child(&v130) != -1)
-    && (pugi::xml_node::attribute(&s), pugi::xml_attribute::as_int(&s) != -1)
+    || (v73 = "name", v75 = "parent-id", sub_B7E810((uint32_t *)&v130, a2, (glf::Self *)"property", (glf::Self *)"name", (glf::Self *)"parent-id"), pugi::xml_node::child(&v130) != -1)
+    && (pugi::xml_node::attribute((uint32_t *)&s, (int)(uintptr_t)(&v130), (glf::Self *)"value"), pugi::xml_attribute::as_int(&s) != -1)
     && (v3 = (char *)pugi::xml_attribute::value(&s)) != nullptr )
   {
     if ( (uint8_t)sub_AB7A40() != 0 )
@@ -82347,14 +82349,14 @@ int sub_A7CC40(int a1, int a2, int a3)
         v36 = (int *)(&dword_20D50F8);
       if ( (uint8_t)sub_B7CD00(a2) == 0 && a1 != 0 )
       {
-        if ( (pugi::xml_node::attribute(&s), pugi::xml_attribute::as_int(&s) != -1) && (v37 = (char *)pugi::xml_attribute::value(&s)) != nullptr
-          || (v37 = (char *)sub_A37690()) != nullptr )
+        if ( (pugi::xml_node::attribute((uint32_t *)&s, (int)(uintptr_t)(a2), (glf::Self *)"parent-id"), pugi::xml_attribute::as_int(&s) != -1) && (v37 = (char *)pugi::xml_attribute::value(&s)) != nullptr
+          || (v37 = (char *)sub_A37690(a2, (char *)"parent-id", (char *)"value")) != nullptr )
         {
           if ( *v37 != 0 )
           {
             v38 = sub_A3F5C0((int)(uintptr_t)(v36), v37);
             if ( v38 != 0 && (uint8_t)pugi::xml_node::empty(v38 + 176) == 0 )
-              sub_A7CC40(1);
+              sub_A7CC40(a1, v38 + 176, 1);
           }
         }
       }
@@ -82536,13 +82538,13 @@ LABEL_23:
   do
   {
     v17 = *(char **)(*(uint32_t *)(v106 + 20) + 8);
-    pugi::xml_node::attribute(&s);
+    pugi::xml_node::attribute((uint32_t *)&s, (int)(uintptr_t)(a2), (glf::Self *)v17);
     if ( pugi::xml_attribute::as_int(&s) == -1 || (v99 = (std::map<int,std::map<int,Property *>> *)pugi::xml_attribute::value(&s)) == nullptr )
     {
-      sub_B7E810(&v130);
+      sub_B7E810((uint32_t *)&v130, a2, (glf::Self *)"property", (glf::Self *)"name", (glf::Self *)v17);
       if ( pugi::xml_node::child(&v130) == -1 )
         goto LABEL_85;
-      pugi::xml_node::attribute(&s);
+      pugi::xml_node::attribute((uint32_t *)&s, (int)(uintptr_t)(&v130), (glf::Self *)"value");
       if ( pugi::xml_attribute::as_int(&s) == -1 )
         goto LABEL_85;
       v99 = (std::map<int,std::map<int,Property *>> *)pugi::xml_attribute::value(&s);
@@ -82580,7 +82582,7 @@ LABEL_23:
     v25 = v23;
     do
     {
-      while ( v22 <= v25[4] )
+      while ( v22 <= (int)v25[4] )
       {
         v24 = v25;
         v25 = (int *)v25[2];
@@ -82593,7 +82595,7 @@ LABEL_23:
 LABEL_36:
     if ( v24 != (int *)(uintptr_t)(&dword_20DCB14) )
     {
-      if ( v22 < v24[4] )
+      if ( v22 < (int)v24[4] )
       {
         v122 = 0;
         v121 = &v118;
@@ -82601,7 +82603,7 @@ LABEL_36:
         v129 = 0;
         v127 = &v125;
         v128 = &v125;
-        v26 = v22 < v24[4];
+        v26 = v22 < (int)v24[4];
         v118 = 0;
         v119 = nullptr;
         v123 = v22;
@@ -82618,7 +82620,7 @@ LABEL_36:
           v76 = (g4_cxa_guard_t *)(v24);
           obj = v23;
           v27 = sub_1904940(v24);
-          if ( v22 <= *(uint32_t *)(v27 + 16) )
+          if ( v22 <= *(int *)(v27 + 16) )
           {
             v34 = obj;
             v103 = v18;
@@ -82725,7 +82727,7 @@ LABEL_100:
         {
           v77 = (g4_cxa_guard_t *)(v24);
           v39 = sub_19048E0(v24);
-          if ( v22 >= *(uint32_t *)(v39 + 16) )
+          if ( v22 >= *(int *)(v39 + 16) )
           {
             sub_A7A690((int)(uintptr_t)(v108), (int)(uintptr_t)(&dword_20DCB14 - 1), &v123);
             v34 = (int *)v108[0];
@@ -82755,7 +82757,7 @@ LABEL_89:
     v125 = 0;
     v126 = nullptr;
     v129 = 0;
-    if ( dword_20DCB24 != 0 && v22 > *(uint32_t *)(dword_20DCB20 + 16) )
+    if ( dword_20DCB24 != 0 && v22 > *(int *)(dword_20DCB20 + 16) )
     {
       sub_A7A580(v109, (int)(uintptr_t)(&unk_20DCB10), 0, dword_20DCB20, &v123);
       v34 = (int *)v109[0];
@@ -82767,7 +82769,7 @@ LABEL_89:
       v101 = v18;
       while ( 1 )
       {
-        if ( v22 < v23[4] )
+        if ( v22 < (int)v23[4] )
         {
           v50 = (int *)v23[2];
           v51 = 1;
@@ -82827,7 +82829,7 @@ LABEL_69:
     v42 = (uint32_t *)v24[7];
     do
     {
-      while ( v42[4] >= v18 )
+      while ( (int)v42[4] >= v18 )
       {
         v41 = (int)(uintptr_t)(v42);
         v42 = (uint32_t *)v42[2];
@@ -82848,7 +82850,7 @@ LABEL_117:
       if ( v56 != 0 )
       {
         v45 = (int *)v24[9];
-        if ( v45[4] < v18 )
+        if ( (int)v45[4] < v18 )
         {
           v98 = v100 == v45;
           goto LABEL_120;
@@ -82858,7 +82860,7 @@ LABEL_117:
       v41 = v108[0];
       goto LABEL_83;
     }
-    if ( *(uint32_t *)(v41 + 16) <= v18 )
+    if ( *(int *)(v41 + 16) <= v18 )
       goto LABEL_83;
     v90 = (int)(uintptr_t)(v24 + 5);
     v43 = v24[8];
@@ -82887,7 +82889,7 @@ LABEL_117:
     v44 = (int *)sub_1904940(v41);
     v91 = v44;
     v45 = objb;
-    if ( v44[4] < v18 )
+    if ( (int)v44[4] < v18 )
     {
       if ( v44[3] != 0 )
       {
@@ -82924,7 +82926,7 @@ LABEL_117:
     while ( 1 )
     {
       v60 = v45[4];
-      if ( v60 <= v18 )
+      if ( (int)v60 <= v18 )
         break;
       v58 = (int *)v45[2];
       v59 = 1;
@@ -82943,12 +82945,12 @@ LABEL_131:
     v41 = (int)(uintptr_t)(v45);
     if ( v61 )
     {
-      if ( v18 > v60 )
+      if ( v18 > (int)v60 )
       {
 LABEL_133:
         v98 = true;
         if ( v100 != v45 )
-          v98 = v45[4] > v18;
+          v98 = (int)v45[4] > v18;
 LABEL_120:
         v81 = (g4_cxa_guard_t *)(v24);
         obja = v45;
@@ -82983,7 +82985,7 @@ LABEL_82:
       v41 = sub_19048F0(v45);
       v45 = objd;
       v24 = (int *)(v79);
-      if ( v18 > *(uint32_t *)(v41 + 16) )
+      if ( v18 > *(int *)(v41 + 16) )
         goto LABEL_133;
     }
 LABEL_83:
@@ -83154,7 +83156,7 @@ LABEL_7:
   v6 = (int *)(&dword_20DCB14);
   do
   {
-    while ( v5[4] >= v4 )
+    while ( (int)v5[4] >= v4 )
     {
       v6 = v5;
       v5 = (int *)v5[2];
@@ -83165,7 +83167,7 @@ LABEL_7:
   }
   while ( v5 != nullptr );
 LABEL_12:
-  if ( v6 == (int *)(uintptr_t)(&dword_20DCB14) || v6[4] > v4 )
+  if ( v6 == (int *)(uintptr_t)(&dword_20DCB14) || (int)v6[4] > v4 )
 LABEL_14:
     G4_VCALL<void>(v1, 0, v16, v17, v18, v19);
   v23 = v1[2];
@@ -83270,8 +83272,8 @@ int sub_A7E480(int a1, int a2, int a3)
     v3 = v4;
     if ( a2 != 0 )
     {
-      if ( (pugi::xml_node::attribute(v13), pugi::xml_attribute::as_int(v13) != -1) && (v5 = (char *)pugi::xml_attribute::value(v13)) != nullptr
-        || (v5 = (char *)sub_A37690(), v3 = 1, v5 != nullptr) )
+      if ( (pugi::xml_node::attribute((uint32_t *)(uintptr_t)(v13), a3, (glf::Self *)"parent-id"), pugi::xml_attribute::as_int(v13) != -1) && (v5 = (char *)pugi::xml_attribute::value(v13)) != nullptr
+        || (v5 = (char *)sub_A37690(a3, (char *)"parent-id", (char *)"value"), v3 = 1, v5 != nullptr) )
       {
         v3 = 1;
         if ( *v5 != 0 )
@@ -99378,7 +99380,7 @@ uint32_t * g4_std::map_int_map_int_Property_0f3ef7::opIndex(std::map<int,std::ma
   {
     do
     {
-      while ( v3[4] >= v4 )
+      while ( (int)v3[4] >= v4 )
       {
         v5 = v3;
         v3 = (uint32_t *)v3[2];
@@ -99391,7 +99393,7 @@ uint32_t * g4_std::map_int_map_int_Property_0f3ef7::opIndex(std::map<int,std::ma
 LABEL_6:
     if ( (uint32_t *)((char *)self + 4) != v5 )
     {
-      if ( v5[4] > v4 )
+      if ( (int)v5[4] > v4 )
       {
         v19 = 0;
         v18 = &v15;
@@ -99399,7 +99401,7 @@ LABEL_6:
         v26 = 0;
         v24 = &v22;
         v25 = &v22;
-        v6 = v4 < v5[4];
+        v6 = v4 < (int)v5[4];
         v15 = 0;
         v16 = nullptr;
         v20 = v4;
@@ -99415,7 +99417,7 @@ LABEL_24:
           }
           v7 = sub_19048E0(v5);
           v2 = self;
-          if ( v4 < *(uint32_t *)(v7 + 16) )
+          if ( v4 < *(int *)(v7 + 16) )
           {
             if ( v5[3] != 0 )
             {
@@ -99443,7 +99445,7 @@ LABEL_23:
         {
           v10 = sub_1904940(v5);
           v2 = self;
-          if ( v4 <= *(uint32_t *)(v10 + 16) )
+          if ( v4 <= *(int *)(v10 + 16) )
             goto LABEL_23;
           if ( *(uint32_t *)(v10 + 12) == 0 )
           {
@@ -99478,7 +99480,7 @@ LABEL_22:
   if ( v11 == 0 )
     goto LABEL_23;
   v10 = *((uint32_t *)self + 4);
-  if ( v4 <= *(uint32_t *)(v10 + 16) )
+  if ( v4 <= *(int *)(v10 + 16) )
     goto LABEL_23;
   goto LABEL_21;
 }

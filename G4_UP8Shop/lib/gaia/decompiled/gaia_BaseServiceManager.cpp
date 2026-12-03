@@ -155,7 +155,7 @@ int gaia::BaseServiceManager::StartRequest(glwebtools::GlWebToolsCore::Self ***s
           glwebtools::UrlRequest::AddHeaders((glwebtools::UrlRequest::Self *)&v10, i + 4, i + 5);
       }
       g4_std::string::construct_copy(v8, self + 13);
-      gaia::ServiceRequest::GetFullUrl(&v7);
+      gaia::ServiceRequest::GetFullUrl((int)(uintptr_t)&v7, (int)(uintptr_t)a3, (int)(uintptr_t)v8);
       glwebtools::UrlRequest::SetUrl((glwebtools::UrlRequest::Self *)&v10, v7, 0);
       g4_std::string::Destroy(&v7);
       g4_std::string::Destroy(v8);
@@ -688,7 +688,7 @@ gaia::ServiceRequest::Self * gaia::BaseServiceManager::StartNewRequests(gaia::Ba
         g4_std::string::Destroy(v26);
         g4_std::string::Destroy(v25);
       }
-      if ( (*(uint8_t (**)(void))(*(uint32_t *)self + 4))() == 0 )
+      if ( ((uint8_t (*)(void *, glwebtools::UrlConnection::Self *, gaia::ServiceRequest::Self *))(*(void ***)self)[1])(self, (glwebtools::UrlConnection::Self *)(*((uint32_t *)self + 36) + v18), v17) == 0 )
       {
 LABEL_4:
         result = *((gaia::ServiceRequest::Self **)self + 5);
@@ -741,7 +741,7 @@ LABEL_4:
           (const glwebtools::UrlConnection::Self *)v22);
         glwebtools::UrlConnection::Destroy((glwebtools::UrlConnection::Self *)v22);
         *(uint32_t *)(*((uint32_t *)self + 37) + 4 * v16) = 0;
-        if ( (*(uint8_t (**)(void))(*(uint32_t *)self + 4))() != 0 )
+        if ( ((uint8_t (*)(void *, glwebtools::UrlConnection::Self *, gaia::ServiceRequest::Self *))(*(void ***)self)[1])(self, (glwebtools::UrlConnection::Self *)(8 * v16 + *((uint32_t *)self + 36)), v4) != 0 )
         {
           *((uint32_t *)v4 + 34) = gaia::utils::GetUnixTimeStampInMillisec(self);
           *((uint32_t *)v4 + 35) = v5;

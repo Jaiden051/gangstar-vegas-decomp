@@ -195,7 +195,7 @@ int sub_859310(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self
   int v13;
   int v14;
   uint32_t *v15;
-  g4_cxa_guard_t v16;
+  uint32_t v16;
   int *v17;
   void ***v18;
   void **v19;

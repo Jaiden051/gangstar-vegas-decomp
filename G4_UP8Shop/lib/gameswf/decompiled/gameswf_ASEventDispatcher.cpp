@@ -1648,7 +1648,7 @@ int gameswf::ASEventDispatcher::removeEventListener(int a1)
 // Function: gameswf::ASEventDispatcher::addEventListener  (binary VA: 0x116a1c0)
 // Original: gameswf::ASEventDispatcher::addEventListener
 // ----------------------------------------------------------------------------
-gameswf::Self * gameswf::ASEventDispatcher::addEventListener(gameswf::ASEventDispatcher::Self *self, const gameswf::String::Self *a2, gameswf::ASFunction::Self *a3, bool a4, int a5, gameswf::Self **a6, gameswf::Self **a7)
+gameswf::Self * gameswf::ASEventDispatcher::addEventListener(gameswf::ASEventDispatcher::Self *self, const gameswf::String::Self *a2, gameswf::ASFunction::Self *a3, bool a4, int a5, bool a6)
 {
   gameswf::ASFunction::Self *v7;
   gameswf::RefCounted::Self *v8;
@@ -1799,7 +1799,7 @@ LABEL_46:
   gameswf::smart_ptr_proxy::set_ref(&v55, 0);
 LABEL_7:
   v57 = a5;
-  v58 = (char)(uintptr_t)(a6);
+  v58 = (char)a6;
   index = gameswf::hash_gameswf_String_gameswf_a_5510e3::find_index(
             (gameswf::ASEventDispatcher::Self *)((char *)self + 4 * !a4 + 40),
             a2);
@@ -1988,8 +1988,8 @@ LABEL_47:
   v52[1] = 0;
   G4_VCALL<void>(self, 100, a2, v52, v37, v38, v39, v40, v41, v42, v43, &v55, &v53, v44, v45, v46, v47, v48, &std::nothrow, v49, v50, v51);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v52);
-  sub_7E5E90(a6);
-  return sub_7E5E90(a7);
+  sub_7E5E90((gameswf::Self **)&v53); // x86 releases its two local weak refs, not args
+  return sub_7E5E90((gameswf::Self **)&v55);
 }
 
 // ----------------------------------------------------------------------------
@@ -2099,7 +2099,7 @@ LABEL_7:
 LABEL_8:
   v9 = v3;
   gameswf::ASEventDispatcher::removeEventListener(v1, (const gameswf::String::Self *)v13, v10, v2);
-  gameswf::ASEventDispatcher::addEventListener(v1, (const gameswf::String::Self *)v13, v10, v2, v11, v9, v8);
+  gameswf::ASEventDispatcher::addEventListener(v1, (const gameswf::String::Self *)v13, v10, v2, v11, v9 != nullptr);
   return sub_59CE50((int)(uintptr_t)(v13));
 }
 

@@ -4685,7 +4685,7 @@ void gaia::CrmManager::Construct(gaia::CrmManager::Self *self)
   v61 = 0;
   v62 = 0;
   g4_std::Deque_base_Json_Value_e60cac::M_initialize_map((std::_Deque_base<Json::Value::Self> *)v54, 0);
-  v1 = ((v59 - v60) >> 4) + 32 * (((int)(v62 - v58) >> 2) - 1) + ((v57 - v55) >> 4);
+  v1 = (((int)(uintptr_t)(v59) - (int)(uintptr_t)(v60)) >> 4) + 32 * ((((int)(uintptr_t)(v62) - (int)(uintptr_t)(v58)) >> 2) - 1) + (((int)(uintptr_t)(v57) - (int)(uintptr_t)(v55)) >> 4);
   v42[3] = 0;
   v42[4] = 0;
   v42[5] = 0;
@@ -4824,7 +4824,7 @@ LABEL_10:
   v70 = 0;
   v71 = 0;
   g4_std::Deque_base_Json_Value_e60cac::M_initialize_map((std::_Deque_base<Json::Value::Self> *)v63, 0);
-  v13 = ((v68 - v69) >> 4) + 32 * (((int)(v71 - v67) >> 2) - 1) + ((v66 - v64) >> 4);
+  v13 = (((int)(uintptr_t)(v68) - (int)(uintptr_t)(v69)) >> 4) + 32 * ((((int)(uintptr_t)(v71) - (int)(uintptr_t)(v67)) >> 2) - 1) + (((int)(uintptr_t)(v66) - (int)(uintptr_t)(v64)) >> 4);
   v42[13] = 0;
   v42[14] = 0;
   v42[15] = 0;

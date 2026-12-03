@@ -55,7 +55,7 @@ int sub_BE0350(int a1, unsigned int a2)
   if ( v4 != nullptr && *v4 != 0 )
   {
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v8, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v7);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v7, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v4), *(char **)(uintptr_t)a1, (gameswf::CharacterHandle::Self *)v8);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v8);
     if ( (uint8_t)gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v7) != 0 )
     {
@@ -138,7 +138,7 @@ void sub_BE0440(int a1, const char **a2, unsigned int a3, char a4)
   if ( v6 != nullptr && *v6 != 0 )
   {
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v29, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v28);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v28, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v6), *(char **)(uintptr_t)a2, (gameswf::CharacterHandle::Self *)v29);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v29);
     if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v28) != 0 )
     {
@@ -1476,7 +1476,7 @@ void sub_BE1B20(int a1, char a2, int a3)
     if ( v4 != nullptr && *v4 != 0 )
     {
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v61, nullptr);
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v63);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v63, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v4), (char *)"selection_border", (gameswf::CharacterHandle::Self *)v61);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v61);
       if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v63) != 0 )
       {
@@ -1511,7 +1511,7 @@ void sub_BE1B20(int a1, char a2, int a3)
     if ( a3 != 1 || v4 == nullptr || *v4 == 0 )
       return;
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v62, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v63);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v63, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v4), (char *)"big_image", (gameswf::CharacterHandle::Self *)v62);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v62);
     if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v63) == 0 )
       goto LABEL_29;
@@ -1545,7 +1545,7 @@ LABEL_19:
     if ( v4 == nullptr || *v4 == 0 )
       return;
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v60, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v63);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v63, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v4), (char *)"big_image", (gameswf::CharacterHandle::Self *)v60);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v60);
     if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v63) == 0 )
       goto LABEL_29;
@@ -1568,7 +1568,7 @@ LABEL_19:
   if ( a3 == 4 && v4 != nullptr && *v4 != 0 )
   {
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v64, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v63);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v63, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v4), (char *)"selection_border", (gameswf::CharacterHandle::Self *)v64);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v64);
     if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v63) != 0 )
     {
@@ -1738,7 +1738,7 @@ void sub_BE2300(int a1, char a2, int a3)
       if ( a3 != 1 || v5 == nullptr || *v5 == 0 )
         return;
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v57, nullptr);
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v58);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v58, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v5), (char *)"mc_mission_image", (gameswf::CharacterHandle::Self *)v57);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v57);
       if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v58) == 0 )
         goto LABEL_26;
@@ -1763,7 +1763,7 @@ void sub_BE2300(int a1, char a2, int a3)
         if ( a3 == 4 && v5 != nullptr && *v5 != 0 )
         {
           gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v59, nullptr);
-          gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v58);
+          gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v58, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v5), (char *)"mc_sections_list_selected", (gameswf::CharacterHandle::Self *)v59);
           gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v59);
           if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v58) == 0 )
             goto LABEL_26;
@@ -1787,7 +1787,7 @@ void sub_BE2300(int a1, char a2, int a3)
       if ( v5 == nullptr || *v5 == 0 )
         return;
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v55, nullptr);
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v58);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v58, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v5), (char *)"mc_mission_image", (gameswf::CharacterHandle::Self *)v55);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v55);
       if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v58) == 0 )
         goto LABEL_26;
@@ -1818,7 +1818,7 @@ void sub_BE2300(int a1, char a2, int a3)
   if ( v5 != nullptr && *v5 != 0 )
   {
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v56, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v58);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v58, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v5), (char *)"mc_sections_list_selected", (gameswf::CharacterHandle::Self *)v56);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v56);
     if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v58) != 0 )
     {
@@ -2063,7 +2063,7 @@ void sub_BE2ED0(int a1, char a2, int a3)
   if ( v4 != nullptr && *v4 != 0 )
   {
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v60, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v59);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v59, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v4), (char *)"map_cursor", (gameswf::CharacterHandle::Self *)v60);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v60);
     if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v59) != 0 )
     {
@@ -2290,7 +2290,7 @@ void sub_BE37B0(int a1, const char *a2)
     if ( v4 != nullptr && *v4 != 0 )
     {
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v8, nullptr);
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v7);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v7, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v4), (char *)"btn_game.bg_on", (gameswf::CharacterHandle::Self *)v8);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v8);
       if ( (uint8_t)gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v7) != 0 )
       {
@@ -2298,7 +2298,7 @@ void sub_BE37B0(int a1, const char *a2)
         goto LABEL_9;
       }
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v10, nullptr);
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v9);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v9, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v4), (char *)"btn_sounds.bg_on", (gameswf::CharacterHandle::Self *)v10);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v10);
       if ( (uint8_t)gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v9) != 0 )
       {
@@ -2309,7 +2309,7 @@ LABEL_9:
         return;
       }
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v11, nullptr);
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v12);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v12, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v4), (char *)"btn_controls.bg_on", (gameswf::CharacterHandle::Self *)v11);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v11);
       if ( (uint8_t)gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v12) != 0 )
       {
@@ -2328,7 +2328,7 @@ LABEL_9:
     if ( v6 != nullptr && *v6 != 0 )
     {
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v13, nullptr);
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v12);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v12, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v6), (char *)"confirm_alert_prompt", (gameswf::CharacterHandle::Self *)v13);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v13);
       if ( (uint8_t)gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v12) != 0 )
         g4_std::string::compare(a1 + 12, "menu_quickplay");
@@ -2421,7 +2421,7 @@ int sub_BE4BB0(int a1)
   if ( v3 != nullptr && *v3 != 0 )
   {
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v6, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v5);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v5, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v3), (char *)"confirm_alert_prompt", (gameswf::CharacterHandle::Self *)v6);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v6);
     if ( (uint8_t)gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v5) != 0
       && g4_std::string::compare(a1 + 12, "menu_quickplay") != 0 )
@@ -2883,7 +2883,7 @@ int sub_BE4CB0(int a1)
         v76 = -1;
         v77 = 127;
         v78 |= 1u;
-        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v62, v4, (const gameswf::String::Self *)&v72);
+        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v62, v4, (const gameswf::String::Self *)&v72, (gameswf::String::Self *)&v79);
         gameswf::ASClassHandle::invokeStaticMethod(
           (gameswf::ASClassHandle::Self *)v69,
           (const gameswf::String::Self *)v62,
@@ -2994,7 +2994,7 @@ int sub_BE4CB0(int a1)
         v104 = -1;
         v105 = 127;
         v106 |= 1u;
-        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v63, v20, (const gameswf::String::Self *)&v100);
+        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v63, v20, (const gameswf::String::Self *)&v100, (gameswf::String::Self *)&v107);
         gameswf::ASClassHandle::invokeStaticMethod(
           (gameswf::ASClassHandle::Self *)v70,
           (const gameswf::String::Self *)v63,
@@ -3102,7 +3102,7 @@ int sub_BE4CB0(int a1)
         v132 = -1;
         v133 = 127;
         v134 |= 1u;
-        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v64, v31, (const gameswf::String::Self *)&v128);
+        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v64, v31, (const gameswf::String::Self *)&v128, (gameswf::String::Self *)&v135);
         gameswf::ASClassHandle::invokeStaticMethod(
           (gameswf::ASClassHandle::Self *)v71,
           (const gameswf::String::Self *)v64,
@@ -3298,7 +3298,7 @@ LABEL_4:
     if ( v6 != nullptr && *v6 != 0 )
     {
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v47, nullptr);
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v46);
+      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v46, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v6), *(char **)(uintptr_t)a2, (gameswf::CharacterHandle::Self *)v47);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v47);
       if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v46) == 0 )
       {
@@ -3351,7 +3351,7 @@ LABEL_7:
   if ( *v9 != 0 )
   {
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v45, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v46);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v46, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v9), *(char **)(uintptr_t)a2, (gameswf::CharacterHandle::Self *)v45);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v45);
     if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v46) == 0 )
       goto LABEL_7;
@@ -3986,7 +3986,7 @@ int sub_BE7480(int a1, int a2, unsigned int a3)
   if ( v5 != nullptr && *v5 != 0 )
   {
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v8, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v7);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v7, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v5), *(char **)(uintptr_t)a2, (gameswf::CharacterHandle::Self *)v8);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v8);
     if ( (uint8_t)gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v7) != 0 )
     {
@@ -4031,7 +4031,7 @@ int sub_BE7560(int a1, int a2)
   if ( v4 == nullptr || *v4 == 0 )
     return -1;
   gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v7, nullptr);
-  gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v6);
+  gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v6, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v4), *(char **)(uintptr_t)a3, (gameswf::CharacterHandle::Self *)v7);
   gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v7);
   if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v6) != 0 )
     a1 = gameswf::CharacterHandle::getCurrentFrame((gameswf::CharacterHandle::Self *)v6) + 1;
@@ -4107,7 +4107,7 @@ void sub_BE7650(int a1, const char **a2, unsigned int a3, char a4)
   if ( v5 != nullptr && *v5 != 0 )
   {
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v27, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v26);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v26, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v5), *(char **)(uintptr_t)a2, (gameswf::CharacterHandle::Self *)v27);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v27);
     if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v26) != 0 )
     {

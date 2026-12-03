@@ -13881,7 +13881,7 @@ int sub_6317D0(int a1)
   int *v42;
   int Microseconds;
   int v44;
-  g4_cxa_guard_t v45;
+  uint32_t v45;
   int *v46;
   int v47;
   int v48;
@@ -18421,7 +18421,7 @@ void sub_638050(int a1)
     v6 = sub_732CE0();
     sub_733A60(v6, 1);
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v13, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v12);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v12, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v6, 1)), (char *)"hudFade_mc", (gameswf::CharacterHandle::Self *)v13);
     v1 = 255;
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v13);
     gameswf::CharacterHandle::gotoAndStop((gameswf::CharacterHandle::Self *)v12, "black");
@@ -18436,7 +18436,7 @@ void sub_638050(int a1)
     v3 = sub_732CE0();
     sub_733A60(v3, 1);
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v13, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v12);
+    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v12, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v3, 1)), (char *)"hudFade_mc", (gameswf::CharacterHandle::Self *)v13);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v13);
     gameswf::CharacterHandle::gotoAndStop((gameswf::CharacterHandle::Self *)v12, "black");
     gameswf::CharacterHandle::setAlpha((gameswf::CharacterHandle::Self *)v12, 0.003921569f * v7);
@@ -22427,18 +22427,18 @@ int sub_63F620(int a1, int a2)
   int *v10;
   g4_cxa_guard_t *v12;
   int v13;
-  g4_cxa_guard_t v14;
+  uint32_t v14;
   int *v15;
   int v16;
   bool v17;
-  g4_cxa_guard_t v18;
-  g4_cxa_guard_t v19;
+  uint32_t v18;
+  uint32_t v19;
   int *v20;
   int v21;
   char v22;
   int v23;
-  g4_cxa_guard_t v24;
-  g4_cxa_guard_t v25;
+  uint32_t v24;
+  uint32_t v25;
   int v26;
   int v27;
   float v28; // xmm0_4
@@ -22450,17 +22450,17 @@ int sub_63F620(int a1, int a2)
   float v34; // xmm3_4
   float v35; // xmm5_4
   float v36; // xmm0_4
-  g4_cxa_guard_t v37;
+  uint32_t v37;
   int v38;
   int v39;
   char v40;
   int v41;
   int v42;
   g4_cxa_guard_t *v43;
-  g4_cxa_guard_t v44;
-  g4_cxa_guard_t v45;
-  g4_cxa_guard_t v46;
-  g4_cxa_guard_t v47;
+  uint32_t v44;
+  uint32_t v45;
+  uint32_t v46;
+  uint32_t v47;
   int *v48;
   int v49;
   int v50;
@@ -22468,17 +22468,17 @@ int sub_63F620(int a1, int a2)
   float v52; // xmm1_4
   float v53; // xmm1_4
   int v54;
-  g4_cxa_guard_t v55;
+  uint32_t v55;
   g4_cxa_guard_t *v56;
-  g4_cxa_guard_t v57;
-  g4_cxa_guard_t v58;
+  uint32_t v57;
+  uint32_t v58;
   int v59;
   int v60;
   int v61;
   int v62;
   int v63;
   int v64;
-  g4_cxa_guard_t v65;
+  uint32_t v65;
   int *v66;
   int v67;
   int v68;
@@ -31858,7 +31858,7 @@ char sub_64D8C0(int a1)
           "CustomEffectsWithScaleOffset.bdae",
           nullptr);
         *(uint32_t *)&v107[3] = 0;
-        glitch::collada::CColladaDatabase::constructEffect(v108);
+        glitch::collada::CColladaDatabase::constructEffectByName((int)(uintptr_t)(v108), (glitch::collada::CColladaDatabase::Self *)(&v120), sub_B97E20(), (char *)"MultilightWithScaleOffset-fx", (uint32_t *)(&v107[3]));
         sub_655A30(v108);
         v42 = sub_655B90();
         sub_5E5120(v42, "gamedata/leveldesign/world.xml", v4, "MultilightWithScaleOffset-fx", &v107[3]);
@@ -31925,7 +31925,7 @@ char sub_64D8C0(int a1)
               *(const char **)(dword_20D9350 + 16 * v22 + 12),
               nullptr);
             v109[1] = 0;
-            glitch::collada::CColladaDatabase::constructEffect(v113);
+            glitch::collada::CColladaDatabase::constructEffectByName((int)(uintptr_t)(v113), (glitch::collada::CColladaDatabase::Self *)(&v120), sub_B97E20(), (char *)*(const char **)(dword_20D9350 + 16 * v22 + 8), (uint32_t *)(&v109[1]));
             v24 = (glitch::video::CMaterialRenderer::Self *)(v113[0]);
             if ( v113[0] != nullptr && __sync_fetch_and_add((volatile int32_t *)v113[0], 0xFFFFFFFF) == 1 )
             {

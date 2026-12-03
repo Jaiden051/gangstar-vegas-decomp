@@ -119,15 +119,17 @@ void glf::Console::VPrintRaw(glf::Console::Self *self, __gnuc_va_list __varargs)
 // Function: glf::Console::PrintRaw  (binary VA: 0xc87b10)
 // Original: glf::Console::PrintRaw
 // ----------------------------------------------------------------------------
-void glf::Console::PrintRaw(glf::Console::Self *self, const char *__varargs, ...)
+void glf::Console::PrintRaw(glf::Console::Self *self, ...)
 {
+  va_list g4_ap;
+  va_start(g4_ap, self);
   glf::Self *v2;
   void *v3[257];
 
   if ( gIsOutputDebugString[0] != 0 )
   {
     glf::ConsoleScopeBuffer::ConsoleScopeBuffer((glf::ConsoleScopeBuffer::Self *)v3);
-    v2 = (glf::Self *)(glf::ConsoleScopeBuffer::VPrintln((glf::ConsoleScopeBuffer::Self **)v3, (char *)self, &__varargs));
+    v2 = (glf::Self *)(glf::ConsoleScopeBuffer::VPrintln((glf::ConsoleScopeBuffer::Self **)v3, (char *)self, g4_ap));
     glf::MyPrint(v2);
     glf::ConsoleScopeBuffer::Destroy(v3);
   }
@@ -326,8 +328,10 @@ void glf::Console::VPrintln(glf::Console::Self *self, __gnuc_va_list __varargs)
 // Function: glf::Console::Println  (binary VA: 0xc88010)
 // Original: glf::Console::Println
 // ----------------------------------------------------------------------------
-void glf::Console::Println(glf::Console::Self *self, const char *__varargs, ...)
+void glf::Console::Println(glf::Console::Self *self, ...)
 {
+  va_list g4_ap;
+  va_start(g4_ap, self);
   glf::Console::Self *v2;
   void *v3[257];
 
@@ -335,7 +339,7 @@ void glf::Console::Println(glf::Console::Self *self, const char *__varargs, ...)
   {
     glf::Console::PrintTimestampToFileLogger();
     glf::ConsoleScopeBuffer::ConsoleScopeBuffer((glf::ConsoleScopeBuffer::Self *)v3);
-    v2 = (glf::Console::Self *)(glf::ConsoleScopeBuffer::VPrintln((glf::ConsoleScopeBuffer::Self **)v3, (char *)self, &__varargs));
+    v2 = (glf::Console::Self *)(glf::ConsoleScopeBuffer::VPrintln((glf::ConsoleScopeBuffer::Self **)v3, (char *)self, g4_ap));
     glf::Console::EvalPrint(v2);
     glf::ConsoleScopeBuffer::Destroy(v3);
   }
@@ -361,8 +365,10 @@ void glf::Console::VPrint(glf::Console::Self *self, __gnuc_va_list __varargs)
 // Function: glf::Console::Print  (binary VA: 0xc88120)
 // Original: glf::Console::Print
 // ----------------------------------------------------------------------------
-void glf::Console::Print(glf::Console::Self *self, const char *__varargs, ...)
+void glf::Console::Print(glf::Console::Self *self, ...)
 {
+  va_list g4_ap;
+  va_start(g4_ap, self);
   glf::Console::Self *v2;
   void *v3[257];
 
@@ -370,7 +376,7 @@ void glf::Console::Print(glf::Console::Self *self, const char *__varargs, ...)
   {
     glf::Console::PrintTimestampToFileLogger();
     glf::ConsoleScopeBuffer::ConsoleScopeBuffer((glf::ConsoleScopeBuffer::Self *)v3);
-    v2 = (glf::Console::Self *)(glf::ConsoleScopeBuffer::VPrint((glf::ConsoleScopeBuffer::Self **)v3, (char *)self, &__varargs));
+    v2 = (glf::Console::Self *)(glf::ConsoleScopeBuffer::VPrint((glf::ConsoleScopeBuffer::Self **)v3, (char *)self, g4_ap));
     glf::Console::EvalPrint(v2);
     glf::ConsoleScopeBuffer::Destroy(v3);
   }

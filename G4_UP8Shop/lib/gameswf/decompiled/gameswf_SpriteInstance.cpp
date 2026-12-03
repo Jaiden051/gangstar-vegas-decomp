@@ -2733,7 +2733,7 @@ void gameswf::SpriteInstance::advance(gameswf::SpriteInstance::Self *self, int a
     v53 = 10;
     v54 = 0;
     v26 = &v53;
-    (*((void (**)(gameswf::SpriteInstance::Self *))v8 + 16))(v2);
+    (*((void (**)(gameswf::SpriteInstance::Self *, void *))v8 + 16))(v2, v26);
   }
   if ( *((uint8_t *)v2 + 148) != 0 || *((uint8_t *)v2 + 272) == 0 )
   {

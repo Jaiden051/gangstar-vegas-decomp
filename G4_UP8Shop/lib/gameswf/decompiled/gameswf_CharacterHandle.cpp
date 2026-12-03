@@ -519,8 +519,9 @@ bool gameswf::CharacterHandle::opEq(gameswf::CharacterHandle::Self *self, const 
 // Function: gameswf::CharacterHandle::opAssign  (binary VA: 0x1083620)
 // Original: gameswf::CharacterHandle::operator=
 // ----------------------------------------------------------------------------
-void gameswf::CharacterHandle::opAssign(gameswf::CharacterHandle::Self *a1, gameswf::Self **a2)
+void gameswf::CharacterHandle::opAssign(gameswf::CharacterHandle::Self *a1, gameswf::CharacterHandle::Self *a2_handle)
 {
+  gameswf::Self **a2 = (gameswf::Self **)a2_handle;
   gameswf::CharacterHandle::Self *v2;
   gameswf::RefCounted::Self *Character;
   gameswf::Self *WeakProxy;
@@ -1371,7 +1372,7 @@ int gameswf::CharacterHandle::addEventListener(gameswf::CharacterHandle::Self *s
     *(uint32_t *)v9 = ((uint32_t)(uintptr_t)&off_208E6A8);
     *((uint32_t *)v9 + 11) = (uint32_t)(uintptr_t)(a3);
     *((uint32_t *)v9 + 12) = (uint32_t)(uintptr_t)(a4);
-    return gameswf::ASEventDispatcher::addEventListener(v7, a2, v9, a5, a6, false);
+    return (int)(uintptr_t)gameswf::ASEventDispatcher::addEventListener(v7, a2, v9, a5, a6, false);
   }
   return result;
 }

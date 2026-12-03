@@ -1758,7 +1758,7 @@ unsigned int gameswf::MovieDefImpl::read(gameswf::MovieDefImpl::Self *self, game
   v29 = (*((int (**)(uint32_t))a2 + 6))(*(uint32_t *)a2);
   (*((void (**)(uint32_t *, int, uint32_t))a2 + 2))(v30, 4, *(uint32_t *)a2);
   v2 = v30[0];
-  (*((void (**)(uint32_t *))a2 + 2))(v30);
+  (*((void (**)(uint32_t *, int, uint32_t))a2 + 2))(v30, 4, *(uint32_t *)a2);
   v3 = (gameswf::Stream::Self *)v30[0];
   *((uint32_t *)self + 49) = v30[0] + v29;
   *((uint32_t *)self + 45) = HIBYTE(v2);
