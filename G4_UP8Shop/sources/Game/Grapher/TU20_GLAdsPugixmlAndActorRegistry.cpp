@@ -84698,7 +84698,7 @@ LABEL_10:
             goto LABEL_20;
           if ( a1[4] == v13 )
           {
-            sub_B69960(0, v13, v17);
+            sub_B69960(&v16, (int)(uintptr_t)a1, 0, v13, (int)(uintptr_t)v17);
             v13 = v16;
             goto LABEL_20;
           }
@@ -84716,7 +84716,7 @@ LABEL_10:
               sub_1904970(1, v13, v11, v14);
               goto LABEL_19;
             }
-            sub_B69960(0, v13, v17);
+            sub_B69960(&v16, (int)(uintptr_t)a1, 0, v13, (int)(uintptr_t)v17);
 LABEL_32:
             v13 = v16;
             goto LABEL_20;
@@ -84726,7 +84726,7 @@ LABEL_32:
         {
           if ( a1[3] == v13 )
           {
-            sub_B69960(v13, v13, v17);
+            sub_B69960(&v16, (int)(uintptr_t)a1, v13, v13, (int)(uintptr_t)v17);
             v13 = v16;
             goto LABEL_20;
           }
@@ -84764,12 +84764,12 @@ LABEL_20:
     if ( (int)g4_std::string::compare_str(v9 + 16, v17) < 0 )
     {
 LABEL_31:
-      sub_B69960(0, v9, v17);
+      sub_B69960(&v16, (int)(uintptr_t)a1, 0, v9, (int)(uintptr_t)v17);
       goto LABEL_32;
     }
   }
 LABEL_33:
-  sub_B73150(v17);
+  sub_B73150((int)(uintptr_t)&v15, a1, (void **)v17);
   v13 = v15;
   goto LABEL_20;
 }
