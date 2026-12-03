@@ -42,7 +42,7 @@ int grapher::isDir()
 // Function: grapher::GetAttr  (binary VA: 0x13c9ab0)
 // Original: grapher::GetAttr
 // ----------------------------------------------------------------------------
-int grapher::GetAttr(int a1, char a2, glf::Self *a3)
+int grapher::GetAttr(int a1, int a2, glf::Self *a3)
 {
   int v3;
   int v4;

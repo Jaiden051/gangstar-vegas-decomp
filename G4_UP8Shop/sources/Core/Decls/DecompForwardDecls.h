@@ -33559,7 +33559,7 @@ namespace grapher {
   int NewActorUniqueId();
   int isFile(const char **a1);
   int isDir();
-  int GetAttr(int a1, char a2, glf::Self *a3);
+  int GetAttr(int a1, int a2, glf::Self *a3);
   int Stricmp(grapher::Self *self, const char *a2);
   int NewVariableUniqueId();
   grapher::Self * SetGrapherMode(grapher::Self *self);
@@ -80704,7 +80704,12 @@ namespace grapher { namespace ActorBase {
   template <typename A1, typename std::enable_if<!std::is_convertible<A1, grapher::ActorBase::Self *>::value, int>::type = 0> inline grapher::ActorBase::Self * Construct(A1 a1) { return Construct((grapher::ActorBase::Self *)(uintptr_t)a1); }
 } }
 namespace grapher { namespace ActorVariable {
-  template <typename A1, typename A2, typename A3, typename A4> inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return Construct((int *)(uintptr_t)a1, (int)(uintptr_t)a2, (int)(uintptr_t)a3, (uint32_t *)(uintptr_t)a4); }
+  // ActorVariable(name, type, X) has float, Any (passed by invisible reference) and int overloads; pick by X's type.
+  template <typename A1, typename A2, typename A3, typename A4> inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4) {
+    if constexpr (std::is_floating_point<A4>::value) return Construct((int *)(uintptr_t)a1, (int)(uintptr_t)a2, (int)(uintptr_t)a3, (float)a4);
+    else if constexpr (std::is_pointer<A4>::value) return Construct((int *)(uintptr_t)a1, (int)(uintptr_t)a2, (int)(uintptr_t)a3, (uint32_t *)(uintptr_t)a4);
+    else return Construct((int *)(uintptr_t)a1, (int)(uintptr_t)a2, (unsigned int)(uintptr_t)a3, (int)a4);
+  }
 } }
 namespace grapher { namespace HolderT_bool_id_87484c {
   template <typename A1, typename A2, typename std::enable_if<!std::is_convertible<A1, grapher::HolderT<bool> *>::value && !std::is_same<A1, int>::value, int>::type = 0> inline grapher::HolderT<bool> * From(A1 a1, A2 a2) { return From((grapher::HolderT<bool> *)(uintptr_t)a1, (const int *)(uintptr_t)a2); }

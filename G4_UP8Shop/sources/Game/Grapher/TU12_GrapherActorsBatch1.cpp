@@ -12472,8 +12472,8 @@ int sub_833C80_ea833c80(grapher::ActorBase::Self *a1)
   _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 88u);
 
   v14 = &a1;
-  grapher::ActorBase::GetVariable(a1, 0);
-  sub_837C70(v7);
+
+  sub_837C70((uint32_t *)(v7), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), nullptr, 0, 0, 0, 0, 0, 0, 0);
   if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
   {
     sub_ADB4E0(&dword_20D4AC0);
@@ -12559,8 +12559,8 @@ int sub_833E50_ea833e50(grapher::ActorBase::Self *a1, char *a2, grapher::ActorCo
   v3 = a1;
   obj = a2;
   v14 = a3;
-  grapher::ActorBase::GetVariable(a1, 0);
-  sub_837C70(v15);
+
+  sub_837C70((uint32_t *)(v15), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), a3, 0, 0, 0, 0, 0, 0, 0);
   if ( obj != nullptr )
   {
     if ( obj == (char *)(uintptr_t)((uint8_t *)&dword_0 + 1) )
@@ -12667,8 +12667,8 @@ int sub_834050_ea834050(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
   }
   else
   {
-    grapher::ActorBase::GetVariable(a1, 0);
-    sub_837C70(v16);
+
+    sub_837C70((uint32_t *)(v16), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), a3, 0, 0, 0, 0, 0, 0, 0);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "END_", (int)(uintptr_t)(&v13));
     g4_std::string::construct_copy(v15, &v17);
     g4_std::string::append_str(v15, v16);
@@ -12690,8 +12690,8 @@ int sub_834050_ea834050(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
       }
       grapher::ActorManager::RegisterActorForManualEvent(&unk_20D5B60, v15, v4, 2);
     }
-    grapher::ActorBase::GetVariable(v4, 0);
-    sub_837C70(v14);
+
+    sub_837C70((uint32_t *)(v14), (int)(uintptr_t)(v4), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(v4), 0), a3, 0, 0, 0, 0, 0, 0, 0);
     if ( g4_std::string::compare((int)(uintptr_t)(v14), "ScriptedBehaviorScript") == 0 )
     {
       g4_std::string::construct_from_cstr((int)(uintptr_t)(v18), "Subject", (int)(uintptr_t)(&v13) + 1);
@@ -12761,8 +12761,8 @@ int sub_834450_ea834450(grapher::ActorBase::Self *a1)
   _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 24u);
   _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
 
-  grapher::ActorBase::GetVariable(a1, 0);
-  sub_837C70(v4);
+
+  sub_837C70((uint32_t *)(v4), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), nullptr, 0, 0, 0, 0, 0, 0, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v3), "END_", (int)(uintptr_t)(v2));
   g4_std::string::construct_copy(&v2[1], &v3);
   g4_std::string::append_str(&v2[1], v4);
@@ -12786,8 +12786,8 @@ int sub_834450_ea834450(grapher::ActorBase::Self *a1)
   }
   if ( dword_20DA2A0 == 0 )
   {
-    grapher::ActorBase::GetVariable(a1, 0);
-    sub_837C70(&v5);
+
+    sub_837C70((uint32_t *)(&v5), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), nullptr, 0, 0, 0, 0, 0, 0, 0);
     v6 = (int)(uintptr_t)(&dword_213B814);
     sub_1939B80(&v6, *(uint32_t *)(v5 - 12) + 10);
     g4_std::string::append((int)(uintptr_t)(&v6), "COMPLETED_", 0xAu);
@@ -12849,8 +12849,8 @@ int sub_8347D0_ea8347d0(grapher::ActorBase::Self *a1)
   _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 24u);
   _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
 
-  grapher::ActorBase::GetVariable(a1, 0);
-  sub_837C70(v4);
+
+  sub_837C70((uint32_t *)(v4), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), nullptr, 0, 0, 0, 0, 0, 0, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v3), "EXEC_", (int)(uintptr_t)(v2));
   g4_std::string::construct_copy(&v2[3], &v3);
   g4_std::string::append_str(&v2[3], v4);
@@ -12865,8 +12865,8 @@ int sub_8347D0_ea8347d0(grapher::ActorBase::Self *a1)
   }
   grapher::ActorManager::RegisterActorForManualEvent(&unk_20D5B60, &v5, a1, 0);
   g4_std::string::Destroy(&v5);
-  grapher::ActorBase::GetVariable(a1, 0);
-  sub_837C70(&v6);
+
+  sub_837C70((uint32_t *)(&v6), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), nullptr, 0, 0, 0, 0, 0, 0, 0);
   v7 = (int)(uintptr_t)(&dword_213B814);
   sub_1939B80(&v7, *(uint32_t *)(v6 - 12) + 10);
   g4_std::string::append((int)(uintptr_t)(&v7), "COMPLETED_", 0xAu);
@@ -12945,8 +12945,8 @@ int sub_834A80_ea834a80(grapher::ActorBase::Self *a1, char *a2, grapher::ActorCo
   v3 = a1;
   v4 = a3;
   obj = a2;
-  grapher::ActorBase::GetVariable(a1, 0);
-  sub_837C70(v15);
+
+  sub_837C70((uint32_t *)(v15), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), a3, 0, 0, 0, 0, 0, 0, 0);
   if ( obj != nullptr )
   {
     if ( obj == (char *)(uintptr_t)((uint8_t *)&dword_0 + 1) )
@@ -13201,8 +13201,8 @@ void sub_834CE0_ea834ce0(g4_cxa_guard_t *a1, int a2, grapher::ActorContext::Self
     while ( v22 != v46 );
     v3 = v41;
   }
-  grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)v3, 3);
-  sub_837C70(&v45);
+
+  sub_837C70((uint32_t *)(&v45), (int)(uintptr_t)((grapher::ActorBase::Self *)v3), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)((grapher::ActorBase::Self *)v3), 3), a3, 0, 0, 0, 0, 0, 0, 0);
   v25 = v45;
   if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
   {

@@ -1017,7 +1017,7 @@ LABEL_4:
           do
           {
             grapher::ActorVariable::GetName(*(grapher::ActorVariable::Self **)&v2[4 * v3]);
-            grapher::ActorVariable::ToString((grapher::ActorVariable::Self *)&v53);
+            grapher::ActorVariable::ToString((grapher::ActorVariable::Self *)&v53, *(int *)&v2[4 * v3]);
             v4 = 4 * v3;
             v49 = (void *)(v53 - 12);
             if ( (uint32_t *)(v53 - 12) != dword_213B808
@@ -1741,7 +1741,7 @@ int grapher::ActorFile::Load(grapher::ActorFile::Self *self, bool a2)
           grapher::ActorVariable::Construct(v7, v222);
           *(uint32_t *)v7 = (*((uint32_t *)v3 + 1) << 20) | *(uint32_t *)v7 & 0xFFFFF;
           grapher::ActorVariable::GetName(v7);
-          grapher::ActorVariable::ToString((grapher::ActorVariable::Self *)&v213);
+          grapher::ActorVariable::ToString((grapher::ActorVariable::Self *)&v213, (int)(uintptr_t)v7);
           v8 = (void *)(v213 - 12);
           if ( (uint32_t *)(v213 - 12) != dword_213B808
             && __sync_fetch_and_add((volatile int32_t *)(v213 - 4), 0xFFFFFFFF) <= 0 )
@@ -2183,7 +2183,7 @@ LABEL_94:
     return v140;
   }
   v129 = &v227;
-  (*(void (**)(int *))(v228[0] + 12))(v228);
+  (*(void (**)(int *, size_t *, int))(v228[0] + 12))(v228, &v227, 4);
   v186 = v227;
   v53 = v132;
   if ( (int)v227 > 0 )
@@ -2193,7 +2193,7 @@ LABEL_94:
     {
       v139 = v54;
       v129 = &v227;
-      (*(void (**)(int *))(v228[0] + 12))(v228);
+      (*(void (**)(int *, size_t *, int))(v228[0] + 12))(v228, &v227, 4);
       v55 = *((size_t **)v3 + 13);
       v151 = v227;
       v56 = v139;

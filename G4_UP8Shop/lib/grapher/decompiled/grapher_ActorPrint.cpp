@@ -39,7 +39,7 @@ int grapher::ActorPrint::Event(grapher::ActorPrint::Self *self, int a2, grapher:
     grapher::ActorContext::LoadAVar(a3, Variable);
     if ( Variable != nullptr )
     {
-      grapher::ActorVariable::ToString((grapher::ActorVariable::Self *)v6);
+      grapher::ActorVariable::ToString((grapher::ActorVariable::Self *)v6, (int)(uintptr_t)Variable);
       printf("GRAPHER(Context=%p) : %s\n", a3, v6[0]);
       v5 = (void *)(v6[0] - 12);
       if ( (uint32_t *)(v6[0] - 12) != dword_213B808
