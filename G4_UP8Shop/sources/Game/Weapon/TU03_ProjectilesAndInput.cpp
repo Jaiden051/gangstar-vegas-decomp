@@ -8074,7 +8074,7 @@ uint32_t * sub_5B0060(int a1)
   v1 = (uint32_t *)sub_4EBBF0(8u, 1);
   *v1 = (uint32_t)(uintptr_t)(&off_204B328);
   v1[1] = 0;
-  (*(void (**)(volatile int32_t **))(**(uint32_t **)(*(uint32_t *)(dword_20DDDC0 + 832) + 32) + 12))(v5);
+  (*(void (**)(volatile int32_t **, uint32_t, char *))(**(uint32_t **)(*(uint32_t *)(dword_20DDDC0 + 832) + 32) + 12))(v5, *(uint32_t *)(*(uint32_t *)(dword_20DDDC0 + 832) + 32), (char *)(uintptr_t)a1); // fs->open(sret, fs, path)
   v2 = v5[0];
   if ( v5[0] != nullptr )
     __sync_add_and_fetch(v5[0] + 1, 1u);
@@ -8102,7 +8102,7 @@ uint32_t * sub_5B0120(int a1)
   v1 = (uint32_t *)sub_4EBBF0(8u, 1);
   *v1 = (uint32_t)(uintptr_t)(&off_204B328);
   v1[1] = 0;
-  (*(void (**)(volatile int32_t **))(**(uint32_t **)(*(uint32_t *)(dword_20DDDC0 + 832) + 32) + 12))(v5);
+  (*(void (**)(volatile int32_t **, uint32_t, char *))(**(uint32_t **)(*(uint32_t *)(dword_20DDDC0 + 832) + 32) + 12))(v5, *(uint32_t *)(*(uint32_t *)(dword_20DDDC0 + 832) + 32), (char *)(uintptr_t)a1); // fs->open(sret, fs, path)
   v2 = v5[0];
   if ( v5[0] != nullptr )
     __sync_add_and_fetch(v5[0] + 1, 1u);
@@ -8130,7 +8130,7 @@ uint32_t * sub_5B01E0(int a1)
   v1 = (uint32_t *)sub_4EBBF0(8u, 1);
   *v1 = (uint32_t)(uintptr_t)(&off_204B328);
   v1[1] = 0;
-  (*(void (**)(volatile int32_t **))(**(uint32_t **)(*(uint32_t *)(dword_20DDDC0 + 832) + 32) + 12))(v5);
+  (*(void (**)(volatile int32_t **, uint32_t, char *))(**(uint32_t **)(*(uint32_t *)(dword_20DDDC0 + 832) + 32) + 12))(v5, *(uint32_t *)(*(uint32_t *)(dword_20DDDC0 + 832) + 32), (char *)(uintptr_t)a1); // fs->open(sret, fs, path)
   v2 = v5[0];
   if ( v5[0] != nullptr )
     __sync_add_and_fetch(v5[0] + 1, 1u);
