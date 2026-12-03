@@ -14209,7 +14209,7 @@ extern "C" {
   void g4_relfn_4013(void) __asm__("_Z10sub_85BDC0i");
   void g4_relfn_4014(void) __asm__("_Z10sub_85BEC0i");
   void g4_relfn_4015(void) __asm__("_Z10sub_85BF60i");
-  void g4_relfn_4016(void) __asm__("_Z10sub_85BFE0i");
+  void g4_relfn_4016(void) __asm__("_Z10sub_85BFE0iiiii");
   void g4_relfn_4017(void) __asm__("_Z10sub_85C040Pj");
   void g4_relfn_4018(void) __asm__("_Z10sub_85C050Pj");
   void g4_relfn_4019(void) __asm__("_Z10sub_85C060PN6glitch7collada14CRootSceneNode4SelfE");
@@ -14841,8 +14841,8 @@ extern "C" {
   void g4_relfn_4583(void) __asm__("_Z10sub_8B34A0PN6glitch7collada18ISceneNodeAnimator4SelfE");
   void g4_relfn_4584(void) __asm__("_Z10sub_8B3F60i");
   void g4_relfn_4585(void) __asm__("_Z10sub_8B3FA0i");
-  void g4_relfn_4586(void) __asm__("_Z10sub_8B3FF0PN6glitch7collada15CColladaFactory4SelfE");
-  void g4_relfn_4587(void) __asm__("_Z10sub_8B4040i");
+  void g4_relfn_4586(void) __asm__("_Z10sub_8B3FF0PN6glitch7collada15CColladaFactory4SelfEii");
+  void g4_relfn_4587(void) __asm__("_Z10sub_8B4040iiiii");
   void g4_relfn_4588(void) __asm__("_Z10sub_8B40A0i");
   void g4_relfn_4589(void) __asm__("_Z10sub_8B40D0i");
   void g4_relfn_459(void) __asm__("_Z10sub_5C8360PNSt6__ndk14listIl13GameAllocatorIlEEEi");

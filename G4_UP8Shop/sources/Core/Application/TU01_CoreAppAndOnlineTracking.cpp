@@ -2419,7 +2419,7 @@ glitch::IObject::Self ** sub_4F1300(glitch::IObject::Self **a1, int a2, int a3, 
       goto LABEL_6;
     }
 LABEL_9:
-    glitch::collada::CColladaFactory::createMeshNode(a1);
+    glitch::collada::CColladaFactory::createMeshNode(a1, a2, a3, a4); // (sret, factory, db, mesh)
     return a1;
   }
   memset(v7, 0, sizeof(v7));

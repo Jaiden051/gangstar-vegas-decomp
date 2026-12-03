@@ -17065,7 +17065,7 @@ glitch::collada::CColladaDatabase::Self * glitch::collada::CColladaDatabase::con
   {
     if ( (a4 & 2) != 0 )
       glitch::collada::CColladaDatabase::constructAllImages((glitch::collada::CColladaDatabase::Self *)(a2), a3, nullptr);
-    (*(void (**)(glitch::collada::CRootSceneNode::Self **))(**((uint32_t **)v22 + 1) + 160))(&v24);
+    (*(void (**)(glitch::collada::CRootSceneNode::Self **, uint32_t, void *))(**((uint32_t **)v22 + 1) + 160))(&v24, *((uint32_t *)v22 + 1), v22); // (sret, factory, db)
     v4 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)v22 + 16) + 32);
     v21 = *(uint32_t *)(v4 + 212);
     if ( v21 > 0 )

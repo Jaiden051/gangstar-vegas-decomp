@@ -944,9 +944,9 @@ int (**sub_85BF60(int a1))(int)
 // Function: sub_85BFE0  (binary VA: 0x85bfe0)
 // Original: sub_85BFE0
 // ----------------------------------------------------------------------------
-int sub_85BFE0(int a1)
+int sub_85BFE0(int a1, int a2, int a3, int a4, int a5)
 {
-  glitch::collada::CColladaFactory::createGeometry(a1);
+  glitch::collada::CColladaFactory::createGeometry((volatile int32_t **)(uintptr_t)a1, a2, (const glitch::collada::CColladaDatabase::Self *)(uintptr_t)a3, a4, (uint32_t *)(uintptr_t)a5);
   return a1;
 }
 
@@ -10103,7 +10103,7 @@ uint32_t * sub_866F20(uint32_t *a1, int a2, int a3, int a4)
   if ( dword_20D6830 == dword_20D6834 || a4 == 0 )
   {
 LABEL_7:
-    glitch::collada::CColladaFactory::createNode(a1);
+    glitch::collada::CColladaFactory::createNode((glitch::scene::ISceneNode::Self **)a1, a2, a3, a4);
     return a1;
   }
   else
@@ -19268,7 +19268,7 @@ glitch::collada::CColladaFactory::Self * sub_873150(glitch::collada::CColladaFac
     *((uint32_t *)v5 + 112) = 0;
     *((uint32_t *)v5 + 110) = ((uint32_t)(uintptr_t)&off_2060CEC);
     *((uint32_t *)v5 + 111) = (uint32_t)(uintptr_t)(&off_2060D0C);
-    glitch::collada::CRootSceneNode::Construct(v5, (const glitch::collada::CColladaDatabase::Self *)&off_2061324);
+    glitch::collada::CRootSceneNode::Construct(v5, (const glitch::collada::CColladaDatabase::Self *)&off_2061324, (uint32_t *)(uintptr_t)a3); // C2(VTT, db)
     *(uint32_t *)v5 = ((uint32_t)(uintptr_t)&off_2061390);
     *((uint32_t *)v5 + 111) = (uint32_t)(uintptr_t)(&off_20614E8);
     *((uint32_t *)v5 + 110) = (uint32_t)(uintptr_t)(&off_20614C8);
@@ -19278,7 +19278,7 @@ glitch::collada::CColladaFactory::Self * sub_873150(glitch::collada::CColladaFac
   }
   else
   {
-    glitch::collada::CColladaFactory::createScene(a1, a2);
+    glitch::collada::CColladaFactory::createScene(a1, (const glitch::collada::CColladaDatabase::Self *)a2, (glitch::collada::CColladaDatabase::Self *)(uintptr_t)a3); // (sret, factory, db)
   }
   return a1;
 }
@@ -19326,7 +19326,7 @@ glitch::IObject::Self ** sub_873240(glitch::IObject::Self **a1, int a2, int a3, 
   }
   else
   {
-    glitch::collada::CColladaFactory::createMeshNode(a1);
+    glitch::collada::CColladaFactory::createMeshNode(a1, a2, a3, a4); // (sret, factory, db, mesh)
   }
   return a1;
 }
@@ -67351,12 +67351,13 @@ int sub_8B3FA0(int a1)
 // Function: sub_8B3FF0  (binary VA: 0x8b3ff0)
 // Original: sub_8B3FF0
 // ----------------------------------------------------------------------------
-glitch::collada::CColladaFactory::Self * sub_8B3FF0(glitch::collada::CColladaFactory::Self *a1)
+glitch::collada::CColladaFactory::Self * sub_8B3FF0(glitch::collada::CColladaFactory::Self *a1, int a2, int a3)
 {
   int *v1;
 
+  (void)a2;
   v1 = sub_5EC570();
-  glitch::collada::CColladaFactory::createScene(a1, (const glitch::collada::CColladaDatabase::Self *)v1);
+  glitch::collada::CColladaFactory::createScene(a1, (const glitch::collada::CColladaDatabase::Self *)v1, (glitch::collada::CColladaDatabase::Self *)(uintptr_t)a3); // (sret, factory, db)
   return a1;
 }
 
@@ -67364,10 +67365,13 @@ glitch::collada::CColladaFactory::Self * sub_8B3FF0(glitch::collada::CColladaFac
 // Function: sub_8B4040  (binary VA: 0x8b4040)
 // Original: sub_8B4040
 // ----------------------------------------------------------------------------
-int sub_8B4040(int a1)
+int sub_8B4040(int a1, int a2, int a3, int a4, int a5)
 {
-  sub_5EC570();
-  glitch::collada::CColladaFactory::createMeshNode(a1);
+  int *v1;
+
+  (void)a2; (void)a5;
+  v1 = sub_5EC570();
+  glitch::collada::CColladaFactory::createMeshNode((glitch::IObject::Self **)(uintptr_t)a1, (int)(uintptr_t)v1, a3, a4); // (sret, factory, db, mesh)
   return a1;
 }
 
