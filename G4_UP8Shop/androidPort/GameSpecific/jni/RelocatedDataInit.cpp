@@ -14594,7 +14594,7 @@ extern "C" {
   void g4_relfn_4360(void) __asm__("_Z10sub_8ADFE0i");
   void g4_relfn_4361(void) __asm__("_Z10sub_8AE000i");
   void g4_relfn_4362(void) __asm__("_Z10sub_8AE020ii");
-  void g4_relfn_4363(void) __asm__("_Z10sub_8AE0B0ii");
+  void g4_relfn_4363(void) __asm__("_Z10sub_8AE0B0iii");
   void g4_relfn_4364(void) __asm__("_Z10sub_8AE0F0i");
   void g4_relfn_4365(void) __asm__("_Z10sub_8AE110iii");
   void g4_relfn_4366(void) __asm__("_Z10sub_8AE130i");
