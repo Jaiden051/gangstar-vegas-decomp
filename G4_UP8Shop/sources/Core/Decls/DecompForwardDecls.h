@@ -91487,6 +91487,8 @@ namespace glitch { namespace os { namespace Timer {
   template <typename A1, typename A2> inline uint64_t setTime(A1 a1, A2) { return glitch::os::Timer::setTime(g4_arg_cast<glitch::os::Timer::Self *>(a1)); }
 } } }
 namespace glitch { namespace scene { namespace CLightSceneNode {
+  Self *Construct(Self *self, bool a2 = true);
+  inline Self *Construct(uint32_t *self) { return Construct((Self *)self, true); }
   template <typename... Args> inline int Construct(Args...) { return 0; }
 } } }
 namespace glitch { namespace scene { namespace CTextureAtlasCompilePass { namespace SArrayChoiceTreeItem {

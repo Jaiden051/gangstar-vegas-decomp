@@ -28309,8 +28309,8 @@ uint32_t * sub_902F90(uint32_t *a1)
   v60 = (uint32_t *)v1[48];
   if ( v60 != nullptr )
     __sync_add_and_fetch((uint32_t *)((char *)v60 + *(uint32_t *)(*v60 - 16) + 4), 1u);
-  v12(v11, &v60, v35, v36, v37, v38, v39, v40, v41, &v60, v46, v47, v49, v51, v52, v53, v54, v56, v57, v58, v59);
-  sub_5EDFE0(objc);
+  ((void (*)(int, uint32_t **))v12)(v11, &v60);
+  sub_5EDFE0(&v60);
   if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
   {
     sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
