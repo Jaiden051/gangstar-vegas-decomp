@@ -611,8 +611,8 @@ void sub_834CE0(g4_cxa_guard_t *a1, int a2, grapher::ActorContext::Self *a3)
     while ( v22 != v46 );
     v3 = v41;
   }
-  grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)v3, 3);
-  sub_837C70(&v45);
+
+  sub_837C70((uint32_t *)(&v45), (int)(uintptr_t)((grapher::ActorBase::Self *)v3), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)((grapher::ActorBase::Self *)v3), 3), a3, 0, 0, 0, 0, 0, 0, 0);
   v25 = v45;
   if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
   {

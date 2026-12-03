@@ -3362,7 +3362,7 @@ LABEL_11:
 LABEL_42:
         v30[0] = v15;
         v30[1] = 0;
-        sub_A9E130(v21, v30);
+        sub_A9E130((int *)&v29, (uint32_t *)(uintptr_t)(a1 + 56), (int)(uintptr_t)(v21), (int *)(v30));
         v21 = v29;
       }
       v21[5] = v10;
@@ -3388,7 +3388,7 @@ LABEL_42:
 LABEL_40:
         v31[0] = v15;
         v31[1] = 0;
-        sub_A9E130(v24, v31);
+        sub_A9E130((int *)&v29, (uint32_t *)(uintptr_t)(a1 + 56), (int)(uintptr_t)(v24), (int *)(v31));
         v24 = v29;
       }
       vox::Ambience::Play(*(vox::Ambience::Self **)v24[5]);

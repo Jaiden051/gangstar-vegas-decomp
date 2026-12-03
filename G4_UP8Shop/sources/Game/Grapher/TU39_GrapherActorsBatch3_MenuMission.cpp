@@ -7164,7 +7164,7 @@ LABEL_18:
     v10 = v5;
     v12[0] = (uint32_t)(uintptr_t)((char *)a1 + 52);
     v12[1] = 0;
-    result = (uint32_t *)sub_C37DE0(v8, v12);
+    result = (uint32_t *)sub_C37DE0((int *)&v11, (uint32_t *)(uintptr_t)&dword_20D6724, (int)(uintptr_t)(v8), (int *)(v12));
     v8 = v11;
     v5 = v10;
   }
@@ -7386,7 +7386,7 @@ LABEL_18:
     v11 = v5;
     v14[0] = (uint32_t)(uintptr_t)((char *)a1 + 52);
     v14[1] = 0;
-    sub_C37DE0(v8, v14);
+    sub_C37DE0((int *)&v13, (uint32_t *)(uintptr_t)&dword_20D6724, (int)(uintptr_t)(v8), (int *)(v14));
     v8 = v13;
     v5 = v11;
   }
@@ -11625,8 +11625,8 @@ void sub_C3DBE0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Sel
   v98[0] = v98;
   v98[1] = v98;
   sub_8560A0(v81, 4, (int)(uintptr_t)(v98), (int)(uintptr_t)(v77), 0x7FFFFFFF);
-  grapher::ActorBase::GetVariable(v81, 3);
-  sub_837C70(&v94);
+
+  sub_837C70((uint32_t *)(&v94), (int)(uintptr_t)(v81), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(v81), 3), a3, 0, 0, 0, 0, 0, 0, 0);
   Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v81, 1);
   v76 = (int)(uintptr_t)(sub_837200(v81, Variable, v77));
   v4 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v81, 2);

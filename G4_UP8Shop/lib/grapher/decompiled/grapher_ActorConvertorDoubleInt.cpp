@@ -112,7 +112,7 @@ int grapher::ActorConvertorDoubleInt::Init(grapher::ActorConvertorDoubleInt::Sel
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v17), (char *)&unk_1B15112, (int)(uintptr_t)(&v14) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v16), "In", (int)(uintptr_t)(&v14) + 1);
   v11 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorConvertor.cpp"), 132);
-  grapher::ActorVariable::Construct(v11, v16, 3, 0, 0);
+  grapher::ActorVariable::Construct((int *)(uintptr_t)(v11), (int)(uintptr_t)(v16), 3, 0.0);  // double overload (x86 passes the double as two dwords)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "In", (int)(uintptr_t)(&v14) + 2);
   grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 0, (int)(uintptr_t)(&v23), v11, 1, 1, (int)(uintptr_t)(v17), 1);
   v4 = (void *)(v23 - 12);

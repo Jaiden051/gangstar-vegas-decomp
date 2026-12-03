@@ -55071,7 +55071,7 @@ uint32_t * sub_5EE420(int a1)
   if ( byte_20D4D84 == 0 )
     v1 = (uint32_t *)(&unk_20D4D80);
   v2 = v1[18];
-  pugi::xml_node::attribute(v11);
+  pugi::xml_node::attribute((uint32_t *)v11, a1, (glf::Self *)"id");
   s = (const char *)pugi::xml_attribute::value(v11);
   v4 = strlen(s);
   v5 = 0;

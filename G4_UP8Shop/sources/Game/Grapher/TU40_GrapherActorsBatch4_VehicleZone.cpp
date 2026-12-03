@@ -9853,7 +9853,7 @@ LABEL_35:
     v21 = v6;
     v24[0] = a1 + 52;
     v24[1] = 0;
-    sub_C4E4B0(v11, v24);
+    sub_C4E4B0((int *)&v22, (uint32_t *)&dword_20D6724, (int)(uintptr_t)(v11), (int *)(v24));
     v11 = v22;
     v6 = v21;
   }
@@ -15387,8 +15387,8 @@ int sub_C58100(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2, ch
   }
   if ( v35 != 0 )
   {
-    grapher::ActorBase::GetVariable(v3, 7);
-    sub_837C70(&v47);
+
+    sub_837C70((uint32_t *)(&v47), (int)(uintptr_t)(v3), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(v3), 7), a2, 0, 0, 0, 0, 0, 0, 0);
     v14 = 0;
     v15 = 0;
     if ( *((uint32_t *)v47 - 3) != 0 )

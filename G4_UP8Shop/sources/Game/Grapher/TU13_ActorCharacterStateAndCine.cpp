@@ -8843,8 +8843,8 @@ int sub_848450_ea848450(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
   v43[10] = (uint32_t)(uintptr_t)(&a1);
   v33 = a1;
   v30 = a3;
-  grapher::ActorBase::GetVariable(a1, 3);
-  sub_837C70(&v39);
+
+  sub_837C70((uint32_t *)(&v39), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 3), a3, 0, 0, 0, 0, 0, 0, 0);
   Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v33, 0);
   v31 = (int)(uintptr_t)(sub_837200(v33, Variable, v30));
   v4 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v33, 2);
@@ -9176,8 +9176,8 @@ int sub_848A00_ea848a00(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
     return result;
   }
   *((uint8_t *)a1 + 52) = 0;
-  grapher::ActorBase::GetVariable(v4, 0);
-  sub_837C70(&v50);
+
+  sub_837C70((uint32_t *)(&v50), (int)(uintptr_t)(v4), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(v4), 0), a3, 0, 0, 0, 0, 0, 0, 0);
   glitch::collada::CColladaDatabase::Construct((glitch::collada::CColladaDatabase::Self *)v53, v50, nullptr);
   v6 = (g4_cxa_guard_t *)sub_857260(v4, 1, v5);
   v7 = (glitch::scene::ISceneNode::Self *)dword_20D6780;
@@ -9343,7 +9343,7 @@ LABEL_46:
   v13 = (int)(uintptr_t)(glitch::scene::ISceneNode::getAnimators((glitch::scene::ISceneNode::Self *)dword_20D6790));
   obj = *(uint32_t **)(*(int (**)(uint32_t))(**(uint32_t **)(*(uint32_t *)v13 + 8) + 68))(*(uint32_t *)(*(uint32_t *)v13 + 8));
   Variable = grapher::ActorBase::GetVariable(v4, 2);
-  sub_837C70(v54);
+  sub_837C70((uint32_t *)(v54), (int)(uintptr_t)(v4), (grapher::ActorVariable::Self *)(uintptr_t)Variable, a3, 0, 0, 0, 0, 0, 0, 0);
   if ( obj == nullptr || *(uint32_t *)(v54[0] - 12) == 0 )
   {
     g4_std::string::Destroy(v54);

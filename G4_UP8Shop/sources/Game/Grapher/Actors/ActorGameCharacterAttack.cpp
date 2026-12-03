@@ -269,7 +269,7 @@ int sub_859E00(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self
   }
   grapher::ActorBase::GetVariable(v42, 1);
   v35 = v38;
-  sub_837C70(&v44);
+  sub_837C70((uint32_t *)(&v44), (int)(uintptr_t)(v42), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(v42), 1), a3, 0, 0, 0, 0, 0, 0, 0);
   v45[0] = v45;
   v45[1] = v45;
   sub_856EF0(v38);
