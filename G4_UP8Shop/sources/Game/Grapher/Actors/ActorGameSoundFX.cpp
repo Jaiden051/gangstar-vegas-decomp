@@ -143,8 +143,8 @@ int sub_833E50(grapher::ActorBase::Self *a1, char *a2, grapher::ActorContext::Se
   v3 = a1;
   obj = a2;
   v14 = a3;
-  grapher::ActorBase::GetVariable(a1, 0);
-  sub_837C70(v15);
+
+  sub_837C70((uint32_t *)(v15), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), a3, 0, 0, 0, 0, 0, 0, 0);
   if ( obj != nullptr )
   {
     if ( obj == (char *)((uint8_t *)&dword_0 + 1) )

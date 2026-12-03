@@ -15387,8 +15387,8 @@ int sub_C58100(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2, ch
   }
   if ( v35 != 0 )
   {
-    grapher::ActorBase::GetVariable(v3, 7);
-    sub_837C70(&v47);
+
+    sub_837C70((uint32_t *)(&v47), (int)(uintptr_t)(v3), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(v3), 7), a2, 0, 0, 0, 0, 0, 0, 0);
     v14 = 0;
     v15 = 0;
     if ( *((uint32_t *)v47 - 3) != 0 )
