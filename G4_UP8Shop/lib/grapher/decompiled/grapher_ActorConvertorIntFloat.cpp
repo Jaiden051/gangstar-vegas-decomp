@@ -175,7 +175,7 @@ int grapher::ActorConvertorIntFloat::Init(grapher::ActorConvertorIntFloat::Self 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v25), "Converted variable", (int)(uintptr_t)(&v19) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v24), "Double Result", (int)(uintptr_t)(&v19) + 1);
   v16 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorConvertor.cpp"), 34);
-  grapher::ActorVariable::Construct(v16, v24, 3, 0, 0);
+  grapher::ActorVariable::Construct((int *)(uintptr_t)(v16), (int)(uintptr_t)(v24), 3, 0.0);  // double overload (x86 passes the double as two dwords)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v31), "Double Result", (int)(uintptr_t)(&v19) + 2);
   grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 2, (int)(uintptr_t)(v31), v16, 1, 0, (int)(uintptr_t)(v25), 2);
   v10 = (void *)(v31[0] - 12);
