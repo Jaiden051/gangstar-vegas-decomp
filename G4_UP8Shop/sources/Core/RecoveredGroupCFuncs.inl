@@ -697,74 +697,38 @@ int * sub_902580(int *a1,
  float a16,
  float a17)
 {
-  float *v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  void ( *v23)(int, uint32_t **);
-  uint32_t *v24;
-  int v25;
-  int v27; // [esp-4Ch] [ebp-58h]
-  int v28;
-  int v29;
-  int v30;
-  int v31; // [esp-3Ch] [ebp-48h]
-  int v32;
-  int v33;
-  int v34;
-  int v35; // [esp-2Ch] [ebp-38h]
-  int v36;
-  int v37;
-  int v38; // [esp-1Ch] [ebp-28h]
-  int v39;
-  int v40;
-  int v41;
-  float v42[6]; // [esp-Ch] [ebp-18h] BYREF
-  int *retaddr;
-  int v44;
-  uint32_t *v45;
-
-  v18 = (float *)G4_VCALL<int>(a3, 180, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, a2, v37, v38, v39, v40, v41, LODWORD(v42[0]), LODWORD(v42[1]), LODWORD(v42[2]));
-  a15 = *v18;
-  a16 = v18[1];
-  a17 = v18[2];
-  sub_5ED3D0(v42);
-  a15 = a15 * 1000.0;
-  a16 = a16 * 1000.0;
-  a17 = 1000.0 * a17;
-  v44 = sub_B97E20();
-  a13 = 1157627904;
-  a14 = 1157627904;
-  v19 = sub_4EBBF0(0x1F4u, 1);
-  v20 = v44;
-  v45 = (uint32_t *)v19;
-  retaddr = &a13;
-  sub_8550D0(v19, v20, 0, v42);
-  *a1 = (int)(uintptr_t)v45;
-  if ( v45 == nullptr )
+  // x86 0x902580 is GCC regparm: (sret@eax, owner@edx, node, path); the port keeps
+  // the old mangled signature (LinkerSymbolBridge targets it) and uses a1..a4.
+  int owner = a2;
+  uint32_t *node = (uint32_t *)(uintptr_t)a3;
+  char *path = (char *)(uintptr_t)a4;
+  (void)a5; (void)a6; (void)a7; (void)a8; (void)a9; (void)a10; (void)a11; (void)a12; (void)a13; (void)a14; (void)a15; (void)a16; (void)a17;
+  alignas(16) float pos[4];
+  alignas(16) float size[2] = { 2048.0f, 2048.0f };
+  float *p = (float *)(uintptr_t)G4_VCALL<int>(node, 180);
+  pos[0] = p[0];
+  pos[1] = p[1];
+  pos[2] = p[2];
+  sub_5ED3D0(pos);
+  pos[0] *= 1000.0f;
+  pos[1] *= 1000.0f;
+  pos[2] *= 1000.0f;
+  int smgr = sub_B97E20();
+  uint32_t *obj = (uint32_t *)(uintptr_t)sub_4EBBF0(0x1F4u, 1);
+  sub_8550D0(obj, smgr, 0, (int)(uintptr_t)pos, (int)(uintptr_t)size, path, -1, -1);
+  *a1 = (int)(uintptr_t)obj;
+  if ( obj != nullptr )
+    __sync_add_and_fetch((volatile int32_t *)((char *)obj + *(uint32_t *)(*obj - 16) + 4), 1);
+  uint32_t mgr = *(uint32_t *)(owner + 228);
+  void (*add)(uint32_t, uint32_t **) = *(void (**)(uint32_t, uint32_t **))(*(uint32_t *)mgr + 104);
+  uint32_t *holder = nullptr;
+  if ( *a1 != 0 )
   {
-    v22 = *(uint32_t *)(a9 + 228);
-    v23 = *(void ( **)(int, uint32_t **))(*(uint32_t *)v22 + 104);
-    goto LABEL_6;
+    holder = (uint32_t *)(uintptr_t)(*a1 + 4);
+    __sync_add_and_fetch((volatile int32_t *)((char *)holder + *(uint32_t *)(*holder - 16) + 4), 1);
   }
-  __sync_add_and_fetch((uint32_t *)((char *)v45 + *(uint32_t *)(*v45 - 16) + 4), 1u);
-  v21 = *a1;
-  v22 = *(uint32_t *)(a9 + 228);
-  v23 = *(void ( **)(int, uint32_t **))(*(uint32_t *)v22 + 104);
-  if ( *a1 == 0 )
-  {
-LABEL_6:
-    a10 = nullptr;
-    goto LABEL_4;
-  }
-  v24 = (uint32_t *)(v21 + 4);
-  v25 = *(uint32_t *)(v21 + 4);
-  a10 = v24;
-  __sync_add_and_fetch((uint32_t *)((char *)v24 + *(uint32_t *)(v25 - 16) + 4), 1u);
-LABEL_4:
-  v23(v22, &a10);
-  sub_5EDFE0(&a10);
+  add(mgr, &holder);
+  sub_5EDFE0(&holder);
   return a1;
 }
 

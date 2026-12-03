@@ -28390,7 +28390,7 @@ uint32_t * sub_902F90(uint32_t *a1)
   }
   if ( *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 164) != 0 )
   {
-    sub_902580(v1[44], "./add-glow-sun.tga");
+    sub_902580((int *)&v50, (int)(uintptr_t)v47, (int)v1[44], (int)(uintptr_t)"./add-glow-sun.tga"); // regparm (sret, owner, node, path)
     if ( v50 != nullptr )
       __sync_add_and_fetch((uint32_t *)((char *)v50 + *(uint32_t *)(*v50 - 16) + 4), 1u);
     v33 = (uint32_t *)v1[45];
@@ -28399,7 +28399,7 @@ uint32_t * sub_902F90(uint32_t *a1)
       sub_5459C0((uint32_t *)((char *)v33 + *(uint32_t *)(*v33 - 16)));
     if ( v50 != nullptr )
       sub_5459C0((uint32_t *)((char *)v50 + *(uint32_t *)(*v50 - 16)));
-    sub_902580(v1[46], "./add-glow-moon.tga");
+    sub_902580((int *)&v55, (int)(uintptr_t)v47, (int)v1[46], (int)(uintptr_t)"./add-glow-moon.tga");
     if ( v55 != nullptr )
       __sync_add_and_fetch((uint32_t *)((char *)v55 + *(uint32_t *)(*v55 - 16) + 4), 1u);
     v34 = (uint32_t *)v1[47];
@@ -28788,7 +28788,7 @@ uint32_t * sub_9039A0(int a1)
   }
   if ( *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 164) != 0 )
   {
-    sub_902580(dword_20D55F0, "./add-glow-sun.tga");
+    sub_902580((int *)&v52, (int)v10, (int)dword_20D55F0, (int)(uintptr_t)"./add-glow-sun.tga"); // regparm (sret, owner, node, path)
     if ( v52 != nullptr )
       __sync_add_and_fetch((uint32_t *)((char *)v52 + *(uint32_t *)(*v52 - 16) + 4), 1u);
     v34 = (uint32_t *)dword_20D55F4;
@@ -28797,7 +28797,7 @@ uint32_t * sub_9039A0(int a1)
       sub_5459C0((uint32_t *)((char *)v34 + *(uint32_t *)(*v34 - 16)));
     if ( v52 != nullptr )
       sub_5459C0((uint32_t *)((char *)v52 + *(uint32_t *)(*v52 - 16)));
-    sub_902580(dword_20D55F8, "./add-glow-moon.tga");
+    sub_902580((int *)&v47, (int)v10, (int)dword_20D55F8, (int)(uintptr_t)"./add-glow-moon.tga");
     if ( v47 != nullptr )
       __sync_add_and_fetch((uint32_t *)((char *)v47 + *(uint32_t *)(*v47 - 16) + 4), 1u);
     v35 = (uint32_t *)dword_20D55FC;
