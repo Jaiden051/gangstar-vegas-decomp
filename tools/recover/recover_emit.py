@@ -49,6 +49,9 @@ def proto_str(p, fallback_ret="int32_t"):
 
 def data_macro(o, ident):
     ct = o.get("etype") or o.get("ctype")
+    if o.get("ctype") and split_decl(o["ctype"])[1]:
+        # a real array object: emit it as the array (indexing must not deref word 0)
+        ct = o["ctype"]
     size = o.get("size") or 0
     if (o.get("text") or "").startswith(('"', 'L"', "u\"", "U\"")):
         # string literal: the object's value is its address
