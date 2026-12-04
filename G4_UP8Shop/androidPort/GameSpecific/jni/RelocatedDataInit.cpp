@@ -8279,7 +8279,7 @@ extern "C" {
   void g4_relfn_16856(void) __asm__("_ZN6glitch7collada14CResFileReader4tellEPNS1_4SelfE");
   void g4_relfn_16857(void) __asm__("_ZN6glitch7collada14CResFileReader7DestroyEPPVi");
   void g4_relfn_16858(void) __asm__("_ZN6glitch7collada14CResFileReader7getSizeEPNS1_4SelfE");
-  void g4_relfn_16859(void) __asm__("_ZN6glitch7collada14CRootSceneNode11getMaterialEPNS1_4SelfEPcPS4_i");
+  void g4_relfn_16859(void) __asm__("_ZN6glitch7collada14CRootSceneNode11getMaterialEPNS1_4SelfEji");
   void g4_relfn_1686(void) __asm__("_Z10sub_6B0EC0v");
   void g4_relfn_16860(void) __asm__("_ZN6glitch7collada14CRootSceneNode14getCullingDataEPNS1_4SelfEPNS_5scene20ICullingDataConsumerE");
   void g4_relfn_16861(void) __asm__("_ZN6glitch7collada14CRootSceneNode16getMaterialCountEPNS1_4SelfE");
