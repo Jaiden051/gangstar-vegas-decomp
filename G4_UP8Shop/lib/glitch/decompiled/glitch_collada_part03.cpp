@@ -15139,6 +15139,7 @@ LABEL_47:
 // Function: glitch::collada::CSceneNodeAnimatorSet::computeAnimationValues  (binary VA: 0xd5eb10)
 // Original: glitch::collada::CSceneNodeAnimatorSet::computeAnimationValues
 // ----------------------------------------------------------------------------
+extern "C" uint32_t *g4r_d5e680(uint32_t *, void *, int32_t **, uint32_t *);
 int glitch::collada::CSceneNodeAnimatorSet::computeAnimationValues(glitch::collada::ISceneNodeAnimator::Self *a1, void *a2, volatile int32_t **a3, uint32_t *a4)
 {
   volatile int32_t *v4;
@@ -15162,7 +15163,7 @@ int glitch::collada::CSceneNodeAnimatorSet::computeAnimationValues(glitch::colla
       v11 = *((volatile int32_t **)*a3 + 4);
       sub_8B1B00((volatile int32_t *)(v6 + 4));
       G4_VCALL<void>(a1, 68);
-      glitch::collada::CSceneNodeAnimatorSet::computeAnimationHandlingValues(a1, a2, a3);
+      g4r_d5e680((uint32_t *)a1, a2, (int32_t **)a3, a4); // recovered x86 0xd5e680 (keeps the CBlendingUnit& arg)
       HIDWORD(v8) = (uint32_t)(uintptr_t)(a3);
       LODWORD(v8) = *(uint32_t *)(*(uint32_t *)(*(int (**)(glitch::collada::ISceneNodeAnimator::Self *))(*(uint32_t *)a1 + 68))(a1)
                               + 4);
