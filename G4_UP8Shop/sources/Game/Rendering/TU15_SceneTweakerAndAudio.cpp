@@ -29502,7 +29502,7 @@ glitch::scene::ISceneNode::Self ** sub_87F170(glitch::scene::ISceneNode::Self **
     glitch::collada::CColladaDatabase::constructScene(
       (glitch::collada::CColladaDatabase::Self *)&v72,
       (glitch::video::IVideoDriver::Self *)&v73,
-      v9);
+      (glitch::video::IVideoDriver::Self *)(uintptr_t)v9, (uint8_t)a4); // flags from x86
     v10 = v72;
     if ( v72 == nullptr )
       goto LABEL_16;
@@ -29932,7 +29932,7 @@ uint32_t * sub_87FBA0(uint32_t *a1, char *a2, glitch::collada::CColladaFactory::
     glitch::collada::CColladaDatabase::constructScene(
       (glitch::collada::CColladaDatabase::Self *)&v13,
       (glitch::video::IVideoDriver::Self *)&v14,
-      v7);
+      (glitch::video::IVideoDriver::Self *)(uintptr_t)v7, 1u); // flags from x86
     v8 = v13;
     if ( v13 == nullptr )
       goto LABEL_13;
