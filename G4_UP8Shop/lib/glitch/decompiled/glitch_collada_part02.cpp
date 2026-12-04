@@ -24000,7 +24000,7 @@ volatile int32_t *glitch::collada::CMeshSceneNode::onVisibilityChange(
       v4 = **(uint32_t **)(v36 + 264);
       v41 = *(volatile int32_t **)(v36 + 264);
       v42 = v3;
-      (*(void (**)(int *))(v4 + 20))(&v38);
+      (*(void (**)(int *, volatile int32_t *, int))(v4 + 20))(&v38, v41, (int)v3); // getMeshBuffer(sret, mesh, idx)
       result = (volatile int32_t *)v38;
       v5 = *(uint32_t **)(v38 + 36);
       if ( v5 != nullptr )

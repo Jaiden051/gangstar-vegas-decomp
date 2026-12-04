@@ -29641,7 +29641,7 @@ LABEL_27:
       v6 = *v5;
       v54 = v34;
       v53 = v38;
-      (*(void (**)(int *))(v6 + 20))(&v45);
+      (*(void (**)(int *, int *, int))(v6 + 20))(&v45, (int *)v5, (int)v34); // getMeshBuffer(sret, mesh, idx)
       v7 = (volatile int32_t *)v45;
       v8 = *(volatile int32_t **)(v45 + 8);
       v42 = (glitch::video::CVertexStreams::Self *)v8;
@@ -29895,7 +29895,7 @@ LABEL_27:
       v7 = *v6;
       v53 = v33;
       v52 = v37;
-      (*(void (**)(int *))(v7 + 20))(&v44);
+      (*(void (**)(int *, int *, int))(v7 + 20))(&v44, (int *)v6, (int)v33); // getMeshBuffer(sret, mesh, idx)
       v8 = (volatile int32_t *)v44;
       v9 = *(volatile int32_t **)(v44 + 8);
       v41 = (glitch::video::CVertexStreams::Self *)v9;

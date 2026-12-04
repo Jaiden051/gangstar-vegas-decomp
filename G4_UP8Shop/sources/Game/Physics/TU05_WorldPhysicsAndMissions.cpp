@@ -12463,7 +12463,7 @@ LABEL_29:
   v17 = *v39;
   v50[8] = (uint32_t)(uintptr_t)(v39);
   v50[9] = 0;
-  (*(void (**)(volatile int32_t **))(v17 + 20))(&v40);
+  (*(void (**)(volatile int32_t **, volatile int32_t *, int))(v17 + 20))(&v40, v39, 0); // getMeshBuffer(sret, mesh, 0)
   v18 = v40;
   if ( v40 != nullptr )
   {
@@ -13741,7 +13741,7 @@ LABEL_29:
   v17 = *v33;
   v44[8] = (uint32_t)(uintptr_t)(v33);
   v44[9] = 0;
-  (*(void (**)(volatile int32_t **))(v17 + 20))(&v34);
+  (*(void (**)(volatile int32_t **, volatile int32_t *, int))(v17 + 20))(&v34, v33, 0); // getMeshBuffer(sret, mesh, 0)
   v18 = v34;
   if ( v34 != nullptr )
   {
