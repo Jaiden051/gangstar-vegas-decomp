@@ -195,12 +195,15 @@ def fix_sp(ea):
     tried_calls = set()
     for _ in range(40):
         hf = ida_hexrays.hexrays_failure_t()
+        c = None
         try:
             c = ida_hexrays.decompile_func(ida_funcs.get_func(ea), hf, ida_hexrays.DECOMP_NO_CACHE)
-            if c:
-                return c, fixes
         except Exception:
             pass
+        if c and not any("bad sp value" in ida_lines.tag_remove(l.line)
+                         for l in list(c.get_pseudocode())[:3]):
+            return c, fixes
+        # failed, or "succeeded" with a bad sp warning (args/locals then come out wrong)
         f = ida_funcs.get_func(ea)
         prev = None
         done = False
@@ -218,7 +221,7 @@ def fix_sp(ea):
                 fixes.append(hf.errea)
                 done = True
         if not done:
-            break
+            return c, fixes  # nothing left to fix: keep what decompiled, if anything
     return None, fixes
 
 
