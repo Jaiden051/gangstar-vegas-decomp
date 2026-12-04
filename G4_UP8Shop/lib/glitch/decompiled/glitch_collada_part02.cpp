@@ -2763,7 +2763,8 @@ glitch::video::detail::IMaterialParameters<glitch::video::CMaterial::Self, glitc
   v9 = nullptr;
   if ( *v6 == nullptr )
     goto LABEL_29;
-  glitch::video::CMaterial::allocate(&v38);
+  // x86 0xd2165a: CMaterial::allocate(&ret, renderer, material.name, 0); the lift kept only sret
+  glitch::video::CMaterial::allocate(&v38, (volatile int32_t **)v6, (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)*(char **)(uintptr_t)v7, 0);
   v10 = v38;
   if ( v38 != nullptr )
   {
@@ -2938,7 +2939,18 @@ glitch::video::CMaterial::Self **glitch::collada::CColladaFactory::createMateria
     *(uint32_t *)a1 = 0;
   }
   v16 = v8;
-  (*(void (**)(glitch::video::CMaterialRenderer::Self **))(**(uint32_t **)(v19 + 4) + 52))(v20);
+  {
+    // x86 0xd219a6: factory->createMaterialRenderer(sret, factory, db, driver, effect,
+    // material id + 1 (skips '#'), material name, root). The lift dropped every arg.
+    uint32_t mat = (uint32_t)v16;
+    uint32_t effOff = *(uint32_t *)(uintptr_t)(mat + 0x18);
+    uint32_t effect = effOff != 0 ? mat + effOff + 0x18 : 0;
+    uint32_t factory = *(uint32_t *)(uintptr_t)(v19 + 4);
+    (*(void (**)(glitch::video::CMaterialRenderer::Self **, uint32_t, uint32_t, uint32_t, uint32_t, char *, char *, uint32_t))(*(uint32_t *)(uintptr_t)factory + 52))(
+        v20, factory, (uint32_t)v19, (uint32_t)(uintptr_t)v18, effect,
+        (char *)(uintptr_t)(*(uint32_t *)(uintptr_t)(mat + 0xC) + 1),
+        *(char **)(uintptr_t)(mat + 8), (uint32_t)(uintptr_t)v6);
+  }
   if ( v20[0] != nullptr )
   {
     glitch::collada::createMaterial((glitch::video::detail::IMaterialParameters<glitch::video::CMaterial::Self, glitch::ISharedMemoryBlockHeader<glitch::video::CMaterial::Self>> **)(v21), v19, v18, v20, v16, v6);
