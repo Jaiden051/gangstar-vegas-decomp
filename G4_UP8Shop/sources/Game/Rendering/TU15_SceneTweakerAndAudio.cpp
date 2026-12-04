@@ -27145,7 +27145,7 @@ uint32_t * sub_87C260(const char **a1, int a2, int a3)
   if ( a3 < 0 )
   {
     sprintf(s, "%s-node", a2);
-    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v9, *a1);
+    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v9, *a1, s); // (sret, node, uid)
     v5 = v9;
     sub_5EDFE0(&v9);
     return v5;
@@ -27153,14 +27153,14 @@ uint32_t * sub_87C260(const char **a1, int a2, int a3)
   else
   {
     sprintf(s, "%s%d-node", a2, a3);
-    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v7, *a1);
+    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v7, *a1, s); // (sret, node, uid)
     v4 = v7;
     sub_5EDFE0(&v7);
     result = v4;
     if ( v4 == nullptr )
     {
       sprintf(s, "%s%02d-node", a2, a3);
-      glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v8, *a1);
+      glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v8, *a1, s); // (sret, node, uid)
       v6 = v8;
       sub_5EDFE0(&v8);
       return v6;
@@ -29828,7 +29828,7 @@ uint32_t * sub_87FA20(const char **a1, int a2, int a3)
   if ( a3 < 0 )
   {
     sprintf(s, "%s-node", a2);
-    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v11, *a1);
+    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v11, *a1, s); // (sret, node, uid)
     v7 = v11;
     sub_5EDFE0(&v11);
     return v7;
@@ -29836,14 +29836,14 @@ uint32_t * sub_87FA20(const char **a1, int a2, int a3)
   else
   {
     sprintf(s, "%s%d-node", a2, a3);
-    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v10, *a1);
+    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v10, *a1, s); // (sret, node, uid)
     v6 = v10;
     sub_5EDFE0(&v10);
     result = v6;
     if ( v6 == nullptr )
     {
       sprintf(s, "%s%02d-node", a2, a3);
-      glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v9, *a1);
+      glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v9, *a1, s); // (sret, node, uid)
       v8 = v9;
       sub_5EDFE0(&v9);
       return v8;
@@ -34977,9 +34977,9 @@ LABEL_17:
       if ( v41 != nullptr )
       {
         v50 = v18;
-        sprintf((char *)s, "%s%d-node", "windows");
+        sprintf((char *)s, "%s%d-node", "windows", v18);
         v49 = s;
-        glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v46, v41);
+        glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v46, v41, s); // (sret, node, uid)
         v28 = v46;
         sub_5EDFE0(&v46);
         if ( v28 != nullptr )
@@ -34990,9 +34990,9 @@ LABEL_21:
           goto LABEL_22;
         }
         v50 = v18;
-        sprintf((char *)s, "%s%02d-node", "windows");
+        sprintf((char *)s, "%s%02d-node", "windows", v18);
         v49 = s;
-        glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v45, v41);
+        glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v45, v41, s); // (sret, node, uid)
         v28 = v45;
         sub_5EDFE0(&v45);
         sub_5EDFE0((uint32_t **)&v41);
@@ -55367,7 +55367,7 @@ uint32_t * sub_8A68A0(int a1, int a2, int a3)
   glitch::scene::ISceneNode::addChild(v3, v3 + 392);
   if ( (*(uint8_t *)unk_20C17ED) != 0 )
   {
-    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v60, *(const char **)(v3 + 392));
+    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v60, *(const char **)(v3 + 392), "stars-mesh"); // (sret, node, uid)
     *(uint32_t *)(v3 + 348) = (uint32_t)(uintptr_t)(v60);
     sub_5EDFE0(&v60);
     v28 = *(uint32_t *)(v3 + 348);
@@ -55396,7 +55396,7 @@ uint32_t * sub_8A68A0(int a1, int a2, int a3)
     {
       sprintf(s, "clouds_%2.2d-mesh", v56);
       v42 = s;
-      glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v61, *(const char **)(v3 + 392));
+      glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v61, *(const char **)(v3 + 392), s); // (sret, node, uid)
       *(uint32_t *)&v57[1] = (uint32_t)(uintptr_t)(v61);
       sub_5EDFE0(&v61);
       v30 = *(uint32_t *)&v57[1];
@@ -55451,7 +55451,7 @@ uint32_t * sub_8A68A0(int a1, int a2, int a3)
     G4_VCALL<void>(v37, 52, 0, v42);
     *(uint32_t *)(v3 + 396) = *(uint32_t *)(*(int (**)(uint32_t))(**(uint32_t **)(v3 + 388) + 68))(*(uint32_t *)(v3 + 388));
   }
-  glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v58, *(const char **)(v3 + 392));
+  glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v58, *(const char **)(v3 + 392), "reflect_city_dummy-node"); // (sret, node, uid)
   v65 = 0;
   v66 = nullptr;
   v67 = 0;

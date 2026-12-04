@@ -35740,7 +35740,7 @@ uint32_t * sub_9954F0(uint32_t *a1, int a2, int a3)
   v13 = nullptr;
   if ( v4 != nullptr )
   {
-    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)v14, v4);
+    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)v14, v4, a3); // (sret, node, uid)
     v16 = v14[0];
     if ( v14[0] != nullptr )
     {
@@ -35774,7 +35774,7 @@ uint32_t * sub_9954F0(uint32_t *a1, int a2, int a3)
     v9 = *(uint32_t **)(v12 + 60);
     if ( v9 != nullptr )
     {
-      glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)v15, *(const char **)(v12 + 60));
+      glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)v15, *(const char **)(v12 + 60), a3); // (sret, node, uid)
       v9 = v15[0];
       v17[0] = v15[0];
       if ( v15[0] != nullptr )
@@ -91921,14 +91921,14 @@ LABEL_25:
     }
     sub_999B20();
     v158 = "scene_master_dummy-node";
-    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v205, *(const char **)(v170 + 60));
+    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v205, *(const char **)(v170 + 60), "scene_master_dummy-node"); // (sret, node, uid)
     v29 = v205;
     sub_5EDFE0((int)(uintptr_t)(&v205));
     if ( v29 != 0
       || (v158 = "master_cutscene_dummy-node",
           glitch::scene::ISceneNode::getSceneNodeFromUID(
             (glitch::scene::ISceneNode::Self *)&v206,
-            *(const char **)(v170 + 60)),
+            *(const char **)(v170 + 60), "master_cutscene_dummy-node"),
           v148 = v206,
           sub_5EDFE0((int)(uintptr_t)(&v206)),
           v148 != 0) )
@@ -92061,7 +92061,7 @@ LABEL_25:
       v47 = v170;
     }
     *(uint32_t *)(v47 + 136) = v162;
-    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v207, *(const char **)(v170 + 60));
+    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v207, *(const char **)(v170 + 60), "marker_scene_position-node"); // (sret, node, uid)
     v48 = v207;
     dword_20D7660 = v207;
     sub_5EDFE0((int)(uintptr_t)(&v207));

@@ -37853,7 +37853,7 @@ LABEL_29:
     if ( *(uint32_t *)(v65[0] - 12) != 0 )
     {
       g4_std::string::append((int)(uintptr_t)(v65), "-node", 5u);
-      glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v75, *v51);
+      glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v75, *v51, (const char *)(uintptr_t)v65[0]); // (sret, node, uid)
       v36 = nullptr;
       v76 = v75;
       if ( v75 != nullptr )
