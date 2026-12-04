@@ -36836,10 +36836,10 @@ unsigned int sub_520A40(unsigned int *a1, int a2)
   {
     for ( i = 0; ; ++i )
     {
-      result = G4_VCALL<int>(result, 160);
+      result = G4_VCALL<int>(*v2, 160);
       if ( i >= result )
         break;
-      (*(void (**)(glitch::video::CMaterial::Self **))(*(uint32_t *)*v2 + 156))(v10);
+      (*(void (**)(glitch::video::CMaterial::Self **, uint32_t, int))(*(uint32_t *)*v2 + 156))(v10, *v2, i); // getMaterial(sret, root, i)
       if ( v10[0] != nullptr )
       {
         ParameterID = glitch::video::CMaterialRenderer::getParameterID(
@@ -37009,7 +37009,7 @@ glitch::video::CMaterial::Self ** sub_520CC0(glitch::video::CMaterial::Self **a1
   {
     while ( 1 )
     {
-      (*(void (**)(glitch::video::CMaterial::Self **))(*(uint32_t *)*v3 + 156))(v16);
+      (*(void (**)(glitch::video::CMaterial::Self **, uint32_t, int))(*(uint32_t *)*v3 + 156))(v16, *v3, (int)(uintptr_t)v4); // getMaterial(sret, root, i)
       v5 = *((uint32_t *)v16[0] + 9);
       v6 = (glf::Self *)(v5 + 4);
       if ( v5 == 0 )

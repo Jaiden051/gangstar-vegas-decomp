@@ -53919,7 +53919,7 @@ int32_t sub_9AFC10(uint32_t *a1)
   v7 = *v6;
   v44 = (bool)v6;
   v45 = 0;
-  (*(void (**)(glitch::video::CMaterial::Self **))(v7 + 156))(v36);
+  (*(void (**)(glitch::video::CMaterial::Self **, int *, int))(v7 + 156))(v36, v6, 0); // getMaterial(sret, obj, 0)
   result = (int32_t)(uintptr_t)(v36[0]);
   if ( v36[0] != nullptr )
   {
@@ -53933,7 +53933,7 @@ int32_t sub_9AFC10(uint32_t *a1)
       v20 = *v19;
       v44 = (bool)v19;
       v45 = 1;
-      (*(void (**)(volatile int32_t **))(v20 + 156))(v37);
+      (*(void (**)(volatile int32_t **, int *, int))(v20 + 156))(v37, v19, 1); // getMaterial(sret, obj, 1)
       v21 = (glitch::video::CMaterial::Self *)v37[0];
       if ( v37[0] != nullptr )
         __sync_add_and_fetch(v37[0], 1u);
