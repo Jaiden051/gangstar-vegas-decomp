@@ -9131,7 +9131,7 @@ int *glitch::collada::CColladaDatabase::constructGNPSEmitter(
       for ( i = 0; i != v20; ++i )
       {
         Material = (int)(uintptr_t)(glitch::collada::CColladaDatabase::getMaterial(v22, *(uint32_t *)(*(uint32_t *)(v5 + 16) + v5 + v6 + 24)));
-        glitch::collada::CRootSceneNode::addMaterial((volatile int32_t **)v25, *v21, Material);
+        glitch::collada::CRootSceneNode::addMaterial((volatile int32_t **)v25, (uint32_t *)*v21, Material, a4);
         v10 = v25[0];
         v11 = *v23;
         if ( v25[0] != nullptr )
