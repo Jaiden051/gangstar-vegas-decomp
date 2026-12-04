@@ -475,6 +475,14 @@ extern "C" {
   void g4_relfn_20984(void) __asm__("_ZN6glitch7collada20CDynamicAnimationSet10getChannelEPNS1_4SelfEj");
   void g4_relfn_20985(void) __asm__("_Z10sub_654CE0PN6glitch7collada15CColladaFactory4SelfEii");
   void g4_relfn_20986(void) __asm__("_Z10sub_655090PN6glitch7collada15CColladaFactory4SelfEii");
+  void g4_relfn_20987(void) __asm__("_Z10sub_6550F0iiiii");
+  void g4_relfn_20988(void) __asm__("_Z10sub_655160iiii");
+  void g4_relfn_20989(void) __asm__("_Z10sub_6551A0iiiii");
+  void g4_relfn_20990(void) __asm__("_Z10sub_6551F0iiii");
+  void g4_relfn_20991(void) __asm__("_Z10sub_655250iiii");
+  void g4_relfn_20992(void) __asm__("_Z10sub_6552B0iiii");
+  void g4_relfn_20993(void) __asm__("_Z10sub_655300iiiii");
+  void g4_relfn_20994(void) __asm__("_Z10sub_655370iiiii");
   void g4_relfn_0(void) __asm__("_Z10DSA_verifyiiiPcii");
   void g4_relfn_1(void) __asm__("_Z10ECDSA_signiiicPji");
   void g4_relfn_10(void) __asm__("_Z10n_ssl3_macPjPhi");
@@ -14854,8 +14862,8 @@ extern "C" {
   void g4_relfn_4581(void) __asm__("_Z10sub_8B3480PN6glitch7collada18ISceneNodeAnimator4SelfE");
   void g4_relfn_4582(void) __asm__("_Z10sub_8B3490i");
   void g4_relfn_4583(void) __asm__("_Z10sub_8B34A0PN6glitch7collada18ISceneNodeAnimator4SelfE");
-  void g4_relfn_4584(void) __asm__("_Z10sub_8B3F60i");
-  void g4_relfn_4585(void) __asm__("_Z10sub_8B3FA0i");
+  void g4_relfn_4584(void) __asm__("_Z10sub_8B3F60iiii");
+  void g4_relfn_4585(void) __asm__("_Z10sub_8B3FA0iiiii");
   void g4_relfn_4586(void) __asm__("_Z10sub_8B3FF0PN6glitch7collada15CColladaFactory4SelfEii");
   void g4_relfn_4587(void) __asm__("_Z10sub_8B4040iiiii");
   void g4_relfn_4588(void) __asm__("_Z10sub_8B40A0i");
@@ -15518,8 +15526,8 @@ extern "C" {
   void g4_relfn_5179(void) __asm__("_Z10sub_95FC00PN6glitch7collada15CColladaFactory4SelfEii");
   void g4_relfn_518(void) __asm__("_Z10sub_5E63C0v");
   void g4_relfn_5180(void) __asm__("_Z10sub_95FC60PPN6glitch7IObject4SelfEiiii");
-  void g4_relfn_5181(void) __asm__("_Z10sub_95FCD0i");
-  void g4_relfn_5182(void) __asm__("_Z10sub_95FD10i");
+  void g4_relfn_5181(void) __asm__("_Z10sub_95FCD0iiii");
+  void g4_relfn_5182(void) __asm__("_Z10sub_95FD10iiiii");
   void g4_relfn_5183(void) __asm__("_Z10sub_95FD60iiii");
   void g4_relfn_5184(void) __asm__("_Z10sub_95FDC0iiii");
   void g4_relfn_5185(void) __asm__("_Z10sub_95FE20iiiPj");
@@ -18872,7 +18880,7 @@ extern "C" {
   void g4_relfn_8198(void) __asm__("_Z11sub_13D4900v");
   void g4_relfn_8199(void) __asm__("_Z11sub_13D9AF0v");
   void g4_relfn_82(void) __asm__("_Z10sub_4EF2D0Pji");
-  void g4_relfn_820(void) __asm__("_Z10sub_5EC730i");
+  void g4_relfn_820(void) __asm__("_Z10sub_5EC730iiii");
   void g4_relfn_8200(void) __asm__("_Z11sub_13DF8D0v");
   void g4_relfn_8201(void) __asm__("_Z11sub_13E2D50v");
   void g4_relfn_8202(void) __asm__("_Z11sub_13E50F0v");
@@ -18883,7 +18891,7 @@ extern "C" {
   void g4_relfn_8207(void) __asm__("_Z11sub_14056C0v");
   void g4_relfn_8208(void) __asm__("_Z11sub_14157A0v");
   void g4_relfn_8209(void) __asm__("_Z11sub_141B7C0v");
-  void g4_relfn_821(void) __asm__("_Z10sub_5EC770i");
+  void g4_relfn_821(void) __asm__("_Z10sub_5EC770iiiii");
   void g4_relfn_8210(void) __asm__("_Z11sub_141CFB0v");
   void g4_relfn_8211(void) __asm__("_Z11sub_1420D10v");
   void g4_relfn_8212(void) __asm__("_Z11sub_1424240v");
@@ -31533,6 +31541,14 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x653ea0u, reinterpret_cast<const void *>(&g4_relfn_15397) },
   { 0x654ce0u, reinterpret_cast<const void *>(&g4_relfn_20985) },
   { 0x655090u, reinterpret_cast<const void *>(&g4_relfn_20986) },
+  { 0x6550f0u, reinterpret_cast<const void *>(&g4_relfn_20987) },
+  { 0x655160u, reinterpret_cast<const void *>(&g4_relfn_20988) },
+  { 0x6551a0u, reinterpret_cast<const void *>(&g4_relfn_20989) },
+  { 0x6551f0u, reinterpret_cast<const void *>(&g4_relfn_20990) },
+  { 0x655250u, reinterpret_cast<const void *>(&g4_relfn_20991) },
+  { 0x6552b0u, reinterpret_cast<const void *>(&g4_relfn_20992) },
+  { 0x655300u, reinterpret_cast<const void *>(&g4_relfn_20993) },
+  { 0x655370u, reinterpret_cast<const void *>(&g4_relfn_20994) },
   { 0x655a30u, reinterpret_cast<const void *>(&g4_relfn_1080) },
   { 0x657390u, reinterpret_cast<const void *>(&g4_relfn_1081) },
   { 0x657bb0u, reinterpret_cast<const void *>(&g4_relfn_1082) },
