@@ -8074,7 +8074,7 @@ uint32_t * sub_5B0060(int a1)
   v1 = (uint32_t *)sub_4EBBF0(8u, 1);
   *v1 = (uint32_t)(uintptr_t)(&off_204B328);
   v1[1] = 0;
-  (*(void (**)(volatile int32_t **))(**(uint32_t **)(*(uint32_t *)(dword_20DDDC0 + 832) + 32) + 12))(v5);
+  (*(void (**)(volatile int32_t **, uint32_t, char *))(**(uint32_t **)(*(uint32_t *)(dword_20DDDC0 + 832) + 32) + 12))(v5, *(uint32_t *)(*(uint32_t *)(dword_20DDDC0 + 832) + 32), (char *)(uintptr_t)a1); // fs->open(sret, fs, path)
   v2 = v5[0];
   if ( v5[0] != nullptr )
     __sync_add_and_fetch(v5[0] + 1, 1u);
@@ -8102,7 +8102,7 @@ uint32_t * sub_5B0120(int a1)
   v1 = (uint32_t *)sub_4EBBF0(8u, 1);
   *v1 = (uint32_t)(uintptr_t)(&off_204B328);
   v1[1] = 0;
-  (*(void (**)(volatile int32_t **))(**(uint32_t **)(*(uint32_t *)(dword_20DDDC0 + 832) + 32) + 12))(v5);
+  (*(void (**)(volatile int32_t **, uint32_t, char *))(**(uint32_t **)(*(uint32_t *)(dword_20DDDC0 + 832) + 32) + 12))(v5, *(uint32_t *)(*(uint32_t *)(dword_20DDDC0 + 832) + 32), (char *)(uintptr_t)a1); // fs->open(sret, fs, path)
   v2 = v5[0];
   if ( v5[0] != nullptr )
     __sync_add_and_fetch(v5[0] + 1, 1u);
@@ -8130,7 +8130,7 @@ uint32_t * sub_5B01E0(int a1)
   v1 = (uint32_t *)sub_4EBBF0(8u, 1);
   *v1 = (uint32_t)(uintptr_t)(&off_204B328);
   v1[1] = 0;
-  (*(void (**)(volatile int32_t **))(**(uint32_t **)(*(uint32_t *)(dword_20DDDC0 + 832) + 32) + 12))(v5);
+  (*(void (**)(volatile int32_t **, uint32_t, char *))(**(uint32_t **)(*(uint32_t *)(dword_20DDDC0 + 832) + 32) + 12))(v5, *(uint32_t *)(*(uint32_t *)(dword_20DDDC0 + 832) + 32), (char *)(uintptr_t)a1); // fs->open(sret, fs, path)
   v2 = v5[0];
   if ( v5[0] != nullptr )
     __sync_add_and_fetch(v5[0] + 1, 1u);
@@ -91547,7 +91547,7 @@ LABEL_16:
       v64 = 1;
       v65 = 1;
       v48 = v18;
-      (*(void (**)(volatile int32_t **))(v19 + 88))(&v62);
+      (*(void (**)(volatile int32_t **, uint32_t, void *))(v19 + 88))(&v62, *(uint32_t *)(v2 + 188), &v63[2]); // createBuffer(sret, driver, SBufferDesc*)
       v20 = **(uint32_t **)(v2 + 188);
       v66 = 1;
       v67 = 4;
@@ -91555,7 +91555,7 @@ LABEL_16:
       v69 = 0;
       v70 = 1;
       v71 = 1;
-      (*(void (**)(volatile int32_t **))(v20 + 88))(v63);
+      (*(void (**)(void *, uint32_t, void *))(v20 + 88))(v63, *(uint32_t *)(v2 + 188), &v66); // createBuffer(sret, driver, SBufferDesc*)
       v21 = *(uint16_t *)(v48 + 32);
       v54 = *(uint16_t *)(v48 + 34);
       v57 = v62;
@@ -92768,7 +92768,7 @@ LABEL_16:
       glf::Task::Wait((glf::Task::Self *)v105, 0);
       glf::Task::Destroy((glf::Task::Self *)v105);
     }
-    glitch::video::CMaterialVertexAttributeMap::allocate(&v86[1]);
+    glitch::video::CMaterialVertexAttributeMap::allocate((volatile int32_t **)&v86[1], (glitch::video::CMaterialVertexAttributeMap::Self **)(uintptr_t)(*(uint32_t *)((uint32_t)(uintptr_t)v92[0] + 8) + 4));
     v10 = *(uint32_t *)&v86[1];
     v11 = v92[0];
     if ( *(uint32_t *)&v86[1] != 0 )

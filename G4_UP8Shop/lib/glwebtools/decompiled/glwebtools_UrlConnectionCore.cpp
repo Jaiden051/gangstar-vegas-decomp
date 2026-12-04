@@ -1660,7 +1660,7 @@ int glwebtools::UrlConnectionCore::RunRequest(int a1, glwebtools::UrlConnectionC
         {
           v95 = (const glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)&v201);
           v96 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v191);
-          v97 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v96, (int)(uintptr_t)(v182));
+          v97 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v96, (const char **)(v182));
           glwebtools::Json::Value::opAssign(v97, v95);
         }
         glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)&v201);
@@ -1931,7 +1931,7 @@ LABEL_248:
         {
           v99 = (const glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)&v201);
           v100 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v191);
-          v101 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v100, (int)(uintptr_t)(v183));
+          v101 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v100, (const char **)(v183));
           glwebtools::Json::Value::opAssign(v101, v99);
         }
         glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)&v201);
@@ -1987,7 +1987,7 @@ LABEL_248:
     {
       v77 = (const glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)&v201);
       v78 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v198);
-      v79 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v78, (int)(uintptr_t)(v184));
+      v79 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v78, (const char **)(v184));
       glwebtools::Json::Value::opAssign(v79, v77);
     }
     glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)&v201);
@@ -2279,7 +2279,7 @@ LABEL_26:
           {
             v70 = (const glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)&v201);
             v71 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v198);
-            v72 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v71, (int)(uintptr_t)(v185));
+            v72 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v71, (const char **)(v185));
             glwebtools::Json::Value::opAssign(v72, v70);
           }
           glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)&v201);

@@ -1687,7 +1687,7 @@ glitch::scene::CSkyCubeSceneNode::Self * glitch::scene::CSkyCubeSceneNode::Const
   v68[0] = 1;
   v73 = v52;
   v72 = v5;
-  (*(void (**)(glitch::video::IBuffer::Self **))(v18 + 88))(&v59);
+  (*(void (**)(void *, uint32_t, void *))(v18 + 88))(&v59, (uint32_t)(uintptr_t)v72, (void *)(uintptr_t)v73); // createBuffer(sret, driver, SBufferDesc*)
   v19 = *(uint32_t *)(*((uint32_t *)v4 + 71) + 8);
   v20 = v58;
   if ( v58 != nullptr )
@@ -2140,7 +2140,7 @@ glitch::scene::CSkyCubeSceneNode::Self * glitch::scene::CSkyCubeSceneNode::Const
   v70[0] = 1;
   v75 = v54;
   v74 = v6;
-  (*(void (**)(glitch::video::IBuffer::Self **))(v19 + 88))(&v61);
+  (*(void (**)(void *, uint32_t, void *))(v19 + 88))(&v61, (uint32_t)(uintptr_t)v74, (void *)(uintptr_t)v75); // createBuffer(sret, driver, SBufferDesc*)
   v20 = *(uint32_t *)(*((uint32_t *)v5 + 71) + 8);
   v21 = v60;
   if ( v60 != nullptr )
@@ -2639,3 +2639,39 @@ int glitch::scene::CTerrainTriangleSelector::SGeoMipMapTrianglePatch::Construct(
 }
 
 
+
+// ----------------------------------------------------------------------------
+// Function: glitch::scene::CLightSceneNode::Construct  (binary VA: 0xf53f10)
+// Original: glitch::scene::CLightSceneNode::CLightSceneNode(bool)  [complete object]
+// ----------------------------------------------------------------------------
+glitch::scene::CLightSceneNode::Self *glitch::scene::CLightSceneNode::Construct(glitch::scene::CLightSceneNode::Self *self, bool a2)
+{
+  (void)a2;
+  uint32_t *t = (uint32_t *)self;
+  alignas(16) int pos[4] = { 0, 0, 0, 0 };
+  alignas(16) int rot[8] = { 0, 0, 0, 1065353216, 0, 0, 0, 0 };
+  alignas(16) int scale[4] = { 1065353216, 1065353216, 1065353216, 0 };
+  t[75] = (uint32_t)(uintptr_t)&off_208742C;
+  t[76] = (uint32_t)(uintptr_t)&off_208744C;
+  t[77] = 0;
+  glitch::scene::ISceneNode::Construct(self, (int *)&off_20875E4, -1, (float *)pos, (uint32_t *)rot, (float *)scale);
+  t[0] = (uint32_t)(uintptr_t)&off_2087610;
+  t[75] = (uint32_t)(uintptr_t)&off_2087744;
+  t[76] = (uint32_t)(uintptr_t)&off_2087764;
+  glitch::video::CLight::allocate((volatile int32_t **)(t + 66), t + 65);
+  uint32_t *src = (uint32_t *)t[65];
+  t[67] = *(uint16_t *)(t[66] + 100);
+  t[68] = 2139095039;
+  t[69] = 2139095039;
+  t[70] = 2139095039;
+  t[71] = (uint32_t)-8388609;
+  t[72] = (uint32_t)-8388609;
+  t[73] = (uint32_t)-8388609;
+  t[74] = 0;
+  if ( *((uint8_t *)src + 4) == 0 )
+    sub_960FA0(*src);
+  *src = (uint32_t)(uintptr_t)(t + 4);
+  *((uint8_t *)src + 4) = 1;
+  glitch::scene::CLightSceneNode::doLightRecalc(self);
+  return self;
+}

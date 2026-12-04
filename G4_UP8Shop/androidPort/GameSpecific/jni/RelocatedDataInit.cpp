@@ -460,6 +460,19 @@ struct __attribute__((packed)) g4_rel_m128 { uint32_t w[4]; };
 
 // External Core/.o function declarations aliased to exact ELF symbol names
 extern "C" {
+  void g4_relfn_20972(void) __asm__("_ZN6glitch7collada24CTimelineControllerClone7setClipEPNS1_4SelfEi");
+  void g4_relfn_20973(void) __asm__("_ZN6glitch7collada19CTimelineController7setClipEPNS1_4SelfEi");
+  void g4_relfn_20974(void) __asm__("_ZN6glitch7collada20CAnimationDictionary18getAnimationClipIDEPNS1_4SelfEi");
+  void g4_relfn_20975(void) __asm__("_ZN6glitch7collada21CSceneNodeAnimatorSet16setAnimationClipEPNS1_4SelfEi");
+  void g4_relfn_20976(void) __asm__("_ZN6glitch5scene13CSceneManager9saveSceneEiPji");
+  void g4_relfn_20977(void) __asm__("_ZN6glitch5scene13CSceneManager9loadSceneEiii");
+  void g4_relfn_20978(void) __asm__("_ZN6glitch7collada15CColladaFactory25getExternalLightSceneNodeEPjiiiiiPKc");
+  void g4_relfn_20979(void) __asm__("_ZN6glitch5scene21CMetaTriangleSelector12getTrianglesEiiiPjii");
+  void g4_relfn_20980(void) __asm__("_ZN6glitch5scene21CMetaTriangleSelector12getTrianglesEiiiPjli");
+  void g4_relfn_20981(void) __asm__("_ZN6glitch5scene24CTerrainTriangleSelector12getTrianglesEPjiiS2_PfPKj");
+  void g4_relfn_20982(void) __asm__("_ZN6glitch5scene24CTerrainTriangleSelector12getTrianglesEPjiiS2_PfS2_");
+  void g4_relfn_20983(void) __asm__("_ZN6glitch5video8ITexture22getRealTextureInternalEPNS1_4SelfE");
+  void g4_relfn_20984(void) __asm__("_ZN6glitch7collada20CDynamicAnimationSet10getChannelEPNS1_4SelfEj");
   void g4_relfn_0(void) __asm__("_Z10DSA_verifyiiiPcii");
   void g4_relfn_1(void) __asm__("_Z10ECDSA_signiiicPji");
   void g4_relfn_10(void) __asm__("_Z10n_ssl3_macPjPhi");
@@ -7434,7 +7447,7 @@ extern "C" {
   void g4_relfn_16130(void) __asm__("_ZN6glitch5scene10ISceneNode11getPositionEPNS1_4SelfE");
   void g4_relfn_16131(void) __asm__("_ZN6glitch5scene10ISceneNode11getRotationEPNS1_4SelfE");
   void g4_relfn_16132(void) __asm__("_ZN6glitch5scene10ISceneNode11removeChildEii");
-  void g4_relfn_16133(void) __asm__("_ZN6glitch5scene10ISceneNode11setPositionEPNS1_4SelfEfff");
+  void g4_relfn_16133(void) __asm__("_ZN6glitch5scene10ISceneNode11setPositionEPjPf");
   void g4_relfn_16134(void) __asm__("_ZN6glitch5scene10ISceneNode11setRotationEPNS1_4SelfEPKNS_4core10quaternion4SelfE");
   void g4_relfn_16135(void) __asm__("_ZN6glitch5scene10ISceneNode12onUpdateTimeEPNS1_4SelfEf");
   void g4_relfn_16136(void) __asm__("_ZN6glitch5scene10ISceneNode13getRenderTreeEv");
@@ -14209,7 +14222,7 @@ extern "C" {
   void g4_relfn_4013(void) __asm__("_Z10sub_85BDC0i");
   void g4_relfn_4014(void) __asm__("_Z10sub_85BEC0i");
   void g4_relfn_4015(void) __asm__("_Z10sub_85BF60i");
-  void g4_relfn_4016(void) __asm__("_Z10sub_85BFE0i");
+  void g4_relfn_4016(void) __asm__("_Z10sub_85BFE0iiiii");
   void g4_relfn_4017(void) __asm__("_Z10sub_85C040Pj");
   void g4_relfn_4018(void) __asm__("_Z10sub_85C050Pj");
   void g4_relfn_4019(void) __asm__("_Z10sub_85C060PN6glitch7collada14CRootSceneNode4SelfE");
@@ -14594,7 +14607,7 @@ extern "C" {
   void g4_relfn_4360(void) __asm__("_Z10sub_8ADFE0i");
   void g4_relfn_4361(void) __asm__("_Z10sub_8AE000i");
   void g4_relfn_4362(void) __asm__("_Z10sub_8AE020ii");
-  void g4_relfn_4363(void) __asm__("_Z10sub_8AE0B0ii");
+  void g4_relfn_4363(void) __asm__("_Z10sub_8AE0B0iii");
   void g4_relfn_4364(void) __asm__("_Z10sub_8AE0F0i");
   void g4_relfn_4365(void) __asm__("_Z10sub_8AE110iii");
   void g4_relfn_4366(void) __asm__("_Z10sub_8AE130i");
@@ -14841,8 +14854,8 @@ extern "C" {
   void g4_relfn_4583(void) __asm__("_Z10sub_8B34A0PN6glitch7collada18ISceneNodeAnimator4SelfE");
   void g4_relfn_4584(void) __asm__("_Z10sub_8B3F60i");
   void g4_relfn_4585(void) __asm__("_Z10sub_8B3FA0i");
-  void g4_relfn_4586(void) __asm__("_Z10sub_8B3FF0PN6glitch7collada15CColladaFactory4SelfE");
-  void g4_relfn_4587(void) __asm__("_Z10sub_8B4040i");
+  void g4_relfn_4586(void) __asm__("_Z10sub_8B3FF0PN6glitch7collada15CColladaFactory4SelfEii");
+  void g4_relfn_4587(void) __asm__("_Z10sub_8B4040iiiii");
   void g4_relfn_4588(void) __asm__("_Z10sub_8B40A0i");
   void g4_relfn_4589(void) __asm__("_Z10sub_8B40D0i");
   void g4_relfn_459(void) __asm__("_Z10sub_5C8360PNSt6__ndk14listIl13GameAllocatorIlEEEi");
@@ -39040,7 +39053,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xd033d0u, reinterpret_cast<const void *>(&g4_relfn_20190) },
   { 0xd03450u, reinterpret_cast<const void *>(&g4_relfn_20191) },
   { 0xd03490u, reinterpret_cast<const void *>(&g4_relfn_18189) },
-  { 0xd035a0u, reinterpret_cast<const void *>(&g4_relfn_16905) },
+  { 0xd035a0u, reinterpret_cast<const void *>(&g4_relfn_20978) },
   { 0xd036b0u, reinterpret_cast<const void *>(&g4_relfn_16877) },
   { 0xd03770u, reinterpret_cast<const void *>(&g4_relfn_16889) },
   { 0xd03ce0u, reinterpret_cast<const void *>(&g4_relfn_18167) },
@@ -39225,7 +39238,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xd3e930u, reinterpret_cast<const void *>(&g4_relfn_18051) },
   { 0xd3e950u, reinterpret_cast<const void *>(&g4_relfn_18053) },
   { 0xd3e970u, reinterpret_cast<const void *>(&g4_relfn_18052) },
-  { 0xd3e9b0u, reinterpret_cast<const void *>(&g4_relfn_18049) },
+  { 0xd3e9b0u, reinterpret_cast<const void *>(&g4_relfn_20972) },
   { 0xd3e9d0u, reinterpret_cast<const void *>(&g4_relfn_18049) },
   { 0xd3e9f0u, reinterpret_cast<const void *>(&g4_relfn_18037) },
   { 0xd3ea10u, reinterpret_cast<const void *>(&g4_relfn_18036) },
@@ -39299,7 +39312,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xd3f2e0u, reinterpret_cast<const void *>(&g4_relfn_16816) },
   { 0xd3f2f0u, reinterpret_cast<const void *>(&g4_relfn_20664) },
   { 0xd3f300u, reinterpret_cast<const void *>(&g4_relfn_16815) },
-  { 0xd3f310u, reinterpret_cast<const void *>(&g4_relfn_18003) },
+  { 0xd3f310u, reinterpret_cast<const void *>(&g4_relfn_20984) },
   { 0xd3f330u, reinterpret_cast<const void *>(&g4_relfn_18003) },
   { 0xd3f350u, reinterpret_cast<const void *>(&g4_relfn_16957) },
   { 0xd3f360u, reinterpret_cast<const void *>(&g4_relfn_16955) },
@@ -39328,7 +39341,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xd3f790u, reinterpret_cast<const void *>(&g4_relfn_20270) },
   { 0xd3f7a0u, reinterpret_cast<const void *>(&g4_relfn_20271) },
   { 0xd3f7d0u, reinterpret_cast<const void *>(&g4_relfn_18000) },
-  { 0xd3f810u, reinterpret_cast<const void *>(&g4_relfn_18000) },
+  { 0xd3f810u, reinterpret_cast<const void *>(&g4_relfn_20974) },
   { 0xd3f820u, reinterpret_cast<const void *>(&g4_relfn_18133) },
   { 0xd3f840u, reinterpret_cast<const void *>(&g4_relfn_18132) },
   { 0xd3f850u, reinterpret_cast<const void *>(&g4_relfn_18130) },
@@ -39366,7 +39379,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xd40690u, reinterpret_cast<const void *>(&g4_relfn_18229) },
   { 0xd407b0u, reinterpret_cast<const void *>(&g4_relfn_18014) },
   { 0xd40800u, reinterpret_cast<const void *>(&g4_relfn_18010) },
-  { 0xd40890u, reinterpret_cast<const void *>(&g4_relfn_18010) },
+  { 0xd40890u, reinterpret_cast<const void *>(&g4_relfn_20975) },
   { 0xd40920u, reinterpret_cast<const void *>(&g4_relfn_16919) },
   { 0xd409b0u, reinterpret_cast<const void *>(&g4_relfn_17939) },
   { 0xd40b80u, reinterpret_cast<const void *>(&g4_relfn_16763) },
@@ -39839,7 +39852,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xd8ba60u, reinterpret_cast<const void *>(&g4_relfn_16499) },
   { 0xd8baf0u, reinterpret_cast<const void *>(&g4_relfn_17995) },
   { 0xd8bb30u, reinterpret_cast<const void *>(&g4_relfn_16453) },
-  { 0xd8bbd0u, reinterpret_cast<const void *>(&g4_relfn_17992) },
+  { 0xd8bbd0u, reinterpret_cast<const void *>(&g4_relfn_20973) },
   { 0xd8bc20u, reinterpret_cast<const void *>(&g4_relfn_17989) },
   { 0xd8bc50u, reinterpret_cast<const void *>(&g4_relfn_16385) },
   { 0xd8bcf0u, reinterpret_cast<const void *>(&g4_relfn_17978) },
@@ -39931,7 +39944,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xdcb800u, reinterpret_cast<const void *>(&g4_relfn_16106) },
   { 0xdcb820u, reinterpret_cast<const void *>(&g4_relfn_16708) },
   { 0xdcb830u, reinterpret_cast<const void *>(&g4_relfn_16711) },
-  { 0xdcb870u, reinterpret_cast<const void *>(&g4_relfn_16726) },
+  { 0xdcb870u, reinterpret_cast<const void *>(&g4_relfn_20983) },
   { 0xdcb880u, reinterpret_cast<const void *>(&g4_relfn_16726) },
   { 0xdcb890u, reinterpret_cast<const void *>(&g4_relfn_16722) },
   { 0xdcb8a0u, reinterpret_cast<const void *>(&g4_relfn_20681) },
@@ -42201,8 +42214,8 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xf1b1f0u, reinterpret_cast<const void *>(&g4_relfn_16242) },
   { 0xf1b200u, reinterpret_cast<const void *>(&g4_relfn_16338) },
   { 0xf1b250u, reinterpret_cast<const void *>(&g4_relfn_16337) },
-  { 0xf1b2e0u, reinterpret_cast<const void *>(&g4_relfn_16337) },
-  { 0xf1b370u, reinterpret_cast<const void *>(&g4_relfn_16337) },
+  { 0xf1b2e0u, reinterpret_cast<const void *>(&g4_relfn_20979) },
+  { 0xf1b370u, reinterpret_cast<const void *>(&g4_relfn_20980) },
   { 0xf1b400u, reinterpret_cast<const void *>(&g4_relfn_16363) },
   { 0xf1b410u, reinterpret_cast<const void *>(&g4_relfn_16315) },
   { 0xf1b430u, reinterpret_cast<const void *>(&g4_relfn_20467) },
@@ -42383,8 +42396,8 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xf26be0u, reinterpret_cast<const void *>(&g4_relfn_16195) },
   { 0xf27150u, reinterpret_cast<const void *>(&g4_relfn_16197) },
   { 0xf27d10u, reinterpret_cast<const void *>(&g4_relfn_16362) },
-  { 0xf28190u, reinterpret_cast<const void *>(&g4_relfn_16362) },
-  { 0xf28660u, reinterpret_cast<const void *>(&g4_relfn_16362) },
+  { 0xf28190u, reinterpret_cast<const void *>(&g4_relfn_20982) },
+  { 0xf28660u, reinterpret_cast<const void *>(&g4_relfn_20981) },
   { 0xf2dab0u, reinterpret_cast<const void *>(&g4_relfn_16379) },
   { 0xf2dae0u, reinterpret_cast<const void *>(&g4_relfn_16256) },
   { 0xf2daf0u, reinterpret_cast<const void *>(&g4_relfn_16221) },
@@ -42413,7 +42426,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xf2e530u, reinterpret_cast<const void *>(&g4_relfn_16376) },
   { 0xf2e6c0u, reinterpret_cast<const void *>(&g4_relfn_16161) },
   { 0xf2e790u, reinterpret_cast<const void *>(&g4_relfn_16139) },
-  { 0xf2e850u, reinterpret_cast<const void *>(&g4_relfn_16211) },
+  { 0xf2e850u, reinterpret_cast<const void *>(&g4_relfn_20977) },
   { 0xf2e910u, reinterpret_cast<const void *>(&g4_relfn_16339) },
   { 0xf2e970u, reinterpret_cast<const void *>(&g4_relfn_16223) },
   { 0xf2e9c0u, reinterpret_cast<const void *>(&g4_relfn_20482) },
@@ -42519,7 +42532,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xf49c30u, reinterpret_cast<const void *>(&g4_relfn_20538) },
   { 0xf49c40u, reinterpret_cast<const void *>(&g4_relfn_20539) },
   { 0xf49c50u, reinterpret_cast<const void *>(&g4_relfn_16322) },
-  { 0xf4a260u, reinterpret_cast<const void *>(&g4_relfn_16212) },
+  { 0xf4a260u, reinterpret_cast<const void *>(&g4_relfn_20976) },
   { 0xf4a380u, reinterpret_cast<const void *>(&g4_relfn_16202) },
   { 0xf4a4c0u, reinterpret_cast<const void *>(&g4_relfn_16200) },
   { 0xf4a590u, reinterpret_cast<const void *>(&g4_relfn_16203) },

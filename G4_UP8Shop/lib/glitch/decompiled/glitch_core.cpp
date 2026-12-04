@@ -12340,7 +12340,7 @@ glitch::video::CVertexStreams::Self ** glitch::core::createVertexStreams(glitch:
   typedef int _g4_t_v66;
   typedef int _g4_t_v67;
   typedef int16_t _g4_t_v68;
-  typedef void (*_g4_t_v69)(volatile int32_t **);
+  typedef void (*_g4_t_v69)(volatile int32_t **, int, volatile int32_t **);
   typedef volatile int32_t *_g4_t_v70[7];
   typedef char _g4_t_v71;
   typedef char _g4_t_v72;
@@ -12569,7 +12569,7 @@ glitch::video::CVertexStreams::Self ** glitch::core::createVertexStreams(glitch:
       v15 = (*v14 - (uint16_t)(v14[1] % *v14)) % *v14 + v14[1];
       v14[1] = v15;
       v16 = v54 * v15;
-      v69 = *(void (**)(volatile int32_t **))(*(uint32_t *)v56 + 88);
+      v69 = *(void (**)(volatile int32_t **, int, volatile int32_t **))(*(uint32_t *)v56 + 88);
       v17 = (volatile int32_t *)opNewArray(v16);
       v18 = *(volatile int32_t **)(*(uint32_t *)(v59 + 32) + 4 * (((char *)v14 - (char *)s) >> 3));
       v70[5] = (volatile int32_t *)v16;
@@ -12578,7 +12578,7 @@ glitch::video::CVertexStreams::Self ** glitch::core::createVertexStreams(glitch:
       v70[4] = v18;
       v71 = 1;
       v72 = 1;
-      v69(v70);
+      v69(v70, v56, &v70[3]); // createBuffer(sret, driver, SBufferDesc*)
       v19 = v70[0];
       if ( v70[0] != nullptr )
         __sync_add_and_fetch(v70[0] + 1, 1u);
@@ -19728,7 +19728,7 @@ LABEL_33:
     v233 = 1;
     v234 = 1;
     v230 = *(uint8_t *)(*(uint32_t *)v209 + 33);
-    (*(void (**)(volatile int32_t **))(*(uint32_t *)v173 + 88))(&v216);
+    (*(void (**)(volatile int32_t **, uint32_t, void *))(*(uint32_t *)v173 + 88))(&v216, (uint32_t)(uintptr_t)v173, &v229); // createBuffer(sret, driver, SBufferDesc*)
     v14 = v216;
     if ( v216 != nullptr )
     {

@@ -4909,7 +4909,7 @@ uint32_t * sub_625130(int a1)
   _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
 
   (*(void (**)(uint32_t, int))(**(uint32_t **)(a1 + 12) + 76))(*(uint32_t *)(a1 + 12), 1);
-  glitch::scene::ISceneNode::getSceneNodeFromName((glitch::scene::ISceneNode::Self *)&v3, *(const char **)(a1 + 12));
+  glitch::scene::ISceneNode::getSceneNodeFromName((glitch::scene::ISceneNode::Self *)&v3, *(glitch::scene::ISceneNode::Self **)(a1 + 12), (int)(uintptr_t)"pos");
   sub_621930(&v2, v3);
   sub_5EDFE0(&v3);
   if ( v2 != nullptr )
@@ -5113,7 +5113,7 @@ int sub_6254C0(int a1)
   _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
 
   (*(void (**)(uint32_t, int))(**(uint32_t **)(a1 + 12) + 76))(*(uint32_t *)(a1 + 12), 1);
-  glitch::scene::ISceneNode::getSceneNodeFromName((glitch::scene::ISceneNode::Self *)v3, *(const char **)(a1 + 12));
+  glitch::scene::ISceneNode::getSceneNodeFromName((glitch::scene::ISceneNode::Self *)v3, *(glitch::scene::ISceneNode::Self **)(a1 + 12), (int)(uintptr_t)"pos");
   sub_621930(&v2, v3[0]);
   sub_5EDFE0(v3);
   if ( v2 != nullptr )
@@ -5223,7 +5223,7 @@ unsigned int sub_625580(int a1)
     v25,
     v26);
   v28 = "pos";
-  glitch::scene::ISceneNode::getSceneNodeFromName((glitch::scene::ISceneNode::Self *)&v20, *(const char **)(v1 + 12));
+  glitch::scene::ISceneNode::getSceneNodeFromName((glitch::scene::ISceneNode::Self *)&v20, *(glitch::scene::ISceneNode::Self **)(v1 + 12), (int)(uintptr_t)"pos");
   sub_621930(&v21, v20);
   sub_5EDFE0(&v20);
   if ( v21 != nullptr )
