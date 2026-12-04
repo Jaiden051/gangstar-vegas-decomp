@@ -6572,12 +6572,16 @@ volatile int32_t * sub_8A2990(uint32_t *a1, uint32_t *a2)
   glitch::video::CMaterial::Self *v80;
   int v81;
   int v82;
-  int ( **v83)(int); // [esp+9Ch] [ebp-38h] BYREF
-  uint32_t *v84; // [esp+A0h] [ebp-34h]
-  uint32_t *v85; // [esp+A4h] [ebp-30h]
-  int v86; // [esp+ACh] [ebp-28h]
-  int *v87; // [esp+B0h] [ebp-24h]
-  uint32_t *v88; // [esp+B4h] [ebp-20h]
+  // Streaming functor at x86 [ebp-38h]: g4r_8be200 / g4r_8cc950 read its fields
+  // at fixed offsets (+4 driver, +8 module, +16, +20 cache, +24), so they must sit
+  // in one block with the x86 layout, not as independent locals.
+  alignas(4) uint32_t g4_fn38[7] = {};
+  int (**&v83)(int) = *reinterpret_cast<int (***)(int)>(&g4_fn38[0]); // [ebp-38h]
+  uint32_t *&v84 = *reinterpret_cast<uint32_t **>(&g4_fn38[1]);       // [ebp-34h]
+  uint32_t *&v85 = *reinterpret_cast<uint32_t **>(&g4_fn38[2]);       // [ebp-30h]
+  int &v86 = *reinterpret_cast<int *>(&g4_fn38[4]);                   // [ebp-28h]
+  int *&v87 = *reinterpret_cast<int **>(&g4_fn38[5]);                 // [ebp-24h]
+  uint32_t *&v88 = *reinterpret_cast<uint32_t **>(&g4_fn38[6]);       // [ebp-20h]
   glitch::video::CMaterial::Self *v89; // [esp+C4h] [ebp-10h]
   int ( ***v90)(int); // [esp+C8h] [ebp-Ch]
   volatile int32_t **v91; // [esp+CCh] [ebp-8h]
@@ -6618,7 +6622,7 @@ volatile int32_t * sub_8A2990(uint32_t *a1, uint32_t *a2)
     sub_5459C0((uint32_t *)((char *)v6 + *(uint32_t *)(*v6 - 16)));
   if ( v73 != nullptr )
     sub_5459C0((uint32_t *)((char *)v73 + *(uint32_t *)(*v73 - 12)));
-  if ( byte_20D6CF0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6CF0) != 0 )
+  if ( byte_20D6CF0[0] == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6CF0) != 0 )
   {
     dword_20D6CF8 = (uint32_t)(uintptr_t)&off_2062168;
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D6CF0);
