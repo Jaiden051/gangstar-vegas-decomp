@@ -91504,6 +91504,8 @@ namespace glitch { namespace os { namespace Timer {
 } } }
 namespace glitch { namespace scene { namespace CLightSceneNode {
   Self *Construct(Self *self, bool a2 = true);
+  // x86 0xf540a0: base-object ctor (C2) taking the derived class's VTT sub-table
+  Self *ConstructBase(Self *self, const uint32_t *vtt);
   inline Self *Construct(uint32_t *self) { return Construct((Self *)self, true); }
   template <typename... Args> inline int Construct(Args...) { return 0; }
 } } }
