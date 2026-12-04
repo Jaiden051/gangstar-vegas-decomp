@@ -19806,7 +19806,7 @@ uint32_t * sub_5BEAF0(int *a1, uint8_t a2)
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), "muzzle_flash-mesh", (int)(uintptr_t)(v23));
     *(uint32_t *)&v23[1] = (uint32_t)(uintptr_t)(v2);
     __sync_add_and_fetch((uint32_t *)((char *)v2 + *(uint32_t *)(*v2 - 16) + 4), 1u);
-    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v26, *(const char **)&v23[1]);
+    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v26, *(const char **)&v23[1], "muzzle_flash-mesh");
     v5 = v26;
     sub_5EDFE0(&v26);
     if ( v5 != 0 )

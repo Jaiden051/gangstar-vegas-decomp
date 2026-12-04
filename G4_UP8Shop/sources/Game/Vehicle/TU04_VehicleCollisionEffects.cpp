@@ -5667,7 +5667,7 @@ uint32_t * sub_625C20(int a1)
       __sync_add_and_fetch((volatile int32_t *)&v15[*(uint32_t *)(*(uint32_t *)v15 - 16) + 4], 1u);
       v3 = v15;
     }
-    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v20, v3);
+    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v20, v3, "muzzle_flash-mesh"); // (sret, node, uid)
     v4 = v20;
     sub_5EDFE0(&v20);
     if ( v4 != nullptr )
@@ -6756,7 +6756,7 @@ glitch::scene::ISceneNode::Self * sub_627840(glitch::scene::ISceneNode::Self *a1
     || (v19 = (const char *)G4_VCALL<int>(v33, 96),
         strstr(v19, "jump") != nullptr)
     || (v48 = "shadow-mesh",
-        glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v37, (const char *)v33),
+        glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v37, (const char *)v33, "shadow-mesh"),
         v20 = v37,
         sub_5EDFE0(&v37),
         v20 != nullptr) )
@@ -6804,7 +6804,7 @@ LABEL_35:
             if ( strstr(v10, "jump") == nullptr )
             {
               v48 = "shadow-mesh";
-              glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v40, v36[0]);
+              glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v40, v36[0], "shadow-mesh"); // (sret, node, uid)
               v28 = v40;
               sub_5EDFE0(&v40);
               if ( v28 == nullptr )

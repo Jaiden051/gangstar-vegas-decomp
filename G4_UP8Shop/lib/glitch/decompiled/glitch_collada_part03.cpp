@@ -1442,7 +1442,7 @@ char *glitch::collada::CRootSceneNode::attachCameras(glitch::collada::CRootScene
     if ( **(uint8_t **)(*(uint32_t *)(*((uint32_t *)v3 + 2) + 864) + 48) != 0 )
     {
       v6 = *((uint32_t *)v3 + 2);
-      glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)v9, v1);
+      glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)v9, v1, (const char *)(uintptr_t)(*(uint32_t *)(*(uint32_t *)(v6 + 864) + 48) + 1)); // (sret, node, uid)
       v4 = (uint32_t *)v9[0];
       if ( v9[0] != 0 )
       {
