@@ -3447,7 +3447,7 @@ unsigned int glitch::video::ITexture::getDataInternal(uint32_t *a1, int a2, uint
 
   v3 = a1[4];
   if ( (*(uint8_t *)(v3 + 44) & 2) != 0 )
-    v4 = a2 * (*(int (**)(uint32_t, uint32_t *, uint32_t))(*a1 + 28))(a3, a1, 0);
+    v4 = a2 * (*(int (**)(uint32_t *, uint32_t))(*a1 + 28))(a1, 0); // getSizeInBytes(self, 0)
   else
     v4 = *(uint32_t *)(*(uint32_t *)(v3 + 20) + 4 * a3)
        + a2 * ((*(uint32_t *)(*(uint32_t *)(v3 + 20) + 4 * *(uint8_t *)(v3 + 47)) + 127) & 0xFFFFFF80);
