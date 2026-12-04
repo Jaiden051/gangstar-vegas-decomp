@@ -2675,3 +2675,36 @@ glitch::scene::CLightSceneNode::Self *glitch::scene::CLightSceneNode::Construct(
   glitch::scene::CLightSceneNode::doLightRecalc(self);
   return self;
 }
+
+// ----------------------------------------------------------------------------
+// Function: glitch::scene::CLightSceneNode::ConstructBase  (binary VA: 0xf540a0)
+// Original: glitch::scene::CLightSceneNode::CLightSceneNode(bool)  [base object, VTT]
+// ----------------------------------------------------------------------------
+glitch::scene::CLightSceneNode::Self *glitch::scene::CLightSceneNode::ConstructBase(glitch::scene::CLightSceneNode::Self *self, const uint32_t *vtt)
+{
+  uint32_t *t = (uint32_t *)self;
+  alignas(16) int pos[4] = { 0, 0, 0, 0 };
+  alignas(16) int rot[8] = { 0, 0, 0, 1065353216, 0, 0, 0, 0 };
+  alignas(16) int scale[4] = { 1065353216, 1065353216, 1065353216, 0 };
+  glitch::scene::ISceneNode::Construct(self, (int *)(vtt + 1), -1, (float *)pos, (uint32_t *)rot, (float *)scale);
+  uint32_t vp = vtt[0];
+  t[0] = vp;
+  *(uint32_t *)((char *)self + *(int32_t *)(vp - 12)) = vtt[4];
+  *(uint32_t *)((char *)self + *(int32_t *)(t[0] - 16)) = vtt[5];
+  glitch::video::CLight::allocate((volatile int32_t **)(t + 66), t + 65);
+  uint32_t *src = (uint32_t *)t[65];
+  t[67] = *(uint16_t *)(t[66] + 100);
+  t[68] = 2139095039;
+  t[69] = 2139095039;
+  t[70] = 2139095039;
+  t[71] = (uint32_t)-8388609;
+  t[72] = (uint32_t)-8388609;
+  t[73] = (uint32_t)-8388609;
+  t[74] = 0;
+  if ( *((uint8_t *)src + 4) == 0 )
+    sub_960FA0(*src);
+  *src = (uint32_t)(uintptr_t)(t + 4);
+  *((uint8_t *)src + 4) = 1;
+  glitch::scene::CLightSceneNode::doLightRecalc(self);
+  return self;
+}
