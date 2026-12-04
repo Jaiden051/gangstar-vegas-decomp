@@ -36649,3 +36649,23 @@ void g4_std::Rb_tree_int_pair_int_const_Analo_5877fa::M_erase(int a1, uint32_t *
 }
 
 
+
+// ----------------------------------------------------------------------------
+// Function: sub_654CE0  (binary VA: 0x654ce0)
+// Factory vtable slot 160 (create root scene node): (sret, factory, db).
+// ----------------------------------------------------------------------------
+glitch::collada::CColladaFactory::Self * sub_654CE0(glitch::collada::CColladaFactory::Self *a1, int a2, int a3)
+{
+  sub_873150(a1, (glitch::collada::CColladaDatabase::Self *)sub_5EC570(), a3, 24);
+  return a1;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_655090  (binary VA: 0x655090)
+// Factory vtable slot 160 (create root scene node): (sret, factory, db).
+// ----------------------------------------------------------------------------
+glitch::collada::CColladaFactory::Self * sub_655090(glitch::collada::CColladaFactory::Self *a1, int a2, int a3)
+{
+  sub_873150(a1, (glitch::collada::CColladaDatabase::Self *)sub_5EC570(), a3, 28);
+  return a1;
+}

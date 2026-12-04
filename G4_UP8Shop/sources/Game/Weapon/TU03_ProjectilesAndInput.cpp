@@ -53589,10 +53589,9 @@ int sub_5EC600(int a1, int a2, int a3, int a4, int a5, std::basic_string<char, s
 // Function: sub_5EC660  (binary VA: 0x5ec660)
 // Original: sub_5EC660
 // ----------------------------------------------------------------------------
-glitch::collada::CColladaFactory::Self * sub_5EC660(glitch::collada::CColladaFactory::Self *a1)
+glitch::collada::CColladaFactory::Self * sub_5EC660(glitch::collada::CColladaFactory::Self *a1, int a2, int a3)
 {
-  sub_5EC570();
-  sub_873150(a1);
+  sub_873150(a1, (glitch::collada::CColladaDatabase::Self *)sub_5EC570(), a3, 44); // (sret, factory, db, flags)
   return a1;
 }
 
