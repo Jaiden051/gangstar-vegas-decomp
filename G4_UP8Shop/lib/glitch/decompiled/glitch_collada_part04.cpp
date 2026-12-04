@@ -9351,7 +9351,7 @@ volatile int32_t **glitch::collada::CColladaDatabase::constructAnimationSet(
   *a1 = nullptr;
   if ( v4 != 0 )
   {
-    (*(void (**)(volatile int32_t **))(**(uint32_t **)(v5 + 4) + 196))(v9);
+    (*(void (**)(volatile int32_t **, uint32_t, int, int))(**(uint32_t **)(v5 + 4) + 196))(v9, *(uint32_t *)(v5 + 4), v5, v4); // createAnimationSet(sret, factory, db, pkg)
     v6 = v9[0];
     if ( v9[0] != nullptr )
       sub_8B1B00(v9[0] + 1);
