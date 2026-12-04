@@ -5982,21 +5982,21 @@ volatile int32_t **glitch::collada::CColladaFactory::createGeometry(
   typedef int _g4_t_v6;
   typedef volatile int32_t *_g4_t_v7;
   typedef char _g4_t_v8;
-  typedef uint8_t _g4_t_v9[8];
+  typedef uint8_t _g4_t_v9[32];
   typedef uint8_t _g4_t_v10[28];
   enum : size_t {
     _g4_s0 = 160u,
     _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
     _g4_s2 = (16u + sizeof(_g4_t_v7)) > _g4_s1 ? (16u + sizeof(_g4_t_v7)) : _g4_s1,
     _g4_s3 = (23u + sizeof(_g4_t_v8)) > _g4_s2 ? (23u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v9)) > _g4_s3 ? (32u + sizeof(_g4_t_v9)) : _g4_s3,
+    _g4_s4 = (80u + sizeof(_g4_t_v9)) > _g4_s3 ? (80u + sizeof(_g4_t_v9)) : _g4_s3,
     _g4_s5 = (40u + sizeof(_g4_t_v10)) > _g4_s4 ? (40u + sizeof(_g4_t_v10)) : _g4_s4
   };
   alignas(16) uint8_t _g4_sf[_g4_s5];
   _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
   _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
   _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 23u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 32u);
+  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 80u);
   _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 40u);
 
   (*(void (**)(uint8_t *, uint32_t *, const glitch::collada::CColladaDatabase::Self *, uint32_t *))(**((uint32_t **)a3 + 1)
@@ -6005,8 +6005,10 @@ volatile int32_t **glitch::collada::CColladaFactory::createGeometry(
     *((uint32_t **)a3 + 1),
     a3,
     a5);
-  (*(void (**)(uint8_t *))(*(uint32_t *)v6 + 72))(v10);
-  v8 = (*(int (**)(int))(*(uint32_t *)v6 + 100))(v6);
+  // x86 0xd28380: v6 is the database's factory; slot 72 fills the second SBufferConfig, slot 100 = isSharingMeshBuffers
+  v6 = (int)*((uint32_t *)a3 + 1);
+  (*(void (**)(uint8_t *, int, const glitch::collada::CColladaDatabase::Self *, uint32_t *))(*(uint32_t *)v6 + 72))(v10, v6, a3, a5);
+  v8 = (*(int (**)(int, const glitch::collada::CColladaDatabase::Self *, uint32_t *))(*(uint32_t *)v6 + 100))(v6, a3, a5);
   v7 = (volatile int32_t *)operator new(0x54u);
   glitch::collada::CMesh::Construct((glitch::collada::IMesh::Self *)v7, a3, a4, a5, (int)(uintptr_t)(v9), v6, v8, 0);
   *a1 = v7;
