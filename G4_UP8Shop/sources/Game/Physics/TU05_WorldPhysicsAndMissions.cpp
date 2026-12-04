@@ -12382,7 +12382,7 @@ void sub_666030(int a1)
     glitch::video::CMaterialRenderer::Destroy(v10);
     gll_operator_delete_arr(v31);
   }
-  glitch::video::CMaterial::allocate(&v36);
+  glitch::video::CMaterial::allocate(&v36, (volatile int32_t **)(v1 + 40), nullptr, 0); // (sret, renderer, name, 0)
   v11 = v36;
   if ( v36 != nullptr )
     __sync_add_and_fetch((volatile int32_t *)v36, 1u);
@@ -13660,7 +13660,7 @@ void sub_667A80(uint32_t *a1)
     glitch::video::CMaterialRenderer::Destroy(v10);
     gll_operator_delete_arr(v25);
   }
-  glitch::video::CMaterial::allocate(&v30);
+  glitch::video::CMaterial::allocate(&v30, (volatile int32_t **)(v1 + 4), nullptr, 0); // (sret, renderer, name, 0)
   v11 = v30;
   if ( v30 != nullptr )
     __sync_add_and_fetch((volatile int32_t *)v30, 1u);
