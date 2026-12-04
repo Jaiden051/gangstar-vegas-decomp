@@ -37420,7 +37420,7 @@ glitch::collada::CColladaDatabase::Self * sub_521560(glitch::collada::CColladaDa
     if ( *(uint32_t *)v4 != 0 && v16 >= 0 && v16 < *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(*(uint32_t *)v4 + 16) + 32) + 68) )
     {
       AnimationPackage = glitch::collada::CColladaDatabase::getAnimationPackage(v4, v16);
-      glitch::collada::CColladaDatabase::constructAnimationSet(v17);
+      glitch::collada::CColladaDatabase::constructAnimationSet(v17, (int)(uintptr_t)v4, (int)(uintptr_t)AnimationPackage); // (sret, db, pkg)
       v8 = v17[0];
       if ( v17[0] != 0 )
         __sync_add_and_fetch((volatile int32_t *)(v17[0] + 4), 1u);

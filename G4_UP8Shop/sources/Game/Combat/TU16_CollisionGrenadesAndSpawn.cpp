@@ -20090,8 +20090,8 @@ int * sub_8F6420(int a1, const char *a2)
     v20[4] = 0;
     glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)v20);
     glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)v19);
-    glitch::collada::CColladaDatabase::getAnimationPackage((glitch::collada::CColladaDatabase::Self *)v4, 0);
-    glitch::collada::CColladaDatabase::constructAnimationSet(&v17);
+    int g4pkg = glitch::collada::CColladaDatabase::getAnimationPackage((glitch::collada::CColladaDatabase::Self *)v4, (int)0);
+    glitch::collada::CColladaDatabase::constructAnimationSet(&v17, (int)(uintptr_t)v4, g4pkg); // (sret, db, getAnimationPackage(0))
     v9 = v17;
     v10 = (volatile int32_t **)&(&dword_20D7000)[v2];
     if ( v17 != nullptr )
@@ -20104,7 +20104,8 @@ int * sub_8F6420(int a1, const char *a2)
       sub_5459C0(v17);
     glitch::collada::CColladaDatabase::constructAnimationPackage(
       (glitch::collada::CColladaDatabase::Self *)&v18,
-      (const char *)v4);
+      (const char *)v4,
+      "package0"); // x86 0x8f654b
     v12 = v18;
     v13 = (volatile int32_t **)&(&dword_20D6FF0)[v2];
     if ( v18 != nullptr )
