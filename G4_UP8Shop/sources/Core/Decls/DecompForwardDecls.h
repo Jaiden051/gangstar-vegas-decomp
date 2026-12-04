@@ -98631,8 +98631,8 @@ namespace glitch { namespace collada { namespace CRootSceneNode {
   uint32_t *addLodSelector(uint32_t *a1, int *a2, unsigned int a3);
   uint32_t *getLight(Self *self, char *s2);
   Self *hasMaterial( Self *self, const char *a2, char *s2);
-  volatile int32_t **addMaterial( volatile int32_t **a1, uint32_t *a2, int a3);
-  volatile int32_t **addMaterial( volatile int32_t **self, char *a2, glitch::video::IVideoDriver::Self *a3);
+  volatile int32_t **addMaterial( volatile int32_t **a1, uint32_t *a2, int a3, int a4);
+  volatile int32_t **addMaterial( volatile int32_t **self, char *a2, glitch::video::IVideoDriver::Self *a3, int a4);
   // [Step 2: glitch::collada::CRootSceneNode::removeMaterial wired at end of header]
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int16_t>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int *>::value)), int>::type = 0> inline int addURLToResolve(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return glitch::collada::CRootSceneNode::addURLToResolve(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int16_t>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int *>(a5)); }
   template <typename A1, typename A2> inline int onRegisterSceneNodeInternal(A1 a1, A2) { return glitch::collada::CRootSceneNode::onRegisterSceneNodeInternal(g4_arg_cast<glitch::collada::CRootSceneNode::Self *>(a1)); }
@@ -105707,6 +105707,7 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
 } } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   glitch::video::Self ** constructMaterial(glitch::video::Self ** a1, uint32_t ** a2, int a3, int a4);
+  glitch::video::Self ** constructMaterial_eada9c80(glitch::video::Self **a1, uint32_t **a2, int a3, int a4, int a5);
   glitch::video::Self ** constructMaterial(glitch::video::Self ** a1, glitch::collada::CColladaDatabase::Self * a2, int a3, char * a4);
   glitch::video::Self ** constructMaterial(glitch::video::Self ** a1, glitch::collada::CColladaDatabase::Self * a2, int a3, int a4);
   struct glitch_collada_CColladaDatabase_constructMaterial_ovl4 {
