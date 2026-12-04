@@ -91808,7 +91808,7 @@ LABEL_25:
     glitch::collada::CColladaDatabase::constructScene(
       (glitch::collada::CColladaDatabase::Self *)&v201,
       (glitch::video::IVideoDriver::Self *)&v217,
-      v21);
+      (glitch::video::IVideoDriver::Self *)(uintptr_t)v21, (v173 & 0xFF) ? 2u : 3u); // flags from x86
     v22 = nullptr;
     v212 = v201;
     if ( v201 != nullptr )
@@ -91852,7 +91852,7 @@ LABEL_25:
       glitch::collada::CColladaDatabase::constructScene(
         (glitch::collada::CColladaDatabase::Self *)&v204,
         (glitch::video::IVideoDriver::Self *)v219,
-        v26);
+        (glitch::video::IVideoDriver::Self *)(uintptr_t)v26, (v173 & 0xFF) ? 2u : 3u); // flags from x86
       v27 = nullptr;
       v213 = v204;
       if ( v204 != nullptr )
