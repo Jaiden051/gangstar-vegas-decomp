@@ -86242,7 +86242,7 @@ LABEL_119:
         v174 = *v75;
         if ( v174 != nullptr )
           __sync_add_and_fetch((volatile int32_t *)v79, 1u);
-        glitch::video::CMaterial::allocate(v165);
+        glitch::video::CMaterial::allocate(v165, (volatile int32_t **)&v174, nullptr, 0); // (sret, renderer, name, 0)
         v80 = v174;
         if ( v174 != nullptr && __sync_fetch_and_add((volatile int32_t *)v174, 0xFFFFFFFF) == 1 )
         {

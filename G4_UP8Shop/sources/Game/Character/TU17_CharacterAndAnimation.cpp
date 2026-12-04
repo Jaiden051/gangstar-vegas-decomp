@@ -59496,7 +59496,7 @@ void sub_9BA920(int a1, int a2)
   glitch::collada::CColladaDatabase::constructEffectByName((int)(uintptr_t)(&v49), (glitch::collada::CColladaDatabase::Self *)(v56), sub_B97E20(), (char *)"ShadowEffects-fx", (uint32_t *)(&v54));
   if ( v54 != nullptr )
     sub_5459C0((uint32_t *)((char *)v54 + *(uint32_t *)(*v54 - 16)));
-  glitch::video::CMaterial::allocate(&v53);
+  glitch::video::CMaterial::allocate(&v53, (volatile int32_t **)&v49, nullptr, 0); // (sret, renderer, name, 0)
   v7 = v53;
   if ( v53 != nullptr )
     __sync_add_and_fetch((volatile int32_t *)v53, 1u);

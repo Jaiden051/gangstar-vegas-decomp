@@ -29268,7 +29268,7 @@ int sub_87E990(const char **a1, int a2, char *a3)
   v68 = &v50;
   v70 = nullptr;
   v69 = nullptr;
-  glitch::video::CMaterial::allocate(&v52);
+  glitch::video::CMaterial::allocate(&v52, (volatile int32_t **)&v50, nullptr, 0); // (sret, renderer, name, 0)
   v18 = nullptr;
   v55 = v52;
   if ( v52 != nullptr )

@@ -56579,7 +56579,7 @@ LABEL_17:
     glitch::collada::CColladaDatabase::constructEffectByName((int)(uintptr_t)(&v35), (glitch::collada::CColladaDatabase::Self *)(v42), sub_B97E20(), (char *)"Custom Non Textured No Color Mask", (uint32_t *)(&v36));
     if ( v36 != nullptr )
       sub_5459C0((uint32_t *)((char *)v36 + *(uint32_t *)(*v36 - 16)));
-    glitch::video::CMaterial::allocate(&v34);
+    glitch::video::CMaterial::allocate(&v34, (volatile int32_t **)&v35, nullptr, 0); // (sret, renderer, name, 0)
     v19 = v34;
     if ( v34 != nullptr )
       __sync_add_and_fetch((volatile int32_t *)v34, 1u);
@@ -56926,7 +56926,7 @@ void sub_931B30(uint32_t *a1, int a2)
     glitch::collada::CColladaDatabase::constructEffectByName((int)(uintptr_t)(&v21), (glitch::collada::CColladaDatabase::Self *)(v24), sub_B97E20(), (char *)"Custom Non Textured No Color Mask", (uint32_t *)(&v22));
     if ( v22 != nullptr )
       sub_5459C0((uint32_t *)((char *)v22 + *(uint32_t *)(*v22 - 16)));
-    glitch::video::CMaterial::allocate(&v20);
+    glitch::video::CMaterial::allocate(&v20, (volatile int32_t **)&v21, nullptr, 0); // (sret, renderer, name, 0)
     v5 = v20;
     if ( v20 != nullptr )
       __sync_add_and_fetch((volatile int32_t *)v20, 1u);
