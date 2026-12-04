@@ -35137,7 +35137,7 @@ LABEL_8:
       v3 = v47;
     }
     v35 = G4_VCALL<int>(v3, 44);
-    glitch::scene::ISceneNode::getSceneNodeFromName((glitch::scene::ISceneNode::Self *)&v56, *(const char **)(v43 + 60));
+    glitch::scene::ISceneNode::getSceneNodeFromName((glitch::scene::ISceneNode::Self *)&v56, *(glitch::scene::ISceneNode::Self **)(v43 + 60), (int)(uintptr_t)v35);
     v5 = nullptr;
     v59 = v56;
     if ( v56 != nullptr )
@@ -35270,7 +35270,7 @@ LABEL_39:
   while ( v42 != 96 );
   v15 = (g4_cxa_guard_t *)sub_8F0680();
   v66 = G4_VCALL<int>(v15, 44, v34, v35, v36, obj, v39, v41, 96, v43, v45, v47, v52, v53[0], v53[1], v53[2], v53[3], v54[0], v54[1], v54[2], v54[3], v55, v56, v57, v58, v59, v60, LODWORD(v61[0]), LODWORD(v61[1]), LODWORD(v61[2]), LODWORD(v62[0]), LODWORD(v62[1]), LODWORD(v62[2]), v63[0], v63[1], v63[2], v63[3], v64[0], v64[1], v64[2], v64[3], v64[4], v64[5]);
-  glitch::scene::ISceneNode::getSceneNodeFromName((glitch::scene::ISceneNode::Self *)&v58, *(const char **)(v44 + 60));
+  glitch::scene::ISceneNode::getSceneNodeFromName((glitch::scene::ISceneNode::Self *)&v58, *(glitch::scene::ISceneNode::Self **)(v44 + 60), (int)(uintptr_t)v66);
   v16 = nullptr;
   v60 = v58;
   if ( v58 != nullptr )
@@ -39065,7 +39065,7 @@ LABEL_44:
         v24 = G4_VCALL<int>(needlea, 48);
       sprintf(v69, "Bip01_%s", v24);
       v78 = v69;
-      glitch::scene::ISceneNode::getSceneNodeFromName((glitch::scene::ISceneNode::Self *)&v54, v3);
+      glitch::scene::ISceneNode::getSceneNodeFromName((glitch::scene::ISceneNode::Self *)&v54, (glitch::scene::ISceneNode::Self *)v3, (int)(uintptr_t)v69);
       v25 = v54;
       sub_5EDFE0(&v54);
       v20 = (glitch::scene::ISceneNode::Self *)v49;
@@ -39480,7 +39480,7 @@ LABEL_42:
         v23 = G4_VCALL<int>(v40, 48);
       sprintf(v65, "Bip01_%s", v23);
       v75 = v65;
-      glitch::scene::ISceneNode::getSceneNodeFromName((glitch::scene::ISceneNode::Self *)&v47, a1);
+      glitch::scene::ISceneNode::getSceneNodeFromName((glitch::scene::ISceneNode::Self *)&v47, (glitch::scene::ISceneNode::Self *)a1, (int)(uintptr_t)v65);
       v24 = v47;
       sub_5EDFE0(&v47);
       v20 = (glitch::scene::ISceneNode::Self *)v45;
@@ -68460,7 +68460,7 @@ LABEL_27:
     v32 = &unk_20D4D80;
   v33 = sub_5B9810((int)(uintptr_t)(v32));
   v31((char *)&v53 + 1, v30, "camera", v33);
-  sub_5EDFE0((uint32_t **)LODWORD(v42));
+  sub_5EDFE0((uint32_t **)((char *)&v53 + 1)); // release the sret holder (x86 reloads its address)
   v34 = v30[57];
   *(uint32_t *)(a1 + 12) = v34;
   G4_VCALL<void>(v34, 336);

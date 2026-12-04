@@ -7061,7 +7061,7 @@ LABEL_9:
     (*(void (**)(volatile int32_t **, uint32_t))(*(uint32_t *)*v53 + 20))(&v66, *v53);
     if ( v66 != nullptr )
       sub_5459C0(v66);
-    glitch::video::CMaterialVertexAttributeMap::allocate(&v63);
+    glitch::video::CMaterialVertexAttributeMap::allocate((volatile int32_t **)&v63, (glitch::video::CMaterialVertexAttributeMap::Self **)&v62);
     v14 = v63;
     if ( v63 != nullptr )
       sub_8B1B00((volatile int32_t *)v63);

@@ -1757,7 +1757,7 @@ glitch::video::CGenericBaker::Self * glitch::video::CGenericBaker::getMaterialVe
   {
     v5 = (glitch::video::CVertexStreams::Self *)*a3;
     sub_8B1B00(*a3);
-    glitch::video::CMaterialVertexAttributeMap::allocate(self);
+    glitch::video::CMaterialVertexAttributeMap::allocate((volatile int32_t **)self, (glitch::video::CMaterialVertexAttributeMap::Self **)(uintptr_t)(*((uint32_t *)a2 + 4) + 4), (const boost::intrusive_ptr<glitch::video::CVertexStreams::Self const> *)&v5);
     if ( v5 != nullptr && __sync_fetch_and_add((volatile int32_t *)v5, 0xFFFFFFFF) == 1 )
     {
       glitch::video::CVertexStreams::Destroy(v5);
@@ -4761,7 +4761,7 @@ int glitch::video::CDriverBinding::allocateStaticProcessBuffer(int a1, int a2, g
       v25[4] = nullptr;
       v26 = 1;
       v25[2] = a5;
-      (*(void (**)(volatile int32_t **))(**(uint32_t **)(a1 + 32) + 88))(&v24);
+      (*(void (**)(volatile int32_t **, uint32_t, void *))(**(uint32_t **)(a1 + 32) + 88))(&v24, *(uint32_t *)(a1 + 32), &v25[1]); // createBuffer(sret, driver, SBufferDesc*)
       v17 = (glitch::video::IBuffer::Self *)v24;
       v11 = 8;
       if ( v24 == nullptr )
@@ -9304,7 +9304,7 @@ char glitch::video::IVideoDriver::getProcessBuffer(glitch::video::IVideoDriver::
         v55[2] = nullptr;
         v56 = 0;
         LOWORD(v57) = 257;
-        (*(void (**)(volatile int32_t **))(v30 + 88))(v54);
+        (*(void (**)(void *, uint32_t, void *))(v30 + 88))(v54, (uint32_t)(uintptr_t)a1, v55); // createBuffer(sret, driver, SBufferDesc*)
         v31 = *((volatile int32_t ***)v7 + 73);
         if ( v31 == *((volatile int32_t ***)v7 + 74) )
         {
@@ -17867,7 +17867,7 @@ void glitch::video::IVideoDriver::forceCommitTexture(
             0,
             0);
           *(uint32_t *)(*((uint32_t *)v2 + 211) + 8) = 1;
-          glitch::video::CMaterialVertexAttributeMap::allocate(&v43);
+          glitch::video::CMaterialVertexAttributeMap::allocate(&v43, (glitch::video::CMaterialVertexAttributeMap::Self **)(uintptr_t)(*(uint32_t *)&v38 + 4));
           v21 = nullptr;
           v47 = v43;
           if ( v43 != nullptr )
@@ -24758,7 +24758,7 @@ LABEL_185:
         {
           v288 = (glitch::video::CVertexStreams::Self **)v108;
           v287 = *(uint32_t *)(v214 + 820) + 4;
-          glitch::video::CMaterialVertexAttributeMap::allocate(&v245);
+          glitch::video::CMaterialVertexAttributeMap::allocate(&v245, (glitch::video::CMaterialVertexAttributeMap::Self **)(uintptr_t)v287, (const boost::intrusive_ptr<glitch::video::CVertexStreams::Self const> *)v288);
           v233 = v245;
           if ( v245 != nullptr )
           {

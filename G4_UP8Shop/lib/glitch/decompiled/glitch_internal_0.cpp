@@ -6585,7 +6585,7 @@ int sub_D04C00(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a6, int a
   v98[1] = 4 * (*v87 == 4);
   if ( v85 != 0 )
   {
-    (*(void (**)(volatile int32_t **))(*(uint32_t *)v8 + 88))(&v94);
+    (*(void (**)(volatile int32_t **, uint32_t, void *))(*(uint32_t *)v8 + 88))(&v94, (uint32_t)(uintptr_t)v8, v98); // createBuffer(sret, driver, SBufferDesc*)
     v51 = v94;
     if ( v94 != nullptr )
     {
@@ -6818,7 +6818,7 @@ LABEL_51:
   sub_8B1B00((volatile int32_t *)v68);
   v103 = &v91;
   v102 = *(uint32_t *)(a2 + 8) + 4;
-  glitch::video::CMaterialVertexAttributeMap::allocate(&v92);
+  glitch::video::CMaterialVertexAttributeMap::allocate(&v92, (glitch::video::CMaterialVertexAttributeMap::Self **)(uintptr_t)v102, (const boost::intrusive_ptr<glitch::video::CVertexStreams::Self const> *)v103);
   v42 = v92;
   if ( v92 != nullptr )
   {
