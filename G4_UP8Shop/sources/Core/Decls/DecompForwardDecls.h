@@ -90767,8 +90767,12 @@ namespace glitch { namespace collada { namespace CModularSkinnedMeshSceneNode {
 namespace glitch { namespace collada { namespace CResFileManager {
   // [Step 2: glitch::collada::CResFileManager::Construct wired at end of header]
 } } }
+extern "C" uint32_t *g4r_d79c00(uint32_t *, uint32_t *);  // C1(intrusive_ptr<CAnimationSet> const&), recovered
+extern "C" uint32_t *g4r_d7ab50(int32_t *, int32_t);       // C1(CColladaDatabase const&), recovered
 namespace glitch { namespace collada { namespace CSceneNodeAnimatorSet {
-  template <typename... Args> inline int Construct(Args...) { return 0; }
+  // Every 2-arg x86 caller uses the animation-set ctor (0xd79c00); a2 points at the intrusive_ptr.
+  template <typename A1, typename A2> inline int Construct(A1 a1, A2 a2) { return (int)(uintptr_t)::g4r_d79c00((uint32_t *)(uintptr_t)a1, (uint32_t *)(uintptr_t)a2); }
+  template <typename A1, typename A2> inline int ConstructFromDatabase(A1 a1, A2 a2) { return (int)(uintptr_t)::g4r_d7ab50((int32_t *)(uintptr_t)a1, (int32_t)(uintptr_t)a2); }
 } } }
 namespace glitch { namespace collada { namespace detail { namespace CHardwareMatrixSkinTechnique {
   // [Step 2: glitch::collada::detail::CHardwareMatrixSkinTechnique::Construct wired at end of header]
