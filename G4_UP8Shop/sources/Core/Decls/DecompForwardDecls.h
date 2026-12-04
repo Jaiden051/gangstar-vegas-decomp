@@ -719,10 +719,17 @@ namespace glitch {
   namespace scene {
     namespace CAppendMeshBuffer { struct Self { uint8_t opaque[256]; }; Self *ConstructImpl(void *self, uint32_t vertexBytes, uint32_t indexBytes, void *driver, uint32_t usage, uint32_t streamMask, uint32_t indexType); void configureStreamImpl(Self *self, uint8_t slot, int offset, int valueType, uint16_t components); unsigned int reset(Self *self); void adjustStride(Self *self, uint16_t stride); Self *clear(Self *self); void resize(Self *self, unsigned int vertexBytes, unsigned int indexBytes); template <typename P, typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline Self *Construct(P p, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ConstructImpl((void *)(uintptr_t)p, (uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (void *)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6); } template <typename P, typename A1, typename A2, typename A3, typename A4> inline void configureStream(P p, A1 a1, A2 a2, A3 a3, A4 a4) { configureStreamImpl((Self *)(uintptr_t)p, (uint8_t)(uintptr_t)a1, (int)(uintptr_t)a2, (int)(uintptr_t)a3, (uint16_t)(uintptr_t)a4); } template <typename... A> inline void Destroy(A...) {} }
     namespace CLightSceneNode { struct Self { uint8_t opaque[256]; }; }
+    // x86 0xead6a0 CMeshBuffer(IVideoDriver*, collada::SMesh&, uint, const SBufferConfig&, const SBufferConfig&, uint), recovered
+    extern "C" uint32_t *g4r_ead6a0(int32_t *, int32_t, uint32_t *, int32_t, uint32_t *, int32_t *, int16_t);
     struct CMeshBuffer {
       uint8_t opaque[256];
       typedef CMeshBuffer Self;
-      template <typename... A> static inline int Construct(A...) { return 0; }
+      template <typename P, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7>
+      static inline int Construct(P self, A2 driver, A3 mesh, A4 index, A5 cfg1, A6 cfg2, A7 flags) {
+        g4r_ead6a0((int32_t *)(uintptr_t)self, (int32_t)(uintptr_t)driver, (uint32_t *)(uintptr_t)mesh, (int32_t)index,
+                   (uint32_t *)(uintptr_t)cfg1, (int32_t *)(uintptr_t)cfg2, (int16_t)flags);
+        return 0;
+      }
       template <typename... A> static inline void clone(A...) {}
       static uintptr_t ResFileSharedContentLock;
     };
