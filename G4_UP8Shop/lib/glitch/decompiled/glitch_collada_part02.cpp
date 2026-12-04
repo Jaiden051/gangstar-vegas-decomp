@@ -6010,7 +6010,7 @@ volatile int32_t **glitch::collada::CColladaFactory::createGeometry(
   (*(void (**)(uint8_t *, int, const glitch::collada::CColladaDatabase::Self *, uint32_t *))(*(uint32_t *)v6 + 72))(v10, v6, a3, a5);
   v8 = (*(int (**)(int, const glitch::collada::CColladaDatabase::Self *, uint32_t *))(*(uint32_t *)v6 + 100))(v6, a3, a5);
   v7 = (volatile int32_t *)operator new(0x54u);
-  glitch::collada::CMesh::Construct((glitch::collada::IMesh::Self *)v7, a3, a4, a5, (int)(uintptr_t)(v9), v6, v8, 0);
+  glitch::collada::CMesh::Construct((glitch::collada::IMesh::Self *)v7, a3, a4, a5, (int)(uintptr_t)(v9), (int)(uintptr_t)(v10), v8, 0);
   *a1 = v7;
   if ( v7 != nullptr )
     sub_8B1B00(v7 + 1);
