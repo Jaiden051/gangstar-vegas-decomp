@@ -67325,12 +67325,12 @@ float * sub_8B3E70(float *a1, float *a2)
 // Function: sub_8B3F60  (binary VA: 0x8b3f60)
 // Original: sub_8B3F60
 // ----------------------------------------------------------------------------
-int sub_8B3F60(int a1)
+int sub_8B3F60(int a1, int a2, int a3, int a4)
 {
   int *v2;
 
   v2 = sub_5EC570();
-  (*(void (**)(int))(*v2 + 136))(a1);
+  (*(void (**)(int, int *, int, int))(*v2 + 136))(a1, v2, a3, a4); // (sret, factory, db, node)
   return a1;
 }
 
@@ -67338,12 +67338,12 @@ int sub_8B3F60(int a1)
 // Function: sub_8B3FA0  (binary VA: 0x8b3fa0)
 // Original: sub_8B3FA0
 // ----------------------------------------------------------------------------
-int sub_8B3FA0(int a1)
+int sub_8B3FA0(int a1, int a2, int a3, int a4, int a5)
 {
   int *v2;
 
   v2 = sub_5EC570();
-  (*(void (**)(int))(*v2 + 128))(a1);
+  (*(void (**)(int, int *, int, int, int))(*v2 + 128))(a1, v2, a3, a4, a5); // (sret, factory, db, a3, a4)
   return a1;
 }
 

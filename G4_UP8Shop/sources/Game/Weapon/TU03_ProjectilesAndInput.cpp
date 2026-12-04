@@ -53610,12 +53610,12 @@ int sub_5EC6C0(int a1)
 // Function: sub_5EC730  (binary VA: 0x5ec730)
 // Original: sub_5EC730
 // ----------------------------------------------------------------------------
-int sub_5EC730(int a1)
+int sub_5EC730(int a1, int a2, int a3, int a4)
 {
   int *v2;
 
   v2 = sub_5EC570();
-  (*(void (**)(int))(*v2 + 136))(a1);
+  (*(void (**)(int, int *, int, int))(*v2 + 136))(a1, v2, a3, a4); // (sret, factory, db, node)
   return a1;
 }
 
@@ -53623,12 +53623,12 @@ int sub_5EC730(int a1)
 // Function: sub_5EC770  (binary VA: 0x5ec770)
 // Original: sub_5EC770
 // ----------------------------------------------------------------------------
-int sub_5EC770(int a1)
+int sub_5EC770(int a1, int a2, int a3, int a4, int a5)
 {
   int *v2;
 
   v2 = sub_5EC570();
-  (*(void (**)(int))(*v2 + 128))(a1);
+  (*(void (**)(int, int *, int, int, int))(*v2 + 128))(a1, v2, a3, a4, a5); // (sret, factory, db, a3, a4)
   return a1;
 }
 

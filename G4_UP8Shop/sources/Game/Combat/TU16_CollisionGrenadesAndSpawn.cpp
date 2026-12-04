@@ -72714,12 +72714,12 @@ glitch::IObject::Self ** sub_95FC60(glitch::IObject::Self **a1, int a2, int a3, 
 // Function: sub_95FCD0  (binary VA: 0x95fcd0)
 // Original: sub_95FCD0
 // ----------------------------------------------------------------------------
-int sub_95FCD0(int a1)
+int sub_95FCD0(int a1, int a2, int a3, int a4)
 {
   int *v2;
 
   v2 = sub_5EC570();
-  (*(void (**)(int))(*v2 + 136))(a1);
+  (*(void (**)(int, int *, int, int))(*v2 + 136))(a1, v2, a3, a4); // (sret, factory, db, node)
   return a1;
 }
 
@@ -72727,12 +72727,12 @@ int sub_95FCD0(int a1)
 // Function: sub_95FD10  (binary VA: 0x95fd10)
 // Original: sub_95FD10
 // ----------------------------------------------------------------------------
-int sub_95FD10(int a1)
+int sub_95FD10(int a1, int a2, int a3, int a4, int a5)
 {
   int *v2;
 
   v2 = sub_5EC570();
-  (*(void (**)(int))(*v2 + 128))(a1);
+  (*(void (**)(int, int *, int, int, int))(*v2 + 128))(a1, v2, a3, a4, a5); // (sret, factory, db, a3, a4)
   return a1;
 }
 
