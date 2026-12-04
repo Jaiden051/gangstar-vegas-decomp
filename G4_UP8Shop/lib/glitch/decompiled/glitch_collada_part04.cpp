@@ -8649,7 +8649,7 @@ glitch::collada::CColladaDatabase::Self *glitch::collada::CColladaDatabase::cons
 
   v2 = *(uint32_t *)((*a2)[4] + 32);
   if ( *(uint32_t *)(v2 + 40) != 0 || *(uint32_t *)(v2 + 48) != 0 )
-    (*(void (**)(glitch::collada::CColladaDatabase::Self *))(*a2[1] + 12))(self);
+    (*(void (**)(glitch::collada::CColladaDatabase::Self *, uint32_t *, uint32_t **))(*a2[1] + 12))(self, a2[1], a2); // (sret, factory, db)
   else
     *(uint32_t *)self = 0;
   return self;
