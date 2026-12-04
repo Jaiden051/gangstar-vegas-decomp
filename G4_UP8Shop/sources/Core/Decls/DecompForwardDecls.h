@@ -98953,7 +98953,8 @@ namespace glitch { namespace video { namespace CMaterialRendererManager { namesp
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glitch::video::CMaterialRendererManager::SCreationContext::Self *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, uint16_t>::value && g4_can_pass<A4, uint16_t>::value)), int>::type = 0> inline glitch::video::CMaterialRendererManager::SCreationContext::Self * endTechnique(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::video::CMaterialRendererManager::SCreationContext::endTechnique(g4_arg_cast<glitch::video::CMaterialRendererManager::SCreationContext::Self *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<uint16_t>(a3), g4_arg_cast<uint16_t>(a4)); }
 } } } }
 namespace glitch { namespace video { namespace CMaterialRendererManager { namespace SCreationState {
-  template <typename... Args> inline int createPinkWireFrameRenderPass(Args...) { return 0; }
+  // x86 0xe56c80 (hand-ported in glitch_video_part02.cpp)
+  int createPinkWireFrameRenderPass(glitch::video::CMaterialRendererManager::SCreationState::Self *self);
 } } } }
 namespace glitch { namespace video { namespace CMaterialRendererManager { namespace SDriverCacheAccess {
   template <typename A1, typename A2> inline uint32_t * removeUnused(A1 a1, A2) { return glitch::video::CMaterialRendererManager::SDriverCacheAccess::removeUnused(g4_arg_cast<glitch::video::CMaterialRendererManager::SDriverCacheAccess::Self *>(a1)); }
