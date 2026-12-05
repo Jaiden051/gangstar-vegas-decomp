@@ -43878,7 +43878,7 @@ void sub_7B84B0(int a1, unsigned int a2, gameswf::Self *a3, int a4, char a5)
     if ( v20 != nullptr && *v20 != 0 )
     {
       gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)&v61, nullptr);
-      gameswf::RenderFX::getStage((gameswf::RenderFX::Self *)v66);
+      gameswf::RenderFX::getStage((gameswf::RenderFX::Self *)v66, (int)*v20);
       gameswf::CharacterHandle::opAssign((int)(uintptr_t)(&v61), (gameswf::CharacterHandle::Self *)v66);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v66);
       if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)&v61) != 0 )

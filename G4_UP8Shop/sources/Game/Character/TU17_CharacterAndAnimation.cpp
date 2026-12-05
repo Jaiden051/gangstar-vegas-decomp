@@ -18235,7 +18235,7 @@ uint32_t * sub_97B6C0(int a1, uint32_t *a2, int a3)
     }
     if ( *(int *)(v3 + 28) >= 0 )
     {
-      glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v52, *(uint32_t *)(v3 + 100));
+      glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v52, *(uint32_t *)(v3 + 100), *(int *)(v3 + 28));
       if ( v52 != nullptr )
         sub_5459C0((uint32_t *)((char *)v52 + *(uint32_t *)(*v52 - 12)));
     }
@@ -18251,7 +18251,7 @@ uint32_t * sub_97B6C0(int a1, uint32_t *a2, int a3)
       sub_5459C0(v32);
     if ( *(int *)(v3 + 28) >= 0 )
     {
-      glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)v53, *(uint32_t *)(v3 + 100));
+      glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)v53, *(uint32_t *)(v3 + 100), *(int *)(v3 + 28));
       if ( v53[0] != 0 )
         sub_5459C0((volatile int32_t *)(v53[0] + *(uint32_t *)(*(uint32_t *)v53[0] - 12)));
     }
@@ -59903,7 +59903,7 @@ int sub_9BB3D0()
   if ( dword_20DA0E0 > v0 )
   {
     g4_std::vector_int_GameAllocator_int_96185c::M_fill_insert(
-      (int)dword_20D7620,
+      (int)(uintptr_t)(&dword_20D7620),
       (void *)dword_20D7624,
       dword_20DA0E0 - v0,
       (int)(uintptr_t)(v15));
@@ -59919,7 +59919,7 @@ int sub_9BB3D0()
     {
       v3 = *(uint32_t *)(dword_20DA0D0 + v1 + 8);
       v1 += 12;
-      *(uint32_t *)(*(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1D624)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) + 4 * i) = v3;
+      *(uint32_t *)(dword_20D7620 + 4 * i) = v3;
     }
   }
   v15[0] = 0;
@@ -59944,7 +59944,7 @@ int sub_9BB3D0()
     {
       v7 = *(uint32_t *)(dword_20DA110 + v5 + 8);
       v5 += 12;
-      *(uint32_t *)(*(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1D634)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) + 4 * j) = v7;
+      *(uint32_t *)(dword_20D762C + 4 * j) = v7;
     }
   }
   v15[0] = 0;
@@ -59970,7 +59970,7 @@ int sub_9BB3D0()
     {
       v11 = *(uint32_t *)(dword_20DA0F0 + v10 + 8);
       v10 += 12;
-      *(uint32_t *)(*(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1D644)->st_name + (uint32_t)(uintptr_t)(&dword_20B9FF4)) + 4 * result) = v11;
+      *(uint32_t *)(dword_20D7638 + 4 * result) = v11;
     }
   }
   return result;

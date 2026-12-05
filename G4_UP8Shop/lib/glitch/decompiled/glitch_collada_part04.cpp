@@ -96,7 +96,7 @@ namespace CColladaDatabase {
   glitch::collada::CMorphingMesh::Self ** constructMorph(glitch::collada::CMorphingMesh::Self **a1, int a2, int a3, int a4, glitch::collada::CRootSceneNode::Self **a5);
   glitch::collada::CSkinnedMesh::Self ** constructSkin(glitch::collada::CSkinnedMesh::Self **a1, int a2, int a3, int a4, glitch::collada::CRootSceneNode::Self **a5);
   glitch::collada::CRootSceneNode::Self * constructLodSelector(glitch::collada::CRootSceneNode::Self *a1, int a2, int a3, const char **a4);
-  uint32_t * constructModularSkin(uint32_t *a1, int a2);
+  uint32_t * constructModularSkin(uint32_t *a1, int a2, int a3, int a4, int a5);
   glitch::collada::CMorphingMesh::Self ** constructController(glitch::collada::CMorphingMesh::Self **a1, int a2, int a3, uint32_t *a4, glitch::collada::CRootSceneNode::Self **a5);
   glitch::collada::CMorphingMesh::Self ** constructController(glitch::collada::CMorphingMesh::Self **a1, glitch::collada::CColladaDatabase::Self *a2, int a3, char *a4, glitch::collada::CRootSceneNode::Self **a5);
   uint32_t * constructCoronas(uint32_t *a1, int a2, int a3);
@@ -8803,7 +8803,7 @@ glitch::collada::CRootSceneNode::Self *glitch::collada::CColladaDatabase::constr
 // Symbol:    _ZNK6glitch7collada16CColladaDatabase20constructModularSkinEPNS_5video12IVideoDriverEPNS0_20SInstanceModularSkinERKN5boost13intrusive_ptrINS0_14CRootSceneNodeEEE
 // Demangled: glitch::collada::CColladaDatabase::constructModularSkin(glitch::video::IVideoDriver *,glitch::collada::SInstanceModularSkin *,boost::intrusive_ptr<glitch::collada::CRootSceneNode> const&)const
 // ============================================================================
-uint32_t *glitch::collada::CColladaDatabase::constructModularSkin(uint32_t *a1, int a2)
+uint32_t *glitch::collada::CColladaDatabase::constructModularSkin(uint32_t *a1, int a2, int a3, int a4, int a5)
 {
   volatile int32_t *v2;
   bool v3;
@@ -8815,7 +8815,8 @@ uint32_t *glitch::collada::CColladaDatabase::constructModularSkin(uint32_t *a1, 
   alignas(16) uint8_t _g4_sf[_g4_s1];
   _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
 
-  (*(void (**)(volatile int32_t **))(**(uint32_t **)(a2 + 4) + 176))(&v5);
+  // CColladaFactory::createModularSkin(sret, factory, db, driver, instance, root)
+  (*(void (**)(volatile int32_t **, uint32_t, int, int, int, uint32_t))(**(uint32_t **)(a2 + 4) + 176))(&v5, *(uint32_t *)(a2 + 4), a2, a3, a4, *(uint32_t *)(uintptr_t)a5);
   v2 = v5;
   v3 = v5 == nullptr;
   *a1 = (uint32_t)(uintptr_t)(v5);
@@ -13773,7 +13774,7 @@ glitch::collada::CResFileManager::Self * glitch::collada::CResFileManager::get(g
   glf::ReadWriteSpinLock::writeLockImpl(
     (glf::ReadWriteSpinLock::Self *)((const boost::intrusive_ptr<glitch::collada::CResFile> *)((char *)a2 + 40)),
     0xFFFFFFFF);
-  (*(void (**)(int *))(**(uint32_t **)(*((uint32_t *)v6 + 8) + 32) + 60))(v19);
+  (*(void (**)(int *, uint32_t, uint32_t))(**(uint32_t **)(*((uint32_t *)v6 + 8) + 32) + 60))(v19, *(uint32_t *)(*((uint32_t *)v6 + 8) + 32), *(uint32_t *)(uintptr_t)a3 + 12); // getFileDir(sret, fs, &resFile->path)
   v7 = v19[0];
   v8 = *(uint32_t *)(v19[0] - 12);
   if ( v8 != 0 )
@@ -14214,8 +14215,11 @@ glitch::collada::CMorphingMesh::Self ** glitch::collada::CColladaDatabase::const
           &v38,
           *v6,
           i);
-        (*(void (**)(glitch::video::CMaterial::Self **))(**((uint32_t **)v34 + 1) + 64))(v40);
-        G4_VCALL<void>(*v6, 32);
+        // x86 0xdb93d1: factory->createMaterialVertexAttributeMap(sret, factory, db, instMaterial, mesh&, material&, i, false)
+        (*(void (**)(glitch::video::CMaterial::Self **, uint32_t, void *, void *, void *, void *, int, int))(**((uint32_t **)v34 + 1) + 64))(
+          v40, *((uint32_t *)v34 + 1), (void *)v34, (void *)(uintptr_t)(v5 + 12 + *(uint32_t *)(v5 + 16) + 4 + v36),
+          (void *)v6, (void *)&v38, i, 0);
+        G4_VCALL<void>(*v6, 32, i, &v38, v40); // setMaterialVertexAttributeMap(i, material&, map&)
         v18 = (glitch::video::CMaterialVertexAttributeMap::Self *)(v40[0]);
         if ( v40[0] != nullptr && __sync_fetch_and_add((volatile int32_t *)v40[0], 0xFFFFFFFF) == 1 )
         {
@@ -16405,7 +16409,7 @@ LABEL_149:
             goto LABEL_91;
           goto LABEL_149;
         case 0xD:
-          glitch::collada::CColladaDatabase::constructModularSkin((uint32_t *)&v278, (int)(uintptr_t)v232);
+          glitch::collada::CColladaDatabase::constructModularSkin((uint32_t *)&v278, (int)(uintptr_t)v232, (int)(uintptr_t)v226, (int)(*((uint32_t *)v9 + 1) != 0 ? (uintptr_t)v9 + *((uint32_t *)v9 + 1) + 4 : 0), (int)(uintptr_t)v231); // (sret, db, driver, instance, root)
           G4_VCALL<void>(v278, 56);
           v105 = 0;
           if ( v5[18] != 0 )
