@@ -50229,7 +50229,7 @@ void sub_543060(uint32_t *a1);
 int sub_5430D0(int a1, int a2, int a3, int a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a7);
 int sub_5431A0(int a1);
 int sub_543270(int a1, int a2, int a3, int a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a7);
-glitch::collada::CColladaFactory::Self * sub_543340(glitch::collada::CColladaFactory::Self *a1);
+glitch::collada::CColladaFactory::Self * sub_543340(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
 int sub_543400(int a1);
 int sub_5434D0(int a1);
 int sub_5435A0(int a1);
@@ -50239,7 +50239,7 @@ int sub_543810(int a1, int a2, int a3, int a4);
 glitch::collada::CColladaFactory::Self * sub_5438D0(glitch::collada::CColladaFactory::Self *a1);
 int sub_5439A0(int a1);
 int sub_543A70(int a1, int a2, int a3, int a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a7);
-glitch::collada::CColladaFactory::Self * sub_543B40(glitch::collada::CColladaFactory::Self *a1);
+glitch::collada::CColladaFactory::Self * sub_543B40(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
 int sub_543C00(int a1);
 int sub_543CD0(int a1);
 int sub_543DA0(int a1);
@@ -50248,7 +50248,7 @@ int sub_543F40(int a1);
 int sub_544010(int a1, int a2, int a3, int a4);
 glitch::collada::CColladaFactory::Self * sub_5440D0(glitch::collada::CColladaFactory::Self *a1);
 int sub_5441A0(int a1);
-glitch::collada::CColladaFactory::Self * sub_544270(glitch::collada::CColladaFactory::Self *a1);
+glitch::collada::CColladaFactory::Self * sub_544270(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
 int sub_544330(int a1);
 int sub_544400(int a1);
 int sub_5444D0(int a1);
@@ -50258,7 +50258,7 @@ int sub_544740(int a1, int a2, int a3, int a4);
 glitch::collada::CColladaFactory::Self * sub_544800(glitch::collada::CColladaFactory::Self *a1);
 int sub_5448D0(int a1);
 int sub_5449A0(int a1, int a2, int a3, int a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a7);
-glitch::collada::CColladaFactory::Self * sub_544A70(glitch::collada::CColladaFactory::Self *a1);
+glitch::collada::CColladaFactory::Self * sub_544A70(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
 int sub_544B30(int a1);
 int sub_544C00(int a1);
 int sub_544CD0(int a1);
@@ -50268,7 +50268,7 @@ int sub_544F40(int a1, int a2, int a3, int a4);
 glitch::collada::CColladaFactory::Self * sub_545000(glitch::collada::CColladaFactory::Self *a1);
 int sub_5450D0(int a1);
 int sub_5451A0(int a1, int a2, int a3, int a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a7);
-glitch::collada::CColladaFactory::Self * sub_545270(glitch::collada::CColladaFactory::Self *a1);
+glitch::collada::CColladaFactory::Self * sub_545270(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
 int sub_545330(int a1);
 int sub_545400(int a1);
 int sub_5454D0(int a1);
@@ -55164,8 +55164,8 @@ float * sub_95FAF0(float *a1, float a2, float *a3);
 char * sub_95FBA0(int a1, int a2, const void **a3, const char **a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a7);
 glitch::collada::CColladaFactory::Self * sub_95FC00(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
 glitch::IObject::Self ** sub_95FC60(glitch::IObject::Self **a1, int a2, int a3, int a4, int a5);
-int sub_95FCD0(int a1);
-int sub_95FD10(int a1);
+int sub_95FCD0(int a1, int a2, int a3, int a4);
+int sub_95FD10(int a1, int a2, int a3, int a4, int a5);
 int sub_95FD60(int a1, int a2, int a3, int a4);
 int sub_95FDC0(int a1, int a2, int a3, int a4);
 int sub_95FE20(int a1, int a2, int a3, uint32_t *a4);
@@ -63127,8 +63127,8 @@ int sub_8B36E0(glitch::video::CMaterialRenderer::Self **a1, glitch::video::CMate
 int sub_8B3940(glitch::video::CMaterialRenderer::Self **a1);
 char sub_8B3AD0(glitch::video::CMaterialRenderer::Self **a1, glitch::video::CMaterialRenderer::Self **a2);
 float * sub_8B3E70(float *a1, float *a2);
-int sub_8B3F60(int a1);
-int sub_8B3FA0(int a1);
+int sub_8B3F60(int a1, int a2, int a3, int a4);
+int sub_8B3FA0(int a1, int a2, int a3, int a4, int a5);
 glitch::collada::CColladaFactory::Self * sub_8B3FF0(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
 int sub_8B4040(int a1, int a2, int a3, int a4, int a5);
 int sub_8B40A0(int a1);
@@ -65608,10 +65608,20 @@ unsigned int sub_5EC400(char *a1);
 int * sub_5EC4A0(int a1);
 int * sub_5EC570();
 int sub_5EC600(int a1, int a2, int a3, int a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a7);
-glitch::collada::CColladaFactory::Self * sub_5EC660(glitch::collada::CColladaFactory::Self *a1);
+glitch::collada::CColladaFactory::Self * sub_5EC660(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
+glitch::collada::CColladaFactory::Self * sub_654CE0(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
+glitch::collada::CColladaFactory::Self * sub_655090(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
+int sub_6550F0(int a1, int a2, int a3, int a4, int a5);
+int sub_655160(int a1, int a2, int a3, int a4);
+int sub_6551A0(int a1, int a2, int a3, int a4, int a5);
+int sub_6551F0(int a1, int a2, int a3, int a4);
+int sub_655250(int a1, int a2, int a3, int a4);
+int sub_6552B0(int a1, int a2, int a3, int a4);
+int sub_655300(int a1, int a2, int a3, int a4, int a5);
+int sub_655370(int a1, int a2, int a3, int a4, int a5);
 int sub_5EC6C0(int a1);
-int sub_5EC730(int a1);
-int sub_5EC770(int a1);
+int sub_5EC730(int a1, int a2, int a3, int a4);
+int sub_5EC770(int a1, int a2, int a3, int a4, int a5);
 int sub_5EC7C0(int a1);
 int sub_5EC820(int a1);
 int sub_5EC880(int a1, int a2, int a3, int a4);
@@ -90765,8 +90775,12 @@ namespace glitch { namespace collada { namespace CModularSkinnedMeshSceneNode {
 namespace glitch { namespace collada { namespace CResFileManager {
   // [Step 2: glitch::collada::CResFileManager::Construct wired at end of header]
 } } }
+extern "C" uint32_t *g4r_d79c00(uint32_t *, uint32_t *);  // C1(intrusive_ptr<CAnimationSet> const&), recovered
+extern "C" uint32_t *g4r_d7ab50(int32_t *, int32_t);       // C1(CColladaDatabase const&), recovered
 namespace glitch { namespace collada { namespace CSceneNodeAnimatorSet {
-  template <typename... Args> inline int Construct(Args...) { return 0; }
+  // Every 2-arg x86 caller uses the animation-set ctor (0xd79c00); a2 points at the intrusive_ptr.
+  template <typename A1, typename A2> inline int Construct(A1 a1, A2 a2) { return (int)(uintptr_t)::g4r_d79c00((uint32_t *)(uintptr_t)a1, (uint32_t *)(uintptr_t)a2); }
+  template <typename A1, typename A2> inline int ConstructFromDatabase(A1 a1, A2 a2) { return (int)(uintptr_t)::g4r_d7ab50((int32_t *)(uintptr_t)a1, (int32_t)(uintptr_t)a2); }
 } } }
 namespace glitch { namespace collada { namespace detail { namespace CHardwareMatrixSkinTechnique {
   // [Step 2: glitch::collada::detail::CHardwareMatrixSkinTechnique::Construct wired at end of header]
@@ -91490,6 +91504,8 @@ namespace glitch { namespace os { namespace Timer {
 } } }
 namespace glitch { namespace scene { namespace CLightSceneNode {
   Self *Construct(Self *self, bool a2 = true);
+  // x86 0xf540a0: base-object ctor (C2) taking the derived class's VTT sub-table
+  Self *ConstructBase(Self *self, const uint32_t *vtt);
   inline Self *Construct(uint32_t *self) { return Construct((Self *)self, true); }
   template <typename... Args> inline int Construct(Args...) { return 0; }
 } } }
@@ -98615,8 +98631,8 @@ namespace glitch { namespace collada { namespace CRootSceneNode {
   uint32_t *addLodSelector(uint32_t *a1, int *a2, unsigned int a3);
   uint32_t *getLight(Self *self, char *s2);
   Self *hasMaterial( Self *self, const char *a2, char *s2);
-  volatile int32_t **addMaterial( volatile int32_t **a1, uint32_t *a2, int a3);
-  volatile int32_t **addMaterial( volatile int32_t **self, char *a2, glitch::video::IVideoDriver::Self *a3);
+  volatile int32_t **addMaterial( volatile int32_t **a1, uint32_t *a2, int a3, int a4);
+  volatile int32_t **addMaterial( volatile int32_t **self, char *a2, glitch::video::IVideoDriver::Self *a3, int a4);
   // [Step 2: glitch::collada::CRootSceneNode::removeMaterial wired at end of header]
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int16_t>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int *>::value)), int>::type = 0> inline int addURLToResolve(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return glitch::collada::CRootSceneNode::addURLToResolve(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int16_t>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int *>(a5)); }
   template <typename A1, typename A2> inline int onRegisterSceneNodeInternal(A1 a1, A2) { return glitch::collada::CRootSceneNode::onRegisterSceneNodeInternal(g4_arg_cast<glitch::collada::CRootSceneNode::Self *>(a1)); }
@@ -105691,6 +105707,7 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
 } } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   glitch::video::Self ** constructMaterial(glitch::video::Self ** a1, uint32_t ** a2, int a3, int a4);
+  glitch::video::Self ** constructMaterial_eada9c80(glitch::video::Self **a1, uint32_t **a2, int a3, int a4, int a5);
   glitch::video::Self ** constructMaterial(glitch::video::Self ** a1, glitch::collada::CColladaDatabase::Self * a2, int a3, char * a4);
   glitch::video::Self ** constructMaterial(glitch::video::Self ** a1, glitch::collada::CColladaDatabase::Self * a2, int a3, int a4);
   struct glitch_collada_CColladaDatabase_constructMaterial_ovl4 {

@@ -19806,7 +19806,7 @@ uint32_t * sub_5BEAF0(int *a1, uint8_t a2)
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), "muzzle_flash-mesh", (int)(uintptr_t)(v23));
     *(uint32_t *)&v23[1] = (uint32_t)(uintptr_t)(v2);
     __sync_add_and_fetch((uint32_t *)((char *)v2 + *(uint32_t *)(*v2 - 16) + 4), 1u);
-    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v26, *(const char **)&v23[1]);
+    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v26, *(const char **)&v23[1], "muzzle_flash-mesh");
     v5 = v26;
     sub_5EDFE0(&v26);
     if ( v5 != 0 )
@@ -53589,10 +53589,9 @@ int sub_5EC600(int a1, int a2, int a3, int a4, int a5, std::basic_string<char, s
 // Function: sub_5EC660  (binary VA: 0x5ec660)
 // Original: sub_5EC660
 // ----------------------------------------------------------------------------
-glitch::collada::CColladaFactory::Self * sub_5EC660(glitch::collada::CColladaFactory::Self *a1)
+glitch::collada::CColladaFactory::Self * sub_5EC660(glitch::collada::CColladaFactory::Self *a1, int a2, int a3)
 {
-  sub_5EC570();
-  sub_873150(a1);
+  sub_873150(a1, (glitch::collada::CColladaDatabase::Self *)sub_5EC570(), a3, 44); // (sret, factory, db, flags)
   return a1;
 }
 
@@ -53611,12 +53610,12 @@ int sub_5EC6C0(int a1)
 // Function: sub_5EC730  (binary VA: 0x5ec730)
 // Original: sub_5EC730
 // ----------------------------------------------------------------------------
-int sub_5EC730(int a1)
+int sub_5EC730(int a1, int a2, int a3, int a4)
 {
   int *v2;
 
   v2 = sub_5EC570();
-  (*(void (**)(int))(*v2 + 136))(a1);
+  (*(void (**)(int, int *, int, int))(*v2 + 136))(a1, v2, a3, a4); // (sret, factory, db, node)
   return a1;
 }
 
@@ -53624,12 +53623,12 @@ int sub_5EC730(int a1)
 // Function: sub_5EC770  (binary VA: 0x5ec770)
 // Original: sub_5EC770
 // ----------------------------------------------------------------------------
-int sub_5EC770(int a1)
+int sub_5EC770(int a1, int a2, int a3, int a4, int a5)
 {
   int *v2;
 
   v2 = sub_5EC570();
-  (*(void (**)(int))(*v2 + 128))(a1);
+  (*(void (**)(int, int *, int, int, int))(*v2 + 128))(a1, v2, a3, a4, a5); // (sret, factory, db, a3, a4)
   return a1;
 }
 
@@ -86242,7 +86241,7 @@ LABEL_119:
         v174 = *v75;
         if ( v174 != nullptr )
           __sync_add_and_fetch((volatile int32_t *)v79, 1u);
-        glitch::video::CMaterial::allocate(v165);
+        glitch::video::CMaterial::allocate(v165, (volatile int32_t **)&v174, nullptr, 0); // (sret, renderer, name, 0)
         v80 = v174;
         if ( v174 != nullptr && __sync_fetch_and_add((volatile int32_t *)v174, 0xFFFFFFFF) == 1 )
         {

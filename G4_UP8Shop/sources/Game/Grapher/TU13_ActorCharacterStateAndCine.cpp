@@ -6891,7 +6891,7 @@ int sub_845700(const char **a1, int a2)
     glitch::collada::CColladaDatabase::constructScene(
       (glitch::collada::CColladaDatabase::Self *)&v31,
       (glitch::video::IVideoDriver::Self *)v35,
-      v4);
+      (glitch::video::IVideoDriver::Self *)(uintptr_t)v4, 3u); // flags from x86
     v5 = (int)(uintptr_t)(v31);
     if ( v31 != nullptr )
       __sync_add_and_fetch((uint32_t *)((char *)v31 + *(uint32_t *)(*v31 - 16) + 4), 1u);
@@ -9191,7 +9191,7 @@ int sub_848A00_ea848a00(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
       glitch::collada::CColladaDatabase::constructScene(
         (glitch::collada::CColladaDatabase::Self *)&v48,
         (glitch::video::IVideoDriver::Self *)v54,
-        v14);
+        (glitch::video::IVideoDriver::Self *)(uintptr_t)v14, 3u); // flags from x86
       v15 = (int)(uintptr_t)(v48);
       if ( v48 != nullptr )
         __sync_add_and_fetch((uint32_t *)((char *)v48 + *(uint32_t *)(*v48 - 16) + 4), 1u);

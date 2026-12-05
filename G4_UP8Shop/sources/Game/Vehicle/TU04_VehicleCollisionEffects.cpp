@@ -5667,7 +5667,7 @@ uint32_t * sub_625C20(int a1)
       __sync_add_and_fetch((volatile int32_t *)&v15[*(uint32_t *)(*(uint32_t *)v15 - 16) + 4], 1u);
       v3 = v15;
     }
-    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v20, v3);
+    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v20, v3, "muzzle_flash-mesh"); // (sret, node, uid)
     v4 = v20;
     sub_5EDFE0(&v20);
     if ( v4 != nullptr )
@@ -6756,7 +6756,7 @@ glitch::scene::ISceneNode::Self * sub_627840(glitch::scene::ISceneNode::Self *a1
     || (v19 = (const char *)G4_VCALL<int>(v33, 96),
         strstr(v19, "jump") != nullptr)
     || (v48 = "shadow-mesh",
-        glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v37, (const char *)v33),
+        glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v37, (const char *)v33, "shadow-mesh"),
         v20 = v37,
         sub_5EDFE0(&v37),
         v20 != nullptr) )
@@ -6804,7 +6804,7 @@ LABEL_35:
             if ( strstr(v10, "jump") == nullptr )
             {
               v48 = "shadow-mesh";
-              glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v40, v36[0]);
+              glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v40, v36[0], "shadow-mesh"); // (sret, node, uid)
               v28 = v40;
               sub_5EDFE0(&v40);
               if ( v28 == nullptr )
@@ -36649,3 +36649,86 @@ void g4_std::Rb_tree_int_pair_int_const_Analo_5877fa::M_erase(int a1, uint32_t *
 }
 
 
+
+// ----------------------------------------------------------------------------
+// Function: sub_654CE0  (binary VA: 0x654ce0)
+// Factory vtable slot 160 (create root scene node): (sret, factory, db).
+// ----------------------------------------------------------------------------
+glitch::collada::CColladaFactory::Self * sub_654CE0(glitch::collada::CColladaFactory::Self *a1, int a2, int a3)
+{
+  sub_873150(a1, (glitch::collada::CColladaDatabase::Self *)sub_5EC570(), a3, 24);
+  return a1;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_655090  (binary VA: 0x655090)
+// Factory vtable slot 160 (create root scene node): (sret, factory, db).
+// ----------------------------------------------------------------------------
+glitch::collada::CColladaFactory::Self * sub_655090(glitch::collada::CColladaFactory::Self *a1, int a2, int a3)
+{
+  sub_873150(a1, (glitch::collada::CColladaDatabase::Self *)sub_5EC570(), a3, 28);
+  return a1;
+}
+
+// x86 0x6550f0: game collada factory override (vtable 0x204c1c8), forwards to the sub_5EC570() factory
+int sub_6550F0(int a1, int a2, int a3, int a4, int a5)
+{
+  int *v = sub_5EC570();
+  sub_873240((glitch::IObject::Self **)(uintptr_t)a1, (int)(uintptr_t)v, a3, a4, a5, 0x1C);
+  return a1;
+}
+
+// x86 0x655160: game collada factory override (vtable 0x204c1c8), forwards to the sub_5EC570() factory
+int sub_655160(int a1, int a2, int a3, int a4)
+{
+  int *v = sub_5EC570();
+  (*(void (**)(int, int *, int, int))(*v + 136))(a1, v, a3, a4); // createNode(sret, factory, db, node)
+  return a1;
+}
+
+// x86 0x6551a0: game collada factory override (vtable 0x204c1c8), forwards to the sub_5EC570() factory
+int sub_6551A0(int a1, int a2, int a3, int a4, int a5)
+{
+  int *v = sub_5EC570();
+  (*(void (**)(int, int *, int, int, int))(*v + 128))(a1, v, a3, a4, a5);
+  return a1;
+}
+
+// x86 0x6551f0: game collada factory override (vtable 0x204c1c8), forwards to the sub_5EC570() factory
+int sub_6551F0(int a1, int a2, int a3, int a4)
+{
+  int *v = sub_5EC570();
+  sub_873420(a1, (int)(uintptr_t)v, a3, a4, 1);
+  return a1;
+}
+
+// x86 0x655250: game collada factory override (vtable 0x204c1c8), forwards to the sub_5EC570() factory
+int sub_655250(int a1, int a2, int a3, int a4)
+{
+  int *v = sub_5EC570();
+  sub_8733C0(a1, (int)(uintptr_t)v, a3, a4, 1);
+  return a1;
+}
+
+// x86 0x6552b0: game collada factory override (vtable 0x204c1c8), forwards to the sub_5EC570() factory
+int sub_6552B0(int a1, int a2, int a3, int a4)
+{
+  int *v = sub_5EC570();
+  return sub_873480((int)(uintptr_t)v, a2, a3, (uint32_t *)(uintptr_t)a4, 0x1C);
+}
+
+// x86 0x655300: game collada factory override (vtable 0x204c1c8), forwards to the sub_5EC570() factory
+int sub_655300(int a1, int a2, int a3, int a4, int a5)
+{
+  int *v = sub_5EC570();
+  sub_874AC0((glitch::collada::CColladaFactory::Self *)(uintptr_t)a1, (glitch::collada::CColladaDatabase::Self *)v, (char *)(uintptr_t)a3, (char *)(uintptr_t)a4, a5, 0);
+  return a1;
+}
+
+// x86 0x655370: game collada factory override (vtable 0x204c1c8), forwards to the sub_5EC570() factory
+int sub_655370(int a1, int a2, int a3, int a4, int a5)
+{
+  int *v = sub_5EC570();
+  sub_88BDD0((int *)(uintptr_t)a1, (int)(uintptr_t)v, a3, a4, a5, 0x1C);
+  return a1;
+}

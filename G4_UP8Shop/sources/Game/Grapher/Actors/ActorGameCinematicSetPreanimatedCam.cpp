@@ -294,7 +294,7 @@ int sub_848A00(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self
       glitch::collada::CColladaDatabase::constructScene(
         (glitch::collada::CColladaDatabase::Self *)&v48,
         (glitch::video::IVideoDriver::Self *)v54,
-        v14);
+        (glitch::video::IVideoDriver::Self *)(uintptr_t)v14, 3u); // flags from x86
       v15 = (int)(uintptr_t)(v48);
       if ( v48 != nullptr )
         __sync_add_and_fetch((uint32_t *)((char *)v48 + *(uint32_t *)(*v48 - 16) + 4), 1u);

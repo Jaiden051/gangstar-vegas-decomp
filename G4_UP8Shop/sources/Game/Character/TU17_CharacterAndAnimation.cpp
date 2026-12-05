@@ -35740,7 +35740,7 @@ uint32_t * sub_9954F0(uint32_t *a1, int a2, int a3)
   v13 = nullptr;
   if ( v4 != nullptr )
   {
-    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)v14, v4);
+    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)v14, v4, a3); // (sret, node, uid)
     v16 = v14[0];
     if ( v14[0] != nullptr )
     {
@@ -35774,7 +35774,7 @@ uint32_t * sub_9954F0(uint32_t *a1, int a2, int a3)
     v9 = *(uint32_t **)(v12 + 60);
     if ( v9 != nullptr )
     {
-      glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)v15, *(const char **)(v12 + 60));
+      glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)v15, *(const char **)(v12 + 60), a3); // (sret, node, uid)
       v9 = v15[0];
       v17[0] = v15[0];
       if ( v15[0] != nullptr )
@@ -59496,7 +59496,7 @@ void sub_9BA920(int a1, int a2)
   glitch::collada::CColladaDatabase::constructEffectByName((int)(uintptr_t)(&v49), (glitch::collada::CColladaDatabase::Self *)(v56), sub_B97E20(), (char *)"ShadowEffects-fx", (uint32_t *)(&v54));
   if ( v54 != nullptr )
     sub_5459C0((uint32_t *)((char *)v54 + *(uint32_t *)(*v54 - 16)));
-  glitch::video::CMaterial::allocate(&v53);
+  glitch::video::CMaterial::allocate(&v53, (volatile int32_t **)&v49, nullptr, 0); // (sret, renderer, name, 0)
   v7 = v53;
   if ( v53 != nullptr )
     __sync_add_and_fetch((volatile int32_t *)v53, 1u);
@@ -91808,7 +91808,7 @@ LABEL_25:
     glitch::collada::CColladaDatabase::constructScene(
       (glitch::collada::CColladaDatabase::Self *)&v201,
       (glitch::video::IVideoDriver::Self *)&v217,
-      v21);
+      (glitch::video::IVideoDriver::Self *)(uintptr_t)v21, (v173 & 0xFF) ? 2u : 3u); // flags from x86
     v22 = nullptr;
     v212 = v201;
     if ( v201 != nullptr )
@@ -91852,7 +91852,7 @@ LABEL_25:
       glitch::collada::CColladaDatabase::constructScene(
         (glitch::collada::CColladaDatabase::Self *)&v204,
         (glitch::video::IVideoDriver::Self *)v219,
-        v26);
+        (glitch::video::IVideoDriver::Self *)(uintptr_t)v26, (v173 & 0xFF) ? 2u : 3u); // flags from x86
       v27 = nullptr;
       v213 = v204;
       if ( v204 != nullptr )
@@ -91921,14 +91921,14 @@ LABEL_25:
     }
     sub_999B20();
     v158 = "scene_master_dummy-node";
-    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v205, *(const char **)(v170 + 60));
+    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v205, *(const char **)(v170 + 60), "scene_master_dummy-node"); // (sret, node, uid)
     v29 = v205;
     sub_5EDFE0((int)(uintptr_t)(&v205));
     if ( v29 != 0
       || (v158 = "master_cutscene_dummy-node",
           glitch::scene::ISceneNode::getSceneNodeFromUID(
             (glitch::scene::ISceneNode::Self *)&v206,
-            *(const char **)(v170 + 60)),
+            *(const char **)(v170 + 60), "master_cutscene_dummy-node"),
           v148 = v206,
           sub_5EDFE0((int)(uintptr_t)(&v206)),
           v148 != 0) )
@@ -92061,7 +92061,7 @@ LABEL_25:
       v47 = v170;
     }
     *(uint32_t *)(v47 + 136) = v162;
-    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v207, *(const char **)(v170 + 60));
+    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v207, *(const char **)(v170 + 60), "marker_scene_position-node"); // (sret, node, uid)
     v48 = v207;
     dword_20D7660 = v207;
     sub_5EDFE0((int)(uintptr_t)(&v207));
