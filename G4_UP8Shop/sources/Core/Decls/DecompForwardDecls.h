@@ -442,6 +442,12 @@ namespace glf {
     template <typename T0> struct TRunnable;
   } // namespace task_detail
 } // namespace glf
+extern "C" int32_t *g4r_d63d10(uint32_t *, uint32_t *, uint32_t *);
+extern "C" char *g4r_d6dac0(uint32_t *, char *);
+extern "C" int32_t g4r_d64fc0(uint32_t *, void **);
+extern "C" uint32_t *g4r_d73b50(int32_t, char **, int32_t);
+extern "C" int32_t *g4r_d7d510(int32_t *, int32_t, char *);
+extern "C" uint32_t *g4r_d74240(uint32_t *, uint32_t *, char *, int32_t **, int32_t *);
 namespace glitch {
   template <typename T0> struct ISharedMemoryBlockHeader;
   struct IReferenceCounted;
@@ -462,10 +468,9 @@ namespace glitch {
       uint8_t opaque[256];
       static void Destroy(volatile int32_t **self);
       static void DestroyDeleting(volatile int32_t **self);
-      template <typename... A> static inline int Construct(A...) { return 0; }
-      template <typename... A> static inline int getAnimationGraph(A...) { return 0; }
-      template <typename... A> static inline volatile int32_t **getParametricController(A...) { return nullptr; }
-      template <typename... A> static inline int createTrackWeights(A...) { return 0; }
+      // Recovered x86 bodies (sources/Recovered): ctor 0xd63d10, getParametricController 0xd6dac0.
+      template <typename T, typename D, typename P> static inline int Construct(T self, D db, P pack) { ::g4r_d63d10((uint32_t *)(uintptr_t)self, (uint32_t *)(uintptr_t)db, (uint32_t *)(uintptr_t)pack); return 0; }
+      template <typename T, typename S> static inline volatile int32_t **getParametricController(T self, S name) { return (volatile int32_t **)::g4r_d6dac0((uint32_t *)(uintptr_t)self, (char *)name); }
     };
     struct CBillboardSceneNode {
       typedef CBillboardSceneNode Self;
@@ -27369,7 +27374,7 @@ namespace glitch {
       extern uintptr_t SSortPriorityForce;
     } // namespace ps
     namespace CAnimationDictionary { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
-    namespace CAnimationGraph { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} template <typename... A> inline int bind(A...) { return 0; } template <typename... A> inline int getGraphNodeId(A...) { return 0; } template <typename... A> inline int updateControlledSyncBlenderNodeWeights(A...) { return 0; } template <typename P> inline void g4_animnode_null(P p) { if (p) *(uint32_t *)(uintptr_t)p = 0; } inline void g4_animnode_null() {} template <typename P, typename... R> inline void g4_animnode_null(P p, R...) { g4_animnode_null(p); } template <typename... A> inline int getAnimatorNode(A... a) { g4_animnode_null(a...); return 0; } template <typename S, typename G, typename I> inline S getAnimatorNode(S sret, G graph, I id) { uint32_t node = *(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)graph + 0x24u) + 24u * (uint32_t)(intptr_t)id + 4u); *(uint32_t *)(uintptr_t)sret = node; if (node) __sync_add_and_fetch((volatile int32_t *)(uintptr_t)(node + *(int32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)node - 12u) + 4u), 1); return sret; } }
+    namespace CAnimationGraph { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} template <typename... A> inline int bind(A...) { return 0; } template <typename... A> inline int getGraphNodeId(A...) { return 0; } template <typename... A> inline int updateControlledSyncBlenderNodeWeights(A...) { return 0; } template <typename P> inline void g4_animnode_null(P p) { if (p) *(uint32_t *)(uintptr_t)p = 0; } inline void g4_animnode_null() {} template <typename P, typename... R> inline void g4_animnode_null(P p, R...) { g4_animnode_null(p); } template <typename... A> inline int getAnimatorNode(A... a) { g4_animnode_null(a...); return 0; } template <typename G, typename S> inline int getGraphNodeId(G graph, S name) { return ::g4r_d64fc0((uint32_t *)(uintptr_t)graph, (void **)(uintptr_t)name); } template <typename G, typename R, typename I> inline int bind(G graph, R root, I index) { ::g4r_d73b50((int32_t)(uintptr_t)graph, (char **)(uintptr_t)root, (int32_t)index); return 0; } template <typename S, typename G, typename I> inline S getAnimatorNode(S sret, G graph, I id) { uint32_t node = *(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)graph + 0x24u) + 24u * (uint32_t)(intptr_t)id + 4u); *(uint32_t *)(uintptr_t)sret = node; if (node) __sync_add_and_fetch((volatile int32_t *)(uintptr_t)(node + *(int32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)node - 12u) + 4u), 1); return sret; } }
     namespace CAnimationIO {
       struct Self { uint8_t opaque[64]; };
       void Destroy(Self *self);
@@ -54615,8 +54620,8 @@ int sub_8F61D0(int a1, char a2);
 int sub_8F61F0(uint32_t *a1, int a2);
 int sub_8F6270(int a1);
 int * sub_8F6280();
-glitch::collada::CAnimationPackage * sub_8F6350(glitch::collada::CAnimationPackage *a1, int a2);
-int sub_8F63B0(int a1);
+glitch::collada::CAnimationPackage * sub_8F6350(glitch::collada::CAnimationPackage *a1, int a2, const char *a3);
+int sub_8F63B0(int a1, int a2, const char *a3, void *a4, void *a5);
 int * sub_8F6420(int a1, const char *a2);
 volatile int32_t ** sub_8F6610();
 int sub_8F6840(int a1, int a2, int a3);
