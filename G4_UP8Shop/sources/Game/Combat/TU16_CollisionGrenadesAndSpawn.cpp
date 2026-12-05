@@ -20090,8 +20090,8 @@ int * sub_8F6420(int a1, const char *a2)
     v20[4] = 0;
     glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)v20);
     glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)v19);
-    glitch::collada::CColladaDatabase::getAnimationPackage((glitch::collada::CColladaDatabase::Self *)v4, 0);
-    glitch::collada::CColladaDatabase::constructAnimationSet(&v17);
+    int g4pkg = glitch::collada::CColladaDatabase::getAnimationPackage((glitch::collada::CColladaDatabase::Self *)v4, (int)0);
+    glitch::collada::CColladaDatabase::constructAnimationSet(&v17, (int)(uintptr_t)v4, g4pkg); // (sret, db, getAnimationPackage(0))
     v9 = v17;
     v10 = (volatile int32_t **)&(&dword_20D7000)[v2];
     if ( v17 != nullptr )
@@ -20104,7 +20104,8 @@ int * sub_8F6420(int a1, const char *a2)
       sub_5459C0(v17);
     glitch::collada::CColladaDatabase::constructAnimationPackage(
       (glitch::collada::CColladaDatabase::Self *)&v18,
-      (const char *)v4);
+      (const char *)v4,
+      "package0"); // x86 0x8f654b
     v12 = v18;
     v13 = (volatile int32_t **)&(&dword_20D6FF0)[v2];
     if ( v18 != nullptr )
@@ -29641,7 +29642,7 @@ LABEL_27:
       v6 = *v5;
       v54 = v34;
       v53 = v38;
-      (*(void (**)(int *))(v6 + 20))(&v45);
+      (*(void (**)(int *, int *, int))(v6 + 20))(&v45, (int *)v5, (int)v34); // getMeshBuffer(sret, mesh, idx)
       v7 = (volatile int32_t *)v45;
       v8 = *(volatile int32_t **)(v45 + 8);
       v42 = (glitch::video::CVertexStreams::Self *)v8;
@@ -29895,7 +29896,7 @@ LABEL_27:
       v7 = *v6;
       v53 = v33;
       v52 = v37;
-      (*(void (**)(int *))(v7 + 20))(&v44);
+      (*(void (**)(int *, int *, int))(v7 + 20))(&v44, (int *)v6, (int)v33); // getMeshBuffer(sret, mesh, idx)
       v8 = (volatile int32_t *)v44;
       v9 = *(volatile int32_t **)(v44 + 8);
       v41 = (glitch::video::CVertexStreams::Self *)v9;

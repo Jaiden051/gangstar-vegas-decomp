@@ -31950,7 +31950,7 @@ char sub_64D8C0(int a1)
         g4_std::string::construct_copy(&v119, &v110);
         byte_20BAD74 = v95;
         if ( *(uint32_t *)(v119 - 12) != 0 )
-          sub_621650();
+          sub_621650((int)(uintptr_t)(&v119), v95, 0);
         g4_std::string::Destroy(&v119);
         g4_std::string::Destroy(&v110);
         needle = *(char **)(sub_B97E20() + 464);
