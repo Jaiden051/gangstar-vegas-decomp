@@ -18042,7 +18042,7 @@ uint32_t * sub_97B6C0(int a1, uint32_t *a2, int a3)
   if ( result != nullptr )
   {
     __sync_add_and_fetch((uint32_t *)((char *)result + *(uint32_t *)(*result - 16) + 4), 1u);
-    sub_8F6350((glitch::collada::CAnimationPackage *)&v31, v29);
+    sub_8F6350((glitch::collada::CAnimationPackage *)&v31, v29, "root");
     v5 = v31;
     if ( v31 != nullptr )
       __sync_add_and_fetch(v31 + 1, 1u);
@@ -18233,13 +18233,15 @@ uint32_t * sub_97B6C0(int a1, uint32_t *a2, int a3)
     {
       gll_operator_delete_arr(v24);
     }
+    char *g4_upperNode = nullptr;
     if ( *(int *)(v3 + 28) >= 0 )
     {
       glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v52, *(uint32_t *)(v3 + 100), *(int *)(v3 + 28));
+      g4_upperNode = (char *)v52;
       if ( v52 != nullptr )
         sub_5459C0((uint32_t *)((char *)v52 + *(uint32_t *)(*v52 - 12)));
     }
-    sub_8F63B0((int)(uintptr_t)(&v32));
+    sub_8F63B0((int)(uintptr_t)(&v32), v29, "upper", &v30, g4_upperNode + 16);
     v25 = v32;
     if ( v32 != nullptr )
       __sync_add_and_fetch(v32 + 1, 1u);
@@ -18249,13 +18251,15 @@ uint32_t * sub_97B6C0(int a1, uint32_t *a2, int a3)
       sub_5459C0(v26);
     if ( v32 != nullptr )
       sub_5459C0(v32);
+    char *g4_flinchNode = nullptr;
     if ( *(int *)(v3 + 28) >= 0 )
     {
       glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)v53, *(uint32_t *)(v3 + 100), *(int *)(v3 + 28));
+      g4_flinchNode = (char *)(uintptr_t)v53[0];
       if ( v53[0] != 0 )
         sub_5459C0((volatile int32_t *)(v53[0] + *(uint32_t *)(*(uint32_t *)v53[0] - 12)));
     }
-    sub_8F63B0((int)(uintptr_t)(&v33));
+    sub_8F63B0((int)(uintptr_t)(&v33), v29, "flinch", &v30, g4_flinchNode + 16);
     v27 = v33;
     if ( v33 != nullptr )
       __sync_add_and_fetch(v33 + 1, 1u);
