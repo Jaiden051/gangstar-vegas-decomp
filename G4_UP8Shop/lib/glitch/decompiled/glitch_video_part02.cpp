@@ -3447,7 +3447,7 @@ unsigned int glitch::video::ITexture::getDataInternal(uint32_t *a1, int a2, uint
 
   v3 = a1[4];
   if ( (*(uint8_t *)(v3 + 44) & 2) != 0 )
-    v4 = a2 * (*(int (**)(uint32_t, uint32_t *, uint32_t))(*a1 + 28))(a3, a1, 0);
+    v4 = a2 * (*(int (**)(uint32_t *, uint32_t))(*a1 + 28))(a1, 0); // getSizeInBytes(self, 0)
   else
     v4 = *(uint32_t *)(*(uint32_t *)(v3 + 20) + 4 * a3)
        + a2 * ((*(uint32_t *)(*(uint32_t *)(v3 + 20) + 4 * *(uint8_t *)(v3 + 47)) + 127) & 0xFFFFFF80);
@@ -23873,6 +23873,63 @@ glitch::video::CMaterialRendererManager::SCreationContext::Self * glitch::video:
   glitch::video::CMaterialRendererManager::SCreationState::createPinkWireFrameRenderPass(*(glitch::video::CMaterialRendererManager::SCreationState::Self **)a2);
   glitch::video::CMaterialRendererManager::SCreationContext::endTechnique(self, (int *)a2, 0, 0);
   return self;
+}
+
+// ----------------------------------------------------------------------------
+// Function: glitch::video::CMaterialRendererManager::SCreationState::createPinkWireFrameRenderPass  (binary VA: 0xe56c80)
+// Hand port: Hex-Rays fails on the x86 body (stack realign). Builds the "Pink Bad Shader"
+// (GLSL when the driver reports shader support, else the null shader) and adds one render
+// pass with the x86 default render state. The x86 tail that binds an "invalid pink stuff"
+// colour parameter is skipped: the fragment shader already hardcodes the colour.
+// ----------------------------------------------------------------------------
+int glitch::video::CMaterialRendererManager::SCreationState::createPinkWireFrameRenderPass(glitch::video::CMaterialRendererManager::SCreationState::Self *self)
+{
+  static const char kVS[] =
+      "attribute highp   vec4 Vertex;\n"
+      "uniform   mediump mat4 WorldViewProjectionMatrix;\n"
+      "void main(void)\n"
+      "{\n"
+      "    gl_Position = WorldViewProjectionMatrix * Vertex;\n"
+      "}\n";
+  static const char kFS[] =
+      "void main(void)\n"
+      "{\n"
+      "    gl_FragColor = vec4(0.8, 0.3, 0.5, 1.0);\n"
+      "}\n";
+  static char kEmpty[] = "";
+  uint32_t *st = (uint32_t *)self;
+  uint32_t driver = st[0];
+  volatile int32_t *shader = nullptr;
+  int caps = (*(int (**)(uint32_t))(*(uint32_t *)(uintptr_t)driver + 64))(driver);
+  if ( (caps & 7) == 0 )
+  {
+    uint32_t mgr = *(uint32_t *)(uintptr_t)(driver + 448);
+    if ( (caps & 0x18) != 0 )
+    {
+      alignas(16) uint8_t vsFile[64];
+      alignas(16) uint8_t fsFile[64];
+      glitch::io::CMemoryReadFile::Construct((glitch::io::CMemoryReadFile::Self *)vsFile, kVS, (int)sizeof(kVS) - 1, "PinkBadShaderVS.glsl", false, true);
+      glitch::io::CMemoryReadFile::Construct((glitch::io::CMemoryReadFile::Self *)fsFile, kFS, (int)sizeof(kFS) - 1, "PinkBadShaderFS.glsl", false, true);
+      glitch::video::CGLSLShaderManager::createShader(&shader, (uint32_t *)(uintptr_t)mgr, (char *)"Pink Bad Shader",
+          (char *)"PinkBadShaderVS.glsl", kEmpty, (char *)"PinkBadShaderFS.glsl", kEmpty,
+          (int)(uintptr_t)vsFile, (int)(uintptr_t)fsFile);
+      glitch::io::CMemoryReadFile::Destroy((glitch::io::CMemoryReadFile::Self *)fsFile);
+      glitch::io::CMemoryReadFile::Destroy((glitch::io::CMemoryReadFile::Self *)vsFile);
+    }
+    else if ( caps == 0 )
+    {
+      glitch::video::CNullShaderManager::createShader((glitch::video::CNullShaderManager::Self *)&shader,
+          (glitch::video::IShaderManager::Self *)(uintptr_t)mgr, (char *)"Pink Bad Shader");
+    }
+  }
+  // x86 renderpass::SRenderState defaults (ebp-0x80 .. ebp-0x64)
+  alignas(4) uint32_t rpState[8] = { 0x0FFF0001u, 0x018A003Bu, 0u, 0x3F800000u, 0x3F800000u, 0u, 0x3F800000u, 0x3F800000u };
+  uint8_t matState[4] = { 0, 0, 0, 0 };
+  glitch::video::CMaterialRendererManager::SCreationState::Self *ctx = self;
+  int r = glitch::video::CMaterialRendererManager::SCreationContext::addRenderPass(&ctx, (int *)&shader, rpState, (int)(uintptr_t)matState);
+  if ( shader != nullptr )
+    sub_5459C0(shader);
+  return r;
 }
 
 // ----------------------------------------------------------------------------

@@ -7058,7 +7058,7 @@ LABEL_59:
   {
     v13 = (int *)(v56 + 28);
 LABEL_9:
-    (*(void (**)(volatile int32_t **, uint32_t))(*(uint32_t *)*v53 + 20))(&v66, *v53);
+    (*(void (**)(volatile int32_t **, uint32_t, int))(*(uint32_t *)*v53 + 20))(&v66, *v53, a7); // getMeshBuffer(sret, mesh, index)
     if ( v66 != nullptr )
       sub_5459C0(v66);
     glitch::video::CMaterialVertexAttributeMap::allocate((volatile int32_t **)&v63, (glitch::video::CMaterialVertexAttributeMap::Self **)&v62);
@@ -7098,7 +7098,7 @@ LABEL_9:
       glitch::collada::CColladaDatabase::linkInstanceMaterial(v48, v56);
     }
     v35 = *v53;
-    (*(void (**)(int *))(*(uint32_t *)*v53 + 20))(&v67);
+    (*(void (**)(int *, uint32_t, int))(*(uint32_t *)*v53 + 20))(&v67, *v53, a7); // getMeshBuffer(sret, mesh, index)
     v16 = (volatile int32_t *)v67;
     v64[0] = *(glitch::video::CVertexStreams::Self **)(v67 + 8);
     if ( v64[0] != nullptr )

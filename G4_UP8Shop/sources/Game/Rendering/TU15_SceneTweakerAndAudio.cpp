@@ -24977,7 +24977,7 @@ int sub_879B80(uint32_t *a1)
   {
     for ( i = 0; v38 != i; ++i )
     {
-      (*(void (**)(glitch::video::CMaterial::Self **))(*(uint32_t *)*a1 + 156))(&v41);
+      (*(void (**)(glitch::video::CMaterial::Self **, uint32_t, int))(*(uint32_t *)*a1 + 156))(&v41, *a1, i); // getMaterial(sret, root, i)
       v3 = *((glf::Self ***)v41 + 1);
       if ( v3 != nullptr )
         sub_8B1B00(*((uint32_t *)v41 + 1));
@@ -55565,7 +55565,7 @@ LABEL_23:
     G4_VCALL<void>(v39, 68, 0, 0, 0);
     if ( (*(int (**)(uint32_t))(**(uint32_t **)(v3 + 260) + 48))(*(uint32_t *)(v3 + 260)) != 0 )
     {
-      (*(void (**)(char *))(**(uint32_t **)(v3 + 260) + 44))(s);
+      (*(void (**)(char *, uint32_t, int))(**(uint32_t **)(v3 + 260) + 44))(s, *(uint32_t *)(v3 + 260), 0); // getMaterial(sret, node, 0)
       *(uint16_t *)(v3 + 436) = glitch::video::CMaterialRenderer::getParameterID(
                                *(glitch::video::CMaterialRenderer::Self **)(*(uint32_t *)s + 4),
                                "Object_Alpha",
@@ -55589,7 +55589,7 @@ LABEL_23:
     G4_VCALL<void>(v26, 68, 0, 0, 1);
     if ( (*(int (**)(uint32_t))(**(uint32_t **)(v3 + 264) + 48))(*(uint32_t *)(v3 + 264)) != 0 )
     {
-      (*(void (**)(char *))(**(uint32_t **)(v3 + 264) + 44))(s);
+      (*(void (**)(char *, uint32_t, int))(**(uint32_t **)(v3 + 264) + 44))(s, *(uint32_t *)(v3 + 264), 0); // getMaterial(sret, node, 0)
       *(uint16_t *)(v3 + 434) = glitch::video::CMaterialRenderer::getParameterID(
                                *(glitch::video::CMaterialRenderer::Self **)(*(uint32_t *)s + 4),
                                "Object_Alpha",

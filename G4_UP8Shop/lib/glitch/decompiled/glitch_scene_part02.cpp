@@ -15935,7 +15935,7 @@ uint32_t *glitch::scene::createArrowMesh(
       v14 = *v54[0];
       v58[5] = v48;
       v58[4] = (glitch::video::CMaterialVertexAttributeMap::Self *)v54[0];
-      (*(void (**)(volatile int32_t **))(v14 + 20))(&v55);
+      (*(void (**)(volatile int32_t **, volatile int32_t *, int))(v14 + 20))(&v55, (volatile int32_t *)v54[0], (int)v48); // getMeshBuffer(sret, mesh, idx)
       v50 = *((uint32_t *)v55 + 2);
       v15 = glitch::video::IBuffer::mapInternal(
               *(glitch::video::IBuffer::Self **)(v50 + 20),

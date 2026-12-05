@@ -8279,7 +8279,7 @@ extern "C" {
   void g4_relfn_16856(void) __asm__("_ZN6glitch7collada14CResFileReader4tellEPNS1_4SelfE");
   void g4_relfn_16857(void) __asm__("_ZN6glitch7collada14CResFileReader7DestroyEPPVi");
   void g4_relfn_16858(void) __asm__("_ZN6glitch7collada14CResFileReader7getSizeEPNS1_4SelfE");
-  void g4_relfn_16859(void) __asm__("_ZN6glitch7collada14CRootSceneNode11getMaterialEPNS1_4SelfEPcPS4_i");
+  void g4_relfn_16859(void) __asm__("_ZN6glitch7collada14CRootSceneNode11getMaterialEPNS1_4SelfEji");
   void g4_relfn_1686(void) __asm__("_Z10sub_6B0EC0v");
   void g4_relfn_16860(void) __asm__("_ZN6glitch7collada14CRootSceneNode14getCullingDataEPNS1_4SelfEPNS_5scene20ICullingDataConsumerE");
   void g4_relfn_16861(void) __asm__("_ZN6glitch7collada14CRootSceneNode16getMaterialCountEPNS1_4SelfE");
@@ -52808,8 +52808,13 @@ static void g4_loc_A20BB0(uint8_t *self) {
   for (int i = 7; i <= 16; ++i) w[i] = 0;
 }
 
+extern "C" void g4_animfilter_ctor_cookie(void) __asm__("_ZN6glitch7collada20CAnimationFilterBase9ConstructEPVii");
+extern "C" void g4_animset_prepare_handling2(void) __asm__("_ZN6glitch7collada21CSceneNodeAnimatorSet30prepareAnimationHandlingValuesEPPijxi");
+
 static const void *lookup_manual_fn_target(uint32_t orig_va) {
   switch (orig_va) {
+    case 0xd54e90u: return reinterpret_cast<const void *>(&g4_animfilter_ctor_cookie);  // CAnimationFilterBase(intrusive_ptr<CAnimationTreeCookie> const&)
+    case 0xd5d220u: return reinterpret_cast<const void *>(&g4_animset_prepare_handling2);  // prepareAnimationHandlingValues(float, float, cookie&, CBlendingBuffer&)
     case 0xa20bb0u: return reinterpret_cast<const void *>(&g4_loc_A20BB0);
     default: return nullptr;
   }
