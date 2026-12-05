@@ -6497,7 +6497,7 @@ void sub_C19230(int a1)
       g4_std::string::Destroy(&v95);
       if ( v105 == v106 )
       {
-        sub_C117F0();
+        sub_C117F0((int *)&v104, (uint32_t *)&v94); // vector<T*> realloc-insert(vec{v104,v105,v106}, &val)
       }
       else
       {
@@ -6521,7 +6521,7 @@ LABEL_42:
     v33 = *((glitch::scene::ISceneNode::Self ***)v32 + 1);
     if ( v33 == *((glitch::scene::ISceneNode::Self ***)v32 + 2) )
     {
-      sub_C117F0();
+      sub_C117F0((int *)v32, (uint32_t *)&v94);
     }
     else
     {
@@ -6584,7 +6584,7 @@ LABEL_88:
           if (g4_m128_lane<int32_t>(v112, 0) ==g4_m128_lane<int32_t>(v112, 1) )
           {
 LABEL_98:
-            sub_C117F0();
+            sub_C117F0((int *)((char *)&v112 - 4), (uint32_t *)&v94); // vector at v111+12: {begin, end=v112[0], cap=v112[1]}
           }
           else
           {
