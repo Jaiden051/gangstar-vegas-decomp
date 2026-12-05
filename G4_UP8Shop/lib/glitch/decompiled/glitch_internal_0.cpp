@@ -6643,7 +6643,7 @@ int sub_D04C00(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a6, int a
           {
             v21 = *v19;
             v103 = (glitch::video::CVertexStreams::Self **)v17[1];
-            (*(void (**)(volatile int32_t **, int *))(v21 + 20))(&v96, v19);
+            (*(void (**)(volatile int32_t **, int *, uint32_t))(v21 + 20))(&v96, v19, v17[1]);
             if ( v96 != nullptr )
               sub_5459C0(v96);
             (*(void (**)(volatile int32_t **, int *, uint32_t))(*v19 + 20))(&v97, v19, v17[1]);

@@ -6996,404 +6996,38 @@ LABEL_8:
 // Function: sub_5AEC60  (binary VA: 0x5aec60)
 // Original: sub_5AEC60
 // ----------------------------------------------------------------------------
+// Hand port: std::_Rb_tree<..., std::string>::_M_copy(src, parent). Hex-Rays lost the
+// (src, parent) arguments of every recursive call. Node: color, parent, left, right,
+// 8-byte key at [4]/[5], COW std::string at [6]; 0x1C bytes.
+static uint32_t *g4_5aec60_clone(uint32_t *x)
+{
+  uint32_t *n = (uint32_t *)opNew(0x1Cu);
+  n[4] = x[4];
+  n[5] = x[5];
+  g4_std::string::construct_copy(n + 6, x + 6);
+  n[0] = x[0];
+  n[2] = 0;
+  n[3] = 0;
+  return n;
+}
+
 uint32_t * sub_5AEC60(uint32_t *a1, int a2)
 {
-  uint32_t *v2;
-  int v3;
-  uint32_t *v4;
-  int v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  int v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  int v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  int v14;
-  uint32_t *v15;
-  int v16;
-  uint32_t *v17;
-  int v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  uint32_t *v21;
-  int v22;
-  uint32_t *v23;
-  int v24;
-  uint32_t *v25;
-  uint32_t *v26;
-  int v27;
-  uint32_t *v28;
-  uint32_t *v29;
-  int v30;
-  uint32_t *v31;
-  int v32;
-  uint32_t *v33;
-  int v34;
-  uint32_t *v35;
-  uint32_t *i;
-  uint32_t *j;
-  uint32_t *k;
-  uint32_t *m;
-  uint32_t *n;
-  uint32_t *v42;
-  uint32_t *v43;
-  uint32_t *v44;
-  uint32_t *v45;
-  uint32_t *v46;
-  uint32_t *v47;
-  uint32_t *v48;
-  uint32_t *v49;
-  uint32_t *v50;
-  uint32_t *v51;
-  uint32_t *v52;
-  uint32_t *v53;
-  uint32_t *v54;
-  uint32_t *v55;
-  uint32_t *v56;
-
-  v56 = (uint32_t *)opNew(0x1Cu);
-  if ( v56 != (uint32_t *)-16 )
+  uint32_t *top = g4_5aec60_clone(a1);
+  top[1] = (uint32_t)a2;
+  if ( a1[3] != 0 )
+    top[3] = (uint32_t)(uintptr_t)sub_5AEC60((uint32_t *)(uintptr_t)a1[3], (int)(uintptr_t)top);
+  uint32_t *p = top;
+  for ( uint32_t *x = (uint32_t *)(uintptr_t)a1[2]; x != nullptr; x = (uint32_t *)(uintptr_t)x[2] )
   {
-    v56[4] = a1[4];
-    v56[5] = a1[5];
-    g4_std::string::construct_copy(v56 + 6, a1 + 6);
+    uint32_t *y = g4_5aec60_clone(x);
+    p[2] = (uint32_t)(uintptr_t)y;
+    y[1] = (uint32_t)(uintptr_t)p;
+    if ( x[3] != 0 )
+      y[3] = (uint32_t)(uintptr_t)sub_5AEC60((uint32_t *)(uintptr_t)x[3], (int)(uintptr_t)y);
+    p = y;
   }
-  *v56 = *a1;
-  v56[3] = 0;
-  v56[2] = 0;
-  v56[1] = a2;
-  v52 = (uint32_t *)a1[3];
-  if ( v52 != nullptr )
-  {
-    v50 = (uint32_t *)opNew(0x1Cu);
-    if ( v50 != (uint32_t *)-16 )
-    {
-      v50[4] = v52[4];
-      v50[5] = v52[5];
-      g4_std::string::construct_copy(v50 + 6, v52 + 6);
-    }
-    *v50 = *v52;
-    v50[3] = 0;
-    v50[2] = 0;
-    v50[1] = (uint32_t)(uintptr_t)(v56);
-    v54 = (uint32_t *)v52[3];
-    if ( v54 != nullptr )
-    {
-      v42 = (uint32_t *)opNew(0x1Cu);
-      if ( v42 != (uint32_t *)-16 )
-      {
-        v42[4] = v54[4];
-        v42[5] = v54[5];
-        g4_std::string::construct_copy(v42 + 6, v54 + 6);
-      }
-      *v42 = *v54;
-      v42[3] = 0;
-      v42[2] = 0;
-      v42[1] = (uint32_t)(uintptr_t)(v50);
-      v2 = (uint32_t *)v54[3];
-      if ( v2 != nullptr )
-      {
-        v3 = opNew(0x1Cu);
-        v46 = (uint32_t *)v3;
-        if ( v3 != -16 )
-        {
-          *(uint32_t *)(v3 + 16) = v2[4];
-          *(uint32_t *)(v3 + 20) = v2[5];
-          g4_std::string::construct_copy(v3 + 24, v2 + 6);
-        }
-        *v46 = *v2;
-        v46[2] = 0;
-        v46[3] = 0;
-        v46[1] = (uint32_t)(uintptr_t)(v42);
-        if ( v2[3] != 0 )
-          v46[3] = (uint32_t)(uintptr_t)(sub_5AEC60(v46));
-        v4 = (uint32_t *)v2[2];
-        if ( v4 != nullptr )
-        {
-          for ( i = v46; ; i = v6 )
-          {
-            v5 = opNew(0x1Cu);
-            v6 = (uint32_t *)v5;
-            if ( v5 != -16 )
-            {
-              *(uint32_t *)(v5 + 16) = v4[4];
-              *(uint32_t *)(v5 + 20) = v4[5];
-              g4_std::string::construct_copy(v5 + 24, v4 + 6);
-            }
-            *v6 = *v4;
-            v6[2] = 0;
-            v6[3] = 0;
-            i[2] = (uint32_t)(uintptr_t)(v6);
-            v6[1] = (uint32_t)(uintptr_t)(i);
-            if ( v4[3] != 0 )
-              v6[3] = (uint32_t)(uintptr_t)(sub_5AEC60(v6));
-            v4 = (uint32_t *)v4[2];
-            if ( v4 == nullptr )
-              break;
-          }
-        }
-        v42[3] = (uint32_t)(uintptr_t)(v46);
-      }
-      v7 = (uint32_t *)v54[2];
-      if ( v7 != nullptr )
-      {
-        for ( j = v42; ; j = v9 )
-        {
-          v8 = opNew(0x1Cu);
-          v9 = (uint32_t *)v8;
-          if ( v8 != -16 )
-          {
-            *(uint32_t *)(v8 + 16) = v7[4];
-            *(uint32_t *)(v8 + 20) = v7[5];
-            g4_std::string::construct_copy(v8 + 24, v7 + 6);
-          }
-          *v9 = *v7;
-          v9[2] = 0;
-          v9[3] = 0;
-          j[2] = (uint32_t)(uintptr_t)(v9);
-          v9[1] = (uint32_t)(uintptr_t)(j);
-          if ( v7[3] != 0 )
-            v9[3] = (uint32_t)(uintptr_t)(sub_5AEC60(v9));
-          v7 = (uint32_t *)v7[2];
-          if ( v7 == nullptr )
-            break;
-        }
-      }
-      v50[3] = (uint32_t)(uintptr_t)(v42);
-    }
-    v10 = v50;
-    v47 = (uint32_t *)v52[2];
-    if ( v47 != nullptr )
-    {
-      while ( 1 )
-      {
-        v11 = opNew(0x1Cu);
-        v12 = (uint32_t *)v11;
-        if ( v11 != -16 )
-        {
-          *(uint32_t *)(v11 + 16) = v47[4];
-          *(uint32_t *)(v11 + 20) = v47[5];
-          g4_std::string::construct_copy(v11 + 24, v47 + 6);
-        }
-        v13 = v47;
-        v14 = *v47;
-        v12[2] = 0;
-        *v12 = v14;
-        v12[3] = 0;
-        v10[2] = (uint32_t)(uintptr_t)(v12);
-        v12[1] = (uint32_t)(uintptr_t)(v10);
-        v15 = (uint32_t *)v47[3];
-        if ( v15 != nullptr )
-        {
-          v16 = opNew(0x1Cu);
-          v43 = (uint32_t *)v16;
-          if ( v16 != -16 )
-          {
-            *(uint32_t *)(v16 + 16) = v15[4];
-            *(uint32_t *)(v16 + 20) = v15[5];
-            g4_std::string::construct_copy(v16 + 24, v15 + 6);
-          }
-          *v43 = *v15;
-          v43[2] = 0;
-          v43[3] = 0;
-          v43[1] = (uint32_t)(uintptr_t)(v12);
-          if ( v15[3] != 0 )
-            v43[3] = (uint32_t)(uintptr_t)(sub_5AEC60(v43));
-          v17 = (uint32_t *)v15[2];
-          if ( v17 != nullptr )
-          {
-            for ( k = v43; ; k = v19 )
-            {
-              v18 = opNew(0x1Cu);
-              v19 = (uint32_t *)v18;
-              if ( v18 != -16 )
-              {
-                *(uint32_t *)(v18 + 16) = v17[4];
-                *(uint32_t *)(v18 + 20) = v17[5];
-                g4_std::string::construct_copy(v18 + 24, v17 + 6);
-              }
-              *v19 = *v17;
-              v19[2] = 0;
-              v19[3] = 0;
-              k[2] = (uint32_t)(uintptr_t)(v19);
-              v19[1] = (uint32_t)(uintptr_t)(k);
-              if ( v17[3] != 0 )
-                v19[3] = (uint32_t)(uintptr_t)(sub_5AEC60(v19));
-              v17 = (uint32_t *)v17[2];
-              if ( v17 == nullptr )
-                break;
-            }
-          }
-          v13 = v47;
-          v12[3] = (uint32_t)(uintptr_t)(v43);
-        }
-        v47 = (uint32_t *)v13[2];
-        if ( v47 == nullptr )
-          break;
-        v10 = v12;
-      }
-    }
-    v56[3] = (uint32_t)(uintptr_t)(v50);
-  }
-  v20 = v56;
-  v55 = (uint32_t *)a1[2];
-  if ( v55 != nullptr )
-  {
-    while ( 1 )
-    {
-      v51 = (uint32_t *)opNew(0x1Cu);
-      if ( v51 != (uint32_t *)-16 )
-      {
-        v51[4] = v55[4];
-        v51[5] = v55[5];
-        g4_std::string::construct_copy(v51 + 6, v55 + 6);
-      }
-      *v51 = *v55;
-      v51[2] = 0;
-      v51[3] = 0;
-      v20[2] = (uint32_t)(uintptr_t)(v51);
-      v51[1] = (uint32_t)(uintptr_t)(v20);
-      v44 = (uint32_t *)v55[3];
-      if ( v44 != nullptr )
-      {
-        v53 = (uint32_t *)opNew(0x1Cu);
-        if ( v53 != (uint32_t *)-16 )
-        {
-          v53[4] = v44[4];
-          v53[5] = v44[5];
-          g4_std::string::construct_copy(v53 + 6, v44 + 6);
-        }
-        *v53 = *v44;
-        v53[3] = 0;
-        v53[2] = 0;
-        v53[1] = (uint32_t)(uintptr_t)(v51);
-        v21 = (uint32_t *)v44[3];
-        if ( v21 != nullptr )
-        {
-          v22 = opNew(0x1Cu);
-          v48 = (uint32_t *)v22;
-          if ( v22 != -16 )
-          {
-            *(uint32_t *)(v22 + 16) = v21[4];
-            *(uint32_t *)(v22 + 20) = v21[5];
-            g4_std::string::construct_copy(v22 + 24, v21 + 6);
-          }
-          *v48 = *v21;
-          v48[2] = 0;
-          v48[3] = 0;
-          v48[1] = (uint32_t)(uintptr_t)(v53);
-          if ( v21[3] != 0 )
-            v48[3] = (uint32_t)(uintptr_t)(sub_5AEC60(v48));
-          v23 = (uint32_t *)v21[2];
-          if ( v23 != nullptr )
-          {
-            for ( m = v48; ; m = v25 )
-            {
-              v24 = opNew(0x1Cu);
-              v25 = (uint32_t *)v24;
-              if ( v24 != -16 )
-              {
-                *(uint32_t *)(v24 + 16) = v23[4];
-                *(uint32_t *)(v24 + 20) = v23[5];
-                g4_std::string::construct_copy(v24 + 24, v23 + 6);
-              }
-              *v25 = *v23;
-              v25[2] = 0;
-              v25[3] = 0;
-              m[2] = (uint32_t)(uintptr_t)(v25);
-              v25[1] = (uint32_t)(uintptr_t)(m);
-              if ( v23[3] != 0 )
-                v25[3] = (uint32_t)(uintptr_t)(sub_5AEC60(v25));
-              v23 = (uint32_t *)v23[2];
-              if ( v23 == nullptr )
-                break;
-            }
-          }
-          v53[3] = (uint32_t)(uintptr_t)(v48);
-        }
-        v26 = v53;
-        v49 = (uint32_t *)v44[2];
-        if ( v49 != nullptr )
-        {
-          while ( 1 )
-          {
-            v27 = opNew(0x1Cu);
-            v28 = (uint32_t *)v27;
-            if ( v27 != -16 )
-            {
-              *(uint32_t *)(v27 + 16) = v49[4];
-              *(uint32_t *)(v27 + 20) = v49[5];
-              g4_std::string::construct_copy(v27 + 24, v49 + 6);
-            }
-            v29 = v49;
-            v30 = *v49;
-            v28[2] = 0;
-            *v28 = v30;
-            v28[3] = 0;
-            v26[2] = (uint32_t)(uintptr_t)(v28);
-            v28[1] = (uint32_t)(uintptr_t)(v26);
-            v31 = (uint32_t *)v49[3];
-            if ( v31 != nullptr )
-            {
-              v32 = opNew(0x1Cu);
-              v45 = (uint32_t *)v32;
-              if ( v32 != -16 )
-              {
-                *(uint32_t *)(v32 + 16) = v31[4];
-                *(uint32_t *)(v32 + 20) = v31[5];
-                g4_std::string::construct_copy(v32 + 24, v31 + 6);
-              }
-              *v45 = *v31;
-              v45[2] = 0;
-              v45[3] = 0;
-              v45[1] = (uint32_t)(uintptr_t)(v28);
-              if ( v31[3] != 0 )
-                v45[3] = (uint32_t)(uintptr_t)(sub_5AEC60(v45));
-              v33 = (uint32_t *)v31[2];
-              if ( v33 != nullptr )
-              {
-                for ( n = v45; ; n = v35 )
-                {
-                  v34 = opNew(0x1Cu);
-                  v35 = (uint32_t *)v34;
-                  if ( v34 != -16 )
-                  {
-                    *(uint32_t *)(v34 + 16) = v33[4];
-                    *(uint32_t *)(v34 + 20) = v33[5];
-                    g4_std::string::construct_copy(v34 + 24, v33 + 6);
-                  }
-                  *v35 = *v33;
-                  v35[2] = 0;
-                  v35[3] = 0;
-                  n[2] = (uint32_t)(uintptr_t)(v35);
-                  v35[1] = (uint32_t)(uintptr_t)(n);
-                  if ( v33[3] != 0 )
-                    v35[3] = (uint32_t)(uintptr_t)(sub_5AEC60(v35));
-                  v33 = (uint32_t *)v33[2];
-                  if ( v33 == nullptr )
-                    break;
-                }
-              }
-              v29 = v49;
-              v28[3] = (uint32_t)(uintptr_t)(v45);
-            }
-            v49 = (uint32_t *)v29[2];
-            if ( v49 == nullptr )
-              break;
-            v26 = v28;
-          }
-        }
-        v51[3] = (uint32_t)(uintptr_t)(v53);
-      }
-      v55 = (uint32_t *)v55[2];
-      if ( v55 == nullptr )
-        break;
-      v20 = v51;
-    }
-  }
-  return v56;
+  return top;
 }
 
 // ----------------------------------------------------------------------------
@@ -19807,6 +19441,7 @@ uint32_t * sub_5BEAF0(int *a1, uint8_t a2)
     *(uint32_t *)&v23[1] = (uint32_t)(uintptr_t)(v2);
     __sync_add_and_fetch((uint32_t *)((char *)v2 + *(uint32_t *)(*v2 - 16) + 4), 1u);
     glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v26, *(const char **)&v23[1], "muzzle_flash-mesh");
+ // (sret, node, uid)
     v5 = v26;
     sub_5EDFE0(&v26);
     if ( v5 != 0 )
@@ -27702,12 +27337,17 @@ LABEL_33:
   }
 }
 
+extern "C" char * g4r_5ca1b0(uint8_t * g4p_a1, char * g4p_a2, char * g4p_a3, uint32_t g4p_a4);
+
 // ----------------------------------------------------------------------------
 // Function: sub_5CA1B0  (binary VA: 0x5ca1b0)
 // Original: sub_5CA1B0
 // ----------------------------------------------------------------------------
 int sub_5CA1B0(uint8_t *a1, char *a2, int a3, int a4)
 {
+  // Hex-Rays dropped most call arguments in this body; use the recovered x86 lift.
+  if ( true )
+    return (int)(uintptr_t)g4r_5ca1b0(a1, a2, (char *)(uintptr_t)a3, (uint32_t)a4);
   int result;
   int i;
   int j;

@@ -27369,7 +27369,7 @@ namespace glitch {
       extern uintptr_t SSortPriorityForce;
     } // namespace ps
     namespace CAnimationDictionary { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
-    namespace CAnimationGraph { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} template <typename... A> inline int bind(A...) { return 0; } template <typename... A> inline int getGraphNodeId(A...) { return 0; } template <typename... A> inline int updateControlledSyncBlenderNodeWeights(A...) { return 0; } template <typename... A> inline int getAnimatorNode(A...) { return 0; } }
+    namespace CAnimationGraph { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} template <typename... A> inline int bind(A...) { return 0; } template <typename... A> inline int getGraphNodeId(A...) { return 0; } template <typename... A> inline int updateControlledSyncBlenderNodeWeights(A...) { return 0; } template <typename P> inline void g4_animnode_null(P p) { if (p) *(uint32_t *)(uintptr_t)p = 0; } inline void g4_animnode_null() {} template <typename P, typename... R> inline void g4_animnode_null(P p, R...) { g4_animnode_null(p); } template <typename... A> inline int getAnimatorNode(A... a) { g4_animnode_null(a...); return 0; } template <typename S, typename G, typename I> inline S getAnimatorNode(S sret, G graph, I id) { uint32_t node = *(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)graph + 0x24u) + 24u * (uint32_t)(intptr_t)id + 4u); *(uint32_t *)(uintptr_t)sret = node; if (node) __sync_add_and_fetch((volatile int32_t *)(uintptr_t)(node + *(int32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)node - 12u) + 4u), 1); return sret; } }
     namespace CAnimationIO {
       struct Self { uint8_t opaque[64]; };
       void Destroy(Self *self);
@@ -27421,7 +27421,11 @@ namespace glitch {
     namespace CCoronasSceneNode { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
 
     namespace CNoTimelineController { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
-    namespace COnDemandReader { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+    namespace COnDemandReader { struct Self { uint8_t opaque[256]; };
+      volatile int32_t *COnDemandReader(Self *self, volatile int32_t **a2);
+      void Destroy(volatile int32_t **self);
+      template <typename A1, typename A2> inline Self *Construct(A1 self, A2 file) { COnDemandReader((Self *)(uintptr_t)self, (volatile int32_t **)(uintptr_t)file); return (Self *)(uintptr_t)self; }
+      template <typename A1> inline void Destroy(A1 self) { Destroy((volatile int32_t **)(uintptr_t)self); } }
     struct CResFile;
 
     // [Batch 41] CSceneNode already defined above
@@ -50238,8 +50242,8 @@ int sub_5431A0(int a1);
 int sub_543270(int a1, int a2, int a3, int a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a7);
 glitch::collada::CColladaFactory::Self * sub_543340(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
 int sub_543400(int a1);
-int sub_5434D0(int a1);
-int sub_5435A0(int a1);
+int sub_5434D0(int a1, int a2, int a3, int a4, int a5);
+int sub_5435A0(int a1, int a2, int a3, int a4, int a5);
 int sub_543670(int a1);
 int sub_543740(int a1);
 int sub_543810(int a1, int a2, int a3, int a4);
@@ -50248,8 +50252,8 @@ int sub_5439A0(int a1);
 int sub_543A70(int a1, int a2, int a3, int a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a7);
 glitch::collada::CColladaFactory::Self * sub_543B40(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
 int sub_543C00(int a1);
-int sub_543CD0(int a1);
-int sub_543DA0(int a1);
+int sub_543CD0(int a1, int a2, int a3, int a4, int a5);
+int sub_543DA0(int a1, int a2, int a3, int a4, int a5);
 int sub_543E70(int a1);
 int sub_543F40(int a1);
 int sub_544010(int a1, int a2, int a3, int a4);
@@ -50257,8 +50261,8 @@ glitch::collada::CColladaFactory::Self * sub_5440D0(glitch::collada::CColladaFac
 int sub_5441A0(int a1);
 glitch::collada::CColladaFactory::Self * sub_544270(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
 int sub_544330(int a1);
-int sub_544400(int a1);
-int sub_5444D0(int a1);
+int sub_544400(int a1, int a2, int a3, int a4, int a5);
+int sub_5444D0(int a1, int a2, int a3, int a4, int a5);
 int sub_5445A0(int a1);
 int sub_544670(int a1);
 int sub_544740(int a1, int a2, int a3, int a4);
@@ -50267,8 +50271,8 @@ int sub_5448D0(int a1);
 int sub_5449A0(int a1, int a2, int a3, int a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a7);
 glitch::collada::CColladaFactory::Self * sub_544A70(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
 int sub_544B30(int a1);
-int sub_544C00(int a1);
-int sub_544CD0(int a1);
+int sub_544C00(int a1, int a2, int a3, int a4, int a5);
+int sub_544CD0(int a1, int a2, int a3, int a4, int a5);
 int sub_544DA0(int a1);
 int sub_544E70(int a1);
 int sub_544F40(int a1, int a2, int a3, int a4);
@@ -50276,8 +50280,8 @@ glitch::collada::CColladaFactory::Self * sub_545000(glitch::collada::CColladaFac
 int sub_5450D0(int a1);
 int sub_5451A0(int a1, int a2, int a3, int a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a7);
 glitch::collada::CColladaFactory::Self * sub_545270(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
-int sub_545330(int a1);
-int sub_545400(int a1);
+int sub_545330(int a1, int a2, int a3, int a4, int a5);
+int sub_545400(int a1, int a2, int a3, int a4, int a5);
 int sub_5454D0(int a1);
 int sub_5455A0(int a1);
 int sub_545670(int a1, int a2, int a3, int a4);

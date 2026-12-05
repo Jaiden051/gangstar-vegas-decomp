@@ -31298,7 +31298,7 @@ int sub_64CAC0(int a1)
         sub_4EB870(v64);
     }
     src = (char *)sub_655B90();
-    sub_5B9820(&v60[1]);
+    sub_5B9820(&v60[1], (int)(uintptr_t)src);
     (*(void (**)(uint32_t, char *))(**(uint32_t **)&v60[1] + 120))(*(uint32_t *)&v60[1], src);
     sub_5EDFE0((int)(uintptr_t)(&v60[1]));
     if ( *(uint8_t *)(dword_20D9390 + v58 + 12) != 0 )
@@ -31319,7 +31319,7 @@ int sub_64CAC0(int a1)
       if ( dword_20D5880 != 0 )
         G4_VCALL<void>(dword_20D5880, 132);
       srcb = (char *)sub_655B90();
-      sub_5B9820(&v61);
+      sub_5B9820(&v61, (int)(uintptr_t)srcb);
       G4_VCALL<void>(v61, 120, srcb);
       sub_5EDFE0((int)(uintptr_t)(&v61));
       v10 = dword_20D9390;
@@ -31333,8 +31333,8 @@ int sub_64CAC0(int a1)
           __cxa_atexit((void (*)(void *))sub_6538C0, &dword_20D5D98, &unk_20D1280);
         }
         sub_87F170(&v62);
-        sub_655B90();
-        sub_5B9820(&v63);
+        int g4a5b = (int)(uintptr_t)sub_655B90();
+        sub_5B9820(&v63, g4a5b);
         G4_VCALL<void>(v63, 104, &v62, &dword_20D5D98, 0, 0);
         sub_5EDFE0((int)(uintptr_t)(&v63));
         v30 = *(uint32_t *)(dword_20D9390 + v58 + 64);

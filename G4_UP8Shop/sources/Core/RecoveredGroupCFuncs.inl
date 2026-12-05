@@ -12190,33 +12190,25 @@ int sub_940D80(int a1)
   void *v2677[3]; // [esp+13B0h] [ebp-ACh] BYREF
   int v2678[3]; // [esp+13BCh] [ebp-A0h] BYREF
   void *v2679[3]; // [esp+13C8h] [ebp-94h] BYREF
-  int v2680; // [esp+13D4h] [ebp-88h] BYREF
-  int v2681; // [esp+13D8h] [ebp-84h]
-  int v2682; // [esp+13DCh] [ebp-80h]
-  void *v2683; // [esp+13E0h] [ebp-7Ch] BYREF
-  int v2684; // [esp+13E4h] [ebp-78h]
-  int v2685; // [esp+13E8h] [ebp-74h]
+  int v2680[3]; // [esp+13D4h] [ebp-88h] BYREF
+  void *v2683[3]; // [esp+13E0h] [ebp-7Ch] BYREF
   int v2686[3]; // [esp+13ECh] [ebp-70h] BYREF
   void *v2687[3]; // [esp+13F8h] [ebp-64h] BYREF
-  int v2688;
-  size_t *v2689;
-  int v2690; // [esp+140Ch] [ebp-50h]
-  int v2691;
-  int v2692;
+  uint32_t v2688[5];
   uint32_t v2693[17];
 
-  g4_std::string::construct_from_cstr((int *)((char *)&v2036 + 3), "SpawnGroup_FPP");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)((char *)&v2036 + 3));
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
-  sub_1938B70((int *)((char *)&v2036 + 3));
+  g4_std::string::construct_from_cstr((int *)((char *)&v2036), "SpawnGroup_FPP");
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)((char *)&v2036));
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
+  sub_1938B70((int *)((char *)&v2036));
   v1856 = dword_20D8D40;
   if ( dword_20D8D40 > 0 )
   {
     v2034 = 0;
-    v1 = (std::vector<int> *)&v2683;
+    v1 = (std::vector<int> *)v2683;
     v2 = 0;
     do
     {
@@ -12225,10 +12217,10 @@ int sub_940D80(int a1)
       v3 = dword_20D8D30;
       v4 = dword_20D8D30 + v1261;
       v5 = *(uint32_t *)(dword_20D8D30 + v1261 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1727 = v5;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8D30 + v1261 + 20) > 0 )
       {
         v1390 = v1;
@@ -12238,7 +12230,7 @@ int sub_940D80(int a1)
         {
           v8 = *(char **)(*(uint32_t *)(v3 + v1261 + 16) + 4 * v6++);
           g4_std::string::construct_from_cstr(&v2037, v8);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2037);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2037);
           sub_1938B70(&v2037);
           if ( v7 == v6 )
             break;
@@ -12248,9 +12240,9 @@ int sub_940D80(int a1)
         v1 = v1390;
         v4 = dword_20D8D30 + v1261;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1391 = *(uint32_t *)(v4 + 28);
       if ( v1391 > 0 )
       {
@@ -12265,38 +12257,38 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2425, v1);
-      sub_8DE270(v2424, &v2680, v10);
+      sub_8DE270(v2424, v2680, v10);
       sub_193A2E0(&v2038, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2038, v1727, v2424, (glf::Self **)v2425);
       sub_1938B70(&v2038);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2424);
       if ( v2425[0] != nullptr )
         operator delete(v2425[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v1 != 0 )
         operator delete(*(void **)v1);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v2 = ++v2034;
     }
     while ( v1856 != v2034 );
   }
   v2035 = (int *)(a1 + 8);
-  sub_93A000((int *)(a1 + 8), (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000((int *)(a1 + 8), (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2039, "SpawnGroup_Bank_Public");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2039);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2039);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2039);
   v1985 = dword_20D8D20;
   if ( dword_20D8D20 > 0 )
   {
     v1728 = 0;
-    v11 = (std::vector<int> *)&v2683;
+    v11 = (std::vector<int> *)v2683;
     v12 = 0;
     do
     {
@@ -12305,10 +12297,10 @@ int sub_940D80(int a1)
       v13 = dword_20D8D10;
       v14 = dword_20D8D10 + v1262;
       v15 = *(uint32_t *)(dword_20D8D10 + v1262 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1857 = v15;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8D10 + v1262 + 20) > 0 )
       {
         v1392 = v11;
@@ -12318,7 +12310,7 @@ int sub_940D80(int a1)
         {
           v18 = *(char **)(*(uint32_t *)(v13 + v1262 + 16) + 4 * v16++);
           g4_std::string::construct_from_cstr(&v2040, v18);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2040);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2040);
           sub_1938B70(&v2040);
           if ( v17 == v16 )
             break;
@@ -12328,9 +12320,9 @@ int sub_940D80(int a1)
         v11 = v1392;
         v14 = dword_20D8D10 + v1262;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1393 = *(uint32_t *)(v14 + 28);
       if ( v1393 > 0 )
       {
@@ -12345,37 +12337,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2427, v11);
-      sub_8DE270(v2426, &v2680, v20);
+      sub_8DE270(v2426, v2680, v20);
       sub_193A2E0(&v2041, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2041, v1857, v2426, (glf::Self **)v2427);
       sub_1938B70(&v2041);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2426);
       if ( v2427[0] != nullptr )
         operator delete(v2427[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v11 != 0 )
         operator delete(*(void **)v11);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v12 = ++v1728;
     }
     while ( v1985 != v1728 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2042, "SpawnGroup_Bank_Office");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2042);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2042);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2042);
   v1986 = dword_20D8D00;
   if ( dword_20D8D00 > 0 )
   {
     v1729 = 0;
-    v21 = (std::vector<int> *)&v2683;
+    v21 = (std::vector<int> *)v2683;
     v22 = 0;
     do
     {
@@ -12384,10 +12376,10 @@ int sub_940D80(int a1)
       v23 = dword_20D8CF0;
       v24 = dword_20D8CF0 + v1263;
       v25 = *(uint32_t *)(dword_20D8CF0 + v1263 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1858 = v25;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8CF0 + v1263 + 20) > 0 )
       {
         v1394 = v21;
@@ -12397,7 +12389,7 @@ int sub_940D80(int a1)
         {
           v28 = *(char **)(*(uint32_t *)(v23 + v1263 + 16) + 4 * v26++);
           g4_std::string::construct_from_cstr(&v2043, v28);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2043);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2043);
           sub_1938B70(&v2043);
           if ( v27 == v26 )
             break;
@@ -12407,9 +12399,9 @@ int sub_940D80(int a1)
         v21 = v1394;
         v24 = dword_20D8CF0 + v1263;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1395 = *(uint32_t *)(v24 + 28);
       if ( v1395 > 0 )
       {
@@ -12424,37 +12416,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2429, v21);
-      sub_8DE270(v2428, &v2680, v30);
+      sub_8DE270(v2428, v2680, v30);
       sub_193A2E0(&v2044, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2044, v1858, v2428, (glf::Self **)v2429);
       sub_1938B70(&v2044);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2428);
       if ( v2429[0] != nullptr )
         operator delete(v2429[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v21 != 0 )
         operator delete(*(void **)v21);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v22 = ++v1729;
     }
     while ( v1986 != v1729 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2045, "SpawnGroup_Cop_Drivers_Beige");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2045);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2045);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2045);
   v1987 = dword_20D8F60;
   if ( dword_20D8F60 > 0 )
   {
     v1730 = 0;
-    v31 = (std::vector<int> *)&v2683;
+    v31 = (std::vector<int> *)v2683;
     v32 = 0;
     do
     {
@@ -12463,10 +12455,10 @@ int sub_940D80(int a1)
       v33 = dword_20D8F50;
       v34 = dword_20D8F50 + v1264;
       v35 = *(uint32_t *)(dword_20D8F50 + v1264 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1859 = v35;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8F50 + v1264 + 20) > 0 )
       {
         v1396 = v31;
@@ -12476,7 +12468,7 @@ int sub_940D80(int a1)
         {
           v38 = *(char **)(*(uint32_t *)(v33 + v1264 + 16) + 4 * v36++);
           g4_std::string::construct_from_cstr(&v2046, v38);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2046);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2046);
           sub_1938B70(&v2046);
           if ( v37 == v36 )
             break;
@@ -12486,9 +12478,9 @@ int sub_940D80(int a1)
         v31 = v1396;
         v34 = dword_20D8F50 + v1264;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1397 = *(uint32_t *)(v34 + 28);
       if ( v1397 > 0 )
       {
@@ -12503,37 +12495,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2431, v31);
-      sub_8DE270(v2430, &v2680, v40);
+      sub_8DE270(v2430, v2680, v40);
       sub_193A2E0(&v2047, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2047, v1859, v2430, (glf::Self **)v2431);
       sub_1938B70(&v2047);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2430);
       if ( v2431[0] != nullptr )
         operator delete(v2431[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v31 != 0 )
         operator delete(*(void **)v31);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v32 = ++v1730;
     }
     while ( v1987 != v1730 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2048, "SpawnGroup_Cop_Drivers");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2048);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2048);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2048);
   v1988 = dword_20D8F40;
   if ( dword_20D8F40 > 0 )
   {
     v1731 = 0;
-    v41 = (std::vector<int> *)&v2683;
+    v41 = (std::vector<int> *)v2683;
     v42 = 0;
     do
     {
@@ -12542,10 +12534,10 @@ int sub_940D80(int a1)
       v43 = dword_20D8F30;
       v44 = dword_20D8F30 + v1265;
       v45 = *(uint32_t *)(dword_20D8F30 + v1265 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1860 = v45;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8F30 + v1265 + 20) > 0 )
       {
         v1398 = v41;
@@ -12555,7 +12547,7 @@ int sub_940D80(int a1)
         {
           v48 = *(char **)(*(uint32_t *)(v43 + v1265 + 16) + 4 * v46++);
           g4_std::string::construct_from_cstr(&v2049, v48);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2049);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2049);
           sub_1938B70(&v2049);
           if ( v47 == v46 )
             break;
@@ -12565,9 +12557,9 @@ int sub_940D80(int a1)
         v41 = v1398;
         v44 = dword_20D8F30 + v1265;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1399 = *(uint32_t *)(v44 + 28);
       if ( v1399 > 0 )
       {
@@ -12582,37 +12574,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2433, v41);
-      sub_8DE270(v2432, &v2680, v50);
+      sub_8DE270(v2432, v2680, v50);
       sub_193A2E0(&v2050, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2050, v1860, v2432, (glf::Self **)v2433);
       sub_1938B70(&v2050);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2432);
       if ( v2433[0] != nullptr )
         operator delete(v2433[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v41 != 0 )
         operator delete(*(void **)v41);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v42 = ++v1731;
     }
     while ( v1988 != v1731 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2051, "SpawnGroup_Military_Drivers");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2051);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2051);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2051);
   v1989 = dword_20D8F20;
   if ( dword_20D8F20 > 0 )
   {
     v1732 = 0;
-    v51 = (std::vector<int> *)&v2683;
+    v51 = (std::vector<int> *)v2683;
     v52 = 0;
     do
     {
@@ -12621,10 +12613,10 @@ int sub_940D80(int a1)
       v53 = dword_20D8F10;
       v54 = dword_20D8F10 + v1266;
       v55 = *(uint32_t *)(dword_20D8F10 + v1266 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1861 = v55;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8F10 + v1266 + 20) > 0 )
       {
         v1400 = v51;
@@ -12634,7 +12626,7 @@ int sub_940D80(int a1)
         {
           v58 = *(char **)(*(uint32_t *)(v53 + v1266 + 16) + 4 * v56++);
           g4_std::string::construct_from_cstr(&v2052, v58);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2052);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2052);
           sub_1938B70(&v2052);
           if ( v57 == v56 )
             break;
@@ -12644,9 +12636,9 @@ int sub_940D80(int a1)
         v51 = v1400;
         v54 = dword_20D8F10 + v1266;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1401 = *(uint32_t *)(v54 + 28);
       if ( v1401 > 0 )
       {
@@ -12661,37 +12653,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2435, v51);
-      sub_8DE270(v2434, &v2680, v60);
+      sub_8DE270(v2434, v2680, v60);
       sub_193A2E0(&v2053, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2053, v1861, v2434, (glf::Self **)v2435);
       sub_1938B70(&v2053);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2434);
       if ( v2435[0] != nullptr )
         operator delete(v2435[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v51 != 0 )
         operator delete(*(void **)v51);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v52 = ++v1732;
     }
     while ( v1989 != v1732 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2054, "SpawnGroup_CopPilot");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2054);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2054);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2054);
   v1990 = dword_20D8F00;
   if ( dword_20D8F00 > 0 )
   {
     v1733 = 0;
-    v61 = (std::vector<int> *)&v2683;
+    v61 = (std::vector<int> *)v2683;
     v62 = 0;
     do
     {
@@ -12700,10 +12692,10 @@ int sub_940D80(int a1)
       v63 = dword_20D8EF0;
       v64 = dword_20D8EF0 + v1267;
       v65 = *(uint32_t *)(dword_20D8EF0 + v1267 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1862 = v65;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8EF0 + v1267 + 20) > 0 )
       {
         v1402 = v61;
@@ -12713,7 +12705,7 @@ int sub_940D80(int a1)
         {
           v68 = *(char **)(*(uint32_t *)(v63 + v1267 + 16) + 4 * v66++);
           g4_std::string::construct_from_cstr(&v2055, v68);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2055);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2055);
           sub_1938B70(&v2055);
           if ( v67 == v66 )
             break;
@@ -12723,9 +12715,9 @@ int sub_940D80(int a1)
         v61 = v1402;
         v64 = dword_20D8EF0 + v1267;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1403 = *(uint32_t *)(v64 + 28);
       if ( v1403 > 0 )
       {
@@ -12740,37 +12732,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2437, v61);
-      sub_8DE270(v2436, &v2680, v70);
+      sub_8DE270(v2436, v2680, v70);
       sub_193A2E0(&v2056, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2056, v1862, v2436, (glf::Self **)v2437);
       sub_1938B70(&v2056);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2436);
       if ( v2437[0] != nullptr )
         operator delete(v2437[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v61 != 0 )
         operator delete(*(void **)v61);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v62 = ++v1733;
     }
     while ( v1990 != v1733 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2057, "SpawnGroup_MilitaryPilots");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2057);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2057);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2057);
   v1991 = dword_20D8EE0;
   if ( dword_20D8EE0 > 0 )
   {
     v1734 = 0;
-    v71 = (std::vector<int> *)&v2683;
+    v71 = (std::vector<int> *)v2683;
     v72 = 0;
     do
     {
@@ -12779,10 +12771,10 @@ int sub_940D80(int a1)
       v73 = dword_20D8ED0;
       v74 = dword_20D8ED0 + v1268;
       v75 = *(uint32_t *)(dword_20D8ED0 + v1268 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1863 = v75;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8ED0 + v1268 + 20) > 0 )
       {
         v1404 = v71;
@@ -12792,7 +12784,7 @@ int sub_940D80(int a1)
         {
           v78 = *(char **)(*(uint32_t *)(v73 + v1268 + 16) + 4 * v76++);
           g4_std::string::construct_from_cstr(&v2058, v78);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2058);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2058);
           sub_1938B70(&v2058);
           if ( v77 == v76 )
             break;
@@ -12802,9 +12794,9 @@ int sub_940D80(int a1)
         v71 = v1404;
         v74 = dword_20D8ED0 + v1268;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1405 = *(uint32_t *)(v74 + 28);
       if ( v1405 > 0 )
       {
@@ -12819,37 +12811,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2439, v71);
-      sub_8DE270(v2438, &v2680, v80);
+      sub_8DE270(v2438, v2680, v80);
       sub_193A2E0(&v2059, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2059, v1863, v2438, (glf::Self **)v2439);
       sub_1938B70(&v2059);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2438);
       if ( v2439[0] != nullptr )
         operator delete(v2439[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v71 != 0 )
         operator delete(*(void **)v71);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v72 = ++v1734;
     }
     while ( v1991 != v1734 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2060, "SpawnGroup_Bike_NPC_Drivers");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2060);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2060);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2060);
   v1992 = dword_20D8EC0;
   if ( dword_20D8EC0 > 0 )
   {
     v1735 = 0;
-    v81 = (std::vector<int> *)&v2683;
+    v81 = (std::vector<int> *)v2683;
     v82 = 0;
     do
     {
@@ -12858,10 +12850,10 @@ int sub_940D80(int a1)
       v83 = dword_20D8EB0;
       v84 = dword_20D8EB0 + v1269;
       v85 = *(uint32_t *)(dword_20D8EB0 + v1269 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1864 = v85;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8EB0 + v1269 + 20) > 0 )
       {
         v1406 = v81;
@@ -12871,7 +12863,7 @@ int sub_940D80(int a1)
         {
           v88 = *(char **)(*(uint32_t *)(v83 + v1269 + 16) + 4 * v86++);
           g4_std::string::construct_from_cstr(&v2061, v88);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2061);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2061);
           sub_1938B70(&v2061);
           if ( v87 == v86 )
             break;
@@ -12881,9 +12873,9 @@ int sub_940D80(int a1)
         v81 = v1406;
         v84 = dword_20D8EB0 + v1269;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1407 = *(uint32_t *)(v84 + 28);
       if ( v1407 > 0 )
       {
@@ -12898,37 +12890,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2441, v81);
-      sub_8DE270(v2440, &v2680, v90);
+      sub_8DE270(v2440, v2680, v90);
       sub_193A2E0(&v2062, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2062, v1864, v2440, (glf::Self **)v2441);
       sub_1938B70(&v2062);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2440);
       if ( v2441[0] != nullptr )
         operator delete(v2441[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v81 != 0 )
         operator delete(*(void **)v81);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v82 = ++v1735;
     }
     while ( v1992 != v1735 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2063, "SpawnGroup_Bike_Drivers");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2063);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2063);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2063);
   v1993 = dword_20D8EA0;
   if ( dword_20D8EA0 > 0 )
   {
     v1736 = 0;
-    v91 = (std::vector<int> *)&v2683;
+    v91 = (std::vector<int> *)v2683;
     v92 = 0;
     do
     {
@@ -12937,10 +12929,10 @@ int sub_940D80(int a1)
       v93 = dword_20D8E90;
       v94 = dword_20D8E90 + v1270;
       v95 = *(uint32_t *)(dword_20D8E90 + v1270 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1865 = v95;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8E90 + v1270 + 20) > 0 )
       {
         v1408 = v91;
@@ -12950,7 +12942,7 @@ int sub_940D80(int a1)
         {
           v98 = *(char **)(*(uint32_t *)(v93 + v1270 + 16) + 4 * v96++);
           g4_std::string::construct_from_cstr(&v2064, v98);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2064);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2064);
           sub_1938B70(&v2064);
           if ( v97 == v96 )
             break;
@@ -12960,9 +12952,9 @@ int sub_940D80(int a1)
         v91 = v1408;
         v94 = dword_20D8E90 + v1270;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1409 = *(uint32_t *)(v94 + 28);
       if ( v1409 > 0 )
       {
@@ -12977,37 +12969,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2443, v91);
-      sub_8DE270(v2442, &v2680, v100);
+      sub_8DE270(v2442, v2680, v100);
       sub_193A2E0(&v2065, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2065, v1865, v2442, (glf::Self **)v2443);
       sub_1938B70(&v2065);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2442);
       if ( v2443[0] != nullptr )
         operator delete(v2443[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v91 != 0 )
         operator delete(*(void **)v91);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v92 = ++v1736;
     }
     while ( v1993 != v1736 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2066, "SpawnGroup_Goon_Drivers");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2066);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2066);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2066);
   v1994 = dword_20D8E40;
   if ( dword_20D8E40 > 0 )
   {
     v1737 = 0;
-    v101 = (std::vector<int> *)&v2683;
+    v101 = (std::vector<int> *)v2683;
     v102 = 0;
     do
     {
@@ -13016,10 +13008,10 @@ int sub_940D80(int a1)
       v103 = dword_20D8E30;
       v104 = dword_20D8E30 + v1271;
       v105 = *(uint32_t *)(dword_20D8E30 + v1271 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1866 = v105;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8E30 + v1271 + 20) > 0 )
       {
         v1410 = v101;
@@ -13029,7 +13021,7 @@ int sub_940D80(int a1)
         {
           v108 = *(char **)(*(uint32_t *)(v103 + v1271 + 16) + 4 * v106++);
           g4_std::string::construct_from_cstr(&v2067, v108);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2067);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2067);
           sub_1938B70(&v2067);
           if ( v107 == v106 )
             break;
@@ -13039,9 +13031,9 @@ int sub_940D80(int a1)
         v101 = v1410;
         v104 = dword_20D8E30 + v1271;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1411 = *(uint32_t *)(v104 + 28);
       if ( v1411 > 0 )
       {
@@ -13056,37 +13048,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2445, v101);
-      sub_8DE270(v2444, &v2680, v110);
+      sub_8DE270(v2444, v2680, v110);
       sub_193A2E0(&v2068, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2068, v1866, v2444, (glf::Self **)v2445);
       sub_1938B70(&v2068);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2444);
       if ( v2445[0] != nullptr )
         operator delete(v2445[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v101 != 0 )
         operator delete(*(void **)v101);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v102 = ++v1737;
     }
     while ( v1994 != v1737 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2069, "SpawnGroup_Thugs_Drivers");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2069);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2069);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2069);
   v1995 = dword_20D8E80;
   if ( dword_20D8E80 > 0 )
   {
     v1738 = 0;
-    v111 = (std::vector<int> *)&v2683;
+    v111 = (std::vector<int> *)v2683;
     v112 = 0;
     do
     {
@@ -13095,10 +13087,10 @@ int sub_940D80(int a1)
       v113 = dword_20D8E70;
       v114 = dword_20D8E70 + v1272;
       v115 = *(uint32_t *)(dword_20D8E70 + v1272 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1867 = v115;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8E70 + v1272 + 20) > 0 )
       {
         v1412 = v111;
@@ -13108,7 +13100,7 @@ int sub_940D80(int a1)
         {
           v118 = *(char **)(*(uint32_t *)(v113 + v1272 + 16) + 4 * v116++);
           g4_std::string::construct_from_cstr(&v2070, v118);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2070);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2070);
           sub_1938B70(&v2070);
           if ( v117 == v116 )
             break;
@@ -13118,9 +13110,9 @@ int sub_940D80(int a1)
         v111 = v1412;
         v114 = dword_20D8E70 + v1272;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1413 = *(uint32_t *)(v114 + 28);
       if ( v1413 > 0 )
       {
@@ -13135,37 +13127,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2447, v111);
-      sub_8DE270(v2446, &v2680, v120);
+      sub_8DE270(v2446, v2680, v120);
       sub_193A2E0(&v2071, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2071, v1867, v2446, (glf::Self **)v2447);
       sub_1938B70(&v2071);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2446);
       if ( v2447[0] != nullptr )
         operator delete(v2447[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v111 != 0 )
         operator delete(*(void **)v111);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v112 = ++v1738;
     }
     while ( v1995 != v1738 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2072, "SpawnGroup_Latino_Drivers");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2072);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2072);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2072);
   v1996 = dword_20D8E20;
   if ( dword_20D8E20 > 0 )
   {
     v1739 = 0;
-    v121 = (std::vector<int> *)&v2683;
+    v121 = (std::vector<int> *)v2683;
     v122 = 0;
     do
     {
@@ -13174,10 +13166,10 @@ int sub_940D80(int a1)
       v123 = dword_20D8E10;
       v124 = dword_20D8E10 + v1273;
       v125 = *(uint32_t *)(dword_20D8E10 + v1273 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1868 = v125;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8E10 + v1273 + 20) > 0 )
       {
         v1414 = v121;
@@ -13187,7 +13179,7 @@ int sub_940D80(int a1)
         {
           v128 = *(char **)(*(uint32_t *)(v123 + v1273 + 16) + 4 * v126++);
           g4_std::string::construct_from_cstr(&v2073, v128);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2073);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2073);
           sub_1938B70(&v2073);
           if ( v127 == v126 )
             break;
@@ -13197,9 +13189,9 @@ int sub_940D80(int a1)
         v121 = v1414;
         v124 = dword_20D8E10 + v1273;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1415 = *(uint32_t *)(v124 + 28);
       if ( v1415 > 0 )
       {
@@ -13214,37 +13206,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2449, v121);
-      sub_8DE270(v2448, &v2680, v130);
+      sub_8DE270(v2448, v2680, v130);
       sub_193A2E0(&v2074, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2074, v1868, v2448, (glf::Self **)v2449);
       sub_1938B70(&v2074);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2448);
       if ( v2449[0] != nullptr )
         operator delete(v2449[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v121 != 0 )
         operator delete(*(void **)v121);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v122 = ++v1739;
     }
     while ( v1996 != v1739 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2075, "SpawnGroup_Generic_Drivers");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2075);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2075);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2075);
   v1997 = dword_20D8E00;
   if ( dword_20D8E00 > 0 )
   {
     v1740 = 0;
-    v131 = (std::vector<int> *)&v2683;
+    v131 = (std::vector<int> *)v2683;
     v132 = 0;
     do
     {
@@ -13253,10 +13245,10 @@ int sub_940D80(int a1)
       v133 = dword_20D8DF0;
       v134 = dword_20D8DF0 + v1274;
       v135 = *(uint32_t *)(dword_20D8DF0 + v1274 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1869 = v135;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8DF0 + v1274 + 20) > 0 )
       {
         v1416 = v131;
@@ -13266,7 +13258,7 @@ int sub_940D80(int a1)
         {
           v138 = *(char **)(*(uint32_t *)(v133 + v1274 + 16) + 4 * v136++);
           g4_std::string::construct_from_cstr(&v2076, v138);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2076);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2076);
           sub_1938B70(&v2076);
           if ( v137 == v136 )
             break;
@@ -13276,9 +13268,9 @@ int sub_940D80(int a1)
         v131 = v1416;
         v134 = dword_20D8DF0 + v1274;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1417 = *(uint32_t *)(v134 + 28);
       if ( v1417 > 0 )
       {
@@ -13293,37 +13285,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2451, v131);
-      sub_8DE270(v2450, &v2680, v140);
+      sub_8DE270(v2450, v2680, v140);
       sub_193A2E0(&v2077, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2077, v1869, v2450, (glf::Self **)v2451);
       sub_1938B70(&v2077);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2450);
       if ( v2451[0] != nullptr )
         operator delete(v2451[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v131 != 0 )
         operator delete(*(void **)v131);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v132 = ++v1740;
     }
     while ( v1997 != v1740 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2078, "SpawnGroup_HighValue_Drivers");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2078);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2078);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2078);
   v1998 = dword_20D8DE0;
   if ( dword_20D8DE0 > 0 )
   {
     v1741 = 0;
-    v141 = (std::vector<int> *)&v2683;
+    v141 = (std::vector<int> *)v2683;
     v142 = 0;
     do
     {
@@ -13332,10 +13324,10 @@ int sub_940D80(int a1)
       v143 = dword_20D8DD0;
       v144 = dword_20D8DD0 + v1275;
       v145 = *(uint32_t *)(dword_20D8DD0 + v1275 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1870 = v145;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8DD0 + v1275 + 20) > 0 )
       {
         v1418 = v141;
@@ -13345,7 +13337,7 @@ int sub_940D80(int a1)
         {
           v148 = *(char **)(*(uint32_t *)(v143 + v1275 + 16) + 4 * v146++);
           g4_std::string::construct_from_cstr(&v2079, v148);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2079);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2079);
           sub_1938B70(&v2079);
           if ( v147 == v146 )
             break;
@@ -13355,9 +13347,9 @@ int sub_940D80(int a1)
         v141 = v1418;
         v144 = dword_20D8DD0 + v1275;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1419 = *(uint32_t *)(v144 + 28);
       if ( v1419 > 0 )
       {
@@ -13372,37 +13364,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2453, v141);
-      sub_8DE270(v2452, &v2680, v150);
+      sub_8DE270(v2452, v2680, v150);
       sub_193A2E0(&v2080, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2080, v1870, v2452, (glf::Self **)v2453);
       sub_1938B70(&v2080);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2452);
       if ( v2453[0] != nullptr )
         operator delete(v2453[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v141 != 0 )
         operator delete(*(void **)v141);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v142 = ++v1741;
     }
     while ( v1998 != v1741 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2081, "SpawnGroup_HighValue_Drivers_Suitcase");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2081);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2081);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2081);
   v1999 = dword_20D8DC0;
   if ( dword_20D8DC0 > 0 )
   {
     v1742 = 0;
-    v151 = (std::vector<int> *)&v2683;
+    v151 = (std::vector<int> *)v2683;
     v152 = 0;
     do
     {
@@ -13411,10 +13403,10 @@ int sub_940D80(int a1)
       v153 = dword_20D8DB0;
       v154 = dword_20D8DB0 + v1276;
       v155 = *(uint32_t *)(dword_20D8DB0 + v1276 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1871 = v155;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8DB0 + v1276 + 20) > 0 )
       {
         v1420 = v151;
@@ -13424,7 +13416,7 @@ int sub_940D80(int a1)
         {
           v158 = *(char **)(*(uint32_t *)(v153 + v1276 + 16) + 4 * v156++);
           g4_std::string::construct_from_cstr(&v2082, v158);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2082);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2082);
           sub_1938B70(&v2082);
           if ( v157 == v156 )
             break;
@@ -13434,9 +13426,9 @@ int sub_940D80(int a1)
         v151 = v1420;
         v154 = dword_20D8DB0 + v1276;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1421 = *(uint32_t *)(v154 + 28);
       if ( v1421 > 0 )
       {
@@ -13451,37 +13443,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2455, v151);
-      sub_8DE270(v2454, &v2680, v160);
+      sub_8DE270(v2454, v2680, v160);
       sub_193A2E0(&v2083, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2083, v1871, v2454, (glf::Self **)v2455);
       sub_1938B70(&v2083);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2454);
       if ( v2455[0] != nullptr )
         operator delete(v2455[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v151 != 0 )
         operator delete(*(void **)v151);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v152 = ++v1742;
     }
     while ( v1999 != v1742 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2084, "SpawnGroup_HighValue_Drivers_Clothing");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2084);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2084);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2084);
   v2000 = dword_20D8DA0;
   if ( dword_20D8DA0 > 0 )
   {
     v1743 = 0;
-    v161 = (std::vector<int> *)&v2683;
+    v161 = (std::vector<int> *)v2683;
     v162 = 0;
     do
     {
@@ -13490,10 +13482,10 @@ int sub_940D80(int a1)
       v163 = dword_20D8D90;
       v164 = dword_20D8D90 + v1277;
       v165 = *(uint32_t *)(dword_20D8D90 + v1277 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1872 = v165;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8D90 + v1277 + 20) > 0 )
       {
         v1422 = v161;
@@ -13503,7 +13495,7 @@ int sub_940D80(int a1)
         {
           v168 = *(char **)(*(uint32_t *)(v163 + v1277 + 16) + 4 * v166++);
           g4_std::string::construct_from_cstr(&v2085, v168);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2085);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2085);
           sub_1938B70(&v2085);
           if ( v167 == v166 )
             break;
@@ -13513,9 +13505,9 @@ int sub_940D80(int a1)
         v161 = v1422;
         v164 = dword_20D8D90 + v1277;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1423 = *(uint32_t *)(v164 + 28);
       if ( v1423 > 0 )
       {
@@ -13530,37 +13522,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2457, v161);
-      sub_8DE270(v2456, &v2680, v170);
+      sub_8DE270(v2456, v2680, v170);
       sub_193A2E0(&v2086, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2086, v1872, v2456, (glf::Self **)v2457);
       sub_1938B70(&v2086);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2456);
       if ( v2457[0] != nullptr )
         operator delete(v2457[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v161 != 0 )
         operator delete(*(void **)v161);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v162 = ++v1743;
     }
     while ( v2000 != v1743 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2087, "SpawnGroup_HighValue_Drivers_Weapon");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2087);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2087);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2087);
   v2001 = dword_20D8D80;
   if ( dword_20D8D80 > 0 )
   {
     v1744 = 0;
-    v171 = (std::vector<int> *)&v2683;
+    v171 = (std::vector<int> *)v2683;
     v172 = 0;
     do
     {
@@ -13569,10 +13561,10 @@ int sub_940D80(int a1)
       v173 = dword_20D8D70;
       v174 = dword_20D8D70 + v1278;
       v175 = *(uint32_t *)(dword_20D8D70 + v1278 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1873 = v175;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8D70 + v1278 + 20) > 0 )
       {
         v1424 = v171;
@@ -13582,7 +13574,7 @@ int sub_940D80(int a1)
         {
           v178 = *(char **)(*(uint32_t *)(v173 + v1278 + 16) + 4 * v176++);
           g4_std::string::construct_from_cstr(&v2088, v178);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2088);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2088);
           sub_1938B70(&v2088);
           if ( v177 == v176 )
             break;
@@ -13592,9 +13584,9 @@ int sub_940D80(int a1)
         v171 = v1424;
         v174 = dword_20D8D70 + v1278;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1425 = *(uint32_t *)(v174 + 28);
       if ( v1425 > 0 )
       {
@@ -13609,37 +13601,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2459, v171);
-      sub_8DE270(v2458, &v2680, v180);
+      sub_8DE270(v2458, v2680, v180);
       sub_193A2E0(&v2089, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2089, v1873, v2458, (glf::Self **)v2459);
       sub_1938B70(&v2089);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2458);
       if ( v2459[0] != nullptr )
         operator delete(v2459[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v171 != 0 )
         operator delete(*(void **)v171);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v172 = ++v1744;
     }
     while ( v2001 != v1744 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2090, "SpawnGroup_HighValue_Drivers_Vehicle");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2090);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2090);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2090);
   v2002 = dword_20D8D60;
   if ( dword_20D8D60 > 0 )
   {
     v1745 = 0;
-    v181 = (std::vector<int> *)&v2683;
+    v181 = (std::vector<int> *)v2683;
     v182 = 0;
     do
     {
@@ -13648,10 +13640,10 @@ int sub_940D80(int a1)
       v183 = dword_20D8D50;
       v184 = dword_20D8D50 + v1279;
       v185 = *(uint32_t *)(dword_20D8D50 + v1279 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1874 = v185;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8D50 + v1279 + 20) > 0 )
       {
         v1426 = v181;
@@ -13661,7 +13653,7 @@ int sub_940D80(int a1)
         {
           v188 = *(char **)(*(uint32_t *)(v183 + v1279 + 16) + 4 * v186++);
           g4_std::string::construct_from_cstr(&v2091, v188);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2091);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2091);
           sub_1938B70(&v2091);
           if ( v187 == v186 )
             break;
@@ -13671,9 +13663,9 @@ int sub_940D80(int a1)
         v181 = v1426;
         v184 = dword_20D8D50 + v1279;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1427 = *(uint32_t *)(v184 + 28);
       if ( v1427 > 0 )
       {
@@ -13688,37 +13680,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2461, v181);
-      sub_8DE270(v2460, &v2680, v190);
+      sub_8DE270(v2460, v2680, v190);
       sub_193A2E0(&v2092, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2092, v1874, v2460, (glf::Self **)v2461);
       sub_1938B70(&v2092);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2460);
       if ( v2461[0] != nullptr )
         operator delete(v2461[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v181 != 0 )
         operator delete(*(void **)v181);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v182 = ++v1745;
     }
     while ( v2002 != v1745 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2093, "SpawnGroup_Casino");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2093);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2093);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2093);
   v2003 = dword_20D8CE0;
   if ( dword_20D8CE0 > 0 )
   {
     v1746 = 0;
-    v191 = (std::vector<int> *)&v2683;
+    v191 = (std::vector<int> *)v2683;
     v192 = 0;
     do
     {
@@ -13727,10 +13719,10 @@ int sub_940D80(int a1)
       v193 = dword_20D8CD0;
       v194 = dword_20D8CD0 + v1280;
       v195 = *(uint32_t *)(dword_20D8CD0 + v1280 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1875 = v195;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8CD0 + v1280 + 20) > 0 )
       {
         v1428 = v191;
@@ -13740,7 +13732,7 @@ int sub_940D80(int a1)
         {
           v198 = *(char **)(*(uint32_t *)(v193 + v1280 + 16) + 4 * v196++);
           g4_std::string::construct_from_cstr(&v2094, v198);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2094);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2094);
           sub_1938B70(&v2094);
           if ( v197 == v196 )
             break;
@@ -13750,9 +13742,9 @@ int sub_940D80(int a1)
         v191 = v1428;
         v194 = dword_20D8CD0 + v1280;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1429 = *(uint32_t *)(v194 + 28);
       if ( v1429 > 0 )
       {
@@ -13767,37 +13759,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2463, v191);
-      sub_8DE270(v2462, &v2680, v200);
+      sub_8DE270(v2462, v2680, v200);
       sub_193A2E0(&v2095, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2095, v1875, v2462, (glf::Self **)v2463);
       sub_1938B70(&v2095);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2462);
       if ( v2463[0] != nullptr )
         operator delete(v2463[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v191 != 0 )
         operator delete(*(void **)v191);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v192 = ++v1746;
     }
     while ( v2003 != v1746 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2096, "SpawnGroup_NightClub");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2096);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2096);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2096);
   v2004 = dword_20D8C80;
   if ( dword_20D8C80 > 0 )
   {
     v1747 = 0;
-    v201 = (std::vector<int> *)&v2683;
+    v201 = (std::vector<int> *)v2683;
     v202 = 0;
     do
     {
@@ -13806,10 +13798,10 @@ int sub_940D80(int a1)
       v203 = dword_20D8C70;
       v204 = dword_20D8C70 + v1281;
       v205 = *(uint32_t *)(dword_20D8C70 + v1281 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1876 = v205;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8C70 + v1281 + 20) > 0 )
       {
         v1430 = v201;
@@ -13819,7 +13811,7 @@ int sub_940D80(int a1)
         {
           v208 = *(char **)(*(uint32_t *)(v203 + v1281 + 16) + 4 * v206++);
           g4_std::string::construct_from_cstr(&v2097, v208);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2097);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2097);
           sub_1938B70(&v2097);
           if ( v207 == v206 )
             break;
@@ -13829,9 +13821,9 @@ int sub_940D80(int a1)
         v201 = v1430;
         v204 = dword_20D8C70 + v1281;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1431 = *(uint32_t *)(v204 + 28);
       if ( v1431 > 0 )
       {
@@ -13846,37 +13838,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2465, v201);
-      sub_8DE270(v2464, &v2680, v210);
+      sub_8DE270(v2464, v2680, v210);
       sub_193A2E0(&v2098, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2098, v1876, v2464, (glf::Self **)v2465);
       sub_1938B70(&v2098);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2464);
       if ( v2465[0] != nullptr )
         operator delete(v2465[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v201 != 0 )
         operator delete(*(void **)v201);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v202 = ++v1747;
     }
     while ( v2004 != v1747 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2099, "SpawnGroup_NightClubDancer");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2099);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2099);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2099);
   v2005 = dword_20D8C60;
   if ( dword_20D8C60 > 0 )
   {
     v1748 = 0;
-    v211 = (std::vector<int> *)&v2683;
+    v211 = (std::vector<int> *)v2683;
     v212 = 0;
     do
     {
@@ -13885,10 +13877,10 @@ int sub_940D80(int a1)
       v213 = dword_20D8C50;
       v214 = dword_20D8C50 + v1282;
       v215 = *(uint32_t *)(dword_20D8C50 + v1282 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1877 = v215;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8C50 + v1282 + 20) > 0 )
       {
         v1432 = v211;
@@ -13898,7 +13890,7 @@ int sub_940D80(int a1)
         {
           v218 = *(char **)(*(uint32_t *)(v213 + v1282 + 16) + 4 * v216++);
           g4_std::string::construct_from_cstr(&v2100, v218);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2100);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2100);
           sub_1938B70(&v2100);
           if ( v217 == v216 )
             break;
@@ -13908,9 +13900,9 @@ int sub_940D80(int a1)
         v211 = v1432;
         v214 = dword_20D8C50 + v1282;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1433 = *(uint32_t *)(v214 + 28);
       if ( v1433 > 0 )
       {
@@ -13925,37 +13917,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2467, v211);
-      sub_8DE270(v2466, &v2680, v220);
+      sub_8DE270(v2466, v2680, v220);
       sub_193A2E0(&v2101, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2101, v1877, v2466, (glf::Self **)v2467);
       sub_1938B70(&v2101);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2466);
       if ( v2467[0] != nullptr )
         operator delete(v2467[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v211 != 0 )
         operator delete(*(void **)v211);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v212 = ++v1748;
     }
     while ( v2005 != v1748 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2102, "SpawnGroup_StripClub");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2102);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2102);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2102);
   v2006 = dword_20D8C40;
   if ( dword_20D8C40 > 0 )
   {
     v1749 = 0;
-    v221 = (std::vector<int> *)&v2683;
+    v221 = (std::vector<int> *)v2683;
     v222 = 0;
     do
     {
@@ -13964,10 +13956,10 @@ int sub_940D80(int a1)
       v223 = dword_20D8C30;
       v224 = dword_20D8C30 + v1283;
       v225 = *(uint32_t *)(dword_20D8C30 + v1283 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1878 = v225;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8C30 + v1283 + 20) > 0 )
       {
         v1434 = v221;
@@ -13977,7 +13969,7 @@ int sub_940D80(int a1)
         {
           v228 = *(char **)(*(uint32_t *)(v223 + v1283 + 16) + 4 * v226++);
           g4_std::string::construct_from_cstr(&v2103, v228);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2103);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2103);
           sub_1938B70(&v2103);
           if ( v227 == v226 )
             break;
@@ -13987,9 +13979,9 @@ int sub_940D80(int a1)
         v221 = v1434;
         v224 = dword_20D8C30 + v1283;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1435 = *(uint32_t *)(v224 + 28);
       if ( v1435 > 0 )
       {
@@ -14004,37 +13996,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2469, v221);
-      sub_8DE270(v2468, &v2680, v230);
+      sub_8DE270(v2468, v2680, v230);
       sub_193A2E0(&v2104, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2104, v1878, v2468, (glf::Self **)v2469);
       sub_1938B70(&v2104);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2468);
       if ( v2469[0] != nullptr )
         operator delete(v2469[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v221 != 0 )
         operator delete(*(void **)v221);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v222 = ++v1749;
     }
     while ( v2006 != v1749 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2105, "SpawnGroup_StripClubBar");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2105);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2105);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2105);
   v2007 = dword_20D8C20;
   if ( dword_20D8C20 > 0 )
   {
     v1750 = 0;
-    v231 = (std::vector<int> *)&v2683;
+    v231 = (std::vector<int> *)v2683;
     v232 = 0;
     do
     {
@@ -14043,10 +14035,10 @@ int sub_940D80(int a1)
       v233 = dword_20D8C10;
       v234 = dword_20D8C10 + v1284;
       v235 = *(uint32_t *)(dword_20D8C10 + v1284 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1879 = v235;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8C10 + v1284 + 20) > 0 )
       {
         v1436 = v231;
@@ -14056,7 +14048,7 @@ int sub_940D80(int a1)
         {
           v238 = *(char **)(*(uint32_t *)(v233 + v1284 + 16) + 4 * v236++);
           g4_std::string::construct_from_cstr(&v2106, v238);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2106);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2106);
           sub_1938B70(&v2106);
           if ( v237 == v236 )
             break;
@@ -14066,9 +14058,9 @@ int sub_940D80(int a1)
         v231 = v1436;
         v234 = dword_20D8C10 + v1284;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1437 = *(uint32_t *)(v234 + 28);
       if ( v1437 > 0 )
       {
@@ -14083,37 +14075,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2471, v231);
-      sub_8DE270(v2470, &v2680, v240);
+      sub_8DE270(v2470, v2680, v240);
       sub_193A2E0(&v2107, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2107, v1879, v2470, (glf::Self **)v2471);
       sub_1938B70(&v2107);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2470);
       if ( v2471[0] != nullptr )
         operator delete(v2471[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v231 != 0 )
         operator delete(*(void **)v231);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v232 = ++v1750;
     }
     while ( v2007 != v1750 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2108, "SpawnGroup_StripClub_VIP");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2108);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2108);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2108);
   v2008 = dword_20D8C00;
   if ( dword_20D8C00 > 0 )
   {
     v1751 = 0;
-    v241 = (std::vector<int> *)&v2683;
+    v241 = (std::vector<int> *)v2683;
     v242 = 0;
     do
     {
@@ -14122,10 +14114,10 @@ int sub_940D80(int a1)
       v243 = dword_20D8BF0;
       v244 = dword_20D8BF0 + v1285;
       v245 = *(uint32_t *)(dword_20D8BF0 + v1285 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1880 = v245;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8BF0 + v1285 + 20) > 0 )
       {
         v1438 = v241;
@@ -14135,7 +14127,7 @@ int sub_940D80(int a1)
         {
           v248 = *(char **)(*(uint32_t *)(v243 + v1285 + 16) + 4 * v246++);
           g4_std::string::construct_from_cstr(&v2109, v248);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2109);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2109);
           sub_1938B70(&v2109);
           if ( v247 == v246 )
             break;
@@ -14145,9 +14137,9 @@ int sub_940D80(int a1)
         v241 = v1438;
         v244 = dword_20D8BF0 + v1285;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1439 = *(uint32_t *)(v244 + 28);
       if ( v1439 > 0 )
       {
@@ -14162,37 +14154,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2473, v241);
-      sub_8DE270(v2472, &v2680, v250);
+      sub_8DE270(v2472, v2680, v250);
       sub_193A2E0(&v2110, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2110, v1880, v2472, (glf::Self **)v2473);
       sub_1938B70(&v2110);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2472);
       if ( v2473[0] != nullptr )
         operator delete(v2473[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v241 != 0 )
         operator delete(*(void **)v241);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v242 = ++v1751;
     }
     while ( v2008 != v1751 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2111, "SpawnGroup_Diner");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2111);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2111);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2111);
   v2009 = dword_20D8CA0;
   if ( dword_20D8CA0 > 0 )
   {
     v1752 = 0;
-    v251 = (std::vector<int> *)&v2683;
+    v251 = (std::vector<int> *)v2683;
     v252 = 0;
     do
     {
@@ -14201,10 +14193,10 @@ int sub_940D80(int a1)
       v253 = dword_20D8C90;
       v254 = dword_20D8C90 + v1286;
       v255 = *(uint32_t *)(dword_20D8C90 + v1286 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1881 = v255;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8C90 + v1286 + 20) > 0 )
       {
         v1440 = v251;
@@ -14214,7 +14206,7 @@ int sub_940D80(int a1)
         {
           v258 = *(char **)(*(uint32_t *)(v253 + v1286 + 16) + 4 * v256++);
           g4_std::string::construct_from_cstr(&v2112, v258);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2112);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2112);
           sub_1938B70(&v2112);
           if ( v257 == v256 )
             break;
@@ -14224,9 +14216,9 @@ int sub_940D80(int a1)
         v251 = v1440;
         v254 = dword_20D8C90 + v1286;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1441 = *(uint32_t *)(v254 + 28);
       if ( v1441 > 0 )
       {
@@ -14241,37 +14233,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2475, v251);
-      sub_8DE270(v2474, &v2680, v260);
+      sub_8DE270(v2474, v2680, v260);
       sub_193A2E0(&v2113, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2113, v1881, v2474, (glf::Self **)v2475);
       sub_1938B70(&v2113);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2474);
       if ( v2475[0] != nullptr )
         operator delete(v2475[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v251 != 0 )
         operator delete(*(void **)v251);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v252 = ++v1752;
     }
     while ( v2009 != v1752 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2114, "SpawnGroup_Swimmers");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2114);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2114);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2114);
   v2010 = dword_20D8A20;
   if ( dword_20D8A20 > 0 )
   {
     v1753 = 0;
-    v261 = (std::vector<int> *)&v2683;
+    v261 = (std::vector<int> *)v2683;
     v262 = 0;
     do
     {
@@ -14280,10 +14272,10 @@ int sub_940D80(int a1)
       v263 = dword_20D8A10;
       v264 = dword_20D8A10 + v1287;
       v265 = *(uint32_t *)(dword_20D8A10 + v1287 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1882 = v265;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8A10 + v1287 + 20) > 0 )
       {
         v1442 = v261;
@@ -14293,7 +14285,7 @@ int sub_940D80(int a1)
         {
           v268 = *(char **)(*(uint32_t *)(v263 + v1287 + 16) + 4 * v266++);
           g4_std::string::construct_from_cstr(&v2115, v268);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2115);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2115);
           sub_1938B70(&v2115);
           if ( v267 == v266 )
             break;
@@ -14303,9 +14295,9 @@ int sub_940D80(int a1)
         v261 = v1442;
         v264 = dword_20D8A10 + v1287;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1443 = *(uint32_t *)(v264 + 28);
       if ( v1443 > 0 )
       {
@@ -14320,37 +14312,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2477, v261);
-      sub_8DE270(v2476, &v2680, v270);
+      sub_8DE270(v2476, v2680, v270);
       sub_193A2E0(&v2116, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2116, v1882, v2476, (glf::Self **)v2477);
       sub_1938B70(&v2116);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2476);
       if ( v2477[0] != nullptr )
         operator delete(v2477[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v261 != 0 )
         operator delete(*(void **)v261);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v262 = ++v1753;
     }
     while ( v2010 != v1753 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2117, "SpawnGroup_Airport");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2117);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2117);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2117);
   v2011 = dword_20D8B60;
   if ( dword_20D8B60 > 0 )
   {
     v1754 = 0;
-    v271 = (std::vector<int> *)&v2683;
+    v271 = (std::vector<int> *)v2683;
     v272 = 0;
     do
     {
@@ -14359,10 +14351,10 @@ int sub_940D80(int a1)
       v273 = dword_20D8B50;
       v274 = dword_20D8B50 + v1288;
       v275 = *(uint32_t *)(dword_20D8B50 + v1288 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1883 = v275;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8B50 + v1288 + 20) > 0 )
       {
         v1444 = v271;
@@ -14372,7 +14364,7 @@ int sub_940D80(int a1)
         {
           v278 = *(char **)(*(uint32_t *)(v273 + v1288 + 16) + 4 * v276++);
           g4_std::string::construct_from_cstr(&v2118, v278);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2118);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2118);
           sub_1938B70(&v2118);
           if ( v277 == v276 )
             break;
@@ -14382,9 +14374,9 @@ int sub_940D80(int a1)
         v271 = v1444;
         v274 = dword_20D8B50 + v1288;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1445 = *(uint32_t *)(v274 + 28);
       if ( v1445 > 0 )
       {
@@ -14399,37 +14391,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2479, v271);
-      sub_8DE270(v2478, &v2680, v280);
+      sub_8DE270(v2478, v2680, v280);
       sub_193A2E0(&v2119, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2119, v1883, v2478, (glf::Self **)v2479);
       sub_1938B70(&v2119);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2478);
       if ( v2479[0] != nullptr )
         operator delete(v2479[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v271 != 0 )
         operator delete(*(void **)v271);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v272 = ++v1754;
     }
     while ( v2011 != v1754 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2120, "SpawnGroup_ArmyBase");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2120);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2120);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2120);
   v2012 = dword_20D8AA0;
   if ( dword_20D8AA0 > 0 )
   {
     v1755 = 0;
-    v281 = (std::vector<int> *)&v2683;
+    v281 = (std::vector<int> *)v2683;
     v282 = 0;
     do
     {
@@ -14438,10 +14430,10 @@ int sub_940D80(int a1)
       v283 = dword_20D8A90;
       v284 = dword_20D8A90 + v1289;
       v285 = *(uint32_t *)(dword_20D8A90 + v1289 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1884 = v285;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8A90 + v1289 + 20) > 0 )
       {
         v1446 = v281;
@@ -14451,7 +14443,7 @@ int sub_940D80(int a1)
         {
           v288 = *(char **)(*(uint32_t *)(v283 + v1289 + 16) + 4 * v286++);
           g4_std::string::construct_from_cstr(&v2121, v288);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2121);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2121);
           sub_1938B70(&v2121);
           if ( v287 == v286 )
             break;
@@ -14461,9 +14453,9 @@ int sub_940D80(int a1)
         v281 = v1446;
         v284 = dword_20D8A90 + v1289;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1447 = *(uint32_t *)(v284 + 28);
       if ( v1447 > 0 )
       {
@@ -14478,37 +14470,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2481, v281);
-      sub_8DE270(v2480, &v2680, v290);
+      sub_8DE270(v2480, v2680, v290);
       sub_193A2E0(&v2122, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2122, v1884, v2480, (glf::Self **)v2481);
       sub_1938B70(&v2122);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2480);
       if ( v2481[0] != nullptr )
         operator delete(v2481[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v281 != 0 )
         operator delete(*(void **)v281);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v282 = ++v1755;
     }
     while ( v2012 != v1755 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2123, "SpawnGroup_Downtown");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2123);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2123);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2123);
   v2013 = dword_20D8B40;
   if ( dword_20D8B40 > 0 )
   {
     v1756 = 0;
-    v291 = (std::vector<int> *)&v2683;
+    v291 = (std::vector<int> *)v2683;
     v292 = 0;
     do
     {
@@ -14517,10 +14509,10 @@ int sub_940D80(int a1)
       v293 = dword_20D8B30;
       v294 = dword_20D8B30 + v1290;
       v295 = *(uint32_t *)(dword_20D8B30 + v1290 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1885 = v295;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8B30 + v1290 + 20) > 0 )
       {
         v1448 = v291;
@@ -14530,7 +14522,7 @@ int sub_940D80(int a1)
         {
           v298 = *(char **)(*(uint32_t *)(v293 + v1290 + 16) + 4 * v296++);
           g4_std::string::construct_from_cstr(&v2124, v298);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2124);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2124);
           sub_1938B70(&v2124);
           if ( v297 == v296 )
             break;
@@ -14540,9 +14532,9 @@ int sub_940D80(int a1)
         v291 = v1448;
         v294 = dword_20D8B30 + v1290;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1449 = *(uint32_t *)(v294 + 28);
       if ( v1449 > 0 )
       {
@@ -14557,37 +14549,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2483, v291);
-      sub_8DE270(v2482, &v2680, v300);
+      sub_8DE270(v2482, v2680, v300);
       sub_193A2E0(&v2125, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2125, v1885, v2482, (glf::Self **)v2483);
       sub_1938B70(&v2125);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2482);
       if ( v2483[0] != nullptr )
         operator delete(v2483[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v291 != 0 )
         operator delete(*(void **)v291);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v292 = ++v1756;
     }
     while ( v2013 != v1756 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2126, "SpawnGroup_Downtown_Fremont");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2126);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2126);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2126);
   v2014 = dword_20D8B20;
   if ( dword_20D8B20 > 0 )
   {
     v1757 = 0;
-    v301 = (std::vector<int> *)&v2683;
+    v301 = (std::vector<int> *)v2683;
     v302 = 0;
     do
     {
@@ -14596,10 +14588,10 @@ int sub_940D80(int a1)
       v303 = dword_20D8B10;
       v304 = dword_20D8B10 + v1291;
       v305 = *(uint32_t *)(dword_20D8B10 + v1291 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1886 = v305;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8B10 + v1291 + 20) > 0 )
       {
         v1450 = v301;
@@ -14609,7 +14601,7 @@ int sub_940D80(int a1)
         {
           v308 = *(char **)(*(uint32_t *)(v303 + v1291 + 16) + 4 * v306++);
           g4_std::string::construct_from_cstr(&v2127, v308);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2127);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2127);
           sub_1938B70(&v2127);
           if ( v307 == v306 )
             break;
@@ -14619,9 +14611,9 @@ int sub_940D80(int a1)
         v301 = v1450;
         v304 = dword_20D8B10 + v1291;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1451 = *(uint32_t *)(v304 + 28);
       if ( v1451 > 0 )
       {
@@ -14636,37 +14628,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2485, v301);
-      sub_8DE270(v2484, &v2680, v310);
+      sub_8DE270(v2484, v2680, v310);
       sub_193A2E0(&v2128, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2128, v1886, v2484, (glf::Self **)v2485);
       sub_1938B70(&v2128);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2484);
       if ( v2485[0] != nullptr )
         operator delete(v2485[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v301 != 0 )
         operator delete(*(void **)v301);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v302 = ++v1757;
     }
     while ( v2014 != v1757 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2129, "SpawnGroup_Construction");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2129);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2129);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2129);
   v2015 = dword_20D8B00;
   if ( dword_20D8B00 > 0 )
   {
     v1758 = 0;
-    v311 = (std::vector<int> *)&v2683;
+    v311 = (std::vector<int> *)v2683;
     v312 = 0;
     do
     {
@@ -14675,10 +14667,10 @@ int sub_940D80(int a1)
       v313 = dword_20D8AF0;
       v314 = dword_20D8AF0 + v1292;
       v315 = *(uint32_t *)(dword_20D8AF0 + v1292 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1887 = v315;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8AF0 + v1292 + 20) > 0 )
       {
         v1452 = v311;
@@ -14688,7 +14680,7 @@ int sub_940D80(int a1)
         {
           v318 = *(char **)(*(uint32_t *)(v313 + v1292 + 16) + 4 * v316++);
           g4_std::string::construct_from_cstr(&v2130, v318);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2130);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2130);
           sub_1938B70(&v2130);
           if ( v317 == v316 )
             break;
@@ -14698,9 +14690,9 @@ int sub_940D80(int a1)
         v311 = v1452;
         v314 = dword_20D8AF0 + v1292;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1453 = *(uint32_t *)(v314 + 28);
       if ( v1453 > 0 )
       {
@@ -14715,37 +14707,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2487, v311);
-      sub_8DE270(v2486, &v2680, v320);
+      sub_8DE270(v2486, v2680, v320);
       sub_193A2E0(&v2131, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2131, v1887, v2486, (glf::Self **)v2487);
       sub_1938B70(&v2131);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2486);
       if ( v2487[0] != nullptr )
         operator delete(v2487[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v311 != 0 )
         operator delete(*(void **)v311);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v312 = ++v1758;
     }
     while ( v2015 != v1758 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2132, "SpawnGroup_Government");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2132);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2132);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2132);
   v2016 = dword_20D8BA0;
   if ( dword_20D8BA0 > 0 )
   {
     v1759 = 0;
-    v321 = (std::vector<int> *)&v2683;
+    v321 = (std::vector<int> *)v2683;
     v322 = 0;
     do
     {
@@ -14754,10 +14746,10 @@ int sub_940D80(int a1)
       v323 = dword_20D8B90;
       v324 = dword_20D8B90 + v1293;
       v325 = *(uint32_t *)(dword_20D8B90 + v1293 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1888 = v325;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8B90 + v1293 + 20) > 0 )
       {
         v1454 = v321;
@@ -14767,7 +14759,7 @@ int sub_940D80(int a1)
         {
           v328 = *(char **)(*(uint32_t *)(v323 + v1293 + 16) + 4 * v326++);
           g4_std::string::construct_from_cstr(&v2133, v328);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2133);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2133);
           sub_1938B70(&v2133);
           if ( v327 == v326 )
             break;
@@ -14777,9 +14769,9 @@ int sub_940D80(int a1)
         v321 = v1454;
         v324 = dword_20D8B90 + v1293;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1455 = *(uint32_t *)(v324 + 28);
       if ( v1455 > 0 )
       {
@@ -14794,37 +14786,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2489, v321);
-      sub_8DE270(v2488, &v2680, v330);
+      sub_8DE270(v2488, v2680, v330);
       sub_193A2E0(&v2134, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2134, v1888, v2488, (glf::Self **)v2489);
       sub_1938B70(&v2134);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2488);
       if ( v2489[0] != nullptr )
         operator delete(v2489[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v321 != 0 )
         operator delete(*(void **)v321);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v322 = ++v1759;
     }
     while ( v2016 != v1759 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2135, "SpawnGroup_Industrial");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2135);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2135);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2135);
   v2017 = dword_20D8AC0;
   if ( dword_20D8AC0 > 0 )
   {
     v1760 = 0;
-    v331 = (std::vector<int> *)&v2683;
+    v331 = (std::vector<int> *)v2683;
     v332 = 0;
     do
     {
@@ -14833,10 +14825,10 @@ int sub_940D80(int a1)
       v333 = dword_20D8AB0;
       v334 = dword_20D8AB0 + v1294;
       v335 = *(uint32_t *)(dword_20D8AB0 + v1294 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1889 = v335;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8AB0 + v1294 + 20) > 0 )
       {
         v1456 = v331;
@@ -14846,7 +14838,7 @@ int sub_940D80(int a1)
         {
           v338 = *(char **)(*(uint32_t *)(v333 + v1294 + 16) + 4 * v336++);
           g4_std::string::construct_from_cstr(&v2136, v338);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2136);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2136);
           sub_1938B70(&v2136);
           if ( v337 == v336 )
             break;
@@ -14856,9 +14848,9 @@ int sub_940D80(int a1)
         v331 = v1456;
         v334 = dword_20D8AB0 + v1294;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1457 = *(uint32_t *)(v334 + 28);
       if ( v1457 > 0 )
       {
@@ -14873,37 +14865,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2491, v331);
-      sub_8DE270(v2490, &v2680, v340);
+      sub_8DE270(v2490, v2680, v340);
       sub_193A2E0(&v2137, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2137, v1889, v2490, (glf::Self **)v2491);
       sub_1938B70(&v2137);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2490);
       if ( v2491[0] != nullptr )
         operator delete(v2491[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v331 != 0 )
         operator delete(*(void **)v331);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v332 = ++v1760;
     }
     while ( v2017 != v1760 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2138, "SpawnGroup_Mine");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2138);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2138);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2138);
   v2018 = dword_20D8A40;
   if ( dword_20D8A40 > 0 )
   {
     v1761 = 0;
-    v341 = (std::vector<int> *)&v2683;
+    v341 = (std::vector<int> *)v2683;
     v342 = 0;
     do
     {
@@ -14912,10 +14904,10 @@ int sub_940D80(int a1)
       v343 = dword_20D8A30;
       v344 = dword_20D8A30 + v1295;
       v345 = *(uint32_t *)(dword_20D8A30 + v1295 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1890 = v345;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8A30 + v1295 + 20) > 0 )
       {
         v1458 = v341;
@@ -14925,7 +14917,7 @@ int sub_940D80(int a1)
         {
           v348 = *(char **)(*(uint32_t *)(v343 + v1295 + 16) + 4 * v346++);
           g4_std::string::construct_from_cstr(&v2139, v348);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2139);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2139);
           sub_1938B70(&v2139);
           if ( v347 == v346 )
             break;
@@ -14935,9 +14927,9 @@ int sub_940D80(int a1)
         v341 = v1458;
         v344 = dword_20D8A30 + v1295;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1459 = *(uint32_t *)(v344 + 28);
       if ( v1459 > 0 )
       {
@@ -14952,37 +14944,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2493, v341);
-      sub_8DE270(v2492, &v2680, v350);
+      sub_8DE270(v2492, v2680, v350);
       sub_193A2E0(&v2140, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2140, v1890, v2492, (glf::Self **)v2493);
       sub_1938B70(&v2140);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2492);
       if ( v2493[0] != nullptr )
         operator delete(v2493[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v341 != 0 )
         operator delete(*(void **)v341);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v342 = ++v1761;
     }
     while ( v2018 != v1761 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2141, "SpawnGroup_PoorResidential");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2141);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2141);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2141);
   v2019 = dword_20D8AE0;
   if ( dword_20D8AE0 > 0 )
   {
     v1762 = 0;
-    v351 = (std::vector<int> *)&v2683;
+    v351 = (std::vector<int> *)v2683;
     v352 = 0;
     do
     {
@@ -14991,10 +14983,10 @@ int sub_940D80(int a1)
       v353 = dword_20D8AD0;
       v354 = dword_20D8AD0 + v1296;
       v355 = *(uint32_t *)(dword_20D8AD0 + v1296 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1891 = v355;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8AD0 + v1296 + 20) > 0 )
       {
         v1460 = v351;
@@ -15004,7 +14996,7 @@ int sub_940D80(int a1)
         {
           v358 = *(char **)(*(uint32_t *)(v353 + v1296 + 16) + 4 * v356++);
           g4_std::string::construct_from_cstr(&v2142, v358);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2142);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2142);
           sub_1938B70(&v2142);
           if ( v357 == v356 )
             break;
@@ -15014,9 +15006,9 @@ int sub_940D80(int a1)
         v351 = v1460;
         v354 = dword_20D8AD0 + v1296;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1461 = *(uint32_t *)(v354 + 28);
       if ( v1461 > 0 )
       {
@@ -15031,37 +15023,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2495, v351);
-      sub_8DE270(v2494, &v2680, v360);
+      sub_8DE270(v2494, v2680, v360);
       sub_193A2E0(&v2143, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2143, v1891, v2494, (glf::Self **)v2495);
       sub_1938B70(&v2143);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2494);
       if ( v2495[0] != nullptr )
         operator delete(v2495[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v351 != 0 )
         operator delete(*(void **)v351);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v352 = ++v1762;
     }
     while ( v2019 != v1762 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2144, "SpawnGroup_RichResidential");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2144);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2144);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2144);
   v2020 = dword_20D8B80;
   if ( dword_20D8B80 > 0 )
   {
     v1763 = 0;
-    v361 = (std::vector<int> *)&v2683;
+    v361 = (std::vector<int> *)v2683;
     v362 = 0;
     do
     {
@@ -15070,10 +15062,10 @@ int sub_940D80(int a1)
       v363 = dword_20D8B70;
       v364 = dword_20D8B70 + v1297;
       v365 = *(uint32_t *)(dword_20D8B70 + v1297 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1892 = v365;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8B70 + v1297 + 20) > 0 )
       {
         v1462 = v361;
@@ -15083,7 +15075,7 @@ int sub_940D80(int a1)
         {
           v368 = *(char **)(*(uint32_t *)(v363 + v1297 + 16) + 4 * v366++);
           g4_std::string::construct_from_cstr(&v2145, v368);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2145);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2145);
           sub_1938B70(&v2145);
           if ( v367 == v366 )
             break;
@@ -15093,9 +15085,9 @@ int sub_940D80(int a1)
         v361 = v1462;
         v364 = dword_20D8B70 + v1297;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1463 = *(uint32_t *)(v364 + 28);
       if ( v1463 > 0 )
       {
@@ -15110,37 +15102,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2497, v361);
-      sub_8DE270(v2496, &v2680, v370);
+      sub_8DE270(v2496, v2680, v370);
       sub_193A2E0(&v2146, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2146, v1892, v2496, (glf::Self **)v2497);
       sub_1938B70(&v2146);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2496);
       if ( v2497[0] != nullptr )
         operator delete(v2497[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v361 != 0 )
         operator delete(*(void **)v361);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v362 = ++v1763;
     }
     while ( v2020 != v1763 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2147, "SpawnGroup_Strip");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2147);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2147);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2147);
   v2021 = dword_20D8BE0;
   if ( dword_20D8BE0 > 0 )
   {
     v1764 = 0;
-    v371 = (std::vector<int> *)&v2683;
+    v371 = (std::vector<int> *)v2683;
     v372 = 0;
     do
     {
@@ -15149,10 +15141,10 @@ int sub_940D80(int a1)
       v373 = dword_20D8BD0;
       v374 = dword_20D8BD0 + v1298;
       v375 = *(uint32_t *)(dword_20D8BD0 + v1298 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1893 = v375;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8BD0 + v1298 + 20) > 0 )
       {
         v1464 = v371;
@@ -15162,7 +15154,7 @@ int sub_940D80(int a1)
         {
           v378 = *(char **)(*(uint32_t *)(v373 + v1298 + 16) + 4 * v376++);
           g4_std::string::construct_from_cstr(&v2148, v378);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2148);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2148);
           sub_1938B70(&v2148);
           if ( v377 == v376 )
             break;
@@ -15172,9 +15164,9 @@ int sub_940D80(int a1)
         v371 = v1464;
         v374 = dword_20D8BD0 + v1298;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1465 = *(uint32_t *)(v374 + 28);
       if ( v1465 > 0 )
       {
@@ -15189,37 +15181,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2499, v371);
-      sub_8DE270(v2498, &v2680, v380);
+      sub_8DE270(v2498, v2680, v380);
       sub_193A2E0(&v2149, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2149, v1893, v2498, (glf::Self **)v2499);
       sub_1938B70(&v2149);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2498);
       if ( v2499[0] != nullptr )
         operator delete(v2499[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v371 != 0 )
         operator delete(*(void **)v371);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v372 = ++v1764;
     }
     while ( v2021 != v1764 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2150, "SpawnGroup_Trailer");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2150);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2150);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2150);
   v2022 = dword_20D8A80;
   if ( dword_20D8A80 > 0 )
   {
     v1765 = 0;
-    v381 = (std::vector<int> *)&v2683;
+    v381 = (std::vector<int> *)v2683;
     v382 = 0;
     do
     {
@@ -15228,10 +15220,10 @@ int sub_940D80(int a1)
       v383 = dword_20D8A70;
       v384 = dword_20D8A70 + v1299;
       v385 = *(uint32_t *)(dword_20D8A70 + v1299 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1894 = v385;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8A70 + v1299 + 20) > 0 )
       {
         v1466 = v381;
@@ -15241,7 +15233,7 @@ int sub_940D80(int a1)
         {
           v388 = *(char **)(*(uint32_t *)(v383 + v1299 + 16) + 4 * v386++);
           g4_std::string::construct_from_cstr(&v2151, v388);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2151);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2151);
           sub_1938B70(&v2151);
           if ( v387 == v386 )
             break;
@@ -15251,9 +15243,9 @@ int sub_940D80(int a1)
         v381 = v1466;
         v384 = dword_20D8A70 + v1299;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1467 = *(uint32_t *)(v384 + 28);
       if ( v1467 > 0 )
       {
@@ -15268,37 +15260,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2501, v381);
-      sub_8DE270(v2500, &v2680, v390);
+      sub_8DE270(v2500, v2680, v390);
       sub_193A2E0(&v2152, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2152, v1894, v2500, (glf::Self **)v2501);
       sub_1938B70(&v2152);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2500);
       if ( v2501[0] != nullptr )
         operator delete(v2501[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v381 != 0 )
         operator delete(*(void **)v381);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v382 = ++v1765;
     }
     while ( v2022 != v1765 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2153, "SpawnGroup_UberDam");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2153);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2153);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2153);
   v2023 = dword_20D8A60;
   if ( dword_20D8A60 > 0 )
   {
     v1766 = 0;
-    v391 = (std::vector<int> *)&v2683;
+    v391 = (std::vector<int> *)v2683;
     v392 = 0;
     do
     {
@@ -15307,10 +15299,10 @@ int sub_940D80(int a1)
       v393 = dword_20D8A50;
       v394 = dword_20D8A50 + v1300;
       v395 = *(uint32_t *)(dword_20D8A50 + v1300 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1895 = v395;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8A50 + v1300 + 20) > 0 )
       {
         v1468 = v391;
@@ -15320,7 +15312,7 @@ int sub_940D80(int a1)
         {
           v398 = *(char **)(*(uint32_t *)(v393 + v1300 + 16) + 4 * v396++);
           g4_std::string::construct_from_cstr(&v2154, v398);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2154);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2154);
           sub_1938B70(&v2154);
           if ( v397 == v396 )
             break;
@@ -15330,9 +15322,9 @@ int sub_940D80(int a1)
         v391 = v1468;
         v394 = dword_20D8A50 + v1300;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1469 = *(uint32_t *)(v394 + 28);
       if ( v1469 > 0 )
       {
@@ -15347,37 +15339,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2503, v391);
-      sub_8DE270(v2502, &v2680, v400);
+      sub_8DE270(v2502, v2680, v400);
       sub_193A2E0(&v2155, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2155, v1895, v2502, (glf::Self **)v2503);
       sub_1938B70(&v2155);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2502);
       if ( v2503[0] != nullptr )
         operator delete(v2503[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v391 != 0 )
         operator delete(*(void **)v391);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v392 = ++v1766;
     }
     while ( v2023 != v1766 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2156, "SpawnGroup_VehicleFPP");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2156);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2156);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2156);
   v2024 = dword_20D86E0;
   if ( dword_20D86E0 > 0 )
   {
     v1767 = 0;
-    v401 = (std::vector<int> *)&v2683;
+    v401 = (std::vector<int> *)v2683;
     v402 = 0;
     do
     {
@@ -15386,10 +15378,10 @@ int sub_940D80(int a1)
       v403 = dword_20D86D0;
       v404 = dword_20D86D0 + v1301;
       v405 = *(uint32_t *)(dword_20D86D0 + v1301 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1896 = v405;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D86D0 + v1301 + 20) > 0 )
       {
         v1470 = v401;
@@ -15399,7 +15391,7 @@ int sub_940D80(int a1)
         {
           v408 = *(char **)(*(uint32_t *)(v403 + v1301 + 16) + 4 * v406++);
           g4_std::string::construct_from_cstr(&v2157, v408);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2157);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2157);
           sub_1938B70(&v2157);
           if ( v407 == v406 )
             break;
@@ -15409,9 +15401,9 @@ int sub_940D80(int a1)
         v401 = v1470;
         v404 = dword_20D86D0 + v1301;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1471 = *(uint32_t *)(v404 + 28);
       if ( v1471 > 0 )
       {
@@ -15426,37 +15418,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2505, v401);
-      sub_8DE270(v2504, &v2680, v410);
+      sub_8DE270(v2504, v2680, v410);
       sub_193A2E0(&v2158, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2158, v1896, v2504, (glf::Self **)v2505);
       sub_1938B70(&v2158);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2504);
       if ( v2505[0] != nullptr )
         operator delete(v2505[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v401 != 0 )
         operator delete(*(void **)v401);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v402 = ++v1767;
     }
     while ( v2024 != v1767 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2159, "SpawnGroup_VehicleAirport");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2159);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2159);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2159);
   v2025 = dword_20D86C0;
   if ( dword_20D86C0 > 0 )
   {
     v1768 = 0;
-    v411 = (std::vector<int> *)&v2683;
+    v411 = (std::vector<int> *)v2683;
     v412 = 0;
     do
     {
@@ -15465,10 +15457,10 @@ int sub_940D80(int a1)
       v413 = dword_20D86B0;
       v414 = dword_20D86B0 + v1302;
       v415 = *(uint32_t *)(dword_20D86B0 + v1302 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1897 = v415;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D86B0 + v1302 + 20) > 0 )
       {
         v1472 = v411;
@@ -15478,7 +15470,7 @@ int sub_940D80(int a1)
         {
           v418 = *(char **)(*(uint32_t *)(v413 + v1302 + 16) + 4 * v416++);
           g4_std::string::construct_from_cstr(&v2160, v418);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2160);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2160);
           sub_1938B70(&v2160);
           if ( v417 == v416 )
             break;
@@ -15488,9 +15480,9 @@ int sub_940D80(int a1)
         v411 = v1472;
         v414 = dword_20D86B0 + v1302;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1473 = *(uint32_t *)(v414 + 28);
       if ( v1473 > 0 )
       {
@@ -15505,37 +15497,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2507, v411);
-      sub_8DE270(v2506, &v2680, v420);
+      sub_8DE270(v2506, v2680, v420);
       sub_193A2E0(&v2161, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2161, v1897, v2506, (glf::Self **)v2507);
       sub_1938B70(&v2161);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2506);
       if ( v2507[0] != nullptr )
         operator delete(v2507[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v411 != 0 )
         operator delete(*(void **)v411);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v412 = ++v1768;
     }
     while ( v2025 != v1768 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2162, "SpawnGroup_VehicleArmybase");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2162);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2162);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2162);
   v2026 = dword_20D86A0;
   if ( dword_20D86A0 > 0 )
   {
     v1769 = 0;
-    v421 = (std::vector<int> *)&v2683;
+    v421 = (std::vector<int> *)v2683;
     v422 = 0;
     do
     {
@@ -15544,10 +15536,10 @@ int sub_940D80(int a1)
       v423 = dword_20D8690;
       v424 = dword_20D8690 + v1303;
       v425 = *(uint32_t *)(dword_20D8690 + v1303 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1898 = v425;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8690 + v1303 + 20) > 0 )
       {
         v1474 = v421;
@@ -15557,7 +15549,7 @@ int sub_940D80(int a1)
         {
           v428 = *(char **)(*(uint32_t *)(v423 + v1303 + 16) + 4 * v426++);
           g4_std::string::construct_from_cstr(&v2163, v428);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2163);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2163);
           sub_1938B70(&v2163);
           if ( v427 == v426 )
             break;
@@ -15567,9 +15559,9 @@ int sub_940D80(int a1)
         v421 = v1474;
         v424 = dword_20D8690 + v1303;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1475 = *(uint32_t *)(v424 + 28);
       if ( v1475 > 0 )
       {
@@ -15584,37 +15576,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2509, v421);
-      sub_8DE270(v2508, &v2680, v430);
+      sub_8DE270(v2508, v2680, v430);
       sub_193A2E0(&v2164, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2164, v1898, v2508, (glf::Self **)v2509);
       sub_1938B70(&v2164);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2508);
       if ( v2509[0] != nullptr )
         operator delete(v2509[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v421 != 0 )
         operator delete(*(void **)v421);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v422 = ++v1769;
     }
     while ( v2026 != v1769 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2165, "SpawnGroup_VehicleConstruction");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2165);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2165);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2165);
   v2027 = dword_20D8680;
   if ( dword_20D8680 > 0 )
   {
     v1770 = 0;
-    v431 = (std::vector<int> *)&v2683;
+    v431 = (std::vector<int> *)v2683;
     v432 = 0;
     do
     {
@@ -15623,10 +15615,10 @@ int sub_940D80(int a1)
       v433 = dword_20D8670;
       v434 = dword_20D8670 + v1304;
       v435 = *(uint32_t *)(dword_20D8670 + v1304 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1899 = v435;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8670 + v1304 + 20) > 0 )
       {
         v1476 = v431;
@@ -15636,7 +15628,7 @@ int sub_940D80(int a1)
         {
           v438 = *(char **)(*(uint32_t *)(v433 + v1304 + 16) + 4 * v436++);
           g4_std::string::construct_from_cstr(&v2166, v438);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2166);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2166);
           sub_1938B70(&v2166);
           if ( v437 == v436 )
             break;
@@ -15646,9 +15638,9 @@ int sub_940D80(int a1)
         v431 = v1476;
         v434 = dword_20D8670 + v1304;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1477 = *(uint32_t *)(v434 + 28);
       if ( v1477 > 0 )
       {
@@ -15663,37 +15655,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2511, v431);
-      sub_8DE270(v2510, &v2680, v440);
+      sub_8DE270(v2510, v2680, v440);
       sub_193A2E0(&v2167, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2167, v1899, v2510, (glf::Self **)v2511);
       sub_1938B70(&v2167);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2510);
       if ( v2511[0] != nullptr )
         operator delete(v2511[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v431 != 0 )
         operator delete(*(void **)v431);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v432 = ++v1770;
     }
     while ( v2027 != v1770 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2168, "SpawnGroup_VehicleDesert");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2168);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2168);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2168);
   v2028 = dword_20D8660;
   if ( dword_20D8660 > 0 )
   {
     v1771 = 0;
-    v441 = (std::vector<int> *)&v2683;
+    v441 = (std::vector<int> *)v2683;
     v442 = 0;
     do
     {
@@ -15702,10 +15694,10 @@ int sub_940D80(int a1)
       v443 = dword_20D8650;
       v444 = dword_20D8650 + v1305;
       v445 = *(uint32_t *)(dword_20D8650 + v1305 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1900 = v445;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8650 + v1305 + 20) > 0 )
       {
         v1478 = v441;
@@ -15715,7 +15707,7 @@ int sub_940D80(int a1)
         {
           v448 = *(char **)(*(uint32_t *)(v443 + v1305 + 16) + 4 * v446++);
           g4_std::string::construct_from_cstr(&v2169, v448);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2169);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2169);
           sub_1938B70(&v2169);
           if ( v447 == v446 )
             break;
@@ -15725,9 +15717,9 @@ int sub_940D80(int a1)
         v441 = v1478;
         v444 = dword_20D8650 + v1305;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1479 = *(uint32_t *)(v444 + 28);
       if ( v1479 > 0 )
       {
@@ -15742,37 +15734,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2513, v441);
-      sub_8DE270(v2512, &v2680, v450);
+      sub_8DE270(v2512, v2680, v450);
       sub_193A2E0(&v2170, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2170, v1900, v2512, (glf::Self **)v2513);
       sub_1938B70(&v2170);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2512);
       if ( v2513[0] != nullptr )
         operator delete(v2513[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v441 != 0 )
         operator delete(*(void **)v441);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v442 = ++v1771;
     }
     while ( v2028 != v1771 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2171, "SpawnGroup_VehicleDowntown");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2171);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2171);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2171);
   v2029 = dword_20D8640;
   if ( dword_20D8640 > 0 )
   {
     v1772 = 0;
-    v451 = (std::vector<int> *)&v2683;
+    v451 = (std::vector<int> *)v2683;
     v452 = 0;
     do
     {
@@ -15781,10 +15773,10 @@ int sub_940D80(int a1)
       v453 = dword_20D8630;
       v454 = dword_20D8630 + v1306;
       v455 = *(uint32_t *)(dword_20D8630 + v1306 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1901 = v455;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8630 + v1306 + 20) > 0 )
       {
         v1480 = v451;
@@ -15794,7 +15786,7 @@ int sub_940D80(int a1)
         {
           v458 = *(char **)(*(uint32_t *)(v453 + v1306 + 16) + 4 * v456++);
           g4_std::string::construct_from_cstr(&v2172, v458);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2172);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2172);
           sub_1938B70(&v2172);
           if ( v457 == v456 )
             break;
@@ -15804,9 +15796,9 @@ int sub_940D80(int a1)
         v451 = v1480;
         v454 = dword_20D8630 + v1306;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1481 = *(uint32_t *)(v454 + 28);
       if ( v1481 > 0 )
       {
@@ -15821,37 +15813,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2515, v451);
-      sub_8DE270(v2514, &v2680, v460);
+      sub_8DE270(v2514, v2680, v460);
       sub_193A2E0(&v2173, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2173, v1901, v2514, (glf::Self **)v2515);
       sub_1938B70(&v2173);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2514);
       if ( v2515[0] != nullptr )
         operator delete(v2515[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v451 != 0 )
         operator delete(*(void **)v451);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v452 = ++v1772;
     }
     while ( v2029 != v1772 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2174, "SpawnGroup_VehicleGovernment");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2174);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2174);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2174);
   v2030 = dword_20D8620;
   if ( dword_20D8620 > 0 )
   {
     v1773 = 0;
-    v461 = (std::vector<int> *)&v2683;
+    v461 = (std::vector<int> *)v2683;
     v462 = 0;
     do
     {
@@ -15860,10 +15852,10 @@ int sub_940D80(int a1)
       v463 = dword_20D8610;
       v464 = dword_20D8610 + v1307;
       v465 = *(uint32_t *)(dword_20D8610 + v1307 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1902 = v465;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D8610 + v1307 + 20) > 0 )
       {
         v1482 = v461;
@@ -15873,7 +15865,7 @@ int sub_940D80(int a1)
         {
           v468 = *(char **)(*(uint32_t *)(v463 + v1307 + 16) + 4 * v466++);
           g4_std::string::construct_from_cstr(&v2175, v468);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2175);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2175);
           sub_1938B70(&v2175);
           if ( v467 == v466 )
             break;
@@ -15883,9 +15875,9 @@ int sub_940D80(int a1)
         v461 = v1482;
         v464 = dword_20D8610 + v1307;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1483 = *(uint32_t *)(v464 + 28);
       if ( v1483 > 0 )
       {
@@ -15900,37 +15892,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2517, v461);
-      sub_8DE270(v2516, &v2680, v470);
+      sub_8DE270(v2516, v2680, v470);
       sub_193A2E0(&v2176, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2176, v1902, v2516, (glf::Self **)v2517);
       sub_1938B70(&v2176);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2516);
       if ( v2517[0] != nullptr )
         operator delete(v2517[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v461 != 0 )
         operator delete(*(void **)v461);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v462 = ++v1773;
     }
     while ( v2030 != v1773 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2177, "SpawnGroup_VehicleIndustrial");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2177);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2177);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2177);
   v2031 = dword_20D8600;
   if ( dword_20D8600 > 0 )
   {
     v1774 = 0;
-    v471 = (std::vector<int> *)&v2683;
+    v471 = (std::vector<int> *)v2683;
     v472 = 0;
     do
     {
@@ -15939,10 +15931,10 @@ int sub_940D80(int a1)
       v473 = dword_20D85F0;
       v474 = dword_20D85F0 + v1308;
       v475 = *(uint32_t *)(dword_20D85F0 + v1308 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1903 = v475;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D85F0 + v1308 + 20) > 0 )
       {
         v1484 = v471;
@@ -15952,7 +15944,7 @@ int sub_940D80(int a1)
         {
           v478 = *(char **)(*(uint32_t *)(v473 + v1308 + 16) + 4 * v476++);
           g4_std::string::construct_from_cstr(&v2178, v478);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2178);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2178);
           sub_1938B70(&v2178);
           if ( v477 == v476 )
             break;
@@ -15962,9 +15954,9 @@ int sub_940D80(int a1)
         v471 = v1484;
         v474 = dword_20D85F0 + v1308;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1485 = *(uint32_t *)(v474 + 28);
       if ( v1485 > 0 )
       {
@@ -15979,37 +15971,37 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2519, v471);
-      sub_8DE270(v2518, &v2680, v480);
+      sub_8DE270(v2518, v2680, v480);
       sub_193A2E0(&v2179, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2179, v1903, v2518, (glf::Self **)v2519);
       sub_1938B70(&v2179);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2518);
       if ( v2519[0] != nullptr )
         operator delete(v2519[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v471 != 0 )
         operator delete(*(void **)v471);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v472 = ++v1774;
     }
     while ( v2031 != v1774 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2180, "SpawnGroup_VehicleMine");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2180);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2180);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2180);
   v2032 = dword_20D85E0;
   if ( dword_20D85E0 > 0 )
   {
     v1775 = 0;
-    v481 = (std::vector<int> *)&v2683;
+    v481 = (std::vector<int> *)v2683;
     v482 = 0;
     do
     {
@@ -16018,10 +16010,10 @@ int sub_940D80(int a1)
       v483 = dword_20D85D0;
       v484 = dword_20D85D0 + v1309;
       v485 = *(uint32_t *)(dword_20D85D0 + v1309 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1904 = v485;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       if ( *(int *)(dword_20D85D0 + v1309 + 20) > 0 )
       {
         v1486 = v481;
@@ -16031,7 +16023,7 @@ int sub_940D80(int a1)
         {
           v488 = *(char **)(*(uint32_t *)(v483 + v1309 + 16) + 4 * v486++);
           g4_std::string::construct_from_cstr(&v2181, v488);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2181);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2181);
           sub_1938B70(&v2181);
           if ( v487 == v486 )
             break;
@@ -16041,9 +16033,9 @@ int sub_940D80(int a1)
         v481 = v1486;
         v484 = dword_20D85D0 + v1309;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1487 = *(uint32_t *)(v484 + 28);
       if ( v1487 > 0 )
       {
@@ -16058,31 +16050,31 @@ int sub_940D80(int a1)
         }
       }
       g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2521, v481);
-      sub_8DE270(v2520, &v2680, v490);
+      sub_8DE270(v2520, v2680, v490);
       sub_193A2E0(&v2182, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2182, v1904, v2520, (glf::Self **)v2521);
       sub_1938B70(&v2182);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2520);
       if ( v2521[0] != nullptr )
         operator delete(v2521[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
       if ( *(uint32_t *)v481 != 0 )
         operator delete(*(void **)v481);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v482 = ++v1775;
     }
     while ( v2032 != v1775 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2183, "SpawnGroup_VehiclePoorResidential");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2183);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2183);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2183);
   v1905 = dword_20D85C0;
   if ( dword_20D85C0 > 0 )
@@ -16096,10 +16088,10 @@ int sub_940D80(int a1)
       v492 = dword_20D85B0;
       v493 = dword_20D85B0 + v1310;
       v494 = *(uint32_t *)(dword_20D85B0 + v1310 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1776 = v494;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1488 = *(uint32_t *)(dword_20D85B0 + v1310 + 20);
       if ( v1488 > 0 )
       {
@@ -16108,16 +16100,16 @@ int sub_940D80(int a1)
         {
           v496 = *(char **)(*(uint32_t *)(v492 + v1310 + 16) + 4 * v495++);
           g4_std::string::construct_from_cstr(&v2184, v496);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2184);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2184);
           sub_1938B70(&v2184);
           v492 = dword_20D85B0;
         }
         while ( v1488 != v495 );
         v493 = dword_20D85B0 + v1310;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1489 = *(uint32_t *)(v493 + 28);
       if ( v1489 > 0 )
       {
@@ -16125,39 +16117,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v498 = 4 * v497++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v492 + v1310 + 24) + v498));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v492 + v1310 + 24) + v498));
           if ( v1489 == v497 )
             break;
           v492 = dword_20D85B0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2523, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2522, &v2680, v499);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2523, (const std::vector<int> *)v2683);
+      sub_8DE270(v2522, v2680, v499);
       sub_193A2E0(&v2185, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2185, v1776, v2522, (glf::Self **)v2523);
       sub_1938B70(&v2185);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2522);
       if ( v2523[0] != nullptr )
         operator delete(v2523[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1648 = (std::vector<int> *)((char *)v1648 + 1);
       v491 = v1648;
     }
     while ( (std::vector<int> *)v1905 != v1648 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2186, "SpawnGroup_VehicleTrailer");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2186);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2186);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2186);
   v2033 = dword_20D8540;
   if ( dword_20D8540 > 0 )
@@ -16171,10 +16163,10 @@ int sub_940D80(int a1)
       v501 = dword_20D8530;
       v502 = dword_20D8530 + v1311;
       v503 = *(uint32_t *)(dword_20D8530 + v1311 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1906 = v503;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1490 = *(uint32_t *)(dword_20D8530 + v1311 + 20);
       if ( v1490 > 0 )
       {
@@ -16183,16 +16175,16 @@ int sub_940D80(int a1)
         {
           v505 = *(char **)(*(uint32_t *)(v501 + v1311 + 16) + 4 * v504++);
           g4_std::string::construct_from_cstr(&v2187, v505);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2187);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2187);
           sub_1938B70(&v2187);
           v501 = dword_20D8530;
         }
         while ( v1490 != v504 );
         v502 = dword_20D8530 + v1311;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1491 = *(uint32_t *)(v502 + 28);
       if ( v1491 > 0 )
       {
@@ -16200,38 +16192,38 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v1260 = (std::vector<int> *)(*(uint32_t *)(v501 + v1311 + 24) + 4 * v506++);
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)v1260);
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)v1260);
           if ( v1491 == v506 )
             break;
           v501 = dword_20D8530;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2525, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2524, &v2680, v507);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2525, (const std::vector<int> *)v2683);
+      sub_8DE270(v2524, v2680, v507);
       sub_193A2E0(&v2188, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2188, v1906, v2524, (glf::Self **)v2525);
       sub_1938B70(&v2188);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2524);
       if ( v2525[0] != nullptr )
         operator delete(v2525[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v500 = ++v1777;
     }
     while ( v2033 != v1777 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2189, "SpawnGroup_VehicleRichResidential");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2189);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2189);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2189);
   v1907 = dword_20D85A0;
   if ( dword_20D85A0 > 0 )
@@ -16245,10 +16237,10 @@ int sub_940D80(int a1)
       v509 = dword_20D8590;
       v510 = dword_20D8590 + v1312;
       v511 = *(uint32_t *)(dword_20D8590 + v1312 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1778 = v511;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1492 = *(uint32_t *)(dword_20D8590 + v1312 + 20);
       if ( v1492 > 0 )
       {
@@ -16257,16 +16249,16 @@ int sub_940D80(int a1)
         {
           v513 = *(char **)(*(uint32_t *)(v509 + v1312 + 16) + 4 * v512++);
           g4_std::string::construct_from_cstr(&v2190, v513);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2190);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2190);
           sub_1938B70(&v2190);
           v509 = dword_20D8590;
         }
         while ( v1492 != v512 );
         v510 = dword_20D8590 + v1312;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1493 = *(uint32_t *)(v510 + 28);
       if ( v1493 > 0 )
       {
@@ -16274,39 +16266,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v515 = 4 * v514++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v509 + v1312 + 24) + v515));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v509 + v1312 + 24) + v515));
           if ( v1493 == v514 )
             break;
           v509 = dword_20D8590;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2527, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2526, &v2680, v516);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2527, (const std::vector<int> *)v2683);
+      sub_8DE270(v2526, v2680, v516);
       sub_193A2E0(&v2191, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2191, v1778, v2526, (glf::Self **)v2527);
       sub_1938B70(&v2191);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2526);
       if ( v2527[0] != nullptr )
         operator delete(v2527[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1649 = (std::vector<int> *)((char *)v1649 + 1);
       v508 = v1649;
     }
     while ( (std::vector<int> *)v1907 != v1649 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2192, "SpawnGroup_VehicleStrip");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2192);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2192);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2192);
   v1908 = dword_20D8580;
   if ( dword_20D8580 > 0 )
@@ -16320,10 +16312,10 @@ int sub_940D80(int a1)
       v518 = dword_20D8570;
       v519 = dword_20D8570 + v1313;
       v520 = *(uint32_t *)(dword_20D8570 + v1313 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1779 = v520;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1494 = *(uint32_t *)(dword_20D8570 + v1313 + 20);
       if ( v1494 > 0 )
       {
@@ -16332,16 +16324,16 @@ int sub_940D80(int a1)
         {
           v522 = *(char **)(*(uint32_t *)(v518 + v1313 + 16) + 4 * v521++);
           g4_std::string::construct_from_cstr(&v2193, v522);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2193);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2193);
           sub_1938B70(&v2193);
           v518 = dword_20D8570;
         }
         while ( v1494 != v521 );
         v519 = dword_20D8570 + v1313;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1495 = *(uint32_t *)(v519 + 28);
       if ( v1495 > 0 )
       {
@@ -16349,39 +16341,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v524 = 4 * v523++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v518 + v1313 + 24) + v524));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v518 + v1313 + 24) + v524));
           if ( v1495 == v523 )
             break;
           v518 = dword_20D8570;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2529, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2528, &v2680, v525);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2529, (const std::vector<int> *)v2683);
+      sub_8DE270(v2528, v2680, v525);
       sub_193A2E0(&v2194, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2194, v1779, v2528, (glf::Self **)v2529);
       sub_1938B70(&v2194);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2528);
       if ( v2529[0] != nullptr )
         operator delete(v2529[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1650 = (std::vector<int> *)((char *)v1650 + 1);
       v517 = v1650;
     }
     while ( (std::vector<int> *)v1908 != v1650 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2195, "SpawnGroup_VehicleBacklot");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2195);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2195);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2195);
   v1909 = dword_20D8560;
   if ( dword_20D8560 > 0 )
@@ -16395,10 +16387,10 @@ int sub_940D80(int a1)
       v527 = dword_20D8550;
       v528 = dword_20D8550 + v1314;
       v529 = *(uint32_t *)(dword_20D8550 + v1314 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1780 = v529;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1496 = *(uint32_t *)(dword_20D8550 + v1314 + 20);
       if ( v1496 > 0 )
       {
@@ -16407,16 +16399,16 @@ int sub_940D80(int a1)
         {
           v531 = *(char **)(*(uint32_t *)(v527 + v1314 + 16) + 4 * v530++);
           g4_std::string::construct_from_cstr(&v2196, v531);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2196);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2196);
           sub_1938B70(&v2196);
           v527 = dword_20D8550;
         }
         while ( v1496 != v530 );
         v528 = dword_20D8550 + v1314;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1497 = *(uint32_t *)(v528 + 28);
       if ( v1497 > 0 )
       {
@@ -16424,39 +16416,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v533 = 4 * v532++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v527 + v1314 + 24) + v533));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v527 + v1314 + 24) + v533));
           if ( v1497 == v532 )
             break;
           v527 = dword_20D8550;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2531, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2530, &v2680, v534);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2531, (const std::vector<int> *)v2683);
+      sub_8DE270(v2530, v2680, v534);
       sub_193A2E0(&v2197, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2197, v1780, v2530, (glf::Self **)v2531);
       sub_1938B70(&v2197);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2530);
       if ( v2531[0] != nullptr )
         operator delete(v2531[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1651 = (std::vector<int> *)((char *)v1651 + 1);
       v526 = v1651;
     }
     while ( (std::vector<int> *)v1909 != v1651 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2198, "SpawnGroup_VehicleUberDam");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2198);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2198);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2198);
   v1910 = dword_20D8520;
   if ( dword_20D8520 > 0 )
@@ -16470,10 +16462,10 @@ int sub_940D80(int a1)
       v536 = dword_20D8510;
       v537 = dword_20D8510 + v1315;
       v538 = *(uint32_t *)(dword_20D8510 + v1315 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1781 = v538;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1498 = *(uint32_t *)(dword_20D8510 + v1315 + 20);
       if ( v1498 > 0 )
       {
@@ -16482,16 +16474,16 @@ int sub_940D80(int a1)
         {
           v540 = *(char **)(*(uint32_t *)(v536 + v1315 + 16) + 4 * v539++);
           g4_std::string::construct_from_cstr(&v2199, v540);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2199);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2199);
           sub_1938B70(&v2199);
           v536 = dword_20D8510;
         }
         while ( v1498 != v539 );
         v537 = dword_20D8510 + v1315;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1499 = *(uint32_t *)(v537 + 28);
       if ( v1499 > 0 )
       {
@@ -16499,39 +16491,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v542 = 4 * v541++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v536 + v1315 + 24) + v542));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v536 + v1315 + 24) + v542));
           if ( v1499 == v541 )
             break;
           v536 = dword_20D8510;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2533, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2532, &v2680, v543);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2533, (const std::vector<int> *)v2683);
+      sub_8DE270(v2532, v2680, v543);
       sub_193A2E0(&v2200, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2200, v1781, v2532, (glf::Self **)v2533);
       sub_1938B70(&v2200);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2532);
       if ( v2533[0] != nullptr )
         operator delete(v2533[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1652 = (std::vector<int> *)((char *)v1652 + 1);
       v535 = v1652;
     }
     while ( (std::vector<int> *)v1910 != v1652 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2201, "SpawnGroup_VehicleWater");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2201);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2201);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2201);
   v1911 = dword_20D8500;
   if ( dword_20D8500 > 0 )
@@ -16545,10 +16537,10 @@ int sub_940D80(int a1)
       v545 = dword_20D84F0;
       v546 = dword_20D84F0 + v1316;
       v547 = *(uint32_t *)(dword_20D84F0 + v1316 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1782 = v547;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1500 = *(uint32_t *)(dword_20D84F0 + v1316 + 20);
       if ( v1500 > 0 )
       {
@@ -16557,16 +16549,16 @@ int sub_940D80(int a1)
         {
           v549 = *(char **)(*(uint32_t *)(v545 + v1316 + 16) + 4 * v548++);
           g4_std::string::construct_from_cstr(&v2202, v549);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2202);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2202);
           sub_1938B70(&v2202);
           v545 = dword_20D84F0;
         }
         while ( v1500 != v548 );
         v546 = dword_20D84F0 + v1316;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1501 = *(uint32_t *)(v546 + 28);
       if ( v1501 > 0 )
       {
@@ -16574,39 +16566,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v551 = 4 * v550++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v545 + v1316 + 24) + v551));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v545 + v1316 + 24) + v551));
           if ( v1501 == v550 )
             break;
           v545 = dword_20D84F0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2535, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2534, &v2680, v552);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2535, (const std::vector<int> *)v2683);
+      sub_8DE270(v2534, v2680, v552);
       sub_193A2E0(&v2203, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2203, v1782, v2534, (glf::Self **)v2535);
       sub_1938B70(&v2203);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2534);
       if ( v2535[0] != nullptr )
         operator delete(v2535[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1653 = (std::vector<int> *)((char *)v1653 + 1);
       v544 = v1653;
     }
     while ( (std::vector<int> *)v1911 != v1653 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2204, "SpawnGroup_VehicleWaterPolice");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2204);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2204);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2204);
   v1912 = dword_20D84E0;
   if ( dword_20D84E0 > 0 )
@@ -16620,10 +16612,10 @@ int sub_940D80(int a1)
       v554 = dword_20D84D0;
       v555 = dword_20D84D0 + v1317;
       v556 = *(uint32_t *)(dword_20D84D0 + v1317 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1783 = v556;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1502 = *(uint32_t *)(dword_20D84D0 + v1317 + 20);
       if ( v1502 > 0 )
       {
@@ -16632,16 +16624,16 @@ int sub_940D80(int a1)
         {
           v558 = *(char **)(*(uint32_t *)(v554 + v1317 + 16) + 4 * v557++);
           g4_std::string::construct_from_cstr(&v2205, v558);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2205);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2205);
           sub_1938B70(&v2205);
           v554 = dword_20D84D0;
         }
         while ( v1502 != v557 );
         v555 = dword_20D84D0 + v1317;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1503 = *(uint32_t *)(v555 + 28);
       if ( v1503 > 0 )
       {
@@ -16649,39 +16641,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v560 = 4 * v559++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v554 + v1317 + 24) + v560));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v554 + v1317 + 24) + v560));
           if ( v1503 == v559 )
             break;
           v554 = dword_20D84D0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2537, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2536, &v2680, v561);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2537, (const std::vector<int> *)v2683);
+      sub_8DE270(v2536, v2680, v561);
       sub_193A2E0(&v2206, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2206, v1783, v2536, (glf::Self **)v2537);
       sub_1938B70(&v2206);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2536);
       if ( v2537[0] != nullptr )
         operator delete(v2537[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1654 = (std::vector<int> *)((char *)v1654 + 1);
       v553 = v1654;
     }
     while ( (std::vector<int> *)v1912 != v1654 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2207, "SpawnGroup_ParkedPlanesAirport");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2207);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2207);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2207);
   v1913 = dword_20D8300;
   if ( dword_20D8300 > 0 )
@@ -16695,10 +16687,10 @@ int sub_940D80(int a1)
       v563 = dword_20D82F0;
       v564 = dword_20D82F0 + v1318;
       v565 = *(uint32_t *)(dword_20D82F0 + v1318 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1784 = v565;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1504 = *(uint32_t *)(dword_20D82F0 + v1318 + 20);
       if ( v1504 > 0 )
       {
@@ -16707,16 +16699,16 @@ int sub_940D80(int a1)
         {
           v567 = *(char **)(*(uint32_t *)(v563 + v1318 + 16) + 4 * v566++);
           g4_std::string::construct_from_cstr(&v2208, v567);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2208);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2208);
           sub_1938B70(&v2208);
           v563 = dword_20D82F0;
         }
         while ( v1504 != v566 );
         v564 = dword_20D82F0 + v1318;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1505 = *(uint32_t *)(v564 + 28);
       if ( v1505 > 0 )
       {
@@ -16724,39 +16716,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v569 = 4 * v568++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v563 + v1318 + 24) + v569));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v563 + v1318 + 24) + v569));
           if ( v1505 == v568 )
             break;
           v563 = dword_20D82F0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2539, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2538, &v2680, v570);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2539, (const std::vector<int> *)v2683);
+      sub_8DE270(v2538, v2680, v570);
       sub_193A2E0(&v2209, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2209, v1784, v2538, (glf::Self **)v2539);
       sub_1938B70(&v2209);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2538);
       if ( v2539[0] != nullptr )
         operator delete(v2539[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1655 = (std::vector<int> *)((char *)v1655 + 1);
       v562 = v1655;
     }
     while ( (std::vector<int> *)v1913 != v1655 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2210, "SpawnGroup_ParkedPlanesMilitary");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2210);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2210);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2210);
   v1914 = dword_20D82E0;
   if ( dword_20D82E0 > 0 )
@@ -16770,10 +16762,10 @@ int sub_940D80(int a1)
       v572 = dword_20D82D0;
       v573 = dword_20D82D0 + v1319;
       v574 = *(uint32_t *)(dword_20D82D0 + v1319 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1785 = v574;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1506 = *(uint32_t *)(dword_20D82D0 + v1319 + 20);
       if ( v1506 > 0 )
       {
@@ -16782,16 +16774,16 @@ int sub_940D80(int a1)
         {
           v576 = *(char **)(*(uint32_t *)(v572 + v1319 + 16) + 4 * v575++);
           g4_std::string::construct_from_cstr(&v2211, v576);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2211);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2211);
           sub_1938B70(&v2211);
           v572 = dword_20D82D0;
         }
         while ( v1506 != v575 );
         v573 = dword_20D82D0 + v1319;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1507 = *(uint32_t *)(v573 + 28);
       if ( v1507 > 0 )
       {
@@ -16799,39 +16791,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v578 = 4 * v577++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v572 + v1319 + 24) + v578));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v572 + v1319 + 24) + v578));
           if ( v1507 == v577 )
             break;
           v572 = dword_20D82D0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2541, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2540, &v2680, v579);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2541, (const std::vector<int> *)v2683);
+      sub_8DE270(v2540, v2680, v579);
       sub_193A2E0(&v2212, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2212, v1785, v2540, (glf::Self **)v2541);
       sub_1938B70(&v2212);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2540);
       if ( v2541[0] != nullptr )
         operator delete(v2541[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1656 = (std::vector<int> *)((char *)v1656 + 1);
       v571 = v1656;
     }
     while ( (std::vector<int> *)v1914 != v1656 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2213, "SpawnGroup_ParkedVehicleAirport");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2213);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2213);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2213);
   v1915 = dword_20D84C0;
   if ( dword_20D84C0 > 0 )
@@ -16845,10 +16837,10 @@ int sub_940D80(int a1)
       v581 = dword_20D84B0;
       v582 = dword_20D84B0 + v1320;
       v583 = *(uint32_t *)(dword_20D84B0 + v1320 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1786 = v583;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1508 = *(uint32_t *)(dword_20D84B0 + v1320 + 20);
       if ( v1508 > 0 )
       {
@@ -16857,16 +16849,16 @@ int sub_940D80(int a1)
         {
           v585 = *(char **)(*(uint32_t *)(v581 + v1320 + 16) + 4 * v584++);
           g4_std::string::construct_from_cstr(&v2214, v585);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2214);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2214);
           sub_1938B70(&v2214);
           v581 = dword_20D84B0;
         }
         while ( v1508 != v584 );
         v582 = dword_20D84B0 + v1320;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1509 = *(uint32_t *)(v582 + 28);
       if ( v1509 > 0 )
       {
@@ -16874,39 +16866,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v587 = 4 * v586++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v581 + v1320 + 24) + v587));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v581 + v1320 + 24) + v587));
           if ( v1509 == v586 )
             break;
           v581 = dword_20D84B0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2543, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2542, &v2680, v588);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2543, (const std::vector<int> *)v2683);
+      sub_8DE270(v2542, v2680, v588);
       sub_193A2E0(&v2215, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2215, v1786, v2542, (glf::Self **)v2543);
       sub_1938B70(&v2215);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2542);
       if ( v2543[0] != nullptr )
         operator delete(v2543[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1657 = (std::vector<int> *)((char *)v1657 + 1);
       v580 = v1657;
     }
     while ( (std::vector<int> *)v1915 != v1657 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2216, "SpawnGroup_ParkedVehicleArmybase");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2216);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2216);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2216);
   v1916 = dword_20D84A0;
   if ( dword_20D84A0 > 0 )
@@ -16920,10 +16912,10 @@ int sub_940D80(int a1)
       v590 = dword_20D8490;
       v591 = dword_20D8490 + v1321;
       v592 = *(uint32_t *)(dword_20D8490 + v1321 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1787 = v592;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1510 = *(uint32_t *)(dword_20D8490 + v1321 + 20);
       if ( v1510 > 0 )
       {
@@ -16932,16 +16924,16 @@ int sub_940D80(int a1)
         {
           v594 = *(char **)(*(uint32_t *)(v590 + v1321 + 16) + 4 * v593++);
           g4_std::string::construct_from_cstr(&v2217, v594);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2217);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2217);
           sub_1938B70(&v2217);
           v590 = dword_20D8490;
         }
         while ( v1510 != v593 );
         v591 = dword_20D8490 + v1321;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1511 = *(uint32_t *)(v591 + 28);
       if ( v1511 > 0 )
       {
@@ -16949,39 +16941,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v596 = 4 * v595++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v590 + v1321 + 24) + v596));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v590 + v1321 + 24) + v596));
           if ( v1511 == v595 )
             break;
           v590 = dword_20D8490;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2545, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2544, &v2680, v597);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2545, (const std::vector<int> *)v2683);
+      sub_8DE270(v2544, v2680, v597);
       sub_193A2E0(&v2218, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2218, v1787, v2544, (glf::Self **)v2545);
       sub_1938B70(&v2218);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2544);
       if ( v2545[0] != nullptr )
         operator delete(v2545[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1658 = (std::vector<int> *)((char *)v1658 + 1);
       v589 = v1658;
     }
     while ( (std::vector<int> *)v1916 != v1658 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2219, "SpawnGroup_ParkedVehicleConstruction");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2219);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2219);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2219);
   v1917 = dword_20D8480;
   if ( dword_20D8480 > 0 )
@@ -16995,10 +16987,10 @@ int sub_940D80(int a1)
       v599 = dword_20D8470;
       v600 = dword_20D8470 + v1322;
       v601 = *(uint32_t *)(dword_20D8470 + v1322 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1788 = v601;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1512 = *(uint32_t *)(dword_20D8470 + v1322 + 20);
       if ( v1512 > 0 )
       {
@@ -17007,16 +16999,16 @@ int sub_940D80(int a1)
         {
           v603 = *(char **)(*(uint32_t *)(v599 + v1322 + 16) + 4 * v602++);
           g4_std::string::construct_from_cstr(&v2220, v603);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2220);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2220);
           sub_1938B70(&v2220);
           v599 = dword_20D8470;
         }
         while ( v1512 != v602 );
         v600 = dword_20D8470 + v1322;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1513 = *(uint32_t *)(v600 + 28);
       if ( v1513 > 0 )
       {
@@ -17024,39 +17016,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v605 = 4 * v604++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v599 + v1322 + 24) + v605));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v599 + v1322 + 24) + v605));
           if ( v1513 == v604 )
             break;
           v599 = dword_20D8470;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2547, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2546, &v2680, v606);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2547, (const std::vector<int> *)v2683);
+      sub_8DE270(v2546, v2680, v606);
       sub_193A2E0(&v2221, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2221, v1788, v2546, (glf::Self **)v2547);
       sub_1938B70(&v2221);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2546);
       if ( v2547[0] != nullptr )
         operator delete(v2547[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1659 = (std::vector<int> *)((char *)v1659 + 1);
       v598 = v1659;
     }
     while ( (std::vector<int> *)v1917 != v1659 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2222, "SpawnGroup_ParkedVehicleDesert");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2222);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2222);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2222);
   v1918 = dword_20D8460;
   if ( dword_20D8460 > 0 )
@@ -17070,10 +17062,10 @@ int sub_940D80(int a1)
       v608 = dword_20D8450;
       v609 = dword_20D8450 + v1323;
       v610 = *(uint32_t *)(dword_20D8450 + v1323 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1789 = v610;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1514 = *(uint32_t *)(dword_20D8450 + v1323 + 20);
       if ( v1514 > 0 )
       {
@@ -17082,16 +17074,16 @@ int sub_940D80(int a1)
         {
           v612 = *(char **)(*(uint32_t *)(v608 + v1323 + 16) + 4 * v611++);
           g4_std::string::construct_from_cstr(&v2223, v612);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2223);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2223);
           sub_1938B70(&v2223);
           v608 = dword_20D8450;
         }
         while ( v1514 != v611 );
         v609 = dword_20D8450 + v1323;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1515 = *(uint32_t *)(v609 + 28);
       if ( v1515 > 0 )
       {
@@ -17099,39 +17091,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v614 = 4 * v613++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v608 + v1323 + 24) + v614));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v608 + v1323 + 24) + v614));
           if ( v1515 == v613 )
             break;
           v608 = dword_20D8450;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2549, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2548, &v2680, v615);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2549, (const std::vector<int> *)v2683);
+      sub_8DE270(v2548, v2680, v615);
       sub_193A2E0(&v2224, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2224, v1789, v2548, (glf::Self **)v2549);
       sub_1938B70(&v2224);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2548);
       if ( v2549[0] != nullptr )
         operator delete(v2549[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1660 = (std::vector<int> *)((char *)v1660 + 1);
       v607 = v1660;
     }
     while ( (std::vector<int> *)v1918 != v1660 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2225, "SpawnGroup_ParkedVehicleDowntown");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2225);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2225);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2225);
   v1919 = dword_20D8440;
   if ( dword_20D8440 > 0 )
@@ -17145,10 +17137,10 @@ int sub_940D80(int a1)
       v617 = dword_20D8430;
       v618 = dword_20D8430 + v1324;
       v619 = *(uint32_t *)(dword_20D8430 + v1324 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1790 = v619;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1516 = *(uint32_t *)(dword_20D8430 + v1324 + 20);
       if ( v1516 > 0 )
       {
@@ -17157,16 +17149,16 @@ int sub_940D80(int a1)
         {
           v621 = *(char **)(*(uint32_t *)(v617 + v1324 + 16) + 4 * v620++);
           g4_std::string::construct_from_cstr(&v2226, v621);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2226);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2226);
           sub_1938B70(&v2226);
           v617 = dword_20D8430;
         }
         while ( v1516 != v620 );
         v618 = dword_20D8430 + v1324;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1517 = *(uint32_t *)(v618 + 28);
       if ( v1517 > 0 )
       {
@@ -17174,39 +17166,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v623 = 4 * v622++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v617 + v1324 + 24) + v623));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v617 + v1324 + 24) + v623));
           if ( v1517 == v622 )
             break;
           v617 = dword_20D8430;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2551, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2550, &v2680, v624);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2551, (const std::vector<int> *)v2683);
+      sub_8DE270(v2550, v2680, v624);
       sub_193A2E0(&v2227, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2227, v1790, v2550, (glf::Self **)v2551);
       sub_1938B70(&v2227);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2550);
       if ( v2551[0] != nullptr )
         operator delete(v2551[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1661 = (std::vector<int> *)((char *)v1661 + 1);
       v616 = v1661;
     }
     while ( (std::vector<int> *)v1919 != v1661 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2228, "SpawnGroup_ParkedVehicleGovernment");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2228);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2228);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2228);
   v1920 = dword_20D8420;
   if ( dword_20D8420 > 0 )
@@ -17220,10 +17212,10 @@ int sub_940D80(int a1)
       v626 = dword_20D8410;
       v627 = dword_20D8410 + v1325;
       v628 = *(uint32_t *)(dword_20D8410 + v1325 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1791 = v628;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1518 = *(uint32_t *)(dword_20D8410 + v1325 + 20);
       if ( v1518 > 0 )
       {
@@ -17232,16 +17224,16 @@ int sub_940D80(int a1)
         {
           v630 = *(char **)(*(uint32_t *)(v626 + v1325 + 16) + 4 * v629++);
           g4_std::string::construct_from_cstr(&v2229, v630);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2229);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2229);
           sub_1938B70(&v2229);
           v626 = dword_20D8410;
         }
         while ( v1518 != v629 );
         v627 = dword_20D8410 + v1325;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1519 = *(uint32_t *)(v627 + 28);
       if ( v1519 > 0 )
       {
@@ -17249,39 +17241,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v632 = 4 * v631++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v626 + v1325 + 24) + v632));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v626 + v1325 + 24) + v632));
           if ( v1519 == v631 )
             break;
           v626 = dword_20D8410;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2553, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2552, &v2680, v633);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2553, (const std::vector<int> *)v2683);
+      sub_8DE270(v2552, v2680, v633);
       sub_193A2E0(&v2230, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2230, v1791, v2552, (glf::Self **)v2553);
       sub_1938B70(&v2230);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2552);
       if ( v2553[0] != nullptr )
         operator delete(v2553[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1662 = (std::vector<int> *)((char *)v1662 + 1);
       v625 = v1662;
     }
     while ( (std::vector<int> *)v1920 != v1662 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2231, "SpawnGroup_ParkedVehicleIndustrial");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2231);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2231);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2231);
   v1921 = dword_20D8400;
   if ( dword_20D8400 > 0 )
@@ -17295,10 +17287,10 @@ int sub_940D80(int a1)
       v635 = dword_20D83F0;
       v636 = dword_20D83F0 + v1326;
       v637 = *(uint32_t *)(dword_20D83F0 + v1326 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1792 = v637;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1520 = *(uint32_t *)(dword_20D83F0 + v1326 + 20);
       if ( v1520 > 0 )
       {
@@ -17307,16 +17299,16 @@ int sub_940D80(int a1)
         {
           v639 = *(char **)(*(uint32_t *)(v635 + v1326 + 16) + 4 * v638++);
           g4_std::string::construct_from_cstr(&v2232, v639);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2232);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2232);
           sub_1938B70(&v2232);
           v635 = dword_20D83F0;
         }
         while ( v1520 != v638 );
         v636 = dword_20D83F0 + v1326;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1521 = *(uint32_t *)(v636 + 28);
       if ( v1521 > 0 )
       {
@@ -17324,39 +17316,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v641 = 4 * v640++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v635 + v1326 + 24) + v641));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v635 + v1326 + 24) + v641));
           if ( v1521 == v640 )
             break;
           v635 = dword_20D83F0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2555, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2554, &v2680, v642);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2555, (const std::vector<int> *)v2683);
+      sub_8DE270(v2554, v2680, v642);
       sub_193A2E0(&v2233, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2233, v1792, v2554, (glf::Self **)v2555);
       sub_1938B70(&v2233);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2554);
       if ( v2555[0] != nullptr )
         operator delete(v2555[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1663 = (std::vector<int> *)((char *)v1663 + 1);
       v634 = v1663;
     }
     while ( (std::vector<int> *)v1921 != v1663 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2234, "SpawnGroup_ParkedVehicleMine");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2234);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2234);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2234);
   v1922 = dword_20D83E0;
   if ( dword_20D83E0 > 0 )
@@ -17370,10 +17362,10 @@ int sub_940D80(int a1)
       v644 = dword_20D83D0;
       v645 = dword_20D83D0 + v1327;
       v646 = *(uint32_t *)(dword_20D83D0 + v1327 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1793 = v646;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1522 = *(uint32_t *)(dword_20D83D0 + v1327 + 20);
       if ( v1522 > 0 )
       {
@@ -17382,16 +17374,16 @@ int sub_940D80(int a1)
         {
           v648 = *(char **)(*(uint32_t *)(v644 + v1327 + 16) + 4 * v647++);
           g4_std::string::construct_from_cstr(&v2235, v648);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2235);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2235);
           sub_1938B70(&v2235);
           v644 = dword_20D83D0;
         }
         while ( v1522 != v647 );
         v645 = dword_20D83D0 + v1327;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1523 = *(uint32_t *)(v645 + 28);
       if ( v1523 > 0 )
       {
@@ -17399,39 +17391,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v650 = 4 * v649++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v644 + v1327 + 24) + v650));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v644 + v1327 + 24) + v650));
           if ( v1523 == v649 )
             break;
           v644 = dword_20D83D0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2557, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2556, &v2680, v651);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2557, (const std::vector<int> *)v2683);
+      sub_8DE270(v2556, v2680, v651);
       sub_193A2E0(&v2236, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2236, v1793, v2556, (glf::Self **)v2557);
       sub_1938B70(&v2236);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2556);
       if ( v2557[0] != nullptr )
         operator delete(v2557[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1664 = (std::vector<int> *)((char *)v1664 + 1);
       v643 = v1664;
     }
     while ( (std::vector<int> *)v1922 != v1664 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2237, "SpawnGroup_ParkedVehiclePoorResidential");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2237);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2237);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2237);
   v1923 = dword_20D83C0;
   if ( dword_20D83C0 > 0 )
@@ -17445,10 +17437,10 @@ int sub_940D80(int a1)
       v653 = dword_20D83B0;
       v654 = dword_20D83B0 + v1328;
       v655 = *(uint32_t *)(dword_20D83B0 + v1328 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1794 = v655;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1524 = *(uint32_t *)(dword_20D83B0 + v1328 + 20);
       if ( v1524 > 0 )
       {
@@ -17457,16 +17449,16 @@ int sub_940D80(int a1)
         {
           v657 = *(char **)(*(uint32_t *)(v653 + v1328 + 16) + 4 * v656++);
           g4_std::string::construct_from_cstr(&v2238, v657);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2238);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2238);
           sub_1938B70(&v2238);
           v653 = dword_20D83B0;
         }
         while ( v1524 != v656 );
         v654 = dword_20D83B0 + v1328;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1525 = *(uint32_t *)(v654 + 28);
       if ( v1525 > 0 )
       {
@@ -17474,39 +17466,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v659 = 4 * v658++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v653 + v1328 + 24) + v659));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v653 + v1328 + 24) + v659));
           if ( v1525 == v658 )
             break;
           v653 = dword_20D83B0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2559, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2558, &v2680, v660);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2559, (const std::vector<int> *)v2683);
+      sub_8DE270(v2558, v2680, v660);
       sub_193A2E0(&v2239, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2239, v1794, v2558, (glf::Self **)v2559);
       sub_1938B70(&v2239);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2558);
       if ( v2559[0] != nullptr )
         operator delete(v2559[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1665 = (std::vector<int> *)((char *)v1665 + 1);
       v652 = v1665;
     }
     while ( (std::vector<int> *)v1923 != v1665 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2240, "SpawnGroup_ParkedVehicleTrailer");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2240);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2240);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2240);
   v1924 = dword_20D8360;
   if ( dword_20D8360 > 0 )
@@ -17520,10 +17512,10 @@ int sub_940D80(int a1)
       v662 = dword_20D8350;
       v663 = dword_20D8350 + v1329;
       v664 = *(uint32_t *)(dword_20D8350 + v1329 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1795 = v664;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1526 = *(uint32_t *)(dword_20D8350 + v1329 + 20);
       if ( v1526 > 0 )
       {
@@ -17532,16 +17524,16 @@ int sub_940D80(int a1)
         {
           v666 = *(char **)(*(uint32_t *)(v662 + v1329 + 16) + 4 * v665++);
           g4_std::string::construct_from_cstr(&v2241, v666);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2241);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2241);
           sub_1938B70(&v2241);
           v662 = dword_20D8350;
         }
         while ( v1526 != v665 );
         v663 = dword_20D8350 + v1329;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1527 = *(uint32_t *)(v663 + 28);
       if ( v1527 > 0 )
       {
@@ -17549,39 +17541,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v668 = 4 * v667++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v662 + v1329 + 24) + v668));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v662 + v1329 + 24) + v668));
           if ( v1527 == v667 )
             break;
           v662 = dword_20D8350;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2561, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2560, &v2680, v669);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2561, (const std::vector<int> *)v2683);
+      sub_8DE270(v2560, v2680, v669);
       sub_193A2E0(&v2242, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2242, v1795, v2560, (glf::Self **)v2561);
       sub_1938B70(&v2242);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2560);
       if ( v2561[0] != nullptr )
         operator delete(v2561[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1666 = (std::vector<int> *)((char *)v1666 + 1);
       v661 = v1666;
     }
     while ( (std::vector<int> *)v1924 != v1666 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2243, "SpawnGroup_ParkedVehicleRichResidential");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2243);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2243);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2243);
   v1925 = dword_20D83A0;
   if ( dword_20D83A0 > 0 )
@@ -17595,10 +17587,10 @@ int sub_940D80(int a1)
       v671 = dword_20D8390;
       v672 = dword_20D8390 + v1330;
       v673 = *(uint32_t *)(dword_20D8390 + v1330 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1796 = v673;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1528 = *(uint32_t *)(dword_20D8390 + v1330 + 20);
       if ( v1528 > 0 )
       {
@@ -17607,16 +17599,16 @@ int sub_940D80(int a1)
         {
           v675 = *(char **)(*(uint32_t *)(v671 + v1330 + 16) + 4 * v674++);
           g4_std::string::construct_from_cstr(&v2244, v675);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2244);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2244);
           sub_1938B70(&v2244);
           v671 = dword_20D8390;
         }
         while ( v1528 != v674 );
         v672 = dword_20D8390 + v1330;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1529 = *(uint32_t *)(v672 + 28);
       if ( v1529 > 0 )
       {
@@ -17624,39 +17616,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v677 = 4 * v676++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v671 + v1330 + 24) + v677));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v671 + v1330 + 24) + v677));
           if ( v1529 == v676 )
             break;
           v671 = dword_20D8390;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2563, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2562, &v2680, v678);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2563, (const std::vector<int> *)v2683);
+      sub_8DE270(v2562, v2680, v678);
       sub_193A2E0(&v2245, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2245, v1796, v2562, (glf::Self **)v2563);
       sub_1938B70(&v2245);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2562);
       if ( v2563[0] != nullptr )
         operator delete(v2563[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1667 = (std::vector<int> *)((char *)v1667 + 1);
       v670 = v1667;
     }
     while ( (std::vector<int> *)v1925 != v1667 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2246, "SpawnGroup_ParkedVehicleStrip");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2246);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2246);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2246);
   v1926 = dword_20D8380;
   if ( dword_20D8380 > 0 )
@@ -17670,10 +17662,10 @@ int sub_940D80(int a1)
       v680 = dword_20D8370;
       v681 = dword_20D8370 + v1331;
       v682 = *(uint32_t *)(dword_20D8370 + v1331 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1797 = v682;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1530 = *(uint32_t *)(dword_20D8370 + v1331 + 20);
       if ( v1530 > 0 )
       {
@@ -17682,16 +17674,16 @@ int sub_940D80(int a1)
         {
           v684 = *(char **)(*(uint32_t *)(v680 + v1331 + 16) + 4 * v683++);
           g4_std::string::construct_from_cstr(&v2247, v684);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2247);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2247);
           sub_1938B70(&v2247);
           v680 = dword_20D8370;
         }
         while ( v1530 != v683 );
         v681 = dword_20D8370 + v1331;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1531 = *(uint32_t *)(v681 + 28);
       if ( v1531 > 0 )
       {
@@ -17699,39 +17691,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v686 = 4 * v685++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v680 + v1331 + 24) + v686));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v680 + v1331 + 24) + v686));
           if ( v1531 == v685 )
             break;
           v680 = dword_20D8370;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2565, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2564, &v2680, v687);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2565, (const std::vector<int> *)v2683);
+      sub_8DE270(v2564, v2680, v687);
       sub_193A2E0(&v2248, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2248, v1797, v2564, (glf::Self **)v2565);
       sub_1938B70(&v2248);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2564);
       if ( v2565[0] != nullptr )
         operator delete(v2565[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1668 = (std::vector<int> *)((char *)v1668 + 1);
       v679 = v1668;
     }
     while ( (std::vector<int> *)v1926 != v1668 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2249, "SpawnGroup_ParkedVehicleUberDam");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2249);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2249);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2249);
   v1927 = dword_20D8340;
   if ( dword_20D8340 > 0 )
@@ -17745,10 +17737,10 @@ int sub_940D80(int a1)
       v689 = dword_20D8330;
       v690 = dword_20D8330 + v1332;
       v691 = *(uint32_t *)(dword_20D8330 + v1332 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1798 = v691;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1532 = *(uint32_t *)(dword_20D8330 + v1332 + 20);
       if ( v1532 > 0 )
       {
@@ -17757,16 +17749,16 @@ int sub_940D80(int a1)
         {
           v693 = *(char **)(*(uint32_t *)(v689 + v1332 + 16) + 4 * v692++);
           g4_std::string::construct_from_cstr(&v2250, v693);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2250);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2250);
           sub_1938B70(&v2250);
           v689 = dword_20D8330;
         }
         while ( v1532 != v692 );
         v690 = dword_20D8330 + v1332;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1533 = *(uint32_t *)(v690 + 28);
       if ( v1533 > 0 )
       {
@@ -17774,39 +17766,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v695 = 4 * v694++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v689 + v1332 + 24) + v695));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v689 + v1332 + 24) + v695));
           if ( v1533 == v694 )
             break;
           v689 = dword_20D8330;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2567, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2566, &v2680, v696);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2567, (const std::vector<int> *)v2683);
+      sub_8DE270(v2566, v2680, v696);
       sub_193A2E0(&v2251, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2251, v1798, v2566, (glf::Self **)v2567);
       sub_1938B70(&v2251);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2566);
       if ( v2567[0] != nullptr )
         operator delete(v2567[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1669 = (std::vector<int> *)((char *)v1669 + 1);
       v688 = v1669;
     }
     while ( (std::vector<int> *)v1927 != v1669 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2252, "SpawnGroup_ParkedVehicleWater");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2252);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2252);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2252);
   v1928 = dword_20D8320;
   if ( dword_20D8320 > 0 )
@@ -17820,10 +17812,10 @@ int sub_940D80(int a1)
       v698 = dword_20D8310;
       v699 = dword_20D8310 + v1333;
       v700 = *(uint32_t *)(dword_20D8310 + v1333 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1799 = v700;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1534 = *(uint32_t *)(dword_20D8310 + v1333 + 20);
       if ( v1534 > 0 )
       {
@@ -17832,16 +17824,16 @@ int sub_940D80(int a1)
         {
           v702 = *(char **)(*(uint32_t *)(v698 + v1333 + 16) + 4 * v701++);
           g4_std::string::construct_from_cstr(&v2253, v702);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2253);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2253);
           sub_1938B70(&v2253);
           v698 = dword_20D8310;
         }
         while ( v1534 != v701 );
         v699 = dword_20D8310 + v1333;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1535 = *(uint32_t *)(v699 + 28);
       if ( v1535 > 0 )
       {
@@ -17849,39 +17841,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v704 = 4 * v703++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v698 + v1333 + 24) + v704));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v698 + v1333 + 24) + v704));
           if ( v1535 == v703 )
             break;
           v698 = dword_20D8310;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2569, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2568, &v2680, v705);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2569, (const std::vector<int> *)v2683);
+      sub_8DE270(v2568, v2680, v705);
       sub_193A2E0(&v2254, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2254, v1799, v2568, (glf::Self **)v2569);
       sub_1938B70(&v2254);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2568);
       if ( v2569[0] != nullptr )
         operator delete(v2569[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1670 = (std::vector<int> *)((char *)v1670 + 1);
       v697 = v1670;
     }
     while ( (std::vector<int> *)v1928 != v1670 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2255, "SpawnGroup_ParkedVehicleParis1");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2255);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2255);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2255);
   v1929 = dword_20D82C0;
   if ( dword_20D82C0 > 0 )
@@ -17895,10 +17887,10 @@ int sub_940D80(int a1)
       v707 = dword_20D82B0;
       v708 = dword_20D82B0 + v1334;
       v709 = *(uint32_t *)(dword_20D82B0 + v1334 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1800 = v709;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1536 = *(uint32_t *)(dword_20D82B0 + v1334 + 20);
       if ( v1536 > 0 )
       {
@@ -17907,16 +17899,16 @@ int sub_940D80(int a1)
         {
           v711 = *(char **)(*(uint32_t *)(v707 + v1334 + 16) + 4 * v710++);
           g4_std::string::construct_from_cstr(&v2256, v711);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2256);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2256);
           sub_1938B70(&v2256);
           v707 = dword_20D82B0;
         }
         while ( v1536 != v710 );
         v708 = dword_20D82B0 + v1334;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1537 = *(uint32_t *)(v708 + 28);
       if ( v1537 > 0 )
       {
@@ -17924,39 +17916,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v713 = 4 * v712++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v707 + v1334 + 24) + v713));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v707 + v1334 + 24) + v713));
           if ( v1537 == v712 )
             break;
           v707 = dword_20D82B0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2571, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2570, &v2680, v714);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2571, (const std::vector<int> *)v2683);
+      sub_8DE270(v2570, v2680, v714);
       sub_193A2E0(&v2257, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2257, v1800, v2570, (glf::Self **)v2571);
       sub_1938B70(&v2257);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2570);
       if ( v2571[0] != nullptr )
         operator delete(v2571[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1671 = (std::vector<int> *)((char *)v1671 + 1);
       v706 = v1671;
     }
     while ( (std::vector<int> *)v1929 != v1671 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2258, "SpawnGroup_ParkedVehicleParis2");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2258);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2258);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2258);
   v1930 = dword_20D82A0;
   if ( dword_20D82A0 > 0 )
@@ -17970,10 +17962,10 @@ int sub_940D80(int a1)
       v716 = dword_20D8290;
       v717 = dword_20D8290 + v1335;
       v718 = *(uint32_t *)(dword_20D8290 + v1335 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1801 = v718;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1538 = *(uint32_t *)(dword_20D8290 + v1335 + 20);
       if ( v1538 > 0 )
       {
@@ -17982,16 +17974,16 @@ int sub_940D80(int a1)
         {
           v720 = *(char **)(*(uint32_t *)(v716 + v1335 + 16) + 4 * v719++);
           g4_std::string::construct_from_cstr(&v2259, v720);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2259);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2259);
           sub_1938B70(&v2259);
           v716 = dword_20D8290;
         }
         while ( v1538 != v719 );
         v717 = dword_20D8290 + v1335;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1539 = *(uint32_t *)(v717 + 28);
       if ( v1539 > 0 )
       {
@@ -17999,39 +17991,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v722 = 4 * v721++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v716 + v1335 + 24) + v722));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v716 + v1335 + 24) + v722));
           if ( v1539 == v721 )
             break;
           v716 = dword_20D8290;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2573, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2572, &v2680, v723);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2573, (const std::vector<int> *)v2683);
+      sub_8DE270(v2572, v2680, v723);
       sub_193A2E0(&v2260, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2260, v1801, v2572, (glf::Self **)v2573);
       sub_1938B70(&v2260);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2572);
       if ( v2573[0] != nullptr )
         operator delete(v2573[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1672 = (std::vector<int> *)((char *)v1672 + 1);
       v715 = v1672;
     }
     while ( (std::vector<int> *)v1930 != v1672 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2261, "SpawnGroup_ParkedVehicleParis3");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2261);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2261);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2261);
   v1931 = dword_20D8280;
   if ( dword_20D8280 > 0 )
@@ -18045,10 +18037,10 @@ int sub_940D80(int a1)
       v725 = dword_20D8270;
       v726 = dword_20D8270 + v1336;
       v727 = *(uint32_t *)(dword_20D8270 + v1336 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1802 = v727;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1540 = *(uint32_t *)(dword_20D8270 + v1336 + 20);
       if ( v1540 > 0 )
       {
@@ -18057,16 +18049,16 @@ int sub_940D80(int a1)
         {
           v729 = *(char **)(*(uint32_t *)(v725 + v1336 + 16) + 4 * v728++);
           g4_std::string::construct_from_cstr(&v2262, v729);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2262);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2262);
           sub_1938B70(&v2262);
           v725 = dword_20D8270;
         }
         while ( v1540 != v728 );
         v726 = dword_20D8270 + v1336;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1541 = *(uint32_t *)(v726 + 28);
       if ( v1541 > 0 )
       {
@@ -18074,39 +18066,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v731 = 4 * v730++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v725 + v1336 + 24) + v731));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v725 + v1336 + 24) + v731));
           if ( v1541 == v730 )
             break;
           v725 = dword_20D8270;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2575, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2574, &v2680, v732);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2575, (const std::vector<int> *)v2683);
+      sub_8DE270(v2574, v2680, v732);
       sub_193A2E0(&v2263, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2263, v1802, v2574, (glf::Self **)v2575);
       sub_1938B70(&v2263);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2574);
       if ( v2575[0] != nullptr )
         operator delete(v2575[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1673 = (std::vector<int> *)((char *)v1673 + 1);
       v724 = v1673;
     }
     while ( (std::vector<int> *)v1931 != v1673 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2264, "SpawnGroup_carng");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2264);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2264);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2264);
   v1932 = dword_20D8800;
   if ( dword_20D8800 > 0 )
@@ -18120,10 +18112,10 @@ int sub_940D80(int a1)
       v734 = dword_20D87F0;
       v735 = dword_20D87F0 + v1337;
       v736 = *(uint32_t *)(dword_20D87F0 + v1337 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1803 = v736;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1542 = *(uint32_t *)(dword_20D87F0 + v1337 + 20);
       if ( v1542 > 0 )
       {
@@ -18132,16 +18124,16 @@ int sub_940D80(int a1)
         {
           v738 = *(char **)(*(uint32_t *)(v734 + v1337 + 16) + 4 * v737++);
           g4_std::string::construct_from_cstr(&v2265, v738);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2265);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2265);
           sub_1938B70(&v2265);
           v734 = dword_20D87F0;
         }
         while ( v1542 != v737 );
         v735 = dword_20D87F0 + v1337;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1543 = *(uint32_t *)(v735 + 28);
       if ( v1543 > 0 )
       {
@@ -18149,39 +18141,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v740 = 4 * v739++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v734 + v1337 + 24) + v740));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v734 + v1337 + 24) + v740));
           if ( v1543 == v739 )
             break;
           v734 = dword_20D87F0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2577, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2576, &v2680, v741);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2577, (const std::vector<int> *)v2683);
+      sub_8DE270(v2576, v2680, v741);
       sub_193A2E0(&v2266, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2266, v1803, v2576, (glf::Self **)v2577);
       sub_1938B70(&v2266);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2576);
       if ( v2577[0] != nullptr )
         operator delete(v2577[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1674 = (std::vector<int> *)((char *)v1674 + 1);
       v733 = v1674;
     }
     while ( (std::vector<int> *)v1932 != v1674 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2267, "SpawnGroup_Wanted_1");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2267);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2267);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2267);
   v1933 = dword_20D8260;
   if ( dword_20D8260 > 0 )
@@ -18195,10 +18187,10 @@ int sub_940D80(int a1)
       v743 = dword_20D8250;
       v744 = dword_20D8250 + v1338;
       v745 = *(uint32_t *)(dword_20D8250 + v1338 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1804 = v745;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1544 = *(uint32_t *)(dword_20D8250 + v1338 + 20);
       if ( v1544 > 0 )
       {
@@ -18207,16 +18199,16 @@ int sub_940D80(int a1)
         {
           v747 = *(char **)(*(uint32_t *)(v743 + v1338 + 16) + 4 * v746++);
           g4_std::string::construct_from_cstr(&v2268, v747);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2268);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2268);
           sub_1938B70(&v2268);
           v743 = dword_20D8250;
         }
         while ( v1544 != v746 );
         v744 = dword_20D8250 + v1338;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1545 = *(uint32_t *)(v744 + 28);
       if ( v1545 > 0 )
       {
@@ -18224,39 +18216,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v749 = 4 * v748++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v743 + v1338 + 24) + v749));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v743 + v1338 + 24) + v749));
           if ( v1545 == v748 )
             break;
           v743 = dword_20D8250;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2579, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2578, &v2680, v750);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2579, (const std::vector<int> *)v2683);
+      sub_8DE270(v2578, v2680, v750);
       sub_193A2E0(&v2269, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2269, v1804, v2578, (glf::Self **)v2579);
       sub_1938B70(&v2269);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2578);
       if ( v2579[0] != nullptr )
         operator delete(v2579[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1675 = (std::vector<int> *)((char *)v1675 + 1);
       v742 = v1675;
     }
     while ( (std::vector<int> *)v1933 != v1675 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2270, "SpawnGroup_Wanted_2");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2270);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2270);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2270);
   v1934 = dword_20D8240;
   if ( dword_20D8240 > 0 )
@@ -18270,10 +18262,10 @@ int sub_940D80(int a1)
       v752 = dword_20D8230;
       v753 = dword_20D8230 + v1339;
       v754 = *(uint32_t *)(dword_20D8230 + v1339 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1805 = v754;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1546 = *(uint32_t *)(dword_20D8230 + v1339 + 20);
       if ( v1546 > 0 )
       {
@@ -18282,16 +18274,16 @@ int sub_940D80(int a1)
         {
           v756 = *(char **)(*(uint32_t *)(v752 + v1339 + 16) + 4 * v755++);
           g4_std::string::construct_from_cstr(&v2271, v756);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2271);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2271);
           sub_1938B70(&v2271);
           v752 = dword_20D8230;
         }
         while ( v1546 != v755 );
         v753 = dword_20D8230 + v1339;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1547 = *(uint32_t *)(v753 + 28);
       if ( v1547 > 0 )
       {
@@ -18299,39 +18291,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v758 = 4 * v757++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v752 + v1339 + 24) + v758));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v752 + v1339 + 24) + v758));
           if ( v1547 == v757 )
             break;
           v752 = dword_20D8230;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2581, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2580, &v2680, v759);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2581, (const std::vector<int> *)v2683);
+      sub_8DE270(v2580, v2680, v759);
       sub_193A2E0(&v2272, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2272, v1805, v2580, (glf::Self **)v2581);
       sub_1938B70(&v2272);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2580);
       if ( v2581[0] != nullptr )
         operator delete(v2581[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1676 = (std::vector<int> *)((char *)v1676 + 1);
       v751 = v1676;
     }
     while ( (std::vector<int> *)v1934 != v1676 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2273, "SpawnGroup_Wanted_3");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2273);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2273);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2273);
   v1935 = dword_20D8220;
   if ( dword_20D8220 > 0 )
@@ -18345,10 +18337,10 @@ int sub_940D80(int a1)
       v761 = dword_20D8210;
       v762 = dword_20D8210 + v1340;
       v763 = *(uint32_t *)(dword_20D8210 + v1340 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1806 = v763;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1548 = *(uint32_t *)(dword_20D8210 + v1340 + 20);
       if ( v1548 > 0 )
       {
@@ -18357,16 +18349,16 @@ int sub_940D80(int a1)
         {
           v765 = *(char **)(*(uint32_t *)(v761 + v1340 + 16) + 4 * v764++);
           g4_std::string::construct_from_cstr(&v2274, v765);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2274);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2274);
           sub_1938B70(&v2274);
           v761 = dword_20D8210;
         }
         while ( v1548 != v764 );
         v762 = dword_20D8210 + v1340;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1549 = *(uint32_t *)(v762 + 28);
       if ( v1549 > 0 )
       {
@@ -18374,39 +18366,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v767 = 4 * v766++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v761 + v1340 + 24) + v767));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v761 + v1340 + 24) + v767));
           if ( v1549 == v766 )
             break;
           v761 = dword_20D8210;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2583, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2582, &v2680, v768);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2583, (const std::vector<int> *)v2683);
+      sub_8DE270(v2582, v2680, v768);
       sub_193A2E0(&v2275, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2275, v1806, v2582, (glf::Self **)v2583);
       sub_1938B70(&v2275);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2582);
       if ( v2583[0] != nullptr )
         operator delete(v2583[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1677 = (std::vector<int> *)((char *)v1677 + 1);
       v760 = v1677;
     }
     while ( (std::vector<int> *)v1935 != v1677 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2276, "SpawnGroup_Wanted_4");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2276);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2276);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2276);
   v1936 = dword_20D8200;
   if ( dword_20D8200 > 0 )
@@ -18420,10 +18412,10 @@ int sub_940D80(int a1)
       v770 = dword_20D81F0;
       v771 = dword_20D81F0 + v1341;
       v772 = *(uint32_t *)(dword_20D81F0 + v1341 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1807 = v772;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1550 = *(uint32_t *)(dword_20D81F0 + v1341 + 20);
       if ( v1550 > 0 )
       {
@@ -18432,16 +18424,16 @@ int sub_940D80(int a1)
         {
           v774 = *(char **)(*(uint32_t *)(v770 + v1341 + 16) + 4 * v773++);
           g4_std::string::construct_from_cstr(&v2277, v774);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2277);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2277);
           sub_1938B70(&v2277);
           v770 = dword_20D81F0;
         }
         while ( v1550 != v773 );
         v771 = dword_20D81F0 + v1341;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1551 = *(uint32_t *)(v771 + 28);
       if ( v1551 > 0 )
       {
@@ -18449,39 +18441,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v776 = 4 * v775++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v770 + v1341 + 24) + v776));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v770 + v1341 + 24) + v776));
           if ( v1551 == v775 )
             break;
           v770 = dword_20D81F0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2585, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2584, &v2680, v777);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2585, (const std::vector<int> *)v2683);
+      sub_8DE270(v2584, v2680, v777);
       sub_193A2E0(&v2278, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2278, v1807, v2584, (glf::Self **)v2585);
       sub_1938B70(&v2278);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2584);
       if ( v2585[0] != nullptr )
         operator delete(v2585[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1678 = (std::vector<int> *)((char *)v1678 + 1);
       v769 = v1678;
     }
     while ( (std::vector<int> *)v1936 != v1678 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2279, "SpawnGroup_Wanted_5");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2279);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2279);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2279);
   v1937 = dword_20D81E0;
   if ( dword_20D81E0 > 0 )
@@ -18495,10 +18487,10 @@ int sub_940D80(int a1)
       v779 = dword_20D81D0;
       v780 = dword_20D81D0 + v1342;
       v781 = *(uint32_t *)(dword_20D81D0 + v1342 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1808 = v781;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1552 = *(uint32_t *)(dword_20D81D0 + v1342 + 20);
       if ( v1552 > 0 )
       {
@@ -18507,16 +18499,16 @@ int sub_940D80(int a1)
         {
           v783 = *(char **)(*(uint32_t *)(v779 + v1342 + 16) + 4 * v782++);
           g4_std::string::construct_from_cstr(&v2280, v783);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2280);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2280);
           sub_1938B70(&v2280);
           v779 = dword_20D81D0;
         }
         while ( v1552 != v782 );
         v780 = dword_20D81D0 + v1342;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1553 = *(uint32_t *)(v780 + 28);
       if ( v1553 > 0 )
       {
@@ -18524,39 +18516,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v785 = 4 * v784++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v779 + v1342 + 24) + v785));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v779 + v1342 + 24) + v785));
           if ( v1553 == v784 )
             break;
           v779 = dword_20D81D0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2587, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2586, &v2680, v786);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2587, (const std::vector<int> *)v2683);
+      sub_8DE270(v2586, v2680, v786);
       sub_193A2E0(&v2281, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2281, v1808, v2586, (glf::Self **)v2587);
       sub_1938B70(&v2281);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2586);
       if ( v2587[0] != nullptr )
         operator delete(v2587[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1679 = (std::vector<int> *)((char *)v1679 + 1);
       v778 = v1679;
     }
     while ( (std::vector<int> *)v1937 != v1679 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2282, "SpawnGroup_Vehicle_Wanted_1");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2282);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2282);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2282);
   v1938 = dword_20D81C0;
   if ( dword_20D81C0 > 0 )
@@ -18570,10 +18562,10 @@ int sub_940D80(int a1)
       v788 = dword_20D81B0;
       v789 = dword_20D81B0 + v1343;
       v790 = *(uint32_t *)(dword_20D81B0 + v1343 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1809 = v790;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1554 = *(uint32_t *)(dword_20D81B0 + v1343 + 20);
       if ( v1554 > 0 )
       {
@@ -18582,16 +18574,16 @@ int sub_940D80(int a1)
         {
           v792 = *(char **)(*(uint32_t *)(v788 + v1343 + 16) + 4 * v791++);
           g4_std::string::construct_from_cstr(&v2283, v792);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2283);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2283);
           sub_1938B70(&v2283);
           v788 = dword_20D81B0;
         }
         while ( v1554 != v791 );
         v789 = dword_20D81B0 + v1343;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1555 = *(uint32_t *)(v789 + 28);
       if ( v1555 > 0 )
       {
@@ -18599,39 +18591,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v794 = 4 * v793++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v788 + v1343 + 24) + v794));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v788 + v1343 + 24) + v794));
           if ( v1555 == v793 )
             break;
           v788 = dword_20D81B0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2589, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2588, &v2680, v795);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2589, (const std::vector<int> *)v2683);
+      sub_8DE270(v2588, v2680, v795);
       sub_193A2E0(&v2284, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2284, v1809, v2588, (glf::Self **)v2589);
       sub_1938B70(&v2284);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2588);
       if ( v2589[0] != nullptr )
         operator delete(v2589[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1680 = (std::vector<int> *)((char *)v1680 + 1);
       v787 = v1680;
     }
     while ( (std::vector<int> *)v1938 != v1680 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2285, "SpawnGroup_Vehicle_Wanted_2");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2285);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2285);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2285);
   v1939 = dword_20D81A0;
   if ( dword_20D81A0 > 0 )
@@ -18645,10 +18637,10 @@ int sub_940D80(int a1)
       v797 = dword_20D8190;
       v798 = dword_20D8190 + v1344;
       v799 = *(uint32_t *)(dword_20D8190 + v1344 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1810 = v799;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1556 = *(uint32_t *)(dword_20D8190 + v1344 + 20);
       if ( v1556 > 0 )
       {
@@ -18657,16 +18649,16 @@ int sub_940D80(int a1)
         {
           v801 = *(char **)(*(uint32_t *)(v797 + v1344 + 16) + 4 * v800++);
           g4_std::string::construct_from_cstr(&v2286, v801);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2286);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2286);
           sub_1938B70(&v2286);
           v797 = dword_20D8190;
         }
         while ( v1556 != v800 );
         v798 = dword_20D8190 + v1344;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1557 = *(uint32_t *)(v798 + 28);
       if ( v1557 > 0 )
       {
@@ -18674,39 +18666,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v803 = 4 * v802++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v797 + v1344 + 24) + v803));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v797 + v1344 + 24) + v803));
           if ( v1557 == v802 )
             break;
           v797 = dword_20D8190;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2591, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2590, &v2680, v804);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2591, (const std::vector<int> *)v2683);
+      sub_8DE270(v2590, v2680, v804);
       sub_193A2E0(&v2287, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2287, v1810, v2590, (glf::Self **)v2591);
       sub_1938B70(&v2287);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2590);
       if ( v2591[0] != nullptr )
         operator delete(v2591[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1681 = (std::vector<int> *)((char *)v1681 + 1);
       v796 = v1681;
     }
     while ( (std::vector<int> *)v1939 != v1681 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2288, "SpawnGroup_Vehicle_Wanted_3");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2288);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2288);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2288);
   v1940 = dword_20D8180;
   if ( dword_20D8180 > 0 )
@@ -18720,10 +18712,10 @@ int sub_940D80(int a1)
       v806 = dword_20D8170;
       v807 = dword_20D8170 + v1345;
       v808 = *(uint32_t *)(dword_20D8170 + v1345 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1811 = v808;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1558 = *(uint32_t *)(dword_20D8170 + v1345 + 20);
       if ( v1558 > 0 )
       {
@@ -18732,16 +18724,16 @@ int sub_940D80(int a1)
         {
           v810 = *(char **)(*(uint32_t *)(v806 + v1345 + 16) + 4 * v809++);
           g4_std::string::construct_from_cstr(&v2289, v810);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2289);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2289);
           sub_1938B70(&v2289);
           v806 = dword_20D8170;
         }
         while ( v1558 != v809 );
         v807 = dword_20D8170 + v1345;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1559 = *(uint32_t *)(v807 + 28);
       if ( v1559 > 0 )
       {
@@ -18749,39 +18741,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v812 = 4 * v811++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v806 + v1345 + 24) + v812));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v806 + v1345 + 24) + v812));
           if ( v1559 == v811 )
             break;
           v806 = dword_20D8170;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2593, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2592, &v2680, v813);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2593, (const std::vector<int> *)v2683);
+      sub_8DE270(v2592, v2680, v813);
       sub_193A2E0(&v2290, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2290, v1811, v2592, (glf::Self **)v2593);
       sub_1938B70(&v2290);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2592);
       if ( v2593[0] != nullptr )
         operator delete(v2593[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1682 = (std::vector<int> *)((char *)v1682 + 1);
       v805 = v1682;
     }
     while ( (std::vector<int> *)v1940 != v1682 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2291, "SpawnGroup_Vehicle_Wanted_4");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2291);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2291);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2291);
   v1941 = dword_20D8160;
   if ( dword_20D8160 > 0 )
@@ -18795,10 +18787,10 @@ int sub_940D80(int a1)
       v815 = dword_20D8150;
       v816 = dword_20D8150 + v1346;
       v817 = *(uint32_t *)(dword_20D8150 + v1346 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1812 = v817;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1560 = *(uint32_t *)(dword_20D8150 + v1346 + 20);
       if ( v1560 > 0 )
       {
@@ -18807,16 +18799,16 @@ int sub_940D80(int a1)
         {
           v819 = *(char **)(*(uint32_t *)(v815 + v1346 + 16) + 4 * v818++);
           g4_std::string::construct_from_cstr(&v2292, v819);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2292);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2292);
           sub_1938B70(&v2292);
           v815 = dword_20D8150;
         }
         while ( v1560 != v818 );
         v816 = dword_20D8150 + v1346;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1561 = *(uint32_t *)(v816 + 28);
       if ( v1561 > 0 )
       {
@@ -18824,39 +18816,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v821 = 4 * v820++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v815 + v1346 + 24) + v821));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v815 + v1346 + 24) + v821));
           if ( v1561 == v820 )
             break;
           v815 = dword_20D8150;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2595, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2594, &v2680, v822);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2595, (const std::vector<int> *)v2683);
+      sub_8DE270(v2594, v2680, v822);
       sub_193A2E0(&v2293, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2293, v1812, v2594, (glf::Self **)v2595);
       sub_1938B70(&v2293);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2594);
       if ( v2595[0] != nullptr )
         operator delete(v2595[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1683 = (std::vector<int> *)((char *)v1683 + 1);
       v814 = v1683;
     }
     while ( (std::vector<int> *)v1941 != v1683 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2294, "SpawnGroup_Vehicle_Wanted_5");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2294);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2294);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2294);
   v1942 = dword_20D8140;
   if ( dword_20D8140 > 0 )
@@ -18870,10 +18862,10 @@ int sub_940D80(int a1)
       v824 = dword_20D8130;
       v825 = dword_20D8130 + v1347;
       v826 = *(uint32_t *)(dword_20D8130 + v1347 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1813 = v826;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1562 = *(uint32_t *)(dword_20D8130 + v1347 + 20);
       if ( v1562 > 0 )
       {
@@ -18882,16 +18874,16 @@ int sub_940D80(int a1)
         {
           v828 = *(char **)(*(uint32_t *)(v824 + v1347 + 16) + 4 * v827++);
           g4_std::string::construct_from_cstr(&v2295, v828);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2295);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2295);
           sub_1938B70(&v2295);
           v824 = dword_20D8130;
         }
         while ( v1562 != v827 );
         v825 = dword_20D8130 + v1347;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1563 = *(uint32_t *)(v825 + 28);
       if ( v1563 > 0 )
       {
@@ -18899,39 +18891,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v830 = 4 * v829++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v824 + v1347 + 24) + v830));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v824 + v1347 + 24) + v830));
           if ( v1563 == v829 )
             break;
           v824 = dword_20D8130;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2597, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2596, &v2680, v831);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2597, (const std::vector<int> *)v2683);
+      sub_8DE270(v2596, v2680, v831);
       sub_193A2E0(&v2296, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2296, v1813, v2596, (glf::Self **)v2597);
       sub_1938B70(&v2296);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2596);
       if ( v2597[0] != nullptr )
         operator delete(v2597[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1684 = (std::vector<int> *)((char *)v1684 + 1);
       v823 = v1684;
     }
     while ( (std::vector<int> *)v1942 != v1684 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2297, "SpawnGroup_Survi_Vehicle");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2297);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2297);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2297);
   v1943 = dword_20D88C0;
   if ( dword_20D88C0 > 0 )
@@ -18945,10 +18937,10 @@ int sub_940D80(int a1)
       v833 = dword_20D88B0;
       v834 = dword_20D88B0 + v1348;
       v835 = *(uint32_t *)(dword_20D88B0 + v1348 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1814 = v835;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1564 = *(uint32_t *)(dword_20D88B0 + v1348 + 20);
       if ( v1564 > 0 )
       {
@@ -18957,16 +18949,16 @@ int sub_940D80(int a1)
         {
           v837 = *(char **)(*(uint32_t *)(v833 + v1348 + 16) + 4 * v836++);
           g4_std::string::construct_from_cstr(&v2298, v837);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2298);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2298);
           sub_1938B70(&v2298);
           v833 = dword_20D88B0;
         }
         while ( v1564 != v836 );
         v834 = dword_20D88B0 + v1348;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1565 = *(uint32_t *)(v834 + 28);
       if ( v1565 > 0 )
       {
@@ -18974,39 +18966,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v839 = 4 * v838++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v833 + v1348 + 24) + v839));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v833 + v1348 + 24) + v839));
           if ( v1565 == v838 )
             break;
           v833 = dword_20D88B0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2599, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2598, &v2680, v840);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2599, (const std::vector<int> *)v2683);
+      sub_8DE270(v2598, v2680, v840);
       sub_193A2E0(&v2299, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2299, v1814, v2598, (glf::Self **)v2599);
       sub_1938B70(&v2299);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2598);
       if ( v2599[0] != nullptr )
         operator delete(v2599[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1685 = (std::vector<int> *)((char *)v1685 + 1);
       v832 = v1685;
     }
     while ( (std::vector<int> *)v1943 != v1685 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2300, "SpawnGroup_MafiaChapter1");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2300);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2300);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2300);
   v1944 = dword_20D8A00;
   if ( dword_20D8A00 > 0 )
@@ -19020,10 +19012,10 @@ int sub_940D80(int a1)
       v842 = dword_20D89F0;
       v843 = dword_20D89F0 + v1349;
       v844 = *(uint32_t *)(dword_20D89F0 + v1349 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1815 = v844;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1566 = *(uint32_t *)(dword_20D89F0 + v1349 + 20);
       if ( v1566 > 0 )
       {
@@ -19032,16 +19024,16 @@ int sub_940D80(int a1)
         {
           v846 = *(char **)(*(uint32_t *)(v842 + v1349 + 16) + 4 * v845++);
           g4_std::string::construct_from_cstr(&v2301, v846);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2301);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2301);
           sub_1938B70(&v2301);
           v842 = dword_20D89F0;
         }
         while ( v1566 != v845 );
         v843 = dword_20D89F0 + v1349;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1567 = *(uint32_t *)(v843 + 28);
       if ( v1567 > 0 )
       {
@@ -19049,39 +19041,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v848 = 4 * v847++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v842 + v1349 + 24) + v848));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v842 + v1349 + 24) + v848));
           if ( v1567 == v847 )
             break;
           v842 = dword_20D89F0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2601, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2600, &v2680, v849);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2601, (const std::vector<int> *)v2683);
+      sub_8DE270(v2600, v2680, v849);
       sub_193A2E0(&v2302, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2302, v1815, v2600, (glf::Self **)v2601);
       sub_1938B70(&v2302);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2600);
       if ( v2601[0] != nullptr )
         operator delete(v2601[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1686 = (std::vector<int> *)((char *)v1686 + 1);
       v841 = v1686;
     }
     while ( (std::vector<int> *)v1944 != v1686 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2303, "SpawnGroup_MafiaChapter1_NoLoot");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2303);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2303);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2303);
   v1945 = dword_20D89E0;
   if ( dword_20D89E0 > 0 )
@@ -19095,10 +19087,10 @@ int sub_940D80(int a1)
       v851 = dword_20D89D0;
       v852 = dword_20D89D0 + v1350;
       v853 = *(uint32_t *)(dword_20D89D0 + v1350 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1816 = v853;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1568 = *(uint32_t *)(dword_20D89D0 + v1350 + 20);
       if ( v1568 > 0 )
       {
@@ -19107,16 +19099,16 @@ int sub_940D80(int a1)
         {
           v855 = *(char **)(*(uint32_t *)(v851 + v1350 + 16) + 4 * v854++);
           g4_std::string::construct_from_cstr(&v2304, v855);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2304);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2304);
           sub_1938B70(&v2304);
           v851 = dword_20D89D0;
         }
         while ( v1568 != v854 );
         v852 = dword_20D89D0 + v1350;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1569 = *(uint32_t *)(v852 + 28);
       if ( v1569 > 0 )
       {
@@ -19124,39 +19116,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v857 = 4 * v856++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v851 + v1350 + 24) + v857));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v851 + v1350 + 24) + v857));
           if ( v1569 == v856 )
             break;
           v851 = dword_20D89D0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2603, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2602, &v2680, v858);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2603, (const std::vector<int> *)v2683);
+      sub_8DE270(v2602, v2680, v858);
       sub_193A2E0(&v2305, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2305, v1816, v2602, (glf::Self **)v2603);
       sub_1938B70(&v2305);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2602);
       if ( v2603[0] != nullptr )
         operator delete(v2603[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1687 = (std::vector<int> *)((char *)v1687 + 1);
       v850 = v1687;
     }
     while ( (std::vector<int> *)v1945 != v1687 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2306, "SpawnGroup_WorkerChapter1");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2306);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2306);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2306);
   v1946 = dword_20D89C0;
   if ( dword_20D89C0 > 0 )
@@ -19170,10 +19162,10 @@ int sub_940D80(int a1)
       v860 = dword_20D89B0;
       v861 = dword_20D89B0 + v1351;
       v862 = *(uint32_t *)(dword_20D89B0 + v1351 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1817 = v862;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1570 = *(uint32_t *)(dword_20D89B0 + v1351 + 20);
       if ( v1570 > 0 )
       {
@@ -19182,16 +19174,16 @@ int sub_940D80(int a1)
         {
           v864 = *(char **)(*(uint32_t *)(v860 + v1351 + 16) + 4 * v863++);
           g4_std::string::construct_from_cstr(&v2307, v864);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2307);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2307);
           sub_1938B70(&v2307);
           v860 = dword_20D89B0;
         }
         while ( v1570 != v863 );
         v861 = dword_20D89B0 + v1351;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1571 = *(uint32_t *)(v861 + 28);
       if ( v1571 > 0 )
       {
@@ -19199,39 +19191,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v866 = 4 * v865++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v860 + v1351 + 24) + v866));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v860 + v1351 + 24) + v866));
           if ( v1571 == v865 )
             break;
           v860 = dword_20D89B0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2605, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2604, &v2680, v867);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2605, (const std::vector<int> *)v2683);
+      sub_8DE270(v2604, v2680, v867);
       sub_193A2E0(&v2308, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2308, v1817, v2604, (glf::Self **)v2605);
       sub_1938B70(&v2308);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2604);
       if ( v2605[0] != nullptr )
         operator delete(v2605[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1688 = (std::vector<int> *)((char *)v1688 + 1);
       v859 = v1688;
     }
     while ( (std::vector<int> *)v1946 != v1688 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2309, "SpawnGroup_GenericBadGuys");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2309);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2309);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2309);
   v1947 = dword_20D89A0;
   if ( dword_20D89A0 > 0 )
@@ -19245,10 +19237,10 @@ int sub_940D80(int a1)
       v869 = dword_20D8990;
       v870 = dword_20D8990 + v1352;
       v871 = *(uint32_t *)(dword_20D8990 + v1352 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1818 = v871;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1572 = *(uint32_t *)(dword_20D8990 + v1352 + 20);
       if ( v1572 > 0 )
       {
@@ -19257,16 +19249,16 @@ int sub_940D80(int a1)
         {
           v873 = *(char **)(*(uint32_t *)(v869 + v1352 + 16) + 4 * v872++);
           g4_std::string::construct_from_cstr(&v2310, v873);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2310);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2310);
           sub_1938B70(&v2310);
           v869 = dword_20D8990;
         }
         while ( v1572 != v872 );
         v870 = dword_20D8990 + v1352;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1573 = *(uint32_t *)(v870 + 28);
       if ( v1573 > 0 )
       {
@@ -19274,39 +19266,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v875 = 4 * v874++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v869 + v1352 + 24) + v875));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v869 + v1352 + 24) + v875));
           if ( v1573 == v874 )
             break;
           v869 = dword_20D8990;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2607, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2606, &v2680, v876);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2607, (const std::vector<int> *)v2683);
+      sub_8DE270(v2606, v2680, v876);
       sub_193A2E0(&v2311, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2311, v1818, v2606, (glf::Self **)v2607);
       sub_1938B70(&v2311);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2606);
       if ( v2607[0] != nullptr )
         operator delete(v2607[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1689 = (std::vector<int> *)((char *)v1689 + 1);
       v868 = v1689;
     }
     while ( (std::vector<int> *)v1947 != v1689 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2312, "SpawnGroup_ThugsWithGuns");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2312);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2312);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2312);
   v1948 = dword_20D8980;
   if ( dword_20D8980 > 0 )
@@ -19320,10 +19312,10 @@ int sub_940D80(int a1)
       v878 = dword_20D8970;
       v879 = dword_20D8970 + v1353;
       v880 = *(uint32_t *)(dword_20D8970 + v1353 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1819 = v880;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1574 = *(uint32_t *)(dword_20D8970 + v1353 + 20);
       if ( v1574 > 0 )
       {
@@ -19332,16 +19324,16 @@ int sub_940D80(int a1)
         {
           v882 = *(char **)(*(uint32_t *)(v878 + v1353 + 16) + 4 * v881++);
           g4_std::string::construct_from_cstr(&v2313, v882);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2313);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2313);
           sub_1938B70(&v2313);
           v878 = dword_20D8970;
         }
         while ( v1574 != v881 );
         v879 = dword_20D8970 + v1353;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1575 = *(uint32_t *)(v879 + 28);
       if ( v1575 > 0 )
       {
@@ -19349,39 +19341,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v884 = 4 * v883++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v878 + v1353 + 24) + v884));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v878 + v1353 + 24) + v884));
           if ( v1575 == v883 )
             break;
           v878 = dword_20D8970;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2609, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2608, &v2680, v885);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2609, (const std::vector<int> *)v2683);
+      sub_8DE270(v2608, v2680, v885);
       sub_193A2E0(&v2314, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2314, v1819, v2608, (glf::Self **)v2609);
       sub_1938B70(&v2314);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2608);
       if ( v2609[0] != nullptr )
         operator delete(v2609[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1690 = (std::vector<int> *)((char *)v1690 + 1);
       v877 = v1690;
     }
     while ( (std::vector<int> *)v1948 != v1690 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2315, "SpawnGroup_Latinos");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2315);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2315);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2315);
   v1949 = dword_20D8960;
   if ( dword_20D8960 > 0 )
@@ -19395,10 +19387,10 @@ int sub_940D80(int a1)
       v887 = dword_20D8950;
       v888 = dword_20D8950 + v1354;
       v889 = *(uint32_t *)(dword_20D8950 + v1354 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1820 = v889;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1576 = *(uint32_t *)(dword_20D8950 + v1354 + 20);
       if ( v1576 > 0 )
       {
@@ -19407,16 +19399,16 @@ int sub_940D80(int a1)
         {
           v891 = *(char **)(*(uint32_t *)(v887 + v1354 + 16) + 4 * v890++);
           g4_std::string::construct_from_cstr(&v2316, v891);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2316);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2316);
           sub_1938B70(&v2316);
           v887 = dword_20D8950;
         }
         while ( v1576 != v890 );
         v888 = dword_20D8950 + v1354;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1577 = *(uint32_t *)(v888 + 28);
       if ( v1577 > 0 )
       {
@@ -19424,39 +19416,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v893 = 4 * v892++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v887 + v1354 + 24) + v893));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v887 + v1354 + 24) + v893));
           if ( v1577 == v892 )
             break;
           v887 = dword_20D8950;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2611, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2610, &v2680, v894);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2611, (const std::vector<int> *)v2683);
+      sub_8DE270(v2610, v2680, v894);
       sub_193A2E0(&v2317, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2317, v1820, v2610, (glf::Self **)v2611);
       sub_1938B70(&v2317);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2610);
       if ( v2611[0] != nullptr )
         operator delete(v2611[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1691 = (std::vector<int> *)((char *)v1691 + 1);
       v886 = v1691;
     }
     while ( (std::vector<int> *)v1949 != v1691 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2318, "SpawnGroup_SecurityGuards");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2318);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2318);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2318);
   v1950 = dword_20D8E60;
   if ( dword_20D8E60 > 0 )
@@ -19470,10 +19462,10 @@ int sub_940D80(int a1)
       v896 = dword_20D8E50;
       v897 = dword_20D8E50 + v1355;
       v898 = *(uint32_t *)(dword_20D8E50 + v1355 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1821 = v898;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1578 = *(uint32_t *)(dword_20D8E50 + v1355 + 20);
       if ( v1578 > 0 )
       {
@@ -19482,16 +19474,16 @@ int sub_940D80(int a1)
         {
           v900 = *(char **)(*(uint32_t *)(v896 + v1355 + 16) + 4 * v899++);
           g4_std::string::construct_from_cstr(&v2319, v900);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2319);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2319);
           sub_1938B70(&v2319);
           v896 = dword_20D8E50;
         }
         while ( v1578 != v899 );
         v897 = dword_20D8E50 + v1355;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1579 = *(uint32_t *)(v897 + 28);
       if ( v1579 > 0 )
       {
@@ -19499,39 +19491,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v902 = 4 * v901++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v896 + v1355 + 24) + v902));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v896 + v1355 + 24) + v902));
           if ( v1579 == v901 )
             break;
           v896 = dword_20D8E50;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2613, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2612, &v2680, v903);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2613, (const std::vector<int> *)v2683);
+      sub_8DE270(v2612, v2680, v903);
       sub_193A2E0(&v2320, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2320, v1821, v2612, (glf::Self **)v2613);
       sub_1938B70(&v2320);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2612);
       if ( v2613[0] != nullptr )
         operator delete(v2613[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1692 = (std::vector<int> *)((char *)v1692 + 1);
       v895 = v1692;
     }
     while ( (std::vector<int> *)v1950 != v1692 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2321, "SpawnGroup_Cop");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2321);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2321);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2321);
   v1951 = dword_20D8920;
   if ( dword_20D8920 > 0 )
@@ -19545,10 +19537,10 @@ int sub_940D80(int a1)
       v905 = dword_20D8910;
       v906 = dword_20D8910 + v1356;
       v907 = *(uint32_t *)(dword_20D8910 + v1356 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1822 = v907;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1580 = *(uint32_t *)(dword_20D8910 + v1356 + 20);
       if ( v1580 > 0 )
       {
@@ -19557,16 +19549,16 @@ int sub_940D80(int a1)
         {
           v909 = *(char **)(*(uint32_t *)(v905 + v1356 + 16) + 4 * v908++);
           g4_std::string::construct_from_cstr(&v2322, v909);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2322);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2322);
           sub_1938B70(&v2322);
           v905 = dword_20D8910;
         }
         while ( v1580 != v908 );
         v906 = dword_20D8910 + v1356;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1581 = *(uint32_t *)(v906 + 28);
       if ( v1581 > 0 )
       {
@@ -19574,39 +19566,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v911 = 4 * v910++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v905 + v1356 + 24) + v911));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v905 + v1356 + 24) + v911));
           if ( v1581 == v910 )
             break;
           v905 = dword_20D8910;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2615, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2614, &v2680, v912);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2615, (const std::vector<int> *)v2683);
+      sub_8DE270(v2614, v2680, v912);
       sub_193A2E0(&v2323, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2323, v1822, v2614, (glf::Self **)v2615);
       sub_1938B70(&v2323);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2614);
       if ( v2615[0] != nullptr )
         operator delete(v2615[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1693 = (std::vector<int> *)((char *)v1693 + 1);
       v904 = v1693;
     }
     while ( (std::vector<int> *)v1951 != v1693 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2324, "SpawnGroup_Military");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2324);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2324);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2324);
   v1952 = dword_20D8900;
   if ( dword_20D8900 > 0 )
@@ -19620,10 +19612,10 @@ int sub_940D80(int a1)
       v914 = dword_20D88F0;
       v915 = dword_20D88F0 + v1357;
       v916 = *(uint32_t *)(dword_20D88F0 + v1357 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1823 = v916;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1582 = *(uint32_t *)(dword_20D88F0 + v1357 + 20);
       if ( v1582 > 0 )
       {
@@ -19632,16 +19624,16 @@ int sub_940D80(int a1)
         {
           v918 = *(char **)(*(uint32_t *)(v914 + v1357 + 16) + 4 * v917++);
           g4_std::string::construct_from_cstr(&v2325, v918);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2325);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2325);
           sub_1938B70(&v2325);
           v914 = dword_20D88F0;
         }
         while ( v1582 != v917 );
         v915 = dword_20D88F0 + v1357;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1583 = *(uint32_t *)(v915 + 28);
       if ( v1583 > 0 )
       {
@@ -19649,39 +19641,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v920 = 4 * v919++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v914 + v1357 + 24) + v920));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v914 + v1357 + 24) + v920));
           if ( v1583 == v919 )
             break;
           v914 = dword_20D88F0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2617, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2616, &v2680, v921);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2617, (const std::vector<int> *)v2683);
+      sub_8DE270(v2616, v2680, v921);
       sub_193A2E0(&v2326, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2326, v1823, v2616, (glf::Self **)v2617);
       sub_1938B70(&v2326);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2616);
       if ( v2617[0] != nullptr )
         operator delete(v2617[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1694 = (std::vector<int> *)((char *)v1694 + 1);
       v913 = v1694;
     }
     while ( (std::vector<int> *)v1952 != v1694 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2327, "SpawnGroup_Carnage01");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2327);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2327);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2327);
   v1953 = dword_20D87E0;
   if ( dword_20D87E0 > 0 )
@@ -19695,10 +19687,10 @@ int sub_940D80(int a1)
       v923 = dword_20D87D0;
       v924 = dword_20D87D0 + v1358;
       v925 = *(uint32_t *)(dword_20D87D0 + v1358 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1824 = v925;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1584 = *(uint32_t *)(dword_20D87D0 + v1358 + 20);
       if ( v1584 > 0 )
       {
@@ -19707,16 +19699,16 @@ int sub_940D80(int a1)
         {
           v927 = *(char **)(*(uint32_t *)(v923 + v1358 + 16) + 4 * v926++);
           g4_std::string::construct_from_cstr(&v2328, v927);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2328);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2328);
           sub_1938B70(&v2328);
           v923 = dword_20D87D0;
         }
         while ( v1584 != v926 );
         v924 = dword_20D87D0 + v1358;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1585 = *(uint32_t *)(v924 + 28);
       if ( v1585 > 0 )
       {
@@ -19724,39 +19716,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v929 = 4 * v928++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v923 + v1358 + 24) + v929));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v923 + v1358 + 24) + v929));
           if ( v1585 == v928 )
             break;
           v923 = dword_20D87D0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2619, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2618, &v2680, v930);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2619, (const std::vector<int> *)v2683);
+      sub_8DE270(v2618, v2680, v930);
       sub_193A2E0(&v2329, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2329, v1824, v2618, (glf::Self **)v2619);
       sub_1938B70(&v2329);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2618);
       if ( v2619[0] != nullptr )
         operator delete(v2619[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1695 = (std::vector<int> *)((char *)v1695 + 1);
       v922 = v1695;
     }
     while ( (std::vector<int> *)v1953 != v1695 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2330, "SpawnGroup_CarnageVehicles01");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2330);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2330);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2330);
   v1954 = dword_20D87C0;
   if ( dword_20D87C0 > 0 )
@@ -19770,10 +19762,10 @@ int sub_940D80(int a1)
       v932 = dword_20D87B0;
       v933 = dword_20D87B0 + v1359;
       v934 = *(uint32_t *)(dword_20D87B0 + v1359 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1825 = v934;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1586 = *(uint32_t *)(dword_20D87B0 + v1359 + 20);
       if ( v1586 > 0 )
       {
@@ -19782,16 +19774,16 @@ int sub_940D80(int a1)
         {
           v936 = *(char **)(*(uint32_t *)(v932 + v1359 + 16) + 4 * v935++);
           g4_std::string::construct_from_cstr(&v2331, v936);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2331);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2331);
           sub_1938B70(&v2331);
           v932 = dword_20D87B0;
         }
         while ( v1586 != v935 );
         v933 = dword_20D87B0 + v1359;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1587 = *(uint32_t *)(v933 + 28);
       if ( v1587 > 0 )
       {
@@ -19799,39 +19791,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v938 = 4 * v937++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v932 + v1359 + 24) + v938));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v932 + v1359 + 24) + v938));
           if ( v1587 == v937 )
             break;
           v932 = dword_20D87B0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2621, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2620, &v2680, v939);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2621, (const std::vector<int> *)v2683);
+      sub_8DE270(v2620, v2680, v939);
       sub_193A2E0(&v2332, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2332, v1825, v2620, (glf::Self **)v2621);
       sub_1938B70(&v2332);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2620);
       if ( v2621[0] != nullptr )
         operator delete(v2621[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1696 = (std::vector<int> *)((char *)v1696 + 1);
       v931 = v1696;
     }
     while ( (std::vector<int> *)v1954 != v1696 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2333, "SpawnGroup_Carnage02");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2333);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2333);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2333);
   v1955 = dword_20D87A0;
   if ( dword_20D87A0 > 0 )
@@ -19845,10 +19837,10 @@ int sub_940D80(int a1)
       v941 = dword_20D8790;
       v942 = dword_20D8790 + v1360;
       v943 = *(uint32_t *)(dword_20D8790 + v1360 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1826 = v943;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1588 = *(uint32_t *)(dword_20D8790 + v1360 + 20);
       if ( v1588 > 0 )
       {
@@ -19857,16 +19849,16 @@ int sub_940D80(int a1)
         {
           v945 = *(char **)(*(uint32_t *)(v941 + v1360 + 16) + 4 * v944++);
           g4_std::string::construct_from_cstr(&v2334, v945);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2334);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2334);
           sub_1938B70(&v2334);
           v941 = dword_20D8790;
         }
         while ( v1588 != v944 );
         v942 = dword_20D8790 + v1360;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1589 = *(uint32_t *)(v942 + 28);
       if ( v1589 > 0 )
       {
@@ -19874,39 +19866,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v947 = 4 * v946++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v941 + v1360 + 24) + v947));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v941 + v1360 + 24) + v947));
           if ( v1589 == v946 )
             break;
           v941 = dword_20D8790;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2623, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2622, &v2680, v948);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2623, (const std::vector<int> *)v2683);
+      sub_8DE270(v2622, v2680, v948);
       sub_193A2E0(&v2335, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2335, v1826, v2622, (glf::Self **)v2623);
       sub_1938B70(&v2335);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2622);
       if ( v2623[0] != nullptr )
         operator delete(v2623[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1697 = (std::vector<int> *)((char *)v1697 + 1);
       v940 = v1697;
     }
     while ( (std::vector<int> *)v1955 != v1697 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2336, "SpawnGroup_CarnageVehicles02");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2336);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2336);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2336);
   v1956 = dword_20D8780;
   if ( dword_20D8780 > 0 )
@@ -19920,10 +19912,10 @@ int sub_940D80(int a1)
       v950 = dword_20D8770;
       v951 = dword_20D8770 + v1361;
       v952 = *(uint32_t *)(dword_20D8770 + v1361 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1827 = v952;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1590 = *(uint32_t *)(dword_20D8770 + v1361 + 20);
       if ( v1590 > 0 )
       {
@@ -19932,16 +19924,16 @@ int sub_940D80(int a1)
         {
           v954 = *(char **)(*(uint32_t *)(v950 + v1361 + 16) + 4 * v953++);
           g4_std::string::construct_from_cstr(&v2337, v954);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2337);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2337);
           sub_1938B70(&v2337);
           v950 = dword_20D8770;
         }
         while ( v1590 != v953 );
         v951 = dword_20D8770 + v1361;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1591 = *(uint32_t *)(v951 + 28);
       if ( v1591 > 0 )
       {
@@ -19949,39 +19941,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v956 = 4 * v955++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v950 + v1361 + 24) + v956));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v950 + v1361 + 24) + v956));
           if ( v1591 == v955 )
             break;
           v950 = dword_20D8770;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2625, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2624, &v2680, v957);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2625, (const std::vector<int> *)v2683);
+      sub_8DE270(v2624, v2680, v957);
       sub_193A2E0(&v2338, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2338, v1827, v2624, (glf::Self **)v2625);
       sub_1938B70(&v2338);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2624);
       if ( v2625[0] != nullptr )
         operator delete(v2625[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1698 = (std::vector<int> *)((char *)v1698 + 1);
       v949 = v1698;
     }
     while ( (std::vector<int> *)v1956 != v1698 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2339, "SpawnGroup_Carnage03");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2339);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2339);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2339);
   v1957 = dword_20D8760;
   if ( dword_20D8760 > 0 )
@@ -19995,10 +19987,10 @@ int sub_940D80(int a1)
       v959 = dword_20D8750;
       v960 = dword_20D8750 + v1362;
       v961 = *(uint32_t *)(dword_20D8750 + v1362 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1828 = v961;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1592 = *(uint32_t *)(dword_20D8750 + v1362 + 20);
       if ( v1592 > 0 )
       {
@@ -20007,16 +19999,16 @@ int sub_940D80(int a1)
         {
           v963 = *(char **)(*(uint32_t *)(v959 + v1362 + 16) + 4 * v962++);
           g4_std::string::construct_from_cstr(&v2340, v963);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2340);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2340);
           sub_1938B70(&v2340);
           v959 = dword_20D8750;
         }
         while ( v1592 != v962 );
         v960 = dword_20D8750 + v1362;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1593 = *(uint32_t *)(v960 + 28);
       if ( v1593 > 0 )
       {
@@ -20024,39 +20016,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v965 = 4 * v964++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v959 + v1362 + 24) + v965));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v959 + v1362 + 24) + v965));
           if ( v1593 == v964 )
             break;
           v959 = dword_20D8750;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2627, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2626, &v2680, v966);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2627, (const std::vector<int> *)v2683);
+      sub_8DE270(v2626, v2680, v966);
       sub_193A2E0(&v2341, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2341, v1828, v2626, (glf::Self **)v2627);
       sub_1938B70(&v2341);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2626);
       if ( v2627[0] != nullptr )
         operator delete(v2627[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1699 = (std::vector<int> *)((char *)v1699 + 1);
       v958 = v1699;
     }
     while ( (std::vector<int> *)v1957 != v1699 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2342, "SpawnGroup_CarnageVehicles03");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2342);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2342);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2342);
   v1958 = dword_20D8740;
   if ( dword_20D8740 > 0 )
@@ -20070,10 +20062,10 @@ int sub_940D80(int a1)
       v968 = dword_20D8730;
       v969 = dword_20D8730 + v1363;
       v970 = *(uint32_t *)(dword_20D8730 + v1363 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1829 = v970;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1594 = *(uint32_t *)(dword_20D8730 + v1363 + 20);
       if ( v1594 > 0 )
       {
@@ -20082,16 +20074,16 @@ int sub_940D80(int a1)
         {
           v972 = *(char **)(*(uint32_t *)(v968 + v1363 + 16) + 4 * v971++);
           g4_std::string::construct_from_cstr(&v2343, v972);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2343);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2343);
           sub_1938B70(&v2343);
           v968 = dword_20D8730;
         }
         while ( v1594 != v971 );
         v969 = dword_20D8730 + v1363;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1595 = *(uint32_t *)(v969 + 28);
       if ( v1595 > 0 )
       {
@@ -20099,39 +20091,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v974 = 4 * v973++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v968 + v1363 + 24) + v974));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v968 + v1363 + 24) + v974));
           if ( v1595 == v973 )
             break;
           v968 = dword_20D8730;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2629, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2628, &v2680, v975);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2629, (const std::vector<int> *)v2683);
+      sub_8DE270(v2628, v2680, v975);
       sub_193A2E0(&v2344, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2344, v1829, v2628, (glf::Self **)v2629);
       sub_1938B70(&v2344);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2628);
       if ( v2629[0] != nullptr )
         operator delete(v2629[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1700 = (std::vector<int> *)((char *)v1700 + 1);
       v967 = v1700;
     }
     while ( (std::vector<int> *)v1958 != v1700 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2345, "SpawnGroup_Carnage04");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2345);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2345);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2345);
   v1959 = dword_20D8720;
   if ( dword_20D8720 > 0 )
@@ -20145,10 +20137,10 @@ int sub_940D80(int a1)
       v977 = dword_20D8710;
       v978 = dword_20D8710 + v1364;
       v979 = *(uint32_t *)(dword_20D8710 + v1364 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1830 = v979;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1596 = *(uint32_t *)(dword_20D8710 + v1364 + 20);
       if ( v1596 > 0 )
       {
@@ -20157,16 +20149,16 @@ int sub_940D80(int a1)
         {
           v981 = *(char **)(*(uint32_t *)(v977 + v1364 + 16) + 4 * v980++);
           g4_std::string::construct_from_cstr(&v2346, v981);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2346);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2346);
           sub_1938B70(&v2346);
           v977 = dword_20D8710;
         }
         while ( v1596 != v980 );
         v978 = dword_20D8710 + v1364;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1597 = *(uint32_t *)(v978 + 28);
       if ( v1597 > 0 )
       {
@@ -20174,39 +20166,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v983 = 4 * v982++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v977 + v1364 + 24) + v983));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v977 + v1364 + 24) + v983));
           if ( v1597 == v982 )
             break;
           v977 = dword_20D8710;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2631, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2630, &v2680, v984);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2631, (const std::vector<int> *)v2683);
+      sub_8DE270(v2630, v2680, v984);
       sub_193A2E0(&v2347, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2347, v1830, v2630, (glf::Self **)v2631);
       sub_1938B70(&v2347);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2630);
       if ( v2631[0] != nullptr )
         operator delete(v2631[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1701 = (std::vector<int> *)((char *)v1701 + 1);
       v976 = v1701;
     }
     while ( (std::vector<int> *)v1959 != v1701 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2348, "SpawnGroup_CarnageVehicles04");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2348);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2348);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2348);
   v1960 = dword_20D8700;
   if ( dword_20D8700 > 0 )
@@ -20220,10 +20212,10 @@ int sub_940D80(int a1)
       v986 = dword_20D86F0;
       v987 = dword_20D86F0 + v1365;
       v988 = *(uint32_t *)(dword_20D86F0 + v1365 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1831 = v988;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1598 = *(uint32_t *)(dword_20D86F0 + v1365 + 20);
       if ( v1598 > 0 )
       {
@@ -20232,16 +20224,16 @@ int sub_940D80(int a1)
         {
           v990 = *(char **)(*(uint32_t *)(v986 + v1365 + 16) + 4 * v989++);
           g4_std::string::construct_from_cstr(&v2349, v990);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2349);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2349);
           sub_1938B70(&v2349);
           v986 = dword_20D86F0;
         }
         while ( v1598 != v989 );
         v987 = dword_20D86F0 + v1365;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1599 = *(uint32_t *)(v987 + 28);
       if ( v1599 > 0 )
       {
@@ -20249,39 +20241,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v992 = 4 * v991++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v986 + v1365 + 24) + v992));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v986 + v1365 + 24) + v992));
           if ( v1599 == v991 )
             break;
           v986 = dword_20D86F0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2633, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2632, &v2680, v993);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2633, (const std::vector<int> *)v2683);
+      sub_8DE270(v2632, v2680, v993);
       sub_193A2E0(&v2350, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2350, v1831, v2632, (glf::Self **)v2633);
       sub_1938B70(&v2350);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2632);
       if ( v2633[0] != nullptr )
         operator delete(v2633[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1702 = (std::vector<int> *)((char *)v1702 + 1);
       v985 = v1702;
     }
     while ( (std::vector<int> *)v1960 != v1702 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2351, "SpawnGroup_Biker_mission");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2351);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2351);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2351);
   v1961 = dword_20D8120;
   if ( dword_20D8120 > 0 )
@@ -20295,10 +20287,10 @@ int sub_940D80(int a1)
       v995 = dword_20D8110;
       v996 = dword_20D8110 + v1366;
       v997 = *(uint32_t *)(dword_20D8110 + v1366 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1832 = v997;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1600 = *(uint32_t *)(dword_20D8110 + v1366 + 20);
       if ( v1600 > 0 )
       {
@@ -20307,16 +20299,16 @@ int sub_940D80(int a1)
         {
           v999 = *(char **)(*(uint32_t *)(v995 + v1366 + 16) + 4 * v998++);
           g4_std::string::construct_from_cstr(&v2352, v999);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2352);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2352);
           sub_1938B70(&v2352);
           v995 = dword_20D8110;
         }
         while ( v1600 != v998 );
         v996 = dword_20D8110 + v1366;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1601 = *(uint32_t *)(v996 + 28);
       if ( v1601 > 0 )
       {
@@ -20324,39 +20316,39 @@ int sub_940D80(int a1)
         while ( 1 )
         {
           v1001 = 4 * v1000++;
-          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)&v2683, (const int *)(*(uint32_t *)(v995 + v1366 + 24) + v1001));
+          g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)v2683, (const int *)(*(uint32_t *)(v995 + v1366 + 24) + v1001));
           if ( v1601 == v1000 )
             break;
           v995 = dword_20D8110;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2635, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2634, &v2680, v1002);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2635, (const std::vector<int> *)v2683);
+      sub_8DE270(v2634, v2680, v1002);
       sub_193A2E0(&v2353, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2353, v1832, v2634, (glf::Self **)v2635);
       sub_1938B70(&v2353);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2634);
       if ( v2635[0] != nullptr )
         operator delete(v2635[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1703 = (std::vector<int> *)((char *)v1703 + 1);
       v994 = v1703;
     }
     while ( (std::vector<int> *)v1961 != v1703 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2354, "SpawnGroup_Goon_mission");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2354);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2354);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2354);
   v1962 = dword_20D8100;
   if ( dword_20D8100 > 0 )
@@ -20370,10 +20362,10 @@ int sub_940D80(int a1)
       v1004 = dword_20D80F0;
       v1005 = dword_20D80F0 + v1367;
       v1006 = *(uint32_t *)(dword_20D80F0 + v1367 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1833 = v1006;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1602 = *(uint32_t *)(dword_20D80F0 + v1367 + 20);
       if ( v1602 > 0 )
       {
@@ -20382,16 +20374,16 @@ int sub_940D80(int a1)
         {
           v1008 = *(char **)(*(uint32_t *)(v1004 + v1367 + 16) + 4 * v1007++);
           g4_std::string::construct_from_cstr(&v2355, v1008);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2355);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2355);
           sub_1938B70(&v2355);
           v1004 = dword_20D80F0;
         }
         while ( v1602 != v1007 );
         v1005 = dword_20D80F0 + v1367;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1603 = *(uint32_t *)(v1005 + 28);
       if ( v1603 > 0 )
       {
@@ -20400,40 +20392,40 @@ int sub_940D80(int a1)
         {
           v1010 = 4 * v1009++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1004 + v1367 + 24) + v1010));
           if ( v1603 == v1009 )
             break;
           v1004 = dword_20D80F0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2637, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2636, &v2680, v1011);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2637, (const std::vector<int> *)v2683);
+      sub_8DE270(v2636, v2680, v1011);
       sub_193A2E0(&v2356, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2356, v1833, v2636, (glf::Self **)v2637);
       sub_1938B70(&v2356);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2636);
       if ( v2637[0] != nullptr )
         operator delete(v2637[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1704 = (std::vector<int> *)((char *)v1704 + 1);
       v1003 = v1704;
     }
     while ( (std::vector<int> *)v1962 != v1704 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2357, "SpawnGroup_Survi_Mafia_WaveOne");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2357);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2357);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2357);
   v1963 = dword_20D88A0;
   if ( dword_20D88A0 > 0 )
@@ -20447,10 +20439,10 @@ int sub_940D80(int a1)
       v1013 = dword_20D8890;
       v1014 = dword_20D8890 + v1368;
       v1015 = *(uint32_t *)(dword_20D8890 + v1368 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1834 = v1015;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1604 = *(uint32_t *)(dword_20D8890 + v1368 + 20);
       if ( v1604 > 0 )
       {
@@ -20459,16 +20451,16 @@ int sub_940D80(int a1)
         {
           v1017 = *(char **)(*(uint32_t *)(v1013 + v1368 + 16) + 4 * v1016++);
           g4_std::string::construct_from_cstr(&v2358, v1017);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2358);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2358);
           sub_1938B70(&v2358);
           v1013 = dword_20D8890;
         }
         while ( v1604 != v1016 );
         v1014 = dword_20D8890 + v1368;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1605 = *(uint32_t *)(v1014 + 28);
       if ( v1605 > 0 )
       {
@@ -20477,40 +20469,40 @@ int sub_940D80(int a1)
         {
           v1019 = 4 * v1018++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1013 + v1368 + 24) + v1019));
           if ( v1605 == v1018 )
             break;
           v1013 = dword_20D8890;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2639, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2638, &v2680, v1020);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2639, (const std::vector<int> *)v2683);
+      sub_8DE270(v2638, v2680, v1020);
       sub_193A2E0(&v2359, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2359, v1834, v2638, (glf::Self **)v2639);
       sub_1938B70(&v2359);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2638);
       if ( v2639[0] != nullptr )
         operator delete(v2639[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1705 = (std::vector<int> *)((char *)v1705 + 1);
       v1012 = v1705;
     }
     while ( (std::vector<int> *)v1963 != v1705 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2360, "SpawnGroup_Survi_Mafia_WaveTwo");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2360);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2360);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2360);
   v1964 = dword_20D8880;
   if ( dword_20D8880 > 0 )
@@ -20524,10 +20516,10 @@ int sub_940D80(int a1)
       v1022 = dword_20D8870;
       v1023 = dword_20D8870 + v1369;
       v1024 = *(uint32_t *)(dword_20D8870 + v1369 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1835 = v1024;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1606 = *(uint32_t *)(dword_20D8870 + v1369 + 20);
       if ( v1606 > 0 )
       {
@@ -20536,16 +20528,16 @@ int sub_940D80(int a1)
         {
           v1026 = *(char **)(*(uint32_t *)(v1022 + v1369 + 16) + 4 * v1025++);
           g4_std::string::construct_from_cstr(&v2361, v1026);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2361);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2361);
           sub_1938B70(&v2361);
           v1022 = dword_20D8870;
         }
         while ( v1606 != v1025 );
         v1023 = dword_20D8870 + v1369;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1607 = *(uint32_t *)(v1023 + 28);
       if ( v1607 > 0 )
       {
@@ -20554,40 +20546,40 @@ int sub_940D80(int a1)
         {
           v1028 = 4 * v1027++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1022 + v1369 + 24) + v1028));
           if ( v1607 == v1027 )
             break;
           v1022 = dword_20D8870;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2641, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2640, &v2680, v1029);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2641, (const std::vector<int> *)v2683);
+      sub_8DE270(v2640, v2680, v1029);
       sub_193A2E0(&v2362, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2362, v1835, v2640, (glf::Self **)v2641);
       sub_1938B70(&v2362);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2640);
       if ( v2641[0] != nullptr )
         operator delete(v2641[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1706 = (std::vector<int> *)((char *)v1706 + 1);
       v1021 = v1706;
     }
     while ( (std::vector<int> *)v1964 != v1706 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2363, "SpawnGroup_Survi_Mafia_WaveThree");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2363);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2363);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2363);
   v1965 = dword_20D8860;
   if ( dword_20D8860 > 0 )
@@ -20601,10 +20593,10 @@ int sub_940D80(int a1)
       v1031 = dword_20D8850;
       v1032 = dword_20D8850 + v1370;
       v1033 = *(uint32_t *)(dword_20D8850 + v1370 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1836 = v1033;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1608 = *(uint32_t *)(dword_20D8850 + v1370 + 20);
       if ( v1608 > 0 )
       {
@@ -20613,16 +20605,16 @@ int sub_940D80(int a1)
         {
           v1035 = *(char **)(*(uint32_t *)(v1031 + v1370 + 16) + 4 * v1034++);
           g4_std::string::construct_from_cstr(&v2364, v1035);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2364);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2364);
           sub_1938B70(&v2364);
           v1031 = dword_20D8850;
         }
         while ( v1608 != v1034 );
         v1032 = dword_20D8850 + v1370;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1609 = *(uint32_t *)(v1032 + 28);
       if ( v1609 > 0 )
       {
@@ -20631,40 +20623,40 @@ int sub_940D80(int a1)
         {
           v1037 = 4 * v1036++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1031 + v1370 + 24) + v1037));
           if ( v1609 == v1036 )
             break;
           v1031 = dword_20D8850;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2643, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2642, &v2680, v1038);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2643, (const std::vector<int> *)v2683);
+      sub_8DE270(v2642, v2680, v1038);
       sub_193A2E0(&v2365, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2365, v1836, v2642, (glf::Self **)v2643);
       sub_1938B70(&v2365);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2642);
       if ( v2643[0] != nullptr )
         operator delete(v2643[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1707 = (std::vector<int> *)((char *)v1707 + 1);
       v1030 = v1707;
     }
     while ( (std::vector<int> *)v1965 != v1707 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2366, "SpawnGroup_Survi_Mafia_WaveFour");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2366);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2366);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2366);
   v1966 = dword_20D8840;
   if ( dword_20D8840 > 0 )
@@ -20678,10 +20670,10 @@ int sub_940D80(int a1)
       v1040 = dword_20D8830;
       v1041 = dword_20D8830 + v1371;
       v1042 = *(uint32_t *)(dword_20D8830 + v1371 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1837 = v1042;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1610 = *(uint32_t *)(dword_20D8830 + v1371 + 20);
       if ( v1610 > 0 )
       {
@@ -20690,16 +20682,16 @@ int sub_940D80(int a1)
         {
           v1044 = *(char **)(*(uint32_t *)(v1040 + v1371 + 16) + 4 * v1043++);
           g4_std::string::construct_from_cstr(&v2367, v1044);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2367);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2367);
           sub_1938B70(&v2367);
           v1040 = dword_20D8830;
         }
         while ( v1610 != v1043 );
         v1041 = dword_20D8830 + v1371;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1611 = *(uint32_t *)(v1041 + 28);
       if ( v1611 > 0 )
       {
@@ -20708,40 +20700,40 @@ int sub_940D80(int a1)
         {
           v1046 = 4 * v1045++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1040 + v1371 + 24) + v1046));
           if ( v1611 == v1045 )
             break;
           v1040 = dword_20D8830;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2645, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2644, &v2680, v1047);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2645, (const std::vector<int> *)v2683);
+      sub_8DE270(v2644, v2680, v1047);
       sub_193A2E0(&v2368, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2368, v1837, v2644, (glf::Self **)v2645);
       sub_1938B70(&v2368);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2644);
       if ( v2645[0] != nullptr )
         operator delete(v2645[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1708 = (std::vector<int> *)((char *)v1708 + 1);
       v1039 = v1708;
     }
     while ( (std::vector<int> *)v1966 != v1708 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2369, "SpawnGroup_Survi_Mafia_WaveFive");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2369);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2369);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2369);
   v1967 = dword_20D8820;
   if ( dword_20D8820 > 0 )
@@ -20755,10 +20747,10 @@ int sub_940D80(int a1)
       v1049 = dword_20D8810;
       v1050 = dword_20D8810 + v1372;
       v1051 = *(uint32_t *)(dword_20D8810 + v1372 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1838 = v1051;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1612 = *(uint32_t *)(dword_20D8810 + v1372 + 20);
       if ( v1612 > 0 )
       {
@@ -20767,16 +20759,16 @@ int sub_940D80(int a1)
         {
           v1053 = *(char **)(*(uint32_t *)(v1049 + v1372 + 16) + 4 * v1052++);
           g4_std::string::construct_from_cstr(&v2370, v1053);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2370);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2370);
           sub_1938B70(&v2370);
           v1049 = dword_20D8810;
         }
         while ( v1612 != v1052 );
         v1050 = dword_20D8810 + v1372;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1613 = *(uint32_t *)(v1050 + 28);
       if ( v1613 > 0 )
       {
@@ -20785,40 +20777,40 @@ int sub_940D80(int a1)
         {
           v1055 = 4 * v1054++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1049 + v1372 + 24) + v1055));
           if ( v1613 == v1054 )
             break;
           v1049 = dword_20D8810;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2647, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2646, &v2680, v1056);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2647, (const std::vector<int> *)v2683);
+      sub_8DE270(v2646, v2680, v1056);
       sub_193A2E0(&v2371, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2371, v1838, v2646, (glf::Self **)v2647);
       sub_1938B70(&v2371);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2646);
       if ( v2647[0] != nullptr )
         operator delete(v2647[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1709 = (std::vector<int> *)((char *)v1709 + 1);
       v1048 = v1709;
     }
     while ( (std::vector<int> *)v1967 != v1709 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2372, "SpawnGroup_C3M05_Goon");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2372);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2372);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2372);
   v1968 = dword_20D80E0;
   if ( dword_20D80E0 > 0 )
@@ -20832,10 +20824,10 @@ int sub_940D80(int a1)
       v1058 = dword_20D80D0;
       v1059 = dword_20D80D0 + v1373;
       v1060 = *(uint32_t *)(dword_20D80D0 + v1373 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1839 = v1060;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1614 = *(uint32_t *)(dword_20D80D0 + v1373 + 20);
       if ( v1614 > 0 )
       {
@@ -20844,16 +20836,16 @@ int sub_940D80(int a1)
         {
           v1062 = *(char **)(*(uint32_t *)(v1058 + v1373 + 16) + 4 * v1061++);
           g4_std::string::construct_from_cstr(&v2373, v1062);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2373);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2373);
           sub_1938B70(&v2373);
           v1058 = dword_20D80D0;
         }
         while ( v1614 != v1061 );
         v1059 = dword_20D80D0 + v1373;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1615 = *(uint32_t *)(v1059 + 28);
       if ( v1615 > 0 )
       {
@@ -20862,40 +20854,40 @@ int sub_940D80(int a1)
         {
           v1064 = 4 * v1063++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1058 + v1373 + 24) + v1064));
           if ( v1615 == v1063 )
             break;
           v1058 = dword_20D80D0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2649, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2648, &v2680, v1065);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2649, (const std::vector<int> *)v2683);
+      sub_8DE270(v2648, v2680, v1065);
       sub_193A2E0(&v2374, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2374, v1839, v2648, (glf::Self **)v2649);
       sub_1938B70(&v2374);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2648);
       if ( v2649[0] != nullptr )
         operator delete(v2649[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1710 = (std::vector<int> *)((char *)v1710 + 1);
       v1057 = v1710;
     }
     while ( (std::vector<int> *)v1968 != v1710 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2375, "SpawnGroup_C3M05_Cop");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2375);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2375);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2375);
   v1969 = dword_20D80A0;
   if ( dword_20D80A0 > 0 )
@@ -20909,10 +20901,10 @@ int sub_940D80(int a1)
       v1067 = dword_20D8090;
       v1068 = dword_20D8090 + v1374;
       v1069 = *(uint32_t *)(dword_20D8090 + v1374 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1840 = v1069;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1616 = *(uint32_t *)(dword_20D8090 + v1374 + 20);
       if ( v1616 > 0 )
       {
@@ -20921,16 +20913,16 @@ int sub_940D80(int a1)
         {
           v1071 = *(char **)(*(uint32_t *)(v1067 + v1374 + 16) + 4 * v1070++);
           g4_std::string::construct_from_cstr(&v2376, v1071);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2376);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2376);
           sub_1938B70(&v2376);
           v1067 = dword_20D8090;
         }
         while ( v1616 != v1070 );
         v1068 = dword_20D8090 + v1374;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1617 = *(uint32_t *)(v1068 + 28);
       if ( v1617 > 0 )
       {
@@ -20939,40 +20931,40 @@ int sub_940D80(int a1)
         {
           v1073 = 4 * v1072++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1067 + v1374 + 24) + v1073));
           if ( v1617 == v1072 )
             break;
           v1067 = dword_20D8090;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2651, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2650, &v2680, v1074);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2651, (const std::vector<int> *)v2683);
+      sub_8DE270(v2650, v2680, v1074);
       sub_193A2E0(&v2377, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2377, v1840, v2650, (glf::Self **)v2651);
       sub_1938B70(&v2377);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2650);
       if ( v2651[0] != nullptr )
         operator delete(v2651[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1711 = (std::vector<int> *)((char *)v1711 + 1);
       v1066 = v1711;
     }
     while ( (std::vector<int> *)v1969 != v1711 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2378, "SpawnGroup_C4M03_Goon");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2378);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2378);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2378);
   v1970 = dword_20D80C0;
   if ( dword_20D80C0 > 0 )
@@ -20986,10 +20978,10 @@ int sub_940D80(int a1)
       v1076 = dword_20D80B0;
       v1077 = dword_20D80B0 + v1375;
       v1078 = *(uint32_t *)(dword_20D80B0 + v1375 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1841 = v1078;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1618 = *(uint32_t *)(dword_20D80B0 + v1375 + 20);
       if ( v1618 > 0 )
       {
@@ -20998,16 +20990,16 @@ int sub_940D80(int a1)
         {
           v1080 = *(char **)(*(uint32_t *)(v1076 + v1375 + 16) + 4 * v1079++);
           g4_std::string::construct_from_cstr(&v2379, v1080);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2379);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2379);
           sub_1938B70(&v2379);
           v1076 = dword_20D80B0;
         }
         while ( v1618 != v1079 );
         v1077 = dword_20D80B0 + v1375;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1619 = *(uint32_t *)(v1077 + 28);
       if ( v1619 > 0 )
       {
@@ -21016,40 +21008,40 @@ int sub_940D80(int a1)
         {
           v1082 = 4 * v1081++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1076 + v1375 + 24) + v1082));
           if ( v1619 == v1081 )
             break;
           v1076 = dword_20D80B0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2653, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2652, &v2680, v1083);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2653, (const std::vector<int> *)v2683);
+      sub_8DE270(v2652, v2680, v1083);
       sub_193A2E0(&v2380, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2380, v1841, v2652, (glf::Self **)v2653);
       sub_1938B70(&v2380);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2652);
       if ( v2653[0] != nullptr )
         operator delete(v2653[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1712 = (std::vector<int> *)((char *)v1712 + 1);
       v1075 = v1712;
     }
     while ( (std::vector<int> *)v1970 != v1712 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2381, "SpawnGroup_U3M07_Alien");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2381);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2381);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2381);
   v1971 = dword_20D8080;
   if ( dword_20D8080 > 0 )
@@ -21063,10 +21055,10 @@ int sub_940D80(int a1)
       v1085 = dword_20D8070;
       v1086 = dword_20D8070 + v1376;
       v1087 = *(uint32_t *)(dword_20D8070 + v1376 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1842 = v1087;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1620 = *(uint32_t *)(dword_20D8070 + v1376 + 20);
       if ( v1620 > 0 )
       {
@@ -21075,16 +21067,16 @@ int sub_940D80(int a1)
         {
           v1089 = *(char **)(*(uint32_t *)(v1085 + v1376 + 16) + 4 * v1088++);
           g4_std::string::construct_from_cstr(&v2382, v1089);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2382);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2382);
           sub_1938B70(&v2382);
           v1085 = dword_20D8070;
         }
         while ( v1620 != v1088 );
         v1086 = dword_20D8070 + v1376;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1621 = *(uint32_t *)(v1086 + 28);
       if ( v1621 > 0 )
       {
@@ -21093,40 +21085,40 @@ int sub_940D80(int a1)
         {
           v1091 = 4 * v1090++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1085 + v1376 + 24) + v1091));
           if ( v1621 == v1090 )
             break;
           v1085 = dword_20D8070;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2655, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2654, &v2680, v1092);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2655, (const std::vector<int> *)v2683);
+      sub_8DE270(v2654, v2680, v1092);
       sub_193A2E0(&v2383, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2383, v1842, v2654, (glf::Self **)v2655);
       sub_1938B70(&v2383);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2654);
       if ( v2655[0] != nullptr )
         operator delete(v2655[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1713 = (std::vector<int> *)((char *)v1713 + 1);
       v1084 = v1713;
     }
     while ( (std::vector<int> *)v1971 != v1713 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2384, "SpawnGroup_Strip_Alien");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2384);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2384);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2384);
   v1972 = dword_20D8060;
   if ( dword_20D8060 > 0 )
@@ -21140,10 +21132,10 @@ int sub_940D80(int a1)
       v1094 = dword_20D8050;
       v1095 = dword_20D8050 + v1377;
       v1096 = *(uint32_t *)(dword_20D8050 + v1377 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1843 = v1096;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1622 = *(uint32_t *)(dword_20D8050 + v1377 + 20);
       if ( v1622 > 0 )
       {
@@ -21152,16 +21144,16 @@ int sub_940D80(int a1)
         {
           v1098 = *(char **)(*(uint32_t *)(v1094 + v1377 + 16) + 4 * v1097++);
           g4_std::string::construct_from_cstr(&v2385, v1098);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2385);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2385);
           sub_1938B70(&v2385);
           v1094 = dword_20D8050;
         }
         while ( v1622 != v1097 );
         v1095 = dword_20D8050 + v1377;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1623 = *(uint32_t *)(v1095 + 28);
       if ( v1623 > 0 )
       {
@@ -21170,40 +21162,40 @@ int sub_940D80(int a1)
         {
           v1100 = 4 * v1099++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1094 + v1377 + 24) + v1100));
           if ( v1623 == v1099 )
             break;
           v1094 = dword_20D8050;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2657, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2656, &v2680, v1101);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2657, (const std::vector<int> *)v2683);
+      sub_8DE270(v2656, v2680, v1101);
       sub_193A2E0(&v2386, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2386, v1843, v2656, (glf::Self **)v2657);
       sub_1938B70(&v2386);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2656);
       if ( v2657[0] != nullptr )
         operator delete(v2657[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1714 = (std::vector<int> *)((char *)v1714 + 1);
       v1093 = v1714;
     }
     while ( (std::vector<int> *)v1972 != v1714 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2387, "SpawnGroup_PoorResidential_Alien");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2387);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2387);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2387);
   v1973 = dword_20D8040;
   if ( dword_20D8040 > 0 )
@@ -21217,10 +21209,10 @@ int sub_940D80(int a1)
       v1103 = dword_20D8030;
       v1104 = dword_20D8030 + v1378;
       v1105 = *(uint32_t *)(dword_20D8030 + v1378 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1844 = v1105;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1624 = *(uint32_t *)(dword_20D8030 + v1378 + 20);
       if ( v1624 > 0 )
       {
@@ -21229,16 +21221,16 @@ int sub_940D80(int a1)
         {
           v1107 = *(char **)(*(uint32_t *)(v1103 + v1378 + 16) + 4 * v1106++);
           g4_std::string::construct_from_cstr(&v2388, v1107);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2388);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2388);
           sub_1938B70(&v2388);
           v1103 = dword_20D8030;
         }
         while ( v1624 != v1106 );
         v1104 = dword_20D8030 + v1378;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1625 = *(uint32_t *)(v1104 + 28);
       if ( v1625 > 0 )
       {
@@ -21247,40 +21239,40 @@ int sub_940D80(int a1)
         {
           v1109 = 4 * v1108++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1103 + v1378 + 24) + v1109));
           if ( v1625 == v1108 )
             break;
           v1103 = dword_20D8030;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2659, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2658, &v2680, v1110);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2659, (const std::vector<int> *)v2683);
+      sub_8DE270(v2658, v2680, v1110);
       sub_193A2E0(&v2389, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2389, v1844, v2658, (glf::Self **)v2659);
       sub_1938B70(&v2389);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2658);
       if ( v2659[0] != nullptr )
         operator delete(v2659[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1715 = (std::vector<int> *)((char *)v1715 + 1);
       v1102 = v1715;
     }
     while ( (std::vector<int> *)v1973 != v1715 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2390, "SpawnGroup_Airport_Alien");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2390);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2390);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2390);
   v1974 = dword_20D8020;
   if ( dword_20D8020 > 0 )
@@ -21294,10 +21286,10 @@ int sub_940D80(int a1)
       v1112 = dword_20D8010;
       v1113 = dword_20D8010 + v1379;
       v1114 = *(uint32_t *)(dword_20D8010 + v1379 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1845 = v1114;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1626 = *(uint32_t *)(dword_20D8010 + v1379 + 20);
       if ( v1626 > 0 )
       {
@@ -21306,16 +21298,16 @@ int sub_940D80(int a1)
         {
           v1116 = *(char **)(*(uint32_t *)(v1112 + v1379 + 16) + 4 * v1115++);
           g4_std::string::construct_from_cstr(&v2391, v1116);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2391);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2391);
           sub_1938B70(&v2391);
           v1112 = dword_20D8010;
         }
         while ( v1626 != v1115 );
         v1113 = dword_20D8010 + v1379;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1627 = *(uint32_t *)(v1113 + 28);
       if ( v1627 > 0 )
       {
@@ -21324,40 +21316,40 @@ int sub_940D80(int a1)
         {
           v1118 = 4 * v1117++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1112 + v1379 + 24) + v1118));
           if ( v1627 == v1117 )
             break;
           v1112 = dword_20D8010;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2661, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2660, &v2680, v1119);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2661, (const std::vector<int> *)v2683);
+      sub_8DE270(v2660, v2680, v1119);
       sub_193A2E0(&v2392, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2392, v1845, v2660, (glf::Self **)v2661);
       sub_1938B70(&v2392);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2660);
       if ( v2661[0] != nullptr )
         operator delete(v2661[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1716 = (std::vector<int> *)((char *)v1716 + 1);
       v1111 = v1716;
     }
     while ( (std::vector<int> *)v1974 != v1716 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2393, "SpawnGroup_Government_Alien");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2393);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2393);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2393);
   v1975 = dword_20D8000;
   if ( dword_20D8000 > 0 )
@@ -21371,10 +21363,10 @@ int sub_940D80(int a1)
       v1121 = dword_20D7FF0;
       v1122 = dword_20D7FF0 + v1380;
       v1123 = *(uint32_t *)(dword_20D7FF0 + v1380 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1846 = v1123;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1628 = *(uint32_t *)(dword_20D7FF0 + v1380 + 20);
       if ( v1628 > 0 )
       {
@@ -21383,16 +21375,16 @@ int sub_940D80(int a1)
         {
           v1125 = *(char **)(*(uint32_t *)(v1121 + v1380 + 16) + 4 * v1124++);
           g4_std::string::construct_from_cstr(&v2394, v1125);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2394);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2394);
           sub_1938B70(&v2394);
           v1121 = dword_20D7FF0;
         }
         while ( v1628 != v1124 );
         v1122 = dword_20D7FF0 + v1380;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1629 = *(uint32_t *)(v1122 + 28);
       if ( v1629 > 0 )
       {
@@ -21401,40 +21393,40 @@ int sub_940D80(int a1)
         {
           v1127 = 4 * v1126++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1121 + v1380 + 24) + v1127));
           if ( v1629 == v1126 )
             break;
           v1121 = dword_20D7FF0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2663, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2662, &v2680, v1128);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2663, (const std::vector<int> *)v2683);
+      sub_8DE270(v2662, v2680, v1128);
       sub_193A2E0(&v2395, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2395, v1846, v2662, (glf::Self **)v2663);
       sub_1938B70(&v2395);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2662);
       if ( v2663[0] != nullptr )
         operator delete(v2663[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1717 = (std::vector<int> *)((char *)v1717 + 1);
       v1120 = v1717;
     }
     while ( (std::vector<int> *)v1975 != v1717 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2396, "SpawnGroup_Industrial_Alien");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2396);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2396);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2396);
   v1976 = dword_20D7FE0;
   if ( dword_20D7FE0 > 0 )
@@ -21448,10 +21440,10 @@ int sub_940D80(int a1)
       v1130 = dword_20D7FD0;
       v1131 = dword_20D7FD0 + v1381;
       v1132 = *(uint32_t *)(dword_20D7FD0 + v1381 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1847 = v1132;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1630 = *(uint32_t *)(dword_20D7FD0 + v1381 + 20);
       if ( v1630 > 0 )
       {
@@ -21460,16 +21452,16 @@ int sub_940D80(int a1)
         {
           v1134 = *(char **)(*(uint32_t *)(v1130 + v1381 + 16) + 4 * v1133++);
           g4_std::string::construct_from_cstr(&v2397, v1134);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2397);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2397);
           sub_1938B70(&v2397);
           v1130 = dword_20D7FD0;
         }
         while ( v1630 != v1133 );
         v1131 = dword_20D7FD0 + v1381;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1631 = *(uint32_t *)(v1131 + 28);
       if ( v1631 > 0 )
       {
@@ -21478,40 +21470,40 @@ int sub_940D80(int a1)
         {
           v1136 = 4 * v1135++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1130 + v1381 + 24) + v1136));
           if ( v1631 == v1135 )
             break;
           v1130 = dword_20D7FD0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2665, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2664, &v2680, v1137);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2665, (const std::vector<int> *)v2683);
+      sub_8DE270(v2664, v2680, v1137);
       sub_193A2E0(&v2398, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2398, v1847, v2664, (glf::Self **)v2665);
       sub_1938B70(&v2398);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2664);
       if ( v2665[0] != nullptr )
         operator delete(v2665[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1718 = (std::vector<int> *)((char *)v1718 + 1);
       v1129 = v1718;
     }
     while ( (std::vector<int> *)v1976 != v1718 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2399, "SpawnGroup_RichResidential_Alien");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2399);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2399);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2399);
   v1977 = dword_20D7FC0;
   if ( dword_20D7FC0 > 0 )
@@ -21525,10 +21517,10 @@ int sub_940D80(int a1)
       v1139 = dword_20D7FB0;
       v1140 = dword_20D7FB0 + v1382;
       v1141 = *(uint32_t *)(dword_20D7FB0 + v1382 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1848 = v1141;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1632 = *(uint32_t *)(dword_20D7FB0 + v1382 + 20);
       if ( v1632 > 0 )
       {
@@ -21537,16 +21529,16 @@ int sub_940D80(int a1)
         {
           v1143 = *(char **)(*(uint32_t *)(v1139 + v1382 + 16) + 4 * v1142++);
           g4_std::string::construct_from_cstr(&v2400, v1143);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2400);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2400);
           sub_1938B70(&v2400);
           v1139 = dword_20D7FB0;
         }
         while ( v1632 != v1142 );
         v1140 = dword_20D7FB0 + v1382;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1633 = *(uint32_t *)(v1140 + 28);
       if ( v1633 > 0 )
       {
@@ -21555,40 +21547,40 @@ int sub_940D80(int a1)
         {
           v1145 = 4 * v1144++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1139 + v1382 + 24) + v1145));
           if ( v1633 == v1144 )
             break;
           v1139 = dword_20D7FB0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2667, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2666, &v2680, v1146);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2667, (const std::vector<int> *)v2683);
+      sub_8DE270(v2666, v2680, v1146);
       sub_193A2E0(&v2401, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2401, v1848, v2666, (glf::Self **)v2667);
       sub_1938B70(&v2401);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2666);
       if ( v2667[0] != nullptr )
         operator delete(v2667[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1719 = (std::vector<int> *)((char *)v1719 + 1);
       v1138 = v1719;
     }
     while ( (std::vector<int> *)v1977 != v1719 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2402, "SpawnGroup_Construction_Alien");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2402);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2402);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2402);
   v1978 = dword_20D7FA0;
   if ( dword_20D7FA0 > 0 )
@@ -21602,10 +21594,10 @@ int sub_940D80(int a1)
       v1148 = dword_20D7F90;
       v1149 = dword_20D7F90 + v1383;
       v1150 = *(uint32_t *)(dword_20D7F90 + v1383 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1849 = v1150;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1634 = *(uint32_t *)(dword_20D7F90 + v1383 + 20);
       if ( v1634 > 0 )
       {
@@ -21614,16 +21606,16 @@ int sub_940D80(int a1)
         {
           v1152 = *(char **)(*(uint32_t *)(v1148 + v1383 + 16) + 4 * v1151++);
           g4_std::string::construct_from_cstr(&v2403, v1152);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2403);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2403);
           sub_1938B70(&v2403);
           v1148 = dword_20D7F90;
         }
         while ( v1634 != v1151 );
         v1149 = dword_20D7F90 + v1383;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1635 = *(uint32_t *)(v1149 + 28);
       if ( v1635 > 0 )
       {
@@ -21632,40 +21624,40 @@ int sub_940D80(int a1)
         {
           v1154 = 4 * v1153++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1148 + v1383 + 24) + v1154));
           if ( v1635 == v1153 )
             break;
           v1148 = dword_20D7F90;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2669, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2668, &v2680, v1155);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2669, (const std::vector<int> *)v2683);
+      sub_8DE270(v2668, v2680, v1155);
       sub_193A2E0(&v2404, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2404, v1849, v2668, (glf::Self **)v2669);
       sub_1938B70(&v2404);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2668);
       if ( v2669[0] != nullptr )
         operator delete(v2669[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1720 = (std::vector<int> *)((char *)v1720 + 1);
       v1147 = v1720;
     }
     while ( (std::vector<int> *)v1978 != v1720 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2405, "SpawnGroup_Downtown_Alien");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2405);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2405);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2405);
   v1979 = dword_20D7F80;
   if ( dword_20D7F80 > 0 )
@@ -21679,10 +21671,10 @@ int sub_940D80(int a1)
       v1157 = dword_20D7F70;
       v1158 = dword_20D7F70 + v1384;
       v1159 = *(uint32_t *)(dword_20D7F70 + v1384 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1850 = v1159;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1636 = *(uint32_t *)(dword_20D7F70 + v1384 + 20);
       if ( v1636 > 0 )
       {
@@ -21691,16 +21683,16 @@ int sub_940D80(int a1)
         {
           v1161 = *(char **)(*(uint32_t *)(v1157 + v1384 + 16) + 4 * v1160++);
           g4_std::string::construct_from_cstr(&v2406, v1161);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2406);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2406);
           sub_1938B70(&v2406);
           v1157 = dword_20D7F70;
         }
         while ( v1636 != v1160 );
         v1158 = dword_20D7F70 + v1384;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1637 = *(uint32_t *)(v1158 + 28);
       if ( v1637 > 0 )
       {
@@ -21709,40 +21701,40 @@ int sub_940D80(int a1)
         {
           v1163 = 4 * v1162++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1157 + v1384 + 24) + v1163));
           if ( v1637 == v1162 )
             break;
           v1157 = dword_20D7F70;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2671, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2670, &v2680, v1164);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2671, (const std::vector<int> *)v2683);
+      sub_8DE270(v2670, v2680, v1164);
       sub_193A2E0(&v2407, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2407, v1850, v2670, (glf::Self **)v2671);
       sub_1938B70(&v2407);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2670);
       if ( v2671[0] != nullptr )
         operator delete(v2671[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1721 = (std::vector<int> *)((char *)v1721 + 1);
       v1156 = v1721;
     }
     while ( (std::vector<int> *)v1979 != v1721 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2408, "SpawnGroup_Trailer_Alien");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2408);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2408);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2408);
   v1980 = dword_20D7F60;
   if ( dword_20D7F60 > 0 )
@@ -21756,10 +21748,10 @@ int sub_940D80(int a1)
       v1166 = dword_20D7F50;
       v1167 = dword_20D7F50 + v1385;
       v1168 = *(uint32_t *)(dword_20D7F50 + v1385 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1851 = v1168;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1638 = *(uint32_t *)(dword_20D7F50 + v1385 + 20);
       if ( v1638 > 0 )
       {
@@ -21768,16 +21760,16 @@ int sub_940D80(int a1)
         {
           v1170 = *(char **)(*(uint32_t *)(v1166 + v1385 + 16) + 4 * v1169++);
           g4_std::string::construct_from_cstr(&v2409, v1170);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2409);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2409);
           sub_1938B70(&v2409);
           v1166 = dword_20D7F50;
         }
         while ( v1638 != v1169 );
         v1167 = dword_20D7F50 + v1385;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1639 = *(uint32_t *)(v1167 + 28);
       if ( v1639 > 0 )
       {
@@ -21786,40 +21778,40 @@ int sub_940D80(int a1)
         {
           v1172 = 4 * v1171++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1166 + v1385 + 24) + v1172));
           if ( v1639 == v1171 )
             break;
           v1166 = dword_20D7F50;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2673, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2672, &v2680, v1173);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2673, (const std::vector<int> *)v2683);
+      sub_8DE270(v2672, v2680, v1173);
       sub_193A2E0(&v2410, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2410, v1851, v2672, (glf::Self **)v2673);
       sub_1938B70(&v2410);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2672);
       if ( v2673[0] != nullptr )
         operator delete(v2673[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1722 = (std::vector<int> *)((char *)v1722 + 1);
       v1165 = v1722;
     }
     while ( (std::vector<int> *)v1980 != v1722 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2411, "SpawnGroup_Downtown_Fremont_Alien");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2411);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2411);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2411);
   v1981 = dword_20D7F40;
   if ( dword_20D7F40 > 0 )
@@ -21833,10 +21825,10 @@ int sub_940D80(int a1)
       v1175 = dword_20D7F30;
       v1176 = dword_20D7F30 + v1386;
       v1177 = *(uint32_t *)(dword_20D7F30 + v1386 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1852 = v1177;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1640 = *(uint32_t *)(dword_20D7F30 + v1386 + 20);
       if ( v1640 > 0 )
       {
@@ -21845,16 +21837,16 @@ int sub_940D80(int a1)
         {
           v1179 = *(char **)(*(uint32_t *)(v1175 + v1386 + 16) + 4 * v1178++);
           g4_std::string::construct_from_cstr(&v2412, v1179);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2412);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2412);
           sub_1938B70(&v2412);
           v1175 = dword_20D7F30;
         }
         while ( v1640 != v1178 );
         v1176 = dword_20D7F30 + v1386;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1641 = *(uint32_t *)(v1176 + 28);
       if ( v1641 > 0 )
       {
@@ -21863,40 +21855,40 @@ int sub_940D80(int a1)
         {
           v1181 = 4 * v1180++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1175 + v1386 + 24) + v1181));
           if ( v1641 == v1180 )
             break;
           v1175 = dword_20D7F30;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2675, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2674, &v2680, v1182);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2675, (const std::vector<int> *)v2683);
+      sub_8DE270(v2674, v2680, v1182);
       sub_193A2E0(&v2413, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2413, v1852, v2674, (glf::Self **)v2675);
       sub_1938B70(&v2413);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2674);
       if ( v2675[0] != nullptr )
         operator delete(v2675[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1723 = (std::vector<int> *)((char *)v1723 + 1);
       v1174 = v1723;
     }
     while ( (std::vector<int> *)v1981 != v1723 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2414, "SpawnGroup_Devil_Turret");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2414);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2414);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2414);
   v1982 = dword_20D7F20;
   if ( dword_20D7F20 > 0 )
@@ -21910,10 +21902,10 @@ int sub_940D80(int a1)
       v1184 = dword_20D7F10;
       v1185 = dword_20D7F10 + v1387;
       v1186 = *(uint32_t *)(dword_20D7F10 + v1387 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1853 = v1186;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1642 = *(uint32_t *)(dword_20D7F10 + v1387 + 20);
       if ( v1642 > 0 )
       {
@@ -21922,16 +21914,16 @@ int sub_940D80(int a1)
         {
           v1188 = *(char **)(*(uint32_t *)(v1184 + v1387 + 16) + 4 * v1187++);
           g4_std::string::construct_from_cstr(&v2415, v1188);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2415);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2415);
           sub_1938B70(&v2415);
           v1184 = dword_20D7F10;
         }
         while ( v1642 != v1187 );
         v1185 = dword_20D7F10 + v1387;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1643 = *(uint32_t *)(v1185 + 28);
       if ( v1643 > 0 )
       {
@@ -21940,40 +21932,40 @@ int sub_940D80(int a1)
         {
           v1190 = 4 * v1189++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1184 + v1387 + 24) + v1190));
           if ( v1643 == v1189 )
             break;
           v1184 = dword_20D7F10;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2677, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2676, &v2680, v1191);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2677, (const std::vector<int> *)v2683);
+      sub_8DE270(v2676, v2680, v1191);
       sub_193A2E0(&v2416, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2416, v1853, v2676, (glf::Self **)v2677);
       sub_1938B70(&v2416);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2676);
       if ( v2677[0] != nullptr )
         operator delete(v2677[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1724 = (std::vector<int> *)((char *)v1724 + 1);
       v1183 = v1724;
     }
     while ( (std::vector<int> *)v1982 != v1724 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2417, "SpawnGroup_Devil_Heap");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2417);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2417);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2417);
   v1983 = dword_20D7F00;
   if ( dword_20D7F00 > 0 )
@@ -21987,10 +21979,10 @@ int sub_940D80(int a1)
       v1193 = dword_20D7EF0;
       v1194 = dword_20D7EF0 + v1388;
       v1195 = *(uint32_t *)(dword_20D7EF0 + v1388 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1854 = v1195;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1644 = *(uint32_t *)(dword_20D7EF0 + v1388 + 20);
       if ( v1644 > 0 )
       {
@@ -21999,16 +21991,16 @@ int sub_940D80(int a1)
         {
           v1197 = *(char **)(*(uint32_t *)(v1193 + v1388 + 16) + 4 * v1196++);
           g4_std::string::construct_from_cstr(&v2418, v1197);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2418);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2418);
           sub_1938B70(&v2418);
           v1193 = dword_20D7EF0;
         }
         while ( v1644 != v1196 );
         v1194 = dword_20D7EF0 + v1388;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1645 = *(uint32_t *)(v1194 + 28);
       if ( v1645 > 0 )
       {
@@ -22017,40 +22009,40 @@ int sub_940D80(int a1)
         {
           v1199 = 4 * v1198++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1193 + v1388 + 24) + v1199));
           if ( v1645 == v1198 )
             break;
           v1193 = dword_20D7EF0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2679, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2678, &v2680, v1200);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2679, (const std::vector<int> *)v2683);
+      sub_8DE270(v2678, v2680, v1200);
       sub_193A2E0(&v2419, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2419, v1854, v2678, (glf::Self **)v2679);
       sub_1938B70(&v2419);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2678);
       if ( v2679[0] != nullptr )
         operator delete(v2679[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1725 = (std::vector<int> *)((char *)v1725 + 1);
       v1192 = v1725;
     }
     while ( (std::vector<int> *)v1983 != v1725 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  sub_960200((int)(uintptr_t)v2688);
   g4_std::string::construct_from_cstr(&v2420, "SpawnGroup_GangWar");
-  v2688 = 0;
-  sub_193A2E0(&v2689, (size_t **)&v2420);
-  v2690 = 0;
-  v2691 = 0;
-  v2692 = 0;
+  v2688[0] = 0;
+  sub_193A2E0((size_t **)&v2688[1], (size_t **)&v2420);
+  v2688[2] = 0;
+  v2688[3] = 0;
+  v2688[4] = 0;
   sub_1938B70(&v2420);
   v1984 = dword_20D7EE0;
   if ( dword_20D7EE0 > 0 )
@@ -22064,10 +22056,10 @@ int sub_940D80(int a1)
       v1202 = dword_20D7ED0;
       v1203 = dword_20D7ED0 + v1389;
       v1204 = *(uint32_t *)(dword_20D7ED0 + v1389 + 8);
-      v2680 = 0;
+      v2680[0] = 0;
       v1855 = v1204;
-      v2681 = 0;
-      v2682 = 0;
+      v2680[1] = 0;
+      v2680[2] = 0;
       v1646 = *(uint32_t *)(dword_20D7ED0 + v1389 + 20);
       if ( v1646 > 0 )
       {
@@ -22076,16 +22068,16 @@ int sub_940D80(int a1)
         {
           v1206 = *(char **)(*(uint32_t *)(v1202 + v1389 + 16) + 4 * v1205++);
           g4_std::string::construct_from_cstr(&v2422, v1206);
-          g4_std::vector_string_86c307::push_back(&v2680, (int)(uintptr_t)&v2422);
+          g4_std::vector_string_86c307::push_back(v2680, (int)(uintptr_t)&v2422);
           sub_1938B70(&v2422);
           v1202 = dword_20D7ED0;
         }
         while ( v1646 != v1205 );
         v1203 = dword_20D7ED0 + v1389;
       }
-      v2683 = nullptr;
-      v2684 = 0;
-      v2685 = 0;
+      v2683[0] = nullptr;
+      v2683[1] = 0;
+      v2683[2] = 0;
       v1647 = *(uint32_t *)(v1203 + 28);
       if ( v1647 > 0 )
       {
@@ -22094,34 +22086,34 @@ int sub_940D80(int a1)
         {
           v1208 = 4 * v1207++;
           g4_std::vector_int_id_9b8903::push_back(
-            (std::vector<int> *)&v2683,
+            (std::vector<int> *)v2683,
             (const int *)(*(uint32_t *)(v1202 + v1389 + 24) + v1208));
           if ( v1647 == v1207 )
             break;
           v1202 = dword_20D7ED0;
         }
       }
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2687, (const std::vector<int> *)&v2683);
-      sub_8DE270(v2686, &v2680, v1209);
+      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)v2687, (const std::vector<int> *)v2683);
+      sub_8DE270(v2686, v2680, v1209);
       sub_193A2E0(&v2423, &v2421);
       sub_940C30(v2693, (glf::Self **)&v2423, v1855, v2686, (glf::Self **)v2687);
       sub_1938B70(&v2423);
       g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2686);
       if ( v2687[0] != nullptr )
         operator delete(v2687[0]);
-      sub_91CE80((uint32_t *)(&v2688), v2693);
+      sub_91CE80((uint32_t *)(v2688), v2693);
       sub_9601A0((int)(uintptr_t)v2693);
-      if ( v2683 != nullptr )
-        operator delete(v2683);
-      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)&v2680);
+      if ( v2683[0] != nullptr )
+        operator delete(v2683[0]);
+      g4_std::vector_string_86c307::Destroy((std::vector<std::string> *)v2680);
       sub_1938B70(&v2421);
       v1726 = (std::vector<int> *)((char *)v1726 + 1);
       v1201 = v1726;
     }
     while ( (std::vector<int> *)v1984 != v1726 );
   }
-  sub_93A000(v2035, (int)(uintptr_t)&v2688);
-  return sub_960200((int)(uintptr_t)&v2688);
+  sub_93A000(v2035, (int)(uintptr_t)v2688);
+  return sub_960200((int)(uintptr_t)v2688);
 }
 
 // Group C [sub_188B280] (VA 0x188b280) | bad sp value at call has been detected, the output may be wrong!

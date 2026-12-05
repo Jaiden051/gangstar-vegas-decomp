@@ -12136,7 +12136,7 @@ extern "C" {
   void g4_relfn_2127(void) __asm__("_Z10sub_6D30C0iPf");
   void g4_relfn_2128(void) __asm__("_Z10sub_6D3100iii");
   void g4_relfn_2129(void) __asm__("_Z10sub_6D3140iii");
-  void g4_relfn_213(void) __asm__("_Z10sub_5434D0i");
+  void g4_relfn_213(void) __asm__("_Z10sub_5434D0iiiii");
   void g4_relfn_2130(void) __asm__("_Z10sub_6D31B0ii");
   void g4_relfn_2131(void) __asm__("_Z10sub_6D31F0iif");
   void g4_relfn_2132(void) __asm__("_Z10sub_6D32E0Pdii");
@@ -12147,7 +12147,7 @@ extern "C" {
   void g4_relfn_2137(void) __asm__("_Z10sub_6D3550Pj");
   void g4_relfn_2138(void) __asm__("_Z10sub_6D35F0i");
   void g4_relfn_2139(void) __asm__("_Z10sub_6D36F0i");
-  void g4_relfn_214(void) __asm__("_Z10sub_5435A0i");
+  void g4_relfn_214(void) __asm__("_Z10sub_5435A0iiiii");
   void g4_relfn_2140(void) __asm__("_Z10sub_6D37D0iii");
   void g4_relfn_2141(void) __asm__("_Z10sub_6D38A0iii");
   void g4_relfn_2142(void) __asm__("_Z10sub_6D3C20v");
@@ -12247,7 +12247,7 @@ extern "C" {
   void g4_relfn_2227(void) __asm__("_Z10sub_6D4E80PjS_S_");
   void g4_relfn_2228(void) __asm__("_Z10sub_6D4EC0Pjiii");
   void g4_relfn_2229(void) __asm__("_Z10sub_6D4F00Pj");
-  void g4_relfn_223(void) __asm__("_Z10sub_543CD0i");
+  void g4_relfn_223(void) __asm__("_Z10sub_543CD0iiiii");
   void g4_relfn_2230(void) __asm__("_Z10sub_6D4F30Pj");
   void g4_relfn_2231(void) __asm__("_Z10sub_6D4F60Pj");
   void g4_relfn_2232(void) __asm__("_Z10sub_6D4F90iiiPf");
@@ -12258,7 +12258,7 @@ extern "C" {
   void g4_relfn_2237(void) __asm__("_Z10sub_6D51E0iiii");
   void g4_relfn_2238(void) __asm__("_Z10sub_6D5270iiii");
   void g4_relfn_2239(void) __asm__("_Z10sub_6D5300iiii");
-  void g4_relfn_224(void) __asm__("_Z10sub_543DA0i");
+  void g4_relfn_224(void) __asm__("_Z10sub_543DA0iiiii");
   void g4_relfn_2240(void) __asm__("_Z10sub_6D5390iiii");
   void g4_relfn_2241(void) __asm__("_Z10sub_6D5420iiii");
   void g4_relfn_2242(void) __asm__("_Z10sub_6D54B0iiii");
@@ -12347,7 +12347,7 @@ extern "C" {
   void g4_relfn_2317(void) __asm__("_Z10sub_6FD050Pv");
   void g4_relfn_2318(void) __asm__("_Z10sub_6FD170Pji");
   void g4_relfn_2319(void) __asm__("_Z10sub_7051B0i");
-  void g4_relfn_232(void) __asm__("_Z10sub_544400i");
+  void g4_relfn_232(void) __asm__("_Z10sub_544400iiiii");
   void g4_relfn_2320(void) __asm__("_Z10sub_705270Pv");
   void g4_relfn_2321(void) __asm__("_Z10sub_7062E0i");
   void g4_relfn_2322(void) __asm__("_Z10sub_7078D0i");
@@ -12358,7 +12358,7 @@ extern "C" {
   void g4_relfn_2327(void) __asm__("_Z10sub_7091E0i");
   void g4_relfn_2328(void) __asm__("_Z10sub_709200i");
   void g4_relfn_2329(void) __asm__("_Z10sub_709220v");
-  void g4_relfn_233(void) __asm__("_Z10sub_5444D0i");
+  void g4_relfn_233(void) __asm__("_Z10sub_5444D0iiiii");
   void g4_relfn_2330(void) __asm__("_Z10sub_709230Pj");
   void g4_relfn_2331(void) __asm__("_Z10sub_709250i");
   void g4_relfn_2332(void) __asm__("_Z10sub_709260i");
@@ -12458,7 +12458,7 @@ extern "C" {
   void g4_relfn_2417(void) __asm__("_Z10sub_709F90Pj");
   void g4_relfn_2418(void) __asm__("_Z10sub_709FC0Pj");
   void g4_relfn_2419(void) __asm__("_Z10sub_709FF0Pj");
-  void g4_relfn_242(void) __asm__("_Z10sub_544C00i");
+  void g4_relfn_242(void) __asm__("_Z10sub_544C00iiiii");
   void g4_relfn_2420(void) __asm__("_Z10sub_70A020Pj");
   void g4_relfn_2421(void) __asm__("_Z10sub_70A050Pj");
   void g4_relfn_2422(void) __asm__("_Z10sub_70A080Pj");
@@ -12469,7 +12469,7 @@ extern "C" {
   void g4_relfn_2427(void) __asm__("_Z10sub_70A230Pj");
   void g4_relfn_2428(void) __asm__("_Z10sub_70A270Pj");
   void g4_relfn_2429(void) __asm__("_Z10sub_70A2B0Pj");
-  void g4_relfn_243(void) __asm__("_Z10sub_544CD0i");
+  void g4_relfn_243(void) __asm__("_Z10sub_544CD0iiiii");
   void g4_relfn_2430(void) __asm__("_Z10sub_70A2F0Pj");
   void g4_relfn_2431(void) __asm__("_Z10sub_70A330Pj");
   void g4_relfn_2432(void) __asm__("_Z10sub_70A370Pj");
@@ -12558,7 +12558,7 @@ extern "C" {
   void g4_relfn_2507(void) __asm__("_Z10sub_718990iii");
   void g4_relfn_2508(void) __asm__("_Z10sub_7189A0iii");
   void g4_relfn_2509(void) __asm__("_Z10sub_71AC60Pi");
-  void g4_relfn_251(void) __asm__("_Z10sub_545330i");
+  void g4_relfn_251(void) __asm__("_Z10sub_545330iiiii");
   void g4_relfn_2510(void) __asm__("_Z10sub_71B100Pj");
   void g4_relfn_2511(void) __asm__("_Z10sub_71B880Pii");
   void g4_relfn_2512(void) __asm__("_Z10sub_71BE70i");
@@ -12569,7 +12569,7 @@ extern "C" {
   void g4_relfn_2517(void) __asm__("_Z10sub_71C220i");
   void g4_relfn_2518(void) __asm__("_Z10sub_71C2B0i");
   void g4_relfn_2519(void) __asm__("_Z10sub_71C2C0Pv");
-  void g4_relfn_252(void) __asm__("_Z10sub_545400i");
+  void g4_relfn_252(void) __asm__("_Z10sub_545400iiiii");
   void g4_relfn_2520(void) __asm__("_Z10sub_71C360i");
   void g4_relfn_2521(void) __asm__("_Z10sub_71C370i");
   void g4_relfn_2522(void) __asm__("_Z10sub_71C400i");
@@ -52810,12 +52810,14 @@ static void g4_loc_A20BB0(uint8_t *self) {
 
 extern "C" void g4_animfilter_ctor_cookie(void) __asm__("_ZN6glitch7collada20CAnimationFilterBase9ConstructEPVii");
 extern "C" void g4_animset_prepare_handling2(void) __asm__("_ZN6glitch7collada21CSceneNodeAnimatorSet30prepareAnimationHandlingValuesEPPijxi");
+extern "C" void g4_modskin_skey_ctor_resfile(void) __asm__("_ZN6glitch7collada18modularSkinnedMesh4SKey9ConstructEPjPiS4_S4_");
 
 static const void *lookup_manual_fn_target(uint32_t orig_va) {
   switch (orig_va) {
     case 0xd54e90u: return reinterpret_cast<const void *>(&g4_animfilter_ctor_cookie);  // CAnimationFilterBase(intrusive_ptr<CAnimationTreeCookie> const&)
     case 0xd5d220u: return reinterpret_cast<const void *>(&g4_animset_prepare_handling2);  // prepareAnimationHandlingValues(float, float, cookie&, CBlendingBuffer&)
     case 0xa20bb0u: return reinterpret_cast<const void *>(&g4_loc_A20BB0);
+    case 0xd0a5b0u: return reinterpret_cast<const void *>(&g4_modskin_skey_ctor_resfile);  // SKey(intrusive_ptr<CResFile>&, vector<SModularBuffer>&, vector<SCategory>&)
     default: return nullptr;
   }
 }
