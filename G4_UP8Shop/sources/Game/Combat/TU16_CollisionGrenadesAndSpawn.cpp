@@ -19994,9 +19994,10 @@ int * sub_8F6280()
 // Function: sub_8F6350  (binary VA: 0x8f6350)
 // Original: sub_8F6350
 // ----------------------------------------------------------------------------
-glitch::collada::CAnimationPackage * sub_8F6350(glitch::collada::CAnimationPackage *a1, int a2)
+glitch::collada::CAnimationPackage * sub_8F6350(glitch::collada::CAnimationPackage *a1, int a2, const char *a3)
 {
-  glitch::collada::CAnimationPackage::getAnimationGraph(a1, (const char *)(&dword_20D6FF0)[*(uint32_t *)(a2 + 68)]);
+  // x86: getAnimationGraph(sret, packages[obj->type], graphName); the lift dropped the name.
+  g4r_d7d510((int32_t *)a1, (int32_t)(&dword_20D6FF0)[*(uint32_t *)(a2 + 68)], (char *)a3);
   return a1;
 }
 
@@ -20004,9 +20005,10 @@ glitch::collada::CAnimationPackage * sub_8F6350(glitch::collada::CAnimationPacka
 // Function: sub_8F63B0  (binary VA: 0x8f63b0)
 // Original: sub_8F63B0
 // ----------------------------------------------------------------------------
-int sub_8F63B0(int a1)
+int sub_8F63B0(int a1, int a2, const char *a3, void *a4, void *a5)
 {
-  glitch::collada::CAnimationPackage::createTrackWeights(a1);
+  // x86: createTrackWeights(sret, packages[obj->type], name, root&, cookie&).
+  g4r_d74240((uint32_t *)(uintptr_t)a1, (uint32_t *)(uintptr_t)(&dword_20D6FF0)[*(uint32_t *)(a2 + 68)], (char *)a3, (int32_t **)a4, (int32_t *)a5);
   return a1;
 }
 
