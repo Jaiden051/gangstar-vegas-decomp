@@ -339,7 +339,7 @@ gameswf::RenderFX::Self * gameswf::RenderFX::getStage(gameswf::RenderFX::Self *s
   v5 = *(gameswf::RefCounted::Self **)(v2 + 120);
   if ( v5 != nullptr )
     gameswf::RefCounted::addRef(v5);
-  gameswf::CharacterHandle::Construct(self, (const gameswf::ASValue::Self *)v4);
+  gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)self, (const gameswf::ASValue::Self *)v4);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v4);
   return self;
 }

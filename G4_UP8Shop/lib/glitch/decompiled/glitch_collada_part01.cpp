@@ -1,6 +1,14 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_collada_part01.h"
 
+// Overloads defined in glitch_collada_part04.cpp that DecompForwardDecls.h lacks.
+namespace glitch { namespace collada { namespace CColladaDatabase {
+  glitch::collada::CMorphingMesh::Self ** constructController_eadb9090(glitch::collada::CMorphingMesh::Self **a1, glitch::collada::CColladaDatabase::Self *a2, int a3, int a4, glitch::collada::CRootSceneNode::Self **a5);
+  glitch::collada::CMorphingMesh::Self ** constructController(glitch::collada::CMorphingMesh::Self **a1, glitch::collada::CColladaDatabase::Self *a2, int a3, char *a4, glitch::collada::CRootSceneNode::Self **a5);
+  uint32_t * constructGeometry(uint32_t *a1, int a2, int a3, int a4);
+  glitch::collada::CColladaDatabase::Self *constructGeometry(glitch::collada::CColladaDatabase::Self *self, glitch::video::IVideoDriver::Self *a2, const char *a3, char *a4);
+} } }
+
 // ----------------------------------------------------------------------------
 // Function: glitch::collada::CParametricController1DBase::getClipWeights  (binary VA: 0xcfb380)
 // Original: glitch::collada::CParametricController1DBase::getClipWeights
@@ -3009,7 +3017,7 @@ glitch::IObject::Self ** glitch::collada::CColladaFactory::createModularSkinNode
   v7[1] = 1065353216;
   v7[2] = 1065353216;
   v4 = (glitch::IObject::Self *)opNew(0x178u);
-  glitch::collada::CModularSkinnedMeshSceneNode::CModularSkinnedMeshSceneNode(v4, a4, 0, 0, (int)(uintptr_t)(v6), (int)(uintptr_t)(v8), (int)(uintptr_t)(v7));
+  glitch::collada::CModularSkinnedMeshSceneNode::Construct(v4, (int *)(uintptr_t)a4, 0, 0, (int)(uintptr_t)(v6), (int)(uintptr_t)(v8), (int)(uintptr_t)(v7)); // x86 calls C1 (0xd52200), not the VTT C2
   *a1 = v4;
   if ( v4 != nullptr )
     sub_8B1B00((volatile int32_t *)((char *)v4 + *(uint32_t *)(*(uint32_t *)v4 - 16) + 4));
@@ -11899,8 +11907,9 @@ LABEL_5:
   v55 = (char *)v82 + 1;
   glitch::collada::CColladaDatabase::constructGeometry(
     (glitch::collada::CColladaDatabase::Self *)&v92,
-    (glitch::collada::CMorphingMesh::Self *)((char *)v3 + 12),
-    v73);
+    (glitch::video::IVideoDriver::Self *)((char *)v3 + 12),
+    (const char *)v73,
+    (char *)v55); // x86 (sret, db, driver, geometry name) -> 0xdaa4d0
   v71 = v92;
   if ( v92 != nullptr )
   {
@@ -11918,7 +11927,7 @@ LABEL_5:
   v54 = v73;
   v56 = &v91;
   v53 = (char *)v3 + 12;
-  glitch::collada::CColladaDatabase::constructController(&v93);
+  glitch::collada::CColladaDatabase::constructController((glitch::collada::CMorphingMesh::Self **)&v93, (glitch::collada::CColladaDatabase::Self *)v53, (int)(uintptr_t)v54, (char *)v55, (glitch::collada::CRootSceneNode::Self **)v56); // (sret, db, driver, name, root)
   v71 = v93;
   if ( v93 != nullptr )
   {
@@ -11978,7 +11987,7 @@ LABEL_25:
         v23 = v26;
       v55 = v23;
       v54 = v73;
-      glitch::collada::CColladaDatabase::constructGeometry(&v94);
+      glitch::collada::CColladaDatabase::constructGeometry((uint32_t *)&v94, (int)(uintptr_t)v53, (int)(uintptr_t)v54, (int)(uintptr_t)v55); // (sret, db, driver, SGeometry*)
       v27 = v94;
       if ( v94 != nullptr )
       {
@@ -12602,8 +12611,9 @@ unsigned int glitch::collada::CSkinnedMesh::instanciateMesh(
   v41 = v4;
   glitch::collada::CColladaDatabase::constructGeometry(
     (glitch::collada::CColladaDatabase::Self *)&v77,
-    (glitch::collada::CSkinnedMesh::Self *)((char *)self + 12),
-    (const char *)a2);
+    (glitch::video::IVideoDriver::Self *)((char *)self + 12),
+    (const char *)a2,
+    (char *)(uintptr_t)v4); // x86 (sret, db, driver, geometry name) -> 0xdaa4d0
   v60 = v77;
   if ( v77 != nullptr )
   {
@@ -12620,7 +12630,7 @@ unsigned int glitch::collada::CSkinnedMesh::instanciateMesh(
   v41 = v4;
   v40 = v70;
   v39 = v73;
-  glitch::collada::CColladaDatabase::constructController(v78);
+  glitch::collada::CColladaDatabase::constructController((glitch::collada::CMorphingMesh::Self **)v78, (glitch::collada::CColladaDatabase::Self *)v73, (int)(uintptr_t)v70, (char *)(uintptr_t)v4, (glitch::collada::CRootSceneNode::Self **)v76); // (sret, db, driver, name, root)
   v60 = v78[0];
   if ( v78[0] != nullptr )
   {
@@ -13211,12 +13221,19 @@ int glitch::collada::CSkinnedMesh::updateTechnique(glitch::collada::CSkinnedMesh
     || (result = 0, (*((uint8_t *)v2 + 41) & 2) == 0) && *(uint32_t *)(v3 + 44) != *(uint32_t *)(v3 + 36) )
   {
     v13 = *(uint32_t *)(v3 + 36);
-    v12 = *(int (**)(uint32_t))(**(uint32_t **)(v3 + 12) + 16);
+    v12 = (int (*)(uint32_t))(uintptr_t)*(uint32_t *)(**(uint32_t **)(v3 + 12) + 16);
     (*(void (**)(volatile int32_t **, uint32_t, unsigned int))(**((uint32_t **)v2 + 47) + 20))(
       v16,
       *((uint32_t *)v2 + 47),
       v15);
-    v5 = v12(*(uint32_t *)(v3 + 12));
+    // x86: technique->init(SSkinBuffer&, CMeshBuffer*, IVideoDriver*, bool, const SProcessBufferConfig&)
+    v5 = ((char (*)(uint32_t, int, volatile int32_t *, uint32_t, int, char *))(uintptr_t)v12)(
+      *(uint32_t *)(v3 + 12),
+      v3,
+      v16[0],
+      *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(v3 + 4) + 4) + 4),
+      (*((uint32_t *)v2 + 10) & 0x200u) != 0,
+      (char *)v2 + 0xC4);
     v6 = v15 & 0x1F;
     if ( v5 != 0 )
     {
@@ -14413,7 +14430,7 @@ LABEL_11:
     v62[0] = nullptr;
     if ( v15 != 0 )
     {
-      (*(void (**)(volatile int32_t **))(**(uint32_t **)(*((uint32_t *)v58 + 111) + 32) + 12))(v63);
+      (*(void (**)(volatile int32_t **, uint32_t, uint32_t))(**(uint32_t **)(*((uint32_t *)v58 + 111) + 32) + 12))(v63, *(uint32_t *)(*((uint32_t *)v58 + 111) + 32), *(uint32_t *)(uintptr_t)v15); // (sret, obj, name)
       v16 = v63[0];
       v8 = v49;
       if ( v63[0] != nullptr )
@@ -14913,6 +14930,7 @@ int glitch::collada::CModularSkinnedMesh::onAnimate(glitch::collada::CModularSki
 // Address:   0xd0e650 (size: 707 bytes)
 // Symbol:    _ZN6glitch7collada19CModularSkinnedMesh17setCategoryModuleEiib
 // Demangled: glitch::collada::CModularSkinnedMesh::setCategoryModule(int,int,bool)
+
 // ============================================================================
 unsigned int glitch::collada::CModularSkinnedMesh::setCategoryModule(
         glitch::collada::CModularSkinnedMesh::Self *self,
@@ -15032,7 +15050,8 @@ unsigned int glitch::collada::CModularSkinnedMesh::setCategoryModule(
       v23 = v10;
       v22 = *(uint32_t *)(*(uint32_t *)(glitch::collada::CResFileManager::Inst + 32) + 8);
       v21 = v36;
-      glitch::collada::CColladaDatabase::constructController(&v32);
+      // x86 calls constructController(driver, SInstanceController*, root, bool) on the stack db.
+      glitch::collada::CColladaDatabase::constructController_eadb9090((glitch::collada::CMorphingMesh::Self **)&v32, (glitch::collada::CColladaDatabase::Self *)v36, (int)v22, (int)v23, (glitch::collada::CRootSceneNode::Self **)&v33);
       if ( v33 != nullptr )
         sub_5459C0((uint32_t *)((char *)v33 + *(uint32_t *)(*v33 - 16)));
       if ( v32 != nullptr )

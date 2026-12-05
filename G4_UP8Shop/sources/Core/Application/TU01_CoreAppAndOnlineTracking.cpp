@@ -1411,17 +1411,20 @@ volatile int32_t ** sub_4EFEF0(volatile int32_t **a1, int a2, int a3, int a4, in
   _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
 
   v6 = *(uint32_t *)(a3 + 4);
-  G4_VCALL<void>(v6, 108);
+  // x86: b = factory->vfn0x6C(db, instance); factory->vfn0x54(&cfg, db, instance);
+  // new CModularSkinnedMesh(db, driver, instance, root, b, cfg, false)
+  char g4b = (*(char (**)(int, int, int))(*(uint32_t *)v6 + 108))(v6, a3, a5);
   (*(void (**)(uint8_t *, int, int, int))(*(uint32_t *)v6 + 84))(v10, v6, a3, a5);
   v7 = (volatile int32_t *)opNew(0x10Cu, 0);
   glitch::collada::CModularSkinnedMesh::CModularSkinnedMesh(
+    __m128d{},
     (glitch::collada::CModularSkinnedMesh::Self *)v7,
-    a3,
+    (const glitch::collada::CColladaDatabase::Self *)(uintptr_t)a3,
     a4,
     a5,
     a6,
-    (unsigned int)(uintptr_t)(v10) >> 24,
-    v9,
+    g4b,
+    (uint32_t *)v10,
     0);
   *a1 = v7;
   if ( v7 != nullptr )
@@ -1449,17 +1452,20 @@ volatile int32_t ** sub_4EFFD0(volatile int32_t **a1, int a2, int a3, int a4, in
   _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
 
   v6 = *(uint32_t *)(a3 + 4);
-  G4_VCALL<void>(v6, 108);
+  // x86: b = factory->vfn0x6C(db, instance); factory->vfn0x54(&cfg, db, instance);
+  // new CModularSkinnedMesh(db, driver, instance, root, b, cfg, false)
+  char g4b = (*(char (**)(int, int, int))(*(uint32_t *)v6 + 108))(v6, a3, a5);
   (*(void (**)(uint8_t *, int, int, int))(*(uint32_t *)v6 + 84))(v10, v6, a3, a5);
   v7 = (volatile int32_t *)opNew(0x10Cu, 0);
   glitch::collada::CModularSkinnedMesh::CModularSkinnedMesh(
+    __m128d{},
     (glitch::collada::CModularSkinnedMesh::Self *)v7,
-    a3,
+    (const glitch::collada::CColladaDatabase::Self *)(uintptr_t)a3,
     a4,
     a5,
     a6,
-    (unsigned int)(uintptr_t)(v10) >> 24,
-    v9,
+    g4b,
+    (uint32_t *)v10,
     0);
   *a1 = v7;
   if ( v7 != nullptr )
@@ -36897,6 +36903,7 @@ uint32_t * sub_520B60(uint32_t *a1, const char **a2, int a3)
   if ( *a2 != nullptr && a3 != 0 )
   {
     glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v7, *a2, a3);
+ // (sret, node, uid)
     v3 = v7;
     v4 = v7 == nullptr;
     *a1 = (uint32_t)(uintptr_t)(v7);
@@ -58421,7 +58428,7 @@ int sub_543400(int a1)
 // Function: sub_5434D0  (binary VA: 0x5434d0)
 // Original: sub_5434D0
 // ----------------------------------------------------------------------------
-int sub_5434D0(int a1)
+int sub_5434D0(int a1, int a2, int a3, int a4, int a5)
 {
   if ( byte_20D2410 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2410) != 0 )
   {
@@ -58429,7 +58436,8 @@ int sub_5434D0(int a1)
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2410);
     __cxa_atexit((void (*)(void *))sub_542140, &dword_20D2418, &unk_20D1280);
   }
-  (*(void (**)(int))(dword_20D2418 + 136))(a1);
+  // x86 forwards (sret, &default_factory, args...); the lift dropped the args.
+  (*(void (**)(int, int, int, int, int))(dword_20D2418 + 136))(a1, (int)(uintptr_t)&dword_20D2418, a3, a4, a5);
   return a1;
 }
 
@@ -58437,7 +58445,7 @@ int sub_5434D0(int a1)
 // Function: sub_5435A0  (binary VA: 0x5435a0)
 // Original: sub_5435A0
 // ----------------------------------------------------------------------------
-int sub_5435A0(int a1)
+int sub_5435A0(int a1, int a2, int a3, int a4, int a5)
 {
   if ( byte_20D2410 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2410) != 0 )
   {
@@ -58445,7 +58453,8 @@ int sub_5435A0(int a1)
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2410);
     __cxa_atexit((void (*)(void *))sub_542140, &dword_20D2418, &unk_20D1280);
   }
-  (*(void (**)(int))(dword_20D2418 + 128))(a1);
+  // x86 forwards (sret, &default_factory, args...); the lift dropped the args.
+  (*(void (**)(int, int, int, int, int))(dword_20D2418 + 128))(a1, (int)(uintptr_t)&dword_20D2418, a3, a4, a5);
   return a1;
 }
 
@@ -58579,7 +58588,7 @@ int sub_543C00(int a1)
 // Function: sub_543CD0  (binary VA: 0x543cd0)
 // Original: sub_543CD0
 // ----------------------------------------------------------------------------
-int sub_543CD0(int a1)
+int sub_543CD0(int a1, int a2, int a3, int a4, int a5)
 {
   if ( byte_20D2410 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2410) != 0 )
   {
@@ -58587,7 +58596,8 @@ int sub_543CD0(int a1)
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2410);
     __cxa_atexit((void (*)(void *))sub_542140, &dword_20D2418, &unk_20D1280);
   }
-  (*(void (**)(int))(dword_20D2418 + 136))(a1);
+  // x86 forwards (sret, &default_factory, args...); the lift dropped the args.
+  (*(void (**)(int, int, int, int, int))(dword_20D2418 + 136))(a1, (int)(uintptr_t)&dword_20D2418, a3, a4, a5);
   return a1;
 }
 
@@ -58595,7 +58605,7 @@ int sub_543CD0(int a1)
 // Function: sub_543DA0  (binary VA: 0x543da0)
 // Original: sub_543DA0
 // ----------------------------------------------------------------------------
-int sub_543DA0(int a1)
+int sub_543DA0(int a1, int a2, int a3, int a4, int a5)
 {
   if ( byte_20D2410 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2410) != 0 )
   {
@@ -58603,7 +58613,8 @@ int sub_543DA0(int a1)
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2410);
     __cxa_atexit((void (*)(void *))sub_542140, &dword_20D2418, &unk_20D1280);
   }
-  (*(void (**)(int))(dword_20D2418 + 128))(a1);
+  // x86 forwards (sret, &default_factory, args...); the lift dropped the args.
+  (*(void (**)(int, int, int, int, int))(dword_20D2418 + 128))(a1, (int)(uintptr_t)&dword_20D2418, a3, a4, a5);
   return a1;
 }
 
@@ -58722,7 +58733,7 @@ int sub_544330(int a1)
 // Function: sub_544400  (binary VA: 0x544400)
 // Original: sub_544400
 // ----------------------------------------------------------------------------
-int sub_544400(int a1)
+int sub_544400(int a1, int a2, int a3, int a4, int a5)
 {
   if ( byte_20D2410 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2410) != 0 )
   {
@@ -58730,7 +58741,8 @@ int sub_544400(int a1)
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2410);
     __cxa_atexit((void (*)(void *))sub_542140, &dword_20D2418, &unk_20D1280);
   }
-  (*(void (**)(int))(dword_20D2418 + 136))(a1);
+  // x86 forwards (sret, &default_factory, args...); the lift dropped the args.
+  (*(void (**)(int, int, int, int, int))(dword_20D2418 + 136))(a1, (int)(uintptr_t)&dword_20D2418, a3, a4, a5);
   return a1;
 }
 
@@ -58738,7 +58750,7 @@ int sub_544400(int a1)
 // Function: sub_5444D0  (binary VA: 0x5444d0)
 // Original: sub_5444D0
 // ----------------------------------------------------------------------------
-int sub_5444D0(int a1)
+int sub_5444D0(int a1, int a2, int a3, int a4, int a5)
 {
   if ( byte_20D2410 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2410) != 0 )
   {
@@ -58746,7 +58758,8 @@ int sub_5444D0(int a1)
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2410);
     __cxa_atexit((void (*)(void *))sub_542140, &dword_20D2418, &unk_20D1280);
   }
-  (*(void (**)(int))(dword_20D2418 + 128))(a1);
+  // x86 forwards (sret, &default_factory, args...); the lift dropped the args.
+  (*(void (**)(int, int, int, int, int))(dword_20D2418 + 128))(a1, (int)(uintptr_t)&dword_20D2418, a3, a4, a5);
   return a1;
 }
 
@@ -58880,7 +58893,7 @@ int sub_544B30(int a1)
 // Function: sub_544C00  (binary VA: 0x544c00)
 // Original: sub_544C00
 // ----------------------------------------------------------------------------
-int sub_544C00(int a1)
+int sub_544C00(int a1, int a2, int a3, int a4, int a5)
 {
   if ( byte_20D2410 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2410) != 0 )
   {
@@ -58888,7 +58901,8 @@ int sub_544C00(int a1)
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2410);
     __cxa_atexit((void (*)(void *))sub_542140, &dword_20D2418, &unk_20D1280);
   }
-  (*(void (**)(int))(dword_20D2418 + 136))(a1);
+  // x86 forwards (sret, &default_factory, args...); the lift dropped the args.
+  (*(void (**)(int, int, int, int, int))(dword_20D2418 + 136))(a1, (int)(uintptr_t)&dword_20D2418, a3, a4, a5);
   return a1;
 }
 
@@ -58896,7 +58910,7 @@ int sub_544C00(int a1)
 // Function: sub_544CD0  (binary VA: 0x544cd0)
 // Original: sub_544CD0
 // ----------------------------------------------------------------------------
-int sub_544CD0(int a1)
+int sub_544CD0(int a1, int a2, int a3, int a4, int a5)
 {
   if ( byte_20D2410 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2410) != 0 )
   {
@@ -58904,7 +58918,8 @@ int sub_544CD0(int a1)
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2410);
     __cxa_atexit((void (*)(void *))sub_542140, &dword_20D2418, &unk_20D1280);
   }
-  (*(void (**)(int))(dword_20D2418 + 128))(a1);
+  // x86 forwards (sret, &default_factory, args...); the lift dropped the args.
+  (*(void (**)(int, int, int, int, int))(dword_20D2418 + 128))(a1, (int)(uintptr_t)&dword_20D2418, a3, a4, a5);
   return a1;
 }
 
@@ -59022,7 +59037,7 @@ glitch::collada::CColladaFactory::Self * sub_545270(glitch::collada::CColladaFac
 // Function: sub_545330  (binary VA: 0x545330)
 // Original: sub_545330
 // ----------------------------------------------------------------------------
-int sub_545330(int a1)
+int sub_545330(int a1, int a2, int a3, int a4, int a5)
 {
   if ( byte_20D2410 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2410) != 0 )
   {
@@ -59030,7 +59045,8 @@ int sub_545330(int a1)
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2410);
     __cxa_atexit((void (*)(void *))sub_542140, &dword_20D2418, &unk_20D1280);
   }
-  (*(void (**)(int))(dword_20D2418 + 136))(a1);
+  // x86 forwards (sret, &default_factory, args...); the lift dropped the args.
+  (*(void (**)(int, int, int, int, int))(dword_20D2418 + 136))(a1, (int)(uintptr_t)&dword_20D2418, a3, a4, a5);
   return a1;
 }
 
@@ -59038,7 +59054,7 @@ int sub_545330(int a1)
 // Function: sub_545400  (binary VA: 0x545400)
 // Original: sub_545400
 // ----------------------------------------------------------------------------
-int sub_545400(int a1)
+int sub_545400(int a1, int a2, int a3, int a4, int a5)
 {
   if ( byte_20D2410 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2410) != 0 )
   {
@@ -59046,7 +59062,8 @@ int sub_545400(int a1)
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2410);
     __cxa_atexit((void (*)(void *))sub_542140, &dword_20D2418, &unk_20D1280);
   }
-  (*(void (**)(int))(dword_20D2418 + 128))(a1);
+  // x86 forwards (sret, &default_factory, args...); the lift dropped the args.
+  (*(void (**)(int, int, int, int, int))(dword_20D2418 + 128))(a1, (int)(uintptr_t)&dword_20D2418, a3, a4, a5);
   return a1;
 }
 

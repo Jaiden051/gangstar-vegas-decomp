@@ -2929,7 +2929,7 @@ glitch::video::CMaterial::Self **glitch::collada::CColladaFactory::createMateria
   if ( a6 != nullptr )
   {
     v15 = a5;
-    glitch::collada::CRootSceneNode::hasMaterial(a1, (const char *)a6);
+    glitch::collada::CRootSceneNode::hasMaterial(a1, (const char *)a6, *(char **)(uintptr_t)a5); // x86: (sret, root, material->id)
     v8 = v15;
     if ( *v7 != nullptr )
       return v7;
@@ -10240,6 +10240,7 @@ LABEL_51:
 // Symbol:    _ZN6glitch7collada19CModularSkinnedMesh13updateBuffersEb
 // Demangled: glitch::collada::CModularSkinnedMesh::updateBuffers(bool)
 // ============================================================================
+extern "C" int32_t g4r_d312d0(int32_t, int32_t, int32_t, int32_t, uint32_t *, uint8_t);
 int glitch::collada::CModularSkinnedMesh::updateBuffers(
         int a1,
         int a2,
@@ -10249,6 +10250,9 @@ int glitch::collada::CModularSkinnedMesh::updateBuffers(
         glitch::collada::CModularSkinnedMesh::Self *self,
         bool a7)
 {
+  // Hex-Rays dropped many call arguments in this body; use the recovered x86 lift.
+  if ( true )
+    return g4r_d312d0(0, 0, 0, 0, (uint32_t *)self, (uint8_t)a7);
   glitch::collada::modularSkinnedMesh::SModularBuffer *v7;
   glitch::collada::modularSkinnedMesh::SModularBuffer *v8;
   uint32_t *v9;
@@ -11383,7 +11387,7 @@ int glitch::collada::CModularSkinnedMesh::updateBuffers(
         while ( v305 < G4_VCALL<int>(v310, 16, src) )
         {
           (*(void (**)(glitch::video::CMaterial::Self **, int, unsigned int))(*(uint32_t *)v310 + 24))(v423, v310, v305);
-          v303 = *(uint8_t *)(*(uint32_t *)((*(int (**)(int))(*(uint32_t *)v310 + 136))(v310) + 4) + 76);
+          v303 = *(uint8_t *)(*(uint32_t *)((*(int (**)(int, int))(*(uint32_t *)v310 + 136))(v310, v305) + 4) + 76);
           if ( v290 == 0
             || (v26 = *v315, (v307 = -858993459 * ((*((uint32_t *)v302 + 49) - *((uint32_t *)v302 + 48)) >> 3)) == 0) )
           {
@@ -23272,7 +23276,7 @@ int glitch::collada::CAnimationSet::addAnimationLibrary(glitch::collada::CAnimat
   v10[0] = 0;
   v7 = a2;
   memset(&v10[2], 0, 12);
-  glitch::collada::CResFileManager::load((glitch::collada::CResFileManager::Self *)&v9);
+  glitch::collada::CResFileManager::load((glitch::collada::CResFileManager::Self *)&v9, (char *)glitch::collada::CResFileManager::Inst, (glitch::collada::CColladaDatabase::Self *)(uintptr_t)a2, (glitch::collada::CColladaDatabase::Self *)v10, 0);
   v2 = v9;
   if ( v9 != nullptr )
   {
@@ -28143,7 +28147,8 @@ LABEL_38:
       v30 = (volatile int32_t *)(*(uint32_t *)(v60 + 84) * (uint32_t)(uintptr_t)v73);
       v74[6] = (volatile int32_t *)(v60 + *(uint32_t *)(v60 + 88) + 88);
       v74[5] = v30;
-      v71(v74);
+      // x86: driver->createBuffer(sret, driver, const SBufferDesc&) with desc at v74+3.
+      ((void (*)(volatile int32_t **, int, volatile int32_t **))(uintptr_t)v71)(v74, (int)(uintptr_t)v56, &v74[3]);
       _mm_mfence();
       v31 = v74[0];
       if ( v74[0] != nullptr )
