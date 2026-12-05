@@ -6883,6 +6883,8 @@ LABEL_54:
             (int)(uintptr_t)("MaterialRenderer \"%s\" is not valid, using pink wireframe."),
             *((uint32_t *)v126 + 2));
           v61 = v126;
+          // keep the invalid renderer's name (renderer+8) for the pink fallback below; the renderer is released first
+          char *g4_pink_name = strdup(*(const char **)((uint32_t *)v126 + 2) ? *(const char **)((uint32_t *)v126 + 2) : "invalid");
           v126 = nullptr;
           v130 = v61;
           sub_655A30((volatile int32_t **)&v130);
@@ -6892,8 +6894,9 @@ LABEL_54:
             Id);
           glitch::video::CMaterialRendererManager::createPinkWireFrameMaterialRenderer(
             (glitch::video::CMaterialRendererManager::Self *)&s2,
-            v81,
-            v117);
+            (glitch::video::IVideoDriver::Self *)(uintptr_t)v81,
+            (glitch::video::IVideoDriver::Self *)(uintptr_t)v117, g4_pink_name); // x86 0xe4e1da: (sret, manager, driver, name)
+          free(g4_pink_name);
           Id = *((uint16_t *)s2 + 6);
           sub_655A30(&s2);
           v24 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self ***)v126;

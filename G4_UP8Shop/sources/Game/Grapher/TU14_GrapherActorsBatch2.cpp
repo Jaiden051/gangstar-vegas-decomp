@@ -4773,7 +4773,7 @@ void sub_8550D0(uint32_t *a1, int a2, int a3, int a4, int a5, char *a6, int a7, 
   v14 = v48;
   if ( v48 != nullptr && __sync_fetch_and_add((volatile int32_t *)v48, 0xFFFFFFFF) == 1 )
     glitch::core::detail::SSharedStringHeapEntry::SData::release(v14, v23);
-  glitch::video::CMaterial::allocate(v44);
+  glitch::video::CMaterial::allocate((glitch::video::CMaterial::Self **)v44, (volatile int32_t **)&v45, nullptr, 0); // (sret, renderer, name, 0)
   v15 = v44[0];
   if ( v44[0] != nullptr )
     __sync_add_and_fetch(v44[0], 1u);

@@ -2846,7 +2846,7 @@ glitch::collada::CColladaFactory::Self * glitch::collada::CColladaFactory::creat
   glitch::collada::CSceneNodeAnimatorSet::Self *v3;
 
   v3 = (glitch::collada::CSceneNodeAnimatorSet::Self *)opNew(0x5Cu);
-  glitch::collada::CSceneNodeAnimatorSet::Construct(v3, a3);
+  glitch::collada::CSceneNodeAnimatorSet::ConstructFromDatabase(v3, a3); // C1(CColladaDatabase const&) 0xd7ab50
   *(uint32_t *)self = (uint32_t)(uintptr_t)(v3);
   if ( v3 != nullptr )
     sub_8B1B00((volatile int32_t *)((char *)v3 + *(uint32_t *)(*(uint32_t *)v3 - 12) + 4));

@@ -56579,7 +56579,7 @@ LABEL_17:
     glitch::collada::CColladaDatabase::constructEffectByName((int)(uintptr_t)(&v35), (glitch::collada::CColladaDatabase::Self *)(v42), sub_B97E20(), (char *)"Custom Non Textured No Color Mask", (uint32_t *)(&v36));
     if ( v36 != nullptr )
       sub_5459C0((uint32_t *)((char *)v36 + *(uint32_t *)(*v36 - 16)));
-    glitch::video::CMaterial::allocate(&v34);
+    glitch::video::CMaterial::allocate(&v34, (volatile int32_t **)&v35, nullptr, 0); // (sret, renderer, name, 0)
     v19 = v34;
     if ( v34 != nullptr )
       __sync_add_and_fetch((volatile int32_t *)v34, 1u);
@@ -56926,7 +56926,7 @@ void sub_931B30(uint32_t *a1, int a2)
     glitch::collada::CColladaDatabase::constructEffectByName((int)(uintptr_t)(&v21), (glitch::collada::CColladaDatabase::Self *)(v24), sub_B97E20(), (char *)"Custom Non Textured No Color Mask", (uint32_t *)(&v22));
     if ( v22 != nullptr )
       sub_5459C0((uint32_t *)((char *)v22 + *(uint32_t *)(*v22 - 16)));
-    glitch::video::CMaterial::allocate(&v20);
+    glitch::video::CMaterial::allocate(&v20, (volatile int32_t **)&v21, nullptr, 0); // (sret, renderer, name, 0)
     v5 = v20;
     if ( v20 != nullptr )
       __sync_add_and_fetch((volatile int32_t *)v20, 1u);
@@ -72714,12 +72714,12 @@ glitch::IObject::Self ** sub_95FC60(glitch::IObject::Self **a1, int a2, int a3, 
 // Function: sub_95FCD0  (binary VA: 0x95fcd0)
 // Original: sub_95FCD0
 // ----------------------------------------------------------------------------
-int sub_95FCD0(int a1)
+int sub_95FCD0(int a1, int a2, int a3, int a4)
 {
   int *v2;
 
   v2 = sub_5EC570();
-  (*(void (**)(int))(*v2 + 136))(a1);
+  (*(void (**)(int, int *, int, int))(*v2 + 136))(a1, v2, a3, a4); // (sret, factory, db, node)
   return a1;
 }
 
@@ -72727,12 +72727,12 @@ int sub_95FCD0(int a1)
 // Function: sub_95FD10  (binary VA: 0x95fd10)
 // Original: sub_95FD10
 // ----------------------------------------------------------------------------
-int sub_95FD10(int a1)
+int sub_95FD10(int a1, int a2, int a3, int a4, int a5)
 {
   int *v2;
 
   v2 = sub_5EC570();
-  (*(void (**)(int))(*v2 + 128))(a1);
+  (*(void (**)(int, int *, int, int, int))(*v2 + 128))(a1, v2, a3, a4, a5); // (sret, factory, db, a3, a4)
   return a1;
 }
 

@@ -8402,7 +8402,7 @@ glitch::scene::CLightSceneNode::Self **glitch::collada::CColladaDatabase::constr
 
   if ( a3 != 0 )
   {
-    (*(void (**)(glitch::scene::CLightSceneNode::Self **))(**(uint32_t **)(a2 + 4) + 16))(&v7);
+    (*(void (**)(glitch::scene::CLightSceneNode::Self **, uint32_t, int, int))(**(uint32_t **)(a2 + 4) + 16))(&v7, *(uint32_t *)(a2 + 4), a2, a3); // createLight(sret, factory, db, light)
     glitch::collada::CRootSceneNode::addLight(*a4, v7);
     v4 = v7;
     v5 = v7 == nullptr;
@@ -8483,7 +8483,7 @@ glitch::collada::CCameraSceneNode **glitch::collada::CColladaDatabase::construct
 
   if ( a3 != 0 )
   {
-    (*(void (**)(glitch::collada::CCameraSceneNode **))(**(uint32_t **)(a2 + 4) + 144))(&v7);
+    (*(void (**)(glitch::collada::CCameraSceneNode **, uint32_t, int, int))(**(uint32_t **)(a2 + 4) + 144))(&v7, *(uint32_t *)(a2 + 4), a2, a3); // createCameraNode(sret, factory, db, camera)
     glitch::collada::CRootSceneNode::addCamera(*a4, v7);
     v4 = v7;
     v5 = v7 == nullptr;
@@ -8574,7 +8574,7 @@ uint32_t *glitch::collada::CColladaDatabase::constructGeometry(uint32_t *a1, int
   result = a1;
   if ( a4 != 0 && *(uint32_t *)(a4 + 8) == 0 )
   {
-    (*(void (**)(volatile int32_t **))(**(uint32_t **)(a2 + 4) + 128))(&v7);
+    (*(void (**)(volatile int32_t **, uint32_t, int, int, int))(**(uint32_t **)(a2 + 4) + 128))(&v7, *(uint32_t *)(a2 + 4), a2, a3, a4); // createGeometry(sret, factory, db, driver, geom)
     result = a1;
     v5 = v7;
     v6 = v7 == nullptr;
@@ -8649,7 +8649,7 @@ glitch::collada::CColladaDatabase::Self *glitch::collada::CColladaDatabase::cons
 
   v2 = *(uint32_t *)((*a2)[4] + 32);
   if ( *(uint32_t *)(v2 + 40) != 0 || *(uint32_t *)(v2 + 48) != 0 )
-    (*(void (**)(glitch::collada::CColladaDatabase::Self *))(*a2[1] + 12))(self);
+    (*(void (**)(glitch::collada::CColladaDatabase::Self *, uint32_t *, uint32_t **))(*a2[1] + 12))(self, a2[1], a2); // (sret, factory, db)
   else
     *(uint32_t *)self = 0;
   return self;
@@ -8678,7 +8678,7 @@ glitch::collada::CMorphingMesh::Self **glitch::collada::CColladaDatabase::constr
   alignas(16) uint8_t _g4_sf[_g4_s1];
   _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
 
-  (*(void (**)(glitch::collada::CMorphingMesh::Self **))(**(uint32_t **)(a2 + 4) + 132))(&v8);
+  (*(void (**)(glitch::collada::CMorphingMesh::Self **, uint32_t, int, int, int, glitch::collada::CRootSceneNode::Self *))(**(uint32_t **)(a2 + 4) + 132))(&v8, *(uint32_t *)(a2 + 4), a2, a3, a4, *a5); // createMorph(sret, factory, db, driver, ctrl, root)
   glitch::collada::CRootSceneNode::addMorphingMesh(*a5, v8);
   v5 = v8;
   v6 = v8 == nullptr;
@@ -8715,7 +8715,7 @@ glitch::collada::CSkinnedMesh::Self **glitch::collada::CColladaDatabase::constru
   alignas(16) uint8_t _g4_sf[_g4_s1];
   _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
 
-  (*(void (**)(glitch::collada::CSkinnedMesh::Self **))(**(uint32_t **)(a2 + 4) + 164))(&v8);
+  (*(void (**)(glitch::collada::CSkinnedMesh::Self **, uint32_t, int, int, int, glitch::collada::CRootSceneNode::Self *))(**(uint32_t **)(a2 + 4) + 164))(&v8, *(uint32_t *)(a2 + 4), a2, a3, a4, *a5); // createSkin(sret, factory, db, driver, ctrl, root)
   glitch::collada::CRootSceneNode::attachSkin(*a5, v8);
   v5 = v8;
   v6 = v8 == nullptr;
@@ -9131,7 +9131,7 @@ int *glitch::collada::CColladaDatabase::constructGNPSEmitter(
       for ( i = 0; i != v20; ++i )
       {
         Material = (int)(uintptr_t)(glitch::collada::CColladaDatabase::getMaterial(v22, *(uint32_t *)(*(uint32_t *)(v5 + 16) + v5 + v6 + 24)));
-        glitch::collada::CRootSceneNode::addMaterial((volatile int32_t **)v25, *v21, Material);
+        glitch::collada::CRootSceneNode::addMaterial((volatile int32_t **)v25, (uint32_t *)*v21, Material, a4);
         v10 = v25[0];
         v11 = *v23;
         if ( v25[0] != nullptr )
@@ -9297,9 +9297,10 @@ volatile int32_t **glitch::collada::CColladaDatabase::constructAnimationPackage(
   v4 = a2;
   v5 = a3;
   *self = nullptr;
-  if ( glitch::collada::CColladaDatabase::getAnimationPackage((glitch::collada::CColladaDatabase::Self *)v4, v5) != nullptr )
+  void *g4pack = (void *)(uintptr_t)glitch::collada::CColladaDatabase::getAnimationPackage((glitch::collada::CColladaDatabase::Self *)v4, v5);
+  if ( g4pack != nullptr )
   {
-    (*(void (**)(volatile int32_t **))(**((uint32_t **)v4 + 1) + 188))(v9);
+    (*(void (**)(volatile int32_t **, uint32_t, char *, void *))(**((uint32_t **)v4 + 1) + 188))(v9, *((uint32_t *)v4 + 1), v4, g4pack); // createAnimationPackage(sret, factory, db, pack)
     v6 = v9[0];
     if ( v9[0] != nullptr )
       sub_8B1B00(v9[0] + 1);
@@ -10559,7 +10560,7 @@ uint32_t *glitch::collada::CColladaDatabase::constructImage(uint32_t *a1, int a2
 
   if ( a4 != 0 )
   {
-    (*(void (**)(int *))(**(uint32_t **)(a2 + 4) + 24))(v7);
+    (*(void (**)(int *, uint32_t, int, int, int))(**(uint32_t **)(a2 + 4) + 24))(v7, *(uint32_t *)(a2 + 4), a2, a3, a4); // createImage(sret, factory, db, driver, image)
     v4 = v7[0];
     v5 = v7[0] == 0;
     *a1 = v7[0];
@@ -14193,7 +14194,7 @@ glitch::collada::CMorphingMesh::Self ** glitch::collada::CColladaDatabase::const
       *((uint32_t *)v34 + 1),
       v34,
       Controller);
-    (*(void (**)(uint32_t *))(**((uint32_t **)v34 + 1) + 80))(v42);
+    (*(void (**)(uint32_t *, uint32_t, glitch::collada::CColladaDatabase::Self *, uint32_t *))(**((uint32_t **)v34 + 1) + 80))(v42, *((uint32_t *)v34 + 1), v34, Controller); // getSourceProcessBufferConfig(sret, factory, db, ctrl)
     v32 = (*(int (**)(uint32_t))(**((uint32_t **)v34 + 1) + 104))(*((uint32_t *)v34 + 1));
     if ( *Controller == 1 )
     {
@@ -14381,7 +14382,9 @@ LABEL_7:
         v31 = *v24;
         if ( v31 != nullptr )
           sub_8B1B00(v11 + 1);
-        v19(&v30);
+        // x86 0xdb962d: createMaterialVertexAttributeMap(sret, factory, db, instMaterial, mesh&, material&, index, false)
+        ((void (*)(glitch::video::CMaterialVertexAttributeMap::Self **, uint32_t, void *, void *, void *, void *, int, int))v19)(
+          &v30, *((uint32_t *)v26 + 1), (void *)(uintptr_t)v26, (void *)(uintptr_t)v15, (void *)&v31, (void *)(uintptr_t)v29, (int)i, 0);
         if ( v31 != nullptr )
           sub_5459C0(v31);
         (*(void (**)(volatile int32_t *, int, glitch::video::CMaterial::Self **, glitch::video::CMaterialVertexAttributeMap::Self **))(**v24 + 32))(
@@ -15687,7 +15690,7 @@ uint32_t * glitch::collada::CColladaDatabase::constructNode(uint32_t *a1, glitch
   }
   if ( a4[19] != 0 )
   {
-    (*(void (**)(uint32_t **))(**((uint32_t **)a2 + 1) + 140))(&v251);
+    (*(void (**)(uint32_t **, uint32_t, glitch::collada::CColladaDatabase::Self *, int *))(**((uint32_t **)a2 + 1) + 140))(&v251, *((uint32_t *)a2 + 1), a2, a4); // (sret, factory, db, node)
     v6 = v251;
     if ( v251 != nullptr )
     {
@@ -15706,7 +15709,7 @@ LABEL_5:
   v10 = *((uint32_t **)a2 + 1);
   if ( a4[16] > 1 )
   {
-    (*(void (**)(uint32_t **))(*v10 + 136))(&v252);
+    (*(void (**)(uint32_t **, uint32_t *, glitch::collada::CColladaDatabase::Self *, int *))(*v10 + 136))(&v252, v10, a2, a4); // (sret, factory, db, node)
     v6 = v252;
     if ( v252 != nullptr )
     {
@@ -15719,7 +15722,7 @@ LABEL_13:
     v208 = 0;
     goto LABEL_6;
   }
-  v208 = G4_VCALL<int>(v10, 116);
+  v208 = G4_VCALL<int>(v10, 116, v232, v5);
   (*(void (**)(uint32_t **, uint32_t, glitch::collada::CColladaDatabase::Self *, int *))(**((uint32_t **)v232 + 1) + 136))(
     &v253,
     *((uint32_t *)v232 + 1),
@@ -15782,7 +15785,7 @@ LABEL_320:
             && (G4_VCALL<int>(v278, 56) == 2
              || G4_VCALL<int>(v278, 56) == 3) )
           {
-            (*(void (**)(glitch::scene::CLODSceneNode::Self **))(**((uint32_t **)v232 + 1) + 152))(&v258);
+            (*(void (**)(glitch::scene::CLODSceneNode::Self **, uint32_t, glitch::collada::CColladaDatabase::Self *, void *, int))(**((uint32_t **)v232 + 1) + 152))(&v258, *((uint32_t *)v232 + 1), v232, &v278, (int)(v5[18] != 0 ? (uintptr_t)v5 + v5[18] + 72 : 0)); // (sret, factory, db, ctrl, ext)
             if ( v258 == nullptr )
               goto LABEL_184;
             v184 = v258;
@@ -15794,7 +15797,7 @@ LABEL_320:
           }
           else
           {
-            (*(void (**)(glitch::scene::CLODSceneNode::Self **))(**((uint32_t **)v232 + 1) + 148))(&v259);
+            (*(void (**)(glitch::scene::CLODSceneNode::Self **, uint32_t, glitch::collada::CColladaDatabase::Self *, void *, int))(**((uint32_t **)v232 + 1) + 148))(&v259, *((uint32_t *)v232 + 1), v232, &v278, (int)(v5[18] != 0 ? (uintptr_t)v5 + v5[18] + 72 : 0)); // (sret, factory, db, mesh, ext)
             if ( v259 == nullptr )
               goto LABEL_184;
             v184 = v259;
@@ -15884,7 +15887,7 @@ LABEL_91:
           }
           if ( v244 == nullptr )
             goto LABEL_91;
-          (*(void (**)(glitch::scene::ISceneNode::Self **))(**((uint32_t **)v232 + 1) + 148))(&v278);
+          (*(void (**)(glitch::scene::ISceneNode::Self **, uint32_t, glitch::collada::CColladaDatabase::Self *, void *, int))(**((uint32_t **)v232 + 1) + 148))(&v278, *((uint32_t *)v232 + 1), v232, &v256, (int)(v5[18] != 0 ? (uintptr_t)v5 + v5[18] + 72 : 0)); // (sret, factory, db, mesh, ext)
           if ( v278 != nullptr )
           {
             v131 = (int)(uintptr_t)&v229[v5[17] + 4 + v8];
@@ -16926,7 +16929,7 @@ glitch::collada::CRootSceneNode::Self ** glitch::collada::CColladaDatabase::cons
   if ( a4 != nullptr )
   {
     v9 = a4;
-    (*(void (**)(glitch::collada::CRootSceneNode::Self **))(**((uint32_t **)a2 + 1) + 160))(v11);
+    (*(void (**)(glitch::collada::CRootSceneNode::Self **, uint32_t, void *))(**((uint32_t **)a2 + 1) + 160))(v11, *((uint32_t *)a2 + 1), a2); // (sret, factory, db)
     glitch::collada::CColladaDatabase::constructVisualScene(v12, v5, v10, v9, v11);
     if ( v12[0] != nullptr )
       sub_5459C0((volatile int32_t *)((char *)v12[0] + *(uint32_t *)(*(uint32_t *)v12[0] - 16)));

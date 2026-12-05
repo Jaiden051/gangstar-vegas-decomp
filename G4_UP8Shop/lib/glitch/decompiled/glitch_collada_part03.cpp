@@ -914,7 +914,8 @@ LABEL_7:
 volatile int32_t **glitch::collada::CRootSceneNode::addMaterial(
         volatile int32_t **a1,
         uint32_t *a2,
-        int a3)
+        int a3,
+        int a4)
 {
   uint32_t *v3;
   uint32_t *v4;
@@ -933,7 +934,8 @@ volatile int32_t **glitch::collada::CRootSceneNode::addMaterial(
     v3 = a2;
   }
   v9 = v3;
-  glitch::collada::CColladaDatabase::constructMaterial(a1);
+  // x86 0xd50436: m_database (this+0x120)->constructMaterial(sret, driver, material, intrusive_ptr<CRootSceneNode>(this))
+  glitch::collada::CColladaDatabase::constructMaterial_eada9c80((glitch::video::Self **)a1, (uint32_t **)((char *)a2 + 0x120), a4, a3, (int)(uintptr_t)&v9);
   v4 = v9;
   if ( a2 != nullptr )
   {
@@ -981,7 +983,8 @@ volatile int32_t **glitch::collada::CRootSceneNode::addMaterial(
 volatile int32_t **glitch::collada::CRootSceneNode::addMaterial(
         volatile int32_t **self,
         char *a2,
-        glitch::video::IVideoDriver::Self *a3)
+        glitch::video::IVideoDriver::Self *a3,
+        int a4)
 {
   char *v3;
   volatile int32_t **v4;
@@ -994,7 +997,7 @@ volatile int32_t **glitch::collada::CRootSceneNode::addMaterial(
   v7[0] = 16;
   v5 = (int)(uintptr_t)glitch::collada::CColladaDatabase::find((glitch::collada::CColladaDatabase::Self *)(a2 + 288), (const char *)a3, v7); // G4_PTR32: pointer narrowed to int (32-bit only)
   if ( v5 != 0 && v7[0] == 16 )
-    glitch::collada::CRootSceneNode::addMaterial(v4, v3, v5);
+    glitch::collada::CRootSceneNode::addMaterial(v4, (uint32_t *)v3, v5, a4);
   else
     *v4 = nullptr;
   return v4;
@@ -1043,7 +1046,7 @@ glitch::video::CMaterial::Self **glitch::collada::CRootSceneNode::getMaterial(
   glitch::collada::CRootSceneNode::hasMaterial((glitch::collada::CRootSceneNode::Self *)self, a2, (char *)a3);
   if ( *v4 == nullptr && v13 != 0 )
   {
-    glitch::collada::CRootSceneNode::addMaterial((volatile int32_t **)v14, v5, v11);
+    glitch::collada::CRootSceneNode::addMaterial((volatile int32_t **)v14, (uint32_t *)v5, (int)(uintptr_t)v11, (int)(uintptr_t)v13);
     v7 = v14[0];
     if ( v14[0] != nullptr )
     {
@@ -1125,7 +1128,7 @@ glitch::video::CMaterial::Self **glitch::collada::CRootSceneNode::getMaterial(
   glitch::collada::CRootSceneNode::hasMaterial(a1, a2, *a3);
   if ( *v4 == nullptr && v13 != 0 )
   {
-    glitch::collada::CRootSceneNode::addMaterial((volatile int32_t **)v14, v5, v11);
+    glitch::collada::CRootSceneNode::addMaterial((volatile int32_t **)v14, (uint32_t *)v5, (int)(uintptr_t)v11, (int)(uintptr_t)v13);
     v7 = v14[0];
     if ( v14[0] != nullptr )
     {
@@ -1442,7 +1445,7 @@ char *glitch::collada::CRootSceneNode::attachCameras(glitch::collada::CRootScene
     if ( **(uint8_t **)(*(uint32_t *)(*((uint32_t *)v3 + 2) + 864) + 48) != 0 )
     {
       v6 = *((uint32_t *)v3 + 2);
-      glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)v9, v1);
+      glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)v9, v1, (const char *)(uintptr_t)(*(uint32_t *)(*(uint32_t *)(v6 + 864) + 48) + 1)); // (sret, node, uid)
       v4 = (uint32_t *)v9[0];
       if ( v9[0] != 0 )
       {
