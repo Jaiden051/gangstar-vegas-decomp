@@ -4587,6 +4587,28 @@ LABEL_11:
 }
 
 
+// std::vector<uint32_t, SAllocator>::_M_fill_insert for 4-byte elements (the generic compat helper is a no-op stub).
+static void g4_vec32_fill_insert(int *vec, char *pos, unsigned int n, int *val)
+{
+  uint32_t *b = (uint32_t *)(uintptr_t)vec[0], *e = (uint32_t *)(uintptr_t)vec[1], *c = (uint32_t *)(uintptr_t)vec[2];
+  uint32_t *p = (uint32_t *)pos, v = (uint32_t)*val;
+  if ( n == 0 ) return;
+  if ( (unsigned int)(c - e) >= n ) {
+    memmove(p + n, p, (size_t)(e - p) * 4u);
+    for ( unsigned int i = 0; i < n; ++i ) p[i] = v;
+    vec[1] = (int)(uintptr_t)(e + n);
+    return;
+  }
+  unsigned int size = (unsigned int)(e - b), cap = size + (size > n ? size : n);
+  uint32_t *nb = (uint32_t *)(uintptr_t)sub_4EBDC0(cap * 4u);
+  unsigned int off = (unsigned int)(p - b);
+  if ( off ) memcpy(nb, b, off * 4u);
+  for ( unsigned int i = 0; i < n; ++i ) nb[off + i] = v;
+  if ( e != p ) memcpy(nb + off + n, p, (size_t)(e - p) * 4u);
+  if ( b ) gll_operator_delete_arr((int)(uintptr_t)b);
+  vec[0] = (int)(uintptr_t)nb; vec[1] = (int)(uintptr_t)(nb + size + n); vec[2] = (int)(uintptr_t)(nb + cap);
+}
+
 // ============================================================================
 // Address:   0xd86060 (size: 582 bytes)
 // Symbol:    _ZN6glitch7collada25CSceneNodeAnimatorBlender11addAnimatorERKN5boost13intrusive_ptrINS0_18ISceneNodeAnimatorEEE
@@ -4707,7 +4729,7 @@ unsigned int glitch::collada::CSceneNodeAnimatorBlender::addAnimator(
   v11 = (int)(uintptr_t)&v8[-v9] >> 2;
   if ( v10 > v11 )
   {
-    g4_std_compat::vector_fill_insert(
+    g4_vec32_fill_insert(
       v2 + 10,
       v8,
       v10 - v11,
@@ -4728,7 +4750,7 @@ unsigned int glitch::collada::CSceneNodeAnimatorBlender::addAnimator(
   v16 = (int)(uintptr_t)&v12[-v13] >> 2;
   if ( result > v16 )
   {
-    g4_std_compat::vector_fill_insert(
+    g4_vec32_fill_insert(
       v2 + 13,
       v12,
       result - v16,
@@ -9321,9 +9343,10 @@ volatile int32_t **glitch::collada::CColladaDatabase::constructAnimationPackage(
 // Symbol:    _ZNK6glitch7collada16CColladaDatabase21constructAnimatorNodeERKN5boost13intrusive_ptrINS0_13CAnimationSetEEERKNS0_9anim_pack19SAnimationGraphNodeE
 // Demangled: glitch::collada::CColladaDatabase::constructAnimatorNode(boost::intrusive_ptr<glitch::collada::CAnimationSet> const&,glitch::collada::anim_pack::SAnimationGraphNode const&)const
 // ============================================================================
-int glitch::collada::CColladaDatabase::constructAnimatorNode(int a1, int a2)
+int glitch::collada::CColladaDatabase::constructAnimatorNode(int a1, int a2, int a3, int a4)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 192))(a1);
+  // x86 0xdab2a0: factory->createAnimator(sret, db, animationSet&, graphNode&) (vtable slot 192).
+  (*(void (**)(int, uint32_t, int, int, int))(**(uint32_t **)(a2 + 4) + 192))(a1, *(uint32_t *)(a2 + 4), a2, a3, a4);
   return a1;
 }
 
