@@ -22079,7 +22079,7 @@ void hkDataWorldDict::ObjectTracker::Destroy(hkDataWorldDict::ObjectTracker::Sel
     if ( v72[0] == 0 )
       break;
     v36 = (hkString::Self *)hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getValue(v34, ii);
-    hkString::strFree(v36, v54);
+    hkString::strFree(v36);
   }
   v37 = *((uint32_t *)v62 + 30);
   v38 = *((uint32_t **)v62 + 28);
