@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Status</title>
+<style>
+  :root {
+    --bg: #1b1b1f; --panel: #26262c; --text: #f2f2f2; --dim: #a8a8b3;
+    --green: #00a651; --blue: #0078d7; --orange: #f09609; --red: #d13438; --grey: #4a4a55;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font-family: "Segoe UI", "Segoe UI Web", Tahoma, Arial, sans-serif; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 40px 24px 60px; }
+  h1 { font-weight: 200; font-size: 3rem; margin: 0; letter-spacing: -1px; }
+  .sub { color: var(--dim); font-weight: 300; font-size: 1.1rem; margin: 6px 0 28px; }
+  h2 { font-weight: 300; font-size: 1.6rem; margin: 40px 0 14px; }
+  a { color: var(--blue); text-decoration: none; } a:hover { text-decoration: underline; }
+
+  .hero { background: var(--blue); padding: 24px 28px; margin-bottom: 8px; }
+  .hero .phase { font-size: .85rem; text-transform: uppercase; letter-spacing: 2px; opacity: .85; }
+  .hero .summary { font-size: 1.35rem; font-weight: 300; margin-top: 6px; line-height: 1.35; }
+
+  .grid { display: grid; gap: 8px; }
+  .stats { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .tile { background: var(--panel); padding: 16px 18px; }
+  .stat .v { font-size: 2rem; font-weight: 200; }
+  .stat .l { color: var(--dim); font-size: .85rem; margin-top: 2px; }
+
+  .milestones { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .ms { border-left: 6px solid var(--grey); min-height: 96px; }
+  .ms.done { border-color: var(--green); } .ms.progress { border-color: var(--orange); }
+  .ms.blocked { border-color: var(--red); }
+  .ms .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .ms .name { font-size: 1.1rem; font-weight: 600; }
+  .badge { font-size: .7rem; text-transform: uppercase; letter-spacing: 1px; color: #fff;
+           padding: 2px 8px; background: var(--grey); white-space: nowrap; }
+  .done .badge { background: var(--green); } .progress .badge { background: var(--orange); }
+  .blocked .badge { background: var(--red); }
+  .note { color: var(--dim); font-size: .9rem; margin-top: 6px; }
+  .bar { height: 6px; background: #3a3a44; margin-top: 10px; }
+  .bar > i { display: block; height: 100%; background: var(--orange); }
+
+  .summarybar { display: flex; height: 14px; margin: 14px 0 6px; gap: 2px; }
+  .summarybar span { display: block; height: 100%; }
+  .legend { color: var(--dim); font-size: .85rem; }
+
+  ul.blockers { list-style: none; margin: 0; padding: 0; }
+  ul.blockers li { background: var(--panel); border-left: 6px solid var(--red); padding: 12px 16px; margin-bottom: 8px; }
+  .log .entry { display: flex; gap: 18px; background: var(--panel); padding: 12px 16px; margin-bottom: 8px; }
+  .log .date { color: var(--blue); font-weight: 600; white-space: nowrap; }
+  footer { margin-top: 40px; color: var(--dim); font-size: .85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title"></h1>
+  <div class="sub" id="subtitle"></div>
+
+  <div class="hero"><div class="phase" id="phase"></div><div class="summary" id="summary"></div></div>
+
+  <div class="grid stats" id="stats"></div>
+
+  <h2>Overall progress</h2>
+  <div class="summarybar" id="summarybar"></div>
+  <div class="legend" id="legend"></div>
+
+  <h2>Milestones</h2>
+  <div class="grid milestones" id="milestones"></div>
+
+  <h2>Current blockers</h2>
+  <ul class="blockers" id="blockers"></ul>
+
+  <h2>Recent updates</h2>
+  <div class="log" id="log"></div>
+
+  <footer id="footer"></footer>
+</div>
+
+<script src="status.js"></script>
+<script>
+(function () {
+  var S = window.STATUS, $ = function (id) { return document.getElementById(id); };
+  function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : t; return d.innerHTML; }
+  var LABEL = { done: "Done", progress: "In progress", todo: "Planned", blocked: "Blocked" };
+  var COLOR = { done: "#00a651", progress: "#f09609", blocked: "#d13438", todo: "#4a4a55" };
+
+  document.title = S.title + " - Status";
+  $("title").textContent = S.title;
+  $("subtitle").textContent = S.subtitle;
+  $("phase").textContent = S.headline.phase;
+  $("summary").textContent = S.headline.summary;
+
+  $("stats").innerHTML = (S.stats || []).map(function (s) {
+    return '<div class="tile stat"><div class="v">' + esc(s.value) + '</div><div class="l">' + esc(s.label) + '</div></div>';
+  }).join("");
+
+  // Overall progress: done = 1, in progress = its percent (default 50%), others 0.
+  var ms = S.milestones, counts = { done: 0, progress: 0, blocked: 0, todo: 0 }, score = 0;
+  ms.forEach(function (m) {
+    counts[m.status] = (counts[m.status] || 0) + 1;
+    score += m.status === "done" ? 1 : m.status === "progress" ? (m.percent != null ? m.percent : 50) / 100 : 0;
+  });
+  $("summarybar").innerHTML = ["done", "progress", "blocked", "todo"].map(function (k) {
+    return counts[k] ? '<span style="flex:' + counts[k] + ';background:' + COLOR[k] + '" title="' + LABEL[k] + '"></span>' : "";
+  }).join("");
+  $("legend").textContent = counts.done + " done, " + counts.progress + " in progress, " +
+    (counts.blocked ? counts.blocked + " blocked, " : "") + counts.todo + " planned  -  about " +
+    Math.round(score / ms.length * 100) + "% of milestones complete";
+
+  $("milestones").innerHTML = ms.map(function (m) {
+    var bar = (m.status === "progress" && m.percent != null)
+      ? '<div class="bar"><i style="width:' + m.percent + '%"></i></div>' : "";
+    return '<div class="tile ms ' + m.status + '"><div class="top"><span class="name">' + esc(m.name) +
+      '</span><span class="badge">' + LABEL[m.status] + '</span></div><div class="note">' + esc(m.note) + '</div>' + bar + '</div>';
+  }).join("");
+
+  $("blockers").innerHTML = (S.blockers || []).map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") ||
+    '<li style="border-color:#00a651">Nothing blocking right now.</li>';
+
+  $("log").innerHTML = (S.log || []).map(function (e) {
+    return '<div class="entry"><span class="date">' + esc(e.date) + '</span><span>' + esc(e.text) + '</span></div>';
+  }).join("");
+
+  $("footer").innerHTML = "Test device: " + esc(S.device) + " &middot; Last updated " + esc(S.updated) +
+    (S.repo ? ' &middot; <a href="' + esc(S.repo) + '">Source on GitHub</a>' : "");
+})();
+</script>
+</body>
+</html>
