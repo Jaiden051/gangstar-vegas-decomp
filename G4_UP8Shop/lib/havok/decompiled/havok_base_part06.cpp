@@ -3345,8 +3345,7 @@ hkVersionPatchManager::Self * hkVersionPatchManager::applyPatches(hkVersionPatch
   uint32_t *v20;
   uint32_t *v21;
   hkVersionPatchManager::Self *v22;
-  uint32_t v23[2];
-  int v24;
+  uint32_t v23[3];
   int v25;
   int v26;
   int v27;
@@ -3389,6 +3388,7 @@ LABEL_20:
   }
   v17 = v19;
   v16 = v18;
+  *(uint32_t *)v22 = 0;
   hkVersionPatchManager::preparePatches(v22);
   if ( *(uint32_t *)v22 == 0 )
     sub_18B6880(v22, v19, &v25);
@@ -3406,13 +3406,13 @@ LABEL_20:
       4 * v27,
       v21,
       &v25);
-  v9 = (uint32_t *)v24;
+  v9 = (uint32_t *)v23[2];
   v25 = 0;
   v27 = 0x80000000;
   v23[0] = ((uint32_t)(uintptr_t)&off_20A7E88);
-  if ( v24 != 0 && *(uint16_t *)(v24 + 6) != 0 )
+  if ( v23[2] != 0 && *(uint16_t *)(v23[2] + 6) != 0 )
   {
-    v10 = (volatile int32_t *)(v24 + 4);
+    v10 = (volatile int32_t *)(v23[2] + 4);
     do
     {
       v12 = v9[1];
