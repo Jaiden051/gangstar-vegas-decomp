@@ -9817,7 +9817,7 @@ LABEL_57:
             }
           }
 LABEL_166:
-          sub_969DD0(&v116);
+          sub_969DD0((int)(uintptr_t)&v109, (uint32_t *)(a1 + 8), (int)(uintptr_t)&v116);
           v27 = v109;
           goto LABEL_67;
         }
@@ -9943,7 +9943,7 @@ LABEL_124:
             }
           }
 LABEL_155:
-          sub_969DD0(&v118);
+          sub_969DD0((int)(uintptr_t)&v109, (uint32_t *)(a1 + 8), (int)(uintptr_t)&v118);
           v32 = v109;
           goto LABEL_85;
         }
