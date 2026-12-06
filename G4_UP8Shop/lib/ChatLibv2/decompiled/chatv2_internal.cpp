@@ -34720,7 +34720,7 @@ int sub_123CA40(pthread_mutex_t *a1, uint32_t *a2)
     while ( boost::asio::detail::task_io_service::do_run_one(
               (boost::asio::detail::task_io_service *)a1,
               (int)(uintptr_t)(&v16),
-              v19,
+              (uint32_t *)(uintptr_t)(v19),
               (int)(uintptr_t)(a2)) != 0 )
     {
       v4 += v4 != -1;

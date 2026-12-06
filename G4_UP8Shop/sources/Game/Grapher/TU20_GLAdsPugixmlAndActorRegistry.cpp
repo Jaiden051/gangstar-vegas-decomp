@@ -47672,8 +47672,8 @@ void sub_BA8D90(long double a1, int a2, char a3)
     }
     else if ( v53 )
     {
-      Json::Value::opIndex((Json::Value::Self *)v160, (char *)("type"));
-      Json::Value::asString((Json::Value::Self *)v123);
+
+      Json::Value::asString((Json::Value::Self *)v123, (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v160, (char *)("type"))));
       g4_std::string::assign_str(v116 + 800, v123);
       g4_std::string::Destroy(v123);
     }
@@ -47681,8 +47681,8 @@ void sub_BA8D90(long double a1, int a2, char a3)
     *(uint32_t *)(v116 + 788) = 5;
     if ( v114 )
     {
-      Json::Value::opIndex((Json::Value::Self *)v160, (char *)("itype"));
-      Json::Value::asString((Json::Value::Self *)v124);
+
+      Json::Value::asString((Json::Value::Self *)v124, (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v160, (char *)("itype"))));
       sub_19329C0(v175, v124, 8);
       sub_1914710(v175, v121);
       sub_19310B0(v175);

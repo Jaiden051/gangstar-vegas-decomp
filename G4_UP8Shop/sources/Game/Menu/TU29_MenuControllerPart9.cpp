@@ -4476,18 +4476,18 @@ void sub_C0A2A0(size_t a1, Json::Value::Self *a2)
   {
     v61 = (const Json::Value::Self *)Json::Value::opIndex(a2, "vip_levels_table");
     Json::Value::Construct((Json::Value::Self *)v130, v61);
-    Json::Value::begin((Json::Value::Self *)&v127);
+    Json::Value::begin((Json::Value::Self *)&v127, (uint8_t *)v130);
     v97 = 0;
     for ( i = a1; ; i += 4 )
     {
-      Json::Value::end((Json::Value::Self *)v115);
+      Json::Value::end((Json::Value::Self *)v115, (int)(uintptr_t)v130);
       if ( (uint8_t)Json::ValueIteratorBase::isEqual(
                               (Json::ValueIteratorBase::Self *)&v127,
                               (const Json::ValueIteratorBase::Self *)v115) != 0 )
         break;
       v89 = (Json::Value::Self *)Json::ValueIteratorBase::deref((Json::ValueIteratorBase::Self *)&v127);
-      Json::Value::opIndex(v89, "vip_level_key");
-      Json::Value::asString((Json::Value::Self *)v104);
+      Json::Value::Self *g4_k1 = (Json::Value::Self *)Json::Value::opIndex(v89, "vip_level_key");
+      Json::Value::asString((Json::Value::Self *)v104, (int)(uintptr_t)g4_k1);
       v62 = (Json::Value::Self *)Json::Value::opIndex(v89, "vip_level_value");
       *(uint32_t *)(i + 76) = Json::Value::asUInt(v62);
       v63 = (Json::Value::Self *)Json::Value::opIndex(v89, "vip_level_skill_points_reward");
@@ -4509,19 +4509,19 @@ void sub_C0A2A0(size_t a1, Json::Value::Self *a2)
           while ( v65 != v66 );
         }
         *(uint32_t *)(a1 + 12 * v97 + 112) = v99;
-        Json::Value::opIndex(v89, "vip_bonus_items");
-        Json::Value::begin((Json::Value::Self *)v116);
+        Json::Value::Self *g4_bi = (Json::Value::Self *)Json::Value::opIndex(v89, "vip_bonus_items");
+        Json::Value::begin((Json::Value::Self *)v116, (uint8_t *)g4_bi);
         Json::ValueIterator::Construct((Json::ValueIterator::Self *)v129, (const Json::ValueConstIterator::Self *)v116);
         while ( 1 )
         {
-          Json::Value::opIndex(v89, "vip_bonus_items");
-          Json::Value::end((Json::Value::Self *)v117);
+          g4_bi = (Json::Value::Self *)Json::Value::opIndex(v89, "vip_bonus_items");
+          Json::Value::end((Json::Value::Self *)v117, (int)(uintptr_t)g4_bi);
           if ( (uint8_t)Json::ValueIteratorBase::isEqual(
                                   (Json::ValueIteratorBase::Self *)v129,
                                   (const Json::ValueIteratorBase::Self *)v117) != 0 )
             break;
-          Json::ValueIteratorBase::deref((Json::ValueIteratorBase::Self *)v129);
-          Json::Value::asString((Json::Value::Self *)v105);
+          Json::Value::Self *g4_it = (Json::Value::Self *)Json::ValueIteratorBase::deref((Json::ValueIteratorBase::Self *)v129);
+          Json::Value::asString((Json::Value::Self *)v105, (int)(uintptr_t)g4_it);
           v67 = *(uint32_t *)(a1 + 12 * v97 + 112);
           if ( v67 == *(uint32_t *)(a1 + 12 * v97 + 116) )
           {
@@ -4567,10 +4567,10 @@ void sub_C0A2A0(size_t a1, Json::Value::Self *a2)
     *(uint32_t *)(a1 + 60) = 0;
     v30 = (const Json::Value::Self *)Json::Value::opIndex(a2, "vip_iaps_points");
     Json::Value::Construct((Json::Value::Self *)v130, v30);
-    Json::Value::begin((Json::Value::Self *)v129);
+    Json::Value::begin((Json::Value::Self *)v129, (uint8_t *)v130);
     while ( 1 )
     {
-      Json::Value::end((Json::Value::Self *)v118);
+      Json::Value::end((Json::Value::Self *)v118, (int)(uintptr_t)v130);
       if ( (uint8_t)Json::ValueIteratorBase::isEqual(
                               (Json::ValueIteratorBase::Self *)v129,
                               (const Json::ValueIteratorBase::Self *)v118) != 0 )
@@ -4579,9 +4579,9 @@ void sub_C0A2A0(size_t a1, Json::Value::Self *a2)
         break;
       }
       v93 = (Json::Value::Self *)Json::ValueIteratorBase::deref((Json::ValueIteratorBase::Self *)v129);
-      Json::Value::opIndex(v93, "vip_iap_key");
-      Json::Value::asString((Json::Value::Self *)v106);
-      sub_784990(&v127);
+      Json::Value::Self *g4_k2 = (Json::Value::Self *)Json::Value::opIndex(v93, "vip_iap_key");
+      Json::Value::asString((Json::Value::Self *)v106, (int)(uintptr_t)g4_k2);
+      sub_784990((int)(uintptr_t)&v127, (uint32_t *)v106);
       g4_std::string::Destroy(v106);
       v31 = (Json::Value::Self *)Json::Value::opIndex(v93, "vip_iap_value");
       v32 = Json::Value::asUInt(v31);
@@ -4631,7 +4631,7 @@ LABEL_57:
 LABEL_64:
       if ( *(uint32_t *)(a1 + 28) == v42 )
       {
-        sub_C07180(0, v42, &v121);
+        { int g4_ins; sub_C07180(&g4_ins, (int)(a1 + 16), 0, (int)v42, (int)(uintptr_t)&v121); }
       }
       else
       {
@@ -4720,7 +4720,7 @@ LABEL_78:
 LABEL_84:
       if ( *(uint32_t *)(a1 + 52) == v57 )
       {
-        sub_C07180(0, v57, &v125);
+        { int g4_ins; sub_C07180(&g4_ins, (int)(a1 + 40), 0, (int)v57, (int)(uintptr_t)&v125); }
       }
       else
       {
@@ -4778,8 +4778,8 @@ LABEL_62:
   {
     v25 = (const Json::Value::Self *)Json::Value::opIndex(a2, "vip_activation_item");
     Json::Value::Construct((Json::Value::Self *)v130, v25);
-    Json::Value::asString((Json::Value::Self *)v109);
-    sub_784990(v110);
+    Json::Value::asString((Json::Value::Self *)v109, (int)(uintptr_t)v130);
+    sub_784990((int)(uintptr_t)v110, (uint32_t *)v109);
     g4_std::string::assign_str(a1 + 72, v110);
     g4_std::string::Destroy(v110);
     g4_std::string::Destroy(v109);

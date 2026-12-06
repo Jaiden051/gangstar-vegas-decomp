@@ -13207,7 +13207,7 @@ glitch::scene::CTriangle3DTree::SData *glitch::scene::CTriangle3DTree::construct
         const glitch::scene::SDrawInfo::Self *a3)
 {
   if ( a2 != nullptr )
-    glitch::scene::CTriangle3DTree::SData::Construct(a2, (const glitch::scene::SDrawInfo::Self *)((char *)a3 + 52));
+    glitch::scene::CTriangle3DTree::SData::Construct(a2, (const boost::intrusive_ptr<const glitch::video::CVertexStreams::Self> *)(uintptr_t)((const glitch::scene::SDrawInfo::Self *)((char *)a3 + 52)));
   return a2;
 }
 

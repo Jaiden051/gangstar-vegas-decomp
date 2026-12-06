@@ -10233,7 +10233,7 @@ hkTypeInfo * hkVariantDataUtil::finishObject(hkVariantDataUtil::Self *self, cons
   Name = hkClass::getName(a2);
   result = (hkTypeInfo *)v3(self, Name);
   if ( result != nullptr && *((uint32_t *)result + 2) != 0 )
-    return (hkTypeInfo::finishLoadedObject(result, a3, 1), (hkTypeInfo *)0);
+    return (hkTypeInfo::finishLoadedObject(result, (void *)a3, 1), (hkTypeInfo *)0);
   return result;
 }
 
@@ -10251,7 +10251,7 @@ hkTypeInfo * hkVariantDataUtil::finishObjectWithoutTracker(hkVariantDataUtil::Se
   Name = hkClass::getName(a2);
   result = (hkTypeInfo *)v3(self, Name);
   if ( result != nullptr && *((uint32_t *)result + 2) != 0 )
-    return (hkTypeInfo::finishLoadedObjectWithoutTracker(result, a3, 1), (hkTypeInfo *)0);
+    return (hkTypeInfo::finishLoadedObjectWithoutTracker(result, (void *)a3, 1), (hkTypeInfo *)0);
   return result;
 }
 
@@ -10269,7 +10269,7 @@ hkTypeInfo * hkVariantDataUtil::deleteInstance(hkVariantDataUtil::Self *self, co
   Name = hkClass::getName(a2);
   result = (hkTypeInfo *)v3(self, Name);
   if ( result != nullptr && *((uint32_t *)result + 2) != 0 )
-    return (hkTypeInfo::cleanupLoadedObject(result, a3), (hkTypeInfo *)0);
+    return (hkTypeInfo::cleanupLoadedObject(result, (void *)a3), (hkTypeInfo *)0);
   return result;
 }
 
@@ -10304,7 +10304,7 @@ hkTypeInfo * hkVariantDataUtil::newArray(hkVariantDataUtil::Self *self, const hk
         if ( ++i == a4 )
           return result;
       }
-      result = (hkTypeInfo::finishLoadedObjectWithoutTracker(v9, a3, 1), (hkTypeInfo *)0);
+      result = (hkTypeInfo::finishLoadedObjectWithoutTracker(v9, (void *)a3, 1), (hkTypeInfo *)0);
       a3 = (const hkClass::Self *)((char *)a3 + a5);
     }
   }
@@ -10334,7 +10334,7 @@ int hkVariantDataUtil::finishObjectArray(hkVariantDataUtil::Self *self, const hk
     {
       for ( i = nullptr; i != a4; ++i )
       {
-        hkTypeInfo::finishLoadedObjectWithoutTracker(v9, a3, 1);
+        hkTypeInfo::finishLoadedObjectWithoutTracker(v9, (void *)a3, 1);
         a3 = (const hkClass::Self *)((char *)a3 + a5);
       }
     }
@@ -10432,7 +10432,7 @@ hkTypeInfo * hkVariantDataUtil::deleteArray(hkVariantDataUtil::Self *self, const
       {
         for ( i = nullptr; i != a4; i = (hkTypeInfo *)((char *)i + 1) )
         {
-          result = (hkTypeInfo::cleanupLoadedObject(v9, a3), (hkTypeInfo *)0);
+          result = (hkTypeInfo::cleanupLoadedObject(v9, (void *)a3), (hkTypeInfo *)0);
           a3 = (const hkClass::Self *)((char *)a3 + a5);
         }
       }

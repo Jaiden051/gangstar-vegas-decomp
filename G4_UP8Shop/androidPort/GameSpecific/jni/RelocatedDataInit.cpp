@@ -18528,6 +18528,7 @@ extern "C" {
   void g4_relfn_7881(void) __asm__("_Z11sub_11E0140ijPj");
   void g4_relfn_7882(void) __asm__("_Z11sub_11E0D00iPj");
   void g4_relfn_7883(void) __asm__("_Z11sub_11E3990iiiPj");
+  void g4_relfn_11e11a0(void) __asm__("_Z11sub_11E11A0iiiii");
   void g4_relfn_7884(void) __asm__("_Z11sub_11E39E0ijPj");
   void g4_relfn_7885(void) __asm__("_Z11sub_11E3BB0i");
   void g4_relfn_7886(void) __asm__("_Z11sub_11E3E20i");
@@ -44705,7 +44706,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x11e0140u, reinterpret_cast<const void *>(&g4_relfn_7881) },
   { 0x11e0700u, reinterpret_cast<const void *>(&g4_relfn_7882) },
   { 0x11e0d00u, reinterpret_cast<const void *>(&g4_relfn_7882) },
-  { 0x11e11a0u, reinterpret_cast<const void *>(&g4_relfn_7883) },
+  { 0x11e11a0u, reinterpret_cast<const void *>(&g4_relfn_11e11a0) },
   { 0x11e3990u, reinterpret_cast<const void *>(&g4_relfn_7883) },
   { 0x11e39e0u, reinterpret_cast<const void *>(&g4_relfn_7884) },
   { 0x11e3bb0u, reinterpret_cast<const void *>(&g4_relfn_7885) },

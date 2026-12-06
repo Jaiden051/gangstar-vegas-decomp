@@ -19472,9 +19472,9 @@ void glitch::collada::CRootSceneNode::Destroy(void *self)
   glitch::video::CMaterial::Self **v41; // [esp+1Ch] [ebp-20h]
 
   v1 = (glitch::collada::CRootSceneNode::Self *)self;
-  *self_u32 = (uint32_t)(uintptr_t)((glitch::collada::CRootSceneNode::Self **)off_2075570);
+  *self_u32 = (uint32_t)(uintptr_t)((glitch::collada::CRootSceneNode::Self **)&off_2075570);
   *(self_u32 + 109) = (uint32_t)(uintptr_t)((glitch::collada::CRootSceneNode::Self **)&off_20756A8);
-  *(self_u32 + 110) = (uint32_t)(uintptr_t)((glitch::collada::CRootSceneNode::Self **)off_20756C8);
+  *(self_u32 + 110) = (uint32_t)(uintptr_t)((glitch::collada::CRootSceneNode::Self **)&off_20756C8);
   v2 = (glitch::video::CMaterial::Self **)(self_u32 + 86);
   glitch::scene::ISceneNode::removeAllBlocking((glitch::scene::ISceneNode::Self *)self);
   glitch::collada::CRootSceneNode::removeIKSolvers((glitch::collada::CRootSceneNode::Self *)self);

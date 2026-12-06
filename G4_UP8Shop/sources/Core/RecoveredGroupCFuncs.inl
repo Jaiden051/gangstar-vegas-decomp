@@ -6123,7 +6123,8 @@ volatile int32_t * sub_63B030(__m128d a1, int a2)
 
   v84[7] = (volatile int32_t **)&a2;
   v2 = a2;
-  v62 = *(void ( **)(volatile int32_t **))(*(uint32_t *)sub_B97E20() + 88);
+  int g4_drv = (int)(uintptr_t)sub_B97E20();
+  v62 = *(void ( **)(volatile int32_t **))(*(uint32_t *)g4_drv + 88);
   v3 = sub_4EBC30(36 * *(uint32_t *)(v2 + 28), 1);
   v4 = *(uint32_t *)(v2 + 28);
   v78[7] = v3;
@@ -6132,7 +6133,13 @@ volatile int32_t * sub_63B030(__m128d a1, int a2)
   v80 = 1;
   v78[6] = 36 * v4;
   v78[5] = byte_20DDE2A == 0 ? 1 : 4;
-  v62(&v65);
+  /* createBuffer(ret, driver, desc): Hex-Rays dropped driver and desc. desc is the
+     x86 stack block v78[4..7], v79, v80 (ebp-0x54..-0x43), rebuilt contiguously. */
+  {
+    uint32_t g4_desc[5] = { (uint32_t)v78[4], (uint32_t)v78[5], (uint32_t)v78[6], (uint32_t)v78[7],
+                            (uint32_t)(uint8_t)v79 | ((uint32_t)(uint8_t)v80 << 8) };
+    ((void (*)(volatile int32_t **, int, uint32_t *))v62)(&v65, g4_drv, g4_desc);
+  }
   v5 = v65;
   if ( v65 != nullptr )
     __sync_add_and_fetch(v65 + 1, 1u);
@@ -6263,7 +6270,10 @@ volatile int32_t * sub_63B030(__m128d a1, int a2)
   v24 = *(void ( **)(glitch::video::IBuffer::Self **, int *, uint32_t *))(v23 + 88);
   v82 = 1;
   v83 = 1;
-  v24(&v69, v22, v81);
+  { /* desc spans v81[0..3], v82, v83 on x86; rebuild contiguously */
+    uint32_t g4_desc2[5] = { v81[0], v81[1], v81[2], v81[3], (uint32_t)(uint8_t)v82 | ((uint32_t)(uint8_t)v83 << 8) };
+    v24(&v69, v22, g4_desc2);
+  }
   glitch::video::IBuffer::bind(v69, 6u, 0);
   v25 = nullptr;
   v64 = (volatile int32_t *)v69;

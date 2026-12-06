@@ -42491,7 +42491,19 @@ LABEL_17:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_11E3990  (binary VA: 0x11e11a0)
+// Function: sub_11E11A0  (binary VA: 0x11e11a0)  sfnt_load_face
+// NOT PORTED (10220 bytes, Hex-Rays fails). The relocation table used to map
+// this address to sub_11E3990, which wrote through the num_params argument as
+// if it were a pointer. Until the real body is ported, fail with
+// FT_Err_Unknown_File_Format so callers skip the face cleanly.
+// ----------------------------------------------------------------------------
+int sub_11E11A0(int a1, int a2, int a3, int a4, int a5)
+{
+  return 02;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_11E3990  (binary VA: 0x11e3990)
 // Original: sub_11E3990
 // ----------------------------------------------------------------------------
 int sub_11E3990(int a1, int a2, int a3, uint32_t *a4)
