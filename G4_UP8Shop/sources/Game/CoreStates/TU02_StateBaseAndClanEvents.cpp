@@ -1052,7 +1052,7 @@ glwebtools::Self * sub_54FF30(glwebtools::JsonWriter::Self *a1, int a2)
   {
     v8 = (const glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v14);
     v9 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a1);
-    v10 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v9, (const char **)(v12));
+    v10 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v9, *(const char **)(v12));
     glwebtools::Json::Value::opAssign(v10, v8);
     v5 = nullptr;
   }
@@ -1188,7 +1188,7 @@ glwebtools::Self * sub_5502D0(glwebtools::JsonWriter::Self *a1, int a2)
   {
     v8 = (const glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v14);
     v9 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a1);
-    v10 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v9, (const char **)(v12));
+    v10 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v9, *(const char **)(v12));
     glwebtools::Json::Value::opAssign(v10, v8);
     v5 = nullptr;
   }

@@ -7110,25 +7110,25 @@ const hkClassNameRegistry::Self * hkDynamicClassNameRegistry::merge(hkDynamicCla
   v8[0] = 0;
   v8[1] = 0;
   v8[2] = 0x80000000;
-  G4_VCALL<void>(a2, 28, v8, v6, v7);
-  if ( (int)(uintptr_t)(self) > 0 )
+  G4_VCALL<void>(a2, 28, v8);
+  if ( (int32_t)v8[1] > 0 )
   {
     do
     {
       v3 = *(uint32_t *)self;
       v8[6] = 0;
-      v4 = retaddr[v2++];
+      v4 = ((uint32_t *)(uintptr_t)v8[0])[v2++];
       (*(void (**)(hkDynamicClassNameRegistry::Self *, int, uint32_t))(v3 + 36))(self, v4, 0);
     }
-    while ( (int)(uintptr_t)(self) > v2 );
+    while ( (int32_t)v8[1] > v2 );
   }
   result = a2;
-  if ( (int)(uintptr_t)(a2) >= 0 )
+  if ( (int32_t)v8[2] >= 0 )
     return (const hkClassNameRegistry::Self *)(*(int (**)(uint32_t *, uint32_t *, int))(hkContainerHeapAllocator::s_alloc
                                                                                     + 20))(
                                           (uint32_t *)((uint32_t *)(&hkContainerHeapAllocator::s_alloc)),
-                                          retaddr,
-                                          4 * (uint32_t)(uintptr_t)(a2));
+                                          (uint32_t *)(uintptr_t)v8[0],
+                                          4 * (int32_t)v8[2]);
   return result;
 }
 

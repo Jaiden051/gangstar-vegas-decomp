@@ -471,6 +471,8 @@ LABEL_12:
            v10);
 }
 
+extern "C" uint32_t *g4r_18b4730(uint32_t *sret, uint32_t *copier, int32_t *dataObj);
+
 // ----------------------------------------------------------------------------
 // Function: hkDataObjectUtil::toObjectWithRegistry  (binary VA: 0x18b56e0)
 // Original: hkDataObjectUtil::toObjectWithRegistry
@@ -781,7 +783,7 @@ hkObjectResource::Self * hkDataObjectUtil::toObjectWithRegistry(hkDataObjectUtil
   }
   v99 = (volatile int32_t *)v7;
   v106 = v73;
-  Copier::deepCopyToNative((Copier *)v78, (const hkDataObject::Self *)&v79);
+  g4r_18b4730(v78, (uint32_t *)&v79, (int32_t *)v72);
   if ( v78[0] != 0 )
   {
     v12 = v89;
@@ -1265,7 +1267,7 @@ hkPackfileData::Self * hkDataObjectUtil::toResourceWithRegistry(hkDataObjectUtil
                               112);
     hkPackfileData::Construct(v59, v3);
     v86 = v59;
-    Copier::deepCopyToNative((Copier *)&v64, (const hkDataObject::Self *)&v66);
+    g4r_18b4730((uint32_t *)&v64, (uint32_t *)&v66, (int32_t *)v4);
     v55 = v64;
     v54 = v65;
     if ( v64 != nullptr && v65 != nullptr )
@@ -12854,7 +12856,7 @@ uint32_t * hkDataObjectToNative::fillNativeSimpleMember_hkDataObject_Value_60b40
           LOWORD(v13) = 0;
           *(uint32_t *)(v12 + 4) = v13 | (uint16_t)(v14 + 1);
         }
-        hkDataObjectToNative::fillNativeMembers(&v62);
+        hkDataObjectToNative::fillNativeMembers((uint32_t *)&v62, (hkDataObjectToNative::Self *)a2, a3, (const hkDataObject::Self *)&v65, a8);
         v15 = v65;
         v16 = v62;
         if ( v65 != nullptr )
@@ -13602,7 +13604,7 @@ g4_m128_lane<int32_t>(v106, 0) = j;
           }
           v80 = (int)(uintptr_t)(&v106);
           v77 = *((uint32_t *)v94 + 1) + v97;
-          hkDataObjectToNative::fillNativeMembers(v102);
+          hkDataObjectToNative::fillNativeMembers(v102, (hkDataObjectToNative::Self *)v95, v77, (const hkDataObject::Self *)&v106, (uint32_t *)v93);
           v100 = v102[0];
           v36 = (uint32_t *)g4_m128_lane<int32_t>(v106, 0);
           if (g4_m128_lane<int32_t>(v106, 0) != 0 )

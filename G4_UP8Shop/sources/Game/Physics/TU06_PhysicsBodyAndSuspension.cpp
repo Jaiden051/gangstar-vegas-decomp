@@ -35371,13 +35371,16 @@ int sub_6B0540(int a1, hkString::Self *a2, char a3, void **a4)
     {
       v47 = (*(int (**)(uint32_t))(*(uint32_t *)v6 + 36))((uint32_t)(uintptr_t)(v6));
       v8 = (hkClass::Self *)hkRootLevelContainer::staticClass(v7);
-      v9 = v47 == hkClass::getName(v8);
+      {
+        int n8 = hkClass::getName(v8);
+        v9 = (v47 == n8) || (v47 != 0 && n8 != 0 && strcmp((const char *)(uintptr_t)v47, (const char *)(uintptr_t)n8) == 0);
+      }
       v10 = *(uint32_t *)v7;
       if ( v9 )
       {
         v50 = *(int (**)(hkRootLevelContainer::Self *, int, hkRootLevelContainer::Self *))(v10 + 32);
         v30 = (hkRootLevelContainer::Self *)hkSingleton<hkBuiltinTypeRegistry::Self>::s_instance;
-        v34 = (hkRootLevelContainer::Self *)(*(int (**)(void))(*hkSingleton<hkBuiltinTypeRegistry::Self>::s_instance + 20))();
+        v34 = (hkRootLevelContainer::Self *)(*(int (**)(uint32_t *))(*hkSingleton<hkBuiltinTypeRegistry::Self>::s_instance + 20))(hkSingleton<hkBuiltinTypeRegistry::Self>::s_instance);
         v26 = (hkClass::Self *)hkRootLevelContainer::staticClass(v30);
         Name = hkClass::getName(v26);
         v35 = (hkRootLevelContainer::Self *)v50(v7, Name, v34);
@@ -35386,25 +35389,28 @@ int sub_6B0540(int a1, hkString::Self *a2, char a3, void **a4)
       }
       else
       {
-        v48 = (*(int (**)(void))(v10 + 36))();
+        v48 = (*(int (**)(hkRootLevelContainer::Self *))(v10 + 36))(v7);
         v11 = (hkClass::Self *)hkpPhysicsData::staticClass(v7);
-        if ( v48 != hkClass::getName(v11) )
         {
-          sub_6B4810(v7);
-          v63 = 0;
-          if ( v64 >= 0 )
-            (*(void (**)(uint32_t *, char *, int))(hkContainerTempAllocator::s_alloc[0] + 20))(
-              (uint32_t *)(hkContainerTempAllocator::s_alloc),
-              v62,
-              v64 & 0x3FFFFFFF);
-          v62 = nullptr;
-          v64 = 0x80000000;
-          ObjectByType = 0;
-          goto LABEL_3;
+          int n11 = hkClass::getName(v11);
+          if ( !((v48 == n11) || (v48 != 0 && n11 != 0 && strcmp((const char *)(uintptr_t)v48, (const char *)(uintptr_t)n11) == 0)) )
+          {
+            sub_6B4810(v7);
+            v63 = 0;
+            if ( v64 >= 0 )
+              (*(void (**)(uint32_t *, char *, int))(hkContainerTempAllocator::s_alloc[0] + 20))(
+                (uint32_t *)(hkContainerTempAllocator::s_alloc),
+                v62,
+                v64 & 0x3FFFFFFF);
+            v62 = nullptr;
+            v64 = 0x80000000;
+            ObjectByType = 0;
+            goto LABEL_3;
+          }
         }
         v49 = *(int (**)(hkRootLevelContainer::Self *, int, hkRootLevelContainer::Self *))(*(uint32_t *)v7 + 32);
         v29 = (hkpPhysicsData::Self *)hkSingleton<hkBuiltinTypeRegistry::Self>::s_instance;
-        v32 = (hkRootLevelContainer::Self *)(*(int (**)(void))(*hkSingleton<hkBuiltinTypeRegistry::Self>::s_instance + 20))();
+        v32 = (hkRootLevelContainer::Self *)(*(int (**)(uint32_t *))(*hkSingleton<hkBuiltinTypeRegistry::Self>::s_instance + 20))(hkSingleton<hkBuiltinTypeRegistry::Self>::s_instance);
         v12 = (hkClass::Self *)hkpPhysicsData::staticClass(v29);
         v13 = hkClass::getName(v12);
         ObjectByType = v49(v7, v13, v32);
