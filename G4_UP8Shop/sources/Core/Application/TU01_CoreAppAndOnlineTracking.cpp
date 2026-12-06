@@ -55598,7 +55598,7 @@ LABEL_11:
         v16 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v96, "banned_from");
         if ( (uint8_t)Json::Value::isMember(v16, "game") != 0 )
         {
-          v17 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v96, "banned_from");
+          v17 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v96, (char *)"banned_from");
           v18 = (const Json::Value::Self *)Json::Value::opIndex(v17, "game");
           Json::Value::Construct((Json::Value::Self *)v98, v18);
           if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v98, "message") != 0 )
@@ -55643,7 +55643,7 @@ LABEL_11:
         v19 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v96, "banned_from");
         if ( (uint8_t)Json::Value::isMember(v19, "social") != 0 )
         {
-          v20 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v96, "banned_from");
+          v20 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v96, (char *)"banned_from");
           v21 = (const Json::Value::Self *)Json::Value::opIndex(v20, "social");
           Json::Value::Construct((Json::Value::Self *)v98, v21);
           if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v98, "message") != 0 )
@@ -55761,7 +55761,7 @@ LABEL_25:
                 {
                   v48 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v97, "message");
 
-                  Json::Value::asString((Json::Value::Self *)v98, (int)(uintptr_t)(Json::Value::opIndex(v48, "asset_name")));
+                  Json::Value::asString((Json::Value::Self *)v98, (int)(uintptr_t)(Json::Value::opIndex(v48, (char *)"asset_name")));
                   v49 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v97, "message");
 
                   Json::Value::asString((Json::Value::Self *)v100, (int)(uintptr_t)(Json::Value::opIndex(v49, "text_id")));
@@ -55773,7 +55773,7 @@ LABEL_25:
                   v37 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v97, "data");
                   if ( (uint8_t)Json::Value::isMember(v37, "inventory") != 0 )
                   {
-                    v38 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v97, "data");
+                    v38 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v97, (char *)"data");
                     v39 = (const Json::Value::Self *)Json::Value::opIndex(v38, "inventory");
                     Json::Value::Construct((Json::Value::Self *)v98, v39);
                     v103 = &v101;

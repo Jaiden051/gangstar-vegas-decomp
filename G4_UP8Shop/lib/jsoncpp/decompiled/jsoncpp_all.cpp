@@ -5095,7 +5095,7 @@ void * Json::Value::opIndex(Json::Value::Self *a1, const char **a2)
 // ----------------------------------------------------------------------------
 bool Json::Value::isMember(Json::Value::Self *self, char *a2)
 {
-  return (uintptr_t *)(intptr_t)(Json::Value::opIndex(self, a2)) != &Json::Value::null;
+  return (uintptr_t *)(intptr_t)(Json::Value::opIndex(self, (const char *)a2)) != &Json::Value::null;
 }
 
 // ----------------------------------------------------------------------------

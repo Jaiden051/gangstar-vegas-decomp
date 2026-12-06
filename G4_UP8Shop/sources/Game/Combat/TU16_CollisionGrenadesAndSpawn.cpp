@@ -22789,7 +22789,7 @@ unsigned int sub_8FA050(int a1, Json::Value::Self *a2)
     result = Json::Value::size(v7);
     if ( v2 >= result )
       break;
-    v5 = (Json::Value::Self *)Json::Value::opIndex(a2, "milestoneDays");
+    v5 = (Json::Value::Self *)Json::Value::opIndex(a2, (char *)"milestoneDays");
     v6 = (Json::Value::Self *)Json::Value::opIndex(v5, v2++);
     v10[0] = Json::Value::asInt(v6);
     g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)(a1 + 36), v10);

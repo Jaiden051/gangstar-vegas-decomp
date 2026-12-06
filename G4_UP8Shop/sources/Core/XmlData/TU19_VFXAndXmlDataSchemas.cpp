@@ -13282,7 +13282,7 @@ void sub_AADFB0(int a1)
     {
       GameSpecificData = (g4_cxa_guard_t *)savemanager::CloudSave::GetGameSpecificData(*(savemanager::CloudSave::Self **)(v1[3] + 4 * v1[6]));
       v13 = (char *)(uintptr_t)(off_20BAF74[0]);
-      v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)GameSpecificData, "inventory");
+      v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)GameSpecificData, (char *)"inventory");
       v5 = (Json::Value::Self *)Json::Value::opIndex(v4, v13);
       v18 = Json::Value::asInt(v5);
       v14 = (char *)(uintptr_t)(off_20BAFDC[0]);
@@ -13291,7 +13291,7 @@ void sub_AADFB0(int a1)
       if ( (uint8_t)Json::Value::isMember(v6, v14) != 0 )
       {
         v17 = (char *)(uintptr_t)(off_20BAFDC[0]);
-        v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)GameSpecificData, "inventory");
+        v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)GameSpecificData, (char *)"inventory");
         v12 = (Json::Value::Self *)Json::Value::opIndex(v11, v17);
         v19 = Json::Value::asInt(v12);
       }

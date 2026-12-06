@@ -10443,11 +10443,11 @@ int sub_786E70(uint32_t *a1, Json::Value::Self *a2)
           sub_A44DC0((int)(uintptr_t)(v20), v6);
           g4_std::string::append_str((char *)&v19 + 1, v20);
           g4_std::string::Destroy(v20);
-          v7 = (Json::Value::Self *)Json::Value::opIndex(a2, "RefillCostInDiamonds");
+          v7 = (Json::Value::Self *)Json::Value::opIndex(a2, (char *)"RefillCostInDiamonds");
           v8 = (Json::Value::Self *)Json::Value::opIndex(v7, v6 - 1);
           if ( (uint8_t)Json::Value::isMember(v8, (char **)((uintptr_t)(&v19) + 1)) != 0 )
           {
-            v9 = (Json::Value::Self *)Json::Value::opIndex(a2, "RefillCostInDiamonds");
+            v9 = (Json::Value::Self *)Json::Value::opIndex(a2, (char *)"RefillCostInDiamonds");
             v10 = (Json::Value::Self *)Json::Value::opIndex(v9, v6 - 1);
             v11 = (Json::Value::Self *)Json::Value::opIndex(v10, (const char **)((uintptr_t)(&v19) + 1));
             v12 = Json::Value::asInt(v11);
@@ -62986,7 +62986,7 @@ LABEL_25:
       v24 = (Json::Value::Self *)Json::Value::opIndex(GameSpecificValues, "rarityLootTable");
       if ( (uint8_t)Json::Value::isMember(v24, (char **)(&v39)) != 0 )
       {
-        v25 = (Json::Value::Self *)Json::Value::opIndex(GameSpecificValues, "rarityLootTable");
+        v25 = (Json::Value::Self *)Json::Value::opIndex(GameSpecificValues, (char *)"rarityLootTable");
         v26 = (const Json::Value::Self *)Json::Value::opIndex(v25, (const char **)(&v39));
         Json::Value::Construct((Json::Value::Self *)&v44, v26);
         if ( (uint8_t)Json::Value::isArray((Json::Value::Self *)&v44) != 0 )
