@@ -2934,7 +2934,7 @@ int hkpWorldOperationUtil::internalDeactivateIsland(hkpWorldOperationUtil::Self 
       {
         v13 = v7;
         v9 = *(uint32_t *)(*((uint32_t *)v7 + 19) + 4 * v8++);
-        hkSweptTransformUtil::freezeMotionState(v6, COERCE_FLOAT(v9 + 240), v10);
+        hkSweptTransformUtil::freezeMotionState(v6, (int)(uintptr_t)(v9 + 240));
         G4_VCALL<void>(v9 + 224, 80, &unk_1D12E20);
         G4_VCALL<void>(v9 + 224, 84, &unk_1D12E20);
         v7 = v13;
@@ -4792,7 +4792,7 @@ LABEL_20:
   {
     hkAgentNnMachine_AppendTrack((int)(uintptr_t)(a1[50]) + 112, v43);
     hkAgentNnMachine_AppendTrack((int)(uintptr_t)(a1[50]) + 92, v48);
-    hkSweptTransformUtil::freezeMotionState(*(hkSweptTransformUtil::Self **)(v38 + 480), COERCE_FLOAT(a1 + 60), v33);
+    hkSweptTransformUtil::freezeMotionState(*(hkSweptTransformUtil::Self **)(v38 + 480), (int)(uintptr_t)(a1 + 60));
     v32 = *(uint32_t *)(v38 + 8);
     ++*(uint32_t *)(v38 + 140);
     G4_VCALL<void>(v32, 56, &a1, 1);

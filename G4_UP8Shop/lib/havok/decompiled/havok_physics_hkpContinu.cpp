@@ -1564,7 +1564,7 @@ int hkpContinuousSimulation::handleSimpleToi(uint32_t *a1, int a2, int a3, int a
     {
       v74 = *(uint32_t *)(v76 + 12);
       v69[14] = v25 + 240;
-      hkSweptTransformUtil::freezeMotionState(*(hkSweptTransformUtil::Self **)a3, COERCE_FLOAT(v25 + 240), v70);
+      hkSweptTransformUtil::freezeMotionState(*(hkSweptTransformUtil::Self **)a3, (int)(uintptr_t)(v25 + 240));
       hkpWorldAgentUtil::invalidateTim(v74, *(uint32_t *)(a2 + 112));
       v32 = v74;
       v33 = v19[13] - 1;

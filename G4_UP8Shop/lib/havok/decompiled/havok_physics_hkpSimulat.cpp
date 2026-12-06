@@ -642,12 +642,15 @@ int hkpSimulation::advanceTime(hkpWorldCallbackUtil::Self **self)
   return 0;
 }
 
+extern "C" int32_t g4r_176cd80(uint32_t *a1, uint32_t *a2, int32_t a3);
+
 // ----------------------------------------------------------------------------
 // Function: hkpSimulation::collideEntitiesBroadPhaseDiscrete  (binary VA: 0x176cd80)
 // Original: hkpSimulation::collideEntitiesBroadPhaseDiscrete
 // ----------------------------------------------------------------------------
 int hkpSimulation::collideEntitiesBroadPhaseDiscrete(hkpSimulation::Self *self, hkpEntity::Self **a2, int a3, hkpWorld::Self *a4, int a5, int a6, int a7, int a8, char *a9, char *a10, int a11, int *a12, hkLifoAllocator::Self **a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, char *a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, char *a31, int a32)
 {
+  return g4r_176cd80((uint32_t *)self, (uint32_t *)a2, (int32_t)a3);
   int *address;
   int v33;
   uint32_t *v34;
