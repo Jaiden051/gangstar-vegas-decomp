@@ -15038,7 +15038,7 @@ int sub_6E7730(int a1, char *a2, Json::Value::Self *a3)
   g4_std::string::assign_str(&v468, Instance + 79);
   v467[1] = Instance[78];
   g4_std::string::assign_str(v469, Instance + 80);
-  sub_6D6920();
+  sub_6D6920((int)(uintptr_t)v373, (uint32_t *)&v461);
   glwebtools::Codec::EncodeUrlRFC3986(v373, &v372);
   g4_std::string::Destroy(v373);
   g4_std::string::Destroy(v469);
