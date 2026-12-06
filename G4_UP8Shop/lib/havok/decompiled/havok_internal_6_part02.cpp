@@ -6331,7 +6331,7 @@ LABEL_72:
               v152 = *(int (**)(uint32_t, int))(**(uint32_t **)(a2 + 20) + 44);
               TypeName = hkTypeManager::Type::getTypeName(v52);
               v110 = v152(*(uint32_t *)(a2 + 20), TypeName);
-              sub_18BC720(3, v110);
+              sub_18BC720((uint32_t *)&v177, a2, 3, (hkIArchive::Self *)v110);
               G4_VCALL<void>(v160, 72, v161, v177);
               v60 = (uint32_t *)v177;
               if ( (uint32_t)v177 != 0 )
@@ -6341,7 +6341,7 @@ LABEL_72:
             {
               v149 = v161;
 LABEL_140:
-              sub_18BC720(0, 0);
+              sub_18BC720((uint32_t *)&v177, a2, 0, nullptr);
               G4_VCALL<void>(v136, 72, v149, v177);
               v60 = (uint32_t *)v177;
               if ( (uint32_t)v177 != 0 )
