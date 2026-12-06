@@ -442,7 +442,7 @@ LABEL_6:
         if ( v5 != nullptr && v5[5] < *((uint32_t *)v2 + 25) )
         {
           v29 = *(gameswf::timer::Self **)(*((uint32_t *)v2 + 4) + 4 * v3);
-          (*(void (**)(void))(*v5 + 72))();
+          (*(void (**)(int *, uint32_t))(*v5 + 72))(v5, *((uint32_t *)v2 + 25));
           if ( v5[1] > 1 )
             *((uint8_t *)v2 + 112) = 1;
           v6 = *((uint32_t *)v2 + 4);
