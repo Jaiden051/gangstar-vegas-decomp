@@ -73237,7 +73237,7 @@ int sub_9D30B0(uint32_t *a1, int a2, int a3, unsigned int a4, uint8_t *a5, uint8
   {
     v68 = a1[14];
     v80 = *(uint32_t *)(*a7 + 4 * i);
-    glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v86, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x1c));
+    glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v86, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x38));
     v22 = v86;
     v23 = v80;
     if ( v86 != nullptr )
@@ -73304,7 +73304,7 @@ int sub_9D30B0(uint32_t *a1, int a2, int a3, unsigned int a4, uint8_t *a5, uint8
         v36 = v84;
       }
       G4_VCALL<void>(v35, 52, v36, v71);
-      glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v91, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x38));
+      glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v91, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x4c));
       v37 = v91;
       if ( v91 != nullptr )
         sub_5459C0((uint32_t *)((char *)v91 + *(uint32_t *)(*v91 - 12)));
@@ -73334,7 +73334,7 @@ int sub_9D30B0(uint32_t *a1, int a2, int a3, unsigned int a4, uint8_t *a5, uint8
       v15 = nullptr;
       if ( (int)a1[7] >= 0 )
       {
-        glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v108, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x4c));
+        glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v108, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x1c));
         v15 = v108;
         if ( v108 != nullptr )
           sub_5459C0((uint32_t *)((char *)v108 + *(uint32_t *)(*v108 - 12)));
@@ -73343,7 +73343,7 @@ int sub_9D30B0(uint32_t *a1, int a2, int a3, unsigned int a4, uint8_t *a5, uint8
       v16 = nullptr;
       if ( (int)a1[7] >= 0 )
       {
-        glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v109, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x4c));
+        glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v109, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x1c));
         v16 = v109;
         if ( v109 != nullptr )
           sub_5459C0((uint32_t *)((char *)v109 + *(uint32_t *)(*v109 - 12)));
@@ -73386,7 +73386,7 @@ LABEL_11:
     v56 = nullptr;
     if ( (int)a1[7] >= 0 )
     {
-      glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v101, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x4c));
+      glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v101, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x1c));
       v56 = v101;
       if ( v101 != nullptr )
         sub_5459C0((uint32_t *)((char *)v101 + *(uint32_t *)(*v101 - 12)));
@@ -73395,7 +73395,7 @@ LABEL_11:
     v57 = nullptr;
     if ( (int)a1[7] >= 0 )
     {
-      glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v102, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x4c));
+      glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v102, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x1c));
       v57 = v102;
       if ( v102 != nullptr )
         sub_5459C0((uint32_t *)((char *)v102 + *(uint32_t *)(*v102 - 12)));
@@ -73406,7 +73406,7 @@ LABEL_11:
       v67 = nullptr;
       if ( (int)a1[7] >= 0 )
       {
-        glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v103, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x4c));
+        glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v103, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x1c));
         v67 = v103;
         if ( v103 != nullptr )
           sub_5459C0((uint32_t *)((char *)v103 + *(uint32_t *)(*v103 - 12)));
@@ -73434,7 +73434,7 @@ LABEL_11:
     v62 = (uint32_t *)G4_VCALL<int>(v61, 68);
     G4_VCALL<void>(*v62, 80, *((uint32_t *)a6 + 5), v79);
     v63 = *((uint32_t *)a6 + 1);
-    glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v107, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x1c));
+    glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v107, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x3c));
     v64 = v107;
     if ( v107 != nullptr )
       sub_5459C0((uint32_t *)((char *)v107 + *(uint32_t *)(*v107 - 12)));
@@ -73451,7 +73451,7 @@ LABEL_11:
   if ( v94 != nullptr )
     sub_5459C0((uint32_t *)((char *)v94 + *(uint32_t *)(*v94 - 12)));
   G4_VCALL<void>(v45, 52, v44, v74);
-  glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v95, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x1c));
+  glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v95, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x4c));
   v46 = v95;
   if ( v95 != nullptr )
     sub_5459C0((uint32_t *)((char *)v95 + *(uint32_t *)(*v95 - 12)));
@@ -73471,7 +73471,7 @@ LABEL_11:
   v50 = (uint32_t *)G4_VCALL<int>(v49, 68);
   G4_VCALL<void>(*v50, 80, *((uint32_t *)a6 + 5), v76);
   v51 = *((uint32_t *)a6 + 1);
-  glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v98, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x3c));
+  glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v98, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x4c));
   v52 = v98;
   if ( v98 != nullptr )
     sub_5459C0((uint32_t *)((char *)v98 + *(uint32_t *)(*v98 - 12)));
@@ -73481,7 +73481,7 @@ LABEL_11:
   sub_A04A90(v54 + 10, 3, 1065353216);
   if ( (int)a1[7] >= 0 )
   {
-    glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v99, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x3c));
+    glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v99, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x1c));
     v53 = v99;
     if ( v99 != nullptr )
       sub_5459C0((uint32_t *)((char *)v99 + *(uint32_t *)(*v99 - 12)));
@@ -73490,7 +73490,7 @@ LABEL_11:
   v55 = nullptr;
   if ( (int)a1[7] >= 0 )
   {
-    glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v100, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x3c));
+    glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v100, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x1c));
     v55 = v100;
     if ( v100 != nullptr )
       sub_5459C0((uint32_t *)((char *)v100 + *(uint32_t *)(*v100 - 12)));
@@ -73510,7 +73510,7 @@ LABEL_13:
   result = sub_A04A90(v13 + 10, 1, 0);
   if ( *((int *)a5 + 9) > 0 )
   {
-    glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v110, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x1c));
+    glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v110, a1[25], *(int *)((char *)&(a1[25]) - 100 + 0x50));
     v18 = v110;
     if ( v110 != nullptr )
       sub_5459C0((volatile int32_t *)((char *)v110 + *(uint32_t *)(*(uint32_t *)v110 - 12)));

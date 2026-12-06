@@ -600,7 +600,7 @@ namespace glitch {
         static Self *Construct(Self *self, const Self *a2);
         static unsigned int Construct(uint32_t *a1, int *a2, int *a3, int *a4);
         static void Destroy(Self *self);
-        template <typename... A> static inline void Construct(A...) {}
+        template <typename... A> static inline void Construct(A...) { static_assert(sizeof...(A) > 99, "G4CATCHALL"); }
         template <typename... A> static inline void Destroy(A...) {}
       };
       struct SModularBuffer {
@@ -100667,6 +100667,7 @@ namespace glitch { namespace collada { namespace CSceneNodeAnimatorSet {
   template <typename A1, typename A2, typename A3, typename A4> inline volatile int32_t * computeAnimationValuesEx(A1 a1, A2 a2, A3 a3, A4) { return glitch::collada::CSceneNodeAnimatorSet::computeAnimationValuesEx(g4_arg_cast<int **>(a1), g4_arg_cast<int64_t>(a2), g4_arg_cast<uint32_t *>(a3)); }
 } } }
 namespace glitch { namespace collada { namespace CSceneNodeAnimatorSnapShot {
+  int prepareForCapture(glitch::collada::CSceneNodeAnimatorSnapShot::Self *self);
   template <typename... Args> inline int prepareForCapture(Args...) { return 0; }
 } } }
 namespace glitch { namespace collada { namespace CWindForceSceneNode {
@@ -105445,7 +105446,10 @@ namespace glitch {
       template <typename... A> inline int registerIKAnimator(A...) { return 0; }
     }
     namespace ITimelineController {
-      template <typename... A> inline Self *ITimelineController(A...) { return nullptr; }
+      // x86 0xea9200/0xea9270: ITimeController sets +4; ITimelineController zeroes
+      // +8 (loop-end callback), +0xC (its ctx), +0x10, +0x14. Vtables set by caller.
+      template <typename T, typename... A> inline Self *ITimelineController(T s, A...)
+      { uint32_t *p = (uint32_t *)(uintptr_t)s; p[1] = p[2] = p[3] = p[4] = p[5] = 0; return (Self *)p; }
     }
   }
   namespace core {

@@ -8795,10 +8795,12 @@ LABEL_62:
   v80 = nullptr;
   if ( *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(v17 + 16) + 32) + 4) != 0 )
   {
-    (*(void (**)(volatile int32_t **))(**(uint32_t **)(*(uint32_t *)(glitch::collada::CResFileManager::Inst
-                                                                                + 32)
-                                                                    + 32)
-                                                      + 12))(&v81);
+    {
+      // x86 0xd575b6: fs->vtbl[3](sret &v81, fs, path)
+      uint32_t g4fs = *(uint32_t *)(*(uint32_t *)(glitch::collada::CResFileManager::Inst + 32) + 32);
+      uint32_t g4path = **(uint32_t **)(*(uint32_t *)(*(uint32_t *)(v17 + 16) + 32) + 4);
+      (*(void (**)(volatile int32_t **, uint32_t, uint32_t))(*(uint32_t *)g4fs + 12))(&v81, g4fs, g4path);
+    }
     v18 = v81;
     if ( v81 != nullptr )
     {
@@ -12597,9 +12599,12 @@ int glitch::collada::CSceneNodeAnimatorSet::getAnimationData(glitch::collada::CS
   if ( v12 > v14 )
     v12 = v14;
   a6 = v12;
+  // x86 builds SAnimationBlockSearchKey {db, clip, frame} in the a4..a6 stack
+  // slots; on ARM those params are not contiguous, so use a real struct.
+  int g4key[3] = { (int)(uintptr_t)a4, a5, a6 };
   glitch::collada::CAnimationStreamingManager::getAnimationBlock(
     glitch::collada::CAnimationStreamingManager::Instance,
-    (int)(uintptr_t)(&a4),
+    (int)(uintptr_t)(g4key),
     (glitch::collada::CAnimationBlock::Self **)self + 18);
   v15 = *((uint32_t *)self + 18);
   if ( v15 != 0 )
@@ -12831,17 +12836,21 @@ volatile int32_t * glitch::collada::CSceneNodeAnimatorSet::computeAnimationNoHan
         v20 = v18 + 24;
     }
   }
-  sub_D434A0((int)(uintptr_t)(&a12), (uint32_t *)(*(uint32_t *)v20 + 8), 0);
-  v21 = a12;
-  if ( a12 != 0 )
+  // x86 used the a12/a13 arg slots as the 16-byte sub_D434A0 result; give it real storage.
+  uint32_t g4ret[4];
+  char &g4a12 = *(char *)g4ret;
+  auto &g4a13 = *(decltype(a13) *)&g4ret[1];
+  sub_D434A0((int)(uintptr_t)(g4ret), (uint32_t *)(*(uint32_t *)v20 + 8), 0);
+  v21 = g4a12;
+  if ( g4a12 != 0 )
   {
-    v22 = a13;
-    v23 = (uint32_t **)&a13;
+    v22 = g4a13;
+    v23 = (uint32_t **)&g4a13;
   }
   else
   {
-    v23 = (uint32_t **)a13;
-    v22 = *(glitch::collada::CSceneNodeAnimatorSet::Self **)a13;
+    v23 = (uint32_t **)g4a13;
+    v22 = *(glitch::collada::CSceneNodeAnimatorSet::Self **)g4a13;
   }
   v47 = (glitch::collada::CSceneNodeAnimatorSet::Self *)v23[1];
   if ( v47 != v22 )
@@ -12880,10 +12889,10 @@ volatile int32_t * glitch::collada::CSceneNodeAnimatorSet::computeAnimationNoHan
     }
     while ( v47 != v48 );
 LABEL_17:
-    v21 = a12;
+    v21 = g4a12;
   }
-  if ( v21 != 0 && a13 != nullptr )
-    gll_operator_delete_arr((int)(uintptr_t)(a13));
+  if ( v21 != 0 && g4a13 != nullptr )
+    gll_operator_delete_arr((int)(uintptr_t)(g4a13));
   a8 = (void (**)(glitch::collada::detail::CBlendingBuffer<glitch::core::SProcessBufferAllocator<unsigned char, false>> *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20795A0));
   if ( a10 != nullptr )
     glitch::core::releaseProcessBuffer(a10, (void *)LODWORD(v44));
@@ -13504,17 +13513,21 @@ volatile int32_t * glitch::collada::CSceneNodeAnimatorSet::computeAnimationAddit
         v19 = v17 + 24;
     }
   }
-  sub_D434A0((int)(uintptr_t)(&a12), (uint32_t *)(*(uint32_t *)v19 + 8), 0);
-  v20 = a12;
-  if ( a12 != 0 )
+  // x86 used the a12/a13 arg slots as the 16-byte sub_D434A0 result; give it real storage.
+  uint32_t g4ret[4];
+  char &g4a12 = *(char *)g4ret;
+  auto &g4a13 = *(decltype(a13) *)&g4ret[1];
+  sub_D434A0((int)(uintptr_t)(g4ret), (uint32_t *)(*(uint32_t *)v19 + 8), 0);
+  v20 = g4a12;
+  if ( g4a12 != 0 )
   {
-    v21 = a13;
-    v22 = (uint32_t **)&a13;
+    v21 = g4a13;
+    v22 = (uint32_t **)&g4a13;
   }
   else
   {
-    v22 = (uint32_t **)a13;
-    v21 = *(glitch::collada::CSceneNodeAnimatorSet::Self **)a13;
+    v22 = (uint32_t **)g4a13;
+    v21 = *(glitch::collada::CSceneNodeAnimatorSet::Self **)g4a13;
   }
   v46 = (glitch::collada::CSceneNodeAnimatorSet::Self *)v22[1];
   if ( v46 != v21 )
@@ -13553,10 +13566,10 @@ volatile int32_t * glitch::collada::CSceneNodeAnimatorSet::computeAnimationAddit
     }
     while ( v46 != v47 );
 LABEL_17:
-    v20 = a12;
+    v20 = g4a12;
   }
-  if ( v20 != 0 && a13 != nullptr )
-    gll_operator_delete_arr((int)(uintptr_t)(a13));
+  if ( v20 != 0 && g4a13 != nullptr )
+    gll_operator_delete_arr((int)(uintptr_t)(g4a13));
   a8 = (void (**)(glitch::collada::detail::CBlendingBuffer<glitch::core::SProcessBufferAllocator<unsigned char, false>> *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20795A0));
   if ( a10 != nullptr )
     glitch::core::releaseProcessBuffer(a10, (void *)LODWORD(v43));
@@ -15578,17 +15591,22 @@ int glitch::collada::CSceneNodeAnimatorSnapShot::captureFrame(glitch::collada::C
     }
   }
   thisa = v11;
-  sub_D434A0((int)(uintptr_t)(&a8), (uint32_t *)(*(uint32_t *)v46 + 8), 0);
-  result = a8;
-  v21 = (uint32_t **)a9;
-  if ( a8 != 0 )
+  // x86 used the a8/a9 arg slots as the 16-byte sub_D434A0 result; ARM params
+  // are not contiguous, so give it real storage.
+  uint32_t g4ret[4];
+  uint8_t &g4a8 = *(uint8_t *)g4ret;
+  uint32_t *&g4a9 = *(uint32_t **)&g4ret[1];
+  sub_D434A0((int)(uintptr_t)(g4ret), (uint32_t *)(*(uint32_t *)v46 + 8), 0);
+  result = g4a8;
+  v21 = (uint32_t **)g4a9;
+  if ( g4a8 != 0 )
   {
-    v51 = (uint16_t *)a9;
-    v21 = &a9;
+    v51 = (uint16_t *)g4a9;
+    v21 = &g4a9;
   }
   else
   {
-    v51 = (uint16_t *)*a9;
+    v51 = (uint16_t *)*g4a9;
   }
   v47 = (uint16_t *)v21[1];
   if ( v47 != v51 )
@@ -15604,18 +15622,44 @@ int glitch::collada::CSceneNodeAnimatorSnapShot::captureFrame(glitch::collada::C
     }
     while ( v47 != v51 );
     v12 = v43;
-    result = a8;
+    result = g4a8;
   }
   if ( (uint8_t)result != 0 )
   {
-    result = (int)(uintptr_t)(a9);
-    if ( a9 != nullptr )
-      result = gll_operator_delete_arr((int)(uintptr_t)(a9));
+    result = (int)(uintptr_t)(g4a9);
+    if ( g4a9 != nullptr )
+      result = gll_operator_delete_arr((int)(uintptr_t)(g4a9));
   }
   *(uint32_t *)(v12 + 44) = v48;
   if ( v44 != nullptr )
     return sub_5459C0(v44);
   return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: glitch::collada::CSceneNodeAnimatorSnapShot::prepareForCapture  (binary VA: 0xd5f440)
+// Hand port: allocate the CBlendingBuffer<SAllocator> snapshot buffer (+0x54)
+// bound to the cookie (+0x58), then capture the first frame.
+// ----------------------------------------------------------------------------
+int glitch::collada::CSceneNodeAnimatorSnapShot::prepareForCapture(glitch::collada::CSceneNodeAnimatorSnapShot::Self *self)
+{
+  uint32_t *s = (uint32_t *)self;
+  if ( s[21] != 0 )
+    return 0;
+  uint32_t *buf = (uint32_t *)opNew(0x10u);
+  uint32_t cookie = s[22];
+  buf[1] = cookie;
+  if ( cookie != 0 )
+    sub_8B1B00((volatile int32_t *)(cookie + 4));
+  buf[0] = (uint32_t)(uintptr_t)&off_2079858;
+  buf[2] = 0;
+  buf[3] = 1;
+  int size = *(int *)(cookie + 48);
+  if ( size > 0 )
+    buf[2] = (uint32_t)sub_4EBDC0(size);
+  s[21] = (uint32_t)(uintptr_t)buf;
+  glitch::collada::CSceneNodeAnimatorSnapShot::captureFrame(self, 0, 0, 0, 0, 0, 0, 0, nullptr);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -16169,7 +16213,7 @@ LABEL_69:
     }
     return v4;
   }
-  return G4_VCALL<int>(*v6, 104, a2, HIDWORD(a2), a3, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v56, v58, v60, v62, v64, v66, COERCE_FLOAT(LODWORD(v69)), COERCE_FLOAT(LODWORD(v70)), v71, v72, v73, v74, v75, v76);
+  return G4_VCALL<int>(*v6, 104, (int)(a2), HIDWORD(a2), a3, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v56, v58, v60, v62, v64, v66, COERCE_FLOAT(LODWORD(v69)), COERCE_FLOAT(LODWORD(v70)), v71, v72, v73, v74, v75, v76);
 }
 
 // ----------------------------------------------------------------------------
@@ -16323,7 +16367,7 @@ volatile int32_t * glitch::collada::CSceneNodeAnimatorTrackBlender::applyAnimati
              3,
              (int)(uintptr_t)("A CSceneNodeAnimatorTrackBlender can't be evaluated. See CSceneNodeAnimatorTrackBlender::applyAnimationValues(...)")));
   if ( v2 == 1 && *(float *)(*(uint32_t *)(a1 + 40) + 4) == 0.0 )
-    return (volatile int32_t *)G4_VCALL<int>(*v4, 112, a2, HIDWORD(a2), v43, v44, v45, v46, v47, v48, v49, v50, v52, v54, v56, v58, v60, COERCE_FLOAT(LODWORD(v63)), COERCE_FLOAT(LODWORD(v64)), v65, v66, v67, v68, v69, v70);
+    return (volatile int32_t *)G4_VCALL<int>(*v4, 112, (int)(a2), HIDWORD(a2), v43, v44, v45, v46, v47, v48, v49, v50, v52, v54, v56, v58, v60, COERCE_FLOAT(LODWORD(v63)), COERCE_FLOAT(LODWORD(v64)), v65, v66, v67, v68, v69, v70);
   v51 = *(uint32_t *)HIDWORD(a2);
   v5 = *(volatile int32_t **)(*(uint32_t *)HIDWORD(a2) + 12);
   v55 = v5;
