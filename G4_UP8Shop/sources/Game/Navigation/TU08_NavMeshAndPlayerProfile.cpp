@@ -12809,7 +12809,7 @@ int sub_6E5F70(int a1)
       if ( v2 >= result )
         break;
       v7[3] = v2;
-      sub_732C30(v6);
+      sub_732C30((uint32_t *)v6, v5, v2);
       ++v2;
       v7[4] = sub_BDF7E0(v6);
       sub_6E4640(a1, (int)(uintptr_t)(v7));
