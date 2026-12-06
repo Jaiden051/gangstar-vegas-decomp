@@ -30454,6 +30454,7 @@ static const uint32_t kRelocTextOff[] = {
 };
 
 extern "C" uint32_t *g4_CColladaFactory_createMaterialRenderer(uint32_t *, uint32_t, uint32_t, uint32_t, uint32_t, char *, char *, uint32_t);
+extern "C" uint32_t g4_sub_69C140(int, const char *, unsigned int, unsigned int, uint8_t);
 struct G4FnMapEntry { uint32_t orig_va; const void *target; };
 static const G4FnMapEntry kFnMap[] = {
   { 0x4bf520u, reinterpret_cast<const void *>(&g4_relfn_9777) },
@@ -32046,7 +32047,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x69a860u, reinterpret_cast<const void *>(&g4_relfn_1571) },
   { 0x69b240u, reinterpret_cast<const void *>(&g4_relfn_1572) },
   { 0x69b250u, reinterpret_cast<const void *>(&g4_relfn_1573) },
-  { 0x69c140u, reinterpret_cast<const void *>(&g4_relfn_1574) },
+  { 0x69c140u, reinterpret_cast<const void *>(&g4_sub_69C140) },
   { 0x69d260u, reinterpret_cast<const void *>(&g4_relfn_1575) },
   { 0x69dbc0u, reinterpret_cast<const void *>(&g4_relfn_1576) },
   { 0x6a1020u, reinterpret_cast<const void *>(&g4_relfn_1577) },
@@ -52865,6 +52866,8 @@ static const void *lookup_manual_fn_target(uint32_t orig_va) {
     case 0x5e6590u:
     case 0x5e65e0u:
       return reinterpret_cast<const void *>(&g4_ret_const_m1);
+    case 0x69c5f0u:
+      return reinterpret_cast<const void *>(&g4_relfn_1574);
     default: return nullptr;
   }
 }

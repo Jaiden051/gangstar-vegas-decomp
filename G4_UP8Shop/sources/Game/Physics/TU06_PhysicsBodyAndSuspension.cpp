@@ -2301,12 +2301,10 @@ int sub_6843D0(uint32_t *a1, int a2)
 int sub_6843F0(int a1, float *a2)
 {
   hkpRigidBody::Self *v2;
-  int v4;
-  int v5;
-  int v6;
+  alignas(16) float pos[4] = { a2[0] * 0.01f, a2[1] * 0.01f, a2[2] * 0.01f, 0.0f };
 
-  v2 = (hkpRigidBody::Self *)G4_VCALL<int>(a1, 12, v4, v5, v6, *a2 * 0.01f, a2[1] * 0.01f, a2[2] * 0.01f, 0);
-  return (int)(uintptr_t)(hkpRigidBody::setPosition(v2, (const hkVector4f::Self *)&a2));
+  v2 = (hkpRigidBody::Self *)G4_VCALL<int>(a1, 12);
+  return (int)(uintptr_t)(hkpRigidBody::setPosition(v2, (const hkVector4f::Self *)pos));
 }
 
 // ----------------------------------------------------------------------------
@@ -4283,7 +4281,7 @@ LABEL_5:
   }
   sub_1901920(v6, v7);
   g4_std::string::construct_copy(v15, a2);
-  v8 = (int)(uintptr_t)(sub_6867F0());
+  v8 = (int)(uintptr_t)(sub_6867F0(a1, (void **)v15));
   g4_std::string::Destroy(v15);
   return (const void *)v8;
 }
@@ -21307,7 +21305,70 @@ void sub_69BFD0(int a1, int a2, int a3, int a4, unsigned int a5)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_69C5F0  (binary VA: 0x69c140)
+// Function: sub_69C140 (hand-ported from x86 0x69c140; stack-realigning createRigidBody)
+// ----------------------------------------------------------------------------
+extern "C" uint32_t g4_sub_69C140(int a1, const char *a2, unsigned int a3, unsigned int a4, uint8_t a5)
+{
+  char buf[1024];
+  char allocDummy[4];
+  void *strKey = nullptr;
+  sprintf(buf, "%s_%u_%u", a2 ? a2 : "", a3, a4);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&strKey), buf, (int)(uintptr_t)(allocDummy));
+  const void *k1 = sub_6867F0(a1, &strKey);
+  g4_std::string::Destroy(&strKey);
+  uint32_t cinfo = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getWithDefault(
+      (hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *)(a1 + 248),
+      (unsigned int)(uintptr_t)k1, 0);
+  uint32_t shape = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getWithDefault(
+      (hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *)(a1 + 264),
+      (unsigned int)(uintptr_t)k1, 0);
+  if ( shape != 0 && cinfo != 0 )
+  {
+    *(uint32_t *)(cinfo + 4) = shape;
+    int addr = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
+    uint32_t rb = (*(uint32_t (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)addr + 44) + 8))(
+        *(uint32_t *)(*(uint32_t *)addr + 44), 0x220);
+    hkpRigidBody::Construct((hkpRigidBody::Self *)rb, (const hkpRigidBodyCinfo::Self *)cinfo);
+    return rb;
+  }
+  void *emptyStr = nullptr;
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&emptyStr), "", (int)(uintptr_t)(allocDummy));
+  uint32_t sys = G4_VCALL<uint32_t>(a1, 0x9c, a2, a3, 0, &emptyStr);
+  g4_std::string::Destroy(&emptyStr);
+  uint32_t rb = 0;
+  if ( sys != 0 && a4 < *(uint32_t *)(sys + 12) )
+  {
+    rb = *(uint32_t *)(*(uint32_t *)(sys + 8) + 4 * a4);
+    if ( *(uint16_t *)(rb + 6) != 0 )
+      sub_684FC0(rb);
+    sub_6B4810(sys);
+  }
+  if ( a5 != 0 && rb != 0 )
+  {
+    if ( cinfo == 0 )
+    {
+      int addr = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
+      uint32_t newCinfo = (*(uint32_t (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)addr + 44) + 8))(
+          *(uint32_t *)(*(uint32_t *)addr + 44), 0xd0);
+      hkpRigidBodyCinfo::Construct((hkpRigidBodyCinfo::Self *)newCinfo);
+      hkpRigidBody::getCinfo((hkpRigidBody::Self *)rb, (hkpRigidBodyCinfo::Self *)newCinfo);
+      sub_69BFD0(a1, (int)(uintptr_t)a2, a3, a4, newCinfo);
+    }
+    if ( shape == 0 )
+    {
+      alignas(16) uint8_t tmpCinfo[0x100];
+      hkpRigidBodyCinfo::Construct((hkpRigidBodyCinfo::Self *)tmpCinfo);
+      hkpRigidBody::getCinfo((hkpRigidBody::Self *)rb, (hkpRigidBodyCinfo::Self *)tmpCinfo);
+      uint32_t rbShape = *(uint32_t *)(tmpCinfo + 4);
+      if ( a2 != nullptr && sub_6B5040(a1, a2, a3, a4) == 0 )
+        sub_68D5B0(a1, a2, a3, a4, rbShape);
+    }
+  }
+  return rb;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_69C5F0  (binary VA: 0x69c5f0)
 // Original: sub_69C5F0
 // ----------------------------------------------------------------------------
 int sub_69C5F0(int a1, int a2, int a3, int a4)
