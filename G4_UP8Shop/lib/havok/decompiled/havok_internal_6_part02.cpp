@@ -3830,7 +3830,7 @@ int sub_18ADFE0(hkDataWorldDict::Self *a1, hkTypeManager::Type::Self *a2)
       }
       else
       {
-        v4 = sub_18ADFE0();
+        v4 = sub_18ADFE0(a1, *((hkTypeManager::Type::Self **)a2 + 1));
         TupleSize = hkTypeManager::Type::getTupleSize(a2);
         v6 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
         result = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v6 + 44) + 8))(
