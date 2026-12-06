@@ -15097,9 +15097,12 @@ int sub_78D010(int64_t a1, int a2)
 {
   int result;
   int v3;
+  uint32_t mgr = (uint32_t)HIDWORD(a1);
 
+  if ( mgr == 0 && byte_20D5144 == 0 )
+    mgr = (uint32_t)(uintptr_t)&dword_20D5140;
   result = a1;
-  if ( a2 >= 0 && (v3 = *(uint32_t *)(HIDWORD(a1) + 20), a2 < (unsigned int)((*(uint32_t *)(HIDWORD(a1) + 24) - v3) >> 2)) )
+  if ( mgr != 0 && a2 >= 0 && (v3 = *(uint32_t *)(mgr + 20), a2 < (unsigned int)((*(uint32_t *)(mgr + 24) - v3) >> 2)) )
     *(uint32_t *)a1 = *(uint32_t *)(v3 + 4 * a2);
   else
     *(uint32_t *)a1 = 0;

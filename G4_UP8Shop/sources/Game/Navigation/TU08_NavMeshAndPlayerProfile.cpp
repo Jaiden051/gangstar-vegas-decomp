@@ -24478,7 +24478,7 @@ void sub_6F8F80(int a1)
           }
         }
         v44 = v7;
-        sub_78D010(&v61);
+        sub_78D010((int64_t)((uint64_t)(uint32_t)(uintptr_t)&v61 | ((uint64_t)(uint32_t)(uintptr_t)(byte_20D5144 == 0 ? &dword_20D5140 : nullptr) << 32)), (int)v7[1]);
         v7 = v44;
         if ( v61 != 0 )
         {
