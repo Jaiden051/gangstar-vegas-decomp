@@ -30455,6 +30455,9 @@ static const uint32_t kRelocTextOff[] = {
 
 extern "C" uint32_t *g4_CColladaFactory_createMaterialRenderer(uint32_t *, uint32_t, uint32_t, uint32_t, uint32_t, char *, char *, uint32_t);
 extern "C" uint32_t g4_sub_69C140(int, const char *, unsigned int, unsigned int, uint8_t);
+extern "C" uint8_t *g4_hk_peekstream_isOk(uint8_t *, void *);
+extern "C" int g4_hk_peekstream_read(void *, void *, int);
+extern "C" int g4_hk_peekstream_peek(void *, void *, int);
 struct G4FnMapEntry { uint32_t orig_va; const void *target; };
 static const G4FnMapEntry kFnMap[] = {
   { 0x4bf520u, reinterpret_cast<const void *>(&g4_relfn_9777) },
@@ -52868,6 +52871,12 @@ static const void *lookup_manual_fn_target(uint32_t orig_va) {
       return reinterpret_cast<const void *>(&g4_ret_const_m1);
     case 0x69c5f0u:
       return reinterpret_cast<const void *>(&g4_relfn_1574);
+    case 0x187e880u:
+      return reinterpret_cast<const void *>(&g4_hk_peekstream_isOk);
+    case 0x187e8d0u:
+      return reinterpret_cast<const void *>(&g4_hk_peekstream_read);
+    case 0x187f1b0u:
+      return reinterpret_cast<const void *>(&g4_hk_peekstream_peek);
     default: return nullptr;
   }
 }

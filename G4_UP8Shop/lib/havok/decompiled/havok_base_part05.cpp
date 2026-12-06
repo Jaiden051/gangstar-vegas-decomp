@@ -3435,6 +3435,59 @@ LABEL_7:
   return result;
 }
 
+// Hand-ported methods of off_20A63E8 (hkSerializeUtil::detectFormat's peek stream reader)
+extern "C" uint8_t *g4_hk_peekstream_isOk(uint8_t *sret, void *self) {
+  uint8_t *p = reinterpret_cast<uint8_t *>(self);
+  if (*reinterpret_cast<int32_t *>(p + 0x18) < 0) {
+    *sret = 0;
+    return sret;
+  }
+  void *inner = *reinterpret_cast<void **>(p + 0x08);
+  uint8_t ok = 0;
+  (*(void (**)(uint8_t *, void *))(*reinterpret_cast<uint32_t *>(inner) + 20))(&ok, inner);
+  *sret = (ok != 0) ? 1 : 0;
+  return sret;
+}
+
+extern "C" int g4_hk_peekstream_read(void *self, void *buf, int n) {
+  int got = (*(int (**)(void *, void *, int))(*reinterpret_cast<uint32_t *>(self) + 32))(self, buf, n);
+  *reinterpret_cast<int32_t *>(reinterpret_cast<uint8_t *>(self) + 0x18) += got;
+  return got;
+}
+
+extern "C" int g4_hk_peekstream_peek(void *self, void *buf, int n) {
+  uint8_t *p = reinterpret_cast<uint8_t *>(self);
+  int32_t pos = *reinterpret_cast<int32_t *>(p + 0x18);
+  int32_t sz = *reinterpret_cast<int32_t *>(p + 0x10);
+  if (pos + n >= sz) {
+    int32_t req = static_cast<int32_t>(static_cast<double>(sz) * 1.5);
+    int32_t minReq = sz + n + 1;
+    if (minReq > req) req = minReq;
+    int32_t cap = *reinterpret_cast<int32_t *>(p + 0x14) & 0x3FFFFFFF;
+    if (req > cap) {
+      int32_t newCap = cap * 2;
+      if (req > newCap) newCap = req;
+      int32_t dummy = 0;
+      hkArrayUtil::reserve(
+          (hkArrayUtil::Self *)&dummy,
+          (hkMemoryAllocator::Self *)hkContainerTempAllocator::s_alloc,
+          p + 0x0c, newCap, 1);
+    }
+    *reinterpret_cast<int32_t *>(p + 0x10) = req;
+    void *inner = *reinterpret_cast<void **>(p + 0x08);
+    void *data = *reinterpret_cast<void **>(p + 0x0c);
+    int32_t got = (*(int (**)(void *, void *, int))(*reinterpret_cast<uint32_t *>(inner) + 32))(inner, data, req);
+    *reinterpret_cast<int32_t *>(p + 0x10) = got;
+    sz = got;
+  }
+  int32_t avail = sz - pos;
+  int32_t toCopy = (avail < n) ? avail : n;
+  if (toCopy <= 0) return 0;
+  const uint8_t *data = *reinterpret_cast<const uint8_t *const *>(p + 0x0c);
+  memcpy(buf, data + pos, static_cast<size_t>(toCopy));
+  return toCopy;
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkSerializeUtil::detectFormat  (binary VA: 0x187f3e0)
 // Original: hkSerializeUtil::detectFormat
