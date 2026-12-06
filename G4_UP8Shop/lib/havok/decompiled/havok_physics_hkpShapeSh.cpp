@@ -628,7 +628,7 @@ LABEL_24:
       if ( (uint16_t)v30 == 0 )
       {
         v76 = (hkError::Self *)v82;
-        (*(void (**)(void))(*(uint32_t *)v82 + 16))();
+        (*(void (**)(uint32_t))(*(uint32_t *)v82 + 16))((uint32_t)(uintptr_t)(v82));
       }
     }
     v82 = sub_16F52C0(v81, v89, (const hkVector4f::Self *)LODWORD(v96), (int)(uintptr_t)(v76));

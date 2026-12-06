@@ -15337,8 +15337,8 @@ void sub_8EEFE0(int a1)
     v1 = *(uint32_t *)(a1 + 2184);
     if ( v1 != 0 )
     {
-      (*(void (**)(float *))(*(uint32_t *)v1 + 52))(&v5);
-      (*(void (**)(float *))(*(uint32_t *)a1 + 52))(&v2);
+      (*(void (**)(float *, uint32_t))(*(uint32_t *)v1 + 52))(&v5, (uint32_t)(uintptr_t)(v1));
+      (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(&v2, (uint32_t)(uintptr_t)(a1));
       if ( (float)((float)((float)((float)(v3 - v6) * (float)(v3 - v6)) + (float)((float)(v2 - v5) * (float)(v2 - v5)))
                  + (float)((float)(v4 - v7) * (float)(v4 - v7))) <= 10000.0 )
         sub_986070(a1, 0);
@@ -15465,7 +15465,7 @@ LABEL_11:
         goto LABEL_12;
       }
       v1 = sub_988160(a1);
-      (*(void (**)(uint32_t *))(*(uint32_t *)v1 + 52))(v13);
+      (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)v1 + 52))(v13, (uint32_t)(uintptr_t)(v1));
       sub_986B50(a1, v13);
       goto LABEL_11;
     }
@@ -15624,7 +15624,7 @@ LABEL_16:
         && a1[1070] == 0
         && (uint8_t)sub_987310(a1, 16) != 0
         && (v8 = sub_983780(a1),
-            (*(void (**)(float *))(*(uint32_t *)v8 + 52))(&v17),
+            (*(void (**)(float *, uint32_t))(*(uint32_t *)v8 + 52))(&v17, (uint32_t)(uintptr_t)(v8)),
             (*(void (**)(float *))(*a1 + 52))(&v14),
             (float)((float)((float)((float)(v15 - v18) * (float)(v15 - v18))
                           + (float)((float)(v14 - v17) * (float)(v14 - v17)))
@@ -16440,7 +16440,7 @@ int sub_8F07C0(int a1)
   v7 = *(uint32_t *)(a1 + 4996);
   if ( v7 == 0
     || (v17 = ((long double (*)(uint32_t))*(uint32_t *)(*(uint32_t *)v7 + 368))(*(uint32_t *)(a1 + 4996))) != 0.0
-    || ((*(void (**)(float *))(*(uint32_t *)a1 + 52))(&v22),
+    || ((*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(&v22, (uint32_t)(uintptr_t)(a1)),
         (*(void (**)(float *))(**(uint32_t **)(a1 + 4996) + 52))(&v19),
         (float)((float)((float)((float)(v20 - v23) * (float)(v20 - v23))
                       + (float)((float)(v19 - v22) * (float)(v19 - v22)))
@@ -17523,11 +17523,11 @@ void sub_8F2700(int a1, int a2)
       || (v11 & 1) != 0
       || (v11 & 4) != 0 )
     {
-      (*(void (**)(float *))(*(uint32_t *)v2 + 52))(v24);
+      (*(void (**)(float *, uint32_t))(*(uint32_t *)v2 + 52))(v24, (uint32_t)(uintptr_t)(v2));
       if ( *(float *)(v2 + 5496) != v24[0] || *(float *)(v2 + 5500) != v24[1] || *(float *)(v2 + 5504) != v24[2] )
       {
         v19 = *(float *)(v2 + 5376);
-        (*(void (**)(float *))(*(uint32_t *)v2 + 52))(&v25);
+        (*(void (**)(float *, uint32_t))(*(uint32_t *)v2 + 52))(&v25, (uint32_t)(uintptr_t)(v2));
         v12 = fsqrt(
                 (float)((float)((float)(v26 - *(float *)(v2 + 5500)) * (float)(v26 - *(float *)(v2 + 5500)))
                       + (float)((float)(v25 - *(float *)(v2 + 5496)) * (float)(v25 - *(float *)(v2 + 5496))))
@@ -18798,7 +18798,7 @@ int * sub_8F4530(int a1)
     result = (int *)sub_C16830(a1);
     if ( (uint8_t)(uintptr_t)(result) == 0 && (*(uint8_t *)(a1 + 1875) & 1) == 0 )
     {
-      (*(void (**)(float *))(*(uint32_t *)a1 + 52))(&v14);
+      (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(&v14, (uint32_t)(uintptr_t)(a1));
       result = (int *)(*(int (**)(float *))(*(uint32_t *)dword_20D7070 + 52))(&v11);
       if ( (float)((float)((float)((float)(v12 - v15) * (float)(v12 - v15))
                          + (float)((float)(v11 - v14) * (float)(v11 - v14)))
@@ -20376,7 +20376,7 @@ LABEL_23:
       do
       {
         v21 = *s++;
-        v19 ^= (v19 << 6) + (v19 >> 2) - 1640531527 + v21;
+        v19 ^= (v19 << 6) + ((unsigned int)(v19) >> 2) - 1640531527 + v21;
       }
       while ( s != v20 );
       v22 = (uint32_t *)(v24 + 168 * v23);
@@ -23426,7 +23426,7 @@ void sub_8FAB10(int a1, uint32_t *a2)
           && lrand48() % 100 <= 29 )
         {
           (*(void (**)(float *))(*a2 + 52))(&v13);
-          (*(void (**)(float *))(*(uint32_t *)a1 + 52))(&v16);
+          (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(&v16, (uint32_t)(uintptr_t)(a1));
           if ( (float)((float)((float)((float)(v17 - v14) * (float)(v17 - v14))
                              + (float)((float)(v16 - v13) * (float)(v16 - v13)))
                      + (float)((float)(v18 - v15) * (float)(v18 - v15))) < 250000.0 )
@@ -23602,7 +23602,7 @@ void sub_8FAE20(uint32_t *a1)
           v19 = ((long double (*)(int))*(uint32_t *)(*(uint32_t *)v5 + 216))(v5);
           if ( v19 > 10.0 )
           {
-            (*(void (**)(float *))(*(uint32_t *)v6 + 52))(&v30);
+            (*(void (**)(float *, uint32_t))(*(uint32_t *)v6 + 52))(&v30, (uint32_t)(uintptr_t)(v6));
             (*(void (**)(uint32_t *))(*(uint32_t *)v6 + 296))(v33);
             v24 = *(float *)v33;
             v25 = *(float *)&v33[1];
@@ -34199,7 +34199,7 @@ int sub_90B960(int a1, float a2, float a3)
     goto LABEL_19;
   if ( v23 == 0.0 )
     return result;
-  (*(void (**)(float *))(*(uint32_t *)v3 + 52))(v25);
+  (*(void (**)(float *, uint32_t))(*(uint32_t *)v3 + 52))(v25, (uint32_t)(uintptr_t)(v3));
   v6 = *(float *)(v3 + 1168) - v25[1];
   v7 = *(float *)(v3 + 1172) - v25[2];
   v24[0] = *(float *)(v3 + 1164) - v25[0];
@@ -36263,7 +36263,7 @@ int sub_90F090(int a1, char *a2)
       v9 = sub_5F28E0();
       if ( !sub_AB0E80((int)(uintptr_t)(v9), (vox::EmitterHandle::Self *)(a1 + 2536)) )
       {
-        (*(void (**)(int *))(*(uint32_t *)a1 + 52))(v12);
+        (*(void (**)(int *, uint32_t))(*(uint32_t *)a1 + 52))(v12, (uint32_t)(uintptr_t)(a1));
         v11 = *(glf::Self **)(a1 + 2108);
         std::memcpy(v16, v12, 12);
         v16[3] = 1028443341;
@@ -36283,7 +36283,7 @@ int sub_90F090(int a1, char *a2)
     v3 = sub_5F28E0();
     if ( sub_AB0E80((int)(uintptr_t)(v3), (vox::EmitterHandle::Self *)(a1 + 2536)) )
     {
-      (*(void (**)(int *))(*(uint32_t *)a1 + 52))(v13);
+      (*(void (**)(int *, uint32_t))(*(uint32_t *)a1 + 52))(v13, (uint32_t)(uintptr_t)(a1));
       v7 = sub_5F28E0();
       sub_AB1ED0((int)(uintptr_t)(v7), (vox::EmitterHandle::Self *)(a1 + 2536), (float *)v13);
     }
@@ -36313,7 +36313,7 @@ int sub_90F090(int a1, char *a2)
     result = sub_86BE80(a1);
     if ( (uint8_t)result == 0 )
     {
-      (*(void (**)(int *))(*(uint32_t *)a1 + 52))(v14);
+      (*(void (**)(int *, uint32_t))(*(uint32_t *)a1 + 52))(v14, (uint32_t)(uintptr_t)(a1));
       v8 = sub_5F28E0();
       return sub_AB1ED0((int)(uintptr_t)(v8), (vox::EmitterHandle::Self *)(a1 + 1704), (float *)v14);
     }
@@ -36494,7 +36494,7 @@ void sub_90F5D0(int a1)
   v1 = sub_5F28E0();
   if ( (uint8_t)sub_AB0DA0((int)(uintptr_t)(v1), (vox::EmitterHandle::Self *)(a1 + 104)) != 0 )
   {
-    (*(void (**)(int *))(*(uint32_t *)a1 + 52))(v7);
+    (*(void (**)(int *, uint32_t))(*(uint32_t *)a1 + 52))(v7, (uint32_t)(uintptr_t)(a1));
     v2 = sub_5F28E0();
     sub_AB1ED0((int)(uintptr_t)(v2), (vox::EmitterHandle::Self *)(a1 + 104), (float *)v7);
     if ( *(uint8_t *)(a1 + 520) != 0 )
@@ -36622,7 +36622,7 @@ LABEL_15:
         if ( *(float *)(a1 + 1392) > 0.5 )
           v4 = "ride";
       }
-      (*(void (**)(float *))(*(uint32_t *)a1 + 52))(v19);
+      (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(v19, (uint32_t)(uintptr_t)(a1));
       v5 = (vox::EmitterHandle::Self *)(a1 + 2536);
       v6 = sub_5F28E0();
       sub_AB1ED0((int)(uintptr_t)(v6), (vox::EmitterHandle::Self *)(a1 + 2536), v19);
@@ -36643,7 +36643,7 @@ LABEL_15:
       v13 = sub_5F28E0();
       if ( !sub_AB0E80((int)(uintptr_t)(v13), (vox::EmitterHandle::Self *)(a1 + 2536)) )
       {
-        (*(void (**)(uint32_t *))(*(uint32_t *)a1 + 52))(v20);
+        (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)a1 + 52))(v20, (uint32_t)(uintptr_t)(a1));
         v17 = *(glf::Self **)(a1 + 2108);
         std::memcpy(v22, v20, 12);
         v22[3] = 1028443341;
@@ -36667,7 +36667,7 @@ LABEL_15:
     v10 = sub_5F28E0();
     if ( (uint8_t)sub_AB0DA0((int)(uintptr_t)(v10), (vox::EmitterHandle::Self *)(a1 + 1704)) != 0 )
     {
-      (*(void (**)(int *))(*(uint32_t *)a1 + 52))(v18);
+      (*(void (**)(int *, uint32_t))(*(uint32_t *)a1 + 52))(v18, (uint32_t)(uintptr_t)(a1));
       v11 = sub_5F28E0();
       sub_AB1ED0((int)(uintptr_t)(v11), (vox::EmitterHandle::Self *)(a1 + 1704), (float *)v18);
     }
@@ -37106,7 +37106,7 @@ int sub_9101D0(uint8_t *a1, int a2)
       }
       else
       {
-        (*(void (**)(uint32_t *))(*(uint32_t *)v49 + 52))(v50);
+        (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)v49 + 52))(v50, (uint32_t)(uintptr_t)(v49));
         v9 = v50[0];
         v10 = v50[1];
         v11 = v50[2];
@@ -37484,7 +37484,7 @@ char sub_910B50(int a1, int a2)
         || (v11 & 4) != 0 )
       {
         (*(void (**)(float *))(*(uint32_t *)dword_20D7070 + 52))(&v28);
-        (*(void (**)(float *))(*(uint32_t *)a1 + 52))(&v25);
+        (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(&v25, (uint32_t)(uintptr_t)(a1));
         v12 = (float)((float)((float)((float)(v26 - v29) * (float)(v26 - v29))
                             + (float)((float)(v25 - v28) * (float)(v25 - v28)))
                     + (float)((float)(v27 - v30) * (float)(v27 - v30))) <= 1000000.0;
@@ -37560,7 +37560,7 @@ char sub_910B50(int a1, int a2)
       LOBYTE(v4) = sub_AB0E80((int)(uintptr_t)(v5), (vox::EmitterHandle::Self *)(a1 + 5104));
       if ( (uint8_t)v4 != 0 )
       {
-        (*(void (**)(float *))(*(uint32_t *)a1 + 52))(v31);
+        (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(v31, (uint32_t)(uintptr_t)(a1));
         v20 = sub_5F28E0();
         LOBYTE(v4) = sub_AB1ED0((int)(uintptr_t)(v20), (vox::EmitterHandle::Self *)(a1 + 5104), v31);
       }
@@ -48194,8 +48194,8 @@ void sub_924350(uint32_t *a1)
                                                                   + 180))((char *)v15 + *(uint32_t *)(*v15 - 12));
                 if ( v49 != 1000000.0 )
                 {
-                  (*(void (**)(float *))(*(uint32_t *)v57 + 52))(v66);
-                  (*(void (**)(float *))(*(uint32_t *)v54 + 52))(v65);
+                  (*(void (**)(float *, uint32_t))(*(uint32_t *)v57 + 52))(v66, (uint32_t)(uintptr_t)(v57));
+                  (*(void (**)(float *, uint32_t))(*(uint32_t *)v54 + 52))(v65, (uint32_t)(uintptr_t)(v54));
                   v67[0] = v65[0] - v66[0];
                   v67[1] = v65[1] - v66[1];
                   v67[2] = v65[2] - v66[2];
@@ -48355,7 +48355,7 @@ void sub_924350(uint32_t *a1)
   if ( *(uint8_t *)(v29 + 3203) == 0 )
   {
     (*(void (**)(float *))(*v59 + 52))(v74);
-    (*(void (**)(float *))(*(uint32_t *)v29 + 52))(v73);
+    (*(void (**)(float *, uint32_t))(*(uint32_t *)v29 + 52))(v73, (uint32_t)(uintptr_t)(v29));
     v75[0] = v73[0] - v74[0];
     v75[1] = v73[1] - v74[1];
     v75[2] = v73[2] - v74[2];
@@ -48471,7 +48471,7 @@ int sub_925030(int a1)
     if ( G4_VCALL<uint8_t>(v1, 564) != 0 )
       goto LABEL_3;
   }
-  (*(void (**)(uint8_t *))(*(uint32_t *)a1 + 52))(v12);
+  (*(void (**)(uint8_t *, uint32_t))(*(uint32_t *)a1 + 52))(v12, (uint32_t)(uintptr_t)(a1));
   if ( v13 <= 3000.0 )
     goto LABEL_3;
   if ( (*(uint8_t *)(a1 + 1873) & 0x20) != 0 )
@@ -48680,7 +48680,7 @@ int sub_925410(uint32_t *a1)
         {
           if ( *(uint8_t *)(v3 + 3752) == 0 || *(uint8_t *)(v3 + 3753) != 0 )
           {
-            (*(void (**)(float *))(*(uint32_t *)v3 + 52))(v26);
+            (*(void (**)(float *, uint32_t))(*(uint32_t *)v3 + 52))(v26, (uint32_t)(uintptr_t)(v3));
             (*(void (**)(float *))(*(uint32_t *)dword_20D7070 + 52))(v27);
             v25[0] = v27[0] - v26[0];
             v25[1] = v27[1] - v26[1];
@@ -51757,7 +51757,7 @@ int sub_929C50(int a1, char a2)
   v2 = *(uint32_t *)(a1 + 2296);
   v8 = *(uint8_t *)(a1 + 2408);
   v7 = (g4_cxa_guard_t *)a1;
-  (*(void (**)(void))(*(uint32_t *)a1 + 464))();
+  (*(void (**)(uint32_t))(*(uint32_t *)a1 + 464))((uint32_t)(uintptr_t)(a1));
   if ( v2 != 0 && a1 == dword_20D7070 && v8 != 0 )
   {
     v4 = *(uint32_t *)(a1 + 2296);
@@ -53387,7 +53387,7 @@ LABEL_8:
     LOBYTE(v6) = sub_5B1A50(v5);
     if ( (uint8_t)v6 != 0 )
     {
-      (*(void (**)(float *))(*(uint32_t *)a1 + 52))(&v28);
+      (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(&v28, (uint32_t)(uintptr_t)(a1));
       (*(void (**)(float *))(**(uint32_t **)(a1 + 2296) + 52))(&v25);
       if ( (float)((float)((float)((float)(v26 - v29) * (float)(v26 - v29))
                          + (float)((float)(v25 - v28) * (float)(v25 - v28)))
@@ -54186,7 +54186,7 @@ LABEL_18:
   v12 = (uint32_t *)(v36);
   if ( v36 != v37 )
   {
-    (*(void (**)(int64_t *))(*(uint32_t *)v4 + 52))(&v39);
+    (*(void (**)(int64_t *, uint32_t))(*(uint32_t *)v4 + 52))(&v39, (uint32_t)(uintptr_t)(v4));
     v12 = (uint32_t *)(v36);
     v34 = v39;
     if ( (unsigned int)((uint8_t *)v37 - (uint8_t *)v36) >> 2 != 0 )
@@ -54196,11 +54196,11 @@ LABEL_18:
       do
       {
         v35 = v12[v32];
-        (*(void (**)(float *))(*(uint32_t *)v35 + 52))(&v41);
+        (*(void (**)(float *, uint32_t))(*(uint32_t *)v35 + 52))(&v41, (uint32_t)(uintptr_t)(v35));
         v27 = (float)((float)((float)(v42 - *((float *)&v39 + 1)) * (float)(v42 - *((float *)&v39 + 1)))
                     + (float)((float)(v41 - *(float *)&v39) * (float)(v41 - *(float *)&v39)))
             + (float)((float)(v43 - v40) * (float)(v43 - v40));
-        (*(void (**)(float *))(*(uint32_t *)v3 + 52))(&v44);
+        (*(void (**)(float *, uint32_t))(*(uint32_t *)v3 + 52))(&v44, (uint32_t)(uintptr_t)(v3));
         v14 = v3[1211] * v3[1211];
         v15 = v42;
         if ( v14 >= v27
@@ -54508,8 +54508,8 @@ int sub_92E140(int a1)
             && (G4_VCALL<uint8_t>(v10, 432) == 0
              || (uint8_t)sub_960020(v10) != 0) )
           {
-            (*(void (**)(float *))(*(uint32_t *)a1 + 52))(&v35);
-            (*(void (**)(float *))(*(uint32_t *)v10 + 52))(&v32);
+            (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(&v35, (uint32_t)(uintptr_t)(a1));
+            (*(void (**)(float *, uint32_t))(*(uint32_t *)v10 + 52))(&v32, (uint32_t)(uintptr_t)(v10));
             if ( v23 >= (float)((float)((float)((float)(v33 - v36) * (float)(v33 - v36))
                                       + (float)((float)(v32 - v35) * (float)(v32 - v35)))
                               + (float)((float)(v34 - v37) * (float)(v34 - v37))) )
@@ -54675,8 +54675,8 @@ int sub_92E8F0(int a1)
     v1 = *(uint32_t *)(a1 + 2184);
     if ( v1 != 0 )
     {
-      (*(void (**)(float *))(*(uint32_t *)v1 + 52))(&v8);
-      (*(void (**)(float *))(*(uint32_t *)a1 + 52))(&v11);
+      (*(void (**)(float *, uint32_t))(*(uint32_t *)v1 + 52))(&v8, (uint32_t)(uintptr_t)(v1));
+      (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(&v11, (uint32_t)(uintptr_t)(a1));
       if ( (float)((float)((float)((float)(v12 - v9) * (float)(v12 - v9))
                          + (float)((float)(v11 - v8) * (float)(v11 - v8)))
                  + (float)((float)(v13 - v10) * (float)(v13 - v10))) <= 10000.0 )
@@ -57902,7 +57902,7 @@ void sub_933E50(int a1, char a2)
   else if ( *(uint32_t *)(a1 + 5464) == 0 )
   {
     sub_8E1420(&v7, nullptr);
-    (*(void (**)(uint32_t *))(*(uint32_t *)a1 + 52))(v9);
+    (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)a1 + 52))(v9, (uint32_t)(uintptr_t)(a1));
     v2 = *(uint32_t *)(a1 + 5460);
     if ( byte_20D4B60 == 0 )
     {
@@ -58058,7 +58058,7 @@ LABEL_2:
     if ( *(uint32_t *)(v2 + 6940) != 0 )
       goto LABEL_15;
     sub_8E1420(&v31, nullptr);
-    (*(void (**)(uint32_t *))(*(uint32_t *)v2 + 52))(v33);
+    (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)v2 + 52))(v33, (uint32_t)(uintptr_t)(v2));
     v30 = *(uint32_t *)(v2 + 6936);
     if ( byte_20D4B60 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60) != 0 )
     {
@@ -58193,7 +58193,7 @@ LABEL_14:
     if ( *((uint32_t *)a1 + 2001) == 0 )
     {
       sub_8E1420(&v13, nullptr);
-      (*(void (**)(uint32_t *))(*(uint32_t *)a1 + 52))(v15);
+      (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)a1 + 52))(v15, (uint32_t)(uintptr_t)(a1));
       if ( byte_20D4B60 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60) != 0 )
       {
         sub_7B3590(v9, &dword_20D4B80);
@@ -58774,7 +58774,7 @@ LABEL_6:
   else if ( *(uint32_t *)(v2 + 6920) == *(uint32_t *)(v2 + 6916) )
   {
     sub_8E1420(&v23, nullptr);
-    (*(void (**)(uint32_t *))(*(uint32_t *)v2 + 52))(v24);
+    (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)v2 + 52))(v24, (uint32_t)(uintptr_t)(v2));
     v22 = *(uint32_t *)(v2 + 6912);
     if ( byte_20D4B60 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60) != 0 )
     {
@@ -58905,7 +58905,7 @@ LABEL_6:
   else if ( *(uint32_t *)(v15 + 4924) == *(uint32_t *)(v15 + 4920) )
   {
     sub_8E1420(&v16, nullptr);
-    (*(void (**)(uint32_t *))(*(uint32_t *)v15 + 52))(v17);
+    (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)v15 + 52))(v17, (uint32_t)(uintptr_t)(v15));
     v14 = *(uint32_t *)(v15 + 4916);
     if ( byte_20D4B60 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60) != 0 )
     {
@@ -59151,7 +59151,7 @@ LABEL_4:
   if ( *(uint32_t *)(a1 + 5464) == 0 )
   {
     sub_8E1420(&v9, nullptr);
-    (*(void (**)(uint32_t *))(*(uint32_t *)a1 + 52))(v10);
+    (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)a1 + 52))(v10, (uint32_t)(uintptr_t)(a1));
     v3 = *(uint32_t *)(a1 + 5460);
     if ( byte_20D4B60 == 0 )
     {
@@ -60453,7 +60453,7 @@ LABEL_30:
       if ( *(uint32_t *)(v2 + 6976) == *(uint32_t *)(v2 + 6972) )
       {
         sub_8E1420(&v22, nullptr);
-        (*(void (**)(uint32_t *))(*(uint32_t *)v2 + 52))(v24);
+        (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)v2 + 52))(v24, (uint32_t)(uintptr_t)(v2));
         if ( byte_20D4B60 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60) != 0 )
         {
           sub_7B3590(v24, &dword_20D4B80);
@@ -60887,7 +60887,7 @@ LABEL_19:
             || (v30 = *(uint32_t *)(a2 + 1840)) != 0
             && (*(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 339) != 0 || *(uint8_t *)(v30 + 2072) != 0) )
           {
-            (*(void (**)(uint32_t *))(*(uint32_t *)a2 + 52))(v40);
+            (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)a2 + 52))(v40, (uint32_t)(uintptr_t)(a2));
             v14 = sub_5F28E0();
             sub_ACCAC0(a1, (int)(uintptr_t)(v14), v40);
           }
@@ -71111,7 +71111,7 @@ LABEL_19:
 LABEL_20:
           v12 = strlen(v6);
           v13 = &v6[v12];
-          for ( i = 0; v6 != v13; i ^= (i << 6) + (i >> 2) - 1640531527 + v15 )
+          for ( i = 0; v6 != v13; i ^= (i << 6) + ((unsigned int)(i) >> 2) - 1640531527 + v15 )
             v15 = *v6++;
           result = -1;
           v16 = (int *)v19[7];

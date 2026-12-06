@@ -5125,8 +5125,9 @@ LABEL_40:
 // Function: png_do_chop  (binary VA: 0xfa3370)
 // Original: png_do_chop
 // ----------------------------------------------------------------------------
-int png_do_chop(int64_t a1)
+int png_do_chop(int a1lo, int a1hi)
 {
+  int64_t a1 = ((int64_t)(uint32_t)a1lo | ((int64_t)(uint32_t)a1hi << 32));
   int result;
   int v2;
   unsigned int v3;
@@ -8191,7 +8192,7 @@ LABEL_21:
   {
     HIDWORD(s) = *(uint32_t *)(a1 + 216) + 1;
     LODWORD(s) = a1 + 236;
-    png_do_chop(s);
+    png_do_chop((int)s, (int)(s >> 32));
     result = *(uint32_t *)(a1 + 92);
     if ( (result & 0x40) == 0 )
     {
@@ -12928,8 +12929,9 @@ LABEL_33:
 // Function: png_set_bKGD  (binary VA: 0xfae140)
 // Original: png_set_bKGD
 // ----------------------------------------------------------------------------
-int png_set_bKGD(int a1, int64_t a2)
+int png_set_bKGD(int a1, int a2lo, int a2hi)
 {
+  int64_t a2 = ((int64_t)(uint32_t)a2lo | ((int64_t)(uint32_t)a2hi << 32));
   int result;
 
   result = a2;
@@ -13394,8 +13396,9 @@ void png_set_PLTE(int a1, int a2, void *src, unsigned int a4)
 // Function: png_set_sBIT  (binary VA: 0xfaec10)
 // Original: png_set_sBIT
 // ----------------------------------------------------------------------------
-int png_set_sBIT(int a1, int64_t a2)
+int png_set_sBIT(int a1, int a2lo, int a2hi)
 {
+  int64_t a2 = ((int64_t)(uint32_t)a2lo | ((int64_t)(uint32_t)a2hi << 32));
   int result;
   char v3;
 
@@ -13920,8 +13923,9 @@ LABEL_14:
 // Function: png_set_unknown_chunk_location  (binary VA: 0xfaf8c0)
 // Original: png_set_unknown_chunk_location
 // ----------------------------------------------------------------------------
-int png_set_unknown_chunk_location(int a1, int64_t a2, int a3)
+int png_set_unknown_chunk_location(int a1, int a2lo, int a2hi, int a3)
 {
+  int64_t a2 = ((int64_t)(uint32_t)a2lo | ((int64_t)(uint32_t)a2hi << 32));
   int result;
 
   result = a2;
@@ -14204,8 +14208,9 @@ int png_set_packswap(int a1)
 // Function: png_set_shift  (binary VA: 0xfafc80)
 // Original: png_set_shift
 // ----------------------------------------------------------------------------
-int png_set_shift(int64_t a1)
+int png_set_shift(int a1lo, int a1hi)
 {
+  int64_t a1 = ((int64_t)(uint32_t)a1lo | ((int64_t)(uint32_t)a1hi << 32));
   int result;
 
   result = a1;
@@ -16760,7 +16765,7 @@ void png_write_png(int a1, int a2, int16_t a3)
     {
       LODWORD(v3) = a1;
       HIDWORD(v3) = a2 + 68;
-      png_set_shift(v3);
+      png_set_shift((int)v3, (int)(v3 >> 32));
     }
     if ( (a3 & 4) != 0 )
       png_set_packing(a1);

@@ -50246,54 +50246,54 @@ void sub_542B90(std::exception *a1);
 void sub_542ED0(void *a1);
 void sub_543060(uint32_t *a1);
 int sub_5430D0(int a1, int a2, int a3, int a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a7);
-int sub_5431A0(int a1);
+int sub_5431A0(int a1, int a2, int a3, int a4, int a5);
 int sub_543270(int a1, int a2, int a3, int a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a7);
 glitch::collada::CColladaFactory::Self * sub_543340(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
-int sub_543400(int a1);
+int sub_543400(int a1, int a2, int a3, int a4, int a5);
 int sub_5434D0(int a1, int a2, int a3, int a4, int a5);
 int sub_5435A0(int a1, int a2, int a3, int a4, int a5);
-int sub_543670(int a1);
-int sub_543740(int a1);
+int sub_543670(int a1, int a2, int a3, int a4);
+int sub_543740(int a1, int a2, int a3, int a4);
 int sub_543810(int a1, int a2, int a3, int a4);
-glitch::collada::CColladaFactory::Self * sub_5438D0(glitch::collada::CColladaFactory::Self *a1);
+glitch::collada::CColladaFactory::Self * sub_5438D0(glitch::collada::CColladaFactory::Self *a1, int a2, glitch::collada::CColladaDatabase::Self *a3, char *a4, char *a5);
 int sub_5439A0(int a1);
 int sub_543A70(int a1, int a2, int a3, int a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a7);
 glitch::collada::CColladaFactory::Self * sub_543B40(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
-int sub_543C00(int a1);
+int sub_543C00(int a1, int a2, int a3, int a4, int a5);
 int sub_543CD0(int a1, int a2, int a3, int a4, int a5);
 int sub_543DA0(int a1, int a2, int a3, int a4, int a5);
-int sub_543E70(int a1);
-int sub_543F40(int a1);
+int sub_543E70(int a1, int a2, int a3, int a4);
+int sub_543F40(int a1, int a2, int a3, int a4);
 int sub_544010(int a1, int a2, int a3, int a4);
-glitch::collada::CColladaFactory::Self * sub_5440D0(glitch::collada::CColladaFactory::Self *a1);
+glitch::collada::CColladaFactory::Self * sub_5440D0(glitch::collada::CColladaFactory::Self *a1, int a2, glitch::collada::CColladaDatabase::Self *a3, char *a4, char *a5);
 int sub_5441A0(int a1);
 glitch::collada::CColladaFactory::Self * sub_544270(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
-int sub_544330(int a1);
+int sub_544330(int a1, int a2, int a3, int a4, int a5);
 int sub_544400(int a1, int a2, int a3, int a4, int a5);
 int sub_5444D0(int a1, int a2, int a3, int a4, int a5);
-int sub_5445A0(int a1);
-int sub_544670(int a1);
+int sub_5445A0(int a1, int a2, int a3, int a4);
+int sub_544670(int a1, int a2, int a3, int a4);
 int sub_544740(int a1, int a2, int a3, int a4);
-glitch::collada::CColladaFactory::Self * sub_544800(glitch::collada::CColladaFactory::Self *a1);
+glitch::collada::CColladaFactory::Self * sub_544800(glitch::collada::CColladaFactory::Self *a1, int a2, glitch::collada::CColladaDatabase::Self *a3, char *a4, char *a5);
 int sub_5448D0(int a1);
 int sub_5449A0(int a1, int a2, int a3, int a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a7);
 glitch::collada::CColladaFactory::Self * sub_544A70(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
-int sub_544B30(int a1);
+int sub_544B30(int a1, int a2, int a3, int a4, int a5);
 int sub_544C00(int a1, int a2, int a3, int a4, int a5);
 int sub_544CD0(int a1, int a2, int a3, int a4, int a5);
-int sub_544DA0(int a1);
-int sub_544E70(int a1);
+int sub_544DA0(int a1, int a2, int a3, int a4);
+int sub_544E70(int a1, int a2, int a3, int a4);
 int sub_544F40(int a1, int a2, int a3, int a4);
-glitch::collada::CColladaFactory::Self * sub_545000(glitch::collada::CColladaFactory::Self *a1);
+glitch::collada::CColladaFactory::Self * sub_545000(glitch::collada::CColladaFactory::Self *a1, int a2, glitch::collada::CColladaDatabase::Self *a3, char *a4, char *a5);
 int sub_5450D0(int a1);
 int sub_5451A0(int a1, int a2, int a3, int a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a7);
 glitch::collada::CColladaFactory::Self * sub_545270(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
 int sub_545330(int a1, int a2, int a3, int a4, int a5);
 int sub_545400(int a1, int a2, int a3, int a4, int a5);
-int sub_5454D0(int a1);
-int sub_5455A0(int a1);
+int sub_5454D0(int a1, int a2, int a3, int a4);
+int sub_5455A0(int a1, int a2, int a3, int a4);
 int sub_545670(int a1, int a2, int a3, int a4);
-glitch::collada::CColladaFactory::Self * sub_545730(glitch::collada::CColladaFactory::Self *a1);
+glitch::collada::CColladaFactory::Self * sub_545730(glitch::collada::CColladaFactory::Self *a1, int a2, glitch::collada::CColladaDatabase::Self *a3, char *a4, char *a5);
 void sub_545800(int a1);
 int sub_5459C0(volatile int32_t *a1);
 int sub_5459F0(int a1, int a2);
@@ -65638,13 +65638,13 @@ int sub_655250(int a1, int a2, int a3, int a4);
 int sub_6552B0(int a1, int a2, int a3, int a4);
 int sub_655300(int a1, int a2, int a3, int a4, int a5);
 int sub_655370(int a1, int a2, int a3, int a4, int a5);
-int sub_5EC6C0(int a1);
+int sub_5EC6C0(int a1, int a2, int a3, int a4, int a5);
 int sub_5EC730(int a1, int a2, int a3, int a4);
 int sub_5EC770(int a1, int a2, int a3, int a4, int a5);
-int sub_5EC7C0(int a1);
-int sub_5EC820(int a1);
+int sub_5EC7C0(int a1, int a2, int a3, int a4);
+int sub_5EC820(int a1, int a2, int a3, int a4);
 int sub_5EC880(int a1, int a2, int a3, int a4);
-glitch::collada::CColladaFactory::Self * sub_5EC8D0(glitch::collada::CColladaFactory::Self *a1);
+glitch::collada::CColladaFactory::Self * sub_5EC8D0(glitch::collada::CColladaFactory::Self *a1, int a2, glitch::collada::CColladaDatabase::Self *a3, char *a4, char *a5);
 int sub_5EC940(int a1);
 int sub_5EC9B0(uint32_t *a1);
 bool sub_5ECA00(int a1);
@@ -69421,7 +69421,7 @@ int png_set_read_user_transform_fn(int a1, int a2);
 unsigned int png_read_transform_info(int a1, int a2);
 int png_do_unpack(int *a1, int a2);
 int png_do_unshift(int *a1, int a2, uint8_t *a3);
-int png_do_chop(int64_t a1);
+int png_do_chop(int a1lo, int a1hi);
 int png_do_read_swap_alpha(int *a1, int a2);
 int png_do_read_invert_alpha(int *a1, int a2);
 int png_do_read_filler(int a1, uint8_t *a2, int16_t a3, char a4);
@@ -69470,7 +69470,7 @@ int png_do_read_interlace(int a1);
 unsigned int png_read_filter_row(int a1, int a2, uint8_t *a3, unsigned int a4, int a5);
 unsigned int png_read_finish_row(int a1);
 void * png_read_start_row(int a1);
-int png_set_bKGD(int a1, int64_t a2);
+int png_set_bKGD(int a1, int a2lo, int a2hi);
 int png_set_cHRM(int a1, int a2, double a3, double a4, double a5, double a6, double a7, double a8, double a9, double a10);
 int png_set_cHRM_fixed(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10);
 int png_set_gAMA(int a1, float *a2, double a3);
@@ -69482,7 +69482,7 @@ void png_set_pCAL(int a1, int a2, char *s, int a4, int a5, char a6, int a7, char
 int png_set_sCAL(int a1, int a2, char a3, int64_t a4, int64_t a5);
 int png_set_pHYs(int a1, int a2, int a3, int a4, char a5);
 void png_set_PLTE(int a1, int a2, void *src, unsigned int a4);
-int png_set_sBIT(int a1, int64_t a2);
+int png_set_sBIT(int a1, int a2lo, int a2hi);
 int png_set_sRGB(int a1, int a2, char a3);
 int png_set_sRGB_gAMA_and_cHRM(int a1, float *a2, char a3);
 void png_set_iCCP(int a1, int a2, char *s, char a4, void *src, size_t a6);
@@ -69492,7 +69492,7 @@ uint32_t * png_set_tIME(int a1, uint32_t *a2, uint32_t *a3);
 void png_set_tRNS(int a1, int a2, void *src, size_t n, int a5);
 void png_set_sPLT(int a1, int a2, int a3, int a4);
 void png_set_unknown_chunks(int a1, int a2, uint32_t *a3, int a4);
-int png_set_unknown_chunk_location(int a1, int64_t a2, int a3);
+int png_set_unknown_chunk_location(int a1, int a2lo, int a2hi, int a3);
 int png_permit_mng_features(int a1, char a2);
 void png_set_keep_unknown_chunks(int a1, int a2, void *a3, int a4);
 int png_set_read_user_chunk_fn(int a1, int a2, int a3);
@@ -69506,7 +69506,7 @@ int png_set_bgr(int a1);
 int png_set_swap(int a1);
 int png_set_packing(int a1);
 int png_set_packswap(int a1);
-int png_set_shift(int64_t a1);
+int png_set_shift(int a1lo, int a1hi);
 char png_set_interlace_handling(int a1);
 int png_set_filler(int a1, int16_t a2, int a3);
 int png_set_add_alpha(int a1, int16_t a2, int a3);
@@ -94791,16 +94791,13 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, i
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline uint8_t * png_save_int_32(A1 a1, A2 a2) { return ::png_save_int_32(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, int16_t>::value)), int>::type = 0> inline uint8_t * png_save_uint_16(A1 a1, A2 a2) { return ::png_save_uint_16(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<int16_t>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline uint8_t * png_save_uint_32(A1 a1, A2 a2) { return ::png_save_uint_32(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<int>(a2)); }
-template <typename A1, typename A2, typename A3> inline int png_set_bKGD(A1 a1, A2 a2, A3) { return ::png_set_bKGD(g4_arg_cast<int>(a1), g4_arg_cast<int64_t>(a2)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, signed int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, double *>::value)), int>::type = 0> inline int png_set_filter_heuristics(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::png_set_filter_heuristics(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<signed int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<double *>(a5)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, double>::value)), int>::type = 0> inline int png_set_gAMA(A1 a1, A2 a2, A3 a3) { return ::png_set_gAMA(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<double>(a3)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int png_set_gAMA_fixed(A1 a1, A2 a2, A3 a3) { return ::png_set_gAMA_fixed(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline void png_set_hIST(A1 a1, A2 a2, A3 a3) { ::png_set_hIST(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline void png_set_rows(A1 a1, A2 a2, A3 a3) { ::png_set_rows(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3)); }
-template <typename A1, typename A2, typename A3> inline int png_set_sBIT(A1 a1, A2 a2, A3) { return ::png_set_sBIT(g4_arg_cast<int>(a1), g4_arg_cast<int64_t>(a2)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline void png_set_sPLT(A1 a1, A2 a2, A3 a3, A4 a4) { ::png_set_sPLT(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, char>::value)), int>::type = 0> inline int png_set_sRGB_gAMA_and_cHRM(A1 a1, A2 a2, A3 a3) { return ::png_set_sRGB_gAMA_and_cHRM(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<char>(a3)); }
-template <typename A1, typename A2> inline int png_set_shift(A1 a1, A2) { return ::png_set_shift(g4_arg_cast<int64_t>(a1)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline uint32_t * png_set_tIME(A1 a1, A2 a2, A3 a3) { return ::png_set_tIME(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int png_set_text_2(A1 a1, A2 a2, A3 a3, A4 a4) { return ::png_set_text_2(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline void png_set_unknown_chunks(A1 a1, A2 a2, A3 a3, A4 a4) { ::png_set_unknown_chunks(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4)); }
@@ -98695,6 +98692,7 @@ namespace glitch { namespace collada { namespace ps {
 } } }
 namespace glitch { namespace collada { namespace ps { namespace CBoxDomain {
   Self *update(Self *self);
+  Self *Construct(Self *self, float *a2, float *a3, float *a4);
   Self *transform( Self *a1, float *a2);
 } } } }
 namespace glitch { namespace collada { namespace ps { namespace CGeometryDomain {

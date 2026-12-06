@@ -268,7 +268,7 @@ LABEL_15:
        || (v18 & 1) != 0
        || (v18 & 4) != 0) )
     {
-      (*(void (**)(uint8_t *))(*(uint32_t *)v5 + 52))(v29);
+      (*(void (**)(uint8_t *, uint32_t))(*(uint32_t *)v5 + 52))(v29, (uint32_t)(uintptr_t)(v5));
       sub_9BBB00(v30);
       sub_9B4460(v5, v30, 0, 100, 0, 3);
     }
@@ -279,7 +279,7 @@ LABEL_15:
       if ( v23 != 0 && dword_20D75D0 != 0 )
       {
         (*(void (**)(int *, int))(*(uint32_t *)dword_20D75D0 + 52))(&v32, dword_20D75D0);
-        (*(void (**)(int *))(*(uint32_t *)v5 + 52))(&v31);
+        (*(void (**)(int *, uint32_t))(*(uint32_t *)v5 + 52))(&v31, (uint32_t)(uintptr_t)(v5));
         if ( G4_VCALL<int>(v5, 456) == 0
           || (v19 = *(uint32_t *)(v5 + 1872), v20 = *(uint32_t *)(v5 + 1876), (v19 & 0x100) == 0)
           || v19 < 0
@@ -322,7 +322,7 @@ LABEL_15:
       {
         if ( v25 != 0 && v23 == 0 )
         {
-          (*(void (**)(uint8_t *))(*(uint32_t *)v25 + 52))(v35);
+          (*(void (**)(uint8_t *, uint32_t))(*(uint32_t *)v25 + 52))(v35, (uint32_t)(uintptr_t)(v25));
           sub_9B4460(v5, v35, 3, 500, 0, 4);
         }
         else
@@ -336,7 +336,7 @@ LABEL_15:
       }
       else if ( v25 != 0 )
       {
-        (*(void (**)(uint32_t *))(*(uint32_t *)v25 + 52))(v36);
+        (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)v25 + 52))(v36, (uint32_t)(uintptr_t)(v25));
         sub_9B4460(v5, v36, 0, 100, 0, 2);
       }
       else

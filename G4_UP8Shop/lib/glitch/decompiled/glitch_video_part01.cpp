@@ -12039,7 +12039,7 @@ int glitch::video::CGLSLShaderCode::deserializeAttributes(glitch::video::CGLSLSh
     gll_operator_delete_arr(v2);
   }
   v14 = v21;
-  (*(void (**)(void))(*(uint32_t *)a2 + 132))();
+  (*(void (**)(uint32_t))(*(uint32_t *)a2 + 132))((uint32_t)(uintptr_t)(a2));
   v4 = v20 - 12;
   v5 = *(uint32_t *)(v20 - 12);
   if ( (int *)(v20 - 12) != (int *)(uintptr_t)(&dword_20D3E6C
@@ -19625,7 +19625,7 @@ LABEL_15:
       do
       {
         v20 = *v17++;
-        v18 ^= (v18 << 6) + (v18 >> 2) - 1640531527 + v20;
+        v18 ^= (v18 << 6) + ((unsigned int)(v18) >> 2) - 1640531527 + v20;
       }
       while ( v17 != v19 );
     }

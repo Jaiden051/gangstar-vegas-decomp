@@ -3757,7 +3757,7 @@ int sub_6D8EC0(uint32_t *a1, const char **a2)
 
   v2 = 0;
   v4 = *a2;
-  for ( i = &v4[strlen(*a2)]; v4 != i; v2 ^= (v2 << 6) + (v2 >> 2) - 1640531527 + v6 )
+  for ( i = &v4[strlen(*a2)]; v4 != i; v2 ^= (v2 << 6) + ((unsigned int)(v2) >> 2) - 1640531527 + v6 )
     v6 = *v4++;
   if ( a1[8] == v2 )
     v2 = 0;
@@ -8070,7 +8070,7 @@ int sub_6DFB00(uint32_t *a1, const char **a2)
   if ( result != 0 )
   {
     v4 = 0;
-    for ( i = &v2[strlen(*a2)]; v2 != i; v4 ^= (v4 << 6) + (v4 >> 2) - 1640531527 + v6 )
+    for ( i = &v2[strlen(*a2)]; v2 != i; v4 ^= (v4 << 6) + ((unsigned int)(v4) >> 2) - 1640531527 + v6 )
       v6 = *v2++;
     if ( a1[8] == v4 )
       v4 = 0;
@@ -12731,7 +12731,7 @@ char sub_6E5D40(int a1)
         v3 = strlen(v4);
       }
       v5 = &v4[v3];
-      for ( i = 0; v4 != v5; i ^= (i << 6) + (i >> 2) - 1640531527 + v7 )
+      for ( i = 0; v4 != v5; i ^= (i << 6) + ((unsigned int)(i) >> 2) - 1640531527 + v7 )
         v7 = *v4++;
       v13[4] = i;
       v13[3] = 0;
@@ -32011,7 +32011,7 @@ int sub_704440(uint32_t *a1, const char **a2)
   if ( *((uint32_t *)*a2 - 3) != 0 )
   {
     v4 = 0;
-    for ( i = &v3[strlen(*a2)]; v3 != i; v4 ^= (v4 << 6) + (v4 >> 2) - 1640531527 + v6 )
+    for ( i = &v3[strlen(*a2)]; v3 != i; v4 ^= (v4 << 6) + ((unsigned int)(v4) >> 2) - 1640531527 + v6 )
       v6 = *v3++;
     if ( a1[7] != 0 )
     {
@@ -32312,7 +32312,7 @@ uint32_t * sub_704A60(uint32_t *a1, const char **a2)
   if ( *((uint32_t *)v3 - 3) != 0 )
   {
     v5 = 0;
-    for ( i = &v3[strlen(v3)]; v3 != i; v5 ^= (v5 << 6) + (v5 >> 2) - 1640531527 + v7 )
+    for ( i = &v3[strlen(v3)]; v3 != i; v5 ^= (v5 << 6) + ((unsigned int)(v5) >> 2) - 1640531527 + v7 )
       v7 = *v3++;
     if ( a1[7] != 0 )
     {
@@ -32504,7 +32504,7 @@ LABEL_12:
       v50[5] = (uint32_t)(uintptr_t)(v39);
       v50[4] = (uint32_t)(uintptr_t)(v45);
       v50[3] = v5;
-      g4_std::Rb_tree_unsigned_int_pair_unsign_e4a9de::M_insert_unique(v46);
+      g4_std::Rb_tree_unsigned_int_pair_unsign_e4a9de::M_insert_unique((int *)v46, a1 + 2, (int)(uintptr_t)(a1 + 3), (unsigned int *)&v50[3]);
       g4_std::string::Destroy(&v47);
       v12 = v39;
     }

@@ -2587,7 +2587,7 @@ int gameswf::ASNetStream::readStream(long double a1, gameswf::timer::Self *a2, i
       if ( *((double *)a2 + 10) >= 0.0 )
       {
         v23 = nullptr;
-        (*(void (**)(void))(*(uint32_t *)a3 + 16))();
+        (*(void (**)(uint32_t))(*(uint32_t *)a3 + 16))((uint32_t)(uintptr_t)(a3));
         *((uint64_t *)a2 + 10) = 0xBFF0000000000000LL;
       }
       while ( *(uint32_t *)(a3 + 912) != 0 )
@@ -2608,7 +2608,7 @@ int gameswf::ASNetStream::readStream(long double a1, gameswf::timer::Self *a2, i
       if ( *(uint32_t *)(a3 + 924) != 0 )
         goto LABEL_28;
       v23 = **(gameswf::timer::Self ***)a3;
-      if ( (*(uint8_t (**)(void))(*(uint32_t *)a3 + 28))() == 0 )
+      if ( (*(uint8_t (**)(uint32_t))(*(uint32_t *)a3 + 28))((uint32_t)(uintptr_t)(a3)) == 0 )
         goto LABEL_38;
       if ( *((uint32_t *)a2 + 22) == 0 )
       {
@@ -2623,7 +2623,7 @@ LABEL_38:
       if ( *((int *)a2 + 22) > 0 )
         --*((uint32_t *)a2 + 22);
       v23 = nullptr;
-      (*(void (**)(void))(*(uint32_t *)a3 + 16))();
+      (*(void (**)(uint32_t))(*(uint32_t *)a3 + 16))((uint32_t)(uintptr_t)(a3));
       v9 = *(uint32_t *)(a3 + 924);
 LABEL_20:
       if ( v9 == 0 )

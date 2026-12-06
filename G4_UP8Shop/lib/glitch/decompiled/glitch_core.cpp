@@ -2645,7 +2645,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb73e::getId
     do
     {
       v7 = *v6++;
-      v2 ^= (v2 << 6) + (v2 >> 2) - 1640531527 + v7;
+      v2 ^= (v2 << 6) + ((unsigned int)(v2) >> 2) - 1640531527 + v7;
     }
     while ( v6 != v5 );
     v4 = v2 & (*((uint32_t *)self + 4) - 1);
@@ -2759,7 +2759,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_CMat_699848::getId
     do
     {
       v7 = *v6++;
-      v2 ^= (v2 << 6) + (v2 >> 2) - 1640531527 + v7;
+      v2 ^= (v2 << 6) + ((unsigned int)(v2) >> 2) - 1640531527 + v7;
     }
     while ( v6 != v5 );
     v4 = v2 & (*((uint32_t *)self + 4) - 1);
@@ -2919,7 +2919,7 @@ int glitch::core::detail::SIDedCollection_video_SShaderParameterDe_d5840b::getId
     do
     {
       v7 = *v6++;
-      v2 ^= (v2 << 6) + (v2 >> 2) - 1640531527 + v7;
+      v2 ^= (v2 << 6) + ((unsigned int)(v2) >> 2) - 1640531527 + v7;
     }
     while ( v6 != v5 );
     v4 = v2 & (*((uint32_t *)self + 4) - 1);
@@ -3116,7 +3116,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_233089::getId
     do
     {
       v7 = *v6++;
-      v2 ^= (v2 << 6) + (v2 >> 2) - 1640531527 + v7;
+      v2 ^= (v2 << 6) + ((unsigned int)(v2) >> 2) - 1640531527 + v7;
     }
     while ( v6 != v5 );
     v4 = v2 & (*((uint32_t *)self + 4) - 1);
@@ -3193,7 +3193,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_43d1e3::getId
     do
     {
       v7 = *v6++;
-      v2 ^= (v2 << 6) + (v2 >> 2) - 1640531527 + v7;
+      v2 ^= (v2 << 6) + ((unsigned int)(v2) >> 2) - 1640531527 + v7;
     }
     while ( v6 != v5 );
     v4 = v2 & (*((uint32_t *)self + 4) - 1);
@@ -3409,7 +3409,7 @@ unsigned int glitch::core::detail::SIDedCollection_video_SShaderParameterDe_d584
     do
     {
       v5 = *v2++;
-      result ^= (result << 6) + (result >> 2) - 1640531527 + v5;
+      result ^= (result << 6) + ((unsigned int)(result) >> 2) - 1640531527 + v5;
     }
     while ( v2 != v3 );
   }
@@ -3433,7 +3433,7 @@ unsigned int glitch::core::detail::SIDedCollection_video_SShaderParameterDe_d584
 
   s = *(const char **)(a2 + 28);
   v3 = &s[strlen(s)];
-  for ( result = 0; s != v3; result ^= (result << 6) + (result >> 2) - 1640531527 + v5 )
+  for ( result = 0; s != v3; result ^= (result << 6) + ((unsigned int)(result) >> 2) - 1640531527 + v5 )
     v5 = *s++;
   return result;
 }
@@ -3726,7 +3726,7 @@ int glitch::core::detail::SIDedCollection_video_SShaderParameterDe_d5840b::renam
         do
         {
           v10 = *v8++;
-          v7 ^= (v7 << 6) + (v7 >> 2) - 1640531527 + v10;
+          v7 ^= (v7 << 6) + ((unsigned int)(v7) >> 2) - 1640531527 + v10;
         }
         while ( v8 != v6 );
         v30 = *((uint32_t *)self + 4) - 1;
@@ -3761,7 +3761,7 @@ int glitch::core::detail::SIDedCollection_video_SShaderParameterDe_d5840b::renam
         do
         {
           v18 = *v17++;
-          v16 ^= (v16 << 6) + (v16 >> 2) - 1640531527 + v18;
+          v16 ^= (v16 << 6) + ((unsigned int)(v16) >> 2) - 1640531527 + v18;
         }
         while ( v17 != v6 );
         v15 = v16 & v30;
@@ -4052,7 +4052,7 @@ unsigned int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_2330
     do
     {
       v5 = *v2++;
-      result ^= (result << 6) + (result >> 2) - 1640531527 + v5;
+      result ^= (result << 6) + ((unsigned int)(result) >> 2) - 1640531527 + v5;
     }
     while ( v2 != v3 );
   }
@@ -4076,7 +4076,7 @@ unsigned int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_2330
 
   s = *(const char **)(a2 + 16);
   v3 = &s[strlen(s)];
-  for ( result = 0; s != v3; result ^= (result << 6) + (result >> 2) - 1640531527 + v5 )
+  for ( result = 0; s != v3; result ^= (result << 6) + ((unsigned int)(result) >> 2) - 1640531527 + v5 )
     v5 = *s++;
   return result;
 }
@@ -4245,7 +4245,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_233089::renam
         do
         {
           v10 = *v8++;
-          v7 ^= (v7 << 6) + (v7 >> 2) - 1640531527 + v10;
+          v7 ^= (v7 << 6) + ((unsigned int)(v7) >> 2) - 1640531527 + v10;
         }
         while ( v8 != v6 );
         v30 = *((uint32_t *)self + 4) - 1;
@@ -4280,7 +4280,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_233089::renam
         do
         {
           v18 = *v17++;
-          v16 ^= (v16 << 6) + (v16 >> 2) - 1640531527 + v18;
+          v16 ^= (v16 << 6) + ((unsigned int)(v16) >> 2) - 1640531527 + v18;
         }
         while ( v17 != v6 );
         v15 = v16 & v30;
@@ -4548,7 +4548,7 @@ unsigned int glitch::core::detail::SIDedCollection_intrusive_ptr_video_CMat_6998
     do
     {
       v5 = *v2++;
-      result ^= (result << 6) + (result >> 2) - 1640531527 + v5;
+      result ^= (result << 6) + ((unsigned int)(result) >> 2) - 1640531527 + v5;
     }
     while ( v2 != v3 );
   }
@@ -4572,7 +4572,7 @@ unsigned int glitch::core::detail::SIDedCollection_intrusive_ptr_video_CMat_6998
 
   s = *(const char **)(a2 + 28);
   v3 = &s[strlen(s)];
-  for ( result = 0; s != v3; result ^= (result << 6) + (result >> 2) - 1640531527 + v5 )
+  for ( result = 0; s != v3; result ^= (result << 6) + ((unsigned int)(result) >> 2) - 1640531527 + v5 )
     v5 = *s++;
   return result;
 }
@@ -4744,7 +4744,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_CMat_699848::renam
         do
         {
           v10 = *v8++;
-          v7 ^= (v7 << 6) + (v7 >> 2) - 1640531527 + v10;
+          v7 ^= (v7 << 6) + ((unsigned int)(v7) >> 2) - 1640531527 + v10;
         }
         while ( v8 != v6 );
         v30 = *((uint32_t *)self + 4) - 1;
@@ -4779,7 +4779,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_CMat_699848::renam
         do
         {
           v18 = *v17++;
-          v16 ^= (v16 << 6) + (v16 >> 2) - 1640531527 + v18;
+          v16 ^= (v16 << 6) + ((unsigned int)(v16) >> 2) - 1640531527 + v18;
         }
         while ( v17 != v6 );
         v15 = v16 & v30;
@@ -4958,7 +4958,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_b180ec::getId
     do
     {
       v7 = *v6++;
-      v2 ^= (v2 << 6) + (v2 >> 2) - 1640531527 + v7;
+      v2 ^= (v2 << 6) + ((unsigned int)(v2) >> 2) - 1640531527 + v7;
     }
     while ( v6 != v5 );
     v4 = v2 & (*((uint32_t *)self + 4) - 1);
@@ -5207,7 +5207,7 @@ unsigned int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_b180
     do
     {
       v5 = *v2++;
-      result ^= (result << 6) + (result >> 2) - 1640531527 + v5;
+      result ^= (result << 6) + ((unsigned int)(result) >> 2) - 1640531527 + v5;
     }
     while ( v2 != v3 );
   }
@@ -5231,7 +5231,7 @@ unsigned int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_b180
 
   s = *(const char **)(a2 + 20);
   v3 = &s[strlen(s)];
-  for ( result = 0; s != v3; result ^= (result << 6) + (result >> 2) - 1640531527 + v5 )
+  for ( result = 0; s != v3; result ^= (result << 6) + ((unsigned int)(result) >> 2) - 1640531527 + v5 )
     v5 = *s++;
   return result;
 }
@@ -5402,7 +5402,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_b180ec::renam
         do
         {
           v10 = *v8++;
-          v7 ^= (v7 << 6) + (v7 >> 2) - 1640531527 + v10;
+          v7 ^= (v7 << 6) + ((unsigned int)(v7) >> 2) - 1640531527 + v10;
         }
         while ( v8 != v6 );
         v30 = *((uint32_t *)self + 4) - 1;
@@ -5437,7 +5437,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_b180ec::renam
         do
         {
           v18 = *v17++;
-          v16 ^= (v16 << 6) + (v16 >> 2) - 1640531527 + v18;
+          v16 ^= (v16 << 6) + ((unsigned int)(v16) >> 2) - 1640531527 + v18;
         }
         while ( v17 != v6 );
         v15 = v16 & v30;
@@ -5770,7 +5770,7 @@ unsigned int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_43d1
     do
     {
       v5 = *v2++;
-      result ^= (result << 6) + (result >> 2) - 1640531527 + v5;
+      result ^= (result << 6) + ((unsigned int)(result) >> 2) - 1640531527 + v5;
     }
     while ( v2 != v3 );
   }
@@ -5794,7 +5794,7 @@ unsigned int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_43d1
 
   s = *(const char **)(a2 + 12);
   v3 = &s[strlen(s)];
-  for ( result = 0; s != v3; result ^= (result << 6) + (result >> 2) - 1640531527 + v5 )
+  for ( result = 0; s != v3; result ^= (result << 6) + ((unsigned int)(result) >> 2) - 1640531527 + v5 )
     v5 = *s++;
   return result;
 }
@@ -6074,7 +6074,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_43d1e3::renam
         do
         {
           v10 = *v8++;
-          v7 ^= (v7 << 6) + (v7 >> 2) - 1640531527 + v10;
+          v7 ^= (v7 << 6) + ((unsigned int)(v7) >> 2) - 1640531527 + v10;
         }
         while ( v8 != v6 );
         v30 = *((uint32_t *)self + 4) - 1;
@@ -6109,7 +6109,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_43d1e3::renam
         do
         {
           v18 = *v17++;
-          v16 ^= (v16 << 6) + (v16 >> 2) - 1640531527 + v18;
+          v16 ^= (v16 << 6) + ((unsigned int)(v16) >> 2) - 1640531527 + v18;
         }
         while ( v17 != v6 );
         v15 = v16 & v30;
@@ -6372,7 +6372,7 @@ unsigned int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb7
     do
     {
       v5 = *v2++;
-      result ^= (result << 6) + (result >> 2) - 1640531527 + v5;
+      result ^= (result << 6) + ((unsigned int)(result) >> 2) - 1640531527 + v5;
     }
     while ( v2 != v3 );
   }
@@ -6396,7 +6396,7 @@ unsigned int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb7
 
   s = *(const char **)(a2 + 16);
   v3 = &s[strlen(s)];
-  for ( result = 0; s != v3; result ^= (result << 6) + (result >> 2) - 1640531527 + v5 )
+  for ( result = 0; s != v3; result ^= (result << 6) + ((unsigned int)(result) >> 2) - 1640531527 + v5 )
     v5 = *s++;
   return result;
 }
@@ -6679,7 +6679,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb73e::renam
         do
         {
           v10 = *v8++;
-          v7 ^= (v7 << 6) + (v7 >> 2) - 1640531527 + v10;
+          v7 ^= (v7 << 6) + ((unsigned int)(v7) >> 2) - 1640531527 + v10;
         }
         while ( v8 != v6 );
         v30 = *((uint32_t *)self + 4) - 1;
@@ -6714,7 +6714,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb73e::renam
         do
         {
           v18 = *v17++;
-          v16 ^= (v16 << 6) + (v16 >> 2) - 1640531527 + v18;
+          v16 ^= (v16 << 6) + ((unsigned int)(v16) >> 2) - 1640531527 + v18;
         }
         while ( v17 != v6 );
         v15 = v16 & v30;
@@ -6968,7 +6968,7 @@ int glitch::core::detail::SIDedCollection_video_SShaderParameterDe_d5840b::inser
     do
     {
       v11 = *v10++;
-      v6 ^= (v6 << 6) + (v6 >> 2) - 1640531527 + v11;
+      v6 ^= (v6 << 6) + ((unsigned int)(v6) >> 2) - 1640531527 + v11;
     }
     while ( v10 != v9 );
     v8 = v6 & ((unsigned int)(uintptr_t)(*(self + 4)) - 1);
@@ -7151,7 +7151,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_233089::inser
     do
     {
       v11 = *v10++;
-      v6 ^= (v6 << 6) + (v6 >> 2) - 1640531527 + v11;
+      v6 ^= (v6 << 6) + ((unsigned int)(v6) >> 2) - 1640531527 + v11;
     }
     while ( v10 != v9 );
     v8 = v6 & ((unsigned int)(uintptr_t)(a1[4]) - 1);
@@ -7334,7 +7334,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_CMat_699848::inser
     do
     {
       v11 = *v10++;
-      v6 ^= (v6 << 6) + (v6 >> 2) - 1640531527 + v11;
+      v6 ^= (v6 << 6) + ((unsigned int)(v6) >> 2) - 1640531527 + v11;
     }
     while ( v10 != v9 );
     v8 = v6 & ((unsigned int)(uintptr_t)(a1[4]) - 1);
@@ -7517,7 +7517,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_b180ec::inser
     do
     {
       v11 = *v10++;
-      v6 ^= (v6 << 6) + (v6 >> 2) - 1640531527 + v11;
+      v6 ^= (v6 << 6) + ((unsigned int)(v6) >> 2) - 1640531527 + v11;
     }
     while ( v10 != v9 );
     v8 = v6 & ((unsigned int)(uintptr_t)(a1[4]) - 1);
@@ -7700,7 +7700,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_43d1e3::inser
     do
     {
       v11 = *v10++;
-      v6 ^= (v6 << 6) + (v6 >> 2) - 1640531527 + v11;
+      v6 ^= (v6 << 6) + ((unsigned int)(v6) >> 2) - 1640531527 + v11;
     }
     while ( v10 != v9 );
     v8 = v6 & ((unsigned int)(uintptr_t)(*(self + 4)) - 1);
@@ -7883,7 +7883,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb73e::inser
     do
     {
       v11 = *v10++;
-      v6 ^= (v6 << 6) + (v6 >> 2) - 1640531527 + v11;
+      v6 ^= (v6 << 6) + ((unsigned int)(v6) >> 2) - 1640531527 + v11;
     }
     while ( v10 != v9 );
     v8 = v6 & ((unsigned int)(uintptr_t)(*(self + 4)) - 1);
@@ -10254,7 +10254,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_scene_CPVS_4f75cf::getId
     do
     {
       v7 = *v6++;
-      v2 ^= (v2 << 6) + (v2 >> 2) - 1640531527 + v7;
+      v2 ^= (v2 << 6) + ((unsigned int)(v2) >> 2) - 1640531527 + v7;
     }
     while ( v6 != v5 );
     v4 = v2 & (*((uint32_t *)self + 4) - 1);
@@ -10503,7 +10503,7 @@ unsigned int glitch::core::detail::SIDedCollection_intrusive_ptr_scene_CPVS_4f75
     do
     {
       v5 = *v2++;
-      result ^= (result << 6) + (result >> 2) - 1640531527 + v5;
+      result ^= (result << 6) + ((unsigned int)(result) >> 2) - 1640531527 + v5;
     }
     while ( v2 != v3 );
   }
@@ -10527,7 +10527,7 @@ unsigned int glitch::core::detail::SIDedCollection_intrusive_ptr_scene_CPVS_4f75
 
   s = *(const char **)(a2 + 12);
   v3 = &s[strlen(s)];
-  for ( result = 0; s != v3; result ^= (result << 6) + (result >> 2) - 1640531527 + v5 )
+  for ( result = 0; s != v3; result ^= (result << 6) + ((unsigned int)(result) >> 2) - 1640531527 + v5 )
     v5 = *s++;
   return result;
 }
@@ -11055,7 +11055,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_scene_CPVS_4f75cf::inser
     do
     {
       v11 = *v10++;
-      v6 ^= (v6 << 6) + (v6 >> 2) - 1640531527 + v11;
+      v6 ^= (v6 << 6) + ((unsigned int)(v6) >> 2) - 1640531527 + v11;
     }
     while ( v10 != v9 );
     v8 = v6 & ((unsigned int)(uintptr_t)(a1[4]) - 1);

@@ -169,7 +169,7 @@ LABEL_12:
           {
             if ( (uint8_t)sub_9815E0(v8) != 0 )
             {
-              (*(void (**)(int *))(*(uint32_t *)v6 + 52))(v11);
+              (*(void (**)(int *, uint32_t))(*(uint32_t *)v6 + 52))(v11, (uint32_t)(uintptr_t)(v6));
               (*(void (**)(int *))(*v8 + 52))(v10);
               sub_62AB50(v10, v11, -12829496);
             }

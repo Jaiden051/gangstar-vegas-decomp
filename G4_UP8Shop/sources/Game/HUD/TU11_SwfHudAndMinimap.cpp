@@ -317,7 +317,7 @@ int sub_7F3D70(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, i
     {
       retaddr = &a8;
       savedregs = (int)(float)((float)((float)v13 + *(float *)(a1 + 140)) / *(float *)(a1 + 148));
-      (*(void (**)(void))(*(uint32_t *)v14 + 32))();
+      (*(void (**)(uint32_t))(*(uint32_t *)v14 + 32))((uint32_t)(uintptr_t)(v14));
     }
     *(uint32_t *)(a1 + 164) = a8;
     result = a12;
@@ -5592,7 +5592,7 @@ bool sub_7FA290(int a1, uint32_t *a2, int a3)
   v10 = v5;
   if ( v5 != nullptr )
     __sync_add_and_fetch((uint32_t *)((char *)v5 + *(uint32_t *)(*v5 - 16) + 4), 1u);
-  (*(void (**)(uint8_t *))(*(uint32_t *)a1 + 52))(v13);
+  (*(void (**)(uint8_t *, uint32_t))(*(uint32_t *)a1 + 52))(v13, (uint32_t)(uintptr_t)(a1));
   v8(&v11);
   if ( v10 != nullptr )
   {
@@ -8703,7 +8703,7 @@ int sub_7FE1B0(int a1, int16_t *a2)
                 {
                   if ( v15 != sub_8F0680(v19) )
                   {
-                    (*(void (**)(float *))(*(uint32_t *)v15 + 52))(v36);
+                    (*(void (**)(float *, uint32_t))(*(uint32_t *)v15 + 52))(v36, (uint32_t)(uintptr_t)(v15));
                     v20 = v36[0] - v33;
                     v21 = v36[1] - v34;
                     v22 = (float)(v21 * v21) + (float)(v20 * v20);
@@ -8716,7 +8716,7 @@ int sub_7FE1B0(int a1, int16_t *a2)
                     }
                     if ( (float)((float)(v21 * v30) + (float)(v20 * v31)) >= 0.0 )
                     {
-                      (*(void (**)(float *))(*(uint32_t *)v15 + 52))(&v37);
+                      (*(void (**)(float *, uint32_t))(*(uint32_t *)v15 + 52))(&v37, (uint32_t)(uintptr_t)(v15));
                       v25 = (float)(v37 - v33) * (float)(v37 - v33);
                       if ( v32 > (float)((float)((float)((float)(v38 - v34) * (float)(v38 - v34)) + v25)
                                        + (float)((float)(v39 - v35) * (float)(v39 - v35))) )
@@ -8922,7 +8922,7 @@ long double sub_7FED40(int a1, unsigned int a2, unsigned int *a3, float *a4)
     v4 = (int *)(&dword_20D63A0);
   v5 = sub_787DC0((int)(uintptr_t)(v4), a2);
   obj = (void *)sub_8F0680(v6);
-  (*(void (**)(float *))(*(uint32_t *)obj + 52))(&v22);
+  (*(void (**)(float *, uint32_t))(*(uint32_t *)obj + 52))(&v22, (uint32_t)(uintptr_t)(obj));
   v7 = *(uint32_t *)(v5 + 4);
   v20 = 999999733760.0;
   if ( (unsigned int)(*(uint32_t *)(v5 + 8) - v7) >> 2 != 0 )
@@ -17399,7 +17399,7 @@ uint32_t * sub_80C1A0(int a1, int a2, int a3)
       else
       {
         obj = (void *)sub_8F0680(v7);
-        (*(void (**)(uint32_t *))(*(uint32_t *)obj + 52))(v17);
+        (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)obj + 52))(v17, (uint32_t)(uintptr_t)(obj));
       }
       v16[0] = a2;
       v16[1] = a3;
@@ -17560,7 +17560,7 @@ LABEL_7:
           else
           {
             obj = (void *)sub_8F0680((uint8_t)byte_20D4E64);
-            (*(void (**)(uint32_t *))(*(uint32_t *)obj + 52))(v22);
+            (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)obj + 52))(v22, (uint32_t)(uintptr_t)(obj));
           }
           v21[0] = v20;
           v21[1] = v19;
@@ -18093,7 +18093,7 @@ LABEL_6:
     return;
   }
   v4 = sub_8F0680(v2);
-  (*(void (**)(float *))(*(uint32_t *)v4 + 52))(&v15);
+  (*(void (**)(float *, uint32_t))(*(uint32_t *)v4 + 52))(&v15, (uint32_t)(uintptr_t)(v4));
   (*(void (**)(float *))(**(uint32_t **)(a1 + 104) + 52))(&v12);
   v6 = fsqrt(
          (float)((float)((float)(v13 - v16) * (float)(v13 - v16)) + (float)((float)(v12 - v15) * (float)(v12 - v15)))
@@ -24763,7 +24763,7 @@ LABEL_17:
 LABEL_18:
       v11 = strlen(v5);
       v12 = &v5[v11];
-      for ( i = 0; v5 != v12; i ^= (i << 6) + (i >> 2) - 1640531527 + v14 )
+      for ( i = 0; v5 != v12; i ^= (i << 6) + ((unsigned int)(i) >> 2) - 1640531527 + v14 )
         v14 = *v5++;
       v15 = (int *)v18[7];
       result = -1;
@@ -25238,7 +25238,7 @@ LABEL_27:
     sub_7F5A60(v22, v70);
 LABEL_28:
     v23 = &v14[strlen(v14)];
-    for ( i = 0; v14 != v23; i ^= (i << 6) + (i >> 2) - 1640531527 + v25 )
+    for ( i = 0; v14 != v23; i ^= (i << 6) + ((unsigned int)(i) >> 2) - 1640531527 + v25 )
       v25 = *v14++;
     v26 = (int *)v60[7];
     v27 = v60 + 6;

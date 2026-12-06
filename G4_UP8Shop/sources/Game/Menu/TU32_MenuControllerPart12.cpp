@@ -1399,7 +1399,7 @@ float * sub_C127C0(float *a1, int a2)
   if ( v2 != 0 )
   {
     v14 = G4_VCALL<int>(a2, 168);
-    v3 = (float *)(*(int (**)(void))(*(uint32_t *)v14 + 72))();
+    v3 = (float *)(*(int (**)(uint32_t))(*(uint32_t *)v14 + 72))((uint32_t)(uintptr_t)(v14));
   }
   v5 = -v3[2];
   v6 = -v3[1];
@@ -1515,7 +1515,7 @@ float * sub_C12A20(float *a1, int a2)
   if ( v2 != 0 )
   {
     v13 = G4_VCALL<int>(a2, 168);
-    v3 = (int *)(*(int (**)(void))(*(uint32_t *)v13 + 72))();
+    v3 = (int *)(*(int (**)(uint32_t))(*(uint32_t *)v13 + 72))((uint32_t)(uintptr_t)(v13));
   }
   v5 = -*((float *)v3 + 5);
   *a1 = -*((float *)v3 + 4);
@@ -1559,7 +1559,7 @@ float * sub_C12B10(float *a1, int a2)
   if ( v2 != 0 )
   {
     v13 = G4_VCALL<int>(a2, 168);
-    v3 = (float *)(*(int (**)(void))(*(uint32_t *)v13 + 72))();
+    v3 = (float *)(*(int (**)(uint32_t))(*(uint32_t *)v13 + 72))((uint32_t)(uintptr_t)(v13));
   }
   v5 = -v3[1];
   *a1 = -*v3;
@@ -1604,7 +1604,7 @@ float * sub_C12C00(float *a1, int a2)
   if ( v2 != 0 )
   {
     v14 = G4_VCALL<int>(a2, 168);
-    v3 = (float *)(*(int (**)(void))(*(uint32_t *)v14 + 72))();
+    v3 = (float *)(*(int (**)(uint32_t))(*(uint32_t *)v14 + 72))((uint32_t)(uintptr_t)(v14));
   }
   v5 = -v3[6];
   v6 = -v3[5];
@@ -3163,7 +3163,7 @@ unsigned int sub_C14BB0(int a1, char a2, int a3)
       result = G4_VCALL<int>(a1, 160);
       if ( v5 >= result )
         return result;
-      (*(void (**)(glitch::video::CMaterial::Self **))(*(uint32_t *)a1 + 156))(&v159);
+      (*(void (**)(glitch::video::CMaterial::Self **, int, int))(*(uint32_t *)a1 + 156))(&v159, a1, v5);
       if ( v159 != nullptr )
         break;
 LABEL_36:
@@ -3682,7 +3682,7 @@ int sub_C15940(int a1)
   v2 = 0;
   if ( (uint8_t)sub_804A50(v1) != 0 )
     v2 = *(uint8_t *)(a1 + 60) ^ 1;
-  v3 = (*(int (**)(void))(*(uint32_t *)a1 + 168))();
+  v3 = G4_VCALL<int>(a1, 168);
   if ( *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 327) != 0 )
     sub_C14BB0(v3, v2, a1);
   if ( G4_VCALL<int>(a1, 168) != 0 )
@@ -4634,7 +4634,7 @@ int sub_C16C90(int a1)
       if ( byte_20D4E64 == 0 )
         v3 = (uint32_t *)(&unk_20D4E60);
       v4 = sub_974E20(v3);
-      (*(void (**)(float *))(*(uint32_t *)v1 + 52))(&v17);
+      (*(void (**)(float *, uint32_t))(*(uint32_t *)v1 + 52))(&v17, (uint32_t)(uintptr_t)(v1));
       v5 = *(uint32_t *)v4;
       if ( (*(uint8_t *)(v4 + 245) & 8) != 0 )
       {
@@ -5943,7 +5943,7 @@ int sub_C18D50(float *a1)
   if ( v1 == -1 )
   {
     *((uint32_t *)a1 + 107) = dword_20DDD80;
-    (*(void (**)(uint32_t *))(*(uint32_t *)a1 + 52))(v9);
+    (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)a1 + 52))(v9, (uint32_t)(uintptr_t)(a1));
     a1[108] = *(float *)v9;
     a1[109] = *(float *)&v9[1];
     a1[110] = *(float *)&v9[2];
@@ -5961,8 +5961,8 @@ int sub_C18D50(float *a1)
   if ( v2 >= v3 )
   {
     v6 = sub_8F0680();
-    (*(void (**)(uint8_t *))(*(uint32_t *)v6 + 52))(v10);
-    (*(void (**)(float *))(*(uint32_t *)a1 + 52))(&v11);
+    (*(void (**)(uint8_t *, uint32_t))(*(uint32_t *)v6 + 52))(v10, (uint32_t)(uintptr_t)(v6));
+    (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(&v11, (uint32_t)(uintptr_t)(a1));
     v7 = (float)((float)((float)(a1[109] - v12) * (float)(a1[109] - v12))
                + (float)((float)(a1[108] - v11) * (float)(a1[108] - v11)))
        + (float)((float)(a1[110] - v13) * (float)(a1[110] - v13));
@@ -7841,7 +7841,7 @@ int sub_C1B7F0(uint32_t *a1, int a2, int a3)
       v13 = v43;
       do
       {
-        (*(void (**)(glitch::video::CMaterial::Self **))(*(uint32_t *)v13 + 156))(v44);
+        (*(void (**)(glitch::video::CMaterial::Self **, int, int))(*(uint32_t *)v13 + 156))(v44, v13, v12);
         if ( v44[0] != nullptr )
         {
           ParameterID = glitch::video::CMaterialRenderer::getParameterID(

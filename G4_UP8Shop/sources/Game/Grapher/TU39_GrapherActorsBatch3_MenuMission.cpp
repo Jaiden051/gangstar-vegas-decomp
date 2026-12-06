@@ -8466,11 +8466,11 @@ LABEL_30:
     }
 LABEL_33:
     (*(void (**)(float *, uint32_t *))(*i + 52))(&v83, i);
-    (*(void (**)(float *))(*(uint32_t *)v4 + 52))(&v80);
+    (*(void (**)(float *, uint32_t))(*(uint32_t *)v4 + 52))(&v80, (uint32_t)(uintptr_t)(v4));
     v78 = fsqrt(
             (float)((float)((float)(v81 - v84) * (float)(v81 - v84)) + (float)((float)(v80 - v83) * (float)(v80 - v83)))
           + (float)((float)(v82 - v85) * (float)(v82 - v85)));
-    (*(void (**)(float *))(*(uint32_t *)v4 + 52))(v88);
+    (*(void (**)(float *, uint32_t))(*(uint32_t *)v4 + 52))(v88, (uint32_t)(uintptr_t)(v4));
     (*(void (**)(float *))(*i + 52))(v87);
     v20 = v87[0] - v88[0];
     v21 = v87[1] - v88[1];
@@ -8890,7 +8890,7 @@ int sub_C3A700_eac3a700(int a1, int a2, grapher::ActorContext::Self *a3)
   if ( obj != nullptr && v67 != nullptr )
   {
     v61 = v5;
-    (*(void (**)(float *))(*(uint32_t *)obj + 52))(&v71);
+    (*(void (**)(float *, uint32_t))(*(uint32_t *)obj + 52))(&v71, (uint32_t)(uintptr_t)(obj));
     (*(void (**)(float *))(*v67 + 52))(&v74);
     Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)v3, 2);
     v70 = (int)(uintptr_t)(sub_837200(v3, Variable, v4));
@@ -10074,7 +10074,7 @@ LABEL_76:
       v6 = v56[2];
       if ( v6 == 0 )
         goto LABEL_16;
-      (*(void (**)(float *))(*(uint32_t *)v6 + 52))(&v60);
+      (*(void (**)(float *, uint32_t))(*(uint32_t *)v6 + 52))(&v60, (uint32_t)(uintptr_t)(v6));
       v7 = -v61;
       v8 = -v60;
       v9 = (float)(v7 * v7) + (float)(v8 * v8);
@@ -11884,7 +11884,7 @@ LABEL_165:
       if ( v91 == 0 )
         goto LABEL_69;
       v95 = nullptr;
-      (*(void (**)(uint8_t *))(*(uint32_t *)v91 + 52))(v105);
+      (*(void (**)(uint8_t *, uint32_t))(*(uint32_t *)v91 + 52))(v105, (uint32_t)(uintptr_t)(v91));
       if ( byte_20D4B60 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60) != 0 )
       {
         sub_7B3590(v46, &dword_20D4B80, v91, v64);

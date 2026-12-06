@@ -2515,7 +2515,7 @@ glitch::collada::ps::CParticleSystem::Self *glitch::collada::ps::CParticleSystem
   int v2;
   glitch::collada::ps::CParticleSystem::Self *result;
 
-  glitch::collada::ps::CParticleSystemGenerationModel::Construct(self, a2 + 1);
+  glitch::collada::ps::CParticleSystemGenerationModel::Construct((glitch::collada::ps::CParticleSystemGenerationModel::Self *)self, a2 + 1);
   glitch::collada::ps::CParticleSystemEmitterModel::Construct(
     (glitch::collada::ps::CParticleSystemEmitterModel::Self *)((char *)self + 44),
     a2 + 3);
@@ -2568,7 +2568,7 @@ void (**glitch::collada::ps::CParticleSystem::Construct(
         glitch::collada::ps::CParticleSystem::Self *self))(glitch::collada::ps::CParticleSystem::Self *__hidden self)
 {
   glitch::collada::ps::IParticleContext::Construct((glitch::collada::ps::CParticleSystem::Self *)((char *)self + 656));
-  glitch::collada::ps::CParticleSystemGenerationModel::Construct(self, (int *)((uint32_t)(uintptr_t)&off_20701A4));
+  glitch::collada::ps::CParticleSystemGenerationModel::Construct((glitch::collada::ps::CParticleSystemGenerationModel::Self *)self, (int *)((uint32_t)(uintptr_t)&off_20701A4));
   glitch::collada::ps::CParticleSystemEmitterModel::Construct(
     (glitch::collada::ps::CParticleSystemEmitterModel::Self *)((char *)self + 44),
     (int *)((uint32_t)(uintptr_t)&off_20701AC));
@@ -30817,3 +30817,17 @@ int glitch::collada::CMeshSceneNode::Construct(glitch::IObject::Self *a1, int *a
 }
 
 
+
+// Hand port of x86 0xd1d200 _ZN6glitch7collada2ps10CBoxDomainC2EPfS3_S3_
+glitch::collada::ps::CBoxDomain::Self *glitch::collada::ps::CBoxDomain::Construct(
+        glitch::collada::ps::CBoxDomain::Self *self, float *a2, float *a3, float *a4)
+{
+  uint32_t *p = (uint32_t *)self;
+  p[0] = (uint32_t)(uintptr_t)&off_20706C8;
+  p[1] = (uint32_t)(uintptr_t)a2;
+  p[2] = (uint32_t)(uintptr_t)a3;
+  p[3] = (uint32_t)(uintptr_t)a4;
+  for (int i = 4; i <= 24; ++i) p[i] = 0;
+  glitch::collada::ps::CBoxDomain::update(self);
+  return self;
+}

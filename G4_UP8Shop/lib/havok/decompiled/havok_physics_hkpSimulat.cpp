@@ -1440,7 +1440,7 @@ LABEL_3:
         v127 = v8;
         hkAgentNnMachine_InvalidateTimInAgent(v110, (uint32_t *)a4);
         v9 = (void (*)(uint32_t *, int, int, float **))a5;
-        if ( ((uint8_t)(uintptr_t)(a5) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(a5) )
           v9 = *(void (**)(uint32_t *, int, int, float **))&a5[*v109 - 1];
         v9(v109, v110, a4, &v126);
         if ( a7 != 1 || v126 == v128 )
@@ -1621,7 +1621,7 @@ g4_m128_lane<float>(v35, 0) = fmaxf((float)(v31 - (float)(v33 * 0.05f)) * v23, 0
           *(float *)(v7 + 300) = v57;
           hkAgentNnMachine_InvalidateTimInAgent(v110, (uint32_t *)a4);
           v58 = (void (*)(uint32_t *, int, int, float **))a5;
-          if ( ((uint8_t)(uintptr_t)(a5) & 1) != 0 )
+          if ( G4_PMF_IS_VIRTUAL(a5) )
             v58 = *(void (**)(uint32_t *, int, int, float **))&a5[*v109 - 1];
           v58(v109, v110, a4, &v126);
 g4_m128_raw(v59) = HIDWORD(v108);
@@ -1685,7 +1685,7 @@ g4_m128_raw(v59) = HIDWORD(v108);
           *(float *)(v7 + 300) = v79;
           hkAgentNnMachine_InvalidateTimInAgent(v110, (uint32_t *)a4);
           v80 = (void (*)(uint32_t *, int, int, float **))a5;
-          if ( ((uint8_t)(uintptr_t)(a5) & 1) != 0 )
+          if ( G4_PMF_IS_VIRTUAL(a5) )
             v80 = *(void (**)(uint32_t *, int, int, float **))&a5[*v109 - 1];
           v80(v109, v110, a4, &v126);
           v124[0] = (float)((float)((float)(v106 * v123[2]) - (float)(v101 * v123[1])) + (float)(v102 * v123[3]))
@@ -1718,7 +1718,7 @@ g4_m128_raw(v59) = HIDWORD(v108);
           *(float *)(v7 + 300) = v90;
           hkAgentNnMachine_InvalidateTimInAgent(v110, (uint32_t *)a4);
           v91 = (void (*)(uint32_t *, int, int, float **))a5;
-          if ( ((uint8_t)(uintptr_t)(a5) & 1) != 0 )
+          if ( G4_PMF_IS_VIRTUAL(a5) )
             v91 = *(void (**)(uint32_t *, int, int, float **))&a5[*v109 - 1];
           v91(v109, v110, a4, &v126);
           *(uint32_t *)(a4 + 12) = v95;
@@ -1727,7 +1727,7 @@ g4_m128_raw(v59) = HIDWORD(v108);
           G4_VCALL<void>(v7 + 224, 76, v125);
           hkAgentNnMachine_InvalidateTimInAgent(v110, (uint32_t *)a4);
           v92 = (void (*)(uint32_t *, int, int, float **))a5;
-          if ( ((uint8_t)(uintptr_t)(a5) & 1) != 0 )
+          if ( G4_PMF_IS_VIRTUAL(a5) )
             v92 = *(void (**)(uint32_t *, int, int, float **))&a5[*v109 - 1];
           v92(v109, v110, a4, &v126);
           if ( hkOutOfMemoryState[0] == 1 )

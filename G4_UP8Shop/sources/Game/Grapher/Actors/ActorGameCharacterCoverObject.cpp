@@ -332,13 +332,13 @@ int sub_C681F0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self
             {
 LABEL_46:
               sub_9239B0((int)(uintptr_t)(v5), v34);
-              (*(void (**)(float *))(*(uint32_t *)v34 + 52))(&v55);
+              (*(void (**)(float *, uint32_t))(*(uint32_t *)v34 + 52))(&v55, (uint32_t)(uintptr_t)(v34));
               (*(void (**)(float *))(*v5 + 52))(&v52);
               if ( (float)((float)((float)((float)(v53 - v56) * (float)(v53 - v56))
                                  + (float)((float)(v52 - v55) * (float)(v52 - v55)))
                          + (float)((float)(v54 - v57) * (float)(v54 - v57))) > 10000.0 )
               {
-                (*(void (**)(float *))(*(uint32_t *)v34 + 52))(v58);
+                (*(void (**)(float *, uint32_t))(*(uint32_t *)v34 + 52))(v58, (uint32_t)(uintptr_t)(v34));
                 sub_9B4460((int)(uintptr_t)(v5), v58, 0, 100, 0, 3);
               }
             }

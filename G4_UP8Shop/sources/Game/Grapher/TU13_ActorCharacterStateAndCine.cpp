@@ -7794,8 +7794,8 @@ LABEL_8:
           Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 2);
           if ( (uint8_t)sub_837730((int)(uintptr_t)(a1), Variable, a3, v15, v16, v17, v18, v19, v21, v22) != 0 )
           {
-            (*(void (**)(float *))(*(uint32_t *)v4 + 52))(v24);
-            (*(void (**)(int *))(*(uint32_t *)v20 + 52))(&v21);
+            (*(void (**)(float *, uint32_t))(*(uint32_t *)v4 + 52))(v24, (uint32_t)(uintptr_t)(v4));
+            (*(void (**)(int *, uint32_t))(*(uint32_t *)v20 + 52))(&v21, (uint32_t)(uintptr_t)(v20));
             v9 = *(float *)&v21 - v24[0];
             v10 = *(float *)&v22 - v24[1];
             v11 = v23 - v24[2];
@@ -7815,7 +7815,7 @@ LABEL_8:
           }
           else
           {
-            (*(void (**)(uint8_t *))(*(uint32_t *)v20 + 52))(v25);
+            (*(void (**)(uint8_t *, uint32_t))(*(uint32_t *)v20 + 52))(v25, (uint32_t)(uintptr_t)(v20));
             sub_980500(v4, v25);
           }
         }
@@ -8873,7 +8873,7 @@ LABEL_30:
         goto LABEL_31;
     }
     v40 = nullptr;
-    (*(void (**)(uint8_t *))(*(uint32_t *)v7 + 52))(v42);
+    (*(void (**)(uint8_t *, uint32_t))(*(uint32_t *)v7 + 52))(v42, (uint32_t)(uintptr_t)(v7));
     if ( byte_20D4B60 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60) != 0 )
     {
       sub_7B3590(v24, &dword_20D4B80, v7);
