@@ -6223,7 +6223,7 @@ LABEL_86:
           *(uint32_t *)(v56 + 4) = v57 | (uint16_t)(v58 + 1);
         }
         v59 = hkTypeManager::Type::getTupleSize(v52);
-        sub_18BDF90(v59);
+        sub_18BDF90(a2, (uint32_t *)&v177, v59);
         v60 = (uint32_t *)v177;
         if ( (uint32_t)v177 != 0 )
           goto LABEL_82;
@@ -6490,7 +6490,7 @@ LABEL_140:
         v72[1] = v73 | (uint16_t)(v74 + 1);
       }
       G4_VCALL<void>(v72, 20, v127);
-      sub_18BDF90(v127);
+      sub_18BDF90(a2, (uint32_t *)&v159, v127);
       v60 = v159;
       if ( v159 == nullptr )
         goto LABEL_84;
@@ -6932,7 +6932,10 @@ int sub_18BDF90(int a1, uint32_t *a2, int a3)
   _g4_t_v210 &v210 = *reinterpret_cast<_g4_t_v210 *>(_g4_sf + 212u);
 
   v207 = (hkArrayUtil::Self *)&a3;
-  result = G4_VCALL<int>(*a2, 8, v123, v124, v125, v126, v127, v128, v129, v131, v132, v133, a2, a3, v140, v149, a1, v162, v170, v171, v176, v177, v178, v179, v180, v181, v182, v183, v184, v185, v186, v187, v188, v189, v190, v191, v192, v193, v194, v195, v196, v197, v198, v199, v200, v201, v202, v203, v204, v205, v206);
+  v137 = reinterpret_cast<_g4_t_v137>(a2);
+  v138 = a3;
+  *reinterpret_cast<int *>(_g4_sf + 60u) = a1;
+  result = G4_VCALL<int>(*a2, 8);
   switch ( *(uint32_t *)result )
   {
     case 2:
@@ -7390,7 +7393,7 @@ LABEL_88:
               || **(uint32_t **)(v60 + 4) == 3
               && (((v61 = *(uint32_t *)(v60 + 8)) & 0xFFFFFFF7) == 4 || v61 == 8 || v61 == 16) )
             {
-              sub_18BDF90(v138);
+              sub_18BDF90(a1, (uint32_t *)&v177, v138);
               v57 = v177;
             }
             else
@@ -7411,7 +7414,7 @@ LABEL_88:
                     *(uint32_t *)(v63 + 4) = v64 | (uint16_t)(v65 + 1);
                   }
                   TupleSize = hkTypeManager::Type::getTupleSize(v167);
-                  sub_18BDF90(TupleSize);
+                  sub_18BDF90(a1, (uint32_t *)&v180, TupleSize);
                   v67 = (uint32_t *)v180;
                   if ( v180 != 0 )
                   {
@@ -7642,7 +7645,7 @@ LABEL_88:
             v82[1] = v83 | (uint16_t)(v84 + 1);
           }
           G4_VCALL<void>(v82, 20, v79);
-          sub_18BDF90(v79);
+          sub_18BDF90(a1, (uint32_t *)&v189, v79);
           v85 = (uint32_t *)v189;
           if ( v189 != 0 )
           {
