@@ -19659,6 +19659,8 @@ uint32_t * sub_8F5CD0(uint32_t *a1, int a2)
   int v3;
 
   result = a1;
+  if ( a2 == 0 )
+    a2 = sub_8F0680(0);
   *a1 = *(uint32_t *)(a2 + 5448);
   v3 = *(uint32_t *)(a2 + 5452);
   a1[1] = v3;
