@@ -4126,7 +4126,7 @@ int hkSerializeUtil::isLoadable(hkSerializeUtil::Self *self)
   v1 = (hkStreamReader::Self *)(self);
   if ( self == nullptr )
     return 0;
-  (*(void (**)(char *))(*(uint32_t *)self + 20))(&v11);
+  (*(void (**)(char *, uint32_t))(*(uint32_t *)self + 20))(&v11, (uint32_t)(uintptr_t)self);
   if ( v11 == 0 )
     return 0;
   hkTagfileReader::detectFormat((hkTagfileReader::Self *)&v10, v1);
@@ -4751,7 +4751,7 @@ int hkSerializeUtil::load(hkDataWorld::Self *a1, hkStringPtr::Self *a2, char a3,
     goto LABEL_17;
   }
   v29 = a2;
-  (*(void (**)(char *))(*(uint32_t *)a1 + 20))(v31);
+  (*(void (**)(char *, uint32_t))(*(uint32_t *)a1 + 20))(v31, (uint32_t)(uintptr_t)a1);
   v6 = v29;
   if ( v31[0] == 0 )
   {
@@ -5114,7 +5114,7 @@ int hkSerializeUtil::loadOnHeap(int a1, hkSerializeUtil::LoadOptions::Self *a2, 
     goto LABEL_16;
   }
   v43 = a2;
-  (*(void (**)(bool *))(*(uint32_t *)a1 + 20))(&v46);
+  (*(void (**)(bool *, uint32_t))(*(uint32_t *)a1 + 20))(&v46, (uint32_t)(uintptr_t)a1);
   v6 = v43;
   if ( !v46 )
   {

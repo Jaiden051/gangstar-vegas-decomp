@@ -3092,7 +3092,7 @@ hkBufferedStreamReader::Self * hkBufferedStreamReader::isOk(hkBufferedStreamRead
   result = self;
   if ( *(uint32_t *)(a2 + 20) == *(uint32_t *)(a2 + 24) )
   {
-    (*(void (**)(uint8_t *))(**(uint32_t **)(a2 + 8) + 20))(v3);
+    (*(void (**)(uint8_t *, uint32_t))(**(uint32_t **)(a2 + 8) + 20))(v3, *(uint32_t *)(a2 + 8));
     *(uint8_t *)self = v3[0] != 0;
     return self;
   }
@@ -3210,7 +3210,7 @@ LABEL_2:
     v9 = *((uint32_t *)self + 7);
     v12 = *((uint32_t *)self + 4);
     v13 = *((uint32_t *)self + 2);
-    (*(void (**)(uint8_t *))(*(uint32_t *)v13 + 20))(v16);
+    (*(void (**)(uint8_t *, uint32_t))(*(uint32_t *)v13 + 20))(v16, (uint32_t)(uintptr_t)v13);
     if ( v16[0] != 0 && v9 != 0 )
     {
       v10 = v13;
@@ -3289,7 +3289,7 @@ LABEL_10:
       v6 = *((uint32_t *)self + 7);
       v11 = *((uint32_t *)self + 4);
       v12 = *((uint32_t *)self + 2);
-      (*(void (**)(uint8_t *))(*(uint32_t *)v12 + 20))(v14);
+      (*(void (**)(uint8_t *, uint32_t))(*(uint32_t *)v12 + 20))(v14, (uint32_t)(uintptr_t)v12);
       if ( v14[0] == 0 || v6 == 0 )
         return v10;
       v5 = 0;
@@ -3382,7 +3382,7 @@ int hkBufferedStreamReader::peek(hkBufferedStreamReader::Self *self, hkMemUtil::
     v18 = v8;
     v9 = 0;
     v15 = *((uint32_t *)self + 2);
-    (*(void (**)(char *))(*(uint32_t *)v15 + 20))(v20);
+    (*(void (**)(char *, uint32_t))(*(uint32_t *)v15 + 20))(v20, (uint32_t)(uintptr_t)v15);
     if ( v20[0] != 0 )
     {
       v10 = v3 - v18;
