@@ -92914,7 +92914,6 @@ inline void sub_B6C1B0() { ::sub_B6C1B0(g4_arg_cast<int *>(0), g4_arg_cast<uint3
 template <typename A1, typename A2> inline char * sub_B6C890(A1 a1, A2 a2) { return ::sub_B6C890(g4_arg_cast<int>(a1), g4_arg_cast<char **>(a2), g4_arg_cast<int>(0)); }
 template <typename A1> inline uint32_t * sub_B7CE80(A1 a1) { return ::sub_B7CE80(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<glf::Self *>(0)); }
 template <typename A1> inline uint32_t * sub_B80300(A1 a1) { return ::sub_B80300(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t **>(0), g4_arg_cast<int>(0), g4_arg_cast<unsigned int>(0), g4_arg_cast<int>(0)); }
-template <typename A1> inline void sub_C09F40(A1 a1) { ::sub_C09F40(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<std::map<int,int> *>(0), g4_arg_cast<int>(0)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_C10EC0(A1 a1) { return ::sub_C10EC0(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int64_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int whirlpool_block(A1 a1, A2 a2, A3 a3) { return ::whirlpool_block(g4_arg_cast<int64_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 namespace Json { namespace Value {

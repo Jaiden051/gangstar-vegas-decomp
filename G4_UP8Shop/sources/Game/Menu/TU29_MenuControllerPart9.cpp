@@ -4968,25 +4968,25 @@ LABEL_23:
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v111), "per_mission", (int)(uintptr_t)(&v103));
       Json::Value::Construct((Json::Value::Self *)v131, (const Json::Value::Self *)v130);
       if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v131, (char **)(&v111)) != 0 )
-        sub_C09F40(&v111);
+        sub_C09F40((Json::Value::Self *)v131, (std::map<int,int> *)(a1 + 240), (int)(uintptr_t)(&v111));
       Json::Value::Destroy((Json::Value::Self *)v131);
       g4_std::string::Destroy(&v111);
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v112), "daily", (int)(uintptr_t)(&v103) + 1);
       Json::Value::Construct((Json::Value::Self *)v132, (const Json::Value::Self *)v130);
       if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v132, (char **)(&v112)) != 0 )
-        sub_C09F40(&v112);
+        sub_C09F40((Json::Value::Self *)v132, (std::map<int,int> *)(a1 + 264), (int)(uintptr_t)(&v112));
       Json::Value::Destroy((Json::Value::Self *)v132);
       g4_std::string::Destroy(&v112);
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v113), "iap", (int)(uintptr_t)(&v103) + 2);
       Json::Value::Construct((Json::Value::Self *)v133, (const Json::Value::Self *)v130);
       if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v133, (char **)(&v113)) != 0 )
-        sub_C09F40(&v113);
+        sub_C09F40((Json::Value::Self *)v133, (std::map<int,int> *)(a1 + 288), (int)(uintptr_t)(&v113));
       Json::Value::Destroy((Json::Value::Self *)v133);
       g4_std::string::Destroy(&v113);
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v114), "missionRespectPercent", (int)(uintptr_t)(&v103) + 3);
       Json::Value::Construct((Json::Value::Self *)v134, (const Json::Value::Self *)v130);
       if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v134, (char **)(&v114)) != 0 )
-        sub_C09F40(&v114);
+        sub_C09F40((Json::Value::Self *)v134, (std::map<int,int> *)(a1 + 312), (int)(uintptr_t)(&v114));
       Json::Value::Destroy((Json::Value::Self *)v134);
       g4_std::string::Destroy(&v114);
     }
