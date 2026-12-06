@@ -11028,7 +11028,7 @@ int hkCachedHashMap_hkStringMapOperations_hk_f0f344::insert(hkCachedHashMap<hkSt
     v16 = 0;
   }
   v8 = *((uint32_t *)self + 2);
-  if ( 2 * *((uint32_t *)self + 1) > v8 )
+  if ( (int32_t)(2 * *((uint32_t *)self + 1)) > (int32_t)v8 )
   {
     hkCachedHashMap_hkStringMapOperations_hk_f0f344::resizeTable(self, 2 * v8 + 2);
     v8 = *((uint32_t *)self + 2);
@@ -11264,7 +11264,7 @@ int hkCachedHashMap_hkStringMapOperations_hk_f0f344::findOrInsertKey(hkCachedHas
   int v14;
 
   v3 = *((uint32_t *)self + 2);
-  if ( 2 * *((uint32_t *)self + 1) > v3 )
+  if ( (int32_t)(2 * *((uint32_t *)self + 1)) > (int32_t)v3 )
   {
     hkCachedHashMap_hkStringMapOperations_hk_f0f344::resizeTable(self, 2 * v3 + 2);
     v3 = *((uint32_t *)self + 2);
