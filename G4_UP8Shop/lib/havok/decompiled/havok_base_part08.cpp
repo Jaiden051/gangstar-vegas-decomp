@@ -2903,15 +2903,8 @@ hkIstream::Self * hkIstream::isOk(hkIstream::Self *self, int a2)
   v3 = *(uint32_t *)(a2 + 8);
   if ( v3 != 0 )
   {
-    (*(void (**)(hkIstream::Self *, int, int, hkIstream::Self *, int, int, int))(*(uint32_t *)v3 + 20))(
-      self,
-      v3,
-      v4,
-      self,
-      v6,
-      v7,
-      v8);
-    return (hkIstream::Self *)v5;
+    (*(void (**)(hkIstream::Self *, int))(*(uint32_t *)v3 + 20))(self, v3);
+    return self;
   }
   else
   {

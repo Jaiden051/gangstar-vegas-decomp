@@ -14894,7 +14894,7 @@ hkXmlParser::Self * hkXmlParser::nextNode(hkXmlParser::Self *self, hkXmlParser::
     goto LABEL_3;
   }
   *(uint32_t *)v69 = 0;
-  hkIstream::isOk((hkIstream::Self *)v93);
+  hkIstream::isOk((hkIstream::Self *)v93, (int)(uintptr_t)v96);
   if ( v93[0] == 0 )
   {
     hkStringPtr::opAssign((hkStringPtr::Self *)(v68 + 5), (hkString::Self *)"End of stream");
@@ -14910,7 +14910,7 @@ hkXmlParser::Self * hkXmlParser::nextNode(hkXmlParser::Self *self, hkXmlParser::
     while ( 1 )
     {
 LABEL_6:
-      v87 = G4_VCALL<int>(i, 32, &v104, &dword_20);
+      v87 = G4_VCALL<int>(i, 32, &v104, 32);
       if ( v87 == 0 )
       {
 LABEL_79:
