@@ -2799,7 +2799,7 @@ int sub_C08240(int a1)
         if ( (unsigned int)(*(uint32_t *)(a1 + 208) - v9) <= 7 )
         {
           v17 = v5;
-          sub_C05D60();
+          sub_C05D60(a1 + 204, 2u);
           v9 = *(uint32_t *)(a1 + 204);
           v5 = v17;
         }
@@ -2820,7 +2820,7 @@ int sub_C08240(int a1)
           if ( (unsigned int)(*(uint32_t *)(a1 + 208) - v11) <= 0xF )
           {
             v19 = v5;
-            sub_C05D60();
+            sub_C05D60(a1 + 204, 4u);
             v11 = *(uint32_t *)(a1 + 204);
             v5 = v19;
           }
@@ -2839,7 +2839,7 @@ int sub_C08240(int a1)
           if ( (unsigned int)(*(uint32_t *)(a1 + 208) - v10) <= 0xB )
           {
             v18 = v5;
-            sub_C05D60();
+            sub_C05D60(a1 + 204, 3u);
             v10 = *(uint32_t *)(a1 + 204);
             v5 = v18;
           }
@@ -2893,7 +2893,7 @@ int sub_C08240(int a1)
           if ( (unsigned int)(*(uint32_t *)(a1 + 208) - (uint32_t)(uintptr_t)(v6)) >> 2 == 0 )
           {
             v14 = v5;
-            sub_C05D60();
+            sub_C05D60(a1 + 204, 1u);
             v6 = *(uint32_t **)(a1 + 204);
             v5 = v14;
           }
