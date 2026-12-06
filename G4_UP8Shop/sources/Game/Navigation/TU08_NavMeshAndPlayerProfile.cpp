@@ -17590,7 +17590,7 @@ int sub_6EE410(int a1, char **a2, int a3)
       g4_std::string::construct_from_cstr((int)(uintptr_t)(v20), (char *)&unk_1B15112, (int)(uintptr_t)(&v12) + 1);
       if ( a3 > 0 )
       {
-        sub_A441F0(v14);
+        sub_A441F0((int)(uintptr_t)v14, (char *)"%d", a3);
         g4_std::string::assign_str(v20, v14);
         g4_std::string::Destroy(v14);
       }
