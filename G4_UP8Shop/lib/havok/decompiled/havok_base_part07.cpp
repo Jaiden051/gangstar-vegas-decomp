@@ -14312,7 +14312,7 @@ hkMultiMap<unsigned long long, unsigned long long, hkMultiMapOperations<unsigned
           (hkMultiMap<unsigned long long, unsigned long long, hkMultiMapOperations<unsigned long long>, hkContainerHeapAllocator::Self> *)a2,
           __PAIR64__((unsigned int)(uintptr_t)(a3), HIDWORD(a2)));
   v5 = 1;
-  if ( Key <= *(uint32_t *)(a2 + 8) )
+  if ( (int32_t)Key <= *(int32_t *)(a2 + 8) )
   {
     v6 = *(uint32_t *)a2 + 16 * Key;
     v7 = *(uint32_t *)(v6 + 12);
@@ -14445,7 +14445,7 @@ hkMultiMap<unsigned long long, unsigned long long, hkMultiMapOperations<unsigned
   Key = hkMultiMap_unsigned_long_long_unsig_a6ffbc::findKey(
           (hkMultiMap<unsigned long long, unsigned long long, hkMultiMapOperations<unsigned long long>, hkContainerHeapAllocator::Self> *)a2,
           __PAIR64__(a3, HIDWORD(a2)));
-  if ( Key <= *(uint32_t *)(a2 + 8) )
+  if ( (int32_t)Key <= *(int32_t *)(a2 + 8) )
   {
     hkMultiMap_unsigned_long_long_unsig_a6ffbc::remove(
       (int *)a2,

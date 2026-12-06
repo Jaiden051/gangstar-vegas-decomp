@@ -13556,7 +13556,7 @@ hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long 
           (hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long>> *)a2,
           __PAIR64__((unsigned int)(uintptr_t)(a3), HIDWORD(a2)));
   v5 = 1;
-  if ( Key <= *(uint32_t *)(a2 + 8) )
+  if ( (int32_t)Key <= *(int32_t *)(a2 + 8) )
   {
     v6 = *(uint32_t *)a2 + 16 * Key;
     v7 = *(uint32_t *)(v6 + 12);
@@ -13651,7 +13651,7 @@ hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long 
   Key = hkMapBase_unsigned_long_long_unsig_cbedf5::findKey(
           (hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long>> *)a2,
           __PAIR64__(a3, HIDWORD(a2)));
-  if ( Key <= *(uint32_t *)(a2 + 8) )
+  if ( (int32_t)Key <= *(int32_t *)(a2 + 8) )
   {
     hkMapBase_unsigned_long_long_unsig_cbedf5::remove((int *)a2, Key);
     *(uint32_t *)self = 0;

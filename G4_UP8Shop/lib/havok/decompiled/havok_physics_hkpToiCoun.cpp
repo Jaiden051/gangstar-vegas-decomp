@@ -265,7 +265,7 @@ int hkpToiCountViewer::contactPointCallback(int a1, int a2)
     {
       v4 = *(uint32_t *)(a2 + 4 * v2 + 4);
       Key = hkMapBase_unsigned_long_unsigned_l_393416::findKey(v8, v4);
-      if ( Key > *(uint32_t *)(a1 + 60) )
+      if ( (int32_t)Key > *(int32_t *)(a1 + 60) )
       {
         hkMapBase_unsigned_long_unsigned_l_393416::insert(
           v8,

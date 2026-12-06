@@ -5880,7 +5880,7 @@ LABEL_3:
                 (hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *)(a2 + 68),
                 v10);
         v144 = Key;
-        if ( Key > *(uint32_t *)(a2 + 76) )
+        if ( (int32_t)Key > *(int32_t *)(a2 + 76) )
         {
 LABEL_13:
           address = (int **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
