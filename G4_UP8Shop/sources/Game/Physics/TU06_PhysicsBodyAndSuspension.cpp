@@ -11379,7 +11379,7 @@ int sub_68E600(int a1, hkString::Self *a2)
       Key = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::findKey(
               (hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *)(a1 + 280),
               a2);
-      hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid(v9);
+      hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid((bool *)v9, a1 + 280, Key);
       if ( v9[0] != 0 )
       {
         Value = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getValue(a1 + 280, Key);
@@ -21140,7 +21140,7 @@ hkString::Self * sub_69BCB0(int a1, hkString::Self *a2)
     Key = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::findKey(
             (hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *)(a1 + 280),
             a2);
-    result = (hkString::Self *)hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid(&v6);
+    result = (hkString::Self *)hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid((bool *)&v6, v3, Key);
     if ( v6 != 0 )
     {
       Value = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getValue(v3, Key);
@@ -21167,7 +21167,7 @@ int sub_69BD50(int a1)
         ;
         i = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getNext(v1, i) )
   {
-    hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid(v5);
+    hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid((bool *)v5, (int)(uintptr_t)v1, i);
     if ( v5[0] == 0 )
       break;
     Value = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getValue(v1, i);
@@ -21223,7 +21223,7 @@ int sub_69BE60(int a1, int a2, int a3, int a4)
     Key = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::findKey(
             (hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *)(a1 + 264),
             (hkString::Self *)s);
-    result = (int)(uintptr_t)(hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid(&v8));
+    result = (int)(uintptr_t)(hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid((bool *)&v8, v5, Key));
     if ( v8 != 0 )
     {
       Value = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getValue(v5, Key);
@@ -21250,7 +21250,7 @@ int sub_69BF50(int a1)
         ;
         i = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getNext(v1, i) )
   {
-    hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid(v5);
+    hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid((bool *)v5, (int)(uintptr_t)v1, i);
     if ( v5[0] == 0 )
       break;
     Value = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getValue(v1, i);
@@ -21328,7 +21328,7 @@ int sub_69C5F0(int a1, int a2, int a3, int a4)
     Key = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::findKey(
             (hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *)(a1 + 248),
             (hkString::Self *)s);
-    result = (int)(uintptr_t)(hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid(&v9));
+    result = (int)(uintptr_t)(hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid((bool *)&v9, v5, Key));
     if ( v9 != 0 )
     {
       Value = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getValue(v5, Key);
@@ -21363,7 +21363,7 @@ int sub_69C700(int a1)
         ;
         i = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getNext(v1, i) )
   {
-    hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid(v6);
+    hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid((bool *)v6, (int)(uintptr_t)v1, i);
     if ( v6[0] == 0 )
       break;
     Value = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getValue(v1, i);
@@ -32878,7 +32878,7 @@ int sub_6ABA20(int a1)
           ;
           j = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getNext(v10, j) )
     {
-      hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid(v24);
+      hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid((bool *)v24, (int)(uintptr_t)v10, j);
       if ( v24[0] == 0 )
         break;
       Value = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getValue(v10, j);
@@ -32890,7 +32890,7 @@ int sub_6ABA20(int a1)
           ;
           k = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getNext(v13, k) )
     {
-      hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid(v24);
+      hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid((bool *)v24, (int)(uintptr_t)v13, k);
       if ( v24[0] == 0 )
         break;
       v15 = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getValue(v13, k);
@@ -32902,7 +32902,7 @@ int sub_6ABA20(int a1)
           ;
           m = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getNext(v16, m) )
     {
-      hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid(v24);
+      hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid((bool *)v24, (int)(uintptr_t)v16, m);
       if ( v24[0] == 0 )
         break;
       v18 = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getValue(v16, m);
