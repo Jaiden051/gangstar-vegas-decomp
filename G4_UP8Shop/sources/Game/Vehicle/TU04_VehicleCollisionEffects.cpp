@@ -8021,7 +8021,7 @@ LABEL_14:
         v7 = sub_B97E20(v3);
         glitch::video::CTextureManager::removeTexture(
           *(glitch::video::CTextureManager::Self **)(v7 + 456),
-          (boost::intrusive_ptr<glitch::video::ITexture::Self> *)dword_20DDAF0);
+          (boost::intrusive_ptr<glitch::video::ITexture::Self> *)&dword_20DDAF0);
         v9 = sub_B97E20(v8);
         glitch::video::CTextureManager::removeTexture(
           *(glitch::video::CTextureManager::Self **)(v9 + 456),
@@ -32340,6 +32340,8 @@ char sub_64D8C0(int a1)
       case 31:
         sub_628B20("LoadingSteps::CheckIfControlDone");
         sub_629150();
+        if ( dword_20DDAF0 == 0 )
+          goto LABEL_28;
         v62 = 14;
         v63 = *(uint32_t *)(**(uint32_t **)(dword_20DDAF0 + 16) - 12);
         if ( v63 <= 0xE )
