@@ -3690,7 +3690,7 @@ int hkSerializeUtil::detectFormat(int a1, uint32_t *a2, uint32_t *a3)
   v85 = 0;
   v86 = 0;
   v87 = 0x80000000;
-  hkBinaryTagfileReader::readHeader(&v59);
+  hkBinaryTagfileReader::readHeader((uint32_t *)&v59, (int)(uintptr_t)v61, (int)(uintptr_t)v68, (int)(uintptr_t)&v81);
   if ( v59 == 0 )
   {
     v55[1] = v82;
@@ -4769,7 +4769,7 @@ LABEL_17:
   v35 = 0;
   v36 = 0;
   v37 = 0x80000000;
-  hkSerializeUtil::detectFormat((int)(uintptr_t)(v5), v33, v29);
+  hkSerializeUtil::detectFormat((int)(uintptr_t)(v5), (uint32_t *)v33, (uint32_t *)v29);
   if ( v33[0] == 4 )
   {
     address = (hkLifoAllocator::Self **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
@@ -5132,7 +5132,7 @@ LABEL_16:
   v57 = 0;
   v58 = 0;
   v59 = 0x80000000;
-  hkSerializeUtil::detectFormat(v5, v51, v43);
+  hkSerializeUtil::detectFormat((int)(uintptr_t)v5, (uint32_t *)v51, (uint32_t *)v43);
   v8 = v43;
   switch ( v51[0] )
   {
