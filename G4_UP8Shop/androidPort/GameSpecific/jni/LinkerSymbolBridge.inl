@@ -8767,7 +8767,7 @@ __asm__(
   "  b _Z11sub_190B3B0Pc\n"
   ".thumb\n"
 );
-// sub_63B030(...) -> sub_63B030(__m128d, int)
+// sub_63B030(...) -> sub_63B030(__m128d, int)  [arg shuffle: vector fills r0-r3, int moves to the stack]
 __asm__(
   ".section .text.g4_bridge_718,\"ax\",%progbits\n"
   ".syntax unified\n"
@@ -8776,7 +8776,16 @@ __asm__(
   ".globl _Z10sub_63B030z\n"
   ".type _Z10sub_63B030z, %function\n"
   "_Z10sub_63B030z:\n"
-  "  b _Z10sub_63B0307__m128di\n"
+  "  push {r4, lr}\n"
+  "  sub sp, sp, #8\n"
+  "  str r0, [sp]\n"
+  "  mov r0, #0\n"
+  "  mov r1, #0\n"
+  "  mov r2, #0\n"
+  "  mov r3, #0\n"
+  "  bl _Z10sub_63B0307__m128di\n"
+  "  add sp, sp, #8\n"
+  "  pop {r4, pc}\n"
   ".thumb\n"
 );
 // sub_C20A00(...) -> sub_C20A00(int)
@@ -9331,7 +9340,7 @@ __asm__(
   "  b _Z10sub_85FA70Pj\n"
   ".thumb\n"
 );
-// sub_9E54B0(...) -> sub_9E54B0(__m128d, int)
+// sub_9E54B0(...) -> sub_9E54B0(__m128d, int)  [arg shuffle: vector fills r0-r3, int moves to the stack]
 __asm__(
   ".section .text.g4_bridge_765,\"ax\",%progbits\n"
   ".syntax unified\n"
@@ -9340,7 +9349,16 @@ __asm__(
   ".globl _Z10sub_9E54B0z\n"
   ".type _Z10sub_9E54B0z, %function\n"
   "_Z10sub_9E54B0z:\n"
-  "  b _Z10sub_9E54B07__m128di\n"
+  "  push {r4, lr}\n"
+  "  sub sp, sp, #8\n"
+  "  str r0, [sp]\n"
+  "  mov r0, #0\n"
+  "  mov r1, #0\n"
+  "  mov r2, #0\n"
+  "  mov r3, #0\n"
+  "  bl _Z10sub_9E54B07__m128di\n"
+  "  add sp, sp, #8\n"
+  "  pop {r4, pc}\n"
   ".thumb\n"
 );
 // sub_80BDB0(...) -> sub_80BDB0(int, int*)

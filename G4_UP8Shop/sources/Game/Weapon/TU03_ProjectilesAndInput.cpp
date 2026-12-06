@@ -29298,6 +29298,164 @@ LABEL_35:
 }
 
 // ----------------------------------------------------------------------------
+// Function: sub_5CD2F0  (binary VA: 0x5cd2f0)
+// Hand-ported from x86 disassembly (Hex-Rays fails on this function's stack
+// analysis). Thrown-weapon detonation: explosion VFX, noise event, sound,
+// area damage (Thrown_Damage / Thrown_Range), kill-count stats, then slot 104.
+// ----------------------------------------------------------------------------
+int sub_5CD2F0(int a1)
+{
+  typedef void (*PosFn)(float *, int);
+  int obj = *(int *)(a1 + 0x284);
+  if ( obj != 0 )
+  {
+    *(uint8_t *)(obj + 0xE4) = 1;
+    *(uint32_t *)(*(int *)(a1 + 0x284) + 0x5C) = 1;
+    *(uint32_t *)(*(int *)(a1 + 0x284) + 0x5C) = 1;
+    sub_7B02E0(*(uint32_t **)(a1 + 0x284));
+  }
+  float pos[3];
+  ((PosFn)(*(void ***)a1)[0x34 / 4])(pos, a1);
+  int e = dword_20D93F0 + 132 * *(int *)(a1 + 0x234);
+  pos[2] = pos[2] + 10.0f;
+  uint32_t ev[8];
+  memcpy(&ev[0], &pos[0], 4);
+  memcpy(&ev[1], &pos[1], 4);
+  memcpy(&ev[2], &pos[2], 4);
+  ev[3] = *(uint32_t *)(e + 0x70);
+  ev[4] = 0x466A6000u; /* 15000.0f */
+  ev[5] = *(uint32_t *)(e + 0x74);
+  ev[6] = *(uint32_t *)(e + 0x78);
+  ev[7] = 1;
+  int noise = sub_6645E0();
+  G4_VCALL<void>(noise, 0x58, ev);
+
+  uint32_t *handle = nullptr;
+  e = dword_20D93F0 + 132 * *(int *)(a1 + 0x234);
+  int fx = *(int *)(e + 0x60);
+  float pos2[3];
+  ((PosFn)(*(void ***)a1)[0x34 / 4])(pos2, a1);
+  if ( byte_20D4B60 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60) != 0 )
+  {
+    sub_7B3590(&unk_20D4B80, nullptr);
+    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4B60);
+    __cxa_atexit((void (*)(void *))sub_7B7D00, &unk_20D4B80, &unk_20D1280);
+  }
+  uint32_t fxRet[4] = {0, 0, 0, 0};
+  ::sub_7B30D0(fxRet, byte_20D4B84 == 0 ? (int)(uintptr_t)&unk_20D4B80 : 0, fx, (uint32_t *)pos2, a1, &handle, 0);
+  if ( fxRet[0] != 0 )
+    sub_5459F0((int)(uintptr_t)fxRet, (int)fxRet[0] + 4);
+  fxRet[0] = 0;
+  sub_5EDFE0(&handle);
+
+  e = dword_20D93F0 + 132 * *(int *)(a1 + 0x234);
+  glf::Self *snd = *(glf::Self **)(e + 0x64);
+  float pos3[3];
+  ((PosFn)(*(void ***)a1)[0x34 / 4])(pos3, a1);
+  int mgr = (int)(uintptr_t)sub_5F28E0();
+  uint32_t emitter[8] = {0};
+  sub_AC50D0((vox::EmitterHandle::Self *)emitter, mgr, snd, (int *)pos3, 0x3D4CCCCD);
+  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)emitter);
+
+  e = dword_20D93F0 + 132 * *(int *)(a1 + 0x234);
+  float baseDmg = (float)*(int *)(e + 0x4C);
+  float baseR1 = *(float *)(e + 0x58);
+  float baseR2 = *(float *)(e + 0x5C);
+  float dmg, r1, r2;
+  for ( int k = 0; k < 3; ++k )
+  {
+    if ( byte_20D4D00 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D00) != 0 )
+    {
+      sub_8155A0((int)(uintptr_t)&unk_20D4D20);
+      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D00);
+      __cxa_atexit((void (*)(void *))sub_7F9D00, &unk_20D4D20, &unk_20D1280);
+    }
+    int cfg = byte_20D4D24 == 0 ? (int)(uintptr_t)&unk_20D4D20 : 0;
+    float m = (float)sub_8182E0(cfg, (char *)(k == 0 ? "Thrown_Damage" : "Thrown_Range"), 0);
+    if ( k == 0 ) dmg = m * baseDmg;
+    else if ( k == 1 ) r1 = m * baseR1;
+    else r2 = m * baseR2;
+  }
+
+  int owner = *(int *)(a1 + 0x278);
+  int ownerArg = 0;
+  char ownerFlag = 0;
+  if ( owner != 0 )
+  {
+    if ( G4_VCALL<int>(owner, 0x1C8) != 0 )
+    {
+      int f0 = *(int *)(owner + 0x750);
+      int f1 = *(int *)(owner + 0x754);
+      if ( (f0 & 0x100) != 0 && f0 >= 0 && (f1 & 1) == 0 && (f1 & 4) == 0 )
+        ownerFlag = 1;
+    }
+    ownerArg = *(int *)(a1 + 0x278);
+  }
+  int dmgType = *(int *)(a1 + 0x238);
+  float pos4[3];
+  ((PosFn)(*(void ***)a1)[0x34 / 4])(pos4, a1);
+  if ( byte_20D4D58 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D58) != 0 )
+  {
+    sub_8082D0((int)(uintptr_t)&unk_20D4D60);
+    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D58);
+    __cxa_atexit((void (*)(void *))sub_7F4170, &unk_20D4D60, &unk_20D1280);
+  }
+  ::sub_808430(byte_20D4D64 == 0 ? (int)(uintptr_t)&unk_20D4D60 : 0, pos4, dmg, r1, r2,
+               (uint32_t *)(uintptr_t)ownerArg, 360, ownerFlag, dmgType, (uint32_t *)(uintptr_t)a1);
+
+  owner = *(int *)(a1 + 0x278);
+  if ( owner != 0 )
+  {
+    int *cls = (int *)G4_VCALL<int>(owner, 0x10);
+    while ( cls != nullptr && cls != (int *)(uintptr_t)&dword_20D707C )
+      cls = (int *)cls[1];
+    if ( cls != nullptr )
+    {
+      /* Owner is the player: record kill stats. */
+      int kills = *(int *)(a1 + 0x1C8);
+      int idx = *(int *)(a1 + 0x234);
+      int statId = -1;
+      if ( idx >= 0 && (unsigned int)idx < (unsigned int)dword_20D9400 )
+        statId = *(int *)(dword_20D93F0 + 132 * idx + 0x7C);
+      sub_8F3C20(owner, statId, kills);
+      int slot;
+      float vz = *(float *)(a1 + 0x258);
+      if ( fabsf(vz) < 1.0e-6f && *(uint8_t *)(a1 + 0x25C) == 0 )
+      {
+        slot = *(int *)(a1 + 0x23C);
+        if ( kills > 4 )
+          sub_8F3C20(owner, 23, kills);
+      }
+      else
+      {
+        int p = sub_8F0680();
+        int q = G4_VCALL<int>(p, 0x1AC);
+        slot = q != 0 ? *(int *)(q + 0x1EC) : -1;
+        if ( q == 0 )
+          goto done;
+      }
+      if ( slot >= 0 && (unsigned int)slot < (unsigned int)dword_20D7EA0 )
+      {
+        if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
+        {
+          sub_5AC2E0();
+          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
+          __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
+        }
+        int lst = byte_20D34C4 == 0 ? (int)(uintptr_t)&dword_20D34C0 : 0;
+        int *beg = *(int **)(lst + 0x10);
+        int *end = *(int **)(lst + 0x14);
+        if ( (unsigned int)slot < (unsigned int)(end - beg) && beg[slot] != 0 )
+          *(int *)(beg[slot] + 0xB8) += kills;
+      }
+    }
+  }
+done:
+  *(uint32_t *)(a1 + 0x1C8) = 0;
+  return G4_VCALL<int>(a1, 0x68);
+}
+
+// ----------------------------------------------------------------------------
 // Function: sub_5CDBA0  (binary VA: 0x5cd2f0)
 // Original: sub_5CDBA0
 // ----------------------------------------------------------------------------
@@ -37735,8 +37893,8 @@ LABEL_20:
         srca = v92;
         nb = v90;
         v94 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Labels"));
-        Json::Value::opIndex(v94, v93);
-        Json::Value::asString((Json::Value::Self *)v146);
+
+        Json::Value::asString((Json::Value::Self *)v146, (int)(uintptr_t)(Json::Value::opIndex(v94, v93)));
         v145 = atoi(*((const char **)*nb + (uint32_t)(uintptr_t)(srca)));
         v95 = (int)(uintptr_t)(g4_std::map_int_string_4b92f9::opIndex((std::map<int,std::string> *)(v136 + 172), &v145));
         g4_std::string::assign_str(v95, v146);

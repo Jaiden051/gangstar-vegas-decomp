@@ -29333,8 +29333,8 @@ uint32_t * sub_A463F0(uint32_t *a1, int a2)
         {
           v4 = v16;
           v2 = v18;
-          Json::Value::opIndex_ea11a4430((Json::Value::Self *)v26, (int)(uintptr_t)(v20));
-          Json::Value::asString((Json::Value::Self *)v23);
+
+          Json::Value::asString((Json::Value::Self *)v23, (int)(uintptr_t)(Json::Value::opIndex_ea11a4430((Json::Value::Self *)v26, (int)(uintptr_t)(v20))));
           g4_std::string::assign_str(v22, v23);
           g4_std::string::Destroy(v23);
           Json::Value::Destroy((Json::Value::Self *)v26);

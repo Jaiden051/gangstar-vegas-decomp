@@ -13963,7 +13963,7 @@ LABEL_40:
   if ( v20 <= 1 )
   {
     if ( v20 != 1 && __sync_fetch_and_add((volatile int32_t *)a1 + 12, 0xFFFFFFFF) == 1 )
-      boost::asio::detail::task_io_service::stop(a1);
+      boost::asio::detail::task_io_service::stop((pthread_mutex_t *)(uintptr_t)(a1));
   }
   else
   {
@@ -33185,8 +33185,8 @@ LABEL_8:
            *(boost::asio::ssl::detail::engine::Self **)(a1 + 4),
            (int **)(a1 + 24));
     return (int (*)(int *, int *, int))boost::asio::detail::read_streambuf_op<boost::asio::ssl::stream<boost::asio::basic_stream_socket<boost::asio::ip::tcp,boost::asio::stream_socket_service<boost::asio::ip::tcp>>>,std::allocator<char>,boost::function<unsigned int (*)(boost::system::error_code::Self const&,unsigned int)>,boost::function<void (*)(boost::system::error_code::Self const&,unsigned int)>>::opCall(
-                                                 a1 + 36,
-                                                 v7,
+                                                 (int *)(uintptr_t)(a1 + 36),
+                                                 (int *)(uintptr_t)(v7),
                                                  v6,
                                                  0);
   }
@@ -33226,8 +33226,8 @@ LABEL_23:
               *(boost::asio::ssl::detail::engine::Self **)(a1 + 4),
               (int **)(a1 + 24));
       return (int (*)(int *, int *, int))boost::asio::detail::read_streambuf_op<boost::asio::ssl::stream<boost::asio::basic_stream_socket<boost::asio::ip::tcp,boost::asio::stream_socket_service<boost::asio::ip::tcp>>>,std::allocator<char>,boost::function<unsigned int (*)(boost::system::error_code::Self const&,unsigned int)>,boost::function<void (*)(boost::system::error_code::Self const&,unsigned int)>>::opCall(
-                                                   a1 + 36,
-                                                   v15,
+                                                   (int *)(uintptr_t)(a1 + 36),
+                                                   (int *)(uintptr_t)(v15),
                                                    0,
                                                    0);
     }

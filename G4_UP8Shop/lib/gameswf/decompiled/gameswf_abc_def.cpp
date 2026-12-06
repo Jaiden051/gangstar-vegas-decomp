@@ -3369,6 +3369,7 @@ int gameswf::abc_def::createGlobalStringRemapping(gameswf::abc_def::Self *self)
   _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 60u);
   _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 64u);
 
+  v9 = self; /* Hex-Rays lost this init (register-held self on x86) */
   v1 = (int)(*((uint32_t *)self + 21) << 8) >> 8;
   if ( v1 > 0 && *((uint32_t *)self + 27) == 0 )
   {

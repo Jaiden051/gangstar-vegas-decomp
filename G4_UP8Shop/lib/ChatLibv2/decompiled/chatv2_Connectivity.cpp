@@ -8873,8 +8873,8 @@ LABEL_13:
     (boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)v28,
     (const boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)v25);
   boost::asio::detail::read_streambuf_op<boost::asio::ssl::stream<boost::asio::basic_stream_socket<boost::asio::ip::tcp,boost::asio::stream_socket_service<boost::asio::ip::tcp>>>,std::allocator<char>,boost::function<unsigned int(boost::system::error_code::Self const&,unsigned int)>,boost::function<void(boost::system::error_code::Self const&,unsigned int)>>::opCall(
-    &v26,
-    v12,
+    (int *)(uintptr_t)(&v26),
+    (int *)(uintptr_t)(v12),
     0,
     1);
   g4_noop_dtor((boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)v28);

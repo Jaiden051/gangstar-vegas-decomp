@@ -1075,32 +1075,32 @@ void sub_4EF6C0(int a1, Json::Value::Self *a2)
   *(uint32_t *)(a1 + 16) = Json::Value::asInt(v7);
   v8 = (Json::Value::Self *)Json::Value::opIndex(a2, (char *)("realEstate"));
   *(uint32_t *)(a1 + 20) = Json::Value::asInt(v8);
-  Json::Value::opIndex(a2, (char *)((const char *)&off_1B162EF));
-  Json::Value::asString((Json::Value::Self *)v17);
+
+  Json::Value::asString((Json::Value::Self *)v17, (int)(uintptr_t)(Json::Value::opIndex(a2, (char *)((const char *)&off_1B162EF))));
   g4_std::string::assign_str(a1 + 24, v17);
   g4_std::string::Destroy(v17);
-  Json::Value::opIndex(a2, (char *)("exoskeleton"));
-  Json::Value::asString((Json::Value::Self *)v16);
+
+  Json::Value::asString((Json::Value::Self *)v16, (int)(uintptr_t)(Json::Value::opIndex(a2, (char *)("exoskeleton"))));
   g4_std::string::assign_str(a1 + 28, v16);
   g4_std::string::Destroy(v16);
-  Json::Value::opIndex(a2, (char *)("vehicle"));
-  Json::Value::asString((Json::Value::Self *)v15);
+
+  Json::Value::asString((Json::Value::Self *)v15, (int)(uintptr_t)(Json::Value::opIndex(a2, (char *)("vehicle"))));
   g4_std::string::assign_str(a1 + 32, v15);
   g4_std::string::Destroy(v15);
-  Json::Value::opIndex(a2, (char *)("head"));
-  Json::Value::asString((Json::Value::Self *)v14);
+
+  Json::Value::asString((Json::Value::Self *)v14, (int)(uintptr_t)(Json::Value::opIndex(a2, (char *)("head"))));
   g4_std::string::assign_str(a1 + 36, v14);
   g4_std::string::Destroy(v14);
-  Json::Value::opIndex(a2, (char *)("torso"));
-  Json::Value::asString((Json::Value::Self *)v13);
+
+  Json::Value::asString((Json::Value::Self *)v13, (int)(uintptr_t)(Json::Value::opIndex(a2, (char *)("torso"))));
   g4_std::string::assign_str(a1 + 40, v13);
   g4_std::string::Destroy(v13);
-  Json::Value::opIndex(a2, (char *)("legs"));
-  Json::Value::asString((Json::Value::Self *)v12);
+
+  Json::Value::asString((Json::Value::Self *)v12, (int)(uintptr_t)(Json::Value::opIndex(a2, (char *)("legs"))));
   g4_std::string::assign_str(a1 + 44, v12);
   g4_std::string::Destroy(v12);
-  Json::Value::opIndex(a2, (char *)("clanId"));
-  Json::Value::asString((Json::Value::Self *)v11);
+
+  Json::Value::asString((Json::Value::Self *)v11, (int)(uintptr_t)(Json::Value::opIndex(a2, (char *)("clanId"))));
   g4_std::string::assign_str(a1 + 48, v11);
   g4_std::string::Destroy(v11);
   v9 = (Json::Value::Self *)Json::Value::opIndex(a2, (char *)("clanScore"));
@@ -4663,8 +4663,8 @@ LABEL_25:
               }
               else
               {
-                Json::Value::opIndex(JSONMessage, (int)(uintptr_t)(v41) + v32);
-                Json::Value::asString((Json::Value::Self *)v39);
+
+                Json::Value::asString((Json::Value::Self *)v39, (int)(uintptr_t)(Json::Value::opIndex(JSONMessage, (int)(uintptr_t)(v41) + v32)));
                 sub_A44330(v39, 58, (char *)&v37 + 4, &v38);
                 g4_std::string::Destroy(v39);
               }
@@ -10674,8 +10674,8 @@ gaia::BaseJSONServiceResponse::Self ** sub_4FBB90(uint32_t *a1)
       v40 = v8;
       for ( i = 0; i < Json::Value::size(v8); ++i )
       {
-        Json::Value::opIndex(v40, i);
-        Json::Value::asString((Json::Value::Self *)v46);
+
+        Json::Value::asString((Json::Value::Self *)v46, (int)(uintptr_t)(Json::Value::opIndex(v40, i)));
         v47 = (int)(uintptr_t)(&unk_213B814);
         v44[0] = (uint32_t)(uintptr_t)(&unk_213B814);
         sub_A44330(v46, 58, &v47, v44);
@@ -55587,8 +55587,8 @@ LABEL_11:
       v70 = 10;
       if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v96, "credential") != 0 )
       {
-        Json::Value::opIndex((Json::Value::Self *)v96, "credential");
-        Json::Value::asString((Json::Value::Self *)v100);
+
+        Json::Value::asString((Json::Value::Self *)v100, (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v96, "credential")));
         if ( g4_std_compat::string_find(v100, "android", 0, 7) != -1 || g4_std_compat::string_find(v100, "anonymous", 0, 9) != -1 )
           v70 = 20;
         g4_std::string::Destroy(v100);
@@ -55760,11 +55760,11 @@ LABEL_25:
                 if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v97, "message") != 0 )
                 {
                   v48 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v97, "message");
-                  Json::Value::opIndex(v48, "asset_name");
-                  Json::Value::asString((Json::Value::Self *)v98);
+
+                  Json::Value::asString((Json::Value::Self *)v98, (int)(uintptr_t)(Json::Value::opIndex(v48, "asset_name")));
                   v49 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v97, "message");
-                  Json::Value::opIndex(v49, "text_id");
-                  Json::Value::asString((Json::Value::Self *)v100);
+
+                  Json::Value::asString((Json::Value::Self *)v100, (int)(uintptr_t)(Json::Value::opIndex(v49, "text_id")));
                   g4_std::string::Destroy(v100);
                   g4_std::string::Destroy(v98);
                 }
@@ -56743,8 +56743,8 @@ LABEL_137:
       v80 = (Json::Value::Self *)gaia::BaseJSONServiceResponse::GetJSONMessage(v99);
       if ( (uint8_t)Json::Value::isMember(v80, "name") != 0 )
       {
-        Json::Value::opIndex(v80, "name");
-        Json::Value::asString((Json::Value::Self *)v90);
+
+        Json::Value::asString((Json::Value::Self *)v90, (int)(uintptr_t)(Json::Value::opIndex(v80, "name")));
         g4_std::string::assign_str(v95, v90);
         g4_std::string::Destroy(v90);
       }
@@ -56823,8 +56823,8 @@ LABEL_23:
       g4_std_compat::string_assign(v1 + 232, &unk_1B15112, 0);
       if ( v75 != 0 )
       {
-        Json::Value::opIndex((Json::Value::Self *)v98, "locale");
-        Json::Value::asString((Json::Value::Self *)v93);
+
+        Json::Value::asString((Json::Value::Self *)v93, (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v98, "locale")));
         g4_std::string::assign_str(v1 + 232, v93);
         g4_std::string::Destroy(v93);
       }

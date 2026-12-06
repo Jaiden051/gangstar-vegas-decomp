@@ -35367,7 +35367,7 @@ int sub_6B0540(int a1, hkString::Self *a2, char a3, void **a4)
     goto LABEL_3;
   }
   v40 = v44 + 220;
-  g4_std::map_string_LoadInPlaceBuffer_f82c08::find(v51);
+  g4_std::map_string_LoadInPlaceBuffer_f82c08::find((uint32_t *)v51, v44 + 216, a4);
   ObjectByType = 0;
   if ( v44 + 220 != v51[0] )
     goto LABEL_3;
@@ -35408,11 +35408,11 @@ LABEL_17:
   v17 = (hkString::Self *)hkClass::getName((hkClass::Self *)&hkpPhysicsDataClass);
   ObjectByType = hkRootLevelContainer::findObjectByType(v16, v17, nullptr);
   v18 = *(uint32_t *)(v44 + 224);
+  v39 = v40; /* hint = header when the map is empty (x86 var_F8) */
   if ( v18 == 0 )
     goto LABEL_43;
   s2a = *v41;
   v45 = *((uint32_t *)*v41 - 3);
-  v39 = v40;
   do
   {
     v19 = *(uint32_t *)(v18 + 16);
@@ -35451,7 +35451,7 @@ LABEL_43:
     v59 = 0;
     v60 = 0;
     v61 = 0;
-    g4_std::Rb_tree_string_pair_string_const_16ee79::M_insert_unique(v51);
+    g4_std::Rb_tree_string_pair_string_const_16ee79::M_insert_unique((int *)v51, (uint32_t *)(uintptr_t)(v44 + 216), (int)v39, (int)(uintptr_t)&v58);
     v39 = v51[0];
     g4_std::string::Destroy(v58);
   }

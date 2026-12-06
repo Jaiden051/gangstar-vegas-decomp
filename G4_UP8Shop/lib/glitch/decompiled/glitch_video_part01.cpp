@@ -14311,7 +14311,7 @@ glitch::video::CMaterialRendererManager::Self * glitch::video::IVideoDriver::Con
   *((uint32_t *)a1 + 18) = (uint32_t)(uintptr_t)(byte_20D3E78);
   *((uint32_t *)a1 + 19) = (uint32_t)(uintptr_t)(byte_20D3E78);
   *((uint32_t *)a1 + 20) = (uint32_t)(uintptr_t)(byte_20D3E78);
-  glitch::video::IVideoDriver::SConfig::Construct((glitch::video::IVideoDriver::Self *)((char *)a1 + 84));
+  glitch::video::IVideoDriver::SConfig::Construct((glitch::video::IVideoDriver::SConfig *)(uintptr_t)((glitch::video::IVideoDriver::Self *)((char *)a1 + 84)));
   *((uint16_t *)a1 + 52) = -1;
   *((uint16_t *)a1 + 53) = 0;
   v8 = *a8;
@@ -14664,7 +14664,7 @@ glitch::video::CGlobalMaterialParameterManager::Self * glitch::video::IVideoDriv
   *((uint32_t *)a1 + 18) = (uint32_t)(uintptr_t)(byte_20D3E78);
   *((uint32_t *)a1 + 19) = (uint32_t)(uintptr_t)(byte_20D3E78);
   *((uint32_t *)a1 + 20) = (uint32_t)(uintptr_t)(byte_20D3E78);
-  glitch::video::IVideoDriver::SConfig::Construct((glitch::video::IVideoDriver::Self *)((char *)a1 + 84));
+  glitch::video::IVideoDriver::SConfig::Construct((glitch::video::IVideoDriver::SConfig *)(uintptr_t)((glitch::video::IVideoDriver::Self *)((char *)a1 + 84)));
   *((uint16_t *)a1 + 52) = -1;
   *((uint16_t *)a1 + 53) = 0;
   v11 = *a9;

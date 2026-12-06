@@ -84892,7 +84892,7 @@ LABEL_43:
           v495 = 2139095022;
           v496 = 1;
           hkAabb::setEmpty((hkAabb::Self *)&v483);
-          hkpBvCompressedMeshShape_Internals::GeometryProvider::getCustomPrimitiveInfos(a1, v369[1], v61, &v483);
+          hkpBvCompressedMeshShape_Internals::GeometryProvider::getCustomPrimitiveInfos(a1, v369[1], v61, (uint32_t *)(uintptr_t)(&v483));
           v388 += v491;
         }
         else if ( *(uint32_t *)(v355 + 12) != 2 )
@@ -85240,7 +85240,7 @@ LABEL_138:
       v495 = 2139095022;
       v496 = 1;
       hkAabb::setEmpty((hkAabb::Self *)&v483);
-      hkpBvCompressedMeshShape_Internals::GeometryProvider::getCustomPrimitiveInfos(a1, v369[1], v88, &v483);
+      hkpBvCompressedMeshShape_Internals::GeometryProvider::getCustomPrimitiveInfos(a1, v369[1], v88, (uint32_t *)(uintptr_t)(&v483));
       if ( v491 > 0 )
       {
         v89 = 0;
@@ -85681,7 +85681,7 @@ LABEL_162:
             a1,
             v369[1],
             (hkpCylinderShape::Self *)LODWORD(v361),
-            v458);
+            (uint32_t *)(uintptr_t)(v458));
           v343 = *(float *)&v466;
           *(uint8_t *)v377 = v384;
           *((uint8_t *)v377 + 1) = LOBYTE(v373);
@@ -88114,7 +88114,7 @@ g4_m128_lane<int64_t>(v280, 1) = 0xFF7FFFEEFF7FFFEELL;
         a1,
         (int)(uintptr_t)(v289),
         (hkpCylinderShape::Self *)i,
-        &v277);
+        (uint32_t *)(uintptr_t)(&v277));
       v271 = v277;
       v272 = v278;
       v273 = v279;

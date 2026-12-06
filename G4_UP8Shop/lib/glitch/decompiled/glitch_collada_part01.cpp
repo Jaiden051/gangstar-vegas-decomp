@@ -3052,7 +3052,7 @@ glitch::IObject::Self ** glitch::collada::CColladaFactory::createSkinNode(glitch
   v7[1] = 1065353216;
   v7[2] = 1065353216;
   v4 = (glitch::IObject::Self *)opNew(0x178u);
-  glitch::collada::CSkinnedMeshSceneNode::Construct(v4, a4, 0, 0, (int)(uintptr_t)(v6), (int)(uintptr_t)(v8), (int)(uintptr_t)(v7));
+  glitch::collada::CSkinnedMeshSceneNode::Construct(v4, (int *)(uintptr_t)(a4), 0, 0, (int)(uintptr_t)(v6), (int)(uintptr_t)(v8), (int)(uintptr_t)(v7));
   *a1 = v4;
   if ( v4 != nullptr )
     sub_8B1B00((volatile int32_t *)((char *)v4 + *(uint32_t *)(*(uint32_t *)v4 - 16) + 4));

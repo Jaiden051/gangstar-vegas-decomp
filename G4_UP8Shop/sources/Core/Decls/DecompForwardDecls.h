@@ -179,7 +179,7 @@ namespace OT {
     uint8_t opaque[16];
     typedef OffsetTo Self;
     template <typename U> static int sanitize(OffsetTo *self, OT::hb_sanitize_context_t::Self *a2, char *a3, U a4);
-    template <typename... A> static inline int sanitize(A...) { return 0; }
+    
     template <typename U, typename... A> static inline int sanitize(A...) { return 0; }
   };
   template <typename T0, unsigned int N1> struct IntType;
@@ -275,9 +275,9 @@ namespace boost {
       template <typename... A> static inline void commit(A...) {}
       template <typename... A> static inline void consume(A...) {}
     };
-    struct io_service { struct service { uint8_t opaque[64]; typedef service Self; static void Destroy(Self *self); static void Destroy_ea123b120(Self *self); static void Destroy_ea1242170(Self *self); static void fork_service(); }; uint8_t opaque[256]; typedef io_service Self; static int run(pthread_mutex_t **self); template <typename... A> static inline size_t run(A...) { return 0; } };
+    struct io_service { struct service { uint8_t opaque[64]; typedef service Self; static void Destroy(Self *self); static void Destroy_ea123b120(Self *self); static void Destroy_ea1242170(Self *self); static void fork_service(); }; uint8_t opaque[256]; typedef io_service Self; static int run(pthread_mutex_t **self);  };
     namespace detail {
-      struct posix_mutex { uint8_t opaque[64]; }; struct task_io_service { typedef task_io_service Self; uint8_t opaque[256]; static int shutdown_service(pthread_mutex_t *self); static void Destroy(pthread_mutex_t *self); static void Destroy_ea1242b00(pthread_mutex_t *self); static int stop(pthread_mutex_t *self); static int do_run_one(task_io_service *a1, int a2, uint32_t *a3, int a4); template <typename... A> static inline int stop(A...) { return 0; } template <typename... A> static inline int post_immediate_completion(A...) { return 0; } template <typename... A> static inline int wake_one_thread_and_unlock(A...) { return 0; } template <typename... A> static inline int do_run_one(A...) { return 0; } template <typename... A> static inline int run(A...) { return 0; } };
+      struct posix_mutex { uint8_t opaque[64]; }; struct task_io_service { typedef task_io_service Self; uint8_t opaque[256]; static int shutdown_service(pthread_mutex_t *self); static void Destroy(pthread_mutex_t *self); static void Destroy_ea1242b00(pthread_mutex_t *self); static int stop(pthread_mutex_t *self); static int do_run_one(task_io_service *a1, int a2, uint32_t *a3, int a4);  template <typename... A> static inline int post_immediate_completion(A...) { return 0; } template <typename... A> static inline int wake_one_thread_and_unlock(A...) { return 0; }  template <typename... A> static inline int run(A...) { return 0; } };
     } // namespace detail
     namespace ssl {
       namespace detail {
@@ -525,7 +525,7 @@ namespace glitch {
     struct CSkinnedMeshSceneNode {
       static int Construct(glitch::IObject::Self *a1, int *a2, int *a3, int a4, int a5, int a6, int a7, int a8);
       static int Construct(glitch::IObject::Self *a1, int *a2, int a3, int a4, int a5, int a6, int a7);
-      template <typename... A> static inline int Construct(A...) { return 0; }
+      
       uint8_t opaque[256];
       typedef CSkinnedMeshSceneNode Self;
       static int getType();
@@ -647,10 +647,10 @@ namespace glitch {
         static void Destroy(CParticleSystemBatcher *);
         static bool isCompatible(CParticleSystemBatcher *, unsigned int);
         static CParticleSystemBatcher *opAssign(CParticleSystemBatcher *self, const CParticleSystemBatcher *a2);
-        template <typename... A> static inline int createVertexBuffer(A...) { return 0; }
-        template <typename... A> static inline int createIndexBuffer(A...) { return 0; }
+        
+        
         template <typename... A> static inline int updateVertexBuffer(A...) { return 0; }
-        template <typename... A> static inline int updateIndexBuffer(A...) { return 0; }
+        
       };
       namespace CVortex { struct Self { uint8_t opaque[256]; }; }
       struct CWind {
@@ -658,7 +658,7 @@ namespace glitch {
       static float *apply(float ***a1, float **a2, float **a3, int a4);
         uint8_t opaque[256];
         typedef CWind Self;
-        template <typename... A> static inline int apply(A...) { return 0; }
+        
       };
       namespace CParticleSystemStripBaker {
         struct SSnapshot;
@@ -865,7 +865,7 @@ namespace glitch {
           static void Destroy_eadcfd40(Self *self);
           template <typename... A> static inline void Destroy(A...) {}
         };
-        template <typename... A> static inline int compileAttachment(A...) { return 0; }
+        
       };
       struct CRenderTargetMSAA {
          uint8_t opaque[64]; typedef CRenderTargetMSAA Self;
@@ -921,7 +921,7 @@ namespace glitch {
         static int updateRangesImpl( Self *self, const glitch::video::IBuffer::CDirtyRangeSet::Self *a2, unsigned int a3, char a4);
         static void subDataImpl( Self *self, unsigned int a2, size_t a3, void *a4, unsigned int a5, unsigned int a6);
         static void bindImpl( Self *self, unsigned int a2, unsigned int a3);
-        template <typename... A> static inline int update(A...) { return 0; }
+        
         struct CDeleteBufferTask {
           uint8_t opaque[32];
           typedef CDeleteBufferTask Self;
@@ -931,15 +931,15 @@ namespace glitch {
           template <typename... A> static inline void Destroy(A...) {}
         };
       };
-      template <typename... A> static inline int setTexture(A...) { return 0; }
-      template <typename... A> static inline int restoreRenderState(A...) { return 0; }
-      template <typename... A> static inline int setBuffer(A...) { return 0; }
-      template <typename... A> static inline int flushImpl(A...) { return 0; }
-      template <typename... A> static inline int testGLError(A...) { return 0; }
-      template <typename... A> static inline int getMaximalPrimitiveCount(A...) { return 0; }
-      template <typename... A> static inline int captureFramebufferImpl(A...) { return 0; }
-      template <typename... A> static inline int writeFramebufferImpl(A...) { return 0; }
-      template <typename... A> static inline int readFramebufferImpl(A...) { return 0; }
+      
+      
+      
+      
+      
+      
+      
+      
+      
       static void Destroy(Self *self);
       static void Destroy_eade1d20(Self *self);
       struct CRenderBuffer {
@@ -986,17 +986,17 @@ namespace glitch {
       };
       template <typename... A> static inline void Construct(A...) {}
       template <typename... A> static inline void onClearMaterial(A...) {}
-      template <typename... A> static inline int getMaxUserClipPlanes(A...) { return 0; }
-      template <typename... A> static inline int getDriverType(A...) { return 0; }
-      template <typename... A> static inline int doVersionCheck(A...) { return 0; }
-      template <typename... A> static inline int queryMaxLightCount(A...) { return 0; }
-      template <typename... A> static inline int driverInit(A...) { return 0; }
-      template <typename... A> static inline unsigned int commitCurrentMaterialAutomaticParameters(A...) { return 0; }
+      
+      
+      
+      
+      
+      
       template <typename... A> static inline int setupArrays(A...) { return 0; }
       template <typename... A> static inline void commitLightParameter(A...) {}
-      template <typename... A> static inline int getMatrixForShader(A...) { return 0; }
-      template <typename... A> static inline int updateMatrixForShader(A...) { return 0; }
-      template <typename... A> static inline int setTransformImpl(A...) { return 0; }
+      
+      
+      
     };
     template <typename T0> struct CProgrammableShaderHandlerBase {
       typedef CProgrammableShaderHandlerBase Self;
@@ -1011,7 +1011,7 @@ namespace glitch {
       struct SConfig {
         uint8_t opaque[256];
         static struct SConfig *Construct(struct SConfig *self);
-        template <typename... A> static inline SConfig *Construct(A...) { return nullptr; }
+        
       };
     } // namespace IVideoDriver
     namespace detail {
@@ -1081,13 +1081,13 @@ namespace hkGeometryUtils {
   struct GridInput {
     uint8_t opaque[256];
     static struct GridInput *Construct(struct GridInput *self, int a2, const hkVector4f::Self *a3);
-    template <typename... A> static inline GridInput *Construct(A...) { return nullptr; }
+    
   };
   namespace Node {
     struct Triangle {
       uint8_t opaque[256];
       static struct Triangle *Construct(struct Triangle *self, unsigned int a2, unsigned int a3, unsigned int a4);
-      template <typename... A> static inline Triangle *Construct(A...) { return nullptr; }
+      
     };
   } // namespace Node
 } // namespace hkGeometryUtils
@@ -1140,7 +1140,7 @@ namespace hkcdSimdTreeUtils {
         static int opCall( hkIntSpaceUtil::Self *a1, unsigned int a2, hkAabb::Self *a3);
         uint8_t opaque[64];
         typedef GetClusterAabb Self;
-        template <typename... A> static inline int opCall(A...) { return 0; }
+        
       };
     } // namespace IRefit
   } // namespace Build
@@ -1211,7 +1211,7 @@ namespace hkpCylinderShape { struct Self; }
 namespace hkpSingleShapeContainer { struct Self; }
 namespace hkpBvCompressedMeshShape_Internals {
   struct GeometryProvider { uint8_t opaque[256];
-      static void (**getCustomPrimitiveInfos( long double a1, int a2, hkpCylinderShape::Self *a3, uint32_t *a4))(hkpSingleShapeContainer::Self * self); template <typename... A> static inline int getCustomPrimitiveInfos(A...) { return 0; } };
+      static void (**getCustomPrimitiveInfos( long double a1, int a2, hkpCylinderShape::Self *a3, uint32_t *a4))(hkpSingleShapeContainer::Self * self);  };
 } // namespace hkpBvCompressedMeshShape_Internals
 namespace hkpConvexRadiusBuilder {
   namespace hkpConvexRadiusBuilderEnvironment { struct Self { uint8_t opaque[256]; }; }
@@ -1259,7 +1259,7 @@ namespace rapidjson {
     static void * Realloc(MemoryPoolAllocator *, void *, size_t, unsigned int);
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(std::is_convertible<A1, MemoryPoolAllocator *>::value && std::is_convertible<A2, void *>::value), int>::type = 0>
     static inline void * Realloc(A1 a1, A2 a2, A3 a3, A4 a4) { return Realloc((MemoryPoolAllocator *)(uintptr_t)a1, (void *)(uintptr_t)a2, (size_t)a3, (unsigned int)a4); }
-    template <typename... A> static inline void * Realloc(A...) { return nullptr; }
+    
   };
   template <typename T0, typename T1 = MemoryPoolAllocator<>> struct GenericValue {
     uint8_t opaque[64];
@@ -1365,7 +1365,7 @@ namespace vox {
     struct VoxpackInfo {
       uint8_t opaque[256];
       static struct VoxpackInfo *Construct(struct VoxpackInfo *self);
-      template <typename... A> static inline VoxpackInfo *Construct(A...) { return nullptr; }
+      
     };
   } // namespace FileArchive
 } // namespace vox
@@ -13450,7 +13450,7 @@ struct glyph_entity;
 struct hkCriticalSection {
   uint8_t opaque[64];
   static hkCriticalSection *Construct(pthread_mutex_t *mutex, unsigned int a2);
-  template <typename... A> static inline void Construct(A...) {}
+  template <typename A1, typename A2> static inline hkCriticalSection *Construct(A1 a1, A2 a2) { return Construct((pthread_mutex_t *)(uintptr_t)a1, (unsigned int)a2); }
   template <typename... A> static inline void Destroy(A...) {}
 };
 namespace hkDebugDisplay { struct Self { uint8_t opaque[256]; }; }
@@ -13470,9 +13470,6 @@ struct hkTypeInfo {
   static int (*finishLoadedObject(hkTypeInfo *self, void *a2, int a3))(void *, int);
   static int (*finishLoadedObjectWithoutTracker(hkTypeInfo *self, void *a2, int a3))(void *, int);
   static int (*cleanupLoadedObject(hkTypeInfo *self, void *a2))(void *);
-  template <typename... A> static inline void cleanupLoadedObject(A...) {}
-  template <typename... A> static inline void finishLoadedObject(A...) {}
-  template <typename... A> static inline void finishLoadedObjectWithoutTracker(A...) {}
 };
 struct hkcdPlanarEntityDebugger;
 struct hkgpCgoInternal { uint8_t opaque[256]; struct EdgeInfo { uint8_t opaque[32]; }; struct ErrorCollector { uint8_t opaque[32]; }; };
@@ -15646,7 +15643,7 @@ namespace boost {
       template <typename... T> struct deadline_timer_service {
         typedef deadline_timer_service Self;
         uint8_t opaque[64];
-        template <typename... A> static inline int cancel(A...) { return 0; }
+        
         static int cancel(int, int, uint32_t *, int, uint32_t *);
       };
       struct default_connect_condition { uint8_t opaque[8]; };
@@ -15655,13 +15652,13 @@ namespace boost {
       extern uintptr_t posix_event;
       struct posix_mutex;
       template <typename... T> struct reactive_socket_connect_op { typedef reactive_socket_connect_op Self; uint8_t opaque[64]; template <typename... A> static inline int opCall(A...) { return 0; } };
-      template <typename... T> struct reactive_socket_recv_op { typedef reactive_socket_recv_op Self; uint8_t opaque[64]; template <typename... A> static inline int do_complete(A...) { return 0; } static void do_complete(int a1, uint32_t *a2); static int do_complete(int a1, uint64_t *a2); };
-      template <typename... T> struct reactive_socket_recv_op_base { typedef reactive_socket_recv_op_base Self; uint8_t opaque[64]; template <typename... A> static inline int do_perform(A...) { return 0; } static inline int do_perform(uint32_t *a1) { (void)a1; return 0; } };
-      template <typename... T> struct reactive_socket_send_op { typedef reactive_socket_send_op Self; uint8_t opaque[64]; template <typename... A> static inline int do_complete(A...) { return 0; } static void do_complete(int a1, int a2, uint32_t *a3); };
-      template <typename... T> struct reactive_socket_send_op_base { typedef reactive_socket_send_op_base Self; uint8_t opaque[64]; template <typename... A> static inline int do_perform(A...) { return 0; } static int do_perform(uint32_t *a1); };
+      template <typename... T> struct reactive_socket_recv_op { typedef reactive_socket_recv_op Self; uint8_t opaque[64];  static void do_complete(int a1, uint32_t *a2); static int do_complete(int a1, uint64_t *a2); };
+      template <typename... T> struct reactive_socket_recv_op_base { typedef reactive_socket_recv_op_base Self; uint8_t opaque[64];  static inline int do_perform(uint32_t *a1) { (void)a1; return 0; } };
+      template <typename... T> struct reactive_socket_send_op { typedef reactive_socket_send_op Self; uint8_t opaque[64];  static void do_complete(int a1, int a2, uint32_t *a3); };
+      template <typename... T> struct reactive_socket_send_op_base { typedef reactive_socket_send_op_base Self; uint8_t opaque[64];  static int do_perform(uint32_t *a1); };
       template <typename... T> struct reactive_socket_service { typedef reactive_socket_service Self; uint8_t opaque[64]; template <typename T0> static pthread_mutex_t *async_connect(int *, int, struct sockaddr *, uint32_t *); template <typename T0, typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, struct sockaddr *>::value && g4_can_pass<A4, uint32_t *>::value), int>::type = 0> static inline pthread_mutex_t *async_connect(A1 a1, A2 a2, A3 a3, A4 a4) { return async_connect<T0>(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<struct sockaddr *>(a3), g4_arg_cast<uint32_t *>(a4)); } };
       extern uintptr_t reactor_op;
-      template <typename... T> struct read_streambuf_op { typedef read_streambuf_op Self; uint8_t opaque[64]; template <typename... A> static inline int opCall(A...) { return 0; } static pthread_mutex_t *opCall(int *, int *, int, int); };
+      template <typename... T> struct read_streambuf_op { typedef read_streambuf_op Self; uint8_t opaque[64];  static pthread_mutex_t *opCall(int *, int *, int, int); };
       template <typename... T> struct read_until_delim_string_op { typedef read_until_delim_string_op Self; uint8_t opaque[64]; template <typename... A> static inline int opCall(A...) { return 0; } };
       template <typename... T> struct resolve_op { typedef resolve_op Self; uint8_t opaque[64]; template <typename... A> static inline int opCall(A...) { return 0; } static void do_complete(int a1, unsigned int a2); };
       struct resolver_service_base { typedef resolver_service_base Self; uint8_t opaque[64]; template <typename... A> static inline int start_resolve_op(A...) { return 0; } };
@@ -16285,7 +16282,7 @@ namespace boost {
       extern uintptr_t ptr_node;
       extern uintptr_t t;
 
-      template <typename... T> struct table_impl { typedef table_impl Self; uint8_t opaque[64]; template <typename... A> static inline int erase_key(A...) { return 0; } template <typename... A> static inline int opIndex(A...) { return 0; } static int opIndex(boost::unordered::detail::table<T...> *, const void **); };
+      template <typename... T> struct table_impl { typedef table_impl Self; uint8_t opaque[64]; template <typename... A> static inline int erase_key(A...) { return 0; }  static int opIndex(boost::unordered::detail::table<T...> *, const void **); };
     } // namespace detail
     namespace unordered_map_unsigned_int_pair_intrus_cc631b {
       uint32_t * erase(uint32_t *a1, uint32_t *a2, int a3);
@@ -29446,7 +29443,7 @@ namespace glitch {
     namespace CShadowVolumeSceneNode { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
     namespace CShadowVolumeStaticSceneNode { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
     namespace CSkyBoxSceneNode { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
-    namespace CTriangle3DTree { struct Self { uint8_t opaque[256]; }; struct SData { uint8_t opaque[64]; typedef SData Self; static int Construct( Self *self, const boost::intrusive_ptr<glitch::video::CVertexStreams::Self const> *a2); static void Destroy(Self *self); template <typename... A> static inline Self *Construct(A...) { return nullptr; } template <typename... A> static inline void Destroy(A...) {} }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
+    namespace CTriangle3DTree { struct Self { uint8_t opaque[256]; }; struct SData { uint8_t opaque[64]; typedef SData Self; static int Construct( Self *self, const boost::intrusive_ptr<glitch::video::CVertexStreams::Self const> *a2); static void Destroy(Self *self);  template <typename... A> static inline void Destroy(A...) {} }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
     namespace CTriangleSelector { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
     extern uintptr_t E_CULLING_TYPE;
     extern uintptr_t E_SCENE_NODE_RENDER_PASS;
@@ -75686,7 +75683,7 @@ int sub_1265660(...);
 int sub_1267820(...);
 int sub_1269A17(...);
 int sub_1269CE0(...);
-int sub_126A0F0(...);
+unsigned int sub_126A0F0(unsigned int *a1, uint32_t *a2, uint32_t *a3);
 int sub_126A3B0(...);
 int sub_126AB10(...);
 int sub_126D589(...);
@@ -76048,7 +76045,7 @@ int sub_134CB60(...);
 int sub_134CCE0(...);
 int sub_134CDE0(...);
 int sub_134CEC0(...);
-int sub_134D010(...);
+void sub_134D010(int *a1, char *a2);
 int sub_134D120(...);
 int sub_134D520(...);
 int sub_134DEF0(...);
@@ -77137,7 +77134,7 @@ int sub_5ABAF0(...);
 int sub_5BCB90(...);
 int sub_5BEE10(...);
 int sub_5C01A0(...);
-int sub_5CD2F0(...);
+int sub_5CD2F0(int a1);
 int sub_5CF850(...);
 int sub_5D43D0(...);
 int sub_5E79C0(...);
@@ -83578,7 +83575,7 @@ namespace boost {
       uint8_t opaque[16];
       static counted_time_system *subtract_times(counted_time_system *self, const T *a2, const T *a3);
       template <typename... A> static inline int get_time_rep(A...) { return 0; }
-      template <typename... A> static inline int subtract_times(A...) { return 0; }
+      
     };
   }
   namespace this_thread { int sleep(const boost::date_time::counted_time_rep<boost::posix_time::millisec_posix_time_system_config> *a1); template <typename A> inline void sleep(A) {} }
@@ -93455,7 +93452,7 @@ namespace glf { namespace debugger { namespace Tweakable { namespace Colorf {
 } } } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   template <typename A1> inline int constructEffect(A1 a1) { return glitch::collada::CColladaDatabase::constructEffect(g4_arg_cast<int>(a1), g4_arg_cast<int>(0)); }
-  template <typename A1, typename A2, typename A3, typename A4> inline int constructEffect(A1 a1, A2 a2, A3, A4) { return glitch::collada::CColladaDatabase::constructEffect(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
+  template <typename A1, typename A2, typename A3, typename A4> inline int constructEffect(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::collada::CColladaDatabase::constructEffectByName(g4_arg_cast<int>(a1), (glitch::collada::CColladaDatabase::Self *)(uintptr_t)(a2), g4_arg_cast<int>(a3), (char *)(a4), nullptr); }
 } } }
 namespace glitch { namespace collada { namespace CLightSceneNode {
   void Destroy(Self *self);
@@ -103151,7 +103148,7 @@ template <> struct sp_counted_impl_pd<FacebookInstallEvent::Self *, boost::detai
   static char *get_untyped_deleter( Self *self);
   static void Destroy_ea1413300( Self *self);
   static int dispose( Self *self);
-  template <typename... A> static inline int Destroy(A...) { return 0; }
+  
   template <typename... A> static inline int Construct(A...) { return 0; }
 };
 } }
@@ -103164,7 +103161,7 @@ template <> struct sp_counted_impl_pd<glotv3::TCPConnection::Self *, boost::deta
   static void Destroy( Self *self);
   static volatile int32_t *dispose( Self *self);
   static void Destroy_ea137c540( Self *self);
-  template <typename... A> static inline int Destroy(A...) { return 0; }
+  
   template <typename... A> static inline int Construct(A...) { return 0; }
 };
 } }
@@ -103631,7 +103628,7 @@ template <> struct sp_counted_impl_p<boost::random::lagged_fibonacci_01_engine<d
   static int get_deleter();
   static int get_untyped_deleter();
   static void dispose( void **self);
-  template <typename... A> static inline int Destroy(A...) { return 0; }
+  
   template <typename... A> static inline int Construct(A...) { return 0; }
 };
 } }
@@ -103643,7 +103640,7 @@ template <> struct sp_counted_impl_p<gaia::AppDetectionEvent::Self> {
   static int dispose( Self *self);
   static int get_deleter();
   static int get_untyped_deleter();
-  template <typename... A> static inline int Destroy(A...) { return 0; }
+  
   template <typename... A> static inline int Construct(A...) { return 0; }
 };
 } }
@@ -103655,7 +103652,7 @@ template <> struct sp_counted_impl_pd<gaia::CrmAction::Self *, boost::detail::sp
   static int get_deleter( int a1, void *a2);
   static char *get_untyped_deleter( Self *self);
   static int dispose( Self *self);
-  template <typename... A> static inline int Destroy(A...) { return 0; }
+  
   template <typename... A> static inline int Construct(A...) { return 0; }
 };
 } }
@@ -103667,7 +103664,7 @@ template <> struct sp_counted_impl_pd<gaia::CrmFatigueGroup::Self *, boost::deta
   static int get_deleter( int a1, void *a2);
   static char *get_untyped_deleter( Self *self);
   static void dispose( Self *self);
-  template <typename... A> static inline int Destroy(A...) { return 0; }
+  
   template <typename... A> static inline int Construct(A...) { return 0; }
 };
 } }
@@ -103679,7 +103676,7 @@ template <> struct sp_counted_impl_pd<glotv3::EventOfLog::Self *, boost::detail:
   static int get_deleter( int a1, void *a2);
   static char *get_untyped_deleter( Self *self);
   static int dispose( Self *self);
-  template <typename... A> static inline int Destroy(A...) { return 0; }
+  
   template <typename... A> static inline int Construct(A...) { return 0; }
 };
 } }
@@ -103691,7 +103688,7 @@ template <> struct sp_counted_impl_pd<std::string *, boost::detail::sp_ms_delete
   static int get_deleter( int a1, void *a2);
   static char *get_untyped_deleter( Self *self);
   static int dispose( Self *self);
-  template <typename... A> static inline int Destroy(A...) { return 0; }
+  
   template <typename... A> static inline int Construct(A...) { return 0; }
 };
 } }
@@ -104000,7 +103997,7 @@ template <> struct sp_counted_impl_pd<CrmGlotEvent::Self *, boost::detail::sp_ms
   static int get_deleter( int a1, void *a2);
   static char *get_untyped_deleter( Self *self);
   static int dispose( Self *self);
-  template <typename... A> static inline int Destroy(A...) { return 0; }
+  
   template <typename... A> static inline int Construct(A...) { return 0; }
 };
 } }

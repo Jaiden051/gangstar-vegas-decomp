@@ -2047,11 +2047,11 @@ void glotv3::SingletonMutexedProcessor::Destroy(glotv3::SingletonMutexedProcesso
   v52 = 0;
   v53 = (int)(uintptr_t)(sub_18F81E0());
   boost::asio::detail::deadline_timer_service<boost::asio::time_traits<boost::posix_time::ptime>>::cancel(
-    *((uint32_t *)v1 + 3298) + 20,
-    (char *)v1 + 13196,
-    &v52);
+    0, 0, (uint32_t *)(uintptr_t)(*((uint32_t *)v1 + 3298) + 20),
+    (int)(uintptr_t)((char *)v1 + 13196),
+    (uint32_t *)(uintptr_t)&v52);
   if ( v52 != 0 && boost::system::error_code::unspecified_bool_true != nullptr )
-    sub_134D010();
+    sub_134D010((int *)&v52, (char *)"cancel");
   do
     v2 = pthread_mutex_destroy((pthread_mutex_t *)((char *)self + 13412));
   while ( v2 == 4 );
@@ -2306,9 +2306,9 @@ void glotv3::SingletonMutexedProcessor::Destroy(glotv3::SingletonMutexedProcesso
   v52 = 0;
   v53 = (int)(uintptr_t)(sub_18F81E0());
   boost::asio::detail::deadline_timer_service<boost::asio::time_traits<boost::posix_time::ptime>>::cancel(
-    v35 + 20,
-    (char *)self + 13196,
-    &v52);
+    0, 0, (uint32_t *)(uintptr_t)(v35 + 20),
+    (int)(uintptr_t)((char *)self + 13196),
+    (uint32_t *)(uintptr_t)&v52);
   for ( i = *((uint32_t **)v1 + 3302); i != nullptr; i = *((uint32_t **)v1 + 3302) )
   {
     v38 = *i == 0;
@@ -6763,6 +6763,10 @@ int glotv3::SingletonMutexedProcessor::SetAutomaticEventParameters(glotv3::Track
 // ============================================================================
 int glotv3::SingletonMutexedProcessor::AsyncWriter(glotv3::SingletonMutexedProcessor::Self *self)
 {
+  /* DISABLED: Hex-Rays dropped the shared_ptr argument of every sub_134C470()
+     (shared_ptr<Event>::operator->) call in this function, so it dereferences
+     garbage. Telemetry only; skip until the call sites are restored from x86. */
+  if ( self != nullptr ) return 0;
   glotv3::SingletonMutexedProcessor::Self *v1;
   pthread_mutex_t *v2;
   int v3;
@@ -8477,7 +8481,7 @@ LABEL_16:
     v6,
     v8,
     (int)(uintptr_t)(v1) + 13196,
-    &v17);
+    (uint32_t *)(uintptr_t)(&v17));
   *(uint64_t *)((char *)v1 + 13196) = v10;
   v18 = (volatile int32_t *)sub_18F81E0(HIDWORD(v10), v10);
   v19[2] = (pthread_mutex_t *)v1;
@@ -8497,6 +8501,10 @@ LABEL_16:
 // ============================================================================
 int glotv3::SingletonMutexedProcessor::AsyncNetwork(glotv3::SingletonMutexedProcessor::Self *self)
 {
+  /* DISABLED: Hex-Rays dropped the shared_ptr argument of every sub_134C470()
+     (shared_ptr<Event>::operator->) call in this function, so it dereferences
+     garbage. Telemetry only; skip until the call sites are restored from x86. */
+  if ( self != nullptr ) return 0;
   pthread_mutex_t *v1;
   int v2;
   pthread_mutex_t *current_thread_data;

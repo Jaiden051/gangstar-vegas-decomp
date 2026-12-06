@@ -118,12 +118,12 @@ void gaia::Pandora::setFinalServicesUrls(gaia::Pandora::Self *self, char *a2, ga
       if ( v4 != 0 )
       {
         g4_std::string::clear(v5, 0, *(uint32_t *)(*((uint32_t *)self + 13) - 12), 0);
-        Json::Value::opIndex((Json::Value::Self *)v11, (char *)("pandora"));
-        Json::Value::asString((Json::Value::Self *)v9);
+
+        Json::Value::asString((Json::Value::Self *)v9, (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v11, (char *)("pandora"))));
         g4_std::string::append_str(v5, v9);
         g4_std::string::Destroy(v9);
-        Json::Value::opIndex((Json::Value::Self *)v11, (char *)("status"));
-        Json::Value::asString((Json::Value::Self *)v10);
+
+        Json::Value::asString((Json::Value::Self *)v10, (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v11, (char *)("status"))));
         g4_std::string::append_str((char *)self + 184, v10);
         g4_std::string::Destroy(v10);
         Json::Value::opAssign((gaia::Pandora::Self *)((char *)self + 168), (const Json::Value::Self *)v11);
