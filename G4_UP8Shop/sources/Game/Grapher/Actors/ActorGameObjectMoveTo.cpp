@@ -575,7 +575,7 @@ int sub_C3A700(int a1, int a2, grapher::ActorContext::Self *a3)
   if ( obj != nullptr && v67 != nullptr )
   {
     v61 = v5;
-    (*(void (**)(float *))(*(uint32_t *)obj + 52))(&v71);
+    (*(void (**)(float *, uint32_t))(*(uint32_t *)obj + 52))(&v71, (uint32_t)(uintptr_t)(obj));
     (*(void (**)(float *))(*v67 + 52))(&v74);
     Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)v3, 2);
     v70 = (int)(uintptr_t)(sub_837200(v3, Variable, v4));

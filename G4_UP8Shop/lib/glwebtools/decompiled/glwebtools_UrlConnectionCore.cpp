@@ -956,7 +956,7 @@ LABEL_4:
     {
       glwebtools::UrlRequestCore::SetState(v2, 4);
       v11 = *((glwebtools::Self **)self + 3);
-      (*(void (**)(void))(*(uint32_t *)v11 + 16))();
+      (*(void (**)(uint32_t))(*(uint32_t *)v11 + 16))((uint32_t)(uintptr_t)(v11));
       *((uint32_t *)self + 3) = 0;
     }
     goto LABEL_6;

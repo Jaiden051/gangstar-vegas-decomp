@@ -8030,7 +8030,7 @@ int sub_5B03D0(float *a1, int a2)
       v40 = v2[154] + v58[2];
       v38 = v2[153] + v58[1];
       v41 = v2[152] + v58[0];
-      (*(void (**)(float *))(*(uint32_t *)v2 + 52))(&v59);
+      (*(void (**)(float *, uint32_t))(*(uint32_t *)v2 + 52))(&v59, (uint32_t)(uintptr_t)(v2));
       if ( (float)((float)((float)((float)(v38 - v60) * (float)(v38 - v60))
                          + (float)((float)(v41 - v59) * (float)(v41 - v59)))
                  + (float)((float)(v40 - v61) * (float)(v40 - v61))) > (float)(*(float *)(v43 + 60)
@@ -8347,7 +8347,7 @@ bool sub_5B0E50(int a1, float *a2)
   _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
   _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
 
-  (*(void (**)(float *))(*(uint32_t *)a1 + 52))(&v3);
+  (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(&v3, (uint32_t)(uintptr_t)(a1));
   return (float)((float)((float)((float)(v4 - a2[1]) * (float)(v4 - a2[1]))
                        + (float)((float)(v3 - *a2) * (float)(v3 - *a2)))
                + (float)((float)(v5 - a2[2]) * (float)(v5 - a2[2]))) < 100000000.0;
@@ -10309,7 +10309,7 @@ void * sub_5B3510()
       do
       {
         v4 = *v3++;
-        v0 ^= (v0 << 6) + (v0 >> 2) - 1640531527 + v4;
+        v0 ^= (v0 << 6) + ((unsigned int)(v0) >> 2) - 1640531527 + v4;
       }
       while ( v3 != v2 );
     }
@@ -10558,7 +10558,7 @@ int sub_5B3A00(char *s)
     do
     {
       v4 = *v1++;
-      v3 ^= (v3 << 6) + (v3 >> 2) - 1640531527 + v4;
+      v3 ^= (v3 << 6) + ((unsigned int)(v3) >> 2) - 1640531527 + v4;
     }
     while ( v1 != v2 );
   }
@@ -14664,7 +14664,7 @@ int sub_5B86D0(int a1, char *s)
     do
     {
       v6 = *v2++;
-      v5 ^= (v5 << 6) + (v5 >> 2) - 1640531527 + v6;
+      v5 ^= (v5 << 6) + ((unsigned int)(v5) >> 2) - 1640531527 + v6;
     }
     while ( v2 != v3 );
     v4 = v5;
@@ -14749,7 +14749,7 @@ unsigned int sub_5B87D0(int a1, int a2)
     v2 = strlen(s);
   }
   v4 = &s[v2];
-  for ( result = 0; s != v4; result ^= (result << 6) + (result >> 2) - 1640531527 + v6 )
+  for ( result = 0; s != v4; result ^= (result << 6) + ((unsigned int)(result) >> 2) - 1640531527 + v6 )
     v6 = *s++;
   return result;
 }
@@ -14773,7 +14773,7 @@ unsigned int sub_5B8840(int a1, char *s)
     do
     {
       v5 = *v2++;
-      result ^= (result << 6) + (result >> 2) - 1640531527 + v5;
+      result ^= (result << 6) + ((unsigned int)(result) >> 2) - 1640531527 + v5;
     }
     while ( v2 != v3 );
   }
@@ -22896,7 +22896,7 @@ void sub_5C3D50(int a1, int a2, char a3)
 
   if ( a3 != 0 || *(uint8_t *)(a1 + 840) == 0 )
   {
-    (*(void (**)(uint32_t *))(*(uint32_t *)a2 + 52))(v4);
+    (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)a2 + 52))(v4, (uint32_t)(uintptr_t)(a2));
     v3 = *(uint32_t *)(a1 + 804);
     if ( *(uint8_t *)(*(uint32_t *)(v3 + 4) + 32) != 0 )
       sub_5C3870(v3, v4, a2);
@@ -27239,7 +27239,7 @@ uint32_t * sub_5C9D10(int a1, int a2, uint8_t a3, float *a4, float a5, float a6,
     v33 = v35[0] * 500.0;
     v31 = v35[1] * 500.0;
     v30 = 500.0 * v35[2];
-    (*(void (**)(float *))(*(uint32_t *)v29 + 52))(v34);
+    (*(void (**)(float *, uint32_t))(*(uint32_t *)v29 + 52))(v34, (uint32_t)(uintptr_t)(v29));
     v26 = v30 + v34[2];
     v27 = v33 + v34[0];
     a4[1] = v31 + v34[1];
@@ -27706,7 +27706,7 @@ LABEL_31:
             do
             {
               v21 = *v17++;
-              v20 ^= (v20 << 6) + (v20 >> 2) - 1640531527 + v21;
+              v20 ^= (v20 << 6) + ((unsigned int)(v20) >> 2) - 1640531527 + v21;
             }
             while ( v17 != v19 );
             v18 = v20;
@@ -27741,7 +27741,7 @@ LABEL_38:
             do
             {
               v27 = *v23++;
-              v26 ^= (v26 << 6) + (v26 >> 2) - 1640531527 + v27;
+              v26 ^= (v26 << 6) + ((unsigned int)(v26) >> 2) - 1640531527 + v27;
             }
             while ( v23 != v25 );
             v24 = v26;
@@ -27869,7 +27869,7 @@ LABEL_70:
 LABEL_23:
           v64 = 0;
           v15 = (void (*)(uint32_t *, int *, int *, uint32_t *, int, char *, uint32_t))v57;
-          if ( ((uint8_t)(uintptr_t)(v57) & 1) != 0 )
+          if ( G4_PMF_IS_VIRTUAL(v57) )
             v15 = *(void (**)(uint32_t *, int *, int *, uint32_t *, int, char *, uint32_t))&v57[*v55 - 1];
           v15(v55, &v67, &v88, v74, v52, &v64, 0);
           v89 = (int (**)(int))(uintptr_t)(&off_204A6A0);
@@ -28619,16 +28619,15 @@ int sub_5CB910(uint8_t *a1, char *a2, int ***a3, int a4, int a5, int a6)
           v109 = 0;
           if ( (uint8_t)sub_AB7A40() != 0 )
           {
-            sub_B81290(v83, v70);
-            sub_B810E0(&v75);
-            pugi::xml_node::attribute(&s);
+            sub_B810E0((uint32_t *)&v75, (uint32_t *)(uintptr_t)sub_B81290((int)(uintptr_t)v83, (int)(uintptr_t)v70));
+            pugi::xml_node::attribute((uint32_t *)&s, (int)(uintptr_t)&v75, (glf::Self *)"id");
             v67 = nullptr;
             if ( pugi::xml_attribute::as_int(&s) != -1 )
               v67 = (char *)pugi::xml_attribute::value(&s);
-            pugi::xml_node::attribute(&s);
+            pugi::xml_node::attribute((uint32_t *)&s, (int)(uintptr_t)&v75, (glf::Self *)"parent-id");
             if ( pugi::xml_attribute::as_int(&s) == -1 || (v16 = (int)(uintptr_t)(pugi::xml_attribute::value(&s))) == 0 )
             {
-              pugi::xml_node::attribute(&s);
+              pugi::xml_node::attribute((uint32_t *)&s, (int)(uintptr_t)&v75, (glf::Self *)"cpp-class");
               v16 = 0;
               if ( pugi::xml_attribute::as_int(&s) != -1 )
                 v16 = (int)(uintptr_t)(pugi::xml_attribute::value(&s));
@@ -28673,7 +28672,7 @@ LABEL_33:
             do
             {
               v25 = *v21++;
-              v24 ^= (v24 << 6) + (v24 >> 2) - 1640531527 + v25;
+              v24 ^= (v24 << 6) + ((unsigned int)(v24) >> 2) - 1640531527 + v25;
             }
             while ( v21 != v23 );
             v22 = v24;
@@ -28708,7 +28707,7 @@ LABEL_40:
             do
             {
               v31 = *v27++;
-              v30 ^= (v30 << 6) + (v30 >> 2) - 1640531527 + v31;
+              v30 ^= (v30 << 6) + ((unsigned int)(v30) >> 2) - 1640531527 + v31;
             }
             while ( v27 != v29 );
             v28 = v30;
@@ -28836,7 +28835,7 @@ LABEL_72:
 LABEL_25:
           v72 = 0;
           v19 = (void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))v64;
-          if ( ((uint8_t)(uintptr_t)(v64) & 1) != 0 )
+          if ( G4_PMF_IS_VIRTUAL(v64) )
             v19 = *(void (**)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))&v64[*v60 - 1];
           v19((uint32_t)(uintptr_t)(v60), (uint32_t)(uintptr_t)(&v74), (uint32_t)(uintptr_t)(&v95), (uint32_t)(uintptr_t)(v62), v56, (uint32_t)(uintptr_t)(&v72), v57);
           v96 = (int (**)(int))(uintptr_t)(&off_204A6A0);
@@ -29116,7 +29115,7 @@ unsigned int sub_5CC960(int a1)
       v14 = *v12;
       v15 = *(uint32_t *)(dword_20D93F0 + 132 * *(uint32_t *)(v13 + 592) + 96);
     }
-    (*(void (**)(void))(*(uint32_t *)v14 + 52))();
+    (*(void (**)(uint32_t))(*(uint32_t *)v14 + 52))((uint32_t)(uintptr_t)(v14));
     if ( byte_20D4B60 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60) != 0 )
     {
       sub_7B3590(v44, &unk_20D4B80, v68);
@@ -32345,7 +32344,7 @@ LABEL_49:
           GLFUtils::ToLowerCase(&s, 0, -1);
           v24 = s;
           v43 = (int)(uintptr_t)(&v24[strlen(s)]);
-          for ( j = 0; v24 != (char *)v43; j ^= (j << 6) + (j >> 2) - 1640531527 + v26 )
+          for ( j = 0; v24 != (char *)v43; j ^= (j << 6) + ((unsigned int)(j) >> 2) - 1640531527 + v26 )
             v26 = *v24++;
           v33 = j;
           g4_std::string::Destroy(&s);
@@ -32356,7 +32355,7 @@ LABEL_49:
         GLFUtils::ToLowerCase(&s, 0, -1);
         v10 = s;
         v39 = (int)(uintptr_t)(&v10[strlen(s)]);
-        for ( k = 0; v10 != (char *)v39; k ^= (k << 6) + (k >> 2) - 1640531527 + v12 )
+        for ( k = 0; v10 != (char *)v39; k ^= (k << 6) + ((unsigned int)(k) >> 2) - 1640531527 + v12 )
           v12 = *v10++;
         v29 = k;
         g4_std::string::Destroy(&s);
@@ -32366,7 +32365,7 @@ LABEL_49:
         GLFUtils::ToLowerCase(&s, 0, -1);
         v13 = s;
         v40 = (int)(uintptr_t)(&v13[strlen(s)]);
-        for ( m = 0; v13 != (char *)v40; m ^= (m << 6) + (m >> 2) - 1640531527 + v15 )
+        for ( m = 0; v13 != (char *)v40; m ^= (m << 6) + ((unsigned int)(m) >> 2) - 1640531527 + v15 )
           v15 = *v13++;
         v30 = m;
         g4_std::string::Destroy(&s);
@@ -35364,7 +35363,7 @@ unsigned int sub_5D71C0(uint8_t *a1, uint32_t *a2)
               }
             }
             v22 = (g4_cxa_guard_t *)a1;
-            (*(void (**)(void))(*(uint32_t *)a1 + 32))();
+            (*(void (**)(uint32_t))(*(uint32_t *)a1 + 32))((uint32_t)(uintptr_t)(a1));
             break;
           case 218:
             v19 = *((uint32_t *)a1 + 1);
@@ -35403,7 +35402,7 @@ unsigned int sub_5D71C0(uint8_t *a1, uint32_t *a2)
               }
             }
             v22 = (g4_cxa_guard_t *)a1;
-            (*(void (**)(void))(*(uint32_t *)a1 + 36))();
+            (*(void (**)(uint32_t))(*(uint32_t *)a1 + 36))((uint32_t)(uintptr_t)(a1));
             break;
           case 216:
             v16 = *((uint32_t *)a1 + 1);
@@ -35442,7 +35441,7 @@ unsigned int sub_5D71C0(uint8_t *a1, uint32_t *a2)
               }
             }
             v22 = (g4_cxa_guard_t *)a1;
-            (*(void (**)(void))(*(uint32_t *)a1 + 28))();
+            (*(void (**)(uint32_t))(*(uint32_t *)a1 + 28))((uint32_t)(uintptr_t)(a1));
             break;
           default:
             break;
@@ -44238,7 +44237,7 @@ LABEL_14:
 LABEL_15:
       v7 = strlen(a1);
       v8 = &a1[v7];
-      for ( i = 0; a1 != v8; i ^= (i << 6) + (i >> 2) - 1640531527 + v10 )
+      for ( i = 0; a1 != v8; i ^= (i << 6) + ((unsigned int)(i) >> 2) - 1640531527 + v10 )
         v10 = *a1++;
       v11 = (int *)v15[7];
       result = -1;
@@ -47678,7 +47677,7 @@ long double sub_5E6400(int a1)
   _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 4u);
   _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
 
-  (*(void (**)(uint8_t *))(*(uint32_t *)a1 + 52))(v2);
+  (*(void (**)(uint8_t *, uint32_t))(*(uint32_t *)a1 + 52))(v2, (uint32_t)(uintptr_t)(a1));
   return v3;
 }
 
@@ -53160,7 +53159,7 @@ unsigned int sub_5EC400(char *a1)
     do
     {
       v6 = *v2++;
-      v5 ^= (v5 << 6) + (v5 >> 2) - 1640531527 + v6;
+      v5 ^= (v5 << 6) + ((unsigned int)(v5) >> 2) - 1640531527 + v6;
     }
     while ( v2 != v4 );
     v1 = v5;
@@ -53239,10 +53238,9 @@ glitch::collada::CColladaFactory::Self * sub_5EC660(glitch::collada::CColladaFac
 // Function: sub_5EC6C0  (binary VA: 0x5ec6c0)
 // Original: sub_5EC6C0
 // ----------------------------------------------------------------------------
-int sub_5EC6C0(int a1)
+int sub_5EC6C0(int a1, int a2, int a3, int a4, int a5)
 {
-  sub_5EC570();
-  sub_873240(a1);
+  sub_873240((glitch::IObject::Self **)(uintptr_t)a1, (int)(uintptr_t)sub_5EC570(), a3, a4, a5, 0x2C);
   return a1;
 }
 
@@ -53276,10 +53274,9 @@ int sub_5EC770(int a1, int a2, int a3, int a4, int a5)
 // Function: sub_5EC7C0  (binary VA: 0x5ec7c0)
 // Original: sub_5EC7C0
 // ----------------------------------------------------------------------------
-int sub_5EC7C0(int a1)
+int sub_5EC7C0(int a1, int a2, int a3, int a4)
 {
-  sub_5EC570();
-  sub_873420(a1);
+  sub_873420(a1, (int)(uintptr_t)sub_5EC570(), a3, a4, 0);
   return a1;
 }
 
@@ -53287,10 +53284,9 @@ int sub_5EC7C0(int a1)
 // Function: sub_5EC820  (binary VA: 0x5ec820)
 // Original: sub_5EC820
 // ----------------------------------------------------------------------------
-int sub_5EC820(int a1)
+int sub_5EC820(int a1, int a2, int a3, int a4)
 {
-  sub_5EC570();
-  sub_8733C0(a1);
+  sub_8733C0(a1, (int)(uintptr_t)sub_5EC570(), a3, a4, 0);
   return a1;
 }
 
@@ -53310,10 +53306,9 @@ int sub_5EC880(int a1, int a2, int a3, int a4)
 // Function: sub_5EC8D0  (binary VA: 0x5ec8d0)
 // Original: sub_5EC8D0
 // ----------------------------------------------------------------------------
-glitch::collada::CColladaFactory::Self * sub_5EC8D0(glitch::collada::CColladaFactory::Self *a1)
+glitch::collada::CColladaFactory::Self * sub_5EC8D0(glitch::collada::CColladaFactory::Self *a1, int a2, glitch::collada::CColladaDatabase::Self *a3, char *a4, char *a5)
 {
-  sub_5EC570();
-  sub_874AC0(a1);
+  sub_874AC0(a1, (glitch::collada::CColladaDatabase::Self *)(uintptr_t)(int)(uintptr_t)sub_5EC570(), (char *)a3, a4, (int)(uintptr_t)a5, 3);
   return a1;
 }
 
@@ -54559,7 +54554,7 @@ uint32_t * sub_5EE000(int a1)
       v2 = 0;
       v3 = (const char *)sub_6E2450(v33, &v40);
       sub_5EDFE0(&v40);
-      for ( i = &v3[strlen(v3)]; v3 != i; v2 ^= (v2 << 6) + (v2 >> 2) - 1640531527 + v5 )
+      for ( i = &v3[strlen(v3)]; v3 != i; v2 ^= (v2 << 6) + ((unsigned int)(v2) >> 2) - 1640531527 + v5 )
         v5 = *v3++;
       v6 = (uint32_t *)v31[101];
       if ( v6 == nullptr )
@@ -54714,7 +54709,7 @@ uint32_t * sub_5EE420(int a1)
   s = (const char *)pugi::xml_attribute::value(v11);
   v4 = strlen(s);
   v5 = 0;
-  for ( i = &s[v4]; s != i; v5 ^= (v5 << 6) + (v5 >> 2) - 1640531527 + v7 )
+  for ( i = &s[v4]; s != i; v5 ^= (v5 << 6) + ((unsigned int)(v5) >> 2) - 1640531527 + v7 )
     v7 = *s++;
   result = *(uint32_t **)(v2 + 404);
   if ( result != nullptr )
@@ -77817,7 +77812,7 @@ LABEL_42:
   if ( (glitch::os::Timer::TickCount[0] & 1) == 0 )
   {
     v89 = *(glf::task_detail::Self **)(v113 + 24);
-    (*(void (**)(void))(*(uint32_t *)v89 + 136))();
+    (*(void (**)(uint32_t))(*(uint32_t *)v89 + 136))((uint32_t)(uintptr_t)(v89));
   }
   if ( v96 )
   {
@@ -92346,7 +92341,7 @@ LABEL_16:
       *(uint32_t *)(v81 + 204),
       *(uint32_t *)(v81 + 208) * a2 + 4);
     v71 = *(glf::App::Self **)(v81 + 204);
-    (*(void (**)(void))(*(uint32_t *)v71 + 12))();
+    (*(void (**)(uint32_t))(*(uint32_t *)v71 + 12))((uint32_t)(uintptr_t)(v71));
     Instance = (glf::App::Self *)glf::App::GetInstance(v71);
     if ( (uint8_t)glf::App::HasContext(Instance) != 0 )
     {
@@ -93809,7 +93804,7 @@ LABEL_46:
     v122 = v128;
     v123 = v166;
     v119 = *(glf::Self **)(a1 + 156);
-    (*(void (**)(void))(*(uint32_t *)v119 + 12))();
+    (*(void (**)(uint32_t))(*(uint32_t *)v119 + 12))((uint32_t)(uintptr_t)(v119));
     v64 = v174;
     if ( (char *)v174 != v175 )
     {
@@ -93858,14 +93853,14 @@ LABEL_84:
     v119 = v148;
     if ( (*((uint8_t *)v148 + 245) & 8) != 0 )
     {
-      v106 = (float *)(*(int (**)(void))(*(uint32_t *)v148 + 64))();
+      v106 = (float *)(*(int (**)(uint32_t))(*(uint32_t *)v148 + 64))((uint32_t)(uintptr_t)(v148));
       v84 = (float)(v106[3] + *v106) * 0.5;
       v83 = (float)(v106[4] + v106[1]) * 0.5;
       v82 = (float)(v106[5] + v106[2]) * 0.5;
     }
     else
     {
-      v81 = (float *)(*(int (**)(void))(*(uint32_t *)v148 + 72))();
+      v81 = (float *)(*(int (**)(uint32_t))(*(uint32_t *)v148 + 72))((uint32_t)(uintptr_t)(v148));
       v82 = v81[14];
       v83 = v81[13];
       v84 = v81[12];
@@ -94155,7 +94150,7 @@ LABEL_156:
                 v120 = *(glf::Self **)(a1 + 148);
                 v122 = *v109;
                 v109 += 13;
-                (*(void (**)(void))(*(uint32_t *)v120 + 92))();
+                (*(void (**)(uint32_t))(*(uint32_t *)v120 + 92))((uint32_t)(uintptr_t)(v120));
               }
               while ( v170 != v109 );
               v88 = v152;

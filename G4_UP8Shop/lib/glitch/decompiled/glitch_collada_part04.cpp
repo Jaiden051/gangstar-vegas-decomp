@@ -102,9 +102,9 @@ namespace CColladaDatabase {
   uint32_t * constructCoronas(uint32_t *a1, int a2, int a3);
   uint32_t * constructCoronas(uint32_t *a1, glitch::collada::CColladaDatabase::Self *a2, char *a3);
   int * constructCoronas(int *a1, glitch::collada::CColladaDatabase::Self *a2, uint32_t *a3, int a4);
-  uint32_t * constructGNPSEmitter(uint32_t *a1, int a2, int a3);
-  uint32_t * constructGNPSEmitter(uint32_t *a1, glitch::collada::CColladaDatabase::Self *a2, int a3);
-  uint32_t * constructGNPSEmitter(uint32_t *a1, glitch::collada::CColladaDatabase::Self *a2, char *a3);
+  uint32_t * constructGNPSEmitter(uint32_t *a1, int a2, int a3, int a4, int a5, int *a6);
+  uint32_t * constructGNPSEmitter(uint32_t *a1, glitch::collada::CColladaDatabase::Self *a2, int a3, int a4, int a5, int *a6);
+  uint32_t * constructGNPSEmitter(uint32_t *a1, glitch::collada::CColladaDatabase::Self *a2, char *a3, int a4, int a5, int *a6);
   int * constructGNPSEmitter(int *a1, glitch::collada::CColladaDatabase::Self *a2, int a3, int a4, uint32_t **a5);
   uint32_t * constructForce(uint32_t *a1, int a2, int a3);
   uint32_t * constructForce(uint32_t *a1, glitch::collada::CColladaDatabase::Self *a2, int a3);
@@ -9024,14 +9024,16 @@ int *glitch::collada::CColladaDatabase::constructCoronas(
 // Symbol:    _ZNK6glitch7collada16CColladaDatabase20constructGNPSEmitterEPNS0_12SGNPSEmitterEPNS_5video12IVideoDriverEPNS_3res6vectorINS7_6StringEEERKN5boost13intrusive_ptrINS0_14CRootSceneNodeEEE
 // Demangled: glitch::collada::CColladaDatabase::constructGNPSEmitter(glitch::collada::SGNPSEmitter *,glitch::video::IVideoDriver *,glitch::res::vector<glitch::res::String> *,boost::intrusive_ptr<glitch::collada::CRootSceneNode> const&)const
 // ============================================================================
-uint32_t *glitch::collada::CColladaDatabase::constructGNPSEmitter(uint32_t *a1, int a2, int a3)
+uint32_t *glitch::collada::CColladaDatabase::constructGNPSEmitter(uint32_t *a1, int a2, int a3, int a4, int a5, int *a6)
 {
   uint32_t *result;
 
   result = a1;
   if ( a3 != 0 )
   {
-    (*(void (**)(uint32_t *))(**(uint32_t **)(a2 + 4) + 204))(a1);
+    // x86 0xdaacb3: factory->createGlitchNewParticleSystem(sret, factory, db, driver, emitter, names, root)
+    uint32_t g4f = *(uint32_t *)(a2 + 4);
+    (*(void (**)(uint32_t *, uint32_t, int, int, int, int, int))(*(uint32_t *)g4f + 204))(a1, g4f, a2, a4, a3, a5, *a6);
     return a1;
   }
   else
@@ -9050,12 +9052,12 @@ uint32_t *glitch::collada::CColladaDatabase::constructGNPSEmitter(uint32_t *a1, 
 uint32_t *glitch::collada::CColladaDatabase::constructGNPSEmitter(
         uint32_t *a1,
         glitch::collada::CColladaDatabase::Self *a2,
-        int a3)
+        int a3, int a4, int a5, int *a6)
 {
   int GNPSEmitter;
 
   GNPSEmitter = glitch::collada::CColladaDatabase::getGNPSEmitter(a2, a3);
-  glitch::collada::CColladaDatabase::constructGNPSEmitter(a1, (int)(uintptr_t)a2, GNPSEmitter);
+  glitch::collada::CColladaDatabase::constructGNPSEmitter(a1, (int)(uintptr_t)a2, GNPSEmitter, a4, a5, a6);
   return a1;
 }
 
@@ -9068,12 +9070,12 @@ uint32_t *glitch::collada::CColladaDatabase::constructGNPSEmitter(
 uint32_t *glitch::collada::CColladaDatabase::constructGNPSEmitter(
         uint32_t *a1,
         glitch::collada::CColladaDatabase::Self *a2,
-        char *a3)
+        char *a3, int a4, int a5, int *a6)
 {
   const char **GNPSEmitter;
 
   GNPSEmitter = glitch::collada::CColladaDatabase::getGNPSEmitter(a2, a3);
-  glitch::collada::CColladaDatabase::constructGNPSEmitter(a1, (int)(uintptr_t)a2, (int)(uintptr_t)GNPSEmitter);
+  glitch::collada::CColladaDatabase::constructGNPSEmitter(a1, (int)(uintptr_t)a2, (int)(uintptr_t)GNPSEmitter, a4, a5, a6);
   return a1;
 }
 
@@ -9144,7 +9146,8 @@ int *glitch::collada::CColladaDatabase::constructGNPSEmitter(
   v22 = a2;
   v23 = a1;
   v21 = a5;
-  glitch::collada::CColladaDatabase::constructGNPSEmitter((uint32_t *)a1, a2, (char *)(*(uint32_t *)(a3 + 4) + 1));
+  // x86 0xdaae40: (sret, db, name, driver, &instance->+0x18, root)
+  glitch::collada::CColladaDatabase::constructGNPSEmitter((uint32_t *)a1, a2, (char *)(*(uint32_t *)(a3 + 4) + 1), a4, a3 + 24, (int *)a5);
   if ( *v23 != 0 )
   {
     v20 = *(uint32_t *)(v5 + 12);

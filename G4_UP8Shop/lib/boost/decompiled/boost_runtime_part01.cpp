@@ -3279,7 +3279,7 @@ int boost::detail::function::void_function_obj_invoker1_bi_bind_t_void_mfi_mf2_v
   char *v2;
 
   v2 = **a1;
-  if ( ((uint8_t)(uintptr_t)(v2) & 1) != 0 )
+  if ( G4_PMF_IS_VIRTUAL(v2) )
     v2 = *(char **)&v2[*(uint32_t *)&(*a1)[2][(uint32_t)(uintptr_t)(*a1)[1]] - 1];
   return ((int (*)(char *, uint32_t, int))v2)(&(*a1)[2][(uint32_t)(uintptr_t)(*a1)[1]], *((uint16_t *)*a1 + 6), a2);
 }
@@ -3293,7 +3293,7 @@ int boost::detail::function::void_function_obj_invoker1_bi_bind_t_void_mfi_mf2_v
   char *v2;
 
   v2 = **a1;
-  if ( ((uint8_t)(uintptr_t)(v2) & 1) != 0 )
+  if ( G4_PMF_IS_VIRTUAL(v2) )
     v2 = *(char **)&v2[*(uint32_t *)&(*a1)[2][(uint32_t)(uintptr_t)(*a1)[1]] - 1];
   return ((int (*)(char *, uint32_t, int))v2)(&(*a1)[2][(uint32_t)(uintptr_t)(*a1)[1]], *((uint16_t *)*a1 + 6), a2);
 }
@@ -15043,7 +15043,7 @@ int boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allo
       do
       {
         v6 = *v3++;
-        v5 ^= (v5 << 6) + (v5 >> 2) - 1640531527 + v6;
+        v5 ^= (v5 << 6) + ((unsigned int)(v5) >> 2) - 1640531527 + v6;
       }
       while ( v3 != (char *)v4 );
       v7 = a1;
@@ -15354,7 +15354,7 @@ static uint32_t *g4_boost_unordered_opIndex_1244fc0(
     do
     {
       v5 = *v3++;
-      v2 ^= (v2 << 6) + (v2 >> 2) - 1640531527 + v5;
+      v2 ^= (v2 << 6) + ((unsigned int)(v2) >> 2) - 1640531527 + v5;
     }
     while ( v3 != (char *)v4 );
     v50 = v2 % *((uint32_t *)a1 + 1);

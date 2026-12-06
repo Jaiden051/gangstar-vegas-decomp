@@ -1297,7 +1297,7 @@ uint32_t * chatv2::Requests::ArionRequestFactory::GetChannel(uint32_t *a1, int a
       do
       {
         v13 = *v11++;
-        v5 ^= (v5 << 6) + (v5 >> 2) - 1640531527 + v13;
+        v5 ^= (v5 << 6) + ((unsigned int)(v5) >> 2) - 1640531527 + v13;
       }
       while ( v11 != (char *)v12 );
     }
@@ -1313,7 +1313,7 @@ uint32_t * chatv2::Requests::ArionRequestFactory::GetChannel(uint32_t *a1, int a
       do
       {
         v7 = *v4++;
-        v5 ^= (v5 << 6) + (v5 >> 2) - 1640531527 + v7;
+        v5 ^= (v5 << 6) + ((unsigned int)(v5) >> 2) - 1640531527 + v7;
       }
       while ( v4 != (char *)v6 );
     }

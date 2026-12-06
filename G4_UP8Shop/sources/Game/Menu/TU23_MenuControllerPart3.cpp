@@ -1581,7 +1581,7 @@ LABEL_19:
       v8 = ((long double (*)(int))*(uint32_t *)(*(uint32_t *)v7 + 292))(v7);
       v56 = *((float *)&v59 + 1);
       v35 = (glf::Self *)gameswf::CharacterHandle::getCharacter((gameswf::CharacterHandle::Self *)v63);
-      (*(void (**)(void))(*(uint32_t *)v35 + 288))();
+      (*(void (**)(uint32_t))(*(uint32_t *)v35 + 288))((uint32_t)(uintptr_t)(v35));
       if ( a2 != 0 )
         goto LABEL_29;
       v43 = v8;

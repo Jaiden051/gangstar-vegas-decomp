@@ -35308,7 +35308,7 @@ int sub_6B0540(int a1, hkString::Self *a2, char a3, void **a4)
     v7 = (hkRootLevelContainer::Self *)v6;
     if ( v6 != 0 )
     {
-      v47 = (*(int (**)(void))(*(uint32_t *)v6 + 36))();
+      v47 = (*(int (**)(uint32_t))(*(uint32_t *)v6 + 36))((uint32_t)(uintptr_t)(v6));
       v8 = (hkClass::Self *)hkRootLevelContainer::staticClass(v7);
       v9 = v47 == hkClass::getName(v8);
       v10 = *(uint32_t *)v7;

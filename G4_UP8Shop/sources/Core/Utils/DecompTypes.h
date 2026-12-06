@@ -403,6 +403,10 @@ inline uint64_t COERCE_UNSIGNED_INT64(const T& v) { return G4_BITCAST<uint64_t>(
 // Replaces raw (*(Ret(**)(...))(*(uint32_t*)obj + offset))(obj, ...) idioms.
 // Byte offsets are mapped using 32-bit vtable slot stride (sizeof(uint32_t)) so
 // x86/ARMv7 offsets remain valid across 32-bit and 64-bit targets.
+// x86 Itanium pointer-to-member: bit 0 of ptr marks a virtual (vtable offset + 1).
+// On ARM Thumb every code address has bit 0 set, so also require a small value.
+#define G4_PMF_IS_VIRTUAL(p) ((((uintptr_t)(p)) & 1u) != 0 && ((uintptr_t)(p)) < 0x10000u)
+
 template <typename Ret, typename Obj, typename... Args>
 inline Ret G4_VCALL(Obj* obj, std::size_t byteOffset32, Args... args) {
     const std::size_t slotIndex = byteOffset32 / 4u;

@@ -24576,12 +24576,12 @@ int sub_B85940(int a1, int a2)
   *(uint32_t *)(a1 + 84) = *(uint32_t *)(a2 + 84);
   *(uint32_t *)(a1 + 88) = *(uint32_t *)(a2 + 88);
   desta = *(char **)(a1 + 44);
-  (*(void (**)(void))(*(uint32_t *)desta + 52))();
+  (*(void (**)(uint32_t))(*(uint32_t *)desta + 52))((uint32_t)(uintptr_t)(desta));
   v2 = *(uint32_t *)(a1 + 48);
   if ( v2 != 0 && *(uint32_t *)(a1 + 52) != 0 )
   {
     desta = *(char **)(a1 + 48);
-    (*(void (**)(void))(*(uint32_t *)v2 + 20))();
+    (*(void (**)(uint32_t))(*(uint32_t *)v2 + 20))((uint32_t)(uintptr_t)(v2));
     v3 = *(void (****)(uint32_t))(a1 + 48);
     if ( v3 != nullptr )
     {
@@ -24659,7 +24659,7 @@ int sub_B85940(int a1, int a2)
   v5 = G4_VCALL<int>(v4, 16, *(uint32_t *)(a1 + 44));
   *(uint32_t *)(a1 + 52) = v5;
   destb = (char *)v5;
-  (*(void (**)(void))(*(uint32_t *)v5 + 48))();
+  (*(void (**)(uint32_t))(*(uint32_t *)v5 + 48))((uint32_t)(uintptr_t)(v5));
   *(uint8_t *)(a1 + 92) = 0;
   vox::VoxThread::GetCurThreadId((vox::VoxThread::Self *)destb);
   if ( *(int *)(a1 + 240) > 0 )
@@ -28211,7 +28211,7 @@ int sub_B8A210(int a1)
   for ( i = *(uint32_t **)(a1 + 1480); (uint32_t *)(a1 + 1480) != i; i = (uint32_t *)*i )
   {
     v10 = (vox::VoxThread::Self *)i[2];
-    (*(void (**)(void))(*(uint32_t *)v10 + 12))();
+    (*(void (**)(uint32_t))(*(uint32_t *)v10 + 12))((uint32_t)(uintptr_t)(v10));
   }
   v3 = *(uint32_t **)(a1 + 1472);
   result = a1 + 1472;
@@ -28231,7 +28231,7 @@ int sub_B8A210(int a1)
         do
         {
           v10 = (vox::VoxThread::Self *)v8[2];
-          result = (*(int (**)(void))(*(uint32_t *)v10 + 8))();
+          result = (*(int (**)(uint32_t))(*(uint32_t *)v10 + 8))((uint32_t)(uintptr_t)(v10));
           v8 = (uint32_t *)*v8;
         }
         while ( v7 != v8 );
@@ -28610,7 +28610,7 @@ LABEL_6:
       {
         v85 = 0;
         v63 = (vox::VoxThread::Self *)v15[2];
-        (*(void (**)(void))(*(uint32_t *)v63 + 16))();
+        (*(void (**)(uint32_t))(*(uint32_t *)v63 + 16))((uint32_t)(uintptr_t)(v63));
       }
       else if ( a4 > *((uint32_t *)a2 + 364) )
       {
@@ -28673,7 +28673,7 @@ LABEL_49:
           for ( i = *(uint32_t **)(v79 + 52); (uint32_t *)(v79 + 52) != i; i = (uint32_t *)*i )
           {
             v63 = (vox::VoxThread::Self *)i[2];
-            (*(void (**)(void))(*(uint32_t *)v63 + 12))();
+            (*(void (**)(uint32_t))(*(uint32_t *)v63 + 12))((uint32_t)(uintptr_t)(v63));
           }
         }
         *(uint32_t *)(v79 + 36) = v75;
@@ -38070,7 +38070,7 @@ LABEL_18:
       if ( v32 != 0 )
       {
         v95 = v40;
-        (*(void (**)(void))(*(uint32_t *)v40 + 4))();
+        (*(void (**)(uint32_t))(*(uint32_t *)v40 + 4))((uint32_t)(uintptr_t)(v40));
       }
       LODWORD(v33) = glf::GetMicroseconds(v95);
       if ( v109 <= v33 )
@@ -38793,7 +38793,7 @@ LABEL_30:
           if ( v23 != 0 )
           {
             v34 = *(g4_cxa_guard_t **)(v22 - 4);
-            v24 = (int *)(*(int (**)(void))(*(uint32_t *)v23 + 8))();
+            v24 = (int *)(*(int (**)(uint32_t))(*(uint32_t *)v23 + 8))((uint32_t)(uintptr_t)(v23));
             if ( v24 != nullptr )
             {
               if ( v24 == (int *)(uintptr_t)(&dword_20D5770) )
@@ -64367,7 +64367,7 @@ int sub_BC1BC0(uint32_t *a1, uint32_t *a2)
   if ( v3 != nullptr )
   {
     v4 = (uint32_t *)(a1[9] + result);
-    if ( ((uint8_t)(uintptr_t)(v3) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v3) )
       v3 = *(char **)&v3[*v4 - 1];
     ((void (*)(uint32_t *, uint32_t))v3)(v4, *a2);
     goto LABEL_6;
@@ -64376,7 +64376,7 @@ int sub_BC1BC0(uint32_t *a1, uint32_t *a2)
   if ( v7 != nullptr )
   {
     v8 = (uint32_t *)(a1[7] + result);
-    if ( ((uint8_t)(uintptr_t)(v7) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v7) )
       v7 = *(char **)&v7[*v8 - 1];
     ((void (*)(uint32_t *, uint32_t *))v7)(v8, a2);
 LABEL_6:
@@ -64416,7 +64416,7 @@ int sub_BC1C60(uint32_t *a1, uint32_t *a2)
   if ( v3 != nullptr )
   {
     v4 = (uint32_t *)(a1[9] + result);
-    if ( ((uint8_t)(uintptr_t)(v3) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v3) )
       v3 = *(char **)&v3[*v4 - 1];
     ((void (*)(uint32_t *, uint32_t))v3)(v4, *a2);
     goto LABEL_6;
@@ -64425,7 +64425,7 @@ int sub_BC1C60(uint32_t *a1, uint32_t *a2)
   if ( v7 != nullptr )
   {
     v8 = (uint32_t *)(a1[7] + result);
-    if ( ((uint8_t)(uintptr_t)(v7) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v7) )
       v7 = *(char **)&v7[*v8 - 1];
     ((void (*)(uint32_t *, uint32_t *))v7)(v8, a2);
 LABEL_6:
@@ -64465,7 +64465,7 @@ int sub_BC1D00(uint32_t *a1, uint32_t *a2)
   if ( v3 != nullptr )
   {
     v4 = (uint32_t *)(a1[9] + result);
-    if ( ((uint8_t)(uintptr_t)(v3) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v3) )
       v3 = *(char **)&v3[*v4 - 1];
     ((void (*)(uint32_t *, uint32_t))v3)(v4, *a2);
     goto LABEL_6;
@@ -64474,7 +64474,7 @@ int sub_BC1D00(uint32_t *a1, uint32_t *a2)
   if ( v7 != nullptr )
   {
     v8 = (uint32_t *)(a1[7] + result);
-    if ( ((uint8_t)(uintptr_t)(v7) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v7) )
       v7 = *(char **)&v7[*v8 - 1];
     ((void (*)(uint32_t *, uint32_t *))v7)(v8, a2);
 LABEL_6:
@@ -64514,7 +64514,7 @@ int sub_BC1DA0(uint32_t *a1, uint32_t *a2)
   if ( v3 != nullptr )
   {
     v4 = (uint32_t *)(a1[9] + result);
-    if ( ((uint8_t)(uintptr_t)(v3) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v3) )
       v3 = *(char **)&v3[*v4 - 1];
     ((void (*)(uint32_t *, uint32_t))v3)(v4, *a2);
     goto LABEL_6;
@@ -64523,7 +64523,7 @@ int sub_BC1DA0(uint32_t *a1, uint32_t *a2)
   if ( v7 != nullptr )
   {
     v8 = (uint32_t *)(a1[7] + result);
-    if ( ((uint8_t)(uintptr_t)(v7) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v7) )
       v7 = *(char **)&v7[*v8 - 1];
     ((void (*)(uint32_t *, uint32_t *))v7)(v8, a2);
 LABEL_6:
@@ -64563,7 +64563,7 @@ int sub_BC1E50(uint32_t *a1, uint8_t *a2)
   if ( v3 != nullptr )
   {
     v4 = (uint32_t *)(a1[9] + result);
-    if ( ((uint8_t)(uintptr_t)(v3) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v3) )
       v3 = *(char **)&v3[*v4 - 1];
     ((void (*)(uint32_t *, uint32_t))v3)(v4, *a2);
     goto LABEL_6;
@@ -64572,7 +64572,7 @@ int sub_BC1E50(uint32_t *a1, uint8_t *a2)
   if ( v7 != nullptr )
   {
     v8 = (uint32_t *)(a1[7] + result);
-    if ( ((uint8_t)(uintptr_t)(v7) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v7) )
       v7 = *(char **)&v7[*v8 - 1];
     ((void (*)(uint32_t *, uint8_t *))v7)(v8, a2);
 LABEL_6:
@@ -64612,7 +64612,7 @@ int sub_BC1EF0(uint32_t *a1, uint32_t *a2)
   if ( v3 != nullptr )
   {
     v4 = (uint32_t *)(a1[9] + result);
-    if ( ((uint8_t)(uintptr_t)(v3) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v3) )
       v3 = *(char **)&v3[*v4 - 1];
     ((void (*)(uint32_t *, uint32_t))v3)(v4, *a2);
     goto LABEL_6;
@@ -64621,7 +64621,7 @@ int sub_BC1EF0(uint32_t *a1, uint32_t *a2)
   if ( v7 != nullptr )
   {
     v8 = (uint32_t *)(a1[7] + result);
-    if ( ((uint8_t)(uintptr_t)(v7) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v7) )
       v7 = *(char **)&v7[*v8 - 1];
     ((void (*)(uint32_t *, uint32_t *))v7)(v8, a2);
 LABEL_6:
@@ -64661,7 +64661,7 @@ int sub_BC1F90(uint32_t *a1, uint8_t *a2)
   if ( v3 != nullptr )
   {
     v4 = (uint32_t *)(a1[9] + result);
-    if ( ((uint8_t)(uintptr_t)(v3) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v3) )
       v3 = *(char **)&v3[*v4 - 1];
     ((void (*)(uint32_t *, uint32_t))v3)(v4, *a2);
     goto LABEL_6;
@@ -64670,7 +64670,7 @@ int sub_BC1F90(uint32_t *a1, uint8_t *a2)
   if ( v7 != nullptr )
   {
     v8 = (uint32_t *)(a1[7] + result);
-    if ( ((uint8_t)(uintptr_t)(v7) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v7) )
       v7 = *(char **)&v7[*v8 - 1];
     ((void (*)(uint32_t *, uint8_t *))v7)(v8, a2);
 LABEL_6:
@@ -64710,7 +64710,7 @@ int sub_BC2030(uint32_t *a1, uint32_t *a2)
   if ( v3 != nullptr )
   {
     v4 = (uint32_t *)(a1[9] + result);
-    if ( ((uint8_t)(uintptr_t)(v3) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v3) )
       v3 = *(char **)&v3[*v4 - 1];
     ((void (*)(uint32_t *, uint32_t))v3)(v4, *a2);
     goto LABEL_6;
@@ -64719,7 +64719,7 @@ int sub_BC2030(uint32_t *a1, uint32_t *a2)
   if ( v7 != nullptr )
   {
     v8 = (uint32_t *)(a1[7] + result);
-    if ( ((uint8_t)(uintptr_t)(v7) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v7) )
       v7 = *(char **)&v7[*v8 - 1];
     ((void (*)(uint32_t *, uint32_t *))v7)(v8, a2);
 LABEL_6:
@@ -64759,7 +64759,7 @@ int sub_BC20D0(uint32_t *a1, uint8_t *a2)
   if ( v3 != nullptr )
   {
     v4 = (uint32_t *)(a1[9] + result);
-    if ( ((uint8_t)(uintptr_t)(v3) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v3) )
       v3 = *(char **)&v3[*v4 - 1];
     ((void (*)(uint32_t *, uint32_t))v3)(v4, *a2);
     goto LABEL_6;
@@ -64768,7 +64768,7 @@ int sub_BC20D0(uint32_t *a1, uint8_t *a2)
   if ( v7 != nullptr )
   {
     v8 = (uint32_t *)(a1[7] + result);
-    if ( ((uint8_t)(uintptr_t)(v7) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v7) )
       v7 = *(char **)&v7[*v8 - 1];
     ((void (*)(uint32_t *, uint8_t *))v7)(v8, a2);
 LABEL_6:
@@ -64808,7 +64808,7 @@ int sub_BC2170(uint32_t *a1, uint32_t *a2)
   if ( v3 != nullptr )
   {
     v4 = (uint32_t *)(a1[9] + result);
-    if ( ((uint8_t)(uintptr_t)(v3) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v3) )
       v3 = *(char **)&v3[*v4 - 1];
     ((void (*)(uint32_t *, uint32_t))v3)(v4, *a2);
     goto LABEL_6;
@@ -64817,7 +64817,7 @@ int sub_BC2170(uint32_t *a1, uint32_t *a2)
   if ( v7 != nullptr )
   {
     v8 = (uint32_t *)(a1[7] + result);
-    if ( ((uint8_t)(uintptr_t)(v7) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v7) )
       v7 = *(char **)&v7[*v8 - 1];
     ((void (*)(uint32_t *, uint32_t *))v7)(v8, a2);
 LABEL_6:
@@ -64857,7 +64857,7 @@ int sub_BC2210(uint32_t *a1, uint8_t *a2)
   if ( v3 != nullptr )
   {
     v4 = (uint32_t *)(a1[9] + result);
-    if ( ((uint8_t)(uintptr_t)(v3) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v3) )
       v3 = *(char **)&v3[*v4 - 1];
     ((void (*)(uint32_t *, uint32_t))v3)(v4, *a2);
     goto LABEL_6;
@@ -64866,7 +64866,7 @@ int sub_BC2210(uint32_t *a1, uint8_t *a2)
   if ( v7 != nullptr )
   {
     v8 = (uint32_t *)(a1[7] + result);
-    if ( ((uint8_t)(uintptr_t)(v7) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v7) )
       v7 = *(char **)&v7[*v8 - 1];
     ((void (*)(uint32_t *, uint8_t *))v7)(v8, a2);
 LABEL_6:
@@ -64906,7 +64906,7 @@ int sub_BC22B0(uint32_t *a1, uint8_t *a2)
   if ( v3 != nullptr )
   {
     v4 = (uint32_t *)(a1[9] + result);
-    if ( ((uint8_t)(uintptr_t)(v3) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v3) )
       v3 = *(char **)&v3[*v4 - 1];
     ((void (*)(uint32_t *, uint32_t))v3)(v4, *a2);
     goto LABEL_6;
@@ -64915,7 +64915,7 @@ int sub_BC22B0(uint32_t *a1, uint8_t *a2)
   if ( v7 != nullptr )
   {
     v8 = (uint32_t *)(a1[7] + result);
-    if ( ((uint8_t)(uintptr_t)(v7) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v7) )
       v7 = *(char **)&v7[*v8 - 1];
     ((void (*)(uint32_t *, uint8_t *))v7)(v8, a2);
 LABEL_6:
@@ -65237,7 +65237,7 @@ int sub_BC28C0(uint32_t *a1, int a2)
   v3 = (char *)a1[8];
   if ( v3 != nullptr )
   {
-    if ( ((uint8_t)(uintptr_t)(v3) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v3) )
       v3 = *(char **)&v3[*(uint32_t *)(result + a1[9]) - 1];
     g4_std::string::construct_copy(v8, a2);
     ((void (*)(int, uint8_t *))v3)(a1[9] + a1[1], v8);
@@ -65248,7 +65248,7 @@ int sub_BC28C0(uint32_t *a1, int a2)
   if ( v6 != nullptr )
   {
     v7 = (uint32_t *)(a1[7] + result);
-    if ( ((uint8_t)(uintptr_t)(v6) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v6) )
       v6 = *(char **)&v6[*v7 - 1];
     ((void (*)(uint32_t *, int))v6)(v7, a2);
 LABEL_6:
@@ -65287,7 +65287,7 @@ int sub_BC2990(uint32_t *a1, int a2)
   v3 = (char *)a1[8];
   if ( v3 != nullptr )
   {
-    if ( ((uint8_t)(uintptr_t)(v3) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v3) )
       v3 = *(char **)&v3[*(uint32_t *)(result + a1[9]) - 1];
     g4_std::string::construct_copy(v8, a2);
     ((void (*)(int, uint8_t *))v3)(a1[9] + a1[1], v8);
@@ -65298,7 +65298,7 @@ int sub_BC2990(uint32_t *a1, int a2)
   if ( v6 != nullptr )
   {
     v7 = (uint32_t *)(a1[7] + result);
-    if ( ((uint8_t)(uintptr_t)(v6) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v6) )
       v6 = *(char **)&v6[*v7 - 1];
     ((void (*)(uint32_t *, int))v6)(v7, a2);
 LABEL_6:
@@ -71792,7 +71792,7 @@ int sub_BCEE80(uint32_t *a1, int a2)
     if ( v4 != nullptr )
     {
       v5 = (uint32_t *)(a1[15] + v3);
-      if ( ((uint8_t)(uintptr_t)(v4) & 1) != 0 )
+      if ( G4_PMF_IS_VIRTUAL(v4) )
         v4 = *(char **)&v4[*v5 - 1];
       return ((int (*)(uint32_t *, int, uint32_t))v4)(v5, a2, a1[16]);
     }
@@ -71802,7 +71802,7 @@ int sub_BCEE80(uint32_t *a1, int a2)
       if ( v6 != nullptr )
       {
         v7 = (uint32_t *)(a1[13] + v3);
-        if ( ((uint8_t)(uintptr_t)(v6) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v6) )
           v6 = *(char **)&v6[*v7 - 1];
         return ((int (*)(uint32_t *, int))v6)(v7, a2);
       }
@@ -71840,7 +71840,7 @@ void sub_BCEF00(uint32_t *a1, uint32_t *a2)
       if ( v5 != nullptr )
       {
         v6 = (uint32_t *)(a1[5] + v2);
-        if ( ((uint8_t)(uintptr_t)(v5) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v5) )
           v5 = *(char **)&v5[*v6 - 1];
         ((void (*)(uint32_t *, uint32_t *))v5)(v6, a2);
       }
@@ -71869,7 +71869,7 @@ int sub_BCEF60(uint32_t *a1, int a2)
     if ( v4 != nullptr )
     {
       v5 = (uint32_t *)(a1[15] + v3);
-      if ( ((uint8_t)(uintptr_t)(v4) & 1) != 0 )
+      if ( G4_PMF_IS_VIRTUAL(v4) )
         v4 = *(char **)&v4[*v5 - 1];
       return ((int (*)(uint32_t *, int, uint32_t))v4)(v5, a2, a1[16]);
     }
@@ -71879,7 +71879,7 @@ int sub_BCEF60(uint32_t *a1, int a2)
       if ( v6 != nullptr )
       {
         v7 = (uint32_t *)(a1[13] + v3);
-        if ( ((uint8_t)(uintptr_t)(v6) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v6) )
           v6 = *(char **)&v6[*v7 - 1];
         return ((int (*)(uint32_t *, int))v6)(v7, a2);
       }
@@ -71917,7 +71917,7 @@ void sub_BCEFE0(uint32_t *a1, uint32_t *a2)
       if ( v5 != nullptr )
       {
         v6 = (uint32_t *)(a1[5] + v2);
-        if ( ((uint8_t)(uintptr_t)(v5) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v5) )
           v5 = *(char **)&v5[*v6 - 1];
         ((void (*)(uint32_t *, uint32_t *))v5)(v6, a2);
       }
@@ -71946,7 +71946,7 @@ int sub_BCF040(uint32_t *a1, int a2)
     if ( v4 != nullptr )
     {
       v5 = (uint32_t *)(a1[15] + v3);
-      if ( ((uint8_t)(uintptr_t)(v4) & 1) != 0 )
+      if ( G4_PMF_IS_VIRTUAL(v4) )
         v4 = *(char **)&v4[*v5 - 1];
       return ((int (*)(uint32_t *, int, uint32_t))v4)(v5, a2, a1[16]);
     }
@@ -71956,7 +71956,7 @@ int sub_BCF040(uint32_t *a1, int a2)
       if ( v6 != nullptr )
       {
         v7 = (uint32_t *)(a1[13] + v3);
-        if ( ((uint8_t)(uintptr_t)(v6) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v6) )
           v6 = *(char **)&v6[*v7 - 1];
         return ((int (*)(uint32_t *, int))v6)(v7, a2);
       }
@@ -71994,7 +71994,7 @@ void sub_BCF0C0(uint32_t *a1, uint32_t *a2)
       if ( v5 != nullptr )
       {
         v6 = (uint32_t *)(a1[5] + v2);
-        if ( ((uint8_t)(uintptr_t)(v5) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v5) )
           v5 = *(char **)&v5[*v6 - 1];
         ((void (*)(uint32_t *, uint32_t *))v5)(v6, a2);
       }
@@ -72023,7 +72023,7 @@ int sub_BCF120(uint32_t *a1, int a2)
     if ( v4 != nullptr )
     {
       v5 = (uint32_t *)(a1[15] + v3);
-      if ( ((uint8_t)(uintptr_t)(v4) & 1) != 0 )
+      if ( G4_PMF_IS_VIRTUAL(v4) )
         v4 = *(char **)&v4[*v5 - 1];
       return ((int (*)(uint32_t *, int, uint32_t))v4)(v5, a2, a1[16]);
     }
@@ -72033,7 +72033,7 @@ int sub_BCF120(uint32_t *a1, int a2)
       if ( v6 != nullptr )
       {
         v7 = (uint32_t *)(a1[13] + v3);
-        if ( ((uint8_t)(uintptr_t)(v6) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v6) )
           v6 = *(char **)&v6[*v7 - 1];
         return ((int (*)(uint32_t *, int))v6)(v7, a2);
       }
@@ -72071,7 +72071,7 @@ void sub_BCF1A0(uint32_t *a1, uint32_t *a2)
       if ( v5 != nullptr )
       {
         v6 = (uint32_t *)(a1[5] + v2);
-        if ( ((uint8_t)(uintptr_t)(v5) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v5) )
           v5 = *(char **)&v5[*v6 - 1];
         ((void (*)(uint32_t *, uint32_t *))v5)(v6, a2);
       }
@@ -72100,7 +72100,7 @@ int sub_BCF200(uint32_t *a1, int a2)
     if ( v4 != nullptr )
     {
       v5 = (uint32_t *)(a1[15] + v3);
-      if ( ((uint8_t)(uintptr_t)(v4) & 1) != 0 )
+      if ( G4_PMF_IS_VIRTUAL(v4) )
         v4 = *(char **)&v4[*v5 - 1];
       return ((int (*)(uint32_t *, int, uint32_t))v4)(v5, a2, a1[16]);
     }
@@ -72110,7 +72110,7 @@ int sub_BCF200(uint32_t *a1, int a2)
       if ( v6 != nullptr )
       {
         v7 = (uint32_t *)(a1[13] + v3);
-        if ( ((uint8_t)(uintptr_t)(v6) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v6) )
           v6 = *(char **)&v6[*v7 - 1];
         return ((int (*)(uint32_t *, int))v6)(v7, a2);
       }
@@ -72140,7 +72140,7 @@ int sub_BCF280(uint32_t *a1, int a2)
     if ( v4 != nullptr )
     {
       v5 = (uint32_t *)(a1[15] + v3);
-      if ( ((uint8_t)(uintptr_t)(v4) & 1) != 0 )
+      if ( G4_PMF_IS_VIRTUAL(v4) )
         v4 = *(char **)&v4[*v5 - 1];
       return ((int (*)(uint32_t *, int, uint32_t))v4)(v5, a2, a1[16]);
     }
@@ -72150,7 +72150,7 @@ int sub_BCF280(uint32_t *a1, int a2)
       if ( v6 != nullptr )
       {
         v7 = (uint32_t *)(a1[13] + v3);
-        if ( ((uint8_t)(uintptr_t)(v6) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v6) )
           v6 = *(char **)&v6[*v7 - 1];
         return ((int (*)(uint32_t *, int))v6)(v7, a2);
       }
@@ -72188,7 +72188,7 @@ void sub_BCF300(uint32_t *a1, uint8_t *a2)
       if ( v5 != nullptr )
       {
         v6 = (uint32_t *)(a1[5] + v2);
-        if ( ((uint8_t)(uintptr_t)(v5) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v5) )
           v5 = *(char **)&v5[*v6 - 1];
         ((void (*)(uint32_t *, uint8_t *))v5)(v6, a2);
       }
@@ -72217,7 +72217,7 @@ int sub_BCF360(uint32_t *a1, int a2)
     if ( v4 != nullptr )
     {
       v5 = (uint32_t *)(a1[15] + v3);
-      if ( ((uint8_t)(uintptr_t)(v4) & 1) != 0 )
+      if ( G4_PMF_IS_VIRTUAL(v4) )
         v4 = *(char **)&v4[*v5 - 1];
       return ((int (*)(uint32_t *, int, uint32_t))v4)(v5, a2, a1[16]);
     }
@@ -72227,7 +72227,7 @@ int sub_BCF360(uint32_t *a1, int a2)
       if ( v6 != nullptr )
       {
         v7 = (uint32_t *)(a1[13] + v3);
-        if ( ((uint8_t)(uintptr_t)(v6) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v6) )
           v6 = *(char **)&v6[*v7 - 1];
         return ((int (*)(uint32_t *, int))v6)(v7, a2);
       }
@@ -72265,7 +72265,7 @@ void sub_BCF3E0(uint32_t *a1, uint32_t *a2)
       if ( v5 != nullptr )
       {
         v6 = (uint32_t *)(a1[5] + v2);
-        if ( ((uint8_t)(uintptr_t)(v5) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v5) )
           v5 = *(char **)&v5[*v6 - 1];
         ((void (*)(uint32_t *, uint32_t *))v5)(v6, a2);
       }
@@ -72294,7 +72294,7 @@ int sub_BCF440(uint32_t *a1, int a2)
     if ( v4 != nullptr )
     {
       v5 = (uint32_t *)(a1[15] + v3);
-      if ( ((uint8_t)(uintptr_t)(v4) & 1) != 0 )
+      if ( G4_PMF_IS_VIRTUAL(v4) )
         v4 = *(char **)&v4[*v5 - 1];
       return ((int (*)(uint32_t *, int, uint32_t))v4)(v5, a2, a1[16]);
     }
@@ -72304,7 +72304,7 @@ int sub_BCF440(uint32_t *a1, int a2)
       if ( v6 != nullptr )
       {
         v7 = (uint32_t *)(a1[13] + v3);
-        if ( ((uint8_t)(uintptr_t)(v6) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v6) )
           v6 = *(char **)&v6[*v7 - 1];
         return ((int (*)(uint32_t *, int))v6)(v7, a2);
       }
@@ -72342,7 +72342,7 @@ void sub_BCF4C0(uint32_t *a1, uint8_t *a2)
       if ( v5 != nullptr )
       {
         v6 = (uint32_t *)(a1[5] + v2);
-        if ( ((uint8_t)(uintptr_t)(v5) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v5) )
           v5 = *(char **)&v5[*v6 - 1];
         ((void (*)(uint32_t *, uint8_t *))v5)(v6, a2);
       }
@@ -72371,7 +72371,7 @@ int sub_BCF520(uint32_t *a1, int a2)
     if ( v4 != nullptr )
     {
       v5 = (uint32_t *)(a1[15] + v3);
-      if ( ((uint8_t)(uintptr_t)(v4) & 1) != 0 )
+      if ( G4_PMF_IS_VIRTUAL(v4) )
         v4 = *(char **)&v4[*v5 - 1];
       return ((int (*)(uint32_t *, int, uint32_t))v4)(v5, a2, a1[16]);
     }
@@ -72381,7 +72381,7 @@ int sub_BCF520(uint32_t *a1, int a2)
       if ( v6 != nullptr )
       {
         v7 = (uint32_t *)(a1[13] + v3);
-        if ( ((uint8_t)(uintptr_t)(v6) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v6) )
           v6 = *(char **)&v6[*v7 - 1];
         return ((int (*)(uint32_t *, int))v6)(v7, a2);
       }
@@ -72419,7 +72419,7 @@ void sub_BCF5A0(uint32_t *a1, uint32_t *a2)
       if ( v5 != nullptr )
       {
         v6 = (uint32_t *)(a1[5] + v2);
-        if ( ((uint8_t)(uintptr_t)(v5) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v5) )
           v5 = *(char **)&v5[*v6 - 1];
         ((void (*)(uint32_t *, uint32_t *))v5)(v6, a2);
       }
@@ -72448,7 +72448,7 @@ int sub_BCF600(uint32_t *a1, int a2)
     if ( v4 != nullptr )
     {
       v5 = (uint32_t *)(a1[15] + v3);
-      if ( ((uint8_t)(uintptr_t)(v4) & 1) != 0 )
+      if ( G4_PMF_IS_VIRTUAL(v4) )
         v4 = *(char **)&v4[*v5 - 1];
       return ((int (*)(uint32_t *, int, uint32_t))v4)(v5, a2, a1[16]);
     }
@@ -72458,7 +72458,7 @@ int sub_BCF600(uint32_t *a1, int a2)
       if ( v6 != nullptr )
       {
         v7 = (uint32_t *)(a1[13] + v3);
-        if ( ((uint8_t)(uintptr_t)(v6) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v6) )
           v6 = *(char **)&v6[*v7 - 1];
         return ((int (*)(uint32_t *, int))v6)(v7, a2);
       }
@@ -72496,7 +72496,7 @@ void sub_BCF680(uint32_t *a1, uint8_t *a2)
       if ( v5 != nullptr )
       {
         v6 = (uint32_t *)(a1[5] + v2);
-        if ( ((uint8_t)(uintptr_t)(v5) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v5) )
           v5 = *(char **)&v5[*v6 - 1];
         ((void (*)(uint32_t *, uint8_t *))v5)(v6, a2);
       }
@@ -72525,7 +72525,7 @@ int sub_BCF6E0(uint32_t *a1, int a2)
     if ( v4 != nullptr )
     {
       v5 = (uint32_t *)(a1[15] + v3);
-      if ( ((uint8_t)(uintptr_t)(v4) & 1) != 0 )
+      if ( G4_PMF_IS_VIRTUAL(v4) )
         v4 = *(char **)&v4[*v5 - 1];
       return ((int (*)(uint32_t *, int, uint32_t))v4)(v5, a2, a1[16]);
     }
@@ -72535,7 +72535,7 @@ int sub_BCF6E0(uint32_t *a1, int a2)
       if ( v6 != nullptr )
       {
         v7 = (uint32_t *)(a1[13] + v3);
-        if ( ((uint8_t)(uintptr_t)(v6) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v6) )
           v6 = *(char **)&v6[*v7 - 1];
         return ((int (*)(uint32_t *, int))v6)(v7, a2);
       }
@@ -72573,7 +72573,7 @@ void sub_BCF760(uint32_t *a1, uint32_t *a2)
       if ( v5 != nullptr )
       {
         v6 = (uint32_t *)(a1[5] + v2);
-        if ( ((uint8_t)(uintptr_t)(v5) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v5) )
           v5 = *(char **)&v5[*v6 - 1];
         ((void (*)(uint32_t *, uint32_t *))v5)(v6, a2);
       }
@@ -72602,7 +72602,7 @@ int sub_BCF7C0(uint32_t *a1, int a2)
     if ( v4 != nullptr )
     {
       v5 = (uint32_t *)(a1[15] + v3);
-      if ( ((uint8_t)(uintptr_t)(v4) & 1) != 0 )
+      if ( G4_PMF_IS_VIRTUAL(v4) )
         v4 = *(char **)&v4[*v5 - 1];
       return ((int (*)(uint32_t *, int, uint32_t))v4)(v5, a2, a1[16]);
     }
@@ -72612,7 +72612,7 @@ int sub_BCF7C0(uint32_t *a1, int a2)
       if ( v6 != nullptr )
       {
         v7 = (uint32_t *)(a1[13] + v3);
-        if ( ((uint8_t)(uintptr_t)(v6) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v6) )
           v6 = *(char **)&v6[*v7 - 1];
         return ((int (*)(uint32_t *, int))v6)(v7, a2);
       }
@@ -72650,7 +72650,7 @@ void sub_BCF840(uint32_t *a1, uint8_t *a2)
       if ( v5 != nullptr )
       {
         v6 = (uint32_t *)(a1[5] + v2);
-        if ( ((uint8_t)(uintptr_t)(v5) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v5) )
           v5 = *(char **)&v5[*v6 - 1];
         ((void (*)(uint32_t *, uint8_t *))v5)(v6, a2);
       }
@@ -72679,7 +72679,7 @@ int sub_BCF8A0(uint32_t *a1, int a2)
     if ( v4 != nullptr )
     {
       v5 = (uint32_t *)(a1[15] + v3);
-      if ( ((uint8_t)(uintptr_t)(v4) & 1) != 0 )
+      if ( G4_PMF_IS_VIRTUAL(v4) )
         v4 = *(char **)&v4[*v5 - 1];
       return ((int (*)(uint32_t *, int, uint32_t))v4)(v5, a2, a1[16]);
     }
@@ -72689,7 +72689,7 @@ int sub_BCF8A0(uint32_t *a1, int a2)
       if ( v6 != nullptr )
       {
         v7 = (uint32_t *)(a1[13] + v3);
-        if ( ((uint8_t)(uintptr_t)(v6) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v6) )
           v6 = *(char **)&v6[*v7 - 1];
         return ((int (*)(uint32_t *, int))v6)(v7, a2);
       }
@@ -72727,7 +72727,7 @@ void sub_BCF920(uint32_t *a1, uint8_t *a2)
       if ( v5 != nullptr )
       {
         v6 = (uint32_t *)(a1[5] + v2);
-        if ( ((uint8_t)(uintptr_t)(v5) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v5) )
           v5 = *(char **)&v5[*v6 - 1];
         ((void (*)(uint32_t *, uint8_t *))v5)(v6, a2);
       }
@@ -72756,7 +72756,7 @@ int sub_BCF980(uint32_t *a1, int a2)
     if ( v4 != nullptr )
     {
       v5 = (uint32_t *)(a1[15] + v3);
-      if ( ((uint8_t)(uintptr_t)(v4) & 1) != 0 )
+      if ( G4_PMF_IS_VIRTUAL(v4) )
         v4 = *(char **)&v4[*v5 - 1];
       return ((int (*)(uint32_t *, int, uint32_t))v4)(v5, a2, a1[16]);
     }
@@ -72766,7 +72766,7 @@ int sub_BCF980(uint32_t *a1, int a2)
       if ( v6 != nullptr )
       {
         v7 = (uint32_t *)(a1[13] + v3);
-        if ( ((uint8_t)(uintptr_t)(v6) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v6) )
           v6 = *(char **)&v6[*v7 - 1];
         return ((int (*)(uint32_t *, int))v6)(v7, a2);
       }
@@ -73031,7 +73031,7 @@ LABEL_4:
     if ( v13 != 0 )
     {
       v11 = (glf::Self *)(v5);
-      (*(void (**)(void))(*(uint32_t *)v5 + 4))();
+      (*(void (**)(uint32_t))(*(uint32_t *)v5 + 4))((uint32_t)(uintptr_t)(v5));
     }
     LODWORD(v6) = glf::GetMicroseconds(v11);
     if ( v14 <= v6 )

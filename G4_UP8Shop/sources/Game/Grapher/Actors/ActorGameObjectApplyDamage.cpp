@@ -373,11 +373,11 @@ LABEL_30:
     }
 LABEL_33:
     (*(void (**)(float *, uint32_t *))(*i + 52))(&v83, i);
-    (*(void (**)(float *))(*(uint32_t *)v4 + 52))(&v80);
+    (*(void (**)(float *, uint32_t))(*(uint32_t *)v4 + 52))(&v80, (uint32_t)(uintptr_t)(v4));
     v78 = fsqrt(
             (float)((float)((float)(v81 - v84) * (float)(v81 - v84)) + (float)((float)(v80 - v83) * (float)(v80 - v83)))
           + (float)((float)(v82 - v85) * (float)(v82 - v85)));
-    (*(void (**)(float *))(*(uint32_t *)v4 + 52))(v88);
+    (*(void (**)(float *, uint32_t))(*(uint32_t *)v4 + 52))(v88, (uint32_t)(uintptr_t)(v4));
     (*(void (**)(float *))(*i + 52))(v87);
     v20 = v87[0] - v88[0];
     v21 = v87[1] - v88[1];

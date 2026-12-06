@@ -32918,7 +32918,7 @@ uint32_t *hkgpMesh::extractAllLoops(int a1, int *a2, int a3)
         if ( v5 )
         {
           v35 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-          v31 = (hkMemoryAllocator::Self *)(*(int (**)(void))(*(uint32_t *)v35 + 8))();
+          v31 = (hkMemoryAllocator::Self *)(*(int (**)(uint32_t))(*(uint32_t *)v35 + 8))((uint32_t)(uintptr_t)(v35));
           *(uint32_t *)v31 = 0;
           *((uint32_t *)v31 + 1) = 0;
           *((uint32_t *)v31 + 2) = 0x80000000;
@@ -32945,7 +32945,7 @@ uint32_t *hkgpMesh::extractAllLoops(int a1, int *a2, int a3)
         if ( v5 )
         {
           v35 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-          v28 = (hkMemoryAllocator::Self *)(*(int (**)(void))(*(uint32_t *)v35 + 8))();
+          v28 = (hkMemoryAllocator::Self *)(*(int (**)(uint32_t))(*(uint32_t *)v35 + 8))((uint32_t)(uintptr_t)(v35));
           *(uint32_t *)v28 = 0;
           *((uint32_t *)v28 + 1) = 0;
           *((uint32_t *)v28 + 2) = 0x80000000;
@@ -32977,7 +32977,7 @@ uint32_t *hkgpMesh::extractAllLoops(int a1, int *a2, int a3)
         goto LABEL_12;
     }
     v35 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-    v6 = (hkMemoryAllocator::Self *)(*(int (**)(void))(*(uint32_t *)v35 + 8))();
+    v6 = (hkMemoryAllocator::Self *)(*(int (**)(uint32_t))(*(uint32_t *)v35 + 8))((uint32_t)(uintptr_t)(v35));
     *(uint32_t *)v6 = 0;
     *((uint32_t *)v6 + 1) = 0;
     *((uint32_t *)v6 + 2) = 0x80000000;
@@ -33059,7 +33059,7 @@ LABEL_29:
 LABEL_24:
             hkArray<hkgpMeshBase::Edge,hkContainerHeapAllocator::Self>::clearAndDeallocate(v11);
             v35 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-            (*(void (**)(void))(*(uint32_t *)v35 + 12))();
+            (*(void (**)(uint32_t))(*(uint32_t *)v35 + 12))((uint32_t)(uintptr_t)(v35));
             v50 = (uint32_t **)v63;
 LABEL_25:
             v12 = v9 - 1;

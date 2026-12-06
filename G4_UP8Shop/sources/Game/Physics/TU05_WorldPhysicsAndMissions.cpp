@@ -2387,7 +2387,7 @@ int sub_65A0D0(int a1)
 
   v1 = *(uint32_t *)(a1 + 40);
   if ( v1 != 0 )
-    (*(void (**)(uint8_t *))(*(uint32_t *)v1 + 52))(v3);
+    (*(void (**)(uint8_t *, uint32_t))(*(uint32_t *)v1 + 52))(v3, (uint32_t)(uintptr_t)(v1));
   return 0;
 }
 
@@ -4299,7 +4299,7 @@ int sub_65C380(int a1, float *a2)
         v17 = a2[1];
         v16 = a2[2];
         v18 = *a2;
-        (*(void (**)(float *))(*(uint32_t *)v3 + 52))(&v19);
+        (*(void (**)(float *, uint32_t))(*(uint32_t *)v3 + 52))(&v19, (uint32_t)(uintptr_t)(v3));
         result = v15;
         if ( fsqrt(
                (float)((float)((float)(v17 - v20) * (float)(v17 - v20))
@@ -4375,7 +4375,7 @@ int sub_65C620(int a1, float *a2)
     v8 = a2[1];
     v7 = a2[2];
     v9 = *a2;
-    (*(void (**)(float *))(*(uint32_t *)v3 + 52))(&v10);
+    (*(void (**)(float *, uint32_t))(*(uint32_t *)v3 + 52))(&v10, (uint32_t)(uintptr_t)(v3));
     if ( fsqrt(
            (float)((float)((float)(v8 - v11) * (float)(v8 - v11)) + (float)((float)(v9 - v10) * (float)(v9 - v10)))
          + (float)((float)(v7 - v12) * (float)(v7 - v12))) <= 50.0 )
@@ -17684,7 +17684,7 @@ bool sub_66D4D0(float *a1, int a2)
   _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
   _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
 
-  (*(void (**)(float *))(*(uint32_t *)a2 + 52))(&v3);
+  (*(void (**)(float *, uint32_t))(*(uint32_t *)a2 + 52))(&v3, (uint32_t)(uintptr_t)(a2));
   return fsqrt(
            (float)((float)((float)(a1[1] - v4) * (float)(a1[1] - v4)) + (float)((float)(*a1 - v3) * (float)(*a1 - v3)))
          + (float)((float)(a1[2] - v5) * (float)(a1[2] - v5))) <= 50.0;
@@ -17940,14 +17940,14 @@ char * sub_66D9D0(int a1, int a2)
   result = *(char **)(a1 + 24);
   if ( result != nullptr && *(uint8_t *)(a1 + 28) != 0 )
   {
-    (*(void (**)(float *))(*(uint32_t *)result + 52))(v35);
+    (*(void (**)(float *, uint32_t))(*(uint32_t *)result + 52))(v35, (uint32_t)(uintptr_t)(result));
     result = (char *)(*(int (**)(float *))(*(uint32_t *)v3 + 52))(&v32);
     if ( fsqrt(
            (float)((float)((float)(v33 - v35[1]) * (float)(v33 - v35[1]))
                  + (float)((float)(v32 - v35[0]) * (float)(v32 - v35[0])))
          + (float)((float)(v34 - v36) * (float)(v34 - v36))) < 5000.0 )
     {
-      (*(void (**)(uint8_t *))(*(uint32_t *)v3 + 52))(v37);
+      (*(void (**)(uint8_t *, uint32_t))(*(uint32_t *)v3 + 52))(v37, (uint32_t)(uintptr_t)(v3));
       result = (char *)sub_980500(*(uint32_t *)(a1 + 24), v37);
     }
   }
@@ -25906,7 +25906,7 @@ LABEL_205:
       if ( v116 != 0 )
       {
         v130 = (glf::task_detail::Self *)v116;
-        (*(void (**)(void))(*(uint32_t *)v116 + 4))();
+        (*(void (**)(uint32_t))(*(uint32_t *)v116 + 4))((uint32_t)(uintptr_t)(v116));
       }
       dword_20D5EB0 = v105;
     }

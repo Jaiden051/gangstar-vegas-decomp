@@ -16272,7 +16272,7 @@ LABEL_8:
   }
   v5 = (*(int (**)(uint32_t, int))(**((uint32_t **)self + 10) + 8))(*((uint32_t *)self + 10), a3);
   mutex = *((hkStopwatch::Self **)self + 10);
-  *((uint32_t *)self + 15) += (*(int (**)(void))(*(uint32_t *)mutex + 40))();
+  *((uint32_t *)self + 15) += (*(int (**)(uint32_t))(*(uint32_t *)mutex + 40))((uint32_t)(uintptr_t)(mutex));
   TickCounter = hkStopwatch::getTickCounter(mutex);
   v11 = v6;
   StackTrace = hkStackTracer::getStackTrace();

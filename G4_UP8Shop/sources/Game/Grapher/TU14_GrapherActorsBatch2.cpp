@@ -6483,7 +6483,7 @@ int sub_8575E0_ea8575e0(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
     v3 = a3;
     if ( v8 != 0 )
     {
-      v6 = (int *)(*(int (**)(void))(*(uint32_t *)v8 + 16))();
+      v6 = (int *)(*(int (**)(uint32_t))(*(uint32_t *)v8 + 16))((uint32_t)(uintptr_t)(v8));
       if ( v6 != nullptr )
       {
         if ( v6 == (int *)(uintptr_t)(&dword_20D75F0) )
@@ -6749,7 +6749,7 @@ LABEL_12:
           {
             if ( (uint8_t)sub_9815E0(v8) != 0 )
             {
-              (*(void (**)(int *))(*(uint32_t *)v6 + 52))(v11);
+              (*(void (**)(int *, uint32_t))(*(uint32_t *)v6 + 52))(v11, (uint32_t)(uintptr_t)(v6));
               (*(void (**)(int *))(*v8 + 52))(v10);
               sub_62AB50(v10, v11, -12829496);
             }
@@ -8614,7 +8614,7 @@ LABEL_11:
             v29 = (int *)(&dword_20D3BC0);
           if ( (int)sub_971F30(v29) <= 0 )
             return (int)(uintptr_t)(grapher::ActorBase::FireEvent(v3, 1, v44));
-          (*(void (**)(uint32_t *))(*(uint32_t *)v43 + 52))(v55);
+          (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)v43 + 52))(v55, (uint32_t)(uintptr_t)(v43));
           v50 = (void *)v55[0];
           v51 = *(float *)&v55[1];
           v52 = *(float *)&v55[2];
@@ -8640,7 +8640,7 @@ LABEL_11:
           if ( (v30 & 0x200000) != 0 || (v30 & 0x400000) != 0 )
           {
             (*(void (**)(float *))(*v46 + 52))(v57);
-            (*(void (**)(float *))(*(uint32_t *)v43 + 52))(v56);
+            (*(void (**)(float *, uint32_t))(*(uint32_t *)v43 + 52))(v56, (uint32_t)(uintptr_t)(v43));
             v58[0] = v56[0] - v57[0];
             v58[1] = v56[1] - v57[1];
             v58[2] = v56[2] - v57[2];
@@ -8648,7 +8648,7 @@ LABEL_11:
             obja = *v31 * 500.0;
             v36 = v31[1] * 500.0;
             v33 = 500.0 * v31[2];
-            (*(void (**)(float *))(*(uint32_t *)v43 + 52))(v59);
+            (*(void (**)(float *, uint32_t))(*(uint32_t *)v43 + 52))(v59, (uint32_t)(uintptr_t)(v43));
             v23 = v36 + v59[1];
             v24 = v33 + v59[2];
             v25 = obja + v59[0];
@@ -8663,7 +8663,7 @@ LABEL_11:
             if ( (v21 & 0x200000) != 0 || (v21 & 0x400000) != 0 )
             {
               (*(void (**)(float *))(*v46 + 52))(v62);
-              (*(void (**)(float *))(*(uint32_t *)v43 + 52))(v61);
+              (*(void (**)(float *, uint32_t))(*(uint32_t *)v43 + 52))(v61, (uint32_t)(uintptr_t)(v43));
               v63[0] = v61[0] - v62[0];
               v63[1] = v61[1] - v62[1];
               v63[2] = v61[2] - v62[2];
@@ -8671,7 +8671,7 @@ LABEL_11:
               obj = *v22 * 500.0;
               v34 = v22[1] * 500.0;
               v32 = 500.0 * v22[2];
-              (*(void (**)(float *))(*(uint32_t *)v43 + 52))(v64);
+              (*(void (**)(float *, uint32_t))(*(uint32_t *)v43 + 52))(v64, (uint32_t)(uintptr_t)(v43));
               v23 = v34 + v64[1];
               v24 = v32 + v64[2];
               v25 = obj + v64[0];
@@ -8705,7 +8705,7 @@ LABEL_62:
       }
 LABEL_63:
       v35 = v26;
-      (*(void (**)(float *))(*(uint32_t *)v43 + 52))(&v65);
+      (*(void (**)(float *, uint32_t))(*(uint32_t *)v43 + 52))(&v65, (uint32_t)(uintptr_t)(v43));
       if ( (float)((float)((float)((float)(v66 - v51) * (float)(v66 - v51))
                          + (float)((float)(v65 - *(float *)&v50) * (float)(v65 - *(float *)&v50)))
                  + (float)((float)(v67 - v52) * (float)(v67 - v52))) > 625.0 )
@@ -9506,7 +9506,7 @@ int sub_85AA00(uint32_t *a1, int a2)
           v7 = (char *)&unk_20D5E00;
         v8 = (char *)a1[1];
         v9 = &v7[a1[2]];
-        if ( ((uint8_t)(uintptr_t)(v8) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v8) )
           v8 = *(char **)&v8[*(uint32_t *)v9 - 1];
         if ( ((uint8_t (*)(char *, uint32_t, uint32_t))v8)(
                v9,
