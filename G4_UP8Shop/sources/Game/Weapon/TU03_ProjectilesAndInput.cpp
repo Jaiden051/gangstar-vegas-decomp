@@ -85926,6 +85926,7 @@ LABEL_203:
     {
       v52 = *(uint32_t *)(sub_B97E00() + 16);
       v53 = sub_4EBBF0(0x148u, 1);
+      objc = (uint32_t *)v53;
       sub_606780(
         v53,
         v160,
@@ -85998,7 +85999,7 @@ LABEL_203:
         *(uint32_t *)(v65 + 8) = v64;
       sub_1901920(v65, v150);
       *(uint32_t *)(v30[12] + 168) = (uint32_t)(uintptr_t)(v30 + 3);
-      sub_5AFD80();
+      sub_5AFD80((int)(uintptr_t)v30);
     }
     v151 = v30;
     v66 = 0;
@@ -86007,7 +86008,7 @@ LABEL_119:
     {
       if ( v66 < G4_VCALL<int>(v151[6], 16) )
       {
-        (*(void (**)(glitch::video::CMaterial::Self **))(*(uint32_t *)v151[6] + 24))(&v171);
+        (*(void (**)(glitch::video::CMaterial::Self **, uint32_t, unsigned int))(*(uint32_t *)v151[6] + 24))(&v171, (uint32_t)v151[6], v66);
         v67 = v171;
         if ( v171 != nullptr )
         {
