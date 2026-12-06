@@ -10089,7 +10089,7 @@ int glitch::collada::CModularSkinnedMeshBatchManager::add(
     while ( v84 != v11 );
     v5 = v88;
   }
-  glitch::collada::modularSkinnedMesh::SKey::Construct((glitch::collada::modularSkinnedMesh::SKey *)v93, a3);
+  glitch::collada::modularSkinnedMesh::SKey::Construct((glitch::collada::modularSkinnedMesh::SKey *)v93, (const glitch::collada::modularSkinnedMesh::SKey *)a3);
   v94 = 1;
   v95 = v5;
   v19 = glitch::collada::CModularSkinnedMeshBatchManager::SHash::opCall((int)(uintptr_t)(a2) + *(uint8_t *)a2 + 1, (int *)(v93));
@@ -12018,7 +12018,7 @@ LABEL_148:
   v81 = *((uint32_t *)v302 + 10);
   if ( (v81 & 0x1000) != 0 )
   {
-    glitch::collada::modularSkinnedMesh::SKey::Construct(&v429, (int *)v302 + 3, v315, v286);
+    glitch::collada::modularSkinnedMesh::SKey::Construct((uint32_t *)&v429, (int *)v302 + 3, v315, v286);
     *((uint32_t *)v302 + 51) = v429;
     sub_CFECC0((int *)v302 + 52, v430);
     sub_CFECC0((int *)v302 + 55, v431);
@@ -14125,7 +14125,7 @@ LABEL_9:
   *((uint32_t *)a2 + 48) = 0;
   *((uint32_t *)a2 + 49) = 0;
   *((uint32_t *)a2 + 50) = 0;
-  glitch::collada::modularSkinnedMesh::SKey::Construct((glitch::collada::CModularSkinnedMesh::Self *)((char *)a2 + 204));
+  glitch::collada::modularSkinnedMesh::SKey::Construct((glitch::collada::modularSkinnedMesh::SKey *)((char *)a2 + 204));
   *((uint32_t *)a2 + 58) = 2139095039;
   *((uint32_t *)a2 + 59) = 2139095039;
   *((uint32_t *)a2 + 60) = 2139095039;

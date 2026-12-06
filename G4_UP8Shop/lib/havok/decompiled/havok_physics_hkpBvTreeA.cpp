@@ -67,7 +67,7 @@ int hkpBvTreeAgent::warpTime(int a1, int64_t a2, int a3)
   {
     result = *(uint32_t *)(v3 + 8);
     if ( result != 0 )
-      result = G4_VCALL<int>(result, 48, a2, HIDWORD(a2), a3);
+      result = G4_VCALL<int>(result, 48, (int)(a2), HIDWORD(a2), a3);
   }
   return result;
 }

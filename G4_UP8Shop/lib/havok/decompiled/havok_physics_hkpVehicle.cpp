@@ -878,7 +878,7 @@ int hkpVehicleDefaultSteering::calcSteering(uint32_t *a1, int64_t a2, int a3, ui
 {
   int result;
 
-  G4_VCALL<void>(a1, 24, a2, HIDWORD(a2), a3, a4);
+  G4_VCALL<void>(a1, 24, (int)(a2), HIDWORD(a2), a3, a4);
   for ( result = 0; a1[5] > result; ++result )
   {
     while ( *(uint8_t *)(a1[4] + result) != 0 )
@@ -5894,7 +5894,7 @@ int hkpVehicleDefaultTransmission::calcTransmission(uint32_t *a1, int64_t a2, in
   v4 = 0;
   for ( *(float *)a3 = v7; a1[11] > v4; ++v4 )
     *(float *)(*(uint32_t *)(a3 + 8) + 4 * v4) = *(float *)(a3 + 4) * *(float *)(a1[10] + 4 * v4);
-  return G4_VCALL<int>(a1, 36, a2, HIDWORD(a2), a3);
+  return G4_VCALL<int>(a1, 36, (int)(a2), HIDWORD(a2), a3);
 }
 
 // ----------------------------------------------------------------------------

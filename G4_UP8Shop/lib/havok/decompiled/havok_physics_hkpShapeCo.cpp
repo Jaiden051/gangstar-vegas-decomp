@@ -143,7 +143,7 @@ int hkpShapeCollectionAgent::warpTime(int a1, int64_t a2, int a3)
 
   for ( i = 0;
         *(uint32_t *)(a1 + 16) > i;
-        result = G4_VCALL<int>(v4, 48, a2, HIDWORD(a2), a3) )
+        result = G4_VCALL<int>(v4, 48, (int)(a2), HIDWORD(a2), a3) )
   {
     v4 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 8 * i++ + 4);
   }
