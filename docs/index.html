@@ -6,51 +6,97 @@
 <title>Project Status</title>
 <style>
   :root {
-    --bg: #1b1b1f; --panel: #26262c; --text: #f2f2f2; --dim: #a8a8b3;
-    --green: #00a651; --blue: #0078d7; --orange: #f09609; --red: #d13438; --grey: #4a4a55;
+    --bg: #1b1b1f; --panel: #26262c; --panel2: #2f2f37; --text: #f2f2f2; --dim: #a8a8b3;
+    --green: #00a651; --blue: #0078d7; --teal: #0099bc; --orange: #f09609; --red: #d13438;
+    --grey: #4a4a55; --empty: #34343e;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text);
-         font-family: "Segoe UI", "Segoe UI Web", Tahoma, Arial, sans-serif; }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 40px 24px 60px; }
-  h1 { font-weight: 200; font-size: 3rem; margin: 0; letter-spacing: -1px; }
+         font-family: "Segoe UI", "Segoe UI Web", Tahoma, Arial, sans-serif; line-height: 1.4; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-weight: 200; font-size: 3rem; margin: 0; letter-spacing: -1px; line-height: 1.1; }
   .sub { color: var(--dim); font-weight: 300; font-size: 1.1rem; margin: 6px 0 28px; }
-  h2 { font-weight: 300; font-size: 1.6rem; margin: 40px 0 14px; }
+  h2 { font-weight: 300; font-size: 1.6rem; margin: 42px 0 12px; }
+  h3 { font-weight: 300; font-size: 1.15rem; margin: 0 0 8px; }
   a { color: var(--blue); text-decoration: none; } a:hover { text-decoration: underline; }
+  code { background: var(--panel2); padding: 1px 5px; font-size: .85em; }
 
   .hero { background: var(--blue); padding: 24px 28px; margin-bottom: 8px; }
-  .hero .phase { font-size: .85rem; text-transform: uppercase; letter-spacing: 2px; opacity: .85; }
-  .hero .summary { font-size: 1.35rem; font-weight: 300; margin-top: 6px; line-height: 1.35; }
+  .hero .phase { font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; opacity: .85; }
+  .hero .summary { font-size: 1.3rem; font-weight: 300; margin-top: 6px; line-height: 1.38; }
 
   .grid { display: grid; gap: 8px; }
-  .stats { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .stats { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   .tile { background: var(--panel); padding: 16px 18px; }
-  .stat .v { font-size: 2rem; font-weight: 200; }
-  .stat .l { color: var(--dim); font-size: .85rem; margin-top: 2px; }
+  .stat .v { font-size: 1.9rem; font-weight: 200; line-height: 1.15; }
+  .stat .l { color: var(--dim); font-size: .82rem; margin-top: 4px; }
 
+  /* Overall segmented bar */
+  .summarybar { display: flex; height: 14px; margin: 12px 0 8px; gap: 2px; }
+  .summarybar span { display: block; height: 100%; }
+  .legend { color: var(--dim); font-size: .85rem; }
+  .keys { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; font-size: .82rem; color: var(--dim); }
+  .keys span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { display: inline-block; width: 11px; height: 11px; }
+
+  /* AnyPS5-style dense progress block map */
+  .blockmap { background: var(--panel); padding: 18px; margin-bottom: 10px; }
+  .bm-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .bm-pct { font-size: 1.4rem; font-weight: 300; }
+  .bm-grid { display: flex; flex-wrap: wrap; gap: 3px; }
+  .bm-group { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; background: var(--bg); }
+  .cell { width: 10px; height: 10px; background: var(--empty); display: block; }
+  .cell.done { background: var(--green); }
+  .cell.progress { background: var(--orange); }
+  .cell.lib { background: var(--blue); }
+  .cell.game { background: var(--teal); }
+  .cell.active { background: var(--green); }
+  .cell:hover { outline: 1px solid #fff; }
+
+  /* Subsystem Metro tiles with 20-block strip */
+  .blocks { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  .blk { display: flex; flex-direction: column; justify-content: space-between; min-height: 126px; }
+  .blk .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .blk .pct { font-size: 2rem; font-weight: 200; line-height: 1; }
+  .blk .nm { font-weight: 600; margin-top: 6px; font-size: .98rem; }
+  .blk .note { color: var(--dim); font-size: .84rem; margin-top: 4px; }
+  .cells20 { display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; margin-top: 12px; }
+  .cells20 i { display: block; height: 8px; background: var(--empty); }
+  .cells20 i.on { background: var(--orange); }
+  .blk.full .cells20 i.on { background: var(--green); }
+
+  /* Milestones */
   .milestones { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
-  .ms { border-left: 6px solid var(--grey); min-height: 96px; }
+  .ms { border-left: 6px solid var(--grey); min-height: 92px; }
   .ms.done { border-color: var(--green); } .ms.progress { border-color: var(--orange); }
   .ms.blocked { border-color: var(--red); }
   .ms .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-  .ms .name { font-size: 1.1rem; font-weight: 600; }
-  .badge { font-size: .7rem; text-transform: uppercase; letter-spacing: 1px; color: #fff;
+  .ms .name { font-size: 1.05rem; font-weight: 600; }
+  .badge { font-size: .68rem; text-transform: uppercase; letter-spacing: 1px; color: #fff;
            padding: 2px 8px; background: var(--grey); white-space: nowrap; }
   .done .badge { background: var(--green); } .progress .badge { background: var(--orange); }
   .blocked .badge { background: var(--red); }
-  .note { color: var(--dim); font-size: .9rem; margin-top: 6px; }
-  .bar { height: 6px; background: #3a3a44; margin-top: 10px; }
+  .note { color: var(--dim); font-size: .88rem; margin-top: 6px; }
+  .bar { height: 6px; background: var(--empty); margin-top: 10px; }
   .bar > i { display: block; height: 100%; background: var(--orange); }
 
-  .summarybar { display: flex; height: 14px; margin: 14px 0 6px; gap: 2px; }
-  .summarybar span { display: block; height: 100%; }
-  .legend { color: var(--dim); font-size: .85rem; }
+  /* Source tree tables */
+  table { width: 100%; border-collapse: collapse; background: var(--panel); }
+  th, td { padding: 6px 10px; text-align: right; font-size: .86rem; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--dim); font-weight: 400; border-bottom: 1px solid #3a3a44; }
+  tr + tr td { border-top: 1px solid #30303a; }
+  td .bar { margin: 0; min-width: 80px; }
+  td .bar > i { background: var(--blue); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+  @media (max-width: 820px) { .cols { grid-template-columns: 1fr; } }
 
+  /* Blockers & log */
   ul.blockers { list-style: none; margin: 0; padding: 0; }
-  ul.blockers li { background: var(--panel); border-left: 6px solid var(--red); padding: 12px 16px; margin-bottom: 8px; }
-  .log .entry { display: flex; gap: 18px; background: var(--panel); padding: 12px 16px; margin-bottom: 8px; }
+  ul.blockers li { background: var(--panel); border-left: 6px solid var(--red); padding: 12px 16px; margin-bottom: 8px; font-size: .94rem; }
+  .log .entry { display: flex; gap: 18px; background: var(--panel); padding: 12px 16px; margin-bottom: 8px; font-size: .94rem; }
   .log .date { color: var(--blue); font-weight: 600; white-space: nowrap; }
-  footer { margin-top: 40px; color: var(--dim); font-size: .85rem; }
+  footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid #2f2f37; color: var(--dim); font-size: .84rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 </style>
 </head>
 <body>
@@ -59,15 +105,23 @@
   <div class="sub" id="subtitle"></div>
 
   <div class="hero"><div class="phase" id="phase"></div><div class="summary" id="summary"></div></div>
-
   <div class="grid stats" id="stats"></div>
 
   <h2>Overall progress</h2>
   <div class="summarybar" id="summarybar"></div>
   <div class="legend" id="legend"></div>
 
+  <h2>Subsystem progress blocks</h2>
+  <div class="blockmap" id="submap"></div>
+  <div class="grid blocks" id="subsystems"></div>
+
   <h2>Milestones</h2>
   <div class="grid milestones" id="milestones"></div>
+
+  <h2>Source tree &amp; module map</h2>
+  <div class="legend" id="treenote"></div>
+  <div class="blockmap" id="treemap" style="margin-top:12px"></div>
+  <div class="cols" id="tree"></div>
 
   <h2>Current blockers</h2>
   <ul class="blockers" id="blockers"></ul>
@@ -79,6 +133,7 @@
 </div>
 
 <script src="status.js"></script>
+<script src="stats.js"></script>
 <script>
 (function () {
   var S = window.STATUS, $ = function (id) { return document.getElementById(id); };
@@ -96,25 +151,103 @@
     return '<div class="tile stat"><div class="v">' + esc(s.value) + '</div><div class="l">' + esc(s.label) + '</div></div>';
   }).join("");
 
-  // Overall progress: done = 1, in progress = its percent (default 50%), others 0.
-  var ms = S.milestones, counts = { done: 0, progress: 0, blocked: 0, todo: 0 }, score = 0;
+  // Overall progress bar from milestones
+  var ms = S.milestones || [], counts = { done: 0, progress: 0, blocked: 0, todo: 0 }, score = 0;
   ms.forEach(function (m) {
     counts[m.status] = (counts[m.status] || 0) + 1;
     score += m.status === "done" ? 1 : m.status === "progress" ? (m.percent != null ? m.percent : 50) / 100 : 0;
   });
   $("summarybar").innerHTML = ["done", "progress", "blocked", "todo"].map(function (k) {
-    return counts[k] ? '<span style="flex:' + counts[k] + ';background:' + COLOR[k] + '" title="' + LABEL[k] + '"></span>' : "";
+    return counts[k] ? '<span style="flex:' + counts[k] + ';background:' + COLOR[k] + '" title="' + LABEL[k] + ': ' + counts[k] + '"></span>' : "";
   }).join("");
   $("legend").textContent = counts.done + " done, " + counts.progress + " in progress, " +
-    (counts.blocked ? counts.blocked + " blocked, " : "") + counts.todo + " planned  -  about " +
-    Math.round(score / ms.length * 100) + "% of milestones complete";
+    (counts.blocked ? counts.blocked + " blocked, " : "") + counts.todo + " planned  —  " +
+    Math.round(score / (ms.length || 1) * 100) + "% of milestones complete";
 
+  // AnyPS5-style Subsystem Progress Block Map (20 blocks per subsystem = 5% each)
+  var subs = S.subsystems || [];
+  var subAvg = subs.length ? Math.round(subs.reduce(function (a, s) { return a + s.percent; }, 0) / subs.length) : 0;
+  var totalFilled = 0, totalCells = subs.length * 20;
+  var subGroupsHtml = subs.map(function (s) {
+    var filled = Math.round(s.percent / 5);
+    totalFilled += filled;
+    var cls = s.percent >= 100 ? "done" : "progress";
+    var tip = esc(s.name + ": " + s.percent + "% — " + s.note);
+    var cells = "";
+    for (var i = 0; i < 20; i++) {
+      cells += '<i class="cell' + (i < filled ? " " + cls : "") + '" title="' + tip + '"></i>';
+    }
+    return '<div class="bm-group" title="' + tip + '">' + cells + '</div>';
+  }).join("");
+  $("submap").innerHTML =
+    '<div class="bm-head"><span class="bm-pct">' + subAvg + '% average across ' + subs.length + ' subsystems</span>' +
+    '<span class="legend">' + totalFilled + ' / ' + totalCells + ' blocks verified (1 block = 5%, hover for details)</span></div>' +
+    '<div class="bm-grid">' + subGroupsHtml + '</div>' +
+    '<div class="keys"><span><i class="sw" style="background:var(--green)"></i>Complete (100%)</span>' +
+    '<span><i class="sw" style="background:var(--orange)"></i>In progress</span>' +
+    '<span><i class="sw" style="background:var(--empty)"></i>Remaining</span></div>';
+
+  // Subsystem Metro tiles with 20-block strip
+  $("subsystems").innerHTML = subs.map(function (s) {
+    var filled = Math.round(s.percent / 5), strip = "";
+    for (var i = 0; i < 20; i++) strip += '<i' + (i < filled ? ' class="on"' : '') + '></i>';
+    return '<div class="tile blk' + (s.percent >= 100 ? ' full' : '') + '"><div>' +
+      '<div class="pct">' + s.percent + '%</div><div class="nm">' + esc(s.name) + '</div>' +
+      '<div class="note">' + esc(s.note) + '</div></div><div class="cells20">' + strip + '</div></div>';
+  }).join("");
+
+  // Milestones
   $("milestones").innerHTML = ms.map(function (m) {
     var bar = (m.status === "progress" && m.percent != null)
       ? '<div class="bar"><i style="width:' + m.percent + '%"></i></div>' : "";
     return '<div class="tile ms ' + m.status + '"><div class="top"><span class="name">' + esc(m.name) +
       '</span><span class="badge">' + LABEL[m.status] + '</span></div><div class="note">' + esc(m.note) + '</div>' + bar + '</div>';
   }).join("");
+
+  // Source tree block map + two-column module tables (from docs/stats.js)
+  var T = window.STATS;
+  if (T && T.groups) {
+    var fmt = function (n) { return n.toLocaleString("en-US"); }, tf = 0, tl = 0, tn = 0, totalMods = 0;
+    var allItems = [];
+    T.groups.forEach(function (g) {
+      g.items.forEach(function (i) {
+        tf += i.funcs; tl += i.lines; tn += i.files; totalMods++;
+        allItems.push({ group: g.group, name: i.name, files: i.files, lines: i.lines, funcs: i.funcs, commits: i.commits });
+      });
+    });
+
+    // Each block represents ~200 functions (minimum 1 block per module)
+    var unit = 200;
+    var treeBlocks = allItems.slice().sort(function (a, b) { return b.funcs - a.funcs; }).map(function (i) {
+      var n = Math.max(1, Math.round(i.funcs / unit));
+      var cls = i.commits >= 10 ? "active" : (i.group === "Libraries" ? "lib" : "game");
+      var tip = esc(i.name + " (" + i.group + "): " + fmt(i.files) + " files, ~" + fmt(i.funcs) +
+        " functions, " + fmt(i.lines) + " lines, " + i.commits + " commits");
+      var cells = "";
+      for (var k = 0; k < n; k++) cells += '<i class="cell ' + cls + '" title="' + tip + '"></i>';
+      return '<div class="bm-group" title="' + tip + '">' + cells + '</div>';
+    }).join("");
+
+    $("treemap").innerHTML =
+      '<div class="bm-head"><span class="bm-pct">' + totalMods + ' decompiled modules</span>' +
+      '<span class="legend">Each block = ~' + unit + ' functions (hover any block for module stats)</span></div>' +
+      '<div class="bm-grid">' + treeBlocks + '</div>' +
+      '<div class="keys"><span><i class="sw" style="background:var(--green)"></i>Actively worked on (10+ commits)</span>' +
+      '<span><i class="sw" style="background:var(--blue)"></i>Libraries</span>' +
+      '<span><i class="sw" style="background:var(--teal)"></i>Game code</span></div>';
+
+    $("tree").innerHTML = T.groups.map(function (g) {
+      var max = Math.max.apply(null, g.items.map(function (i) { return i.funcs; })) || 1;
+      return '<div><h3>' + esc(g.group) + '</h3><table><tr><th>Module</th><th>Files</th><th>~Funcs</th><th></th><th>Lines</th><th>Commits</th></tr>' +
+        g.items.slice().sort(function (a, b) { return b.funcs - a.funcs; }).map(function (i) {
+          return '<tr><td>' + esc(i.name) + '</td><td>' + fmt(i.files) + '</td><td>' + fmt(i.funcs) + '</td><td><div class="bar"><i style="width:' +
+            Math.round(i.funcs / max * 100) + '%"></i></div></td><td>' + fmt(i.lines) + '</td><td>' + i.commits + '</td></tr>';
+        }).join("") + '</table></div>';
+    }).join("");
+
+    $("treenote").textContent = fmt(tn) + " source files, ~" + fmt(tf) + " functions, " + fmt(tl) +
+      " lines, " + fmt(T.totalCommits) + " commits. Auto-generated " + T.generated + " by tools/status_stats.py.";
+  }
 
   $("blockers").innerHTML = (S.blockers || []).map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") ||
     '<li style="border-color:#00a651">Nothing blocking right now.</li>';
@@ -123,8 +256,10 @@
     return '<div class="entry"><span class="date">' + esc(e.date) + '</span><span>' + esc(e.text) + '</span></div>';
   }).join("");
 
-  $("footer").innerHTML = "Test device: " + esc(S.device) + " &middot; Last updated " + esc(S.updated) +
-    (S.repo ? ' &middot; <a href="' + esc(S.repo) + '">Source on GitHub</a>' : "");
+  $("footer").innerHTML =
+    '<span>Test device: ' + esc(S.device) + ' &middot; Updated ' + esc(S.updated) +
+    (S.repo ? ' &middot; <a href="' + esc(S.repo) + '">Source on GitHub</a>' : '') + '</span>' +
+    '<span>To update: edit <code>docs/status.js</code> &amp; run <code>python tools/status_stats.py</code></span>';
 })();
 </script>
 </body>

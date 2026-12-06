@@ -1,63 +1,82 @@
 // ============================================================================
-// PROJECT STATUS DATA  --  this is the ONLY file you need to edit to update
-// the status page. index.html renders everything from this object.
+// PROJECT STATUS DATA  --  edit this file to update the status page.
+// To refresh the source-tree numbers in docs/stats.js, run:
+//   python tools/status_stats.py
 //
-// status values for milestones/components:
+// Milestone status values:
 //   "done"     finished and verified on device
 //   "progress" being worked on right now
 //   "todo"     not started
 //   "blocked"  waiting on something else
 //
-// "percent" is optional (0-100) and only shows on "progress" items.
+// "percent" is optional (0-100) on milestones and required on subsystems.
 // Newest log entries go at the TOP of the "log" array.
 // ============================================================================
 window.STATUS = {
   title: "Gangstar Vegas Decomp",
-  subtitle: "Decompiled libGangstar4.so running natively on Android (armeabi-v7a)",
+  subtitle: "Decompiled libGangstar4.so (v1.8.2f) running natively on Android (armeabi-v7a)",
   updated: "2026-12-06",
   device: "Sony Xperia 1 III (Android 17)",
   repo: "https://github.com/Jaiden051/gangstar-vegas-decomp",
 
-  // One-line headline shown in the big tile at the top.
+  // One-line headline shown in the big Metro tile at the top.
   headline: {
-    phase: "Step 3: On-device bring-up",
-    summary: "The game boots, loads all 32 loading steps and runs a stable 30 FPS main loop. The UI layer is being fixed so it actually draws on screen."
+    phase: "Phase 3: On-device bring-up",
+    summary: "The game boots, completes all 32 loading steps, saves profile data, steps Havok physics, and runs a stable 30 FPS main loop with zero idle crashes. Current focus is fixing GameSWF UI rendering so menus draw on screen."
   },
 
-  milestones: [
-    { name: "Decompile & recover source",      status: "done",     note: "Full library decompiled to a buildable C/C++ tree" },
-    { name: "Build for Android ARM32",         status: "done",     note: "Builds, packages and signs a working APK" },
-    { name: "Boot on device",                  status: "done",     note: "Native library loads and starts the game thread" },
-    { name: "Loading sequence",                status: "done",     note: "All 32 loading steps complete" },
-    { name: "Physics (Havok)",                 status: "done",     note: "Tagfile loading, world and entity stepping work" },
-    { name: "Stable main loop",                status: "done",     note: "30 FPS, no crashes while idle" },
-    { name: "UI rendering (GameSWF)",          status: "progress", percent: 40, note: "Viewport fixed; UI sprites not yet drawing geometry" },
-    { name: "Touch input",                     status: "progress", percent: 50, note: "Taps no longer crash; UI does not respond yet" },
-    { name: "Menus",                           status: "todo",     note: "Depends on UI rendering" },
-    { name: "3D world rendering",              status: "todo",     note: "Shaders need review (GLSL errors in log)" },
-    { name: "Gameplay",                        status: "todo",     note: "Player, vehicles, missions" },
-    { name: "Audio",                           status: "todo",     note: "Not investigated yet" },
-    { name: "Online services",                 status: "todo",     note: "Servers are gone; will be stubbed" }
-  ],
-
-  // Shown as small tiles. Use them for quick facts / numbers.
+  // Quick-fact Metro tiles under the headline.
   stats: [
-    { label: "Commits this stage", value: "20+" },
-    { label: "Loading steps",      value: "32 / 32" },
-    { label: "Frame rate",         value: "30 FPS" },
-    { label: "Crashes at idle",    value: "0" }
+    { label: "Translation units", value: "1,567" },
+    { label: "Loading steps",     value: "32 / 32" },
+    { label: "Main loop",         value: "30 FPS" },
+    { label: "Idle crashes",      value: "0" },
+    { label: "Stubs remaining",   value: "~110" },
+    { label: "Target ABI",        value: "armeabi-v7a" }
   ],
 
-  // Things currently blocking the next milestone.
+  // Subsystem progress blocks (rendered as an AnyPS5-style block map + Metro tiles).
+  // Update "percent" (0-100) as each subsystem is verified on hardware.
+  subsystems: [
+    { name: "Startup & loading",       percent: 100, note: "All 32 loading steps, OBB mount, CRM/XML" },
+    { name: "Physics (Havok)",         percent: 90,  note: "Tagfile load, world, shapes, stepping verified" },
+    { name: "Profile & save data",     percent: 80,  note: "Local save/load works; Gaia sync stubbed" },
+    { name: "Main loop & timing",      percent: 85,  note: "Stable 30 FPS, 0 idle crashes (88s+ soak)" },
+    { name: "Renderer (Glitch/GLES2)", percent: 35,  note: "Context, shaders & viewport OK; draw output unverified" },
+    { name: "UI (GameSWF)",            percent: 30,  note: "Viewport fixed; stage sprites empty, no draws yet" },
+    { name: "Touch & input",           percent: 45,  note: "Events dispatch without crashing; UI not responding yet" },
+    { name: "Game logic & world",      percent: 10,  note: "207 Grapher actors compiled; in-game loop not reached" },
+    { name: "Audio (Vox)",             percent: 0,   note: "Compiled; not tested on device yet" },
+    { name: "Online (Gaia/WebTools)",  percent: 25,  note: "Calls return safely; original servers are offline" }
+  ],
+
+  milestones: [
+    { name: "Decompile & recover source", status: "done",     note: "Full library decompiled to 1,567 buildable C/C++ translation units" },
+    { name: "Build for Android ARM32",    status: "done",     note: "Clean --no-undefined link, 16 KB aligned, packages & signs APK" },
+    { name: "Boot on device",             status: "done",     note: "Native library loads, mounts OBB, starts game thread" },
+    { name: "Loading sequence",           status: "done",     note: "All 32 loading steps complete (CRM, XML, fonts, textures)" },
+    { name: "Physics (Havok)",            status: "done",     note: "Binary .hkx tagfile loading, world and entity stepping work" },
+    { name: "Stable main loop",           status: "done",     note: "Rock-solid 30 FPS with zero idle crashes" },
+    { name: "UI rendering (GameSWF)",     status: "progress", percent: 40, note: "Viewport fixed; investigating empty SpriteInstances" },
+    { name: "Touch input",                status: "progress", percent: 50, note: "Taps no longer crash; waiting on visible UI" },
+    { name: "Menus & frontend",           status: "todo",     note: "Depends on GameSWF UI rendering" },
+    { name: "3D world rendering",         status: "todo",     note: "GLSL shader compile/link errors on Adreno need review" },
+    { name: "Gameplay",                   status: "todo",     note: "Player control, vehicles, missions, spawning" },
+    { name: "Audio",                      status: "todo",     note: "Vox audio engine not investigated yet" },
+    { name: "Online services",            status: "todo",     note: "Original servers are shut down; will be cleanly stubbed" }
+  ],
+
+  // Current blockers holding back the next milestone.
   blockers: [
-    "Stage display list holds only empty sprites: ActionScript 'StaticInit' calls fail ('is not a function').",
+    "Stage display list holds only empty sprites: ActionScript 'StaticInit' returns null ('is not a function').",
     "Garbage depth value passed to DisplayList::addDisplayObject from SpriteInstance::cloneDisplayObject.",
-    "GLSL shader compile/link errors on the Adreno driver."
+    "GLSL shader compile/link errors logged on the Adreno GPU driver."
   ],
 
+  // Newest entries first.
   log: [
-    { date: "2026-12-06", text: "Fixed the 1x1 UI viewport (missing Root::setDisplayBounds). Taps no longer crash. Investigating why the SWF stage draws nothing." },
-    { date: "2026-12-06", text: "Game now runs a stable 30 FPS main loop after fixing dropped-argument calls across menu, profile and Gaia code." },
-    { date: "2026-12-05", text: "All 32 loading steps complete; profile save works; Havok physics pipeline verified." }
+    { date: "2026-12-06", text: "Fixed 1x1 SWF viewport (missing Root::setDisplayBounds) and touch/resume crashes. Traced black screen to empty SpriteInstances." },
+    { date: "2026-12-06", text: "Game now runs a stable 30 FPS main loop (0 idle crashes) after fixing dropped-argument calls across menu, profile, JsonCpp, and Gaia." },
+    { date: "2026-12-05", text: "All 32 loading steps complete; profile save works; Havok physics pipeline verified on hardware." }
   ]
 };
