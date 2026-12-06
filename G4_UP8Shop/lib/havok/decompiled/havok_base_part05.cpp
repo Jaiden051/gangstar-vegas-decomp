@@ -19867,8 +19867,8 @@ LABEL_6:
         (hkMemoryAllocator::Self *)(a1 + 4),
         12,
         (int)(uintptr_t)(a1));
-      v4 = v27;
-      v10 = v27[5];
+      v4 = a1;
+      v10 = a1[5];
     }
     *(uint32_t *)(v4[4] + 12 * v10) = 0;
     v11 = v4[5];
@@ -19918,7 +19918,7 @@ LABEL_18:
     v15 = (hkTypeManager::Type::Self *)a2[3];
     result = *(char **)v15;
   }
-  else if ( result == (char *)&loc_6 || result == (char *)(uintptr_t)((uint8_t *)&loc_6 + 1) )
+  else if ( result == (char *)(uintptr_t)6 || result == (char *)(uintptr_t)7 )
   {
     v23 = (uint32_t *)v9[1];
     v9[1] = 0;
@@ -19937,7 +19937,7 @@ LABEL_18:
       result = *(char **)v15;
     }
   }
-  else if ( result == (char *)(uintptr_t)((uint8_t *)&loc_4 + 1) )
+  else if ( result == (char *)(uintptr_t)5 )
   {
     v5 = v8;
     hkString::strFree((hkString::Self *)v9[1]);
@@ -19952,7 +19952,7 @@ LABEL_18:
     v5 = v8;
   }
 LABEL_9:
-  if ( result == (char *)(uintptr_t)(byte_9) )
+  if ( result == (char *)(uintptr_t)9 )
   {
     v17 = *((hkTypeManager::Type::Self **)v15 + 1);
     if ( *(uint32_t *)v17 == 3 )
