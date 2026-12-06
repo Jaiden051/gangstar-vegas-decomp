@@ -8956,7 +8956,7 @@ uint32_t g4r_d77ee0(uint32_t * g4p_this)
           else
           {
             v54 = (void *)v16;
-            (*(void (__cdecl **)(unsigned int *))(*this + 44))(this);
+            (*(void (__cdecl **)(void *, __int32))(*this + 44))((void *)this, v16);
           }
           v15 = v90;
           ++v14;

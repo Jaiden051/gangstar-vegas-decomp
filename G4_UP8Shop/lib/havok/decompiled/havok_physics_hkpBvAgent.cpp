@@ -58,7 +58,7 @@ int hkpBvAgent::warpTime(int a1, int64_t a2, int a3)
     a3);
   result = *(uint32_t *)(a1 + 16);
   if ( result != 0 )
-    return G4_VCALL<int>(result, 48, a2, HIDWORD(a2), a3);
+    return G4_VCALL<int>(result, 48, (int)(a2), HIDWORD(a2), a3);
   return result;
 }
 

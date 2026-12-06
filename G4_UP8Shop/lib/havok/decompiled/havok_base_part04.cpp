@@ -10886,7 +10886,7 @@ int hkAgent3Bridge::invalidateTim(int a1, uint32_t *a2, int a3)
 // ----------------------------------------------------------------------------
 int hkAgent3Bridge::warpTime(int a1, uint32_t *a2, int64_t a3, int a4)
 {
-  return G4_VCALL<int>(*a2, 48, a3, HIDWORD(a3), a4);
+  return G4_VCALL<int>(*a2, 48, (int)(a3), HIDWORD(a3), a4);
 }
 
 // ----------------------------------------------------------------------------
