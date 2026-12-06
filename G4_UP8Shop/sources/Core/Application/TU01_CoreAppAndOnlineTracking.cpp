@@ -14071,7 +14071,7 @@ LABEL_69:
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2450);
     __cxa_atexit((void (*)(void *))sub_550A70, &unk_20D2460, &unk_20D1280);
   }
-  sub_557FB0(&v58);
+  sub_557FB0((int)(uintptr_t)&v58, (int)(uintptr_t)&unk_20D2460);
   g4_std::string::assign_str(v53 + 17, &v58);
   g4_std::string::Destroy(&v58);
   v43 = (uint32_t *)v59[0];
