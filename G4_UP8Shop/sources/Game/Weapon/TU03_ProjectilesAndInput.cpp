@@ -2,6 +2,21 @@
 #include "TU03_ProjectilesAndInput.h"
 extern "C" int g4_noop_ret0();
 
+namespace glitch { namespace scene {
+namespace CRangedBasedLODSelector {
+  void Construct(
+    glitch::scene::CRangedBasedLODSelector::Self *self,
+    const std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>> *a2,
+    const std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>> *a3);
+}
+namespace CProjectionBasedLODSelector {
+  void Construct(
+    glitch::scene::CProjectionBasedLODSelector::Self *self,
+    const std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>> *a2,
+    const std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>> *a3);
+}
+} }
+
 // ----------------------------------------------------------------------------
 // Function: sub_5A7380  (binary VA: 0x5a7380)
 // Original: sub_5A7380

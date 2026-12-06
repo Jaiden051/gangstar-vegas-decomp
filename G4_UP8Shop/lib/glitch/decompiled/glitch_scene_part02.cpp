@@ -1866,6 +1866,156 @@ int g4_std::copy_backward_scene_SMaterialInfo_scen_38caee(int a1, int a2, int a3
 }
 
 // ----------------------------------------------------------------------------
+// Function: glitch::scene::CRangedBasedLODSelector::computeSQ  (binary VA: 0xec5ca0)
+// ----------------------------------------------------------------------------
+namespace glitch { namespace scene { namespace CRangedBasedLODSelector {
+void computeSQ(glitch::scene::CRangedBasedLODSelector::Self *self)
+{
+  uint8_t *base = reinterpret_cast<uint8_t *>(self);
+  using FloatVec = std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>>;
+  *(uint32_t *)(base + 0x1c) = *(uint32_t *)(base + 0x18);
+  *(uint32_t *)(base + 0x34) = *(uint32_t *)(base + 0x30);
+  uint32_t b0 = *(uint32_t *)(base + 0x0c);
+  uint32_t e0 = *(uint32_t *)(base + 0x10);
+  uint32_t n0 = (e0 - b0) >> 2;
+  for ( uint32_t i = 0; i < n0; ++i )
+  {
+    float v = ((const float *)(uintptr_t)b0)[i];
+    float sq = v * v;
+    g4_std::vector_float_SAllocator_float_m_63bc30::push_back((FloatVec *)(base + 0x18), &sq);
+    b0 = *(uint32_t *)(base + 0x0c);
+    e0 = *(uint32_t *)(base + 0x10);
+    n0 = (uint32_t)((int32_t)(e0 - b0) >> 2);
+  }
+  uint32_t b1 = *(uint32_t *)(base + 0x24);
+  uint32_t e1 = *(uint32_t *)(base + 0x28);
+  uint32_t n1 = (e1 - b1) >> 2;
+  for ( uint32_t i = 0; i < n1; ++i )
+  {
+    float v = ((const float *)(uintptr_t)b1)[i];
+    float sq = v * v;
+    g4_std::vector_float_SAllocator_float_m_63bc30::push_back((FloatVec *)(base + 0x30), &sq);
+    b1 = *(uint32_t *)(base + 0x24);
+    e1 = *(uint32_t *)(base + 0x28);
+    n1 = (uint32_t)((int32_t)(e1 - b1) >> 2);
+  }
+  uint32_t maxBits = 0x7f7fffffu;
+  float maxF;
+  memcpy(&maxF, &maxBits, sizeof(maxF));
+  g4_std::vector_float_SAllocator_float_m_63bc30::push_back((FloatVec *)(base + 0x18), &maxF);
+  float zeroF = 0.0f;
+  g4_std::vector_float_SAllocator_float_m_63bc30::push_back((FloatVec *)(base + 0x30), &zeroF);
+  *(uint32_t *)(base + 0x3c) = *(uint32_t *)(base + 0x18);
+  *(uint32_t *)(base + 0x40) = *(uint32_t *)(base + 0x30);
+}
+
+// ----------------------------------------------------------------------------
+// Function: glitch::scene::CRangedBasedLODSelector::Construct (4-arg, binary VA: 0xec5db0)
+// ----------------------------------------------------------------------------
+void Construct(glitch::scene::CRangedBasedLODSelector::Self *self, const float *a2, const float *a3, unsigned int a4)
+{
+  uint8_t *base = reinterpret_cast<uint8_t *>(self);
+  using FloatVec = std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>>;
+  *(uint32_t *)(base + 0x00) = (uint32_t)(uintptr_t)(&off_2081FE8);
+  *(uint32_t *)(base + 0x04) = 0;
+  *(uint32_t *)(base + 0x08) = (uint32_t)(uintptr_t)((uint8_t *)&unk_20D3E6C + 12);
+  memset(base + 0x0c, 0, 0x30);
+  for ( unsigned int i = 0; i < a4; ++i )
+  {
+    g4_std::vector_float_SAllocator_float_m_63bc30::push_back((FloatVec *)(base + 0x0c), &a2[i]);
+    g4_std::vector_float_SAllocator_float_m_63bc30::push_back((FloatVec *)(base + 0x24), &a3[i]);
+  }
+  if ( byte_20BAD40 != 0 )
+    computeSQ(self);
+}
+
+// ----------------------------------------------------------------------------
+// Function: glitch::scene::CRangedBasedLODSelector::Construct (3-arg, binary VA: 0xec6070)
+// ----------------------------------------------------------------------------
+void Construct(
+  glitch::scene::CRangedBasedLODSelector::Self *self,
+  const std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>> *a2,
+  const std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>> *a3)
+{
+  uint8_t *base = reinterpret_cast<uint8_t *>(self);
+  using FloatVec = std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>>;
+  *(uint32_t *)(base + 0x00) = (uint32_t)(uintptr_t)(&off_2081FE8);
+  *(uint32_t *)(base + 0x04) = 0;
+  *(uint32_t *)(base + 0x08) = (uint32_t)(uintptr_t)((uint8_t *)&unk_20D3E6C + 12);
+  memset(base + 0x0c, 0, 0x30);
+  const float *b2 = *(const float *const *)((const uint8_t *)a2 + 0);
+  const float *e2 = *(const float *const *)((const uint8_t *)a2 + 4);
+  const float *b3 = *(const float *const *)((const uint8_t *)a3 + 0);
+  const float *e3 = *(const float *const *)((const uint8_t *)a3 + 4);
+  if ( (e2 - b2) != (e3 - b3) )
+    return;
+  for ( const float *p = b2; p != e2; ++p )
+  {
+    if ( !(0.0f < *p) )
+      return;
+  }
+  for ( ptrdiff_t i = 0, n = e3 - b3; i < n; ++i )
+  {
+    if ( !(b3[i] < b2[i]) )
+      return;
+  }
+  g4_std::vector_float_SAllocator_float_m_63bc30::opAssign((FloatVec *)(base + 0x0c), a2);
+  g4_std::vector_float_SAllocator_float_m_63bc30::opAssign((FloatVec *)(base + 0x24), a3);
+  if ( byte_20BAD40 != 0 )
+    computeSQ(self);
+}
+} } }
+
+namespace glitch { namespace scene { namespace CProjectionBasedLODSelector {
+// ----------------------------------------------------------------------------
+// Function: glitch::scene::CProjectionBasedLODSelector::Construct (4-arg, binary VA: 0xec5ec0)
+// ----------------------------------------------------------------------------
+void Construct(glitch::scene::CProjectionBasedLODSelector::Self *self, const float *a2, const float *a3, unsigned int a4)
+{
+  uint8_t *base = reinterpret_cast<uint8_t *>(self);
+  using FloatVec = std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>>;
+  *(uint32_t *)(base + 0x00) = (uint32_t)(uintptr_t)(&off_2081FA8);
+  *(uint32_t *)(base + 0x04) = 0;
+  *(uint32_t *)(base + 0x08) = (uint32_t)(uintptr_t)((uint8_t *)&unk_20D3E6C + 12);
+  memset(base + 0x0c, 0, 0x18);
+  for ( unsigned int i = 0; i < a4; ++i )
+  {
+    g4_std::vector_float_SAllocator_float_m_63bc30::push_back((FloatVec *)(base + 0x0c), &a2[i]);
+    g4_std::vector_float_SAllocator_float_m_63bc30::push_back((FloatVec *)(base + 0x18), &a3[i]);
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Function: glitch::scene::CProjectionBasedLODSelector::Construct (3-arg, binary VA: 0xec5f80)
+// ----------------------------------------------------------------------------
+void Construct(
+  glitch::scene::CProjectionBasedLODSelector::Self *self,
+  const std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>> *a2,
+  const std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>> *a3)
+{
+  uint8_t *base = reinterpret_cast<uint8_t *>(self);
+  using FloatVec = std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>>;
+  *(uint32_t *)(base + 0x00) = (uint32_t)(uintptr_t)(&off_2081FA8);
+  *(uint32_t *)(base + 0x04) = 0;
+  *(uint32_t *)(base + 0x08) = (uint32_t)(uintptr_t)((uint8_t *)&unk_20D3E6C + 12);
+  memset(base + 0x0c, 0, 0x18);
+  const float *b2 = *(const float *const *)((const uint8_t *)a2 + 0);
+  const float *e2 = *(const float *const *)((const uint8_t *)a2 + 4);
+  const float *b3 = *(const float *const *)((const uint8_t *)a3 + 0);
+  const float *e3 = *(const float *const *)((const uint8_t *)a3 + 4);
+  if ( (e2 - b2) != (e3 - b3) )
+    return;
+  for ( const float *p = b2; p != e2; ++p )
+  {
+    if ( !(*p < 4294967296.0f) )
+      return;
+  }
+  g4_std::vector_float_SAllocator_float_m_63bc30::opAssign((FloatVec *)(base + 0x0c), a2);
+  g4_std::vector_float_SAllocator_float_m_63bc30::opAssign((FloatVec *)(base + 0x18), a3);
+}
+} } }
+
+// ----------------------------------------------------------------------------
 // Function: glitch::scene::CRangedBasedLODSelector::setName  (binary VA: 0xf143a0)
 // Original: glitch::scene::CRangedBasedLODSelector::setName
 // ----------------------------------------------------------------------------

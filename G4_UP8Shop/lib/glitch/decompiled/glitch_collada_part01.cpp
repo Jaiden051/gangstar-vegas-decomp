@@ -8,6 +8,14 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
   uint32_t * constructGeometry(uint32_t *a1, int a2, int a3, int a4);
   glitch::collada::CColladaDatabase::Self *constructGeometry(glitch::collada::CColladaDatabase::Self *self, glitch::video::IVideoDriver::Self *a2, const char *a3, char *a4);
 } } }
+namespace glitch { namespace scene {
+namespace CRangedBasedLODSelector {
+  void Construct(glitch::scene::CRangedBasedLODSelector::Self *self, const float *a2, const float *a3, unsigned int a4);
+}
+namespace CProjectionBasedLODSelector {
+  void Construct(glitch::scene::CProjectionBasedLODSelector::Self *self, const float *a2, const float *a3, unsigned int a4);
+}
+} }
 
 // ----------------------------------------------------------------------------
 // Function: glitch::collada::CParametricController1DBase::getClipWeights  (binary VA: 0xcfb380)
@@ -4198,7 +4206,7 @@ volatile int32_t ** glitch::collada::CColladaFactory::createLodSelector(volatile
   }
   v13 = (const float *)(v12 + *(uint32_t *)(v12 + 12) + 12);
   v15 = (glitch::scene::CRangedBasedLODSelector::Self *)opNew(0x24u);
-  glitch::scene::CProjectionBasedLODSelector::Construct(v15, v17, v13, v4[1] - 1);
+  glitch::scene::CProjectionBasedLODSelector::Construct((glitch::scene::CProjectionBasedLODSelector::Self *)v15, v17, v13, v4[1] - 1);
   v9 = v15;
   if ( v15 != nullptr )
   {
