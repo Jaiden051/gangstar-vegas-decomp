@@ -7674,7 +7674,7 @@ LABEL_88:
           v12 = *(uint32_t *)*v137;
           v209 = &v181;
           v208 = v11;
-          (*(void (**)(int *))(v12 + 36))(&v176);
+          (*(void (**)(int *, void *, void *))(v12 + 36))(&v176, (void *)v11, (void *)&v181);
           if ( v176 != 0 )
           {
             v115 = hkTypeManager::Type::getTupleSize(v172);
