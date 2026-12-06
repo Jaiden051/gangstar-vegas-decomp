@@ -52824,6 +52824,18 @@ static char *g4_glf_VJoinPath(char *buf, uint32_t len, uint32_t count, ...) {
   return g4_glf_VJoinPathList(buf, len, n, parts);
 }
 
+static uint32_t g4_lod_getLODCount(const void *self) {
+  const uint8_t *p = reinterpret_cast<const uint8_t *>(self);
+  uint32_t b = *reinterpret_cast<const uint32_t *>(p + 0x0c);
+  uint32_t e = *reinterpret_cast<const uint32_t *>(p + 0x10);
+  return static_cast<uint32_t>((static_cast<int32_t>(e - b) >> 2) + 1);
+}
+static const char *g4_lod_getName(const void *self) {
+  return *reinterpret_cast<const char *const *>(reinterpret_cast<const uint8_t *>(self) + 0x08);
+}
+static uint32_t g4_lod_proj_getType(const void *) { return 0x6a6f7270u; }
+static uint32_t g4_lod_rng_getType(const void *) { return 0x676e6172u; }
+
 static const void *lookup_manual_fn_target(uint32_t orig_va) {
   switch (orig_va) {
     case 0xd54e90u: return reinterpret_cast<const void *>(&g4_animfilter_ctor_cookie);  // CAnimationFilterBase(intrusive_ptr<CAnimationTreeCookie> const&)
@@ -52831,6 +52843,16 @@ static const void *lookup_manual_fn_target(uint32_t orig_va) {
     case 0xa20bb0u: return reinterpret_cast<const void *>(&g4_loc_A20BB0);
     case 0xcbc550u: return reinterpret_cast<const void *>(&g4_glf_VJoinPath);
     case 0xd0a5b0u: return reinterpret_cast<const void *>(&g4_modskin_skey_ctor_resfile);  // SKey(intrusive_ptr<CResFile>&, vector<SModularBuffer>&, vector<SCategory>&)
+    case 0xef89d0u:  // CProjectionBasedLODSelector::getLODCount
+    case 0xef8a20u:  // CRangedBasedLODSelector::getLODCount
+      return reinterpret_cast<const void *>(&g4_lod_getLODCount);
+    case 0xef89f0u:  // CProjectionBasedLODSelector::getName
+    case 0xef8a40u:  // CRangedBasedLODSelector::getName
+      return reinterpret_cast<const void *>(&g4_lod_getName);
+    case 0xe9dad0u:  // CProjectionBasedLODSelector::getType
+      return reinterpret_cast<const void *>(&g4_lod_proj_getType);
+    case 0xe9dce0u:  // CRangedBasedLODSelector::getType
+      return reinterpret_cast<const void *>(&g4_lod_rng_getType);
     default: return nullptr;
   }
 }
