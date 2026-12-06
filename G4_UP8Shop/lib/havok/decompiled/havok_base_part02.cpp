@@ -12599,8 +12599,9 @@ hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> * hkMapB
 // ----------------------------------------------------------------------------
 unsigned int hkMapBase_unsigned_long_unsigned_l_393416::remove(int64_t a1)
 {
-  unsigned int result;
-  unsigned int v2;
+  uint32_t *self = (uint32_t *)(uintptr_t)(uint32_t)a1;
+  unsigned int result = (unsigned int)((uint64_t)a1 >> 32);
+  unsigned int v2 = result;
   int v3;
   int v4;
   int v5;
@@ -12608,17 +12609,14 @@ unsigned int hkMapBase_unsigned_long_unsigned_l_393416::remove(int64_t a1)
   unsigned int v7;
   unsigned int v8;
   unsigned int v9;
-  void *retaddr;
 
-  result = *(uint32_t *)((char *)&a1 + 3);
-  v2 = *(uint32_t *)((char *)&a1 + 3);
-  v3 = **(uint32_t **)((char *)&retaddr + 3);
-  --(*(uint32_t **)((char *)&retaddr + 3))[1];
-  *(uint32_t *)(v3 + 8 * *(uint32_t *)((char *)&a1 + 3)) = -1;
-  v4 = (*(uint32_t **)((char *)&retaddr + 3))[2];
-  v5 = **(uint32_t **)((char *)&retaddr + 3);
-  v6 = v4 & (v4 + *(uint32_t *)((char *)&a1 + 3));
-  if ( *(uint32_t *)(**(uint32_t **)((char *)&retaddr + 3) + 8 * v6) != -1 )
+  v3 = *self;
+  --self[1];
+  *(uint32_t *)(v3 + 8 * v2) = -1;
+  v4 = self[2];
+  v5 = *self;
+  v6 = v4 & (v4 + v2);
+  if ( *(uint32_t *)(*self + 8 * v6) != -1 )
   {
     do
       v6 = v4 & (v4 + v6);
@@ -12635,13 +12633,11 @@ unsigned int hkMapBase_unsigned_long_unsigned_l_393416::remove(int64_t a1)
     if ( (v2 >= v8 || result < v9) && (result >= v2 || result < v8 && v2 >= v8) && (v9 <= v8 || v2 >= v8) )
     {
       *(uint32_t *)(v5 + 8 * v2) = v7;
-      *(uint32_t *)(**(uint32_t **)((char *)&retaddr + 3) + 8 * v2 + 4) = *(uint32_t *)(**(uint32_t **)((char *)&retaddr + 3)
-                                                                                + 8 * result
-                                                                                + 4);
+      *(uint32_t *)(*self + 8 * v2 + 4) = *(uint32_t *)(*self + 8 * result + 4);
       v2 = result;
-      *(uint32_t *)(**(uint32_t **)((char *)&retaddr + 3) + 8 * result) = -1;
-      v4 = (*(uint32_t **)((char *)&retaddr + 3))[2];
-      v5 = **(uint32_t **)((char *)&retaddr + 3);
+      *(uint32_t *)(*self + 8 * result) = -1;
+      v4 = self[2];
+      v5 = *self;
     }
   }
   return result;
@@ -12656,7 +12652,7 @@ hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> * hkMapB
   signed int Key;
 
   Key = hkMapBase_unsigned_long_unsigned_l_393416::findKey(a2, a3);
-  if ( Key <= *((uint32_t *)a2 + 2) )
+  if ( Key <= *((int32_t *)a2 + 2) )
   {
     hkMapBase_unsigned_long_unsigned_l_393416::remove(__SPAIR64__(Key, (unsigned int)(uintptr_t)(a2)));
     *(uint32_t *)self = 0;

@@ -5923,7 +5923,7 @@ LABEL_13:
         v97[2] = 0x80000000;
         v103 = (int **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
         G4_VCALL<void>((*v103)[11], 12, v97, 24);
-        hkMapBase_unsigned_long_unsigned_l_393416::remove(a2 + 68, v144);
+        hkMapBase_unsigned_long_unsigned_l_393416::remove(__SPAIR64__(v144, (unsigned int)(a2 + 68)));
         v135 = v103;
         address = v103;
       }

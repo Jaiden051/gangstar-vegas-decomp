@@ -10059,7 +10059,7 @@ LABEL_11:
       v4 = hkMapBase_unsigned_long_unsigned_l_393416::findKey(
              (hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *)(&((int32_t *)(self))[0] + 5),
              (unsigned int)(uintptr_t)(a2));
-      if ( v4 > *((uint32_t *)self + 7) )
+      if ( (int32_t)v4 > *((int32_t *)self + 7) )
       {
         hkMapBase_unsigned_long_unsigned_l_393416::insert(
           (hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *)(&((int32_t *)(self))[0] + 2),

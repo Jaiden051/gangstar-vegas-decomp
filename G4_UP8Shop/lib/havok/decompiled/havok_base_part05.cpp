@@ -21971,7 +21971,7 @@ void hkDataWorldDict::ObjectTracker::Destroy(hkDataWorldDict::ObjectTracker::Sel
       while ( v5 != -1 );
       Key = hkMapBase_unsigned_long_unsigned_l_393416::findKey(v67, (unsigned int)(uintptr_t)(Value));
       v11 = *(uint32_t *)(*((uint32_t *)v62 + 16) + 8 * Key + 4);
-      hkMapBase_unsigned_long_unsigned_l_393416::remove(v67, Key);
+      hkMapBase_unsigned_long_unsigned_l_393416::remove(__SPAIR64__(Key, (unsigned int)(uintptr_t)(v67)));
       if ( v11 != -1 )
       {
         for ( j = v11; j != -1; j = *(uint32_t *)(v13 + 4) )

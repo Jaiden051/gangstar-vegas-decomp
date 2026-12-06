@@ -11132,7 +11132,8 @@ int hkDefaultError::setEnabled(int a1, unsigned int a2, char a3)
   if ( a3 != 0 )
     return (int)(uintptr_t)(hkMapBase_unsigned_long_unsigned_l_393416::remove(
              (hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *)v4,
-             a1 + 8));
+             (hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *)(a1 + 8),
+             a2));
   else
     return hkMapBase_unsigned_long_unsigned_l_393416::insert(
              (hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *)(a1 + 8),
