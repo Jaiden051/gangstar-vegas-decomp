@@ -13003,6 +13003,11 @@ LABEL_18:
   }
 }
 
+extern "C" {
+  int32_t *g4r_18ca900(int32_t *a1, uint32_t *a2, uint32_t *a3, uint32_t *a4, int32_t *a5, uint32_t *a6);
+  uint32_t *g4r_18cbd40(uint32_t *a1, uint32_t *a2, uint16_t *a3, int32_t a4, uint32_t *a5, uint32_t *a6, uint32_t *a7);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkDataObjectToNative::fillNativeMembers  (binary VA: 0x18c96f0)
 // Original: hkDataObjectToNative::fillNativeMembers
@@ -13319,13 +13324,14 @@ LABEL_11:
         {
           if ( v100 != 0 )
             break;
-          hkClassMember::getClass(v85);
+          int v85_cls = hkClassMember::getClass(v85);
           v80 = v92;
           v78 = v94;
 g4_m128_lane<int32_t>(v106, 1) = v61;
 g4_m128_lane<int32_t>(v106, 0) = (int32_t)(uintptr_t)(v17);
           ++v61;
-          hkDataObjectToNative::fillNativeSimpleMember_hkDataArray_Value_2dfda7(v102);
+          hkDataObjectToNative::fillNativeSimpleMember_hkDataArray_Value_2dfda7(
+            v102, v95, (int)(uintptr_t)v94, v92, (uint32_t *)&v106, v85_cls, v88, v93);
           v100 = v102[0];
           v94 = (hkString::Self *)((char *)v94 + v86);
         }
@@ -13379,7 +13385,8 @@ LABEL_79:
             v80 = 29;
 g4_m128_lane<int32_t>(v106, 1) = v68;
 g4_m128_lane<int32_t>(v106, 0) = (int32_t)(uintptr_t)(v17);
-            hkDataObjectToNative::fillNativeSimpleMember_hkDataArray_Value_2dfda7(v102);
+            hkDataObjectToNative::fillNativeSimpleMember_hkDataArray_Value_2dfda7(
+              v102, v95, (int)(uintptr_t)v98, 29, (uint32_t *)&v106, 0, v88, v93);
             v100 = v102[0];
             v98 = (hkString::Self *)((char *)v98 + v86);
             ++v68;
@@ -13429,7 +13436,8 @@ LABEL_49:
           v75 = v95;
 g4_m128_lane<int32_t>(v106, 0) = (int32_t)(uintptr_t)(v17);
 g4_m128_lane<int32_t>(v106, 1) = i;
-          hkDataObjectToNative::fillNativeSimpleMember_hkDataArray_Value_2dfda7(v102);
+          hkDataObjectToNative::fillNativeSimpleMember_hkDataArray_Value_2dfda7(
+            v102, v95, (int)(uintptr_t)v94, v92, (uint32_t *)&v106, v81, v88, v93);
           v100 = v102[0];
           v55 = v103;
           if ( v103 != nullptr )
@@ -13510,7 +13518,7 @@ g4_m128_lane<int32_t>(v106, 0) = v43;
         *(uint32_t *)(v43 + 4) = v44 | (uint16_t)(v45 + 1);
       }
       v80 = DeclaredMember;
-      hkDataObjectToNative::copyIntoNativeArray(v102);
+      g4r_18ca900((int32_t *)v102, (uint32_t *)v95, (uint32_t *)v94, (uint32_t *)DeclaredMember, (int32_t *)&v106, v93);
       goto LABEL_20;
     case 0x18u:
     case 0x1Fu:
@@ -13645,7 +13653,7 @@ g4_m128_lane<int32_t>(v106, 0) = v9;
         *(uint32_t *)(v9 + 4) = v10 | (uint16_t)(v11 + 1);
       }
       v80 = DeclaredMember;
-      hkDataObjectToNative::copyIntoRelArray(v102);
+      g4r_18cbd40(v102, (uint32_t *)v95, (uint16_t *)v94, DeclaredMember, (uint32_t *)&v106, v93, &v102[1]);
       goto LABEL_20;
     default:
       goto LABEL_80;
