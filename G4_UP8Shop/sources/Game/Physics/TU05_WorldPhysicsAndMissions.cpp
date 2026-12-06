@@ -25206,7 +25206,7 @@ LABEL_151:
         v180 = *(uint32_t *)(v80 + 16);
         goto LABEL_153;
       }
-      sub_658920(0, v77, &v191[1]);
+      { int _rb_out; sub_658920(&_rb_out, (int)(uintptr_t)&v198 - 4, 0, (int)(uintptr_t)v77, (uint32_t *)&v191[1]); }
     }
     else
     {
