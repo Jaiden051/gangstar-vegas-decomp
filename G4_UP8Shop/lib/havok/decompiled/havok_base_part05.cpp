@@ -4652,7 +4652,7 @@ LABEL_9:
   if ( (v18 & 1) != 0 )
   {
     v28[52] = (uint32_t)(uintptr_t)(v28);
-    hkDataWorldNative::getContents((hkDataWorldNative::Self *)&v20);
+    hkDataWorldNative::getContents((hkDataWorldNative::Self *)&v20, (int)(uintptr_t)v28);
     v22 = -65535;
     v21 = (void (**)(hkBinaryTagfileWriter::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20A69E8));
     retaddr = v23;
@@ -4677,7 +4677,7 @@ LABEL_11:
   else
   {
     v28[52] = (uint32_t)(uintptr_t)(v28);
-    hkDataWorldNative::getContents((hkDataWorldNative::Self *)&v20);
+    hkDataWorldNative::getContents((hkDataWorldNative::Self *)&v20, (int)(uintptr_t)v28);
     v22 = -65535;
     v21 = (void (**)(hkBinaryTagfileWriter::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20A67A8));
     retaddr = v23;
@@ -4850,11 +4850,11 @@ LABEL_17:
     if ( v30 == 0 )
     {
 LABEL_22:
-      hkDataWorldDict::getContents((hkDataWorldDict::Self *)&v32);
+      hkDataWorldDict::getContents((hkDataWorldDict::Self *)&v32, (int)(uintptr_t)v38);
       v8 = (int)(uintptr_t)(hkDataObjectUtil::toResourceWithRegistry(
              (hkDataObjectUtil::Self *)&v32,
              ClassNameRegistry,
-             (const hkClassNameRegistry::Self *)((char *)&dword_0 + 1),
+             (const hkClassNameRegistry::Self *)(uintptr_t)1,
              v21));
       v13 = v32;
       if ( v32 != nullptr )
@@ -5330,12 +5330,12 @@ LABEL_17:
       if ( v45 != 0 )
         goto LABEL_11;
 LABEL_33:
-      hkDataWorldDict::getContents((hkDataWorldDict::Self *)v60);
+      hkDataWorldDict::getContents((hkDataWorldDict::Self *)v60, (int)(uintptr_t)v62);
       v10 = (int)(uintptr_t)(hkDataObjectUtil::toObjectWithRegistry(
               (hkDataObjectUtil::Self *)v60,
               ClassNameRegistry,
               TypeInfoRegistry,
-              (const hkTypeInfoRegistry::Self *)((char *)&dword_0 + 1),
+              (const hkTypeInfoRegistry::Self *)(uintptr_t)1,
               v37));
       v14 = (uint32_t *)v60[0];
       if ( v60[0] != 0 )
