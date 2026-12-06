@@ -10888,7 +10888,7 @@ LABEL_9:
       Key = (hkMemoryAllocator::Self *)hkCachedHashMap_hkStringMapOperations_hk_b9db0c::findKey(
                                    (hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *)v91,
                                    v95);
-      hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid(&v83);
+      hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid((bool *)&v83, (int)(uintptr_t)v91, (int)(uintptr_t)Key);
       if ( v83 != 0 )
       {
         v75 = (hkString::Self *)hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getKey(v91, Key);
@@ -11198,7 +11198,7 @@ LABEL_109:
   while ( 1 )
   {
     v59 = (char *)(v94);
-    hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid(&v83);
+    hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid((bool *)&v83, (int)(uintptr_t)v94, (int)(uintptr_t)Iterator);
     if ( v83 == 0 )
       break;
     Value = (uint32_t *)hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getValue(v94, Iterator);
@@ -21935,7 +21935,7 @@ void hkDataWorldDict::ObjectTracker::Destroy(hkDataWorldDict::ObjectTracker::Sel
   {
     v55 = Iterator;
     v53 = (char *)v62 + 4;
-    hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid(v72);
+    hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid((bool *)v72, (int)(uintptr_t)v70, (int)(uintptr_t)v71);
     if ( v72[0] == 0 )
       break;
     Value = (hkString::Self *)hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getValue(v70, v71);
@@ -22049,7 +22049,7 @@ void hkDataWorldDict::ObjectTracker::Destroy(hkDataWorldDict::ObjectTracker::Sel
         ;
         n = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getNext(v27, n) )
   {
-    hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid(v72);
+    hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid((bool *)v72, (int)(uintptr_t)v27, (int)(uintptr_t)n);
     if ( v72[0] == 0 )
       break;
     v29 = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getValue(v27, n);
@@ -22075,7 +22075,7 @@ void hkDataWorldDict::ObjectTracker::Destroy(hkDataWorldDict::ObjectTracker::Sel
         ;
         ii = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getNext(v34, ii) )
   {
-    hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid(v72);
+    hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid((bool *)v72, (int)(uintptr_t)v34, (int)(uintptr_t)ii);
     if ( v72[0] == 0 )
       break;
     v36 = (hkString::Self *)hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getValue(v34, ii);
