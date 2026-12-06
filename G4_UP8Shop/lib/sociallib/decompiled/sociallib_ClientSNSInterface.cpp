@@ -6881,7 +6881,7 @@ LABEL_56:
         }
         v37 = (char *)v31[7];
         v38 = v36[5];
-        if ( ((uint8_t)(uintptr_t)(v37) & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v37) )
           v37 = *(char **)&v37[*(uint32_t *)(v38 + v31[8]) - 1];
         ((void (*)(int, uint32_t *, uint32_t *, uint32_t *))v37)(v31[8] + v38, v31, v44, v45);
         return false;

@@ -171,7 +171,7 @@ int sub_8575E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self
     v3 = a3;
     if ( v8 != 0 )
     {
-      v6 = (int *)(*(int (**)(void))(*(uint32_t *)v8 + 16))();
+      v6 = (int *)(*(int (**)(uint32_t))(*(uint32_t *)v8 + 16))((uint32_t)(uintptr_t)(v8));
       if ( v6 != nullptr )
       {
         if ( v6 == (int *)(&dword_20D75F0) )

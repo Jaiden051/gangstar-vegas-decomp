@@ -185,7 +185,7 @@ int sub_831500(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self
     v6 = v4 < (unsigned int)dword_20D7EA0;
   if ( v10 != nullptr && v6 )
   {
-    (*(void (**)(uint32_t *))(*(uint32_t *)v10 + 52))(v12);
+    (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)v10 + 52))(v12, (uint32_t)(uintptr_t)(v10));
     if ( byte_20D2430 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2430) != 0 )
     {
       sub_7D1280(&dword_20D2438);

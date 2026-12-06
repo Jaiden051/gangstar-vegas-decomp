@@ -347,7 +347,7 @@ LABEL_30:
         goto LABEL_31;
     }
     v40 = nullptr;
-    (*(void (**)(uint8_t *))(*(uint32_t *)v7 + 52))(v42);
+    (*(void (**)(uint8_t *, uint32_t))(*(uint32_t *)v7 + 52))(v42, (uint32_t)(uintptr_t)(v7));
     if ( byte_20D4B60 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60) != 0 )
     {
       sub_7B3590(v24, &dword_20D4B80, v7);

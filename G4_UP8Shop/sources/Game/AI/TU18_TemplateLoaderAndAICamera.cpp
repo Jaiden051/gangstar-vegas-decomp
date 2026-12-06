@@ -22617,7 +22617,7 @@ int sub_A3DC80(uint32_t *a1, char *a2, char a3)
     v4 = s[0];
     v5 = strlen(s[0]);
     v6 = 0;
-    for ( i = &v4[v5]; v4 != i; v6 ^= (v6 << 6) + (v6 >> 2) - 1640531527 + v8 )
+    for ( i = &v4[v5]; v4 != i; v6 ^= (v6 << 6) + ((unsigned int)(v6) >> 2) - 1640531527 + v8 )
       v8 = *v4++;
     v17 = v6;
     g4_std::string::Destroy(s);
@@ -22715,7 +22715,7 @@ int sub_A3DE10(int a1)
   v1 = s[0];
   v2 = strlen(s[0]);
   v3 = 0;
-  for ( i = &v1[v2]; v1 != i; v3 ^= (v3 << 6) + (v3 >> 2) - 1640531527 + v5 )
+  for ( i = &v1[v2]; v1 != i; v3 ^= (v3 << 6) + ((unsigned int)(v3) >> 2) - 1640531527 + v5 )
     v5 = *v1++;
   v7 = v3;
   g4_std::string::Destroy(s);
@@ -23018,7 +23018,7 @@ int sub_A3E3D0(int a1)
   v1 = s[0];
   v2 = strlen(s[0]);
   v3 = 0;
-  for ( i = &v1[v2]; v1 != i; v3 ^= (v3 << 6) + (v3 >> 2) - 1640531527 + v5 )
+  for ( i = &v1[v2]; v1 != i; v3 ^= (v3 << 6) + ((unsigned int)(v3) >> 2) - 1640531527 + v5 )
     v5 = *v1++;
   v7 = v3;
   g4_std::string::Destroy(s);
@@ -23406,7 +23406,7 @@ LABEL_37:
         do
         {
           v23 = *v19++;
-          v22 ^= (v22 << 6) + (v22 >> 2) - 1640531527 + v23;
+          v22 ^= (v22 << 6) + ((unsigned int)(v22) >> 2) - 1640531527 + v23;
         }
         while ( v19 != v61 );
         v21 = v22;
@@ -23537,7 +23537,7 @@ LABEL_11:
     v6 = s;
     v7 = strlen(s);
     v8 = 0;
-    for ( i = &v6[v7]; v6 != i; v8 ^= (v8 << 6) + (v8 >> 2) - 1640531527 + v9 )
+    for ( i = &v6[v7]; v6 != i; v8 ^= (v8 << 6) + ((unsigned int)(v8) >> 2) - 1640531527 + v9 )
       v9 = *v6++;
     v42 = v8;
     g4_std::string::Destroy(&s);
@@ -67686,7 +67686,7 @@ void sub_A69860(int a1, char *a2, char *nptr)
       do
       {
         v7 = *v4++;
-        v6 ^= (v6 << 6) + (v6 >> 2) - 1640531527 + v7;
+        v6 ^= (v6 << 6) + ((unsigned int)(v6) >> 2) - 1640531527 + v7;
       }
       while ( v4 != v5 );
       v3 = v6;
@@ -68695,7 +68695,7 @@ int sub_A6A8F0(int a1, char *a2)
   v2 = s[0];
   v3 = strlen(s[0]);
   v4 = 0;
-  for ( i = &v2[v3]; v2 != i; v4 ^= (v4 << 6) + (v4 >> 2) - 1640531527 + v6 )
+  for ( i = &v2[v3]; v2 != i; v4 ^= (v4 << 6) + ((unsigned int)(v4) >> 2) - 1640531527 + v6 )
     v6 = *v2++;
   v8 = v4;
   g4_std::string::Destroy(s);
@@ -79927,7 +79927,7 @@ LABEL_71:
             do
             {
               v19 = *v15++;
-              v17 ^= (v17 << 6) + (v17 >> 2) - 1640531527 + v19;
+              v17 ^= (v17 << 6) + ((unsigned int)(v17) >> 2) - 1640531527 + v19;
             }
             while ( v15 != v18 );
             i = v32;
@@ -80466,7 +80466,7 @@ int sub_A7A910(int a1, char *a2, int a3)
   v3 = (char *)v20;
   v4 = strlen((const char *)v20);
   v5 = 0;
-  for ( i = &v3[v4]; v3 != i; v5 ^= (v5 << 6) + (v5 >> 2) - 1640531527 + v7 )
+  for ( i = &v3[v4]; v3 != i; v5 ^= (v5 << 6) + ((unsigned int)(v5) >> 2) - 1640531527 + v7 )
     v7 = *v3++;
   v16 = v5;
   g4_std::string::Destroy(&v20);
@@ -80978,7 +80978,7 @@ int sub_A7B570(int a1, int a2, char a3)
     GLFUtils::ToLowerCase(&v30, 0, -1);
     v16 = (char *)v30;
     v17 = &v16[strlen((const char *)v30)];
-    for ( i = 0; v16 != v17; i ^= (i << 6) + (i >> 2) - 1640531527 + v19 )
+    for ( i = 0; v16 != v17; i ^= (i << 6) + ((unsigned int)(i) >> 2) - 1640531527 + v19 )
       v19 = *v16++;
     v26 = i;
     v20 = (char **)&dword_20DA2AC;
@@ -80989,7 +80989,7 @@ int sub_A7B570(int a1, int a2, char a3)
       v22 = (uint32_t *)(a2 + 32);
       do
       {
-        while ( (int)v21[4] >= v26 )
+        while ( v21[4] >= (uint32_t)v26 )
         {
           v22 = v21;
           v21 = (uint32_t *)v21[2];
@@ -81001,7 +81001,7 @@ int sub_A7B570(int a1, int a2, char a3)
       while ( v21 != nullptr );
 LABEL_40:
       v20 = (char **)&dword_20DA2AC;
-      if ( (uint32_t *)(a2 + 32) != v22 && (int)v22[4] <= v26 )
+      if ( (uint32_t *)(a2 + 32) != v22 && v22[4] <= (uint32_t)v26 )
         v20 = (char **)(v22 + 6);
     }
     v23 = *v20;
@@ -81059,7 +81059,7 @@ LABEL_40:
         v8 = v3 + 2;
         do
         {
-          while ( (int)(uintptr_t)(v6[4]) >= v7 )
+          while ( (uint32_t)(uintptr_t)(v6[4]) >= (uint32_t)v7 )
           {
             v8 = (int (***)(int))v6;
             v6 = (int (**)(int))v6[2];
@@ -81070,7 +81070,7 @@ LABEL_40:
         }
         while ( v6 != nullptr );
 LABEL_9:
-        if ( v3 + 2 != v8 && (int)(uintptr_t)(v8[4]) <= v7 )
+        if ( v3 + 2 != v8 && (uint32_t)(uintptr_t)(v8[4]) <= (uint32_t)v7 )
         {
           v9 = *((float *)v8 + 5);
           if ( v9 != 3.4028235e38f )
@@ -81090,7 +81090,7 @@ LABEL_9:
       v15 = v3 + 8;
       do
       {
-        while ( (int)(uintptr_t)(v13[4]) >= v14 )
+        while ( (uint32_t)(uintptr_t)(v13[4]) >= (uint32_t)v14 )
         {
           v15 = (int (***)(int))v13;
           v13 = (int (**)(int))v13[2];
@@ -81101,7 +81101,7 @@ LABEL_9:
       }
       while ( v13 != nullptr );
 LABEL_24:
-      if ( v3 + 8 != v15 && (int)(uintptr_t)(v15[4]) <= v14 )
+      if ( v3 + 8 != v15 && (uint32_t)(uintptr_t)(v15[4]) <= (uint32_t)v14 )
       {
         v9 = *((float *)v15 + 5);
         if ( v9 != 3.4028235e38f )
@@ -92062,7 +92062,7 @@ char sub_A88650(int a1, int a2)
       if ( *(uint32_t *)(a1 + 12) != 0 && *(uint16_t *)a2 == 205 )
       {
         v7 = sub_8F0680();
-        (*(void (**)(float *))(*(uint32_t *)v7 + 52))(v15);
+        (*(void (**)(float *, uint32_t))(*(uint32_t *)v7 + 52))(v15, (uint32_t)(uintptr_t)(v7));
         result = sub_9B4460(*(uint32_t *)(a1 + 12), v15, 0, 100, 0, 2);
       }
       break;

@@ -230,7 +230,7 @@ int xmldata::base_array::GenerateHeader(uint32_t *a1, int *a2)
     do
     {
       v5 = *s++;
-      v4 ^= (v4 << 6) + (v4 >> 2) - 1640531527 + v5;
+      v4 ^= (v4 << 6) + ((unsigned int)(v4) >> 2) - 1640531527 + v5;
     }
     while ( s != v3 );
     v27 = v4;
@@ -504,7 +504,7 @@ int xmldata::base_struct::GenerateHeader(uint32_t *a1, char *a2)
     do
     {
       v6 = *s++;
-      v5 ^= (v5 << 6) + (v5 >> 2) - 1640531527 + v6;
+      v5 ^= (v5 << 6) + ((unsigned int)(v5) >> 2) - 1640531527 + v6;
     }
     while ( s != v4 );
     v64 = v5;
@@ -617,7 +617,7 @@ int xmldata::base_struct::GenerateHeader(uint32_t *a1, char *a2)
       do
       {
         v48 = *v45++;
-        v47 ^= (v47 << 6) + (v47 >> 2) - 1640531527 + v48;
+        v47 ^= (v47 << 6) + ((unsigned int)(v47) >> 2) - 1640531527 + v48;
       }
       while ( v45 != v46 );
     }
@@ -712,7 +712,7 @@ int xmldata::base_struct::GenerateHeader(uint32_t *a1, char *a2)
             {
               v25 = *(const char **)(v24 + 40);
               v26 = &v25[strlen(v25)];
-              for ( i = 0; v25 != v26; i ^= (i << 6) + (i >> 2) - 1640531527 + v28 )
+              for ( i = 0; v25 != v26; i ^= (i << 6) + ((unsigned int)(i) >> 2) - 1640531527 + v28 )
                 v28 = *v25++;
               sprintf(v65, "\t\t\tcase 0x%x:\n", i);
               G4_VCALL<void>(v62, 44, v65, strlen(v65));
@@ -776,7 +776,7 @@ LABEL_50:
             {
               v37 = *(const char **)(v36 + 40);
               v38 = &v37[strlen(v37)];
-              for ( j = 0; v37 != v38; j ^= (j << 6) + (j >> 2) - 1640531527 + v40 )
+              for ( j = 0; v37 != v38; j ^= (j << 6) + ((unsigned int)(j) >> 2) - 1640531527 + v40 )
                 v40 = *v37++;
               sprintf(v65, "\t\t\tcase 0x%x:\n", j);
               G4_VCALL<void>(v63, 44, v65, strlen(v65));
@@ -3285,7 +3285,7 @@ uint32_t * sub_AA73A0(int a1, const char **a2)
     do
     {
       v6 = *v5++;
-      v4 ^= (v4 << 6) + (v4 >> 2) - 1640531527 + v6;
+      v4 ^= (v4 << 6) + ((unsigned int)(v4) >> 2) - 1640531527 + v6;
     }
     while ( v5 != v3 );
   }
@@ -3335,7 +3335,7 @@ LABEL_11:
         do
         {
           v20 = *v17++;
-          v15 ^= (v15 << 6) + (v15 >> 2) - 1640531527 + v20;
+          v15 ^= (v15 << 6) + ((unsigned int)(v15) >> 2) - 1640531527 + v20;
         }
         while ( v17 != v19 );
         v10 = v28;
@@ -3447,7 +3447,7 @@ bool sub_AA7620(int a1, char *s)
     do
     {
       v5 = *v2++;
-      v4 ^= (v4 << 6) + (v4 >> 2) - 1640531527 + v5;
+      v4 ^= (v4 << 6) + ((unsigned int)(v4) >> 2) - 1640531527 + v5;
     }
     while ( v2 != v3 );
   }
@@ -3496,7 +3496,7 @@ uint32_t * sub_AA76B0(int a1, vox::EmitterHandle::Self *a2, char *s)
     do
     {
       v6 = *v3++;
-      v5 ^= (v5 << 6) + (v5 >> 2) - 1640531527 + v6;
+      v5 ^= (v5 << 6) + ((unsigned int)(v5) >> 2) - 1640531527 + v6;
     }
     while ( v3 != v4 );
   }
@@ -3555,7 +3555,7 @@ void sub_AA7770(int a1, char *s, vox::Handle::Self *a3)
     do
     {
       v7 = *v3++;
-      v5 ^= (v5 << 6) + (v5 >> 2) - 1640531527 + v7;
+      v5 ^= (v5 << 6) + ((unsigned int)(v5) >> 2) - 1640531527 + v7;
     }
     while ( v3 != v6 );
   }
@@ -8624,7 +8624,7 @@ void sub_AC51E0(glf::Self *a1, vox::EmitterHandle::Self *a2, float a3, float a4,
     do
     {
       v18 = *v17++;
-      v15 ^= (v15 << 6) + (v15 >> 2) - 1640531527 + v18;
+      v15 ^= (v15 << 6) + ((unsigned int)(v15) >> 2) - 1640531527 + v18;
     }
     while ( v17 != v16 );
   }
@@ -10199,7 +10199,7 @@ LABEL_54:
       do
       {
         v20 = *v17++;
-        v19 ^= (v19 << 6) + (v19 >> 2) - 1640531527 + v20;
+        v19 ^= (v19 << 6) + ((unsigned int)(v19) >> 2) - 1640531527 + v20;
       }
       while ( v17 != v18 );
       v16 = v19;
@@ -12192,7 +12192,7 @@ int sub_AFC3F0(uint32_t *a1, char *s)
     do
     {
       v6 = *v2++;
-      v5 ^= (v5 << 6) + (v5 >> 2) - 1640531527 + v6;
+      v5 ^= (v5 << 6) + ((unsigned int)(v5) >> 2) - 1640531527 + v6;
     }
     while ( v2 != v4 );
   }

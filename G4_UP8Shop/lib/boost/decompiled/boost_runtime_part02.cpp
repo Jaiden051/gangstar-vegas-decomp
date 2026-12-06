@@ -8958,7 +8958,7 @@ int boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allo
     do
     {
       v5 = *v3++;
-      v2 ^= (v2 << 6) + (v2 >> 2) - 1640531527 + v5;
+      v2 ^= (v2 << 6) + ((unsigned int)(v2) >> 2) - 1640531527 + v5;
     }
     while ( v3 != (char *)v4 );
     v36 = v2 % *((uint32_t *)a1 + 1);
@@ -9775,7 +9775,7 @@ int boost::asio::detail::reactive_socket_accept_op<boost::asio::basic_socket<boo
     if ( v19 != nullptr )
       __sync_add_and_fetch(v19 + 1, 1);
     v10 = (int (*)(int, int *, uint32_t *))v15;
-    if ( ((uint8_t)(uintptr_t)(v15) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v15) )
       v10 = *(int (**)(int, int *, uint32_t *))&v15[*(uint32_t *)(v17 + v16) - 1];
     v13 = v18;
     v14 = v19;
@@ -11046,7 +11046,7 @@ void boost::asio::detail::reactive_socket_send_op<boost::asio::const_buffers_1,b
         v8 = v7;
       v6[2] = v8;
       v9 = (void (*)(int, uint32_t *))v20;
-      if ( ((uint8_t)(uintptr_t)(v20) & 1) != 0 )
+      if ( G4_PMF_IS_VIRTUAL(v20) )
         v9 = *(void (**)(int, uint32_t *))&v20[*(uint32_t *)(v21 + v22) - 1];
       v9(v21 + v22, v23);
     }

@@ -2076,14 +2076,14 @@ int sub_CEB3C0(int a1, boost::unordered::detail::table<boost::unordered::detail:
     do
     {
       v7 = *v5++;
-      v6 ^= (v6 << 6) + (v6 >> 2) - 1640531527 + v7;
+      v6 ^= (v6 << 6) + ((unsigned int)(v6) >> 2) - 1640531527 + v7;
     }
     while ( v5 != (uint8_t *)((char *)a3 + 17) );
   }
   v8 = ((*a3 - 1640531527)
       ^ (v38 + v32 + ((*a3 - 1640531527) << 6) + ((unsigned int)(*a3 - 1640531527) >> 2) - 1640531527))
      - 1640531527;
-  v9 = v8 ^ (v6 + (v8 << 6) + (v8 >> 2) - 1640531527);
+  v9 = v8 ^ (v6 + (v8 << 6) + ((unsigned int)(v8) >> 2) - 1640531527);
   v10 = nullptr;
   v11 = *((uint32_t *)a2 + 1);
   v12 = v9 % v11;

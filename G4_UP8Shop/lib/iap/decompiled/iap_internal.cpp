@@ -5734,7 +5734,7 @@ int ** g4_std::find_if_Deque_iterator_unsigned_9d8b9b(int **a1, int **a2, int *a
     {
       v21 = *v7;
       v22 = (uint8_t (*)(uint32_t *, int, int))a4;
-      if ( ((uint8_t)(uintptr_t)(a4) & 1) != 0 )
+      if ( G4_PMF_IS_VIRTUAL(a4) )
         v22 = *(uint8_t (**)(uint32_t *, int, int))&a4[*v10 - 1];
       v13 = v22(v10, v21, a7) == 0;
       v14 = *a2;
@@ -5754,7 +5754,7 @@ int ** g4_std::find_if_Deque_iterator_unsigned_9d8b9b(int **a1, int **a2, int *a
       }
       v11 = *v23;
       v12 = (uint8_t (*)(uint32_t *, int, int))a4;
-      if ( ((uint8_t)(uintptr_t)(a4) & 1) != 0 )
+      if ( G4_PMF_IS_VIRTUAL(a4) )
         v12 = *(uint8_t (**)(uint32_t *, int, int))&a4[*v10 - 1];
       v13 = v12(v10, v11, a7) == 0;
       v14 = *a2;
@@ -5774,7 +5774,7 @@ int ** g4_std::find_if_Deque_iterator_unsigned_9d8b9b(int **a1, int **a2, int *a
       }
       v16 = *v15;
       v17 = (uint8_t (*)(uint32_t *, int, int))a4;
-      if ( ((uint8_t)(uintptr_t)(a4) & 1) != 0 )
+      if ( G4_PMF_IS_VIRTUAL(a4) )
         v17 = *(uint8_t (**)(uint32_t *, int, int))&a4[*v10 - 1];
       v13 = v17(v10, v16, a7) == 0;
       v14 = *a2;
@@ -5794,7 +5794,7 @@ int ** g4_std::find_if_Deque_iterator_unsigned_9d8b9b(int **a1, int **a2, int *a
       }
       v19 = *v18;
       v20 = (uint8_t (*)(uint32_t *, int, int))a4;
-      if ( ((uint8_t)(uintptr_t)(a4) & 1) != 0 )
+      if ( G4_PMF_IS_VIRTUAL(a4) )
         v20 = *(uint8_t (**)(uint32_t *, int, int))&a4[*v10 - 1];
       v13 = v20(v10, v19, a7) == 0;
       v14 = *a2;
@@ -5864,7 +5864,7 @@ LABEL_36:
   if ( v9 == 3 )
   {
     v29 = (uint32_t *)(a5 + a6);
-    if ( ((uint8_t)(uintptr_t)(a4) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(a4) )
       v44 = *(uint8_t (**)(int, int, int))&a4[*v29 - 1];
     else
       v44 = (uint8_t (*)(int, int, int))a4;

@@ -13318,7 +13318,7 @@ LABEL_7:
     }
     v7 = (char *)a1[5];
     v8 = (uint32_t *)(a1[6] + a1[7]);
-    if ( ((uint8_t)(uintptr_t)(v7) & 1) != 0 )
+    if ( G4_PMF_IS_VIRTUAL(v7) )
       v7 = *(char **)&v7[*v8 - 1];
     return ((int (*)(uint32_t *, uint32_t *, int, int, int, int, int, uint8_t *, uint32_t *, const char *, uint32_t *, int, uint32_t *, uint32_t *, int, uint8_t *, uint32_t *, uint32_t *, int, uint8_t *, signed int, uint32_t *, unsigned int, unsigned int, int, int, int, int, unsigned int, int, int, unsigned int))v7)(
              v8,

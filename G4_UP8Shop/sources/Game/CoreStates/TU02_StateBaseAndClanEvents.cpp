@@ -10165,7 +10165,7 @@ void sub_55B600(uint32_t *a1)
     v10 = *v1;
     s = *(const char **)(*v1 + 8);
     v3 = &s[strlen(s)];
-    for ( j = 0; s != v3; j ^= (j << 6) + (j >> 2) - 1640531527 + v5 )
+    for ( j = 0; s != v3; j ^= (j << 6) + ((unsigned int)(j) >> 2) - 1640531527 + v5 )
       v5 = *s++;
     v6 = (uint32_t *)a1[40];
     if ( v6 != nullptr )
@@ -10255,7 +10255,7 @@ int * sub_55B740(int a1, char *s)
     do
     {
       v5 = *v2++;
-      v4 ^= (v4 << 6) + (v4 >> 2) - 1640531527 + v5;
+      v4 ^= (v4 << 6) + ((unsigned int)(v4) >> 2) - 1640531527 + v5;
     }
     while ( v2 != v3 );
   }
@@ -10451,7 +10451,7 @@ int sub_55BD50(uint32_t *a1, const char **a2)
 
   v2 = 0;
   v3 = *a2;
-  for ( i = &v3[strlen(*a2)]; v3 != i; v2 ^= (v2 << 6) + (v2 >> 2) - 1640531527 + v5 )
+  for ( i = &v3[strlen(*a2)]; v3 != i; v2 ^= (v2 << 6) + ((unsigned int)(v2) >> 2) - 1640531527 + v5 )
     v5 = *v3++;
   v6 = (uint32_t *)a1[40];
   v7 = 0;
@@ -12366,7 +12366,7 @@ void sub_55E5E0(int a1, char *a2)
       do
       {
         v6 = *v5++;
-        v4 ^= (v4 << 6) + (v4 >> 2) - 1640531527 + v6;
+        v4 ^= (v4 << 6) + ((unsigned int)(v4) >> 2) - 1640531527 + v6;
       }
       while ( v5 != v3 );
     }
@@ -12475,7 +12475,7 @@ int sub_55E7B0(int a1, char *s, uint32_t *a3)
     do
     {
       v6 = *v3++;
-      v5 ^= (v5 << 6) + (v5 >> 2) - 1640531527 + v6;
+      v5 ^= (v5 << 6) + ((unsigned int)(v5) >> 2) - 1640531527 + v6;
     }
     while ( v3 != v4 );
   }
@@ -12552,7 +12552,7 @@ int sub_55E960(int a1, char *s)
       do
       {
         v6 = *v3++;
-        v5 ^= (v5 << 6) + (v5 >> 2) - 1640531527 + v6;
+        v5 ^= (v5 << 6) + ((unsigned int)(v5) >> 2) - 1640531527 + v6;
       }
       while ( v3 != v4 );
     }
@@ -22526,7 +22526,7 @@ char * sub_56D2E0(int a1, char *s)
     do
     {
       v5 = *v2++;
-      v4 ^= (v4 << 6) + (v4 >> 2) - 1640531527 + v5;
+      v4 ^= (v4 << 6) + ((unsigned int)(v4) >> 2) - 1640531527 + v5;
     }
     while ( v2 != v3 );
   }
@@ -22652,7 +22652,7 @@ int * sub_56D360(int a1)
           do
           {
             v28 = *v27++;
-            v26 ^= (v26 << 6) + (v26 >> 2) - 1640531527 + v28;
+            v26 ^= (v26 << 6) + ((unsigned int)(v26) >> 2) - 1640531527 + v28;
           }
           while ( v27 != v25 );
         }
@@ -22693,7 +22693,7 @@ int * sub_56D360(int a1)
           do
           {
             v13 = *v12++;
-            v11 ^= (v11 << 6) + (v11 >> 2) - 1640531527 + v13;
+            v11 ^= (v11 << 6) + ((unsigned int)(v11) >> 2) - 1640531527 + v13;
           }
           while ( v12 != v10 );
         }
@@ -46197,7 +46197,7 @@ void sub_591CB0(long double a1, int a2, oi::OfflineStore::Self *a3)
     v26 = -1;
     v27 = -1;
     v28 = 1;
-    while ( v3 < (*(int (**)(void))(*(uint32_t *)a3 + 8))() )
+    while ( v3 < (*(int (**)(uint32_t))(*(uint32_t *)a3 + 8))((uint32_t)(uintptr_t)(a3)) )
     {
       v4 = (oi::StoreOfflineItem::Self *)G4_VCALL<int>(a3, 12, v3);
       if ( v4 != nullptr )
@@ -46764,7 +46764,7 @@ int sub_592DA0(uint32_t *a1)
   if ( v1 == nullptr )
     goto LABEL_36;
   v2 = &v1[strlen(v1)];
-  for ( i = 0; v1 != v2; i ^= (i << 6) + (i >> 2) - 1640531527 + v4 )
+  for ( i = 0; v1 != v2; i ^= (i << 6) + ((unsigned int)(i) >> 2) - 1640531527 + v4 )
     v4 = *v1++;
   v5 = (uint32_t *)v18[119];
   v6 = (int)(uintptr_t)(v18 + 118);
@@ -62155,7 +62155,7 @@ LABEL_18:
         do
         {
           v10 = *v2++;
-          v9 ^= (v9 << 6) + (v9 >> 2) - 1640531527 + v10;
+          v9 ^= (v9 << 6) + ((unsigned int)(v9) >> 2) - 1640531527 + v10;
         }
         while ( v2 != &s[v8] );
       }

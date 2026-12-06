@@ -12091,7 +12091,7 @@ extern "C" {
   void g4_relfn_2087(void) __asm__("_Z10sub_6D2960Pj");
   void g4_relfn_2088(void) __asm__("_Z10sub_6D2990Pj");
   void g4_relfn_2089(void) __asm__("_Z10sub_6D29C0Pj");
-  void g4_relfn_209(void) __asm__("_Z10sub_5431A0i");
+  void g4_relfn_209(void) __asm__("_Z10sub_5431A0iiiii");
   void g4_relfn_2090(void) __asm__("_Z10sub_6D29F0Pj");
   void g4_relfn_2091(void) __asm__("_Z10sub_6D2A20Pj");
   void g4_relfn_2092(void) __asm__("_Z10sub_6D2A50Pj");
@@ -12125,7 +12125,7 @@ extern "C" {
   void g4_relfn_2117(void) __asm__("_Z10sub_6D2F30Pjc");
   void g4_relfn_2118(void) __asm__("_Z10sub_6D2F40ic");
   void g4_relfn_2119(void) __asm__("_Z10sub_6D2F50ic");
-  void g4_relfn_212(void) __asm__("_Z10sub_543400i");
+  void g4_relfn_212(void) __asm__("_Z10sub_543400iiiii");
   uint64_t g4_relreal_2120(long double, uintptr_t, uintptr_t, uintptr_t) __asm__("_Z10sub_6D2F90eici");
   void g4_relfn_2121(void) __asm__("_Z10sub_6D2FD0ii");
   void g4_relfn_2122(void) __asm__("_Z10sub_6D3010i");
@@ -12158,7 +12158,7 @@ extern "C" {
   void g4_relfn_2147(void) __asm__("_Z10sub_6D3D80isc");
   void g4_relfn_2148(void) __asm__("_Z10sub_6D3DD0iss");
   void g4_relfn_2149(void) __asm__("_Z10sub_6D3E20i");
-  void g4_relfn_215(void) __asm__("_Z10sub_543670i");
+  void g4_relfn_215(void) __asm__("_Z10sub_543670iiii");
   void g4_relfn_2150(void) __asm__("_Z10sub_6D3E30ii");
   void g4_relfn_2151(void) __asm__("_Z10sub_6D3E40Pj");
   void g4_relfn_2152(void) __asm__("_Z10sub_6D3E60Pd");
@@ -12169,7 +12169,7 @@ extern "C" {
   void g4_relfn_2157(void) __asm__("_Z10sub_6D3F90i");
   void g4_relfn_2158(void) __asm__("_Z10sub_6D4000iiii");
   void g4_relfn_2159(void) __asm__("_Z10sub_6D4070Pj");
-  void g4_relfn_216(void) __asm__("_Z10sub_543740i");
+  void g4_relfn_216(void) __asm__("_Z10sub_543740iiii");
   void g4_relfn_2160(void) __asm__("_Z10sub_6D4090v");
   void g4_relfn_2161(void) __asm__("_Z10sub_6D40A0v");
   void g4_relfn_2162(void) __asm__("_Z10sub_6D40B0v");
@@ -12191,7 +12191,7 @@ extern "C" {
   void g4_relfn_2177(void) __asm__("_Z10sub_6D41B0v");
   void g4_relfn_2178(void) __asm__("_Z10sub_6D41C0v");
   void g4_relfn_2179(void) __asm__("_Z10sub_6D41D0v");
-  void g4_relfn_218(void) __asm__("_Z10sub_5438D0PN6glitch7collada15CColladaFactory4SelfE");
+  void g4_relfn_218(void) __asm__("_Z10sub_5438D0PN6glitch7collada15CColladaFactory4SelfEiPNS0_16CColladaDatabase4SelfEPcS7_");
   void g4_relfn_2180(void) __asm__("_Z10sub_6D4200v");
   void g4_relfn_2181(void) __asm__("_Z10sub_6D4230Pf");
   void g4_relfn_2182(void) __asm__("_Z10sub_6D4330i");
@@ -12236,7 +12236,7 @@ extern "C" {
   void g4_relfn_2217(void) __asm__("_Z10sub_6D4BE0i");
   void g4_relfn_2218(void) __asm__("_Z10sub_6D4BF0i");
   void g4_relfn_2219(void) __asm__("_Z10sub_6D4C70i");
-  void g4_relfn_222(void) __asm__("_Z10sub_543C00i");
+  void g4_relfn_222(void) __asm__("_Z10sub_543C00iiiii");
   void g4_relfn_2220(void) __asm__("_Z10sub_6D4D00ii");
   void g4_relfn_2221(void) __asm__("_Z10sub_6D4D30ii");
   void g4_relfn_2222(void) __asm__("_Z10sub_6D4D70v");
@@ -12269,7 +12269,7 @@ extern "C" {
   void g4_relfn_2247(void) __asm__("_Z10sub_6D5780iiii");
   void g4_relfn_2248(void) __asm__("_Z10sub_6D5890iiii");
   void g4_relfn_2249(void) __asm__("_Z10sub_6D5970Pj");
-  void g4_relfn_225(void) __asm__("_Z10sub_543E70i");
+  void g4_relfn_225(void) __asm__("_Z10sub_543E70iiii");
   void g4_relfn_2250(void) __asm__("_Z10sub_6D59B0i");
   void g4_relfn_2251(void) __asm__("_Z10sub_6D5A00i");
   void g4_relfn_2252(void) __asm__("_Z10sub_6D5F60Pj");
@@ -12280,7 +12280,7 @@ extern "C" {
   void g4_relfn_2257(void) __asm__("_Z10sub_6D60C0ii");
   void g4_relfn_2258(void) __asm__("_Z10sub_6D61F0Pc");
   void g4_relfn_2259(void) __asm__("_Z10sub_6D6240i");
-  void g4_relfn_226(void) __asm__("_Z10sub_543F40i");
+  void g4_relfn_226(void) __asm__("_Z10sub_543F40iiii");
   void g4_relfn_2260(void) __asm__("_Z10sub_6D6250Pj");
   void g4_relfn_2261(void) __asm__("_Z10sub_6D62E0ii");
   void g4_relfn_2262(void) __asm__("_Z10sub_6D68E0iiii");
@@ -12302,7 +12302,7 @@ extern "C" {
   void g4_relfn_2277(void) __asm__("_Z10sub_6D7220ii");
   void g4_relfn_2278(void) __asm__("_Z10sub_6D7280ii");
   void g4_relfn_2279(void) __asm__("_Z10sub_6D7340ii");
-  void g4_relfn_228(void) __asm__("_Z10sub_5440D0PN6glitch7collada15CColladaFactory4SelfE");
+  void g4_relfn_228(void) __asm__("_Z10sub_5440D0PN6glitch7collada15CColladaFactory4SelfEiPNS0_16CColladaDatabase4SelfEPcS7_");
   void g4_relfn_2280(void) __asm__("_Z10sub_6D73C0ii");
   void g4_relfn_2281(void) __asm__("_Z10sub_6D7590Pji");
   void g4_relfn_2282(void) __asm__("_Z10sub_6D7610iiiPf");
@@ -12336,7 +12336,7 @@ extern "C" {
   void g4_relfn_2307(void) __asm__("_Z10sub_6DDC80i");
   void g4_relfn_2308(void) __asm__("_Z10sub_6DDDF0ii");
   void g4_relfn_2309(void) __asm__("_Z10sub_6DE2B0Pji");
-  void g4_relfn_231(void) __asm__("_Z10sub_544330i");
+  void g4_relfn_231(void) __asm__("_Z10sub_544330iiiii");
   void g4_relfn_2310(void) __asm__("_Z10sub_6E1980iiii");
   void g4_relfn_2311(void) __asm__("_Z10sub_6FCB10i");
   void g4_relfn_2312(void) __asm__("_Z10sub_6FCBD0Pc");
@@ -12369,7 +12369,7 @@ extern "C" {
   void g4_relfn_2337(void) __asm__("_Z10sub_7092E0v");
   void g4_relfn_2338(void) __asm__("_Z10sub_7092F0v");
   void g4_relfn_2339(void) __asm__("_Z10sub_709310Pj");
-  void g4_relfn_234(void) __asm__("_Z10sub_5445A0i");
+  void g4_relfn_234(void) __asm__("_Z10sub_5445A0iiii");
   void g4_relfn_2340(void) __asm__("_Z10sub_709330Pj");
   void g4_relfn_2341(void) __asm__("_Z10sub_709350Pj");
   void g4_relfn_2342(void) __asm__("_Z10sub_709370Pj");
@@ -12380,7 +12380,7 @@ extern "C" {
   void g4_relfn_2347(void) __asm__("_Z10sub_709400Pj");
   void g4_relfn_2348(void) __asm__("_Z10sub_709420Pj");
   void g4_relfn_2349(void) __asm__("_Z10sub_709440i");
-  void g4_relfn_235(void) __asm__("_Z10sub_544670i");
+  void g4_relfn_235(void) __asm__("_Z10sub_544670iiii");
   void g4_relfn_2350(void) __asm__("_Z10sub_709460Pj");
   void g4_relfn_2351(void) __asm__("_Z10sub_709480Pj");
   void g4_relfn_2352(void) __asm__("_Z10sub_7094A0Pj");
@@ -12402,7 +12402,7 @@ extern "C" {
   void g4_relfn_2367(void) __asm__("_Z10sub_709660Pj");
   void g4_relfn_2368(void) __asm__("_Z10sub_709680Pj");
   void g4_relfn_2369(void) __asm__("_Z10sub_7096A0Pj");
-  void g4_relfn_237(void) __asm__("_Z10sub_544800PN6glitch7collada15CColladaFactory4SelfE");
+  void g4_relfn_237(void) __asm__("_Z10sub_544800PN6glitch7collada15CColladaFactory4SelfEiPNS0_16CColladaDatabase4SelfEPcS7_");
   void g4_relfn_2370(void) __asm__("_Z10sub_7096C0Pj");
   void g4_relfn_2371(void) __asm__("_Z10sub_7096E0Pj");
   void g4_relfn_2372(void) __asm__("_Z10sub_709700Pj");
@@ -12447,7 +12447,7 @@ extern "C" {
   void g4_relfn_2407(void) __asm__("_Z10sub_709D70Pj");
   void g4_relfn_2408(void) __asm__("_Z10sub_709DA0i");
   void g4_relfn_2409(void) __asm__("_Z10sub_709DF0Pj");
-  void g4_relfn_241(void) __asm__("_Z10sub_544B30i");
+  void g4_relfn_241(void) __asm__("_Z10sub_544B30iiiii");
   void g4_relfn_2410(void) __asm__("_Z10sub_709E40Pj");
   void g4_relfn_2411(void) __asm__("_Z10sub_709E70Pj");
   void g4_relfn_2412(void) __asm__("_Z10sub_709EA0Pj");
@@ -12480,7 +12480,7 @@ extern "C" {
   void g4_relfn_2437(void) __asm__("_Z10sub_70A4B0Pj");
   void g4_relfn_2438(void) __asm__("_Z10sub_70A4F0Pj");
   void g4_relfn_2439(void) __asm__("_Z10sub_70A530Pj");
-  void g4_relfn_244(void) __asm__("_Z10sub_544DA0i");
+  void g4_relfn_244(void) __asm__("_Z10sub_544DA0iiii");
   void g4_relfn_2440(void) __asm__("_Z10sub_70A570Pj");
   void g4_relfn_2441(void) __asm__("_Z10sub_70A5C0PPv");
   void g4_relfn_2442(void) __asm__("_Z10sub_70A620PN3glf12MemoryStream4SelfE");
@@ -12491,7 +12491,7 @@ extern "C" {
   void g4_relfn_2447(void) __asm__("_Z10sub_710170PPj");
   void g4_relfn_2448(void) __asm__("_Z10sub_7110D0i");
   void g4_relfn_2449(void) __asm__("_Z10sub_7117A0Pv");
-  void g4_relfn_245(void) __asm__("_Z10sub_544E70i");
+  void g4_relfn_245(void) __asm__("_Z10sub_544E70iiii");
   void g4_relfn_2450(void) __asm__("_Z10sub_7148E0v");
   void g4_relfn_2451(void) __asm__("_Z10sub_714BA0i");
   void g4_relfn_2452(void) __asm__("_Z10sub_714BD0Pj");
@@ -12513,7 +12513,7 @@ extern "C" {
   void g4_relfn_2467(void) __asm__("_Z10sub_714F70i");
   void g4_relfn_2468(void) __asm__("_Z10sub_714FB0i");
   void g4_relfn_2469(void) __asm__("_Z10sub_715010Pj");
-  void g4_relfn_247(void) __asm__("_Z10sub_545000PN6glitch7collada15CColladaFactory4SelfE");
+  void g4_relfn_247(void) __asm__("_Z10sub_545000PN6glitch7collada15CColladaFactory4SelfEiPNS0_16CColladaDatabase4SelfEPcS7_");
   void g4_relfn_2470(void) __asm__("_Z10sub_715050ii");
   void g4_relfn_2471(void) __asm__("_Z10sub_715080Pi");
   void g4_relfn_2472(void) __asm__("_Z10sub_715110i");
@@ -12580,7 +12580,7 @@ extern "C" {
   void g4_relfn_2527(void) __asm__("_Z10sub_71C560i");
   void g4_relfn_2528(void) __asm__("_Z10sub_71C610i");
   void g4_relfn_2529(void) __asm__("_Z10sub_71C620i");
-  void g4_relfn_253(void) __asm__("_Z10sub_5454D0i");
+  void g4_relfn_253(void) __asm__("_Z10sub_5454D0iiii");
   void g4_relfn_2530(void) __asm__("_Z10sub_71C6D0i");
   void g4_relfn_2531(void) __asm__("_Z10sub_71C6E0Pc");
   void g4_relfn_2532(void) __asm__("_Z10sub_71C7A0i");
@@ -12591,7 +12591,7 @@ extern "C" {
   void g4_relfn_2537(void) __asm__("_Z10sub_71CA10i");
   void g4_relfn_2538(void) __asm__("_Z10sub_71CAC0i");
   void g4_relfn_2539(void) __asm__("_Z10sub_71CAD0Pc");
-  void g4_relfn_254(void) __asm__("_Z10sub_5455A0i");
+  void g4_relfn_254(void) __asm__("_Z10sub_5455A0iiii");
   void g4_relfn_2540(void) __asm__("_Z10sub_71CB90i");
   void g4_relfn_2541(void) __asm__("_Z10sub_71CBA0Pc");
   void g4_relfn_2542(void) __asm__("_Z10sub_71CD20i");
@@ -12613,7 +12613,7 @@ extern "C" {
   void g4_relfn_2557(void) __asm__("_Z10sub_71E170i");
   void g4_relfn_2558(void) __asm__("_Z10sub_71E450i");
   void g4_relfn_2559(void) __asm__("_Z10sub_71E730i");
-  void g4_relfn_256(void) __asm__("_Z10sub_545730PN6glitch7collada15CColladaFactory4SelfE");
+  void g4_relfn_256(void) __asm__("_Z10sub_545730PN6glitch7collada15CColladaFactory4SelfEiPNS0_16CColladaDatabase4SelfEPcS7_");
   void g4_relfn_2560(void) __asm__("_Z10sub_71EDC0i");
   void g4_relfn_2561(void) __asm__("_Z10sub_71F9F0i");
   void g4_relfn_2562(void) __asm__("_Z10sub_71FB30i");
@@ -18868,7 +18868,7 @@ extern "C" {
   void g4_relfn_8187(void) __asm__("_Z11sub_13956F0PhPc");
   void g4_relfn_8188(void) __asm__("_Z11sub_1395760PjS_");
   void g4_relfn_8189(void) __asm__("_Z11sub_1395DE0iPjii");
-  void g4_relfn_819(void) __asm__("_Z10sub_5EC6C0i");
+  void g4_relfn_819(void) __asm__("_Z10sub_5EC6C0iiiii");
   void g4_relfn_8190(void) __asm__("_Z11sub_1395E10PjS_ii");
   void g4_relfn_8191(void) __asm__("_Z11sub_1395E50PjS_ii");
   void g4_relfn_8192(void) __asm__("_Z11sub_1395E90Pii");
@@ -18902,7 +18902,7 @@ extern "C" {
   void g4_relfn_8217(void) __asm__("_Z11sub_142BE60v");
   void g4_relfn_8218(void) __asm__("_Z11sub_142E980v");
   void g4_relfn_8219(void) __asm__("_Z11sub_143B3F0v");
-  void g4_relfn_822(void) __asm__("_Z10sub_5EC7C0i");
+  void g4_relfn_822(void) __asm__("_Z10sub_5EC7C0iiii");
   void g4_relfn_8220(void) __asm__("_Z11sub_143BBA0v");
   void g4_relfn_8221(void) __asm__("_Z11sub_1441AD0v");
   void g4_relfn_8222(void) __asm__("_Z11sub_1442780v");
@@ -18913,7 +18913,7 @@ extern "C" {
   void g4_relfn_8227(void) __asm__("_Z11sub_14CA260Pj");
   void g4_relfn_8228(void) __asm__("_Z11sub_14CA4F0Pj");
   void g4_relfn_8229(void) __asm__("_Z11sub_14CA790Pj");
-  void g4_relfn_823(void) __asm__("_Z10sub_5EC820i");
+  void g4_relfn_823(void) __asm__("_Z10sub_5EC820iiii");
   void g4_relfn_8230(void) __asm__("_Z11sub_14F28F0v");
   void g4_relfn_8231(void) __asm__("_Z11sub_14FCFE0v");
   void g4_relfn_8232(void) __asm__("_Z11sub_15022F0v");
@@ -18935,7 +18935,7 @@ extern "C" {
   void g4_relfn_8247(void) __asm__("_Z11sub_1537CA0v");
   void g4_relfn_8248(void) __asm__("_Z11sub_1539B40v");
   void g4_relfn_8249(void) __asm__("_Z11sub_153A710v");
-  void g4_relfn_825(void) __asm__("_Z10sub_5EC8D0PN6glitch7collada15CColladaFactory4SelfE");
+  void g4_relfn_825(void) __asm__("_Z10sub_5EC8D0PN6glitch7collada15CColladaFactory4SelfEiPNS0_16CColladaDatabase4SelfEPcS7_");
   void g4_relfn_8250(void) __asm__("_Z11sub_153B6B0v");
   void g4_relfn_8251(void) __asm__("_Z11sub_153BFA0v");
   void g4_relfn_8252(void) __asm__("_Z11sub_153DA80v");

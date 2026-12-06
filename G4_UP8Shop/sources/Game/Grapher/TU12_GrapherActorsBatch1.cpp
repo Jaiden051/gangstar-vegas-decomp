@@ -7761,7 +7761,7 @@ void sub_82C060(int a1, int a2, int a3)
     v15 = v3;
     (*(void (**)(float *, uint32_t))(**(uint32_t **)(a3 + 8) + 52))(v19, *(uint32_t *)(a3 + 8));
     v5 = sub_8F0680(v4);
-    (*(void (**)(float *))(*(uint32_t *)v5 + 52))(&v17);
+    (*(void (**)(float *, uint32_t))(*(uint32_t *)v5 + 52))(&v17, (uint32_t)(uintptr_t)(v5));
     v6 = (int)(float)(fsqrt(
                         (float)((float)((float)(v18 - v20) * (float)(v18 - v20))
                               + (float)((float)(v17 - v19[1]) * (float)(v17 - v19[1])))
@@ -10992,7 +10992,7 @@ int sub_831500_ea831500(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
     v6 = v4 < (unsigned int)dword_20D7EA0;
   if ( v10 != nullptr && v6 )
   {
-    (*(void (**)(uint32_t *))(*(uint32_t *)v10 + 52))(v12);
+    (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)v10 + 52))(v12, (uint32_t)(uintptr_t)(v10));
     if ( byte_20D2430 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2430) != 0 )
     {
       sub_7D1280(&dword_20D2438);

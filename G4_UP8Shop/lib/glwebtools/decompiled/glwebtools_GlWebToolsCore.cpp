@@ -731,7 +731,7 @@ int glwebtools::GlWebToolsCore::WaitForCanDelete(glwebtools::GlWebToolsCore::Sel
 
   v10 = 0;
 LABEL_2:
-  for ( i = (glwebtools::Thread::Self *)(self); (*(uint8_t (**)(void))(*(uint32_t *)self + 8))() == 0; i = (glwebtools::Thread::Self *)(self) )
+  for ( i = (glwebtools::Thread::Self *)(self); (*(uint8_t (**)(uint32_t))(*(uint32_t *)self + 8))((uint32_t)(uintptr_t)(self)) == 0; i = (glwebtools::Thread::Self *)(self) )
   {
     if ( v10 >= a2 )
       break;
