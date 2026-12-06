@@ -14699,9 +14699,9 @@ int sub_6E7730(int a1, char *a2, Json::Value::Self *a3)
     v7 = sub_8F0680(v6);
     v335 = sub_906120(v7);
     v9 = sub_8F0680(v8);
-    sub_8F3CE0(v9);
+    int _st1 = (int)(uintptr_t)sub_8F3CE0(v9);
     v285 = 124;
-    sub_732C30(v379);
+    sub_732C30((uint32_t *)v379, _st1, 124);
     v336 = sub_BDF7E0(v379);
     v334 = *(uint32_t *)(sub_8F0680(v10) + 3388);
     if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
@@ -14721,9 +14721,9 @@ int sub_6E7730(int a1, char *a2, Json::Value::Self *a3)
     if ( sub_8F3CE0(v15) != 0 )
     {
       v17 = sub_8F0680(v16);
-      sub_8F3CE0(v17);
+      int _st2 = (int)(uintptr_t)sub_8F3CE0(v17);
       v285 = 134;
-      sub_732C30(v380);
+      sub_732C30((uint32_t *)v380, _st2, 134);
       v343 = sub_BDFB10(v380, 1000);
     }
     v279 = sub_8F0680(v16);
@@ -14918,8 +14918,8 @@ int sub_6E7730(int a1, char *a2, Json::Value::Self *a3)
     v47 = (int *)(&dword_20D34C0);
   v48 = sub_5B8020(v47, 2);
   v50 = sub_8F0680(v49);
-  sub_8F3CE0(v50);
-  sub_732C30(v393);
+  int _st3 = (int)(uintptr_t)sub_8F3CE0(v50);
+  sub_732C30((uint32_t *)v393, _st3, 0x5b);
   v350 = v48 + sub_BDF7E0(v393);
   if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
   {
@@ -14932,8 +14932,8 @@ int sub_6E7730(int a1, char *a2, Json::Value::Self *a3)
     v51 = (int *)(&dword_20D34C0);
   v353 = sub_5B8020(v51, 1);
   v53 = sub_8F0680(v52);
-  sub_8F3CE0(v53);
-  sub_732C30(v394);
+  int _st4 = (int)(uintptr_t)sub_8F3CE0(v53);
+  sub_732C30((uint32_t *)v394, _st4, 0x64);
   v342 = v353 + sub_BDF7E0(v394);
   if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
   {
