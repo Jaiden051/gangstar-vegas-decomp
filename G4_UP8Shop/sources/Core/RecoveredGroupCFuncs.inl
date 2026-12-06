@@ -317,10 +317,10 @@ int sub_9E54B0(__m128d a1, int a2)
   if ( v5 != 0 )
   {
     v99 = (uint32_t *)&loc_6;
-    v6 = sub_97C4D0(v5);
+    v6 = sub_97C4D0(v5, 6);
     sub_A04A90(v6 + 10, 0, 1065353216);
     v99 = (uint32_t *)&loc_6;
-    v7 = sub_97C4D0(*(uint32_t *)(v2 + 600));
+    v7 = sub_97C4D0(*(uint32_t *)(v2 + 600), 6);
     sub_A04A90(v7 + 10, 1, 0);
   }
   v8 = (uint32_t *)G4_VCALL<int>(v2, 560);
@@ -1920,9 +1920,9 @@ void sub_9D5250(int a1)
     v5 = *(uint32_t *)(a1 + 600);
     *(uint32_t *)(v5 + 12) = 0;
     *(uint32_t *)(v5 + 16) = 0;
-    v6 = sub_97C4D0(v5);
+    v6 = sub_97C4D0(v5, 4);
     sub_A04A90(v6 + 10, 1, 1065353216);
-    v7 = sub_97C4D0(v5);
+    v7 = sub_97C4D0(v5, 4);
     sub_A04A90(v7 + 10, 1, 0);
     glitch::os::Timer::tick();
     v8 = G4_VCALL<int>(a1, 168);

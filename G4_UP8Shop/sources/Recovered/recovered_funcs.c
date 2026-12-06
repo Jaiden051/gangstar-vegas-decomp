@@ -926,7 +926,7 @@ extern char g4sym_d623b0[] __asm__("_Z10sub_D623B0PiPKN6glitch7collada16SAnimati
 extern char g4sym_d85430[] __asm__("_ZN6g4_std38vector_intrusive_ptr_scene_CIKS_b65df112M_insert_auxEPPPViS3_S3_");
 extern char g4sym_d856f0[] __asm__("_ZN6g4_std42lower_bound_gnu_cxx_normal_iterator_29f226EPPPViS2_iPPKc");
 extern char g4sym_da90c0[] __asm__("_ZN6glitch7collada16CColladaDatabase20getArticulatedSystemEPNS1_4SelfEi");
-extern char g4sym_dab2a0[] __asm__("_ZN6glitch7collada16CColladaDatabase21constructAnimatorNodeEii");
+extern char g4sym_dab2a0[] __asm__("_ZN6glitch7collada16CColladaDatabase21constructAnimatorNodeEiiii");
 extern char g4sym_dab3a0[] __asm__("_ZN6glitch7collada16CColladaDatabase21constructAnimationSetEPPViPNS1_4SelfEPc");
 extern char g4sym_dab400[] __asm__("_ZN6glitch7collada16CColladaDatabase17constructIKSolverEii");
 extern char g4sym_f4a450[] __asm__("_ZN6glitch5scene10ISceneNode19getSceneNodeFromUIDEPNS1_4SelfES3_i");
@@ -1194,6 +1194,12 @@ extern char g4sym_cff610[] __asm__("_Z10sub_CFF610i");
 #define G4D_20d3e74 (*(int32_t *)g4r_data(0x20d3e74u))
 #define G4V_cff4b0 ((void *)g4sym_cff4b0)
 #define G4V_cff610 ((void *)g4sym_cff610)
+#define G4C_d7a970 ((int32_t (*)(int32_t *, int32_t, int32_t))g4r_fn(0xd7a970u))
+#define G4D_2078744 ((void * * *)g4r_data(0x2078744u))
+#define G4D_207878c ((void * *)g4r_data(0x207878cu))
+#define G4D_2078844 ((__typeof__(int32_t (*)(void *)) *)g4r_data(0x2078844u))
+#define G4D_2078860 ((__typeof__(int32_t (*)(void *)) *)g4r_data(0x2078860u))
+#define G4V_d7a970 g4r_fn(0xd7a970u)
 
 char * g4r_ce3580(int32_t g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3, int32_t * g4p_a4, int32_t * g4p_a5, uint8_t g4p_a6);
 int32_t g4r_8c4360(int32_t g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3, uint32_t * g4p_a4);
@@ -31468,6 +31474,79 @@ LABEL_98:
 #undef v70
 #undef v71
 
+__typeof__(int32_t (*)(void *)) * g4r_d7aa40(uint32_t * g4p_a1, int32_t g4p_a2);
+uint32_t * g4r_d7a970(uint32_t * g4p_a1, int32_t * g4p_a2, uint32_t * g4p_a3);
+
+// x86 VA 0xd7aa40  _ZN6glitch7collada26CSceneNodeAnimatorSnapShotC1ERKN5boost13intrusive_ptrINS0_13CAnimationSetEEE  (sp fixes: )
+__typeof__(int32_t (*)(void *)) * g4r_d7aa40(uint32_t * g4p_a1, int32_t g4p_a2)
+{
+  unsigned char _g4sf[16] __attribute__((aligned(16)));
+  __builtin_memset(_g4sf, 0, sizeof(_g4sf));
+  G4R_ENTER(0xd7aa40u);
+#define a1 (*(uint32_t * *)(_g4sf + 0))
+#define a2 (*(int32_t *)(_g4sf + 4))
+  a1 = g4p_a1;
+  a2 = g4p_a2;
+  a1[25] = (unsigned int)&G4D_20483c0;
+  a1[26] = 0;
+  G4C_d7a970(
+    (void *)a1,
+    (int)G4D_2078744,
+    a2);
+  a1[21] = 0;
+  a1[22] = 0;
+  a1[23] = 0;
+  *((_BYTE *)a1 + 96) = 0;
+  *a1 = (unsigned int)G4D_207878c;
+  a1[25] = (unsigned int)G4D_2078860;
+  a1[1] = (unsigned int)G4D_2078844;
+  return G4D_2078844;
+}
+#undef a1
+#undef a2
+
+// x86 VA 0xd7a970  _ZN6glitch7collada21CSceneNodeAnimatorSetC2ERKN5boost13intrusive_ptrINS0_13CAnimationSetEEE  (sp fixes: 0xd7aa1e)
+uint32_t * g4r_d7a970(uint32_t * g4p_a1, int32_t * g4p_a2, uint32_t * g4p_a3)
+{
+  unsigned char _g4sf[16] __attribute__((aligned(16)));
+  __builtin_memset(_g4sf, 0, sizeof(_g4sf));
+  G4R_ENTER(0xd7a970u);
+#define a1 (*(uint32_t * *)(_g4sf + 0))
+#define a2 (*(int32_t * *)(_g4sf + 4))
+#define a3 (*(uint32_t * *)(_g4sf + 8))
+  uint32_t v3;
+  uint32_t v4;
+  uint8_t v5;
+  a1 = g4p_a1;
+  a2 = g4p_a2;
+  a3 = g4p_a3;
+  G4C_d61730((void *)a1, a2 + 1);
+  v3 = *a2;
+  *a1 = *a2;
+  *(unsigned int *)((char *)a1 + *(_DWORD *)(v3 - 12)) = a2[7];
+  a1[1] = (unsigned int)G4D_2078480;
+  v4 = *a3;
+  v5 = *a3 == 0;
+  a1[10] = *a3;
+  if ( !v5 )
+    G4C_8b1b00((volatile signed __int32 *)(v4 + 4));
+  a1[11] = 0;
+  a1[12] = 0;
+  a1[13] = 0;
+  a1[14] = 0;
+  a1[15] = 0;
+  a1[16] = 0;
+  a1[18] = 0;
+  a1[19] = 0;
+  a1[20] = 0xFFFFFFFF;
+  return G4C_d799f0(
+           (int)a1,
+           (int *)a1 + 10);
+}
+#undef a1
+#undef a2
+#undef a3
+
 const void *g4_recovered_fn_target(uint32_t va)
 {
   switch (va) {
@@ -31613,6 +31692,8 @@ const void *g4_recovered_fn_target(uint32_t va)
     case 0xd720e0u: return (const void *)&g4r_d720e0;
     case 0xd65cd0u: return (const void *)&g4r_d65cd0;
     case 0xd02ac0u: return (const void *)&g4r_d02ac0;
+    case 0xd7aa40u: return (const void *)&g4r_d7aa40;
+    case 0xd7a970u: return (const void *)&g4r_d7a970;
     default: return 0;
   }
 }
