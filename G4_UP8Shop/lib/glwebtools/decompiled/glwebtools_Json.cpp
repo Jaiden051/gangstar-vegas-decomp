@@ -4772,7 +4772,7 @@ int glwebtools::Json::Value::resize(glwebtools::Json::Value::Self *self, unsigne
 
   if ( *((uint8_t *)self + 8) == 0 )
   {
-    glwebtools::Json::Value::Construct(v16, 6);
+    glwebtools::Json::Value::Construct((int)(uintptr_t)(v16), (uint32_t *)(uintptr_t)6);
     glwebtools::Json::Value::opAssign(self, (const glwebtools::Json::Value::Self *)v16);
     glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v16);
   }

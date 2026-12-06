@@ -32531,7 +32531,7 @@ extern char g4sym_157f6a0[] __asm__("_ZN8hkString6memSetEPNS_4SelfEPvj");
 extern char g4sym_158fd50[] __asm__("_ZN17hkVariantDataUtil12convertArrayEPiS0_");
 extern char g4sym_18c8ee0[] __asm__("_ZN20hkDataObjectToNative22getMemberClassAndCheckEPNS_4SelfEPKN13hkClassMember4SelfEPKN12hkDataObject4SelfE");
 extern char g4sym_18ca210[] __asm__("_ZN20hkDataObjectToNative47fillNativeSimpleMember_hkDataArray_Value_2dfda7EPjPNS_4SelfEiiS0_iiS0_");
-extern char g4sym_195fcc0[] __asm__("__emutls_get_address");
+extern char g4sym_195fcc0[] __asm__("_Z19_emutls_get_addressPj");
 #define G4C_154b060 ((int32_t (*)(int32_t *))((void *)g4sym_154b060))
 #define G4C_154e480 ((char * (*)(int32_t))((void *)g4sym_154e480))
 #define G4C_157f620 ((void * (*)(int32_t *, void *, uint32_t))((void *)g4sym_157f620))

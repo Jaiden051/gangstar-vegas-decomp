@@ -12817,7 +12817,7 @@ uint32_t * hkDataObjectToNative::fillNativeSimpleMember_hkDataObject_Value_60b40
       LOWORD(v29) = 0;
       v57 = v28;
       v28[1] = v29 | (uint16_t)(v30 + 1);
-      (*(void (**)(int *))(*v28 + 8))(&v63);
+      (*(void (**)(int *, uint32_t *))(*v28 + 8))(&v63, v28);
       v43 = v63;
       v45 = v64;
       v23 = v57;
@@ -12886,7 +12886,7 @@ uint32_t * hkDataObjectToNative::fillNativeSimpleMember_hkDataObject_Value_60b40
       LOWORD(v21) = 0;
       v54 = v20;
       v20[1] = v21 | (uint16_t)(v22 + 1);
-      (*(void (**)(int *))(*v20 + 8))(&v63);
+      (*(void (**)(int *, uint32_t *))(*v20 + 8))(&v63, v20);
       v42 = v63;
       v44 = v64;
       v23 = v54;
@@ -13861,7 +13861,7 @@ uint32_t * hkDataObjectToNative::fillNativeSimpleMember_hkDataArray_Value_2dfda7
       LOWORD(v36) = 0;
       v59 = v35;
       v35[1] = v36 | (uint16_t)(v37 + 1);
-      (*(void (**)(int *))(*v35 + 8))(&v63);
+      (*(void (**)(int *, uint32_t *))(*v35 + 8))(&v63, v35);
       v43 = v63;
       v45 = v64;
       v23 = v59;
@@ -13930,7 +13930,7 @@ uint32_t * hkDataObjectToNative::fillNativeSimpleMember_hkDataArray_Value_2dfda7
       LOWORD(v21) = 0;
       v54 = v20;
       v20[1] = v21 | (uint16_t)(v22 + 1);
-      (*(void (**)(int *))(*v20 + 8))(&v63);
+      (*(void (**)(int *, uint32_t *))(*v20 + 8))(&v63, v20);
       v42 = v63;
       v44 = v64;
       v23 = v54;
