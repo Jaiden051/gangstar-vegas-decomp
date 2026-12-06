@@ -1225,7 +1225,7 @@ int hkpStaticCompoundShape::getAabb(hkpStaticCompoundShape::Self *self, const hk
   v22 = *((float *)self + 25);
   v23 = *((float *)self + 26);
   v24 = *((float *)self + 27);
-  hkAabbUtil::calcAabb(a2, (const hkTransformf::Self *)&v17, (const hkAabb::Self *)&v17, v14);
+  hkAabbUtil::calcAabb((hkAabbUtil::Self *)a2, (const hkTransformf::Self *)&v17, (const hkAabb::Self *)&v17);
   v21 = v21 + a3;
   v22 = v22 + a3;
   v23 = v23 + a3;
