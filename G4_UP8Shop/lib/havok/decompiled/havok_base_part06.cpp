@@ -13214,7 +13214,7 @@ LABEL_25:
     DeclaredMember = hkClass::getDeclaredMember(ClassOf, v101);
     v94 = (hkString::Self *)(v90 + *(uint16_t *)(DeclaredMember + 18));
     v92 = *(uint8_t *)(DeclaredMember + 12);
-    (*(void (**)(int **))(**(uint32_t **)v91 + 16))(&v104);
+    (*(void (**)(int **, uint32_t, const char *))(**(uint32_t **)v91 + 16))(&v104, *(uint32_t *)v91, *(const char **)DeclaredMember);
     if ( v104 != nullptr )
     {
       if ( G4_VCALL<int>(v104, 108, v105) != 0 )
