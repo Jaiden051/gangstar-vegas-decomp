@@ -2443,7 +2443,7 @@ hkIArchive::Self * hkIArchive::isOk(hkIArchive::Self *self, int a2)
   v3 = *(uint32_t *)(a2 + 8);
   if ( v3 != 0 )
   {
-    (*(void (**)(uint8_t *))(*(uint32_t *)v3 + 20))(v4);
+    (*(void (**)(uint8_t *, int))(*(uint32_t *)v3 + 20))(v4, v3);
     *(uint8_t *)self = v4[0] != 0;
     return self;
   }

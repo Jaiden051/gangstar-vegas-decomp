@@ -5216,14 +5216,14 @@ uint32_t * hkBinaryTagfileReader::readHeader(uint32_t *a1, int a2, int a3, int a
   *(uint32_t *)(v59 + 4 * v5) = 0;
   ++v60;
   v62 = 2;
-  hkIArchive::readArrayGeneric((hkIArchive::Self *)v53, v67, (int)(uintptr_t)(&loc_4), 1);
+  hkIArchive::readArrayGeneric((hkIArchive::Self *)v53, v67, 4, 1);
   v6 = v67[0];
-  hkIArchive::isOk((hkIArchive::Self *)v50);
+  hkIArchive::isOk((hkIArchive::Self *)v50, (int)(uintptr_t)v53);
   if ( v50[0] == 0 )
     goto LABEL_6;
   hkIArchive::readArrayGeneric((hkIArchive::Self *)v53, v67, 4, 1);
   v41 = v67[0];
-  hkIArchive::isOk((hkIArchive::Self *)v50);
+  hkIArchive::isOk((hkIArchive::Self *)v50, (int)(uintptr_t)v53);
   if ( v50[0] == 0 )
     goto LABEL_6;
   if ( v41 != -804128050 || v6 != -894431970 )
@@ -5257,7 +5257,7 @@ uint32_t * hkBinaryTagfileReader::readHeader(uint32_t *a1, int a2, int a3, int a
   if ( (v42 & 1) != 0 )
     v14 = -v14;
   *(uint32_t *)(v46 + 8) = v14;
-  hkIArchive::isOk((hkIArchive::Self *)v50);
+  hkIArchive::isOk((hkIArchive::Self *)v50, (int)(uintptr_t)v53);
   if ( v50[0] == 0 )
     goto LABEL_6;
   hkIArchive::readArrayGeneric((hkIArchive::Self *)v53, v67, 1, 1);
@@ -5278,7 +5278,7 @@ uint32_t * hkBinaryTagfileReader::readHeader(uint32_t *a1, int a2, int a3, int a
   if ( v43 != 0 )
     v17 = -v17;
   *(uint32_t *)(v46 + 12) = v17;
-  hkIArchive::isOk((hkIArchive::Self *)v50);
+  hkIArchive::isOk((hkIArchive::Self *)v50, (int)(uintptr_t)v53);
   if ( v50[0] == 0 )
     goto LABEL_6;
   v20 = *(uint32_t *)(v46 + 12);
@@ -5345,7 +5345,7 @@ uint32_t * hkBinaryTagfileReader::readHeader(uint32_t *a1, int a2, int a3, int a
         *(uint16_t *)(v46 + 22) = v67[0];
         hkIArchive::readArrayGeneric((hkIArchive::Self *)v53, v67, 2, 1);
         *(uint16_t *)(v46 + 20) = v67[0];
-        hkIArchive::isOk((hkIArchive::Self *)v50);
+        hkIArchive::isOk((hkIArchive::Self *)v50, (int)(uintptr_t)v53);
         if ( v50[0] != 0 )
         {
           v27 = 0;
@@ -5367,7 +5367,7 @@ uint32_t * hkBinaryTagfileReader::readHeader(uint32_t *a1, int a2, int a3, int a
               }
               *(uint16_t *)(*(uint32_t *)(v28 + 24) + 2 * v29) = v30;
               ++*(uint32_t *)(v28 + 28);
-              hkIArchive::isOk((hkIArchive::Self *)v50);
+              hkIArchive::isOk((hkIArchive::Self *)v50, (int)(uintptr_t)v53);
               if ( v50[0] == 0 )
                 goto LABEL_6;
               if ( ++v27 >= *(uint16_t *)(v28 + 20) )
