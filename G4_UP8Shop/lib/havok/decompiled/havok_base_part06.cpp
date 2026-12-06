@@ -3346,9 +3346,7 @@ hkVersionPatchManager::Self * hkVersionPatchManager::applyPatches(hkVersionPatch
   uint32_t *v21;
   hkVersionPatchManager::Self *v22;
   uint32_t v23[3];
-  int v25;
-  int v26;
-  int v27;
+  int v25[3];
   hkVersionPatchManager::Self **v28;
 
   v4 = v23;
@@ -3359,9 +3357,9 @@ hkVersionPatchManager::Self * hkVersionPatchManager::applyPatches(hkVersionPatch
   v19 = (int *)a3;
   v20 = a4;
   hkDefaultClassWrapper::Construct((hkDefaultClassWrapper::Self *)v23, nullptr);
-  v25 = 0;
-  v26 = 0;
-  v27 = 0x80000000;
+  v25[0] = 0;
+  v25[1] = 0;
+  v25[2] = 0x80000000;
   if ( v20 != nullptr )
     v4 = v20;
   v6 = v5;
@@ -3391,24 +3389,24 @@ LABEL_20:
   *(uint32_t *)v22 = 0;
   hkVersionPatchManager::preparePatches(v22);
   if ( *(uint32_t *)v22 == 0 )
-    sub_18B6880(v22, v19, &v25);
+    sub_18B6880(v22, v19, v25);
   if ( pthread_mutex_unlock(v7) != 0 )
   {
-    printf("%s:%d:%s\n", "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl", 38, "leave", &v25);
+    printf("%s:%d:%s\n", "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl", 38, "leave", v25);
     perror("pthread_mutex_unlock(&m_mutex)");
     __builtin_debugtrap();
   }
-  v26 = 0;
-  if ( v27 >= 0 )
+  v25[1] = 0;
+  if ( v25[2] >= 0 )
     (*(void (**)(uint32_t *, int, int, uint32_t *, int *))(hkContainerHeapAllocator::s_alloc + 20))(
       (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      v25,
-      4 * v27,
+      v25[0],
+      4 * v25[2],
       v21,
-      &v25);
+      v25);
   v9 = (uint32_t *)v23[2];
-  v25 = 0;
-  v27 = 0x80000000;
+  v25[0] = 0;
+  v25[2] = 0x80000000;
   v23[0] = ((uint32_t)(uintptr_t)&off_20A7E88);
   if ( v23[2] != 0 && *(uint16_t *)(v23[2] + 6) != 0 )
   {
