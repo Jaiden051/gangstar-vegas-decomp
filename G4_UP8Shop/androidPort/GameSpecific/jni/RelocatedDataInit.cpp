@@ -52843,6 +52843,28 @@ static int g4_ret_const_1(const void *) { return 1; }
 static int g4_ret_const_2(const void *) { return 2; }
 static int g4_ret_const_m1(const void *) { return -1; }
 
+extern "C" {
+  void g4_hk_18a60b0(void); void g4_hk_18a60c0(void); void g4_hk_18a60e0(void);
+  void g4_hk_18a6140(void); void g4_hk_18a6150(void); void g4_hk_18a61b0(void);
+  void g4_hk_18a61e0(void); void g4_hk_18a6200(void); void g4_hk_18a6220(void);
+  void g4_hk_18a6280(void); void g4_hk_18a6310(void); void g4_hk_18a6340(void);
+  void g4_hk_18a6360(void); void g4_hk_18a6370(void); void g4_hk_18a6390(void);
+  void g4_hk_18a63b0(void); void g4_hk_18a63d0(void);
+  void g4_hk_18a6410(void); void g4_hk_18a6430(void); void g4_hk_18a6450(void);
+  void g4_hk_18a6_noop(void); void g4_hk_18a6490(void); void g4_hk_18a64e0(void);
+  void g4_hk_18a6540(void); void g4_hk_18a6590(void);
+  void g4_hk_18a65a0(void); void g4_hk_18a65d0(void); void g4_hk_18a6610(void);
+  void g4_hk_18a6640(void); void g4_hk_18a6680(void); void g4_hk_18a66b0(void);
+  void g4_hk_18a66f0(void); void g4_hk_18a6720(void); void g4_hk_18a6760(void);
+  void g4_hk_18a6790(void); void g4_hk_18a67d0(void); void g4_hk_18a6800(void);
+  void g4_hk_18a6840(void); void g4_hk_18a6870(void);
+  void g4_hk_18a68b0(void); void g4_hk_18a68c0(void); void g4_hk_18a68e0(void);
+  void g4_hk_18a6910(void); void g4_hk_18a6940(void);
+  void g4_hk_18a6bf0(void); void g4_hk_18a6c20(void); void g4_hk_18a6c40(void);
+  void g4_hk_18a6c80(void); void g4_hk_18a6cb0(void); void g4_hk_18a6cd0(void);
+  void g4_hk_18a6cf0(void); void g4_hk_18a6d00(void); void g4_hk_18a6d50(void);
+}
+
 static const void *lookup_manual_fn_target(uint32_t orig_va) {
   switch (orig_va) {
     case 0xd54e90u: return reinterpret_cast<const void *>(&g4_animfilter_ctor_cookie);  // CAnimationFilterBase(intrusive_ptr<CAnimationTreeCookie> const&)
@@ -52877,6 +52899,66 @@ static const void *lookup_manual_fn_target(uint32_t orig_va) {
       return reinterpret_cast<const void *>(&g4_hk_peekstream_read);
     case 0x187f1b0u:
       return reinterpret_cast<const void *>(&g4_hk_peekstream_peek);
+    case 0x18a60b0u: return reinterpret_cast<const void *>(&g4_hk_18a60b0);
+    case 0x18a60c0u: return reinterpret_cast<const void *>(&g4_hk_18a60c0);
+    case 0x18a60e0u: return reinterpret_cast<const void *>(&g4_hk_18a60e0);
+    case 0x18a6140u: return reinterpret_cast<const void *>(&g4_hk_18a6140);
+    case 0x18a6150u: return reinterpret_cast<const void *>(&g4_hk_18a6150);
+    case 0x18a61b0u: return reinterpret_cast<const void *>(&g4_hk_18a61b0);
+    case 0x18a61e0u: return reinterpret_cast<const void *>(&g4_hk_18a61e0);
+    case 0x18a6200u: return reinterpret_cast<const void *>(&g4_hk_18a6200);
+    case 0x18a6220u: return reinterpret_cast<const void *>(&g4_hk_18a6220);
+    case 0x18a6280u:
+    case 0x18a62e0u: return reinterpret_cast<const void *>(&g4_hk_18a6280);
+    case 0x18a6310u: return reinterpret_cast<const void *>(&g4_hk_18a6310);
+    case 0x18a6340u:
+    case 0x18a6d10u: return reinterpret_cast<const void *>(&g4_hk_18a6340);
+    case 0x18a6360u: return reinterpret_cast<const void *>(&g4_hk_18a6360);
+    case 0x18a6370u: return reinterpret_cast<const void *>(&g4_hk_18a6370);
+    case 0x18a6390u: return reinterpret_cast<const void *>(&g4_hk_18a6390);
+    case 0x18a63b0u: return reinterpret_cast<const void *>(&g4_hk_18a63b0);
+    case 0x18a63d0u: return reinterpret_cast<const void *>(&g4_hk_18a63d0);
+    case 0x18a6410u: return reinterpret_cast<const void *>(&g4_hk_18a6410);
+    case 0x18a6430u: return reinterpret_cast<const void *>(&g4_hk_18a6430);
+    case 0x18a6450u: return reinterpret_cast<const void *>(&g4_hk_18a6450);
+    case 0x18a6470u:
+    case 0x18a6480u:
+    case 0x18a6d20u:
+    case 0x18a6d30u:
+    case 0x18a6d40u: return reinterpret_cast<const void *>(&g4_hk_18a6_noop);
+    case 0x18a6490u: return reinterpret_cast<const void *>(&g4_hk_18a6490);
+    case 0x18a64e0u: return reinterpret_cast<const void *>(&g4_hk_18a64e0);
+    case 0x18a6540u: return reinterpret_cast<const void *>(&g4_hk_18a6540);
+    case 0x18a6590u:
+    case 0x18a6be0u: return reinterpret_cast<const void *>(&g4_hk_18a6590);
+    case 0x18a65a0u: return reinterpret_cast<const void *>(&g4_hk_18a65a0);
+    case 0x18a65d0u: return reinterpret_cast<const void *>(&g4_hk_18a65d0);
+    case 0x18a6610u: return reinterpret_cast<const void *>(&g4_hk_18a6610);
+    case 0x18a6640u: return reinterpret_cast<const void *>(&g4_hk_18a6640);
+    case 0x18a6680u: return reinterpret_cast<const void *>(&g4_hk_18a6680);
+    case 0x18a66b0u: return reinterpret_cast<const void *>(&g4_hk_18a66b0);
+    case 0x18a66f0u: return reinterpret_cast<const void *>(&g4_hk_18a66f0);
+    case 0x18a6720u: return reinterpret_cast<const void *>(&g4_hk_18a6720);
+    case 0x18a6760u: return reinterpret_cast<const void *>(&g4_hk_18a6760);
+    case 0x18a6790u: return reinterpret_cast<const void *>(&g4_hk_18a6790);
+    case 0x18a67d0u: return reinterpret_cast<const void *>(&g4_hk_18a67d0);
+    case 0x18a6800u: return reinterpret_cast<const void *>(&g4_hk_18a6800);
+    case 0x18a6840u: return reinterpret_cast<const void *>(&g4_hk_18a6840);
+    case 0x18a6870u: return reinterpret_cast<const void *>(&g4_hk_18a6870);
+    case 0x18a68b0u: return reinterpret_cast<const void *>(&g4_hk_18a68b0);
+    case 0x18a68c0u: return reinterpret_cast<const void *>(&g4_hk_18a68c0);
+    case 0x18a68e0u: return reinterpret_cast<const void *>(&g4_hk_18a68e0);
+    case 0x18a6910u: return reinterpret_cast<const void *>(&g4_hk_18a6910);
+    case 0x18a6940u: return reinterpret_cast<const void *>(&g4_hk_18a6940);
+    case 0x18a6bf0u: return reinterpret_cast<const void *>(&g4_hk_18a6bf0);
+    case 0x18a6c20u: return reinterpret_cast<const void *>(&g4_hk_18a6c20);
+    case 0x18a6c40u: return reinterpret_cast<const void *>(&g4_hk_18a6c40);
+    case 0x18a6c80u: return reinterpret_cast<const void *>(&g4_hk_18a6c80);
+    case 0x18a6cb0u: return reinterpret_cast<const void *>(&g4_hk_18a6cb0);
+    case 0x18a6cd0u: return reinterpret_cast<const void *>(&g4_hk_18a6cd0);
+    case 0x18a6cf0u: return reinterpret_cast<const void *>(&g4_hk_18a6cf0);
+    case 0x18a6d00u: return reinterpret_cast<const void *>(&g4_hk_18a6d00);
+    case 0x18a6d50u: return reinterpret_cast<const void *>(&g4_hk_18a6d50);
     default: return nullptr;
   }
 }

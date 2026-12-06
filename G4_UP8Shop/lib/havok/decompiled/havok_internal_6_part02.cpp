@@ -8661,4 +8661,265 @@ LABEL_12:
   return a1;
 }
 
+// ============================================================================
+// Hand-ported missing hkDataArrayImpl subclass methods (0x18a60b0..0x18a6d50)
+// ============================================================================
+extern "C" {
+  // VariableIntArrayImplementation (off_20A7128)
+  uint32_t g4_hk_18a60b0(void *self) {
+    uint32_t world = *(uint32_t *)((char *)self + 12);
+    return *(uint32_t *)(world + 44);
+  }
+  uint32_t g4_hk_18a60c0(void *self) {
+    return (*(uint32_t *)((char *)self + 16) < 1u) ? 4u : 8u;
+  }
+  void g4_hk_18a60e0(void *self) {
+    uint32_t world = *(uint32_t *)((char *)self + 12);
+    *(uint32_t *)((char *)self + 24) = 0;
+    uint32_t alloc = *(uint32_t *)(world + 12);
+    int32_t cap = *(int32_t *)((char *)self + 40);
+    *(uint32_t *)((char *)self + 36) = 0;
+    if (cap >= 0) {
+      G4_VCALL<void>(alloc, 20, *(uint32_t *)((char *)self + 32), cap * 8);
+    }
+    *(uint32_t *)((char *)self + 32) = 0;
+    *(uint32_t *)((char *)self + 40) = 0x80000000u;
+    *(uint32_t *)((char *)self + 16) = 0;
+    *((uint8_t *)self + 44) = 0;
+  }
+  uint32_t g4_hk_18a6140(void *self) {
+    return *(uint32_t *)((char *)self + 12);
+  }
+  uint32_t *g4_hk_18a6150(uint32_t *sret, void *self, uint32_t *out) {
+    if (*(uint32_t *)((char *)self + 16) != 0) {
+      out[0] = 9;
+      out[1] = 1;
+      out[2] = *(uint32_t *)((char *)self + 32);
+      out[3] = *(uint32_t *)((char *)self + 36);
+      out[4] = 8;
+    } else {
+      out[0] = 7;
+      out[1] = 1;
+      out[2] = *(uint32_t *)((char *)self + 20);
+      out[3] = *(uint32_t *)((char *)self + 24);
+      out[4] = 4;
+    }
+    *sret = 0;
+    return sret;
+  }
+  uint32_t g4_hk_18a61b0(void *self) {
+    uint32_t mode = *(uint32_t *)((char *)self + 16);
+    if (mode == 0) return *(uint32_t *)((char *)self + 24);
+    if (mode == 1) return *(uint32_t *)((char *)self + 36);
+    return 0;
+  }
+  void g4_hk_18a61e0(void *self, int idx, uint16_t val) {
+    ((uint32_t *)(uintptr_t)*(uint32_t *)((char *)self + 20))[idx] = val;
+  }
+  uint16_t *g4_hk_18a6200(uint16_t *sret, void *self, int idx) {
+    *sret = (uint16_t)((uint32_t *)(uintptr_t)*(uint32_t *)((char *)self + 20))[idx];
+    return sret;
+  }
+  void g4_hk_18a6220(void *self, int idx, int32_t val) {
+    if (*(uint32_t *)((char *)self + 16) == 0) {
+      ((int32_t *)(uintptr_t)*(uint32_t *)((char *)self + 20))[idx] = val;
+    } else {
+      G4_VCALL<void>(self, 84, idx, (int64_t)val);
+    }
+    *((uint8_t *)self + 44) = 1;
+  }
+  void g4_hk_18a6280(void *self, const int64_t *arr, int n) {
+    G4_VCALL<void>(self, 20, n);
+    for (int i = 0; i < n; ++i) G4_VCALL<void>(self, 84, i, arr[i]);
+  }
+  void g4_hk_18a6310(void *self, const int32_t *arr, int n) {
+    G4_VCALL<void>(self, 20, n);
+    for (int i = 0; i < n; ++i) G4_VCALL<void>(self, 76, i, arr[i]);
+  }
+  uint32_t g4_hk_18a6340(void *) { return 0; }
+
+  // ByteArrayImplementation (off_20A72A8)
+  uint32_t g4_hk_18a6360(void *self, int idx) {
+    return ((const uint8_t *)(uintptr_t)*(uint32_t *)((char *)self + 12))[idx];
+  }
+  int64_t g4_hk_18a6370(void *self, int idx) {
+    return (int64_t)((const uint8_t *)(uintptr_t)*(uint32_t *)((char *)self + 12))[idx];
+  }
+  void g4_hk_18a6390(void *self, int idx, int32_t val) {
+    ((uint8_t *)(uintptr_t)*(uint32_t *)((char *)self + 12))[idx] = (uint8_t)val;
+  }
+  void g4_hk_18a63b0(void *self, int idx, int64_t val) {
+    ((uint8_t *)(uintptr_t)*(uint32_t *)((char *)self + 12))[idx] = (uint8_t)val;
+  }
+  uint32_t *g4_hk_18a63d0(uint32_t *sret, void *self, uint32_t *out) {
+    out[0] = 4;
+    out[1] = 1;
+    out[2] = *(uint32_t *)((char *)self + 12);
+    out[3] = *(uint32_t *)((char *)self + 16);
+    out[4] = 1;
+    *sret = 0;
+    return sret;
+  }
+
+  // ArrayOfTuplesImplementation::View (off_20A7368)
+  uint32_t g4_hk_18a6410(void *self) {
+    uint32_t parent = *(uint32_t *)((char *)self + 12);
+    uint32_t t = G4_VCALL<uint32_t>(parent, 8);
+    return *(uint32_t *)(t + 4);
+  }
+  uint32_t g4_hk_18a6430(void *self) {
+    return G4_VCALL<uint32_t>(*(uint32_t *)((char *)self + 12), 32);
+  }
+  void g4_hk_18a6450(void *self) {
+    uint32_t inner = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 16);
+    G4_VCALL<void>(inner, 12);
+  }
+  void g4_hk_18a6_noop(void *) {}
+  void g4_hk_18a6490(void *self, const uint8_t *arr, int n) {
+    uint32_t base = *(uint32_t *)((char *)self + 16);
+    for (int i = 0; i < n; ++i) {
+      uint32_t inner = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 16);
+      G4_VCALL<void>(inner, 76, (int)(base + i), (int32_t)arr[i]);
+    }
+  }
+  void g4_hk_18a64e0(void *self, const float *arr, int n) {
+    uint32_t base = *(uint32_t *)((char *)self + 16);
+    for (int i = 0; i < n; ++i) {
+      uint32_t inner = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 16);
+      G4_VCALL<void>(inner, 68, (int)(base + i), arr[i]);
+    }
+  }
+  void g4_hk_18a6540(void *self, const int32_t *arr, int n) {
+    uint32_t base = *(uint32_t *)((char *)self + 16);
+    for (int i = 0; i < n; ++i) {
+      uint32_t inner = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 16);
+      G4_VCALL<void>(inner, 76, (int)(base + i), arr[i]);
+    }
+  }
+  uint32_t *g4_hk_18a6590(uint32_t *sret, void *, void *) {
+    *sret = 1;
+    return sret;
+  }
+  uint32_t g4_hk_18a65a0(void *self, int idx) {
+    uint32_t inner = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 16);
+    return G4_VCALL<uint32_t>(inner, 48, (int)(*(uint32_t *)((char *)self + 16) + idx));
+  }
+  void g4_hk_18a65d0(void *self, int idx, const float *v) {
+    uint32_t inner = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 16);
+    G4_VCALL<void>(inner, 52, (int)(*(uint32_t *)((char *)self + 16) + idx), v);
+  }
+  uint32_t g4_hk_18a6610(void *self, int idx) {
+    uint32_t inner = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 16);
+    return G4_VCALL<uint32_t>(inner, 56, (int)(*(uint32_t *)((char *)self + 16) + idx));
+  }
+  void g4_hk_18a6640(void *self, int idx, const char *s) {
+    uint32_t inner = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 16);
+    G4_VCALL<void>(inner, 60, (int)(*(uint32_t *)((char *)self + 16) + idx), s);
+  }
+  float g4_hk_18a6680(void *self, int idx) {
+    uint32_t inner = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 16);
+    return G4_VCALL<float>(inner, 64, (int)(*(uint32_t *)((char *)self + 16) + idx));
+  }
+  void g4_hk_18a66b0(void *self, int idx, float v) {
+    uint32_t inner = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 16);
+    G4_VCALL<void>(inner, 68, (int)(*(uint32_t *)((char *)self + 16) + idx), v);
+  }
+  int32_t g4_hk_18a66f0(void *self, int idx) {
+    uint32_t inner = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 16);
+    return G4_VCALL<int32_t>(inner, 72, (int)(*(uint32_t *)((char *)self + 16) + idx));
+  }
+  void g4_hk_18a6720(void *self, int idx, int32_t v) {
+    uint32_t inner = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 16);
+    G4_VCALL<void>(inner, 76, (int)(*(uint32_t *)((char *)self + 16) + idx), v);
+  }
+  int64_t g4_hk_18a6760(void *self, int idx) {
+    uint32_t inner = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 16);
+    return G4_VCALL<int64_t>(inner, 80, (int)(*(uint32_t *)((char *)self + 16) + idx));
+  }
+  void g4_hk_18a6790(void *self, int idx, int64_t v) {
+    uint32_t inner = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 16);
+    G4_VCALL<void>(inner, 84, (int)(*(uint32_t *)((char *)self + 16) + idx), v);
+  }
+  uint32_t g4_hk_18a67d0(void *self, int idx) {
+    uint32_t inner = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 16);
+    return G4_VCALL<uint32_t>(inner, 88, (int)(*(uint32_t *)((char *)self + 16) + idx));
+  }
+  void g4_hk_18a6800(void *self, int idx, void *obj) {
+    uint32_t inner = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 16);
+    G4_VCALL<void>(inner, 92, (int)(*(uint32_t *)((char *)self + 16) + idx), obj);
+  }
+  uint32_t g4_hk_18a6840(void *self, int idx) {
+    uint32_t inner = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 16);
+    return G4_VCALL<uint32_t>(inner, 96, (int)(*(uint32_t *)((char *)self + 16) + idx));
+  }
+  void g4_hk_18a6870(void *self, int idx, void *arr) {
+    uint32_t inner = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 16);
+    G4_VCALL<void>(inner, 100, (int)(*(uint32_t *)((char *)self + 16) + idx), arr);
+  }
+
+  // ArrayOfTuplesImplementation (off_20A7428)
+  uint32_t g4_hk_18a68b0(void *self) {
+    return *(uint32_t *)((char *)self + 12);
+  }
+  void g4_hk_18a68c0(void *self) {
+    G4_VCALL<void>(*(uint32_t *)((char *)self + 16), 12);
+  }
+  void g4_hk_18a68e0(void *self, int n) {
+    G4_VCALL<void>(*(uint32_t *)((char *)self + 16), 16, n * *(int32_t *)((char *)self + 20));
+  }
+  void g4_hk_18a6910(void *self, int n) {
+    G4_VCALL<void>(*(uint32_t *)((char *)self + 16), 20, n * *(int32_t *)((char *)self + 20));
+  }
+  int32_t g4_hk_18a6940(void *self) {
+    int32_t sz = G4_VCALL<int32_t>(*(uint32_t *)((char *)self + 16), 24);
+    int32_t tuple = *(int32_t *)((char *)self + 20);
+    return tuple ? (sz / tuple) : 0;
+  }
+
+  // RealArrayImplementation (off_20A75A8)
+  float g4_hk_18a6bf0(void *self, int idx) {
+    return ((const float *)(uintptr_t)*(uint32_t *)((char *)self + 12))[idx];
+  }
+  void g4_hk_18a6c20(void *self, int idx, float val) {
+    ((float *)(uintptr_t)*(uint32_t *)((char *)self + 12))[idx] = val;
+  }
+  uint32_t *g4_hk_18a6c40(uint32_t *sret, void *self, uint32_t *out) {
+    out[0] = 11;
+    out[1] = 1;
+    out[2] = *(uint32_t *)((char *)self + 12);
+    out[3] = *(uint32_t *)((char *)self + 16);
+    out[4] = 4;
+    *sret = 0;
+    return sret;
+  }
+
+  // RealArrayView (off_20A7668)
+  float g4_hk_18a6c80(void *self, int idx) {
+    return ((const float *)(uintptr_t)*(uint32_t *)((char *)self + 16))[idx];
+  }
+  void g4_hk_18a6cb0(void *self, int idx, float val) {
+    ((float *)(uintptr_t)*(uint32_t *)((char *)self + 16))[idx] = val;
+  }
+  uint32_t g4_hk_18a6cd0(void *self) {
+    uint32_t tm = G4_VCALL<uint32_t>(*(uint32_t *)((char *)self + 12), 52);
+    return *(uint32_t *)(tm + 24);
+  }
+  uint32_t g4_hk_18a6cf0(void *self) {
+    return *(uint32_t *)((char *)self + 12);
+  }
+  uint32_t g4_hk_18a6d00(void *self) {
+    return *(uint32_t *)((char *)self + 20);
+  }
+  uint32_t *g4_hk_18a6d50(uint32_t *sret, void *self, uint32_t *out) {
+    out[0] = 11;
+    out[1] = 1;
+    out[2] = *(uint32_t *)((char *)self + 16);
+    out[3] = *(uint32_t *)((char *)self + 20);
+    out[4] = 4;
+    *sret = 0;
+    return sret;
+  }
+}
+
+
 
