@@ -39510,8 +39510,8 @@ LABEL_28:
                   "this->is_initialized()");
               v39 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v120, (char *)("is_dynamic"));
               v65[6] = Json::Value::asBool(v39);
-              Json::Value::opIndex((Json::Value::Self *)&v120, (char *)("entry_id"));
-              Json::Value::asString((Json::Value::Self *)&v69);
+
+              Json::Value::asString((Json::Value::Self *)&v69, (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)&v120, (char *)("entry_id"))));
               if ( *v65 == 0 )
                 __assert2(
                   "../../../../../lib/boost/optional/optional.hpp",

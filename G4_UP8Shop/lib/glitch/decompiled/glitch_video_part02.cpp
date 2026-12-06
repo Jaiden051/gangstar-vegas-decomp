@@ -90,7 +90,7 @@ int glitch::video::CProgrammableGLDriver_video_CProgrammableShade_ba9592::restor
   glf::App::Self *v7;
   int v8;
 
-  glitch::video::CCommonGLDriver<glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHandler::Self>>,glitch::video::detail::CProgrammableGLFunctionPointerSet>::restoreRenderState(self);
+  glitch::video::CCommonGLDriver<glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHandler::Self>>,glitch::video::detail::CProgrammableGLFunctionPointerSet>::restoreRenderState((glitch::video::CCommonGLDriver<glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHandler::Self>>,glitch::video::detail::CProgrammableGLFunctionPointerSet>::Self *)(uintptr_t)(self));
   result = *((uint32_t *)self + 118);
   if ( result == 0 )
     goto LABEL_13;
@@ -923,7 +923,7 @@ int glitch::video::CProgrammableGLDriver_video_CProgrammableShade_ba9592::commit
     (int)(uintptr_t)(a4),
     v8);
   glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHandler::Self>>::commitCurrentMaterialAutomaticParameters(
-    self,
+    (glitch::video::IVideoDriver::Self *)(uintptr_t)(self),
     (int)(uintptr_t)(v5),
     v7,
     &v7[v12],
@@ -1974,7 +1974,7 @@ int glitch::video::CCommonGLDriver_video_CProgrammableGLDri_1e114d::drawImpl(gli
         (int)(uintptr_t)(v78),
         v28);
       glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHandler::Self>>::commitCurrentMaterialAutomaticParameters(
-        v3,
+        (glitch::video::IVideoDriver::Self *)(uintptr_t)(v3),
         (int)(uintptr_t)(v27),
         v71,
         v97,

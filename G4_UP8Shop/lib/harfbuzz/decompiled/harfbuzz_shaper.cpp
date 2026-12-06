@@ -9561,7 +9561,7 @@ uint32_t * hb_ft_font_create(int a1, int a2)
   v3 = (uint32_t *)hb_ft_face_create(a1, a2);
   v5 = hb_font_create(v3);
   hb_face_destroy(v3);
-  hb_font_set_funcs((int)(uintptr_t)(v5), dword_2036D20, a1, (void (*)(int))(&g4_noop_ret0));
+  hb_font_set_funcs((int)(uintptr_t)(v5), &dword_2036D20, a1, (void (*)(int))(&g4_noop_ret0));
   hb_font_set_scale(
     v5,
     (*(int *)(*(uint32_t *)(a1 + 88) + 16) * (uint64_t)*(uint16_t *)(a1 + 68) + 0x8000) >> 16,

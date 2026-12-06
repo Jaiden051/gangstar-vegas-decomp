@@ -578,7 +578,7 @@ void chatv2::Requests::ArionRequestFactory::Destroy(chatv2::Requests::ArionReque
   boost::detail::shared_count::Destroy((volatile int32_t **)self + 20);
   v6 = *((volatile int32_t **)self + 18);
   if ( __sync_fetch_and_add(v6 + 12, 0xFFFFFFFF) == 1 )
-    boost::asio::detail::task_io_service::stop((boost::asio::detail::task_io_service *)v6);
+    boost::asio::detail::task_io_service::stop((pthread_mutex_t *)(uintptr_t)((boost::asio::detail::task_io_service *)v6));
   v7 = *((uint32_t *)self + 15);
   if ( v7 != 0 )
   {
@@ -9938,16 +9938,16 @@ LABEL_80:
         }
         goto LABEL_72;
       case 1u:
-        sub_126A0F0(v163);
+        ::sub_126A0F0((unsigned int *)&v181, (uint32_t *)&v183, (uint32_t *)(uintptr_t)(v163));
         goto LABEL_72;
       case 2u:
-        sub_126A0F0(v135 + 56);
+        ::sub_126A0F0((unsigned int *)&v181, (uint32_t *)&v183, (uint32_t *)(uintptr_t)(v135 + 56));
         goto LABEL_72;
       case 3u:
-        sub_126A0F0(v135 + 60);
+        ::sub_126A0F0((unsigned int *)&v181, (uint32_t *)&v183, (uint32_t *)(uintptr_t)(v135 + 60));
         goto LABEL_72;
       case 4u:
-        sub_126A0F0(v164);
+        ::sub_126A0F0((unsigned int *)&v181, (uint32_t *)&v183, (uint32_t *)(uintptr_t)(v164));
         goto LABEL_72;
       case 5u:
         v133 = *(uint32_t *)(v165[0] - 12);

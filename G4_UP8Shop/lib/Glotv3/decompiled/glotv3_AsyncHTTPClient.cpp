@@ -622,7 +622,7 @@ int glotv3::AsyncHTTPClient::HandleStop(int a1, int a2, glotv3::AsyncHTTPClient:
     v3,
     (uint32_t *)(*((uint32_t *)self + 17) + 20),
     (int)(uintptr_t)(self) + 72,
-    v11);
+    (uint32_t *)(uintptr_t)(v11));
   if ( v11[0] != 0 && boost::system::error_code::unspecified_bool_true != nullptr )
     sub_1367436(v11, "cancel");
   v10[0] = nullptr;
@@ -748,7 +748,7 @@ int glotv3::AsyncHTTPClient::HandleCheck(glotv3::AsyncHTTPClient::Self *self)
       v17,
       (uint32_t *)(*((uint32_t *)self + 17) + 20),
       (int)(uintptr_t)(self) + 72,
-      &event);
+      (uint32_t *)(uintptr_t)(&event));
     *((uint64_t *)self + 9) = v30;
     event.data.fd = (int)(uintptr_t)(sub_18F81E0(HIDWORD(v30), v30));
     event.events = 0;
@@ -1933,7 +1933,7 @@ void glotv3::AsyncHTTPClient::Destroy(int a1, int a2, glotv3::AsyncHTTPClient::S
     v6,
     (uint32_t *)(v3 + 20),
     (int)(uintptr_t)(self) + 72,
-    v19);
+    (uint32_t *)(uintptr_t)(v19));
   for ( i = *((uint32_t **)self + 21); i != nullptr; i = *((uint32_t **)self + 21) )
   {
     v12 = *i == 0;

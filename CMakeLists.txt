@@ -22,6 +22,15 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
     # Hex-Rays often drops the trailing return of non-void functions; without this clang treats
     # falling off the end as unreachable and may delete the paths that lead there.
     add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-fno-strict-return>)
+    # Hex-Rays output passes uninitialized locals (stack garbage on x86) to calls. Clang marks call
+    # args noundef, so that read is UB and it deletes whole branches (e.g. the null check of a1[459] in
+    # sub_9B1BB0). Zero-init locals and drop noundef so such paths compile as written.
+    # Hex-Rays also drops some initializations (e.g. v9 = self in createGlobalStringRemapping); with
+    # zero-init those become null derefs, and clang would delete the code behind them instead of
+    # faulting. -fno-delete-null-pointer-checks keeps such bugs visible as crashes.
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+        add_compile_options(-ftrivial-auto-var-init=zero "SHELL:-Xclang -no-enable-noundef-analysis" -fno-delete-null-pointer-checks)
+    endif()
     if(CMAKE_SYSTEM_PROCESSOR MATCHES "i686|i386|x86_64|AMD64|x86")
         add_compile_options(-msse3)
     endif()

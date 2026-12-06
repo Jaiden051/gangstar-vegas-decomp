@@ -7585,7 +7585,7 @@ LABEL_15:
     goto LABEL_16;
   }
   hkcdSimdTreeUtils::Build::IRefit::GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs16>::opCall(
-    self,
+    (hkIntSpaceUtil::Self *)(uintptr_t)(self),
     v4 >> 1,
     (hkAabb::Self *)&v109);
   v3 = a3;

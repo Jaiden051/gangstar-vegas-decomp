@@ -15768,8 +15768,8 @@ int sub_6EB5F0(long double a1, int a2, Json::Value::Self *a3, int a4)
       v59 = (Json::Value::Self *)Json::Value::opIndex(a3, off_20BAEEC[0]);
       if ( Json::Value::type(v59) == 4 )
       {
-        Json::Value::opIndex(a3, off_20BAEEC[0]);
-        Json::Value::asString((Json::Value::Self *)v70);
+
+        Json::Value::asString((Json::Value::Self *)v70, (int)(uintptr_t)(Json::Value::opIndex(a3, off_20BAEEC[0])));
         g4_std::string::assign_str(a4 + 4, v70);
         g4_std::string::Destroy(v70);
         if ( g4_std::string::compare(a4 + 4, "gs4_default") == 0 )
@@ -15881,8 +15881,8 @@ int sub_6EB5F0(long double a1, int a2, Json::Value::Self *a3, int a4)
       v36 = (Json::Value::Self *)Json::Value::opIndex(a3, off_20BAF2C[0]);
       if ( Json::Value::type(v36) == 4 )
       {
-        Json::Value::opIndex(a3, off_20BAF2C[0]);
-        Json::Value::asString((Json::Value::Self *)v71);
+
+        Json::Value::asString((Json::Value::Self *)v71, (int)(uintptr_t)(Json::Value::opIndex(a3, off_20BAF2C[0])));
         g4_std::string::assign_str(a4 + 52, v71);
         g4_std::string::Destroy(v71);
       }
@@ -15892,8 +15892,8 @@ int sub_6EB5F0(long double a1, int a2, Json::Value::Self *a3, int a4)
       v35 = (Json::Value::Self *)Json::Value::opIndex(a3, off_20BAF54[0]);
       if ( Json::Value::type(v35) == 4 )
       {
-        Json::Value::opIndex(a3, off_20BAF54[0]);
-        Json::Value::asString((Json::Value::Self *)v72);
+
+        Json::Value::asString((Json::Value::Self *)v72, (int)(uintptr_t)(Json::Value::opIndex(a3, off_20BAF54[0])));
         g4_std::string::assign_str(a4 + 96, v72);
         g4_std::string::Destroy(v72);
       }
@@ -15903,8 +15903,8 @@ int sub_6EB5F0(long double a1, int a2, Json::Value::Self *a3, int a4)
       v34 = (Json::Value::Self *)Json::Value::opIndex(a3, off_20BAF5C[0]);
       if ( Json::Value::type(v34) == 4 )
       {
-        Json::Value::opIndex(a3, off_20BAF5C[0]);
-        Json::Value::asString((Json::Value::Self *)v73);
+
+        Json::Value::asString((Json::Value::Self *)v73, (int)(uintptr_t)(Json::Value::opIndex(a3, off_20BAF5C[0])));
         g4_std::string::assign_str(a4 + 100, v73);
         g4_std::string::Destroy(v73);
       }
@@ -16004,8 +16004,8 @@ int sub_6EB5F0(long double a1, int a2, Json::Value::Self *a3, int a4)
       v13 = (Json::Value::Self *)Json::Value::opIndex(a3, off_20BAEF4[0]);
       if ( Json::Value::type(v13) == 4 )
       {
-        Json::Value::opIndex(a3, off_20BAEF4[0]);
-        Json::Value::asString((Json::Value::Self *)v74);
+
+        Json::Value::asString((Json::Value::Self *)v74, (int)(uintptr_t)(Json::Value::opIndex(a3, off_20BAEF4[0])));
         glwebtools::Codec::DecodeUrl(v74, a4 + 8);
         g4_std::string::Destroy(v74);
         if ( g4_std::string::compare(a4 + 8, "Profile") == 0 )
@@ -16017,8 +16017,8 @@ int sub_6EB5F0(long double a1, int a2, Json::Value::Self *a3, int a4)
       v12 = (Json::Value::Self *)Json::Value::opIndex(a3, off_20BAF4C[0]);
       if ( Json::Value::type(v12) == 4 )
       {
-        Json::Value::opIndex(a3, off_20BAF4C[0]);
-        Json::Value::asString((Json::Value::Self *)v75);
+
+        Json::Value::asString((Json::Value::Self *)v75, (int)(uintptr_t)(Json::Value::opIndex(a3, off_20BAF4C[0])));
         glwebtools::Codec::DecodeUrl(v75, a4 + 56);
         g4_std::string::Destroy(v75);
       }
@@ -16046,8 +16046,8 @@ int sub_6EB5F0(long double a1, int a2, Json::Value::Self *a3, int a4)
       v7 = (Json::Value::Self *)Json::Value::opIndex(a3, off_20BAFCC[0]);
       if ( Json::Value::type(v7) == 4 )
       {
-        Json::Value::opIndex(a3, off_20BAFCC[0]);
-        Json::Value::asString((Json::Value::Self *)v76);
+
+        Json::Value::asString((Json::Value::Self *)v76, (int)(uintptr_t)(Json::Value::opIndex(a3, off_20BAFCC[0])));
         glwebtools::Codec::DecodeUrl(v76, a4 + 116);
         g4_std::string::Destroy(v76);
       }

@@ -17157,3 +17157,12 @@ int g4_asio_create_socket_acceptor_tcp(uint32_t a1) {
 }
 
 
+
+// ----------------------------------------------------------------------------
+// SSL read_streambuf_op::operator() is NOT PORTED. Calls used to resolve to a
+// variadic no-op template; keep that behaviour explicitly until it is ported.
+// ----------------------------------------------------------------------------
+template <> pthread_mutex_t *boost::asio::detail::read_streambuf_op<boost::asio::ssl::stream<boost::asio::basic_stream_socket<boost::asio::ip::tcp,boost::asio::stream_socket_service<boost::asio::ip::tcp>>>,std::allocator<char>,boost::function<unsigned int(boost::system::error_code::Self const&,unsigned int)>,boost::function<void(boost::system::error_code::Self const&,unsigned int)>>::opCall(int *, int *, int, int)
+{
+  return nullptr;
+}
