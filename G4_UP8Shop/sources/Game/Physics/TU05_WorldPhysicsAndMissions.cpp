@@ -25150,7 +25150,7 @@ void sub_678D70(int a1)
       goto LABEL_11;
     }
     v131 = v5;
-    (*(void (**)(float *))(*v5 + 140))(v196);
+    (*(void (**)(float *, uint32_t *))(*v5 + 140))(v196, v5);
     v70 = (int)(float)((float)(v196[0] - *(float *)(v185 + 52)) / *(float *)(v185 + 40));
     if ( v70 > *(uint32_t *)(v185 + 84) )
       v70 = *(uint32_t *)(v185 + 84);

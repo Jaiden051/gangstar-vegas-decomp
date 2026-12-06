@@ -743,6 +743,11 @@ int sub_682990(int a1)
 {
   return (int)(uintptr_t)(sub_6829B0(a1));
 }
+extern "C" int g4_sub_682990_vthunk(int a1, int a2)
+{
+  uint32_t vtbl = *(uint32_t *)a2;
+  return (int)(uintptr_t)sub_6829B0((float *)a1, a2 + *(int32_t *)(vtbl - 0x94));
+}
 
 // ----------------------------------------------------------------------------
 // Function: sub_6829B0  (binary VA: 0x6829b0)
@@ -772,6 +777,11 @@ float * sub_6829B0(float *a1, int a2)
 int sub_682A30(int a1)
 {
   return (int)(uintptr_t)(sub_682A50(a1));
+}
+extern "C" int g4_sub_682A30_vthunk(int a1, int a2)
+{
+  uint32_t vtbl = *(uint32_t *)a2;
+  return (int)(uintptr_t)sub_682A50((uint32_t *)a1, a2 + *(int32_t *)(vtbl - 0x9c));
 }
 
 // ----------------------------------------------------------------------------

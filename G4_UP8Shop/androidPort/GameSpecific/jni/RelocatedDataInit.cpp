@@ -3967,7 +3967,7 @@ extern "C" {
   void g4_relfn_13098(void) __asm__("_ZN28hkpPointToPathConstraintData7getTypeEv");
   void g4_relfn_13099(void) __asm__("_ZN28hkpPointToPathConstraintData7isValidEPNS_4SelfEi");
   void g4_relfn_131(void) __asm__("_Z10sub_541980iiPj");
-  void g4_relfn_1310(void) __asm__("_Z10sub_682990i");
+  void g4_relfn_1310(void) __asm__("g4_sub_682990_vthunk");
   void g4_relfn_13100(void) __asm__("_ZN28hkpRigidBodyLocalFrameViewer13getProcessTagEv");
   void g4_relfn_13101(void) __asm__("_ZN28hkpRigidBodyLocalFrameViewer17Destroy_ea1834780EPNS_4SelfE");
   void g4_relfn_13102(void) __asm__("_ZN28hkpRigidBodyLocalFrameViewer18worldAddedCallbackEPNS_4SelfEPN8hkpWorld4SelfE");
@@ -3989,7 +3989,7 @@ extern "C" {
   void g4_relfn_13117(void) __asm__("_ZN28hkpVehiclePerWheelSimulation17Destroy_ea186cf10EPNS_4SelfE");
   void g4_relfn_13118(void) __asm__("_ZN28hkpVehiclePerWheelSimulation22postSimulationCallbackEPNS_4SelfEPN8hkpWorld4SelfE");
   void g4_relfn_13119(void) __asm__("_ZN28hkpVehiclePerWheelSimulation4initEPNS_4SelfEPN18hkpVehicleInstance4SelfE");
-  void g4_relfn_1312(void) __asm__("_Z10sub_682A30i");
+  void g4_relfn_1312(void) __asm__("g4_sub_682A30_vthunk");
   void g4_relfn_13120(void) __asm__("_ZN28hkpVehiclePerWheelSimulation5cloneEPNS_4SelfEPN18hkpVehicleInstance4SelfE");
   void g4_relfn_13121(void) __asm__("_ZN28hkpVehiclePerWheelSimulation7DestroyEPNS_4SelfE");
   void g4_relfn_13122(void) __asm__("_ZN29ActorGameCharacterCoverObject16Destroy_eac5afa0EPN7grapher9ActorBase4SelfE");
