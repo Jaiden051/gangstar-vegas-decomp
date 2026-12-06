@@ -52835,6 +52835,9 @@ static const char *g4_lod_getName(const void *self) {
 }
 static uint32_t g4_lod_proj_getType(const void *) { return 0x6a6f7270u; }
 static uint32_t g4_lod_rng_getType(const void *) { return 0x676e6172u; }
+static int g4_ret_const_1(const void *) { return 1; }
+static int g4_ret_const_2(const void *) { return 2; }
+static int g4_ret_const_m1(const void *) { return -1; }
 
 static const void *lookup_manual_fn_target(uint32_t orig_va) {
   switch (orig_va) {
@@ -52853,6 +52856,15 @@ static const void *lookup_manual_fn_target(uint32_t orig_va) {
       return reinterpret_cast<const void *>(&g4_lod_proj_getType);
     case 0xe9dce0u:  // CRangedBasedLODSelector::getType
       return reinterpret_cast<const void *>(&g4_lod_rng_getType);
+    case 0x5e65a0u:
+      return reinterpret_cast<const void *>(&g4_ret_const_1);
+    case 0x5e6560u:  // off_204A1F0[0]: physics body desc type = 2
+    case 0x5e65f0u:
+      return reinterpret_cast<const void *>(&g4_ret_const_2);
+    case 0x5e6570u:
+    case 0x5e6590u:
+    case 0x5e65e0u:
+      return reinterpret_cast<const void *>(&g4_ret_const_m1);
     default: return nullptr;
   }
 }
