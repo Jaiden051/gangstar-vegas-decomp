@@ -76355,77 +76355,82 @@ int sub_606780(int a1, uint32_t *a2, int *a3, uint32_t *a4, int a5, int a6, int 
     if ( v72[0] != nullptr )
       sub_5459C0(v72[0]);
   }
-  G4_VCALL<void>(*a4, 12, &v74, 4, v58, v59, v60, v61, a1 + 16, v62, v64, v67, v69, v70[0], v70[1], v70[2], v70[3], v71[0], v71[1], v71[2], v71[3], v72[0], v72[1], v73);
-  a22 = 0;
-  a23 = 0;
-  v51 = *(uint32_t *)(a1 + 100);
-  v52 = (*(uint32_t *)(a1 + 104) - v51) >> 3;
-  if ( a19 > v52 )
-  {
-    g4_std::vector_scene_SOffsetSize_SAlloc_da32d5::M_fill_insert(
-      (int *)(a1 + 100),
-      *(__m128i **)(a1 + 104),
-      a19 - v52,
-      (unsigned int *)&a22);
-    v53 = 8 * a19;
-    v51 = *(uint32_t *)(a1 + 100);
-  }
-  else
-  {
-    v53 = 8 * a19;
-    if ( a19 < v52 )
-    {
-      *(uint32_t *)(a1 + 104) = v51 + v53;
-      if ( v51 != 0 )
-        goto LABEL_69;
-      goto LABEL_85;
-    }
-  }
-  if ( v51 != 0 )
-  {
-LABEL_69:
-    G4_VCALL<void>(*a4, 12, v51, v53);
-    goto LABEL_70;
-  }
-LABEL_85:
-  G4_VCALL<void>(*a4, 24, v53, 1);
-LABEL_70:
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  sub_5FB7D0(a3, (void **)(a1 + 44), (void **)(a1 + 48), a19);
   G4_VCALL<void>(*a4, 12, &v74, 4);
-  a20 = 0;
-  v54 = *(uint32_t *)(a1 + 112);
-  v55 = (*(uint32_t *)(a1 + 116) - v54) >> 2;
-  if ( a19 > v55 )
   {
-    g4_std::vector_unsigned_int_SAllocator_8578e9::M_fill_insert(
-      (int *)(a1 + 112),
-      *(char **)(a1 + 116),
-      a19 - v55,
-      (unsigned int *)&a20);
+    uint32_t _g4_pair[2] = { 0, 0 };
+    uint32_t _g4_cnt = (uint32_t)v74;
+    v51 = *(uint32_t *)(a1 + 100);
+    v52 = (*(uint32_t *)(a1 + 104) - v51) >> 3;
+    if ( _g4_cnt > v52 )
+    {
+      g4_std::vector_scene_SOffsetSize_SAlloc_da32d5::M_fill_insert(
+        (int *)(a1 + 100),
+        *(__m128i **)(a1 + 104),
+        _g4_cnt - v52,
+        _g4_pair);
+      v53 = 8 * _g4_cnt;
+      v51 = *(uint32_t *)(a1 + 100);
+    }
+    else
+    {
+      v53 = 8 * _g4_cnt;
+      if ( _g4_cnt < v52 )
+      {
+        *(uint32_t *)(a1 + 104) = v51 + v53;
+        if ( v51 != 0 )
+          goto LABEL_69;
+        goto LABEL_85;
+      }
+    }
+    if ( v51 != 0 )
+    {
+LABEL_69:
+      G4_VCALL<void>(*a4, 12, v51, v53);
+      goto LABEL_70;
+    }
+LABEL_85:
+    G4_VCALL<void>(*a4, 24, v53, 1);
+LABEL_70:
+    *(uint32_t *)(a1 + 44) = 0;
+    *(uint32_t *)(a1 + 48) = 0;
+    sub_5FB7D0((unsigned int *)(a1 + 16), (void **)(a1 + 44), (void **)(a1 + 48), _g4_cnt);
+  }
+  G4_VCALL<void>(*a4, 12, &v74, 4);
+  {
+    uint32_t _g4_zero = 0;
+    uint32_t _g4_cnt2 = (uint32_t)v74;
     v54 = *(uint32_t *)(a1 + 112);
-    v56 = 4 * a19;
+    v55 = (*(uint32_t *)(a1 + 116) - v54) >> 2;
+    if ( _g4_cnt2 > v55 )
+    {
+      g4_std::vector_unsigned_int_SAllocator_8578e9::M_fill_insert(
+        (int *)(a1 + 112),
+        *(char **)(a1 + 116),
+        _g4_cnt2 - v55,
+        &_g4_zero);
+      v54 = *(uint32_t *)(a1 + 112);
+      v56 = 4 * _g4_cnt2;
+    }
+    else
+    {
+      v56 = 4 * _g4_cnt2;
+      if ( _g4_cnt2 < v55 )
+        *(uint32_t *)(a1 + 116) = v54 + 4 * _g4_cnt2;
+    }
+    if ( v54 != 0 )
+      G4_VCALL<void>(*a4, 12, v54, v56);
+    else
+      G4_VCALL<void>(*a4, 24, v56, 1);
   }
-  else
+  if ( v79 != 0 )
+    gll_operator_delete_arr(v79);
+  if ( v76 != 0 )
+    gll_operator_delete_arr(v76);
+  result = (int)(uintptr_t)(v70[0]);
+  if ( (char *)v70[0] - 12 != (char *)&unk_20D3E6C
+    && __sync_fetch_and_add((volatile int32_t *)v70[0] - 1, 0xFFFFFFFF) <= 0 )
   {
-    v56 = 4 * a19;
-    if ( a19 < v55 )
-      *(uint32_t *)(a1 + 116) = v54 + 4 * a19;
-  }
-  if ( v54 != 0 )
-    G4_VCALL<void>(*a4, 12, v54, v56);
-  else
-    G4_VCALL<void>(*a4, 24, v56, 1);
-  if ( a28 != 0 )
-    gll_operator_delete_arr(a28);
-  if ( a24 != 0 )
-    gll_operator_delete_arr(a24);
-  result = a8;
-  if ( (void *)(a8 - 12) != &unk_20D3E6C
-    && __sync_fetch_and_add((volatile int32_t *)(a8 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    return gll_operator_delete_arr(a8 - 12);
+    return gll_operator_delete_arr((int)(uintptr_t)((char *)v70[0] - 12));
   }
   return result;
 }
