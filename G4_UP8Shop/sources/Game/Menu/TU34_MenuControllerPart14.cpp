@@ -427,7 +427,7 @@ int sub_C20DF0(int a1, int a2, int a3, int a4, uint8_t a5)
     *(uint32_t *)(a1 + 12) = a1 + 5;
     *(uint32_t *)(a1 + 20) = 1;
     if ( a3 > 1 )
-      sub_C208E0();
+      sub_C208E0(a1, a3);
   }
   *(uint32_t *)(a1 + 16) = a3;
   *(uint8_t *)(a1 + 4) = 1;
@@ -468,7 +468,7 @@ int sub_C20EC0(int a1, int a2, int a3, int a4)
     *(uint32_t *)(a1 + 12) = a1 + 5;
     *(uint32_t *)(a1 + 20) = 1;
     if ( a3 > 1 )
-      sub_C208E0();
+      sub_C208E0(a1, a3);
     *(uint32_t *)(a1 + 16) = a3;
   }
   *(uint8_t *)(a1 + 4) = 1;
