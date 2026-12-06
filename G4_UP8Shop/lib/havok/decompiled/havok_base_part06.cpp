@@ -877,8 +877,8 @@ LABEL_62:
       v17 = (void (***)(int))hkClass::getAttribute(v104, "hk.PostFinish");
       (**v17)(v16);
     }
-    v18 = (hkObjectResource::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v62 + 44) + 8))(
-                                *(uint32_t *)(*(uint32_t *)v62 + 44),
+    v18 = (hkObjectResource::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
+                                *(uint32_t *)(*(uint32_t *)address + 44),
                                 24);
     hkObjectResource::Construct(v18, v78);
     hkObjectResource::setClassNameRegistry(v18, v98);
