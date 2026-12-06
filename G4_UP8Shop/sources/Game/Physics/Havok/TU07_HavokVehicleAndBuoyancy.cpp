@@ -1361,7 +1361,7 @@ hkpEntity::Self * sub_6BB770(int a1)
 
   result = *(hkpEntity::Self **)(*(uint32_t *)(a1 + 24) + 8);
   if ( result != nullptr )
-    return (hkpEntity::Self *)hkpWorld::removeEntity((hkpWorld::Self *)v2, result);
+    return (hkpEntity::Self *)hkpWorld::removeEntity((hkpWorld::Self *)v2, result, *(hkpWorld::Self **)(a1 + 24));
   return result;
 }
 

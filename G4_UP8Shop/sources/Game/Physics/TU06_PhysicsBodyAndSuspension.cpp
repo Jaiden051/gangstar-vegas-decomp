@@ -2561,7 +2561,7 @@ int sub_684850(int a1, char a2)
   }
   else if ( *((uint32_t *)v3 + 2) != 0 )
   {
-    hkpWorld::removeEntity((hkpWorld::Self *)v5, v2);
+    hkpWorld::removeEntity((hkpWorld::Self *)v5, (hkpEntity::Self *)v2, (hkpWorld::Self *)v3);
   }
   return hkpWorld::unlock(v2);
 }
@@ -10801,8 +10801,7 @@ int sub_68D950(int a1)
     if ( *(uint32_t *)(hkpCharacterRigidBody::getRigidBody(*(hkpCharacterRigidBody::Self **)(a1 + 84)) + 8) != 0 )
     {
       hkpWorld::lock(v2);
-      hkpCharacterRigidBody::getRigidBody(*(hkpCharacterRigidBody::Self **)(a1 + 84));
-      hkpWorld::removeEntity((hkpWorld::Self *)&v3, v2);
+      hkpWorld::removeEntity((hkpWorld::Self *)&v3, (hkpEntity::Self *)v2, (hkpWorld::Self *)hkpCharacterRigidBody::getRigidBody(*(hkpCharacterRigidBody::Self **)(a1 + 84)));
       hkpWorld::unlock(v2);
     }
     result = sub_6B4810(*(uint32_t *)(a1 + 84));
@@ -12400,8 +12399,7 @@ int sub_68F930(int a1, int *a2)
     if ( *(uint32_t *)(hkpCharacterRigidBody::getRigidBody(*(hkpCharacterRigidBody::Self **)(a1 + 84)) + 8) != 0 )
     {
       hkpWorld::lock(v3);
-      hkpCharacterRigidBody::getRigidBody(*(hkpCharacterRigidBody::Self **)(a1 + 84));
-      hkpWorld::removeEntity((hkpWorld::Self *)v7, v3);
+      hkpWorld::removeEntity((hkpWorld::Self *)v7, (hkpEntity::Self *)v3, (hkpWorld::Self *)hkpCharacterRigidBody::getRigidBody(*(hkpCharacterRigidBody::Self **)(a1 + 84)));
       hkpWorld::unlock(v3);
     }
     sub_6B4810(*(uint32_t *)(a1 + 84));
@@ -33762,8 +33760,7 @@ void sub_6ACA00(int a1)
     if ( *(uint32_t *)(hkpCharacterRigidBody::getRigidBody(v1) + 8) != 0 )
     {
       hkpWorld::lock(v2);
-      hkpCharacterRigidBody::getRigidBody(*(hkpCharacterRigidBody::Self **)(a1 + 84));
-      hkpWorld::removeEntity((hkpWorld::Self *)&v4, v2);
+      hkpWorld::removeEntity((hkpWorld::Self *)&v4, (hkpEntity::Self *)v2, (hkpWorld::Self *)hkpCharacterRigidBody::getRigidBody(*(hkpCharacterRigidBody::Self **)(a1 + 84)));
       hkpWorld::unlock(v2);
     }
     sub_6B4810(*(uint32_t *)(a1 + 84));
@@ -34126,8 +34123,7 @@ int sub_6AD0D0(int a1)
     if ( *(uint32_t *)(hkpCharacterRigidBody::getRigidBody(v1) + 8) != 0 )
     {
       hkpWorld::lock(v2);
-      hkpCharacterRigidBody::getRigidBody(*(hkpCharacterRigidBody::Self **)(a1 + 84));
-      hkpWorld::removeEntity((hkpWorld::Self *)v6, v2);
+      hkpWorld::removeEntity((hkpWorld::Self *)v6, (hkpEntity::Self *)v2, (hkpWorld::Self *)hkpCharacterRigidBody::getRigidBody(*(hkpCharacterRigidBody::Self **)(a1 + 84)));
       hkpWorld::unlock(v2);
     }
     sub_6B4810(*(uint32_t *)(a1 + 84));
