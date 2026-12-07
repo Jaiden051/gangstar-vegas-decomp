@@ -1180,3 +1180,90 @@ LABEL_59:
   return result;
 }
 
+// ----------------------------------------------------------------------------
+// Recovered from binary VA 0x11841f0:
+// gameswf::button_character_instance::getBoundInternal(Rect*)
+// ----------------------------------------------------------------------------
+extern "C" void g4_gameswf_button_character_instance_getBoundInternal(
+    gameswf::button_character_instance::Self *self,
+    gameswf::Rect::Self *out)
+{
+  void *bdef = *(void **)((char *)self + 0xD4);
+  int n = *(int *)((char *)bdef + 0x24);
+  if ( n == 0 )
+    return;
+
+  float *dst = (float *)out;
+  const float kMax = 3.402823466e+38f;
+  dst[0] = kMax;
+  dst[1] = -kMax;
+  dst[2] = kMax;
+  dst[3] = -kMax;
+
+  float mat[6];
+  memcpy(mat, *(const void **)((char *)self + 0x44), sizeof(mat));
+  if ( n <= 0 )
+    return;
+
+  int state = *(int *)((char *)self + 0xF0);
+  for ( int i = 0; i < n; ++i )
+  {
+    gameswf::Character::Self *ch = (*(gameswf::Character::Self ***)((char *)self + 0xD8))[i];
+    if ( ch == nullptr )
+      continue;
+    uint8_t *rec = *(uint8_t **)((char *)bdef + 0x20) + i * 100;
+    bool active = (state == 0) ? (rec[5] != 0) :
+                  (state == 1) ? (rec[3] != 0) :
+                  (state == 2) ? (rec[4] != 0) : false;
+    if ( !active )
+      continue;
+    float r[4] = {};
+    gameswf::Rect::Self *rp = (gameswf::Rect::Self *)r;
+    g4_adapt_call(gameswf::Character::getBound, ch, rp);
+    gameswf::Matrix::transform((gameswf::Matrix::Self *)mat, (gameswf::Rect::Self *)r);
+    if ( r[0] < dst[0] ) dst[0] = r[0];
+    if ( r[1] < dst[0] ) dst[0] = r[1];
+    if ( r[0] > dst[1] ) dst[1] = r[0];
+    if ( r[1] > dst[1] ) dst[1] = r[1];
+    if ( r[2] < dst[2] ) dst[2] = r[2];
+    if ( r[3] < dst[2] ) dst[2] = r[3];
+    if ( r[2] > dst[3] ) dst[3] = r[2];
+    if ( r[3] > dst[3] ) dst[3] = r[3];
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Recovered from binary VA 0x1184740:
+// gameswf::button_character_instance::advance(float)
+// ----------------------------------------------------------------------------
+extern "C" void g4_gameswf_button_character_instance_advance(
+    gameswf::button_character_instance::Self *self,
+    float dt)
+{
+  gameswf::Self **sp = (gameswf::Self **)self;
+  g4_adapt_call(gameswf::Character::doMouseDrag, sp);
+  gameswf::Character::getWorldMatrix((gameswf::Character::Self *)self);
+  void *bdef = *(void **)((char *)self + 0xD4);
+  int n = *(int *)((char *)bdef + 0x24);
+  for ( int i = 0; i < n; ++i )
+  {
+    bdef = *(void **)((char *)self + 0xD4);
+    n = *(int *)((char *)bdef + 0x24);
+    if ( i >= n )
+      break;
+    gameswf::Character::Self *ch = (*(gameswf::Character::Self ***)((char *)self + 0xD8))[i];
+    if ( ch == nullptr )
+      continue;
+    uint8_t *rec = *(uint8_t **)((char *)bdef + 0x20) + i * 100;
+    int state = *(int *)((char *)self + 0xF0);
+    bool active = (state == 0) ? (rec[5] != 0) :
+                  (state == 1) ? (rec[3] != 0) :
+                  (state == 2) ? (rec[4] != 0) : false;
+    if ( active )
+      G4_VCALL<void>(ch, 0x60, dt);
+    else
+      G4_VCALL<void>(ch, 0x4C);
+  }
+}
+
+

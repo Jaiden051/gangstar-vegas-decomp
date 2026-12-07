@@ -1451,6 +1451,11 @@ gameswf::render_handler_glitch::Self * gameswf::render_handler_glitch::flushImpl
   gameswf::render_handler_glitch::Self *result;
 
   result = self;
+  {
+    static int g4_fl_rc = 0;
+    if ((g4_fl_rc++ % 60) == 0)
+      ::__android_log_print(4, "G4_GL", "flushImpl c=%d cnt=%u", g4_fl_rc, *((uint32_t *)self + 217));
+  }
   if ( *((uint32_t *)self + 217) != 0 )
     return (gameswf::render_handler_glitch::Self *)sub_10C6160((int)(uintptr_t)(self) + 816);
   return result;
@@ -2196,6 +2201,12 @@ uint32_t * gameswf::render_handler_glitch::beginDisplay(int a1, int a2, int a3, 
   int savedregs;
 
   v10 = *(uint32_t *)(a1 + 360);
+  {
+    static int g4_bd_rc = 0;
+    if ((g4_bd_rc++ % 60) == 0)
+      ::__android_log_print(4, "G4_GL", "beginDisplay f=%d vp=(%d,%d,%d,%d) bounds=(%.1f,%.1f,%.1f,%.1f)",
+        g4_bd_rc, a3, a4, a5, a6, a7, a8, a9, a10);
+  }
   *(float *)(a1 + 2372) = a7;
   *(float *)(a1 + 2376) = a9;
   *(float *)(a1 + 2380) = fabs(a8 - a7);
@@ -5743,5 +5754,98 @@ void gameswf::render_handler_glitch::setTargetImpl(gameswf::render_handler_glitc
       v37 - 1);
   }
 }
+
+// ----------------------------------------------------------------------------
+// Recovered from binary VA 0x10cba90:
+// gameswf::render_handler_glitch::drawBitmap(Matrix const&, BitmapInfo*, Rect const&, Rect const&, Color)
+// ----------------------------------------------------------------------------
+extern "C" void g4_gameswf_render_handler_glitch_drawBitmap(
+    gameswf::render_handler_glitch::Self *self,
+    const float *mat,
+    void *bi,
+    const float *coords,
+    const float *uv,
+    uint32_t color)
+{
+  float p0[2] = {
+    mat[0] * coords[0] + mat[1] * coords[2] + mat[2],
+    mat[3] * coords[0] + mat[4] * coords[2] + mat[5]
+  };
+  float p1[2] = {
+    mat[0] * coords[1] + mat[1] * coords[2] + mat[2],
+    mat[3] * coords[1] + mat[4] * coords[2] + mat[5]
+  };
+  float p2[2] = {
+    mat[0] * coords[0] + mat[1] * coords[3] + mat[2],
+    mat[3] * coords[0] + mat[4] * coords[3] + mat[5]
+  };
+  float p3[2] = {
+    p2[0] + p1[0] - p0[0],
+    p2[1] + p1[1] - p0[1]
+  };
+
+  if ( *((uint8_t *)self + 4) != 0 )
+  {
+    gameswf::Point::Self *pts[4] = {
+      (gameswf::Point::Self *)p0,
+      (gameswf::Point::Self *)p1,
+      (gameswf::Point::Self *)p2,
+      (gameswf::Point::Self *)p3
+    };
+    gameswf::RenderHandler::alignToPixel((gameswf::RenderHandler::Self *)self, pts, false);
+  }
+
+  G4_VCALL<void>(bi, 8);
+  uint32_t tex = *(uint32_t *)((char *)bi + 0x44);
+  if ( tex != 0 )
+  {
+    glitch::video::ITexture::setWrap((glitch::video::ITexture::Self *)(uintptr_t)tex, 0, 1);
+    glitch::video::ITexture::setWrap((glitch::video::ITexture::Self *)(uintptr_t)tex, 1, 1);
+    glitch::video::ITexture::setWrap((glitch::video::ITexture::Self *)(uintptr_t)tex, 2, 1);
+    tex = *(uint32_t *)((char *)bi + 0x44);
+  }
+
+  gameswf::BufferedRenderer::Self *br = (gameswf::BufferedRenderer::Self *)((char *)self + 0x330);
+  if ( tex != *(uint32_t *)((char *)self + 0x808) && *(uint32_t *)((char *)self + 0x364) != 0 )
+  {
+    sub_10C6160((int)(uintptr_t)br);
+    tex = *(uint32_t *)((char *)bi + 0x44);
+  }
+
+  if ( tex != 0 )
+    __sync_add_and_fetch((volatile int32_t *)(uintptr_t)(tex + 4), 1);
+  int old_tex = (int)*(uint32_t *)((char *)self + 0x808);
+  *(uint32_t *)((char *)self + 0x808) = tex;
+  sub_5ED480(&old_tex);
+
+  uint8_t *vbuf = *(uint8_t **)((char *)self + 0x9B8);
+  float z = *(float *)((char *)self + 0x990);
+  auto write_vtx = [&](int idx, float u, float v, const float *p) {
+    uint8_t *vp = vbuf + idx * 24;
+    *(float *)(vp + 0) = u;
+    *(float *)(vp + 4) = v;
+    *(uint32_t *)(vp + 8) = color;
+    *(float *)(vp + 12) = p[0];
+    *(float *)(vp + 16) = p[1];
+    *(float *)(vp + 20) = z;
+  };
+  write_vtx(0, uv[0], uv[2], p0);
+  write_vtx(1, uv[1], uv[2], p1);
+  write_vtx(2, uv[0], uv[3], p2);
+  write_vtx(3, uv[1], uv[3], p3);
+
+  if ( *((uint8_t *)self + 0x34) == 0 && *(uint32_t *)((char *)self + 0x18) != 0 )
+  {
+    gameswf::RenderHandler::transformPositions(
+      (gameswf::RenderHandler::Self *)self,
+      (gameswf::vector3df::Self *)(vbuf + 12),
+      24,
+      4);
+  }
+
+  const uint16_t indices[6] = { 0, 1, 2, 1, 2, 3 };
+  gameswf::BufferedRenderer::queueIndexedTriangles(br, (const Vertex *)vbuf, 4, indices, 6);
+}
+
 
 

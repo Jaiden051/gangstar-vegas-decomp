@@ -807,10 +807,71 @@ gameswf::Root::Self * gameswf::Root::screenToLogical(gameswf::Root::Self *self, 
 // Function: gameswf::Root::setDisplayBounds  (binary VA: 0x10d26f0)
 // Original: gameswf::Root::setDisplayBounds
 // ----------------------------------------------------------------------------
+static int g4_root_setDisplayBounds_4(gameswf::Root::Self *self, int x, int y, int w, int h)
+{
+  if ( !self )
+    return 0;
+  float *mdef = *((float **)self + 3);
+  float mx0 = mdef ? mdef[40] : 0.0f;
+  float mx1 = mdef ? mdef[41] : 1024.0f;
+  float my0 = mdef ? mdef[42] : 0.0f;
+  float my1 = mdef ? mdef[43] : 768.0f;
+  float mw = mx1 - mx0;
+  float mh = my1 - my0;
+  if ( mw <= 0.0f ) mw = 1024.0f;
+  if ( mh <= 0.0f ) mh = 768.0f;
+  if ( w <= 0 ) w = 1;
+  if ( h <= 0 ) h = 1;
+
+  int scaleMode = *((int *)self + 37);
+  int bx = x, by = y, bw = w, bh = h;
+  float sx = (float)w / mw;
+  float sy = (float)h / mh;
+  if ( scaleMode == 0 ) { // SHOW_ALL
+    float s = (sx < sy) ? sx : sy;
+    bw = (int)(mw * s + 0.5f);
+    bh = (int)(mh * s + 0.5f);
+    bx = x + (w - bw) / 2;
+    by = y + (h - bh) / 2;
+  } else if ( scaleMode == 2 ) { // NO_BORDER
+    float s = (sx > sy) ? sx : sy;
+    bw = (int)(mw * s + 0.5f);
+    bh = (int)(mh * s + 0.5f);
+    bx = x + (w - bw) / 2;
+    by = y + (h - bh) / 2;
+  } else if ( scaleMode == 3 ) { // NO_SCALE
+    bw = (int)(mw + 0.5f);
+    bh = (int)(mh + 0.5f);
+    bx = x + (w - bw) / 2;
+    by = y + (h - bh) / 2;
+  }
+  if ( bw <= 0 ) bw = 1;
+  if ( bh <= 0 ) bh = 1;
+
+  *((int *)self + 9) = bx;
+  *((int *)self + 10) = by;
+  *((int *)self + 11) = bw;
+  *((int *)self + 12) = bh;
+  float psx = (float)bw / mw;
+  float psy = (float)bh / mh;
+  *((float *)self + 13) = (psx > psy) ? psx : psy;
+
+  float inv_sx = mw / (float)bw;
+  float inv_sy = mh / (float)bh;
+  *((float *)self + 25) = inv_sx;
+  *((float *)self + 26) = 0.0f;
+  *((float *)self + 27) = mx0 - (float)bx * inv_sx;
+  *((float *)self + 28) = 0.0f;
+  *((float *)self + 29) = inv_sy;
+  *((float *)self + 30) = my0 - (float)by * inv_sy;
+  gameswf::Matrix::setInverse((gameswf::Matrix::Self *)((char *)self + 124), (const gameswf::Matrix::Self *)((char *)self + 100));
+  return 0;
+}
+
 int gameswf::Root::setDisplayBounds(gameswf::Root::Self *a1, int a2, int a3, int a4, int a5, int a6)
 {
   *((uint32_t *)a1 + 37) = a6;
-  return gameswf::Root::setDisplayBounds(a1, a2, a3, a4, a5);
+  return g4_root_setDisplayBounds_4(a1, a2, a3, a4, a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -820,7 +881,7 @@ int gameswf::Root::setDisplayBounds(gameswf::Root::Self *a1, int a2, int a3, int
 int gameswf::Root::setAlignMode(gameswf::Root::Self *a1, int a2)
 {
   *((uint32_t *)a1 + 38) = a2;
-  return gameswf::Root::setDisplayBounds(
+  return g4_root_setDisplayBounds_4(
            a1,
            *((uint32_t *)a1 + 9),
            *((uint32_t *)a1 + 10),
@@ -2050,6 +2111,18 @@ int gameswf::Root::advance(gameswf::Root::Self *self, float a2, bool a3)
   gameswf::Player::Self *v43;
 
   GlobalMutex = (pthread_mutex_t **)gameswf::getGlobalMutex();
+  {
+    static int g4_adv_c = 0;
+    if ( g4_adv_c < 5 || (g4_adv_c % 60) == 0 ) {
+      uint8_t *r0 = *((uint8_t **)self + 4);
+      uint16_t cf = r0 ? *(uint16_t *)(r0 + 264) : 0;
+      uint8_t ps = r0 ? r0[268] : 0;
+      uint8_t f269 = r0 ? r0[269] : 0;
+      ::__android_log_print(4, "G4_ADV", "c=%d dt=%.4f rem=%.4f ft=%.4f init=%u r0=%p cf=%u ps=%u f269=%u",
+        g4_adv_c, a2, *((float *)self + 57), *((float *)self + 58), (unsigned)*((uint8_t *)self + 220), r0, cf, ps, f269);
+    }
+    ++g4_adv_c;
+  }
   glf::Mutex::Lock(GlobalMutex);
   gameswf::Listener::advance((gameswf::Root::Self *)((char *)self + 260), a2);
   v4 = *((gameswf::Player::Self **)self + 79);
@@ -2314,6 +2387,43 @@ uint32_t * gameswf::Root::display(gameswf::Root::Self *self)
   int Stage;
 
   result = *((uint32_t **)self + 4);
+  {
+    static int g4_rd_rc = 0;
+    int f = g4_rd_rc++;
+    if ( (f % 60) == 0 ) {
+      int st = gameswf::Root::getStage(self);
+      int nch = st ? *(int *)(uintptr_t)(st + 216) : -1;
+      uint32_t ch0 = (st && nch > 0) ? *(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(st + 212)) : 0;
+      int ch0_n = ch0 ? *(int *)(uintptr_t)(ch0 + 216) : -1;
+      ::__android_log_print(4, "G4_SWF", "Root::display f=%d vis=%d stage=%p nch=%d ch0=%x ch0_vis=%d ch0_n=%d",
+        f + 1, result ? (int)*((uint8_t *)result + 148) : -1, (void *)(uintptr_t)st, nch, ch0,
+        ch0 ? (int)*(uint8_t *)(uintptr_t)(ch0 + 148) : -1, ch0_n);
+      if ( (f % 300) == 60 && ch0 ) {
+        auto get_name = [](uint32_t obj) -> const char * {
+          uint32_t sp = *(uint32_t *)(uintptr_t)(obj + 60);
+          if ( !sp ) return "(null)";
+          uint8_t tag = *(uint8_t *)(uintptr_t)sp;
+          const char *s = (tag == 0xFF) ? *(const char **)(uintptr_t)(sp + 12) : (const char *)(uintptr_t)(sp + 1);
+          return s ? s : "(empty)";
+        };
+        ::__android_log_print(4, "G4_TREE", "ch0=%x name='%s' nch=%d",
+          ch0, get_name(ch0), ch0_n);
+        uint32_t arr = *(uint32_t *)(uintptr_t)(ch0 + 212);
+        for ( int k = 0; k < ch0_n && k < 16; ++k ) {
+          uint32_t c = *(uint32_t *)(uintptr_t)(arr + 4 * k);
+          uint32_t cx = *(uint32_t *)(uintptr_t)(c + 64);
+          uint8_t isSpr = G4_VCALL<uint8_t>(c, 8, 2);
+          uint8_t isDoc = G4_VCALL<uint8_t>(c, 8, 57);
+          int cn = (isSpr || isDoc) ? *(int *)(uintptr_t)(c + 216) : -1;
+          uint32_t vt = *(uint32_t *)(uintptr_t)c;
+          ::__android_log_print(4, "G4_TREE", "  [%d] c=%x name='%s' vt=%x spr=%d doc=%d vis=%d a=%.2f/%.2f f151=%d f156=%d nch=%d",
+            k, c, get_name(c), vt, (int)isSpr, (int)isDoc, (int)*(uint8_t *)(uintptr_t)(c + 148),
+            cx ? *(float *)(uintptr_t)(cx + 24) : -1.0f, cx ? *(float *)(uintptr_t)(cx + 28) : -1.0f,
+            (int)*(uint8_t *)(uintptr_t)(c + 151), (int)*(uint8_t *)(uintptr_t)(c + 156), cn);
+        }
+      }
+    }
+  }
   if ( *((uint8_t *)result + 148) != 0 )
   {
     if ( *((uint8_t *)self + 220) == 0 )

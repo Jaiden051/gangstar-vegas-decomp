@@ -1603,7 +1603,8 @@ void sub_C1DF60(int a1, char a2)
         (gameswf::ASClassHandle::Self *)v46,
         (const gameswf::String::Self *)v42,
         (const gameswf::ASValue::Self *)v62,
-        (int)(uintptr_t)(v45));
+        (gameswf::ASValue::Self *)v45,
+        1);
       gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v46);
       v9 = v42[0];
       if ( v42[0] != nullptr )

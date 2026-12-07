@@ -1200,4 +1200,59 @@ int vox::VoxNativeSubDecoderIMAADPCM::Seek()
   return 0;
 }
 
+// ----------------------------------------------------------------------------
+// Recovered from binary VA 0xff91d0:
+// vox::VoxNativeSubDecoderIMAADPCM::Seek(int, SegmentState*)
+// ----------------------------------------------------------------------------
+extern "C" int g4_vox_VoxNativeSubDecoderIMAADPCM_Seek_seg(
+    void *self,
+    int samplePos,
+    uint32_t *segState)
+{
+  uint8_t *s = (uint8_t *)self;
+  int tid = vox::VoxThread::GetCurThreadId();
+  sub_BA06A0("VoxNativeSubDecoderIMAADPCM::Seek", tid);
+
+  uint32_t segIdx = segState[0];
+  uint32_t chIdx = segState[15]; // +0x3C
+  uint8_t *segTbl = *(uint8_t **)(*(uint8_t **)(s + 0x18) + 4);
+  int segSamples = *(int *)(segTbl + segIdx * 24 + 8);
+  if ( samplePos < 0 )
+    samplePos = (int)segState[4]; // +0x10
+
+  int ret = -1;
+  if ( samplePos <= segSamples )
+  {
+    uint32_t samplesPerBlock = *(uint32_t *)(s + 0x170);
+    uint32_t blockIdx = (samplesPerBlock != 0) ? ((uint32_t)samplePos / samplesPerBlock) : 0;
+    int blockAlign = (int)*(int16_t *)(s + 0x10);
+    int byteOff = blockAlign * (int)blockIdx;
+    segState[2] = (uint32_t)byteOff; // +0x08
+
+    void *stream = *(void **)(s + 4);
+    uint32_t baseOff = *(uint32_t *)(s + 0x14) + *(uint32_t *)(segTbl + segIdx * 24);
+    ret = G4_VCALL<int>(stream, 0x10, (uint32_t)byteOff + baseOff, 0);
+    if ( ret == 0 )
+    {
+      int rem = samplePos - (int)(blockIdx * samplesPerBlock);
+      *(int *)(s + 0x184 + chIdx * 4) = rem;
+      segState[3] = (uint32_t)samplePos; // +0x0C
+      uint32_t *bufs = *(uint32_t **)(s + 0x174);
+      int self_i = (int)(uintptr_t)self;
+      int buf_i = (int)bufs[chIdx];
+      uint32_t *seg_p = segState;
+      int decoded = g4_adapt_call(vox::VoxNativeSubDecoderIMAADPCM::DecodeBlock, self_i, buf_i, seg_p);
+      *(int *)(s + 0x178 + chIdx * 4) = decoded;
+      if ( decoded <= 0 )
+      {
+        s[0x16D] = 1;
+        ret = -1;
+      }
+    }
+  }
+
+  sub_BA06B0("VoxNativeSubDecoderIMAADPCM::Seek", tid);
+  return ret;
+}
+
 

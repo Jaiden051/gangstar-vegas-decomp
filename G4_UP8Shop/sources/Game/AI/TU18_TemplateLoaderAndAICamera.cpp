@@ -21194,7 +21194,8 @@ const gameswf::String::Self ** sub_A3BB70(int a1)
         (gameswf::ASClassHandle::Self *)v23,
         (const gameswf::String::Self *)v20,
         (const gameswf::ASValue::Self *)v57,
-        (int)(uintptr_t)(v21));
+        (gameswf::ASValue::Self *)v21,
+        1);
       gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v23);
       v12 = v20[0];
       if ( v20[0] != nullptr )
@@ -21246,7 +21247,8 @@ const gameswf::String::Self ** sub_A3BB70(int a1)
         (gameswf::ASClassHandle::Self *)v22,
         (const gameswf::String::Self *)v19,
         (const gameswf::ASValue::Self *)v38,
-        (int)(uintptr_t)(v21));
+        (gameswf::ASValue::Self *)v21,
+        1);
       gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v22);
       v7 = v19[0];
       if ( v19[0] != nullptr )

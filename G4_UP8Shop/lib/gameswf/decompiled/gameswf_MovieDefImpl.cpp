@@ -3035,21 +3035,20 @@ int gameswf::MovieDefImpl::addBitmapCharacter(gameswf::MovieDefImpl::Self *a1, i
   _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 32u);
   _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 36u);
 
-  v11 = a1;
-  v12 = a2;
-  v10[0] = (int)(uintptr_t)(a5);
-  if ( a5 != nullptr )
-    gameswf::RefCounted::addRef(a5);
+  // Binary 0x10adca0: addBitmapCharacter(MovieDefImpl *this=a1, int id=a2, BitmapCharacterDef *ch=self)
+  gameswf::BitmapCharacterDef::Self *ch = (gameswf::BitmapCharacterDef::Self *)self;
+  int id = a2;
+  v10[0] = (int)(uintptr_t)(ch);
+  if ( ch != nullptr )
+    gameswf::RefCounted::addRef(ch);
   gameswf::hash_int_gameswf_smart_ptr_ga_d68a93::add(
-    (gameswf::MovieDefImpl::Self *)((char *)self + 80),
-    (int)(uintptr_t)(&a4),
+    (gameswf::MovieDefImpl::Self *)((char *)a1 + 80),
+    (int)(uintptr_t)(&id),
     (int)(uintptr_t)(v10));
   if ( v10[0] != 0 )
     gameswf::RefCounted::dropRef((gameswf::RefCounted::Self *)v10[0]);
-  v5 = *(int (**)(void))(*(uint32_t *)self + 180);
-  v12 = G4_VCALL<int>(a5, 40, v7, v8, v9, v10[0], v10[1], v10[2], v10[3]);
-  v11 = self;
-  return v5();
+  int bi = G4_VCALL<int>(ch, 40);
+  return G4_VCALL<int>(a1, 180, bi);
 }
 
 // ----------------------------------------------------------------------------

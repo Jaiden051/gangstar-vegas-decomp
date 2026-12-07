@@ -14886,4 +14886,23 @@ int glitch::io::CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::read(glitch::io:
   return result;
 }
 
+// ----------------------------------------------------------------------------
+// Recovered from binary VA 0xef5850:
+// glitch::io::CBinaryAttributesReader::read(IAttributes*)
+// ----------------------------------------------------------------------------
+extern "C" int g4_glitch_CBinaryAttributesReader_read(
+    glitch::io::CBinaryAttributesReader::Self *self,
+    glitch::io::IAttributes::Self *attrs)
+{
+  void *file = *(void **)((char *)self + 4);
+  uint8_t hdr[4] = {};
+  G4_VCALL<void>(file, 0x0C, hdr, 4);
+  if ( hdr[0] != 'A' && hdr[1] != 'T' && hdr[2] != 'T' )
+    return 0;
+  if ( hdr[3] == 1 )
+    *((uint8_t *)self + 0x0C) = 1;
+  glitch::io::CBinaryAttributesReader::readGroup(self, attrs);
+  return 1;
+}
+
 

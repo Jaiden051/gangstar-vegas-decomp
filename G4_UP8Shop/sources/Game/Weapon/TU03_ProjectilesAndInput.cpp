@@ -43106,7 +43106,8 @@ LABEL_107:
                     (gameswf::ASClassHandle::Self *)v98,
                     (const gameswf::String::Self *)v88,
                     (const gameswf::ASValue::Self *)v110,
-                    (int)(uintptr_t)(v129));
+                    (gameswf::ASValue::Self *)v129,
+                    2);
                   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v98);
                   v49 = v88[0];
                   if ( v88[0] != nullptr )

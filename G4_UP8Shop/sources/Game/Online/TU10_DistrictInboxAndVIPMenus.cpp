@@ -7466,7 +7466,8 @@ int sub_783330(const char *a1, int a2)
     (gameswf::ASClassHandle::Self *)v9,
     (const gameswf::String::Self *)v8,
     (const gameswf::ASValue::Self *)v18,
-    (int)(uintptr_t)(v19));
+    (gameswf::ASValue::Self *)v19,
+    4);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v9);
   v3 = v8[0];
   if ( v8[0] != nullptr && (*(uint16_t *)v8[0])-- == 1 )
@@ -7814,7 +7815,8 @@ void sub_7839D0(int a1)
     (gameswf::CharacterHandle::Self *)v11,
     v24,
     (const gameswf::ASValue::Self *)"displayList",
-    (int)(uintptr_t)(&v15));
+    (gameswf::ASValue::Self *)&v15,
+    2);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v11);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v17);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v15);
@@ -8044,7 +8046,8 @@ LABEL_9:
       (gameswf::CharacterHandle::Self *)v13,
       v35,
       (const gameswf::ASValue::Self *)"displayList",
-      (int)(uintptr_t)(&v18));
+      (gameswf::ASValue::Self *)&v18,
+      2);
     gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v13);
     gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v20);
     gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v18);
@@ -9462,7 +9465,8 @@ int sub_785D70(int a1, int a2)
       (gameswf::ASClassHandle::Self *)v14,
       (const gameswf::String::Self *)v11,
       (const gameswf::ASValue::Self *)v17,
-      (int)(uintptr_t)(&v12));
+      (gameswf::ASValue::Self *)&v12,
+      1);
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v18, (const gameswf::ASValue::Self *)v14);
     gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v14);
     v6 = v11[0];
@@ -22106,7 +22110,8 @@ int sub_7998C0(int a1, const char *a2, gameswf::ASValue::Self *a3, int a4)
     (gameswf::ASClassHandle::Self *)v19,
     (const gameswf::String::Self *)v12,
     (const gameswf::ASValue::Self *)v22,
-    (int)(uintptr_t)(v23));
+    (gameswf::ASValue::Self *)v23,
+    4);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v19);
   v6 = v12[0];
   if ( v12[0] != nullptr && (*(uint16_t *)v12[0])-- == 1 )
@@ -22170,7 +22175,8 @@ int sub_799C70(int a1, const char *a2)
     (gameswf::ASClassHandle::Self *)v10,
     (const gameswf::String::Self *)v8,
     (const gameswf::ASValue::Self *)v13,
-    (int)(uintptr_t)(v9));
+    (gameswf::ASValue::Self *)v9,
+    1);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v10);
   v3 = v8[0];
   if ( v8[0] != nullptr && (*(uint16_t *)v8[0])-- == 1 )
@@ -23191,7 +23197,8 @@ LABEL_5:
     (gameswf::ASClassHandle::Self *)v78,
     (const gameswf::String::Self *)v51,
     (const gameswf::ASValue::Self *)v96,
-    (int)(uintptr_t)(v97));
+    (gameswf::ASValue::Self *)v97,
+    2);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v78);
   v34 = v51[0];
   if ( v51[0] != nullptr && (*(uint16_t *)v51[0])-- == 1 )
@@ -23323,7 +23330,8 @@ const gameswf::String::Self ** sub_79B8C0(int a1, gameswf::Self **a2, char a3, g
       (gameswf::ASClassHandle::Self *)v20,
       (const gameswf::String::Self *)v14,
       (const gameswf::ASValue::Self *)v25,
-      (int)(uintptr_t)(v26));
+      (gameswf::ASValue::Self *)v26,
+      3);
     gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v20);
     v9 = v14[0];
     if ( v14[0] != nullptr && (*(uint16_t *)v14[0])-- == 1 )
@@ -71971,6 +71979,11 @@ int * sub_7DD0B0(int a1)
   _g4_t_v145 &v145 = *reinterpret_cast<_g4_t_v145 *>(_g4_sf + 416u);
   _g4_t_obj &obj = *reinterpret_cast<_g4_t_obj *>(_g4_sf + 420u);
 
+  obj = (void *)(uintptr_t)a1;
+  {
+    extern int __android_log_print(int, const char *, const char *, ...);
+    __android_log_print(4, "G4_EVT", "sub_7DD0B0 (swfPlayerInitRequest) a1=%p", obj);
+  }
   v79 = *((uint32_t *)obj + 10);
   v80 = sub_732CE0();
   result = (int *)sub_733AD0(v80, v79);

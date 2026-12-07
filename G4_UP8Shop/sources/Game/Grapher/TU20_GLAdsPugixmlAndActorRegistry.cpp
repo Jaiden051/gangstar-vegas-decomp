@@ -38876,6 +38876,24 @@ LABEL_105:
         v29 = sub_732CE0();
         sub_733860(v29);
       }
+      {
+        static int g4_rc = 0;
+        if ((g4_rc++ % 60) == 0) {
+          extern int __android_log_print(int, const char *, const char *, ...);
+          uint32_t *gs = (byte_20D5514 == 0) ? (uint32_t *)(&unk_20D5500) : nullptr;
+          uint32_t ngs = gs ? ((gs[7] - gs[6]) >> 2) : 0;
+          uint32_t top = (ngs > 0) ? *(uint32_t *)(uintptr_t)(gs[7] - 4) : 0;
+          uint32_t top_vt = top ? *(uint32_t *)(uintptr_t)top : 0;
+          uint32_t sub = top ? *(uint32_t *)(uintptr_t)(top + 4) : 0;
+          uint32_t sub_vt = sub ? *(uint32_t *)(uintptr_t)sub : 0;
+          uint32_t sub_fn8 = sub_vt ? *(uint32_t *)(uintptr_t)(sub_vt + 8) : 0;
+          uint32_t ref_fn = (uint32_t)(uintptr_t)&sub_B9ACB0;
+          uint8_t mm89 = (byte_20D2D64 == 0) ? *((uint8_t *)&unk_20D2D60 + 89) : 0xFF;
+          uint8_t sub4 = sub ? *(uint8_t *)(uintptr_t)(sub + 4) : 0xFF;
+          __android_log_print(4, "G4_RENDER", "f=%d 86E=%d ngs=%u top=%x sub=%x sub_d8=%+d mm89=%d step=%d sub4=%u 824=%u",
+            g4_rc, (int)byte_20D186E, ngs, top, sub, sub_fn8 ? (int)(sub_fn8 - ref_fn) : 0, (int)mm89, (int)dword_20D5760, (unsigned)sub4, (unsigned)byte_20D5824);
+        }
+      }
       if ( byte_20D3530 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3530) != 0 )
       {
         sub_ACCC60((int)(uintptr_t)(&unk_20D3540));
@@ -48556,7 +48574,7 @@ LABEL_98:
         sub_B68540((int)(uintptr_t)(v150), "getMenuOnTopOfStack");
         sub_B68540((int)(uintptr_t)(v146), "MenusStack");
         sub_B68540((int)(uintptr_t)(v142), "gluic.components.menus");
-        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v130, v44, (const gameswf::String::Self *)v142);
+        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v130, v44, (const gameswf::String::Self *)v142, (gameswf::String::Self *)v146);
         gameswf::ASClassHandle::invokeStaticMethod(
           (gameswf::ASClassHandle::Self *)v141,
           (const gameswf::String::Self *)v130,

@@ -369,6 +369,18 @@ gameswf::RenderFX::Self * gameswf::RenderFX::findClass(gameswf::RenderFX::Self *
                                    a3,
                                    a4,
                                    true);
+  {
+    static int g4_fc_c = 0;
+    if ( g4_fc_c++ < 40 ) {
+      auto s2c = [](const void *p) -> const char * {
+        if (!p) return "(null)";
+        const uint8_t *b = (const uint8_t *)p;
+        const char *s = (b[0] == 0xFF) ? *(const char * const *)(b + 12) : (const char *)(b + 1);
+        return s ? s : "(empty)";
+      };
+      ::__android_log_print(4, "G4_FC", "#%d pkg='%s' cls='%s' -> %p", g4_fc_c, s2c(a3), s2c(a4), Class);
+    }
+  }
   *(uint32_t *)self = 0;
   *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)(Class);
   if ( Class != nullptr )
@@ -2355,7 +2367,7 @@ char gameswf::RenderFX::updateCursor(size_t a1, float a2, size_t a3, size_t a4, 
   v105 = v119;
   if ( *(uint8_t *)(v116 + 32) == 0 )
     return (char)(uintptr_t)(v79);
-  LOBYTE(v79) = gameswf::CharacterHandle::opEq((gameswf::RenderFX::Self *)((char *)v7 + 44), (gameswf::Character::Self *)nullptr);
+  LOBYTE(v79) = gameswf::CharacterHandle::opEq((gameswf::CharacterHandle::Self *)((char *)v7 + 44), (gameswf::Character::Self *)nullptr);
   if ( (uint8_t)(uintptr_t)(v79) != 0 || (*((uint8_t *)v7 + 316) & 0x40) != 0 && *(uint32_t *)(v116 + 20) != 0 )
     return (char)(uintptr_t)(v79);
   gameswf::Root::notifyMouseState(*((gameswf::Root::Self **)v7 + 10), (int)v106, (int)v105, 0);

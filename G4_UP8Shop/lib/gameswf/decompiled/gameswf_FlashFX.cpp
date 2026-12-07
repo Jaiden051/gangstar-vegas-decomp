@@ -34,7 +34,7 @@ int gameswf::FlashFX::updateCursor(gameswf::FlashFX::Self *self, Cursor *a2, int
   if ( *((uint8_t *)self + 312) != 0 )
   {
     v4 = *((uint8_t *)self + 36 * a3 + 112);
-    gameswf::RenderFX::updateCursor(self, a2, a3);
+    gameswf::RenderFX::updateCursor(0u, 0.0f, 0u, 0u, (gameswf::RenderFX::Self *)self, a2, (unsigned int)a3);
     result = *((uint32_t *)self + 9);
     if ( *(uint8_t *)(result + 232) == 0 )
     {
@@ -46,7 +46,7 @@ int gameswf::FlashFX::updateCursor(gameswf::FlashFX::Self *self, Cursor *a2, int
         LOWORD(v6) = 2;
         v8[0] = 1;
         v8[1] = 0;
-        gameswf::RenderFX::getRootHandle((gameswf::RenderFX::Self *)v9);
+        gameswf::RenderFX::getRootHandle((gameswf::RenderFX::Self *)v9, (int)(uintptr_t)self);
         gameswf::CharacterHandle::invokeMethod(
           (gameswf::CharacterHandle::Self *)v5,
           (gameswf::CharacterHandle::Self *)v9,

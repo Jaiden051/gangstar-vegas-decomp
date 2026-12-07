@@ -1685,7 +1685,7 @@ long double gameswf::ASValue::toNumber(gameswf::ASValue::Self *self)
     case 5:
       v4 = *((uint32_t *)self + 1);
       if ( v4 != 0 )
-        G4_VCALL<void>(v4, 16);
+        result = G4_VCALL<long double>(v4, 16);
       else
 LABEL_7:
         result = gameswf::getNAN();
@@ -1694,9 +1694,8 @@ LABEL_7:
       v7[0] = 0;
       v7[1] = 0;
       gameswf::ASValue::getProperty((gameswf::ASProperty::Self **)self, (gameswf::ASValue::Self *)v7);
-      gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v7);
+      result = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v7);
       gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v7);
-      result = (double)0.0;
       break;
     default:
       return result;

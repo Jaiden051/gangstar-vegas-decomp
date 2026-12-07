@@ -1723,7 +1723,9 @@ LABEL_223:
             v211 = (gameswf::FillStyle::Self *)((gameswf::Self *)((char *)v126 + v134));
             ++v133;
             v134 += 84;
-            gameswf::FillStyle::read(v211, a2, a3, a5);
+            gameswf::FillStyle::read(
+              _mm_setzero_ps(), v211, a2, a3, a5,
+              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0u, 0.0f, 0, 0.0f, 0.0f);
             if ( v272 <= v133 )
               break;
             v126 = v285[7];
@@ -2818,7 +2820,9 @@ LABEL_9:
           v209 = (gameswf::FillStyle::Self *)((gameswf::Self *)((char *)v22 + v30));
           ++v29;
           v30 += 84;
-          gameswf::FillStyle::read(v209, a2, a3, a5);
+          gameswf::FillStyle::read(
+            _mm_setzero_ps(), v209, a2, a3, a5,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0u, 0.0f, 0, 0.0f, 0.0f);
           if ( v269 <= v29 )
             break;
           v22 = v279[7];

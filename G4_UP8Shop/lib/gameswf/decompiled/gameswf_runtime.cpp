@@ -8265,6 +8265,7 @@ int gameswf::logError(gameswf::Self *self, ...)
   if ( result != 0 )
   {
     vsnprintf((char *)xmmword_20E5060 + dword_20E5040, 500 - dword_20E5040, (const char *)self, g4_ap);
+    ::__android_log_print(6, "G4_SWF_ERR", "%s", (const char *)xmmword_20E5060);
     HostInterface = gameswf::getHostInterface();
     return G4_VCALL<int>(HostInterface, 28, 1, xmmword_20E5060);
   }
@@ -25774,6 +25775,28 @@ int gameswf::DisplayList::display(gameswf::DisplayList::Self *self, bool a3, boo
 {
   if ( *((int *)self + 1) <= 0 )
     return (int)a3;
+  {
+    static int g4_dl_rc = 0;
+    if ((g4_dl_rc++ % 600) == 10) {
+      int n = *((int *)self + 1);
+      int drawn = 0;
+      for (int k = 0; k < n; ++k) {
+        uint32_t c = *(uint32_t *)(uintptr_t)(*(uint32_t *)self + 4 * k);
+        uint32_t cx = *(uint32_t *)(uintptr_t)(c + 64);
+        int ok = (*(uint8_t *)(uintptr_t)(c + 148) != 0 && (*(float *)(uintptr_t)(cx + 24) != 0.0f || *(float *)(uintptr_t)(cx + 28) != 0.0f) && *(uint8_t *)(uintptr_t)(c + 151) == 0);
+        if (ok) drawn++;
+        if (k < 4) {
+          uint32_t vt = *(uint32_t *)(uintptr_t)c;
+          uint32_t fn = *(uint32_t *)(uintptr_t)(vt + 284);
+          ::__android_log_print(4, "G4_DL", "dl=%p[%d/%d] c=%x vt=%x fn284=%x ok=%d vis=%d a=%.2f/%0.2f f151=%d f156=%d",
+            self, k, n, c, vt, fn, ok, (int)*(uint8_t *)(uintptr_t)(c + 148),
+            *(float *)(uintptr_t)(cx + 24), *(float *)(uintptr_t)(cx + 28),
+            (int)*(uint8_t *)(uintptr_t)(c + 151), (int)*(uint8_t *)(uintptr_t)(c + 156));
+        }
+      }
+      ::__android_log_print(4, "G4_DL", "dl=%p total=%d drawn=%d", self, n, drawn);
+    }
+  }
 
   uint32_t savedMaskItem = 0;
   int activeClipDepth = 0;

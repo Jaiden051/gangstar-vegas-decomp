@@ -999,4 +999,21 @@ LABEL_14:
   return result;
 }
 
+// ----------------------------------------------------------------------------
+// Recovered from binary VA 0x1772640:
+// hkpSimpleShapePhantom::setTransformAndLinearCast(hkTransformf const&, hkpLinearCastInput const&, hkpCdPointCollector&, hkpCdPointCollector*)
+// ----------------------------------------------------------------------------
+extern "C" void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(
+    hkpPhantom::Self *self,
+    const float *xform,
+    int input,
+    int collector,
+    int startCollector)
+{
+  memcpy((char *)self + 0xA0, xform, 48);
+  float *pos = const_cast<float *>(xform + 12);
+  float *inp = (float *)(uintptr_t)input;
+  g4_adapt_call(hkpSimpleShapePhantom::setPositionAndLinearCast, self, pos, inp, collector, startCollector);
+}
+
 

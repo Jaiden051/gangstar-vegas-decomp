@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_AS3Function.h"
+static int g4_ps_c_global = 0;
+static int g4_trace_ops = 0;
 
 // ----------------------------------------------------------------------------
 // Function: gameswf::AS3Function::Destroy  (binary VA: 0x106f160)
@@ -1119,6 +1121,12 @@ int gameswf::AS3Function::getExceptionTarget(gameswf::AS3Function::Self *a1, gam
   uint32_t *v11;
 
   ExceptionHandlerInfo = gameswf::AS3Function::getExceptionHandlerInfo(a1, a2, a3);
+  {
+    static int g4_exc_c = 0;
+    if ( g4_exc_c++ < 30 )
+      ::__android_log_print(5, "G4_VM", "EXCEPTION #%d fn=%p pc=%d evType=%d handler=%p",
+        g4_exc_c, a1, a3, a2 ? (int)*(uint8_t *)a2 : -1, ExceptionHandlerInfo);
+  }
   if ( ExceptionHandlerInfo != nullptr )
   {
     v6 = *((uint32_t *)a4 + 1);
@@ -2408,6 +2416,12 @@ void gameswf::AS3Function::execute(long double nan_arg, gameswf::AS3Function::Se
     v552 = (gameswf::RefCounted::Self *)(ExceptionTarget + 1);
     v10 = *((uint32_t *)v551 + 21);
     v11 = *(uint8_t *)(v10 + ExceptionTarget);
+    if ( g4_trace_ops && g4_trace_ops < 120 ) {
+      int sp_n = *((int *)v9 + 1);
+      uint8_t topT = (sp_n > 0) ? *(uint8_t *)(*(uint32_t *)v9 + 12 * (sp_n - 1)) : 0xFF;
+      uint32_t topV = (sp_n > 0) ? *(uint32_t *)(*(uint32_t *)v9 + 12 * (sp_n - 1) + 4) : 0;
+      ::__android_log_print(4, "G4_OP", "#%d pc=%d op=0x%02x sp=%d top=(%u,0x%x)", g4_trace_ops++, ExceptionTarget, (unsigned)v11, sp_n, (unsigned)topT, topV);
+    }
     switch ( v11 )
     {
       case 2u:
@@ -2499,15 +2513,12 @@ void gameswf::AS3Function::execute(long double nan_arg, gameswf::AS3Function::Se
             v345 = v442;
             if ( v344 == -1
               || (v362 = &v620,
-                  v358 = (*(int (**)(gameswf::Self *, gameswf::RefCounted::Self *, int))(*(uint32_t *)v370 + 36))(
-                           v442,
-                           v370,
-                           v344),
+                  v358 = G4_VCALL<int>(v370, 36, v344, &v620),
                   v345 = v442,
                   v358 == 0) )
             {
               v362 = &v620;
-              G4_VCALL<void>(v370, 44, v345);
+              G4_VCALL<void>(v370, 44, v345, &v620);
             }
           }
         }
@@ -2588,13 +2599,15 @@ void gameswf::AS3Function::execute(long double nan_arg, gameswf::AS3Function::Se
         v25 = v24[1];
         v489 = *v24;
         v471 = v24[2];
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
-        gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 2);
-        if ( (double)nan_arg >= (double)nan_arg )
-          v26 = (((char)v471 << 16) | v489 | (v25 << 8)) + 3;
-        else
-          v26 = 3;
+        {
+          double _a = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
+          double _b = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
+          gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 2);
+          if ( !(_a < _b) )
+            v26 = (((char)v471 << 16) | v489 | (v25 << 8)) + 3;
+          else
+            v26 = 3;
+        }
         ExceptionTarget = (int)(uintptr_t)(v552) + v26;
         goto LABEL_10;
       case 0xDu:
@@ -2602,13 +2615,15 @@ void gameswf::AS3Function::execute(long double nan_arg, gameswf::AS3Function::Se
         v28 = v27[1];
         v490 = *v27;
         v472 = v27[2];
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
-        gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 2);
-        if ( (double)nan_arg > (double)nan_arg )
-          v29 = (((char)v472 << 16) | v490 | (v28 << 8)) + 3;
-        else
-          v29 = 3;
+        {
+          double _a = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
+          double _b = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
+          gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 2);
+          if ( !(_a <= _b) )
+            v29 = (((char)v472 << 16) | v490 | (v28 << 8)) + 3;
+          else
+            v29 = 3;
+        }
         ExceptionTarget = (int)(uintptr_t)(v552) + v29;
         goto LABEL_10;
       case 0xEu:
@@ -2616,13 +2631,15 @@ void gameswf::AS3Function::execute(long double nan_arg, gameswf::AS3Function::Se
         v31 = v30[1];
         v491 = *v30;
         v473 = v30[2];
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
-        gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 2);
-        if ( (double)nan_arg >= (double)nan_arg )
-          v32 = (((char)v473 << 16) | v491 | (v31 << 8)) + 3;
-        else
-          v32 = 3;
+        {
+          double _a = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
+          double _b = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
+          gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 2);
+          if ( !(_a > _b) )
+            v32 = (((char)v473 << 16) | v491 | (v31 << 8)) + 3;
+          else
+            v32 = 3;
+        }
         ExceptionTarget = (int)(uintptr_t)(v552) + v32;
         goto LABEL_10;
       case 0xFu:
@@ -2630,13 +2647,15 @@ void gameswf::AS3Function::execute(long double nan_arg, gameswf::AS3Function::Se
         v34 = v33[1];
         v492 = *v33;
         v474 = v33[2];
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
-        gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 2);
-        if ( (double)nan_arg > (double)nan_arg )
-          v35 = (((char)v474 << 16) | v492 | (v34 << 8)) + 3;
-        else
-          v35 = 3;
+        {
+          double _a = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
+          double _b = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
+          gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 2);
+          if ( !(_a >= _b) )
+            v35 = (((char)v474 << 16) | v492 | (v34 << 8)) + 3;
+          else
+            v35 = 3;
+        }
         ExceptionTarget = (int)(uintptr_t)(v552) + v35;
         goto LABEL_10;
       case 0x10u:
@@ -2701,13 +2720,15 @@ void gameswf::AS3Function::execute(long double nan_arg, gameswf::AS3Function::Se
         v45 = v44[1];
         v497 = *v44;
         v475 = v44[2];
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
-        gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 2);
-        if ( (double)nan_arg > (double)nan_arg )
-          v46 = (((char)v475 << 16) | v497 | (v45 << 8)) + 3;
-        else
-          v46 = 3;
+        {
+          double _a = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
+          double _b = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
+          gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 2);
+          if ( _a < _b )
+            v46 = (((char)v475 << 16) | v497 | (v45 << 8)) + 3;
+          else
+            v46 = 3;
+        }
         ExceptionTarget = (int)(uintptr_t)(v552) + v46;
         goto LABEL_10;
       case 0x16u:
@@ -2715,13 +2736,15 @@ void gameswf::AS3Function::execute(long double nan_arg, gameswf::AS3Function::Se
         v48 = v47[1];
         v498 = *v47;
         v476 = v47[2];
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
-        gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 2);
-        if ( (double)nan_arg >= (double)nan_arg )
-          v49 = (((char)v476 << 16) | v498 | (v48 << 8)) + 3;
-        else
-          v49 = 3;
+        {
+          double _a = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
+          double _b = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
+          gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 2);
+          if ( _a <= _b )
+            v49 = (((char)v476 << 16) | v498 | (v48 << 8)) + 3;
+          else
+            v49 = 3;
+        }
         ExceptionTarget = (int)(uintptr_t)(v552) + v49;
         goto LABEL_10;
       case 0x17u:
@@ -2729,13 +2752,15 @@ void gameswf::AS3Function::execute(long double nan_arg, gameswf::AS3Function::Se
         v51 = v50[1];
         v499 = *v50;
         v477 = v50[2];
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
-        gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 2);
-        if ( (double)nan_arg > (double)nan_arg )
-          v52 = (((char)v477 << 16) | v499 | (v51 << 8)) + 3;
-        else
-          v52 = 3;
+        {
+          double _a = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
+          double _b = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
+          gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 2);
+          if ( _a > _b )
+            v52 = (((char)v477 << 16) | v499 | (v51 << 8)) + 3;
+          else
+            v52 = 3;
+        }
         ExceptionTarget = (int)(uintptr_t)(v552) + v52;
         goto LABEL_10;
       case 0x18u:
@@ -2743,13 +2768,15 @@ void gameswf::AS3Function::execute(long double nan_arg, gameswf::AS3Function::Se
         v54 = v53[1];
         v500 = *v53;
         v478 = v53[2];
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
-        gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 2);
-        if ( (double)nan_arg >= (double)nan_arg )
-          v55 = (((char)v478 << 16) | v500 | (v54 << 8)) + 3;
-        else
-          v55 = 3;
+        {
+          double _a = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
+          double _b = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
+          gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 2);
+          if ( _a >= _b )
+            v55 = (((char)v478 << 16) | v500 | (v54 << 8)) + 3;
+          else
+            v55 = 3;
+        }
         ExceptionTarget = (int)(uintptr_t)(v552) + v55;
         goto LABEL_10;
       case 0x19u:
@@ -3151,6 +3178,13 @@ LABEL_99:
           *(uint32_t *)(v103 + 4) = 0;
           v372 = (gameswf::RefCounted::Self *)v102;
           gameswf::ASValue::setString((gameswf::ASValue::Self *)v103, v100);
+          {
+            if ( (++g4_ps_c_global > 228 && g4_ps_c_global <= 260) && v100 ) {
+              const uint8_t *sp = (const uint8_t *)v100;
+              const char *s = (sp[0] == 0xFF) ? *(const char * const *)(sp + 12) : (const char *)(sp + 1);
+              ::__android_log_print(4, "G4_PS", "#%d '%s'", g4_ps_c_global, s ? s : "(null)");
+            }
+          }
           v102 = (int)(uintptr_t)(v372);
         }
         *((uint32_t *)v9 + 1) = v102;
@@ -3573,6 +3607,14 @@ LABEL_26:
           (const gameswf::String::Self *)(v512),
           (gameswf::ASValue::Self *)&v620,
           false);
+        {
+          static int g4_cp_c = 0;
+          if ( g4_ps_c_global >= 230 && g4_cp_c++ < 60 && v512 ) {
+            const uint8_t *sp = (const uint8_t *)v512;
+            const char *nm = (sp[0] == 0xFF) ? *(const char * const *)(sp + 12) : (const char *)(sp + 1);
+            ::__android_log_print(4, "G4_CALL", "#%d op=46 '%s' objT=%u fnT=%u nargs=%d", g4_cp_c, nm ? nm : "(null)", (unsigned)(uint8_t)v616, (unsigned)(uint8_t)v620, v573[0]);
+          }
+        }
         MultiNamespace = (const gameswf::String::Self *)gameswf::abc_def::getMultiNamespace(
                                                     *((gameswf::abc_def::Self **)v551 + 10),
                                                     v572);
@@ -3926,14 +3968,25 @@ LABEL_26:
           v284 = *((char **)v513 + 3);
         else
           v284 = (char *)v513 + 1;
-        gameswf::call_method(
-          (gameswf::Self *)v619,
-          (const gameswf::ASValue::Self *)&v620,
-          (gameswf::ASEnvironment::Self *)&v645,
-          (const gameswf::ASValue::Self *)&v616,
-          v573[0],
-          (int)(uintptr_t)(v646 - 1),
-          v284);
+        {
+          static int g4_cpv_c = 0;
+          if ( g4_ps_c_global >= 230 && g4_cpv_c++ < 60 ) {
+            ::__android_log_print(4, "G4_CALL", "#%d op=4F '%s' objT=%u fnT=%u nargs=%d", g4_cpv_c, v284 ? v284 : "(null)", (unsigned)(uint8_t)v616, (unsigned)(uint8_t)v620, v573[0]);
+          }
+        }
+        {
+          int g4_is_lsg = (v284 && strcmp(v284, "loadSwfsGroup") == 0);
+          if ( g4_is_lsg ) g4_trace_ops = 1;
+          gameswf::call_method(
+            (gameswf::Self *)v619,
+            (const gameswf::ASValue::Self *)&v620,
+            (gameswf::ASEnvironment::Self *)&v645,
+            (const gameswf::ASValue::Self *)&v616,
+            v573[0],
+            (int)(uintptr_t)(v646 - 1),
+            v284);
+          if ( g4_is_lsg ) g4_trace_ops = 0;
+        }
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v619);
         if ( v651[0] == 0 )
           goto LABEL_295;
@@ -4021,10 +4074,10 @@ LABEL_4:
             v531 = (unsigned int *)(v261 + 4 * (3 * v260 - 3));
             v259 = gameswf::getStandardMemberID(v263);
             if ( v259 == -1
-              || (v362 = v531, G4_VCALL<uint8_t>(v549, 32, v259) == 0) )
+              || (v362 = v531, G4_VCALL<uint8_t>(v549, 32, v259, v531) == 0) )
             {
               v362 = v531;
-              G4_VCALL<void>(v549, 48, v263);
+              G4_VCALL<void>(v549, 48, v263, v531);
             }
             gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 2);
             v561 = (gameswf::RefCounted::Self *)((char *)v561 + 1);
@@ -4469,7 +4522,7 @@ LABEL_262:
           if ( v616 != 0 )
           {
             v362 = (unsigned int *)&v645;
-            G4_VCALL<void>(v621, 56, &v616);
+            G4_VCALL<void>(v621, 56, &v616, &v645);
           }
           else
           {
@@ -4621,7 +4674,7 @@ LABEL_262:
               else if ( (uint8_t)v620 != 0 )
               {
                 v362 = (unsigned int *)&v645;
-                G4_VCALL<void>(v301, 52, &v620);
+                G4_VCALL<void>(v301, 52, &v620, &v645);
                 v184 = (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3));
               }
             }
@@ -4764,8 +4817,10 @@ LABEL_225:
         ++ExceptionTarget;
         goto LABEL_10;
       case 0x75u:
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
-        gameswf::ASValue::setDouble((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)), nan_arg);
+        {
+          double _a = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
+          gameswf::ASValue::setDouble((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)), _a);
+        }
         ++ExceptionTarget;
         goto LABEL_10;
       case 0x76u:
@@ -4827,12 +4882,14 @@ LABEL_225:
           gameswf::ASValue::setObject((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)), nullptr);
         goto LABEL_10;
       case 0x90u:
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
-        v116 = *((uint32_t *)v9 + 1);
-        v117 = *(uint32_t *)v9;
-        v623[0] = 2;
-        v623[1] = 0;
-        v624 = -(double)nan_arg;
+        {
+          double _a = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
+          v116 = *((uint32_t *)v9 + 1);
+          v117 = *(uint32_t *)v9;
+          v623[0] = 2;
+          v623[1] = 0;
+          v624 = -_a;
+        }
         gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(v117 + 4 * (3 * v116 - 3)), (const gameswf::ASValue::Self *)v623);
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v623);
         ++ExceptionTarget;
@@ -4840,15 +4897,19 @@ LABEL_225:
       case 0x91u:
       case 0xC0u:
         v118 = (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3));
-        gameswf::ASValue::toNumber(v118);
-        gameswf::ASValue::setDouble(v118, (double)nan_arg + 1.0);
+        {
+          double _a = (double)gameswf::ASValue::toNumber(v118);
+          gameswf::ASValue::setDouble(v118, _a + 1.0);
+        }
         ExceptionTarget = (int)(uintptr_t)(v552);
         goto LABEL_10;
       case 0x93u:
       case 0xC1u:
         v119 = (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3));
-        gameswf::ASValue::toNumber(v119);
-        gameswf::ASValue::setDouble(v119, (double)nan_arg - 1.0);
+        {
+          double _a = (double)gameswf::ASValue::toNumber(v119);
+          gameswf::ASValue::setDouble(v119, _a - 1.0);
+        }
         ExceptionTarget = (int)(uintptr_t)(v552);
         goto LABEL_10;
       case 0x96u:
@@ -4867,10 +4928,10 @@ LABEL_225:
         if ( (uint8_t)(*(uint8_t *)v123 - 3) > 1u
           && (uint8_t)(*(uint8_t *)(*(uint32_t *)v9 + 4 * (3 * v122 - 6)) - 3) > 1u )
         {
-          gameswf::ASValue::toNumber(v123);
+          double _b = (double)gameswf::ASValue::toNumber(v123);
           v124 = (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6));
-          gameswf::ASValue::toNumber(v124);
-          gameswf::ASValue::setDouble(v124, (double)nan_arg + (double)nan_arg);
+          double _a = (double)gameswf::ASValue::toNumber(v124);
+          gameswf::ASValue::setDouble(v124, _a + _b);
           gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 1);
           ExceptionTarget = (int)(uintptr_t)(v552);
           goto LABEL_10;
@@ -4896,46 +4957,43 @@ LABEL_225:
           goto LABEL_351;
         goto LABEL_10;
       case 0xA1u:
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
-        v125 = (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6));
-        gameswf::ASValue::toNumber(v125);
-        gameswf::ASValue::setDouble(v125, (double)nan_arg - (double)nan_arg);
+        {
+          double _b = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
+          v125 = (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6));
+          double _a = (double)gameswf::ASValue::toNumber(v125);
+          gameswf::ASValue::setDouble(v125, _a - _b);
+        }
         gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 1);
         ExceptionTarget = (int)(uintptr_t)(v552);
         goto LABEL_10;
       case 0xA2u:
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
-        v126 = (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6));
-        gameswf::ASValue::toNumber(v126);
-        gameswf::ASValue::setDouble(v126, (double)nan_arg * (double)nan_arg);
+        {
+          double _b = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
+          v126 = (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6));
+          double _a = (double)gameswf::ASValue::toNumber(v126);
+          gameswf::ASValue::setDouble(v126, _a * _b);
+        }
         gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 1);
         ExceptionTarget = (int)(uintptr_t)(v552);
         goto LABEL_10;
       case 0xA3u:
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
-        v127 = (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6));
-        gameswf::ASValue::toNumber(v127);
-        gameswf::ASValue::setDouble(v127, (double)nan_arg / (double)nan_arg);
+        {
+          double _b = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
+          v127 = (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6));
+          double _a = (double)gameswf::ASValue::toNumber(v127);
+          gameswf::ASValue::setDouble(v127, _a / _b);
+        }
         gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 1);
         ExceptionTarget = (int)(uintptr_t)(v552);
         goto LABEL_10;
       case 0xA4u:
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
-        gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 1);
-        v128 = (double)nan_arg;
-        if ( (double)nan_arg == 0.0 )
         {
-          nan_arg = 0.0;
+          double _b = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
+          double _a = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
+          gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 1);
+          double _r = (_b == 0.0) ? 0.0 : fmod(_a, _b);
+          gameswf::ASValue::setDouble((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)), _r);
         }
-        else
-        {
-          do
-            v128 = __FPREM__(v128, (double)nan_arg);
-          while ( v130 != 0 );
-          nan_arg = v128;
-        }
-        gameswf::ASValue::setDouble((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)), nan_arg);
         ++ExceptionTarget;
         goto LABEL_10;
       case 0xA5u:
@@ -4990,12 +5048,14 @@ LABEL_225:
         ExceptionTarget = (int)(uintptr_t)(v552);
         goto LABEL_10;
       case 0xADu:
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
-        gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 1);
-        v145 = *((uint32_t *)v9 + 1);
-        v146 = *(uint32_t *)v9;
-        v630[4] = (double)nan_arg > (double)nan_arg;
+        {
+          double _a = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
+          double _b = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
+          gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 1);
+          v145 = *((uint32_t *)v9 + 1);
+          v146 = *(uint32_t *)v9;
+          v630[4] = _a < _b;
+        }
         v630[0] = 1;
         v630[1] = 0;
         gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(v146 + 4 * (3 * v145 - 3)), (const gameswf::ASValue::Self *)v630);
@@ -5003,12 +5063,14 @@ LABEL_225:
         ++ExceptionTarget;
         goto LABEL_10;
       case 0xAEu:
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
-        gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 1);
-        v147 = *((uint32_t *)v9 + 1);
-        v148 = *(uint32_t *)v9;
-        v631[4] = (double)nan_arg >= (double)nan_arg;
+        {
+          double _a = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
+          double _b = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
+          gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 1);
+          v147 = *((uint32_t *)v9 + 1);
+          v148 = *(uint32_t *)v9;
+          v631[4] = _a <= _b;
+        }
         v631[0] = 1;
         v631[1] = 0;
         gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(v148 + 4 * (3 * v147 - 3)), (const gameswf::ASValue::Self *)v631);
@@ -5016,12 +5078,14 @@ LABEL_225:
         ++ExceptionTarget;
         goto LABEL_10;
       case 0xAFu:
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
-        gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 1);
-        v149 = *((uint32_t *)v9 + 1);
-        v150 = *(uint32_t *)v9;
-        v632[4] = (double)nan_arg > (double)nan_arg;
+        {
+          double _a = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
+          double _b = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
+          gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 1);
+          v149 = *((uint32_t *)v9 + 1);
+          v150 = *(uint32_t *)v9;
+          v632[4] = _a > _b;
+        }
         v632[0] = 1;
         v632[1] = 0;
         gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(v150 + 4 * (3 * v149 - 3)), (const gameswf::ASValue::Self *)v632);
@@ -5029,12 +5093,14 @@ LABEL_225:
         ++ExceptionTarget;
         goto LABEL_10;
       case 0xB0u:
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
-        gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 1);
-        v151 = *((uint32_t *)v9 + 1);
-        v152 = *(uint32_t *)v9;
-        v633[4] = (double)nan_arg >= (double)nan_arg;
+        {
+          double _a = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
+          double _b = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
+          gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 1);
+          v151 = *((uint32_t *)v9 + 1);
+          v152 = *(uint32_t *)v9;
+          v633[4] = _a >= _b;
+        }
         v633[0] = 1;
         v633[1] = 0;
         gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(v152 + 4 * (3 * v151 - 3)), (const gameswf::ASValue::Self *)v633);
@@ -5067,8 +5133,10 @@ LABEL_225:
         ExceptionTarget = (int)(uintptr_t)(v552)
                         + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
         v433 = (gameswf::RefCounted::Self *)((char *)*v485 + 12 * v573[0]);
-        gameswf::ASValue::toNumber(v433);
-        gameswf::ASValue::setDouble(v433, (double)nan_arg + 1.0);
+        {
+          double _a = (double)gameswf::ASValue::toNumber(v433);
+          gameswf::ASValue::setDouble(v433, _a + 1.0);
+        }
         goto LABEL_10;
       case 0xD0u:
       case 0xD1u:
@@ -5315,6 +5383,12 @@ int gameswf::AS3Function::opCall(long double a1, int a2, int a3)
     v36 = 1;
   }
   v12 = *(uint32_t *)(a2 + 100);
+  {
+    static int g4_vm_c = 0;
+    if ( g4_vm_c++ < 100 || (g4_vm_c % 100) == 0 )
+      ::__android_log_print(4, "G4_VM", "call #%d fn=%p native=%x blen=%d",
+        g4_vm_c, (void *)(uintptr_t)a2, v12, (int)(*(uint32_t *)(uintptr_t)(a2 + 88) << 8) >> 8);
+  }
   if ( v12 != 0 )
     G4_VCALL<void>(v12, 104, v6);
   else

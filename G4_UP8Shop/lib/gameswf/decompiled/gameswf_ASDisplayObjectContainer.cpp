@@ -3986,4 +3986,67 @@ bool gameswf::ASDisplayObjectContainer::is(gameswf::ASDisplayObjectContainer::Se
   return result;
 }
 
+// ----------------------------------------------------------------------------
+// Recovered from binary VA 0x114ea40:
+// gameswf::ASDisplayObjectContainer::getBoundInternal(Rect*)
+// ----------------------------------------------------------------------------
+extern "C" void g4_gameswf_ASDisplayObjectContainer_getBoundInternal(
+    gameswf::ASDisplayObjectContainer::Self *self,
+    gameswf::Rect::Self *out)
+{
+  float *dst = (float *)out;
+  if ( *((uint8_t *)self + 0x93) == 0 )
+  {
+    const float *cached = (const float *)((const char *)self + 0xE8);
+    dst[0] = cached[0];
+    dst[1] = cached[1];
+    dst[2] = cached[2];
+    dst[3] = cached[3];
+    return;
+  }
+
+  const float kMax = 3.402823466e+38f;
+  dst[0] = kMax;
+  dst[1] = -kMax;
+  dst[2] = kMax;
+  dst[3] = -kMax;
+
+  int n = *(int *)((char *)self + 0xD8);
+  if ( n == 0 )
+    return;
+
+  gameswf::Matrix::Self *mat = *(gameswf::Matrix::Self **)((char *)self + 0x44);
+  if ( n > 0 )
+  {
+    for ( int i = 0; i < n; ++i )
+    {
+      gameswf::Character::Self *ch = (*(gameswf::Character::Self ***)((char *)self + 0xD4))[i];
+      if ( ch == nullptr )
+        continue;
+      float r[4] = {};
+      gameswf::Rect::Self *rp = (gameswf::Rect::Self *)r;
+      g4_adapt_call(gameswf::Character::getBound, ch, rp);
+      if ( (r[1] - r[0]) <= 0.0f || (r[3] - r[2]) <= 0.0f )
+        continue;
+      gameswf::Matrix::transform(mat, (gameswf::Rect::Self *)r);
+      if ( r[0] < dst[0] ) dst[0] = r[0];
+      if ( r[1] < dst[0] ) dst[0] = r[1];
+      if ( r[0] > dst[1] ) dst[1] = r[0];
+      if ( r[1] > dst[1] ) dst[1] = r[1];
+      if ( r[2] < dst[2] ) dst[2] = r[2];
+      if ( r[3] < dst[2] ) dst[2] = r[3];
+      if ( r[2] > dst[3] ) dst[3] = r[2];
+      if ( r[3] > dst[3] ) dst[3] = r[3];
+    }
+  }
+
+  float *cached = (float *)((char *)self + 0xE8);
+  cached[0] = dst[0];
+  cached[1] = dst[1];
+  cached[2] = dst[2];
+  cached[3] = dst[3];
+  *((uint8_t *)self + 0x93) = 0;
+}
+
+
 

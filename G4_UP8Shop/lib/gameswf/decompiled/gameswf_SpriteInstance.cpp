@@ -653,7 +653,7 @@ int gameswf::SpriteInstance::enumerate(gameswf::SpriteInstance::Self *self, game
             *(uint8_t *)(result + 1) = 0;
             *(uint32_t *)(result + 4) = 0;
             v13 = v3;
-            result = gameswf::ASValue::setString((gameswf::ASValue::Self *)result, v7);
+            result = (int)(uintptr_t)gameswf::ASValue::setString((gameswf::ASValue::Self *)result, v7);
             v3 = v13;
           }
           *((uint32_t *)a2 + 1) = v12;
@@ -5366,6 +5366,166 @@ int gameswf::SpriteInstance::getRootMovie(gameswf::SpriteInstance::Self *self)
     return 0;
   }
   return result;
+}
+
+// ----------------------------------------------------------------------------
+// Recovered from binary VA 0x10e6450:
+// gameswf::SpriteInstance::replaceDisplayObject(ushort, char const*, int, CxForm const*, Matrix const*, Effect const*, float, ushort)
+// ----------------------------------------------------------------------------
+extern "C" void g4_gameswf_SpriteInstance_replaceDisplayObject_id(
+    gameswf::SpriteInstance::Self *self,
+    uint16_t char_id,
+    const char *name,
+    int depth,
+    const gameswf::CxForm::Self *cx,
+    const gameswf::Matrix::Self *mat,
+    const gameswf::Effect::Self *eff,
+    float ratio,
+    uint16_t clip_depth)
+{
+  void *mdef = *(void **)((char *)self + 0xFC);
+  void *cdef = G4_VCALL<void *>(mdef, 0x58, (int)char_id);
+  if ( cdef == nullptr )
+  {
+    cdef = G4_VCALL<void *>(mdef, 0x98, (int)char_id);
+    if ( cdef == nullptr )
+    {
+      gameswf::logError((gameswf::Self *)"sprite::replaceDisplayObject(): unknown cid = %d\n", (int)char_id);
+      return;
+    }
+  }
+  gameswf::Character::Self *ch = G4_VCALL<gameswf::Character::Self *>(cdef, 0x18, self, (int)char_id);
+  if ( ch != nullptr )
+    gameswf::RefCounted::addRef((gameswf::RefCounted::Self *)ch);
+  *((uint8_t *)ch + 0x99) = 1;
+  if ( name != nullptr && name[0] != '\0' )
+  {
+    alignas(4) uint8_t sbuf[24] = {};
+    sbuf[0] = 1;
+    sbuf[1] = 0;
+    size_t len = strlen(name);
+    gameswf::String::resize((gameswf::String::Self *)sbuf, (int)len);
+    char *dst = (sbuf[0] == 0xFF) ? *(char **)(sbuf + 12) : (char *)(sbuf + 1);
+    memcpy(dst, name, len + 1);
+    uint32_t fl = *(uint32_t *)(sbuf + 16) | 0x7FFFFFu;
+    *(uint32_t *)(sbuf + 16) = fl;
+    sbuf[18] = (uint8_t)((fl >> 16) & 0x7Fu);
+    sbuf[19] = (uint8_t)((fl >> 24) | 1u);
+    sub_10E31A0((int)(uintptr_t)ch, (char *)sbuf);
+    if ( sbuf[0] == 0xFF && (sbuf[19] & 1u) != 0 )
+      gameswf::free_internal(*(gameswf::Self **)(sbuf + 12));
+  }
+  gameswf::DisplayList::replaceDisplayObject(
+    (gameswf::DisplayList::Self *)((char *)self + 0xD4),
+    (gameswf::Character::Self **)ch,
+    (unsigned int)depth,
+    cx,
+    mat,
+    eff,
+    ratio,
+    clip_depth);
+  uint32_t player = *(uint32_t *)((char *)self + 0x10);
+  if ( *(uint8_t *)(uintptr_t)(player + 0xE8) != 0 && G4_VCALL<uint8_t>(ch, 8, 2) != 0 )
+    gameswf::SpriteInstance::invokeConstructor((gameswf::Self ***)ch);
+  gameswf::Character::invalidateBitmapCache((gameswf::Character::Self *)self);
+  gameswf::RefCounted::dropRef((gameswf::RefCounted::Self *)ch);
+}
+
+// ----------------------------------------------------------------------------
+// Recovered from binary VA 0x10e7aa0:
+// gameswf::SpriteInstance::onEvent(EventId const&)
+// ----------------------------------------------------------------------------
+extern "C" uint8_t g4_gameswf_SpriteInstance_onEvent(
+    gameswf::SpriteInstance::Self *self,
+    const gameswf::EventId::Self *ev)
+{
+  uint32_t player = *(uint32_t *)((char *)self + 0x10);
+  if ( *(uint8_t *)(uintptr_t)(player + 0xE8) != 0 )
+  {
+    if ( *(const uint8_t *)ev == 0x0C ) // ENTER_FRAME
+    {
+      alignas(4) uint8_t sbuf[24] = {};
+      sbuf[0] = 1;
+      sbuf[1] = 0;
+      gameswf::String::resize((gameswf::String::Self *)sbuf, 10);
+      char *dst = (sbuf[0] == 0xFF) ? *(char **)(sbuf + 12) : (char *)(sbuf + 1);
+      memcpy(dst, "enterFrame", 11);
+      uint32_t fl = *(uint32_t *)(sbuf + 16) | 0x7FFFFFu;
+      *(uint32_t *)(sbuf + 16) = fl;
+      sbuf[18] = (uint8_t)((fl >> 16) & 0x7Fu);
+      sbuf[19] = (uint8_t)((fl >> 24) | 1u);
+      int evObj = gameswf::AS3Engine::getEvent(
+        (gameswf::AS3Engine::Self *)(uintptr_t)(player + 0xEC),
+        (gameswf::Self **)sbuf);
+      G4_VCALL<void>(self, 0x68, evObj);
+      if ( sbuf[0] == 0xFF && (sbuf[19] & 1u) != 0 )
+        gameswf::free_internal(*(gameswf::Self **)(sbuf + 12));
+    }
+    return 0;
+  }
+
+  gameswf::RefCounted::addRef((gameswf::RefCounted::Self *)self);
+  char *fnName = gameswf::EventId::get_function_name((gameswf::EventId::Self *)ev);
+  alignas(4) uint8_t fnVal[12] = {};
+  int stdId = gameswf::getStandardMemberID((gameswf::Self *)fnName);
+  uint8_t found = 0;
+  if ( stdId != -1 )
+    found = G4_VCALL<uint8_t>(self, 0x24, stdId, fnVal);
+  if ( found == 0 )
+    found = G4_VCALL<uint8_t>(self, 0x2C, fnName, fnVal);
+  if ( found == 0 || gameswf::ASValue::isFunction((gameswf::ASValue::Self *)fnVal) == 0 )
+  {
+    gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)fnVal);
+    gameswf::RefCounted::dropRef((gameswf::RefCounted::Self *)self);
+    return 0;
+  }
+
+  int nargs = 0;
+  uint32_t *argsArr = *(uint32_t **)((const char *)ev + 4);
+  if ( argsArr != nullptr )
+  {
+    nargs = (int)argsArr[1];
+    for ( int i = nargs - 1; i >= 0; --i )
+    {
+      uint32_t *env = G4_VCALL<uint32_t *>(self, 0x5C);
+      int cur = (int)env[1];
+      gameswf::array_gameswf_ASValue_3ea8a1::resize((gameswf::array<gameswf::ASValue::Self> *)env, cur + 1);
+      uint8_t *slot = (uint8_t *)(uintptr_t)(env[0] + 12 * cur);
+      if ( slot != nullptr )
+      {
+        slot[0] = 0;
+        slot[1] = 0;
+        gameswf::ASValue::opAssign(
+          (gameswf::ASValue::Self *)slot,
+          (const gameswf::ASValue::Self *)(uintptr_t)(argsArr[0] + 12 * i));
+      }
+    }
+  }
+
+  const char *cstr = ((uint8_t)fnName[0] == 0xFF) ? *(const char **)(fnName + 12) : (fnName + 1);
+  uint32_t *env = G4_VCALL<uint32_t *>(self, 0x5C);
+  int top = (int)env[1] - 1;
+  alignas(4) uint8_t thisVal[12] = {};
+  thisVal[0] = 5;
+  thisVal[1] = 0;
+  *(void **)(thisVal + 4) = self;
+  gameswf::RefCounted::addRef((gameswf::RefCounted::Self *)self);
+  alignas(4) uint8_t retVal[12] = {};
+  gameswf::call_method(
+    (gameswf::Self *)retVal,
+    (const gameswf::ASValue::Self *)fnVal,
+    (gameswf::ASEnvironment::Self *)env,
+    (const gameswf::ASValue::Self *)thisVal,
+    nargs,
+    top,
+    cstr);
+  gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)retVal);
+  gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)thisVal);
+  env = G4_VCALL<uint32_t *>(self, 0x5C);
+  gameswf::array_gameswf_ASValue_3ea8a1::resize((gameswf::array<gameswf::ASValue::Self> *)env, (int)env[1] - nargs);
+  gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)fnVal);
+  gameswf::RefCounted::dropRef((gameswf::RefCounted::Self *)self);
+  return 1;
 }
 
 

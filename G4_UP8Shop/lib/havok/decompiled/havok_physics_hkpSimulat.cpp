@@ -3209,4 +3209,70 @@ int hkpSimulationIslandViewer::create(int a1)
     return 0;
 }
 
+// ----------------------------------------------------------------------------
+// Recovered from binary VA 0x176f720:
+// hkpSimulation::reintegrateAndRecollideEntities(hkpEntity**, int, hkpWorld*, int)
+// ----------------------------------------------------------------------------
+extern "C" void g4_havok_hkpSimulation_reintegrateAndRecollideEntities(
+    hkpSimulation::Self *self,
+    hkpEntity::Self **entities,
+    int numEntities,
+    hkpWorld::Self *world,
+    int recollideMode)
+{
+  *(int *)((char *)world + 0x8C) += 1;
+  float psiTime = (float)hkpWorld::getCurrentPsiTime(world);
+  float curTime = (float)hkpWorld::getCurrentTime(world);
+  float dt = psiTime - curTime;
+  float invDt = (dt != 0.0f) ? (1.0f / dt) : 0.0f;
+
+  float stepInfo[4] = { curTime, psiTime, dt, invDt };
+  uint8_t *colInput = *(uint8_t **)((char *)world + 0x70);
+  memcpy(colInput + 0x50, stepInfo, sizeof(stepInfo));
+
+  if ( (recollideMode & 1) != 0 )
+  {
+    for ( int i = 0; i < numEntities; ++i )
+    {
+      uint8_t *ent = (uint8_t *)entities[i];
+      if ( ent[0xE8] != 5 )
+      {
+        float t = (float)hkpWorld::getCurrentTime(world);
+        uint32_t tBits = 0;
+        memcpy(&tBits, &t, 4);
+        hkSweptTransformUtil::backStepMotionState((hkSweptTransformUtil::Self *)(uintptr_t)tBits, (int)(uintptr_t)(ent + 0xF0));
+      }
+    }
+    hkRigidMotionUtilStep((int)(uintptr_t)stepInfo, (int)(uintptr_t)entities, numEntities, 0xE0);
+    hkpEntityAabbUtil::entityBatchRecalcAabb((int)(uintptr_t)(*(void **)((char *)world + 0x70)), (int)(uintptr_t)entities, numEntities);
+  }
+
+  if ( (recollideMode & 2) != 0 )
+    hkpSimulation::collideEntitiesBroadPhaseDiscrete(self, entities, numEntities, world);
+
+  if ( (recollideMode & 4) != 0 )
+  {
+    hkpSimulation::collideEntitiesNarrowPhaseDiscrete(
+      (int)(uintptr_t)self,
+      (int)(uintptr_t)entities,
+      numEntities,
+      (int)(uintptr_t)(*(void **)((char *)world + 0x70)),
+      0);
+  }
+  else if ( (recollideMode & 1) != 0 )
+  {
+    G4_VCALL<void>(self, 0x38, entities, numEntities, world, 2);
+  }
+
+  int lockCount = *(int *)((char *)world + 0x8C) - 1;
+  *(int *)((char *)world + 0x8C) = lockCount;
+  if ( lockCount == 0 && *((uint8_t *)world + 0x94) == 0 )
+  {
+    if ( *(int *)((char *)world + 0x84) != 0 )
+      hkpWorld::internal_executePendingOperations(world);
+    if ( *(int *)((char *)world + 0x9C) == 1 && *(int *)((char *)world + 0x88) != 0 )
+      hkpWorld::internal_executePendingBodyOperations(world);
+  }
+}
+
 

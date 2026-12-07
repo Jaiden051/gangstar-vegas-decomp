@@ -12217,7 +12217,7 @@ void sub_8036C0(int a1, char *a2, gameswf::ASValue::Self *a3, int *a4, char *a5,
         }
         while ( *a4 > v10 );
       }
-      gameswf::CharacterHandle::invokeMethod((gameswf::CharacterHandle::Self *)v21, v23, a3, v17);
+      gameswf::CharacterHandle::invokeMethod((gameswf::CharacterHandle::Self *)v21, v23, a3, (gameswf::ASValue::Self *)v17, *a4);
       gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v21);
       for ( i = (gameswf::ASValue::Self *)(v17 + 12 * *v18); (gameswf::ASValue::Self *)v17 != i; gameswf::ASValue::dropRefs(i) )
         i = (gameswf::ASValue::Self *)((char *)i - 12);
@@ -20606,7 +20606,8 @@ LABEL_32:
     (gameswf::CharacterHandle::Self *)v62,
     v125,
     (const gameswf::ASValue::Self *)"showIcon",
-    (int)(uintptr_t)(&v120));
+    (gameswf::ASValue::Self *)&v120,
+    2);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v62);
   if ( v47 != 0 )
   {
