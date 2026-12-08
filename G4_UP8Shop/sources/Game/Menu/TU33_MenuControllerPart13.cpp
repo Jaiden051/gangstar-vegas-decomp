@@ -2458,7 +2458,7 @@ void sub_C1F070(uint32_t *a1, int a2)
     v51 |= 1u;
     gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v38, *v30, (const gameswf::String::Self *)&v45, (gameswf::String::Self *)&v52);
     v20 = v59;
-    gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v42, (const gameswf::String::Self *)v38);
+    gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v42, (const gameswf::String::Self *)v38, (gameswf::String::Self *)v59);
     if ( v42[0] == 3 || v42[0] == 4 )
     {
       v7 = v43;

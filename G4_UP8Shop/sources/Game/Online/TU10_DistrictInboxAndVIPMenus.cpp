@@ -51533,7 +51533,7 @@ char sub_7BF290(int a1, int a2, int a3)
         return (char)(uintptr_t)(v3);
       sub_77F530(v757, (gameswf::RefCounted::Self *)a2);
       sub_776320((gameswf::String::Self *)v679, (gameswf::Self *)"categories");
-      gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v103, (const gameswf::String::Self *)v757);
+      gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v103, (const gameswf::String::Self *)v757, (gameswf::String::Self *)v679);
       v20 = nullptr;
       if ( v103[0] == 5 )
         v20 = v104;
@@ -53101,7 +53101,7 @@ LABEL_35:
       {
         v69 = *(gameswf::Self **)(*(uint32_t *)(dword_20D9AB0 + 24) + 4 * v61++);
         sub_776320((gameswf::String::Self *)v546, v69);
-        gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v128, (const gameswf::String::Self *)v757);
+        gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v128, (const gameswf::String::Self *)v757, (gameswf::String::Self *)v546);
         gameswf::ASArray::push(v92, (const gameswf::ASValue::Self *)v128);
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v128);
         sub_59CE50((int)(uintptr_t)(v546));
@@ -53124,7 +53124,7 @@ LABEL_35:
         v82 = (gameswf::RefCounted::Self *)sub_4EBBF0(0x28u, 1);
         gameswf::ASObject::ASObject(v82, v64);
         sub_776320((gameswf::String::Self *)v544, *(gameswf::Self **)((char *)v87 + dword_20D9A90 + 12));
-        gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v126, (const gameswf::String::Self *)v757);
+        gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v126, (const gameswf::String::Self *)v757, (gameswf::String::Self *)v544);
         v79 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)v126);
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v126);
         sub_59CE50((int)(uintptr_t)(v544));
@@ -53549,7 +53549,7 @@ LABEL_11:
     sub_77F530(v16, a2);
     sub_776320((gameswf::String::Self *)v18, (gameswf::Self *)"CURRENCY_SYMBOL");
     v13 = v18;
-    gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v17, (const gameswf::String::Self *)v16);
+    gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v17, (const gameswf::String::Self *)v16, (gameswf::String::Self *)v18);
     v10 = (char *)gameswf::ASValue::toCStr((gameswf::ASValue::Self *)v17);
     sub_AB5A60(*(uint32_t *)(dword_20DDDC0 + 864), v10);
     gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v17);

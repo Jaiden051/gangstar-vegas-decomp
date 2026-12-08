@@ -5703,7 +5703,7 @@ gameswf::Self * sub_7FA610(int a1, void *a2, int a3)
         sub_776320((gameswf::String::Self *)v26, (gameswf::Self *)"managers");
         gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v24, *v6, (const gameswf::String::Self *)v26, (gameswf::String::Self *)v27);
         v23 = (gameswf::String::Self *)v28;
-        gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v25, (const gameswf::String::Self *)v24);
+        gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v25, (const gameswf::String::Self *)v24, (gameswf::String::Self *)v28);
         v7 = (gameswf::String::Self *)gameswf::ASValue::toCStr((gameswf::ASValue::Self *)v25);
         v8 = *(uint32_t *)(*(uint32_t *)(v3 + 12) + 4);
         if ( v8 != 0 )
@@ -5820,7 +5820,7 @@ gameswf::Self * sub_7FA710(int a1, int a2, int a3)
         sub_776320((gameswf::String::Self *)v21, (gameswf::Self *)"managers");
         gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v19, *v6, (const gameswf::String::Self *)v21, (gameswf::String::Self *)&v22);
         v18 = v23;
-        gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v20, (const gameswf::String::Self *)v19);
+        gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v20, (const gameswf::String::Self *)v19, (gameswf::String::Self *)v23);
         v7 = (uint8_t *)gameswf::ASValue::toCStr((gameswf::ASValue::Self *)v20);
         v8 = *(uint32_t *)(*(uint32_t *)(v3 + 12) + 4);
         if ( v8 != 0 )
@@ -5953,7 +5953,7 @@ gameswf::Self * sub_7FA7B0(int a1, int a2, int a3)
           sub_776320((gameswf::String::Self *)v26, (gameswf::Self *)"managers");
           gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v24, *v5, (const gameswf::String::Self *)v26, (gameswf::String::Self *)&v27);
           v23 = v28;
-          gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v25, (const gameswf::String::Self *)v24);
+          gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v25, (const gameswf::String::Self *)v24, (gameswf::String::Self *)v28);
           v6 = (uint8_t *)gameswf::ASValue::toCStr((gameswf::ASValue::Self *)v25);
           v7 = *(uint32_t *)(*(uint32_t *)(v3 + 12) + 4);
           if ( v7 != 0 )
@@ -6135,7 +6135,7 @@ gameswf::Self * sub_7FA880(int a1, int a2)
               sub_776320((gameswf::String::Self *)v30, (gameswf::Self *)"managers");
               gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v28, *v10, (const gameswf::String::Self *)v30, (gameswf::String::Self *)v34);
               v25 = v38;
-              gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v29, (const gameswf::String::Self *)v28);
+              gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v29, (const gameswf::String::Self *)v28, (gameswf::String::Self *)v38);
               v12 = (uint8_t *)gameswf::ASValue::toCStr((gameswf::ASValue::Self *)v29);
               v13 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
               if ( v13 != 0 )
@@ -6397,7 +6397,7 @@ int sub_7FAF40(uint32_t *a1)
             sub_776320((gameswf::String::Self *)v38, (gameswf::Self *)"managers");
             gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v28, *v26, (const gameswf::String::Self *)v38, (gameswf::String::Self *)v34);
             v25 = v30;
-            gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v29, (const gameswf::String::Self *)v28);
+            gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v29, (const gameswf::String::Self *)v28, (gameswf::String::Self *)v30);
             v13 = (uint8_t *)gameswf::ASValue::toCStr((gameswf::ASValue::Self *)v29);
             v14 = *(uint32_t *)(v1[3] + 4);
             if ( v14 != 0 )
@@ -9427,7 +9427,7 @@ gameswf::Self * sub_7FF870(int a1, int a2, int a3)
         sub_776320((gameswf::String::Self *)v21, (gameswf::Self *)"managers");
         gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v19, *v6, (const gameswf::String::Self *)v21, (gameswf::String::Self *)&v22);
         v18 = v23;
-        gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v20, (const gameswf::String::Self *)v19);
+        gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v20, (const gameswf::String::Self *)v19, (gameswf::String::Self *)v23);
         v7 = (uint8_t *)gameswf::ASValue::toCStr((gameswf::ASValue::Self *)v20);
         v8 = *(uint32_t *)(*(uint32_t *)(v3 + 12) + 4);
         if ( v8 != 0 )
