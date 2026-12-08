@@ -23695,7 +23695,7 @@ int sub_79C3D0(int a1)
 // Function: sub_79C460  (binary VA: 0x79c460)
 // Original: sub_79C460
 // ----------------------------------------------------------------------------
-uint32_t * sub_79C460(int a1, uint32_t *a2, int a3, char *haystack)
+uint32_t * sub_79C460(uint32_t *a2, int a3, char *haystack, int a4)
 {
   uint8_t *v4;
   uint8_t *v5;
@@ -23747,7 +23747,7 @@ uint32_t * sub_79C460(int a1, uint32_t *a2, int a3, char *haystack)
   _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 40u);
   _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 44u);
 
-  v4 = (uint8_t *)sub_B97E20(a1);
+  v4 = (uint8_t *)sub_B97E20();
   v5 = v4;
   v22 = 0;
   v21 = 0;

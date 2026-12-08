@@ -59925,7 +59925,7 @@ void sub_79C150(int *a1);
 int sub_79C1B0(int a1, int a2);
 int sub_79C340(int a1, int a2);
 int sub_79C3D0(int a1);
-uint32_t * sub_79C460(int a1, uint32_t *a2, int a3, char *haystack);
+uint32_t * sub_79C460(uint32_t *a2, int a3, char *haystack, int a4);
 uint32_t * sub_79C7D0(uint32_t *a1, int a2, char *a3);
 bool sub_79CEF0(int a1);
 uint32_t * sub_79CF70(gameswf::CharacterHandle::Self *a1, uint32_t *a2);

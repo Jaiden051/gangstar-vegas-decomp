@@ -88,7 +88,7 @@ void gameswf::initialize(int a1)
     dword_20E2CF0 = *(uint32_t *)(a1 + 36);
     gameswf::s_render_handler = (uint32_t *)gameswf::createRenderHandler(a1);
     v1 = (gameswf::Self *)gameswf::s_render_handler;
-    (*(void (**)(void))(*gameswf::s_render_handler + 148))();
+    (*(void (**)(uint32_t *))(*gameswf::s_render_handler + 148))(gameswf::s_render_handler);
     gameswf::standardMethodMapInit(v1);
     gameswf::standardPropertyMapInit(v2);
     dword_20E2D00 = gameswf::createContext(a1);
@@ -21780,7 +21780,7 @@ gameswf::Self * gameswf::loadTexture(gameswf::Self *self, gameswf::Player::Self 
   v8[1] = 0;
   v8[2] = 0;
   HostInterface = (char *)gameswf::getHostInterface();
-  (*(void (**)(gameswf::Self *))(*(uint32_t *)HostInterface + 20))(self);
+  (*(void (**)(gameswf::Self *, char *, char *, int *))(*(uint32_t *)HostInterface + 20))(self, HostInterface, a3, &v8[1]);
   if ( *(uint32_t *)self == 0 )
   {
     glitch::video::CTextureManager::getTexture(

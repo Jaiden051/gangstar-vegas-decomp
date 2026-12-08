@@ -4768,7 +4768,7 @@ gameswf::RefCounted::Self * gameswf::EditTextCharacter::appendImage(int a1, game
       v34 = v103;
     v132[8] = HostInterface;
     v133 = v34;
-    ((void (*)(int *))v81)(&v90);
+    ((void (*)(int *, int, gameswf::Self *, uint32_t *))v81)(&v90, HostInterface, v34, v94);
     v35 = v61;
     if ( v90 == 0 )
     {
@@ -4781,7 +4781,7 @@ gameswf::RefCounted::Self * gameswf::EditTextCharacter::appendImage(int a1, game
       v134 = (gameswf::String::Self *)v94;
       v132[8] = v48;
       v133 = v49;
-      ((void (*)(int *))v82)(&v91);
+      ((void (*)(int *, int, gameswf::Self *, uint32_t *))v82)(&v91, v48, v49, v94);
       v50 = 0;
       v92 = v91;
       if ( v91 != 0 )

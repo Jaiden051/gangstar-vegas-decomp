@@ -866,7 +866,7 @@
 // [0x79c3d0] (136 bytes) sub_79C3D0
 // int sub_79C3D0(int a1);
 // [0x79c460] (872 bytes) sub_79C460
-// uint32_t *sub_79C460(int a1, uint32_t *a2, int a3, char *haystack);
+// uint32_t *sub_79C460(uint32_t *result, int self, char *name, int infos);
 // [0x79c7d0] (1813 bytes) sub_79C7D0
 // uint32_t *sub_79C7D0(uint32_t *a1, int a2, char *a3);
 // [0x79cef0] (124 bytes) sub_79CEF0
