@@ -45715,7 +45715,7 @@ int sub_AF1D00(uint32_t *a1, int a2, char *a3, int a4)
       goto LABEL_320;
     ++v178;
 LABEL_30:
-    sub_B651E0(&v220, v178);
+    sub_B651E0((int *)&v220, (unsigned int)v178);
     v203 = nullptr;
     v167 = 0;
     v146 = 0;
@@ -94731,7 +94731,7 @@ LABEL_16:
 // Function: sub_B651E0  (binary VA: 0xb651e0)
 // Original: sub_B651E0
 // ----------------------------------------------------------------------------
-int sub_B651E0(int a1, int *a2, unsigned int a3)
+int sub_B651E0(int *a2, unsigned int a3)
 {
   int *v3;
   int v4;
@@ -95017,7 +95017,7 @@ int sub_B651E0(int a1, int *a2, unsigned int a3)
       if ( a3 != 0 )
       {
         if ( a3 > 0x4EC4EC4 )
-          sub_18FFEE0(v4, a1);
+          sub_18FFEE0(v4, 0);
         v7 = 52 * a3;
         v8 = opNew(52 * a3);
       }

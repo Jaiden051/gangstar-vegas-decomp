@@ -2590,4 +2590,4 @@
 // [0xb64d80] (1113 bytes) std::vector<bool,std::allocator<bool>>::_M_fill_insert(std::_Bit_iterator,unsigned int,bool)
 // unsigned int std::vector<bool>::_M_fill_insert(int a1, unsigned int *a2, int a3, unsigned int a4, char a5);
 // [0xb651e0] (1501 bytes) sub_B651E0
-// int sub_B651E0(int a1, int *a2, unsigned int a3);
+// int sub_B651E0(std::vector<T52> *vec, unsigned int count);  (resize)
