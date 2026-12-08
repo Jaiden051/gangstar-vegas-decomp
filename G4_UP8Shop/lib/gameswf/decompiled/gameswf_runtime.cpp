@@ -6744,239 +6744,239 @@ int gameswf::ensureLoadersRegistered()
   if ( (uint8_t)result == 0 )
   {
     gameswf::register_tag_loader(
-      nullptr,
+      (gameswf::Self *)0,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::end_loader,
       v2);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&dword_0 + 2),
+      (gameswf::Self *)2,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_shape_loader,
       v3);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&loc_4,
+      (gameswf::Self *)4,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::place_object_2_loader,
       v4);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&loc_4 + 1),
+      (gameswf::Self *)5,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::remove_object_2_loader,
       v5);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&loc_6,
+      (gameswf::Self *)6,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_bits_jpeg_loader,
       v6);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&loc_6 + 1),
+      (gameswf::Self *)7,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::button_character_loader,
       v7);
     gameswf::register_tag_loader(
-      (gameswf::Self *)byte_8,
+      (gameswf::Self *)8,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::jpeg_tables_loader,
       v8);
     gameswf::register_tag_loader(
-      (gameswf::Self *)byte_9,
+      (gameswf::Self *)9,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::set_background_color_loader,
       v9);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&byte_9[1],
+      (gameswf::Self *)10,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_font_loader,
       v10);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&byte_9[2],
+      (gameswf::Self *)11,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_text_loader,
       v11);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&byte_9[3],
+      (gameswf::Self *)12,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::do_action_loader,
       v12);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&byte_9[4],
+      (gameswf::Self *)13,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_font_info_loader,
       v13);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&byte_9[5],
+      (gameswf::Self *)14,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_sound_loader,
       v14);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&byte_9[6],
+      (gameswf::Self *)15,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))((int (*)(gameswf::Self *, gameswf::Stream::Self *, uint32_t *))gameswf::start_sound_loader),
       v15);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&word_10 + 1),
+      (gameswf::Self *)17,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::button_sound_loader,
       v16);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&word_12,
+      (gameswf::Self *)18,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::sound_stream_head_loader,
       v17);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&word_12 + 1),
+      (gameswf::Self *)19,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::sound_stream_block_loader,
       v18);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&dword_14,
+      (gameswf::Self *)20,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_bits_lossless_2_loader,
       v19);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&dword_14 + 1),
+      (gameswf::Self *)21,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_bits_jpeg2_loader,
       v20);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&dword_14 + 2),
+      (gameswf::Self *)22,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_shape_loader,
       v21);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&dword_18,
+      (gameswf::Self *)24,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::null_loader,
       v22);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&dword_18 + 2),
+      (gameswf::Self *)26,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::place_object_2_loader,
       v23);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&dword_1C,
+      (gameswf::Self *)28,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::remove_object_2_loader,
       v24);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&dword_20,
+      (gameswf::Self *)32,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_shape_loader,
       v25);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&dword_20 + 1),
+      (gameswf::Self *)33,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_text_loader,
       v26);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)dword_24 + 1),
+      (gameswf::Self *)37,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_edit_text_loader,
       v27);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&dword_20 + 2),
+      (gameswf::Self *)34,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::button_character_loader,
       v28);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&dword_20 + 3),
+      (gameswf::Self *)35,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_bits_jpeg3_loader,
       v29);
     gameswf::register_tag_loader(
-      (gameswf::Self *)dword_24,
+      (gameswf::Self *)36,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_bits_lossless_2_loader,
       v30);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)dword_24 + 3),
+      (gameswf::Self *)39,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::sprite_loader,
       v31);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&word_2A[1],
+      (gameswf::Self *)43,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::frame_label_loader,
       v32);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&word_2C + 1),
+      (gameswf::Self *)45,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::sound_stream_head_loader,
       v33);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&word_2E,
+      (gameswf::Self *)46,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_shape_morph_loader,
       v34);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&word_30,
+      (gameswf::Self *)48,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_font_loader,
       v35);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&dword_38,
+      (gameswf::Self *)56,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::export_loader,
       v36);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&dword_38 + 1),
+      (gameswf::Self *)57,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::import_loader,
       v37);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&dword_38 + 2),
+      (gameswf::Self *)58,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_enable_debugger_loader,
       v38);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&dword_38 + 3),
+      (gameswf::Self *)59,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::do_init_action_loader,
       v39);
     gameswf::register_tag_loader(
-      (gameswf::Self *)off_3C,
+      (gameswf::Self *)60,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_video_loader,
       v40);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)off_3C + 1),
+      (gameswf::Self *)61,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::video_loader,
       v41);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)off_3C + 2),
+      (gameswf::Self *)62,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_font_info_loader,
       v42);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)off_3C + 3),
+      (gameswf::Self *)63,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_debug_id_loader,
       v43);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&dword_40,
+      (gameswf::Self *)64,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_enable_debugger_loader,
       v44);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&dword_40 + 2),
+      (gameswf::Self *)66,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_tabindex_loader,
       v45);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&dword_44 + 1),
+      (gameswf::Self *)69,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_file_attribute_loader,
       v46);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&dword_44 + 2),
+      (gameswf::Self *)70,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::place_object_2_loader,
       v47);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&dword_44 + 3),
+      (gameswf::Self *)71,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::import_loader,
       v48);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&dword_48 + 1),
+      (gameswf::Self *)73,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_font_alignzones,
       v49);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&dword_48 + 2),
+      (gameswf::Self *)74,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_csm_textsetting_loader,
       v50);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&dword_48 + 3),
+      (gameswf::Self *)75,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_font_loader,
       v51);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&dword_4C,
+      (gameswf::Self *)76,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::symbol_class_loader,
       v52);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&dword_4C + 1),
+      (gameswf::Self *)77,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_metadata_loader,
       v53);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&dword_50 + 2),
+      (gameswf::Self *)82,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_abc_loader,
       v54);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&dword_50 + 3),
+      (gameswf::Self *)83,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_shape_loader,
       v55);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&dword_54,
+      (gameswf::Self *)84,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_shape_morph_loader,
       v56);
     gameswf::register_tag_loader(
-      (gameswf::Self *)((char *)&dword_54 + 2),
+      (gameswf::Self *)86,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_scene_loader,
       v57);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&dword_58,
+      (gameswf::Self *)88,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_font_name,
       v58);
     gameswf::register_tag_loader(
-      (gameswf::Self *)&dword_C8,
+      (gameswf::Self *)200,
       (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_native_image_loader,
       v59);
     return gameswf::register_tag_loader(
-             (gameswf::Self *)&reinterpret_cast<G4Elf32Sym *>(stru_124)->st_size,
+      (gameswf::Self *)300,
              (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_abc_loader_optimized,
              v60);
   }
