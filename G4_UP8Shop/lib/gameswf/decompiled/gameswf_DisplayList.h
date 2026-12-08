@@ -18,7 +18,7 @@
 // [0x108de80] (51 bytes) gameswf::DisplayList::getIndexOf(gameswf::Character const*)
 // int gameswf::DisplayList::getIndexOf(gameswf::DisplayList *this, const gameswf::Character *a2);
 // [0x108dec0] (1065 bytes) gameswf::DisplayList::remove(int)
-// int gameswf::DisplayList::remove( gameswf::DisplayList *this, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, gameswf::RefCounted *a10, int a11, int a12, int a13, int a14, int a15, int a16, int16_t a17);
+// int gameswf::DisplayList::remove(gameswf::DisplayList *this, int index);
 // [0x108e2f0] (1570 bytes) gameswf::DisplayList::addDisplayObject(gameswf::Character *,int,bool,gameswf::CxForm const*,gameswf::Matrix const*,gameswf::Effect const*,float,unsigned short)
 // int gameswf::DisplayList::addDisplayObject( gameswf::DisplayList *this, gameswf::Character *a2, int a3, bool a4, const gameswf::CxForm *a5, const gameswf::Matrix *a6, const gameswf::Effect *a7, float a8, uint16_t a9, int a10, int a11, int a12, int a13, int a14, int a15, char a16, int a17, int a18, gameswf *a19, int a20);
 // [0x108e920] (489 bytes) gameswf::DisplayList::moveDisplayObject(int,gameswf::CxForm const*,gameswf::Matrix const*,gameswf::Effect const*,float,unsigned short)

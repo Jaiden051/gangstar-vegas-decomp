@@ -25420,8 +25420,7 @@ static inline void g4_gameswf_drop_char_bound(gameswf::Character::Self *ch, game
 
 static inline int g4_gameswf_dlist_remove(gameswf::DisplayList::Self *dl, int idx)
 {
-  return gameswf::DisplayList::remove(
-    dl, idx, 0, 0, 0, 0, 0, 0, 0, nullptr, 0, 0, 0, 0, 0, 0, 0);
+  return gameswf::DisplayList::remove(dl, idx);
 }
 
 static inline int g4_gameswf_dlist_add(

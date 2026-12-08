@@ -495,7 +495,7 @@ LABEL_4:
   v18 = v17;
   if ( v17 != nullptr )
   {
-    __sync_add_and_fetch((volatile int32_t *)&v17->widget, 1u);
+    __sync_add_and_fetch((volatile int32_t *)((char *)v17 + 4), 1u);
     v5 = v18;
   }
   v6 = a2[7];

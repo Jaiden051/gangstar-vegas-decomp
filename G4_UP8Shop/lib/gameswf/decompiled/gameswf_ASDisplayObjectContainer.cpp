@@ -311,7 +311,27 @@ LABEL_12:
 }
 
 // ----------------------------------------------------------------------------
-// Function: gameswf::ASDisplayObjectContainer::notifyStageChanged  (binary VA: 0x114e5d0)
+// Function: gameswf::ASDisplayObjectContainer::removeChildAt  (binary VA: 0x114e5d0)
+// Original: gameswf::ASDisplayObjectContainer::removeChildAt(gameswf::FunctionCall const&)
+// Hand-written from the x86 disassembly: Hex-Rays fails on this function.
+// ----------------------------------------------------------------------------
+void gameswf::ASDisplayObjectContainer::removeChildAt(int a1)
+{
+  uint32_t *container;
+  int index;
+
+  container = *(uint32_t **)(a1 + 4);
+  if ( container != nullptr && (*(uint8_t (**)(uint32_t *, int))(*container + 8))(container, 4) == 0 )
+    container = nullptr;
+  if ( *(int *)(a1 + 16) <= 0 )
+    return;
+  index = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * *(uint32_t *)(a1 + 20)));
+  gameswf::DisplayList::remove(
+    (gameswf::DisplayList::Self *)((uint8_t *)container + 212), index);
+}
+
+// ----------------------------------------------------------------------------
+// Function: gameswf::ASDisplayObjectContainer::notifyStageChanged  (binary VA: 0x114e9c0)
 // Original: gameswf::ASDisplayObjectContainer::notifyStageChanged
 // ----------------------------------------------------------------------------
 int gameswf::ASDisplayObjectContainer::notifyStageChanged(gameswf::ASDisplayObjectContainer::Self *self, bool a2)
@@ -629,7 +649,7 @@ gameswf::Self ** gameswf::ASDisplayObjectContainer::createClass(gameswf::ASDispl
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v8);
   v9[0] = 0;
   v9[1] = 0;
-  gameswf::ASValue::setASCppFunction((gameswf::ASValue::Self *)v9, (int)gameswf::ASDisplayObjectContainer::removeChildAt);
+  gameswf::ASValue::setASCppFunction((gameswf::ASValue::Self *)v9, (int)(uintptr_t)(gameswf::ASDisplayObjectContainer::removeChildAt));
   sub_776320((gameswf::String::Self *)v21, (gameswf::Self *)"removeChildAt");
   gameswf::ASClass::builtinMethod((gameswf::ASClass::Self *)v4, (const gameswf::String::Self *)v21, (const gameswf::ASValue::Self *)v9);
   sub_59CE50((int)(uintptr_t)(v21));

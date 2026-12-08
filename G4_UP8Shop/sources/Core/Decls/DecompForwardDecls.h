@@ -20451,7 +20451,7 @@ namespace gameswf {
     void globalToLocal(int a1);
   } // namespace ASDisplayObject
   namespace ASDisplayObjectContainer {
-    extern uintptr_t removeChildAt;
+    void removeChildAt(int a1);
     void Destroy(gameswf::ASDisplayObjectContainer::Self *self);
     void Destroy_ea10e9cb0(gameswf::ASDisplayObjectContainer::Self *self);
     int newOp();
@@ -21502,7 +21502,7 @@ namespace gameswf {
     int getCharacterAtDepth(gameswf::DisplayList::Self *self, int a2);
     int getCharacterByName(gameswf::DisplayList::Self *self, const gameswf::String::Self *a2);
     int getIndexOf(gameswf::DisplayList::Self *self, const gameswf::Character::Self *a2);
-    int remove(gameswf::DisplayList::Self *self, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, gameswf::RefCounted::Self *a10, int a11, int a12, int a13, int a14, int a15, int a16, int16_t a17);
+    int remove(gameswf::DisplayList::Self *self, int a2);
     int addDisplayObject(gameswf::DisplayList::Self *self, gameswf::Character::Self *a2, int a3, bool a4, const gameswf::CxForm::Self *a5, const gameswf::Matrix::Self *a6, const gameswf::Effect::Self *a7, float a8, uint16_t a9, int a10, int a11, int a12, int a13, int a14, int a15, char a16, int a17, int a18, gameswf::Self *a19, int a20);
     int moveDisplayObject(gameswf::DisplayList::Self *self, char *a2, const gameswf::CxForm::Self *a3, const gameswf::Matrix::Self *a4, const gameswf::Effect::Self *a5, float a6);
     gameswf::Self * replaceDisplayObject(gameswf::DisplayList::Self *self, gameswf::Character::Self **a2, unsigned int a3, const gameswf::CxForm::Self *a4, const gameswf::Matrix::Self *a5, const gameswf::Effect::Self *a6, float a7, uint16_t a8);

@@ -563,7 +563,6 @@ uintptr_t gaia::GaiaRequest::eResponseType = 0;
 // [relocated -> GlobalSymbols @ 0x2119d9c (_ZN4gaia8k_szTrueE)] uintptr_t gaia::k_szTrue = 0;
 // [relocated -> GlobalSymbols @ 0x2119e00 (_ZN4gaia8k_szTypeE)] uintptr_t gaia::k_szType = 0;
 // [relocated -> GlobalSymbols @ 0x2119da8 (_ZN4gaia7k_szUrlE)] uintptr_t gaia::k_szUrl = 0;
-uintptr_t gameswf::ASDisplayObjectContainer::removeChildAt = 0;
 uintptr_t gameswf::ASEventDispatcher::PrioritySorter = 0;
 uintptr_t gameswf::ASFunction::_typeof = 0;
 uintptr_t gameswf::ASObject::_typeof = 0;

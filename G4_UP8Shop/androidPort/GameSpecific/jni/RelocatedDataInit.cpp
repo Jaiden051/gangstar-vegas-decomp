@@ -10851,7 +10851,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_19132(void) __asm__("_ZN7gameswf24ASDisplayObjectContainer12swapChildrenEi");
   void g4_relfn_19133(void) __asm__("_ZN7gameswf24ASDisplayObjectContainer13getChildIndexEi");
   void g4_relfn_19134(void) __asm__("_ZN7gameswf24ASDisplayObjectContainer13removeChildAtE");
-  void g4_relfn_19134_f114e5d0(void) __asm__("_ZN7gameswf24ASDisplayObjectContainer18notifyStageChangedEPNS0_4SelfEb"); // was a data symbol; fixed by audit_fnmap_overloads.py
+  void g4_relfn_19134_f114e5d0(void) __asm__("_ZN7gameswf24ASDisplayObjectContainer13removeChildAtEi");
   void g4_relfn_19135(void) __asm__("_ZN7gameswf24ASDisplayObjectContainer14getBoundingBoxEPPKNS_6Matrix4SelfEPji");
   void g4_relfn_19136(void) __asm__("_ZN7gameswf24ASDisplayObjectContainer14getChildByNameEi");
   void g4_relfn_19137(void) __asm__("_ZN7gameswf24ASDisplayObjectContainer14swapChildrenAtEi");

@@ -188,8 +188,16 @@ int gameswf::DisplayList::getIndexOf(gameswf::DisplayList::Self *self, const gam
 // Function: gameswf::DisplayList::remove  (binary VA: 0x108dec0)
 // Original: gameswf::DisplayList::remove
 // ----------------------------------------------------------------------------
-int gameswf::DisplayList::remove(gameswf::DisplayList::Self *self, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, gameswf::RefCounted::Self *a10, int a11, int a12, int a13, int a14, int a15, int a16, int16_t a17)
+int gameswf::DisplayList::remove(gameswf::DisplayList::Self *self, int a2)
 {
+  // a8/a10/a15..a17 were spilled locals that Hex-Rays mistook for stack
+  // parameters (x86 [esp+30h] = 4*index, [esp+38h] = removed character,
+  // [esp+44h]/[esp+4Ch]/[esp+54h] = event ASValues).
+  const int a8 = 4 * a2;
+  gameswf::RefCounted::Self *a10;
+  uint32_t evRemoved[2];
+  uint32_t evUnload[2];
+  uint32_t undefVal[3];
   gameswf::RefCounted::Self **v17;
   gameswf::RefCounted::Self *v18;
   int v19;
@@ -323,33 +331,13 @@ int gameswf::DisplayList::remove(gameswf::DisplayList::Self *self, int a2, int a
       gameswf::free_internal(v58);
     G4_VCALL<void>(v52, 348, 0);
   }
-  v18 = *v17;
-  v19 = *(uint32_t *)*v17;
-  v55[0] = 21;
-  v55[1] = 0;
-  (*(void (**)(gameswf::RefCounted::Self *, uint32_t *, int, int, int, int, int, int, int, int, char *, int, int, void (*)(gameswf::RefCounted::Self *, int), gameswf::RefCounted::Self *, int, int))(v19 + 64))(
-    v18,
-    v55,
-    v41,
-    v42,
-    v43,
-    v44,
-    v45,
-    v46,
-    v47,
-    v48,
-    v49,
-    v50,
-    4 * a2,
-    v51,
-    v52,
-    v53,
-    v54);
-  v20 = *v17;
-  v21 = *(uint32_t *)*v17;
-  a15 = 11;
-  a16 = 0;
-  (*(void (**)(gameswf::RefCounted::Self *, int *))(v21 + 64))(v20, &a15);
+  a10 = v52;
+  evRemoved[0] = 21;
+  evRemoved[1] = 0;
+  G4_VCALL<void>(*v17, 64, evRemoved);
+  evUnload[0] = 11;
+  evUnload[1] = 0;
+  G4_VCALL<void>(*v17, 64, evUnload);
   *((uint16_t *)*v17 + 70) = 0;
   v22 = *v17;
   v67 = *((const gameswf::String::Self **)*v17 + 15);
@@ -375,7 +363,9 @@ int gameswf::DisplayList::remove(gameswf::DisplayList::Self *self, int a2, int a
   MemberIndex = gameswf::ASObject::getMemberIndex(v23, v67);
   if ( MemberIndex != -1 )
   {
-    a17 = 0;
+    undefVal[0] = 0;
+    undefVal[1] = 0;
+    undefVal[2] = 0;
     v63 = *v17;
     v66 = *((const gameswf::String::Self **)*v17 + 15);
     v68 = *((gameswf::ASObject::Self **)*v17 + 14);
@@ -397,8 +387,8 @@ int gameswf::DisplayList::remove(gameswf::DisplayList::Self *self, int a2, int a
         *((uint32_t *)v63 + 14) = 0;
       }
     }
-    gameswf::ASObject::setMemberAt(v68, MemberIndex, v66, (const gameswf::ASValue::Self *)&a17);
-    gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&a17);
+    gameswf::ASObject::setMemberAt(v68, MemberIndex, v66, (const gameswf::ASValue::Self *)undefVal);
+    gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)undefVal);
   }
   if ( *v17 != nullptr )
   {
@@ -626,24 +616,7 @@ int gameswf::DisplayList::addDisplayObject(gameswf::DisplayList::Self *self, gam
       v67 = 4 * display_index;
       if ( a3 == *(uint16_t *)(*(uint32_t *)(*(uint32_t *)self + 4 * display_index) + 140) )
       {
-        gameswf::DisplayList::remove(
-          self,
-          display_index,
-          v54,
-          v56,
-          v57,
-          v58,
-          v59,
-          display_index,
-          v61,
-          (gameswf::RefCounted::Self *)(a5),
-          v64,
-          v65,
-          (int)(uintptr_t)(v66),
-          v67,
-          v68,
-          v71,
-          v74);
+        gameswf::DisplayList::remove(self, display_index);
         v21 = v63;
       }
     }
