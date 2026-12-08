@@ -258,8 +258,10 @@ int gameswf::ASModel3D::advance(gameswf::ASModel3D::Self *self, float a2)
 // Function: gameswf::ASModel3D::setTechnique  (binary VA: 0x11508f0)
 // Original: gameswf::ASModel3D::setTechnique
 // ----------------------------------------------------------------------------
-int gameswf::ASModel3D::setTechnique(__m128d a1, int a2)
+int gameswf::ASModel3D::setTechnique(int a2)
 {
+  // Leading x87/xmm phantom parameter(s); natives are called as fn(arg) on ARM.
+  __m128d a1 = {};
   uint32_t **v2;
   int v3;
   int result;

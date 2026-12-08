@@ -10120,15 +10120,15 @@ extern "C" {
   void g4_relfn_18504(void) __asm__("_ZN7gameswf11ASRectangle5newOpEPNS0_4SelfE");
   void g4_relfn_18505(void) __asm__("_ZN7gameswf11ASRectangle7DestroyEPNS0_4SelfE");
   void g4_relfn_18506(void) __asm__("_ZN7gameswf11ASRectangle8containsEi");
-  uint64_t g4_relreal_18507(long double, uintptr_t) __asm__("_ZN7gameswf11ASTextField10appendTextEei");
+  void g4_relfn_18507(void) __asm__("_ZN7gameswf11ASTextField10appendTextEi");
   void g4_relfn_18508(void) __asm__("_ZN7gameswf11ASTextField11getLineTextEi");
   void g4_relfn_18509(void) __asm__("_ZN7gameswf11ASTextField13getTextFormatEPj");
   void g4_relfn_1851(void) __asm__("_Z10sub_6B3750Pdii");
-  uint64_t g4_relreal_18510(long double, uintptr_t) __asm__("_ZN7gameswf11ASTextField13setTextFormatEei");
+  void g4_relfn_18510(void) __asm__("_ZN7gameswf11ASTextField13setTextFormatEi");
   void g4_relfn_18511(void) __asm__("_ZN7gameswf11ASTextField17getCharBoundariesEi");
-  uint64_t g4_relreal_18512(long double, uintptr_t) __asm__("_ZN7gameswf11ASTextField4ctorEePPNS_7ASValue4SelfE");
+  void g4_relfn_18512(void) __asm__("_ZN7gameswf11ASTextField4ctorEPPNS_7ASValue4SelfE");
   void g4_relfn_18513(void) __asm__("_ZN7gameswf11ASTextField4initEv");
-  uint64_t g4_relreal_18514(long double, uintptr_t) __asm__("_ZN7gameswf11ASTextField5newOpEePNS0_4SelfE");
+  void g4_relfn_18514(void) __asm__("_ZN7gameswf11ASTextField5newOpEPNS0_4SelfE");
   void g4_relfn_18515(void) __asm__("_ZN7gameswf11ASTransform17Destroy_ea114d360EPNS0_4SelfE");
   void g4_relfn_18516(void) __asm__("_ZN7gameswf11ASTransform17getStandardMemberEPPNS_9Character4SelfEiPNS_7ASValue4SelfE");
   void g4_relfn_18517(void) __asm__("_ZN7gameswf11ASTransform17setStandardMemberEPPNS_4SelfEiPNS_7ASValue4SelfE");
@@ -10535,8 +10535,8 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   uint64_t g4_relreal_18852(g4_rel_m128, uintptr_t, uintptr_t, uintptr_t) __asm__("_ZN7gameswf16ASColorTransform15setMemberByNameE6__m128PNS0_4SelfEPKNS_7StringI4SelfEPKNS_7ASValue4SelfE");
   void g4_relfn_18853(void) __asm__("_ZN7gameswf16ASColorTransform17Destroy_ea1190770EPNS0_4SelfE");
   void g4_relfn_18854(void) __asm__("_ZN7gameswf16ASColorTransform2isEPNS0_4SelfEi");
-  uint64_t g4_relreal_18855(g4_rel_m128, uintptr_t) __asm__("_ZN7gameswf16ASColorTransform4ctorE6__m128i");
-  uint64_t g4_relreal_18856(g4_rel_m128, uintptr_t) __asm__("_ZN7gameswf16ASColorTransform4initE6__m128i");
+  void g4_relfn_18855(void) __asm__("_ZN7gameswf16ASColorTransform4ctorEi");
+  void g4_relfn_18856(void) __asm__("_ZN7gameswf16ASColorTransform4initEi");
   void g4_relfn_18857(void) __asm__("_ZN7gameswf16ASColorTransform5newOpEPNS0_4SelfE");
   void g4_relfn_18858(void) __asm__("_ZN7gameswf16ASColorTransform7DestroyEPNS0_4SelfE");
   void g4_relfn_18859(void) __asm__("_ZN7gameswf16ASNetStatusEvent17Destroy_ea116adb0EPPNS_4SelfE");
@@ -10617,7 +10617,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_18926(void) __asm__("_ZN7gameswf16TextCharacterDef7DestroyEPNS0_4SelfE");
   uint64_t g4_relreal_18927(long double, uintptr_t, uintptr_t) __asm__("_ZN7gameswf16TextCharacterDef7displayEePNS0_4SelfEPNS_9Character4SelfE");
   void g4_relfn_18928(void) __asm__("_ZN7gameswf16buffered_get_eofEPNS_4SelfE");
-  void g4_relfn_18929(void) __asm__("_ZN7gameswf16define_font_nameEPNS_4SelfEPNS_6Stream4SelfEiPNS_18MovieDefinitionSub4SelfEiiiiiiisiiS1_jiiiciiS1_i");
+  void g4_relfn_18929(void) __asm__("_ZN7gameswf16define_font_nameEPNS_4SelfEPNS_6Stream4SelfEi");
   void g4_relfn_1893(void) __asm__("_Z10sub_6BA230v");
   void g4_relfn_18930(void) __asm__("_ZN7gameswf16do_action_loaderEPNS_4SelfEPNS_6Stream4SelfEPj");
   void g4_relfn_18931(void) __asm__("_ZN7gameswf16gameswf_ft_allocEPNS_4SelfEj");
@@ -11010,7 +11010,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_19270(void) __asm__("_ZN7gameswf7ASColor2isEPNS0_4SelfEi");
   void g4_relfn_19271(void) __asm__("_ZN7gameswf7ASColor4ctorEi");
   void g4_relfn_19272(void) __asm__("_ZN7gameswf7ASColor6getRGBEi");
-  uint64_t g4_relreal_19273(g4_rel_m128, g4_rel_m128, g4_rel_m128, uintptr_t) __asm__("_ZN7gameswf7ASColor6setRGBE6__m128S1_S1_i");
+  void g4_relfn_19273(void) __asm__("_ZN7gameswf7ASColor6setRGBEi");
   void g4_relfn_19274(void) __asm__("_ZN7gameswf7ASColor7DestroyEPNS0_4SelfE");
   void g4_relfn_19275(void) __asm__("_ZN7gameswf7ASError17Destroy_ea11919f0EPNS0_4SelfE");
   void g4_relfn_19276(void) __asm__("_ZN7gameswf7ASError17getStandardMemberEiiPPKNS_6String4SelfE");
@@ -11126,8 +11126,8 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   uint64_t g4_relreal_19375(g4_rel_m128, uintptr_t, uintptr_t, uintptr_t) __asm__("_ZN7gameswf8ASMatrix15setMemberByNameE6__m128PNS0_4SelfEPKNS_7StringI4SelfEPKNS_7ASValue4SelfE");
   void g4_relfn_19376(void) __asm__("_ZN7gameswf8ASMatrix17Destroy_ea1133b80EPNS0_4SelfE");
   void g4_relfn_19377(void) __asm__("_ZN7gameswf8ASMatrix2isEPNS0_4SelfEi");
-  uint64_t g4_relreal_19378(g4_rel_m128, uintptr_t) __asm__("_ZN7gameswf8ASMatrix4ctorE6__m128i");
-  uint64_t g4_relreal_19379(g4_rel_m128, uintptr_t) __asm__("_ZN7gameswf8ASMatrix4initE6__m128i");
+  void g4_relfn_19378(void) __asm__("_ZN7gameswf8ASMatrix4ctorEi");
+  void g4_relfn_19379(void) __asm__("_ZN7gameswf8ASMatrix4initEi");
   void g4_relfn_1938(void) __asm__("_Z10sub_6BACA0Pjii");
   void g4_relfn_19380(void) __asm__("_ZN7gameswf8ASMatrix5cloneEi");
   void g4_relfn_19381(void) __asm__("_ZN7gameswf8ASMatrix5newOpEPNS0_4SelfE");
@@ -11136,7 +11136,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_19384(void) __asm__("_ZN7gameswf8ASMatrix6invertEi");
   void g4_relfn_19385(void) __asm__("_ZN7gameswf8ASMatrix6rotateEPj");
   void g4_relfn_19386(void) __asm__("_ZN7gameswf8ASMatrix7DestroyEPNS0_4SelfE");
-  uint64_t g4_relreal_19387(g4_rel_m128, uintptr_t) __asm__("_ZN7gameswf8ASMatrix9translateE6__m128i");
+  void g4_relfn_19387(void) __asm__("_ZN7gameswf8ASMatrix9translateEi");
   void g4_relfn_19388(void) __asm__("_ZN7gameswf8ASNumber10parseFloatEi");
   void g4_relfn_19389(void) __asm__("_ZN7gameswf8ASNumber4ctorEi");
   void g4_relfn_1939(void) __asm__("_Z10sub_6BAD10iii");
@@ -11273,7 +11273,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_19506(void) __asm__("_ZN7gameswf9ASBoolean8toStringEPPNS_7ASValue4SelfE");
   void g4_relfn_19507(void) __asm__("_ZN7gameswf9ASModel3D11unloadModelEPNS0_4SelfE");
   void g4_relfn_19508(void) __asm__("_ZN7gameswf9ASModel3D12addChildNodeEi");
-  uint64_t g4_relreal_19509(g4_rel_m128, uintptr_t) __asm__("_ZN7gameswf9ASModel3D12setTechniqueE7__m128di");
+  void g4_relfn_19509(void) __asm__("_ZN7gameswf9ASModel3D12setTechniqueEi");
   void g4_relfn_1951(void) __asm__("_Z10sub_6BB1E0iiii");
   void g4_relfn_19510(void) __asm__("_ZN7gameswf9ASModel3D15removeChildNodeEi");
   void g4_relfn_19511(void) __asm__("_ZN7gameswf9ASModel3D15setLightDiffuseEi");
@@ -21735,16 +21735,10 @@ static uint64_t g4_relfn_1570(uintptr_t a0, uintptr_t a1, uintptr_t a2, uintptr_
 static uint64_t g4_relfn_1571(uintptr_t a0, uintptr_t a1, uintptr_t a2, uintptr_t a3, uintptr_t a4, uintptr_t a5) { return g4_relreal_1571(0.0L, a0, a1, a2, a3, a4, a5); }
 static uint64_t g4_relfn_15914(uintptr_t a0, uintptr_t a1) { return g4_relreal_15914(g4_rel_m128{}, a0, a1); }
 static uint64_t g4_relfn_16891(uintptr_t a0, uintptr_t a1, uintptr_t a2, uintptr_t a3, uintptr_t a4, uintptr_t a5) { return g4_relreal_16891(g4_rel_m128{}, a0, a1, a2, a3, a4, a5); }
-static uint64_t g4_relfn_18507(uintptr_t a0) { return g4_relreal_18507(0.0L, a0); }
-static uint64_t g4_relfn_18510(uintptr_t a0) { return g4_relreal_18510(0.0L, a0); }
-static uint64_t g4_relfn_18512(uintptr_t a0) { return g4_relreal_18512(0.0L, a0); }
-static uint64_t g4_relfn_18514(uintptr_t a0) { return g4_relreal_18514(0.0L, a0); }
 static uint64_t g4_relfn_1854(uintptr_t a0, uintptr_t a1, uintptr_t a2) { return g4_relreal_1854(0.0L, a0, a1, a2); }
 static uint64_t g4_relfn_18778(uintptr_t a0, uintptr_t a1, uintptr_t a2) { return g4_relreal_18778(0.0L, a0, a1, a2); }
 static uint64_t g4_relfn_1882(uintptr_t a0, uintptr_t a1) { return g4_relreal_1882(0.0L, a0, a1); }
 static uint64_t g4_relfn_18852(uintptr_t a0, uintptr_t a1, uintptr_t a2) { return g4_relreal_18852(g4_rel_m128{}, a0, a1, a2); }
-static uint64_t g4_relfn_18855(uintptr_t a0) { return g4_relreal_18855(g4_rel_m128{}, a0); }
-static uint64_t g4_relfn_18856(uintptr_t a0) { return g4_relreal_18856(g4_rel_m128{}, a0); }
 static uint64_t g4_relfn_18927(uintptr_t a0, uintptr_t a1) { return g4_relreal_18927(0.0L, a0, a1); }
 static uint64_t g4_relfn_18966(uintptr_t a0) { return g4_relreal_18966(0.0L, a0); }
 static uint64_t g4_relfn_18967(uintptr_t a0) { return g4_relreal_18967(0.0L, a0); }
@@ -21756,17 +21750,12 @@ static uint64_t g4_relfn_19025(uintptr_t a0, uintptr_t a1, uintptr_t a2) { retur
 static uint64_t g4_relfn_19075(uintptr_t a0, uintptr_t a1, uintptr_t a2) { return g4_relreal_19075(a0, a1, a2); }
 static uint64_t g4_relfn_19139(uintptr_t a0, uintptr_t a1, uintptr_t a2) { return g4_relreal_19139(0.0L, a0, a1, a2); }
 static uint64_t g4_relfn_19140(uintptr_t a0, uintptr_t a1, uintptr_t a2) { return g4_relreal_19140(0.0L, g4_rel_m128{}, a0, a1, a2); }
-static uint64_t g4_relfn_19273(uintptr_t a0) { return g4_relreal_19273(g4_rel_m128{}, g4_rel_m128{}, g4_rel_m128{}, a0); }
 static uint64_t g4_relfn_19313(uintptr_t a0, uintptr_t a1, uintptr_t a2) { return g4_relreal_19313(0.0L, a0, a1, a2); }
 static uint64_t g4_relfn_19343(uintptr_t a0, uintptr_t a1, uintptr_t a2) { return g4_relreal_19343(0.0L, a0, a1, a2); }
 static uint64_t g4_relfn_19344(uintptr_t a0, uintptr_t a1, uintptr_t a2) { return g4_relreal_19344(0.0L, g4_rel_m128{}, a0, a1, a2); }
 static uint64_t g4_relfn_19363(uintptr_t a0, uintptr_t a1, uintptr_t a2) { return g4_relreal_19363(0.0L, a0, a1, a2); }
 static uint64_t g4_relfn_19375(uintptr_t a0, uintptr_t a1, uintptr_t a2) { return g4_relreal_19375(g4_rel_m128{}, a0, a1, a2); }
-static uint64_t g4_relfn_19378(uintptr_t a0) { return g4_relreal_19378(g4_rel_m128{}, a0); }
-static uint64_t g4_relfn_19379(uintptr_t a0) { return g4_relreal_19379(g4_rel_m128{}, a0); }
-static uint64_t g4_relfn_19387(uintptr_t a0) { return g4_relreal_19387(g4_rel_m128{}, a0); }
 static uint64_t g4_relfn_19481(uintptr_t a0, uintptr_t a1) { return g4_relreal_19481(0.0L, a0, a1); }
-static uint64_t g4_relfn_19509(uintptr_t a0) { return g4_relreal_19509(g4_rel_m128{}, a0); }
 static uint64_t g4_relfn_19571(uintptr_t a0, uintptr_t a1, uintptr_t a2) { return g4_relreal_19571(0.0L, a0, a1, a2); }
 static uint64_t g4_relfn_19574(uintptr_t a0, uintptr_t a1, uintptr_t a2) { return g4_relreal_19574(0.0L, g4_rel_m128{}, a0, a1, a2); }
 static uint64_t g4_relfn_19609(uintptr_t a0) { return g4_relreal_19609(g4_rel_m128{}, a0); }

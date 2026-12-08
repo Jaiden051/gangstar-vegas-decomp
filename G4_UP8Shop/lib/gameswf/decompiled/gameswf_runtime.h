@@ -164,7 +164,7 @@
 // [0x109d090] (432 bytes) gameswf::define_scene_loader(gameswf::Stream *,int,gameswf::MovieDefinitionSub *)
 // int gameswf::define_scene_loader(gameswf *this, gameswf::Stream *a2, int a3);
 // [0x109d240] (640 bytes) gameswf::define_font_name(gameswf::Stream *,int,gameswf::MovieDefinitionSub *)
-// int gameswf::define_font_name( gameswf *this, gameswf::Stream *a2, int a3, gameswf::MovieDefinitionSub *a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int16_t a12, int a13, int a14, gameswf *a15, unsigned int a16, int a17, int a18, int a19, char a20, int a21, int a22, gameswf *a23, int a24);
+// int gameswf::define_font_name(gameswf::Stream *this, int tag, gameswf::MovieDefinitionSub *movie);  (self, a2, a3)
 // [0x109dbc0] (235 bytes) gameswf::button_character_loader(gameswf::Stream *,int,gameswf::MovieDefinitionSub *)
 // int gameswf::button_character_loader(gameswf *this, gameswf::Stream *a2, gameswf::MovieDefinitionSub *a3);
 // [0x109dcb0] (227 bytes) gameswf::sprite_loader(gameswf::Stream *,int,gameswf::MovieDefinitionSub *)

@@ -1274,8 +1274,12 @@ g4_m128_lane<int32_t>(v43, 0) &=g4_m128_lane<uint32_t>(_mm_cmple_ss(v43, *(__m12
 // Function: gameswf::ASColor::setRGB  (binary VA: 0x11293c0)
 // Original: gameswf::ASColor::setRGB
 // ----------------------------------------------------------------------------
-void gameswf::ASColor::setRGB(__m128 a1, __m128 a2, __m128 a3, int a4)
+void gameswf::ASColor::setRGB(int a4)
 {
+  // Leading x87/xmm phantom parameter(s); natives are called as fn(arg) on ARM.
+  __m128 a1 = {};
+  __m128 a2 = {};
+  __m128 a3 = {};
   uint32_t *v4;
   gameswf::Self *v5;
   int v6;

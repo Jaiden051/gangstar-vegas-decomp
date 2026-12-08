@@ -5,8 +5,10 @@
 // Function: gameswf::ASTextField::ctor  (binary VA: 0x11440b0)
 // Original: gameswf::ASTextField::ctor
 // ----------------------------------------------------------------------------
-gameswf::RefCounted::Self * gameswf::ASTextField::ctor(long double a1, gameswf::ASValue::Self **a2)
+gameswf::RefCounted::Self * gameswf::ASTextField::ctor(gameswf::ASValue::Self **a2)
 {
+  // a1 was an x87 phantom; natives are called as fn(const FunctionCall &).
+  long double a1 = 0.0L;
   gameswf::ASValue::Self *v2;
   gameswf::Player::Self *v3;
   gameswf::Self *v4;
@@ -82,8 +84,10 @@ gameswf::RefCounted::Self * gameswf::ASTextField::ctor(long double a1, gameswf::
 // Function: gameswf::ASTextField::newOp  (binary VA: 0x11443c0)
 // Original: gameswf::ASTextField::newOp
 // ----------------------------------------------------------------------------
-gameswf::EditTextCharacter::Self * gameswf::ASTextField::newOp(long double a1, gameswf::ASTextField::Self *self)
+gameswf::EditTextCharacter::Self * gameswf::ASTextField::newOp(gameswf::ASTextField::Self *self)
 {
+  // Leading x87/xmm phantom parameter(s); natives are called as fn(arg) on ARM.
+  long double a1 = {};
   gameswf::Self **v2;
   gameswf::EditTextCharacter::Self *v3;
 
@@ -107,8 +111,10 @@ void gameswf::ASTextField::init()
 // Function: gameswf::ASTextField::setTextFormat  (binary VA: 0x1144480)
 // Original: gameswf::ASTextField::setTextFormat
 // ----------------------------------------------------------------------------
-void gameswf::ASTextField::setTextFormat(long double a1, int a2)
+void gameswf::ASTextField::setTextFormat(int a2)
 {
+  // a1 was an x87 phantom; natives are called as fn(const FunctionCall &).
+  long double a1 = 0.0L;
   gameswf::EditTextCharacter::Self *v2;
   gameswf::ASTextFormat::Self *v3;
   int v4;
@@ -137,8 +143,10 @@ void gameswf::ASTextField::setTextFormat(long double a1, int a2)
 // Function: gameswf::ASTextField::appendText  (binary VA: 0x1144530)
 // Original: gameswf::ASTextField::appendText
 // ----------------------------------------------------------------------------
-char * gameswf::ASTextField::appendText(long double a1, int a2)
+char * gameswf::ASTextField::appendText(int a2)
 {
+  // a1 was an x87 phantom; natives are called as fn(const FunctionCall &).
+  long double a1 = 0.0L;
   gameswf::Player::Self ***v2;
   char v3;
   int v4;

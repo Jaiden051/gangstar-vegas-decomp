@@ -5209,7 +5209,7 @@ LABEL_8:
 // Function: gameswf::define_font_name  (binary VA: 0x109d240)
 // Original: gameswf::define_font_name
 // ----------------------------------------------------------------------------
-int gameswf::define_font_name(gameswf::Self *self, gameswf::Stream::Self *a2, int a3, gameswf::MovieDefinitionSub::Self *a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int16_t a12, int a13, int a14, gameswf::Self *a15, unsigned int a16, int a17, int a18, int a19, char a20, int a21, int a22, gameswf::Self *a23, int a24)
+int gameswf::define_font_name(gameswf::Self *self, gameswf::Stream::Self *a2, int a3)
 {
   int result;
   int v25;
@@ -5241,6 +5241,8 @@ int gameswf::define_font_name(gameswf::Self *self, gameswf::Stream::Self *a2, in
   typedef int _g4_t_v50;
   typedef int _g4_t_v51;
   typedef int _g4_t_v52;
+  // Parameters a12..a16 and a20..a24 were the local Strings v48/v49 (font name) and
+  // v53/v54 (copyright) that Hex-Rays mistook for stack parameters.
   typedef uint32_t _g4_t_v53[4];
   typedef int _g4_t_v54;
   typedef int _g4_t_v55;
@@ -5311,7 +5313,7 @@ int gameswf::define_font_name(gameswf::Self *self, gameswf::Stream::Self *a2, in
   BYTE2(v54) = 127;
   HIBYTE(v54) |= 1u;
   gameswf::Stream::readString(self, (gameswf::String::Self *)v53);
-  result = G4_VCALL<int>(a3, 124, (uint16_t)v43, v35, v36, v37, v38, v39, v40, v41, a3, v42, v43, v44, v45, v46, v47, v48[0], v48[1], v48[2], v48[3], v49, v50, v51, v52, v53[0], v53[1], v53[2], v53[3], v54, v55, v56, v57);
+  result = G4_VCALL<int>(a3, 124, (uint16_t)v43);
   v25 = result;
   if ( result != 0 )
   {
@@ -5319,14 +5321,14 @@ int gameswf::define_font_name(gameswf::Self *self, gameswf::Stream::Self *a2, in
     if ( (uint32_t *)result != v48 )
     {
       if ( LOBYTE(v48[0]) == 0xFF )
-        v26 = a13 - 1;
+        v26 = v48[1] - 1;
       else
         v26 = SLOBYTE(v48[0]) - 1;
       gameswf::String::resize((gameswf::String::Self *)result, v26);
       LOBYTE(v27) = *(uint8_t *)(v25 + 44);
-      v28 = (gameswf::Self *)((char *)&a12 + 1);
-      if ( (uint8_t)a12 == 0xFF )
-        v28 = a15;
+      v28 = (gameswf::Self *)((char *)v48 + 1);
+      if ( LOBYTE(v48[0]) == 0xFF )
+        v28 = (gameswf::Self *)(uintptr_t)v48[3];
       if ( (uint8_t)(uintptr_t)(v27) == 0xFF )
       {
         v27 = *(char **)(v25 + 48);
@@ -5338,17 +5340,17 @@ int gameswf::define_font_name(gameswf::Self *self, gameswf::Stream::Self *a2, in
         v29 = (gameswf::Self *)(v25 + 45);
       }
       gameswf::Strcpy_s(v29, v27, v28);
-      if ( (uint8_t *)(a16 & 0x7FFFFF) == ((uint8_t *)(uintptr_t)0x7FFFFF) )
+      if ( (uint8_t *)(v49 & 0x7FFFFF) == ((uint8_t *)(uintptr_t)0x7FFFFF) )
       {
-        if ( (uint8_t)a12 == 0xFF )
+        if ( LOBYTE(v48[0]) == 0xFF )
         {
-          v31 = a15;
-          v32 = a13 - 1;
+          v31 = (gameswf::Self *)(uintptr_t)v48[3];
+          v32 = v48[1] - 1;
         }
         else
         {
-          v31 = (gameswf::Self *)((char *)&a12 + 1);
-          v32 = (char)a12 - 1;
+          v31 = (gameswf::Self *)((char *)v48 + 1);
+          v32 = (char)LOBYTE(v48[0]) - 1;
         }
         v30 = 5381;
         if ( v32 > 0 )
@@ -5367,11 +5369,11 @@ int gameswf::define_font_name(gameswf::Self *self, gameswf::Stream::Self *a2, in
           v25 = v59;
           v30 = v30 << 9 >> 9;
         }
-        a16 = v30 & 0x7FFFFF | a16 & 0xFF800000;
+        v49 = v30 & 0x7FFFFF | v49 & 0xFF800000;
       }
       else
       {
-        v30 = (int)(a16 << 9) >> 9;
+        v30 = (int)(v49 << 9) >> 9;
       }
       result = v30 & 0x7FFFFF;
       *(uint32_t *)(v25 + 60) = result | *(uint32_t *)(v25 + 60) & 0xFF800000;
@@ -5379,15 +5381,15 @@ int gameswf::define_font_name(gameswf::Self *self, gameswf::Stream::Self *a2, in
     *(uint8_t *)(v25 + 73) = 0;
     *(uint8_t *)(v25 + 72) = 0;
   }
-  if ( a20 == -1 && (a24 & 0x1000000) != 0 )
+  if ( (char)LOBYTE(v53[0]) == -1 && (v54 & 0x1000000) != 0 )
   {
-    v58 = a22;
-    result = gameswf::free_internal(a23);
+    v58 = v53[2];
+    result = gameswf::free_internal((gameswf::Self *)(uintptr_t)v53[3]);
   }
-  if ( (uint8_t)a12 == 0xFF && (a16 & 0x1000000) != 0 )
+  if ( LOBYTE(v48[0]) == 0xFF && (v49 & 0x1000000) != 0 )
   {
-    v58 = a14;
-    return gameswf::free_internal(a15);
+    v58 = v48[2];
+    return gameswf::free_internal((gameswf::Self *)(uintptr_t)v48[3]);
   }
   return result;
 }

@@ -5,8 +5,10 @@
 // Function: gameswf::ASColorTransform::init  (binary VA: 0x118efa0)
 // Original: gameswf::ASColorTransform::init
 // ----------------------------------------------------------------------------
-void gameswf::ASColorTransform::init(__m128 a1, int a2)
+void gameswf::ASColorTransform::init(int a2)
 {
+  // Leading x87/xmm phantom parameter(s); natives are called as fn(arg) on ARM.
+  __m128 a1 = {};
   uint32_t *v2;
   int v3;
   __m128 v4;
@@ -174,8 +176,10 @@ gameswf::ASColorTransform::Self * gameswf::ASColorTransform::newOp(gameswf::ASCo
 // Function: gameswf::ASColorTransform::ctor  (binary VA: 0x118f440)
 // Original: gameswf::ASColorTransform::ctor
 // ----------------------------------------------------------------------------
-gameswf::RefCounted::Self * gameswf::ASColorTransform::ctor(__m128 a1, int a2)
+gameswf::RefCounted::Self * gameswf::ASColorTransform::ctor(int a2)
 {
+  // Leading x87/xmm phantom parameter(s); natives are called as fn(arg) on ARM.
+  __m128 a1 = {};
   int v2;
   gameswf::Player::Self *v3;
   gameswf::Self *v4;
@@ -201,14 +205,14 @@ gameswf::RefCounted::Self * gameswf::ASColorTransform::ctor(__m128 a1, int a2)
   {
     gameswf::RefCounted::addRef(v5);
     *(uint32_t *)(a2 + 4) = (uint32_t)(uintptr_t)(v5);
-    gameswf::ASColorTransform::init(a1, a2);
+    gameswf::ASColorTransform::init(a2);
     gameswf::ASValue::setObject(*(gameswf::ASValue::Self **)a2, v5);
     return (gameswf::RefCounted::Self *)gameswf::RefCounted::dropRef(v5);
   }
   else
   {
     *(uint32_t *)(a2 + 4) = 0;
-    gameswf::ASColorTransform::init(a1, a2);
+    gameswf::ASColorTransform::init(a2);
     return gameswf::ASValue::setObject(*(gameswf::ASValue::Self **)a2, nullptr);
   }
 }

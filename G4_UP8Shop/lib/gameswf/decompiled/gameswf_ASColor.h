@@ -14,7 +14,7 @@
 // [0x1128410] (4005 bytes) gameswf::ASColor::setTransform(gameswf::FunctionCall const&)
 // void gameswf::ASColor::setTransform(int a1);
 // [0x11293c0] (1101 bytes) gameswf::ASColor::setRGB(gameswf::FunctionCall const&)
-// void gameswf::ASColor::setRGB(__m128 a1, __m128 a2, __m128 a3, int a4);
+// void gameswf::ASColor::setRGB(int a4);
 // [0x1129810] (1244 bytes) gameswf::ASColor::ASColor(gameswf::Player *,gameswf::Character *)
 // gameswf::ASColor *gameswf::ASColor::ASColor(gameswf **this, gameswf::Player *a2, gameswf ***a3);
 // [0x1129cf0] (262 bytes) gameswf::ASColor::ctor(gameswf::FunctionCall const&)

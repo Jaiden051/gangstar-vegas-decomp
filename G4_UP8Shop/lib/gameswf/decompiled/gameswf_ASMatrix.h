@@ -20,17 +20,17 @@
 // [0x1132420] (664 bytes) gameswf::ASMatrix::rotate(gameswf::FunctionCall const&)
 // int gameswf::ASMatrix::rotate(uint32_t *a1);
 // [0x11326c0] (576 bytes) gameswf::ASMatrix::translate(gameswf::FunctionCall const&)
-// int gameswf::ASMatrix::translate(__m128 a1, int a2);
+// int gameswf::ASMatrix::translate(int a2);
 // [0x1132900] (645 bytes) gameswf::ASMatrix::concat(gameswf::FunctionCall const&)
 // void gameswf::ASMatrix::concat(int a1);
 // [0x1132b90] (696 bytes) gameswf::ASMatrix::init(gameswf::FunctionCall const&)
-// void gameswf::ASMatrix::init(__m128 a1, int a2);
+// void gameswf::ASMatrix::init(int a2);
 // [0x1132e50] (2090 bytes) gameswf::ASMatrix::ASMatrix(gameswf::Player *,gameswf::Matrix const*)
 // gameswf::ASMatrix *gameswf::ASMatrix::ASMatrix( gameswf::ASMatrix *this, gameswf::Player *a2, const gameswf::Matrix *a3);
 // [0x1133680] (84 bytes) gameswf::ASMatrix::newOp(gameswf::Player *)
 // gameswf::ASMatrix *gameswf::ASMatrix::newOp(gameswf::ASMatrix *this);
 // [0x11336e0] (273 bytes) gameswf::ASMatrix::ctor(gameswf::FunctionCall const&)
-// gameswf::RefCounted *gameswf::ASMatrix::ctor(__m128 a1, int a2);
+// gameswf::RefCounted *gameswf::ASMatrix::ctor(int a2);
 // [0x1133a20] (257 bytes) gameswf::ASMatrix::clone(gameswf::FunctionCall const&)
 // void gameswf::ASMatrix::clone(int a1);
 // [0x1133b30] (20 bytes) gameswf::ASMatrix::is(int)const

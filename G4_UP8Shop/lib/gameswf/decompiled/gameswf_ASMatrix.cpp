@@ -520,8 +520,10 @@ g4_m128_lane<float>(v10, 0) = (float)((float)(*(float *)&v22[3] * v18) + (float)
 // Function: gameswf::ASMatrix::translate  (binary VA: 0x11326c0)
 // Original: gameswf::ASMatrix::translate
 // ----------------------------------------------------------------------------
-int gameswf::ASMatrix::translate(__m128 a1, int a2)
+int gameswf::ASMatrix::translate(int a2)
 {
+  // Leading x87/xmm phantom parameter(s); natives are called as fn(arg) on ARM.
+  __m128 a1 = {};
   int result;
   int v3;
   float v4; // xmm1_4
@@ -735,8 +737,10 @@ g4_m128_lane<float>(v8, 0) = (float)((float)(v21[3] * v16) + (float)(v21[4] * v1
 // Function: gameswf::ASMatrix::init  (binary VA: 0x1132b90)
 // Original: gameswf::ASMatrix::init
 // ----------------------------------------------------------------------------
-void gameswf::ASMatrix::init(__m128 a1, int a2)
+void gameswf::ASMatrix::init(int a2)
 {
+  // Leading x87/xmm phantom parameter(s); natives are called as fn(arg) on ARM.
+  __m128 a1 = {};
   uint32_t *v2;
   int v3;
   __m128 v4;
@@ -1172,8 +1176,10 @@ gameswf::ASMatrix::Self * gameswf::ASMatrix::newOp(gameswf::ASMatrix::Self *self
 // Function: gameswf::ASMatrix::ctor  (binary VA: 0x11336e0)
 // Original: gameswf::ASMatrix::ctor
 // ----------------------------------------------------------------------------
-gameswf::RefCounted::Self * gameswf::ASMatrix::ctor(__m128 a1, int a2)
+gameswf::RefCounted::Self * gameswf::ASMatrix::ctor(int a2)
 {
+  // Leading x87/xmm phantom parameter(s); natives are called as fn(arg) on ARM.
+  __m128 a1 = {};
   int v2;
   gameswf::Player::Self *v3;
   gameswf::Self *v4;
@@ -1199,14 +1205,14 @@ gameswf::RefCounted::Self * gameswf::ASMatrix::ctor(__m128 a1, int a2)
   {
     gameswf::RefCounted::addRef(v5);
     *(uint32_t *)(a2 + 4) = (uint32_t)(uintptr_t)(v5);
-    gameswf::ASMatrix::init(a1, a2);
+    gameswf::ASMatrix::init(a2);
     gameswf::ASValue::setObject(*(gameswf::ASValue::Self **)a2, v5);
     return (gameswf::RefCounted::Self *)gameswf::RefCounted::dropRef(v5);
   }
   else
   {
     *(uint32_t *)(a2 + 4) = 0;
-    gameswf::ASMatrix::init(a1, a2);
+    gameswf::ASMatrix::init(a2);
     return gameswf::ASValue::setObject(*(gameswf::ASValue::Self **)a2, nullptr);
   }
 }

@@ -22,7 +22,7 @@
 // [0x114fff0] (402 bytes) gameswf::ASModel3D::advance(float)
 // int gameswf::ASModel3D::advance(gameswf::ASModel3D *this, float a2);
 // [0x11508f0] (837 bytes) gameswf::ASModel3D::setTechnique(gameswf::FunctionCall const&)
-// int gameswf::ASModel3D::setTechnique(__m128d a1, int a2);
+// int gameswf::ASModel3D::setTechnique(int a2);
 // [0x1150c40] (584 bytes) gameswf::ASModel3D::addLight(gameswf::FunctionCall const&)
 // int gameswf::ASModel3D::addLight(int a1);
 // [0x11512a0] (512 bytes) gameswf::ASModel3D::load(gameswf::FunctionCall const&)

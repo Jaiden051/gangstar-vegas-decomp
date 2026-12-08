@@ -20370,7 +20370,7 @@ namespace gameswf {
     void getTransform(int a1);
     void getRGB(int a1);
     void setTransform(int a1);
-    void setRGB(__m128 a1, __m128 a2, __m128 a3, int a4);
+    void setRGB(int a4);
     gameswf::ASColor::Self * Construct(gameswf::Self **self, gameswf::Player::Self *a2, gameswf::Self ***a3);
     void ctor(int a1);
     bool is(gameswf::ASColor::Self *self, int a2);
@@ -20388,9 +20388,9 @@ namespace gameswf {
     void Destroy_ea11627b0(gameswf::RefCounted::Self **self);
   } // namespace ASColorMatrixFilter
   namespace ASColorTransform {
-    void init(__m128 a1, int a2);
+    void init(int a2);
     gameswf::ASColorTransform::Self * newOp(gameswf::ASColorTransform::Self *self);
-    gameswf::RefCounted::Self * ctor(__m128 a1, int a2);
+    gameswf::RefCounted::Self * ctor(int a2);
     int getMemberByName(gameswf::ASColorTransform::Self *self, const gameswf::StringI::Self *a2, gameswf::ASValue::Self *a3);
     int setMemberByName(__m128 a1, gameswf::ASColorTransform::Self *self, const gameswf::StringI::Self *a3, const gameswf::ASValue::Self *a4);
     bool is(gameswf::ASColorTransform::Self *self, int a2);
@@ -20697,12 +20697,12 @@ namespace gameswf {
     void transformPoint(int a1);
     void scale(uint32_t *a1);
     int rotate(uint32_t *a1);
-    int translate(__m128 a1, int a2);
+    int translate(int a2);
     void concat(int a1);
-    void init(__m128 a1, int a2);
+    void init(int a2);
     gameswf::ASMatrix::Self * Construct(gameswf::ASMatrix::Self *self, gameswf::Player::Self *a2, const gameswf::Matrix::Self *a3);
     gameswf::ASMatrix::Self * newOp(gameswf::ASMatrix::Self *self);
-    gameswf::RefCounted::Self * ctor(__m128 a1, int a2);
+    gameswf::RefCounted::Self * ctor(int a2);
     void clone(int a1);
     bool is(gameswf::ASMatrix::Self *self, int a2);
     void Destroy(gameswf::ASMatrix::Self *self);
@@ -20720,7 +20720,7 @@ namespace gameswf {
     float * setLightDiffuse(int a1);
     int setLightPosition(int a1);
     int advance(gameswf::ASModel3D::Self *self, float a2);
-    int setTechnique(__m128d a1, int a2);
+    int setTechnique(int a2);
     int addLight(int a1);
     int load(uint32_t *a1);
     gameswf::Self ** createClass(gameswf::ASModel3D::Self *self);
@@ -21078,11 +21078,11 @@ namespace gameswf {
     void Destroy_ea11480a0(gameswf::Self **self);
   } // namespace ASStyleSheet
   namespace ASTextField {
-    gameswf::RefCounted::Self * ctor(long double a1, gameswf::ASValue::Self **a2);
-    gameswf::EditTextCharacter::Self * newOp(long double a1, gameswf::ASTextField::Self *self);
+    gameswf::RefCounted::Self * ctor(gameswf::ASValue::Self **a2);
+    gameswf::EditTextCharacter::Self * newOp(gameswf::ASTextField::Self *self);
     void init();
-    void setTextFormat(long double a1, int a2);
-    char * appendText(long double a1, int a2);
+    void setTextFormat(int a2);
+    char * appendText(int a2);
     gameswf::RefCounted::Self * getCharBoundaries(int a1);
     char * getLineText(int a1);
     int getTextFormat(uint32_t *a1);
@@ -23092,7 +23092,7 @@ namespace gameswf {
   int define_enable_debugger_loader(gameswf::Self *self, gameswf::Stream::Self *a2);
   int frame_label_loader(gameswf::Self *self, gameswf::Stream::Self *a2, int a3, gameswf::MovieDefinitionSub::Self *a4, int a5);
   int define_scene_loader(gameswf::Self *self, gameswf::Stream::Self *a2, int a3);
-  int define_font_name(gameswf::Self *self, gameswf::Stream::Self *a2, int a3, gameswf::MovieDefinitionSub::Self *a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int16_t a12, int a13, int a14, gameswf::Self *a15, unsigned int a16, int a17, int a18, int a19, char a20, int a21, int a22, gameswf::Self *a23, int a24);
+  int define_font_name(gameswf::Self *self, gameswf::Stream::Self *a2, int a3);
   int button_character_loader(gameswf::Self *self, gameswf::Stream::Self *a2, gameswf::MovieDefinitionSub::Self *a3);
   int sprite_loader(gameswf::Self *self, gameswf::Stream::Self *a2, gameswf::MovieDefinitionSub::Self *a3);
   int define_font_loader(gameswf::Self *self, gameswf::Stream::Self *a2, gameswf::MovieDefinitionSub::Self *a3);
