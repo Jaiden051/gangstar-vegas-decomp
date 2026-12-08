@@ -4807,7 +4807,7 @@ gameswf::RefCounted::Self * gameswf::EditTextCharacter::appendImage(int a1, game
       &v90);
     v36 = *gameswf::s_render_handler;
     v132[7] = (uint32_t)(uintptr_t)(v127);
-    v11 = (gameswf::RefCounted::Self *)(*(int (**)(uint32_t *))(v36 + 8))((uint32_t *)(gameswf::s_render_handler));
+    v11 = (gameswf::RefCounted::Self *)(*(int (**)(uint32_t *, unsigned int *))(v36 + 8))((uint32_t *)(gameswf::s_render_handler), v127);
     sub_59CE50((int)(uintptr_t)(v132));
     sub_5ED480(&v131);
     sub_5ED480(&v90);
