@@ -5211,6 +5211,8 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 int gameswf::define_font_name(gameswf::Self *self, gameswf::Stream::Self *a2, int a3)
 {
+  // Parameters a12..a16 and a20..a24 were the local Strings v48/v49 (font name) and
+  // v53/v54 (copyright) that Hex-Rays mistook for stack parameters.
   int result;
   int v25;
   int v26;
@@ -5249,8 +5251,6 @@ int gameswf::define_font_name(gameswf::Self *self, gameswf::Stream::Self *a2, in
   typedef int _g4_t_v58;
   enum : size_t {
     _g4_s0 = 224u,
-  // Parameters a12..a16 and a20..a24 were the local Strings v48/v49 (font name) and
-  // v53/v54 (copyright) that Hex-Rays mistook for stack parameters.
     _g4_s1 = (8u + sizeof(_g4_t_v35)) > _g4_s0 ? (8u + sizeof(_g4_t_v35)) : _g4_s0,
     _g4_s2 = (12u + sizeof(_g4_t_v36)) > _g4_s1 ? (12u + sizeof(_g4_t_v36)) : _g4_s1,
     _g4_s3 = (16u + sizeof(_g4_t_v37)) > _g4_s2 ? (16u + sizeof(_g4_t_v37)) : _g4_s2,

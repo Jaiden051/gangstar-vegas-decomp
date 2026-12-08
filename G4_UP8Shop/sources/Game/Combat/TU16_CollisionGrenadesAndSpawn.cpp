@@ -34070,7 +34070,7 @@ int sub_90B670(int a1)
     sub_8E9360((int)(uintptr_t)(v21), v1, 1);
     v16 = 0;
     v15 = v21;
-    result = sub_98EFF0(v1);
+    result = sub_98EFF0(v1, (int)(uintptr_t)(v21), 0);  // x86 0x90b803: (this, &var_24, 0)
   }
   if ( *(int *)(v1 + 1972) <= 1 )
   {
@@ -50002,7 +50002,7 @@ LABEL_66:
   if ( byte_20D503C == 0 )
     v58 = &unk_20D5038;
   v245 = v189;
-  result = (int)(uintptr_t)(sub_804A70(v58));
+  result = (int)(uintptr_t)(sub_804A70((int)(uintptr_t)(v58), v189));  // x86 0x9264f5: [esp+4] = var_168
   v60 = v200;
   if ( v200 != nullptr )
   {

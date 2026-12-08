@@ -17606,7 +17606,7 @@ long double sub_AB48A0(int a1)
 // Function: sub_AB4920  (binary VA: 0xab4920)
 // Original: sub_AB4920
 // ----------------------------------------------------------------------------
-void sub_AB4920(long double a1, int a2, vox::EmitterHandle::Self *a3, int a4, int a5)
+void sub_AB4920(int a2, vox::EmitterHandle::Self *a3, int a4, int a5)
 {
   int v5;
   float v6; // xmm0_4
@@ -17624,8 +17624,8 @@ void sub_AB4920(long double a1, int a2, vox::EmitterHandle::Self *a3, int a4, in
   if ( *(uint8_t *)(a2 + 72) != 0 )
   {
     vox::VoxEngine::GetData((vox::VoxEngine::Self *)v8, *(vox::EmitterHandle::Self **)(a2 + 8));
-    vox::VoxEngine::GetDuration(*(vox::VoxEngine::Self **)(a2 + 8), (vox::DataHandle::Self *)v8);
-    v7 = a1;
+    // x86 keeps GetDuration's x87 result in st0 (Hex-Rays showed it as a phantom a1).
+    v7 = (float)vox::VoxEngine::GetDuration(*(vox::VoxEngine::Self **)(a2 + 8), (vox::DataHandle::Self *)v8);
     vox::DataHandle::Destroy((vox::DataHandle::Self *)v8);
     v5 = (int)(float)(fminf(*(float *)&a5 - *(float *)&a4, 1.0) * v7);
     if ( v5 > 0 )

@@ -12548,7 +12548,7 @@ LABEL_25:
 // Function: sub_8043D0  (binary VA: 0x8043d0)
 // Original: sub_8043D0
 // ----------------------------------------------------------------------------
-int * sub_8043D0(uint32_t *a1, int a2)
+int * sub_8043D0(uint32_t *a1, float a2)
 {
   int *v2;
   int *i;
@@ -12589,7 +12589,7 @@ int * sub_8043D0(uint32_t *a1, int a2)
         *(uint32_t *)(v4 + 4) = (uint16_t)glitch::core::detail::SIDedCollection_video_SShaderParameterDe_d5840b::getId(
                                                   *(glitch::core::detail::SIDedCollection<glitch::video::SShaderParameterDef::Self, unsigned short, false, glitch::video::detail::globalmaterialparametermanager::SPropeties::Self, glitch::video::detail::globalmaterialparametermanager::SValueTraits, 1> **)(v4 + 12),
                                                   *(const char **)v4);
-      *(float *)&v14 = ((long double (*)(uint32_t, int))*(uint32_t *)(**(uint32_t **)(v4 + 8) + 4))(
+      *(float *)&v14 = ((float (*)(uint32_t, float))*(uint32_t *)(**(uint32_t **)(v4 + 8) + 4))(
                          *(uint32_t *)(v4 + 8),
                          a2);
       glitch::video::detail::IMaterialParameters_video_CGlobalMaterialPar_81937e::setParameter_float_id_ca1afb(
@@ -12610,7 +12610,7 @@ int * sub_8043D0(uint32_t *a1, int a2)
         *(uint32_t *)(v7 + 4) = (uint16_t)glitch::core::detail::SIDedCollection_video_SShaderParameterDe_d5840b::getId(
                                                   *(glitch::core::detail::SIDedCollection<glitch::video::SShaderParameterDef::Self, unsigned short, false, glitch::video::detail::globalmaterialparametermanager::SPropeties::Self, glitch::video::detail::globalmaterialparametermanager::SValueTraits, 1> **)(v7 + 12),
                                                   *(const char **)v7);
-      (*(void (**)(int *))(**(uint32_t **)(v7 + 8) + 4))(v15);
+      (*(void (**)(int *, uint32_t, float))(**(uint32_t **)(v7 + 8) + 4))(v15, *(uint32_t *)(v7 + 8), a2);  // x86 0x804494: (sret, this, t)
       glitch::video::detail::IMaterialParameters_video_CGlobalMaterialPar_81937e::setParameter_vector2d_float_3d6e87(
         *(glitch::video::CGlobalMaterialParameterManager::Self **)(v7 + 12),
         *(uint16_t *)(v7 + 4),
@@ -12629,7 +12629,7 @@ int * sub_8043D0(uint32_t *a1, int a2)
         *(uint32_t *)(v10 + 4) = (uint16_t)glitch::core::detail::SIDedCollection_video_SShaderParameterDe_d5840b::getId(
                                                    *(glitch::core::detail::SIDedCollection<glitch::video::SShaderParameterDef::Self, unsigned short, false, glitch::video::detail::globalmaterialparametermanager::SPropeties::Self, glitch::video::detail::globalmaterialparametermanager::SValueTraits, 1> **)(v10 + 12),
                                                    *(const char **)v10);
-      (*(void (**)(int *))(**(uint32_t **)(v10 + 8) + 4))(v16);
+      (*(void (**)(int *, uint32_t, float))(**(uint32_t **)(v10 + 8) + 4))(v16, *(uint32_t *)(v10 + 8), a2);  // x86 0x80451c
       glitch::video::detail::IMaterialParameters_video_CGlobalMaterialPar_81937e::setParameter_vector3d_float_99bb32(
         *(glitch::video::CGlobalMaterialParameterManager::Self **)(v10 + 12),
         *(uint16_t *)(v10 + 4),
@@ -12648,7 +12648,7 @@ int * sub_8043D0(uint32_t *a1, int a2)
         *(uint32_t *)(v13 + 4) = (uint16_t)glitch::core::detail::SIDedCollection_video_SShaderParameterDe_d5840b::getId(
                                                    *(glitch::core::detail::SIDedCollection<glitch::video::SShaderParameterDef::Self, unsigned short, false, glitch::video::detail::globalmaterialparametermanager::SPropeties::Self, glitch::video::detail::globalmaterialparametermanager::SValueTraits, 1> **)(v13 + 12),
                                                    *(const char **)v13);
-      (*(void (**)(int *))(**(uint32_t **)(v13 + 8) + 4))(v17);
+      (*(void (**)(int *, uint32_t, float))(**(uint32_t **)(v13 + 8) + 4))(v17, *(uint32_t *)(v13 + 8), a2);  // x86 0x8045a4
       glitch::video::detail::IMaterialParameters_video_CGlobalMaterialPar_81937e::setParameter_vector4d_float_a8602d(
         *(glitch::video::CGlobalMaterialParameterManager::Self **)(v13 + 12),
         *(uint16_t *)(v13 + 4),
@@ -12889,7 +12889,7 @@ int sub_804A60(int a1)
 // Function: sub_804A70  (binary VA: 0x804a70)
 // Original: sub_804A70
 // ----------------------------------------------------------------------------
-int * sub_804A70(int a1, int a2)
+int * sub_804A70(int a1, float a2)
 {
   return sub_8043D0(*(uint32_t **)(a1 + 12), a2);
 }

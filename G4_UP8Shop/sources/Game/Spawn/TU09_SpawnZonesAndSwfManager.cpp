@@ -19212,8 +19212,9 @@ int (**sub_7307B0(long double a1, int a2))(int)
 // Function: sub_730D70  (binary VA: 0x730d70)
 // Original: sub_730D70
 // ----------------------------------------------------------------------------
-void sub_730D70(long double a1, uint32_t *a2)
+void sub_730D70(uint32_t *a2)
 {
+  long double a1 = 0;  // x86 keeps ASValue::toNumber's x87 result in st0
   uint32_t *v2;
   int v3;
   int v4; // xmm0_4
@@ -19258,7 +19259,7 @@ void sub_730D70(long double a1, uint32_t *a2)
   }
   else
   {
-    gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*v2 + 4 * (3 * v3 - 3)));
+    a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*v2 + 4 * (3 * v3 - 3)));
     v5 = (glf::Self *)gameswf::ASValue::toCStr((gameswf::ASValue::Self *)(*(uint32_t *)a2[3] + 12 * a2[5]));
     v6 = v5;
     if ( byte_20D4AB0 == 0 )
@@ -19292,7 +19293,7 @@ void sub_730D70(long double a1, uint32_t *a2)
       v11 = nullptr;
       if ( byte_20D4AC4 == 0 )
         v11 = (int *)(&dword_20D4AC0);
-      sub_AB4920(a1, (int)(uintptr_t)(v11), (vox::EmitterHandle::Self *)v14, 0, 1065353216);
+      sub_AB4920((int)(uintptr_t)(v11), (vox::EmitterHandle::Self *)v14, 0, 1065353216);
     }
   }
   vox::EmitterHandle::Destroy(v8);

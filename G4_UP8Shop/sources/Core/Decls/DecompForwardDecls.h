@@ -50645,7 +50645,7 @@ int sub_AB44F0(int a1, char *a2);
 long double sub_AB4650(float a1, float a2, float a3);
 void sub_AB46B0(int a1, vox::EmitterHandle::Self *a2, int a3, char a4);
 long double sub_AB48A0(int a1);
-void sub_AB4920(long double a1, int a2, vox::EmitterHandle::Self *a3, int a4, int a5);
+void sub_AB4920(int a2, vox::EmitterHandle::Self *a3, int a4, int a5);
 bool sub_AB4A00(int a1, int a2);
 uint32_t * sub_AB4A50(int a1, int a2);
 void sub_AB4BF0(int a1);
@@ -58166,7 +58166,7 @@ void sub_803930(int a1, char *a2, bool a3, char *a4);
 int sub_8039B0(void *a1, gameswf::CharacterHandle::Self *a2, char a3, char a4);
 int sub_804120(void *a1, gameswf::CharacterHandle::Self *a2, gameswf::Self *a3, void (*a4)(const gameswf::ASNativeEventState::Self *), char a5, int a6);
 int sub_804290(uint32_t *a1);
-int * sub_8043D0(uint32_t *a1, int a2);
+int * sub_8043D0(uint32_t *a1, float a2);
 int sub_804610(uint32_t *a1, int a2, int a3);
 int sub_804820(int a1, int a2);
 uint32_t * sub_804900(int a1);
@@ -58174,7 +58174,7 @@ int sub_804A00(int a1);
 int sub_804A10(int a1, int a2);
 int sub_804A50(int a1);
 int sub_804A60(int a1);
-int * sub_804A70(int a1, int a2);
+int * sub_804A70(int a1, float a2);
 int sub_804A80(uint32_t *a1);
 int sub_804B50(int a1);
 unsigned int sub_804C00(uint32_t *a1);
@@ -63655,7 +63655,7 @@ int sub_730230(int a1);
 int sub_730300(int a1);
 int sub_730390(gameswf::ASValue::Self **a1);
 int sub_7303D0(int a1);
-void sub_730D70(long double a1, uint32_t *a2);
+void sub_730D70(uint32_t *a2);
 int sub_731000(int a1);
 int sub_731260(gameswf::ASValue::Self **a1);
 int sub_7312E0(int a1);
@@ -68518,6 +68518,20 @@ int * sub_112C3A0(int **a1, char **a2, gameswf::ASValue::Self *a3);
 int * sub_112F730(int **a1, char **a2, gameswf::ASValue::Self *a3);
 void * sub_1136E90(int a1, size_t *a2, int a3, int a4);
 int sub_113AA60(long double a1, gameswf::ASNetStream::Self *a2);
+// Callbacks registered by address whose lift has a phantom x87 `long double a1`:
+// callers pass only the real arguments, so these thunks supply the dummy one.
+inline int g4_x87_sub_113AA60(gameswf::ASNetStream::Self *a2) { return sub_113AA60(0.0L, a2); }
+inline void g4_x87_sub_583500(int a2, int a3, int a4, int a5) { sub_583500(0.0L, a2, a3, a4, a5); }
+inline void g4_x87_sub_590390(int a2, int a3, int a4, int a5) { sub_590390(0.0L, a2, a3, a4, a5); }
+inline int g4_x87_sub_725F30(int a2) { return sub_725F30(0.0L, a2); }
+inline int * g4_x87_sub_73DFD0() { return sub_73DFD0(0.0L); }
+inline int g4_x87_sub_73E0B0() { return sub_73E0B0(0.0L); }
+inline int * g4_x87_sub_73E210() { return sub_73E210(0.0L); }
+inline int g4_x87_sub_75F020(int a2) { return sub_75F020(0.0L, a2); }
+inline int g4_x87_sub_760350(int a2) { return sub_760350(0.0L, a2); }
+inline int g4_x87_sub_79F8A0(int a2) { return sub_79F8A0(0.0L, a2); }
+inline int g4_x87_sub_79FBC0(int a2) { return sub_79FBC0(0.0L, a2); }
+inline int g4_x87_sub_BC0C10() { return sub_BC0C10(0.0L); }
 char * sub_1146880(gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> **a1, char *a2);
 char * sub_1147050(int a1, char *s);
 gameswf::Self ** sub_1149720();
@@ -95844,7 +95858,6 @@ template <typename A1, typename A2, typename A3, typename A4, typename A5, typen
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int sub_804610(A1 a1, A2 a2, A3 a3) { return ::sub_804610(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int sub_804820(A1 a1, A2 a2) { return ::sub_804820(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_804A00(A1 a1) { return ::sub_804A00(g4_arg_cast<int>(a1)); }
-template <typename A1> inline int * sub_804A70(A1 a1) { return ::sub_804A70(g4_arg_cast<int>(a1), g4_arg_cast<int>(0)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline void sub_8051E0(A1 a1, A2 a2, A3 a3) { ::sub_8051E0(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline const char * sub_8053C0(A1 a1, A2 a2) { return ::sub_8053C0(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int sub_805440(A1 a1, A2 a2, A3 a3) { return ::sub_805440(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }

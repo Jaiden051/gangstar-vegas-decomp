@@ -890,7 +890,7 @@
 // [0xab48a0] (120 bytes) sub_AB48A0
 // long double sub_AB48A0(int a1);
 // [0xab4920] (218 bytes) sub_AB4920
-// void sub_AB4920(long double a1, int a2, vox::EmitterHandle *a3, int a4, int a5);
+// void sub_AB4920(int a2, vox::EmitterHandle *a3, int a4, int a5);
 // [0xab4a00] (76 bytes) sub_AB4A00
 // bool sub_AB4A00(int a1, int a2);
 // [0xab4a50] (401 bytes) sub_AB4A50

@@ -567,7 +567,8 @@ LABEL_33:
     if ( (uint32_t)v3 != 0 )
     {
       v29 = *(gameswf::timer::Self **)(*((uint32_t *)self + 4) + 4 * HIDWORD(v3));
-      LODWORD(v3) = (*(int (**)(uint32_t))(*(uint32_t *)v3 + 72))((uint32_t)(uintptr_t)(v3));
+      // x86 0x10b6567 passes the current GC generation ([esi+64h]) as clearRefs' second argument.
+      LODWORD(v3) = (*(int (**)(uint32_t, uint32_t))(*(uint32_t *)v3 + 72))((uint32_t)(uintptr_t)(v3), *((uint32_t *)self + 25));
       HIDWORD(v3) = *((uint32_t *)self + 27);
     }
     --HIDWORD(v3);

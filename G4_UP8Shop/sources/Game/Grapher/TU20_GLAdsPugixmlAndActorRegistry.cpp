@@ -42811,7 +42811,7 @@ size_t sub_BA1020(uint32_t *a1)
   a1[77] = 0;
   sub_BA0740((int)(uintptr_t)(a1), "SocialEvent: Search Events", (int)(uintptr_t)(sub_B6BB20), 0);
   a1[79] = 0;
-  sub_BA0740((int)(uintptr_t)(a1), "Skip tutorial", (int)(uintptr_t)(sub_BC0C10), 0);
+  sub_BA0740((int)(uintptr_t)(a1), "Skip tutorial", (int)(uintptr_t)(g4_x87_sub_BC0C10), 0);
   a1[80] = 0;
   sub_BA0740((int)(uintptr_t)(a1), "Finish All Owned Disticts Time", (int)(uintptr_t)(sub_B66EB0), 0);
   a1[81] = 0;

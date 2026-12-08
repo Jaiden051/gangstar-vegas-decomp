@@ -12541,7 +12541,7 @@ int sub_5B5B50(int a1, int a2)
         if ( v8 >= 0 && v8 < (unsigned int)dword_20D7EA0 )
         {
           v10 = v4;
-          sub_91D250(v13);
+          sub_91D250((int)(uintptr_t)(v13), *(uint32_t *)(*(uint32_t *)(v3 + 16) + 4 * v8) + 4);  // x86 0x5b5bee
           v9 = true;
           if ( v13[44] == 0 && v13[45] == 0 )
           {

@@ -785,7 +785,7 @@ int gameswf::ASNetStream::play(gameswf::Player::Self **self, char *s)
     glf::Thread::Thread((glf::Thread::Self *)(v21 + 1), glf::SR_ThreadSizeFix == 0 ? 0x4000 : 0x10000);
     v21[9] = (uint32_t)(uintptr_t)(self);
     v21[1] = ((uint32_t)(uintptr_t)&off_2090070);
-    v21[8] = (uint32_t)(uintptr_t)(sub_113AA60);
+    v21[8] = (uint32_t)(uintptr_t)(g4_x87_sub_113AA60);
     glf::Thread::Start((glf::Thread::Self *)(v21 + 1), (glf::Runnable::Self *)v21, 0);
     *(self + 27) = (gameswf::Player::Self *)v21;
   }

@@ -17014,13 +17014,13 @@ int sub_78DC40(int a1, int a2)
   gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v37, (int)(uintptr_t)(sub_743740));
   sub_59CE50((int)(uintptr_t)(v37));
   sub_776320((gameswf::String::Self *)v38, (gameswf::Self *)"restartMission");
-  gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v38, (int)(uintptr_t)(sub_73DFD0));
+  gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v38, (int)(uintptr_t)(g4_x87_sub_73DFD0));
   sub_59CE50((int)(uintptr_t)(v38));
   sub_776320((gameswf::String::Self *)v39, (gameswf::Self *)"abortMission");
-  gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v39, (int)(uintptr_t)(sub_73E210));
+  gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v39, (int)(uintptr_t)(g4_x87_sub_73E210));
   sub_59CE50((int)(uintptr_t)(v39));
   sub_776320((gameswf::String::Self *)v40, (gameswf::Self *)"abortMissionAndStayInMenu");
-  gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v40, (int)(uintptr_t)(sub_73E0B0));
+  gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v40, (int)(uintptr_t)(g4_x87_sub_73E0B0));
   sub_59CE50((int)(uintptr_t)(v40));
   sub_776320((gameswf::String::Self *)v41, (gameswf::Self *)"skipMission");
   gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v41, (int)(uintptr_t)(sub_754540));
@@ -17782,7 +17782,7 @@ int sub_78DC40(int a1, int a2)
   gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v293, (int)(uintptr_t)(sub_74BCC0));
   sub_59CE50((int)(uintptr_t)(v293));
   sub_776320((gameswf::String::Self *)v294, (gameswf::Self *)"getInAppDetails");
-  gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v294, (int)(uintptr_t)(sub_760350));
+  gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v294, (int)(uintptr_t)(g4_x87_sub_760350));
   sub_59CE50((int)(uintptr_t)(v294));
   sub_776320((gameswf::String::Self *)v295, (gameswf::Self *)"getInAppPromo");
   gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v295, (int)(uintptr_t)(sub_74F910));
@@ -17800,7 +17800,7 @@ int sub_78DC40(int a1, int a2)
   gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v299, (int)(uintptr_t)(sub_72EF00));
   sub_59CE50((int)(uintptr_t)(v299));
   sub_776320((gameswf::String::Self *)v300, (gameswf::Self *)"getInAppDetailsWithBilling");
-  gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v300, (int)(uintptr_t)(sub_75F020));
+  gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v300, (int)(uintptr_t)(g4_x87_sub_75F020));
   sub_59CE50((int)(uintptr_t)(v300));
   sub_776320((gameswf::String::Self *)v301, (gameswf::Self *)"setDaytime");
   gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v301, (int)(uintptr_t)(sub_732410));
@@ -18034,7 +18034,7 @@ int sub_78DC40(int a1, int a2)
   gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v377, (int)(uintptr_t)(sub_725FD0));
   sub_59CE50((int)(uintptr_t)(v377));
   sub_776320((gameswf::String::Self *)v378, (gameswf::Self *)"showKeyboard");
-  gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v378, (int)(uintptr_t)(sub_725F30));
+  gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v378, (int)(uintptr_t)(g4_x87_sub_725F30));
   sub_59CE50((int)(uintptr_t)(v378));
   sub_776320((gameswf::String::Self *)v379, (gameswf::Self *)"hideKeyboard");
   gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v379, (int)(uintptr_t)(sub_725FB0));
@@ -28234,13 +28234,13 @@ void sub_7A32E0(int a1, const gameswf::String::Self *a2, char a3)
     sub_793880(v16, v3);
     v13 = (gameswf::Self *)off_20BBB48[0];
     v6 = (int)(uintptr_t)(sub_59D9B0());
-    sub_7933D0(v6, v13, (int)(uintptr_t)(sub_79FBC0), (int)(uintptr_t)(v3), (int)(uintptr_t)("stage"), 0);
+    sub_7933D0(v6, v13, (int)(uintptr_t)(g4_x87_sub_79FBC0), (int)(uintptr_t)(v3), (int)(uintptr_t)("stage"), 0);
     v14 = (gameswf::Self *)off_20BBB3C[0];
     v7 = (int)(uintptr_t)(sub_59D9B0());
-    sub_7933D0(v7, v14, (int)(uintptr_t)(sub_79FBC0), (int)(uintptr_t)(v3), (int)(uintptr_t)("stage"), 0);
+    sub_7933D0(v7, v14, (int)(uintptr_t)(g4_x87_sub_79FBC0), (int)(uintptr_t)(v3), (int)(uintptr_t)("stage"), 0);
     v12 = (gameswf::Self *)off_20BBB44[0];
     v8 = (int)(uintptr_t)(sub_59D9B0());
-    sub_7933D0(v8, v12, (int)(uintptr_t)(sub_79F8A0), (int)(uintptr_t)(v3), (int)(uintptr_t)("stage"), 0);
+    sub_7933D0(v8, v12, (int)(uintptr_t)(g4_x87_sub_79F8A0), (int)(uintptr_t)(v3), (int)(uintptr_t)("stage"), 0);
     if ( v15 != 0 )
       sub_7933D0(v16, (gameswf::Self *)off_20BB9B0[0], (int)(uintptr_t)(sub_7DD0B0), (int)(uintptr_t)(v3), (int)(uintptr_t)("stage"), 0);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)&v24);
@@ -71116,7 +71116,7 @@ LABEL_54:
       v16 = nullptr;
       if ( byte_20D503C == 0 )
         v16 = &unk_20D5038;
-      sub_804A70(v16);
+      sub_804A70((int)(uintptr_t)(v16), (float)(int64_t)qword_20D554C);  // x86 0x7db641: fild qword_20D554C
       v17 = sub_548620();
       if ( sub_BDED20(v17 + 40) != 0 )
       {

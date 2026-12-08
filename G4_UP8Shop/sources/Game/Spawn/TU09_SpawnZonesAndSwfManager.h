@@ -748,7 +748,7 @@
 // [0x7307b0] (1471 bytes) sub_7307B0
 // int (**sub_7307B0(long double a1, int a2))(int);
 // [0x730d70] (647 bytes) sub_730D70
-// void sub_730D70(long double a1, uint32_t *a2);
+// void sub_730D70(uint32_t *a2);
 // [0x731000] (289 bytes) sub_731000
 // int sub_731000(int a1);
 // [0x731130] (289 bytes) sub_731130

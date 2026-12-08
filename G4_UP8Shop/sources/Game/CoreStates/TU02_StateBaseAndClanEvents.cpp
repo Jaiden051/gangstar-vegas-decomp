@@ -12201,7 +12201,7 @@ int sub_55E320(int a1)
          0,
          0,
          1,
-         (int)(uintptr_t)(sub_590390),
+         (int)(uintptr_t)(g4_x87_sub_590390),
          a1);
   g4_std::string::Destroy((char *)v11 + 1);
   *(uint8_t *)(a1 + 512) = v5 == 0;
@@ -12267,7 +12267,7 @@ void sub_55E4E0(int a1, int a2)
   {
     v2 = *(uint32_t *)(a1 + 28);
     Instance = gaia::Gaia::GetInstance(v4);
-    gaia::Gaia_Hermes::DeleteMessage(*(gaia::Gaia::Self **)(Instance + 572), v2, 3, a2, 1, (int)(uintptr_t)(sub_583500), a1);
+    gaia::Gaia_Hermes::DeleteMessage(*(gaia::Gaia::Self **)(Instance + 572), v2, 3, a2, 1, (int)(uintptr_t)(g4_x87_sub_583500), a1);
   }
 }
 
@@ -12810,7 +12810,7 @@ unsigned int sub_55EE80(int a1, int *a2)
         *(uint32_t *)(a1 + 28),
         v7,
         1,
-        (int)(uintptr_t)(sub_583500),
+        (int)(uintptr_t)(g4_x87_sub_583500),
         a1);
       v3 = *a2;
       Instance = v8;
@@ -12850,7 +12850,7 @@ unsigned int sub_55EF20(int a1, int *a2)
         *(uint32_t *)(a1 + 28),
         v7,
         1,
-        (int)(uintptr_t)(sub_583500),
+        (int)(uintptr_t)(g4_x87_sub_583500),
         a1);
       v3 = *a2;
       Instance = v8;
@@ -12922,7 +12922,7 @@ unsigned int sub_55EFC0(int a1, uint32_t *a2)
         (int)(uintptr_t)(v13),
         (int)(uintptr_t)(&v12),
         1,
-        (int)(uintptr_t)(sub_583500),
+        (int)(uintptr_t)(g4_x87_sub_583500),
         a1);
       g4_std::string::Destroy(v13);
       g4_std::string::Destroy(&v12);
@@ -12976,7 +12976,7 @@ int sub_55F0E0(int a1, int a2, int a3)
          (int)(uintptr_t)(&v9),
          (int)(uintptr_t)(v10),
          1,
-         (int)(uintptr_t)(sub_583500),
+         (int)(uintptr_t)(g4_x87_sub_583500),
          a1);
   g4_std::string::Destroy(&v9);
   g4_std::string::Destroy(v10);
@@ -32023,7 +32023,7 @@ int sub_57ABC0(gaia::Gaia::Self *a1)
                (int)(uintptr_t)(&unk_20D40BC),
                (int)(uintptr_t)(a1) + 516,
                1,
-               (int)(uintptr_t)(sub_583500),
+               (int)(uintptr_t)(g4_x87_sub_583500),
                (int)(uintptr_t)(a1));
     if ( result != 0 )
       return sub_55E410(a1, 38, 0, result);
@@ -32058,7 +32058,7 @@ int sub_57ACA0(gaia::Gaia::Self *a1, int a2)
                -1,
                -1,
                1,
-               (int)(uintptr_t)(sub_583500),
+               (int)(uintptr_t)(g4_x87_sub_583500),
                (int)(uintptr_t)(a1));
     if ( result != 0 )
       return sub_55E410(a1, 37, 0, result);
@@ -35570,7 +35570,7 @@ int sub_580560(uint32_t *a1)
                        (int)(uintptr_t)(&v13) + 1,
                        (int)(uintptr_t)(a1 + 94),
                        1,
-                       (int)(uintptr_t)(sub_583500),
+                       (int)(uintptr_t)(g4_x87_sub_583500),
                        (int)(uintptr_t)(a1));
     g4_std::string::Destroy((char *)&v13 + 1);
     if ( ClustersByUser != 0 )
@@ -35617,7 +35617,7 @@ int sub_580730(uint32_t *a1)
                a1[7],
                (int)(uintptr_t)(a1 + 91),
                1,
-               (int)(uintptr_t)(sub_583500),
+               (int)(uintptr_t)(g4_x87_sub_583500),
                (int)(uintptr_t)(a1));
     if ( result != 0 )
       return sub_55E410(a1, 35, 0, result);
@@ -35683,7 +35683,7 @@ int sub_580920(int a1)
                *(gaia::Gaia_Hestia::Self **)(Instance + 588),
                *(uint32_t *)(a1 + 60),
                1,
-               (int)(uintptr_t)(sub_583500),
+               (int)(uintptr_t)(g4_x87_sub_583500),
                a1);
     if ( result != -44 && result != 0 )
       return sub_55E410((uint32_t *)a1, 33, 0, result);
@@ -35711,7 +35711,7 @@ int sub_580A10(gaia::Gaia::Self *a1, int a2)
                a2,
                (int)(uintptr_t)(sub_5667C0),
                1,
-               (int)(uintptr_t)(sub_583500),
+               (int)(uintptr_t)(g4_x87_sub_583500),
                (int)(uintptr_t)(a1));
     if ( result != 0 )
       return sub_55E410(a1, 32, 0, result);
@@ -35747,7 +35747,7 @@ int sub_580AD0(int a1, int a2)
                a2,
                *(uint32_t *)(a1 + 48),
                1,
-               (int)(uintptr_t)(sub_583500),
+               (int)(uintptr_t)(g4_x87_sub_583500),
                a1);
     if ( result != 0 )
       return sub_55E410((uint32_t *)a1, 31, 0, result);
@@ -35997,7 +35997,7 @@ int sub_5810D0(gaia::Gaia::Self *a1, int a2, int a3, int a4)
                a4,
                a4 + 4,
                1,
-               (int)(uintptr_t)(sub_583500),
+               (int)(uintptr_t)(g4_x87_sub_583500),
                (int)(uintptr_t)(a1));
     if ( result != 0 )
       return sub_55E410(a1, 13, 0, result);
@@ -36054,7 +36054,7 @@ int sub_5811D0(int a1, int a2)
                 (int)(uintptr_t)(&v8),
                 (int)(uintptr_t)(v9),
                 1,
-                (int)(uintptr_t)(sub_583500),
+                (int)(uintptr_t)(g4_x87_sub_583500),
                 a1);
     g4_std::string::Destroy(&v8);
     g4_std::string::Destroy(v9);
@@ -36109,7 +36109,7 @@ int sub_581310(int a1, int a2)
            a2 + 4,
            (int)(uintptr_t)(v7) + 1,
            1,
-           (int)(uintptr_t)(sub_583500),
+           (int)(uintptr_t)(g4_x87_sub_583500),
            a1);
     g4_std::string::Destroy((char *)v7 + 1);
     result = v6;
@@ -36159,7 +36159,7 @@ int sub_581430(int a1, int a2, int a3, int a4)
              a3,
              a4,
              1,
-             (int)(uintptr_t)(sub_583500),
+             (int)(uintptr_t)(g4_x87_sub_583500),
              a1);
   if ( result != 0 )
     return sub_55E410((uint32_t *)a1, 9, 0, result);
@@ -36296,7 +36296,7 @@ int sub_5816D0(gaia::Gaia::Self *a1, int a2, int a3, int a4)
                v4,
                a4,
                1,
-               (int)(uintptr_t)(sub_583500),
+               (int)(uintptr_t)(g4_x87_sub_583500),
                (int)(uintptr_t)(a1));
     if ( result != 0 )
       return sub_55E410(a1, 8, 0, result);
@@ -36378,7 +36378,7 @@ int sub_5817D0(int a1, int a2)
            0,
            0,
            1,
-           (int)(uintptr_t)(sub_583500),
+           (int)(uintptr_t)(g4_x87_sub_583500),
            a1);
     g4_std::string::Destroy(&v12);
     g4_std::string::Destroy(v13);
@@ -36629,7 +36629,7 @@ int sub_581D90(gaia::Gaia::Self *a1, int a2, int a3, int a4, int a5)
                   v9,
                   (int)(uintptr_t)(v10),
                   1,
-                  (int)(uintptr_t)(sub_583500),
+                  (int)(uintptr_t)(g4_x87_sub_583500),
                   (int)(uintptr_t)(a1))) != 0) )
     {
       sub_55E410(a1, 11, 0, v6);
@@ -36747,7 +36747,7 @@ int sub_582170(gaia::Gaia::Self *a1, char a2)
                     -1,
                     -1,
                     1,
-                    (int)(uintptr_t)(sub_583500),
+                    (int)(uintptr_t)(g4_x87_sub_583500),
                     (int)(uintptr_t)(a1))) != 0) )
       {
         sub_55E410(a1, 37, 0, v3);
@@ -36778,7 +36778,7 @@ int sub_5822C0(uint32_t *a1)
                5,
                (int)(uintptr_t)(sub_5667C0),
                1,
-               (int)(uintptr_t)(sub_583500),
+               (int)(uintptr_t)(g4_x87_sub_583500),
                (int)(uintptr_t)(a1));
     if ( result != 0 )
       return sub_55E410(a1, 32, 0, result);
@@ -37381,7 +37381,7 @@ int sub_583140(uint32_t *a1)
             (int)(uintptr_t)(a1 + 48),
             v7[12],
             1,
-            (int)(uintptr_t)(sub_583500),
+            (int)(uintptr_t)(g4_x87_sub_583500),
             (int)(uintptr_t)(v7));
     if ( v11 != 0 )
       sub_55E410(v7, 31, 0, v11);
@@ -37451,7 +37451,7 @@ void sub_583310(gaia::Gaia::Self *a1)
                            (int)(uintptr_t)(&unk_20D40BC),
                            (int)(uintptr_t)(a1) + 516,
                            1,
-                           (int)(uintptr_t)(sub_583500),
+                           (int)(uintptr_t)(g4_x87_sub_583500),
                            (int)(uintptr_t)(a1))) != 0) )
       {
         sub_55E410(a1, 38, 0, AssetETag);
@@ -38042,7 +38042,7 @@ int sub_5840F0(gaia::Gaia::Self **a1, int a2, int a3, int a4)
                v5,
                v6,
                1,
-               (int)(uintptr_t)(sub_583500),
+               (int)(uintptr_t)(g4_x87_sub_583500),
                (int)(uintptr_t)(v4));
     if ( result != 0 )
       return sub_55E410(v4, 9, 0, result);
