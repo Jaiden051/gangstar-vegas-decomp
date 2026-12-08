@@ -2385,7 +2385,11 @@ gameswf::Self * gameswf::ASEnvironment::loadFile(gameswf::ASObject::Self **self,
         v84 = 0;
         v85 = 0;
         v15 = *(uint32_t *)gameswf::getHostInterface();
-        (*(void (**)(unsigned int *))(v15 + 16))(&v79);
+        (*(void (**)(unsigned int *, int, const char *, int *))(v15 + 16))(
+          &v79,
+          gameswf::getHostInterface(),
+          LOBYTE(v86[0]) == 0xFF ? (const char *)v87 : (const char *)v86 + 1,
+          (int *)&v82);
         if ( v79 == 0 )
         {
           v38 = v3[53];
