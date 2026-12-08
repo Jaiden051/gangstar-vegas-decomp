@@ -858,7 +858,10 @@ int gameswf::ASLoader::loadComplete(gameswf::RefCounted::Self **a1, uint32_t *a2
       v19,
       (uint32_t *)(gameswf::s_render_handler),
       a2);
-    v6 = (gameswf::BitmapInfo::Self *)G4_VCALL<int>(*v12, 8);
+    // x86 0x115e576: s_render_handler->vtbl[8](s_render_handler, &image)
+    v6 = (gameswf::BitmapInfo::Self *)(*(int (**)(uint32_t *, uint8_t *))(*gameswf::s_render_handler + 8))(
+      (uint32_t *)(gameswf::s_render_handler),
+      v19);
     gameswf::ASBitmapData::setBitmapInfo(v5, v6);
     gameswf::ASBitmap::setBitmapData(v3, v5);
     a1[70] = v3;

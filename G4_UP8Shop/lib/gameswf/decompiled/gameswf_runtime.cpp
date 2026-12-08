@@ -11587,7 +11587,7 @@ int gameswf::standardMethodMapInit()
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v79);
   v80[0] = 0;
   v80[1] = 0;
-  gameswf::ASValue::setASCppFunction((gameswf::ASValue::Self *)v80, (int)(uintptr_t)((int (*)(gameswf::ASArray::Self *, gameswf::ASValue::Self *))gameswf::ASArray::pop));
+  gameswf::ASValue::setASCppFunction((gameswf::ASValue::Self *)v80, (int)(uintptr_t)((int (*)(gameswf::ASValue::Self **))gameswf::ASArray::pop));
   sub_776320((gameswf::String::Self *)v156, (gameswf::Self *)&off_1B29C43);
   gameswf::hash_gameswf_StringI_gameswf_636a21::add(
     v6,

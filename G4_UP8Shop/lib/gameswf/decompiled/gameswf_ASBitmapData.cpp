@@ -88,7 +88,7 @@ gameswf::Self ** gameswf::ASBitmapData::createClass(gameswf::ASBitmapData::Self 
   sub_776320((gameswf::String::Self *)v6, (gameswf::Self *)"BitmapData");
   v3[0] = 0;
   v3[1] = 0;
-  gameswf::ASValue::setASCppFunction((gameswf::ASValue::Self *)v3, (int)(uintptr_t)((int (*)(gameswf::ASBitmapData::Self *, int, int, bool, int, int, int, int, int, int, int, int, ...))gameswf::ASBitmapData::init));
+  gameswf::ASValue::setASCppFunction((gameswf::ASValue::Self *)v3, (int)(uintptr_t)((int (*)(int))gameswf::ASBitmapData::init));
   v1 = (gameswf::Self **)opNew(0x8Cu);
   gameswf::ASClass::Construct(
     v1,
