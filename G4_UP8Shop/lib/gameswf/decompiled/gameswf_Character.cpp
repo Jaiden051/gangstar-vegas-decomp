@@ -254,319 +254,43 @@ gameswf::Character::Self * gameswf::Character::getHandle(gameswf::Character::Sel
 // Function: gameswf::Character::getBound  (binary VA: 0x107bfb0)
 // Original: gameswf::Character::getBound
 // ----------------------------------------------------------------------------
-int gameswf::Character::getBound(gameswf::Character::Self *self, gameswf::Rect::Self *a2, int a3, int a4, int a5, float a6, float a7, float a8, float a9, float a10, float a11, float a12, float a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, float a32, float a33, float a34, float a35, float a36, float a37, float a38, float a39, float a40, float a41, float a42, float a43, float a44, float a45, float a46, float a47, float a48, float a49, float a50, float a51, float a52, float a53, float a54, float a55)
+int gameswf::Character::getBound(gameswf::Character::Self *self, gameswf::Rect::Self *a2)
 {
-  int v55;
-  int result;
-  int v57;
-  float v58; // xmm0_4
-  float v59; // xmm1_4
-  float v60; // xmm2_4
-  float v61; // xmm3_4
-  float v62; // xmm4_4
-  float v63; // xmm5_4
-  gameswf::Root::Self *Root;
-  float v65; // xmm1_4
-  float v66; // xmm2_4
-  float v67; // xmm0_4
-  float v68; // xmm1_4
-  float v69; // xmm2_4
-  float v70; // xmm0_4
-  gameswf::Root::Self *v71;
-  float v72; // xmm1_4
-  float v73; // xmm2_4
-  float v74; // xmm0_4
-  float v75; // xmm1_4
-  float v76; // xmm2_4
-  float v77; // xmm0_4
-  gameswf::Root::Self *v78;
-  float v79; // xmm1_4
-  float v80; // xmm2_4
-  float v81; // xmm0_4
-  float v82; // xmm1_4
-  float v83; // xmm2_4
-  float v84; // xmm0_4
-  gameswf::Root::Self *v85;
-  float v86; // xmm1_4
-  float v87; // xmm2_4
-  float v88; // xmm0_4
-  float v89; // xmm1_4
-  float v90; // xmm2_4
-  float v91; // xmm0_4
-  gameswf::Root::Self *v92;
-  float v93; // xmm1_4
-  float v94; // xmm2_4
-  float v95; // xmm0_4
-  float v96; // xmm1_4
-  float v97; // xmm2_4
-  float v98; // xmm0_4
-  gameswf::Root::Self *v99;
-  float v100; // xmm1_4
-  float v101; // xmm2_4
-  float v102; // xmm0_4
-  float v103; // xmm1_4
-  float v104; // xmm2_4
-  float v105; // xmm0_4
-  gameswf::Root::Self *v106;
-  float v107; // xmm1_4
-  float v108; // xmm2_4
-  float v109; // xmm0_4
-  float v110; // xmm1_4
-  float v111; // xmm2_4
-  float v112; // xmm0_4
-  gameswf::Root::Self *v113;
-  float v114; // xmm0_4
-  float v115; // xmm1_4
-  float v116; // xmm2_4
-  float v117; // xmm0_4
-  typedef int _g4_t_v118;
-  typedef int _g4_t_v119;
-  typedef int _g4_t_v120;
-  typedef int _g4_t_v121;
-  typedef int _g4_t_v122;
-  typedef int _g4_t_v123;
-  typedef int _g4_t_v124;
-  typedef int _g4_t_v125;
-  typedef int _g4_t_v126;
-  typedef int _g4_t_v127;
-  typedef int _g4_t_v128;
-  typedef int _g4_t_v129;
-  typedef int _g4_t_v130;
-  typedef int _g4_t_v131;
-  typedef int _g4_t_v132;
-  typedef int _g4_t_v133;
-  typedef int _g4_t_v134;
-  typedef int _g4_t_v135;
-  typedef uint32_t _g4_t_v136[40];
-  enum : size_t {
-    _g4_s0 = 320u,
-    _g4_s1 = (8u + sizeof(_g4_t_v118)) > _g4_s0 ? (8u + sizeof(_g4_t_v118)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v119)) > _g4_s1 ? (12u + sizeof(_g4_t_v119)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v120)) > _g4_s2 ? (16u + sizeof(_g4_t_v120)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v121)) > _g4_s3 ? (20u + sizeof(_g4_t_v121)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v122)) > _g4_s4 ? (24u + sizeof(_g4_t_v122)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v123)) > _g4_s5 ? (28u + sizeof(_g4_t_v123)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v124)) > _g4_s6 ? (32u + sizeof(_g4_t_v124)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v125)) > _g4_s7 ? (36u + sizeof(_g4_t_v125)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v126)) > _g4_s8 ? (40u + sizeof(_g4_t_v126)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v127)) > _g4_s9 ? (44u + sizeof(_g4_t_v127)) : _g4_s9,
-    _g4_s11 = (48u + sizeof(_g4_t_v128)) > _g4_s10 ? (48u + sizeof(_g4_t_v128)) : _g4_s10,
-    _g4_s12 = (52u + sizeof(_g4_t_v129)) > _g4_s11 ? (52u + sizeof(_g4_t_v129)) : _g4_s11,
-    _g4_s13 = (56u + sizeof(_g4_t_v130)) > _g4_s12 ? (56u + sizeof(_g4_t_v130)) : _g4_s12,
-    _g4_s14 = (60u + sizeof(_g4_t_v131)) > _g4_s13 ? (60u + sizeof(_g4_t_v131)) : _g4_s13,
-    _g4_s15 = (64u + sizeof(_g4_t_v132)) > _g4_s14 ? (64u + sizeof(_g4_t_v132)) : _g4_s14,
-    _g4_s16 = (68u + sizeof(_g4_t_v133)) > _g4_s15 ? (68u + sizeof(_g4_t_v133)) : _g4_s15,
-    _g4_s17 = (72u + sizeof(_g4_t_v134)) > _g4_s16 ? (72u + sizeof(_g4_t_v134)) : _g4_s16,
-    _g4_s18 = (76u + sizeof(_g4_t_v135)) > _g4_s17 ? (76u + sizeof(_g4_t_v135)) : _g4_s17,
-    _g4_s19 = (80u + sizeof(_g4_t_v136)) > _g4_s18 ? (80u + sizeof(_g4_t_v136)) : _g4_s18
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s19];
-  _g4_t_v118 &v118 = *reinterpret_cast<_g4_t_v118 *>(_g4_sf + 8u);
-  _g4_t_v119 &v119 = *reinterpret_cast<_g4_t_v119 *>(_g4_sf + 12u);
-  _g4_t_v120 &v120 = *reinterpret_cast<_g4_t_v120 *>(_g4_sf + 16u);
-  _g4_t_v121 &v121 = *reinterpret_cast<_g4_t_v121 *>(_g4_sf + 20u);
-  _g4_t_v122 &v122 = *reinterpret_cast<_g4_t_v122 *>(_g4_sf + 24u);
-  _g4_t_v123 &v123 = *reinterpret_cast<_g4_t_v123 *>(_g4_sf + 28u);
-  _g4_t_v124 &v124 = *reinterpret_cast<_g4_t_v124 *>(_g4_sf + 32u);
-  _g4_t_v125 &v125 = *reinterpret_cast<_g4_t_v125 *>(_g4_sf + 36u);
-  _g4_t_v126 &v126 = *reinterpret_cast<_g4_t_v126 *>(_g4_sf + 40u);
-  _g4_t_v127 &v127 = *reinterpret_cast<_g4_t_v127 *>(_g4_sf + 44u);
-  _g4_t_v128 &v128 = *reinterpret_cast<_g4_t_v128 *>(_g4_sf + 48u);
-  _g4_t_v129 &v129 = *reinterpret_cast<_g4_t_v129 *>(_g4_sf + 52u);
-  _g4_t_v130 &v130 = *reinterpret_cast<_g4_t_v130 *>(_g4_sf + 56u);
-  _g4_t_v131 &v131 = *reinterpret_cast<_g4_t_v131 *>(_g4_sf + 60u);
-  _g4_t_v132 &v132 = *reinterpret_cast<_g4_t_v132 *>(_g4_sf + 64u);
-  _g4_t_v133 &v133 = *reinterpret_cast<_g4_t_v133 *>(_g4_sf + 68u);
-  _g4_t_v134 &v134 = *reinterpret_cast<_g4_t_v134 *>(_g4_sf + 72u);
-  _g4_t_v135 &v135 = *reinterpret_cast<_g4_t_v135 *>(_g4_sf + 76u);
-  _g4_t_v136 &v136 = *reinterpret_cast<_g4_t_v136 *>(_g4_sf + 80u);
+  // Hand-written from the x86 disassembly. Hex-Rays turned the 0xF0-byte frame into 53 fake
+  // stack parameters and passed the Rect (instead of this) to ASObject::getRoot.
+  float *rect = (float *)a2;  // Rect: xmin, xmax, ymin, ymax
+  uint32_t node = *((uint32_t *)self + 19);
+  if ( node == 0 || *(uint8_t *)(uintptr_t)(node + 96) == 0 )
+    return G4_VCALL<int>(self, 296, a2);  // 2D: getBoundInternal-style virtual
 
-  v55 = *((uint32_t *)self + 19);
-  if ( v55 == 0 || *(uint8_t *)(v55 + 96) == 0 )
-    return G4_VCALL<int>(self, 296, a2, v118, v119, v120, v121, v122, v123, v124, v125, v126, v127, v128, v129, v130, v131, v132, v133, v134, v135, v136[0], v136[1], v136[2], v136[3], v136[4], v136[5], v136[6], v136[7], v136[8], v136[9], v136[10], v136[11], v136[12], v136[13], v136[14], v136[15], v136[16], v136[17], v136[18], v136[19], v136[20], v136[21], v136[22], v136[23], v136[24], v136[25], v136[26], v136[27], v136[28], v136[29], v136[30], v136[31], v136[32], v136[33], v136[34], v136[35], v136[36], v136[37], v136[38], v136[39]);
-  v128 = 2139095039;
-  memset(v136, 0, 0x40u);
-  v57 = *(uint32_t *)self;
-  v136[15] = 1065353216;
-  v136[10] = 1065353216;
-  v136[5] = 1065353216;
-  v136[0] = 1065353216;
-  v129 = 2139095039;
-  v130 = 2139095039;
-  v131 = -8388609;
-  v132 = -8388609;
-  v133 = -8388609;
-  result = (*(int (**)(gameswf::Character::Self *, uint32_t *, int *, int, int, int, gameswf::Character::Self *, uint32_t *, int, int, int, int))(v57 + 300))(
-             self,
-             v136,
-             &v128,
-             v119,
-             v120,
-             v121,
-             self,
-             v136,
-             v124,
-             v125,
-             v126,
-             v127);
-  v58 = a11;
-  v59 = a8;
-  if ( a8 <= a11 )
+  // 3D: take the object-space AABB through getBoundingBox (identity transform) and project
+  // its 8 corners into screen space.
+  float transform[16] = { 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
+                          0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f };
+  float box[6] = { FLT_MAX, FLT_MAX, FLT_MAX, -FLT_MAX, -FLT_MAX, -FLT_MAX };
+  int result = G4_VCALL<int>(self, 300, transform, box);
+  if ( box[0] > box[3] || box[1] > box[4] || box[2] > box[5] )
+    return result;
+  rect[0] = FLT_MAX;
+  rect[1] = -FLT_MAX;
+  rect[2] = FLT_MAX;
+  rect[3] = -FLT_MAX;
+  for ( int i = 0; i < 8; ++i )
   {
-    v60 = a12;
-    v61 = a9;
-    if ( a9 <= a12 )
-    {
-      v62 = a13;
-      v63 = a10;
-      if ( a10 <= a13 )
-      {
-        *(uint32_t *)a2 = 2139095039;
-        *((uint32_t *)a2 + 1) = -8388609;
-        *((uint32_t *)a2 + 2) = 2139095039;
-        *((uint32_t *)a2 + 3) = -8388609;
-        a33 = v61;
-        a34 = v63;
-        a36 = v61;
-        a6 = 0.0;
-        a37 = v62;
-        a7 = 0.0;
-        a40 = v63;
-        a43 = v62;
-        a45 = v61;
-        a46 = v63;
-        a48 = v61;
-        a49 = v62;
-        a52 = v63;
-        a55 = v62;
-        a32 = v59;
-        a35 = v59;
-        a38 = v59;
-        a39 = v60;
-        a41 = v59;
-        a42 = v60;
-        a44 = v58;
-        a47 = v58;
-        a50 = v58;
-        a51 = v60;
-        a53 = v58;
-        a54 = v60;
-        Root = (gameswf::Root::Self *)gameswf::ASObject::getRoot(a2);
-        gameswf::Root::projectPosition(Root, (const gameswf::vector3df::Self *)&a32, (gameswf::Point::Self *)&a6);
-        v65 = a6;
-        a6 = 0.0;
-        v66 = fminf(*(float *)a2, v65);
-        v67 = a7;
-        v68 = fmaxf(v65, *((float *)a2 + 1));
-        a7 = 0.0;
-        *(float *)a2 = v66;
-        v69 = fminf(*((float *)a2 + 2), v67);
-        *((float *)a2 + 1) = v68;
-        v70 = fmaxf(v67, *((float *)a2 + 3));
-        *((float *)a2 + 2) = v69;
-        *((float *)a2 + 3) = v70;
-        v71 = (gameswf::Root::Self *)gameswf::ASObject::getRoot(a2);
-        gameswf::Root::projectPosition(v71, (const gameswf::vector3df::Self *)&a35, (gameswf::Point::Self *)&a6);
-        v72 = a6;
-        a6 = 0.0;
-        v73 = fminf(*(float *)a2, v72);
-        v74 = a7;
-        v75 = fmaxf(v72, *((float *)a2 + 1));
-        a7 = 0.0;
-        *(float *)a2 = v73;
-        v76 = fminf(*((float *)a2 + 2), v74);
-        *((float *)a2 + 1) = v75;
-        v77 = fmaxf(v74, *((float *)a2 + 3));
-        *((float *)a2 + 2) = v76;
-        *((float *)a2 + 3) = v77;
-        v78 = (gameswf::Root::Self *)gameswf::ASObject::getRoot(a2);
-        gameswf::Root::projectPosition(v78, (const gameswf::vector3df::Self *)&a38, (gameswf::Point::Self *)&a6);
-        v79 = a6;
-        a6 = 0.0;
-        v80 = fminf(*(float *)a2, v79);
-        v81 = a7;
-        v82 = fmaxf(v79, *((float *)a2 + 1));
-        a7 = 0.0;
-        *(float *)a2 = v80;
-        v83 = fminf(*((float *)a2 + 2), v81);
-        *((float *)a2 + 1) = v82;
-        v84 = fmaxf(v81, *((float *)a2 + 3));
-        *((float *)a2 + 2) = v83;
-        *((float *)a2 + 3) = v84;
-        v85 = (gameswf::Root::Self *)gameswf::ASObject::getRoot(a2);
-        gameswf::Root::projectPosition(v85, (const gameswf::vector3df::Self *)&a41, (gameswf::Point::Self *)&a6);
-        v86 = a6;
-        a6 = 0.0;
-        v87 = fminf(*(float *)a2, v86);
-        v88 = a7;
-        v89 = fmaxf(v86, *((float *)a2 + 1));
-        a7 = 0.0;
-        *(float *)a2 = v87;
-        v90 = fminf(*((float *)a2 + 2), v88);
-        *((float *)a2 + 1) = v89;
-        v91 = fmaxf(v88, *((float *)a2 + 3));
-        *((float *)a2 + 2) = v90;
-        *((float *)a2 + 3) = v91;
-        v92 = (gameswf::Root::Self *)gameswf::ASObject::getRoot(a2);
-        gameswf::Root::projectPosition(v92, (const gameswf::vector3df::Self *)&a44, (gameswf::Point::Self *)&a6);
-        v93 = a6;
-        a6 = 0.0;
-        v94 = fminf(*(float *)a2, v93);
-        v95 = a7;
-        v96 = fmaxf(v93, *((float *)a2 + 1));
-        a7 = 0.0;
-        *(float *)a2 = v94;
-        v97 = fminf(*((float *)a2 + 2), v95);
-        *((float *)a2 + 1) = v96;
-        v98 = fmaxf(v95, *((float *)a2 + 3));
-        *((float *)a2 + 2) = v97;
-        *((float *)a2 + 3) = v98;
-        v99 = (gameswf::Root::Self *)gameswf::ASObject::getRoot(a2);
-        gameswf::Root::projectPosition(v99, (const gameswf::vector3df::Self *)&a47, (gameswf::Point::Self *)&a6);
-        v100 = a6;
-        a6 = 0.0;
-        v101 = fminf(*(float *)a2, v100);
-        v102 = a7;
-        v103 = fmaxf(v100, *((float *)a2 + 1));
-        a7 = 0.0;
-        *(float *)a2 = v101;
-        v104 = fminf(*((float *)a2 + 2), v102);
-        *((float *)a2 + 1) = v103;
-        v105 = fmaxf(v102, *((float *)a2 + 3));
-        *((float *)a2 + 2) = v104;
-        *((float *)a2 + 3) = v105;
-        v106 = (gameswf::Root::Self *)gameswf::ASObject::getRoot(a2);
-        gameswf::Root::projectPosition(v106, (const gameswf::vector3df::Self *)&a50, (gameswf::Point::Self *)&a6);
-        v107 = a6;
-        a6 = 0.0;
-        v108 = fminf(*(float *)a2, v107);
-        v109 = a7;
-        v110 = fmaxf(v107, *((float *)a2 + 1));
-        a7 = 0.0;
-        *(float *)a2 = v108;
-        v111 = fminf(*((float *)a2 + 2), v109);
-        *((float *)a2 + 1) = v110;
-        v112 = fmaxf(v109, *((float *)a2 + 3));
-        *((float *)a2 + 2) = v111;
-        *((float *)a2 + 3) = v112;
-        v113 = (gameswf::Root::Self *)gameswf::ASObject::getRoot(a2);
-        result = (int)(uintptr_t)(gameswf::Root::projectPosition(v113, (const gameswf::vector3df::Self *)&a53, (gameswf::Point::Self *)&a6));
-        v114 = a7;
-        v115 = fmaxf(a6, *((float *)a2 + 1));
-        *(float *)a2 = fminf(*(float *)a2, a6);
-        v116 = fminf(*((float *)a2 + 2), v114);
-        *((float *)a2 + 1) = v115;
-        v117 = fmaxf(v114, *((float *)a2 + 3));
-        *((float *)a2 + 2) = v116;
-        *((float *)a2 + 3) = v117;
-      }
-    }
+    float corner[3] = { box[(i & 1) ? 3 : 0], box[(i & 2) ? 4 : 1], box[(i & 4) ? 5 : 2] };
+    float pt[2] = { 0.0f, 0.0f };
+    gameswf::Root::Self *root = (gameswf::Root::Self *)(uintptr_t)gameswf::ASObject::getRoot((gameswf::Player::Self **)self);
+    result = (int)(uintptr_t)gameswf::Root::projectPosition(root, (const gameswf::vector3df::Self *)corner, (gameswf::Point::Self *)pt);
+    rect[0] = fminf(rect[0], pt[0]);
+    rect[1] = fmaxf(pt[0], rect[1]);
+    rect[2] = fminf(rect[2], pt[1]);
+    rect[3] = fmaxf(pt[1], rect[3]);
   }
   return result;
 }
 
 // ----------------------------------------------------------------------------
-// Function: gameswf::Character::doDisplayCallback  (binary VA: 0x107c540)
+// Function: gameswf::Character::doDisplayCallback  (binary VA: 0x107c9b0)
 // Original: gameswf::Character::doDisplayCallback
 // ----------------------------------------------------------------------------
 int gameswf::Character::doDisplayCallback(gameswf::Character::Self *self)
@@ -2629,9 +2353,11 @@ void gameswf::Character::transformByInverse(gameswf::Character::Self *self, game
 // Function: gameswf::Character::getStandardMember  (binary VA: 0x107f290)
 // Original: gameswf::Character::getStandardMember
 // ----------------------------------------------------------------------------
-int gameswf::Character::getStandardMember(long double a1, gameswf::ASObject::Self *a2, int a3, gameswf::ASValue::Self *a4)
+int gameswf::Character::getStandardMember(gameswf::ASObject::Self *a2, int a3, gameswf::ASValue::Self *a4)
 {
   gameswf::ASObject::Self *v4;
+  // Hex-Rays added leading x87/xmm inputs that are not real parameters.
+  long double a1 = {};
   gameswf::ASValue::Self *v5;
   int result;
   gameswf::ASObject::Self *Global;
@@ -2880,10 +2606,13 @@ LABEL_21:
 // Function: gameswf::Character::setStandardMember  (binary VA: 0x107f890)
 // Original: gameswf::Character::setStandardMember
 // ----------------------------------------------------------------------------
-int gameswf::Character::setStandardMember(long double a1, __m128 a2, gameswf::Character::Self *a3, int a4, char **a5)
+int gameswf::Character::setStandardMember(gameswf::Character::Self *a3, int a4, char **a5)
 {
   gameswf::ASValue::Self *v5;
   int result;
+  // Hex-Rays added leading x87/xmm inputs that are not real parameters.
+  long double a1 = {};
+  __m128 a2 = {};
   float v7; // xmm1_4
   int v8;
   float v9; // xmm2_4

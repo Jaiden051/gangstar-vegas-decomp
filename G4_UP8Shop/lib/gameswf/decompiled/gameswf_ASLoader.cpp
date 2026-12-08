@@ -52,8 +52,10 @@ uint32_t * gameswf::ASLoader::clearRefs(gameswf::RefCounted::Self **self, int a2
 // Function: gameswf::ASLoader::getStandardMember  (binary VA: 0x1152550)
 // Original: gameswf::ASLoader::getStandardMember
 // ----------------------------------------------------------------------------
-int gameswf::ASLoader::getStandardMember(long double a1, gameswf::Self **a2, int a3, gameswf::ASValue::Self *a4)
+int gameswf::ASLoader::getStandardMember(gameswf::Self **a2, int a3, gameswf::ASValue::Self *a4)
 {
+  // Hex-Rays added leading x87/xmm inputs that are not real parameters.
+  long double a1 = {};
   gameswf::ASObject::Self *v5;
 
   if ( a3 == 84 )
@@ -75,7 +77,7 @@ int gameswf::ASLoader::getStandardMember(long double a1, gameswf::Self **a2, int
   }
   else
   {
-    return gameswf::Character::getStandardMember(a1, (gameswf::ASObject::Self *)a2, a3, a4);
+    return gameswf::Character::getStandardMember((gameswf::ASObject::Self *)a2, a3, a4);
   }
 }
 

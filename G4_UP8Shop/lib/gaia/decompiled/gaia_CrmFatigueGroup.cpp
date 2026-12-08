@@ -190,7 +190,7 @@ gaia::CrmFatigueGroup::Self * gaia::CrmFatigueGroup::Serialize(gaia::CrmFatigueG
   v3 = (Json::Value::Self *)Json::Value::opIndex(self, (char *)("GroupName"));
   Json::Value::opAssign(v3, (const Json::Value::Self *)v10);
   Json::Value::Destroy((Json::Value::Self *)v10);
-  Json::Value::Construct((int)(uintptr_t)(v11), &loc_6);
+  Json::Value::Construct((int)(uintptr_t)(v11), (uint32_t *)(uintptr_t)6);  // arrayValue
   v4 = *((Json::Value::Self ***)a2 + 8);
   v8 = *((Json::Value::Self ***)a2 + 10);
   v9 = *((uint32_t *)a2 + 11);

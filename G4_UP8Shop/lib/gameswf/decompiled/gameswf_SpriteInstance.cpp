@@ -3998,9 +3998,9 @@ LABEL_12:
     case 103:
       v4 = *(float *)(gameswf::ASObject::getRoot((gameswf::Player::Self **)a1) + 56);
       gameswf::ASValue::setDouble(a3, v4);
-      return gameswf::ASDisplayObjectContainer::getStandardMember(a1, a2, a3);
+      return gameswf::ASDisplayObjectContainer::getStandardMember((gameswf::ASDisplayObjectContainer::Self *)a1, a2, a3);
     default:
-      return gameswf::ASDisplayObjectContainer::getStandardMember(a1, a2, a3);
+      return gameswf::ASDisplayObjectContainer::getStandardMember((gameswf::ASDisplayObjectContainer::Self *)a1, a2, a3);
   }
 }
 
@@ -4352,8 +4352,10 @@ LABEL_16:
 // Function: gameswf::SpriteInstance::setStandardMember  (binary VA: 0x10e85e0)
 // Original: gameswf::SpriteInstance::setStandardMember
 // ----------------------------------------------------------------------------
-int gameswf::SpriteInstance::setStandardMember(long double a1, gameswf::RefCounted::Self *a2, int a3, gameswf::RefCounted::Self **a4)
+int gameswf::SpriteInstance::setStandardMember(gameswf::RefCounted::Self *a2, int a3, gameswf::RefCounted::Self **a4)
 {
+  // Hex-Rays added leading x87/xmm inputs that are not real parameters.
+  long double a1 = {};
   int v4;
   int v5;
   float v6; // xmm0_4
@@ -4905,7 +4907,7 @@ int gameswf::SpriteInstance::setStandardMember(long double a1, gameswf::RefCount
         *((uint32_t *)a2 + 19) = v47;
       }
       *(uint8_t *)(v47 + 97) = gameswf::ASValue::toBool((gameswf::ASValue::Self *)a4);
-      return gameswf::ASDisplayObjectContainer::setStandardMember(a2, a3, (gameswf::ASValue::Self *)a4);
+      return gameswf::ASDisplayObjectContainer::setStandardMember((gameswf::Character::Self *)a2, a3, (gameswf::ASValue::Self *)a4);
     case 'i':
       v4 = *((uint32_t *)a2 + 19);
       if ( v4 == 0 )
@@ -5039,7 +5041,7 @@ int gameswf::SpriteInstance::setStandardMember(long double a1, gameswf::RefCount
       gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a4);
       v6 = a1;
       *(float *)(v5 + 100) = v6;
-      return gameswf::ASDisplayObjectContainer::setStandardMember(a2, a3, (gameswf::ASValue::Self *)a4);
+      return gameswf::ASDisplayObjectContainer::setStandardMember((gameswf::Character::Self *)a2, a3, (gameswf::ASValue::Self *)a4);
     case 'j':
       v9 = a2;
       v10 = *((uint32_t *)a2 + 19);
@@ -5112,9 +5114,9 @@ int gameswf::SpriteInstance::setStandardMember(long double a1, gameswf::RefCount
       gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a4);
       v12 = a1;
       *(float *)(v11 + 104) = v12;
-      return gameswf::ASDisplayObjectContainer::setStandardMember(a2, a3, (gameswf::ASValue::Self *)a4);
+      return gameswf::ASDisplayObjectContainer::setStandardMember((gameswf::Character::Self *)a2, a3, (gameswf::ASValue::Self *)a4);
     default:
-      return gameswf::ASDisplayObjectContainer::setStandardMember(a2, a3, (gameswf::ASValue::Self *)a4);
+      return gameswf::ASDisplayObjectContainer::setStandardMember((gameswf::Character::Self *)a2, a3, (gameswf::ASValue::Self *)a4);
   }
 }
 

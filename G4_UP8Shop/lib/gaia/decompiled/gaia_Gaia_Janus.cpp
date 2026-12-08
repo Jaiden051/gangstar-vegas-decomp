@@ -7943,7 +7943,7 @@ LABEL_5:
                       if ( memcmp(v68, s2, n) == 0 && v41 == v62 )
                       {
                         Json::Value::Construct((int)(uintptr_t)(v94), nullptr);
-                        Json::Value::Construct((int)(uintptr_t)(v95), (char *)&loc_6 + 1);
+                        Json::Value::Construct((int)(uintptr_t)(v95), (uint32_t *)(uintptr_t)7);  // objectValue
                         v43 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v94, (char **)&v68);
                         Json::Value::opAssign(v43, (const Json::Value::Self *)v95);
                         Json::Value::Destroy((Json::Value::Self *)v95);

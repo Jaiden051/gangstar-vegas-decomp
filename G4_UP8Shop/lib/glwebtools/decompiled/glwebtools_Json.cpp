@@ -827,7 +827,7 @@ glwebtools::Json::ValueIteratorBase::Self * glwebtools::Json::ValueIteratorBase:
     if ( glwebtools::Json::Value::CZString::isStaticString((glwebtools::Json::Value::CZString::Self *)v6) )
     {
       v5 = glwebtools::Json::Value::CZString::c_str((glwebtools::Json::Value::CZString::Self *)v6);
-      glwebtools::Json::Value::Construct((int)(uintptr_t)(self), &v5);
+      glwebtools::Json::Value::Construct_ea13f64a0((int)(uintptr_t)(self), (uint32_t *)&v5);  // Value(StaticString)
     }
     else
     {
@@ -4433,7 +4433,7 @@ int glwebtools::Json::Value::resolveReference(glwebtools::Json::Value::Self *sel
   v3 = a3;
   if ( *((uint8_t *)self + 8) == 0 )
   {
-    glwebtools::Json::Value::Construct((int)(uintptr_t)(v10), (char *)&loc_6 + 1);
+    glwebtools::Json::Value::Construct((int)(uintptr_t)(v10), (uint32_t *)(uintptr_t)7);  // objectValue
     glwebtools::Json::Value::opAssign(self, (const glwebtools::Json::Value::Self *)v10);
     glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v10);
     v3 = a3;
@@ -4540,7 +4540,7 @@ int glwebtools::Json::Value::opIndex_ea13fa890(glwebtools::Json::Value::Self *se
 
   if ( *((uint8_t *)self + 8) == 0 )
   {
-    glwebtools::Json::Value::Construct((int)(uintptr_t)(v8), &loc_6);
+    glwebtools::Json::Value::Construct((int)(uintptr_t)(v8), (uint32_t *)(uintptr_t)6);  // arrayValue
     glwebtools::Json::Value::opAssign(self, (const glwebtools::Json::Value::Self *)v8);
     glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v8);
   }
@@ -8515,7 +8515,7 @@ int glwebtools::Json::Reader::readObject(void **a1)
   _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 80u);
 
   v18 = (int)(uintptr_t)(&dword_213B814);
-  glwebtools::Json::Value::Construct((int)(uintptr_t)(v26), (char *)&loc_6 + 1);
+  glwebtools::Json::Value::Construct((int)(uintptr_t)(v26), (uint32_t *)(uintptr_t)7);  // objectValue
   v1 = (glwebtools::Json::Value::Self *)glwebtools::Json::Reader::currentValue((glwebtools::Json::Reader::Self *)a1);
   glwebtools::Json::Value::opAssign(v1, (const glwebtools::Json::Value::Self *)v26);
   glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v26);
@@ -8786,7 +8786,7 @@ int glwebtools::Json::Reader::readArray(void **a1)
   _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 36u);
   _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 48u);
 
-  glwebtools::Json::Value::Construct((int)(uintptr_t)(v17), &loc_6);
+  glwebtools::Json::Value::Construct((int)(uintptr_t)(v17), (uint32_t *)(uintptr_t)6);  // arrayValue
   v1 = (glwebtools::Json::Value::Self *)glwebtools::Json::Reader::currentValue((glwebtools::Json::Reader::Self *)a1);
   glwebtools::Json::Value::opAssign(v1, (const glwebtools::Json::Value::Self *)v17);
   v2 = 0;

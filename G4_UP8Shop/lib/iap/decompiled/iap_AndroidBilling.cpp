@@ -1248,7 +1248,7 @@ glwebtools::Self * iap::AndroidBilling::ResultABilling::write(iap::AndroidBillin
     v10 = (int)(uintptr_t)(v18);
     if ( isObject == 0 )
     {
-      glwebtools::Json::Value::Construct((int)(uintptr_t)(v29), (char *)&loc_6 + 1);
+      glwebtools::Json::Value::Construct((int)(uintptr_t)(v29), (uint32_t *)(uintptr_t)7);  // objectValue
       Root = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
       glwebtools::Json::Value::opAssign(Root, (const glwebtools::Json::Value::Self *)v29);
       glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v29);
@@ -1292,7 +1292,7 @@ glwebtools::Self * iap::AndroidBilling::ResultABilling::write(iap::AndroidBillin
     {
       if ( (uint8_t)glwebtools::JsonWriter::isObject(a2) == 0 )
       {
-        glwebtools::Json::Value::Construct((int)(uintptr_t)(v30), (char *)&loc_6 + 1);
+        glwebtools::Json::Value::Construct((int)(uintptr_t)(v30), (uint32_t *)(uintptr_t)7);  // objectValue
         v17 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
         glwebtools::Json::Value::opAssign(v17, (const glwebtools::Json::Value::Self *)v30);
         glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v30);
@@ -3223,7 +3223,7 @@ int iap::AndroidBilling::RequestLimitsValidation::ProcessConnectionError(int a1,
   v60[1] = (int)(uintptr_t)(v55);
   if ( (uint8_t)glwebtools::JsonWriter::isObject((glwebtools::JsonWriter::Self *)v71) == 0 )
   {
-    glwebtools::Json::Value::Construct((int)(uintptr_t)(v67), (char *)&loc_6 + 1);
+    glwebtools::Json::Value::Construct((int)(uintptr_t)(v67), (uint32_t *)(uintptr_t)7);  // objectValue
     Root = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v71);
     glwebtools::Json::Value::opAssign(Root, (const glwebtools::Json::Value::Self *)v67);
     glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v67);
@@ -3257,7 +3257,7 @@ int iap::AndroidBilling::RequestLimitsValidation::ProcessConnectionError(int a1,
   v63[1] = v57;
   if ( (uint8_t)glwebtools::JsonWriter::isObject((glwebtools::JsonWriter::Self *)v71) == 0 )
   {
-    glwebtools::Json::Value::Construct((int)(uintptr_t)(v69), (char *)&loc_6 + 1);
+    glwebtools::Json::Value::Construct((int)(uintptr_t)(v69), (uint32_t *)(uintptr_t)7);  // objectValue
     v28 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v71);
     glwebtools::Json::Value::opAssign(v28, (const glwebtools::Json::Value::Self *)v69);
     glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v69);
@@ -3312,7 +3312,7 @@ int iap::AndroidBilling::RequestLimitsValidation::ProcessConnectionError(int a1,
   v64[1] = (int)(uintptr_t)(v59);
   if ( (uint8_t)glwebtools::JsonWriter::isObject((glwebtools::JsonWriter::Self *)v72) == 0 )
   {
-    glwebtools::Json::Value::Construct((int)(uintptr_t)(v70), (char *)&loc_6 + 1);
+    glwebtools::Json::Value::Construct((int)(uintptr_t)(v70), (uint32_t *)(uintptr_t)7);  // objectValue
     v25 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v72);
     glwebtools::Json::Value::opAssign(v25, (const glwebtools::Json::Value::Self *)v70);
     glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v70);

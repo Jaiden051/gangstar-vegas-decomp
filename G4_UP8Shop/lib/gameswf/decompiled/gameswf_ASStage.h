@@ -12,7 +12,7 @@
 // [0x11514a0] (967 bytes) gameswf::ASStage::getStandardMember(gameswf::as_standard_member,gameswf::ASValue *)
 // int gameswf::ASStage::getStandardMember(gameswf::Player **a1, int a2, gameswf::ASValue *a3);
 // [0x1157c80] (421 bytes) gameswf::ASStage::setStandardMember(gameswf::as_standard_member,gameswf::ASValue const&)
-// int gameswf::ASStage::setStandardMember( long double a1, gameswf::Player **a2, int a3, gameswf::ASValue *a4);
+// int gameswf::ASStage::setStandardMember(gameswf::Player **a2, int a3, gameswf::ASValue *a4);
 // [0x1157e30] (906 bytes) gameswf::ASStage::ASStage(gameswf::Player *,gameswf::MovieDefinitionSub *)
 // gameswf::ASStage *gameswf::ASStage::ASStage( gameswf **this, gameswf::Player *a2, gameswf::MovieDefinitionSub *a3);
 // [0x11581c0] (288 bytes) gameswf::ASStage::newOp(gameswf::Player *)

@@ -78,8 +78,10 @@ int gameswf::EditTextCharacter::getMemberByName(gameswf::EditTextCharacter::Self
 // Function: gameswf::EditTextCharacter::getStandardMember  (binary VA: 0x10f94c0)
 // Original: gameswf::EditTextCharacter::getStandardMember
 // ----------------------------------------------------------------------------
-int gameswf::EditTextCharacter::getStandardMember(long double a1, int a2, int a3, gameswf::ASValue::Self *a4)
+int gameswf::EditTextCharacter::getStandardMember(int a2, int a3, gameswf::ASValue::Self *a4)
 {
+  // Hex-Rays added leading x87/xmm inputs that are not real parameters.
+  long double a1 = {};
   int result;
   float v5; // xmm0_4
   int v6;
@@ -150,7 +152,7 @@ LABEL_12:
       result = 1;
       break;
     default:
-      result = gameswf::Character::getStandardMember(a1, (gameswf::ASObject::Self *)a2, a3, a4);
+      result = gameswf::Character::getStandardMember((gameswf::ASObject::Self *)a2, a3, a4);
       break;
   }
   return result;
@@ -6430,8 +6432,11 @@ gameswf::EditTextCharacter::Self * gameswf::EditTextCharacter::Construct(long do
 // Function: gameswf::EditTextCharacter::setStandardMember  (binary VA: 0x1105670)
 // Original: gameswf::EditTextCharacter::setStandardMember
 // ----------------------------------------------------------------------------
-int gameswf::EditTextCharacter::setStandardMember(long double a1, __m128 a2, gameswf::Character::Self *a3, int a4, char **a5)
+int gameswf::EditTextCharacter::setStandardMember(gameswf::Character::Self *a3, int a4, char **a5)
 {
+  // Hex-Rays added leading x87/xmm inputs that are not real parameters.
+  long double a1 = {};
+  __m128 a2 = {};
   int result;
   float v6; // xmm0_4
   float v7; // xmm0_4
@@ -6636,7 +6641,7 @@ LABEL_31:
       }
       else
       {
-        result = gameswf::Character::setStandardMember(a1, a2, a3, a4, a5);
+        result = gameswf::Character::setStandardMember(a3, a4, a5);
       }
       break;
   }

@@ -1314,15 +1314,15 @@ gameswf::Self * gameswf::DisplayList::replaceDisplayObject(gameswf::DisplayList:
     v18 = (gameswf::Character::Self *)v81[16];
     v19 = (int *)v81[18];
   }
+  // x86 keeps the old effect pointer in [esp+34h] across the call (Hex-Rays
+  // shows that store only as an extra call argument), then reloads it as v71.
+  v71 = (gameswf::Character::Self *)v19;
   gameswf::DisplayList::addDisplayObject(
     self,
     (gameswf::Character::Self *)a2,
     a3,
     true,
     a4,
-  // x86 keeps the old effect pointer in [esp+34h] across the call (Hex-Rays
-  // shows that store only as an extra call argument), then reloads it as v71.
-  v71 = (gameswf::Character::Self *)v19;
     a5,
     a6,
     a7,

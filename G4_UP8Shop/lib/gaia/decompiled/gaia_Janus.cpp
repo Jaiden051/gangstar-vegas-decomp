@@ -1596,7 +1596,7 @@ int gaia::Janus::GetJanusApprovals(uint32_t *a1, int a2, Json::Value::Self *a3)
   _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 76u);
 
   glwebtools::Mutex::Lock((glwebtools::Mutex::Self *)(a1 + 39));
-  Json::Value::Construct((int)(uintptr_t)(v11), (char *)&loc_6 + 1);
+  Json::Value::Construct((int)(uintptr_t)(v11), (uint32_t *)(uintptr_t)7);  // objectValue
   gaia::BaseJSONServiceResponse::Construct((Json::Value::Self *)v13, (Json::Value::Self *)v11);
   Json::Value::opAssign(a3, (const Json::Value::Self *)v13);
   *((uint32_t *)a3 + 4) = v14;

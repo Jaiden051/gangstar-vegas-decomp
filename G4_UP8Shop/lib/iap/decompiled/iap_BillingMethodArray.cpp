@@ -75,7 +75,7 @@ int iap::BillingMethodArray::write(iap::BillingMethodArray::Self *self, glwebtoo
   {
     if ( (uint8_t)glwebtools::JsonWriter::isArray(a2) == 0 )
     {
-      glwebtools::Json::Value::Construct((int)(uintptr_t)(v11), &loc_6);
+      glwebtools::Json::Value::Construct((int)(uintptr_t)(v11), (uint32_t *)(uintptr_t)6);  // arrayValue
       Root = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
       glwebtools::Json::Value::opAssign(Root, (const glwebtools::Json::Value::Self *)v11);
       glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v11);

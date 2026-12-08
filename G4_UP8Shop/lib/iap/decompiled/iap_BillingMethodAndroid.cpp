@@ -295,7 +295,7 @@ int iap::BillingMethodAndroid::write(iap::BillingMethodAndroid::Self *self, glwe
       v3 = (int)(uintptr_t)(v18);
       if ( isObject == 0 )
       {
-        glwebtools::Json::Value::Construct((int)(uintptr_t)(v29), (char *)&loc_6 + 1);
+        glwebtools::Json::Value::Construct((int)(uintptr_t)(v29), (uint32_t *)(uintptr_t)7);  // objectValue
         Root = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
         glwebtools::Json::Value::opAssign(Root, (const glwebtools::Json::Value::Self *)v29);
         glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v29);
@@ -339,7 +339,7 @@ int iap::BillingMethodAndroid::write(iap::BillingMethodAndroid::Self *self, glwe
     {
       if ( (uint8_t)glwebtools::JsonWriter::isObject(a2) == 0 )
       {
-        glwebtools::Json::Value::Construct((int)(uintptr_t)(v30), (char *)&loc_6 + 1);
+        glwebtools::Json::Value::Construct((int)(uintptr_t)(v30), (uint32_t *)(uintptr_t)7);  // objectValue
         v17 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
         glwebtools::Json::Value::opAssign(v17, (const glwebtools::Json::Value::Self *)v30);
         glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v30);

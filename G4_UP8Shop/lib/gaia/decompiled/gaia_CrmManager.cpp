@@ -371,7 +371,7 @@ int gaia::CrmManager::LaunchPopup(gaia::CrmManager::Self *self, const Json::Valu
     else
     {
       Json::Value::Construct((int)(uintptr_t)(v25), nullptr);
-      Json::Value::Construct((int)(uintptr_t)(v26), (char *)&loc_6 + 1);
+      Json::Value::Construct((int)(uintptr_t)(v26), (uint32_t *)(uintptr_t)7);  // objectValue
       v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v25, &gaia::k_szData);
       Json::Value::opAssign(v5, (const Json::Value::Self *)v26);
       Json::Value::Destroy((Json::Value::Self *)v26);
@@ -1129,7 +1129,7 @@ int gaia::CrmManager::SerializeActions(long double a1, gaia::CrmManager::Self *s
   _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 364u);
 
   Json::Value::Construct((int)(uintptr_t)(v18), nullptr);
-  Json::Value::Construct((int)(uintptr_t)(v19), &loc_6);
+  Json::Value::Construct((int)(uintptr_t)(v19), (uint32_t *)(uintptr_t)6);  // arrayValue
   v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v18, (char **)(&gaia::k_szData));
   Json::Value::opAssign(v2, (const Json::Value::Self *)v19);
   Json::Value::Destroy((Json::Value::Self *)v19);
@@ -1160,7 +1160,7 @@ int gaia::CrmManager::SerializeActions(long double a1, gaia::CrmManager::Self *s
     Json::Value::Destroy((Json::Value::Self *)v21);
   }
   glwebtools::Mutex::Unlock((gaia::CrmManager::Self *)((char *)self + 40));
-  Json::Value::Construct((int)(uintptr_t)(v22), &loc_6);
+  Json::Value::Construct((int)(uintptr_t)(v22), (uint32_t *)(uintptr_t)6);  // arrayValue
   v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v18, (char **)(&gaia::k_szFatigueGroups));
   Json::Value::opAssign(v7, (const Json::Value::Self *)v22);
   Json::Value::Destroy((Json::Value::Self *)v22);
@@ -3468,7 +3468,7 @@ int gaia::CrmManager::LaunchGLAdsIncentivizedVideo(gaia::CrmManager::Self *self,
   if ( G4_VCALL<int>(v3, 112) == 2 && !gaia::CrmManager::IsWSOnScreen() )
   {
     Json::Value::Construct((int)(uintptr_t)(v27), nullptr);
-    Json::Value::Construct((int)(uintptr_t)(v28), (char *)&loc_6 + 1);
+    Json::Value::Construct((int)(uintptr_t)(v28), (uint32_t *)(uintptr_t)7);  // objectValue
     v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v27, &gaia::k_szData);
     Json::Value::opAssign(v5, (const Json::Value::Self *)v28);
     Json::Value::Destroy((Json::Value::Self *)v28);
@@ -3588,7 +3588,7 @@ int gaia::CrmManager::LaunchGLAdsInterstitial(gaia::CrmManager::Self *self, cons
   if ( G4_VCALL<int>(v3, 112) == 2 && !gaia::CrmManager::IsWSOnScreen() )
   {
     Json::Value::Construct((int)(uintptr_t)(v27), nullptr);
-    Json::Value::Construct((int)(uintptr_t)(v28), (char *)&loc_6 + 1);
+    Json::Value::Construct((int)(uintptr_t)(v28), (uint32_t *)(uintptr_t)7);  // objectValue
     v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v27, &gaia::k_szData);
     Json::Value::opAssign(v5, (const Json::Value::Self *)v28);
     Json::Value::Destroy((Json::Value::Self *)v28);
@@ -3708,7 +3708,7 @@ int gaia::CrmManager::LaunchGLAdsBanner(gaia::CrmManager::Self *a1, Json::Value:
   if ( G4_VCALL<int>(v6, 116) == 2 && !gaia::CrmManager::IsWSOnScreen() )
   {
     Json::Value::Construct((int)(uintptr_t)(v30), nullptr);
-    Json::Value::Construct((int)(uintptr_t)(v31), (char *)&loc_6 + 1);
+    Json::Value::Construct((int)(uintptr_t)(v31), (uint32_t *)(uintptr_t)7);  // objectValue
     v8 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v30, &gaia::k_szData);
     Json::Value::opAssign(v8, (const Json::Value::Self *)v31);
     Json::Value::Destroy((Json::Value::Self *)v31);
@@ -5248,7 +5248,7 @@ int gaia::CrmManager::ParseActionList(Json::Value::Self **self, const Json::Valu
   _g4_t_v142 &v142 = *reinterpret_cast<_g4_t_v142 *>(_g4_sf + 108u);
   _g4_t_v143 &v143 = *reinterpret_cast<_g4_t_v143 *>(_g4_sf + 112u);
 
-  Json::Value::Construct((int)(uintptr_t)(v143), &loc_6);
+  Json::Value::Construct((int)(uintptr_t)(v143), (uint32_t *)(uintptr_t)6);  // arrayValue
   if ( Json::Value::type(a2) != 6 )
   {
     v112 = -34;
@@ -6402,7 +6402,7 @@ LABEL_65:
         v34 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v68, (char **)(&gaia::k_szType));
         Json::Value::opAssign(v34, (const Json::Value::Self *)v71);
         Json::Value::Destroy((Json::Value::Self *)v71);
-        Json::Value::Construct((int)(uintptr_t)(v72), (char *)&loc_6 + 1);
+        Json::Value::Construct((int)(uintptr_t)(v72), (uint32_t *)(uintptr_t)7);  // objectValue
         v35 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v68, (char **)(&gaia::k_szData));
         Json::Value::opAssign(v35, (const Json::Value::Self *)v72);
         Json::Value::Destroy((Json::Value::Self *)v72);

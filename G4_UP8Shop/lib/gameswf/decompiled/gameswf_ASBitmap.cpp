@@ -40,10 +40,12 @@ int gameswf::ASBitmap::thisAlive(gameswf::ASBitmap::Self *self)
 // Function: gameswf::ASBitmap::getStandardMember  (binary VA: 0x114ed70)
 // Original: gameswf::ASBitmap::getStandardMember
 // ----------------------------------------------------------------------------
-int gameswf::ASBitmap::getStandardMember(long double a1, gameswf::ASObject::Self **a2, int a3, gameswf::ASValue::Self *a4)
+int gameswf::ASBitmap::getStandardMember(gameswf::ASObject::Self **a2, int a3, gameswf::ASValue::Self *a4)
 {
+  // Hex-Rays added leading x87/xmm inputs that are not real parameters.
+  long double a1 = {};
   if ( a3 != 83 )
-    return gameswf::Character::getStandardMember(a1, (gameswf::ASObject::Self *)a2, a3, a4);
+    return gameswf::Character::getStandardMember((gameswf::ASObject::Self *)a2, a3, a4);
   gameswf::ASValue::setObject(a4, a2[53]);
   return 1;
 }
@@ -77,14 +79,17 @@ gameswf::ASBitmap::Self * gameswf::ASBitmap::getBoundInternal(gameswf::ASBitmap:
 // Function: gameswf::ASBitmap::setStandardMember  (binary VA: 0x1150190)
 // Original: gameswf::ASBitmap::setStandardMember
 // ----------------------------------------------------------------------------
-int gameswf::ASBitmap::setStandardMember(long double a1, __m128 a2, gameswf::RefCounted::Self **a3, int a4, char **a5)
+int gameswf::ASBitmap::setStandardMember(gameswf::RefCounted::Self **a3, int a4, char **a5)
 {
+  // Hex-Rays added leading x87/xmm inputs that are not real parameters.
+  long double a1 = {};
+  __m128 a2 = {};
   int result;
   gameswf::RefCounted::Self *v6;
   gameswf::RefCounted::Self *v7;
 
   if ( a4 != 83 )
-    return gameswf::Character::setStandardMember(a1, a2, (gameswf::Character::Self *)a3, a4, a5);
+    return gameswf::Character::setStandardMember((gameswf::Character::Self *)a3, a4, a5);
   v6 = nullptr;
   if ( *(uint8_t *)a5 == 5 )
   {

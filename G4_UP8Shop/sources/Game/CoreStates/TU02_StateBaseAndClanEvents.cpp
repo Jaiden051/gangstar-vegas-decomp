@@ -20604,7 +20604,7 @@ LABEL_6:
 // Function: sub_56A090  (binary VA: 0x56a090)
 // Original: sub_56A090
 // ----------------------------------------------------------------------------
-void sub_56A090(int a1, char a2, char a3, char a4, char a5)
+void sub_56A090(int a1, const char *a2, const char *a3, const char *a4, const char *a5)
 {
   int Instance;
   int v6;
@@ -21028,7 +21028,7 @@ void sub_56A090(int a1, char a2, char a3, char a4, char a5)
 // Function: sub_56AB30  (binary VA: 0x56ab30)
 // Original: sub_56AB30
 // ----------------------------------------------------------------------------
-void sub_56AB30(int a1, char a2, char a3, char a4, char a5)
+void sub_56AB30(int a1, const char *a2, const char *a3, const char *a4, const char *a5)
 {
   uint16_t *v5;
 
@@ -38624,7 +38624,7 @@ void sub_584F40(int a1, long double a2)
   uint16_t *v7;
   glwebtools::GlWebTools::Self *v8;
   glwebtools::GlWebTools::Self *v9;
-  typedef char _g4_t_v10;
+  typedef uint32_t _g4_t_v10;
   typedef int _g4_t_v11;
   typedef int _g4_t_v12;
   typedef int _g4_t_v13;
@@ -38700,7 +38700,7 @@ void sub_584F40(int a1, long double a2)
     if ( *(uint32_t *)(*(uint32_t *)(a1 + 36) - 12) != 0 && *(uint32_t *)(*(uint32_t *)(a1 + 52) - 12) == 0 )
       g4_std_compat::string_assign(a1 + 52, s, strlen(s));
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14) + 1, s, (int)(uintptr_t)(&v14));
-    v10 = BYTE1(v14);
+    v10 = *(uint32_t *)((uint8_t *)&v14 + 1);  // std::string rep built at &v14 + 1, passed by value
     v6 = sub_4EBBF0(0x10Cu, 1);
     *(uint32_t *)(v6 + 4) = 0;
     *(uint32_t *)v6 = ((uint32_t)(uintptr_t)&off_20493C8);
@@ -38749,7 +38749,7 @@ void sub_584F40(int a1, long double a2)
     v7 = (uint16_t *)sub_4EBC30(2u, 1);
     *(uint32_t *)(v6 + 20) = (uint32_t)(uintptr_t)(v7);
     *v7 = 0;
-    sub_56A090(v6, v13, v11, v12, v10);
+    sub_56A090(v6, (const char *)(uintptr_t)v13, (const char *)(uintptr_t)v11, (const char *)(uintptr_t)v12, (const char *)(uintptr_t)v10);
     *(uint32_t *)(a1 + 160) = v6;
     g4_std::string::Destroy((char *)&v14 + 1);
   }

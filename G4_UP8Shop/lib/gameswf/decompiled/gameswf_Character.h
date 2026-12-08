@@ -22,7 +22,7 @@
 // [0x107bf70] (60 bytes) gameswf::Character::getHandle(void)const
 // gameswf::Character *gameswf::Character::getHandle(gameswf::Character *this, gameswf::Character *a2);
 // [0x107bfb0] (1414 bytes) gameswf::Character::getBound(gameswf::Rect *)
-// int gameswf::Character::getBound( gameswf::Character *this, gameswf::Rect *a2, int a3, int a4, int a5, float a6, float a7, float a8, float a9, float a10, float a11, float a12, float a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, float a32, float a33, float a34, float a35, float a36, float a37, float a38, float a39, float a40, float a41, float a42, float a43, float a44, float a45, float a46, float a47, float a48, float a49, float a50, float a51, float a52, float a53, float a54, float a55);
+// int gameswf::Character::getBound(gameswf::Character *this, gameswf::Rect *a2);
 // [0x107c540] (899 bytes) gameswf::Character::getBoundingBox(gameswf::Transform const&,gameswf::BoundingBox *)
 // 0x107c540 gameswf::Character::getBoundingBox(gameswf::Transform const&,gameswf::BoundingBox *)
 // [0x107c8d0] (99 bytes) gameswf::Character::getHeight(void)
@@ -64,9 +64,9 @@
 // [0x107eb70] (1814 bytes) gameswf::Character::transformByInverse(gameswf::Point &)
 // void gameswf::Character::transformByInverse(gameswf::Character *this, gameswf::Point *a2);
 // [0x107f290] (1523 bytes) gameswf::Character::getStandardMember(gameswf::as_standard_member,gameswf::ASValue *)
-// int gameswf::Character::getStandardMember( long double a1, gameswf::ASObject *a2, int a3, gameswf::ASValue *a4);
+// int gameswf::Character::getStandardMember(gameswf::ASObject *a2, int a3, gameswf::ASValue *a4);
 // [0x107f890] (4277 bytes) gameswf::Character::setStandardMember(gameswf::as_standard_member,gameswf::ASValue const&)
-// int gameswf::Character::setStandardMember( long double a1, __m128 a2, gameswf::Character *a3, int a4, char **a5);
+// int gameswf::Character::setStandardMember(gameswf::Character *a3, int a4, char **a5);
 // [0x1080950] (3855 bytes) gameswf::Character::updateBitmapCache(void)
 // void gameswf::Character::updateBitmapCache( long double a1, gameswf::Character *this, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, gameswf::RenderHandler **a14);
 // [0x1081860] (385 bytes) gameswf::Character::~Character()

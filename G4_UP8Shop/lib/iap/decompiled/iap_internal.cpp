@@ -4165,7 +4165,7 @@ int splashScreenFuncGlot(char *a1)
     v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v32, (char **)(&gaia::k_szType));
     Json::Value::opAssign(v13, (const Json::Value::Self *)v39);
     Json::Value::Destroy((Json::Value::Self *)v39);
-    Json::Value::Construct((int)(uintptr_t)(v40), (char *)&loc_6 + 1);
+    Json::Value::Construct((int)(uintptr_t)(v40), (uint32_t *)(uintptr_t)7);  // objectValue
     v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v32, (char **)(&gaia::k_szData));
     Json::Value::opAssign(v14, (const Json::Value::Self *)v40);
     Json::Value::Destroy((Json::Value::Self *)v40);
@@ -4216,7 +4216,7 @@ LABEL_15:
   v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v32, (char **)(&gaia::k_szType));
   Json::Value::opAssign(v4, (const Json::Value::Self *)v33);
   Json::Value::Destroy((Json::Value::Self *)v33);
-  Json::Value::Construct((int)(uintptr_t)(v34), (char *)&loc_6 + 1);
+  Json::Value::Construct((int)(uintptr_t)(v34), (uint32_t *)(uintptr_t)7);  // objectValue
   v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v32, (char **)(&gaia::k_szData));
   Json::Value::opAssign(v5, (const Json::Value::Self *)v34);
   Json::Value::Destroy((Json::Value::Self *)v34);

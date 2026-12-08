@@ -12,11 +12,11 @@
 // [0x114df80] (66 bytes) gameswf::ASBitmap::thisAlive(void)
 // int gameswf::ASBitmap::thisAlive(gameswf::ASBitmap *this);
 // [0x114ed70] (85 bytes) gameswf::ASBitmap::getStandardMember(gameswf::as_standard_member,gameswf::ASValue *)
-// int gameswf::ASBitmap::getStandardMember( long double a1, gameswf::ASObject **a2, int a3, gameswf::ASValue *a4);
+// int gameswf::ASBitmap::getStandardMember(gameswf::ASObject **a2, int a3, gameswf::ASValue *a4);
 // [0x114edd0] (68 bytes) gameswf::ASBitmap::getBoundInternal(gameswf::Rect *)
 // gameswf::ASBitmap *gameswf::ASBitmap::getBoundInternal(gameswf::ASBitmap **this, gameswf::Rect *a2);
 // [0x1150190] (187 bytes) gameswf::ASBitmap::setStandardMember(gameswf::as_standard_member,gameswf::ASValue const&)
-// int gameswf::ASBitmap::setStandardMember( long double a1, __m128 a2, gameswf::RefCounted **a3, int a4, char **a5);
+// int gameswf::ASBitmap::setStandardMember(gameswf::RefCounted **a3, int a4, char **a5);
 // [0x1150250] (100 bytes) gameswf::ASBitmap::clearRefs(int)
 // int gameswf::ASBitmap::clearRefs(gameswf::RefCounted **this, int a2);
 // [0x1150380] (155 bytes) gameswf::ASBitmap::getTopmostMouseEntity(float,float)

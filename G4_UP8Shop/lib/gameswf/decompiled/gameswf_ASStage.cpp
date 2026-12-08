@@ -152,8 +152,10 @@ int gameswf::ASStage::getStandardMember(gameswf::Player::Self **a1, int a2, game
 // Function: gameswf::ASStage::setStandardMember  (binary VA: 0x1157c80)
 // Original: gameswf::ASStage::setStandardMember
 // ----------------------------------------------------------------------------
-int gameswf::ASStage::setStandardMember(long double a1, gameswf::Player::Self **a2, int a3, gameswf::ASValue::Self *a4)
+int gameswf::ASStage::setStandardMember(gameswf::Player::Self **a2, int a3, gameswf::ASValue::Self *a4)
 {
+  // Hex-Rays added leading x87/xmm inputs that are not real parameters.
+  long double a1 = {};
   gameswf::ASStageAlign::Self *v5;
   int AlignMode;
   gameswf::Root::Self *Root;
@@ -206,7 +208,7 @@ int gameswf::ASStage::setStandardMember(long double a1, gameswf::Player::Self **
   }
   else
   {
-    return gameswf::SpriteInstance::setStandardMember(a1, (gameswf::RefCounted::Self *)a2, a3, (gameswf::RefCounted::Self **)a4);
+    return gameswf::SpriteInstance::setStandardMember((gameswf::RefCounted::Self *)a2, a3, (gameswf::RefCounted::Self **)a4);
   }
 }
 

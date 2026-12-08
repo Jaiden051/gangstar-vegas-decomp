@@ -5241,8 +5241,6 @@ int gameswf::define_font_name(gameswf::Self *self, gameswf::Stream::Self *a2, in
   typedef int _g4_t_v50;
   typedef int _g4_t_v51;
   typedef int _g4_t_v52;
-  // Parameters a12..a16 and a20..a24 were the local Strings v48/v49 (font name) and
-  // v53/v54 (copyright) that Hex-Rays mistook for stack parameters.
   typedef uint32_t _g4_t_v53[4];
   typedef int _g4_t_v54;
   typedef int _g4_t_v55;
@@ -5251,6 +5249,8 @@ int gameswf::define_font_name(gameswf::Self *self, gameswf::Stream::Self *a2, in
   typedef int _g4_t_v58;
   enum : size_t {
     _g4_s0 = 224u,
+  // Parameters a12..a16 and a20..a24 were the local Strings v48/v49 (font name) and
+  // v53/v54 (copyright) that Hex-Rays mistook for stack parameters.
     _g4_s1 = (8u + sizeof(_g4_t_v35)) > _g4_s0 ? (8u + sizeof(_g4_t_v35)) : _g4_s0,
     _g4_s2 = (12u + sizeof(_g4_t_v36)) > _g4_s1 ? (12u + sizeof(_g4_t_v36)) : _g4_s1,
     _g4_s3 = (16u + sizeof(_g4_t_v37)) > _g4_s2 ? (16u + sizeof(_g4_t_v37)) : _g4_s2,
@@ -25412,12 +25412,7 @@ int gameswf::xmlInitPackage(gameswf::Self *self)
 
 static inline void g4_gameswf_drop_char_bound(gameswf::Character::Self *ch, gameswf::Rect::Self *outRect)
 {
-  gameswf::Character::getBound(
-    ch, outRect,
-    0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+  gameswf::Character::getBound(ch, outRect);
 }
 
 static inline int g4_gameswf_dlist_remove(gameswf::DisplayList::Self *dl, int idx)

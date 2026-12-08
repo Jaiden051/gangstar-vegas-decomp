@@ -20,7 +20,7 @@
 // [0x10f93e0] (105 bytes) gameswf::EditTextCharacter::getMemberByName(gameswf::StringI const&,gameswf::ASValue *)
 // int gameswf::EditTextCharacter::getMemberByName( gameswf::EditTextCharacter *this, const gameswf::StringI *a2, gameswf::ASValue *a3);
 // [0x10f94c0] (652 bytes) gameswf::EditTextCharacter::getStandardMember(gameswf::as_standard_member,gameswf::ASValue *)
-// int gameswf::EditTextCharacter::getStandardMember( long double a1, int a2, int a3, gameswf::ASValue *a4);
+// int gameswf::EditTextCharacter::getStandardMember(int a2, int a3, gameswf::ASValue *a4);
 // [0x10f9750] (230 bytes) gameswf::EditTextCharacter::getTopmostMouseEntity(float,float)
 // gameswf::EditTextCharacter *gameswf::EditTextCharacter::getTopmostMouseEntity( gameswf::EditTextCharacter *this, float a2, float a3);
 // [0x10fd070] (294 bytes) gameswf::EditTextCharacter::showCursor(void)
@@ -84,7 +84,7 @@
 // [0x1104ee0] (1931 bytes) gameswf::EditTextCharacter::EditTextCharacter(gameswf::Player *,gameswf::Character *,gameswf::EditTextCharacterDef *,int)
 // gameswf::EditTextCharacter *gameswf::EditTextCharacter::EditTextCharacter( long double a1, gameswf::EditTextCharacter *this, gameswf::Player *a3, gameswf::Character *a4, gameswf::EditTextCharacterDef *a5, char *a6);
 // [0x1105670] (1250 bytes) gameswf::EditTextCharacter::setStandardMember(gameswf::as_standard_member,gameswf::ASValue const&)
-// int gameswf::EditTextCharacter::setStandardMember( long double a1, __m128 a2, gameswf::Character *a3, int a4, char **a5);
+// int gameswf::EditTextCharacter::setStandardMember(gameswf::Character *a3, int a4, char **a5);
 // [0x1105b60] (1570 bytes) gameswf::EditTextCharacter::onKeyboardEvent(gameswf::ASKeyboardEvent const&)
 // void gameswf::EditTextCharacter::onKeyboardEvent( long double a1, gameswf::EditTextCharacter *this, const gameswf::ASKeyboardEvent *a3);
 // [0x1106190] (120 bytes) gameswf::EditTextCharacter::onLostFocus(void)

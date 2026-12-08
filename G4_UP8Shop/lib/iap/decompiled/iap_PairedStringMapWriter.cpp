@@ -59,7 +59,7 @@ int iap::PairedStringMapWriter::write(iap::PairedStringMapWriter::Self *self, gl
     v14[1] = v13;
     if ( (uint8_t)glwebtools::JsonWriter::isObject(a2) == 0 )
     {
-      glwebtools::Json::Value::Construct((int)(uintptr_t)(v15), (char *)&loc_6 + 1);
+      glwebtools::Json::Value::Construct((int)(uintptr_t)(v15), (uint32_t *)(uintptr_t)7);  // objectValue
       Root = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
       glwebtools::Json::Value::opAssign(Root, (const glwebtools::Json::Value::Self *)v15);
       glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v15);

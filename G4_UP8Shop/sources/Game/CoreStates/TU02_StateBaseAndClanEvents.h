@@ -726,9 +726,9 @@
 // [0x569bd0] (1211 bytes) sub_569BD0
 // int sub_569BD0(int a1, int a2);
 // [0x56a090] (2715 bytes) sub_56A090
-// void sub_56A090(int a1, char a2, char a3, char a4, char a5);
+// void sub_56A090(int a1, const char *a2, const char *a3, const char *a4, const char *a5);
 // [0x56ab30] (503 bytes) sub_56AB30
-// void sub_56AB30(int a1, char a2, char a3, char a4, char a5);
+// void sub_56AB30(int a1, const char *a2, const char *a3, const char *a4, const char *a5);
 // [0x56ad30] (1109 bytes) sub_56AD30
 // char *sub_56AD30(int a1, int a2);
 // [0x56b190] (1031 bytes) sub_56B190

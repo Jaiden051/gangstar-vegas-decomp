@@ -138,7 +138,7 @@ gaia::CrmAction::Self * gaia::CrmAction::Serialize(gaia::CrmAction::Self *self, 
     Json::Value::opAssign(v3, (const Json::Value::Self *)v45);
     Json::Value::Destroy((Json::Value::Self *)v45);
     g4_std::string::Destroy(&v43);
-    Json::Value::Construct((int)(uintptr_t)(v46), &loc_6);
+    Json::Value::Construct((int)(uintptr_t)(v46), (uint32_t *)(uintptr_t)6);  // arrayValue
     v4 = *(int **)(a2 + 108);
     v37 = (void *)(((*(uint32_t *)(a2 + 116) - (int)(uintptr_t)(v4)) >> 2)
                  + ((*(uint32_t *)(a2 + 124) - *(uint32_t *)(a2 + 128)) >> 2)
@@ -773,7 +773,7 @@ int gaia::CrmAction::Update(gaia::CrmAction::Self *self)
         v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v35, (char **)(&gaia::k_szType));
         Json::Value::opAssign(v5, (const Json::Value::Self *)v36);
         Json::Value::Destroy((Json::Value::Self *)v36);
-        Json::Value::Construct((int)(uintptr_t)(v37), (char *)&loc_6 + 1);
+        Json::Value::Construct((int)(uintptr_t)(v37), (uint32_t *)(uintptr_t)7);  // objectValue
         v6 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v35, (char **)(&gaia::k_szData));
         Json::Value::opAssign(v6, (const Json::Value::Self *)v37);
         Json::Value::Destroy((Json::Value::Self *)v37);

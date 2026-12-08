@@ -20267,9 +20267,9 @@ namespace gameswf {
   namespace ASBitmap {
     int newOp(gameswf::ASBitmap::Self *self);
     int thisAlive(gameswf::ASBitmap::Self *self);
-    int getStandardMember(long double a1, gameswf::ASObject::Self **a2, int a3, gameswf::ASValue::Self *a4);
+    int getStandardMember(gameswf::ASObject::Self **a2, int a3, gameswf::ASValue::Self *a4);
     gameswf::ASBitmap::Self * getBoundInternal(gameswf::ASBitmap::Self **self, gameswf::Rect::Self *a2);
-    int setStandardMember(long double a1, __m128 a2, gameswf::RefCounted::Self **a3, int a4, char **a5);
+    int setStandardMember(gameswf::RefCounted::Self **a3, int a4, char **a5);
     int clearRefs(gameswf::RefCounted::Self **self, int a2);
     gameswf::ASBitmap::Self * getTopmostMouseEntity(gameswf::ASBitmap::Self *self, float a2, float a3);
     void display(gameswf::ASBitmap::Self *self);
@@ -20475,8 +20475,8 @@ namespace gameswf {
     gameswf::Self * getWorldTransform(gameswf::ASDisplayObjectContainer::Self *self, gameswf::Transform::Self *a2);
     int updateChildTransform(gameswf::ASDisplayObjectContainer::Self *self);
     gameswf::Self * setTransform(gameswf::Self **self);
-    int setStandardMember(long double a1, __m128 a2, gameswf::Character::Self *a3, int a4, gameswf::ASValue::Self *a5);
-    int getStandardMember(long double a1, gameswf::ASDisplayObjectContainer::Self *a2, int a3, gameswf::ASValue::Self *a4);
+    int setStandardMember(gameswf::Character::Self *a3, int a4, gameswf::ASValue::Self *a5);
+    int getStandardMember(gameswf::ASDisplayObjectContainer::Self *a2, int a3, gameswf::ASValue::Self *a4);
     int hasWorldTransform(gameswf::ASDisplayObjectContainer::Self *self);
     int removeChild(gameswf::ASDisplayObjectContainer::Self *self, gameswf::Character::Self *a2);
     int addChild(gameswf::ASDisplayObjectContainer::Self *self, gameswf::Character::Self *a2);
@@ -20653,7 +20653,7 @@ namespace gameswf {
     void init();
     int thisAlive(gameswf::ASLoader::Self *self);
     uint32_t * clearRefs(gameswf::RefCounted::Self **self, int a2);
-    int getStandardMember(long double a1, gameswf::Self **a2, int a3, gameswf::ASValue::Self *a4);
+    int getStandardMember(gameswf::Self **a2, int a3, gameswf::ASValue::Self *a4);
     gameswf::Self * unload(int a1);
     int load(uint32_t *a1);
     gameswf::Self ** createClass(gameswf::ASLoader::Self *self);
@@ -21033,7 +21033,7 @@ namespace gameswf {
   namespace ASStage {
     void init();
     int getStandardMember(gameswf::Player::Self **a1, int a2, gameswf::ASValue::Self *a3);
-    int setStandardMember(long double a1, gameswf::Player::Self **a2, int a3, gameswf::ASValue::Self *a4);
+    int setStandardMember(gameswf::Player::Self **a2, int a3, gameswf::ASValue::Self *a4);
     gameswf::ASStage::Self * Construct(gameswf::Self **self, gameswf::Player::Self *a2, gameswf::MovieDefinitionSub::Self *a3);
     gameswf::Self ** newOp(gameswf::ASStage::Self *self);
     int setRoot(gameswf::ASStage::Self *self, gameswf::Character::Self *a2);
@@ -21292,7 +21292,7 @@ namespace gameswf {
     int notifyStageChanged(gameswf::Character::Self *self, bool a2);
     gameswf::Character::Self * Construct(gameswf::Character::Self *self, gameswf::Player::Self *a2, gameswf::Character::Self *a3, int a4, int a5);
     gameswf::Character::Self * getHandle(gameswf::Character::Self *self, gameswf::Character::Self *a2);
-    int getBound(gameswf::Character::Self *self, gameswf::Rect::Self *a2, int a3, int a4, int a5, float a6, float a7, float a8, float a9, float a10, float a11, float a12, float a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, float a32, float a33, float a34, float a35, float a36, float a37, float a38, float a39, float a40, float a41, float a42, float a43, float a44, float a45, float a46, float a47, float a48, float a49, float a50, float a51, float a52, float a53, float a54, float a55);
+    int getBound(gameswf::Character::Self *self, gameswf::Rect::Self *a2);
     int doDisplayCallback(gameswf::Character::Self *self);
     char * attachSceneNode(int a1, char *a2, int a3);
     uint32_t * detachSceneNode(gameswf::Character::Self *self);
@@ -21309,8 +21309,8 @@ namespace gameswf {
     int invalidateBitmapCache(gameswf::Character::Self *self);
     gameswf::Self * invokeMethod(gameswf::Character::Self *self, gameswf::RefCounted::Self *a2, const gameswf::ASValue::Self *a3, gameswf::ASValue::Self *a4, unsigned int a5);
     void transformByInverse(gameswf::Character::Self *self, gameswf::Point::Self *a2);
-    int getStandardMember(long double a1, gameswf::ASObject::Self *a2, int a3, gameswf::ASValue::Self *a4);
-    int setStandardMember(long double a1, __m128 a2, gameswf::Character::Self *a3, int a4, char **a5);
+    int getStandardMember(gameswf::ASObject::Self *a2, int a3, gameswf::ASValue::Self *a4);
+    int setStandardMember(gameswf::Character::Self *a3, int a4, char **a5);
     void updateBitmapCache(long double a1, gameswf::Character::Self *self, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, gameswf::RenderHandler::Self **a14);
     void Destroy(gameswf::Character::Self *self);
     void Destroy_ea10819f0(gameswf::Character::Self *self);
@@ -21528,7 +21528,7 @@ namespace gameswf {
     int advance(gameswf::EditTextCharacter::Self *self, float a2);
     int getTopmostMouseEntity(gameswf::ASDisplayObjectContainer::Self *a1, float a2, float a3, int a4);
     int getMemberByName(gameswf::EditTextCharacter::Self *self, const gameswf::StringI::Self *a2, gameswf::ASValue::Self *a3);
-    int getStandardMember(long double a1, int a2, int a3, gameswf::ASValue::Self *a4);
+    int getStandardMember(int a2, int a3, gameswf::ASValue::Self *a4);
     gameswf::EditTextCharacter::Self * getTopmostMouseEntity(gameswf::EditTextCharacter::Self *self, float a2, float a3);
     gameswf::Self * showCursor(gameswf::EditTextCharacter::Self *self);
     int getVarName(gameswf::EditTextCharacter::Self *self);
@@ -21560,7 +21560,7 @@ namespace gameswf {
     char * toString(long double a1, gameswf::EditTextCharacter::Self *self);
     char * setTextValue(long double a1, gameswf::Player::Self ***self, const gameswf::String::Self *a3, bool a4);
     gameswf::EditTextCharacter::Self * Construct(long double a1, gameswf::EditTextCharacter::Self *self, gameswf::Player::Self *a3, gameswf::Character::Self *a4, gameswf::EditTextCharacterDef::Self *a5, char *a6);
-    int setStandardMember(long double a1, __m128 a2, gameswf::Character::Self *a3, int a4, char **a5);
+    int setStandardMember(gameswf::Character::Self *a3, int a4, char **a5);
     void onKeyboardEvent(long double a1, gameswf::EditTextCharacter::Self *self, const gameswf::ASKeyboardEvent::Self *a3);
     gameswf::EditTextCharacter::Self * onLostFocus(long double a1, gameswf::EditTextCharacter::Self *self);
     void onGotFocus(long double a1, gameswf::EditTextCharacter::Self *self);
@@ -22292,7 +22292,7 @@ namespace gameswf {
     gameswf::RefCounted::Self * getASTransform(gameswf::SpriteInstance::Self *self);
     int getStandardMember(gameswf::ASObject::Self *a1, int a2, gameswf::ASValue::Self *a3);
     gameswf::SpriteInstance::Self * cloneDisplayObject(gameswf::SpriteInstance::Self *self, const gameswf::String::Self *a2, int a3);
-    int setStandardMember(long double a1, gameswf::RefCounted::Self *a2, int a3, gameswf::RefCounted::Self **a4);
+    int setStandardMember(gameswf::RefCounted::Self *a2, int a3, gameswf::RefCounted::Self **a4);
     int addScript(gameswf::SpriteInstance::Self *self, int a2, gameswf::ASFunction::Self *a3);
     bool is(gameswf::SpriteInstance::Self *self, int a2);
     int getCharacterDef(gameswf::SpriteInstance::Self *self);
@@ -55571,8 +55571,8 @@ char * sub_5691A0(uint32_t *a1);
 void sub_5694D0(uint32_t *a1, int a2);
 void sub_569850(void *a1);
 int sub_569BD0(int a1, int a2);
-void sub_56A090(int a1, char a2, char a3, char a4, char a5);
-void sub_56AB30(int a1, char a2, char a3, char a4, char a5);
+void sub_56A090(int a1, const char *a2, const char *a3, const char *a4, const char *a5);
+void sub_56AB30(int a1, const char *a2, const char *a3, const char *a4, const char *a5);
 char * sub_56AD30(int a1, int a2);
 int sub_56B190(uint32_t *a1);
 unsigned int sub_56B640(int a1, int a2);
@@ -84674,7 +84674,6 @@ namespace gameswf { namespace ASArray {
   template <typename A1, typename std::enable_if<!(std::is_same<A1, uint32_t *>::value), int>::type = 0> inline gameswf::ASValue::Self * init(A1 a1) { return gameswf::ASArray::init(g4_arg_cast<uint32_t *>(a1)); }
 } }
 namespace gameswf { namespace Character {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(std::is_same<A1, long double>::value && std::is_same<A2, gameswf::ASObject::Self *>::value && std::is_same<A3, int>::value && std::is_same<A4, gameswf::ASValue::Self *>::value), int>::type = 0> inline int getStandardMember(A1 a1, A2 a2, A3 a3, A4 a4) { return gameswf::Character::getStandardMember(g4_arg_cast<long double>(a1), g4_arg_cast<gameswf::ASObject::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<gameswf::ASValue::Self *>(a4)); }
   template <typename A1> inline gameswf::String::Self * getTarget(A1 a1) { return gameswf::Character::getTarget(g4_arg_cast<gameswf::Character::Self *>(a1), g4_arg_cast<int>(0)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!(std::is_same<A1, gameswf::Character::Self *>::value && std::is_same<A2, gameswf::RefCounted::Self *>::value && std::is_same<A3, const gameswf::ASValue::Self *>::value && std::is_same<A4, gameswf::ASValue::Self *>::value && std::is_same<A5, unsigned int>::value), int>::type = 0> inline gameswf::Self * invokeMethod(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return gameswf::Character::invokeMethod(g4_arg_cast<gameswf::Character::Self *>(a1), g4_arg_cast<gameswf::RefCounted::Self *>(a2), g4_arg_cast<const gameswf::ASValue::Self *>(a3), g4_arg_cast<gameswf::ASValue::Self *>(a4), g4_arg_cast<unsigned int>(a5)); }
   template <typename A1, typename std::enable_if<!(std::is_same<A1, gameswf::Self **>::value), int>::type = 0> inline gameswf::Self * notifyNeedAdvance(A1 a1) { return gameswf::Character::notifyNeedAdvance(g4_arg_cast<gameswf::Self **>(a1)); }
@@ -91410,7 +91409,6 @@ namespace gameswf { namespace gradientRecord {
   // [Step 2: gameswf::gradientRecord::gradientRecord wired at end of header]
 } }
 namespace gameswf { namespace hash_gameswf_StringIPointer_g_5eef2f {
-  template <typename A1> inline uint32_t * find(A1 a1) { return gameswf::hash_gameswf_StringIPointer_g_5eef2f::find(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(0), g4_arg_cast<char **>(0)); }
 } }
 namespace gameswf { namespace hash_gameswf_StringI_gameswf_a0f678 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> **>::value && g4_can_pass<A2, const gameswf::StringI::Self *>::value && g4_can_pass<A3, const gameswf::String::Self *>::value)), int>::type = 0> inline unsigned int add(A1 a1, A2 a2, A3 a3) { return gameswf::hash_gameswf_StringI_gameswf_a0f678::add(g4_arg_cast<gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> **>(a1), g4_arg_cast<const gameswf::StringI::Self *>(a2), g4_arg_cast<const gameswf::String::Self *>(a3)); }
@@ -92432,8 +92430,6 @@ namespace gameswf {
   template <typename A1> inline int standardPropertyMapInit(A1) { return gameswf::standardPropertyMapInit(); }
 }
 namespace gameswf { namespace ASDisplayObjectContainer {
-  template <typename A1, typename A2, typename A3> inline int getStandardMember(A1 a1, A2 a2, A3 a3) { return gameswf::ASDisplayObjectContainer::getStandardMember(0.0L, g4_arg_cast<gameswf::ASDisplayObjectContainer::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<gameswf::ASValue::Self *>(a3)); }
-  template <typename A1, typename A2, typename A3> inline int setStandardMember(A1 a1, A2 a2, A3 a3) { return gameswf::ASDisplayObjectContainer::setStandardMember(0.0L, g4_arg_cast<__m128>(a1), g4_arg_cast<gameswf::Character::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<gameswf::ASValue::Self *>(0)); }
 } }
 namespace gameswf { namespace CharacterHandle {
   template <typename A1, typename A2, typename A3, typename A4> inline gameswf::CharacterHandle::Self * invokeMethod(A1 a1, A2 a2, A3 a3, A4 a4) { return gameswf::CharacterHandle::invokeMethod(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), g4_arg_cast<gameswf::CharacterHandle::Self *>(a2), g4_arg_cast<const gameswf::ASValue::Self *>(a3), g4_arg_cast<gameswf::ASValue::Self *>(a4), g4_arg_cast<unsigned int>(0)); }

@@ -3955,7 +3955,7 @@ int savemanager::SaveGameManager::GetFreeSpaceAvailableOnSeshat(savemanager::Sav
   *a2 = -1;
   *a3 = -1;
   *a4 = -1;
-  Json::Value::Construct((int)(uintptr_t)(v45), (char *)&loc_6 + 1);
+  Json::Value::Construct((int)(uintptr_t)(v45), (uint32_t *)(uintptr_t)7);  // objectValue
   v29 = *(gaia::Gaia::Self **)(gaia::Gaia::GetInstance(v27) + 568);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v35), (char *)&unk_1B15112, (int)(uintptr_t)(&v31));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), (char *)&unk_1B15112, (int)(uintptr_t)(&v30) + 1);
@@ -4402,7 +4402,7 @@ char * savemanager::SaveGameManager::ResetCloud(savemanager::SaveGameManager::Se
     while ( v19 < (v35 - (int)(uintptr_t)(v34)) >> 2 );
     v21 = (char *)v10;
   }
-  Json::Value::Construct((int)(uintptr_t)(v39), (char *)&loc_6 + 1);
+  Json::Value::Construct((int)(uintptr_t)(v39), (uint32_t *)(uintptr_t)7);  // objectValue
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), (char *)&unk_1B15112, (int)(uintptr_t)(&v24) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v32), (char *)&unk_1B15112, (int)(uintptr_t)(&v24) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v31), "me", (int)(uintptr_t)(&v24));

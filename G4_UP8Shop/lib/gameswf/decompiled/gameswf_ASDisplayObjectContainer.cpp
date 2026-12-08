@@ -1367,8 +1367,11 @@ LABEL_32:
 // Function: gameswf::ASDisplayObjectContainer::setStandardMember  (binary VA: 0x1154110)
 // Original: gameswf::ASDisplayObjectContainer::setStandardMember
 // ----------------------------------------------------------------------------
-int gameswf::ASDisplayObjectContainer::setStandardMember(long double a1, __m128 a2, gameswf::Character::Self *a3, int a4, gameswf::ASValue::Self *a5)
+int gameswf::ASDisplayObjectContainer::setStandardMember(gameswf::Character::Self *a3, int a4, gameswf::ASValue::Self *a5)
 {
+  // Hex-Rays added leading x87/xmm inputs that are not real parameters.
+  long double a1 = {};
+  __m128 a2 = {};
   int v6;
   float v7; // xmm0_4
   float v8; // xmm0_4
@@ -1406,7 +1409,7 @@ int gameswf::ASDisplayObjectContainer::setStandardMember(long double a1, __m128 
   }
   else if ( a4 < 62 || (unsigned int)(a4 - 99) > 3 )
   {
-    return gameswf::Character::setStandardMember(a1, a2, a3, a4, (char **)a5);
+    return gameswf::Character::setStandardMember(a3, a4, (char **)a5);
   }
   else
   {
@@ -1688,8 +1691,10 @@ int gameswf::ASDisplayObjectContainer::setStandardMember(long double a1, __m128 
 // Function: gameswf::ASDisplayObjectContainer::getStandardMember  (binary VA: 0x11548a0)
 // Original: gameswf::ASDisplayObjectContainer::getStandardMember
 // ----------------------------------------------------------------------------
-int gameswf::ASDisplayObjectContainer::getStandardMember(long double a1, gameswf::ASDisplayObjectContainer::Self *a2, int a3, gameswf::ASValue::Self *a4)
+int gameswf::ASDisplayObjectContainer::getStandardMember(gameswf::ASDisplayObjectContainer::Self *a2, int a3, gameswf::ASValue::Self *a4)
 {
+  // Hex-Rays added leading x87/xmm inputs that are not real parameters.
+  long double a1 = {};
   int v5;
   int v6;
   uint16_t *v7;
@@ -1713,7 +1718,7 @@ int gameswf::ASDisplayObjectContainer::getStandardMember(long double a1, gameswf
   unsigned int v25;
 
   if ( a3 > 102 )
-    return gameswf::Character::getStandardMember(a1, a2, a3, a4);
+    return gameswf::Character::getStandardMember((gameswf::ASObject::Self *)a2, a3, a4);
   if ( a3 < 99 )
   {
     if ( a3 == 60 )
@@ -1726,7 +1731,7 @@ int gameswf::ASDisplayObjectContainer::getStandardMember(long double a1, gameswf
       gameswf::ASValue::setBool(a4, *((uint8_t *)a2 + 248));
       return 1;
     }
-    return gameswf::Character::getStandardMember(a1, a2, a3, a4);
+    return gameswf::Character::getStandardMember((gameswf::ASObject::Self *)a2, a3, a4);
   }
   gameswf::ASDisplayObjectContainer::setTransform((gameswf::Self **)a2);
   v5 = *((uint32_t *)a2 + 19);
@@ -3815,62 +3820,7 @@ LABEL_27:
           v78[0] = 1065353216;
           gameswf::ASDisplayObjectContainer::getTransform((const gameswf::Matrix::Self **)v21, (gameswf::Transform::Self *)v78);
           gameswf::Transform::postMultiply((gameswf::Transform::Self *)v77, (const gameswf::Transform::Self *)v78);
-          gameswf::Character::getBound(
-            (gameswf::Character::Self *)v21,
-            (gameswf::Rect::Self *)&v66,
-            v46,
-            v47,
-            v48,
-            v49,
-            v50,
-            COERCE_FLOAT(v78),
-            0.0,
-            *(float *)&v55,
-            v57,
-            v58,
-            v59,
-            v60,
-            (int)(uintptr_t)(v62),
-            v63,
-            v64,
-            v65,
-            v66,
-            v67,
-            v68,
-            v69,
-            v70[0],
-            v70[1],
-            v70[2],
-            v70[3],
-            v70[4],
-            v70[5],
-            v71[0],
-            v71[1],
-            v71[2],
-            *(float *)&v71[3],
-            *(float *)&v71[4],
-            *(float *)&v71[5],
-            v72[0],
-            v72[1],
-            v72[2],
-            v72[3],
-            v72[4],
-            v72[5],
-            v73[0],
-            v73[1],
-            v73[2],
-            v73[3],
-            v73[4],
-            v73[5],
-            v73[6],
-            v73[7],
-            v73[8],
-            v73[9],
-            v73[10],
-            v73[11],
-            v73[12],
-            v73[13],
-            v73[14]);
+          gameswf::Character::getBound((gameswf::Character::Self *)v21, (gameswf::Rect::Self *)&v66);
           v44 = *(gameswf::Matrix::Self **)(v21 + 68);
           memset32(v72, v51, 6u);
           v72[0] = 1.0;

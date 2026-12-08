@@ -14,7 +14,7 @@
 // [0x114ee20] (115 bytes) gameswf::ASLoader::clearRefs(int)
 // uint32_t *gameswf::ASLoader::clearRefs(gameswf::RefCounted **this, int a2);
 // [0x1152550] (193 bytes) gameswf::ASLoader::getStandardMember(gameswf::as_standard_member,gameswf::ASValue *)
-// int gameswf::ASLoader::getStandardMember( long double a1, gameswf **a2, int a3, gameswf::ASValue *a4);
+// int gameswf::ASLoader::getStandardMember(gameswf **a2, int a3, gameswf::ASValue *a4);
 // [0x11556f0] (175 bytes) gameswf::ASLoader::unload(gameswf::FunctionCall const&)
 // gameswf *gameswf::ASLoader::unload(int a1);
 // [0x1156640] (2366 bytes) gameswf::ASLoader::load(gameswf::FunctionCall const&)

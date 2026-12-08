@@ -60,9 +60,9 @@
 // [0x1153c40] (1231 bytes) gameswf::ASDisplayObjectContainer::setTransform(void)
 // gameswf *gameswf::ASDisplayObjectContainer::setTransform(gameswf **this);
 // [0x1154110] (1928 bytes) gameswf::ASDisplayObjectContainer::setStandardMember(gameswf::as_standard_member,gameswf::ASValue const&)
-// int gameswf::ASDisplayObjectContainer::setStandardMember( long double a1, __m128 a2, gameswf::Character *a3, int a4, gameswf::ASValue *a5);
+// int gameswf::ASDisplayObjectContainer::setStandardMember(gameswf::Character *a3, int a4, gameswf::ASValue *a5);
 // [0x11548a0] (1933 bytes) gameswf::ASDisplayObjectContainer::getStandardMember(gameswf::as_standard_member,gameswf::ASValue *)
-// int gameswf::ASDisplayObjectContainer::getStandardMember( long double a1, gameswf::ASDisplayObjectContainer *a2, int a3, gameswf::ASValue *a4);
+// int gameswf::ASDisplayObjectContainer::getStandardMember(gameswf::ASDisplayObjectContainer *a2, int a3, gameswf::ASValue *a4);
 // [0x1155030] (137 bytes) gameswf::ASDisplayObjectContainer::hasWorldTransform(void)const
 // int gameswf::ASDisplayObjectContainer::hasWorldTransform(gameswf::ASDisplayObjectContainer *this);
 // [0x11556a0] (70 bytes) gameswf::ASDisplayObjectContainer::removeChild(gameswf::Character *)

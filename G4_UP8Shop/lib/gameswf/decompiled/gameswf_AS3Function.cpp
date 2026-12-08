@@ -2866,7 +2866,7 @@ LABEL_84:
         }
         v362 = &v620;
         v620 = (unsigned int)(uintptr_t)(v308);
-        gameswf::hash_gameswf_StringIPointer_g_5eef2f::find(&v566);
+        gameswf::hash_gameswf_StringIPointer_g_5eef2f::find((uint32_t *)&v566, (uint32_t *)(uintptr_t)(v464 + 12), (char **)&v620);
         if ( v566 != nullptr && (v309 = *(uint32_t *)v566, *(uint32_t *)v566 != 0) && v567 <= *(uint32_t *)(v309 + 4) )
         {
           sub_7763C0((gameswf::String::Self *)v637, *(char **)(v309 + 24 * v567 + 16));
@@ -2979,7 +2979,7 @@ LABEL_98:
         }
         v362 = &v620;
         v620 = (unsigned int)(uintptr_t)(v317);
-        gameswf::hash_gameswf_StringIPointer_g_5eef2f::find(&v566);
+        gameswf::hash_gameswf_StringIPointer_g_5eef2f::find((uint32_t *)&v566, (uint32_t *)(uintptr_t)(v465 + 12), (char **)&v620);
         if ( v566 != nullptr && (v318 = *(uint32_t *)v566, *(uint32_t *)v566 != 0) && v567 <= *(uint32_t *)(v318 + 4) )
         {
           v574 = 0;
@@ -3290,7 +3290,7 @@ LABEL_99:
         {
           v362 = &v571;
           v571 = (unsigned int)(uintptr_t)(&v645);
-          gameswf::hash_gameswf_StringIPointer_g_5eef2f::find(&v566);
+          gameswf::hash_gameswf_StringIPointer_g_5eef2f::find((uint32_t *)&v566, (uint32_t *)(uintptr_t)(v532 + 12), (char **)&v571);
           v562 = v566;
           v272 = v567;
           v511 = 0;

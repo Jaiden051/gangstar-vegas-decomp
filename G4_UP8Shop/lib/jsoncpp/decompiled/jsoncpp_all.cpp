@@ -6430,7 +6430,7 @@ int Json::Value::resolveReference(Json::Value::Self *self, const char *a2, bool 
   v3 = a3;
   if ( *((uint8_t *)self + 8) == 0 )
   {
-    Json::Value::Construct((int)(uintptr_t)(v10), (char *)&loc_6 + 1);
+    Json::Value::Construct((int)(uintptr_t)(v10), (uint32_t *)(uintptr_t)7);  // objectValue
     Json::Value::opAssign(self, (const Json::Value::Self *)v10);
     Json::Value::Destroy((Json::Value::Self *)v10);
     v3 = a3;
@@ -6530,7 +6530,7 @@ int Json::Value::opIndex_ea11a4430(Json::Value::Self *self, unsigned int a2)
 
   if ( *((uint8_t *)self + 8) == 0 )
   {
-    Json::Value::Construct((int)(uintptr_t)(v8), &loc_6);
+    Json::Value::Construct((int)(uintptr_t)(v8), (uint32_t *)(uintptr_t)6);  // arrayValue
     Json::Value::opAssign(self, (const Json::Value::Self *)v8);
     Json::Value::Destroy((Json::Value::Self *)v8);
   }

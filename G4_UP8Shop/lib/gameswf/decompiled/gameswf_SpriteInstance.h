@@ -132,7 +132,7 @@
 // [0x10e7e90] (1866 bytes) gameswf::SpriteInstance::cloneDisplayObject(gameswf::String const&,int)
 // gameswf::SpriteInstance *gameswf::SpriteInstance::cloneDisplayObject( gameswf::SpriteInstance *this, const gameswf::String *a2, int a3);
 // [0x10e85e0] (4409 bytes) gameswf::SpriteInstance::setStandardMember(gameswf::as_standard_member,gameswf::ASValue const&)
-// int gameswf::SpriteInstance::setStandardMember( long double a1, gameswf::RefCounted *a2, int a3, gameswf::RefCounted **a4);
+// int gameswf::SpriteInstance::setStandardMember(gameswf::RefCounted *a2, int a3, gameswf::RefCounted **a4);
 // [0x10e9720] (461 bytes) gameswf::SpriteInstance::addScript(int,gameswf::ASFunction *)
 // int gameswf::SpriteInstance::addScript(gameswf::SpriteInstance *this, int a2, gameswf::ASFunction *a3);
 // [0x10e98f0] (35 bytes) gameswf::SpriteInstance::is(int)const

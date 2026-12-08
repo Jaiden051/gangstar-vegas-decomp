@@ -415,7 +415,7 @@ int iap::StoreItemLegacy::write(iap::StoreItemLegacy::Self *self, glwebtools::Js
       v77 = (int)(uintptr_t)(v172);
       if ( isObject == 0 )
       {
-        glwebtools::Json::Value::Construct((int)(uintptr_t)(v248), (char *)&loc_6 + 1);
+        glwebtools::Json::Value::Construct((int)(uintptr_t)(v248), (uint32_t *)(uintptr_t)7);  // objectValue
         Root = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
         glwebtools::Json::Value::opAssign(Root, (const glwebtools::Json::Value::Self *)v248);
         glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v248);
@@ -461,7 +461,7 @@ int iap::StoreItemLegacy::write(iap::StoreItemLegacy::Self *self, glwebtools::Js
       v65 = (int)(uintptr_t)(v168);
       if ( v64 == 0 )
       {
-        glwebtools::Json::Value::Construct((int)(uintptr_t)(v249), (char *)&loc_6 + 1);
+        glwebtools::Json::Value::Construct((int)(uintptr_t)(v249), (uint32_t *)(uintptr_t)7);  // objectValue
         v140 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
         glwebtools::Json::Value::opAssign(v140, (const glwebtools::Json::Value::Self *)v249);
         glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v249);
@@ -507,7 +507,7 @@ int iap::StoreItemLegacy::write(iap::StoreItemLegacy::Self *self, glwebtools::Js
       v70 = (int)(uintptr_t)(v170);
       if ( v69 == 0 )
       {
-        glwebtools::Json::Value::Construct((int)(uintptr_t)(v250), (char *)&loc_6 + 1);
+        glwebtools::Json::Value::Construct((int)(uintptr_t)(v250), (uint32_t *)(uintptr_t)7);  // objectValue
         v141 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
         glwebtools::Json::Value::opAssign(v141, (const glwebtools::Json::Value::Self *)v250);
         glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v250);
@@ -553,7 +553,7 @@ int iap::StoreItemLegacy::write(iap::StoreItemLegacy::Self *self, glwebtools::Js
       v127 = (int)(uintptr_t)(v188);
       if ( v126 == 0 )
       {
-        glwebtools::Json::Value::Construct((int)(uintptr_t)(v251), (char *)&loc_6 + 1);
+        glwebtools::Json::Value::Construct((int)(uintptr_t)(v251), (uint32_t *)(uintptr_t)7);  // objectValue
         v160 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
         glwebtools::Json::Value::opAssign(v160, (const glwebtools::Json::Value::Self *)v251);
         glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v251);
@@ -599,7 +599,7 @@ int iap::StoreItemLegacy::write(iap::StoreItemLegacy::Self *self, glwebtools::Js
       v121 = (int)(uintptr_t)(v184);
       if ( v120 == 0 )
       {
-        glwebtools::Json::Value::Construct((int)(uintptr_t)(v252), (char *)&loc_6 + 1);
+        glwebtools::Json::Value::Construct((int)(uintptr_t)(v252), (uint32_t *)(uintptr_t)7);  // objectValue
         v154 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
         glwebtools::Json::Value::opAssign(v154, (const glwebtools::Json::Value::Self *)v252);
         glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v252);
@@ -645,7 +645,7 @@ int iap::StoreItemLegacy::write(iap::StoreItemLegacy::Self *self, glwebtools::Js
       v118 = v182;
       if ( v117 == 0 )
       {
-        glwebtools::Json::Value::Construct((int)(uintptr_t)(v253), (char *)&loc_6 + 1);
+        glwebtools::Json::Value::Construct((int)(uintptr_t)(v253), (uint32_t *)(uintptr_t)7);  // objectValue
         v161 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
         glwebtools::Json::Value::opAssign(v161, (const glwebtools::Json::Value::Self *)v253);
         glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v253);
@@ -691,7 +691,7 @@ int iap::StoreItemLegacy::write(iap::StoreItemLegacy::Self *self, glwebtools::Js
       v86 = v174;
       if ( v85 == 0 )
       {
-        glwebtools::Json::Value::Construct((int)(uintptr_t)(v254), (char *)&loc_6 + 1);
+        glwebtools::Json::Value::Construct((int)(uintptr_t)(v254), (uint32_t *)(uintptr_t)7);  // objectValue
         v143 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
         glwebtools::Json::Value::opAssign(v143, (const glwebtools::Json::Value::Self *)v254);
         glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v254);
@@ -737,7 +737,7 @@ int iap::StoreItemLegacy::write(iap::StoreItemLegacy::Self *self, glwebtools::Js
       v112 = v178;
       if ( v111 == 0 )
       {
-        glwebtools::Json::Value::Construct((int)(uintptr_t)(v255), (char *)&loc_6 + 1);
+        glwebtools::Json::Value::Construct((int)(uintptr_t)(v255), (uint32_t *)(uintptr_t)7);  // objectValue
         v167 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
         glwebtools::Json::Value::opAssign(v167, (const glwebtools::Json::Value::Self *)v255);
         glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v255);
@@ -783,7 +783,7 @@ int iap::StoreItemLegacy::write(iap::StoreItemLegacy::Self *self, glwebtools::Js
       v130 = v190;
       if ( v129 == 0 )
       {
-        glwebtools::Json::Value::Construct((int)(uintptr_t)(v256), (char *)&loc_6 + 1);
+        glwebtools::Json::Value::Construct((int)(uintptr_t)(v256), (uint32_t *)(uintptr_t)7);  // objectValue
         v157 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
         glwebtools::Json::Value::opAssign(v157, (const glwebtools::Json::Value::Self *)v256);
         glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v256);
@@ -829,7 +829,7 @@ int iap::StoreItemLegacy::write(iap::StoreItemLegacy::Self *self, glwebtools::Js
       v95 = (int)(uintptr_t)(v176);
       if ( v94 == 0 )
       {
-        glwebtools::Json::Value::Construct((int)(uintptr_t)(v257), (char *)&loc_6 + 1);
+        glwebtools::Json::Value::Construct((int)(uintptr_t)(v257), (uint32_t *)(uintptr_t)7);  // objectValue
         v144 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
         glwebtools::Json::Value::opAssign(v144, (const glwebtools::Json::Value::Self *)v257);
         glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v257);
@@ -875,7 +875,7 @@ int iap::StoreItemLegacy::write(iap::StoreItemLegacy::Self *self, glwebtools::Js
       v124 = (int)(uintptr_t)(v186);
       if ( v123 == 0 )
       {
-        glwebtools::Json::Value::Construct((int)(uintptr_t)(v258), (char *)&loc_6 + 1);
+        glwebtools::Json::Value::Construct((int)(uintptr_t)(v258), (uint32_t *)(uintptr_t)7);  // objectValue
         v151 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
         glwebtools::Json::Value::opAssign(v151, (const glwebtools::Json::Value::Self *)v258);
         glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v258);
@@ -921,7 +921,7 @@ int iap::StoreItemLegacy::write(iap::StoreItemLegacy::Self *self, glwebtools::Js
       v115 = (int)(uintptr_t)(v180);
       if ( v114 == 0 )
       {
-        glwebtools::Json::Value::Construct((int)(uintptr_t)(v259), (char *)&loc_6 + 1);
+        glwebtools::Json::Value::Construct((int)(uintptr_t)(v259), (uint32_t *)(uintptr_t)7);  // objectValue
         v164 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
         glwebtools::Json::Value::opAssign(v164, (const glwebtools::Json::Value::Self *)v259);
         glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v259);
@@ -961,7 +961,7 @@ int iap::StoreItemLegacy::write(iap::StoreItemLegacy::Self *self, glwebtools::Js
   v235[1] = (uint32_t)(uintptr_t)(v234);
   if ( (uint8_t)glwebtools::JsonWriter::isObject(a2) == 0 )
   {
-    glwebtools::Json::Value::Construct((int)(uintptr_t)(v261), (char *)&loc_6 + 1);
+    glwebtools::Json::Value::Construct((int)(uintptr_t)(v261), (uint32_t *)(uintptr_t)7);  // objectValue
     v110 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
     glwebtools::Json::Value::opAssign(v110, (const glwebtools::Json::Value::Self *)v261);
     glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v261);
