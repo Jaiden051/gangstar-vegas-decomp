@@ -4641,7 +4641,7 @@ int gameswf::SpriteInstance::setStandardMember(gameswf::RefCounted::Self *a2, in
           {
             gameswf::ASDisplayObjectContainer::setTransform(a2);
             v52 = sub_10E2480((int *)a2 + 19);
-            gameswf::ASValue::toNumber((gameswf::ASValue::Self *)&v114);
+            a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)&v114);
             v53 = a1;
             *(float *)(v52 + 108) = v53;
           }
@@ -4673,7 +4673,7 @@ int gameswf::SpriteInstance::setStandardMember(gameswf::RefCounted::Self *a2, in
           {
             gameswf::ASDisplayObjectContainer::setTransform(a2);
             v50 = sub_10E2480((int *)a2 + 19);
-            gameswf::ASValue::toNumber((gameswf::ASValue::Self *)&v114);
+            a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)&v114);
             v51 = a1;
             *(float *)(v50 + 116) = v51;
           }
@@ -4705,7 +4705,7 @@ int gameswf::SpriteInstance::setStandardMember(gameswf::RefCounted::Self *a2, in
           {
             gameswf::ASDisplayObjectContainer::setTransform(a2);
             v54 = sub_10E2480((int *)a2 + 19);
-            gameswf::ASValue::toNumber((gameswf::ASValue::Self *)&v114);
+            a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)&v114);
             v55 = a1;
             *(float *)(v54 + 120) = v55;
           }
@@ -4835,7 +4835,7 @@ int gameswf::SpriteInstance::setStandardMember(gameswf::RefCounted::Self *a2, in
       }
       return v7;
     case 'g':
-      gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a4);
+      a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a4);
       Root = (gameswf::Root::Self *)gameswf::ASObject::getRoot((gameswf::Player::Self **)a2);
       v46 = a1;
       gameswf::Root::setCameraFOV(Root, v46);
@@ -5038,7 +5038,7 @@ int gameswf::SpriteInstance::setStandardMember(gameswf::RefCounted::Self *a2, in
         *(uint32_t *)(v5 + 144) = 0;
         *((uint32_t *)a2 + 19) = v5;
       }
-      gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a4);
+      a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a4);
       v6 = a1;
       *(float *)(v5 + 100) = v6;
       return gameswf::ASDisplayObjectContainer::setStandardMember((gameswf::Character::Self *)a2, a3, (gameswf::ASValue::Self *)a4);
@@ -5111,7 +5111,7 @@ int gameswf::SpriteInstance::setStandardMember(gameswf::RefCounted::Self *a2, in
       }
       *(uint8_t *)(v10 + 98) = 1;
       v11 = sub_10E2480((int *)v9 + 19);
-      gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a4);
+      a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a4);
       v12 = a1;
       *(float *)(v11 + 104) = v12;
       return gameswf::ASDisplayObjectContainer::setStandardMember((gameswf::Character::Self *)a2, a3, (gameswf::ASValue::Self *)a4);

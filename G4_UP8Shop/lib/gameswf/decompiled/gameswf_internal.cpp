@@ -11430,7 +11430,7 @@ LABEL_115:
               StandardMemberID = gameswf::getStandardMemberID(*(gameswf::Self **)(v90 + v93 + 8));
               if ( StandardMemberID == 6 )
               {
-                gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*v211 + v93 + 12));
+                PixelScale = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*v211 + v93 + 12));
                 v109 = PixelScale;
                 v110 = v213 | 4;
                 if ( v109 == 1.0 )
@@ -11443,7 +11443,7 @@ LABEL_115:
                 switch ( StandardMemberID )
                 {
                   case 10:
-                    gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*v211 + v93 + 12));
+                    PixelScale = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*v211 + v93 + 12));
                     v100 = PixelScale;
                     v101 = v213 | 1;
                     if ( (float)(0.017453294f * v100) == 0.0 )
@@ -11452,17 +11452,17 @@ LABEL_115:
                     v213 = v101;
                     goto LABEL_121;
                   case 99:
-                    gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*v211 + v93 + 12));
+                    PixelScale = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*v211 + v93 + 12));
                     v105 = PixelScale;
                     v184 = LODWORD(v105);
                     break;
                   case 101:
-                    gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*v211 + v93 + 12));
+                    PixelScale = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*v211 + v93 + 12));
                     v105 = PixelScale;
                     v186 = v105;
                     break;
                   case 102:
-                    gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*v211 + v93 + 12));
+                    PixelScale = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*v211 + v93 + 12));
                     v105 = PixelScale;
                     v187 = v105;
                     break;
@@ -11479,12 +11479,12 @@ LABEL_115:
                 switch ( StandardMemberID )
                 {
                   case 0:
-                    gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*v211 + v93 + 12));
+                    PixelScale = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*v211 + v93 + 12));
                     v107 = PixelScale;
                     v189 = v107;
                     goto LABEL_162;
                   case 1:
-                    gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*v211 + v93 + 12));
+                    PixelScale = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*v211 + v93 + 12));
                     v107 = PixelScale;
                     v193 = v107;
 LABEL_162:
@@ -11494,12 +11494,12 @@ LABEL_162:
                     v213 = v108;
                     goto LABEL_121;
                   case 2:
-                    gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*v211 + v93 + 12));
+                    PixelScale = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*v211 + v93 + 12));
                     v103 = PixelScale;
                     v191 = LODWORD(v103);
                     break;
                   case 3:
-                    gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*v211 + v93 + 12));
+                    PixelScale = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*v211 + v93 + 12));
                     v103 = PixelScale;
                     v195 = LODWORD(v103);
                     break;

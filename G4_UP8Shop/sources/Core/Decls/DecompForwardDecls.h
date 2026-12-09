@@ -21292,6 +21292,8 @@ namespace gameswf {
     gameswf::Character::Self * Construct(gameswf::Character::Self *self, gameswf::Player::Self *a2, gameswf::Character::Self *a3, int a4, int a5);
     gameswf::Character::Self * getHandle(gameswf::Character::Self *self, gameswf::Character::Self *a2);
     int getBound(gameswf::Character::Self *self, gameswf::Rect::Self *a2);
+    float getHeight(gameswf::Character::Self *self);
+    float getWidth(gameswf::Character::Self *self);
     int doDisplayCallback(gameswf::Character::Self *self);
     char * attachSceneNode(int a1, char *a2, int a3);
     uint32_t * detachSceneNode(gameswf::Character::Self *self);

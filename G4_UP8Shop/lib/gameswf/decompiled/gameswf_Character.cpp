@@ -586,6 +586,28 @@ LABEL_9:
 }
 
 // ----------------------------------------------------------------------------
+// Function: gameswf::Character::getHeight  (binary VA: 0x107c8d0)
+// Original: gameswf::Character::getHeight
+// ----------------------------------------------------------------------------
+float gameswf::Character::getHeight(gameswf::Character::Self *self)
+{
+  float r[4];  // Rect: xmin, xmax, ymin, ymax
+  gameswf::Character::getBound(self, (gameswf::Rect::Self *)r);
+  return r[3] >= r[2] ? r[3] - r[2] : 0.0f;
+}
+
+// ----------------------------------------------------------------------------
+// Function: gameswf::Character::getWidth  (binary VA: 0x107c940)
+// Original: gameswf::Character::getWidth
+// ----------------------------------------------------------------------------
+float gameswf::Character::getWidth(gameswf::Character::Self *self)
+{
+  float r[4];  // Rect: xmin, xmax, ymin, ymax
+  gameswf::Character::getBound(self, (gameswf::Rect::Self *)r);
+  return r[1] >= r[0] ? r[1] - r[0] : 0.0f;
+}
+
+// ----------------------------------------------------------------------------
 // Function: gameswf::Character::getTarget  (binary VA: 0x107cf80)
 // Original: gameswf::Character::getTarget
 // ----------------------------------------------------------------------------
@@ -2355,8 +2377,6 @@ void gameswf::Character::transformByInverse(gameswf::Character::Self *self, game
 // ----------------------------------------------------------------------------
 int gameswf::Character::getStandardMember(gameswf::ASObject::Self *a2, int a3, gameswf::ASValue::Self *a4)
 {
-  // Hex-Rays added leading x87/xmm inputs that are not real parameters.
-  long double a1 = {};
   gameswf::ASObject::Self *v4;
   gameswf::ASValue::Self *v5;
   int result;
@@ -2464,12 +2484,13 @@ int gameswf::Character::getStandardMember(gameswf::ASObject::Self *a2, int a3, g
       gameswf::ASValue::setBool(a4, *((uint8_t *)a2 + 148));
       return 1;
     case 8:
-      a1 = ((long double (*)(gameswf::ASObject::Self *))*(uint32_t *)(*(uint32_t *)a2 + 292))(a2);
+      // width: vtable +0x124 returns a float (x86 fstp dword), not long double.
+      v27 = G4_VCALL<float>(a2, 292);
       goto LABEL_52;
     case 9:
-      G4_VCALL<void>(a2, 288);
+      // height: vtable +0x120; Hex-Rays dropped the x87 return value.
+      v27 = G4_VCALL<float>(a2, 288);
 LABEL_52:
-      v27 = a1;
       gameswf::ASValue::setDouble(v5, (double)(int)v27);
       return 1;
     case 10:
@@ -2772,7 +2793,7 @@ int gameswf::Character::setStandardMember(gameswf::Character::Self *a3, int a4, 
       v87 = *(float *)(v20 + 12);
       v88 = *(float *)(v20 + 16);
       v89 = *(uint32_t *)(v20 + 20);
-      gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
+      a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
 g4_m128_lane<float>(a2, 0) = a1;
       if (g4_m128_lane<float>(a2, 0) < -3.4028235e38f )
         v21 = 0;
@@ -2788,7 +2809,7 @@ g4_m128_lane<float>(a2, 0) = a1;
       v87 = *(float *)(v33 + 12);
       v88 = *(float *)(v33 + 16);
       v89 = *(uint32_t *)(v33 + 20);
-      gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
+      a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
 g4_m128_lane<float>(a2, 0) = a1;
       if (g4_m128_lane<float>(a2, 0) < -3.4028235e38f )
         v34 = 0;
@@ -2804,12 +2825,12 @@ g4_m128_lane<float>(a2, 0) = a1;
       v87 = *(float *)(v8 + 12);
       v88 = *(float *)(v8 + 16);
       v89 = *(uint32_t *)(v8 + 20);
-      gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
+      a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
       v10 = 100.0;
       if ( *(uint8_t *)(*((uint32_t *)a3 + 4) + 232) != 0 )
         v10 = 1.0;
       v9 = a1;
-      v70 = fsqrt((float)(v87 * v87) + (float)(v88 * v88));
+      v70 = COERCE_UNSIGNED_INT(fsqrt((float)(v87 * v87) + (float)(v88 * v88)));  // float bits for setScaleRotation
       Rotation = gameswf::Matrix::getRotation((gameswf::Matrix::Self *)&v84);
       gameswf::Matrix::setScaleRotation((gameswf::Matrix::Self *)&v84, COERCE_UNSIGNED_INT(v9 / v10), v70, Rotation);
       goto LABEL_28;
@@ -2825,7 +2846,7 @@ g4_m128_lane<float>(a2, 0) = a1;
       v78 = v12;
       if ( (float)((float)(v84 * v88) - (float)(v85 * v87)) < 0.0 )
         v78 = -v12;
-      gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
+      a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
       v14 = 100.0;
       if ( *(uint8_t *)(*((uint32_t *)a3 + 4) + 232) != 0 )
         v14 = 1.0;
@@ -2843,7 +2864,7 @@ g4_m128_lane<float>(a2, 0) = a1;
       v89 = *(uint32_t *)(v15 + 20);
       v90 = *(uint32_t *)(v15 + 24);
       v91 = *(uint32_t *)(v15 + 28);
-      gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
+      a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
       v17 = 100.0;
       if ( *(uint8_t *)(*((uint32_t *)a3 + 4) + 232) != 0 )
         v17 = 1.0;
@@ -2873,7 +2894,7 @@ g4_m128_lane<float>(a2, 0) = v16 / v17;
       *((uint8_t *)a3 + 148) = v19;
       return 1;
     case 8:
-      gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
+      a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
       v22 = a1;
       if ( v22 <= 0.0 )
         goto LABEL_6;
@@ -2887,18 +2908,18 @@ g4_m128_lane<float>(a2, 0) = v16 / v17;
       v24 = fsqrt((float)(v85 * v85) + (float)(v84 * v84));
       if ( (float)((float)(v84 * v88) - (float)(v85 * v87)) < 0.0 )
         v24 = -v24;
-      v71 = fsqrt((float)(v87 * v87) + (float)(v88 * v88));
+      v71 = COERCE_UNSIGNED_INT(fsqrt((float)(v87 * v87) + (float)(v88 * v88)));  // float bits for setScaleRotation
       v72 = gameswf::Matrix::getRotation((gameswf::Matrix::Self *)&v84);
-      v65 = ((long double (*)(gameswf::Character::Self *))*(uint32_t *)(*(uint32_t *)a3 + 292))(a3);
-      gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
+      v65 = G4_VCALL<float>(a3, 292);
+      // new scale = width * (sx / getWidth()); the toNumber result was dropped (x87).
       gameswf::Matrix::setScaleRotation(
         (gameswf::Matrix::Self *)&v84,
-        COERCE_UNSIGNED_INT(v65 * (float)(v24 / v65)),
+        COERCE_UNSIGNED_INT((float)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5) * (float)(v24 / v65)),
         v71,
         v72);
       goto LABEL_28;
     case 9:
-      gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
+      a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
       v7 = a1;
       if ( v7 <= 0.0 )
         goto LABEL_6;
@@ -2914,12 +2935,12 @@ g4_m128_lane<float>(a2, 0) = v16 / v17;
         v36 = -v36;
       v81 = fsqrt((float)(v87 * v87) + (float)(v88 * v88));
       v73 = gameswf::Matrix::getRotation((gameswf::Matrix::Self *)&v84);
-      v66 = ((long double (*)(gameswf::Character::Self *))*(uint32_t *)(*(uint32_t *)a3 + 288))(a3);
-      gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
+      v66 = G4_VCALL<float>(a3, 288);
+      // new scale = height * (sy / getHeight()); the toNumber result was dropped (x87).
       gameswf::Matrix::setScaleRotation(
         (gameswf::Matrix::Self *)&v84,
         LODWORD(v36),
-        COERCE_UNSIGNED_INT(v66 * (float)(v81 / v66)),
+        COERCE_UNSIGNED_INT((float)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5) * (float)(v81 / v66)),
         v73);
 LABEL_28:
       gameswf::Character::setMatrix(a3, (const gameswf::Matrix::Self *)&v84);
@@ -2936,7 +2957,7 @@ LABEL_28:
       v26 = fsqrt((float)(v85 * v85) + (float)(v84 * v84));
       if ( (float)((float)(v84 * v88) - (float)(v85 * v87)) < 0.0 )
         v26 = -v26;
-      gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
+      a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
       v27 = a1;
       gameswf::Matrix::setScaleRotation(
         (gameswf::Matrix::Self *)&v84,

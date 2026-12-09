@@ -9,7 +9,7 @@ int gameswf::setBackgroundColor::execute(gameswf::setBackgroundColor::Self *self
 {
   float v3;
 
-  v3 = ((long double (*)(gameswf::Character::Self *))*(uint32_t *)(*(uint32_t *)a2 + 252))(a2);
+  v3 = G4_VCALL<float>(a2, 252);
   *((uint8_t *)self + 7) = (int)(float)((float)(v3 * 255.0) + 0.5);
   return G4_VCALL<int>(a2, 244, (char *)self + 4);
 }

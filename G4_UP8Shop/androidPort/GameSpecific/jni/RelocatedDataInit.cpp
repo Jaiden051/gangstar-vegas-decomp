@@ -11343,6 +11343,8 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_19569(void) __asm__("_ZN7gameswf9Character17Destroy_ea10819f0EPNS0_4SelfE");
   void g4_relfn_1957(void) __asm__("_Z10sub_6BB600Pji");
   void g4_relfn_19570(void) __asm__("_ZN7gameswf9Character14getBoundingBoxEPNS0_4SelfEPKfPf");
+  void g4_relfn_cg_getHeight(void) __asm__("_ZN7gameswf9Character9getHeightEPNS0_4SelfE");
+  void g4_relfn_cg_getWidth(void) __asm__("_ZN7gameswf9Character8getWidthEPNS0_4SelfE");
   void g4_relfn_19571(void) __asm__("_ZN7gameswf9Character17getStandardMemberEPNS_8ASObject4SelfEiPNS_7ASValue4SelfE");
   void g4_relfn_19572(void) __asm__("_ZN7gameswf9Character17isFocusNeedsPressEv");
   void g4_relfn_19573(void) __asm__("_ZN7gameswf9Character17moveDisplayObjectEv");
@@ -43268,6 +43270,8 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x107bb80u, reinterpret_cast<const void *>(&g4_relfn_19600) },
   { 0x107bbf0u, reinterpret_cast<const void *>(&g4_relfn_19581) },
   { 0x107c540u, reinterpret_cast<const void *>(&g4_relfn_19570) },
+  { 0x107c8d0u, reinterpret_cast<const void *>(&g4_relfn_cg_getHeight) },
+  { 0x107c940u, reinterpret_cast<const void *>(&g4_relfn_cg_getWidth) },
   { 0x107d3e0u, reinterpret_cast<const void *>(&g4_relfn_19550) },
   { 0x107e220u, reinterpret_cast<const void *>(&g4_relfn_19575) },
   { 0x107e2e0u, reinterpret_cast<const void *>(&g4_relfn_19576) },

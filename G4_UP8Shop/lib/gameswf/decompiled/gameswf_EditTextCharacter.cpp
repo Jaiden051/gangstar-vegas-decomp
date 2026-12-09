@@ -4926,14 +4926,14 @@ LABEL_4:
     {
       if ( v88 <= 0 )
       {
-        v57 = ((long double (*)(gameswf::Self *))*(uint32_t *)(*(uint32_t *)v85 + 292))(v85);
+        v57 = G4_VCALL<float>(v85, 292);
         v10 = v65;
         v88 = (int)v57;
       }
       if ( v86 <= 0 )
       {
         v68 = v10;
-        v56 = ((long double (*)(gameswf::Self *))*(uint32_t *)(*(uint32_t *)v85 + 288))(v85);
+        v56 = G4_VCALL<float>(v85, 288);
         v10 = v68;
         v86 = (int)v56;
       }
@@ -6484,14 +6484,14 @@ int gameswf::EditTextCharacter::setStandardMember(gameswf::Character::Self *a3, 
   {
     case 8:
       v22 = *((float *)a3 + 142);
-      gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
+      a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
       v6 = a1;
       *((float *)a3 + 143) = v6 + v22;
       gameswf::EditTextCharacter::formatText(a1, (gameswf::EditTextCharacter::Self *)(a3));
       return 1;
     case 9:
       v23 = *((float *)a3 + 144);
-      gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
+      a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
       v7 = a1;
       *((float *)a3 + 145) = v7 + v23;
       gameswf::EditTextCharacter::formatText(a1, (gameswf::EditTextCharacter::Self *)(a3));
@@ -6517,7 +6517,7 @@ LABEL_9:
       sub_59CE50((int)(uintptr_t)(&v24));
       return 1;
     case 26:
-      gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
+      a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
       v10 = (int)(double)a1;
       *((uint8_t *)a3 + 586) = v10;
       *((uint8_t *)a3 + 587) = -1;
@@ -6590,7 +6590,7 @@ LABEL_9:
       }
       return result;
     case 32:
-      gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
+      a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
       v14 = (int)(double)a1;
       *((uint8_t *)a3 + 622) = v14;
       *((uint8_t *)a3 + 623) = -1;
@@ -6633,7 +6633,7 @@ LABEL_31:
     default:
       if ( a4 == 30 )
       {
-        gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
+        a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)a5);
         v17 = a1;
         *((float *)a3 + 153) = v17;
         gameswf::EditTextCharacter::formatText(a1, (gameswf::EditTextCharacter::Self *)(a3));
@@ -7453,7 +7453,7 @@ int gameswf::EditTextCharacter::resetFormat(long double a1, gameswf::EditTextCha
   {
     sub_59CE50((int)(uintptr_t)(&v86));
   }
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v84);
+  a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v84);
   v60 = a1;
   *((float *)self + 150) = v60;
 LABEL_6:
@@ -7480,7 +7480,7 @@ LABEL_6:
   {
     sub_59CE50((int)(uintptr_t)(&v92));
   }
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v84);
+  a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v84);
   v58 = a1;
   *((float *)self + 152) = v58;
 LABEL_11:
@@ -7507,7 +7507,7 @@ LABEL_11:
   {
     sub_59CE50((int)(uintptr_t)(&v98));
   }
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v84);
+  a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v84);
   v56 = a1;
   *((float *)self + 151) = v56;
 LABEL_16:
@@ -7534,7 +7534,7 @@ LABEL_16:
   {
     sub_59CE50((int)(uintptr_t)(&v104));
   }
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v84);
+  a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v84);
   v54 = a1;
   *((float *)self + 153) = v54;
 LABEL_21:
@@ -7561,7 +7561,7 @@ LABEL_21:
   {
     sub_59CE50((int)(uintptr_t)(&v110));
   }
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v84);
+  a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v84);
   v52 = a1;
   *((float *)self + 154) = v52;
 LABEL_26:
@@ -7617,7 +7617,7 @@ LABEL_31:
   {
     sub_59CE50((int)(uintptr_t)(&v122));
   }
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v84);
+  a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v84);
   v48 = a1;
   *((float *)self + 147) = v48;
 LABEL_36:
