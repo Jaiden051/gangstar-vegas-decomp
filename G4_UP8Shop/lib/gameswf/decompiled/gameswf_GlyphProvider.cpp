@@ -641,13 +641,13 @@ LABEL_5:
     v24 = 0.0;
     v25 = *(uint32_t *)(v23 + 24);
     if ( v25 > 0 )
-      v24 = (float)(*(uint32_t *)(v23 + 32) - 64) / (float)(v25 + 128);
+      v24 = (float)(*(int32_t *)(v23 + 32) - 64) / (float)(v25 + 128);  // metrics.horiBearingX is a signed FT_Pos
     *(float *)(v11 + 8) = v24;
     v26 = *(uint32_t *)(v13 + 84);
     v27 = 0.0;
     v28 = *(uint32_t *)(v26 + 28);
     if ( v28 > 0 )
-      v27 = (float)((float)(*(uint32_t *)(v26 + 36) + 64) / (float)(v28 + 128)) * v22;
+      v27 = (float)((float)(*(int32_t *)(v26 + 36) + 64) / (float)(v28 + 128)) * v22;  // metrics.horiBearingY (signed)
     *(float *)(v11 + 16) = v27;
     *(float *)(v11 + 8) = (float)-v17 * v24;
     v29 = *(uint32_t **)(v13 + 84);

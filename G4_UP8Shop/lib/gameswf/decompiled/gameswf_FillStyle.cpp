@@ -1044,56 +1044,20 @@ LABEL_76:
           if ( v37 != nullptr )
             gameswf::RefCounted::addRef(v37);
         }
-        memset(&a29, 0, 0x18u);
-        *(float *)&a29 = 1.0;
-        a33 = 1.0;
-        gameswf::Matrix::read(a1, (gameswf::Matrix::Self *)&a29, a3);
-g4_m128_raw(v39) = 0x3D4CCCCDu;
-g4_m128_raw(v40) = a29;
-        if ( (float)(*(float *)&a29 * 0.05f) < -3.4028235e38f )
+        // x86 0x10ee280 realigns its stack: Hex-Rays turned this local bitmap matrix
+        // ([esp+...], six floats) into phantom stack parameters a29..a33.
         {
-g4_m128_lane<int32_t>(v40, 0) = 0;
+          float m[6] = { 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f };  // sx shx tx / shy sy ty
+          gameswf::Matrix::read(a1, (gameswf::Matrix::Self *)m, a3);
+          // Scale twips to pixels; the x86 zeroes any product outside +-FLT_MAX (or NaN).
+          const int kScaled[4] = { 0, 1, 3, 4 };
+          for ( int k : kScaled )
+          {
+            float v = m[k] * 0.05f;
+            m[k] = (v >= -3.4028235e38f && v <= 3.4028235e38f) ? v : 0.0f;
+          }
+          return gameswf::Matrix::setInverse((gameswf::FillStyle::Self *)((char *)self + 60), (const gameswf::Matrix::Self *)m);
         }
-        else
-        {
-g4_m128_lane<float>(v40, 0) = *(float *)&a29 * 0.05f;
-g4_m128_lane<int32_t>(v40, 0) = COERCE_UNSIGNED_INT(*(float *)&a29 * 0.05f)
-                          &g4_m128_lane<uint32_t>(_mm_cmple_ss(v40, *(__m128 *)&dword_1C7B5E0), 0);
-        }
-        a29 =g4_m128_lane<uint32_t>(v40, 0);
-g4_m128_raw(v41) = LODWORD(a30);
-        if ( (float)(a30 * 0.05f) < -3.4028235e38f )
-        {
-g4_m128_lane<int32_t>(v41, 0) = 0;
-        }
-        else
-        {
-g4_m128_lane<float>(v41, 0) = a30 * 0.05f;
-g4_m128_lane<int32_t>(v41, 0) = COERCE_UNSIGNED_INT(a30 * 0.05f) &g4_m128_lane<uint32_t>(_mm_cmple_ss(v41, *(__m128 *)&dword_1C7B5E0), 0);
-        }
-        a30 =g4_m128_lane<float>(v41, 0);
-g4_m128_raw(v42) = LODWORD(a32);
-        if ( (float)(a32 * 0.05f) < -3.4028235e38f )
-        {
-g4_m128_lane<int32_t>(v42, 0) = 0;
-        }
-        else
-        {
-g4_m128_lane<float>(v42, 0) = a32 * 0.05f;
-g4_m128_lane<int32_t>(v42, 0) = COERCE_UNSIGNED_INT(a32 * 0.05f) &g4_m128_lane<uint32_t>(_mm_cmple_ss(v42, *(__m128 *)&dword_1C7B5E0), 0);
-        }
-        a32 =g4_m128_lane<float>(v42, 0);
-        if ( (float)(0.05f * a33) < -3.4028235e38f )
-        {
-g4_m128_lane<int32_t>(v39, 0) = 0;
-        }
-        else
-        {
-g4_m128_lane<float>(v39, 0) = 0.05f * a33;
-g4_m128_lane<int32_t>(v39, 0) = COERCE_UNSIGNED_INT(0.05f * a33) &g4_m128_lane<uint32_t>(_mm_cmple_ss(v39, *(__m128 *)&dword_1C7B5E0), 0);
-        }
-        a33 =g4_m128_lane<float>(v39, 0);
-        return gameswf::Matrix::setInverse((gameswf::FillStyle::Self *)((char *)self + 60), (const gameswf::Matrix::Self *)&a29);
       }
       break;
   }
