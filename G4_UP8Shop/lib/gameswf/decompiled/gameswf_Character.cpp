@@ -589,7 +589,7 @@ LABEL_9:
 // Function: gameswf::Character::getHeight  (binary VA: 0x107c8d0)
 // Original: gameswf::Character::getHeight
 // ----------------------------------------------------------------------------
-float gameswf::Character::getHeight(gameswf::Character::Self *self)
+long double gameswf::Character::getHeight(gameswf::Character::Self *self)
 {
   float r[4];  // Rect: xmin, xmax, ymin, ymax
   gameswf::Character::getBound(self, (gameswf::Rect::Self *)r);
@@ -600,7 +600,7 @@ float gameswf::Character::getHeight(gameswf::Character::Self *self)
 // Function: gameswf::Character::getWidth  (binary VA: 0x107c940)
 // Original: gameswf::Character::getWidth
 // ----------------------------------------------------------------------------
-float gameswf::Character::getWidth(gameswf::Character::Self *self)
+long double gameswf::Character::getWidth(gameswf::Character::Self *self)
 {
   float r[4];  // Rect: xmin, xmax, ymin, ymax
   gameswf::Character::getBound(self, (gameswf::Rect::Self *)r);
@@ -2484,12 +2484,12 @@ int gameswf::Character::getStandardMember(gameswf::ASObject::Self *a2, int a3, g
       gameswf::ASValue::setBool(a4, *((uint8_t *)a2 + 148));
       return 1;
     case 8:
-      // width: vtable +0x124 returns a float (x86 fstp dword), not long double.
-      v27 = G4_VCALL<float>(a2, 292);
+      // width: vtable +0x124 returns its float on the x87 stack.
+      v27 = G4_VCALL<long double>(a2, 292);
       goto LABEL_52;
     case 9:
       // height: vtable +0x120; Hex-Rays dropped the x87 return value.
-      v27 = G4_VCALL<float>(a2, 288);
+      v27 = G4_VCALL<long double>(a2, 288);
 LABEL_52:
       gameswf::ASValue::setDouble(v5, (double)(int)v27);
       return 1;
@@ -2910,7 +2910,7 @@ g4_m128_lane<float>(a2, 0) = v16 / v17;
         v24 = -v24;
       v71 = COERCE_UNSIGNED_INT(fsqrt((float)(v87 * v87) + (float)(v88 * v88)));  // float bits for setScaleRotation
       v72 = gameswf::Matrix::getRotation((gameswf::Matrix::Self *)&v84);
-      v65 = G4_VCALL<float>(a3, 292);
+      v65 = G4_VCALL<long double>(a3, 292);
       // new scale = width * (sx / getWidth()); the toNumber result was dropped (x87).
       gameswf::Matrix::setScaleRotation(
         (gameswf::Matrix::Self *)&v84,
@@ -2935,7 +2935,7 @@ g4_m128_lane<float>(a2, 0) = v16 / v17;
         v36 = -v36;
       v81 = fsqrt((float)(v87 * v87) + (float)(v88 * v88));
       v73 = gameswf::Matrix::getRotation((gameswf::Matrix::Self *)&v84);
-      v66 = G4_VCALL<float>(a3, 288);
+      v66 = G4_VCALL<long double>(a3, 288);
       // new scale = height * (sy / getHeight()); the toNumber result was dropped (x87).
       gameswf::Matrix::setScaleRotation(
         (gameswf::Matrix::Self *)&v84,
@@ -3692,7 +3692,7 @@ LABEL_8:
     }
     gameswf::Character::getProjectedBound((gameswf::ASDisplayObjectContainer::Self **)self, (gameswf::Rect::Self *)v95);
     Root = (gameswf::Root::Self *)gameswf::ASObject::getRoot(self);
-    gameswf::Root::getPixelScale(Root);
+    a1 = gameswf::Root::getPixelScale(Root);
     v83 = a1;
     v22 = 1;
     v23 = 1.0;

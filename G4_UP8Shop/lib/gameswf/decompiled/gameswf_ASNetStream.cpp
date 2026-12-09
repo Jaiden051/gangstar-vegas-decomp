@@ -2544,7 +2544,7 @@ int gameswf::ASNetStream::readStream(long double a1, gameswf::timer::Self *a2, i
 
   Ticks = (gameswf::timer::Self *)gameswf::timer::getTicks(v21);
   LODWORD(s) = v4;
-  gameswf::timer::ticksToSeconds(Ticks, s);
+  a1 = gameswf::timer::ticksToSeconds(Ticks, s);
   v33 = a1;
   *((uint8_t *)a2 + 77) = 0;
   *((uint32_t *)a2 + 12) = 0;
@@ -2564,7 +2564,7 @@ int gameswf::ASNetStream::readStream(long double a1, gameswf::timer::Self *a2, i
       return result;
     v6 = (gameswf::timer::Self *)gameswf::timer::getTicks(v22);
     LODWORD(sa) = v7;
-    gameswf::timer::ticksToSeconds(v6, sa);
+    a1 = gameswf::timer::ticksToSeconds(v6, sa);
     v31 = a1;
     if ( v34 != *((uint8_t *)a2 + 78) )
     {
@@ -2579,7 +2579,7 @@ int gameswf::ASNetStream::readStream(long double a1, gameswf::timer::Self *a2, i
       gameswf::timer::sleep((gameswf::timer::Self *)&dword_64, sb);
       v17 = (gameswf::timer::Self *)gameswf::timer::getTicks(v26);
       LODWORD(sb) = v18;
-      gameswf::timer::ticksToSeconds(v17, sb);
+      a1 = gameswf::timer::ticksToSeconds(v17, sb);
       v33 = v33 - v31 + (double)a1;
     }
     else
@@ -2648,7 +2648,7 @@ LABEL_28:
       {
         v19 = (gameswf::timer::Self *)gameswf::timer::getTicks(v23);
         LODWORD(sb) = v20;
-        gameswf::timer::ticksToSeconds(v19, sb);
+        a1 = gameswf::timer::ticksToSeconds(v19, sb);
         *(uint32_t *)(a3 + 924) = 0;
         v33 = (double)a1 - *(double *)(a3 + 936);
       }
@@ -2657,7 +2657,7 @@ LABEL_28:
         gameswf::ASNetStream::writeFrame((int)(uintptr_t)(a2), a3);
         v13 = (gameswf::timer::Self *)gameswf::timer::getTicks(v24);
         LODWORD(sb) = v14;
-        gameswf::timer::ticksToSeconds(v13, sb);
+        a1 = gameswf::timer::ticksToSeconds(v13, sb);
         if ( 0.0010000000474974513 - v33 + (double)a1 >= *(double *)(a3 + 936) )
           goto LABEL_26;
         do
@@ -2665,7 +2665,7 @@ LABEL_28:
           gameswf::timer::sleep((gameswf::timer::Self *)((char *)&dword_0 + 1), sa);
           v15 = (gameswf::timer::Self *)gameswf::timer::getTicks(v25);
           LODWORD(sa) = v16;
-          gameswf::timer::ticksToSeconds(v15, sa);
+          a1 = gameswf::timer::ticksToSeconds(v15, sa);
         }
         while ( 0.0010000000474974513 - v33 + (double)a1 < *(double *)(a3 + 936) );
         *(uint32_t *)(a3 + 924) = 0;

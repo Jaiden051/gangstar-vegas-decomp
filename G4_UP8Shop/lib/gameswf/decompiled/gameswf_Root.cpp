@@ -1237,9 +1237,10 @@ int gameswf::Root::getCurrentFrame(gameswf::Root::Self *self)
 // Function: gameswf::Root::getFrameRate  (binary VA: 0x10d3920)
 // Original: gameswf::Root::getFrameRate
 // ----------------------------------------------------------------------------
-int gameswf::Root::getFrameRate(gameswf::Root::Self *self)
+long double gameswf::Root::getFrameRate(gameswf::Root::Self *self)
 {
-  return (*(int (**)(uint32_t))(**((uint32_t **)self + 3) + 56))(*((uint32_t *)self + 3));
+  // MovieDefImpl::getFrameRate (vtable +56) returns its float on the x87 stack.
+  return (*(long double (**)(uint32_t))(**((uint32_t **)self + 3) + 56))(*((uint32_t *)self + 3));
 }
 
 // ----------------------------------------------------------------------------
@@ -1741,8 +1742,7 @@ LABEL_5:
   v16 = v14;
   v15 = ((long double (*)(uint32_t))*(uint32_t *)(**((uint32_t **)self + 3) + 44))(*((uint32_t *)self + 3));
   gameswf::Root::setDisplayViewport(self, 0, 0, (char *)(int)v15, (int)v16, 0);
-  gameswf::Root::getFrameRate(self);
-  *((float *)self + 58) = 1.0 / v15;
+  *((float *)self + 58) = 1.0f / (float)gameswf::Root::getFrameRate(self);  // seconds per frame
   gameswf::Player::setRoot(a2, self);
   v12 = (gameswf::ASLoaderManager::Self *)opNew(0x20u);
   result = (gameswf::Root::Self *)(gameswf::ASLoaderManager::Construct(v12, a2));

@@ -11952,7 +11952,7 @@ int sub_803200(long double a1, int a2, gameswf::Self *a3, char *a4, char *a5, ch
       sub_776320((gameswf::String::Self *)v12, v6);
       gameswf::CharacterHandle::getParent((gameswf::CharacterHandle::Self *)v17);
       gameswf::CharacterHandle::getMember((gameswf::CharacterHandle::Self *)v10, (const gameswf::String::Self *)v17);
-      gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v10);
+      a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v10);
       v7 = (int)(double)a1;
       gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v10);
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v17);
@@ -11963,7 +11963,7 @@ int sub_803200(long double a1, int a2, gameswf::Self *a3, char *a4, char *a5, ch
     {
       sub_776320((gameswf::String::Self *)v14, v6);
       gameswf::CharacterHandle::getMember((gameswf::CharacterHandle::Self *)v11, (const gameswf::String::Self *)v16);
-      gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v11);
+      a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v11);
       v7 = (int)(double)a1;
       gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v11);
       if ( LOBYTE(v14[0]) == 0xFF && (v15 & 1) != 0 )
@@ -20659,7 +20659,7 @@ LABEL_32:
     gameswf::CharacterHandle::getParent((gameswf::CharacterHandle::Self *)v126);
     v132 = v103;
     gameswf::CharacterHandle::getMember((gameswf::CharacterHandle::Self *)v69, (const gameswf::String::Self *)v126);
-    gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v69);
+    a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v69);
     v25 = a1;
     *(float *)(v49 + 44) = 1.0 / v25;
     gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v69);
@@ -20675,7 +20675,7 @@ LABEL_32:
     gameswf::CharacterHandle::getParent((gameswf::CharacterHandle::Self *)v128);
     v132 = v107;
     gameswf::CharacterHandle::getMember((gameswf::CharacterHandle::Self *)v70, (const gameswf::String::Self *)v128);
-    gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v70);
+    a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v70);
     v26 = a1;
     *(float *)(v53 + 48) = 1.0 / v26;
     gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v70);

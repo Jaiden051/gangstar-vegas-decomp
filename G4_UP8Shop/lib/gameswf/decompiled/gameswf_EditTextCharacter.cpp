@@ -3810,10 +3810,10 @@ void gameswf::EditTextCharacter::appendText(long double a1, gameswf::EditTextCha
   if ( *(uint32_t *)(*a6 + 120) != 0 )
     v66 = (float)((float)a6[1] * 0.0009765625) * 0.05f;
   v65 = 1.0 / *(float *)(*(uint32_t *)(*(uint32_t *)(*((uint32_t *)a2 + 4) + 12) + 12) + 4);
-  gameswf::Font::getUnitsPerEM((gameswf::Font::Self *)*a6);
+  a1 = gameswf::Font::getUnitsPerEM((gameswf::Font::Self *)*a6);
   v79 = a1;
   v76 = (float)a6[1];
-  gameswf::Font::getHeight((gameswf::Font::Self *)*a6);
+  a1 = gameswf::Font::getHeight((gameswf::Font::Self *)*a6);
   v50 = a1;
   v13 = (float)(v50 / v79) * v76;
   if ( v13 == 0.0 )
@@ -4187,7 +4187,7 @@ LABEL_23:
   }
 LABEL_88:
   gameswf::EditTextCharacter::addPendingRecord((int)(uintptr_t)(a2), (int)(uintptr_t)(&v114));
-  gameswf::Font::getDescentReal(*v6);
+  a1 = gameswf::Font::getDescentReal(*v6);
   v53 = a1;
   *((float *)a2 + 135) = fmaxf(v53 * v66, *((float *)a2 + 135));
   gameswf::array_gameswf_Glyph_bb2b5c::resize((gameswf::array<gameswf::Glyph> *)&v128, 0);
@@ -4926,14 +4926,14 @@ LABEL_4:
     {
       if ( v88 <= 0 )
       {
-        v57 = G4_VCALL<float>(v85, 292);
+        v57 = G4_VCALL<long double>(v85, 292);
         v10 = v65;
         v88 = (int)v57;
       }
       if ( v86 <= 0 )
       {
         v68 = v10;
-        v56 = G4_VCALL<float>(v85, 288);
+        v56 = G4_VCALL<long double>(v85, 288);
         v10 = v68;
         v86 = (int)v56;
       }

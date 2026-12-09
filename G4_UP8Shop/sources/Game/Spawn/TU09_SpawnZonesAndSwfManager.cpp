@@ -12191,7 +12191,7 @@ int sub_725F30(long double a1, int a2)
   _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 11u);
   _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
 
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 12 * *(uint32_t *)(a2 + 20)));
+  a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 12 * *(uint32_t *)(a2 + 20)));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v4), (char *)&unk_1B15112, (int)(uintptr_t)(&v3));
   GameUtils_ShowKeyboard(v4, (int)(uintptr_t)(sub_71AB50), (int)(double)a1);
   return ((g4_std::string::Destroy(v4)), (int)0);
@@ -21084,7 +21084,7 @@ int * sub_733680(long double a1, int a2, int a3)
             sub_776320((gameswf::String::Self *)v10, (gameswf::Self *)"scaleX");
             gameswf::CharacterHandle::getMember((gameswf::CharacterHandle::Self *)v7, (const gameswf::String::Self *)v12);
             sub_59CE50((int)(uintptr_t)(v10));
-            gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v7);
+            a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v7);
             v5 = a1;
             if ( v5 != 0.78 )
             {

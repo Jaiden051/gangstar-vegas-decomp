@@ -5332,24 +5332,24 @@ int * gameswf::SpriteInstance::getMouseState(gameswf::Player::Self **self, int *
 // Function: gameswf::SpriteInstance::getPixelScale  (binary VA: 0x10e9a40)
 // Original: gameswf::SpriteInstance::getPixelScale
 // ----------------------------------------------------------------------------
-void gameswf::SpriteInstance::getPixelScale(gameswf::Player::Self **self)
+long double gameswf::SpriteInstance::getPixelScale(gameswf::Player::Self **self)
 {
   gameswf::Root::Self *Root;
 
   Root = (gameswf::Root::Self *)gameswf::ASObject::getRoot(self);
-  gameswf::Root::getPixelScale(Root);
+  return gameswf::Root::getPixelScale(Root);
 }
 
 // ----------------------------------------------------------------------------
 // Function: gameswf::SpriteInstance::getBackgroundAlpha  (binary VA: 0x10e9a70)
 // Original: gameswf::SpriteInstance::getBackgroundAlpha
 // ----------------------------------------------------------------------------
-void gameswf::SpriteInstance::getBackgroundAlpha(gameswf::Player::Self **self)
+long double gameswf::SpriteInstance::getBackgroundAlpha(gameswf::Player::Self **self)
 {
   gameswf::Root::Self *Root;
 
   Root = (gameswf::Root::Self *)gameswf::ASObject::getRoot(self);
-  gameswf::Root::getBackgroundAlpha(Root);
+  return gameswf::Root::getBackgroundAlpha(Root);
 }
 
 // ----------------------------------------------------------------------------

@@ -615,7 +615,7 @@ int (**sub_77AC60(long double a1, int a2))(int)
   char *v2;
   uint32_t v4[6];
 
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 12 * *(uint32_t *)(a2 + 20)));
+  a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 12 * *(uint32_t *)(a2 + 20)));
   *(uintptr_t *)(unk_20C15B8) = (uintptr_t)((int)(double)a1);
   sub_6E54B0(v4);
   v2 = (char *)sub_6E54F0();
@@ -632,7 +632,7 @@ int sub_77ACD0(long double a1, int a2)
   int result;
 
   v2 = dword_20D9100;
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 12 * *(uint32_t *)(a2 + 20)));
+  a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 12 * *(uint32_t *)(a2 + 20)));
   result = (int)(double)a1;
   if ( v2 > result )
     dword_20BAD70 = (int)(double)a1;
@@ -2542,7 +2542,7 @@ int sub_77D150(long double a1, int a2)
   _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
   _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
 
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 12 * *(uint32_t *)(a2 + 20)));
+  a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 12 * *(uint32_t *)(a2 + 20)));
   if ( byte_20D32F8 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D32F8) != 0 )
   {
     sub_A728F0(&unk_20D3300);
@@ -2737,7 +2737,7 @@ int sub_77D400(long double a1, int a2)
   _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
 
   gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 12 * *(uint32_t *)(a2 + 20)));
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 4 * (3 * *(uint32_t *)(a2 + 20) - 3)));
+  a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 4 * (3 * *(uint32_t *)(a2 + 20) - 3)));
   v2 = (int)(double)a1;
   if ( v2 == 1 )
   {
@@ -3437,7 +3437,7 @@ int sub_77E100(long double a1, int a2)
   _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
   _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
 
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 12 * *(uint32_t *)(a2 + 20)));
+  a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 12 * *(uint32_t *)(a2 + 20)));
   if ( byte_20D32F8 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D32F8) != 0 )
   {
     sub_A728F0(&unk_20D3300);
@@ -6572,7 +6572,7 @@ int sub_781F80(int a1, long double a2, int a3)
     v11[0] = 0;
     v11[1] = 0;
     gameswf::ASValue::getMember((gameswf::ASValue::Self *)(a3 + 28), (const gameswf::String::Self *)v13, (gameswf::ASValue::Self *)v11);
-    gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v11);
+    a2 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v11);
     v10 = a2;
     v4 = fabs(a2);
     if ( v4 < 4503599627370496.0 )
@@ -6588,7 +6588,7 @@ int sub_781F80(int a1, long double a2, int a3)
     v12[0] = 0;
     v12[1] = 0;
     gameswf::ASValue::getMember((gameswf::ASValue::Self *)(a3 + 28), (const gameswf::String::Self *)v14, (gameswf::ASValue::Self *)v12);
-    gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v12);
+    a2 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v12);
     v5 = g4_m128_from<__m128d>(COERCE_UNSIGNED_INT64(a2));
     v6 = fabs(a2);
     if ( v6 < 4503599627370496.0 )
@@ -7250,7 +7250,7 @@ void sub_782FA0(long double a1, int a2)
   v10[0] = 0;
   v10[1] = 0;
   gameswf::ASValue::getMember((gameswf::ASValue::Self *)(a2 + 28), (const gameswf::String::Self *)v11, (gameswf::ASValue::Self *)v10);
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v10);
+  a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v10);
   v2 = a1;
   v8 = v2;
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v10);
@@ -25555,7 +25555,7 @@ int sub_79EAA0(long double a1, int a2)
   v22[0] = 0;
   v22[1] = 0;
   gameswf::ASValue::getMember((gameswf::ASValue::Self *)(v2 + 28), (const gameswf::String::Self *)v24, (gameswf::ASValue::Self *)v22);
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v22);
+  a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v22);
   v3 = g4_m128_from<__m128d>(COERCE_UNSIGNED_INT64(a1));
   v4 = fabs(a1);
   if ( v4 < 4503599627370496.0 )
@@ -69638,7 +69638,7 @@ bool sub_7D9480(long double a1, int a2)
   v18[0] = 0;
   v18[1] = 0;
   gameswf::ASValue::getMember((gameswf::ASValue::Self *)(a2 + 28), (const gameswf::String::Self *)v19, (gameswf::ASValue::Self *)v18);
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v18);
+  a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v18);
   v2 = g4_m128_from<__m128d>(COERCE_UNSIGNED_INT64(a1));
   v3 = fabs(a1);
   if ( v3 < 4503599627370496.0 )
@@ -69770,7 +69770,7 @@ void sub_7D9670(long double a1, const gameswf::String::Self **a2)
   v31[0] = 0;
   v31[1] = 0;
   gameswf::ASValue::getMember((gameswf::ASValue::Self *)(obj + 7), (const gameswf::String::Self *)v33, (gameswf::ASValue::Self *)v31);
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v31);
+  a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v31);
   v2 = g4_m128_from<__m128d>(COERCE_UNSIGNED_INT64(a1));
   v3 = fabs(a1);
   if ( v3 < 4503599627370496.0 )
@@ -72657,12 +72657,14 @@ int sub_7DD220(long double a1, int a2)
   v45[0] = 0;
   v45[1] = 0;
   gameswf::ASValue::getMember((gameswf::ASValue::Self *)(v37 + 28), (const gameswf::String::Self *)v60, (gameswf::ASValue::Self *)v45);
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v45);
+  double posRatioY;  // x86 keeps both ratios on the stack (fstp [ebp-0x160]/[ebp-0x168])
+  posRatioY = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v45);
   sub_776320((gameswf::String::Self *)v59, (gameswf::Self *)"posRatioX");
   v44[0] = 0;
   v44[1] = 0;
   gameswf::ASValue::getMember((gameswf::ASValue::Self *)(v37 + 28), (const gameswf::String::Self *)v59, (gameswf::ASValue::Self *)v44);
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v44);
+  double posRatioX;
+  posRatioX = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v44);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v44);
   sub_59CE50((int)(uintptr_t)(v59));
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v45);
@@ -72692,11 +72694,11 @@ int sub_7DD220(long double a1, int a2)
     if ( v6 == 0 )
       return gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v46);
   }
-  v7 = a1;
+  v7 = posRatioY;
   v49 = 0.0;
   v8 = 1.0 - v7;
   v9 = *(float *)(v6 + 8);
-  v10 = a1;
+  v10 = posRatioX;
   v32 = *(uint8_t *)(v6 + 24) ^ 1;
   v11 = *(float *)(v6 + 16);
   v48 = (float)((float)(*(float *)(v6 + 20) - *(float *)(v6 + 12)) * v8) + *(float *)(v6 + 12);

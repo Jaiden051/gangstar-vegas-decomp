@@ -265,12 +265,12 @@ int64_t gameswf::timer::getProfileTicks()
 // Function: gameswf::timer::profileTicksToSeconds  (binary VA: 0x1175310)
 // Original: gameswf::timer::profileTicksToSeconds
 // ----------------------------------------------------------------------------
-void gameswf::timer::profileTicksToSeconds(gameswf::timer::Self *self, uint64_t a2)
+long double gameswf::timer::profileTicksToSeconds(gameswf::timer::Self *self, uint64_t a2)
 {
   uint64_t v2;
 
   LODWORD(v2) = a2;
-  gameswf::timer::ticksToSeconds(self, v2);
+  return gameswf::timer::ticksToSeconds(self, v2);
 }
 
 

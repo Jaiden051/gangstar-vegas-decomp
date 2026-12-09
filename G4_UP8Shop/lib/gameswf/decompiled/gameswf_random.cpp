@@ -119,9 +119,9 @@ long double gameswf::random::Generator::getUnitFloat(gameswf::random::Generator:
 // Function: gameswf::random::getUnitFloat  (binary VA: 0x1174f30)
 // Original: gameswf::random::getUnitFloat
 // ----------------------------------------------------------------------------
-void gameswf::random::getUnitFloat()
+long double gameswf::random::getUnitFloat()
 {
-  gameswf::random::Generator::getUnitFloat((gameswf::random::Generator::Self *)&unk_21158A0);
+  return gameswf::random::Generator::getUnitFloat((gameswf::random::Generator::Self *)&unk_21158A0);
 }
 
 

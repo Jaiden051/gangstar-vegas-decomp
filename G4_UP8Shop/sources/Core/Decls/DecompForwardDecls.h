@@ -21292,8 +21292,8 @@ namespace gameswf {
     gameswf::Character::Self * Construct(gameswf::Character::Self *self, gameswf::Player::Self *a2, gameswf::Character::Self *a3, int a4, int a5);
     gameswf::Character::Self * getHandle(gameswf::Character::Self *self, gameswf::Character::Self *a2);
     int getBound(gameswf::Character::Self *self, gameswf::Rect::Self *a2);
-    float getHeight(gameswf::Character::Self *self);
-    float getWidth(gameswf::Character::Self *self);
+    long double getHeight(gameswf::Character::Self *self);
+    long double getWidth(gameswf::Character::Self *self);
     int doDisplayCallback(gameswf::Character::Self *self);
     char * attachSceneNode(int a1, char *a2, int a3);
     uint32_t * detachSceneNode(gameswf::Character::Self *self);
@@ -21451,7 +21451,7 @@ namespace gameswf {
     int getHighestDepth(gameswf::CharacterHandle::Self *self);
     int swapDepths(gameswf::CharacterHandle::Self *self, int a2);
     gameswf::CharacterHandle::Self * getMatrix(gameswf::CharacterHandle::Self *self, gameswf::CharacterHandle::Self *a2);
-    void getRotation(gameswf::CharacterHandle::Self *self);
+    long double getRotation(gameswf::CharacterHandle::Self *self);
     gameswf::CharacterHandle::Self * getPosition(gameswf::CharacterHandle::Self *self, gameswf::CharacterHandle::Self *a2);
     gameswf::CharacterHandle::Self * getWorldMatrix(gameswf::CharacterHandle::Self *self, gameswf::CharacterHandle::Self *a2);
     gameswf::CharacterHandle::Self * getWorldPosition(gameswf::CharacterHandle::Self *self, gameswf::CharacterHandle::Self *a2);
@@ -22132,7 +22132,7 @@ namespace gameswf {
     int startDrag(gameswf::Root::Self *self, gameswf::Character::Self *a2, bool a3, bool a4, gameswf::Rect::Self *a5);
     int getMovieDefinition(gameswf::Root::Self *self);
     int getCurrentFrame(gameswf::Root::Self *self);
-    int getFrameRate(gameswf::Root::Self *self);
+    long double getFrameRate(gameswf::Root::Self *self);
     gameswf::MovieDefImpl::Self * setFrameRate(gameswf::MovieDefImpl::Self **self, float a2);
     long double getPixelScale(gameswf::Root::Self *self);
     int getCharacter(gameswf::Root::Self *self, int a2);
@@ -22305,8 +22305,8 @@ namespace gameswf {
     const char * typeof();
     gameswf::Root::Self * setBackgroundColor(gameswf::Player::Self **self, const gameswf::Color::Self *a2);
     int * getMouseState(gameswf::Player::Self **self, int *a2, int *a3, int *a4);
-    void getPixelScale(gameswf::Player::Self **self);
-    void getBackgroundAlpha(gameswf::Player::Self **self);
+    long double getPixelScale(gameswf::Player::Self **self);
+    long double getBackgroundAlpha(gameswf::Player::Self **self);
     int getRootMovie(gameswf::SpriteInstance::Self *self);
   } // namespace SpriteInstance
   namespace Stream {
@@ -22837,7 +22837,7 @@ namespace gameswf {
     } // namespace Generator
     gameswf::random::Generator::Self * seedRandom(gameswf::random::Self *self);
     int nextRandom();
-    void getUnitFloat();
+    long double getUnitFloat();
   } // namespace random
   namespace remove_object_2 {
     int execute(gameswf::remove_object_2::Self *self, gameswf::Character::Self *a2);
@@ -22951,7 +22951,7 @@ namespace gameswf {
     long double ticksToSeconds();
     int sleep(gameswf::timer::Self *self);
     int64_t getProfileTicks();
-    void profileTicksToSeconds(gameswf::timer::Self *self, uint64_t a2);
+    long double profileTicksToSeconds(gameswf::timer::Self *self, uint64_t a2);
   } // namespace timer
   namespace traits_info {
     char read(gameswf::traits_info::Self *self, gameswf::Stream::Self *a2);

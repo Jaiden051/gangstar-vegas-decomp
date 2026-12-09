@@ -2121,12 +2121,12 @@ gameswf::CharacterHandle::Self * gameswf::CharacterHandle::getMatrix(gameswf::Ch
 // Function: gameswf::CharacterHandle::getRotation  (binary VA: 0x1085170)
 // Original: gameswf::CharacterHandle::getRotation
 // ----------------------------------------------------------------------------
-void gameswf::CharacterHandle::getRotation(gameswf::CharacterHandle::Self *self)
+long double gameswf::CharacterHandle::getRotation(gameswf::CharacterHandle::Self *self)
 {
   uint8_t v1[28];
 
   gameswf::CharacterHandle::getMatrix((gameswf::CharacterHandle::Self *)v1, self);
-  gameswf::Matrix::getRotation((gameswf::Matrix::Self *)v1);
+  return gameswf::Matrix::getRotation((gameswf::Matrix::Self *)v1);
 }
 
 // ----------------------------------------------------------------------------
