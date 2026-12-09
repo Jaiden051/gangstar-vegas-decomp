@@ -1588,7 +1588,7 @@ LABEL_19:
     sub_18FFF30();
   }
   v13 = sub_8F0680();
-  v14 = sub_8F3D80(v13, a3, a4, a5);
+  v14 = sub_8F3D80(v13, a3, a4, COERCE_FLOAT(a5));  // a5 carries float bits (x86 stack slot)
   v24 = a6 + 8;
   if ( s != nullptr )
   {

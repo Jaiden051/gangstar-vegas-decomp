@@ -47853,31 +47853,31 @@ long double sub_75C010(int a1)
       {
         sub_732C30(v45, v35, 55);
         v16 = sub_BDF7E0(v45);
-        v38 = sub_8F3D80(v1, v16, v37, 1050253722);
+        v38 = sub_8F3D80(v1, v16, v37, 0.3f);
         sub_732C30(v46, v35, 56);
         v17 = sub_BDF7E0(v46);
-        v29 = sub_8F3D80(v1, v17, v36, 1045220557) + v38;
+        v29 = sub_8F3D80(v1, v17, v36, 0.2f) + v38;
         sub_732C30(v47, v35, 36);
         v18 = sub_BDF7E0(v47);
-        v19 = sub_8F3D80(v1, v18, v15, 1036831949);
+        v19 = sub_8F3D80(v1, v18, v15, 0.1f);
         v20 = (int)(uintptr_t)(sub_776A10());
         v21 = sub_807C90(v20, 0);
-        v30 = v29 + (double)v19 + sub_8F3D80(v1, v21, v39, 1028443341);
+        v30 = v29 + (double)v19 + sub_8F3D80(v1, v21, v39, 0.05f);
         v22 = (int)(uintptr_t)(sub_776A10());
         v23 = sub_807C90(v22, 1);
-        v31 = v30 + sub_8F3D80(v1, v23, v43, 1028443341);
+        v31 = v30 + sub_8F3D80(v1, v23, v43, 0.05f);
         v24 = sub_BDEDA0(v1 + 5468);
-        v25 = sub_8F3D80(v1, v24, v42, 1036831949);
+        v25 = sub_8F3D80(v1, v24, v42, 0.1f);
         sub_732C30(v48, v35, 101);
         v26 = sub_BDF7E0(v48);
-        v32 = v31 + (double)v25 + sub_8F3D80(v1, v26, v44, 1036831949);
+        v32 = v31 + (double)v25 + sub_8F3D80(v1, v26, v44, 0.1f);
         sub_732C30(v51, v35, 105);
         v33 = sub_BDF7E0(v51);
         sub_732C30(v50, v35, 104);
         v34 = sub_BDFB70(v50, v33);
         sub_732C30(v49, v35, 103);
         v27 = sub_BDFB70(v49, v34);
-        return v32 + sub_8F3D80(v1, v27, v12, 1036831949);
+        return v32 + sub_8F3D80(v1, v27, v12, 0.1f);
       }
       else
       {
