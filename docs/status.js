@@ -22,7 +22,7 @@ window.STATUS = {
   // One-line headline shown in the big Metro tile at the top.
   headline: {
     phase: "Phase 3: On-device bring-up",
-    summary: "The game boots, loads all of its data (including the Vox soundpack, ambiences and reverb banks), and runs the GameSWF menus with text on screen. Touch input works: the age popup accepts an age and the game moves on to the next prompt. Current focus is the rest of the first-run popups and the main menu."
+    summary: "The game boots, loads all of its data (including the Vox soundpack, ambiences and reverb banks), and runs the GameSWF menus with text on screen. Touch input works: the first-run age and controls popups can be completed and the interactive main menu is on screen. Next: entering the game from New Game / Quick Play."
   },
 
   // Quick-fact Metro tiles under the headline.
@@ -59,7 +59,7 @@ window.STATUS = {
     { name: "Stable main loop",           status: "done",     note: "Rock-solid 30 FPS with zero idle crashes" },
     { name: "UI rendering (GameSWF)",     status: "progress", percent: 75, note: "Shapes, bitmaps and text draw; edit-text backgrounds missing" },
     { name: "Touch input",                status: "progress", percent: 80, note: "Buttons respond; virtual keyboard text reaches AS3" },
-    { name: "Menus & frontend",           status: "progress", percent: 35, note: "Main menu draws; age popup passes, next first-run prompt shows" },
+    { name: "Menus & frontend",           status: "progress", percent: 45, note: "First-run popups pass; main menu tiles and profile % show" },
     { name: "3D world rendering",         status: "todo",     note: "GLSL shader compile/link errors on Adreno need review" },
     { name: "Gameplay",                   status: "todo",     note: "Player control, vehicles, missions, spawning" },
     { name: "Audio",                      status: "progress", percent: 25, note: "Vox data loads at boot; playback not verified" },
@@ -75,7 +75,7 @@ window.STATUS = {
 
   // Newest entries first.
   log: [
-    { date: "2026-12-09", text: "Got past the age popup: fixed touch hit-testing (cursor y read from the wrong struct slot, hit-test floats passed as ints) and a random boot crash in the glyph texture cache (CTextureBase::mapImpl signature)." },
+    { date: "2026-12-09", text: "Reached the interactive main menu: fixed touch hit-testing (cursor y read from the wrong struct slot, hit-test floats passed as ints) and a random boot crash in the glyph texture cache (CTextureBase::mapImpl signature), plus the profile % weights." },
     { date: "2026-12-09", text: "First GameSWF UI shapes on screen. Fixed byte-offset pointer math (~365 sites), Vox soundpack/ambience/reverb loading, and dropped arguments on the boot path; the menu flow now runs without crashing." },
     { date: "2026-12-06", text: "Fixed 1x1 SWF viewport (missing Root::setDisplayBounds) and touch/resume crashes. Traced black screen to empty SpriteInstances." },
     { date: "2026-12-06", text: "Game now runs a stable 30 FPS main loop (0 idle crashes) after fixing dropped-argument calls across menu, profile, JsonCpp, and Gaia." },
