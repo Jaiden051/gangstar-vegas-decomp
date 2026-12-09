@@ -2081,8 +2081,6 @@ char gameswf::RenderFX::updateCursor(size_t a1, float a2, size_t a3, size_t a4, 
   Cursor *v8;
   float v9; // xmm1_4
   int v10;
-  Cursor v11;
-  Cursor v12;
   char v13;
   float *v14;
   float v15; // xmm0_4
@@ -2354,12 +2352,11 @@ char gameswf::RenderFX::updateCursor(size_t a1, float a2, size_t a3, size_t a4, 
   *(uint32_t *)(v116 + 4) = *((uint32_t *)v8 + 1);
   *(uint8_t *)(v116 + 8) = *((uint8_t *)v8 + 8);
   v10 = *((uint32_t *)v79 + 10);
-  v11 = *v8;
-  v12 = v8[1];
-  v118 = *(float *)&v11;
-  v119 = *(float *)&v12;
-  *(float *)(v10 + 172) = *(float *)&v11;
-  *(float *)(v10 + 176) = *(float *)&v12;
+  // Cursor is opaque here: read its x/y floats (+0/+4) directly, not Cursor-sized elements.
+  v118 = *(float *)v8;
+  v119 = *((float *)v8 + 1);
+  *(float *)(v10 + 172) = *(float *)v8;
+  *(float *)(v10 + 176) = *((float *)v8 + 1);
   *(uint32_t *)(*((uint32_t *)v7 + 10) + 180) = (uint32_t)(uintptr_t)(v112);
   LOBYTE(v79) = (uint8_t)(uintptr_t)gameswf::Root::screenToLogical(*((gameswf::Root::Self **)v7 + 10), (gameswf::Point::Self *)&v118);
   v106 = v118;

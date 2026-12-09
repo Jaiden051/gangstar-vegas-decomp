@@ -82,7 +82,7 @@ gameswf::GenericCharacter::Self * gameswf::GenericCharacter::getTopmostMouseEnti
   v6[0] = 1.0;
   v6[4] = 1.0;
   gameswf::Matrix::setInverse((gameswf::Matrix::Self *)v6, v5);
-  v3 = (*(uint8_t (**)(uint32_t, uint32_t, uint32_t))(**((uint32_t **)self + 53) + 16))(
+  v3 = (*(uint8_t (**)(uint32_t, float, float))(**((uint32_t **)self + 53) + 16))(
          *((uint32_t *)self + 53),
          (float)((float)(a2 * v6[0]) + v6[2]) + (float)(a3 * v6[1]),
          (float)((float)(v6[3] * a2) + v6[5]) + (float)(v6[4] * a3)) == 0;
