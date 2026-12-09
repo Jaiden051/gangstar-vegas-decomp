@@ -578,7 +578,7 @@
 // [0xdb15d0] (253 bytes) glitch::video::IVideoDriver::removeUnused(void)
 // bool glitch::video::IVideoDriver::removeUnused(glitch::video::IShaderManager **this);
 // [0xdb16d0] (527 bytes) glitch::video::CCommonGLDriverBase::CTextureBase::mapImpl(unsigned char,glitch::video::E_TEXTURE_CUBE_MAP_FACE,unsigned char)
-// int glitch::video::CCommonGLDriverBase::CTextureBase::mapImpl( volatile int32_t *a1, char a2, int a3, char a4, int a5, int a6, int a7, volatile int32_t *a8);
+// int glitch::video::CCommonGLDriverBase::CTextureBase::mapImpl(volatile int32_t *a1, uint8_t access, int face, uint8_t mip);
 // [0xdb18e0] (205 bytes) glitch::video::C2DDriver::draw2DRectangle(glitch::core::rect<int> const&,glitch::video::SColor,glitch::video::SColor,glitch::video::SColor,glitch::video::SColor,glitch::core::rect<int> const*)
 // int glitch::video::C2DDriver::draw2DRectangle( glitch::video::IVideoDriver **a1, int a2, int a3, int a4, int a5, int a6, int a7);
 // [0xdb19b0] (91 bytes) glitch::video::C2DDriver::draw2DRectangle(glitch::video::IVideoDriver *,glitch::core::rect<int> const&,glitch::video::SColor,glitch::video::SColor,glitch::video::SColor,glitch::video::SColor,glitch::core::rect<int> const*)

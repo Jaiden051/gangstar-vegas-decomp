@@ -8030,7 +8030,7 @@ extern "C" {
   void g4_relfn_16634(void) __asm__("_ZN6glitch5video19CCommonGLDriverBase12CTextureBase12getMappedPtrEv");
   void g4_relfn_16635(void) __asm__("_ZN6glitch5video19CCommonGLDriverBase12CTextureBase16Destroy_ead8ad00EPNS2_4SelfE");
   void g4_relfn_16636(void) __asm__("_ZN6glitch5video19CCommonGLDriverBase12CTextureBase7DestroyEPNS2_4SelfE");
-  void g4_relfn_16637(void) __asm__("_ZN6glitch5video19CCommonGLDriverBase12CTextureBase7mapImplEPViciciiiS4_");
+  void g4_relfn_16637(void) __asm__("_ZN6glitch5video19CCommonGLDriverBase12CTextureBase7mapImplEPVihih");
   void g4_relfn_16638(void) __asm__("_ZN6glitch5video19CCommonGLDriverBase12CTextureBase9unmapImplEv");
   void g4_relfn_16639(void) __asm__("_ZN6glitch5video19CCommonGLDriverBase14getColorFormatEPNS1_4SelfE");
   void g4_relfn_1664(void) __asm__("_Z10sub_6B0C70v");

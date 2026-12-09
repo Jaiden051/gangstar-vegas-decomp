@@ -15282,46 +15282,22 @@ bool glitch::video::IVideoDriver::removeUnused(glitch::video::IShaderManager::Se
 // Function: glitch::video::CCommonGLDriverBase::CTextureBase::mapImpl  (binary VA: 0xdb16d0)
 // Original: glitch::video::CCommonGLDriverBase::CTextureBase::mapImpl
 // ----------------------------------------------------------------------------
-int glitch::video::CCommonGLDriverBase::CTextureBase::mapImpl(volatile int32_t *a1, char a2, int a3, char a4, int a5, int a6, int a7, volatile int32_t *a8)
+int glitch::video::CCommonGLDriverBase::CTextureBase::mapImpl(volatile int32_t *a1, uint8_t access, int face, uint8_t mip)
 {
-  int v9;
-  int v10;
-  int result;
   int v12;
   int v13;
-  size_t v14;
-  int v15;
   int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  bool v32;
-  int v33;
-  int v34;
   int v35;
+  bool v32;
   void (*v36)(volatile int32_t *, int, int, bool);
   char v37;
   char v38;
+  volatile int32_t *ref;
+  int result;
 
-  BYTE2(v27) = a2;
-  HIBYTE(v27) = a4;
-  G4_VCALL<void>(a1, 60, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31);
-  glitch::video::ITexture::setDataDirty(a1, a3, SHIBYTE(a7), 0);
-  v9 = G4_VCALL<int>(a1, 60);
-  v10 = HIBYTE(a7);
-  if ( v9 != 0 )
+  G4_VCALL<int>(a1, 60);
+  glitch::video::ITexture::setDataDirty(a1, face, mip, 0);
+  if ( G4_VCALL<int>(a1, 60) != 0 )
     goto LABEL_2;
   v12 = *((uint32_t *)a1 + 4);
   v35 = *(uint32_t *)(*(uint32_t *)(v12 + 24) + 456);
@@ -15330,30 +15306,20 @@ int glitch::video::CCommonGLDriverBase::CTextureBase::mapImpl(volatile int32_t *
   {
 LABEL_7:
     v32 = (*(uint8_t *)(v12 + 44) & 2) != 0;
-    v33 = v10;
     v36 = *(void (**)(volatile int32_t *, int, int, bool))(*a1 + 8);
-    v14 = G4_VCALL<int>(a1, 20);
-    v15 = opNewArray(v14);
-    v36(a1, v15, 1, v32);
+    v36(a1, opNewArray(G4_VCALL<int>(a1, 20)), 1, v32);
     glitch::os::Printer::log((int)(uintptr_t)("CTexture::mapImpl"), (int)(uintptr_t)("reallocating client data"), 2);
-    v10 = v33;
     goto LABEL_2;
   }
   v38 = v13 & 1;
   if ( (v13 & 1) != 1 )
     *(uint32_t *)(v35 + 148) |= 1u;
-  a8 = a1;
-  if ( a1 != nullptr )
-  {
-    sub_8B1B00(a1 + 1);
-    v10 = HIBYTE(a7);
-  }
-  v34 = v10;
+  ref = a1;
+  sub_8B1B00(a1 + 1);
   v37 = glitch::video::CTextureManager::reloadClientData(
           *(glitch::video::CTextureManager::Self **)(*(uint32_t *)(*((uint32_t *)a1 + 4) + 24) + 456),
-          (const boost::intrusive_ptr<glitch::video::ITexture::Self> *)&a8);
-  sub_5ED480((int *)&a8);
-  v10 = v34;
+          (const boost::intrusive_ptr<glitch::video::ITexture::Self> *)&ref);
+  sub_5ED480((int *)&ref);
   v16 = *(uint32_t *)(v35 + 148);
   if ( v38 != (*(uint8_t *)(v35 + 148) & 1) )
   {
@@ -15368,10 +15334,10 @@ LABEL_7:
     goto LABEL_7;
   }
 LABEL_2:
-  result = G4_VCALL<int>(a1, 68, a3, v10);
-  *(uint8_t *)(*((uint32_t *)a1 + 4) + 45) = (32 * BYTE2(a7)) | 1;
-  *(uint8_t *)(*((uint32_t *)a1 + 4) + 46) = a3 | (8 * HIBYTE(a7));
-  if ( HIBYTE(a7) == 0 && a3 == 0 )
+  result = G4_VCALL<int>(a1, 68, face, (int)mip);
+  *(uint8_t *)(*((uint32_t *)a1 + 4) + 45) = (uint8_t)((32 * access) | 1);
+  *(uint8_t *)(*((uint32_t *)a1 + 4) + 46) = (uint8_t)(face | (8 * mip));
+  if ( mip == 0 && face == 0 )
     *(uint8_t *)(*((uint32_t *)a1 + 4) + 44) |= 0x40u;
   return result;
 }

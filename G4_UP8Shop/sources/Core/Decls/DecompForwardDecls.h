@@ -29841,7 +29841,7 @@ namespace glitch {
         void unmapImpl();
         void Destroy(glitch::video::CCommonGLDriverBase::CTextureBase::Self *self);
         void Destroy_ead8ad00(glitch::video::CCommonGLDriverBase::CTextureBase::Self *self);
-        int mapImpl(volatile int32_t *a1, char a2, int a3, char a4, int a5, int a6, int a7, volatile int32_t *a8);
+        int mapImpl(volatile int32_t *a1, uint8_t access, int face, uint8_t mip);
         int deferredBindImpl(glitch::video::CCommonGLDriverBase::CTextureBase::Self *self, unsigned int a2, unsigned int a3);
       } // namespace CTextureBase
       namespace CRenderBufferBase { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
