@@ -514,7 +514,7 @@ int glwebtools::JsonWriter::write(glwebtools::JsonWriter::Self *self, const glwe
         glwebtools::Json::Reader::Construct((glwebtools::Json::Reader::Self *)v38);
         Root = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(self);
         v10 = glwebtools::CustomArgument::ToString(a2);
-        if ( (uint8_t)glwebtools::Json::Reader::parse((glwebtools::Json::Reader::Self *)v38, (int)(uintptr_t)(v10), Root, 1) != 0 )
+        if ( (uint8_t)glwebtools::Json::Reader::parse((glwebtools::Json::Reader::Self *)v38, (const char **)(uintptr_t)(v10), Root, 1) != 0 )
         {
           v11 = (void *)(v49 - 12);
           if ( (uint32_t *)(v49 - 12) != dword_213B808
@@ -806,7 +806,7 @@ unsigned int glwebtools::JsonWriter::write(glwebtools::JsonWriter::Self *self, c
 
   glwebtools::Json::Reader::Construct((glwebtools::Json::Reader::Self *)v31);
   Root = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(self);
-  v29 = (uint8_t)glwebtools::Json::Reader::parse((glwebtools::Json::Reader::Self *)v31, (int)(uintptr_t)(a2), Root, 1) == 0
+  v29 = (uint8_t)glwebtools::Json::Reader::parse((glwebtools::Json::Reader::Self *)v31, (const char **)(uintptr_t)(a2), Root, 1) == 0
       ? 0x80000002
       : 0;
   v3 = (void *)(v42 - 12);

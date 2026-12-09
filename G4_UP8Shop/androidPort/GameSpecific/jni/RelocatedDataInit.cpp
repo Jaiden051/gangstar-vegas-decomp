@@ -6,6 +6,7 @@
 #include <android/asset_manager_jni.h>
 #include <android/log.h>
 #include <SLES/OpenSLES.h>
+#include <setjmp.h>
 #include <stdarg.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -53035,6 +53036,20 @@ extern "C" const void *g4r_fn_lookup(uint32_t va) {
   if (t == reinterpret_cast<const void *>(&g4_unmapped_vslot_ret0))
     __android_log_print(ANDROID_LOG_WARN, "G4Recovered", "unmapped call target 0x%x", va);
   return t;
+}
+
+// Native jmp_buf for an x86 jmp_buf embedded in game data (see G4R_SETJMP).
+// A small per-thread table keyed by the x86 buffer's address is enough: the
+// FreeType gray raster keeps one live buffer per worker.
+extern "C" jmp_buf *g4r_jmpbuf(const void *x86_buf) {
+  struct Slot { const void *key; jmp_buf buf; };
+  static thread_local Slot slots[8];
+  static thread_local unsigned next = 0;
+  for (Slot &s : slots)
+    if (s.key == x86_buf) return &s.buf;
+  Slot &s = slots[next++ % 8];
+  s.key = x86_buf;
+  return &s.buf;
 }
 
 extern "C" void *g4r_data_bad(uint32_t va) {

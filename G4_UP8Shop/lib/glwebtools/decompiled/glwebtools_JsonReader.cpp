@@ -236,7 +236,7 @@ unsigned int glwebtools::JsonReader::parse(glwebtools::Json::Value::Self *a1, in
   _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 152u);
 
   glwebtools::Json::Reader::Construct((glwebtools::Json::Reader::Self *)v30);
-  v28 = (uint8_t)glwebtools::Json::Reader::parse((glwebtools::Json::Reader::Self *)v30, a2, a1, 1) == 0
+  v28 = (uint8_t)glwebtools::Json::Reader::parse((glwebtools::Json::Reader::Self *)v30, (const char **)(uintptr_t)a2, a1, 1) == 0
       ? 0x80000002
       : 0;
   v2 = (void *)(v41 - 12);

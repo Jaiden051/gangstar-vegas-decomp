@@ -11,6 +11,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <math.h>
+#include <setjmp.h>
 
 #ifdef __cplusplus
 #error "g4r_runtime.h is for the generated C files only"
@@ -60,7 +61,7 @@ typedef unsigned long ulong;
 #define LODWORD(x) (*((_DWORD *)&(x)))
 #define HIBYTE(x) (*((_BYTE *)&(x) + sizeof(x) - 1))
 #define HIWORD(x) (*((_WORD *)&(x) + sizeof(x) / 2 - 1))
-#define HIDWORD(x) (*((_DWORD *)&(x) + 1))
+#define HIDWORD(x) (*((_DWORD *)&(x) + sizeof(x) / 4 - 1))  /* top dword, as in Hex-Rays defs.h */
 #define BYTEn(x, n) (*((_BYTE *)&(x) + (n)))
 #define WORDn(x, n) (*((_WORD *)&(x) + (n)))
 #define BYTE1(x) BYTEn(x, 1)
@@ -95,7 +96,7 @@ typedef unsigned long ulong;
 #define SLODWORD(x) (*((int32_t *)&(x)))
 #define SHIBYTE(x) (*((int8_t *)&(x) + sizeof(x) - 1))
 #define SHIWORD(x) (*((int16_t *)&(x) + sizeof(x) / 2 - 1))
-#define SHIDWORD(x) (*((int32_t *)&(x) + 1))
+#define SHIDWORD(x) (*((int32_t *)&(x) + sizeof(x) / 4 - 1))
 #define SBYTE1(x) (*((int8_t *)&(x) + 1))
 #define SBYTE2(x) (*((int8_t *)&(x) + 2))
 #define __PAIR16__(high, low) ((uint16_t)(((uint16_t)(high) << 8) | (uint8_t)(low)))
@@ -155,5 +156,12 @@ static inline void *g4r_data(uint32_t va)
     return (void *)(g4_rodata_image + (va - G4R_RODATA_VA));
   return g4r_data_bad(va);
 }
+
+/* setjmp/longjmp on an x86 jmp_buf inside game data (FreeType gray raster).
+   ARM jmp_buf is larger than the x86 one, so keep a native buffer per x86
+   buffer address; setjmp must stay a macro so it runs in the caller frame. */
+jmp_buf *g4r_jmpbuf(const void *x86_buf);
+#define G4R_SETJMP(p) setjmp(*g4r_jmpbuf((const void *)(p)))
+#define G4R_LONGJMP(p, v) longjmp(*g4r_jmpbuf((const void *)(p)), (v))
 
 #endif

@@ -63,7 +63,7 @@ def data_macro(o, ident):
         # string literal: the object's value is its address
         return "#define %s ((%s)g4r_data(0x%xu))" % (ident, ct if ct and ct.endswith("*") else "char *", o["ea"])
     if not ct or ct.startswith("g4r_blob"):
-        ct = {1: "uint8_t", 2: "uint16_t", 4: "uint32_t", 8: "uint64_t"}.get(size, "uint8_t[%d]" % max(size, 1))
+        ct = {1: "uint8_t", 2: "uint16_t", 4: "uint32_t", 8: "uint64_t", 16: "_OWORD"}.get(size, "uint8_t[%d]" % max(size, 1))
     base, arr = split_decl(ct)
     if arr:
         return "#define %s (*(%s (*)%s)g4r_data(0x%xu))" % (ident, base, arr, o["ea"])
@@ -157,7 +157,14 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
         j += 1
     if j < len(lines) and lines[j].strip() == "":
         j += 1
+    elif j > body_start:
+        # Hex-Rays ends a declaration block with a blank line. Without one the
+        # function has no locals and those "declarations" are statements
+        # (e.g. a lone call `f(a, b[1]);`), so keep them.
+        j = body_start
     body = lines[j:]
+    # strip Hex-Rays' argument labels on __usercall calls: f(a1: x, a2: y)
+    body = [re.sub(r"(?<=[(,] )a\d+: |(?<=\()a\d+: ", "", l) for l in body]
     # names to protect from type replacement: lvars and objects
     protect = {lv["name"] for lv in f["lvars"]}
 
@@ -297,6 +304,12 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
             n = re.escape(lv["name"])
             bs = re.sub(r"\((?:unsigned )?__int16\)%s\b" % n, "LOWORD(%s)" % lv["name"], bs)
             bs = re.sub(r"(\w+(?:\[\d+\])? = )%s;" % n, r"\g<1>LODWORD(%s);" % lv["name"], bs)
+            bs = re.sub(r"\(((?:unsigned )?int)\)%s\b" % n, r"(\1)LODWORD(%s)" % lv["name"], bs)
+            bs = re.sub(r"(?<![\w&(])%s(?= [&|^] )" % n, "LODWORD(%s)" % lv["name"], bs)
+            bs = re.sub(r"(abs\()%s\)" % n, r"\g<1>(int)LODWORD(%s))" % lv["name"], bs)
+    # setjmp/longjmp through the x86 PLT stubs: call the real ones on a native jmp_buf
+    bs = bs.replace("G4C_4bcdbc(", "G4R_SETJMP(").replace("G4C_4bcdac(", "G4R_LONGJMP(")
+    bs = bs.replace("(struct void *)", "(void *)").replace("__int128", "_OWORD")
     out.extend(bs.split("\n"))
     out.append("}")
     for u in undef:
