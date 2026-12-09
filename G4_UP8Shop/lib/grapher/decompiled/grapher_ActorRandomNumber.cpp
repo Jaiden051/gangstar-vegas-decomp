@@ -309,7 +309,7 @@ int grapher::ActorRandomNumber::Event(grapher::ActorRandomNumber::Self *self, in
     v5 = sub_837200((int)(uintptr_t)(self), Variable, a3, v15, v17, v19, v21, (int)(uintptr_t)(v24), v27, (int)(uintptr_t)(v28), v29, v30);
     v6 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(self, 1);
     v7 = sub_837200((int)(uintptr_t)(self), v6, a3, v16, v18, v20, v22, (int)(uintptr_t)(v25), v27, (int)(uintptr_t)(v28), v29, v30);
-    v27 = (int)(uintptr_t)(v5) + lrand48() % (v7 - v5);
+    v27 = (int)(uintptr_t)(v5) + lrand48() % (((char *)v7 - (char *)v5));
     v26 = a3;
     if ( a3 == nullptr )
     {

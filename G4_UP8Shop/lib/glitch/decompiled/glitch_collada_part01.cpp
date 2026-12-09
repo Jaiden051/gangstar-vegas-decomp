@@ -11858,7 +11858,7 @@ int glitch::collada::CMorphingMesh::instanciateMesh(
   {
     v76 = 0;
     v88 = (glitch::collada::CMorphingMesh::Self *)*(self + 14);
-    v79 = (v88 - v7) >> 3;
+    v79 = (((char *)v88 - (char *)v7)) >> 3;
     v85 = 0;
     if ( v6 != 0 )
     {

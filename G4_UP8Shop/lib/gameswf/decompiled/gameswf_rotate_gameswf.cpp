@@ -108,8 +108,8 @@ gameswf::Self * g4_std::rotate_gameswf_ASEventDispatche_8a9ae9(gameswf::Self **a
   result = a3;
   if ( a2 != a3 && a1 != (gameswf::Self **)a2 )
   {
-    v23 = -1431655765 * ((a3 - (gameswf::Self *)a1) >> 3);
-    v26 = -1431655765 * ((a2 - (gameswf::Self *)a1) >> 3);
+    v23 = -1431655765 * ((((char *)a3 - (char *)(gameswf::Self *)a1)) >> 3);
+    v26 = -1431655765 * ((((char *)a2 - (char *)(gameswf::Self *)a1)) >> 3);
     if ( v26 != v23 - v26 )
     {
       while ( 1 )

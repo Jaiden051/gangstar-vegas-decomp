@@ -221,7 +221,7 @@ int g4_std::sort_gameswf_ASValue_gameswf_20cf09(char *a1, const gameswf::ASValue
     LOWORD(v57) = v11;
     BYTE2(v57) = BYTE2(v12) & 0x7F;
     HIBYTE(v57) = HIBYTE(v12) | 1;
-    _BitScanReverse(&v12, -1431655765 * ((a2 - (const gameswf::ASValue::Self *)a1) >> 2));
+    _BitScanReverse(&v12, -1431655765 * ((((char *)a2 - (char *)(const gameswf::ASValue::Self *)a1)) >> 2));
     sub_111D530((gameswf::ASValue::Self *)a1, a2, 2 * (31 - (v12 ^ 0x1F)), (int)(uintptr_t)(&v52));
     if ( v53 == -1 && (v57 & 0x1000000) != 0 )
       gameswf::free_internal(v56);
@@ -290,7 +290,7 @@ int g4_std::sort_gameswf_ASValue_gameswf_20cf09(char *a1, const gameswf::ASValue
     LOWORD(v63) = v19;
     BYTE2(v63) = BYTE2(v20) & 0x7F;
     HIBYTE(v63) = HIBYTE(v20) | 1;
-    if ( a2 - (const gameswf::ASValue::Self *)a1 <= 203 )
+    if ( ((char *)a2 - (char *)(const gameswf::ASValue::Self *)a1) <= 203 )
     {
       v68 = v58;
       sub_111BC00((int)(uintptr_t)(v69), &v59);

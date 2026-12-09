@@ -22370,7 +22370,7 @@ int OT::PosLookupSubTable::sanitize(OT::PosLookupSubTable::Self *self, OT::hb_sa
   if ( (unsigned int)(uintptr_t)(self) >= v3 )
   {
     v5 = *((OT::PosLookupSubTable::Self **)a2 + 2);
-    if ( self <= v5 && (unsigned int)(v5 - self) > 1 )
+    if ( self <= v5 && (unsigned int)(((char *)v5 - (char *)self)) > 1 )
     {
       switch ( a3 )
       {
@@ -22382,7 +22382,7 @@ int OT::PosLookupSubTable::sanitize(OT::PosLookupSubTable::Self *self, OT::hb_sa
           break;
         case 3u:
           v4 = 0;
-          if ( v3 <= (unsigned int)(uintptr_t)(self) && v5 >= self && (unsigned int)(v5 - self) > 1 )
+          if ( v3 <= (unsigned int)(uintptr_t)(self) && v5 >= self && (unsigned int)(((char *)v5 - (char *)self)) > 1 )
           {
             if ( *((uint8_t *)self + 1) + (*(uint8_t *)self << 8) != 1 )
               goto LABEL_5;
@@ -22434,7 +22434,7 @@ int OT::PosLookupSubTable::sanitize(OT::PosLookupSubTable::Self *self, OT::hb_sa
           if ( v3 <= (unsigned int)(uintptr_t)(self) && v5 >= self )
           {
             v8 = v5 == self;
-            v7 = v5 - self;
+            v7 = ((char *)v5 - (char *)self);
             if ( !v8 && v7 != 1 )
             {
               if ( *((uint8_t *)self + 1) + (*(uint8_t *)self << 8) != 1 )
@@ -22464,7 +22464,7 @@ int OT::PosLookupSubTable::sanitize(OT::PosLookupSubTable::Self *self, OT::hb_sa
           break;
         case 5u:
           v4 = 0;
-          if ( v3 <= (unsigned int)(uintptr_t)(self) && v5 >= self && (unsigned int)(v5 - self) > 1 )
+          if ( v3 <= (unsigned int)(uintptr_t)(self) && v5 >= self && (unsigned int)(((char *)v5 - (char *)self)) > 1 )
           {
             if ( *((uint8_t *)self + 1) + (*(uint8_t *)self << 8) != 1 )
               goto LABEL_5;

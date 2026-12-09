@@ -59,7 +59,7 @@ void g4_std::pop_heap_video_SShaderVertexAttri_b97b63(glitch::core::detail::SSha
     __sync_add_and_fetch((volatile int32_t *)v8, 1u);
   v11[1] = v9;
   v11[2] = v10;
-  sub_DAD560((int)(uintptr_t)(a1), 0, -1431655765 * ((a2 - (glitch::video::SShaderVertexAttributeDef::Self *)a1) >> 2), (int)(uintptr_t)(v11));
+  sub_DAD560((int)(uintptr_t)(a1), 0, -1431655765 * ((((char *)a2 - (char *)(glitch::video::SShaderVertexAttributeDef::Self *)a1)) >> 2), (int)(uintptr_t)(v11));
   boost::intrusive_ptr_SSharedStringHeapEntry_S_d44db5::Destroy(v11);
   boost::intrusive_ptr_SSharedStringHeapEntry_S_d44db5::Destroy(&v8);
 }

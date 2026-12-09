@@ -7857,7 +7857,7 @@ LABEL_10:
     v43 = (vox::EmitterHandle::Self *)(dword_20D4B44 - 44 * v37);
     sub_A96C20((int)(uintptr_t)(v43), dword_20D4B44, (vox::EmitterHandle::Self *)dword_20D4B44);
     dword_20D4B44 += 44 * v37;
-    v40 = -1171354717 * ((v43 - v3) >> 2);
+    v40 = -1171354717 * ((((char *)v43 - (char *)v3)) >> 2);
     if ( v40 > 0 )
     {
       v47 = v3;
@@ -43310,7 +43310,7 @@ void sub_ADA7F0(int a1)
         {
           sub_AB5220(a1);
           if ( *(uint8_t *)(a1 + 72) != 0 )
-            sub_AB2320();
+            sub_AB2320(a1);
           *(uint32_t *)(a1 + 80) = 1;
         }
         g4_std::Rb_tree_int_pair_int_const_vox_D_4823e3::M_erase(
@@ -43358,7 +43358,7 @@ void sub_ADA7F0(int a1)
     v3 = *(uint8_t *)(a1 + 72) == 0;
     *(uint32_t *)(a1 + 76) = v4;
     if ( !v3 )
-      sub_AB2320();
+      sub_AB2320(a1);
     if ( *(uint32_t *)(a1 + 8) != 0 )
     {
       vox::VoxEngine::Set3DGeneralParameteri(

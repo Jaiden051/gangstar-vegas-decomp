@@ -30,8 +30,8 @@ void gameswf::VideoHandler::Destroy(pthread_mutex_t **self)
       v4 = (char *)v5 - 16;
       do
       {
-        if ( *(uint32_t *)&v4[v3 - v2] != 0 )
-          gameswf::RefCounted::dropRef(*(gameswf::RefCounted::Self **)&v4[v3 - v2]);
+        if ( *(uint32_t *)&v4[((char *)v3 - (char *)v2)] != 0 )
+          gameswf::RefCounted::dropRef(*(gameswf::RefCounted::Self **)&v4[((char *)v3 - (char *)v2)]);
         v3 = (gameswf::VideoHandler::Self *)((char *)v3 - 4);
       }
       while ( (gameswf::VideoHandler::Self *)((char *)v5 - 24) != v3 );

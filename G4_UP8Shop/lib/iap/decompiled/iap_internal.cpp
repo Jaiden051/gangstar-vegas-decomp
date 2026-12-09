@@ -5399,12 +5399,12 @@ void g4_std::vector_gaia_DataCenterConfig_0a0a5c::M_insert_aux(int *a1, gaia::Da
     if ( v14 > 2 * v14 || v15 > 0x7FFFFFF )
     {
       v36 = 0xFFFFFFE0;
-      v16 = (a2 - v13) >> 5;
+      v16 = (((char *)a2 - (char *)v13)) >> 5;
     }
     else
     {
       v36 = v14 << 6;
-      v16 = (a2 - v13) >> 5;
+      v16 = (((char *)a2 - (char *)v13)) >> 5;
       if ( v15 == 0 )
       {
         v33 = 32;
@@ -5416,7 +5416,7 @@ void g4_std::vector_gaia_DataCenterConfig_0a0a5c::M_insert_aux(int *a1, gaia::Da
   else
   {
     v36 = 32;
-    v16 = (a2 - v13) >> 5;
+    v16 = (((char *)a2 - (char *)v13)) >> 5;
   }
   v28 = v16;
   v31 = opNew(v36);
@@ -16747,7 +16747,7 @@ void g4_std::insertion_sort_gnu_cxx_normal_iterator_3b841c(iap::StoreItemLegacy:
       if ( G4_VCALL<uint8_t>(a3, 8, v11, a1) != 0 )
       {
         iap::StoreItemLegacy::Construct((iap::StoreItemLegacy::Self *)v12, v11);
-        v3 = 954437177 * ((v11 - a1) >> 4);
+        v3 = 954437177 * ((((char *)v11 - (char *)a1)) >> 4);
         v4 = (iap::StoreItemLegacy::Self *)((char *)v11 + 144);
         if ( v3 > 0 )
         {
@@ -17083,7 +17083,7 @@ iap::StoreItemLegacy::Self ** g4_std::unguarded_partition_pivot_gnu_cxx_normal_i
 
   v15 = a3;
   v4 = (iap::StoreItemLegacy::Self *)((char *)a3 - 144);
-  v5 = (iap::StoreItemLegacy::Self *)((char *)a2 + 144 * (954437177 * ((a3 - a2) >> 4) / 2));
+  v5 = (iap::StoreItemLegacy::Self *)((char *)a2 + 144 * (954437177 * ((((char *)a3 - (char *)a2)) >> 4) / 2));
   v6 = G4_VCALL<uint8_t>(a4, 8, a2, v5) == 0;
   v7 = *a4;
   v13 = (char *)a3 - 144;
@@ -17264,10 +17264,10 @@ int g4_std::introsort_loop_gnu_cxx_normal_iterator_f50785(iap::StoreItemLegacy::
   v58[38] = (iap::StoreItemLegacy::Self *)&a1;
   v4 = a2;
   v38 = a1;
-  result = a2 - a1;
+  result = ((char *)a2 - (char *)a1);
   v37 = a3;
   v6 = a4;
-  if ( a2 - a1 > 2447 )
+  if ( ((char *)a2 - (char *)a1) > 2447 )
   {
     if ( a3 != 0 )
     {
@@ -17281,7 +17281,7 @@ int g4_std::introsort_loop_gnu_cxx_normal_iterator_f50785(iap::StoreItemLegacy::
           v6);
         v7 = v55;
         v39 = v55;
-        if ( v4 - v55 <= 2447 )
+        if ( ((char *)v4 - (char *)v55) <= 2447 )
         {
           v4 = v55;
           goto LABEL_66;
@@ -17306,7 +17306,7 @@ int g4_std::introsort_loop_gnu_cxx_normal_iterator_f50785(iap::StoreItemLegacy::
             v6);
           v9 = v56;
           v42 = v56;
-          if ( v30 - v56 <= 2447 )
+          if ( ((char *)v30 - (char *)v56) <= 2447 )
           {
             v8 = v56;
           }
@@ -17322,7 +17322,7 @@ int g4_std::introsort_loop_gnu_cxx_normal_iterator_f50785(iap::StoreItemLegacy::
               {
                 --v35;
                 v12 = (iap::StoreItemLegacy::Self *)((char *)i - 144);
-                v49 = (iap::StoreItemLegacy::Self *)((char *)v42 + 144 * (954437177 * ((v10 - v42) >> 4) / 2));
+                v49 = (iap::StoreItemLegacy::Self *)((char *)v42 + 144 * (954437177 * ((((char *)v10 - (char *)v42)) >> 4) / 2));
                 v13 = G4_VCALL<uint8_t>(v6, 8, v42, v49) == 0;
                 v14 = *v6;
                 if ( v13 )
@@ -17383,7 +17383,7 @@ LABEL_12:
                   iap::StoreItemLegacy::opAssign(v50, (const iap::StoreItemLegacy::Self *)v58);
                   iap::StoreItemLegacy::Destroy((iap::StoreItemLegacy::Self *)v58);
                 }
-                if ( v46 - v40 > 2447 )
+                if ( ((char *)v46 - (char *)v40) > 2447 )
                 {
                   v20 = v46;
                   if ( v35 != 0 )
@@ -17399,7 +17399,7 @@ LABEL_12:
                         v20,
                         k);
                       v41 = v57;
-                      if ( v20 - v57 > 2447 )
+                      if ( ((char *)v20 - (char *)v57) > 2447 )
                       {
                         if ( v34 != 0 )
                         {
@@ -17428,7 +17428,7 @@ LABEL_12:
                                     v22,
                                     v51);
                                   v47 = v54;
-                                  if ( v22 - v54 > 2447 )
+                                  if ( ((char *)v22 - (char *)v54) > 2447 )
                                   {
                                     v23 = v45;
                                     if ( v45 != 0 )
@@ -17448,7 +17448,7 @@ LABEL_12:
                                           v23,
                                           v51);
                                         v22 = v31;
-                                        if ( v31 - v47 <= 2447 )
+                                        if ( ((char *)v31 - (char *)v47) <= 2447 )
                                           break;
                                         if ( v23 == 0 )
                                           goto LABEL_43;
@@ -17470,10 +17470,10 @@ LABEL_43:
                                           v22,
                                           (int)(uintptr_t)v51);
                                       }
-                                      while ( v22 - v47 > 287 );
+                                      while ( ((char *)v22 - (char *)v47) > 287 );
                                     }
                                   }
-                                  if ( v47 - v44 <= 2447 )
+                                  if ( ((char *)v47 - (char *)v44) <= 2447 )
                                     break;
                                   v22 = v47;
                                   if ( v45 == 0 )
@@ -17496,10 +17496,10 @@ LABEL_34:
                                     v22,
                                     (int)(uintptr_t)v51);
                                 }
-                                while ( v22 - v44 > 287 );
+                                while ( ((char *)v22 - (char *)v44) > 287 );
                               }
                             }
-                            if ( v44 - v41 <= 2447 )
+                            if ( ((char *)v44 - (char *)v41) <= 2447 )
                               break;
                             v22 = v44;
                             if ( v43 == 0 )
@@ -17523,10 +17523,10 @@ LABEL_38:
                               v22,
                               (int)(uintptr_t)v51);
                           }
-                          while ( v22 - v41 > 287 );
+                          while ( ((char *)v22 - (char *)v41) > 287 );
                         }
                       }
-                      if ( v41 - v40 <= 2447 )
+                      if ( ((char *)v41 - (char *)v40) <= 2447 )
                       {
                         v6 = v51;
                         goto LABEL_47;
@@ -17551,10 +17551,10 @@ LABEL_38:
                       v20,
                       (int)(uintptr_t)v6);
                   }
-                  while ( v20 - v40 > 287 );
+                  while ( ((char *)v20 - (char *)v40) > 287 );
                 }
 LABEL_47:
-                if ( v40 - v42 <= 2447 )
+                if ( ((char *)v40 - (char *)v42) <= 2447 )
                 {
                   v9 = v56;
                   v8 = v56;
@@ -17594,13 +17594,13 @@ LABEL_55:
                 v27);
               v26 = v32;
             }
-            while ( v28 - v42 > 287 );
+            while ( ((char *)v28 - (char *)v42) > 287 );
             v6 = (int *)v27;
             v9 = v52;
             v8 = v32;
           }
 LABEL_59:
-          if ( v9 - v39 <= 2447 )
+          if ( ((char *)v9 - (char *)v39) <= 2447 )
           {
             v7 = v55;
             v4 = v55;
@@ -17626,11 +17626,11 @@ LABEL_62:
             v4,
             (int)(uintptr_t)v6);
         }
-        while ( v4 - v39 > 287 );
+        while ( ((char *)v4 - (char *)v39) > 287 );
         v7 = v48;
         v4 = v53;
 LABEL_66:
-        result = v7 - v38;
+        result = ((char *)v7 - (char *)v38);
         if ( result <= 2447 )
           return result;
       }
@@ -17648,9 +17648,9 @@ LABEL_66:
         (int)(uintptr_t)v4,
         v4,
         (int)(uintptr_t)v6);
-      result = v4 - v38;
+      result = ((char *)v4 - (char *)v38);
     }
-    while ( v4 - v38 > 287 );
+    while ( ((char *)v4 - (char *)v38) > 287 );
   }
   return result;
 }

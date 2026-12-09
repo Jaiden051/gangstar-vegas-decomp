@@ -21137,7 +21137,7 @@ LABEL_10:
           v22 = (hkString::Self *)((char *)v22 + 1);
           if ( v22 == (hkString::Self *)v90 )
             goto LABEL_10;
-          v89 = v23 - v21;
+          v89 = ((char *)v23 - (char *)v21);
           v25 = v23;
           v23 = (hkDataWorldDict::Self *)((char *)v23 + 12);
           v24 = *((uint32_t *)v23 - 3);

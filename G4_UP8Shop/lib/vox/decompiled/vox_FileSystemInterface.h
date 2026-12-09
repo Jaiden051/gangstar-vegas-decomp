@@ -34,7 +34,7 @@
 // [0x10094c0] (219 bytes) vox::FileSystemInterface::PopDirectory(void)
 // int vox::FileSystemInterface::PopDirectory(vox::FileSystemInterface *this);
 // [0x10095a0] (1260 bytes) vox::FileSystemInterface::_AddArchive(char const*,bool,bool,bool,vox::FileArchive::FileRange,char const*)
-// int vox::FileSystemInterface::_AddArchive( int a1, vox::FileInterface *a2, char a3, char a4, char a5, char a6, int a7, int a8, char *a9);
+// int vox::FileSystemInterface::_AddArchive( int a1, vox::FileInterface *a2, char a3, char a4, char a5, int a6, int a7, int a8, char *a9);
 // [0x1009a90] (1903 bytes) vox::FileSystemInterface::PushDirectory(char const*)
 // int vox::FileSystemInterface::PushDirectory(vox::FileSystemInterface *this, char *src);
 // [0x100a200] (2355 bytes) vox::FileSystemInterface::_AddFolderArchive(char const*,int,char const**,bool,bool,char const*)

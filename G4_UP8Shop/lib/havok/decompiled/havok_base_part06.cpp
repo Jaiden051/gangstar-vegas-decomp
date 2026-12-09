@@ -14521,12 +14521,12 @@ LABEL_11:
   if ( v5 != self && v3 != 0 )
   {
     *((uint8_t *)v5 - 1) = 0;
-    return v5 - self;
+    return ((char *)v5 - (char *)self);
   }
   else
   {
     *(uint8_t *)v5 = 0;
-    return v5 - self;
+    return ((char *)v5 - (char *)self);
   }
 }
 
@@ -15438,7 +15438,7 @@ LABEL_136:
         if ( v51 == 0 )
           goto LABEL_159;
       }
-      hkStringPtr::set((hkStringPtr::Self *)v94, v73, v41 - (hkXmlParser::Self *)(v73));
+      hkStringPtr::set((hkStringPtr::Self *)v94, v73, ((char *)v41 - (char *)(hkXmlParser::Self *)(v73)));
       while ( 1 )
       {
         v61 = *(uint8_t *)v41;

@@ -572,7 +572,7 @@ int gameswf::String::charCountUTF8(gameswf::String::Self *self, const char *a2)
         break;
       ++v2;
     }
-    while ( v5 - self < (int)(uintptr_t)(a2) );
+    while ( ((char *)v5 - (char *)self) < (int)(uintptr_t)(a2) );
   }
   return v2;
 }

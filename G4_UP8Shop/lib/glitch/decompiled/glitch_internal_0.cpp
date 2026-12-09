@@ -3049,8 +3049,8 @@ int g4_std::introsort_loop_gnu_cxx_normal_iterator_62ab13(glitch::streaming::SCo
   _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 84u);
   _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 104u);
 
-  result = a2 - a1;
-  if ( a2 - a1 > 339 )
+  result = ((char *)a2 - (char *)a1);
+  if ( ((char *)a2 - (char *)a1) > 339 )
   {
     if ( a3 != 0 )
     {
@@ -3272,8 +3272,8 @@ LABEL_21:
           (glitch::streaming::SCommandAndRegisterer::Self *)(v54),
           (const glitch::streaming::SCommandAndRegisterer::Self *)(uintptr_t)(v49),
           a3);
-        result = v54 - a1;
-        if ( v54 - a1 <= 339 )
+        result = ((char *)v54 - (char *)a1);
+        if ( ((char *)v54 - (char *)a1) <= 339 )
           return result;
         if ( a3 == 0 )
           goto LABEL_50;
@@ -3307,8 +3307,8 @@ LABEL_50:
       sub_5459C0(v60[4]);
     while ( 1 )
     {
-      result = v54 - a1;
-      if ( v54 - a1 <= 39 )
+      result = ((char *)v54 - (char *)a1);
+      if ( ((char *)v54 - (char *)a1) <= 39 )
         break;
       while ( 1 )
       {
@@ -3320,14 +3320,14 @@ LABEL_50:
         glitch::streaming::SCommandAndRegisterer::Construct(
           (glitch::streaming::SCommandAndRegisterer::Self *)v59,
           (const glitch::streaming::SCommandAndRegisterer::Self *)v60);
-        sub_CDDA30((int)(uintptr_t)(a1), 0, -858993459 * ((v54 - a1) >> 2), (glitch::streaming::SCommandAndRegisterer::Self *)v59);
+        sub_CDDA30((int)(uintptr_t)(a1), 0, -858993459 * ((((char *)v54 - (char *)a1)) >> 2), (glitch::streaming::SCommandAndRegisterer::Self *)v59);
         if ( v59[4] != nullptr )
           sub_5459C0(v59[4]);
         if ( v60[4] == nullptr )
           break;
         sub_5459C0(v60[4]);
-        result = v54 - a1;
-        if ( v54 - a1 <= 39 )
+        result = ((char *)v54 - (char *)a1);
+        if ( ((char *)v54 - (char *)a1) <= 39 )
           return result;
       }
     }
@@ -3462,7 +3462,7 @@ volatile int32_t * g4_std::insertion_sort_gnu_cxx_normal_iterator_1524f1(glitch:
       glitch::streaming::SCommandAndRegisterer::Construct(
         (glitch::streaming::SCommandAndRegisterer::Self *)v23,
         v21);
-      v7 = -858993459 * ((v21 - a1) >> 2);
+      v7 = -858993459 * ((((char *)v21 - (char *)a1)) >> 2);
       v8 = (glitch::streaming::SCommandAndRegisterer::Self *)((char *)v21 + 20);
       if ( v7 > 0 )
       {
@@ -3587,7 +3587,7 @@ glitch::streaming::SCommandAndRegisterer::Self *g4_std_compat::insertion_sort_9e
             (glitch::streaming::SCommandAndRegisterer::Self *)v15,
             v13);
           v5 = v14;
-          v6 = -858993459 * ((v13 - a1) >> 2);
+          v6 = -858993459 * ((((char *)v13 - (char *)a1)) >> 2);
           if ( v6 > 0 )
           {
             v7 = v13;
@@ -3776,8 +3776,8 @@ static const glitch::streaming::SCommandAndRegisterer::Self **g4_compat_def_12(
   v4 = (glitch::streaming::SCommandAndRegisterer::Self *)((char *)a3 - 20);
   v5 = (glitch::streaming::SCommandAndRegisterer::Self *)((char *)a2
                                                   + 20
-                                                  * ((int)(((unsigned int)(-858993459 * ((a3 - a2) >> 2)) >> 31)
-                                                         - 858993459 * ((a3 - a2) >> 2)) >> 1));
+                                                  * ((int)(((unsigned int)(-858993459 * ((((char *)a3 - (char *)a2)) >> 2)) >> 31)
+                                                         - 858993459 * ((((char *)a3 - (char *)a2)) >> 2)) >> 1));
   v6 = a4(a2, v5);
   v12 = (glitch::streaming::SCommandAndRegisterer::Self *)((char *)a3 - 20);
   if ( v6 == 0 )
@@ -3910,9 +3910,9 @@ int g4_std_compat::introsort_loop_6226a5(
   v25 = &a1;
   v4 = a2;
   v5 = a1;
-  result = a2 - a1;
+  result = ((char *)a2 - (char *)a1);
   v17 = a4;
-  if ( a2 - a1 > 339 )
+  if ( ((char *)a2 - (char *)a1) > 339 )
   {
     if ( a3 != 0 )
     {
@@ -3933,8 +3933,8 @@ int g4_std_compat::introsort_loop_6226a5(
           v7,
           v17);
         v4 = (glitch::streaming::SCommandAndRegisterer::Self *)(v12);
-        result = v12 - v15;
-        if ( v12 - v15 <= 339 )
+        result = ((char *)v12 - (char *)v15);
+        if ( ((char *)v12 - (char *)v15) <= 339 )
           break;
         if ( v7 == 0 )
         {
@@ -3980,8 +3980,8 @@ LABEL_8:
         goto LABEL_20;
       while ( 1 )
       {
-        result = v11 - v14;
-        if ( v11 - v14 <= 39 )
+        result = ((char *)v11 - (char *)v14);
+        if ( ((char *)v11 - (char *)v14) <= 39 )
           break;
         v11 = (const glitch::streaming::SCommandAndRegisterer::Self *)((char *)v11 - 20);
         glitch::streaming::SCommandAndRegisterer::Construct(
@@ -3994,7 +3994,7 @@ LABEL_8:
         sub_CDD870(
           (int)(uintptr_t)(v14),
           0,
-          -858993459 * ((v11 - v14) >> 2),
+          -858993459 * ((((char *)v11 - (char *)v14)) >> 2),
           (glitch::streaming::SCommandAndRegisterer::Self *)v23,
           (uint8_t (*)(int, const glitch::streaming::SCommandAndRegisterer::Self *))v17);
         if ( v24 != nullptr )

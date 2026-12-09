@@ -301,7 +301,7 @@ LABEL_53:
                       }
                       while ( v35 != v18 );
                     }
-                    *(uint32_t *)(v43 + v38 - v41 + 4) = (uint32_t)(uintptr_t)(v17);
+                    *(uint32_t *)(v43 + ((char *)v38 - (char *)v41) + 4) = (uint32_t)(uintptr_t)(v17);
                   }
                   v37 += 5;
                   v38 = (glitch::scene::CTextureAtlasCompilePass::SArrayChoiceTreeItem::Self *)((char *)v38 + 20);
@@ -311,7 +311,7 @@ LABEL_53:
                 while ( v42 != v37 );
                 v26 = v38;
               }
-              *(uint32_t *)(v54 + v48 - v49 + 4) = (uint32_t)(uintptr_t)(v26);
+              *(uint32_t *)(v54 + ((char *)v48 - (char *)v49) + 4) = (uint32_t)(uintptr_t)(v26);
             }
             v45 += 5;
             v48 = (glitch::scene::CTextureAtlasCompilePass::SArrayChoiceTreeItem::Self *)((char *)v48 + 20);
@@ -321,8 +321,8 @@ LABEL_53:
           while ( v57 != v45 );
           v27 = v48;
         }
-        result = (glitch::scene::CTextureAtlasCompilePass::SArrayChoiceTreeItem::Self *)(v46 - v47);
-        *(uint32_t *)&v55[v46 - v47 + 4] = (uint32_t)(uintptr_t)(v27);
+        result = (glitch::scene::CTextureAtlasCompilePass::SArrayChoiceTreeItem::Self *)(((char *)v46 - (char *)v47));
+        *(uint32_t *)&v55[((char *)v46 - (char *)v47) + 4] = (uint32_t)(uintptr_t)(v27);
       }
       v44 += 5;
       v46 = (glitch::scene::CTextureAtlasCompilePass::SArrayChoiceTreeItem::Self *)((char *)v46 + 20);
@@ -380,7 +380,7 @@ glitch::scene::CTextureAtlasCompilePass::SArrayChoiceTreeItem::Self * glitch::sc
   {
     v2 = *((const glitch::scene::CTextureAtlasCompilePass::SArrayChoiceTreeItem::Self **)a2 + 2);
     v30 = *((const glitch::scene::CTextureAtlasCompilePass::SArrayChoiceTreeItem::Self **)a2 + 3);
-    v3 = (v30 - v2) >> 2;
+    v3 = (((char *)v30 - (char *)v2)) >> 2;
     v4 = *((glitch::scene::CTextureAtlasCompilePass::SArrayChoiceTreeItem::Self **)self + 2);
     v27 = -858993459 * v3;
     v32 = -858993459 * v3;
@@ -438,7 +438,7 @@ glitch::scene::CTextureAtlasCompilePass::SArrayChoiceTreeItem::Self * glitch::sc
       goto LABEL_11;
     }
     v5 = *((glitch::scene::CTextureAtlasCompilePass::SArrayChoiceTreeItem::Self **)self + 3);
-    v6 = (v5 - v4) >> 2;
+    v6 = (((char *)v5 - (char *)v4)) >> 2;
     if ( v27 > (unsigned int)(-858993459 * v6) )
     {
       v11 = (unsigned int)(uintptr_t)(v2) + 4 * v6;
@@ -456,7 +456,7 @@ glitch::scene::CTextureAtlasCompilePass::SArrayChoiceTreeItem::Self * glitch::sc
         v5 = *((glitch::scene::CTextureAtlasCompilePass::SArrayChoiceTreeItem::Self **)self + 3);
         v4 = *((glitch::scene::CTextureAtlasCompilePass::SArrayChoiceTreeItem::Self **)self + 2);
         v30 = *((const glitch::scene::CTextureAtlasCompilePass::SArrayChoiceTreeItem::Self **)a2 + 3);
-        v11 = *((uint32_t *)a2 + 2) + ((v5 - v4) & 0xFFFFFFFC);
+        v11 = *((uint32_t *)a2 + 2) + ((((char *)v5 - (char *)v4)) & 0xFFFFFFFC);
       }
       if ( v30 == (const glitch::scene::CTextureAtlasCompilePass::SArrayChoiceTreeItem::Self *)v11 )
       {
@@ -988,7 +988,7 @@ glitch::scene::CTextureAtlasCompilePass::SFactorChoiceTreeItem::Self * glitch::s
   v3 = *((const glitch::scene::CTextureAtlasCompilePass::SFactorChoiceTreeItem::Self **)a2 + 3);
   v4 = *((uint32_t *)self + 3);
   v118 = v4;
-  v5 = (v2 - v3) >> 2;
+  v5 = (((char *)v2 - (char *)v3)) >> 2;
   v124 = -1227133513 * v5;
   v107 = -1227133513 * v5;
   if ( -1227133513 * v5 > (unsigned int)(-1227133513 * ((int)(*((uint32_t *)self + 5) - v4) >> 2)) )
@@ -1058,7 +1058,7 @@ LABEL_155:
         {
           v22 = *(const glitch::scene::CTextureAtlasCompilePass::SFactorChoiceTreeItem::Self **)(v114 + 16);
           v23 = *(const glitch::scene::CTextureAtlasCompilePass::SFactorChoiceTreeItem::Self **)(v114 + 12);
-          v5 = (v22 - v23) >> 2;
+          v5 = (((char *)v22 - (char *)v23)) >> 2;
           v4 = -1227133513 * v5;
           v119 = -1227133513 * v5;
           v104 = *(glitch::scene::CTextureAtlasCompilePass::SFactorChoiceTreeItem::Self **)(v108 + 12);
@@ -1113,7 +1113,7 @@ LABEL_155:
           else
           {
             v24 = *(glitch::scene::CTextureAtlasCompilePass::SFactorChoiceTreeItem::Self **)(v108 + 16);
-            v25 = (v24 - v104) >> 2;
+            v25 = (((char *)v24 - (char *)v104)) >> 2;
             if ( v119 > (unsigned int)(-1227133513 * v25) )
             {
               v37 = (unsigned int)(uintptr_t)(v23) + 4 * v25;
@@ -1170,7 +1170,7 @@ LABEL_155:
                         }
                         while ( v53 != v38 );
                       }
-                      v54 = v90 - v104;
+                      v54 = ((char *)v90 - (char *)v104);
                       v112 = (char *)v104 + 12;
                       v55 = *((glitch::scene::CTextureAtlasCompilePass::SFactorChoiceTreeItem::Self **)v90 + 4);
                       v56 = *((glitch::scene::CTextureAtlasCompilePass::SFactorChoiceTreeItem::Self **)v90 + 3);
@@ -1196,7 +1196,7 @@ LABEL_155:
                     else
                     {
                       v40 = *((glitch::scene::CTextureAtlasCompilePass::SFactorChoiceTreeItem::Self **)v90 + 4);
-                      v41 = (v40 - v39) >> 2;
+                      v41 = (((char *)v40 - (char *)v39)) >> 2;
                       if ( v99 > (unsigned int)(-1227133513 * v41) )
                       {
                         v48 = (unsigned int)(uintptr_t)(v38) + 4 * v41;
@@ -1218,7 +1218,7 @@ LABEL_155:
                           v4 = *((uint32_t *)v95 + 4);
                           v40 = *((glitch::scene::CTextureAtlasCompilePass::SFactorChoiceTreeItem::Self **)v90 + 4);
                           v39 = *((glitch::scene::CTextureAtlasCompilePass::SFactorChoiceTreeItem::Self **)v90 + 3);
-                          v48 = *((uint32_t *)v95 + 3) + ((v40 - v39) & 0xFFFFFFFC);
+                          v48 = *((uint32_t *)v95 + 3) + ((((char *)v40 - (char *)v39)) & 0xFFFFFFFC);
                         }
                         if ( v4 == v48 )
                         {
@@ -1241,7 +1241,7 @@ LABEL_155:
                           }
                           while ( v50 != v51 );
                           v45 = v111;
-                          v43 = *(uint32_t *)&v111[v90 - v104] + 28 * v99;
+                          v43 = *(uint32_t *)&v111[((char *)v90 - (char *)v104)] + 28 * v99;
                           v44 = v90;
                         }
                       }
@@ -1286,7 +1286,7 @@ LABEL_155:
                         }
                       }
                     }
-                    *(uint32_t *)&v45[v44 - v104 + 4] = v43;
+                    *(uint32_t *)&v45[((char *)v44 - (char *)v104) + 4] = v43;
                   }
                   *((uint16_t *)v90 + 12) = *((uint16_t *)v95 + 12);
                   *((uint16_t *)v90 + 13) = *((uint16_t *)v95 + 13);
@@ -1299,7 +1299,7 @@ LABEL_155:
                 v24 = *(glitch::scene::CTextureAtlasCompilePass::SFactorChoiceTreeItem::Self **)(v108 + 16);
                 v22 = *(const glitch::scene::CTextureAtlasCompilePass::SFactorChoiceTreeItem::Self **)(v114 + 16);
                 v104 = *(glitch::scene::CTextureAtlasCompilePass::SFactorChoiceTreeItem::Self **)(v108 + 12);
-                v37 = *(uint32_t *)(v114 + 12) + ((v24 - v104) & 0xFFFFFFFC);
+                v37 = *(uint32_t *)(v114 + 12) + ((((char *)v24 - (char *)v104)) & 0xFFFFFFFC);
               }
               if ( v22 == (const glitch::scene::CTextureAtlasCompilePass::SFactorChoiceTreeItem::Self *)v37 )
               {
@@ -1477,7 +1477,7 @@ LABEL_155:
       goto LABEL_16;
     }
     v9 = *((glitch::scene::CTextureAtlasCompilePass::SFactorChoiceTreeItem::Self **)v88 + 4);
-    v10 = (v9 - v8) >> 2;
+    v10 = (((char *)v9 - (char *)v8)) >> 2;
     if ( v98 > (unsigned int)(-1227133513 * v10) )
     {
       v33 = (unsigned int)(uintptr_t)(v7) + 4 * v10;
@@ -1499,7 +1499,7 @@ LABEL_155:
         v4 = *((uint32_t *)v94 + 4);
         v9 = *((glitch::scene::CTextureAtlasCompilePass::SFactorChoiceTreeItem::Self **)v88 + 4);
         v8 = *((glitch::scene::CTextureAtlasCompilePass::SFactorChoiceTreeItem::Self **)v88 + 3);
-        v33 = *((uint32_t *)v94 + 3) + ((v9 - v8) & 0xFFFFFFFC);
+        v33 = *((uint32_t *)v94 + 3) + ((((char *)v9 - (char *)v8)) & 0xFFFFFFFC);
       }
       if ( v4 == v33 )
       {
@@ -29774,14 +29774,14 @@ int glitch::scene::CCameraSceneNode::recalculateMatrices(glitch::scene::CCameraS
     (*(void (**)(glitch::scene::CCameraSceneNode::Self *))(*(uint32_t *)self + 388))(self);
   if ( (*((uint8_t *)self + 245) & 8u) != 0 )
   {
-    float *bb = (*(float *(*)(glitch::scene::CCameraSceneNode::Self *))(*(uint32_t *)self + 64))(self);
+    float *bb = (*(float *(**)(glitch::scene::CCameraSceneNode::Self *))(*(uint32_t *)self + 64))(self);
     v82 = (bb[3] + bb[0]) * 0.5f;
     v83 = (bb[4] + bb[1]) * 0.5f;
     v84 = (bb[5] + bb[2]) * 0.5f;
   }
   else
   {
-    float *absM = (*(float *(*)(glitch::scene::CCameraSceneNode::Self *))(*(uint32_t *)self + 72))(self);
+    float *absM = (*(float *(**)(glitch::scene::CCameraSceneNode::Self *))(*(uint32_t *)self + 72))(self);
     v84 = absM[14];
     v83 = absM[13];
     v82 = absM[12];

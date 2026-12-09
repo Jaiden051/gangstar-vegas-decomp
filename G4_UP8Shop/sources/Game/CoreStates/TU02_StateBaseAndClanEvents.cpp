@@ -1721,7 +1721,7 @@ void sub_550C80(const Json::Value::Self **a1, const Json::Value::Self *a2)
         Json::Value::opAssign(v7, (Json::Value::Self *)((char *)v7 - 20));
         v9 = v20;
         --v8;
-        *(uint32_t *)(v11 - v21 + v10 + 76) = *(uint32_t *)(v11 - v21 + v20 + 76);
+        *(uint32_t *)(((char *)v11 - (char *)v21) + v10 + 76) = *(uint32_t *)(((char *)v11 - (char *)v21) + v20 + 76);
         if ( v8 == 0 )
           break;
         v7 = v11;
@@ -29400,7 +29400,7 @@ void sub_577410(gaia::GaiaRequest::Self *a1)
   gaia::GaiaRequest::GetUserData(v34, &v37);
   if ( ResponseCode == 0
     && gaia::GaiaRequest::GetResponse(v34, (std::vector<gaia::BaseJSONServiceResponse::Self> *)&v53) == 0
-    && -858993459 * ((v54 - v53) >> 2) == 1 )
+    && -858993459 * ((((char *)v54 - (char *)v53)) >> 2) == 1 )
   {
     v38[0] = (uint32_t)(uintptr_t)(&unk_213B814);
     JSONMessage = (const Json::Value::Self *)gaia::BaseJSONServiceResponse::GetJSONMessage(v53);
@@ -29750,7 +29750,7 @@ void sub_577E00(gaia::GaiaRequest::Self *a1)
   gaia::GaiaRequest::GetUserData(v1, (void **)&v31[1]);
   if ( ResponseCode != nullptr
     || gaia::GaiaRequest::GetResponse(v1, (std::vector<gaia::BaseJSONServiceResponse::Self> *)&v36) != 0
-    || -858993459 * ((v37 - v36) >> 2) != 1 )
+    || -858993459 * ((((char *)v37 - (char *)v36)) >> 2) != 1 )
   {
     goto LABEL_33;
   }
@@ -49551,7 +49551,7 @@ LABEL_57:
           v354 = (gameswf::RefCounted::Self *)sub_4EBBF0(0x4Cu, 1);
           gameswf::ASArray::Construct(v354, v178);
           sub_55FCB0(v1);
-          if ( -858993459 * ((v664 - v663) >> 2) != 0 )
+          if ( -858993459 * ((((char *)v664 - (char *)v663)) >> 2) != 0 )
           {
             v179 = nullptr;
             v180 = 0;
@@ -49598,7 +49598,7 @@ LABEL_57:
               v180 = (unsigned int)(uintptr_t)(v185) + 1;
               v179 = (gameswf::ASValue::Self *)v180;
             }
-            while ( v180 < -858993459 * ((v664 - v663) >> 2) );
+            while ( v180 < -858993459 * ((((char *)v664 - (char *)v663)) >> 2) );
           }
           v186 = (char *)v675;
           v374 = v676;
@@ -51571,7 +51571,7 @@ LABEL_149:
         g4_std::vector_gaia_BaseJSONServiceResp_48cd2f::Construct(
           (std::vector<gaia::BaseJSONServiceResponse::Self> *)&v663,
           (const std::vector<gaia::BaseJSONServiceResponse::Self> *)(v2 + 31));
-        if ( -858993459 * ((v664 - v663) >> 2) == 0 )
+        if ( -858993459 * ((((char *)v664 - (char *)v663)) >> 2) == 0 )
         {
 LABEL_277:
           sub_59EA70(v1, &v476);
@@ -60157,11 +60157,11 @@ gaia::BaseJSONServiceResponse::Self * g4_std::copy_backward_gaia_BaseJSONService
   const Json::Value::Self *v4;
   int v5;
 
-  if ( -858993459 * ((a2 - a1) >> 2) > 0 )
+  if ( -858993459 * ((((char *)a2 - (char *)a1)) >> 2) > 0 )
   {
     v3 = (Json::Value::Self *)(a3);
     v4 = (const Json::Value::Self *)(a2);
-    v5 = -858993459 * ((a2 - a1) >> 2);
+    v5 = -858993459 * ((((char *)a2 - (char *)a1)) >> 2);
     do
     {
       v4 = (const Json::Value::Self *)((char *)v4 - 20);
@@ -60171,7 +60171,7 @@ gaia::BaseJSONServiceResponse::Self * g4_std::copy_backward_gaia_BaseJSONService
       *((uint32_t *)v3 + 4) = *((uint32_t *)v4 + 4);
     }
     while ( v5 != 0 );
-    return (gaia::BaseJSONServiceResponse::Self *)((char *)a3 - 4 * ((a2 - a1) >> 2));
+    return (gaia::BaseJSONServiceResponse::Self *)((char *)a3 - 4 * ((((char *)a2 - (char *)a1)) >> 2));
   }
   return a3;
 }
@@ -61169,9 +61169,9 @@ gaia::BaseJSONServiceResponse::Self * g4_std::copy_move_a_false_gaia_BaseJSONSer
   gaia::BaseJSONServiceResponse::Self *v5;
 
   v3 = a1;
-  if ( -858993459 * ((a2 - a1) >> 2) > 0 )
+  if ( -858993459 * ((((char *)a2 - (char *)a1)) >> 2) > 0 )
   {
-    v4 = -858993459 * ((a2 - a1) >> 2);
+    v4 = -858993459 * ((((char *)a2 - (char *)a1)) >> 2);
     v5 = a3;
     do
     {
@@ -61182,7 +61182,7 @@ gaia::BaseJSONServiceResponse::Self * g4_std::copy_move_a_false_gaia_BaseJSONSer
       v5 = (gaia::BaseJSONServiceResponse::Self *)((char *)v5 + 20);
     }
     while ( v4 != 0 );
-    return (gaia::BaseJSONServiceResponse::Self *)((char *)a3 + 4 * ((a2 - a1) >> 2));
+    return (gaia::BaseJSONServiceResponse::Self *)((char *)a3 + 4 * ((((char *)a2 - (char *)a1)) >> 2));
   }
   return a3;
 }
@@ -61252,13 +61252,13 @@ void g4_std::vector_gaia_BaseJSONServiceResp_48cd2f::insert_gnu_cxx_normal_itera
   v6 = a2;
   if ( a4 == a3 )
     return;
-  v7 = (a4 - a3) >> 2;
+  v7 = (((char *)a4 - (char *)a3)) >> 2;
   v8 = *(gaia::BaseJSONServiceResponse::Self **)(a1 + 4);
   v47 = v8;
   v49 = -858993459 * v7;
   if ( -858993459 * v7 <= (unsigned int)(-858993459 * ((*(uint32_t *)(a1 + 8) - (int)(uintptr_t)(v8)) >> 2)) )
   {
-    v9 = (v8 - a2) >> 2;
+    v9 = (((char *)v8 - (char *)a2)) >> 2;
     v55 = -858993459 * v9;
     if ( v49 < -858993459 * v9 )
     {

@@ -161,7 +161,7 @@ int gaia::DataCenterManager::GetCachedDataCenters(gaia::DataCenterManager::Self 
     goto LABEL_12;
   }
   v5 = a2[1];
-  v6 = (v5 - v4) >> 5;
+  v6 = (((char *)v5 - (char *)v4)) >> 5;
   if ( v26 > v6 )
   {
     v12 = 32 * v6;
@@ -650,12 +650,12 @@ void gaia::DataCenterManager::InternalStaticCallback(gaia::GaiaRequest::Self *a1
   v32 = nullptr;
   v33 = nullptr;
   v34 = nullptr;
-  v2 = -858993459 * ((v30 - (gaia::BaseJSONServiceResponse::Self *)v29) >> 2);
+  v2 = -858993459 * ((((char *)v30 - (char *)(gaia::BaseJSONServiceResponse::Self *)v29)) >> 2);
   if ( v2 > 0x7FFFFFF )
     sub_1900180("vector::reserve");
   if ( v2 != 0 )
   {
-    v16 = -1717986912 * ((v30 - (gaia::BaseJSONServiceResponse::Self *)v29) >> 2);
+    v16 = -1717986912 * ((((char *)v30 - (char *)(gaia::BaseJSONServiceResponse::Self *)v29)) >> 2);
     v25 = (gaia::DataCenterConfig::Self *)opNew(v16);
     v17 = v32;
     if ( v33 != v32 )

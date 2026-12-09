@@ -949,7 +949,7 @@ LABEL_21:
               g4_std::string::construct_copy(v58 + 4, &v77);
               v35 = v78;
               v64 = v79;
-              v31 = v79 - v78;
+              v31 = ((char *)v79 - (char *)v78);
               v37 = 0;
               v58[5] = 0;
               v58[6] = 0;
@@ -1009,7 +1009,7 @@ LABEL_23:
               g4_std::string::construct_copy(v58 + 4, &v77);
               v34 = v78;
               v63 = v79;
-              v26 = v79 - v78;
+              v26 = ((char *)v79 - (char *)v78);
               v36 = 0;
               v58[5] = 0;
               v58[6] = 0;

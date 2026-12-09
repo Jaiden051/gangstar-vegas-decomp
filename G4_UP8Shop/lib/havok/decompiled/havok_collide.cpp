@@ -86499,7 +86499,7 @@ LABEL_240:
             {
               v195 = v193 + 2;
               *(uint8_t *)(v191 + 5) = v193 + 2;
-              if ( v193 == (hkVector4f::Self *)((char *)v395 - 2) - (hkVector4f::Self *)(v390) )
+              if ( v193 == ((char *)(hkVector4f::Self *)((char *)v395 - 2) - (char *)(hkVector4f::Self *)(v390)) )
                 break;
               v194 = v473[(uint32_t)(uintptr_t)(v390) + 2 + v193++];
             }

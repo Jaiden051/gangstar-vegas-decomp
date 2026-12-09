@@ -26439,8 +26439,8 @@ glitch::video::CMaterial::Self * sub_87B710(glitch::video::CMaterial::Self *resu
         {
           v9 = (glitch::video::CMaterial::Self *)((char *)v14 + 4);
           v10 = *(uint32_t *)v14;
-          if ( (v14 - src) >> 2 != 0 )
-            memmove((char *)v9 - 4 * ((v14 - src) >> 2), src, 4 * ((v14 - src) >> 2));
+          if ( (((char *)v14 - (char *)src)) >> 2 != 0 )
+            memmove((char *)v9 - 4 * ((((char *)v14 - (char *)src)) >> 2), src, 4 * ((((char *)v14 - (char *)src)) >> 2));
           result = src;
           *(uint32_t *)src = v10;
         }
@@ -66200,8 +66200,8 @@ int (**sub_8B2AC0(glitch::scene::ISceneNode::Self *a1))(int)
   v9 = (char *)a1 + 288;
   do
   {
-    if ( *(uint32_t *)&v9[v4 - v3] != 0 )
-      sub_5459C0(*(volatile int32_t **)&v9[v4 - v3]);
+    if ( *(uint32_t *)&v9[((char *)v4 - (char *)v3)] != 0 )
+      sub_5459C0(*(volatile int32_t **)&v9[((char *)v4 - (char *)v3)]);
     v4 = (glitch::scene::ISceneNode::Self *)((char *)v4 - 4);
   }
   while ( (glitch::scene::ISceneNode::Self *)((char *)a1 + 284) != v4 );
@@ -66323,8 +66323,8 @@ int (**sub_8B2D00(glitch::scene::ISceneNode::Self *a1))(int)
   v11 = (char *)a1 + 300;
   do
   {
-    if ( *(uint32_t *)&v11[v4 - v3] != 0 )
-      sub_5459C0(*(volatile int32_t **)&v11[v4 - v3]);
+    if ( *(uint32_t *)&v11[((char *)v4 - (char *)v3)] != 0 )
+      sub_5459C0(*(volatile int32_t **)&v11[((char *)v4 - (char *)v3)]);
     v4 = (glitch::scene::ISceneNode::Self *)((char *)v4 - 4);
   }
   while ( (glitch::scene::ISceneNode::Self *)((char *)a1 + 296) != v4 );
@@ -73846,7 +73846,7 @@ LABEL_246:
                 v116 = (float)((float)v113 * v111) + v109;
                 v117 = (float)((float)(v113 + 1) * v111) + v109;
                 v118 = (float)(v112 + 1) * v114;
-                v119 = v104 - v178;
+                v119 = ((char *)v104 - (char *)v178);
                 v120 = v115 + v110;
                 v121 = v118 + v110;
                 *(float *)v104 = v116;
@@ -74207,7 +74207,7 @@ LABEL_117:
             *((uint8_t *)v58 + 15) = 100;
             v66 = (float)((float)(int)(v189 % v59) * v63) + v60;
             v67 = (float)((float)(int)(v189 % v59 + 1) * v63) + v60;
-            v68 = v58 - v183;
+            v68 = ((char *)v58 - (char *)v183);
             v69 = (float)((float)(int)(v189 / v59) * v65) + v61;
             v70 = (float)((float)(int)(v189 / v59 + 1) * v65) + v61;
             *(float *)v58 = v66;
@@ -85731,7 +85731,7 @@ int sub_8C9BD0(int a1, int a2, int a3, char a4)
         v11 = *v10;
         v12 = v10[1];
         v13 = *v10 == 0;
-        *(uint32_t *)(v61 + 352) = ((v8 - v51) >> 3) - ((v8 - v64) >> 3);
+        *(uint32_t *)(v61 + 352) = ((((char *)v8 - (char *)v51)) >> 3) - ((((char *)v8 - (char *)v64)) >> 3);
         if ( !v13 )
           G4_VCALL<void>(v11, 8, v12);
         (*(void (**)(glitch::video::CVertexStreams::Self **))(**(uint32_t **)(v61 + 272) + 20))(v72);
@@ -87854,7 +87854,7 @@ int g4_std::vector_scene_SBatchMetaInfo_SAl_a8afbe::M_insert_aux(int *a1, int a2
     v6 = a3[3];
     v68 = a3[2];
     v7 = 0;
-    v8 = (v6 - v68) >> 2;
+    v8 = (((char *)v6 - (char *)v68)) >> 2;
     v76 = 0;
     v77 = 0;
     v78 = 0;

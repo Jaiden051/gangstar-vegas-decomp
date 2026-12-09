@@ -1322,9 +1322,9 @@ LABEL_8:
   gameswf::call_method(v46, (const gameswf::ASValue::Self *)v54, v6, (const gameswf::ASValue::Self *)v55, (int)(uintptr_t)(v52), v19, s);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v55);
   v20 = *((gameswf::ASValue::Self **)v6 + 1);
-  v21 = (gameswf::ASValue::Self *)(v20 - v52);
-  sa = v20 - v52;
-  if ( (int)(uintptr_t)(v20) > v20 - v52 )
+  v21 = (gameswf::ASValue::Self *)(((char *)v20 - (char *)v52));
+  sa = ((char *)v20 - (char *)v52);
+  if ( (int)(uintptr_t)(v20) > ((char *)v20 - (char *)v52) )
   {
     v53 = *((gameswf::ASValue::Self **)v6 + 1);
     v50 = (gameswf::Self *)(v6);
@@ -7185,8 +7185,12 @@ LABEL_15:
 // Function: gameswf::define_bits_lossless_2_loader  (binary VA: 0x10a0720)
 // Original: gameswf::define_bits_lossless_2_loader
 // ----------------------------------------------------------------------------
-int gameswf::define_bits_lossless_2_loader(gameswf::Self **self, gameswf::Stream::Self *a2, uint32_t *a3, gameswf::MovieDefinitionSub::Self *a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, gameswf::File::Self **a16, int a17, uint16_t a18, int a19, int a20, int a21, int a22, int a23, char a24)
+int gameswf::define_bits_lossless_2_loader(gameswf::Self **self, gameswf::Stream::Self *a2, uint32_t *a3)
 {
+  // x86 0x10a0720 realigns its stack; Hex-Rays turned the width ([esp+58h]) and
+  // bitmap format ([esp+70h]) locals into phantom stack parameters a18/a24.
+  uint16_t a18;
+  char a24;
   uint16_t U16; // si
   gameswf::RefCounted::Self *BitmapInfoEmpty;
   gameswf::Self *v26;
@@ -7384,9 +7388,11 @@ int gameswf::define_bits_lossless_2_loader(gameswf::Self **self, gameswf::Stream
 
   HIWORD(v166) = gameswf::Stream::readU16((gameswf::Stream::Self *)self);
   LOBYTE(v175) = gameswf::Stream::readU8((gameswf::Stream::Self *)self);
+  a24 = (char)v175;
   LOWORD(v169) = gameswf::Stream::readU16((gameswf::Stream::Self *)self);
+  a18 = (uint16_t)v169;
   U16 = gameswf::Stream::readU16((gameswf::Stream::Self *)self);
-  if ( G4_VCALL<int>(a3, 184, v148, v149, v150, v151, v152, v153, v154, v155, v156, v157, v158, v159, v160, v161, v162, v163, v164, v165, v166, v167, v168, v169, v170, v171, v172, v173, v174, v175, v176, v177, v178) != 0
+  if ( G4_VCALL<int>(a3, 184) != 0
     || (Position = gameswf::Stream::getPosition((gameswf::Stream::Self *)self)) >= gameswf::Stream::getTagEndPosition((gameswf::Stream::Self *)self) )
   {
     BitmapInfoEmpty = (gameswf::RefCounted::Self *)gameswf::render::createBitmapInfoEmpty((gameswf::render::Self *)a18, U16, v179);
@@ -23372,7 +23378,7 @@ char * gameswf::buffered_seek(gameswf::Self *self, uint32_t **a2)
   {
     v4 = (int)(uintptr_t)(a2[1025]);
     if ( (int)(uintptr_t)(self) < v4
-      || (v5 = (char *)(self - (gameswf::Self *)&v3[v4]), v3 = (char *)self - v4, (unsigned int)(uintptr_t)(self) - v4 > 0xFFF) )
+      || (v5 = (char *)(((char *)self - (char *)(gameswf::Self *)&v3[v4])), v3 = (char *)self - v4, (unsigned int)(uintptr_t)(self) - v4 > 0xFFF) )
     {
       v3 = nullptr;
       ((void (*)(gameswf::Self *, uint32_t))(*a2)[4])(self, **a2);

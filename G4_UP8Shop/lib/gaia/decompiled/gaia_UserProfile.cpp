@@ -599,7 +599,7 @@ gaia::UserProfile::Self * gaia::UserProfile::RemoveCustomFields(gaia::UserProfil
   {
     Json::Value::getMemberNames(v3, (Json::Value::Self *)&v13, v15);
     v4 = (char *)v13;
-    v5 = (v14 - (Json::Value::Self *)v13) >> 2;
+    v5 = (((char *)v14 - (char *)(Json::Value::Self *)v13)) >> 2;
     v12 = &dword_213B814;
     if ( v5 > 0 )
     {
@@ -721,7 +721,7 @@ unsigned int gaia::UserProfile::AddNewProfile(int a1, Json::Value::Self *a2, cha
       }
       Json::Value::getMemberNames(v4, (Json::Value::Self *)&v21, a2);
       v5 = (char *)v21;
-      v15 = (v22 - (Json::Value::Self *)v21) >> 2;
+      v15 = (((char *)v22 - (char *)(Json::Value::Self *)v21)) >> 2;
       v20 = (int)(uintptr_t)(&dword_213B814);
       if ( v15 > 0 )
       {
@@ -832,7 +832,7 @@ unsigned int gaia::UserProfile::ValidateProfile(gaia::UserProfile::Self *self, J
     Json::Value::Construct((int)(uintptr_t)(v21), nullptr);
     Json::Value::getMemberNames(v3, (Json::Value::Self *)&v18, a2);
     v4 = (char *)v18;
-    v5 = (v19 - (Json::Value::Self *)v18) >> 2;
+    v5 = (((char *)v19 - (char *)(Json::Value::Self *)v18)) >> 2;
     v17 = (int)(uintptr_t)(&dword_213B814);
     if ( v5 > 0 )
     {
@@ -1146,7 +1146,7 @@ LABEL_29:
     Json::Value::Destroy((Json::Value::Self *)v67);
   }
   Json::Value::Construct((int)(uintptr_t)(v64), nullptr);
-  if ( -858993459 * ((v59 - v58) >> 2) != 0 )
+  if ( -858993459 * ((((char *)v59 - (char *)v58)) >> 2) != 0 )
   {
     JSONMessage = gaia::BaseJSONServiceResponse::GetJSONMessage(v58);
     Json::Value::Construct((Json::Value::Self *)v65, JSONMessage);

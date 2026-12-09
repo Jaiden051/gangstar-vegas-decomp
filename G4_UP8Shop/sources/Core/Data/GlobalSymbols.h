@@ -59773,11 +59773,26 @@ alignas(16) extern uint8_t xmmword_20E5060[16];
 #ifdef __cplusplus
 }
 
+// Address of a small-address symbol. Hex-Rays writes integer constants as `&dword_0 + 1`
+// (the value 1) because these symbols have no sized type in the x86 database, so the
+// offset is in bytes. G4ByteAddr keeps that byte stride, whatever T is.
+struct G4ByteAddr {
+  uintptr_t addr;
+  template <typename P> constexpr operator P*() const { return reinterpret_cast<P *>(addr); }
+  constexpr operator uintptr_t() const { return addr; }
+  template <typename I, typename std::enable_if<std::is_integral<I>::value, int>::type = 0>
+  constexpr G4ByteAddr operator+(I n) const { return G4ByteAddr{addr + (uintptr_t)n}; }
+  template <typename I, typename std::enable_if<std::is_integral<I>::value, int>::type = 0>
+  constexpr G4ByteAddr operator-(I n) const { return G4ByteAddr{addr - (uintptr_t)n}; }
+  template <typename I, typename std::enable_if<std::is_integral<I>::value, int>::type = 0>
+  uint8_t &operator[](I n) const { return *reinterpret_cast<uint8_t *>(addr + (uintptr_t)n); }
+};
+
 template <typename T, uintptr_t Addr>
 struct G4ConstAddrSym {
   constexpr operator uintptr_t() const { return Addr; }
   template <typename P> constexpr operator P*() const { return reinterpret_cast<P *>(Addr); }
-  constexpr T *operator&() const { return reinterpret_cast<T *>(Addr); }
+  constexpr G4ByteAddr operator&() const { return G4ByteAddr{Addr}; }
   template <typename V> volatile T &operator=(V v) const {
     return *reinterpret_cast<volatile T *>(Addr) = static_cast<T>(v);
   }
@@ -59806,4 +59821,35 @@ inline To g4_arg_cast(G4ConstAddrSym<T, Addr>) { return static_cast<To>(Addr); }
 #define dword_E4 (G4ConstAddrSym<uint32_t, 0xE4u>{})
 #define dword_E8 (G4ConstAddrSym<uint32_t, 0xE8u>{})
 #define off_FC   (G4ConstAddrSym<uint32_t, 0xFCu>{})
+#define word_12   (G4ConstAddrSym<uint16_t, 0x12u>{})
+#define word_2E   (G4ConstAddrSym<uint16_t, 0x2Eu>{})
+#define word_32   (G4ConstAddrSym<uint16_t, 0x32u>{})
+#define dword_50  (G4ConstAddrSym<uint32_t, 0x50u>{})
+#define dword_44  (G4ConstAddrSym<uint32_t, 0x44u>{})
+#define dword_20  (G4ConstAddrSym<uint32_t, 0x20u>{})
+#define dword_100 (G4ConstAddrSym<uint32_t, 0x100u>{})
+#define dword_80  (G4ConstAddrSym<uint32_t, 0x80u>{})
+#define dword_78  (G4ConstAddrSym<uint32_t, 0x78u>{})
+#define dword_5C  (G4ConstAddrSym<uint32_t, 0x5Cu>{})
+#define word_2C   (G4ConstAddrSym<uint16_t, 0x2Cu>{})
+#define dword_F0  (G4ConstAddrSym<uint32_t, 0xF0u>{})
+#define dword_CC  (G4ConstAddrSym<uint32_t, 0xCCu>{})
+#define dword_C8  (G4ConstAddrSym<uint32_t, 0xC8u>{})
+#define dword_AC  (G4ConstAddrSym<uint32_t, 0xACu>{})
+#define dword_34  (G4ConstAddrSym<uint32_t, 0x34u>{})
+#define dword_110 (G4ConstAddrSym<uint32_t, 0x110u>{})
+#define dword_108 (G4ConstAddrSym<uint32_t, 0x108u>{})
+#define dword_D4  (G4ConstAddrSym<uint32_t, 0xD4u>{})
+#define dword_C0  (G4ConstAddrSym<uint32_t, 0xC0u>{})
+#define dword_B4  (G4ConstAddrSym<uint32_t, 0xB4u>{})
+#define dword_A8  (G4ConstAddrSym<uint32_t, 0xA8u>{})
+#define dword_A4  (G4ConstAddrSym<uint32_t, 0xA4u>{})
+#define dword_98  (G4ConstAddrSym<uint32_t, 0x98u>{})
+#define dword_94  (G4ConstAddrSym<uint32_t, 0x94u>{})
+#define dword_8C  (G4ConstAddrSym<uint32_t, 0x8Cu>{})
+#define dword_68  (G4ConstAddrSym<uint32_t, 0x68u>{})
+#define dword_64  (G4ConstAddrSym<uint32_t, 0x64u>{})
+#define dword_60  (G4ConstAddrSym<uint32_t, 0x60u>{})
+#define dword_4C  (G4ConstAddrSym<uint32_t, 0x4Cu>{})
+#define dword_40  (G4ConstAddrSym<uint32_t, 0x40u>{})
 #endif

@@ -104,7 +104,7 @@
 // [0x13e1d30] (548 bytes) glwebtools::JsonReader::exclude(unsigned int *,unsigned int *,glwebtools::JSONArray &)const
 // int glwebtools::JsonReader::exclude( glwebtools::JsonReader *this, unsigned int *a2, unsigned int *a3, glwebtools::JSONArray *a4);
 // [0x13e1f60] (64 bytes) glwebtools::JsonReader::ToString(void)const
-// glwebtools::JsonReader *glwebtools::JsonReader::ToString(glwebtools::JsonReader *this);
+// glwebtools::JsonReader *glwebtools::JsonReader::ToString(glwebtools::JsonReader *this, glwebtools::JsonReader *a2);
 // [0x13e1fa0] (42 bytes) glwebtools::JsonReader::ToString(std::string &)const
 // int glwebtools::JsonReader::ToString(glwebtools::Json::Value *a1, int a2);
 // [0x13e1fd0] (1098 bytes) glwebtools::JsonReader::exclude(char const**,char const**,glwebtools::CustomAttributeList &)const

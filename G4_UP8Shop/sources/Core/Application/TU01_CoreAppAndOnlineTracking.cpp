@@ -4448,7 +4448,7 @@ void sub_4F3D20(int a1, int a2, int a3, uint32_t *a4)
   {
     v5 = (const Json::Value::Self *)a4[90];
     v31 = (const Json::Value::Self *)a4[91];
-    v6 = (v31 - v5) >> 2;
+    v6 = (((char *)v31 - (char *)v5)) >> 2;
     v24 = nullptr;
     v7 = -858993459 * v6;
     if ( -858993459 * v6 != 0 )
@@ -10904,7 +10904,7 @@ int sub_4FC010(int a1, unsigned int *a2, uint8_t *a3)
   v4 = *v21;
   v5 = *((gaia::BaseJSONServiceResponse::Self **)v19 + 26);
   v6 = *((gaia::BaseJSONServiceResponse::Self **)v19 + 25);
-  v7 = -858993459 * ((v5 - v6) >> 2);
+  v7 = -858993459 * ((((char *)v5 - (char *)v6)) >> 2);
   if ( *v21 > v7 )
   {
     if ( v6 != v5 )
@@ -40461,7 +40461,7 @@ int sub_5286C0(uint32_t *a1)
     sociallib::ClientSNSInterface::Construct(v14);
     dword_20D2420 = (int)(uintptr_t)(v14);
   }
-  sociallib::ClientSNSInterface::retrieveFriendData((sociallib::ClientSNSInterface::Self *)&v23);
+  sociallib::ClientSNSInterface::retrieveFriendData((sociallib::ClientSNSInterface::Self *)&v23, (sociallib::ClientSNSInterface::Self *)(uintptr_t)dword_20D2420);  // x86: (sret, singleton)
   v4 = (char *)v23;
   if ( v24 != v23 )
   {
@@ -41019,7 +41019,7 @@ void sub_528F50(uint32_t *a1, int a2)
     sociallib::ClientSNSInterface::Construct(v16);
     dword_20D2420 = (int)(uintptr_t)(v16);
   }
-  sociallib::ClientSNSInterface::retrieveUserDataData((sociallib::ClientSNSInterface::Self *)v30);
+  sociallib::ClientSNSInterface::retrieveUserDataData((sociallib::ClientSNSInterface::Self *)v30, (sociallib::ClientSNSInterface::Self *)(uintptr_t)dword_20D2420);  // x86: (sret, singleton)
   if ( v33 != 0 )
   {
     v21 = v32;
@@ -41695,7 +41695,7 @@ void sub_529B80(int a1, int a2)
         sociallib::ClientSNSInterface::Construct(v16);
         dword_20D2420 = (int)(uintptr_t)(v16);
       }
-      sociallib::ClientSNSInterface::retrieveFriendData((sociallib::ClientSNSInterface::Self *)&v26);
+      sociallib::ClientSNSInterface::retrieveFriendData((sociallib::ClientSNSInterface::Self *)&v26, (sociallib::ClientSNSInterface::Self *)(uintptr_t)dword_20D2420);  // x86: (sret, singleton)
       v20 = v26;
       if ( v26 != v27 )
       {
@@ -46911,7 +46911,7 @@ void sub_531D40(uint32_t *a1, int a2)
       sociallib::ClientSNSInterface::Construct(v37);
       dword_20D2420 = (int)(uintptr_t)(v37);
     }
-    sociallib::ClientSNSInterface::retrieveFriendDataData((sociallib::ClientSNSInterface::Self *)&v105);
+    sociallib::ClientSNSInterface::retrieveFriendDataData((sociallib::ClientSNSInterface::Self *)&v105, (sociallib::ClientSNSInterface::Self *)(uintptr_t)dword_20D2420);  // x86: (sret, singleton)
     v3 = *(uint32_t *)(v2 + 16) - 2;
     v66 = 0x40000000;
     if ( v3 <= 5 )
@@ -51600,7 +51600,7 @@ LABEL_12:
       sociallib::ClientSNSInterface::Construct(v17);
       dword_20D2420 = (int)(uintptr_t)(v17);
     }
-    sociallib::ClientSNSInterface::retrieveUidData((sociallib::ClientSNSInterface::Self *)&s1);
+    sociallib::ClientSNSInterface::retrieveUidData((sociallib::ClientSNSInterface::Self *)&s1, (sociallib::ClientSNSInterface::Self *)(uintptr_t)dword_20D2420);  // x86: (sret, singleton)
     if ( *((uint32_t *)s1 - 3) == *((uint32_t *)s2 - 3) && memcmp(s1, s2, *((uint32_t *)s1 - 3)) == 0 )
     {
       v10 = *(uint32_t *)(v2 + 16);
@@ -52159,7 +52159,7 @@ int sub_539920(int a1, int a2)
             sociallib::ClientSNSInterface::Construct(v34);
             dword_20D2420 = (int)(uintptr_t)(v34);
           }
-          sociallib::ClientSNSInterface::retrieveUidData((sociallib::ClientSNSInterface::Self *)&src);
+          sociallib::ClientSNSInterface::retrieveUidData((sociallib::ClientSNSInterface::Self *)&src, (sociallib::ClientSNSInterface::Self *)(uintptr_t)dword_20D2420);  // x86: (sret, singleton)
           if ( g4_std_compat::string_find(&src, "com.facebook.sdk error", 0, 22) == -1 )
           {
             g4_std::string::assign_str(v46 + 212, &src);
@@ -52225,7 +52225,7 @@ int sub_539920(int a1, int a2)
               sociallib::ClientSNSInterface::Construct(v33);
               dword_20D2420 = (int)(uintptr_t)(v33);
             }
-            sociallib::ClientSNSInterface::retrieveUidData((sociallib::ClientSNSInterface::Self *)&v57);
+            sociallib::ClientSNSInterface::retrieveUidData((sociallib::ClientSNSInterface::Self *)&v57, (sociallib::ClientSNSInterface::Self *)(uintptr_t)dword_20D2420);  // x86: (sret, singleton)
             if ( g4_std_compat::string_find(&v57, "ERROR", 0, 5) == -1 )
             {
               sub_4FB4A0(v46, &v57);
@@ -66036,9 +66036,9 @@ LABEL_7:
   v7 = v22;
   v8 = *((gaia::BaseJSONServiceResponse::Self **)v23 + 41);
   v9 = (const Json::Value::Self *)((gaia::BaseJSONServiceResponse::Self *)((char *)v6 + 20));
-  if ( v8 != (gaia::BaseJSONServiceResponse::Self *)((char *)v6 + 20) && -858993459 * ((v8 - (gaia::BaseJSONServiceResponse::Self *)(v9)) >> 2) > 0 )
+  if ( v8 != (gaia::BaseJSONServiceResponse::Self *)((char *)v6 + 20) && -858993459 * ((((char *)v8 - (char *)(gaia::BaseJSONServiceResponse::Self *)(v9))) >> 2) > 0 )
   {
-    v10 = -858993459 * ((v8 - (gaia::BaseJSONServiceResponse::Self *)(v9)) >> 2);
+    v10 = -858993459 * ((((char *)v8 - (char *)(gaia::BaseJSONServiceResponse::Self *)(v9))) >> 2);
     do
     {
       Json::Value::opAssign((const Json::Value::Self *)((char *)v9 - 20), v9);

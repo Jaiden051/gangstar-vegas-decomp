@@ -1221,7 +1221,7 @@ int gaia::BaseServiceManager::ParseMessages(char *a1, int a2, Json::ValueIterato
         v7 = (const Json::Value::Self *)(a3[1]);
         v40 = 0;
         v37 = nullptr;
-        v42 = -858993459 * ((v7 - v6) >> 2);
+        v42 = -858993459 * ((((char *)v7 - (char *)v6)) >> 2);
         if ( v5 != 0 )
         {
           v40 = 20 * v5;

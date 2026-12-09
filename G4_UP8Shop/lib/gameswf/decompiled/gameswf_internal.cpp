@@ -6220,8 +6220,8 @@ int g4_std::introsort_loop_gameswf_ASValue_int_game_6cd4a4(uint32_t *a1, gameswf
   _g4_t_v82 &v82 = *reinterpret_cast<_g4_t_v82 *>(_g4_sf + 116u);
 
   v3 = (uint8_t *)(a1);
-  result = a2 - (gameswf::ASValue::Self *)a1;
-  if ( a2 - (gameswf::ASValue::Self *)a1 <= 203 )
+  result = ((char *)a2 - (char *)(gameswf::ASValue::Self *)a1);
+  if ( ((char *)a2 - (char *)(gameswf::ASValue::Self *)a1) <= 203 )
     return result;
   if ( a3 != 0 )
   {
@@ -6342,8 +6342,8 @@ LABEL_28:
       }
 LABEL_36:
       g4_std::introsort_loop_gameswf_ASValue_int_game_6cd4a4((int)(uintptr_t)(v16), a2, a3);
-      result = v16 - (gameswf::ASValue::Self *)a1;
-      if ( v16 - (gameswf::ASValue::Self *)a1 <= 203 )
+      result = ((char *)v16 - (char *)(gameswf::ASValue::Self *)a1);
+      if ( ((char *)v16 - (char *)(gameswf::ASValue::Self *)a1) <= 203 )
         return result;
       if ( a3 == 0 )
       {
@@ -6503,9 +6503,9 @@ LABEL_86:
     v37 = 0;
     gameswf::ASValue::opAssign((gameswf::ASValue::Self *)v81, (const gameswf::ASValue::Self *)v82);
     v23 = v51;
-    v60 = (char *)(a2 - v51);
+    v60 = (char *)(((char *)a2 - (char *)v51));
     v38 = v51;
-    v62 = -1431655765 * ((a2 - v51) >> 2);
+    v62 = -1431655765 * ((((char *)a2 - (char *)v51)) >> 2);
     if ( (v62 - 1) / 2 <= 0 )
       goto LABEL_57;
     for ( n = 0; ; n = v37 )
@@ -6695,7 +6695,7 @@ LABEL_19:
           }
         }
         gameswf::ASValue::opAssign((gameswf::ASValue::Self *)v15, v14);
-        v8 = -1431655765 * ((v14 - a1) >> 2);
+        v8 = -1431655765 * ((((char *)v14 - (char *)a1)) >> 2);
         if ( v8 > 0 )
         {
           do
@@ -13189,7 +13189,7 @@ int sub_111CD90(int result, char *a2, int a3)
         {
           v30[0] = 0;
           gameswf::ASValue::opAssign((gameswf::ASValue::Self *)v30, v3);
-          v5 = -1431655765 * ((v3 - v26) >> 2);
+          v5 = -1431655765 * ((((char *)v3 - (char *)v26)) >> 2);
           if ( v5 > 0 )
           {
             do
@@ -13756,7 +13756,7 @@ int sub_111D530(gameswf::ASValue::Self *a1, const gameswf::ASValue::Self *a2, in
   _g4_t_v153 &v153 = *reinterpret_cast<_g4_t_v153 *>(_g4_sf + 448u);
   _g4_t_v154 &v154 = *reinterpret_cast<_g4_t_v154 *>(_g4_sf + 452u);
 
-  result = a2 - a1;
+  result = ((char *)a2 - (char *)a1);
   v89 = a2;
   v95 = result;
   if ( result <= 203 )
@@ -14133,10 +14133,10 @@ LABEL_24:
     sub_111D530(a3, &v117);
     if ( v118 == -1 && (v122 & 0x1000000) != 0 )
       gameswf::free_internal(v121);
-    result = v97 - a1;
-    v31 = v97 - a1 <= 203;
+    result = ((char *)v97 - (char *)a1);
+    v31 = ((char *)v97 - (char *)a1) <= 203;
     v89 = v97;
-    v95 = v97 - a1;
+    v95 = ((char *)v97 - (char *)a1);
     if ( v31 )
       return result;
   }
@@ -14240,8 +14240,8 @@ LABEL_135:
   sub_111BC00((int)(uintptr_t)(&v108), (char *)v130);
   while ( 1 )
   {
-    result = v89 - a1;
-    if ( v89 - a1 <= 23 )
+    result = ((char *)v89 - (char *)a1);
+    if ( ((char *)v89 - (char *)a1) <= 23 )
       break;
     while ( 1 )
     {
@@ -14370,7 +14370,7 @@ LABEL_135:
       v102[0] = 0;
       v102[1] = 0;
       gameswf::ASValue::opAssign((gameswf::ASValue::Self *)v102, (const gameswf::ASValue::Self *)v104);
-      sub_111D1D0((int)(uintptr_t)(a1), 0, -1431655765 * ((v89 - a1) >> 2), (gameswf::ASValue::Self *)v102, (int *)&v141);
+      sub_111D1D0((int)(uintptr_t)(a1), 0, -1431655765 * ((((char *)v89 - (char *)a1)) >> 2), (gameswf::ASValue::Self *)v102, (int *)&v141);
       gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v102);
       if ( v142 == -1 && (v146 & 0x1000000) != 0 )
         gameswf::free_internal(v145);
@@ -14378,8 +14378,8 @@ LABEL_135:
       if ( v112 != -1 || (v116 & 0x1000000) == 0 )
         break;
       gameswf::free_internal(v115);
-      result = v89 - a1;
-      if ( v89 - a1 <= 23 )
+      result = ((char *)v89 - (char *)a1);
+      if ( ((char *)v89 - (char *)a1) <= 23 )
         goto LABEL_159;
     }
   }
@@ -14514,7 +14514,7 @@ void g4_std::introsort_loop_gameswf_ASValue_int_game_a15ea8(gameswf::ASValue::Se
 
   v4 = a2;
 LABEL_2:
-  if ( v4 - a1 > 203 )
+  if ( ((char *)v4 - (char *)a1) > 203 )
   {
     if ( a3 != 0 )
     {
@@ -14523,7 +14523,7 @@ LABEL_2:
       v50 = a3;
       for ( i = a2; ; i = v53 )
       {
-        v6 = i - v52;
+        v6 = ((char *)i - (char *)v52);
         if ( v6 <= 203 )
         {
 LABEL_36:
@@ -14604,7 +14604,7 @@ LABEL_11:
         v49 = v50;
         for ( j = a2; ; j = v51 )
         {
-          v12 = j - v53;
+          v12 = ((char *)j - (char *)v53);
           if ( v12 <= 203 )
             break;
           if ( v49 == 0 )
@@ -14679,7 +14679,7 @@ LABEL_29:
           v51 = v17;
           v48 = v49;
           v20 = a2;
-          while ( v20 - v51 > 203 )
+          while ( ((char *)v20 - (char *)v51) > 203 )
           {
             if ( v48 == 0 )
             {
@@ -14690,7 +14690,7 @@ LABEL_29:
             v47 = g4_std::unguarded_partition_pivot_gameswf_ASValue_gameswf_237565(v51, (int)(uintptr_t)(a2), a4);
             v46 = v48;
             v21 = a2;
-            while ( v21 - v47 > 203 )
+            while ( ((char *)v21 - (char *)v47) > 203 )
             {
               if ( v46 == 0 )
               {
@@ -14701,7 +14701,7 @@ LABEL_29:
               v45 = g4_std::unguarded_partition_pivot_gameswf_ASValue_gameswf_237565(v47, (int)(uintptr_t)(a2), a4);
               v44 = v46;
               v22 = a2;
-              while ( v22 - v45 > 203 )
+              while ( ((char *)v22 - (char *)v45) > 203 )
               {
                 if ( v44 == 0 )
                 {
@@ -14714,7 +14714,7 @@ LABEL_29:
                         (int)(uintptr_t)(a2),
                         a4);
                 v42 = v44;
-                if ( a2 - v43 <= 203 )
+                if ( ((char *)a2 - (char *)v43) <= 203 )
                   goto LABEL_83;
 LABEL_58:
                 if ( v42 != 0 )
@@ -14724,9 +14724,9 @@ LABEL_58:
                           v43,
                           (int)(uintptr_t)(a2),
                           a4);
-                  v23 = a2 - v57;
+                  v23 = ((char *)a2 - (char *)v57);
                   v54 = v42;
-                  if ( a2 - v57 <= 203 )
+                  if ( ((char *)a2 - (char *)v57) <= 203 )
                   {
 LABEL_81:
                     v32 = v57;
@@ -14740,7 +14740,7 @@ LABEL_60:
                     v32 = v57;
                     a2 = v57;
 LABEL_82:
-                    if ( v32 - v43 <= 203 )
+                    if ( ((char *)v32 - (char *)v43) <= 203 )
                     {
 LABEL_83:
                       v22 = v43;
@@ -14816,7 +14816,7 @@ LABEL_64:
                     gameswf::ASValue::opAssign(k, (const gameswf::ASValue::Self *)v59);
                     gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v59);
                   }
-                  if ( a2 - v27 > 203 )
+                  if ( ((char *)a2 - (char *)v27) > 203 )
                   {
                     if ( v54 != 0 )
                     {
@@ -14830,7 +14830,7 @@ LABEL_64:
                                 a4);
                         g4_std::introsort_loop_gameswf_ASValue_int_game_a15ea8(v41, m, v29, a4);
                         v31 = v41;
-                        if ( v41 - v55 <= 203 )
+                        if ( ((char *)v41 - (char *)v55) <= 203 )
                         {
                           v27 = v55;
                           goto LABEL_80;
@@ -14847,9 +14847,9 @@ LABEL_64:
                     g4_std::partial_sort_gameswf_ASValue_gameswf_43a4bf(v27, v31, (unsigned int)(uintptr_t)(v31), a4);
                   }
 LABEL_80:
-                  v23 = v27 - v57;
+                  v23 = ((char *)v27 - (char *)v57);
                   a2 = v27;
-                  if ( v27 - v57 <= 203 )
+                  if ( ((char *)v27 - (char *)v57) <= 203 )
                     goto LABEL_81;
                   goto LABEL_60;
                 }
@@ -14921,7 +14921,7 @@ gameswf::ASValue::Self * g4_std::insertion_sort_gameswf_ASValue_gameswf_99a3ed(g
           v12 = 0;
           gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&v11, v9);
           v9 = (gameswf::ASValue::Self *)((char *)v9 + 12);
-          v5 = -1431655765 * ((v4 - a1) >> 2);
+          v5 = -1431655765 * ((((char *)v4 - (char *)a1)) >> 2);
           if ( v5 > 0 )
           {
             do
@@ -15093,7 +15093,7 @@ void g4_std::introsort_loop_gameswf_ASValue_int_game_daf37c(gameswf::ASValue::Se
   v5 = a2;
   while ( 1 )
   {
-    if ( v5 - a1 <= 203 )
+    if ( ((char *)v5 - (char *)a1) <= 203 )
       return;
     if ( a3 == 0 )
       break;
@@ -15102,7 +15102,7 @@ void g4_std::introsort_loop_gameswf_ASValue_int_game_daf37c(gameswf::ASValue::Se
     v50 = a3;
     for ( i = a2; ; i = v55 )
     {
-      v7 = i - v54;
+      v7 = ((char *)i - (char *)v54);
       if ( v7 <= 203 )
         goto LABEL_36;
       if ( v50 == 0 )
@@ -15177,7 +15177,7 @@ LABEL_11:
       v49 = v50;
       for ( j = a2; ; j = v52 )
       {
-        v13 = j - v55;
+        v13 = ((char *)j - (char *)v55);
         if ( v13 <= 203 )
           goto LABEL_44;
         if ( v49 == 0 )
@@ -15253,7 +15253,7 @@ LABEL_29:
         v21 = a2;
         while ( 1 )
         {
-          if ( v21 - v52 <= 203 )
+          if ( ((char *)v21 - (char *)v52) <= 203 )
             goto LABEL_101;
           if ( v48 == 0 )
             break;
@@ -15267,7 +15267,7 @@ LABEL_29:
           v22 = a2;
           while ( 1 )
           {
-            if ( v22 - v47 <= 203 )
+            if ( ((char *)v22 - (char *)v47) <= 203 )
               goto LABEL_99;
             if ( v46 == 0 )
               break;
@@ -15281,7 +15281,7 @@ LABEL_29:
             v23 = a2;
             while ( 1 )
             {
-              if ( v23 - v45 <= 203 )
+              if ( ((char *)v23 - (char *)v45) <= 203 )
                 goto LABEL_97;
               if ( v44 == 0 )
                 break;
@@ -15294,7 +15294,7 @@ LABEL_29:
               v42 = v44;
               v24 = a2;
 LABEL_58:
-              while ( v24 - v43 > 203 )
+              while ( ((char *)v24 - (char *)v43) > 203 )
               {
                 if ( v42 == 0 )
                 {
@@ -15313,7 +15313,7 @@ LABEL_58:
                         (int)(uintptr_t)(a4),
                         (int)(uintptr_t)(a5));
                 v51 = v42;
-                if ( a2 - v41 <= 203 )
+                if ( ((char *)a2 - (char *)v41) <= 203 )
                   goto LABEL_90;
 LABEL_61:
                 if ( v51 != 0 )
@@ -15324,8 +15324,8 @@ LABEL_61:
                           (int)(uintptr_t)(a2),
                           (int)(uintptr_t)(a4),
                           (int)(uintptr_t)(a5));
-                  v26 = a2 - v25;
-                  if ( a2 - v25 <= 203 )
+                  v26 = ((char *)a2 - (char *)v25);
+                  if ( ((char *)a2 - (char *)v25) <= 203 )
                     goto LABEL_88;
                   if ( v51 == 0 )
                   {
@@ -15425,13 +15425,13 @@ LABEL_69:
                       v56,
                       (int)(uintptr_t)(a4),
                       (int)(uintptr_t)(a5));
-                    v26 = v28 - v60;
-                    if ( v28 - v60 <= 203 )
+                    v26 = ((char *)v28 - (char *)v60);
+                    if ( ((char *)v28 - (char *)v60) <= 203 )
                     {
                       a2 = v60;
                       v33 = v60;
 LABEL_89:
-                      if ( v33 - v41 <= 203 )
+                      if ( ((char *)v33 - (char *)v41) <= 203 )
                       {
 LABEL_90:
                         v24 = v41;
@@ -15541,7 +15541,7 @@ gameswf::ASValue::Self * g4_std::insertion_sort_gameswf_ASValue_gameswf_43f6cc(g
           v13 = 0;
           gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&v12, v10);
           v10 = (gameswf::ASValue::Self *)((char *)v10 + 12);
-          v9 = -1431655765 * ((v5 - a1) >> 2);
+          v9 = -1431655765 * ((((char *)v5 - (char *)a1)) >> 2);
           if ( v9 > 0 )
           {
             do
@@ -19899,7 +19899,7 @@ LABEL_5:
         {
           g4_std::rotate_gameswf_ASEventDispatche_8a9ae9((gameswf::Self **)v35, v22, v36);
           v24 = a4 - v38;
-          v25 = v35 + ((v36 - v22) & 0xFFFFFFF8);
+          v25 = v35 + ((((char *)v36 - (char *)v22)) & 0xFFFFFFF8);
         }
         else
         {

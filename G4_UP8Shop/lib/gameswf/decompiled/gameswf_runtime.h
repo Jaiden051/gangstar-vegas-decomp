@@ -218,7 +218,7 @@
 // [0x10a0410] (773 bytes) gameswf::define_native_image_loader(gameswf::Stream *,int,gameswf::MovieDefinitionSub *)
 // int gameswf::define_native_image_loader(gameswf **this, gameswf::Stream *a2, uint32_t *a3);
 // [0x10a0720] (3477 bytes) gameswf::define_bits_lossless_2_loader(gameswf::Stream *,int,gameswf::MovieDefinitionSub *)
-// int gameswf::define_bits_lossless_2_loader( gameswf **this, gameswf::Stream *a2, uint32_t *a3, gameswf::MovieDefinitionSub *a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, gameswf::File **a16, int a17, uint16_t a18, int a19, int a20, int a21, int a22, int a23, char a24);
+// int gameswf::define_bits_lossless_2_loader(gameswf **this, gameswf::Stream *a2, uint32_t *a3);
 // [0x10a14c0] (360 bytes) gameswf::substitute_bitmap_character(gameswf::String &,gameswf::BitmapCharacterDef *,gameswf::MovieDefinitionSub *)
 // int gameswf::substitute_bitmap_character(gameswf *this, gameswf::String *a2);
 // [0x10a1630] (484 bytes) gameswf::export_loader(gameswf::Stream *,int,gameswf::MovieDefinitionSub *)

@@ -266,8 +266,8 @@ LABEL_7:
   v31 = (int)(uintptr_t)(v8);
   if ( v8 == v7 )
     return v28;
-  v9 = v8 - v7;
-  _BitScanReverse(&v10, -1431655765 * ((v8 - v7) >> 2));
+  v9 = ((char *)v8 - (char *)v7);
+  _BitScanReverse(&v10, -1431655765 * ((((char *)v8 - (char *)v7)) >> 2));
   g4_std::introsort_loop_gameswf_ASValue_int_game_6cd4a4((int)(uintptr_t)(v7), v8, 2 * (31 - (v10 ^ 0x1F)));
   if ( v9 > 203 )
   {

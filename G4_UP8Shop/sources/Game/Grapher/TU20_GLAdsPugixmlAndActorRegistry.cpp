@@ -80653,7 +80653,7 @@ LABEL_27:
               v168[4] = 0;
               v168[3] = 0;
               *v168 = (int)(uintptr_t)(v224);
-              if ( (v150 - (glf::Self *)v7) >> 3 == 1 )
+              if ( (((char *)v150 - (char *)(glf::Self *)v7)) >> 3 == 1 )
               {
                 v23 = *((uint32_t *)v7 + 1);
                 v168[1] = *(uint32_t *)v7;
@@ -80803,7 +80803,7 @@ LABEL_26:
         while ( 1 )
         {
           v160 = (v222 - (char *)((uint8_t *)v221)) >> 3;
-          if ( *(uint32_t *)&v133[v149 - v135] != 0 )
+          if ( *(uint32_t *)&v133[((char *)v149 - (char *)v135)] != 0 )
           {
             v52 = *(uint32_t *)v149;
           }
@@ -80944,7 +80944,7 @@ LABEL_278:
       while ( 1 )
       {
         v153 = (v222 - (char *)((uint8_t *)v221)) >> 3;
-        if ( *(uint32_t *)&v128[v139 - v135] != 0 )
+        if ( *(uint32_t *)&v128[((char *)v139 - (char *)v135)] != 0 )
         {
           v16 = v139;
           v171[0] = *(uint32_t *)v139;
@@ -81267,7 +81267,7 @@ LABEL_348:
         do
         {
           v157 = (v222 - (char *)((uint8_t *)v221)) >> 3;
-          if ( *(uint32_t *)&v130[v146 - v135] == 0 )
+          if ( *(uint32_t *)&v130[((char *)v146 - (char *)v135)] == 0 )
           {
             v42 = *(uint32_t *)v146;
             if ( *(uint32_t *)v146 != 0 )
@@ -81321,7 +81321,7 @@ LABEL_348:
         while ( 1 )
         {
           v159 = (v222 - (char *)((uint8_t *)v221)) >> 3;
-          if ( *(uint32_t *)&v132[v148 - v135] == 0 )
+          if ( *(uint32_t *)&v132[((char *)v148 - (char *)v135)] == 0 )
           {
             v49 = *(uint32_t *)v148;
             if ( *(uint32_t *)v148 != 0 )
@@ -81722,7 +81722,7 @@ LABEL_132:
           do
           {
             v156 = (v222 - (char *)((uint8_t *)v221)) >> 3;
-            if ( *(uint32_t *)&v129[v144 - v135] == 0 )
+            if ( *(uint32_t *)&v129[((char *)v144 - (char *)v135)] == 0 )
             {
               v38 = *(uint32_t *)v144;
               if ( *(uint32_t *)v144 != 0 )

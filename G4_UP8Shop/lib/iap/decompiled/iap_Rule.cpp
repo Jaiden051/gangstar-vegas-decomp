@@ -1023,7 +1023,7 @@ int iap::Rule::read(iap::Rule::Self *self, const glwebtools::JsonReader::Self *a
         v12 = (char *)v10 + 4;
         do
         {
-          v13 = *(uint32_t *)&v12[v11 - v27];
+          v13 = *(uint32_t *)&v12[((char *)v11 - (char *)v27)];
           if ( (uint32_t *)(v13 - 12) != dword_213B808
             && __sync_fetch_and_add((volatile int32_t *)(v13 - 4), 0xFFFFFFFF) <= 0 )
           {

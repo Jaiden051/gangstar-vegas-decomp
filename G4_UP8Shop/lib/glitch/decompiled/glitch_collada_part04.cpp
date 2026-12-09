@@ -3954,8 +3954,8 @@ static void g4_CSceneNodeAnimatorTrackBlender_Destroy_d82c60(
   v3 = (char *)self + 96;
   do
   {
-    if ( *(uint32_t *)&v3[v2 - v1] != 0 )
-      sub_5459C0(*(volatile int32_t **)&v3[v2 - v1]);
+    if ( *(uint32_t *)&v3[((char *)v2 - (char *)v1)] != 0 )
+      sub_5459C0(*(volatile int32_t **)&v3[((char *)v2 - (char *)v1)]);
     v2 = (glitch::collada::CSceneNodeAnimatorTrackBlender::Self *)((char *)v2 - 4);
   }
   while ( (glitch::collada::CSceneNodeAnimatorTrackBlender::Self *)((char *)self + 92) != v2 );
@@ -4011,8 +4011,8 @@ void glitch::collada::CSceneNodeAnimatorTrackBlender::DestroyDeleting(glitch::co
   v3 = (char *)self + 96;
   do
   {
-    if ( *(uint32_t *)&v3[v2 - v1] != 0 )
-      sub_5459C0(*(volatile int32_t **)&v3[v2 - v1]);
+    if ( *(uint32_t *)&v3[((char *)v2 - (char *)v1)] != 0 )
+      sub_5459C0(*(volatile int32_t **)&v3[((char *)v2 - (char *)v1)]);
     v2 = (glitch::collada::CSceneNodeAnimatorTrackBlender::Self *)((char *)v2 - 4);
   }
   while ( (glitch::collada::CSceneNodeAnimatorTrackBlender::Self *)((char *)self + 92) != v2 );

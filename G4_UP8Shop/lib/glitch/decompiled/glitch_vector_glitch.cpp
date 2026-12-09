@@ -107,12 +107,12 @@ volatile int32_t * g4_std::vector_streaming_SCommandAndReg_2ec512::M_insert_aux(
     if ( v15 > 2 * v15 || v16 > 0xCCCCCCC )
     {
       v32 = -16;
-      v17 = -858993459 * ((a2 - v13) >> 2);
+      v17 = -858993459 * ((((char *)a2 - (char *)v13)) >> 2);
     }
     else
     {
       v32 = 40 * v15;
-      v17 = -858993459 * ((a2 - v13) >> 2);
+      v17 = -858993459 * ((((char *)a2 - (char *)v13)) >> 2);
       if ( v16 == 0 )
       {
         v18 = (glitch::streaming::SCommandAndRegisterer::Self *)&dword_14;
@@ -124,7 +124,7 @@ volatile int32_t * g4_std::vector_streaming_SCommandAndReg_2ec512::M_insert_aux(
   else
   {
     v32 = 20;
-    v17 = -858993459 * ((a2 - v13) >> 2);
+    v17 = -858993459 * ((((char *)a2 - (char *)v13)) >> 2);
   }
   v28 = v17;
   v31 = (glitch::streaming::SCommandAndRegisterer::Self *)sub_4EBDC0(v32);
@@ -973,12 +973,12 @@ void g4_std::vector_streaming_SStreamingItem_c5d632::M_insert_aux(int a1, glitch
     if ( v14 > 2 * v14 || v15 > 0x4EC4EC4 )
     {
       v28 = -48;
-      v16 = -991146299 * ((a2 - v12) >> 2);
+      v16 = -991146299 * ((((char *)a2 - (char *)v12)) >> 2);
     }
     else
     {
       v28 = 104 * v14;
-      v16 = -991146299 * ((a2 - v12) >> 2);
+      v16 = -991146299 * ((((char *)a2 - (char *)v12)) >> 2);
       if ( v15 == 0 )
       {
         v27 = 52;
@@ -990,7 +990,7 @@ void g4_std::vector_streaming_SStreamingItem_c5d632::M_insert_aux(int a1, glitch
   else
   {
     v28 = 52;
-    v16 = -991146299 * ((a2 - v12) >> 2);
+    v16 = -991146299 * ((((char *)a2 - (char *)v12)) >> 2);
   }
   v25 = v16;
   v26 = sub_4EBDC0(v28);
@@ -1734,7 +1734,7 @@ std::vector<glitch::streaming::SGeometricObject::Self> * g4_std::vector_streamin
       goto LABEL_11;
     }
     v7 = *((glitch::streaming::SGeometricObject::Self **)self + 1);
-    v8 = (v7 - v3) >> 4;
+    v8 = (((char *)v7 - (char *)v3)) >> 4;
     if ( v31 > (unsigned int)(-1431655765 * v8) )
     {
       v11 = 16 * v8;
@@ -1887,12 +1887,12 @@ void g4_std::vector_streaming_SGeometricObje_8f68d5::M_range_insert_gnu_cxx_norm
   if ( a3 == a4 )
     return;
   v6 = *(glitch::streaming::SGeometricObject::Self **)(a1 + 4);
-  v7 = (a4 - a3) >> 4;
+  v7 = (((char *)a4 - (char *)a3)) >> 4;
   v52 = -1431655765 * v7;
   v57 = -1431655765 * v7;
   if ( -1431655765 * v7 <= (unsigned int)(-1431655765 * ((*(uint32_t *)(a1 + 8) - (int)(uintptr_t)(v6)) >> 4)) )
   {
-    v8 = (v6 - a2) >> 4;
+    v8 = (((char *)v6 - (char *)a2)) >> 4;
     v60 = -1431655765 * v8;
     if ( v52 < -1431655765 * v8 )
     {
@@ -1920,7 +1920,7 @@ void g4_std::vector_streaming_SGeometricObje_8f68d5::M_range_insert_gnu_cxx_norm
         v40 = *(uint32_t *)(a1 + 4);
       }
       *(uint32_t *)(v5 + 4) = v61 + v40;
-      v44 = -1431655765 * ((v39 - a2) >> 4);
+      v44 = -1431655765 * ((((char *)v39 - (char *)a2)) >> 4);
       if ( v44 > 0 )
       {
         do
@@ -2829,7 +2829,7 @@ void g4_std::vector_streaming_SGeometricObje_8f68d5::M_fill_insert(uint32_t *a1,
     if ( v10 || v11 > 0x5555555 )
     {
       v52 = 0xFFFFFFF0;
-      v12 = a2 - v7;
+      v12 = ((char *)a2 - (char *)v7);
       v13 = 0xFFFFFFF0;
       v14 = -1431655765 * (v12 >> 4);
     }
@@ -2837,7 +2837,7 @@ void g4_std::vector_streaming_SGeometricObje_8f68d5::M_fill_insert(uint32_t *a1,
     {
       v52 = 0;
       v49 = nullptr;
-      v14 = -1431655765 * ((a2 - v7) >> 4);
+      v14 = -1431655765 * ((((char *)a2 - (char *)v7)) >> 4);
       if ( v11 == 0 )
       {
 LABEL_9:
@@ -2921,7 +2921,7 @@ LABEL_9:
   }
   glitch::streaming::SGeometricObject::Construct((glitch::streaming::SGeometricObject::Self *)v54, a4);
   v28 = (glitch::streaming::SGeometricObject::Self *)a1[1];
-  v50 = -1431655765 * ((v28 - a2) >> 4);
+  v50 = -1431655765 * ((((char *)v28 - (char *)a2)) >> 4);
   if ( a3 < v50 )
   {
     v48 = 48 * a3;

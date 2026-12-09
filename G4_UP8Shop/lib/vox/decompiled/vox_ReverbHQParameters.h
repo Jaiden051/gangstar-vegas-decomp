@@ -12,4 +12,4 @@
 // [0xfc8920] (9 bytes) vox::ReverbHQParameters::~ReverbHQParameters()
 // void vox::ReverbHQParameters::~ReverbHQParameters();
 // [0xfc8930] (540 bytes) vox::ReverbHQParameters::loadReverbSettings(vox::FileInterface *)
-// int vox::ReverbHQParameters::loadReverbSettings( vox::ReverbHQParameters *this, vox::FileInterface *a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, float a15, float a16, int a17, float a18, int a19, int a20, int a21, float a22, int a23, float a24, int a25, int a26, int a27);
+// int vox::ReverbHQParameters::loadReverbSettings(vox::ReverbHQParameters *this, vox::FileInterface *a2)  (a3..a27 were realigned-stack locals)

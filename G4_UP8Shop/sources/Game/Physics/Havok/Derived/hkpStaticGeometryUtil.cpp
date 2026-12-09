@@ -431,13 +431,13 @@ LABEL_113:
           &v211,
           v250,
           4);
-        v85 = (char *)(v198 - v212);
+        v85 = (char *)(((char *)v198 - (char *)v212));
         v86 = v211 + 4 * (uint32_t)(uintptr_t)(v212);
-        if ( v198 - v212 > 0 )
+        if ( ((char *)v198 - (char *)v212) > 0 )
         {
           v87 = -((uint8_t)(v86 & 0xF) >> 2) & 3;
           if ( v87 > (unsigned int)(uintptr_t)(v85) )
-            v87 = v198 - v212;
+            v87 = ((char *)v198 - (char *)v212);
           v88 = 0;
           if ( v87 == 0 )
             goto LABEL_185;

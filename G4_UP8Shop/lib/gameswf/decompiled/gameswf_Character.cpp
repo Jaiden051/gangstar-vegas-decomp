@@ -2355,9 +2355,9 @@ void gameswf::Character::transformByInverse(gameswf::Character::Self *self, game
 // ----------------------------------------------------------------------------
 int gameswf::Character::getStandardMember(gameswf::ASObject::Self *a2, int a3, gameswf::ASValue::Self *a4)
 {
-  gameswf::ASObject::Self *v4;
   // Hex-Rays added leading x87/xmm inputs that are not real parameters.
   long double a1 = {};
+  gameswf::ASObject::Self *v4;
   gameswf::ASValue::Self *v5;
   int result;
   gameswf::ASObject::Self *Global;
@@ -2608,11 +2608,11 @@ LABEL_21:
 // ----------------------------------------------------------------------------
 int gameswf::Character::setStandardMember(gameswf::Character::Self *a3, int a4, char **a5)
 {
-  gameswf::ASValue::Self *v5;
-  int result;
   // Hex-Rays added leading x87/xmm inputs that are not real parameters.
   long double a1 = {};
   __m128 a2 = {};
+  gameswf::ASValue::Self *v5;
+  int result;
   float v7; // xmm1_4
   int v8;
   float v9; // xmm2_4

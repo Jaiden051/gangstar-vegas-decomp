@@ -1726,7 +1726,7 @@ LABEL_107:
             g4_std::fill(v99, v123, v64, v65, &v125);
           }
           v66 = v90;
-          v111 = (int)(uintptr_t)(v9[6]) + 8 * (v9[5] - (glf::EventReceiver::Self *)v112) - v105;
+          v111 = (int)(uintptr_t)(v9[6]) + 8 * (((char *)v9[5] - (char *)(glf::EventReceiver::Self *)v112)) - v105;
           if ( v111 <= 0 )
           {
 LABEL_121:

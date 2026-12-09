@@ -376,11 +376,10 @@ namespace gameswf {
   struct TextAttributes;
   struct TextGlyphRecord;
   struct TextureTask;
-  struct Vertex {
+  struct Vertex {  // 6 bytes, as the x86 IDB types it
     int16_t x;
     int16_t y;
-    uint32_t flags;
-    uint8_t opaque[248];
+    uint16_t flags;
   };
   struct as_standard_member;
   namespace ASEventDispatcher {
@@ -13342,7 +13341,7 @@ struct UShort;
 struct UrlConnectionCore;
 struct UrlRequestCore;
 struct Value;
-struct Vertex { int16_t x; int16_t y; uint32_t flags; uint8_t opaque[248]; };
+struct Vertex { int16_t x; int16_t y; uint16_t flags; };  // 6 bytes, as the x86 IDB types it (gameswf vertices are 24-byte float records indexed through it)
 struct VertexLinePair;
 struct VirtualButtonManager;
 struct Vox3DEmitterParameters;
@@ -21244,7 +21243,7 @@ namespace gameswf {
   } // namespace BitmapInfo
   namespace BitmapInfoImpl {
     int p2(gameswf::BitmapInfoImpl::Self *self, int a2);
-    int layout(int a1, int a2, int a3, int a4, gameswf::BitmapInfoImpl::Self *self);
+    int layout(gameswf::BitmapInfoImpl::Self *self);
     void activate();
     gameswf::BitmapInfoImpl::Self * setWritable(gameswf::BitmapInfoImpl::Self *self);
     int setLocalData(gameswf::BitmapInfoImpl::Self *self, gameswf::BitmapInfo::Self *a2);
@@ -23119,7 +23118,7 @@ namespace gameswf {
   int ensureLoadersRegistered();
   const char * inflate_wrapper(gameswf::Self *self, gameswf::File::Self *a2, void *a3);
   int define_native_image_loader(gameswf::Self **self, gameswf::Stream::Self *a2, uint32_t *a3);
-  int define_bits_lossless_2_loader(gameswf::Self **self, gameswf::Stream::Self *a2, uint32_t *a3, gameswf::MovieDefinitionSub::Self *a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, gameswf::File::Self **a16, int a17, uint16_t a18, int a19, int a20, int a21, int a22, int a23, char a24);
+  int define_bits_lossless_2_loader(gameswf::Self **self, gameswf::Stream::Self *a2, uint32_t *a3);
   int substitute_bitmap_character(gameswf::Self *self, gameswf::String::Self *a2);
   int export_loader(gameswf::Self *self, gameswf::Stream::Self *a2, gameswf::BitmapCharacterDef::Self *a3);
   gameswf::String::Self * symbol_class_loader(gameswf::Self *self, gameswf::Stream::Self *a2, gameswf::BitmapCharacterDef::Self *a3);
@@ -32661,7 +32660,7 @@ namespace glwebtools {
     int include(glwebtools::JsonReader::Self *self, unsigned int *a2, unsigned int *a3, glwebtools::JSONArray::Self *a4);
     int exclude(glwebtools::JsonReader::Self *self, const char **a2, const char **a3, glwebtools::JSONObject::Self *a4);
     int exclude(glwebtools::JsonReader::Self *self, unsigned int *a2, unsigned int *a3, glwebtools::JSONArray::Self *a4);
-    glwebtools::JsonReader::Self * ToString(glwebtools::JsonReader::Self *self);
+    glwebtools::JsonReader::Self * ToString(glwebtools::JsonReader::Self *self, glwebtools::JsonReader::Self *a2);
     int ToString(glwebtools::Json::Value::Self *a1, int a2);
     int exclude(long double a1, glwebtools::JsonReader::Self *self, const char **a3, const char **a4, glwebtools::CustomAttributeList::Self *a5);
     int read(long double a1, glwebtools::JsonReader::Self *self, glwebtools::CustomAttributeList::Self *a3);
@@ -47632,7 +47631,7 @@ namespace vox {
     int GetArchiveVoxpackInfo(vox::FileSystemInterface::Self *self, int a2, vox::FileArchive::VoxpackInfo *a3);
     int GetArchiveVoxpackInfo(vox::FileSystemInterface::Self *self, char *a2, vox::FileArchive::VoxpackInfo *a3);
     int PopDirectory(vox::FileSystemInterface::Self *self);
-    int AddArchive(int a1, vox::FileInterface::Self *a2, char a3, char a4, char a5, char a6, int a7, int a8, char *a9);
+    int AddArchive(int a1, vox::FileInterface::Self *a2, char a3, char a4, char a5, int a6, int a7, int a8, char *a9);
     int PushDirectory(vox::FileSystemInterface::Self *self, char *src);
     int AddFolderArchive(vox::FileSystemInterface::Self *self, char *s, int a3, const char **a4, bool a5, bool a6, const char *a7);
     int IsDirectory(vox::FileSystemInterface::Self *self, char *s, bool *a3);
@@ -47926,7 +47925,7 @@ namespace vox {
   } // namespace ReverbHQC
   namespace ReverbHQParameters {
     void Destroy();
-    int loadReverbSettings(vox::ReverbHQParameters::Self *self, vox::FileInterface::Self *a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, float a15, float a16, int a17, float a18, int a19, int a20, int a21, float a22, int a23, float a24, int a25, int a26, int a27);
+    int loadReverbSettings(vox::ReverbHQParameters::Self *self, vox::FileInterface::Self *a2);
   } // namespace ReverbHQParameters
   namespace ReverbHQPresetBank {
     bool loadBank(void **self, const char *a2);
@@ -85476,7 +85475,6 @@ namespace g4_std { namespace Rb_tree_string_pair_string_const_586eb0 {
   template <typename A1> inline int * M_insert(A1 a1) { return g4_std::Rb_tree_string_pair_string_const_586eb0::M_insert(g4_arg_cast<int *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 } }
 namespace vox { namespace ReverbHQParameters {
-  template <typename A1, typename A2> inline int loadReverbSettings(A1 a1, A2 a2) { return vox::ReverbHQParameters::loadReverbSettings(g4_arg_cast<vox::ReverbHQParameters::Self *>(a1), g4_arg_cast<vox::FileInterface::Self *>(a2), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<int>(0), g4_arg_cast<float>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<float>(0), g4_arg_cast<int>(0), g4_arg_cast<float>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 } }
 namespace vox { namespace AmbienceInternal {
   template <typename A1, typename std::enable_if<!(std::is_same<A1, vox::AmbienceInternal::Self *>::value), int>::type = 0> inline int AddAmbiences(A1 a1) { return vox::AmbienceInternal::AddAmbiences(g4_arg_cast<vox::AmbienceInternal::Self *>(a1)); }
@@ -86414,7 +86412,6 @@ namespace glwebtools { namespace Json { namespace Value {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::Value::Self *>::value)), int>::type = 0> inline int isObject(A1 a1) { return glwebtools::Json::Value::isObject(g4_arg_cast<glwebtools::Json::Value::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::Value::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline bool isValidIndex(A1 a1, A2 a2) { return glwebtools::Json::Value::isValidIndex(g4_arg_cast<glwebtools::Json::Value::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::Value::Self *>::value)), int>::type = 0> inline int size(A1 a1) { return glwebtools::Json::Value::size(g4_arg_cast<glwebtools::Json::Value::Self *>(a1)); }
-  template <typename A1> inline glwebtools::Json::Value::Self * toCompactString(A1 a1) { return glwebtools::Json::Value::toCompactString(g4_arg_cast<glwebtools::Json::Value::Self *>(a1), g4_arg_cast<int>(0)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::Value::Self *>::value && g4_can_pass<A2, uint32_t *>::value) || (g4_can_pass<A1, glwebtools::Json::Value::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline void toCompactString(A1 a1, A2 a2) { glwebtools::Json::Value::toCompactString(g4_arg_cast<glwebtools::Json::Value::Self *>(a1), g4_arg_cast<uint32_t *>(a2)); }
 } } }
 namespace glwebtools { namespace Json { namespace Value { namespace CZString {
@@ -90431,7 +90428,6 @@ namespace sociallib {
 }
 namespace vox {
   template <typename A1, typename A2> inline const char * StateToString(A1 a1, A2) { return vox::StateToString(g4_arg_cast<vox::Self *>(a1)); }
-  template <typename A1> inline char * atoi(A1 a1) { return vox::atoi(g4_arg_cast<vox::Self *>(a1), g4_arg_cast<char *>(0), g4_arg_cast<char *>(0)); }
 }
 namespace vox { namespace EmitterHandle {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline vox::EmitterHandle::Self * Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ((vox::EmitterHandle::Self *(*)(vox::EmitterHandle::Self *, int64_t, vox::VoxEngineInternal::Self **, vox::Handlable::Self *, unsigned int, unsigned int))vox::EmitterHandle::Construct)(g4_arg_cast<vox::EmitterHandle::Self *>(a1), (int64_t)(a2), g4_arg_cast<vox::VoxEngineInternal::Self **>(a3), g4_arg_cast<vox::Handlable::Self *>(a4), g4_arg_cast<unsigned int>(a5), g4_arg_cast<unsigned int>(a6)); }
@@ -91090,11 +91086,11 @@ namespace vox { namespace VoxEngineInternal {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, vox::VoxEngineInternal::Self *>::value && g4_can_pass<A2, vox::DataHandle::Self *>::value && g4_can_pass<A3, const vox::emitter::CreationSettings::Self *>::value && g4_can_pass<A4, vox::emitter::CreationSettings::Self *>::value)), int>::type = 0> inline vox::VoxEngineInternal::Self * CreateEmitter(A1 a1, A2 a2, A3 a3, A4 a4) { return vox::VoxEngineInternal::CreateEmitter(g4_arg_cast<vox::VoxEngineInternal::Self *>(a1), g4_arg_cast<vox::DataHandle::Self *>(a2), g4_arg_cast<const vox::emitter::CreationSettings::Self *>(a3), g4_arg_cast<vox::emitter::CreationSettings::Self *>(a4)); }
   template <typename A1, typename A2, typename A3> inline vox::VoxEngineInternal::Self * CreateEmitterAsync(A1 a1, A2 a2, A3 a3) { return vox::VoxEngineInternal::CreateEmitterAsync(g4_arg_cast<vox::VoxEngineInternal::Self *>(a1), g4_arg_cast<vox::DataHandle::Self *>(a2), g4_arg_cast<const vox::emitter::CreationSettings::Self *>(a3), g4_arg_cast<vox::emitter::CreationSettings::Self *>(0)); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, vox::VoxEngineInternal::Self *>::value && g4_can_pass<A2, vox::DataHandle::Self *>::value && g4_can_pass<A3, const vox::emitter::CreationSettings::Self *>::value && g4_can_pass<A4, vox::emitter::CreationSettings::Self *>::value)), int>::type = 0> inline vox::VoxEngineInternal::Self * CreateEmitterAsync(A1 a1, A2 a2, A3 a3, A4 a4) { return vox::VoxEngineInternal::CreateEmitterAsync(g4_arg_cast<vox::VoxEngineInternal::Self *>(a1), g4_arg_cast<vox::DataHandle::Self *>(a2), g4_arg_cast<const vox::emitter::CreationSettings::Self *>(a3), g4_arg_cast<vox::emitter::CreationSettings::Self *>(a4)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, long double>::value && g4_can_pass<A2, vox::VoxEngineInternal::Self *>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline int PauseGroup(A1 a1, A2 a2, A3 a3) { return vox::VoxEngineInternal::PauseGroup(g4_arg_cast<long double>(a1), g4_arg_cast<vox::VoxEngineInternal::Self *>(a2), g4_arg_cast<unsigned int>(a3)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, long double>::value && g4_can_pass<A2, vox::PriorityBankManager::Self **>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline int PlayGroup(A1 a1, A2 a2, A3 a3) { return vox::VoxEngineInternal::PlayGroup(g4_arg_cast<long double>(a1), g4_arg_cast<vox::PriorityBankManager::Self **>(a2), g4_arg_cast<unsigned int>(a3)); }
+  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, long double>::value && g4_can_pass<A2, vox::VoxEngineInternal::Self *>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline int PauseGroup(A1 a1, A2 a2, A3 a3) { return vox::VoxEngineInternal::PauseGroup(0.0L, g4_arg_cast<vox::VoxEngineInternal::Self *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<float>(a3)); }  // G4: callers omit the phantom x87 st0 arg
+  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, long double>::value && g4_can_pass<A2, vox::PriorityBankManager::Self **>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline int PlayGroup(A1 a1, A2 a2, A3 a3) { return vox::VoxEngineInternal::PlayGroup(0.0L, g4_arg_cast<vox::PriorityBankManager::Self **>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<float>(a3)); }  // G4: callers omit the phantom x87 st0 arg
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, vox::VoxEngineInternal::Self *>::value && g4_can_pass<A2, vox::EmitterHandle::Self *>::value && g4_can_pass<A3, char *>::value) || (g4_can_pass<A1, vox::PriorityBankManager::Self **>::value && g4_can_pass<A2, vox::EmitterObj::Self *>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> inline int PlayInteractiveMusic(A1 a1, A2 a2, A3 a3) { return vox::VoxEngineInternal::PlayInteractiveMusic(g4_arg_cast<vox::VoxEngineInternal::Self *>(a1), g4_arg_cast<vox::EmitterHandle::Self *>(a2), g4_arg_cast<char *>(a3)); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, vox::VoxEngineInternal::Self *>::value && g4_can_pass<A2, vox::EmitterHandle::Self *>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, float>::value) || (g4_can_pass<A1, vox::PriorityBankManager::Self **>::value && g4_can_pass<A2, vox::EmitterObj::Self *>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, float>::value)), int>::type = 0> inline int PlayInteractiveMusic(A1 a1, A2 a2, A3 a3, A4 a4) { return vox::VoxEngineInternal::PlayInteractiveMusic(g4_arg_cast<vox::VoxEngineInternal::Self *>(a1), g4_arg_cast<vox::EmitterHandle::Self *>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<float>(a4)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, long double>::value && g4_can_pass<A2, vox::PriorityBankManager::Self **>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline int StopGroup(A1 a1, A2 a2, A3 a3) { return vox::VoxEngineInternal::StopGroup(g4_arg_cast<long double>(a1), g4_arg_cast<vox::PriorityBankManager::Self **>(a2), g4_arg_cast<unsigned int>(a3)); }
+  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, long double>::value && g4_can_pass<A2, vox::PriorityBankManager::Self **>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline int StopGroup(A1 a1, A2 a2, A3 a3) { return vox::VoxEngineInternal::StopGroup(0.0L, g4_arg_cast<vox::PriorityBankManager::Self **>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<float>(a3)); }  // G4: callers omit the phantom x87 st0 arg
 } }
 
 // Batch 10A: OOL decls, missing stubs, SFINAE & arity adapters from build 11
@@ -91855,7 +91851,7 @@ namespace vox { namespace VoxEngineInternal {
   template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int RegisterAudioDataSink(A1, A2, A3, A4, A5) { return vox::VoxEngineInternal::RegisterAudioDataSink(); }
   template <typename A1, typename A2> inline int ReleaseDatasourceGroup(A1 a1, A2 a2) { return vox::VoxEngineInternal::ReleaseDatasourceGroup(0.0L, g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<unsigned int>(a2)); }
   template <typename A1, typename A2> inline int ResumeGroup(A1 a1, A2 a2) { return vox::VoxEngineInternal::ResumeGroup(0.0L, g4_arg_cast<vox::VoxEngineInternal::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, long double>::value && g4_can_pass<A2, vox::VoxEngineInternal::Self *>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline int ResumeGroup(A1 a1, A2 a2, A3 a3) { return vox::VoxEngineInternal::ResumeGroup(g4_arg_cast<long double>(a1), g4_arg_cast<vox::VoxEngineInternal::Self *>(a2), g4_arg_cast<unsigned int>(a3)); }
+  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, long double>::value && g4_can_pass<A2, vox::VoxEngineInternal::Self *>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline int ResumeGroup(A1 a1, A2 a2, A3 a3) { return vox::VoxEngineInternal::ResumeGroup(0.0L, g4_arg_cast<vox::VoxEngineInternal::Self *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<float>(a3)); }  // G4: callers omit the phantom x87 st0 arg
   template <typename A1, typename A2> inline int StopGroup(A1 a1, A2 a2) { return vox::VoxEngineInternal::StopGroup(0.0L, g4_arg_cast<vox::PriorityBankManager::Self **>(a1), g4_arg_cast<unsigned int>(a2)); }
   template <typename A1, typename A2, typename A3> inline void UnregisterAudioDataSink(A1, A2, A3) { vox::VoxEngineInternal::UnregisterAudioDataSink(); }
 } }
@@ -96562,7 +96558,6 @@ template <typename A1> inline void sub_AA3B50(A1) { ::sub_AA3B50(); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline uint32_t * sub_AA6B00(A1 a1) { return ::sub_AA6B00(g4_arg_cast<uint32_t *>(a1)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline uint8_t * sub_AA6BC0(A1 a1, A2 a2, A3 a3) { return ::sub_AA6BC0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline uint32_t * sub_AA8890(A1 a1, A2 a2) { return ::sub_AA8890(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
-inline void sub_AB2320() { ::sub_AB2320(g4_arg_cast<int>(0)); }
 template <typename A1> inline void sub_AB5220(A1 a1) { ::sub_AB5220(0.0L, g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint8_t *>::value)), int>::type = 0> inline void sub_AB7320(A1 a1, A2 a2, A3 a3) { ::sub_AB7320(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint8_t *>(a3)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value)), int>::type = 0> inline uint32_t * sub_AB7420(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_AB7420(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4)); }
@@ -100059,10 +100054,6 @@ namespace sociallib { namespace ClientSNSInterface {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int isLoggedIn(A1 a1, A2 a2) { return sociallib::ClientSNSInterface::isLoggedIn(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline int postOpenGraphAction(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return sociallib::ClientSNSInterface::postOpenGraphAction(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int requestPermissions(A1 a1, A2 a2, A3 a3) { return sociallib::ClientSNSInterface::requestPermissions(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-  template <typename A1> inline sociallib::ClientSNSInterface::Self * retrieveFriendData(A1 a1) { return sociallib::ClientSNSInterface::retrieveFriendData(g4_arg_cast<sociallib::ClientSNSInterface::Self *>(a1), g4_arg_cast<sociallib::ClientSNSInterface::Self *>(0)); }
-  template <typename A1> inline sociallib::ClientSNSInterface::Self * retrieveFriendDataData(A1 a1) { return sociallib::ClientSNSInterface::retrieveFriendDataData(g4_arg_cast<sociallib::ClientSNSInterface::Self *>(a1), g4_arg_cast<sociallib::ClientSNSInterface::Self *>(0)); }
-  template <typename A1> inline sociallib::ClientSNSInterface::Self * retrieveUidData(A1 a1) { return sociallib::ClientSNSInterface::retrieveUidData(g4_arg_cast<sociallib::ClientSNSInterface::Self *>(a1), g4_arg_cast<sociallib::ClientSNSInterface::Self *>(0)); }
-  template <typename A1> inline sociallib::ClientSNSInterface::Self * retrieveUserDataData(A1 a1) { return sociallib::ClientSNSInterface::retrieveUserDataData(g4_arg_cast<sociallib::ClientSNSInterface::Self *>(a1), g4_arg_cast<sociallib::ClientSNSInterface::Self *>(0)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, sociallib::ClientSNSInterface::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, const std::vector<std::string> *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0> inline int sendGameRequestToFriends(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return sociallib::ClientSNSInterface::sendGameRequestToFriends(g4_arg_cast<sociallib::ClientSNSInterface::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const std::vector<std::string> *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
 } }
 namespace vox {

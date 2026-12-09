@@ -860,9 +860,9 @@ int iap::PromotionLegacy::read(iap::PromotionLegacy::Self *self, const glwebtool
           if ( *((uint8_t *)v2 + 34) == 0 )
             return -2147483646;
           glwebtools::JsonReader::opIndex((glwebtools::JsonReader::Self *)v99, v62, "promo_tags");
-          glwebtools::JsonReader::ToString((glwebtools::JsonReader::Self *)v68);
+          glwebtools::JsonReader::ToString((glwebtools::JsonReader::Self *)v68, (glwebtools::JsonReader::Self *)v99);
           glwebtools::JsonReader::opIndex((glwebtools::JsonReader::Self *)v100, v62, "promo_tags");
-          glwebtools::JsonReader::ToString((glwebtools::JsonReader::Self *)&v72);
+          glwebtools::JsonReader::ToString((glwebtools::JsonReader::Self *)&v72, (glwebtools::JsonReader::Self *)v100);
           v58 = (glwebtools::JsonReader::Self *)(v72 - 12);
           if ( (uint32_t *)(v72 - 12) != dword_213B808
             && __sync_fetch_and_add((volatile int32_t *)(v72 - 4), 0xFFFFFFFF) <= 0 )

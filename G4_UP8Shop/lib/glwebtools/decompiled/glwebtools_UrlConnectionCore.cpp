@@ -1764,7 +1764,7 @@ LABEL_248:
             g4_std::string::Rep::M_destroy(v91);
             v90 = v109;
           }
-          sub_193A970((int)(uintptr_t)(&v201), (void *)(v129 + 8), v90 - (glwebtools::Json::Value::Self *)(v129 + 8), (int)(uintptr_t)(&v115) + 2);
+          sub_193A970((int)(uintptr_t)(&v201), (void *)(v129 + 8), ((char *)v90 - (char *)(glwebtools::Json::Value::Self *)(v129 + 8)), (int)(uintptr_t)(&v115) + 2);
           g4_std::string::construct_from_cstr((int)(uintptr_t)(v152), "authority", (int)(uintptr_t)(&v120) + 1);
           v152[1] = (int)(uintptr_t)(&v201);
           glwebtools::op_std_string_const((glwebtools::JsonWriter::Self *)v191, (int)(uintptr_t)(v152));
@@ -1868,7 +1868,7 @@ LABEL_248:
             g4_std::string::Rep::M_destroy(v104);
             v103 = v110;
           }
-          sub_193A970((int)(uintptr_t)(&v201), (void *)(v129 + 7), v103 - (glwebtools::Json::Value::Self *)(v129 + 7), (int)(uintptr_t)(&v116) + 2);
+          sub_193A970((int)(uintptr_t)(&v201), (void *)(v129 + 7), ((char *)v103 - (char *)(glwebtools::Json::Value::Self *)(v129 + 7)), (int)(uintptr_t)(&v116) + 2);
           g4_std::string::construct_from_cstr((int)(uintptr_t)(v158), "authority", (int)(uintptr_t)(&v121) + 3);
           v158[1] = (int)(uintptr_t)(&v201);
           glwebtools::op_std_string_const((glwebtools::JsonWriter::Self *)v191, (int)(uintptr_t)(v158));

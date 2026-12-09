@@ -4059,7 +4059,7 @@ int savemanager::SaveGameManager::GetFreeSpaceAvailableOnSeshat(savemanager::Sav
   if ( Profile == 0 )
   {
     Profile = 0;
-    if ( -858993459 * ((v43 - v42) >> 2) != 0 )
+    if ( -858993459 * ((((char *)v43 - (char *)v42)) >> 2) != 0 )
     {
       JSONMessage = (const Json::Value::Self *)gaia::BaseJSONServiceResponse::GetJSONMessage(v42);
       Json::Value::Construct((Json::Value::Self *)v46, JSONMessage);

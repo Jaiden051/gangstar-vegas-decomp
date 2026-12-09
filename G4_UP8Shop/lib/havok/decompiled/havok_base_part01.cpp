@@ -12217,7 +12217,7 @@ int hkFreeListMemorySystem::Construct(uint32_t *a1, hkMemoryAllocator::Self *a2,
   do
   {
     hkThreadMemory::Construct(v5);
-    v6 = v5 - (hkThreadMemory::Self *)(a1 + 171);
+    v6 = ((char *)v5 - (char *)(hkThreadMemory::Self *)(a1 + 171));
     *((uint32_t *)v5 + 74) = 0;
     v5 = (hkThreadMemory::Self *)((char *)v5 + 304);
     *((uint8_t *)a1 + v6 + 984) = 0;
@@ -13357,7 +13357,7 @@ hkMonitorStreamAnalyzer::Self * hkMonitorStreamAnalyzer::captureFrameDetails(hkM
   int v14;
   int v15;
 
-  v15 = a4 - a3;
+  v15 = ((char *)a4 - (char *)a3);
   if ( v15 <= (*((uint32_t *)a2 + 5) & 0x3FFFFFFF) - *((uint32_t *)a2 + 4) )
   {
     v6 = (hkMemoryAllocator::Self *)(*(uint32_t *)a2 + 12 * *((uint32_t *)a5 + 6));

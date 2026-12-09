@@ -169,7 +169,7 @@ vox::NativePlaylist::Self * vox::NativePlaylist::Construct(vox::NativePlaylist::
         ++v10;
       }
       while ( v28 != v9 );
-      v44 = v41 + 4 * ((unsigned int)(v28 - (vox::PlaylistElement::Self *)((char *)v39 + 4)) >> 2) + 8;
+      v44 = v41 + 4 * ((unsigned int)(((char *)v28 - (char *)(vox::PlaylistElement::Self *)((char *)v39 + 4))) >> 2) + 8;
     }
     v40 = *((vox::PlaylistElement::Self **)self + 10);
     if ( v28 != v40 )
@@ -185,7 +185,7 @@ vox::NativePlaylist::Self * vox::NativePlaylist::Construct(vox::NativePlaylist::
         ++v12;
       }
       while ( v11 != v13 );
-      v44 += 4 * ((unsigned int)(v40 - (vox::PlaylistElement::Self *)((char *)v28 + 4)) >> 2) + 4;
+      v44 += 4 * ((unsigned int)(((char *)v40 - (char *)(vox::PlaylistElement::Self *)((char *)v28 + 4))) >> 2) + 4;
     }
     if ( *((uint32_t *)self + 9) != 0 )
       VoxFreeInternal(*((void **)self + 9));
@@ -242,7 +242,7 @@ LABEL_32:
             ++v21;
           }
           while ( v30 != v20 );
-          v38 = v45 + 4 * ((unsigned int)(v30 - (vox::PlaylistElement::Self *)((char *)v42 + 4)) >> 2) + 8;
+          v38 = v45 + 4 * ((unsigned int)(((char *)v30 - (char *)(vox::PlaylistElement::Self *)((char *)v42 + 4))) >> 2) + 8;
         }
         v43 = *((vox::PlaylistElement::Self **)self + 13);
         if ( v30 != v43 )
@@ -258,7 +258,7 @@ LABEL_32:
             ++v23;
           }
           while ( v22 != v24 );
-          v38 += 4 * ((unsigned int)(v43 - (vox::PlaylistElement::Self *)((char *)v30 + 4)) >> 2) + 4;
+          v38 += 4 * ((unsigned int)(((char *)v43 - (char *)(vox::PlaylistElement::Self *)((char *)v30 + 4))) >> 2) + 4;
         }
         if ( *((uint32_t *)self + 12) != 0 )
           VoxFreeInternal(*((void **)self + 12));

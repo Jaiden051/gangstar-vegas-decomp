@@ -52910,8 +52910,8 @@ int (**sub_5EBBC0(glitch::scene::ISceneNode::Self *a1))(int)
   v11 = (char *)a1 + 300;
   do
   {
-    if ( *(uint32_t *)&v11[v4 - v3] != 0 )
-      sub_5459C0(*(volatile int32_t **)&v11[v4 - v3]);
+    if ( *(uint32_t *)&v11[((char *)v4 - (char *)v3)] != 0 )
+      sub_5459C0(*(volatile int32_t **)&v11[((char *)v4 - (char *)v3)]);
     v4 = (glitch::scene::ISceneNode::Self *)((char *)v4 - 4);
   }
   while ( (glitch::scene::ISceneNode::Self *)((char *)a1 + 296) != v4 );

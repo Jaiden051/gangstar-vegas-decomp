@@ -1280,8 +1280,8 @@ int vox::LoadXML_Tiny(vox::Self *self, vox::VoxSoundPackXMLInternalData::Self *a
   if ( v566[44] == 0 )
   {
     *(uint32_t *)v493 = (uint32_t)(uintptr_t)(v566);
-    TiXmlHandle::FirstChild((TiXmlHandle::Self *)v494, v493);
-    TiXmlHandle::FirstChild((TiXmlHandle::Self *)&v495, v494);
+    TiXmlHandle::FirstChild((TiXmlHandle::Self *)v494, v493, (char *)"soundpack");
+    TiXmlHandle::FirstChild((TiXmlHandle::Self *)&v495, v494, (char *)"config");
     v5 = nullptr;
     if ( v495 != 0 && G4_VCALL<int>(v495, 44) != 0 )
       v5 = (TiXmlElement::Self *)G4_VCALL<int>(v495, 44);
@@ -1291,14 +1291,14 @@ int vox::LoadXML_Tiny(vox::Self *self, vox::VoxSoundPackXMLInternalData::Self *a
       v7 = strtok(v6, ".");
       if ( v7 != nullptr )
       {
-        *(uint32_t *)v451 = (uint32_t)(uintptr_t)(atoi(v7));
+        *(uint32_t *)v451 = (uint32_t)(uintptr_t)(::atoi(v7));
         v8 = strtok(nullptr, ".");
         if ( v8 != nullptr )
         {
-          *((uint32_t *)v451 + 1) = (uint32_t)(uintptr_t)(atoi(v8));
+          *((uint32_t *)v451 + 1) = (uint32_t)(uintptr_t)(::atoi(v8));
           v9 = strtok(nullptr, ".");
           if ( v9 != nullptr )
-            *((uint32_t *)v451 + 2) = (uint32_t)(uintptr_t)(atoi(v9));
+            *((uint32_t *)v451 + 2) = (uint32_t)(uintptr_t)(::atoi(v9));
         }
       }
     }
@@ -1348,9 +1348,9 @@ int vox::LoadXML_Tiny(vox::Self *self, vox::VoxSoundPackXMLInternalData::Self *a
         strcpy(v21, v19);
     }
     *(uint32_t *)v496 = (uint32_t)(uintptr_t)(v566);
-    TiXmlHandle::FirstChild((TiXmlHandle::Self *)v497, v496);
+    TiXmlHandle::FirstChild((TiXmlHandle::Self *)v497, v496, (char *)"soundpack");
     v22 = nullptr;
-    TiXmlHandle::FirstChild((TiXmlHandle::Self *)&v498, v497);
+    TiXmlHandle::FirstChild((TiXmlHandle::Self *)&v498, v497, (char *)"groups");
     if ( v498 != 0 && G4_VCALL<int>(v498, 44) != 0 )
       v22 = (TiXmlElement::Self *)G4_VCALL<int>(v498, 44);
     TiXmlElement::QueryIntAttribute(v22, "size", &v499);
@@ -1453,9 +1453,9 @@ LABEL_45:
         g4_std::string::Rep::M_destroy(v39);
       }
       *(uint32_t *)v500 = (uint32_t)(uintptr_t)(v566);
-      TiXmlHandle::FirstChild((TiXmlHandle::Self *)v501, v500);
-      TiXmlHandle::FirstChild((TiXmlHandle::Self *)v502, v501);
-      TiXmlHandle::FirstChild((TiXmlHandle::Self *)&v503, v502);
+      TiXmlHandle::FirstChild((TiXmlHandle::Self *)v501, v500, (char *)"soundpack");
+      TiXmlHandle::FirstChild((TiXmlHandle::Self *)v502, v501, (char *)"groups");
+      TiXmlHandle::FirstChild((TiXmlHandle::Self *)&v503, v502, (char *)"group");
       if ( v503 != 0 && G4_VCALL<int>(v503, 44) != 0 )
       {
         SiblingElement = (TiXmlElement::Self *)G4_VCALL<int>(v503, 44);
@@ -1632,9 +1632,9 @@ LABEL_75:
         }
       }
       *(uint32_t *)v504 = (uint32_t)(uintptr_t)(v566);
-      TiXmlHandle::FirstChild((TiXmlHandle::Self *)v505, v504);
+      TiXmlHandle::FirstChild((TiXmlHandle::Self *)v505, v504, (char *)"soundpack");
       v73 = nullptr;
-      TiXmlHandle::FirstChild((TiXmlHandle::Self *)&v506, v505);
+      TiXmlHandle::FirstChild((TiXmlHandle::Self *)&v506, v505, (char *)"banks");
       if ( v506 != 0 && G4_VCALL<int>(v506, 44) != 0 )
         v73 = (TiXmlElement::Self *)G4_VCALL<int>(v506, 44);
       TiXmlElement::QueryIntAttribute(v73, "size", v490);
@@ -1693,7 +1693,7 @@ LABEL_75:
       v531 = v474;
       if ( &v530 != (vox::EventXMLDef::Self **)((char *)v451 + 48) )
       {
-        v407 = (v474 - v76) >> 2;
+        v407 = (((char *)v474 - (char *)v76)) >> 2;
         v77 = *((char **)v451 + 12);
         sc = -1227133513 * v407;
         v427 = (vox::EventXMLDef::Self *)(-1227133513 * v407);
@@ -1895,9 +1895,9 @@ LABEL_75:
         g4_std::string::Rep::M_destroy(v85);
       }
       *(uint32_t *)v507 = (uint32_t)(uintptr_t)(v566);
-      TiXmlHandle::FirstChild((TiXmlHandle::Self *)v508, v507);
-      TiXmlHandle::FirstChild((TiXmlHandle::Self *)v509, v508);
-      TiXmlHandle::FirstChild((TiXmlHandle::Self *)&v510, v509);
+      TiXmlHandle::FirstChild((TiXmlHandle::Self *)v508, v507, (char *)"soundpack");
+      TiXmlHandle::FirstChild((TiXmlHandle::Self *)v509, v508, (char *)"banks");
+      TiXmlHandle::FirstChild((TiXmlHandle::Self *)&v510, v509, (char *)"bank");
       if ( v510 != 0 && G4_VCALL<int>(v510, 44) != 0 )
       {
         s1c = (TiXmlElement::Self *)G4_VCALL<int>(v510, 44);
@@ -1995,9 +1995,9 @@ LABEL_180:
         }
       }
       *(uint32_t *)v511 = (uint32_t)(uintptr_t)(v566);
-      TiXmlHandle::FirstChild((TiXmlHandle::Self *)v512, v511);
+      TiXmlHandle::FirstChild((TiXmlHandle::Self *)v512, v511, (char *)"soundpack");
       v94 = nullptr;
-      TiXmlHandle::FirstChild((TiXmlHandle::Self *)&v513, v512);
+      TiXmlHandle::FirstChild((TiXmlHandle::Self *)&v513, v512, (char *)"sounds");
       if ( v513 != 0 && G4_VCALL<int>(v513, 44) != 0 )
         v94 = (TiXmlElement::Self *)G4_VCALL<int>(v513, 44);
       TiXmlElement::QueryIntAttribute(v94, "size", v491);
@@ -2125,9 +2125,9 @@ LABEL_232:
         if ( se != nullptr )
           VoxFreeInternal(se);
         *(uint32_t *)v514 = (uint32_t)(uintptr_t)(v566);
-        TiXmlHandle::FirstChild((TiXmlHandle::Self *)v515, v514);
-        TiXmlHandle::FirstChild((TiXmlHandle::Self *)v516, v515);
-        TiXmlHandle::FirstChild((TiXmlHandle::Self *)&v517, v516);
+        TiXmlHandle::FirstChild((TiXmlHandle::Self *)v515, v514, (char *)"soundpack");
+        TiXmlHandle::FirstChild((TiXmlHandle::Self *)v516, v515, (char *)"sounds");
+        TiXmlHandle::FirstChild((TiXmlHandle::Self *)&v517, v516, (char *)"sound");
         if ( v517 != 0 && G4_VCALL<int>(v517, 44) != 0 )
         {
           s1e = (TiXmlElement::Self *)G4_VCALL<int>(v517, 44);
@@ -2644,9 +2644,9 @@ LABEL_248:
         }
         vox::VoxSoundPackXMLInternalData::OrganizeHashTable(v451, v393, 1);
         *(uint32_t *)v519 = (uint32_t)(uintptr_t)(v566);
-        TiXmlHandle::FirstChild((TiXmlHandle::Self *)v520, v519);
+        TiXmlHandle::FirstChild((TiXmlHandle::Self *)v520, v519, (char *)"soundpack");
         v201 = nullptr;
-        TiXmlHandle::FirstChild((TiXmlHandle::Self *)&v521, v520);
+        TiXmlHandle::FirstChild((TiXmlHandle::Self *)&v521, v520, (char *)"events");
         if ( v521 != 0 && G4_VCALL<int>(v521, 44) != 0 )
           v201 = (TiXmlElement::Self *)G4_VCALL<int>(v521, 44);
         TiXmlElement::QueryIntAttribute(v201, "size", &v492);
@@ -3207,7 +3207,7 @@ LABEL_248:
         v543 = v432;
         if ( (char **)((char *)v451 + 72) == &v542 )
           goto LABEL_419;
-        v232 = (v432 - (vox::EventXMLDef::Self *)v231) >> 3;
+        v232 = (((char *)v432 - (char *)(vox::EventXMLDef::Self *)v231)) >> 3;
         v482 = v232;
         v233 = *((char **)v451 + 18);
         if ( v232 > (unsigned int)((*((uint32_t *)v451 + 20) - (int)(uintptr_t)(v233)) >> 3) )
@@ -3306,9 +3306,9 @@ LABEL_419:
           if ( sl != nullptr )
             VoxFreeInternal(sl);
           *(uint32_t *)v522 = (uint32_t)(uintptr_t)(v566);
-          TiXmlHandle::FirstChild((TiXmlHandle::Self *)v523, v522);
-          TiXmlHandle::FirstChild((TiXmlHandle::Self *)v524, v523);
-          TiXmlHandle::FirstChild((TiXmlHandle::Self *)&v525, v524);
+          TiXmlHandle::FirstChild((TiXmlHandle::Self *)v523, v522, (char *)"soundpack");
+          TiXmlHandle::FirstChild((TiXmlHandle::Self *)v524, v523, (char *)"events");
+          TiXmlHandle::FirstChild((TiXmlHandle::Self *)&v525, v524, (char *)"event");
           if ( v525 == 0
             || G4_VCALL<int>(v525, 44) == 0
             || (sm = (char *)G4_VCALL<int>(v525, 44)) == nullptr )
@@ -3422,7 +3422,7 @@ LABEL_466:
                         v292 += 4;
                       }
                       while ( v387 != (vox::VoxSoundPackXMLInternalData::Self *)v291 );
-                      v394 = &v395[4 * ((unsigned int)(v387 - (vox::VoxSoundPackXMLInternalData::Self *)(v396 + 4)) >> 2) + 8];
+                      v394 = &v395[4 * ((unsigned int)(((char *)v387 - (char *)(vox::VoxSoundPackXMLInternalData::Self *)(v396 + 4))) >> 2) + 8];
                     }
                     v293 = *(vox::VoxSoundPackXMLInternalData::Self **)(v251 + 16);
                     if ( v387 != v293 )
@@ -3437,7 +3437,7 @@ LABEL_466:
                         v295 += 4;
                       }
                       while ( v293 != v294 );
-                      v394 += 4 * ((unsigned int)(v293 - (vox::VoxSoundPackXMLInternalData::Self *)((char *)v387 + 4)) >> 2)
+                      v394 += 4 * ((unsigned int)(((char *)v293 - (char *)(vox::VoxSoundPackXMLInternalData::Self *)((char *)v387 + 4))) >> 2)
                             + 4;
                     }
                     if ( *(uint32_t *)(v251 + 12) != 0 )
@@ -3465,7 +3465,7 @@ LABEL_466:
               v255 = strtok(v254, " ;");
               if ( v255 != nullptr )
               {
-                v256 = (int)(uintptr_t)(atoi(v255));
+                v256 = (int)(uintptr_t)(::atoi(v255));
                 v257 = *((uint32_t *)v451 + 15) + v483;
                 v258 = (*(uint32_t *)(v257 + 16) - *(uint32_t *)(v257 + 12)) >> 2;
                 if ( v256 < v258 )
@@ -3474,7 +3474,7 @@ LABEL_466:
                 v259 = strtok(nullptr, " ;");
                 if ( v259 != nullptr )
                 {
-                  v260 = (int)(uintptr_t)(atoi(v259));
+                  v260 = (int)(uintptr_t)(::atoi(v259));
                   v261 = 100;
                   if ( v260 <= 100 )
                     v261 = v260;
@@ -3693,7 +3693,7 @@ LABEL_231:
       v107 = v451;
       goto LABEL_231;
     }
-    v25 = (v471 - v24) >> 4;
+    v25 = (((char *)v471 - (char *)v24)) >> 4;
     s1 = -858993459 * v25;
     s = (char *)(-858993459 * v25);
     v26 = *((char **)v451 + 9);

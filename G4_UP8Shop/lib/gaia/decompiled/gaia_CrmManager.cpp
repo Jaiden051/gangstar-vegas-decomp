@@ -5309,9 +5309,9 @@ LABEL_52:
     gaia::CrmManager::DeletePopupList((gaia::CrmManager::Self *)self, (const std::vector<std::string> *)&v140);
     v38 = (glwebtools::Mutex::Self *)(*(self + 20));
     v39 = (glwebtools::Mutex::Self *)(*(self + 21));
-    v107 = (v39 - v38) >> 2;
+    v107 = (((char *)v39 - (char *)v38)) >> 2;
     v40 = (char *)*(self + 23);
-    if ( v107 > (*(self + 25) - (Json::Value::Self *)v40) >> 2 )
+    if ( v107 > (((char *)*(self + 25) - (char *)(Json::Value::Self *)v40)) >> 2 )
     {
       v41 = 0;
       v114 = 0;
@@ -5366,7 +5366,7 @@ LABEL_52:
       v69 = (unsigned int)(uintptr_t)(v38) + 4 * v54;
       if ( v54 > 0 )
       {
-        v70 = (*(self + 24) - (Json::Value::Self *)v40) >> 2;
+        v70 = (((char *)*(self + 24) - (char *)(Json::Value::Self *)v40)) >> 2;
         do
         {
           s2a = v38;
@@ -5403,7 +5403,7 @@ LABEL_52:
       if ( (int)v107 > 0 )
       {
         v119 = (char *)*(self + 23);
-        v55 = (*(self + 21) - (Json::Value::Self *)(v38)) >> 2;
+        v55 = (((char *)*(self + 21) - (char *)(Json::Value::Self *)(v38))) >> 2;
         v115 = (char *)*(self + 24);
         v56 = v119;
         do
@@ -6285,8 +6285,8 @@ int gaia::CrmManager::Initialize(Json::Value::Self **a1, int a2)
       v54 = v69;
       if ( v69 != v68 )
       {
-        v48 = (Json::Value::Self *)(v69 - (Json::Value::Self *)v68);
-        _BitScanReverse(&v30, (v69 - (Json::Value::Self *)v68) >> 3);
+        v48 = (Json::Value::Self *)(((char *)v69 - (char *)(Json::Value::Self *)v68));
+        _BitScanReverse(&v30, (((char *)v69 - (char *)(Json::Value::Self *)v68)) >> 3);
         g4_std_compat::introsort_loop_1daf8b(
           v68,
           v69,

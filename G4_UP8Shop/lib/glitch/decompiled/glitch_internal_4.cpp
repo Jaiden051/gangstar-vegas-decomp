@@ -1188,7 +1188,7 @@ void sub_EF08B0(const glitch::scene::STextureAtlasArray::Self **a1, const glitch
     v9 = a3;
     if ( v8 >= a3 )
       v9 = v8;
-    v10 = -1171354717 * ((v4 - v7) >> 2);
+    v10 = -1171354717 * ((((char *)v4 - (char *)v7)) >> 2);
     v11 = __CFADD__(v9, v8);
     v12 = v9 + v8;
     if ( v11 || v12 > 0x5D1745D )
@@ -1271,7 +1271,7 @@ LABEL_9:
   }
   glitch::scene::STextureAtlasArray::Construct((glitch::scene::STextureAtlasArray::Self *)v54, a4);
   v25 = (glitch::scene::STextureAtlasArray::Self *)(a1[1]);
-  v46 = -1171354717 * ((v25 - v4) >> 2);
+  v46 = -1171354717 * ((((char *)v25 - (char *)v4)) >> 2);
   if ( a3 < v46 )
   {
     v47 = 44 * a3;
@@ -1298,11 +1298,11 @@ LABEL_9:
       v32 = a1[1];
     }
     a1[1] = (const glitch::scene::STextureAtlasArray::Self *)((char *)v32 + v47);
-    if ( -1171354717 * ((v42 - v4) >> 2) > 0 )
+    if ( -1171354717 * ((((char *)v42 - (char *)v4)) >> 2) > 0 )
     {
       v44 = v5;
       v50 = v4;
-      v36 = -1171354717 * ((v42 - v4) >> 2);
+      v36 = -1171354717 * ((((char *)v42 - (char *)v4)) >> 2);
       v37 = v42;
       do
       {
@@ -6658,7 +6658,7 @@ LABEL_19:
       }
       glitch::scene::STextureAtlasArray::Construct((glitch::scene::STextureAtlasArray::Self *)v20, v16);
       v5 = (const glitch::scene::STextureAtlasArray::Self *)((char *)v16 + 44);
-      v6 = -1171354717 * ((v16 - a1) >> 2);
+      v6 = -1171354717 * ((((char *)v16 - (char *)a1)) >> 2);
       if ( v6 > 0 )
       {
         v7 = (glitch::scene::STextureAtlasArray::Self *)(v16);
@@ -6791,7 +6791,7 @@ LABEL_5:
       if ( v5 != 0 )
       {
         glitch::scene::STextureAtlasArray::Construct((glitch::scene::STextureAtlasArray::Self *)v29, v19);
-        v6 = -1171354717 * ((v19 - a1) >> 2);
+        v6 = -1171354717 * ((((char *)v19 - (char *)a1)) >> 2);
         v7 = (glitch::scene::STextureAtlasArray::Self *)((char *)v19 + 44);
         if ( v6 > 0 )
         {
@@ -6968,8 +6968,8 @@ void g4_std::introsort_loop_gnu_cxx_normal_iterator_bd415a(glitch::scene::STextu
   _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 88u);
   _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 132u);
 
-  v3 = a2 - a1;
-  if ( a2 - a1 <= 747 )
+  v3 = ((char *)a2 - (char *)a1);
+  if ( ((char *)a2 - (char *)a1) <= 747 )
     return;
   if ( a3 == 0 )
   {
@@ -7143,8 +7143,8 @@ LABEL_20:
       v35,
       v46,
       a3);
-    v3 = v35 - a1;
-    if ( v35 - a1 > 747 )
+    v3 = ((char *)v35 - (char *)a1);
+    if ( ((char *)v35 - (char *)a1) > 747 )
     {
       if ( a3 != 0 )
       {
@@ -7180,11 +7180,11 @@ LABEL_41:
         glitch::scene::STextureAtlasArray::Construct(
           (glitch::scene::STextureAtlasArray::Self *)v50,
           (const glitch::scene::STextureAtlasArray::Self *)v51);
-        sub_EF02F0((int)(uintptr_t)(a1), 0, -1171354717 * ((v30 - a1) >> 2), (const glitch::scene::STextureAtlasArray::Self *)v50);
+        sub_EF02F0((int)(uintptr_t)(a1), 0, -1171354717 * ((((char *)v30 - (char *)a1)) >> 2), (const glitch::scene::STextureAtlasArray::Self *)v50);
         glitch::scene::STextureAtlasArray::Destroy((glitch::scene::STextureAtlasArray::Self *)v50);
         glitch::scene::STextureAtlasArray::Destroy((glitch::scene::STextureAtlasArray::Self *)v51);
       }
-      while ( v30 - a1 > 87 );
+      while ( ((char *)v30 - (char *)a1) > 87 );
     }
     break;
   }
@@ -7320,8 +7320,8 @@ void g4_std::introsort_loop_gnu_cxx_normal_iterator_8c9132(glitch::scene::STextu
   _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 148u);
 
   v3 = (int)(uintptr_t)(a2);
-  v4 = a2 - a1;
-  if ( a2 - a1 <= 747 )
+  v4 = ((char *)a2 - (char *)a1);
+  if ( ((char *)a2 - (char *)a1) <= 747 )
     return;
   if ( a3 == 0 )
   {
@@ -7669,8 +7669,8 @@ LABEL_31:
       v65,
       v68,
       a3);
-    v4 = v65 - a1;
-    if ( v65 - a1 > 747 )
+    v4 = ((char *)v65 - (char *)a1);
+    if ( ((char *)v65 - (char *)a1) > 747 )
     {
       if ( a3 != 0 )
       {
@@ -7705,11 +7705,11 @@ LABEL_71:
         glitch::scene::STextureAtlasArray::Construct(
           (glitch::scene::STextureAtlasArray::Self *)v71,
           (const glitch::scene::STextureAtlasArray::Self *)v72);
-        sub_EF0560((int)(uintptr_t)(a1), 0, -1171354717 * ((v65 - a1) >> 2), (const glitch::scene::STextureAtlasArray::Self *)v71);
+        sub_EF0560((int)(uintptr_t)(a1), 0, -1171354717 * ((((char *)v65 - (char *)a1)) >> 2), (const glitch::scene::STextureAtlasArray::Self *)v71);
         glitch::scene::STextureAtlasArray::Destroy((glitch::scene::STextureAtlasArray::Self *)v71);
         glitch::scene::STextureAtlasArray::Destroy((glitch::scene::STextureAtlasArray::Self *)v72);
       }
-      while ( v65 - a1 > 87 );
+      while ( ((char *)v65 - (char *)a1) > 87 );
     }
     break;
   }

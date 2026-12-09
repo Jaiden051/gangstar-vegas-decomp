@@ -3566,9 +3566,9 @@ void gameswf::RenderFX::Destroy(gameswf::RenderFX::Self *self)
   v18 = (char *)self + 228;
   do
   {
-    v5 = v4 - v16;
-    if ( *(uint32_t *)&v20[v4 - v16] != 0 )
-      gameswf::RefCounted::dropRef(*(gameswf::RefCounted::Self **)&v20[v4 - v16]);
+    v5 = ((char *)v4 - (char *)v16);
+    if ( *(uint32_t *)&v20[((char *)v4 - (char *)v16)] != 0 )
+      gameswf::RefCounted::dropRef(*(gameswf::RefCounted::Self **)&v20[((char *)v4 - (char *)v16)]);
     if ( *(uint32_t *)&v19[v5] != 0 )
       gameswf::RefCounted::dropRef(*(gameswf::RefCounted::Self **)&v19[v5]);
     if ( *(uint32_t *)&v2[v5] != 0 )

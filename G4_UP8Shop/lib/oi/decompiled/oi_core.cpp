@@ -222,7 +222,7 @@ unsigned int oi::OfflineStore::Refresh(oi::OfflineStore::Self *a1, int a2)
   v2 = glwebtools::JsonReader::parse((glwebtools::Json::Value::Self *)v8, a2);
   if ( glwebtools::IsOperationSuccess((glwebtools::Self *)v2) )
   {
-    glwebtools::JsonReader::ToString((glwebtools::JsonReader::Self *)&v7);
+    glwebtools::JsonReader::ToString((glwebtools::JsonReader::Self *)&v7, (glwebtools::JsonReader::Self *)v8);
     v4 = oi::OfflineStore::Parse(a1, (int)(uintptr_t)(&v7));
     v5 = (void *)(v7 - 12);
     if ( (uint32_t *)(v7 - 12) != dword_213B808
@@ -3752,7 +3752,7 @@ int oi::StoreOfflineItem::Construct(oi::StoreOfflineItem::Self *self, const oi::
           {
             if ( v26 != nullptr )
             {
-              v32 = v26 - v25;
+              v32 = ((char *)v26 - (char *)v25);
               *(uint32_t *)v26 = ((uint32_t)(uintptr_t)&off_2096708);
               *((uint32_t *)v26 + 1) = (uint32_t)(uintptr_t)(&dword_213B814);
               v30 = v27;

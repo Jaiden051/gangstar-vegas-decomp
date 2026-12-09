@@ -1794,7 +1794,7 @@ void sub_77C110(Json::Value::Self *a1, const Json::Value::Self *a2, Json::Value:
         Json::Value::opAssign(v8, (Json::Value::Self *)((char *)v8 - 20));
         v10 = v28;
         --v9;
-        *(uint32_t *)&v11[v12 - v33 + 76] = *(uint32_t *)&v28[v12 - v33 + 76];
+        *(uint32_t *)&v11[((char *)v12 - (char *)v33) + 76] = *(uint32_t *)&v28[((char *)v12 - (char *)v33) + 76];
         if ( v9 == 0 )
           break;
         v8 = v12;
@@ -43835,7 +43835,7 @@ void sub_7B84B0(int a1, unsigned int a2, gameswf::Self *a3, int a4, char a5)
         *v9 = v61;
         v9[1] = (int)(uintptr_t)(v62);
         v49 = 0;
-        v11 = (v64 - v63) >> 2;
+        v11 = (((char *)v64 - (char *)v63)) >> 2;
         v9[2] = 0;
         v9[3] = 0;
         v9[4] = 0;
@@ -46531,7 +46531,7 @@ LABEL_93:
           if ( v73 != nullptr )
           {
             *(uint32_t *)v73 = *(uint32_t *)v46;
-            v47 = (char *)(v73 - v92);
+            v47 = (char *)(((char *)v73 - (char *)v92));
             *((uint32_t *)v73 + 1) = *((uint32_t *)v46 + 1);
             *((uint32_t *)v73 + 2) = *((uint32_t *)v46 + 2);
             v48 = (unsigned int)(uintptr_t)(v97) + 12;
@@ -56304,7 +56304,7 @@ char * sub_7CA300(int a1, int a2, int a3)
       v3 = (gaia::BaseJSONServiceResponse::Self *)((char *)v3 + 20);
     }
     while ( v3 != *(gaia::BaseJSONServiceResponse::Self **)(a2 + 4) );
-    v45 = (char *)(-858993459 * ((v59 - (Json::Value::Self *)v58) >> 2));
+    v45 = (char *)(-858993459 * ((((char *)v59 - (char *)(Json::Value::Self *)v58)) >> 2));
     a1 = v41;
   }
   if ( *(uint8_t *)(a1 + 21) != 0 )
@@ -56312,7 +56312,7 @@ char * sub_7CA300(int a1, int a2, int a3)
   v16 = (Json::Value::Self *)v61;
   if ( v62 != v61 )
   {
-    v17 = (Json::Value::Self *)gaia::BaseJSONServiceResponse::GetJSONMessage((gaia::BaseJSONServiceResponse::Self *)((char *)v61 + 4 * ((v62 - (Json::Value::Self *)v61) >> 2) - 20));
+    v17 = (Json::Value::Self *)gaia::BaseJSONServiceResponse::GetJSONMessage((gaia::BaseJSONServiceResponse::Self *)((char *)v61 + 4 * ((((char *)v62 - (char *)(Json::Value::Self *)v61)) >> 2) - 20));
 
     Json::Value::asString((Json::Value::Self *)&v57, (int)(uintptr_t)(Json::Value::opIndex(v17, "type")));
     v38 = (Json::Value::Self *)g4_std::string::compare((int)(uintptr_t)(&v57), "MandatoryRestoreSave");

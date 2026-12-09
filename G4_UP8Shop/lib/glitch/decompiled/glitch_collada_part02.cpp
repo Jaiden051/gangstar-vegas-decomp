@@ -2154,9 +2154,9 @@ LABEL_9:
   v5 = (glitch::collada::CSkinnedMesh::Self *)((char *)self + 240);
   do
   {
-    v6 = *(uint32_t *)&v21[v4 - v5];
+    v6 = *(uint32_t *)&v21[((char *)v4 - (char *)v5)];
     if ( v6 != 0 )
-      (*(void (**)(uint32_t))(*(uint32_t *)v6 + 4))(*(uint32_t *)&v21[v4 - v5]);
+      (*(void (**)(uint32_t))(*(uint32_t *)v6 + 4))(*(uint32_t *)&v21[((char *)v4 - (char *)v5)]);
     v4 = (glitch::collada::CSkinnedMesh::Self *)((char *)v4 - 4);
   }
   while ( (glitch::collada::CSkinnedMesh::Self *)((char *)self + 232) != v4 );
@@ -14912,7 +14912,7 @@ LABEL_13:
       {
         v25 = (glitch::collada::ps::CParticleSystem::Self *)v23[1];
         v117 = 0;
-        v112 = 954437177 * ((v25 - v24) >> 2);
+        v112 = 954437177 * ((((char *)v25 - (char *)v24)) >> 2);
         if ( v118 != 0 )
         {
           v99 = (glitch::collada::ps::CParticleSystem::Self *)v23[1];

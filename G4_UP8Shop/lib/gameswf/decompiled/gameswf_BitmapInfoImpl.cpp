@@ -30,8 +30,10 @@ int gameswf::BitmapInfoImpl::p2(gameswf::BitmapInfoImpl::Self *self, int a2)
 // Function: gameswf::BitmapInfoImpl::layout  (binary VA: 0x10c5610)
 // Original: gameswf::BitmapInfoImpl::layout
 // ----------------------------------------------------------------------------
-int gameswf::BitmapInfoImpl::layout(int a1, int a2, int a3, int a4, gameswf::BitmapInfoImpl::Self *self)
+int gameswf::BitmapInfoImpl::layout(gameswf::BitmapInfoImpl::Self *self)
 {
+  // Hex-Rays listed the callee-saved ebx/ebp/edi/esi as leading parameters.
+  int a1 = 0, a2 = 0, a3 = 0, a4 = 0;
   gameswf::BitmapInfoImpl::Self *v5;
   char *v6;
   uint8_t *v7;

@@ -8378,7 +8378,7 @@ int g4_std::vector_intrusive_ptr_video_CMat_3cbec7::M_insert_aux(glitch::video::
       __sync_add_and_fetch(*a3, 1u);
       v9 = a1[1];
     }
-    v10 = ((glitch::video::CMaterial::Self *)((char *)v9 - 8) - (glitch::video::CMaterial::Self *)a2) >> 2;
+    v10 = (((char *)(glitch::video::CMaterial::Self *)((char *)v9 - 8) - (char *)(glitch::video::CMaterial::Self *)a2)) >> 2;
     if ( v10 > 0 )
     {
       v11 = (int)(uintptr_t)(v9) - 12;

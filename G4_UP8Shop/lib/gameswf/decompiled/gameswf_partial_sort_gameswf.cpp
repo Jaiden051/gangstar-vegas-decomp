@@ -114,9 +114,9 @@ void g4_std::partial_sort_gameswf_ASValue_gameswf_43a4bf(gameswf::ASValue::Self 
 
   v4 = a1;
   v37 = a4;
-  v5 = a2 - a1;
-  v35 = a2 - a1;
-  if ( a2 - a1 > 23 )
+  v5 = ((char *)a2 - (char *)a1);
+  v35 = ((char *)a2 - (char *)a1);
+  if ( ((char *)a2 - (char *)a1) > 23 )
   {
     v6 = -1431655765 * (v5 >> 2);
     v34 = (v6 - 2) >> 1;
@@ -288,7 +288,7 @@ LABEL_34:
       v47[1] = 0;
       gameswf::ASValue::opAssign((gameswf::ASValue::Self *)v47, (const gameswf::ASValue::Self *)&v45);
       v38 = a4;
-      v31 = -1431655765 * ((a2 - v24) >> 2);
+      v31 = -1431655765 * ((((char *)a2 - (char *)v24)) >> 2);
       v20 = v24;
       if ( (v31 - 1) / 2 > 0 )
       {
@@ -317,7 +317,7 @@ LABEL_45:
       gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v48);
       gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v47);
       gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v45);
-      if ( a2 - v24 <= 23 )
+      if ( ((char *)a2 - (char *)v24) <= 23 )
         return;
     }
     v18 = 2 * v18 + 1;
@@ -456,9 +456,9 @@ void g4_std::partial_sort_gameswf_ASValue_gameswf_8057c8(gameswf::ASValue::Self 
 
   v36 = a4;
   v37 = a5;
-  v5 = a2 - a1;
-  v34 = a2 - a1;
-  if ( a2 - a1 > 23 )
+  v5 = ((char *)a2 - (char *)a1);
+  v34 = ((char *)a2 - (char *)a1);
+  if ( ((char *)a2 - (char *)a1) > 23 )
   {
     v6 = -1431655765 * (v5 >> 2);
     v33 = (v6 - 2) >> 1;
@@ -637,7 +637,7 @@ LABEL_34:
       v49[1] = 0;
       gameswf::ASValue::opAssign((gameswf::ASValue::Self *)v49, (const gameswf::ASValue::Self *)&v47);
       v38 = a4;
-      v30 = -1431655765 * ((a2 - a1) >> 2);
+      v30 = -1431655765 * ((((char *)a2 - (char *)a1)) >> 2);
       v39 = a5;
       v21 = a1;
       if ( (v30 - 1) / 2 > 0 )
@@ -671,7 +671,7 @@ LABEL_44:
       gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v50);
       gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v49);
       gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v47);
-      if ( a2 - a1 <= 23 )
+      if ( ((char *)a2 - (char *)a1) <= 23 )
         return;
     }
     v19 = 2 * v19 + 1;

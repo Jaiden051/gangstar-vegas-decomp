@@ -3068,7 +3068,7 @@ void gameswf::ASModel3D::Animator::Destroy(gameswf::ASModel3D::Animator::Self *s
   v3 = (gameswf::ASModel3D::Animator::Self *)((char *)self + 32);
   do
   {
-    v4 = *(uint32_t **)&v2[v1 - v3];
+    v4 = *(uint32_t **)&v2[((char *)v1 - (char *)v3)];
     if ( v4 != nullptr )
     {
       v5 = (volatile int32_t *)((uint32_t *)((char *)v4 + *(uint32_t *)(*v4 - 12)));
@@ -3112,7 +3112,7 @@ void gameswf::ASModel3D::Animator::Destroy_ea1162cc0(gameswf::ASModel3D::Animato
   v3 = (gameswf::ASModel3D::Animator::Self *)((char *)self + 32);
   do
   {
-    v4 = *(uint32_t **)&v2[v1 - v3];
+    v4 = *(uint32_t **)&v2[((char *)v1 - (char *)v3)];
     if ( v4 != nullptr )
     {
       v5 = (volatile int32_t *)((uint32_t *)((char *)v4 + *(uint32_t *)(*v4 - 12)));

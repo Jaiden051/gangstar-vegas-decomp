@@ -17789,7 +17789,7 @@ LABEL_7:
             while ( v6 != v42 );
             v4 = v40;
           }
-          if ( v6 - v4 > 2 && v5 == 58 && *((uint8_t *)v4 + 1) == 58 )
+          if ( ((char *)v6 - (char *)v4) > 2 && v5 == 58 && *((uint8_t *)v4 + 1) == 58 )
             v4 = (hkTrackerTypeTreeParser::Self *)((char *)v4 + 2);
           *(uint32_t *)v44 = (uint32_t)(uintptr_t)(v4);
           *(uint32_t *)&v44[4] = (uint32_t)(uintptr_t)(v6);
@@ -22020,7 +22020,7 @@ void hkIndexedTransformSet::getInverseMatrices(hkIndexedTransformSet::Self *self
         *((uint32_t *)v9 + 1) = 0;
         *((uint32_t *)v9 + 2) = 0;
         *((uint32_t *)v9 + 3) = 0;
-        v12 = v9 - a3;
+        v12 = ((char *)v9 - (char *)a3);
         *(uint32_t *)&v10[v12] = 0;
         *(uint32_t *)&v10[v12 + 4] = 1065353216;
         *(uint32_t *)&v10[v12 + 8] = 0;
@@ -22389,7 +22389,7 @@ int hkVertexFormat::isCanonicalOrder(hkVertexFormat::Self *self)
       v3 = v4;
       v6 = v4;
       v4 = (hkVertexFormat::Self *)((char *)v4 + 8);
-      v7 = v6 - self;
+      v7 = ((char *)v6 - (char *)self);
       v1 = *((uint8_t *)self + v7 + 2);
       v2 = *((uint8_t *)self + v7 + 10);
       if ( v1 > v2 )

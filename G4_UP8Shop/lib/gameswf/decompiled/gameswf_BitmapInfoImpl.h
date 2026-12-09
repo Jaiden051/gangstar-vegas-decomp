@@ -10,7 +10,7 @@
 // [0x10c4ff0] (84 bytes) gameswf::BitmapInfoImpl::p2(int)
 // int gameswf::BitmapInfoImpl::p2(gameswf::BitmapInfoImpl *this, int a2);
 // [0x10c5610] (21 bytes) gameswf::BitmapInfoImpl::layout(void)
-// int gameswf::BitmapInfoImpl::layout( int a1, int a2, int a3, int a4, gameswf::BitmapInfoImpl *this);
+// int gameswf::BitmapInfoImpl::layout(gameswf::BitmapInfoImpl *this);
 // [0x10c5630] (2849 bytes) gameswf::BitmapInfoImpl::BitmapInfoImpl(glitch::video::IVideoDriver *,gameswf::BitmapInfo::Params const&)
 // void (**gameswf::BitmapInfoImpl::BitmapInfoImpl( gameswf::RefCounted *a1, int a2, int a3))(gameswf::BitmapInfoImpl *__hidden this);
 // [0x10c7a10] (9 bytes) gameswf::BitmapInfoImpl::activate(void)

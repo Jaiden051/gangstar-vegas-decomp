@@ -81,109 +81,52 @@ void vox::ReverbHQParameters::Destroy()
 // Function: vox::ReverbHQParameters::loadReverbSettings  (binary VA: 0xfc8930)
 // Original: vox::ReverbHQParameters::loadReverbSettings
 // ----------------------------------------------------------------------------
-int vox::ReverbHQParameters::loadReverbSettings(vox::ReverbHQParameters::Self *self, vox::FileInterface::Self *a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, float a15, float a16, int a17, float a18, int a19, int a20, int a21, float a22, int a23, float a24, int a25, int a26, int a27)
+// x86 realigns the stack (and esp,-16), so Hex-Rays turned the two local read
+// buffers into 25 phantom parameters. The real call is (this, file): a 28-byte
+// header ('CcnK' ... 'FxCk' ... preset magic) and 15 big-endian dwords.
+int vox::ReverbHQParameters::loadReverbSettings(vox::ReverbHQParameters::Self *self, vox::FileInterface::Self *a2)
 {
-  bool v27;
+  alignas(4) uint8_t header[28];
+  uint32_t data[15];
+  float f[15];
+  bool ok;
   int i;
-  int v29;
-  int v30;
-  int result;
-  int *v32;
-  char v33;
-  char v34;
-  float v35; // xmm0_4
-  float v36; // xmm1_4
-  float v37; // xmm0_4
-  int v38;
-  float v39; // xmm1_4
-  float v40; // xmm0_4
-  void *retaddr;
-  int v47;
-  typedef int _g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef int _g4_t_v44;
-  typedef uint8_t _g4_t_v45[108];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v41)) > _g4_s0 ? (0u + sizeof(_g4_t_v41)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v42)) > _g4_s1 ? (4u + sizeof(_g4_t_v42)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v43)) > _g4_s2 ? (8u + sizeof(_g4_t_v43)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v44)) > _g4_s3 ? (12u + sizeof(_g4_t_v44)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v45)) > _g4_s4 ? (16u + sizeof(_g4_t_v45)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 0u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 4u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 8u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 12u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 16u);
+  int nread;
 
-  v47 = G4_VCALL<int>(a2, 8, v45, 1, 28, v41, v42, v43, v44);
-  v27 = (uint8_t)a4 == 67;
-  if ( BYTE1(a4) != 99 )
-    v27 = false;
-  if ( BYTE2(a4) != 110 )
-    v27 = false;
-  if ( HIBYTE(a4) != 75 )
-    v27 = false;
-  if ( (uint8_t)a6 != 70 )
-    v27 = false;
-  if ( BYTE1(a6) != 120 )
-    v27 = false;
-  if ( BYTE2(a6) != 67 )
-    v27 = false;
-  if ( HIBYTE(a6) != 107 )
-    v27 = false;
+  nread = G4_VCALL<int>(a2, 8, header, 1, 28);
+  ok = header[0] == 'C' && header[1] == 'c' && header[2] == 'n' && header[3] == 'K'
+    && header[8] == 'F' && header[9] == 'x' && header[10] == 'C' && header[11] == 'k';
   for ( i = 16; i != 28; ++i )
   {
-    v29 = *((char *)dword_20B9FF4 + i + (uint32_t)(uintptr_t)(&byte_1CBE0D0 - 34316292));
-    v30 = (uint8_t)v45[i];
-    if ( v30 != v29 )
-      v27 = false;
+    if ( header[i] != (uint8_t)((const char *)&byte_1CBE0D0)[i - 16] )
+      ok = false;
   }
-  result = 0;
-  if ( v47 == 28 && v27 )
+  if ( nread != 28 || !ok )
+    return 0;
+  G4_VCALL<void>(a2, 8, (char *)self + 60, 1, 28);
+  *((uint8_t *)self + 88) = 0;
+  G4_VCALL<void>(a2, 8, data, 4, 15);
+  for ( i = 0; i != 15; ++i )
   {
-    v32 = &a12;
-    G4_VCALL<void>(a2, 8, (char *)self + 60, 1, 28);
-    *((uint8_t *)self + 88) = 0;
-    G4_VCALL<void>(a2, 8, &a12, 4, 15);
-    do
-    {
-      v33 = *((uint8_t *)v32 + 3);
-      *((uint8_t *)v32 + 3) = *(uint8_t *)v32;
-      *(uint8_t *)v32 = v33;
-      v34 = *((uint8_t *)v32 + 2);
-      *((uint8_t *)v32 + 2) = *((uint8_t *)v32 + 1);
-      *((uint8_t *)v32++ + 1) = v34;
-    }
-    while ( v32 != &a27 );
-    v35 = 5.0 * a15;
-    *(uint32_t *)self = a12;
-    *((uint32_t *)self + 1) = a13;
-    *((uint32_t *)self + 2) = a14;
-    *(double *)&retaddr = pow(2.0, v35);
-    *((uint32_t *)self + 5) = a17;
-    *((uint32_t *)self + 7) = a19;
-    *((uint32_t *)self + 8) = a20;
-    v36 = *(double *)&retaddr * 750.0;
-    *((uint32_t *)self + 9) = a21;
-    v37 = 8.0 * a16;
-    v38 = a23;
-    *((float *)self + 3) = v36;
-    v39 = a22;
-    *((float *)self + 4) = v37;
-    *((uint8_t *)self + 24) = a18 >= 0.5;
-    *((float *)self + 10) = v39 * 0.1f;
-    *((uint32_t *)self + 11) = v38;
-    v40 = 0.1f * a24;
-    *((uint32_t *)self + 13) = a25;
-    *((uint32_t *)self + 14) = a26;
-    *((float *)self + 12) = v40;
-    return 1;
+    data[i] = __builtin_bswap32(data[i]);
+    memcpy(&f[i], &data[i], 4);
   }
-  return result;
+  *(uint32_t *)self = data[0];
+  *((uint32_t *)self + 1) = data[1];
+  *((uint32_t *)self + 2) = data[2];
+  *((float *)self + 3) = (float)(pow(2.0, 5.0f * f[3]) * 750.0);
+  *((float *)self + 4) = 8.0f * f[4];
+  *((uint32_t *)self + 5) = data[5];
+  *((uint8_t *)self + 24) = f[6] >= 0.5f;
+  *((uint32_t *)self + 7) = data[7];
+  *((uint32_t *)self + 8) = data[8];
+  *((uint32_t *)self + 9) = data[9];
+  *((float *)self + 10) = f[10] * 0.1f;
+  *((uint32_t *)self + 11) = data[11];
+  *((float *)self + 12) = 0.1f * f[12];
+  *((uint32_t *)self + 13) = data[13];
+  *((uint32_t *)self + 14) = data[14];
+  return 1;
 }
 
 

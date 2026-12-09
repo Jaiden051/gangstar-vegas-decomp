@@ -891,7 +891,7 @@ unsigned int gaia::Gaia_Hestia::EncryptConfig(int a1, const void **a2, glwebtool
     s = (size_t *)opNew((size_t)EncryptedXXTEADataSize);
     v5 = s;
   }
-  memset(s, 0, (glwebtools::Codec::Self *)((char *)v6 + (uint32_t)(uintptr_t)(s)) - (glwebtools::Codec::Self *)v5);
+  memset(s, 0, ((char *)(glwebtools::Codec::Self *)((char *)v6 + (uint32_t)(uintptr_t)(s)) - (char *)(glwebtools::Codec::Self *)v5));
   *s = n;
   memcpy(s + 1, *a2, n);
   v7 = n + 4;
@@ -910,7 +910,7 @@ unsigned int gaia::Gaia_Hestia::EncryptConfig(int a1, const void **a2, glwebtool
   v14 = 0;
   if ( v6 > v10 )
   {
-    g4_std_compat::vector_fill_insert((int)(uintptr_t)(a3), v8, v6 - v10, (int)(uintptr_t)(&v14));
+    g4_std_compat::vector_fill_insert((int)(uintptr_t)(a3), v8, ((char *)v6 - (char *)v10), (int)(uintptr_t)(&v14));
     v9 = *a3;
   }
   else if ( v6 < v10 )
@@ -3479,7 +3479,7 @@ int gaia::Gaia_Hestia::DispatchCurrentConfig(gaia::Gaia_Hestia::Self *a1, int a2
             (glwebtools::JsonReader::Self *)v68,
             (glwebtools::Json::Value::Self *)v67,
             "offline_store");
-          glwebtools::JsonReader::ToString((glwebtools::JsonReader::Self *)&v65);
+          glwebtools::JsonReader::ToString((glwebtools::JsonReader::Self *)&v65, (glwebtools::JsonReader::Self *)v68);
           v12 = (oi::OfflineStore::Self *)oi::OfflineStore::GetInstance(sc);
           v62 = oi::OfflineStore::Refresh(v12, (int)(uintptr_t)(&v65));
           g4_std::string::Destroy(&v65);
@@ -3497,7 +3497,7 @@ int gaia::Gaia_Hestia::DispatchCurrentConfig(gaia::Gaia_Hestia::Self *a1, int a2
           }
           v13 = (gaia::CrmManager::Self *)gaia::CrmManager::GetInstance((gaia::CrmManager::Self *)s);
           gaia::CrmManager::ResetCrmManager(v13);
-          glwebtools::JsonReader::ToString((glwebtools::JsonReader::Self *)v66);
+          glwebtools::JsonReader::ToString((glwebtools::JsonReader::Self *)v66, (glwebtools::JsonReader::Self *)v67);
           v14 = (gaia::CrmManager::Self *)gaia::CrmManager::GetInstance(sd);
           CurrentConfig = gaia::CrmManager::Initialize(v14, (int)(uintptr_t)(v66));
           g4_std::string::Destroy(v66);
@@ -4199,7 +4199,7 @@ int gaia::Gaia_Hestia::InitializeCRM(long double a1, gaia::Gaia::Self *a2, int a
       {
         glwebtools::JsonReader::Construct((glwebtools::Json::Value::Self *)s1, (int)(uintptr_t)(&v138));
         glwebtools::JsonReader::opIndex((glwebtools::JsonReader::Self *)s2, (glwebtools::Json::Value::Self *)s1, "offline_store");
-        glwebtools::JsonReader::ToString((glwebtools::JsonReader::Self *)&v139);
+        glwebtools::JsonReader::ToString((glwebtools::JsonReader::Self *)&v139, (glwebtools::JsonReader::Self *)s2);
         v81 = (oi::OfflineStore::Self *)oi::OfflineStore::GetInstance(sr);
         v82 = oi::OfflineStore::Initialize(v81, (int)(uintptr_t)(&v139));
         v83 = (void *)(v139 - 12);
@@ -4238,7 +4238,7 @@ int gaia::Gaia_Hestia::InitializeCRM(long double a1, gaia::Gaia::Self *a2, int a
         }
         v86 = (gaia::CrmManager::Self *)gaia::CrmManager::GetInstance(sb);
         gaia::CrmManager::ResetCrmManager(v86);
-        glwebtools::JsonReader::ToString((glwebtools::JsonReader::Self *)&v141);
+        glwebtools::JsonReader::ToString((glwebtools::JsonReader::Self *)&v141, (glwebtools::JsonReader::Self *)s1);
         v87 = (gaia::CrmManager::Self *)gaia::CrmManager::GetInstance(st);
         v88 = gaia::CrmManager::Initialize(v87, (int)(uintptr_t)(&v141));
         v89 = (void *)(v141 - 12);

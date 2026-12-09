@@ -746,7 +746,7 @@ LABEL_50:
                   v20 = v41;
                   v41[1] = 0;
                   v19 = v33;
-                  g4_std::Rb_tree_char_pair_char_const_vox_d0f1ce::M_insert_unique(v34);
+                  g4_std::Rb_tree_char_pair_char_const_vox_d0f1ce::M_insert_unique((int *)v34, (uint32_t *)v24, (int)v19, (int)(uintptr_t)v20);
                   v33 = v34[0];
                 }
                 *(uint32_t *)(v33 + 20) = (uint32_t)(uintptr_t)(v26);

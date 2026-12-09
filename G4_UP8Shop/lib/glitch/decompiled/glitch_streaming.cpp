@@ -4742,9 +4742,9 @@ glitch::streaming::SGeometricObject::Self * g4_std::copy_backward_streaming_SGeo
   glitch::streaming::SGeometricObject::Self *v5;
 
   v3 = a2;
-  if ( -1431655765 * ((a2 - a1) >> 4) > 0 )
+  if ( -1431655765 * ((((char *)a2 - (char *)a1)) >> 4) > 0 )
   {
-    v4 = -1431655765 * ((a2 - a1) >> 4);
+    v4 = -1431655765 * ((((char *)a2 - (char *)a1)) >> 4);
     v5 = a3;
     do
     {
@@ -4754,7 +4754,7 @@ glitch::streaming::SGeometricObject::Self * g4_std::copy_backward_streaming_SGeo
       --v4;
     }
     while ( v4 != 0 );
-    return (glitch::streaming::SGeometricObject::Self *)((char *)a3 - 16 * ((a2 - a1) >> 4));
+    return (glitch::streaming::SGeometricObject::Self *)((char *)a3 - 16 * ((((char *)a2 - (char *)a1)) >> 4));
   }
   return a3;
 }
@@ -5075,7 +5075,7 @@ glitch::streaming::CLodEmitter::SLodLevel::Self * glitch::streaming::CLodEmitter
     if ( -991146299 * v6 <= (unsigned int)(-991146299 * ((*((uint32_t *)self + 2) - *(uint32_t *)self) >> 2)) )
     {
       v19 = *((glitch::streaming::SStreamingItemDesc::Self **)self + 1);
-      v20 = (v19 - v3) >> 2;
+      v20 = (((char *)v19 - (char *)v3)) >> 2;
       if ( v36 > (unsigned int)(-991146299 * v20) )
       {
         v23 = (unsigned int)(uintptr_t)(v5) + 4 * v20;

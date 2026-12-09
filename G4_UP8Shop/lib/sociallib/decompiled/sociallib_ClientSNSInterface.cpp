@@ -1738,8 +1738,8 @@ void sociallib::ClientSNSInterface::cancelAllRequests(sociallib::ClientSNSInterf
         v13 = v11 + 56;
         do
         {
-          v14 = v12 - v25;
-          v15 = *(uint32_t *)&v13[v12 - v25];
+          v14 = ((char *)v12 - (char *)v25);
+          v15 = *(uint32_t *)&v13[((char *)v12 - (char *)v25)];
           if ( (uint32_t *)(v15 - 12) != dword_213B808
             && __sync_fetch_and_add((volatile int32_t *)(v15 - 4), 0xFFFFFFFF) <= 0 )
           {

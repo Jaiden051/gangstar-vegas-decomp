@@ -3129,7 +3129,7 @@ void glitch::video::CCommonGLDriver_video_CProgrammableGLDri_1e114d::CRenderTarg
     }
     if ( (*(uint32_t *)&glitch::video::pixel_format::detail::PFDTable[40 * v9] & 0x30) == 0x30 )
       v5 = (const glitch::video::IMultipleRenderTarget::SAttachment::Self *)(self + 10);
-    v10 = (uint8_t)((v5 - (const glitch::video::IMultipleRenderTarget::SAttachment::Self *)(self + 10)) >> 3) + 24;
+    v10 = (uint8_t)((((char *)v5 - (char *)(const glitch::video::IMultipleRenderTarget::SAttachment::Self *)(self + 10))) >> 3) + 24;
     v11 = *(self + v10 + 1);
     if ( v11 == nullptr )
     {
@@ -6433,9 +6433,9 @@ LABEL_29:
       }
       else
       {
-        v7 = v5 - v28;
+        v7 = ((char *)v5 - (char *)v28);
         LOBYTE(v4) = 31;
-        _BitScanReverse((unsigned int *)&v5, (v5 - v28) >> 3);
+        _BitScanReverse((unsigned int *)&v5, (((char *)v5 - (char *)v28)) >> 3);
         sub_E033A0((unsigned int *)v28, v27, 2 * ((uint32_t)(uintptr_t)(v4) - ((unsigned int)(uintptr_t)(v5) ^ 0x1F)));
         if ( v7 > 135 )
         {
@@ -12700,7 +12700,7 @@ LABEL_45:
                 if ( v34 == v36 )
                 {
 LABEL_46:
-                  v33 = (unsigned int)(v68 - v77) >> 2;
+                  v33 = (unsigned int)(((char *)v68 - (char *)v77)) >> 2;
                   v61 = ((unsigned int)(uintptr_t)(v64) - v75) >> 2;
                   v40 = -((v35 - v72) >> 2);
                   memcpy(v64, v70, 4 * (uint16_t)v33);
@@ -30347,9 +30347,9 @@ LABEL_15:
     if ( glitch::os::Timer::TickCount[0] - i <= 2 )
       break;
     v6 = (glitch::video::CTextureManager::Self *)((char *)dest + 4);
-    if ( (glitch::video::CTextureManager::Self *)((char *)dest + 4) != v11 && (v11 - v6) >> 2 != 0 )
+    if ( (glitch::video::CTextureManager::Self *)((char *)dest + 4) != v11 && (((char *)v11 - (char *)v6)) >> 2 != 0 )
     {
-      memmove(dest, (char *)dest + 4, 4 * ((v11 - v6) >> 2));
+      memmove(dest, (char *)dest + 4, 4 * ((((char *)v11 - (char *)v6)) >> 2));
       v11 = *(self + 1);
     }
     *(self + 1) = (glitch::video::CTextureManager::Self *)((char *)v11 - 4);

@@ -5527,7 +5527,7 @@ extern "C" {
   void g4_relfn_14483_f10087a0(void) __asm__("_ZN3vox19FileSystemInterface9CloseFileEPNS0_4SelfEPNS_13FileInterface4SelfE"); // was a data symbol; fixed by audit_fnmap_overloads.py
   void g4_relfn_14484(void) __asm__("_ZN3vox19FileSystemInterface11IsDirectoryEPNS0_4SelfEPcPb");
   void g4_relfn_14485(void) __asm__("_ZN3vox19FileSystemInterface11_AddArchiveE");
-  void g4_relfn_14485_f10095a0(void) __asm__("_ZN3vox19FileSystemInterface10AddArchiveEiPNS_13FileInterface4SelfEcccciiPc"); // was a data symbol; fixed by audit_fnmap_overloads.py
+  void g4_relfn_14485_f10095a0(void) __asm__("_ZN3vox19FileSystemInterface10AddArchiveEiPNS_13FileInterface4SelfEccciiiPc"); // was a data symbol; fixed by audit_fnmap_overloads.py
   void g4_relfn_14486(void) __asm__("_ZN3vox19FileSystemInterface12PopDirectoryEPNS0_4SelfE");
   void g4_relfn_14487(void) __asm__("_ZN3vox19FileSystemInterface13PushDirectoryEPNS0_4SelfEPc");
   void g4_relfn_14488(void) __asm__("_ZN3vox19FileSystemInterface13RemoveArchiveEPNS0_4SelfEPKc");
@@ -10389,7 +10389,7 @@ extern "C" {
   void g4_relfn_18745(void) __asm__("_ZN7gameswf14BitmapInfoImpl17Destroy_ea10ca4e0EPNS0_4SelfE");
   void g4_relfn_18746(void) __asm__("_ZN7gameswf14BitmapInfoImpl17getInternalHeightEPNS0_4SelfE");
   void g4_relfn_18747(void) __asm__("_ZN7gameswf14BitmapInfoImpl4lockEPNS0_4SelfE");
-  void g4_relfn_18748(void) __asm__("_ZN7gameswf14BitmapInfoImpl6layoutEiiiiPNS0_4SelfE");
+  void g4_relfn_18748(void) __asm__("_ZN7gameswf14BitmapInfoImpl6layoutEPNS0_4SelfE");
   void g4_relfn_18749(void) __asm__("_ZN7gameswf14BitmapInfoImpl6unlockEPPN6glitch5video8ITexture4SelfE");
   void g4_relfn_1875(void) __asm__("_Z10sub_6B4A30Pi");
   void g4_relfn_18750(void) __asm__("_ZN7gameswf14BitmapInfoImpl7DestroyEPNS0_4SelfE");
@@ -10910,7 +10910,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_19184(void) __asm__("_ZN7gameswf29ASNativeEventListenerFunction7DestroyEPNS0_4SelfE");
   void g4_relfn_19185(void) __asm__("_ZN7gameswf29NativeForceFlashInputBehaviorEPj");
   void g4_relfn_19186(void) __asm__("_ZN7gameswf29NativeSetGraphicsAntiAliasingEi");
-  void g4_relfn_19187(void) __asm__("_ZN7gameswf29define_bits_lossless_2_loaderEPPNS_4SelfEPNS_6Stream4SelfEPjPNS_18MovieDefinitionSub4SelfEiiiiiiiiiiiPPNS_4File4SelfEitiiiiic");
+  void g4_relfn_19187(void) __asm__("_ZN7gameswf29define_bits_lossless_2_loaderEPPNS_4SelfEPNS_6Stream4SelfEPj");
   void g4_relfn_19188(void) __asm__("_ZN7gameswf29define_csm_textsetting_loaderEPNS_4SelfEPNS_6Stream4SelfEi");
   void g4_relfn_19189(void) __asm__("_ZN7gameswf29define_enable_debugger_loaderEPNS_4SelfEPNS_6Stream4SelfE");
   void g4_relfn_1919(void) __asm__("_Z10sub_6BA920Pj");

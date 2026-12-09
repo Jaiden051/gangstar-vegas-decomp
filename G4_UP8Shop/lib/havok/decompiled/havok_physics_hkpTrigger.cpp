@@ -1083,11 +1083,11 @@ LABEL_15:
         v74 -= 16;
       }
       while ( *(hkpTriggerVolume::Self **)(v74 + 16) == v62 );
-      v110 = v21 - v101 + 1;
+      v110 = ((char *)v21 - (char *)v101) + 1;
       if ( v110 <= 0 )
       {
         v115 = v62;
-        v94 = (hkpRigidBody::Self *)(v21 - v101 + 1);
+        v94 = (hkpRigidBody::Self *)(((char *)v21 - (char *)v101) + 1);
         v68 = v101;
         v86 = v101;
         v88 = 16 * (uint32_t)(uintptr_t)(v101);
@@ -1105,7 +1105,7 @@ LABEL_75:
         }
         goto LABEL_27;
       }
-      v94 = (hkpRigidBody::Self *)(v21 - v101 + 1);
+      v94 = (hkpRigidBody::Self *)(((char *)v21 - (char *)v101) + 1);
       v21 = v101;
       v86 = v101;
       v88 = 16 * (uint32_t)(uintptr_t)(v101);

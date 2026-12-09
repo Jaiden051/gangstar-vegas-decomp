@@ -406,8 +406,10 @@ int vox::FileSystemInterface::PopDirectory(vox::FileSystemInterface::Self *self)
 // Function: vox::FileSystemInterface::AddArchive  (binary VA: 0x10095a0)
 // Original: vox::FileSystemInterface::_AddArchive
 // ----------------------------------------------------------------------------
-int vox::FileSystemInterface::AddArchive(int a1, vox::FileInterface::Self *a2, char a3, char a4, char a5, char a6, int a7, int a8, char *a9)
+int vox::FileSystemInterface::AddArchive(int a1, vox::FileInterface::Self *a2, char a3, char a4, char a5, int a6, int a7, int a8, char *a9)
 {
+  // a6..a8 are the by-value FileArchive::FileRange; x86 passes its address.
+  int range[3] = { a6, a7, a8 };
   const char *v9;
   vox::VoxArchive::Self *v10;
   vox::FileInterface::Self *v11;
@@ -461,7 +463,7 @@ int vox::FileSystemInterface::AddArchive(int a1, vox::FileInterface::Self *a2, c
     return -1;
   if ( a2 == nullptr )
     return -1;
-  v10 = (vox::VoxArchive::Self *)G4_VCALL<int>(a1, 64);
+  v10 = (vox::VoxArchive::Self *)G4_VCALL<int>(a1, 64, a2, range, 6);  // x86 0x100960c: (this, path, &range, mode 6)
   v11 = (vox::FileInterface::Self *)(v10);
   if ( v10 == nullptr )
     return -1;
@@ -475,7 +477,7 @@ int vox::FileSystemInterface::AddArchive(int a1, vox::FileInterface::Self *a2, c
                                (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_filesystem.cpp"),
                                (int)(uintptr_t)("_AddArchive"),
                                515);
-    vox::VoxArchive::Construct(v53, v11, (vox::FileArchive::FileRange::Self *)&a6, a4 != 1, false, false, v9);
+    vox::VoxArchive::Construct(v53, v11, (vox::FileArchive::FileRange::Self *)range, a4 != 1, false, false, v9);
     v12 = *(uint32_t *)(a1 + 8);
     v13 = *(vox::CZipReader::Self ***)(v12 + 12);
     if ( v13 != *(vox::CZipReader::Self ***)(v12 + 16) )
@@ -553,7 +555,7 @@ LABEL_29:
 LABEL_28:
     v11 = v55;
     v12 = v56;
-    v49 += ((unsigned int)(v54 - (vox::CZipReader::Self *)(v24 + 4)) >> 2) + 1;
+    v49 += ((unsigned int)(((char *)v54 - (char *)(vox::CZipReader::Self *)(v24 + 4))) >> 2) + 1;
     goto LABEL_29;
   }
   v53 = (vox::CZipReader::Self *)VoxAllocInternal(
@@ -562,7 +564,7 @@ LABEL_28:
                              (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_filesystem.cpp"),
                              (int)(uintptr_t)("_AddArchive"),
                              518);
-  vox::CZipReader::Construct(v53, v11, (vox::FileArchive::FileRange::Self *)&a6, a3, a4, v9);
+  vox::CZipReader::Construct(v53, v11, (vox::FileArchive::FileRange::Self *)range, a3, a4, v9);
   v12 = *(uint32_t *)(a1 + 8);
   v13 = *(vox::CZipReader::Self ***)(v12 + 12);
   if ( v13 == *(vox::CZipReader::Self ***)(v12 + 16) )

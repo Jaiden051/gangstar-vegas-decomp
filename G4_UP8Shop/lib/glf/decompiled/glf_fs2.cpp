@@ -9854,7 +9854,7 @@ LABEL_6:
       v8 = (glf::fs2::Path::Self *)((char *)v7 + 8);
       *(self + 56) = v8;
       v21 = *(self + 55);
-      return ((v8 - v21) >> 3) - 1;
+      return ((((char *)v8 - (char *)v21)) >> 3) - 1;
     }
     v24 = 8;
     v9 = (v4 - *(self + 55)) >> 3;
@@ -9940,7 +9940,7 @@ LABEL_15:
     *((uint32_t *)v2 + 55) = (uint32_t)(uintptr_t)(v25);
     *((uint32_t *)v2 + 56) = (uint32_t)(uintptr_t)(v8);
     *((uint32_t *)v2 + 57) = (uint32_t)(uintptr_t)((char *)v25 + v24);
-    return ((v8 - v21) >> 3) - 1;
+    return ((((char *)v8 - (char *)v21)) >> 3) - 1;
   }
   while ( glf::fs2::Path::Compare(v3, a2) != 0 )
   {
@@ -10257,7 +10257,7 @@ unsigned int glf::fs2::IndexData::Reserve(glf::Self **self, int a2, size_t a3, u
       v7 = *(self + 71);
       v90 = 0;
       v65 = nullptr;
-      v78 = -1431655765 * ((v7 - v6) >> 2);
+      v78 = -1431655765 * ((((char *)v7 - (char *)v6)) >> 2);
       if ( a4 != 0 )
       {
         v58 = *(self + 71);
@@ -10295,7 +10295,7 @@ unsigned int glf::fs2::IndexData::Reserve(glf::Self **self, int a2, size_t a3, u
     if ( a3 > *(self + 63) - v9 )
     {
       v51 = *(self + 62);
-      v87 = v51 - v9;
+      v87 = ((char *)v51 - (char *)v9);
       v46 = (glf::Self *)glf::Alloc(a3);
       for ( i = v46; v9 != v51; v46 = (glf::Self *)((char *)v46 + 1) )
       {
@@ -10314,7 +10314,7 @@ unsigned int glf::fs2::IndexData::Reserve(glf::Self **self, int a2, size_t a3, u
     if ( a3 > result )
     {
       v52 = *(self + 65);
-      v88 = v52 - v10;
+      v88 = ((char *)v52 - (char *)v10);
       v47 = (glf::Self *)glf::Alloc(a3);
       for ( j = v47; v10 != v52; v47 = (glf::Self *)((char *)v47 + 1) )
       {
@@ -10341,7 +10341,7 @@ unsigned int glf::fs2::IndexData::Reserve(glf::Self **self, int a2, size_t a3, u
     v23 = *(self + 68);
     v92 = 0;
     v68 = nullptr;
-    v81 = (v23 - v11) >> 2;
+    v81 = (((char *)v23 - (char *)v11)) >> 2;
     if ( a3 != 0 )
     {
       v54 = *(self + 68);
@@ -10385,7 +10385,7 @@ LABEL_19:
     v26 = *(self + 74);
     v93 = 0;
     v69 = nullptr;
-    v82 = (v26 - v25) >> 1;
+    v82 = (((char *)v26 - (char *)v25)) >> 1;
     if ( a3 != 0 )
     {
       v62 = *(self + 74);
@@ -10424,7 +10424,7 @@ LABEL_20:
       v21 = *(self + 77);
       v91 = 0;
       v67 = nullptr;
-      v80 = (v21 - v12) >> 2;
+      v80 = (((char *)v21 - (char *)v12)) >> 2;
       if ( a3 != 0 )
       {
         v55 = *(self + 77);
@@ -10459,7 +10459,7 @@ LABEL_20:
     if ( a3 > result )
     {
       v53 = *(self + 80);
-      v89 = v53 - v13;
+      v89 = ((char *)v53 - (char *)v13);
       v48 = (glf::Self *)glf::Alloc(a3);
       for ( k = v48; v13 != v53; v48 = (glf::Self *)((char *)v48 + 1) )
       {
@@ -10486,7 +10486,7 @@ LABEL_20:
       v35 = *(self + 86);
       v94 = 0;
       v71 = nullptr;
-      v83 = (v35 - v34) >> 1;
+      v83 = (((char *)v35 - (char *)v34)) >> 1;
       if ( a3 != 0 )
       {
         v61 = *(self + 86);
@@ -12604,7 +12604,7 @@ LABEL_99:
   v44 = v70;
   v71 = v23;
   v45 = (glf::fs2::IndexData::Self *)(v80 + 8);
-  for ( ii = ((glf::fs2::IndexData::Self *)((char *)v44 + 8 * v68) - (glf::fs2::IndexData::Self *)(v80 + 8)) >> 3;
+  for ( ii = (((char *)(glf::fs2::IndexData::Self *)((char *)v44 + 8 * v68) - (char *)(glf::fs2::IndexData::Self *)(v80 + 8))) >> 3;
         ii > 0;
         ii = v46 - v56 - 1 )
   {
@@ -15083,7 +15083,7 @@ LABEL_3:
             v94 += 2;
           }
           while ( v136 != v93 );
-          v92 = (unsigned int)(uintptr_t)(&v191[2 * ((unsigned int)(v136 - (glf::fs2::Path::Self *)(sg + 8)) >> 3) + 2]);
+          v92 = (unsigned int)(uintptr_t)(&v191[2 * ((unsigned int)(((char *)v136 - (char *)(glf::fs2::Path::Self *)(sg + 8))) >> 3) + 2]);
         }
         v169 = v92 + 8;
         sh = *((char **)v6 + 92);
@@ -15286,7 +15286,7 @@ LABEL_3:
             v110 += 2;
           }
           while ( v137 != v109 );
-          v108 = (unsigned int)(uintptr_t)(&v194[2 * ((unsigned int)(v137 - (glf::fs2::Path::Self *)(si + 8)) >> 3) + 2]);
+          v108 = (unsigned int)(uintptr_t)(&v194[2 * ((unsigned int)(((char *)v137 - (char *)(glf::fs2::Path::Self *)(si + 8))) >> 3) + 2]);
         }
         v172 = v108 + 8;
         sj = *((char **)v6 + 98);
@@ -15376,7 +15376,7 @@ LABEL_3:
           ++v36;
         }
         while ( v120 != v35 );
-        v33 = (char *)(v160 + 4 * ((unsigned int)(v120 - (glf::fs2::Path::Self *)((char *)v179 + 4)) >> 2) + 4);
+        v33 = (char *)(v160 + 4 * ((unsigned int)(((char *)v120 - (char *)(glf::fs2::Path::Self *)((char *)v179 + 4))) >> 2) + 4);
       }
       v180 = (uint32_t *)(v33 + 4);
       v143 = *((glf::fs2::FileSystem::Self **)v6 + 77);
@@ -15392,7 +15392,7 @@ LABEL_3:
           ++v38;
         }
         while ( v143 != v37 );
-        v180 += ((unsigned int)(v143 - (glf::fs2::FileSystem::Self *)((glf::fs2::Path::Self *)((char *)v120 + 4))) >> 2) + 1;
+        v180 += ((unsigned int)(((char *)v143 - (char *)(glf::fs2::FileSystem::Self *)((glf::fs2::Path::Self *)((char *)v120 + 4)))) >> 2) + 1;
       }
       if ( *((uint32_t *)v6 + 76) != 0 )
         glf::Free(*((glf::Self **)v6 + 76));
@@ -15446,7 +15446,7 @@ LABEL_3:
           ++v43;
         }
         while ( v42 != v121 );
-        v41 = &sb[v121 - v181];
+        v41 = &sb[((char *)v121 - (char *)v181)];
       }
       v182 = (uint8_t *)(v41 + 1);
       if ( v121 != *((glf::fs2::Path::Self **)v6 + 80) )
@@ -15462,7 +15462,7 @@ LABEL_3:
           ++v45;
         }
         while ( v44 != v144 );
-        v182 += v44 - (glf::fs2::FileSystem::Self *)(v121);
+        v182 += ((char *)v44 - (char *)(glf::fs2::FileSystem::Self *)(v121));
       }
       if ( *((uint32_t *)v6 + 79) != 0 )
         glf::Free(*((glf::Self **)v6 + 79));
@@ -15554,7 +15554,7 @@ LABEL_3:
         }
         while ( v51 != v52 );
         v6 = v132;
-        v164 += 8 * ((unsigned int)(v146 - (glf::fs2::FileSystem::Self *)((char *)v119 + 8)) >> 3) + 8;
+        v164 += 8 * ((unsigned int)(((char *)v146 - (char *)(glf::fs2::FileSystem::Self *)((char *)v119 + 8))) >> 3) + 8;
       }
       if ( *((uint32_t *)v6 + 82) != 0 )
         glf::Free(*((glf::Self **)v6 + 82));
@@ -15629,7 +15629,7 @@ LABEL_3:
           ++v60;
         }
         while ( v147 != v59 );
-        v166 += 2 * ((unsigned int)(v147 - (glf::fs2::FileSystem::Self *)((char *)v15 + 2)) >> 1) + 2;
+        v166 += 2 * ((unsigned int)(((char *)v147 - (char *)(glf::fs2::FileSystem::Self *)((char *)v15 + 2))) >> 1) + 2;
       }
       if ( *((uint32_t *)v6 + 85) != 0 )
         glf::Free(*((glf::Self **)v6 + 85));
@@ -16250,7 +16250,7 @@ LABEL_9:
     v106 = *((glf::fs2::IndexData::Self **)v3 + 53);
     v15 = v114[0];
     v114[0] = 0;
-    v16 = (v106 - v14) >> 2;
+    v16 = (((char *)v106 - (char *)v14)) >> 2;
     if ( v16 < v15 )
     {
       g4_std_compat::vector_fill_insert(
@@ -16468,7 +16468,7 @@ LABEL_9:
     v31 = *((glf::Self **)v3 + 68);
     v32 = *((glf::Self **)v3 + 67);
     v121[0] = 0;
-    v33 = (v31 - v32) >> 2;
+    v33 = (((char *)v31 - (char *)v32)) >> 2;
     if ( v114[0] > v33 )
     {
       sub_CA5130((glf::fs2::IndexData::Self *)((char *)v3 + 268), v31, v114[0] - v33, v121);
@@ -16481,7 +16481,7 @@ LABEL_9:
       *((uint32_t *)v3 + 68) = (uint32_t)(uintptr_t)(v31);
     }
     if ( v32 != v31 )
-      sub_1913BC0(&v122, v32, (v31 - v32) & 0xFFFFFFFC);
+      sub_1913BC0(&v122, v32, (((char *)v31 - (char *)v32)) & 0xFFFFFFFC);
     sub_1913BC0(&v122, v114, 4);
     v34 = *((char **)v3 + 70);
     v35 = *((char **)v3 + 71);
@@ -16612,7 +16612,7 @@ LABEL_9:
     sub_1913BC0(&v122, v114, 4);
     v49 = *((glf::Self **)v3 + 89);
     v50 = *((glf::Self **)v3 + 88);
-    v51 = (v49 - v50) >> 3;
+    v51 = (((char *)v49 - (char *)v50)) >> 3;
     if ( v51 < v114[0] )
     {
       sub_CA58C0((int)(uintptr_t)(v3) + 352, v49, v114[0] - v51, v117);
@@ -16625,13 +16625,13 @@ LABEL_9:
       *((uint32_t *)v3 + 89) = (uint32_t)(uintptr_t)(v49);
     }
     if ( v50 != v49 )
-      sub_1913BC0(&v122, v50, (v49 - v50) & 0xFFFFFFF8);
+      sub_1913BC0(&v122, v50, (((char *)v49 - (char *)v50)) & 0xFFFFFFF8);
     v118[0] = 0xFFFFFFFF;
     v118[1] = 0xFFFFFFFF;
     sub_1913BC0(&v122, v114, 4);
     v52 = *((glf::Self **)v3 + 91);
     v53 = *((glf::Self **)v3 + 92);
-    v54 = (v53 - v52) >> 3;
+    v54 = (((char *)v53 - (char *)v52)) >> 3;
     if ( v54 < v114[0] )
     {
       sub_CA58C0((int)(uintptr_t)(v3) + 364, v53, v114[0] - v54, v118);
@@ -16644,13 +16644,13 @@ LABEL_9:
       *((uint32_t *)v3 + 92) = (uint32_t)(uintptr_t)(v53);
     }
     if ( v53 != v52 )
-      sub_1913BC0(&v122, v52, (v53 - v52) & 0xFFFFFFF8);
+      sub_1913BC0(&v122, v52, (((char *)v53 - (char *)v52)) & 0xFFFFFFF8);
     v119[0] = 0xFFFFFFFF;
     v119[1] = 0xFFFFFFFF;
     sub_1913BC0(&v122, v114, 4);
     v55 = *((glf::Self **)v3 + 94);
     v56 = *((glf::Self **)v3 + 95);
-    v57 = (v56 - v55) >> 3;
+    v57 = (((char *)v56 - (char *)v55)) >> 3;
     if ( v57 < v114[0] )
     {
       sub_CA58C0((int)(uintptr_t)(v3) + 376, v56, v114[0] - v57, v119);
@@ -16663,13 +16663,13 @@ LABEL_9:
       *((uint32_t *)v3 + 95) = (uint32_t)(uintptr_t)(v56);
     }
     if ( v55 != v56 )
-      sub_1913BC0(&v122, v55, (v56 - v55) & 0xFFFFFFF8);
+      sub_1913BC0(&v122, v55, (((char *)v56 - (char *)v55)) & 0xFFFFFFF8);
     v120[0] = 0xFFFFFFFF;
     v120[1] = 0xFFFFFFFF;
     sub_1913BC0(&v122, v114, 4);
     v58 = *((glf::Self **)v3 + 97);
     v59 = *((glf::Self **)v3 + 98);
-    v60 = (v59 - v58) >> 3;
+    v60 = (((char *)v59 - (char *)v58)) >> 3;
     if ( v60 < v114[0] )
     {
       sub_CA58C0((int)(uintptr_t)(v3) + 388, v59, v114[0] - v60, v120);
@@ -16682,7 +16682,7 @@ LABEL_9:
       *((uint32_t *)v3 + 98) = (uint32_t)(uintptr_t)(v59);
     }
     if ( v59 != v58 )
-      sub_1913BC0(&v122, v58, (v59 - v58) & 0xFFFFFFF8);
+      sub_1913BC0(&v122, v58, (((char *)v59 - (char *)v58)) & 0xFFFFFFF8);
     v80 = 1;
     glf::fs2::IndexData::ResolveOffsets();
   }

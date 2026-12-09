@@ -338,8 +338,8 @@ glwebtools::JsonWriter::Self * glwebtools::JsonWriter::opIndex(glwebtools::JsonW
 // ----------------------------------------------------------------------------
 glwebtools::JsonWriter::Self * glwebtools::JsonWriter::ToString(glwebtools::JsonWriter::Self *self, glwebtools::JsonWriter::Self *a2)
 {
-  glwebtools::JsonWriter::GetRoot(a2);
-  glwebtools::Json::Value::toCompactString(self);
+  // x86 0x13e3480: (sret, root)
+  glwebtools::Json::Value::toCompactString((glwebtools::Json::Value::Self *)self, (int)(uintptr_t)glwebtools::JsonWriter::GetRoot(a2));
   return self;
 }
 
@@ -352,7 +352,8 @@ int glwebtools::JsonWriter::ToString(glwebtools::JsonWriter::Self *a1, int a2)
   glwebtools::Json::Value::Self *Root;
 
   Root = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a1);
-  return (int)(uintptr_t)(glwebtools::Json::Value::toCompactString(Root, a2));
+  glwebtools::Json::Value::toCompactString(Root, (uint32_t *)(uintptr_t)a2);  // x86 0x13e34f7: std::string & overload
+  return 0;
 }
 
 // ----------------------------------------------------------------------------

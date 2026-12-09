@@ -1116,7 +1116,7 @@ LABEL_84:
   v64 = (gameswf::render_handler_glitch::Self *)((char *)v1 + 852);
   do
   {
-    v65 = *(volatile int32_t **)&v63[v64 - (gameswf::render_handler_glitch::Self *)((char *)v1 + 852)];
+    v65 = *(volatile int32_t **)&v63[((char *)v64 - (char *)(gameswf::render_handler_glitch::Self *)((char *)v1 + 852))];
     if ( v65 != nullptr && __sync_fetch_and_add(v65 + 1, 0xFFFFFFFF) == 1 )
     {
       v83 = v62;
@@ -1133,7 +1133,7 @@ LABEL_84:
   v67 = (char *)v62 - 4;
   do
   {
-    v68 = *(volatile int32_t **)&v67[v66 - v62];
+    v68 = *(volatile int32_t **)&v67[((char *)v66 - (char *)v62)];
     if ( v68 != nullptr && __sync_fetch_and_add(v68 + 1, 0xFFFFFFFF) == 1 )
     {
       v84 = v62;
@@ -5145,12 +5145,7 @@ LABEL_86:
     glitch::video::CMaterialRenderer::Destroy(v89);
     gll_operator_delete_arr((int)(uintptr_t)(v89));
   }
-  gameswf::BitmapInfoImpl::layout(
-    (int)(uintptr_t)(dword_20B9FF4),
-    (int)(uintptr_t)(&savedregs),
-    (int)(uintptr_t)(v65),
-    (int)(uintptr_t)(v89),
-    (gameswf::BitmapInfoImpl::Self *)(v134 + 632));
+  gameswf::BitmapInfoImpl::layout((gameswf::BitmapInfoImpl::Self *)(v134 + 632));
   v90 = 0;
   v165 = v134[649];
   if ( v165 != 0 )

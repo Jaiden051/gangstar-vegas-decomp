@@ -12196,7 +12196,7 @@ LABEL_13:
         }
         goto LABEL_13;
       }
-      if ( v6 <= v5 - v7 )
+      if ( v6 <= ((char *)v5 - (char *)v7) )
       {
         if ( v6 != 1 )
         {
@@ -15830,8 +15830,8 @@ void glitch::video::IVideoDriver::Destroy(glitch::video::IVideoDriver::Self *sel
   v29 = (char *)self + 424;
   do
   {
-    if ( *(uint32_t *)&v29[v16 - v15] != 0 )
-      sub_5459C0(*(volatile int32_t **)&v29[v16 - v15]);
+    if ( *(uint32_t *)&v29[((char *)v16 - (char *)v15)] != 0 )
+      sub_5459C0(*(volatile int32_t **)&v29[((char *)v16 - (char *)v15)]);
     v16 = (glitch::video::IVideoDriver::Self *)((char *)v16 - 4);
   }
   while ( (glitch::video::IVideoDriver::Self *)((char *)self + 420) != v16 );
@@ -15844,8 +15844,8 @@ void glitch::video::IVideoDriver::Destroy(glitch::video::IVideoDriver::Self *sel
   v30 = (char *)self + 388;
   do
   {
-    if ( *(uint32_t *)&v30[v18 - v17] != 0 )
-      sub_5459C0(*(volatile int32_t **)&v30[v18 - v17]);
+    if ( *(uint32_t *)&v30[((char *)v18 - (char *)v17)] != 0 )
+      sub_5459C0(*(volatile int32_t **)&v30[((char *)v18 - (char *)v17)]);
     v18 = (glitch::video::IVideoDriver::Self *)((char *)v18 - 12);
   }
   while ( (glitch::video::IVideoDriver::Self *)((char *)self + 304) != v18 );
@@ -16106,8 +16106,8 @@ void glitch::video::IVideoDriver::Destroy(glitch::video::IVideoDriver::Self *sel
   v18 = (glitch::video::IVideoDriver::Self *)((char *)self + 428);
   do
   {
-    if ( *(uint32_t *)&v32[v17 - v18] != 0 )
-      sub_5459C0(*(volatile int32_t **)&v32[v17 - v18]);
+    if ( *(uint32_t *)&v32[((char *)v17 - (char *)v18)] != 0 )
+      sub_5459C0(*(volatile int32_t **)&v32[((char *)v17 - (char *)v18)]);
     v17 = (glitch::video::IVideoDriver::Self *)((char *)v17 - 4);
   }
   while ( (glitch::video::IVideoDriver::Self *)((char *)self + 420) != v17 );
@@ -16120,8 +16120,8 @@ void glitch::video::IVideoDriver::Destroy(glitch::video::IVideoDriver::Self *sel
   v20 = (glitch::video::IVideoDriver::Self *)((char *)self + 400);
   do
   {
-    if ( *(uint32_t *)&v33[v19 - v20] != 0 )
-      sub_5459C0(*(volatile int32_t **)&v33[v19 - v20]);
+    if ( *(uint32_t *)&v33[((char *)v19 - (char *)v20)] != 0 )
+      sub_5459C0(*(volatile int32_t **)&v33[((char *)v19 - (char *)v20)]);
     v19 = (glitch::video::IVideoDriver::Self *)((char *)v19 - 12);
   }
   while ( (glitch::video::IVideoDriver::Self *)((char *)self + 304) != v19 );
@@ -21554,7 +21554,7 @@ LABEL_47:
         if ( (v36 == 3 || (unsigned int)(v36 - 55) <= 2) && v37 != 0xFF )
         {
           v38 = a3 + 12 * v37;
-          *(uint16_t *)(v38 + 10) = (v31 - self) >> 4;
+          *(uint16_t *)(v38 + 10) = (((char *)v31 - (char *)self)) >> 4;
           if ( v36 == 56 && *((uint16_t *)&v70[16] + *(uint8_t *)(v38 + 4)) != 0xFFFF )
             break;
         }

@@ -157,7 +157,7 @@ void g4_std::insertion_sort_video_SShaderVertexAttri_46ec3e(glitch::video::SShad
         v31 = *((uint16_t *)v22 + 3);
         v32 = *((uint16_t *)v22 + 4);
         v33 = *((uint16_t *)v22 + 5);
-        v23 = -1431655765 * ((v22 - a1) >> 2);
+        v23 = -1431655765 * ((((char *)v22 - (char *)a1)) >> 2);
         if ( v23 > 0 )
         {
           v6 = (char *)v21 - 8;

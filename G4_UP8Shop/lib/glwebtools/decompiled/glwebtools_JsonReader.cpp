@@ -620,7 +620,7 @@ int glwebtools::JsonReader::read(glwebtools::JsonReader::Self *self, glwebtools:
   _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
   _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
 
-  glwebtools::Json::Value::toCompactString((glwebtools::Json::Value::Self *)&v5);
+  glwebtools::Json::Value::toCompactString((glwebtools::Json::Value::Self *)&v5, (int)(uintptr_t)self);  // x86 0x13e0350: (sret, this)
   glwebtools::JSONValue::Construct(v6, (int)(uintptr_t)(&v5));
   g4_std::string::assign_str(a2, v6);
   v2 = (void *)(v6[0] - 12);
@@ -1888,9 +1888,10 @@ LABEL_18:
 // Function: glwebtools::JsonReader::ToString  (binary VA: 0x13e1f60)
 // Original: glwebtools::JsonReader::ToString
 // ----------------------------------------------------------------------------
-glwebtools::JsonReader::Self * glwebtools::JsonReader::ToString(glwebtools::JsonReader::Self *self)
+glwebtools::JsonReader::Self * glwebtools::JsonReader::ToString(glwebtools::JsonReader::Self *self, glwebtools::JsonReader::Self *a2)
 {
-  glwebtools::Json::Value::toCompactString(self);
+  // x86 0x13e1f60: (sret, reader); the reader is a Json::Value.
+  glwebtools::Json::Value::toCompactString((glwebtools::Json::Value::Self *)self, (int)(uintptr_t)a2);
   return self;
 }
 
@@ -1900,7 +1901,8 @@ glwebtools::JsonReader::Self * glwebtools::JsonReader::ToString(glwebtools::Json
 // ----------------------------------------------------------------------------
 int glwebtools::JsonReader::ToString(glwebtools::Json::Value::Self *a1, int a2)
 {
-  return (int)(uintptr_t)(glwebtools::Json::Value::toCompactString(a1, a2));
+  glwebtools::Json::Value::toCompactString(a1, (uint32_t *)(uintptr_t)a2);  // x86 0x13e1fbf: std::string & overload
+  return 0;
 }
 
 // ----------------------------------------------------------------------------

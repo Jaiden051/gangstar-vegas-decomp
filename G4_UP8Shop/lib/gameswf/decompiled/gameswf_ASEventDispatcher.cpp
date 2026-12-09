@@ -2150,8 +2150,8 @@ void gameswf::ASEventDispatcher::Destroy(gameswf::ASEventDispatcher::Self *self)
   v18 = (char *)self + 44;
   do
   {
-    v17 = v19 - v20;
-    v1 = *(gameswf::Self **)&v18[v19 - v20];
+    v17 = ((char *)v19 - (char *)v20);
+    v1 = *(gameswf::Self **)&v18[((char *)v19 - (char *)v20)];
     if ( v1 != nullptr )
     {
       v16 = *((uint32_t *)v1 + 1);
@@ -2265,8 +2265,8 @@ void gameswf::ASEventDispatcher::Destroy_ea116b180(gameswf::ASEventDispatcher::S
   v18 = (char *)self + 44;
   do
   {
-    v17 = v19 - v20;
-    v1 = *(gameswf::Self **)&v18[v19 - v20];
+    v17 = ((char *)v19 - (char *)v20);
+    v1 = *(gameswf::Self **)&v18[((char *)v19 - (char *)v20)];
     if ( v1 != nullptr )
     {
       v16 = *((uint32_t *)v1 + 1);

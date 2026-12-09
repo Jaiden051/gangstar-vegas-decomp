@@ -1572,7 +1572,7 @@ int gaia::Gaia_GlobalDeviceID::GetGlobalId(gaia::Gaia_GlobalDeviceID::Self *self
         v36 = v89;
         v37 = v88;
         GlobalId = -24;
-        if ( -858993459 * ((v89 - v88) >> 2) == 0 )
+        if ( -858993459 * ((((char *)v89 - (char *)v88)) >> 2) == 0 )
           goto LABEL_55;
         JSONMessage = (Json::Value::Self *)gaia::BaseJSONServiceResponse::GetJSONMessage(v88);
         GlobalId = sub_14428D0(JSONMessage, (int)(uintptr_t)(&v84));
@@ -2167,7 +2167,7 @@ int gaia::Gaia_GlobalDeviceID::AssignGlobalId(gaia::Gaia_GlobalDeviceID::Self *s
         v36 = v89;
         v37 = v88;
         v42 = -24;
-        if ( -858993459 * ((v89 - v88) >> 2) == 0 )
+        if ( -858993459 * ((((char *)v89 - (char *)v88)) >> 2) == 0 )
           goto LABEL_55;
         JSONMessage = (Json::Value::Self *)gaia::BaseJSONServiceResponse::GetJSONMessage(v88);
         v42 = sub_14428D0(JSONMessage, (int)(uintptr_t)(&v84));

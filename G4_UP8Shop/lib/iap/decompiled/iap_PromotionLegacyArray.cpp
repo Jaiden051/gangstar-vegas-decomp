@@ -483,7 +483,7 @@ int iap::PromotionLegacyArray::read(iap::PromotionLegacyArray::Self *self, const
             *((uint8_t *)v17 + 26) = v60;
             *((uint32_t *)v17 + 7) = v61;
             *((uint8_t *)v17 + 34) = v62;
-            v19 = v64 - v63;
+            v19 = ((char *)v64 - (char *)v63);
             *((uint32_t *)v17 + 9) = 0;
             v20 = v19 >> 2;
             *((uint32_t *)v17 + 10) = 0;

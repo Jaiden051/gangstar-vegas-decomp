@@ -4873,7 +4873,7 @@ float * hkQsTransformf::fastRenormalizeQuaternionBatch(hkQsTransformf::Self *sel
     v4 = (char *)self + 16;
     do
     {
-      v9 = v39 - self;
+      v9 = ((char *)v39 - (char *)self);
 g4_m128_raw(v10) = *((unsigned int *)v39 + 40);
       v41 = *(float *)g4_m128_ptr<int32_t>(v10);
       v42 = *((float *)v39 + 41);

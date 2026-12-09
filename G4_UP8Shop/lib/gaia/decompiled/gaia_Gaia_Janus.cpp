@@ -7860,7 +7860,7 @@ LABEL_5:
     CredentialListForAccount = gaia::Gaia_Janus::GetCredentialListForAccount(a1, a3, a4, a5, (int)(uintptr_t)(&v81), 0, 0, 0);
     Json::Value::Construct((int)(uintptr_t)(v88), nullptr);
     Json::Value::Construct((int)(uintptr_t)(v89), nullptr);
-    if ( -858993459 * ((v79 - v78) >> 2) != 0 )
+    if ( -858993459 * ((((char *)v79 - (char *)v78)) >> 2) != 0 )
     {
       JSONMessage = (Json::Value::Self *)gaia::BaseJSONServiceResponse::GetJSONMessage(v78);
       if ( Json::Value::type(JSONMessage) == 7 )
@@ -7878,7 +7878,7 @@ LABEL_5:
             Json::Value::opAssign((Json::Value::Self *)v88, (const Json::Value::Self *)v91);
             Json::Value::Destroy((Json::Value::Self *)v91);
             Json::Value::Destroy((Json::Value::Self *)v90);
-            if ( -858993459 * ((v82 - v81) >> 2) == 0 )
+            if ( -858993459 * ((((char *)v82 - (char *)v81)) >> 2) == 0 )
             {
               CredentialDetails = -234;
               goto LABEL_17;
@@ -9876,7 +9876,7 @@ LABEL_37:
                                    0);
       if ( CredentialListForAccount != 0 )
         break;
-      if ( -858993459 * ((v104 - (gaia::BaseJSONServiceResponse::Self *)v103) >> 2) == 0 )
+      if ( -858993459 * ((((char *)v104 - (char *)(gaia::BaseJSONServiceResponse::Self *)v103)) >> 2) == 0 )
         goto LABEL_43;
       JSONMessage = (Json::Value::Self *)gaia::BaseJSONServiceResponse::GetJSONMessage((gaia::BaseJSONServiceResponse::Self *)v103);
       if ( Json::Value::type(JSONMessage) != 7 )

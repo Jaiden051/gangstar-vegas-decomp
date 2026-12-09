@@ -1811,7 +1811,7 @@ int iap::ItemManager::getJsonString(char *a1, int a2)
     v385 = nullptr;
     v386 = nullptr;
     v387 = nullptr;
-    v83 = (v82 - v81) >> 3;
+    v83 = (((char *)v82 - (char *)v81)) >> 3;
     if ( v83 != 0 )
     {
       if ( v83 > 0x1FFFFFFF )

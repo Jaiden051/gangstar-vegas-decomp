@@ -47748,7 +47748,7 @@ LABEL_16:
           v18 = *((uint32_t *)v15 + 1);
         }
       }
-      v21 = (char *)(v16 - v24);
+      v21 = (char *)(((char *)v16 - (char *)v24));
       ++v31;
       v16 = (hkStringPtr::Self *)((char *)v16 + 8);
       v15 = (const hkStringPtr::Self *)((char *)v15 + 8);

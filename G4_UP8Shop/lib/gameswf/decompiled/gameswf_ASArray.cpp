@@ -2647,8 +2647,8 @@ LABEL_13:
     v29 = v17;
     if ( v16 != v17 )
     {
-      v18 = v17 - v16;
-      _BitScanReverse((unsigned int *)&v17, -1431655765 * ((v17 - v16) >> 2));
+      v18 = ((char *)v17 - (char *)v16);
+      _BitScanReverse((unsigned int *)&v17, -1431655765 * ((((char *)v17 - (char *)v16)) >> 2));
       g4_std::introsort_loop_gameswf_ASValue_int_game_daf37c(
         v16,
         v29,
@@ -2700,8 +2700,8 @@ LABEL_13:
     v26 = v11;
     if ( v10 != v11 )
     {
-      v12 = v11 - v10;
-      _BitScanReverse((unsigned int *)&v11, -1431655765 * ((v11 - v10) >> 2));
+      v12 = ((char *)v11 - (char *)v10);
+      _BitScanReverse((unsigned int *)&v11, -1431655765 * ((((char *)v11 - (char *)v10)) >> 2));
       g4_std::introsort_loop_gameswf_ASValue_int_game_a15ea8(
         v10,
         v26,

@@ -213,7 +213,7 @@ int hkpCollisionDispatcher::Construct(hkpCollisionDispatcher::Self *a1, int a2, 
   {
     v5 = v4;
     v4 = (hkpCollisionDispatcher::Self *)((char *)v4 + 64);
-    v6 = v5 - (hkpCollisionDispatcher::Self *)((char *)a1 + 6624);
+    v6 = ((char *)v5 - (char *)(hkpCollisionDispatcher::Self *)((char *)a1 + 6624));
     *((uint8_t *)a1 + v6 + 6668) = 0;
     *((uint8_t *)a1 + v6 + 6669) = 0;
     *((uint8_t *)a1 + v6 + 6670) = 0;

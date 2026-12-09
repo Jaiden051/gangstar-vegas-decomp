@@ -197,7 +197,7 @@ void g4_std::vector_gaia_BaseJSONServiceResp_48cd2f::M_insert_aux(int a1, Json::
         Json::Value::opAssign(v7, (Json::Value::Self *)((char *)v7 - 20));
         v9 = v28;
         --v8;
-        *(uint32_t *)&v10[v11 - v31 + 76] = *(uint32_t *)&v28[v11 - v31 + 76];
+        *(uint32_t *)&v10[((char *)v11 - (char *)v31) + 76] = *(uint32_t *)&v28[((char *)v11 - (char *)v31) + 76];
         if ( v8 == 0 )
           break;
         v7 = v11;
@@ -216,12 +216,12 @@ void g4_std::vector_gaia_BaseJSONServiceResp_48cd2f::M_insert_aux(int a1, Json::
     if ( v13 > 2 * v13 || v14 > 0xCCCCCCC )
     {
       v35 = -16;
-      v15 = -858993459 * ((a2 - v12) >> 2);
+      v15 = -858993459 * ((((char *)a2 - (char *)v12)) >> 2);
     }
     else
     {
       v35 = 40 * v13;
-      v15 = -858993459 * ((a2 - v12) >> 2);
+      v15 = -858993459 * ((((char *)a2 - (char *)v12)) >> 2);
       if ( v14 == 0 )
       {
         v17 = 20;
@@ -234,7 +234,7 @@ void g4_std::vector_gaia_BaseJSONServiceResp_48cd2f::M_insert_aux(int a1, Json::
   else
   {
     v35 = 20;
-    v15 = -858993459 * ((a2 - v12) >> 2);
+    v15 = -858993459 * ((((char *)a2 - (char *)v12)) >> 2);
     v16 = opNew(0x14u);
   }
   v32 = (Json::Value::Self *)v16;
