@@ -52964,11 +52964,13 @@ static const void *lookup_manual_fn_target(uint32_t orig_va) {
 }
 
 extern "C" const void *g4_recovered_fn_target(uint32_t va);
+extern "C" const void *g4_recovered_fn_target_freetype(uint32_t va);
 
 static const void *lookup_fn_target(uint32_t orig_va) {
   // Bodies recovered by tools/recover win over kFnMap, which maps some of
   // these VAs to the wrong (neighbouring) function.
   if (const void *r = g4_recovered_fn_target(orig_va)) return r;
+  if (const void *r = g4_recovered_fn_target_freetype(orig_va)) return r;
   size_t lo = 0, hi = sizeof(kFnMap) / sizeof(kFnMap[0]);
   while (lo < hi) {
     size_t mid = lo + (hi - lo) / 2;

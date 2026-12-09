@@ -14,7 +14,7 @@ import re
 import subprocess
 import sys
 
-TOOLS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
+TOOLS = os.environ.get("G4_LLVM_BIN") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
                      "toolchains", "android-ndk-r27c", "toolchains", "llvm", "prebuilt",
                      "windows-x86_64", "bin")
 

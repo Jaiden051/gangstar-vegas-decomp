@@ -35418,7 +35418,7 @@ int sub_11D73A0(int a1, int *a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_11D7740  (binary VA: 0x11d7530)
+// Function: sub_11D7740  (binary VA: 0x11d7740)
 // Original: sub_11D7740
 // ----------------------------------------------------------------------------
 char * sub_11D7740(int a1, int a2)
@@ -42237,7 +42237,7 @@ LABEL_12:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_11E0D00  (binary VA: 0x11e0700)
+// Function: sub_11E0D00  (binary VA: 0x11e0d00)
 // Original: sub_11E0D00
 // ----------------------------------------------------------------------------
 int sub_11E0D00(int a1, unsigned int *a2)
@@ -42497,9 +42497,11 @@ LABEL_17:
 // if it were a pointer. Until the real body is ported, fail with
 // FT_Err_Unknown_File_Format so callers skip the face cleanly.
 // ----------------------------------------------------------------------------
+extern "C" int32_t g4r_11e11a0(int32_t, int32_t, int32_t, int32_t, int32_t);
 int sub_11E11A0(int a1, int a2, int a3, int a4, int a5)
 {
-  return 02;
+  // sfnt_load_face: body recovered by tools/recover (Recovered/recovered_freetype.c).
+  return g4r_11e11a0(a1, a2, a3, a4, a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -50056,7 +50058,7 @@ int sub_11F3610(int a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_11F3AF0  (binary VA: 0x11f3680)
+// Function: sub_11F3AF0  (binary VA: 0x11f3af0)
 // Original: sub_11F3AF0
 // ----------------------------------------------------------------------------
 int sub_11F3AF0(uint32_t *a1, int a2)
@@ -53478,7 +53480,7 @@ LABEL_6:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_11F88A0  (binary VA: 0x11f7df0)
+// Function: sub_11F88A0  (binary VA: 0x11f88a0)
 // Original: sub_11F88A0
 // ----------------------------------------------------------------------------
 void sub_11F88A0(int *a1)
@@ -54859,7 +54861,7 @@ int sub_11FCAE0(int a1, int a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_11FD070  (binary VA: 0x11fcc70)
+// Function: sub_11FD070  (binary VA: 0x11fd070)
 // Original: sub_11FD070
 // ----------------------------------------------------------------------------
 int sub_11FD070(int *a1, int *a2)
@@ -56065,7 +56067,7 @@ LABEL_30:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_11FFC50  (binary VA: 0x11fe980)
+// Function: sub_11FFC50  (binary VA: 0x11ffc50)
 // Original: sub_11FFC50
 // ----------------------------------------------------------------------------
 uint8_t * sub_11FFC50(uint32_t *a1, int a2)

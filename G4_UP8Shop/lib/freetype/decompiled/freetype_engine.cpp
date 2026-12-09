@@ -8684,7 +8684,7 @@ int FT_Open_Face(int *a1, int *a2, int a3, int *a4)
 LABEL_9:
     if ( v5 == 2 || v5 == 81 || v5 == 85 )
     {
-      v14 = sub_11B6720(a3, a4, a2);
+      v14 = sub_11B6720(a1, v97, a3, a4, (int)(uintptr_t)a2);  // load_mac_face: eax=library, edx=stream
       v96[0] = v14;
       if ( v14 == 0 )
       {

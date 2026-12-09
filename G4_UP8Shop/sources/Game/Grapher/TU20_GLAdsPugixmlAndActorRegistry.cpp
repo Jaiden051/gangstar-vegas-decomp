@@ -38641,7 +38641,7 @@ int sub_B9ACB0(int a1)
       v4 = *(glitch::video::IVideoDriver::Self **)(v3 + 8);
       v38 = *(g4_cxa_guard_t **)(v3 + 16);
       obj = 0.0;
-      G4_VCALL<void>(v4, 16);
+      G4_VCALL<void>(v4, 16, 0);  // beginScene(0): x86 stores 0 at [esp+4]
       v36 = 0;
       if ( dword_20BAD70 != -1 )
         v36 = *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 290);

@@ -8,6 +8,8 @@ compiled into the port from `G4_UP8Shop/sources/Recovered/`.
 
 ## Pipeline
 
+Set `G4_LLVM_BIN` to the NDK's `llvm/prebuilt/<host>/bin` directory if it is not at the default path.
+
 ```
 # 1. extract (idalib; close any IDA/MCP session on the DB first)
 PYTHONPATH="C:/Program Files/IDA Professional 9.5/idalib/python" \
@@ -18,6 +20,8 @@ py recover_symmap.py out.json ../../../build-armv7/libGangstar4.so symmap.json
 
 # 3. emit C
 py recover_emit.py out.json ../../G4_UP8Shop/sources/Recovered/recovered_funcs.c symmap.json
+# a separate file (e.g. recovered_freetype.c) needs its own lookup name:
+# py recover_emit.py ft.json ../../G4_UP8Shop/sources/Recovered/recovered_freetype.c symmap.json g4_recovered_fn_target_freetype
 ```
 
 ## What each step fixes

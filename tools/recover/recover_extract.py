@@ -23,6 +23,7 @@ import idapro
 
 idapro.open_database(sys.argv[1], False)
 
+import ida_auto  # noqa: E402
 import ida_bytes  # noqa: E402
 import ida_frame  # noqa: E402
 import ida_funcs  # noqa: E402
@@ -239,8 +240,10 @@ def outgoing_arg_words(call_ea):
         if h == ida_idaapi.BADADDR or h < f.start_ea:
             break
         mn = idc.print_insn_mnem(h)
-        if mn == "call" or mn.startswith("j") or mn in ("retn", "leave"):
+        if mn == "call" or mn == "jmp" or mn in ("retn", "leave"):
             break
+        if mn.startswith("j"):
+            continue  # conditional jump: the stores before it still reach the call
         insn = ida_ua.insn_t()
         if not ida_ua.decode_insn(insn, h) or not mn.startswith("mov"):
             continue
@@ -251,8 +254,14 @@ def outgoing_arg_words(call_ea):
         size = max(ida_ua.get_dtype_size(op.dtype), 1)
         if 0 <= disp < 0x40:
             written.update(range(disp // 4, (disp + size + 3) // 4))
-        if idc.get_first_cref_to(h) not in (ida_idaapi.BADADDR, idc.prev_head(h)):
-            break  # block start: earlier stores may belong to another path
+        refs = list(idautils.CodeRefsTo(h, 1))
+        if refs and refs != [idc.prev_head(h)]:
+            # block start. Reached only by one conditional jump: its block's
+            # stores still reach the call, so keep scanning before the jump.
+            if len(refs) == 1 and idc.print_insn_mnem(refs[0]).startswith("j") and idc.print_insn_mnem(refs[0]) != "jmp":
+                h = refs[0]
+                continue
+            break  # earlier stores may belong to another path
     words = 0
     while words in written:
         words += 1
@@ -610,6 +619,36 @@ def enum_members():
     return out
 
 
+def fix_indirect_calls(ea):
+    """Indirect calls (call [reg+off]) have no prototype, so Hex-Rays drops their
+    stack args into stray locals. Give each one a call type with as many int args
+    as the x86 code stores before it."""
+    changed = False
+    for h in idautils.FuncItems(ea):
+        if idc.print_insn_mnem(h) != "call" or idc.get_operand_type(h, 0) not in (
+                ida_ua.o_phrase, ida_ua.o_displ, ida_ua.o_reg):
+            continue
+        cur = ida_typeinf.tinfo_t()
+        if ida_nalt.get_op_tinfo(cur, h, 0):
+            continue  # keep a call type someone already set
+        w = outgoing_arg_words(h)
+        tif = ida_typeinf.tinfo_t()
+        decl = "int __cdecl g4_indirect(%s);" % (", ".join(["int"] * w) or "void")
+        if ida_typeinf.parse_decl(tif, None, decl, ida_typeinf.PT_SIL) is None:
+            continue
+        # Hex-Rays reads the operand type; the sp analysis needs the cdecl
+        # type too, or it assumes the callee pops its args (__stdcall).
+        ida_nalt.set_tinfo(h, tif)
+        if ida_nalt.set_op_tinfo(h, 0, tif):
+            changed = True
+    if changed:
+        f = ida_funcs.get_func(ea)
+        ida_auto.plan_and_wait(f.start_ea, f.end_ea)
+        ida_funcs.reanalyze_function(f)
+        ida_auto.auto_wait()
+    return changed
+
+
 def main():
     out_path = sys.argv[2]
     vas = []
@@ -626,6 +665,9 @@ def main():
         rec = {"ea": ea, "name": ida_name.get_name(ea)}
         c, fixes = fix_sp(ea)
         rec["sp_fixes"] = fixes
+        if fix_indirect_calls(ea):
+            c, more = fix_sp(ea)  # call types change the sp analysis
+            rec["sp_fixes"] = fixes + more
         if c and drop_phantom(ea):
             try:
                 c = ida_hexrays.decompile(ea, flags=ida_hexrays.DECOMP_NO_CACHE)

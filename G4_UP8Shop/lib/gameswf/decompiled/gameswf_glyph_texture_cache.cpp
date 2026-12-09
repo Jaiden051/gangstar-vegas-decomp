@@ -241,7 +241,7 @@ int gameswf::glyph_texture_cache::add_glyph_region(gameswf::TextureCache::Self *
   }
   FT_Set_Pixel_Sizes(a3, 0, (int)(float)((float)a4 * v93));
   v6 = 0;
-  if ( FT_Load_Glyph(a3, a2, &loc_4) == 0 )
+  if ( FT_Load_Glyph(a3, a2, 4) == 0 )  // FT_LOAD_RENDER (x86 immediate 4, mislabeled offset loc_4)
   {
     v7 = *(uint32_t *)(a3 + 84);
     v79 = *(uint8_t *)(v7 + 94) == 1;

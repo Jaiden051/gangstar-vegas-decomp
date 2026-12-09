@@ -290,6 +290,13 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
     voids = set(re.findall(r"#define (G4C_\w+) \(\(void \(\*\)", "\n".join(glob_macros.values())))
     bs = re.sub(r"return \([^()]*\)\s*((G4C_\w+)\([^;]*\));",
                 lambda m: "{ %s; return 0; }" % m.group(1) if m.group(2) in voids else m.group(0), bs)
+    # struct-sized locals (g4r_blobN) that Hex-Rays reads as a scalar: take the
+    # low word/dword through the macros, which work on any lvalue
+    for lv in f["lvars"]:
+        if lv["name"] and lv["ctype"].startswith("g4r_blob") and "stk" in lv:
+            n = re.escape(lv["name"])
+            bs = re.sub(r"\((?:unsigned )?__int16\)%s\b" % n, "LOWORD(%s)" % lv["name"], bs)
+            bs = re.sub(r"(\w+(?:\[\d+\])? = )%s;" % n, r"\g<1>LODWORD(%s);" % lv["name"], bs)
     out.extend(bs.split("\n"))
     out.append("}")
     for u in undef:
@@ -331,7 +338,8 @@ def main():
          '#include "g4r_runtime.h"', "#ifndef qmemcpy", "#define qmemcpy __builtin_memcpy", "#endif", ""]
     alltext = "\n".join(body) + "\n" + "\n".join(glob.values())
     blobs = sorted({int(x) for x in re.findall(r"g4r_blob(\d+)", alltext)})
-    o.extend("typedef struct { unsigned char b[%d]; } g4r_blob%d;" % (b, b) for b in blobs)
+    # 16-byte blobs are the same type as _OWORD, so struct copies between them compile
+    o.extend("typedef _OWORD g4r_blob16;" if b == 16 else "typedef struct { unsigned char b[%d]; } g4r_blob%d;" % (b, b) for b in blobs)
     o.extend(v for k, v in sorted(glob.items()) if k.startswith("imp_"))
     o.extend(v for k, v in sorted(glob.items()) if not k.startswith("imp_"))
     o.append("")
@@ -339,7 +347,10 @@ def main():
         o.append("%s;" % body[[i for i, l in enumerate(body) if re.match(r"^\S.* %s\(" % fn, l)][0]])
     o.append("")
     o.extend(body)
-    o.append("const void *g4_recovered_fn_target(uint32_t va)")
+    # optional 4th arg: name of the lookup function, so a second recovered file
+    # can be linked next to recovered_funcs.c
+    target = sys.argv[4] if len(sys.argv) > 4 else "g4_recovered_fn_target"
+    o.append("const void *%s(uint32_t va)" % target)
     o.append("{")
     o.append("  switch (va) {")
     for ea, fn in done:
