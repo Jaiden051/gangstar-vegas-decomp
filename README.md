@@ -7,8 +7,19 @@ Decompilation of **Gangstar Vegas v1.8.2f** (`libGangstar4.so`, `libgenerator.so
 Live progress tracker: https://jaiden051.github.io/gangstar-vegas-decomp/
 
 - **Build**: All 1,567 translation units compile with zero errors and link cleanly (`--no-undefined`) into 16 KB–aligned `libGangstar4.so` and `libgenerator.so`.
-- **On-Device Bring-Up (`armeabi-v7a`)**: Boots on hardware, completes all 32 loading steps (OBB mount, CRM/XML parsing, GLES2 shaders, textures, FreeType fonts, `gameswf::initialize`, Havok `.hkx` binary tagfile & physics, Vox soundpack/ambience/reverb data), saves profile data, and runs the ActionScript menu flow (`toMainMenu`) without crashing. The first GameSWF UI shapes now draw on screen; current work is getting menu text and contents to render.
+- **On-Device Bring-Up (`armeabi-v7a`)**: Boots on hardware, completes all 32 loading steps (OBB mount, CRM/XML parsing, GLES2 shaders, textures, FreeType fonts, `gameswf::initialize`, Havok `.hkx` binary tagfile & physics, Vox soundpack/ambience/reverb data), saves profile data, and runs the ActionScript menu flow (`toMainMenu`) without crashing. GameSWF menus now render on screen with FreeType text and bitmap fills (the age-gate screen draws fully); current work is button labels and the remaining ActionScript errors.
 - **Remaining Code**: ~110 stubbed functions/templates (zero shadowing real definitions) and an ongoing clean C++14 refactor pass.
+
+## Why decompile the x86 binary?
+
+The APK ships `libGangstar4.so` for both x86 and ARM32. The source here was decompiled from the **x86** build, even though the build target is ARM32:
+
+- **Cleaner decompiler output.** IDA's x86 Hex-Rays decompiler is its most mature. 32-bit ARM output is noisier: Thumb-2 code, literal pools, ARM/Thumb switching and register-based arguments.
+- **Arguments are easy to verify.** 32-bit x86 passes arguments on the stack, so the `mov [esp+N], reg` stores before each `call` show the true arguments. This is the main way dropped or shifted arguments get fixed (see [AGENTS.md](AGENTS.md)). On ARM the first four arguments go in `r0`–`r3`, which is harder to read when registers are reused.
+- **Same data layout.** Both builds are 32-bit little-endian with 4-byte pointers, so struct offsets, vtable layouts and the `.rodata`/data images carry over unchanged. That is why the port can `.incbin` the x86 data segments and keep using x86 addresses.
+- **The output is source, not a patched binary.** The C++ is recompiled for ARM32, so which CPU the original binary ran on matters less than how cleanly it decompiles.
+
+The cost is that the port still refers to code by x86 addresses (`kFnMap`, `lookup_fn_target`, relocation fixups). x86-specific behaviour, such as `setjmp` buffers and `__usercall` register arguments, has to be adapted by hand.
 
 ## Repository Layout
 
