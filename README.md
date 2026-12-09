@@ -7,7 +7,7 @@ Decompilation of **Gangstar Vegas v1.8.2f** (`libGangstar4.so`, `libgenerator.so
 Live progress tracker: https://jaiden051.github.io/gangstar-vegas-decomp/
 
 - **Build**: All 1,567 translation units compile with zero errors and link cleanly (`--no-undefined`) into 16 KB–aligned `libGangstar4.so` and `libgenerator.so`.
-- **On-Device Bring-Up (`armeabi-v7a`)**: Boots on hardware, completes all 32 loading steps (OBB mount, CRM/XML parsing, GLES2 shaders, textures, FreeType fonts, `gameswf::initialize`, Havok `.hkx` binary tagfile & physics), saves profile data, and runs a stable 30 FPS main loop with zero idle crashes. Current work is focused on GameSWF UI rendering and touch input.
+- **On-Device Bring-Up (`armeabi-v7a`)**: Boots on hardware, completes all 32 loading steps (OBB mount, CRM/XML parsing, GLES2 shaders, textures, FreeType fonts, `gameswf::initialize`, Havok `.hkx` binary tagfile & physics, Vox soundpack/ambience/reverb data), saves profile data, and runs the ActionScript menu flow (`toMainMenu`) without crashing. The first GameSWF UI shapes now draw on screen; current work is getting menu text and contents to render.
 - **Remaining Code**: ~110 stubbed functions/templates (zero shadowing real definitions) and an ongoing clean C++14 refactor pass.
 
 ## Repository Layout
