@@ -16,7 +16,6 @@ The first step is a working ARM32 Android build. The port still depends on the o
 | **2. Type recovery** | Replace raw offsets (`*((uint32_t *)self + 33)`) and opaque `Self` structs with real classes and named fields | Major subsystems use real structs; vtables are C++ virtual classes or C++-defined function tables |
 | **3. Remove the x86 data images** | Turn the `.incbin`'d x86 `.rodata`/RW images, `dword_XXXX` globals and `RelocatedDataInit` relocations into real C++ definitions | The build no longer needs `g4_rodata_image.bin` / `g4_rwdata_init.bin` or x86 virtual addresses |
 | **4. Clean C++** | Remove emulated stack frames (`_g4_sf[]`), zero-filling argument shims and `// G4_PTR32` narrowing | Code reads as normal C++ and makes no 32-bit assumptions |
-| **6. Other platforms** | arm64 Android, iOS, Switch, ... | Per-platform ports |
 
 Phases 2–4 are done on ARM32, one subsystem at a time, so every change can be tested on a device. Phase 1 doesn't need to be perfect before phase 2 starts: once gameplay is reachable, cleanup and crash fixing overlap.
 
