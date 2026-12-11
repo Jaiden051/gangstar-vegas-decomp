@@ -8,9 +8,23 @@ library list.
 ## Goal
 
 A decompilation of Gangstar Vegas v1.8.2f (`libGangstar4.so`, `libgenerator.so`, Java/JNI
-layers). The end goal is **clean, readable C++ source**. The current milestone is a working
-**ARM32 (`armeabi-v7a`) Android build**: it compiles and links, boots on a phone, and
-we are bringing up the GameSWF menus.
+layers). The end goal is **clean, readable C++ source** that can be used to modify the game
+and port it to many platforms.
+
+The current phase is a working **ARM32 (`armeabi-v7a`) Android build**: it compiles, links,
+boots on a phone and reaches the main menu. Next comes getting into gameplay. The full phase
+list is in the [README roadmap](README.md#roadmap):
+
+1. **ARM32 port** *(current)*: run on a phone until gameplay works without crashing.
+2. **Type recovery**: real classes and named fields instead of raw offsets and `Self` structs.
+3. **Remove the x86 data images**: turn `.incbin` images, `dword_XXXX` globals and relocations
+   into C++ definitions.
+4. **Clean C++**: remove `_g4_sf[]` frames, zero-filling shims and `G4_PTR32` narrowing.
+5. **Desktop 64-bit** (x86_64, with sanitizers), then 6. **other platforms**.
+
+Phases 2–4 happen on ARM32, one subsystem at a time, with the device build as the regression
+test. Don't start a later phase's work unless asked; do leave code easier for it (see
+Portability below).
 
 ## Hard rules
 
@@ -64,6 +78,20 @@ docs/                              status page (docs/status.js drives it)
   or raw `(*(T (**)(...))(*(uint32_t *)obj + off))(...)` casts.
 - **`// G4_PTR32`** marks pointer-to-`int` narrowing. It is valid on 32-bit targets and must be
   revisited for a 64-bit port.
+
+## Portability (future target)
+
+The cleaned-up source is meant to be ported later to other platforms: desktop x86_64, 64-bit
+Android, iOS, Nintendo Switch and others. 64-bit can't work until phases 2–3 are done, because
+8-byte pointers change every struct layout that the x86 images and raw offsets rely on. The
+porting itself is **out of scope for now**. Don't start it, but don't make it harder either:
+
+- Prefer real types over 32-bit tricks: pointers instead of `int`/`uint32_t` casts, and `float`
+  parameters instead of float bit patterns passed as integers.
+- Where a struct is understood, replace raw offsets (`*((uint32_t *)self + 33)`) with named fields.
+- Keep Android, JNI and `__android_log_print` code in `androidPort/`, not in game or engine code.
+- Mark any remaining 32-bit assumption with `// G4_PTR32`.
+- Don't add new dependencies on the x86 data images or x86 VAs beyond what the current port needs.
 
 ## The most common bug: dropped or shifted arguments
 

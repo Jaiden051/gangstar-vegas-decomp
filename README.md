@@ -1,6 +1,29 @@
 # Gangstar Vegas Decompilation (v1.8.2f)
 
-Decompilation of **Gangstar Vegas v1.8.2f** (`libGangstar4.so`, `libgenerator.so`, and Android Java/JNI layers), targeting `armeabi-v7a` Android builds.
+Decompilation of **Gangstar Vegas v1.8.2f** (`libGangstar4.so`, `libgenerator.so`, and Android Java/JNI layers), currently targeting `armeabi-v7a` Android builds.
+
+## Goal
+
+The end goal is **clean, readable C++ source** that can be used to modify the game and port it to many platforms (64-bit Android, desktop, iOS, Switch and others).
+
+The first step is a working ARM32 Android build. The port still depends on the original 32-bit memory layout, so ARM32 is the one target where the decompiled code can run today. Once ARM32 runs, it is the reference build: each cleanup step is checked by confirming the game still boots and plays the same.
+
+## Roadmap
+
+| Phase | Goal | Done when |
+|---|---|---|
+| **1. ARM32 port** *(current)* | Compile, link and run on an `armeabi-v7a` phone | Boots, menus work, loads into gameplay (drive, shoot, save) and runs for several minutes without crashing |
+| **2. Type recovery** | Replace raw offsets (`*((uint32_t *)self + 33)`) and opaque `Self` structs with real classes and named fields | Major subsystems use real structs; vtables are C++ virtual classes or C++-defined function tables |
+| **3. Remove the x86 data images** | Turn the `.incbin`'d x86 `.rodata`/RW images, `dword_XXXX` globals and `RelocatedDataInit` relocations into real C++ definitions | The build no longer needs `g4_rodata_image.bin` / `g4_rwdata_init.bin` or x86 virtual addresses |
+| **4. Clean C++** | Remove emulated stack frames (`_g4_sf[]`), zero-filling argument shims and `// G4_PTR32` narrowing | Code reads as normal C++ and makes no 32-bit assumptions |
+| **5. Desktop 64-bit** | First 64-bit target: Linux/Windows x86_64 | Runs clean under AddressSanitizer/UBSan |
+| **6. Other platforms** | arm64 Android, iOS, Switch, ... | Per-platform ports |
+
+Phases 2–4 are done on ARM32, one subsystem at a time, so every change can be tested on a device. Phase 1 doesn't need to be perfect before phase 2 starts: once gameplay is reachable, cleanup and crash fixing overlap.
+
+**Why 64-bit has to wait:** on 64-bit, pointers grow from 4 to 8 bytes, so every struct that contains a pointer changes layout. The x86 data images, raw offsets and relocation tables can't survive that change. They have to be replaced first (phases 2–3).
+
+**Middleware:** Havok, Glitch, vox and gameswf are licensed third-party libraries. Ports to some platforms, or a public release, may need open replacements (for example Jolt/Bullet for physics, miniaudio/OpenAL for audio).
 
 ## Status
 
@@ -60,4 +83,4 @@ cmake --build build-armv7
 
 Outputs: `build-armv7/libGangstar4.so` and `build-armv7/libgenerator.so`.
 
-Lines tagged `// G4_PTR32` narrow a pointer to `int`. They are valid on the 32-bit target and mark known points to update for any future 64-bit port.
+Lines tagged `// G4_PTR32` narrow a pointer to `int`. They are valid on the 32-bit target and mark known points to update for the 64-bit port (see [Roadmap](#roadmap)).
