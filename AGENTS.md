@@ -20,7 +20,6 @@ list is in the [README roadmap](README.md#roadmap):
 3. **Remove the x86 data images**: turn `.incbin` images, `dword_XXXX` globals and relocations
    into C++ definitions.
 4. **Clean C++**: remove `_g4_sf[]` frames, zero-filling shims and `G4_PTR32` narrowing.
-5. **Desktop 64-bit** (x86_64, with sanitizers), then 6. **other platforms**.
 
 Phases 2–4 happen on ARM32, one subsystem at a time, with the device build as the regression
 test. Don't start a later phase's work unless asked; do leave code easier for it (see
