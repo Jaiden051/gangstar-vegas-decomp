@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpSimpleS.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_1772230(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkpSimpleShapePhantom::CollisionDetail::staticClass  (binary VA: 0x172cc50)
 // Original: hkpSimpleShapePhantom::CollisionDetail::staticClass
@@ -155,143 +160,8 @@ LABEL_7:
 // ----------------------------------------------------------------------------
 int * hkpSimpleShapePhantom::setPositionAndLinearCast(hkpPhantom::Self *a1, float *a2, float *a3, int a4, int a5, const hkAabb::Self *a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, unsigned int a36, float a37, float a38, float a39, int a40, float a41, int a42)
 {
-  uint32_t *v42;
-  unsigned int v43; // xmm3_4
-  float v44; // xmm1_4
-  float v45; // xmm4_4
-  int v46;
-  int *v47;
-  float v48; // xmm0_4
-  int v49;
-  int v50;
-  int v51; // xmm5_4
-  __m128i v52;
-  int v53;
-  float v54; // xmm2_4
-  float v55; // xmm1_4
-  int v56; // xmm0_4
-  int v57;
-  int v58;
-  int *result;
-  int v60;
-  int v61;
-  int v70;
-  int v71;
-  int v72;
-  typedef int _g4_t_v62;
-  typedef int _g4_t_v63;
-  typedef int _g4_t_v64;
-  typedef int _g4_t_v65;
-  typedef int _g4_t_v66;
-  typedef int _g4_t_v67;
-  typedef uint8_t _g4_t_v68[156];
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (0u + sizeof(_g4_t_v62)) > _g4_s0 ? (0u + sizeof(_g4_t_v62)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v63)) > _g4_s1 ? (4u + sizeof(_g4_t_v63)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v64)) > _g4_s2 ? (8u + sizeof(_g4_t_v64)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v65)) > _g4_s3 ? (12u + sizeof(_g4_t_v65)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v66)) > _g4_s4 ? (16u + sizeof(_g4_t_v66)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v67)) > _g4_s5 ? (20u + sizeof(_g4_t_v67)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v68)) > _g4_s6 ? (32u + sizeof(_g4_t_v68)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 0u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 4u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 8u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 12u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 16u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 20u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 32u);
-
-  v42 = *((uint32_t **)a1 + 4);
-  *((float *)a1 + 52) = *a2;
-  *((float *)a1 + 53) = a2[1];
-  *((float *)a1 + 54) = a2[2];
-  *((float *)a1 + 55) = a2[3];
-  G4_VCALL<void>(v42, 24, (char *)a1 + 160, (float)(0.5 * *(float *)(*(uint32_t *)(*((uint32_t *)a1 + 2) + 112) + 12)) + a3[5], v68, v62, v63, v64, v65, v66, v67, v68, *v42);
-  *(float *)&v43 = *a3 - *a2;
-  v44 = a3[2] - a2[2];
-  v45 = a3[3] - a2[3];
-  *(float *)&v70 = a3[1] - a2[1];
-  hkpPhantom::updateBroadPhase(a1, a6);
-  v46 = *((uint32_t *)a1 + 2);
-  a40 = 872415232;
-  a18 = 0;
-  v47 = *(int **)(v46 + 112);
-  a16 = *v47;
-  a17 = v47[1];
-  a18 = v47[2];
-  a20 = v47[4];
-  a21 = v47[5];
-  a22 = v47[6];
-  a24 = v47[8];
-  a25 = v47[9];
-  a26 = v47[10];
-  a27 = v47[11];
-  a28 = v47[12];
-  a29 = v47[13];
-  a30 = v47[14];
-  a31 = v47[15];
-  a32 = v47[16];
-g4_m128_raw(v52) = v43;
-  a33 = v47[17];
-  a34 = v47[18];
-  v48 = 0.0;
-  v49 = v47[19];
-  a36 = v43;
-  v50 = v47[28];
-  a37 = *(float *)&v70;
-  a42 = v50;
-  a35 = v49;
-  a38 = v44;
-  v51 = *(uint32_t *)(v70 + 20);
-  a39 = v45;
-  *(float *)g4_m128_ptr<int32_t>(v52) = (float)((float)(*(float *)&v43 * *(float *)&v43) + (float)(a37 * a37)) + (float)(a38 * a38);
-  if ( *(float *)g4_m128_ptr<int32_t>(v52) > 0.0 )
-  {
-    v53 = ((_mm_cvtsi128_si32(v52) + 2139095040) >> 31) & (1597463174 - (_mm_cvtsi128_si32(v52) >> 1));
-    v54 = (float)(*(float *)&v53 * 1.5)
-        - (float)((float)((float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v52)) * *(float *)&v53)
-                * (float)(*(float *)&v53 * *(float *)&v53));
-    v55 = (float)(v54 * 1.5) - (float)((float)((float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v52)) * v54) * (float)(v54 * v54));
-    v48 = (float)((float)(1.5 * v55)
-                - (float)((float)((float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v52)) * v55) * (float)(v55 * v55)))
-        * *(float *)g4_m128_ptr<int32_t>(v52);
-  }
-  a41 = v48;
-  v56 = *(uint32_t *)(v70 + 16);
-  v57 = *(uint32_t *)(v46 + 120);
-  a19 = v51;
-  v72 = v57;
-  a40 = v56;
-  v58 = *((uint32_t *)a1 + 85) - 1;
-  result = &a16;
-  if ( v58 >= 0 )
-  {
-    v71 = *((uint32_t *)a1 + 85) - 1;
-    v60 = 4 * v58;
-    do
-    {
-      v61 = *(uint32_t *)(*((uint32_t *)a1 + 84) + v60);
-      v60 -= 4;
-      result = (int *)(*(int (**)(char *, int, int *, int *))(v72
-                                                                    + 20
-                                                                    * *(uint8_t *)(*(uint8_t *)(*(uint32_t *)v61 + 8)
-                                                                                         + v72
-                                                                                         + 35
-                                                                                         * *(uint8_t *)(*((uint32_t *)a1 + 4) + 8)
-                                                                                         + 416)
-                                                                    + 2880))(
-                        (char *)a1 + 16,
-                        v61,
-                        &a16,
-                        &a16);
-      --v71;
-    }
-    while ( v71 != -1 );
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1772230)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------

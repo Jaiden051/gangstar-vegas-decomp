@@ -1,6 +1,19 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU08_NavMeshAndPlayerProfile.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_6e6780(void);
+void g4r_6ed660(void);
+void g4r_6edb30(void);
+void g4r_6ede80(void);
+void g4r_6f1120(void);
+void g4r_6f1470(void);
+void g4r_6f88b0(void);
+void g4r_6f8e30(void);
+void g4r_6fa330(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: sub_6D3C20  (binary VA: 0x6d3c20)
 // Original: sub_6D3C20
@@ -10104,7 +10117,7 @@ int sub_6E2450(int a1, int **a2)
     v10 = *(uint32_t *)v104[0];
     v109 = v95;
     v108 = v104[0];
-    (*(void (**)(uint32_t *))(v10 + 20))(v106);
+    (*(void (**)(uint32_t *, int, int))(v10 + 20))(v106, (int)(uintptr_t)(v104[0]), (int)(uintptr_t)(v95));
     v99 = (volatile int32_t *)v106[0];
     if ( v106[0] != 0 )
     {
@@ -13180,175 +13193,8 @@ bool sub_6E6720(int a1)
 // ----------------------------------------------------------------------------
 int sub_6E6780(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int (**a8)(int), int a9, int a10, int a11, int a12, int a13, int a14, int a15, int (**a16)(int), int a17, int a18, int a19, int a20, int a21)
 {
-  int v21;
-  int v22;
-  uint8_t *v23;
-  int v24;
-  int v25;
-  int *v27;
-  int v28;
-  int *v29;
-  int v30;
-  int v31;
-  int v47;
-  uint8_t v48;
-  uint8_t v49;
-  char v50;
-  int v51;
-  int v52;
-  int v53;
-  int v54;
-  int v55;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef int _g4_t_v44;
-  typedef int _g4_t_v45;
-  typedef uint32_t _g4_t_v46[15];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (4u + sizeof(_g4_t_v32)) > _g4_s0 ? (4u + sizeof(_g4_t_v32)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v33)) > _g4_s1 ? (8u + sizeof(_g4_t_v33)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v34)) > _g4_s2 ? (12u + sizeof(_g4_t_v34)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v35)) > _g4_s3 ? (16u + sizeof(_g4_t_v35)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v36)) > _g4_s4 ? (20u + sizeof(_g4_t_v36)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v37)) > _g4_s5 ? (24u + sizeof(_g4_t_v37)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v38)) > _g4_s6 ? (32u + sizeof(_g4_t_v38)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v39)) > _g4_s7 ? (36u + sizeof(_g4_t_v39)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v40)) > _g4_s8 ? (40u + sizeof(_g4_t_v40)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v41)) > _g4_s9 ? (44u + sizeof(_g4_t_v41)) : _g4_s9,
-    _g4_s11 = (48u + sizeof(_g4_t_v42)) > _g4_s10 ? (48u + sizeof(_g4_t_v42)) : _g4_s10,
-    _g4_s12 = (52u + sizeof(_g4_t_v43)) > _g4_s11 ? (52u + sizeof(_g4_t_v43)) : _g4_s11,
-    _g4_s13 = (56u + sizeof(_g4_t_v44)) > _g4_s12 ? (56u + sizeof(_g4_t_v44)) : _g4_s12,
-    _g4_s14 = (60u + sizeof(_g4_t_v45)) > _g4_s13 ? (60u + sizeof(_g4_t_v45)) : _g4_s13,
-    _g4_s15 = (64u + sizeof(_g4_t_v46)) > _g4_s14 ? (64u + sizeof(_g4_t_v46)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 4u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 8u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 12u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 16u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 20u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 24u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 32u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 36u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 40u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 44u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 48u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 52u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 56u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 60u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 64u);
-
-  sub_C21360(v46, a2, 0);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(v46);
-  v21 = G4_VCALL<int>(a2, 36, v32, v33, v34, v35, v36, v37, v46, v38, v39, v40, v41, v42, v43, v44, v45, v46[0], v46[1], v46[2], v46[3], v46[4], v46[5], v46[6], v46[7], v46[8], v46[9], v46[10], v46[11]);
-  v22 = 0;
-  if ( v21 > 0 )
-  {
-    v23 = *(uint8_t **)(a1 + 4);
-    a8 = (int (**)(int))(uintptr_t)(&off_2058860);
-    v22 = 1;
-    if ( v23 != nullptr )
-    {
-      while ( v23[4] != 0 )
-      {
-        v53 = G4_VCALL<int>(v23, 24);
-        ((void (*)(int (***)(int), uint32_t))a8[2])(&a8, *(uint32_t *)(a1 + 4));
-        v47 = (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 4) + 24))(*(uint32_t *)(a1 + 4));
-        (*(void (**)(uint32_t, int, int))(**(uint32_t **)(a1 + 4) + 20))(*(uint32_t *)(a1 + 4), v53 - v47, 1);
-        v24 = a8[4]((int)(uintptr_t)(&a8));
-        v22 = v47 - v53;
-        if ( v24 != v47 - v53 )
-        {
-          v22 = 1;
-          break;
-        }
-        if ( a9 == 1296649812 )
-        {
-          a16 = (int (**)(int))(uintptr_t)(&off_20588E0);
-          LOBYTE(v25) = sub_6E4750(a1, (int)(uintptr_t)(&a16));
-          v22 = v25;
-          if ( (uint8_t)v25 != 0 && byte_20DDDF7 != 0 && a19 == 0 )
-          {
-            v54 = a20;
-            if ( byte_20D3C30 == 0 )
-            {
-              v49 = v25;
-              v30 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30);
-              v22 = v49;
-              if ( v30 != 0 )
-              {
-                sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
-                _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3C30);
-                __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
-                v22 = v49;
-              }
-            }
-            v27 = nullptr;
-            if ( byte_20D3C44 == 0 )
-              v27 = (int *)(&dword_20D3C40);
-            *(uint32_t *)v27[11] = v54;
-          }
-        }
-        else
-        {
-          if ( a9 != 1381323587 )
-          {
-            LOBYTE(v22) = a9 == 1162757208;
-            break;
-          }
-          a16 = (int (**)(int))(uintptr_t)(&off_2058A88);
-          LOBYTE(v28) = sub_6E4750(a1, (int)(uintptr_t)(&a16));
-          v22 = v28;
-          if ( (uint8_t)v28 != 0 && byte_20DDDF7 != 0 )
-          {
-            v55 = a21;
-            v52 = a20;
-            v51 = a19;
-            if ( byte_20D3C30 == 0 )
-            {
-              v50 = v28;
-              v31 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30);
-              LOBYTE(v22) = v50;
-              if ( v31 != 0 )
-              {
-                sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
-                _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3C30);
-                __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
-                LOBYTE(v22) = v50;
-              }
-            }
-            v29 = nullptr;
-            v48 = v22;
-            if ( byte_20D3C44 == 0 )
-              v29 = (int *)(&dword_20D3C40);
-            sub_641B10((int)(uintptr_t)(v29), v51, v52, v55);
-            v22 = v48;
-          }
-        }
-        a16 = (int (**)(int))(uintptr_t)(&off_2058860);
-        if ( (uint8_t)v22 != 0 )
-        {
-          v23 = *(uint8_t **)(a1 + 4);
-          if ( v23 != nullptr )
-            continue;
-        }
-        break;
-      }
-    }
-    *(uint32_t *)(a1 + 4) = 0;
-  }
-  return v22;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_6e6780)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -15872,8 +15718,7 @@ int sub_6EB5F0(long double a1, int a2, Json::Value::Self *a3, int a4)
       if ( Json::Value::type(v37) == 3 )
       {
         v38 = (Json::Value::Self *)Json::Value::opIndex(a3, (const char *)(uintptr_t)off_20BAF44[0]);
-        Json::Value::asDouble(v38);
-        *(double *)(a4 + 44) = a1;
+        *(double *)(a4 + 44) = Json::Value::asDouble(v38);
       }
     }
     if ( (uint8_t)Json::Value::isMember(a3, (char *)(uintptr_t)off_20BAF2C[0]) != 0 )
@@ -16905,203 +16750,8 @@ int sub_6ED400(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_6ED660(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, int (**a32)(int), int a33, int a34, char a35, int a36, int a37, int a38, int a39, int a40, int a41, int a42, int a43, int a44, int a45, int a46, int a47, int a48, int a49, int a50, char a51)
 {
-  uint8_t STACK[512] = {0};
-  int *v51;
-  unsigned int v52;
-  char *v53;
-  __m128i *v54;
-  unsigned int v55;
-  unsigned int v56;
-  unsigned int v57;
-  unsigned int *v58;
-  __m128i *v59;
-  unsigned int v60;
-  unsigned int v61;
-  unsigned int *v62;
-  __m128i *v63;
-  unsigned int v64;
-  unsigned int i;
-  unsigned int v66;
-  uint8_t *v67;
-  int *v69;
-  uint8_t v70[332];
-  int v71;
-  int v72;
-  int v73;
-  int v74;
-  unsigned int v75;
-  unsigned int v76;
-  unsigned int v77;
-  int v78;
-
-  sub_C21360(v70, a2, 0);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(v70);
-  if ( G4_VCALL<int>(a2, 36) <= 0 )
-    goto LABEL_38;
-  if ( byte_20D2C40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2C40) != 0 )
-  {
-    sub_7A0040(&dword_20D2C60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2C40);
-    __cxa_atexit((void (*)(void *))sub_7AE4A0, &dword_20D2C60, &unk_20D1280);
-  }
-  v51 = nullptr;
-  if ( byte_20D2C64 == 0 )
-    v51 = (int *)(&dword_20D2C60);
-  sub_788360(v51);
-  v52 = 4;
-  STACK[0x11C] = 0xFFFFFFFF;
-  if ( (unsigned int)(&a51 + 1 - (&a35 + 1)) <= 4 )
-    v52 = &a51 + 1 - (&a35 + 1);
-  a32 = (int (**)(int))(uintptr_t)(&off_2058A48);
-  STACK[0x120] = 0xFFFFFFFF;
-  STACK[0x124] = 0;
-  STACK[0x128] = 0;
-  LOBYTE(STACK[0x12C]) = 0;
-  if ( v52 != 0 )
-  {
-    v53 = &a35;
-    do
-      *v53++ = 0;
-    while ( (unsigned int)(uintptr_t)(uintptr_t)(&v53[212 - (uint32_t)(uintptr_t)(&STACK[0x170])]) < v52 );
-    if ( &a51 + 1 - (&a35 + 1) == v52 )
-      goto LABEL_16;
-  }
-  else
-  {
-    v53 = &a35;
-  }
-  v75 = &a51 - (&a35 + 1) + 1 - v52;
-  v72 = 16 * (v75 >> 4);
-  if ( v72 == 0 )
-    goto LABEL_54;
-  v54 = (__m128i *)(&a35 + v52);
-  v55 = 0;
-  do
-  {
-    ++v55;
-    *v54++ = g4_m128_from<__m128i>(0LL);
-  }
-  while ( v55 < v75 >> 4 );
-  v53 += v72;
-  if ( v75 != v72 )
-  {
-LABEL_54:
-    do
-      *v53++ = 0;
-    while ( v53 != &a51 );
-  }
-LABEL_16:
-  v56 = 4;
-  if ( (unsigned int)((char *)&STACK[0x11D] - (&a51 + 1)) <= 4 )
-    v56 = (char *)&STACK[0x11D] - (&a51 + 1);
-  if ( v56 == 0 )
-  {
-    v58 = (unsigned int *)&a51;
-    goto LABEL_22;
-  }
-  v57 = 0;
-  v58 = (unsigned int *)&a51;
-  do
-  {
-    ++v57;
-    *(uint8_t *)v58 = 0;
-    v58 = (unsigned int *)((char *)v58 + 1);
-  }
-  while ( v56 > v57 );
-  if ( (char *)&STACK[0x11D] - (&a51 + 1) != v56 )
-  {
-LABEL_22:
-    v76 = (char *)&STACK[0x11C] - (&a51 + 1) + 1 - v56;
-    v73 = 16 * (v76 >> 4);
-    if ( v73 == 0 )
-      goto LABEL_55;
-    v59 = (__m128i *)(&a51 + v56);
-    v60 = 0;
-    do
-    {
-      ++v60;
-      *v59++ = g4_m128_from<__m128i>(0LL);
-    }
-    while ( v60 < v76 >> 4 );
-    v58 = (unsigned int *)((char *)v58 + v73);
-    if ( v76 != v73 )
-    {
-LABEL_55:
-      do
-      {
-        *(uint8_t *)v58 = 0;
-        v58 = (unsigned int *)((char *)v58 + 1);
-      }
-      while ( v58 != (unsigned int *)(uintptr_t)(&STACK[0x11C]) );
-    }
-  }
-  v61 = 0;
-  v62 = (unsigned int *)(&STACK[0x12D]);
-  do
-  {
-    ++v61;
-    *(uint8_t *)v62 = 0;
-    v62 = (unsigned int *)((char *)v62 + 1);
-  }
-  while ( v61 < 3 );
-  v77 = (char *)&STACK[0x16D] - (char *)&STACK[0x12E] - 2;
-  v74 = 16 * (v77 >> 4);
-  if ( v74 == 0 )
-    goto LABEL_56;
-  v63 = (__m128i *)&STACK[0x130];
-  v64 = 0;
-  do
-  {
-    ++v64;
-    *v63++ = g4_m128_from<__m128i>(0LL);
-  }
-  while ( v64 < v77 >> 4 );
-  v62 = (unsigned int *)((char *)v62 + v74);
-  if ( v77 != v74 )
-  {
-LABEL_56:
-    do
-    {
-      *(uint8_t *)v62 = 0;
-      v62 = (unsigned int *)((char *)v62 + 1);
-    }
-    while ( v62 != (unsigned int *)(uintptr_t)(&STACK[0x16D]) );
-  }
-  for ( i = 0; i < 4; ++i )
-  {
-    v66 = i;
-    *((__m128i *)&a16 + v66) = g4_m128_from<__m128i>(0LL);
-  }
-  while ( 1 )
-  {
-    v67 = *(uint8_t **)(a1 + 4);
-    if ( v67 == nullptr )
-      break;
-    if ( v67[4] == 0 )
-      break;
-    v78 = (*(int (**)(uint32_t))(*(uint32_t *)v67 + 24))(*(uint32_t *)(a1 + 4));
-    ((void (*)(int (***)(int), uint32_t))a32[2])(&a32, *(uint32_t *)(a1 + 4));
-    v71 = (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 4) + 24))(*(uint32_t *)(a1 + 4));
-    (*(void (**)(uint32_t, int, int))(**(uint32_t **)(a1 + 4) + 20))(*(uint32_t *)(a1 + 4), v78 - v71, 1);
-    if ( a32[4]((int)(uintptr_t)(&a32)) != v71 - v78 )
-      break;
-    if ( sub_6E4750(a1, (int)(uintptr_t)(&a32)) && a33 == 1398163284 )
-    {
-      if ( byte_20D2C40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2C40) != 0 )
-      {
-        sub_7A0040(&dword_20D2C60);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2C40);
-        __cxa_atexit((void (*)(void *))sub_7AE4A0, &dword_20D2C60, &unk_20D1280);
-      }
-      v69 = nullptr;
-      if ( byte_20D2C64 == 0 )
-        v69 = (int *)(&dword_20D2C60);
-      sub_789210((int)(uintptr_t)(v69), &a35);
-    }
-  }
-LABEL_38:
-  *(uint32_t *)(a1 + 4) = 0;
-  return 0;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_6ed660)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -17110,81 +16760,8 @@ LABEL_38:
 // ----------------------------------------------------------------------------
 int sub_6EDB30(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int (**a8)(int), int a9, int a10, int a11, int a12)
 {
-  unsigned int v12;
-  unsigned int v13;
-  uint8_t *v14;
-  int *v16;
-  int v24;
-  int v25;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef uint32_t _g4_t_v23[27];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (4u + sizeof(_g4_t_v17)) > _g4_s0 ? (4u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v18)) > _g4_s1 ? (8u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v19)) > _g4_s2 ? (12u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v20)) > _g4_s3 ? (16u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v21)) > _g4_s4 ? (20u + sizeof(_g4_t_v21)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v22)) > _g4_s5 ? (28u + sizeof(_g4_t_v22)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v23)) > _g4_s6 ? (32u + sizeof(_g4_t_v23)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 4u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 8u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 12u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 16u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 20u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 28u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 32u);
-
-  sub_C21360(v23, a2, 0);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(v23);
-  if ( G4_VCALL<int>(a2, 36, v17, v18, v19, v20, v21, v23, v22, v23[0], v23[1], v23[2], v23[3], v23[4], v23[5], v23[6], v23[7], v23[8], v23[9], v23[10], v23[11], v23[12], v23[13], v23[14], v23[15], v23[16], v23[17], v23[18], v23[19], v23[20], v23[21], v23[22], v23[23]) > 0 )
-  {
-    a8 = (int (**)(int))(uintptr_t)(&off_2058A68);
-    v12 = 0;
-    a11 = -1;
-    do
-    {
-      v13 = v12++;
-      *((__m128i *)&a12 + v13) = g4_m128_from<__m128i>(0LL);
-    }
-    while ( v12 < 4 );
-    while ( 1 )
-    {
-      v14 = *(uint8_t **)(a1 + 4);
-      if ( v14 == nullptr )
-        break;
-      if ( v14[4] == 0 )
-        break;
-      v25 = (*(int (**)(uint32_t))(*(uint32_t *)v14 + 24))(*(uint32_t *)(a1 + 4));
-      ((void (*)(int (***)(int), uint32_t))a8[2])(&a8, *(uint32_t *)(a1 + 4));
-      v24 = (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 4) + 24))(*(uint32_t *)(a1 + 4));
-      (*(void (**)(uint32_t, int, int))(**(uint32_t **)(a1 + 4) + 20))(*(uint32_t *)(a1 + 4), v25 - v24, 1);
-      if ( a8[4]((int)(uintptr_t)(&a8)) != v24 - v25 )
-        break;
-      if ( sub_6E4750(a1, (int)(uintptr_t)(&a8)) && a9 == 1397183576 )
-      {
-        if ( byte_20D2C40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2C40) != 0 )
-        {
-          sub_7A0040(&dword_20D2C60);
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2C40);
-          __cxa_atexit((void (*)(void *))sub_7AE4A0, &dword_20D2C60, &unk_20D1280);
-        }
-        v16 = nullptr;
-        if ( byte_20D2C64 == 0 )
-          v16 = (int *)(&dword_20D2C60);
-        sub_7894D0(v16, &a11);
-      }
-    }
-  }
-  *(uint32_t *)(a1 + 4) = 0;
-  return 0;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_6edb30)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -17269,88 +16846,8 @@ int sub_6EDE30(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_6EDE80(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int (**a8)(int), int a9, int a10, int a11, int a12)
 {
-  uint8_t *v13;
-  int v15;
-  int v16;
-  int *v17;
-  int v18;
-  int v27;
-  int v28;
-  int v29;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef uint32_t _g4_t_v25[14];
-  typedef int _g4_t_v26;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v19)) > _g4_s0 ? (4u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v20)) > _g4_s1 ? (8u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v21)) > _g4_s2 ? (12u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v22)) > _g4_s3 ? (16u + sizeof(_g4_t_v22)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v23)) > _g4_s4 ? (20u + sizeof(_g4_t_v23)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v24)) > _g4_s5 ? (28u + sizeof(_g4_t_v24)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v25)) > _g4_s6 ? (32u + sizeof(_g4_t_v25)) : _g4_s6,
-    _g4_s8 = (88u + sizeof(_g4_t_v26)) > _g4_s7 ? (88u + sizeof(_g4_t_v26)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 4u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 8u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 16u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 20u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 28u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 32u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 88u);
-
-  sub_C21360(v25, a2, 0);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(v25);
-  if ( G4_VCALL<int>(a2, 36, v19, v20, v21, v22, v23, v25, v24, v25[0], v25[1], v25[2], v25[3], v25[4], v25[5], v25[6], v25[7], v25[8], v25[9], v25[10], v25[11]) > 0 )
-  {
-    a8 = (int (**)(int))(uintptr_t)(&off_20588E0);
-    while ( 1 )
-    {
-      v13 = *(uint8_t **)(a1 + 4);
-      if ( v13 == nullptr )
-        break;
-      if ( v13[4] == 0 )
-        break;
-      v29 = (*(int (**)(uint32_t))(*(uint32_t *)v13 + 24))(*(uint32_t *)(a1 + 4));
-      ((void (*)(int (***)(int), uint32_t))a8[2])(&a8, *(uint32_t *)(a1 + 4));
-      v27 = (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 4) + 24))(*(uint32_t *)(a1 + 4));
-      (*(void (**)(uint32_t, int, int))(**(uint32_t **)(a1 + 4) + 20))(*(uint32_t *)(a1 + 4), v29 - v27, 1);
-      if ( a8[4]((int)(uintptr_t)(&a8)) != v27 - v29 )
-        break;
-      if ( sub_6E4750(a1, (int)(uintptr_t)(&a8)) && a9 == 1179800653 )
-      {
-        v15 = a12;
-        v16 = a11;
-        if ( byte_20D2C40 == 0 )
-        {
-          v28 = a12;
-          v18 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2C40);
-          v15 = v28;
-          if ( v18 != 0 )
-          {
-            sub_7A0040(&dword_20D2C60);
-            _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2C40);
-            __cxa_atexit((void (*)(void *))sub_7AE4A0, &dword_20D2C60, &unk_20D1280);
-            v15 = v28;
-          }
-        }
-        v17 = nullptr;
-        v26 = v15;
-        if ( byte_20D2C64 == 0 )
-          v17 = (int *)(&dword_20D2C60);
-        sub_7A8FD0(v17, v16, v26);
-      }
-    }
-  }
-  *(uint32_t *)(a1 + 4) = 0;
-  return 0;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_6ede80)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -19067,72 +18564,8 @@ int sub_6F1010(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int sub_6F1120(int a1, int a2, int a3, int a4, int a5, int a6, const char *a7, int (**a8)(int), int a9, int a10, int a11)
 {
-  int v11;
-  uint8_t v26;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef uint32_t _g4_t_v25[4];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v13)) > _g4_s0 ? (4u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v14)) > _g4_s1 ? (8u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v15)) > _g4_s2 ? (12u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v16)) > _g4_s3 ? (16u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v17)) > _g4_s4 ? (20u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v18)) > _g4_s5 ? (32u + sizeof(_g4_t_v18)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v19)) > _g4_s6 ? (36u + sizeof(_g4_t_v19)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v20)) > _g4_s7 ? (40u + sizeof(_g4_t_v20)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v21)) > _g4_s8 ? (48u + sizeof(_g4_t_v21)) : _g4_s8,
-    _g4_s10 = (52u + sizeof(_g4_t_v22)) > _g4_s9 ? (52u + sizeof(_g4_t_v22)) : _g4_s9,
-    _g4_s11 = (56u + sizeof(_g4_t_v23)) > _g4_s10 ? (56u + sizeof(_g4_t_v23)) : _g4_s10,
-    _g4_s12 = (60u + sizeof(_g4_t_v24)) > _g4_s11 ? (60u + sizeof(_g4_t_v24)) : _g4_s11,
-    _g4_s13 = (64u + sizeof(_g4_t_v25)) > _g4_s12 ? (64u + sizeof(_g4_t_v25)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 16u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 20u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 32u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 36u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 40u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 48u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 52u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 56u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 60u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 64u);
-
-  sub_C21360(v25, a2, 0);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(v25);
-  if ( G4_VCALL<int>(a2, 36, v13, v14, v15, v16, v17, v25, &dword_213B814, v18, v19, v20, &dword_213B814, v21, v22, v23, v24, v25[0], v25[1], v25[2], v25[3]) > 0 )
-  {
-    v11 = *(uint32_t *)(a1 + 4);
-    if ( v11 != 0 && *(uint8_t *)(v11 + 4) != 0 && (uint8_t)sub_6D7490(a1, 1297368148) != 0 )
-    {
-      a11 = a3;
-      a8 = (int (**)(int))(uintptr_t)(&off_2058900);
-      if ( sub_6E4750(a1, (int)(uintptr_t)(&a8)) )
-        g4_std::string::assign_str(&a7, &a11);
-      a8 = (int (**)(int))(uintptr_t)(&off_2058900);
-      g4_std::string::Destroy(&a11);
-      a8 = (int (**)(int))(uintptr_t)(&off_2058860);
-    }
-  }
-  *(uint32_t *)(a1 + 4) = 0;
-  v26 = sub_6F0360(&a7, a3);
-  g4_std::string::Destroy(&a7);
-  return v26;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_6f1120)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -19229,32 +18662,8 @@ int sub_6F1240(int a1, char *a2, int a3)
 // ----------------------------------------------------------------------------
 int sub_6F1470(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10)
 {
-  int result;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-
-  result = G4_VCALL<int>(a1, 32, v14, v15, v16, v17, v18, v19, a3, v20, v21, v22, v23);
-  if ( (a2 & result) != 0 )
-  {
-    v13 = *(uint32_t *)a1;
-    a8 = 0;
-    a9 = 0;
-    a10 = a6;
-    a7 = -2130739072;
-    if ( (*(uint8_t (**)(int))(v13 + 64))(a1) != 0 )
-      a7 = -2130771968;
-    return (int)(uintptr_t)(sub_6DDF30(a1, (float *)&a8, &a7));
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_6f1470)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -23808,109 +23217,8 @@ LABEL_4:
 // ----------------------------------------------------------------------------
 int sub_6F88B0(uint32_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, char *a8, char *a9, char *a10)
 {
-  bool v10;
-  uint8_t v11;
-  char v12; // di
-  int v13;
-  char *v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-
-  v10 = G4_VCALL<uint8_t>(a1, 36, 32, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, 0, 0, 0, v31) == 0;
-  v11 = *(uint8_t *)a1[10];
-  if ( v10 )
-    v32 = v11 & 0xF;
-  else
-    v32 = v11 >> 4;
-  a4 = 0;
-  if ( v32 != 0 )
-  {
-    v12 = 0;
-    do
-    {
-      v10 = G4_VCALL<uint8_t>(a1, 36, 32) == 0;
-      v13 = a1[10];
-      if ( v10 )
-      {
-        if ( (((int)*(uint16_t *)(v13 + 4) >> v12) & 1) != 0 )
-        {
-LABEL_9:
-          if ( a9 == a10 )
-          {
-            g4_std::vector_int_id_9b8903::M_insert_aux((int)(uintptr_t)(&a8), a9, &a4);
-          }
-          else
-          {
-            v14 = nullptr;
-            if ( a9 != nullptr )
-            {
-              *(uint32_t *)a9 = a4;
-              v14 = a9;
-            }
-            a9 = v14 + 4;
-          }
-        }
-      }
-      else if ( (((int)*(uint16_t *)(v13 + 6) >> v12) & 1) != 0 )
-      {
-        goto LABEL_9;
-      }
-      v12 = ++a4;
-    }
-    while ( a4 < v32 );
-  }
-  v15 = 0;
-  if ( a9 != a8 )
-  {
-    v16 = 1;
-    v17 = (a9 - a8) >> 2;
-    v33 = 0;
-    if ( v17 > 0 )
-    {
-      v18 = 0;
-      if ( a2 > *(uint32_t *)a8 )
-      {
-        while ( 1 )
-        {
-          v16 = v18 + 1;
-          if ( v18 + 1 == v17 || *(uint32_t *)&a8[4 * v16] >= a2 )
-            break;
-          ++v18;
-        }
-        v33 = v18;
-      }
-    }
-    v19 = v17 - 1;
-    if ( v19 <= v33 )
-    {
-      v15 = *(uint32_t *)&a8[4 * v19];
-    }
-    else
-    {
-      v15 = *(uint32_t *)&a8[4 * v16];
-      if ( a2 - *(uint32_t *)&a8[4 * v33] < v15 - a2 )
-        v15 = *(uint32_t *)&a8[4 * v33];
-    }
-  }
-  if ( a8 != nullptr )
-    opDelete(a8);
-  return v15;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_6f88b0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -24090,81 +23398,8 @@ void sub_6F8A50(int a1)
 // ----------------------------------------------------------------------------
 int sub_6F8E30(uint32_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, char *a9, char *a10)
 {
-  bool v10;
-  uint8_t v11;
-  char v12; // di
-  int v13;
-  char *v14;
-  void *v15;
-  int v16;
-  unsigned int v17;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-
-  v10 = G4_VCALL<uint8_t>(a1, 36, 32, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, 0, 0, 0, v29) == 0;
-  v11 = *(uint8_t *)a1[10];
-  if ( v10 )
-    v30 = v11 & 0xF;
-  else
-    v30 = v11 >> 4;
-  a4 = 0;
-  if ( v30 != 0 )
-  {
-    v12 = 0;
-    do
-    {
-      v10 = G4_VCALL<uint8_t>(a1, 36, 32) == 0;
-      v13 = a1[10];
-      if ( v10 )
-      {
-        if ( (((int)*(uint16_t *)(v13 + 4) >> v12) & 1) != 0 )
-        {
-LABEL_9:
-          if ( a9 == a10 )
-          {
-            g4_std::vector_int_id_9b8903::M_insert_aux((int)(uintptr_t)(&a8), a9, &a4);
-          }
-          else
-          {
-            v14 = nullptr;
-            if ( a9 != nullptr )
-            {
-              *(uint32_t *)a9 = a4;
-              v14 = a9;
-            }
-            a9 = v14 + 4;
-          }
-        }
-      }
-      else if ( (((int)*(uint16_t *)(v13 + 6) >> v12) & 1) != 0 )
-      {
-        goto LABEL_9;
-      }
-      v12 = ++a4;
-    }
-    while ( a4 < v30 );
-  }
-  v15 = (void *)a8;
-  v16 = 0;
-  if ( a9 != (char *)a8 )
-  {
-    v17 = lrand48();
-    v15 = (void *)a8;
-    v16 = *(uint32_t *)(a8 + 4 * (v17 % ((int)(uintptr_t)(&a9[-a8]) >> 2)));
-  }
-  if ( v15 != nullptr )
-    opDelete(v15);
-  return v16;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_6f8e30)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -25109,412 +24344,8 @@ LABEL_49:
 // ----------------------------------------------------------------------------
 int sub_6FA330(int a1, int *a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, uint16_t a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27)
 {
-  int *v27;
-  int v28;
-  uint32_t *v29;
-  char *v30;
-  uint32_t *v31;
-  uint32_t *v32;
-  char *v33;
-  int v34;
-  int v35;
-  int v36;
-  int v37;
-  int v38;
-  uint16_t v39;
-  uint32_t *v40;
-  int result;
-  uint32_t *v42;
-  uint32_t *v43;
-  int v44;
-  int v45;
-  uint32_t *v46;
-  int v47;
-  int v48;
-  int v49;
-  float *v50;
-  float *v51;
-  float v52; // xmm0_4
-  float v53; // xmm2_4
-  int v54;
-  float *v55;
-  float *v56;
-  int v57;
-  int v58;
-  uint16_t *v59;
-  int v60;
-  float *v61;
-  float *v62;
-  float *v63;
-  float v64; // xmm2_4
-  float v65; // xmm1_4
-  float v66; // xmm0_4
-  float v67; // xmm2_4
-  float v68; // xmm1_4
-  float v69; // xmm0_4
-  float v70; // xmm2_4
-  float v71; // xmm1_4
-  float v72; // xmm0_4
-  uint16_t *v73;
-  int v74;
-  uint16_t *v75;
-  int v76;
-  uint16_t *v77;
-  int v78;
-  int v79;
-  int v80;
-  int v81;
-  int v82;
-  int v83;
-  int v84;
-  int v85;
-  int v86;
-  int v87;
-  int v88;
-  int v89;
-  int v90;
-  int v91;
-  int v92;
-  int v93;
-  int v94;
-  int v95;
-  int v96;
-  int v97;
-  int v98;
-  int v99;
-  int v100;
-  int v101;
-  int v102;
-  int v103;
-  int v104;
-  int v105;
-  int v106;
-  int v107;
-  int v108;
-  int v109;
-  int v110;
-  uint32_t *v111;
-  uint32_t *v112;
-  int v113;
-  size_t v114;
-  int16_t v115;
-  int v116;
-  char *v117;
-  int v118;
-  int i;
-  int v120;
-  int16_t v121;
-  float *v122;
-  int v123;
-  int v124;
-  int v125;
-
-  v27 = a2;
-  G4_VCALL<void>(a2, 12, a1 + 24, 2, v80, v81, v82, v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97, v98, v99, v100, v101, v102, v103, v104, v105, v106, v107, v108);
-  v28 = *(uint16_t *)(a1 + 24);
-  v29 = (uint32_t *)sub_4EBC30((v28 << 6) + 4, 1);
-  v30 = (char *)(v29 + 1);
-  *v29 = v28;
-  v117 = (char *)(v29 + 1);
-  if ( v28 != 0 )
-  {
-    v123 = v28 - 2;
-    v31 = v29 + 11;
-    v32 = v29 + 14;
-    v112 = v29 + 3;
-    v33 = (char *)(v29 + 1);
-    do
-    {
-      v34 = v33 - v117;
-      *((uint32_t *)v33 + 1) = 0;
-      *(uint32_t *)((char *)v112 + v34 + 4) = -1082130432;
-      *(uint32_t *)((char *)v112 + v34) = -1082130432;
-      *((uint16_t *)v33 + 17) &= 0x8000u;
-      --v123;
-      *(uint32_t *)v33 = (uint32_t)(uintptr_t)(&off_2058748);
-      v33[36] = 0;
-      *(uint32_t *)((char *)v31 + v34) = 0;
-      *(uint32_t *)((char *)v31 + v34 + 4) = 0;
-      *(uint32_t *)((char *)v31 + v34 + 8) = 0;
-      *(uint32_t *)((char *)v32 + v34) = 0;
-      *(uint32_t *)((char *)v32 + v34 + 4) = 0;
-      *(uint32_t *)((char *)v32 + v34 + 8) = 0;
-      *((uint16_t *)v33 + 8) = -1;
-      *((uint16_t *)v33 + 9) = -1;
-      *((uint16_t *)v33 + 10) = -1;
-      *((uint16_t *)v33 + 11) = -1;
-      *((uint16_t *)v33 + 12) = -1;
-      *((uint16_t *)v33 + 13) = -1;
-      *((uint16_t *)v33 + 14) = -1;
-      *((uint16_t *)v33 + 15) = -1;
-      *((uint16_t *)v33 + 16) = -1;
-      v33 += 64;
-    }
-    while ( v123 != -2 );
-    v27 = a2;
-    v30 = v117;
-  }
-  *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(v30);
-  G4_VCALL<void>(v27, 12, a1 + 26, 2);
-  v35 = *(uint16_t *)(a1 + 26);
-  v36 = sub_4EBC30(20 * v35, 1);
-  if ( v35 != 0 )
-  {
-    v37 = v35 - 2;
-    v38 = v36;
-    do
-    {
-      --v37;
-      *(uint32_t *)v38 = 0;
-      *(uint32_t *)(v38 + 4) = 0;
-      *(uint32_t *)(v38 + 8) = 0;
-      *(uint16_t *)(v38 + 12) = -1;
-      *(uint16_t *)(v38 + 14) = -1;
-      v38 += 20;
-    }
-    while ( v37 != -2 );
-  }
-  *(uint32_t *)(a1 + 16) = v36;
-  G4_VCALL<void>(v27, 12, &a20, 2);
-  v39 = a20;
-  v40 = *(uint32_t **)(a1 + 4);
-  result = -1431655765 * ((*(uint32_t *)(a1 + 12) - (int)(uintptr_t)(v40)) >> 2);
-  if ( a20 > (unsigned int)result )
-  {
-    v42 = *(uint32_t **)(a1 + 8);
-    v114 = 0;
-    v124 = 0;
-    v120 = -1431655765 * (v42 - v40);
-    if ( a20 != 0 )
-    {
-      v111 = *(uint32_t **)(a1 + 8);
-      v114 = 12 * a20;
-      v124 = opNew(v114);
-      v42 = v111;
-    }
-    if ( v40 != v42 )
-    {
-      v43 = (uint32_t *)v124;
-      do
-      {
-        if ( v43 != nullptr )
-        {
-          *v43 = *v40;
-          v43[1] = v40[1];
-          v43[2] = v40[2];
-        }
-        v40 += 3;
-        v43 += 3;
-      }
-      while ( v42 != v40 );
-    }
-    if ( *(uint32_t *)(a1 + 4) != 0 )
-      opDelete(*(void **)(a1 + 4));
-    *(uint32_t *)(a1 + 4) = v124;
-    *(uint32_t *)(a1 + 8) = v124 + 12 * v120;
-    v39 = a20;
-    result = v124 + v114;
-    *(uint32_t *)(a1 + 12) = v124 + v114;
-  }
-  if ( v39 != 0 )
-  {
-    v44 = 0;
-    do
-    {
-      v45 = *v27;
-      v110 = v44;
-      a25 = 0;
-      a26 = 0;
-      a27 = 0;
-      (*(void (**)(int *, int *, int))(v45 + 12))(v27, &a25, 4);
-      G4_VCALL<void>(v27, 12, &a26, 4);
-      G4_VCALL<void>(v27, 12, &a27, 4);
-      v46 = *(uint32_t **)(a1 + 8);
-      v47 = v110;
-      if ( v46 == *(uint32_t **)(a1 + 12) )
-      {
-        g4_std::vector_vector3d_float_e112fa::M_insert_aux(a1 + 4, v46, &a25);
-        v47 = v110;
-      }
-      else
-      {
-        v48 = 0;
-        if ( v46 != nullptr )
-        {
-          *v46 = a25;
-          v46[1] = a26;
-          v46[2] = a27;
-          v48 = *(uint32_t *)(a1 + 8);
-        }
-        *(uint32_t *)(a1 + 8) = v48 + 12;
-      }
-      v44 = v47 + 1;
-      result = a20;
-    }
-    while ( a20 > v44 );
-  }
-  if ( *(uint16_t *)(a1 + 26) != 0 )
-  {
-    v109 = 0;
-    v118 = 0;
-    do
-    {
-      G4_VCALL<void>(v27, 12, *(uint32_t *)(a1 + 16) + v109 + 12, 2);
-      G4_VCALL<void>(v27, 12, *(uint32_t *)(a1 + 16) + v109 + 14, 2);
-      G4_VCALL<void>(v27, 12, &a25, 2);
-      G4_VCALL<void>(v27, 12, (char *)&a25 + 2, 2);
-      v121 = HIWORD(a25);
-      v115 = a25;
-      v54 = *(uint32_t *)(a1 + 4);
-      v113 = *(uint32_t *)(a1 + 16) + v109;
-      v55 = (float *)(v54 + 12 * HIWORD(a25));
-      v56 = (float *)(v54 + 12 * (uint16_t)a25);
-      if ( *v55 <= *v56 || v55[1] <= v56[1] || v55[2] <= v56[2] )
-      {
-        *(uint16_t *)(v113 + 16) = HIWORD(a25);
-        *(uint16_t *)(v113 + 18) = v115;
-      }
-      else
-      {
-        *(uint16_t *)(v113 + 16) = a25;
-        *(uint16_t *)(v113 + 18) = v121;
-      }
-      v49 = *(uint32_t *)(a1 + 16) + v109;
-      ++v118;
-      v109 += 20;
-      v50 = (float *)(*(uint32_t *)(a1 + 4) + 12 * *(uint16_t *)(v49 + 16));
-      v51 = (float *)(*(uint32_t *)(a1 + 4) + 12 * *(uint16_t *)(v49 + 18));
-      v52 = (float)(v51[2] + v50[2]) * 0.5;
-      v53 = (float)(*v51 + *v50) * 0.5;
-      *(float *)(v49 + 4) = (float)(v51[1] + v50[1]) * 0.5;
-      *(float *)(v49 + 8) = v52;
-      *(float *)v49 = v53;
-      result = *(uint16_t *)(a1 + 26);
-    }
-    while ( result > v118 );
-  }
-  if ( *(uint16_t *)(a1 + 24) != 0 )
-  {
-    for ( i = 0; result > i; ++i )
-    {
-      G4_VCALL<void>(v27, 12, (char *)&a22 + 2, 2);
-      G4_VCALL<void>(v27, 12, &a23, 2);
-      G4_VCALL<void>(v27, 12, (char *)&a23 + 2, 2);
-      v125 = i << 6;
-      v116 = HIWORD(a22);
-      v57 = HIWORD(a23);
-      v58 = (uint16_t)a23;
-      v59 = (uint16_t *)(*(uint32_t *)(a1 + 20) + (i << 6));
-      v59[11] = HIWORD(a22);
-      v59[12] = v58;
-      v59[13] = v57;
-      v60 = *(uint32_t *)(a1 + 4);
-      v122 = (float *)(v60 + 12 * v57);
-      v61 = (float *)(v60 + 12 * v58);
-      v62 = (float *)(v60 + 12 * v116);
-      v63 = (float *)(*(uint32_t *)(a1 + 20) + (i << 6));
-      v64 = *v62 + v63[10];
-      v63[10] = v64;
-      v65 = v62[1] + v63[11];
-      v63[11] = v65;
-      v66 = v62[2] + v63[12];
-      v63[12] = v66;
-      v67 = v64 + *v61;
-      v63[10] = v67;
-      v68 = v65 + v61[1];
-      v63[11] = v68;
-      v69 = v66 + v61[2];
-      v63[12] = v69;
-      v70 = v67 + *v122;
-      v63[10] = v70;
-      v71 = v68 + v122[1];
-      v63[11] = v71;
-      v72 = v69 + v122[2];
-      v63[10] = v70 * 0.33333334f;
-      v63[11] = v71 * 0.33333334f;
-      v63[12] = v72 * 0.33333334f;
-      G4_VCALL<void>(v27, 12, (char *)&a24 + 2, 2);
-      v73 = (uint16_t *)(*(uint32_t *)(a1 + 20) + (i << 6));
-      if ( v73[14] == 0xFFFF )
-      {
-        v73[14] = HIWORD(a24);
-      }
-      else
-      {
-        if ( v73[15] == 0xFFFF )
-        {
-          v74 = 1;
-        }
-        else
-        {
-          v74 = 2;
-          if ( v73[16] != 0xFFFF )
-            goto LABEL_39;
-        }
-        v73[v74 + 14] = HIWORD(a24);
-      }
-LABEL_39:
-      G4_VCALL<void>(v27, 12, (char *)&a24 + 2, 2);
-      v75 = (uint16_t *)(*(uint32_t *)(a1 + 20) + v125);
-      if ( v75[14] == 0xFFFF )
-      {
-        v75[14] = HIWORD(a24);
-      }
-      else
-      {
-        if ( v75[15] == 0xFFFF )
-        {
-          v76 = 1;
-        }
-        else
-        {
-          v76 = 2;
-          if ( v75[16] != 0xFFFF )
-            goto LABEL_42;
-        }
-        v75[v76 + 14] = HIWORD(a24);
-      }
-LABEL_42:
-      G4_VCALL<void>(v27, 12, (char *)&a24 + 2, 2);
-      v77 = (uint16_t *)(*(uint32_t *)(a1 + 20) + v125);
-      if ( v77[14] == 0xFFFF )
-      {
-        v77[14] = HIWORD(a24);
-        goto LABEL_45;
-      }
-      if ( v77[15] == 0xFFFF )
-      {
-        v78 = 1;
-LABEL_55:
-        v77[v78 + 14] = HIWORD(a24);
-        goto LABEL_45;
-      }
-      v78 = 2;
-      if ( v77[16] == 0xFFFF )
-        goto LABEL_55;
-LABEL_45:
-      G4_VCALL<void>(v27, 12, &a24, 2);
-      (*(void (**)(int, uint32_t))(*(uint32_t *)(*(uint32_t *)(a1 + 20) + (i << 6)) + 48))(
-        *(uint32_t *)(a1 + 20) + (i << 6),
-        (int16_t)a24);
-      G4_VCALL<void>(v27, 12, (char *)&a19 + 3, 1);
-      if ( SHIBYTE(a19) > 0 )
-      {
-        v79 = 0;
-        do
-        {
-          ++v79;
-          G4_VCALL<void>(v27, 12, (char *)&a24 + 2, 2);
-          (*(void (**)(int, uint32_t))(*(uint32_t *)(*(uint32_t *)(a1 + 20) + (i << 6)) + 52))(
-            *(uint32_t *)(a1 + 20) + (i << 6),
-            HIWORD(a24));
-        }
-        while ( SHIBYTE(a19) > v79 );
-      }
-      result = *(uint16_t *)(a1 + 24);
-    }
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_6fa330)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -25980,7 +24811,7 @@ int sub_6FABE0(int a1, glitch::scene::ISceneNode::Self **a2)
       if ( v36 >= v42 )
         break;
       (*(void (**)(volatile int32_t **, uint8_t *, int))(*(uint32_t *)v13 + 288))(&v109, v13, v70);
-      (*(void (**)(int *))(*v109 + 20))(&v108);
+      (*(void (**)(int *, int, int))(*v109 + 20))(&v108, (int)(uintptr_t)(v109), (int)(uintptr_t)(v36));
       v44 = v109;
       if ( v109 != nullptr && __sync_fetch_and_add(v109 + 1, 0xFFFFFFFF) == 1 )
       {
@@ -32112,7 +30943,7 @@ LABEL_12:
       if ( (uint8_t)sub_6F98F0((int)(uintptr_t)(v28), v30) == 0 )
       {
         obj = *a2;
-        sub_87F170(&v31);
+        sub_87F170((glitch::scene::ISceneNode::Self **)(uintptr_t)(&v31), (glf::Self *)(uintptr_t)(*((uint32_t *)(uintptr_t)a2)), nullptr, 1, 0);
         if ( v31 == nullptr )
         {
           G4_VCALL<void>(v28, 4, obj, 0, 1, 0);
@@ -32423,7 +31254,7 @@ LABEL_12:
       if ( v20 == 0 )
       {
         obj = (char *)*a2;
-        sub_87F170(&v48);
+        sub_87F170((glitch::scene::ISceneNode::Self **)(uintptr_t)(&v48), (glf::Self *)(uintptr_t)(*((uint32_t *)(uintptr_t)a2)), nullptr, 1, 0);
         if ( v48 == nullptr )
         {
           G4_VCALL<void>(v45, 4, obj, 0, 1, 0);
@@ -37715,7 +36546,7 @@ int sub_70B4D0(int a1, int a2)
   {
     v29 = (float)(*(float *)(a1 + 8) + *(float *)a1) * 0.5;
     v28 = (float)(*(float *)(a1 + 12) + *(float *)(a1 + 4)) * 0.5;
-    (*(void (**)(float *))(*(uint32_t *)a2 + 28))(&v36);
+    (*(void (**)(float *, int))(*(uint32_t *)a2 + 28))(&v36, (int)(uintptr_t)((uint32_t *)a2));
     v4 = 0;
     v5 = v37;
     v6 = v39;
@@ -39599,7 +38430,7 @@ int sub_70DF40(int a1, int a2)
   {
     v29 = (float)(*(float *)(a1 + 8) + *(float *)a1) * 0.5;
     v28 = (float)(*(float *)(a1 + 12) + *(float *)(a1 + 4)) * 0.5;
-    (*(void (**)(float *))(*(uint32_t *)a2 + 28))(&v36);
+    (*(void (**)(float *, int))(*(uint32_t *)a2 + 28))(&v36, (int)(uintptr_t)((uint32_t *)a2));
     v4 = 0;
     v5 = v37;
     v6 = v39;

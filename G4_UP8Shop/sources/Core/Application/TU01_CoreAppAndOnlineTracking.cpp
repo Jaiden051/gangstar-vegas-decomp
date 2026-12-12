@@ -1122,7 +1122,7 @@ void sub_4EF6C0(int a1, Json::Value::Self *a2)
   Json::Value::Destroy((Json::Value::Self *)v20);
   Json::Value::Construct((Json::Value::Self *)v18, (const char *)&unk_1B15112);
   Json::Value::get((Json::Value::Self *)v19, (const char *)a2, (const Json::Value::Self *)"gameVersion");
-  Json::Value::asString((Json::Value::Self *)v10);
+  Json::Value::asString((Json::Value::Self *)v10, (int)(uintptr_t)(v19));
   g4_std::string::assign_str(a1 + 68, v10);
   g4_std::string::Destroy(v10);
   Json::Value::Destroy((Json::Value::Self *)v19);
@@ -12792,12 +12792,12 @@ LABEL_12:
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "Unknown network", (int)(uintptr_t)(&v9) + 2);
 LABEL_5:
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "^s1", (int)(uintptr_t)(&v7) + 1);
-      sub_A442A0(v14);
+      sub_A442A0((int)(uintptr_t)(v14), (int)(uintptr_t)(&v10), (uint32_t *)(uintptr_t)(&v13), (void **)(uintptr_t)(v11));
       g4_std::string::assign_str(&v10, v14);
       g4_std::string::Destroy(v14);
       g4_std::string::Destroy(&v13);
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "^s2", (int)(uintptr_t)(&v7) + 2);
-      sub_A442A0(v16);
+      sub_A442A0((int)(uintptr_t)(v16), (int)(uintptr_t)(&v10), (uint32_t *)(uintptr_t)(&v15), (void **)(uintptr_t)(&v12));
       g4_std::string::assign_str(&v10, v16);
       g4_std::string::Destroy(v16);
       g4_std::string::Destroy(&v15);
@@ -14165,7 +14165,7 @@ LABEL_2:
     if ( StandardUserProfile != nullptr && *((uint8_t *)StandardUserProfile + 36) != 0 )
     {
       sub_500210(v12);
-      sub_545B70((Json::Value::Self *)v10);
+      sub_545B70((Json::Value::Self *)v10, (int *)(uintptr_t)(v12));
       g4_std::string::Destroy(v20);
       g4_std::string::Destroy(v19);
       g4_std::string::Destroy(v18);
@@ -14973,7 +14973,7 @@ void sub_501F20(int a1)
     Json::Value::Destroy((Json::Value::Self *)v8);
   }
   Json::FastWriter::Construct((Json::FastWriter::Self *)&v5);
-  Json::FastWriter::write((Json::FastWriter::Self *)&v4, (const Json::Value::Self *)&v5);
+  Json::FastWriter::write((Json::FastWriter::Self *)&v4, (const Json::Value::Self *)&v5, (Json::Value::Self *)(uintptr_t)(v7));
   if ( (uint8_t)glf::Stream::IsOpened((glf::Stream::Self *)v9) != 0 )
     glf::FileStreamImpl::Write((glf::FileStreamImpl::Self *)v9, v4, *((uint32_t *)v4 - 3));
   glf::FileStreamImpl::Close((glf::FileStreamImpl::Self *)v9);
@@ -36803,7 +36803,7 @@ LABEL_4:
       G4_VCALL<void>(v6, 8, v8, v9, v10, v11[0], v11[1], v11[2], v11[3]);
       v7 = *v6;
       v12 = v6;
-      return (volatile int32_t *)(*(int (**)(void))(v7 + 4))();
+      return (volatile int32_t *)(*(int (**)(volatile int32_t *))(v7 + 4))(v6);
     }
   }
   return result;
@@ -39513,7 +39513,7 @@ int sub_527090(uint32_t *a1)
         JSONMessage = (const char *)gaia::BaseJSONServiceResponse::GetJSONMessage(v45);
         Json::Value::Construct((Json::Value::Self *)v64, (const char *)&unk_1B15112);
         Json::Value::get((Json::Value::Self *)v65, JSONMessage, (const Json::Value::Self *)"id");
-        Json::Value::asString((Json::Value::Self *)v55);
+        Json::Value::asString((Json::Value::Self *)v55, (int)(uintptr_t)(v65));
         Json::Value::Destroy((Json::Value::Self *)v65);
         Json::Value::Destroy((Json::Value::Self *)v64);
         Json::Value::toStyledString((Json::Value::Self *)v56);
@@ -39522,7 +39522,7 @@ int sub_527090(uint32_t *a1)
         Json::Value::Destroy((Json::Value::Self *)v66);
         Json::Value::Construct((Json::Value::Self *)v68, (const char *)&unk_1B15112);
         Json::Value::get((Json::Value::Self *)v69, v67, (const Json::Value::Self *)"credential");
-        Json::Value::asString((Json::Value::Self *)v57);
+        Json::Value::asString((Json::Value::Self *)v57, (int)(uintptr_t)(v69));
         Json::Value::Destroy((Json::Value::Self *)v69);
         Json::Value::Destroy((Json::Value::Self *)v68);
         v58 = (int)(uintptr_t)(&unk_213B814);
@@ -39537,14 +39537,14 @@ int sub_527090(uint32_t *a1)
         g4_std::string::assign_str(&v74, v54);
         Json::Value::Construct((Json::Value::Self *)v70, "?");
         Json::Value::get((Json::Value::Self *)v71, v67, (const Json::Value::Self *)"name");
-        Json::Value::asString((Json::Value::Self *)v59);
+        Json::Value::asString((Json::Value::Self *)v59, (int)(uintptr_t)(v71));
         g4_std::string::assign_str(&v75, v59);
         g4_std::string::Destroy(v59);
         Json::Value::Destroy((Json::Value::Self *)v71);
         Json::Value::Destroy((Json::Value::Self *)v70);
         Json::Value::Construct((Json::Value::Self *)v72, (const char *)&unk_1B15112);
         Json::Value::get((Json::Value::Self *)v73, v67, (const Json::Value::Self *)"avatar");
-        Json::Value::asString((Json::Value::Self *)v60);
+        Json::Value::asString((Json::Value::Self *)v60, (int)(uintptr_t)(v73));
         g4_std::string::assign_str(&v76, v60);
         g4_std::string::Destroy(v60);
         Json::Value::Destroy((Json::Value::Self *)v73);
@@ -44207,13 +44207,13 @@ LABEL_14:
                             (Json::ValueIteratorBase::Self *)v38,
                             (const Json::ValueIteratorBase::Self *)v30) != 0 )
       break;
-    Json::ValueIteratorBase::key((Json::ValueIteratorBase::Self *)v32);
+    Json::ValueIteratorBase::key((Json::ValueIteratorBase::Self *)v32, (int)(uintptr_t)(v38));
     isString = Json::Value::isString((Json::Value::Self *)v32);
     Json::Value::Destroy((Json::Value::Self *)v32);
     if ( isString == 0 )
       goto LABEL_18;
-    Json::ValueIteratorBase::key((Json::ValueIteratorBase::Self *)v33);
-    Json::Value::asString((Json::Value::Self *)&v24);
+    Json::ValueIteratorBase::key((Json::ValueIteratorBase::Self *)v33, (int)(uintptr_t)(v38));
+    Json::Value::asString((Json::Value::Self *)&v24, (int)(uintptr_t)(v33));
     Json::Value::Destroy((Json::Value::Self *)v33);
     if ( *(uint32_t *)(v24 - 12) != 0 && *(uint8_t *)v24 == 95 )
     {
@@ -44395,7 +44395,7 @@ int sub_52D970(int a1)
   _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 72u);
   _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 76u);
 
-  sub_5578F0(v11);
+  sub_5578F0((int)(uintptr_t)(v11), (int)(uintptr_t)(a1));
   if ( byte_20D13A8 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D13A8) != 0 )
   {
     sub_52A480((int)(uintptr_t)(&unk_20D13C0));
@@ -44507,7 +44507,7 @@ int sub_52DC00(int a1)
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v11), (char *)&unk_1B15112, (int)(uintptr_t)(&v8) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), (char *)&unk_1B15112, (int)(uintptr_t)(&v8));
-  sub_5578F0(&v9);
+  sub_5578F0((int)(uintptr_t)(&v9), (int)(uintptr_t)(a1));
   if ( byte_20D13A8 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D13A8) != 0 )
   {
     sub_52A480((int)(uintptr_t)(&unk_20D13C0));
@@ -45770,11 +45770,11 @@ LABEL_20:
   {
     if ( *(uint8_t *)(a1 + 198) != 0 || *(uint8_t *)(a1 + 196) == 0 && *(uint8_t *)(a1 + 197) == 0 )
     {
-      sub_52E210(v17);
+      sub_52E210((int *)(uintptr_t)(v17), (int)(uintptr_t)(a1));
       g4_std::string::construct_copy(&s2, v17);
       v11 = *(uint32_t **)(a1 + 396);
       if ( *(v11 - 3) != *((uint32_t *)s2 - 3) || memcmp(v11, s2, *(v11 - 3)) != 0 )
-        sub_4EEB30();
+        sub_4EEB30((int)(uintptr_t)(a1), (int)(uintptr_t)(&s2));
       g4_std::string::Destroy(&s2);
       g4_std::string::Destroy(v17);
     }
@@ -55215,7 +55215,7 @@ void sub_53E070(int a1, unsigned int *a2, uint8_t *a3)
         g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), (char *)&unk_1B15112, (int)(uintptr_t)(&v33));
         for ( i = *(uint32_t *)(v32 + 40); i != v32 + 32; i = sub_1904890(i) )
         {
-          sub_5578F0(&v37);
+          sub_5578F0((int)(uintptr_t)(&v37), (int)(uintptr_t)(*(uint32_t *)(((int)(uintptr_t)i) + 20)));
           g4_std::string::construct_copy(&v38, &v37);
           g4_std::string::append((int)(uintptr_t)(&v38), ",", 1u);
           g4_std::string::append_str(&v34, &v38);
@@ -57194,7 +57194,7 @@ bool sub_541980(int a1, int a2, uint32_t *a3)
 
   v5[5] = (uint32_t)(uintptr_t)(&a1);
   v3 = a3;
-  (*(void (**)(uint32_t *))(*(uint32_t *)a1 + 16))(v5);
+  (*(void (**)(uint32_t *, int, int))(*(uint32_t *)a1 + 16))(v5, (int)(uintptr_t)((uint32_t *)a1), (int)(uintptr_t)(a2));
   result = false;
   if ( v3[1] == v5[1] )
     return *v3 == v5[0];
@@ -58274,7 +58274,7 @@ int boost::system::system_error::what(boost::system::system_error::Self *self)
     g4_std_compat::string_assign((int)(uintptr_t)(self) + 16, s, v3);
     if ( *(uint32_t *)(*((uint32_t *)self + 4) - 12) != 0 )
       g4_std::string::append((int)(uintptr_t)(self) + 16, &unk_1B152C0, 2u);
-    (*(void (**)(uint8_t *))(**((uint32_t **)self + 3) + 12))(v4);
+    (*(void (**)(uint8_t *, int, int))(**((uint32_t **)self + 3) + 12))(v4, (int)(uintptr_t)(*((uint32_t **)self + 3)), (int)(uintptr_t)(*((uint32_t *)self + 2)));
     g4_std::string::append_str((char *)self + 16, v4);
     g4_std::string::Destroy(v4);
     return *((uint32_t *)self + 4);
@@ -66001,7 +66001,7 @@ LABEL_7:
     JSONMessage = (g4_cxa_guard_t *)gaia::BaseJSONServiceResponse::GetJSONMessage(v4);
     Json::Value::Construct((Json::Value::Self *)v39, (const char *)&unk_1B15112);
     Json::Value::get((Json::Value::Self *)v40, (const char *)JSONMessage, (const Json::Value::Self *)"id");
-    Json::Value::asString((Json::Value::Self *)v31);
+    Json::Value::asString((Json::Value::Self *)v31, (int)(uintptr_t)(v40));
     Json::Value::Destroy((Json::Value::Self *)v40);
     Json::Value::Destroy((Json::Value::Self *)v39);
     Json::Value::toStyledString((Json::Value::Self *)v32);
@@ -66010,7 +66010,7 @@ LABEL_7:
     Json::Value::Destroy((Json::Value::Self *)v41);
     Json::Value::Construct((Json::Value::Self *)v43, (const char *)&unk_1B15112);
     Json::Value::get((Json::Value::Self *)v44, v42, (const Json::Value::Self *)"credential");
-    Json::Value::asString((Json::Value::Self *)v33);
+    Json::Value::asString((Json::Value::Self *)v33, (int)(uintptr_t)(v44));
     Json::Value::Destroy((Json::Value::Self *)v44);
     Json::Value::Destroy((Json::Value::Self *)v43);
     v36[0] = (uint32_t)(uintptr_t)(&unk_213B814);

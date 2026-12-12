@@ -25,7 +25,7 @@ int hkpWrappedConstraintData::getConstraintInfo(int a1, int a2)
 // ----------------------------------------------------------------------------
 hkpWrappedConstraintData::Self * hkpWrappedConstraintData::isValid(hkpWrappedConstraintData::Self *self, int a2)
 {
-  (*(void (**)(hkpWrappedConstraintData::Self *))(**(uint32_t **)(a2 + 12) + 28))(self);
+  (*(void (**)(hkpWrappedConstraintData::Self *, int))(**(uint32_t **)(a2 + 12) + 28))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 12)));
   return self;
 }
 

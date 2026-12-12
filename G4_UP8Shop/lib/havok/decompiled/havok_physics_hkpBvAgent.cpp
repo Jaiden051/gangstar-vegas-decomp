@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpBvAgent.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_1705760(void);
+void g4r_1705a30(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkpBvAgent::Destroy  (binary VA: 0x17053c0)
 // Original: hkpBvAgent::~hkpBvAgent
@@ -143,103 +149,8 @@ int hkpBvAgent::updateShapeCollectionFilter(int a1, int *a2, int a3, int a4, int
 // ----------------------------------------------------------------------------
 int hkpBvAgent::staticLinearCast(int *a1, int *a2, int *a3, int a4, int a5, int a6, int a7, int a8, int a9, char a10)
 {
-  int *address;
-  int v11;
-  uint32_t *v12;
-  uint64_t v13; // rax
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  void (*v18)(uint32_t *, int *, int *, uint32_t *, uint32_t *, int, int, int *);
-  int v19;
-  uint32_t *v20;
-  uint64_t v21; // rax
-  int v22;
-  uint32_t *v23;
-  uint64_t v24; // rax
-  uint32_t *v31;
-  typedef int _g4_t_v26;
-  typedef int *_g4_t_v27;
-  typedef uint32_t _g4_t_v28[4];
-  typedef uint32_t _g4_t_v29[15];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v26)) > _g4_s0 ? (4u + sizeof(_g4_t_v26)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v27)) > _g4_s1 ? (12u + sizeof(_g4_t_v27)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v28)) > _g4_s2 ? (16u + sizeof(_g4_t_v28)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v29)) > _g4_s3 ? (32u + sizeof(_g4_t_v29)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 4u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 12u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 16u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 32u);
-
-  address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
-  v11 = *address;
-  v27 = address;
-  v12 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v12) < *(uint32_t *)(*address + 12) )
-  {
-    *v12 = (uint32_t)(uintptr_t)("LthkpBvAgent");
-    v12[3] = (uint32_t)(uintptr_t)("StcheckBvShape");
-    v13 = __rdtsc();
-    v12[1] = v13;
-    *(uint32_t *)(v11 + 4) = (uint32_t)(uintptr_t)(v12 + 4);
-  }
-  v14 = *a1;
-  v28[2] = a1[2];
-  v28[3] = (uint32_t)(uintptr_t)(a1);
-  v28[1] = -1;
-  v29[1] = 2139095022;
-  v15 = *a2;
-  v28[0] = *(uint32_t *)(v14 + 16);
-  v16 = *(uint8_t *)(v28[0] + 8);
-  v17 = *(uint8_t *)(v15 + 8);
-  LOBYTE(v29[2]) = 0;
-  v18 = *(void (**)(uint32_t *, int *, int *, uint32_t *, uint32_t *, int, int, int *))(*a3
-                                                                                          + 20
-                                                                                          * *(uint8_t *)(v17 + 35 * v16 + *a3 + 416)
-                                                                                          + 2880);
-  v29[0] = ((uint32_t)(uintptr_t)&off_209BD10);
-  v29[11] = 2139095022;
-  v18(v28, a2, a3, v29, v29, v26, v17, v27);
-  if ( a10 != 0 )
-  {
-    v19 = *a3;
-    v20 = *(uint32_t **)(*a3 + 4);
-    v31 = v20;
-    if ( (unsigned int)(uintptr_t)(v20) < *(uint32_t *)(*a3 + 12) )
-    {
-      *v20 = (uint32_t)(uintptr_t)("Stchild");
-      v24 = __rdtsc();
-      v31[1] = v24;
-      *(uint32_t *)(v19 + 4) = (uint32_t)(uintptr_t)(v31 + 3);
-    }
-    (*(void (**)(uint32_t *, int *, int *, uint32_t))(*a3
-                                                        + 20
-                                                        * *((uint8_t *)a2
-                                                          + 35 * *(uint8_t *)(*(uint32_t *)(v14 + 24) + 8)
-                                                          + *a3
-                                                          + 416)
-                                                        + 2880))(
-      v28,
-      a2,
-      a3,
-      *(uint32_t *)(v14 + 24));
-  }
-  LODWORD(v21) = (uint32_t)(uintptr_t)(a3);
-  v22 = *a3;
-  v23 = *(uint32_t **)(*a3 + 4);
-  if ( (unsigned int)(uintptr_t)(v23) < *(uint32_t *)(*a3 + 12) )
-  {
-    *v23 = (uint32_t)(uintptr_t)("lt");
-    v21 = __rdtsc();
-    v23[1] = v21;
-    *(uint32_t *)(v22 + 4) = (uint32_t)(uintptr_t)(v23 + 3);
-  }
-  return v21;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1705760)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -248,114 +159,8 @@ int hkpBvAgent::staticLinearCast(int *a1, int *a2, int *a3, int a4, int a5, int 
 // ----------------------------------------------------------------------------
 int hkpBvAgent::linearCast(int a1, int *a2, int *a3, int a4, int a5, int a6, int a7, int a8, int a9, char a10)
 {
-  int *address;
-  int v11;
-  uint32_t *v12;
-  uint64_t v13; // rax
-  int v14;
-  int v15;
-  uint32_t *v16;
-  uint64_t v17; // rax
-  int v18;
-  uint64_t v19; // rax
-  int v20;
-  uint32_t *v21;
-  int v22;
-  int v23;
-  void *retaddr;
-  uint32_t *v30;
-  int v31;
-  uint32_t *v32;
-  typedef int _g4_t_v25;
-  typedef int *_g4_t_v26;
-  typedef uint32_t _g4_t_v27[4];
-  typedef uint32_t _g4_t_v28[15];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (8u + sizeof(_g4_t_v25)) > _g4_s0 ? (8u + sizeof(_g4_t_v25)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v26)) > _g4_s1 ? (12u + sizeof(_g4_t_v26)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v27)) > _g4_s2 ? (16u + sizeof(_g4_t_v27)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v28)) > _g4_s3 ? (32u + sizeof(_g4_t_v28)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 8u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 12u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 16u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 32u);
-
-  address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
-  v11 = *address;
-  v26 = address;
-  v12 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v12) < *(uint32_t *)(*address + 12) )
-  {
-    *v12 = (uint32_t)(uintptr_t)("LthkpBvAgent");
-    v12[3] = (uint32_t)(uintptr_t)("StcheckBvShape");
-    v13 = __rdtsc();
-    v12[1] = v13;
-    *(uint32_t *)(v11 + 4) = (uint32_t)(uintptr_t)(v12 + 4);
-  }
-  v14 = *a2;
-  v27[2] = a2[2];
-  v27[3] = (uint32_t)(uintptr_t)(a2);
-  v27[1] = -1;
-  v28[1] = 2139095022;
-  LOBYTE(v28[2]) = 0;
-  v27[0] = *(uint32_t *)(v14 + 16);
-  v28[0] = ((uint32_t)(uintptr_t)&off_209BD10);
-  v28[11] = 2139095022;
-  (*(void (**)(uint32_t, uint32_t *, int *, int, uint32_t *, uint32_t *, int, int *))(**(uint32_t **)(a1 + 12) + 28))(
-    *(uint32_t *)(a1 + 12),
-    v27,
-    a3,
-    a4,
-    v28,
-    v28,
-    v25,
-    v26);
-  if ( a10 != 0 )
-  {
-    v15 = *a3;
-    v16 = *(uint32_t **)(*a3 + 4);
-    v30 = v16;
-    if ( (unsigned int)(uintptr_t)(v16) < *(uint32_t *)(*a3 + 12) )
-    {
-      *v16 = (uint32_t)(uintptr_t)("Stchild");
-      v17 = __rdtsc();
-      v30[1] = v17;
-      *(uint32_t *)(v15 + 4) = (uint32_t)(uintptr_t)(v30 + 3);
-    }
-    v32 = *(uint32_t **)(v14 + 24);
-    v18 = *(uint32_t *)(a1 + 16);
-    if ( v18 == 0 )
-    {
-      v22 = *v32 + 35 * *(uint8_t *)(*(uint32_t *)(v14 + 24) + 8);
-      v31 = *(uint8_t *)(*a3 + 8);
-      if ( v32[6] != 0 )
-        v23 = *(uint8_t *)(v31 + v22 + 1641);
-      else
-        v23 = *(uint8_t *)(v31 + v22 + 416);
-      v18 = (*(int (**)(uint32_t *, int *, uint32_t *, uint32_t))(*v32 + 20 * v23 + 2868))(
-              v27,
-              a3,
-              v32,
-              *(uint32_t *)(a1 + 8));
-      *(uint32_t *)(a1 + 16) = v18;
-    }
-    retaddr = nullptr;
-    G4_VCALL<void>(v18, 28, v27, a3, v32);
-  }
-  LODWORD(v19) = (uint32_t)(uintptr_t)(a3);
-  v20 = *a3;
-  v21 = *(uint32_t **)(*a3 + 4);
-  if ( (unsigned int)(uintptr_t)(v21) < *(uint32_t *)(*a3 + 12) )
-  {
-    *v21 = (uint32_t)(uintptr_t)("lt");
-    v19 = __rdtsc();
-    v21[1] = v19;
-    *(uint32_t *)(v20 + 4) = (uint32_t)(uintptr_t)(v21 + 3);
-  }
-  return v19;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1705a30)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_crypto_ssl_part01.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_12eae60(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: ssl3_do_write  (binary VA: 0x12e6b00)
 // Original: ssl3_do_write
@@ -2645,23 +2650,8 @@ int ssl3_ctx_callback_ctrl(uint32_t *a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 uint32_t * ssl3_get_cipher_by_char(uint8_t *a1)
 {
-  uint32_t *result;
-  typedef uint8_t _g4_t_v2[8];
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v2)) > _g4_s0 ? (0u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v3)) > _g4_s1 ? (8u + sizeof(_g4_t_v3)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 0u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-
-  v3 = (*a1 << 8) | a1[1] | 0x3000000;
-  result = (uint32_t *)OBJ_bsearch_ssl_cipher_id(v2, &ssl3_ciphers, 90);
-  if ( result != nullptr && *result == 0 )
-    return nullptr;
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_12eae60)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------

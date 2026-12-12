@@ -8471,7 +8471,7 @@ LABEL_33:
             (float)((float)((float)(v81 - v84) * (float)(v81 - v84)) + (float)((float)(v80 - v83) * (float)(v80 - v83)))
           + (float)((float)(v82 - v85) * (float)(v82 - v85)));
     (*(void (**)(float *, uint32_t))(*(uint32_t *)v4 + 52))(v88, (uint32_t)(uintptr_t)(v4));
-    (*(void (**)(float *))(*i + 52))(v87);
+    (*(void (**)(float *, int))(*i + 52))(v87, (int)(uintptr_t)(i));
     v20 = v87[0] - v88[0];
     v21 = v87[1] - v88[1];
     v22 = v87[2] - v88[2];
@@ -8891,7 +8891,7 @@ int sub_C3A700_eac3a700(int a1, int a2, grapher::ActorContext::Self *a3)
   {
     v61 = v5;
     (*(void (**)(float *, uint32_t))(*(uint32_t *)obj + 52))(&v71, (uint32_t)(uintptr_t)(obj));
-    (*(void (**)(float *))(*v67 + 52))(&v74);
+    (*(void (**)(float *, int))(*v67 + 52))(&v74, (int)(uintptr_t)(v67));
     Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)v3, 2);
     v70 = (int)(uintptr_t)(sub_837200(v3, Variable, v4));
     v32 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)v3, 3);
@@ -11130,7 +11130,7 @@ int sub_C3D290_eac3d290(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
       v46 = -1;
       v47 = 127;
       v48 |= 1u;
-      gameswf::RenderFX::getRootHandle((gameswf::RenderFX::Self *)v56);
+      gameswf::RenderFX::getRootHandle((gameswf::RenderFX::Self *)v56, (int)(uintptr_t)(v37));
       gameswf::CharacterHandle::setMember(
         (gameswf::CharacterHandle::Self *)v56,
         (const gameswf::String::Self *)&v42,
@@ -11151,7 +11151,7 @@ int sub_C3D290_eac3d290(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
       v53 = -1;
       v54 = 127;
       v55 |= 1u;
-      gameswf::RenderFX::getRootHandle((gameswf::RenderFX::Self *)v57);
+      gameswf::RenderFX::getRootHandle((gameswf::RenderFX::Self *)v57, (int)(uintptr_t)(v37));
       gameswf::CharacterHandle::setMember(
         (gameswf::CharacterHandle::Self *)v57,
         (const gameswf::String::Self *)&v49,
@@ -11710,7 +11710,7 @@ LABEL_165:
     do
     {
       v67 = v10;
-      (*(void (**)(uint32_t *))(*(uint32_t *)v10[2] + 52))(&v102);
+      (*(void (**)(uint32_t *, int))(*(uint32_t *)v10[2] + 52))(&v102, (int)(uintptr_t)((uint32_t *)v10[2]));
       v12 = v67;
       if ( v86 == v84 )
       {
@@ -11895,7 +11895,7 @@ LABEL_165:
       if ( byte_20D4B84 == 0 )
         v26 = &dword_20D4B80;
       v63 = v26;
-      sub_7B30D0(v93);
+      sub_7B30D0((uint32_t *)v93, (int)(uintptr_t)(v26), v76, (uint32_t *)v105, (int)(uintptr_t)(v91), (uint32_t **)&v95, 0);
       if ( v95 != nullptr )
       {
         v27 = (volatile int32_t *)((uint32_t *)((char *)v95 + *(uint32_t *)(*v95 - 16)));

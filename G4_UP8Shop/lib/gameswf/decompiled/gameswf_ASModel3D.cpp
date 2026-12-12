@@ -473,7 +473,7 @@ int gameswf::ASModel3D::addLight(int a1)
   if ( v1 != nullptr && (*(uint8_t (**)(uint32_t, int))(*v1 + 8))(*(uint32_t *)(a1 + 4), 67) == 0 )
     v1 = nullptr;
   v2 = (glitch::scene::CLightSceneNode::Self *)opNew(0x138u);
-  glitch::scene::CLightSceneNode::Construct(v2);
+  glitch::scene::CLightSceneNode::Construct(v2, 1);
   v3 = v1[80];
   v4 = v1[81];
   v5 = v3 + 1;

@@ -5674,7 +5674,7 @@ extern "C" {
   void g4_relfn_14607(void) __asm__("_ZN3vox25StreamNativeSegmentCursor10IsSeekableEv");
   void g4_relfn_14608(void) __asm__("_ZN3vox25StreamNativeSegmentCursor11EndOfStreamEPNS0_4SelfE");
   void g4_relfn_14609(void) __asm__("_ZN3vox25StreamNativeSegmentCursor17Destroy_ea103d1f0EPNS0_4SelfE");
-  void g4_relfn_1461(void) __asm__("_Z10sub_687750iPf");
+  void g4_relfn_1461(void) __asm__("_Z10sub_687750iPfi");
   void g4_relfn_14610(void) __asm__("_ZN3vox25StreamNativeSegmentCursor4ReadEPNS0_4SelfEPhi");
   void g4_relfn_14611(void) __asm__("_ZN3vox25StreamNativeSegmentCursor4SeekEPNS0_4SelfEii");
   void g4_relfn_14612(void) __asm__("_ZN3vox25StreamNativeSegmentCursor4TellEPNS0_4SelfE");
@@ -5696,7 +5696,7 @@ extern "C" {
   void g4_relfn_14627(void) __asm__("_ZN3vox26VoxNativeSubDecoderMSADPCM21ReleaseDecodingBufferEPNS0_4SelfEi");
   void g4_relfn_14628(void) __asm__("_ZN3vox26VoxNativeSubDecoderMSADPCM30DecodeCurrentSegmentWithOffsetEPNS0_4SelfEPci");
   void g4_relfn_14629(void) __asm__("_ZN3vox26VoxNativeSubDecoderMSADPCM32SetCurrentSegmentInitialPositionEPNS0_4SelfEj");
-  void g4_relfn_1463(void) __asm__("_Z10sub_687810iPf");
+  void g4_relfn_1463(void) __asm__("_Z10sub_687810iPfi");
   void g4_relfn_14630(void) __asm__("_ZN3vox26VoxNativeSubDecoderMSADPCM34SetDecodingBufferToSegmentPositionEsiiiPj");
   void g4_relfn_14631(void) __asm__("_ZN3vox26VoxNativeSubDecoderMSADPCM37EmulateDecodeCurrentSegmentWithOffsetEPNS0_4SelfEi");
   void g4_relfn_14632(void) __asm__("_ZN3vox26VoxNativeSubDecoderMSADPCM41EmulateSetDecodingBufferToSegmentPositionEiPj");
@@ -9635,7 +9635,7 @@ extern "C" {
   void g4_relfn_18075(void) __asm__("_ZN6glitch7collada26CColladaFactoryWrapperBase11createMorphEiiiiiiiiiiii");
   void g4_relfn_18076(void) __asm__("_ZN6glitch7collada26CColladaFactoryWrapperBase11createSceneEPNS1_4SelfEPKNS0_16CColladaDatabase4SelfE");
   void g4_relfn_18077(void) __asm__("_ZN6glitch7collada26CColladaFactoryWrapperBase13createCoronasEiiiiiiiiiiii");
-  void g4_relfn_18078(void) __asm__("_ZN6glitch7collada26CColladaFactoryWrapperBase13getEffectNameEPNS1_4SelfEPKNS0_16CColladaDatabase4SelfEPKcS9_");
+  void g4_relfn_18078(void) __asm__("_ZN6glitch7collada26CColladaFactoryWrapperBase13getEffectNameEPNS1_4SelfEPKNS0_16CColladaDatabase4SelfEPKcS9_S9_");
   void g4_relfn_18079(void) __asm__("_ZN6glitch7collada26CColladaFactoryWrapperBase14createAnimatorEPNS1_4SelfEPKNS0_16CColladaDatabase4SelfE");
   void g4_relfn_18079_xcfc4c0(void) __asm__("_ZN6glitch7collada26CColladaFactoryWrapperBase14createAnimatorEiiiiiiiiiiii"); // overload fixed by audit_fnmap_overloads.py
   void g4_relfn_1808(void) __asm__("_Z10sub_6B1F00PN16hkpTriggerVolume4SelfE");
@@ -14661,7 +14661,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_4378(void) __asm__("_Z10sub_8AE330iii");
   void g4_relfn_4379(void) __asm__("_Z10sub_8AE3B0v");
   void g4_relfn_438(void) __asm__("_Z10sub_5C2100Pj");
-  void g4_relfn_4380(void) __asm__("_Z10sub_8AE3C0ii");
+  void g4_relfn_4380(void) __asm__("_Z10sub_8AE3C0iii");
   void g4_relfn_4381(void) __asm__("_Z10sub_8AE410iic");
   void g4_relfn_4382(void) __asm__("_Z10sub_8AE460ii");
   void g4_relfn_4383(void) __asm__("_Z10sub_8AE490ii");
@@ -14840,7 +14840,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_4539(void) __asm__("_Z10sub_8B22C0i");
   void g4_relfn_454(void) __asm__("_Z10sub_5C4D00i");
   void g4_relfn_4540(void) __asm__("_Z10sub_8B22D0PN6glitch7collada18ISceneNodeAnimator4SelfE");
-  void g4_relfn_4541(void) __asm__("_Z10sub_8B23A0Pji");
+  void g4_relfn_4541(void) __asm__("_Z10sub_8B23A0Pjii");
   void g4_relfn_4542(void) __asm__("_Z10sub_8B2420PN6glitch5scene13CSceneManager4SelfE");
   void g4_relfn_4543(void) __asm__("_Z10sub_8B2430PN6glitch5scene13CSceneManager4SelfE");
   void g4_relfn_4544(void) __asm__("_Z10sub_8B2440PN6glitch5scene13CSceneManager4SelfE");
@@ -52970,12 +52970,18 @@ static const void *lookup_manual_fn_target(uint32_t orig_va) {
 
 extern "C" const void *g4_recovered_fn_target(uint32_t va);
 extern "C" const void *g4_recovered_fn_target_freetype(uint32_t va);
+extern "C" const void *g4_recovered_fn_target_vslots(uint32_t va);
+extern "C" const void *g4_recovered_thunk_target(uint32_t va);
 
 static const void *lookup_fn_target(uint32_t orig_va) {
   // Bodies recovered by tools/recover win over kFnMap, which maps some of
   // these VAs to the wrong (neighbouring) function.
   if (const void *r = g4_recovered_fn_target(orig_va)) return r;
   if (const void *r = g4_recovered_fn_target_freetype(orig_va)) return r;
+  if (const void *r = g4_recovered_fn_target_vslots(orig_va)) return r;
+  // this-adjusting thunks: the lift missed most of them, and in others it
+  // dropped the struct-return pointer and adjusted that instead of this.
+  if (const void *r = g4_recovered_thunk_target(orig_va)) return r;
   size_t lo = 0, hi = sizeof(kFnMap) / sizeof(kFnMap[0]);
   while (lo < hi) {
     size_t mid = lo + (hi - lo) / 2;

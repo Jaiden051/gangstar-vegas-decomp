@@ -7,7 +7,7 @@
 // ----------------------------------------------------------------------------
 sociallib::GameAPISNSWrapper::Self * sociallib::GameAPISNSWrapper::GetSecret(sociallib::GameAPISNSWrapper::Self *self)
 {
-  GameAPIAndroidGLSocialLib_GetAccessToken();
+  GameAPIAndroidGLSocialLib_GetAccessToken((int)(uintptr_t)(self));
   return self;
 }
 
@@ -17,7 +17,7 @@ sociallib::GameAPISNSWrapper::Self * sociallib::GameAPISNSWrapper::GetSecret(soc
 // ----------------------------------------------------------------------------
 sociallib::GameAPISNSWrapper::Self * sociallib::GameAPISNSWrapper::GetAccessToken(sociallib::GameAPISNSWrapper::Self *self)
 {
-  GameAPIAndroidGLSocialLib_GetAccessToken();
+  GameAPIAndroidGLSocialLib_GetAccessToken((int)(uintptr_t)(self));
   return self;
 }
 
@@ -305,7 +305,7 @@ void sociallib::GameAPISNSWrapper::getUserData(sociallib::GameAPISNSWrapper::Sel
   {
     sociallib::SNSRequestState::getParamListSize(a2);
     sociallib::SNSRequestState::getParamType(a2);
-    sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&v10);
+    sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&v10, (int)(uintptr_t)(a2));
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v9[3]), (char *)&unk_1B15112, (int)(uintptr_t)(v9));
     v2 = (char *)v10;
     if ( (unsigned int)(v11 - (uint8_t *)v10) >> 2 != 0 )
@@ -424,13 +424,13 @@ void sociallib::GameAPISNSWrapper::sendGameRequestToFriends(sociallib::GameAPISN
   {
     sociallib::SNSRequestState::getParamListSize(a2);
     sociallib::SNSRequestState::getParamType(a2);
-    sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&v25);
+    sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&v25, (int)(uintptr_t)(a2));
     sociallib::SNSRequestState::getParamType(a2);
-    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v21);
+    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v21, (int)(uintptr_t)(a2));
     sociallib::SNSRequestState::getParamType(a2);
-    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v22);
+    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v22, (int)(uintptr_t)(a2));
     sociallib::SNSRequestState::getParamType(a2);
-    sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&v27);
+    sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&v27, (int)(uintptr_t)(a2));
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), (char *)&unk_1B15112, (int)(uintptr_t)(&v20));
     v2 = (char *)v25;
     v16 = (v26 - (uint8_t *)v25) >> 2;
@@ -566,7 +566,7 @@ void sociallib::GameAPISNSWrapper::getFriends(sociallib::GameAPISNSWrapper::Self
     sociallib::SNSRequestState::getParamType(a2);
     IntParam = sociallib::SNSRequestState::getIntParam(a2);
     sociallib::SNSRequestState::getParamType(a2);
-    sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&v11);
+    sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&v11, (int)(uintptr_t)(a2));
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10[3]), (char *)&unk_1B15112, (int)(uintptr_t)(v10));
     v2 = (char *)v11;
     if ( (unsigned int)(v12 - (uint8_t *)v11) >> 2 != 0 )
@@ -638,7 +638,7 @@ int sociallib::GameAPISNSWrapper::postLeaderboardScore(sociallib::GameAPISNSWrap
     return sociallib::SNSWrapperBase::notLoggedInError(self, a2);
   sociallib::SNSRequestState::getParamListSize(a2);
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v5);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v5, (int)(uintptr_t)(self));
   sociallib::SNSRequestState::getParamType(a2);
   IntParam = sociallib::SNSRequestState::getIntParam(a2);
   GameAPIAndroidGLSocialLib_submitLeaderBoardScore(&v5, IntParam);
@@ -672,7 +672,7 @@ int sociallib::GameAPISNSWrapper::gotAchievement(sociallib::GameAPISNSWrapper::S
     return sociallib::SNSWrapperBase::notLoggedInError(self, a2);
   sociallib::SNSRequestState::getParamListSize(a2);
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v4);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v4, (int)(uintptr_t)(self));
   GameAPIAndroidGLSocialLib_unlockAchievement(&v4);
   result = v4;
   v3 = (void *)(v4 - 12);
@@ -705,7 +705,7 @@ int sociallib::GameAPISNSWrapper::incrementAchievement(sociallib::GameAPISNSWrap
     return sociallib::SNSWrapperBase::notLoggedInError(self, a2);
   sociallib::SNSRequestState::getParamListSize(a2);
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v5);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v5, (int)(uintptr_t)(self));
   sociallib::SNSRequestState::getParamType(a2);
   IntParam = sociallib::SNSRequestState::getIntParam(a2);
   GameAPIAndroidGLSocialLib_incrementAchievement(&v5, IntParam);
@@ -739,7 +739,7 @@ int sociallib::GameAPISNSWrapper::showLeadearboardWithId(sociallib::GameAPISNSWr
     return sociallib::SNSWrapperBase::notLoggedInError(self, a2);
   sociallib::SNSRequestState::getParamListSize(a2);
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v4);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v4, (int)(uintptr_t)(self));
   GameAPIAndroidGLSocialLib_showLeadearBoard(&v4);
   result = v4;
   v3 = (void *)(v4 - 12);
@@ -771,7 +771,7 @@ int sociallib::GameAPISNSWrapper::postPhotoToWallWithoutDialog(sociallib::GameAP
     return sociallib::SNSWrapperBase::notLoggedInError(self, a2);
   sociallib::SNSRequestState::getParamListSize(a2);
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v4);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v4, (int)(uintptr_t)(self));
   GameAPIAndroidGLSocialLib_postPhotoToWall((char *)a2 + 60, &v4);
   result = v4;
   v3 = (void *)(v4 - 12);
@@ -880,7 +880,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToWall(sociallib::GameAPISNSWrap
   if ( ParamListSize == 4 )
   {
     sociallib::SNSRequestState::getParamType(a2);
-    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v29);
+    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v29, (int)(uintptr_t)(a2));
     g4_std::string::assign_str(&v25, &v29);
     v21 = (void *)(v29 - 12);
     if ( (uint32_t *)(v29 - 12) != dword_213B808
@@ -889,7 +889,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToWall(sociallib::GameAPISNSWrap
       g4_std::string::Rep::M_destroy(v21);
     }
     sociallib::SNSRequestState::getParamType(a2);
-    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v30);
+    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v30, (int)(uintptr_t)(a2));
     g4_std::string::assign_str(&v26, &v30);
     v22 = (void *)(v30 - 12);
     if ( (uint32_t *)(v30 - 12) != dword_213B808
@@ -898,7 +898,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToWall(sociallib::GameAPISNSWrap
       g4_std::string::Rep::M_destroy(v22);
     }
     sociallib::SNSRequestState::getParamType(a2);
-    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v31);
+    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v31, (int)(uintptr_t)(a2));
     g4_std::string::assign_str(&v27, &v31);
     v23 = (void *)(v31 - 12);
     if ( (uint32_t *)(v31 - 12) != dword_213B808
@@ -907,7 +907,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToWall(sociallib::GameAPISNSWrap
       g4_std::string::Rep::M_destroy(v23);
     }
     sociallib::SNSRequestState::getParamType(a2);
-    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v32);
+    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v32, (int)(uintptr_t)(a2));
     g4_std::string::assign_str(&v28, &v32);
     v16 = (void *)(v32 - 12);
     if ( (uint32_t *)(v32 - 12) == dword_213B808
@@ -945,7 +945,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToWall(sociallib::GameAPISNSWrap
     return result;
   }
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v33);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v33, (int)(uintptr_t)(a2));
   g4_std::string::assign_str(&v25, &v33);
   v9 = (void *)(v33 - 12);
   if ( (uint32_t *)(v33 - 12) != dword_213B808
@@ -954,7 +954,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToWall(sociallib::GameAPISNSWrap
     g4_std::string::Rep::M_destroy(v9);
   }
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v34);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v34, (int)(uintptr_t)(a2));
   g4_std::string::assign_str(&v26, &v34);
   v10 = (void *)(v34 - 12);
   if ( (uint32_t *)(v34 - 12) != dword_213B808
@@ -963,7 +963,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToWall(sociallib::GameAPISNSWrap
     g4_std::string::Rep::M_destroy(v10);
   }
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v35);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v35, (int)(uintptr_t)(a2));
   v11 = (void *)(v35 - 12);
   if ( (uint32_t *)(v35 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v35 - 4), 0xFFFFFFFF) <= 0 )
@@ -971,7 +971,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToWall(sociallib::GameAPISNSWrap
     g4_std::string::Rep::M_destroy(v11);
   }
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v36);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v36, (int)(uintptr_t)(a2));
   v12 = (void *)(v36 - 12);
   if ( (uint32_t *)(v36 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v36 - 4), 0xFFFFFFFF) <= 0 )
@@ -979,7 +979,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToWall(sociallib::GameAPISNSWrap
     g4_std::string::Rep::M_destroy(v12);
   }
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v37);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v37, (int)(uintptr_t)(a2));
   v13 = (void *)(v37 - 12);
   if ( (uint32_t *)(v37 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v37 - 4), 0xFFFFFFFF) <= 0 )
@@ -987,7 +987,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToWall(sociallib::GameAPISNSWrap
     g4_std::string::Rep::M_destroy(v13);
   }
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v38);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v38, (int)(uintptr_t)(a2));
   g4_std::string::assign_str(&v27, &v38);
   v14 = (void *)(v38 - 12);
   if ( (uint32_t *)(v38 - 12) != dword_213B808
@@ -996,7 +996,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToWall(sociallib::GameAPISNSWrap
     g4_std::string::Rep::M_destroy(v14);
   }
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v39);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v39, (int)(uintptr_t)(a2));
   v15 = (void *)(v39 - 12);
   if ( (uint32_t *)(v39 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v39 - 4), 0xFFFFFFFF) <= 0 )
@@ -1004,7 +1004,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToWall(sociallib::GameAPISNSWrap
     g4_std::string::Rep::M_destroy(v15);
   }
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v40);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v40, (int)(uintptr_t)(a2));
   g4_std::string::assign_str(&v28, &v40);
   v16 = (void *)(v40 - 12);
   if ( (uint32_t *)(v40 - 12) != dword_213B808
@@ -1152,7 +1152,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToFriendsWall(sociallib::GameAPI
   if ( ParamListSize == 6 )
   {
     sociallib::SNSRequestState::getParamType(a2);
-    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v38);
+    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v38, (int)(uintptr_t)(a2));
     g4_std::string::assign_str(&v32, &v38);
     v26 = (void *)(v38 - 12);
     if ( (uint32_t *)(v38 - 12) != dword_213B808
@@ -1161,7 +1161,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToFriendsWall(sociallib::GameAPI
       g4_std::string::Rep::M_destroy(v26);
     }
     sociallib::SNSRequestState::getParamType(a2);
-    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v39);
+    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v39, (int)(uintptr_t)(a2));
     g4_std::string::assign_str(&v33, &v39);
     v27 = (void *)(v39 - 12);
     if ( (uint32_t *)(v39 - 12) != dword_213B808
@@ -1170,7 +1170,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToFriendsWall(sociallib::GameAPI
       g4_std::string::Rep::M_destroy(v27);
     }
     sociallib::SNSRequestState::getParamType(a2);
-    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v40);
+    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v40, (int)(uintptr_t)(a2));
     g4_std::string::assign_str(&v34, &v40);
     v28 = (void *)(v40 - 12);
     if ( (uint32_t *)(v40 - 12) != dword_213B808
@@ -1179,7 +1179,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToFriendsWall(sociallib::GameAPI
       g4_std::string::Rep::M_destroy(v28);
     }
     sociallib::SNSRequestState::getParamType(a2);
-    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v41);
+    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v41, (int)(uintptr_t)(a2));
     g4_std::string::assign_str(&v35, &v41);
     v29 = (void *)(v41 - 12);
     if ( (uint32_t *)(v41 - 12) != dword_213B808
@@ -1188,7 +1188,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToFriendsWall(sociallib::GameAPI
       g4_std::string::Rep::M_destroy(v29);
     }
     sociallib::SNSRequestState::getParamType(a2);
-    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v42);
+    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v42, (int)(uintptr_t)(a2));
     g4_std::string::assign_str(&v36, &v42);
     v30 = (void *)(v42 - 12);
     if ( (uint32_t *)(v42 - 12) != dword_213B808
@@ -1197,7 +1197,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToFriendsWall(sociallib::GameAPI
       g4_std::string::Rep::M_destroy(v30);
     }
     sociallib::SNSRequestState::getParamType(a2);
-    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v43);
+    sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v43, (int)(uintptr_t)(a2));
     g4_std::string::assign_str(&v37, &v43);
     v19 = (void *)(v43 - 12);
     if ( (uint32_t *)(v43 - 12) == dword_213B808
@@ -1241,7 +1241,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToFriendsWall(sociallib::GameAPI
     return result;
   }
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v44);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v44, (int)(uintptr_t)(a2));
   g4_std::string::assign_str(&v32, &v44);
   v11 = (void *)(v44 - 12);
   if ( (uint32_t *)(v44 - 12) != dword_213B808
@@ -1250,7 +1250,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToFriendsWall(sociallib::GameAPI
     g4_std::string::Rep::M_destroy(v11);
   }
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v45);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v45, (int)(uintptr_t)(a2));
   g4_std::string::assign_str(&v33, &v45);
   v12 = (void *)(v45 - 12);
   if ( (uint32_t *)(v45 - 12) != dword_213B808
@@ -1259,7 +1259,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToFriendsWall(sociallib::GameAPI
     g4_std::string::Rep::M_destroy(v12);
   }
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v46);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v46, (int)(uintptr_t)(a2));
   g4_std::string::assign_str(&v34, &v46);
   v13 = (void *)(v46 - 12);
   if ( (uint32_t *)(v46 - 12) != dword_213B808
@@ -1268,7 +1268,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToFriendsWall(sociallib::GameAPI
     g4_std::string::Rep::M_destroy(v13);
   }
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v47);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v47, (int)(uintptr_t)(a2));
   v14 = (void *)(v47 - 12);
   if ( (uint32_t *)(v47 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v47 - 4), 0xFFFFFFFF) <= 0 )
@@ -1276,7 +1276,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToFriendsWall(sociallib::GameAPI
     g4_std::string::Rep::M_destroy(v14);
   }
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v48);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v48, (int)(uintptr_t)(a2));
   v15 = (void *)(v48 - 12);
   if ( (uint32_t *)(v48 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v48 - 4), 0xFFFFFFFF) <= 0 )
@@ -1284,7 +1284,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToFriendsWall(sociallib::GameAPI
     g4_std::string::Rep::M_destroy(v15);
   }
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v49);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v49, (int)(uintptr_t)(a2));
   v16 = (void *)(v49 - 12);
   if ( (uint32_t *)(v49 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v49 - 4), 0xFFFFFFFF) <= 0 )
@@ -1292,7 +1292,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToFriendsWall(sociallib::GameAPI
     g4_std::string::Rep::M_destroy(v16);
   }
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v50);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v50, (int)(uintptr_t)(a2));
   g4_std::string::assign_str(&v35, &v50);
   v17 = (void *)(v50 - 12);
   if ( (uint32_t *)(v50 - 12) != dword_213B808
@@ -1301,7 +1301,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToFriendsWall(sociallib::GameAPI
     g4_std::string::Rep::M_destroy(v17);
   }
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v51);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v51, (int)(uintptr_t)(a2));
   v18 = (void *)(v51 - 12);
   if ( (uint32_t *)(v51 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v51 - 4), 0xFFFFFFFF) <= 0 )
@@ -1309,7 +1309,7 @@ char * sociallib::GameAPISNSWrapper::postMessageToFriendsWall(sociallib::GameAPI
     g4_std::string::Rep::M_destroy(v18);
   }
   sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v52);
+  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v52, (int)(uintptr_t)(a2));
   g4_std::string::assign_str(&v36, &v52);
   v19 = (void *)(v52 - 12);
   if ( (uint32_t *)(v52 - 12) != dword_213B808

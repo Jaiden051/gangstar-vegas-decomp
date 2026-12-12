@@ -570,7 +570,7 @@
 // [0x6363a0] (126 bytes) sub_6363A0
 // int sub_6363A0(int a1, glf **a2);
 // [0x6366b0] (84 bytes) sub_6366B0
-// int sub_6366B0(int a1);
+// int sub_6366B0(int a1, int a2);
 // [0x636710] (210 bytes) sub_636710
 // float *sub_636710(float *a1, float *a2);
 // [0x6368e0] (62 bytes) sub_6368E0

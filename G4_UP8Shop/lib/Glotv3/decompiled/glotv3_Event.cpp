@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glotv3_Event.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_13405a0(void);
+void g4r_1340730(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: glotv3::Event::Destroy  (binary VA: 0x133d770)
 // Original: glotv3::Event::~Event
@@ -2058,50 +2064,8 @@ void glotv3::Event::setCount(glotv3::Event::Self *self, void *a2)
 // ----------------------------------------------------------------------------
 void glotv3::Event::setSessionTime(glotv3::Event::Self *self, double a2)
 {
-  uint32_t *v2;
-  typedef double _g4_t_v3;
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef uint32_t *_g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v4)) > _g4_s1 ? (8u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v5)) > _g4_s2 ? (24u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v6)) > _g4_s3 ? (28u + sizeof(_g4_t_v6)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v7)) > _g4_s4 ? (32u + sizeof(_g4_t_v7)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v8)) > _g4_s5 ? (36u + sizeof(_g4_t_v8)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_v9)) > _g4_s6 ? (40u + sizeof(_g4_t_v9)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v10)) > _g4_s7 ? (44u + sizeof(_g4_t_v10)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 24u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 32u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 36u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 40u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 44u);
-
-  v4 = 1;
-  v5 = 0;
-  v8 = 0;
-  v7 = 2048;
-  v9 = opNew(1u);
-  v10 = v9;
-  v2 = (uint32_t *)(malloc(0x80Cu));
-  *v2 = 2048;
-  v2[2] = 0;
-  v2[1] = 0;
-  v6 = v2;
-  v3 = a2;
-  glotv3::Event::addKeyPair((int)(uintptr_t)(self), &glotv3::Event::keySessionTime, (glotv3::EventValue::Self *)&v3);
-  glotv3::EventValue::Destroy((void **)&v3);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  reinterpret_cast<void (*)(uint32_t, double)>(&g4r_13405a0)((uint32_t)(uintptr_t)self, a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2147,50 +2111,8 @@ void glotv3::Event::setSessionId(glotv3::Event::Self *self, void *a2)
 // ----------------------------------------------------------------------------
 void glotv3::Event::setGameTime(glotv3::Event::Self *self, double a2)
 {
-  uint32_t *v2;
-  typedef double _g4_t_v3;
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef uint32_t *_g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v4)) > _g4_s1 ? (8u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v5)) > _g4_s2 ? (24u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v6)) > _g4_s3 ? (28u + sizeof(_g4_t_v6)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v7)) > _g4_s4 ? (32u + sizeof(_g4_t_v7)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v8)) > _g4_s5 ? (36u + sizeof(_g4_t_v8)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_v9)) > _g4_s6 ? (40u + sizeof(_g4_t_v9)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v10)) > _g4_s7 ? (44u + sizeof(_g4_t_v10)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 24u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 32u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 36u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 40u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 44u);
-
-  v4 = 1;
-  v5 = 0;
-  v8 = 0;
-  v7 = 2048;
-  v9 = opNew(1u);
-  v10 = v9;
-  v2 = (uint32_t *)(malloc(0x80Cu));
-  *v2 = 2048;
-  v2[2] = 0;
-  v2[1] = 0;
-  v6 = v2;
-  v3 = a2;
-  glotv3::Event::addKeyPair((int)(uintptr_t)(self), &glotv3::Event::keyGameTime, (glotv3::EventValue::Self *)&v3);
-  glotv3::EventValue::Destroy((void **)&v3);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  reinterpret_cast<void (*)(uint32_t, double)>(&g4r_1340730)((uint32_t)(uintptr_t)self, a2);
 }
 
 // ----------------------------------------------------------------------------

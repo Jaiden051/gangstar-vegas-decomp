@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "libpng_image.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_fb48b0(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: png_set_sig_bytes  (binary VA: 0xf9c3a0)
 // Original: png_set_sig_bytes
@@ -18259,28 +18264,8 @@ int png_write_sig(int a1)
 // ----------------------------------------------------------------------------
 void png_write_chunk_start(int a1, int *a2, int a3)
 {
-  typedef uint8_t _g4_t_v3[4];
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v4)) > _g4_s1 ? (12u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-
-  if ( a1 != 0 )
-  {
-    *(uint32_t *)(a1 + 628) = 34;
-    png_save_uint_32(v3, a3);
-    v4 = *a2;
-    png_write_data(a1, (int)(uintptr_t)(v3), 8);
-    *(uint32_t *)(a1 + 264) = *a2;
-    png_reset_crc(a1);
-    png_calculate_crc(a1, (int)(uintptr_t)(a2), 4);
-    *(uint32_t *)(a1 + 628) = 66;
-  }
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fb48b0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

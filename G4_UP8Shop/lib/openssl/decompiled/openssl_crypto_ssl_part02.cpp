@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_crypto_ssl_part02.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_19ae670(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: ASN1_BIT_STRING_free  (binary VA: 0x198b690)
 // Original: ASN1_BIT_STRING_free
@@ -9342,36 +9347,8 @@ int ENGINE_get_pkey_asn1_meth_str(int a1, char *s, size_t n)
 // ----------------------------------------------------------------------------
 int ENGINE_pkey_asn1_find_str(uint32_t *a1, int a2, int a3)
 {
-  int v3;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v6)) > _g4_s1 ? (4u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v7)) > _g4_s2 ? (8u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v8)) > _g4_s3 ? (12u + sizeof(_g4_t_v8)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-
-  v5 = 0;
-  v7 = a2;
-  v8 = a3;
-  v6 = 0;
-  CRYPTO_lock(9, 30, (int)(uintptr_t)(&unk_1B15112), 0);
-  engine_table_doall(dword_2140600, sub_19AE170, &v5);
-  v3 = v5;
-  if ( v5 != 0 )
-    ++*(uint32_t *)(v5 + 88);
-  *a1 = v3;
-  CRYPTO_lock(10, 30, (int)(uintptr_t)(&unk_1B15112), 0);
-  return v6;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_19ae670)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

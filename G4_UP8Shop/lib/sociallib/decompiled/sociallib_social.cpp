@@ -819,7 +819,7 @@ LABEL_39:
         switch ( sociallib::SNSRequestState::getParamType(a2) )
         {
           case 1:
-            sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v78);
+            sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v78, (int)(uintptr_t)(a2));
             sub_59E340(&v79, "\"", &v78);
             g4_std::string::construct_copy(&v80, &v79);
             g4_std::string::append((int)(uintptr_t)(&v80), "\"", 1u);
@@ -844,7 +844,7 @@ LABEL_39:
             }
             goto LABEL_45;
           case 2:
-            sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&v113);
+            sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&v113, (int)(uintptr_t)(a2));
             g4_std::string::append((int)(uintptr_t)(a1), "[", 1u);
             v57 = (char *)v113;
             v58 = v114;

@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpStaticC.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_1812020(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkpStaticCompoundAgent::staticLinearCast  (binary VA: 0x16ee680)
 // Original: hkpStaticCompoundAgent::staticLinearCast
@@ -984,8 +989,7 @@ long double hkpStaticCompoundShape::getMaximumProjection(long double a1, hkpStat
     {
       v5 = (hkpStaticCompoundShape_Internals::Self **)(*((uint32_t *)self + 8) + (v3++ << 6));
       std::memcpy(v9, v5, 48);
-      hkpStaticCompoundShape_Internals::getTransformedMaximumProjection(v5[12], (const hkpShape::Self *)v9, a3, v7);
-      v8 = a1;
+      v8 = hkpStaticCompoundShape_Internals::getTransformedMaximumProjection(v5[12], (const hkpShape::Self *)v9, a3, v7);
       v4 = fmaxf(v8, v4);
     }
     while ( *((uint32_t *)self + 9) > v3 );
@@ -1954,247 +1958,8 @@ int hkpStaticCompoundShape::queryAabbImpl(uint8_t **self, const hkAabb::Self *a2
 // ----------------------------------------------------------------------------
 int hkpStaticCompoundShape::castAabb(uint8_t **self, const hkpShape::Self *a2, const hkTransformf::Self *a3, const hkVector4f::Self *a4, hkpAabbCastCollector::Self *a5, float a6, int a7, int a8, int a9, int a10, int a11, char *a12, int a13, int a14, char *a15, int a16, int a17, int a18, int a19, float a20, float a21, float a22, float a23, float a24, float a25, float a26, float a27, int32_t a28, float a29, int32_t a30, float a31, int a32, int a33, int a34, int a35, int a36, int a37, int a38, int a39, int a40, int a41, int a42, int a43, int a44, int a45, int a46, int a47, float a48, float a49, float a50, float a51, int32_t a52, int32_t a53, int32_t a54, int a55, float a56, float a57, float a58, int a59, float a60, float a61, float a62, float a63)
 {
-  int *address;
-  int v64;
-  uint32_t *v65;
-  uint64_t v66; // rax
-  int v67;
-  bool v68;
-  float v69; // xmm2_4
-  __m128i v70;
-  __m128i v71;
-  __m128i v72;
-  __m128i v73;
-  char v74;
-  char v75;
-  int v76;
-  char v77;
-  int v78;
-  int v79;
-  float v80; // xmm5_4
-  int v81;
-  hkLifoAllocator::Self **v82;
-  hkLifoAllocator::Self *v83;
-  hkLifoAllocator::Self **v84;
-  bool v85; // cc
-  char *v86;
-  int v87;
-  hkLifoAllocator::Self *v88;
-  signed int v89;
-  uint64_t v90; // rax
-  uint32_t *v91;
-  int v92;
-  int v93;
-  float v94; // xmm6_4
-  int v95;
-  int v96;
-  int v97;
-  int v98;
-  float v99; // xmm6_4
-  uint32_t v101[51];
-  float v102;
-  float v103;
-  float v104;
-  float v105;
-  float v106;
-
-  address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
-  v64 = *address;
-  v65 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v65) < *(uint32_t *)(*address + 12) )
-  {
-    *v65 = (uint32_t)(uintptr_t)("TtSCS::castAabb");
-    v66 = __rdtsc();
-    v65[1] = v66;
-    *(uint32_t *)(v64 + 4) = (uint32_t)(uintptr_t)(v65 + 3);
-  }
-  v67 = *(uint32_t *)a4;
-  *(float *)&v101[20] = a6;
-  v101[12] = v67;
-  v101[13] = *((uint32_t *)a4 + 1);
-  v101[14] = *((uint32_t *)a4 + 2);
-  v101[15] = *((uint32_t *)a4 + 3);
-  v101[16] = (uint32_t)(uintptr_t)(a3);
-  v101[17] = (uint32_t)(uintptr_t)(self);
-  v101[18] = (uint32_t)(uintptr_t)(a2);
-  v101[19] = (uint32_t)(uintptr_t)(a5);
-  G4_VCALL<void>(a2, 24, a3, LODWORD(a6), v101);
-  v68 = false;
-  v106 = (float)(a20 + a24) * 0.5;
-  v105 = (float)(a21 + a25) * 0.5;
-  v104 = (float)(a22 + a26) * 0.5;
-g4_m128_raw(v72) = *((unsigned int *)a4 + 2);
-g4_m128_raw(v71) = *((unsigned int *)a4 + 1);
-g4_m128_raw(v70) = *(unsigned int *)a4;
-  *(float *)g4_m128_ptr<int32_t>(v72) = (float)(*(float *)g4_m128_ptr<int32_t>(v72) - *((float *)a3 + 14)) + v104;
-  v69 = (float)(*((float *)a4 + 3) - *((float *)a3 + 15)) + (float)((float)(a23 + a27) * 0.5);
-  *(float *)g4_m128_ptr<int32_t>(v70) = (float)(*(float *)g4_m128_ptr<int32_t>(v70) - *((float *)a3 + 12)) + v106;
-  a29 = (float)(*(float *)g4_m128_ptr<int32_t>(v71) - *((float *)a3 + 13)) + v105;
-  a30 =g4_m128_lane<int32_t>(v72, 0);
-  a31 = v69;
-  a28 =g4_m128_lane<int32_t>(v70, 0);
-  a44 = a7;
-  *(float *)g4_m128_ptr<int32_t>(v70) = *(float *)g4_m128_ptr<int32_t>(v70) - v106;
-  *(float *)g4_m128_ptr<int32_t>(v71) = a29 - v105;
-  *(float *)g4_m128_ptr<int32_t>(v72) = *(float *)g4_m128_ptr<int32_t>(v72) - v104;
-  v73 = v72;
-  if ( *(float *)g4_m128_ptr<int32_t>(v70) == 0.0 )
-    v68 = !__builtin_isnan(*(float *)g4_m128_ptr<int32_t>(v70));
-  if ( __builtin_isnan(*(float *)g4_m128_ptr<int32_t>(v71)) || (v74 = 2, *(float *)g4_m128_ptr<int32_t>(v71) != 0.0) )
-    v74 = 0;
-  v75 = v74 | v68;
-  if ( *(float *)g4_m128_ptr<int32_t>(v72) == 0.0 )
-  {
-    v75 |= 4u;
-    if ( (v75 & 1) == 0 )
-    {
-LABEL_9:
-      v76 = _mm_cvtsi128_si32(v70);
-      v77 = (*(float *)g4_m128_ptr<int32_t>(v70) >= 0.0) | 8;
-      goto LABEL_10;
-    }
-  }
-  else if ( (v75 & 1) == 0 )
-  {
-    goto LABEL_9;
-  }
-  v77 = 9;
-  v76 = 0;
-g4_m128_raw(v70) = 0;
-LABEL_10:
-  v78 = _mm_cvtsi128_si32(v71);
-  if ( (v75 & 2) != 0 )
-  {
-    v78 = 0;
-g4_m128_raw(v71) = 0;
-  }
-  if ( (v75 & 4) != 0 )
-  {
-    v79 = 0;
-    v80 = 3.40282e38f;
-g4_m128_raw(v73) = 0;
-    if ( v76 >= 0 )
-      goto LABEL_14;
-  }
-  else
-  {
-    v79 = _mm_cvtsi128_si32(v72);
-    v80 = 3.40282e38f;
-    if ( v76 >= 0 )
-      goto LABEL_14;
-  }
-  v80 = -3.40282e38f;
-LABEL_14:
-  v103 = 3.40282e38f;
-  if ( v78 < 0 )
-    v103 = -3.40282e38f;
-  v102 = 3.40282e38f;
-  if ( v79 < 0 )
-    v102 = -3.40282e38f;
-  if ( *(float *)g4_m128_ptr<int32_t>(v70) != 0.0 )
-  {
-    v97 = _mm_cvtsi128_si32(v70);
-    v98 = (2130706432 - v97) & ((v97 ^ (v97 + 2139095040)) >> 31);
-    v99 = (float)(2.0
-                - (float)(*(float *)g4_m128_ptr<int32_t>(v70)
-                        * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v70) * *(float *)&v98)) * *(float *)&v98)))
-        * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v70) * *(float *)&v98)) * *(float *)&v98);
-    v80 = (float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v70) * v99)) * v99;
-  }
-  if ( *(float *)g4_m128_ptr<int32_t>(v71) != 0.0 )
-  {
-    v95 = _mm_cvtsi128_si32(v71);
-    v96 = (2130706432 - v95) & ((v95 ^ (v95 + 2139095040)) >> 31);
-    v103 = (float)((float)(2.0
-                         - (float)(*(float *)g4_m128_ptr<int32_t>(v71)
-                                 * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v71) * *(float *)&v96))
-                                         * *(float *)&v96)))
-                 * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v71) * *(float *)&v96)) * *(float *)&v96))
-         * (float)(2.0
-                 - (float)(*(float *)g4_m128_ptr<int32_t>(v71)
-                         * (float)((float)(2.0
-                                         - (float)(*(float *)g4_m128_ptr<int32_t>(v71)
-                                                 * (float)((float)(2.0
-                                                                 - (float)(*(float *)g4_m128_ptr<int32_t>(v71) * *(float *)&v96))
-                                                         * *(float *)&v96)))
-                                 * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v71) * *(float *)&v96))
-                                         * *(float *)&v96))));
-  }
-  if ( *(float *)g4_m128_ptr<int32_t>(v73) != 0.0 )
-  {
-    v92 = _mm_cvtsi128_si32(v73);
-    v93 = (2130706432 - v92) & ((v92 ^ (v92 + 2139095040)) >> 31);
-    v94 = (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v73) * *(float *)&v93)) * *(float *)&v93)
-        * (float)(2.0
-                - (float)(*(float *)g4_m128_ptr<int32_t>(v73)
-                        * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v73) * *(float *)&v93)) * *(float *)&v93)));
-    v102 = v94 * (float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v73) * v94));
-  }
-  a55 = 1065353216;
-  a12 = nullptr;
-  a13 = 0;
-  a14 = 0x80000000;
-  a16 = 64;
-  a52 =g4_m128_lane<int32_t>(v70, 0);
-  LOBYTE(v81) = *(float *)g4_m128_ptr<int32_t>(v71) >= 0.0 ? 2 : 0;
-  a53 =g4_m128_lane<int32_t>(v71, 0);
-  if ( *(float *)g4_m128_ptr<int32_t>(v73) >= 0.0 )
-    v81 = *(float *)g4_m128_ptr<int32_t>(v71) < 0.0 ? 4 : 6;
-  a54 =g4_m128_lane<int32_t>(v73, 0);
-  a56 = v80;
-  a57 = v103;
-  a59 = ((uint8_t)v77 | (uint8_t)v81) & 7 | 0x3F000000;
-  a48 = (float)(a20 + a24) * 0.5;
-  a49 = (float)(a21 + a25) * 0.5;
-  a58 = v102;
-  a50 = (float)(a22 + a26) * 0.5;
-  a51 = (float)(a23 + a27) * 0.5;
-  a60 = (float)(a24 - a20) * 0.5;
-  a61 = (float)(a25 - a21) * 0.5;
-  a62 = (float)(a26 - a22) * 0.5;
-  a63 = 0.5 * (float)(a27 - a23);
-  v82 = (hkLifoAllocator::Self **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-  v83 = *v82;
-  v84 = v82;
-  v85 = *((uint32_t *)*v82 + 2) <= 3071;
-  v86 = *((char **)*v82 + 3);
-  if ( v85 || (unsigned int)(uintptr_t)(v86 + 3072) > *((uint32_t *)v83 + 4) )
-    v86 = (char *)hkLifoAllocator::allocateFromNewSlab(v83, 3072);
-  else
-    *((uint32_t *)v83 + 3) = (uint32_t)(uintptr_t)(v86 + 3072);
-  a12 = v86;
-  a15 = v86;
-  a14 = -2147483584;
-  hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkcdStaticTree::DefaultTreeStorage6::Self,hkcdTreeQueriesStacks::Dynamic<64,hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6::Self>::Slot>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::AabbCastWrapper<hkpStaticCompoundShape_Internals::AabbCastQuery::Self>>(
-    self + 16,
-    &a12,
-    (float *)&a44);
-  v87 = 0;
-  if ( a12 != a15 )
-    v87 = a13;
-  v88 = *v84;
-  a13 = v87;
-  v89 = (48 * a16 + 127) & 0xFFFFFF80;
-  if ( v89 > *((uint32_t *)v88 + 2) || *((char **)v88 + 3) != &a15[v89] || a15 == *((char **)v88 + 5) )
-    hkLifoAllocator::slowBlockFree(v88, a15, (48 * a16 + 127) & 0xFFFFFF80);
-  else
-    *((uint32_t *)v88 + 3) = (uint32_t)(uintptr_t)(a15);
-  LODWORD(v90) = a14;
-  a13 = 0;
-  if ( a14 >= 0 )
-    LODWORD(v90) = (*(int (**)(uint32_t *, char *, int))(hkContainerHeapAllocator::s_alloc + 20))(
-                     (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-                     a12,
-                     48 * a14);
-  v91 = *(uint32_t **)(v64 + 4);
-  if ( (unsigned int)(uintptr_t)(v91) < *(uint32_t *)(v64 + 12) )
-  {
-    *v91 = (uint32_t)(uintptr_t)("Et");
-    v90 = __rdtsc();
-    v91[1] = v90;
-    *(uint32_t *)(v64 + 4) = (uint32_t)(uintptr_t)(v91 + 3);
-  }
-  return v90;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1812020)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, LODWORD(a6));
 }
 
 // ----------------------------------------------------------------------------
@@ -3631,67 +3396,61 @@ int hkpStaticCompoundShape::bake(long double a1, hkpStaticCompoundShape::Self *s
       v94 = 0;
       v95 = 0;
 g4_m128_lane<int32_t>(v96, 0) = 0;
-      hkpStaticCompoundShape_Internals::getTransformedMaximumProjection(
+      v75 = hkpStaticCompoundShape_Internals::getTransformedMaximumProjection(
         *(hkpStaticCompoundShape_Internals::Self **)(v5 + 48),
         (const hkpShape::Self *)&v105,
         (const hkQsTransformf::Self *)&v93,
         v40);
-      v75 = a1;
       v93 = 0;
       v94 = 1065353216;
       v95 = 0;
 g4_m128_lane<int32_t>(v96, 0) = 0;
       v65 = v75;
-      hkpStaticCompoundShape_Internals::getTransformedMaximumProjection(
+      v76 = hkpStaticCompoundShape_Internals::getTransformedMaximumProjection(
         *(hkpStaticCompoundShape_Internals::Self **)(v5 + 48),
         (const hkpShape::Self *)&v105,
         (const hkQsTransformf::Self *)&v93,
         v41);
-      v76 = a1;
       v93 = 0;
       v94 = 0;
       v95 = 1065353216;
 g4_m128_lane<int32_t>(v96, 0) = 0;
       v67 = v76;
-      hkpStaticCompoundShape_Internals::getTransformedMaximumProjection(
+      v77 = hkpStaticCompoundShape_Internals::getTransformedMaximumProjection(
         *(hkpStaticCompoundShape_Internals::Self **)(v5 + 48),
         (const hkpShape::Self *)&v105,
         (const hkQsTransformf::Self *)&v93,
         v42);
-      v77 = a1;
       v93 = -1082130432;
       v94 = 0;
       v95 = 0;
 g4_m128_lane<int32_t>(v96, 0) = 0;
       v68 = v77;
-      hkpStaticCompoundShape_Internals::getTransformedMaximumProjection(
+      v78 = hkpStaticCompoundShape_Internals::getTransformedMaximumProjection(
         *(hkpStaticCompoundShape_Internals::Self **)(v5 + 48),
         (const hkpShape::Self *)&v105,
         (const hkQsTransformf::Self *)&v93,
         v43);
-      v78 = a1;
       v93 = 0;
       v94 = -1082130432;
       v95 = 0;
 g4_m128_lane<int32_t>(v96, 0) = 0;
       v71 = v78;
-      hkpStaticCompoundShape_Internals::getTransformedMaximumProjection(
+      v79 = hkpStaticCompoundShape_Internals::getTransformedMaximumProjection(
         *(hkpStaticCompoundShape_Internals::Self **)(v5 + 48),
         (const hkpShape::Self *)&v105,
         (const hkQsTransformf::Self *)&v93,
         v44);
-      v79 = a1;
       v93 = 0;
       v94 = 0;
       v95 = 0xBF800000;
 g4_m128_lane<int32_t>(v96, 0) = 0;
       v73 = v79;
-      hkpStaticCompoundShape_Internals::getTransformedMaximumProjection(
+      v80 = hkpStaticCompoundShape_Internals::getTransformedMaximumProjection(
         *(hkpStaticCompoundShape_Internals::Self **)(v5 + 48),
         (const hkpShape::Self *)&v105,
         (const hkQsTransformf::Self *)&v93,
         v45);
-      v80 = a1;
       v104 = 0;
       v100 = 0;
       v101 = v65;

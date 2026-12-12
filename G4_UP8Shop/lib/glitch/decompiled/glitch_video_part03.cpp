@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_video_part03.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_e467a0(void);
+void g4r_e4c670(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: glitch::video::IMultipleRenderTarget::getTarget  (binary VA: 0xe45950)
 // Original: glitch::video::IMultipleRenderTarget::getTarget
@@ -952,65 +958,8 @@ LABEL_4:
 // ----------------------------------------------------------------------------
 int * glitch::video::CTextureManager::addTexture(int *a1, char *a2, int *a3, char *a4, int a5, char a6)
 {
-  int *v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  typedef uint32_t _g4_t_v12[3];
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef char _g4_t_v17;
-  typedef char _g4_t_v18;
-  typedef char _g4_t_v19;
-  typedef int **_g4_t_v20;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v13)) > _g4_s1 ? (12u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v14)) > _g4_s2 ? (16u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v15)) > _g4_s3 ? (20u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v16)) > _g4_s4 ? (24u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v17)) > _g4_s5 ? (28u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (29u + sizeof(_g4_t_v18)) > _g4_s6 ? (29u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (30u + sizeof(_g4_t_v19)) > _g4_s7 ? (30u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v20)) > _g4_s8 ? (40u + sizeof(_g4_t_v20)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 16u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 20u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 28u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 29u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 30u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 40u);
-
-  v20 = &a1;
-  v12[1] = a5;
-  v6 = a1;
-  v7 = *a3;
-  v15 = a3[1];
-  v14 = v7;
-  v12[0] = 1;
-  v8 = *((uint32_t *)a2 + 10);
-  v12[2] = 0;
-  v13 = 0;
-  v16 = 1;
-  v18 = 0;
-  v19 = 0;
-  v9 = *(uint32_t *)(v8 + 240) & 1;
-  v10 = *((uint32_t *)a2 + 37);
-  v17 = v9;
-  if ( (v10 & 0x20) != 0 )
-    v13 = 3;
-  else
-    v13 = (v10 & 0x10) != 0;
-  glitch::video::CTextureManager::addTexture(a1, a2, a4, (int)(uintptr_t)(v12), a6);
-  return v6;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_e467a0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -5452,39 +5401,8 @@ glitch::video::CMaterial::Self ** glitch::video::CMaterial::allocate(glitch::vid
 // ----------------------------------------------------------------------------
 glitch::video::CMaterial::Self ** glitch::video::CMaterial::allocate(glitch::video::CMaterial::Self **a1, volatile int32_t **a2, glitch::core::detail::SSharedStringHeapEntry::SData::Self *a3, char a4)
 {
-  volatile int32_t *v4;
-  typedef uint8_t _g4_t_v6[4];
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef char _g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v7)) > _g4_s1 ? (12u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v8)) > _g4_s2 ? (16u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v9)) > _g4_s3 ? (20u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v10)) > _g4_s4 ? (24u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v11)) > _g4_s5 ? (28u + sizeof(_g4_t_v11)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 20u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 24u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
-
-  v7 = -1;
-  v6[0] = a4;
-  v8 = 15;
-  v9 = -1;
-  v10 = 15;
-  v4 = *a2;
-  v11 = 0;
-  glitch::video::CMaterial::allocate(a1, a2, a3, (int)(uintptr_t)(v6), *((void **)v4 + 9), 0, 0);
-  return a1;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (glitch::video::CMaterial::Self **)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_e4c670)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

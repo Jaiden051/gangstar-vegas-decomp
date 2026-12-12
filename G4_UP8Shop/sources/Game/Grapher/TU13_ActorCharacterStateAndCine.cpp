@@ -8885,7 +8885,7 @@ LABEL_30:
     if ( byte_20D4B84 == 0 )
       v8 = &dword_20D4B80;
     v27 = v8;
-    sub_7B30D0(v37);
+    sub_7B30D0((uint32_t *)v37, (int)(uintptr_t)(v8), v31, (uint32_t *)v42, (int)(uintptr_t)(v7), (uint32_t **)&v40, 0);
     if ( v40 != nullptr )
     {
       v9 = (volatile int32_t *)((uint32_t *)((char *)v40 + *(uint32_t *)(*v40 - 16)));

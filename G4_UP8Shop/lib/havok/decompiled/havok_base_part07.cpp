@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_base_part07.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_18eff60(void);
+void g4r_18f2d20(void);
+void g4r_1a7c1a0(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkProcessFactory::getProcessName  (binary VA: 0x18e42f0)
 // Original: hkProcessFactory::getProcessName
@@ -3367,7 +3374,7 @@ int hkDebugDisplayProcess::addGeometry(int a1, int a2)
 // ----------------------------------------------------------------------------
 hkDebugDisplayProcess::Self * hkDebugDisplayProcess::addGeometryInstance(hkDebugDisplayProcess::Self *self, unsigned int a2, const hkTransformf::Self *a3, unsigned int a4, int a5, unsigned int a6)
 {
-  (*(void (**)(hkDebugDisplayProcess::Self *))(**(uint32_t **)(a2 + 24) + 16))(self);
+  (*(void (**)(hkDebugDisplayProcess::Self *, int, int, int, int, int))(**(uint32_t **)(a2 + 24) + 16))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 24)), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4), (int)(uintptr_t)(a5), (int)(uintptr_t)(a6));
   return self;
 }
 
@@ -3407,7 +3414,7 @@ int hkDebugDisplayProcess::displayGeometry_ea18eaba0(int a1, int a2)
 // ----------------------------------------------------------------------------
 hkDebugDisplayProcess::Self * hkDebugDisplayProcess::setGeometryVisibility(hkDebugDisplayProcess::Self *self, int a2, bool a3, unsigned int a4, int a5)
 {
-  (*(void (**)(hkDebugDisplayProcess::Self *))(**(uint32_t **)(a2 + 24) + 24))(self);
+  (*(void (**)(hkDebugDisplayProcess::Self *, int, int, int, int))(**(uint32_t **)(a2 + 24) + 24))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 24)), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4), (int)(uintptr_t)(a5));
   return self;
 }
 
@@ -3417,7 +3424,7 @@ hkDebugDisplayProcess::Self * hkDebugDisplayProcess::setGeometryVisibility(hkDeb
 // ----------------------------------------------------------------------------
 hkDebugDisplayProcess::Self * hkDebugDisplayProcess::setGeometryColor(hkDebugDisplayProcess::Self *self, unsigned int a2, unsigned int a3, int a4)
 {
-  (*(void (**)(hkDebugDisplayProcess::Self *))(**(uint32_t **)(a2 + 24) + 28))(self);
+  (*(void (**)(hkDebugDisplayProcess::Self *, int, int, int))(**(uint32_t **)(a2 + 24) + 28))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 24)), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4));
   return self;
 }
 
@@ -3437,7 +3444,7 @@ hkDebugDisplayProcess::Self * hkDebugDisplayProcess::setGeometryTransparency(hkD
 // ----------------------------------------------------------------------------
 hkDebugDisplayProcess::Self * hkDebugDisplayProcess::updateGeometry(hkDebugDisplayProcess::Self *self, const hkTransformf::Self *a2, unsigned int a3, int a4)
 {
-  (*(void (**)(hkDebugDisplayProcess::Self *))(**((uint32_t **)a2 + 6) + 36))(self);
+  (*(void (**)(hkDebugDisplayProcess::Self *, int, int, int))(**((uint32_t **)a2 + 6) + 36))(self, (int)(uintptr_t)(*((uint32_t **)a2 + 6)), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4));
   return self;
 }
 
@@ -3447,7 +3454,7 @@ hkDebugDisplayProcess::Self * hkDebugDisplayProcess::updateGeometry(hkDebugDispl
 // ----------------------------------------------------------------------------
 hkDebugDisplayProcess::Self * hkDebugDisplayProcess::updateGeometry(hkDebugDisplayProcess::Self *self, const hkMatrix4f::Self *a2, unsigned int a3, int a4)
 {
-  (*(void (**)(hkDebugDisplayProcess::Self *))(**((uint32_t **)a2 + 6) + 40))(self);
+  (*(void (**)(hkDebugDisplayProcess::Self *, int, int, int))(**((uint32_t **)a2 + 6) + 40))(self, (int)(uintptr_t)(*((uint32_t **)a2 + 6)), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4));
   return self;
 }
 
@@ -3457,7 +3464,7 @@ hkDebugDisplayProcess::Self * hkDebugDisplayProcess::updateGeometry(hkDebugDispl
 // ----------------------------------------------------------------------------
 hkDebugDisplayProcess::Self * hkDebugDisplayProcess::skinGeometry(hkDebugDisplayProcess::Self *self, unsigned int *a2, int a3, const hkMatrix4f::Self *a4, int a5, const hkMatrix4f::Self *a6, int a7)
 {
-  (*(void (**)(hkDebugDisplayProcess::Self *))(*(uint32_t *)a2[6] + 48))(self);
+  (*(void (**)(hkDebugDisplayProcess::Self *, int, int, int, int, int, int))(*(uint32_t *)a2[6] + 48))(self, (int)(uintptr_t)((uint32_t *)a2[6]), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4), (int)(uintptr_t)(a5), (int)(uintptr_t)(a6), (int)(uintptr_t)(a7));
   return self;
 }
 
@@ -3492,7 +3499,7 @@ hkDebugDisplayProcess::Self * hkDebugDisplayProcess::updateCamera(hkDebugDisplay
 // ----------------------------------------------------------------------------
 hkDebugDisplayProcess::Self * hkDebugDisplayProcess::displayPoint(hkDebugDisplayProcess::Self *self, const hkVector4f::Self *a2, unsigned int a3, int a4, int a5)
 {
-  (*(void (**)(hkDebugDisplayProcess::Self *))(**((uint32_t **)a2 + 6) + 68))(self);
+  (*(void (**)(hkDebugDisplayProcess::Self *, int, int, int, int))(**((uint32_t **)a2 + 6) + 68))(self, (int)(uintptr_t)(*((uint32_t **)a2 + 6)), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4), (int)(uintptr_t)(a5));
   return self;
 }
 
@@ -3502,7 +3509,7 @@ hkDebugDisplayProcess::Self * hkDebugDisplayProcess::displayPoint(hkDebugDisplay
 // ----------------------------------------------------------------------------
 hkDebugDisplayProcess::Self * hkDebugDisplayProcess::displayLine(hkDebugDisplayProcess::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, unsigned int a4, int a5, int a6)
 {
-  (*(void (**)(hkDebugDisplayProcess::Self *))(**((uint32_t **)a2 + 6) + 72))(self);
+  (*(void (**)(hkDebugDisplayProcess::Self *, int, int, int, int, int))(**((uint32_t **)a2 + 6) + 72))(self, (int)(uintptr_t)(*((uint32_t **)a2 + 6)), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4), (int)(uintptr_t)(a5), (int)(uintptr_t)(a6));
   return self;
 }
 
@@ -3512,7 +3519,7 @@ hkDebugDisplayProcess::Self * hkDebugDisplayProcess::displayLine(hkDebugDisplayP
 // ----------------------------------------------------------------------------
 hkDebugDisplayProcess::Self * hkDebugDisplayProcess::displayTriangle(hkDebugDisplayProcess::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, unsigned int a5, int a6, int a7)
 {
-  (*(void (**)(hkDebugDisplayProcess::Self *))(**((uint32_t **)a2 + 6) + 76))(self);
+  (*(void (**)(hkDebugDisplayProcess::Self *, int, int, int, int, int, int))(**((uint32_t **)a2 + 6) + 76))(self, (int)(uintptr_t)(*((uint32_t **)a2 + 6)), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4), (int)(uintptr_t)(a5), (int)(uintptr_t)(a6), (int)(uintptr_t)(a7));
   return self;
 }
 
@@ -3522,7 +3529,7 @@ hkDebugDisplayProcess::Self * hkDebugDisplayProcess::displayTriangle(hkDebugDisp
 // ----------------------------------------------------------------------------
 hkDebugDisplayProcess::Self * hkDebugDisplayProcess::displayPoint2d(hkDebugDisplayProcess::Self *self, const hkVector4f::Self *a2, unsigned int a3, int a4, int a5)
 {
-  (*(void (**)(hkDebugDisplayProcess::Self *))(**((uint32_t **)a2 + 6) + 88))(self);
+  (*(void (**)(hkDebugDisplayProcess::Self *, int, int, int, int))(**((uint32_t **)a2 + 6) + 88))(self, (int)(uintptr_t)(*((uint32_t **)a2 + 6)), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4), (int)(uintptr_t)(a5));
   return self;
 }
 
@@ -3532,7 +3539,7 @@ hkDebugDisplayProcess::Self * hkDebugDisplayProcess::displayPoint2d(hkDebugDispl
 // ----------------------------------------------------------------------------
 hkDebugDisplayProcess::Self * hkDebugDisplayProcess::displayLine2d(hkDebugDisplayProcess::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, unsigned int a4, int a5, int a6)
 {
-  (*(void (**)(hkDebugDisplayProcess::Self *))(**((uint32_t **)a2 + 6) + 92))(self);
+  (*(void (**)(hkDebugDisplayProcess::Self *, int, int, int, int, int))(**((uint32_t **)a2 + 6) + 92))(self, (int)(uintptr_t)(*((uint32_t **)a2 + 6)), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4), (int)(uintptr_t)(a5), (int)(uintptr_t)(a6));
   return self;
 }
 
@@ -3542,7 +3549,7 @@ hkDebugDisplayProcess::Self * hkDebugDisplayProcess::displayLine2d(hkDebugDispla
 // ----------------------------------------------------------------------------
 hkDebugDisplayProcess::Self * hkDebugDisplayProcess::displayTriangle2d(hkDebugDisplayProcess::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, unsigned int a5, int a6, int a7)
 {
-  (*(void (**)(hkDebugDisplayProcess::Self *))(**((uint32_t **)a2 + 6) + 96))(self);
+  (*(void (**)(hkDebugDisplayProcess::Self *, int, int, int, int, int, int))(**((uint32_t **)a2 + 6) + 96))(self, (int)(uintptr_t)(*((uint32_t **)a2 + 6)), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4), (int)(uintptr_t)(a5), (int)(uintptr_t)(a6), (int)(uintptr_t)(a7));
   return self;
 }
 
@@ -3562,7 +3569,7 @@ hkDebugDisplayProcess::Self * hkDebugDisplayProcess::displayText2d(hkDebugDispla
 // ----------------------------------------------------------------------------
 hkDebugDisplayProcess::Self * hkDebugDisplayProcess::displayText(hkDebugDisplayProcess::Self *self, const char *a2, unsigned int a3, int a4, int a5)
 {
-  (*(void (**)(hkDebugDisplayProcess::Self *))(**((uint32_t **)a2 + 6) + 80))(self);
+  (*(void (**)(hkDebugDisplayProcess::Self *, int, int, int, int))(**((uint32_t **)a2 + 6) + 80))(self, (int)(uintptr_t)(*((uint32_t **)a2 + 6)), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4), (int)(uintptr_t)(a5));
   return self;
 }
 
@@ -3572,7 +3579,7 @@ hkDebugDisplayProcess::Self * hkDebugDisplayProcess::displayText(hkDebugDisplayP
 // ----------------------------------------------------------------------------
 hkDebugDisplayProcess::Self * hkDebugDisplayProcess::display3dText(hkDebugDisplayProcess::Self *self, const char *a2, const hkVector4f::Self *a3, unsigned int a4, int a5, int a6)
 {
-  (*(void (**)(hkDebugDisplayProcess::Self *))(**((uint32_t **)a2 + 6) + 84))(self);
+  (*(void (**)(hkDebugDisplayProcess::Self *, int, int, int, int, int))(**((uint32_t **)a2 + 6) + 84))(self, (int)(uintptr_t)(*((uint32_t **)a2 + 6)), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4), (int)(uintptr_t)(a5), (int)(uintptr_t)(a6));
   return self;
 }
 
@@ -3582,7 +3589,7 @@ hkDebugDisplayProcess::Self * hkDebugDisplayProcess::display3dText(hkDebugDispla
 // ----------------------------------------------------------------------------
 hkDebugDisplayProcess::Self * hkDebugDisplayProcess::displayAnnotation(hkDebugDisplayProcess::Self *self, const char *a2, int a3, int a4)
 {
-  (*(void (**)(hkDebugDisplayProcess::Self *))(**((uint32_t **)a2 + 6) + 104))(self);
+  (*(void (**)(hkDebugDisplayProcess::Self *, int, int, int))(**((uint32_t **)a2 + 6) + 104))(self, (int)(uintptr_t)(*((uint32_t **)a2 + 6)), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4));
   return self;
 }
 
@@ -3592,7 +3599,7 @@ hkDebugDisplayProcess::Self * hkDebugDisplayProcess::displayAnnotation(hkDebugDi
 // ----------------------------------------------------------------------------
 hkDebugDisplayProcess::Self * hkDebugDisplayProcess::sendMemStatsDump(hkDebugDisplayProcess::Self *self, const char *a2, int a3)
 {
-  (*(void (**)(hkDebugDisplayProcess::Self *))(**((uint32_t **)a2 + 6) + 120))(self);
+  (*(void (**)(hkDebugDisplayProcess::Self *, int, int, int))(**((uint32_t **)a2 + 6) + 120))(self, (int)(uintptr_t)(*((uint32_t **)a2 + 6)), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4));
   return self;
 }
 
@@ -3602,7 +3609,7 @@ hkDebugDisplayProcess::Self * hkDebugDisplayProcess::sendMemStatsDump(hkDebugDis
 // ----------------------------------------------------------------------------
 hkDebugDisplayProcess::Self * hkDebugDisplayProcess::holdImmediate(hkDebugDisplayProcess::Self *self, int a2)
 {
-  (*(void (**)(hkDebugDisplayProcess::Self *))(**(uint32_t **)(a2 + 24) + 124))(self);
+  (*(void (**)(hkDebugDisplayProcess::Self *, int))(**(uint32_t **)(a2 + 24) + 124))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 24)));
   return self;
 }
 
@@ -3700,7 +3707,7 @@ char * hkDebugDisplayProcess::create()
 // ----------------------------------------------------------------------------
 hkReplayStreamReader::Self * hkReplayStreamReader::isOk(hkReplayStreamReader::Self *self, int a2)
 {
-  (*(void (**)(hkReplayStreamReader::Self *))(**(uint32_t **)(a2 + 8) + 20))(self);
+  (*(void (**)(hkReplayStreamReader::Self *, int))(**(uint32_t **)(a2 + 8) + 20))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 8)));
   return self;
 }
 
@@ -6064,7 +6071,7 @@ int hkObjectSerialize::writeObject(int a1, int a2, uint64_t a3, hkClass::Self *a
     hkOArchive::write64u((hkOArchive::Self *)v64, v56);
     v20 = *v51;
     LODWORD(v84) = (uint32_t)(uintptr_t)(v51);
-    (*(void (**)(int))(v20 + 20))(v49);
+    (*(void (**)(int, int))(v20 + 20))(v49, (int)(uintptr_t)(v51));
     if ( HIBYTE(v58) != 0 )
     {
       v21 = *(hkClass::Self **)v71;
@@ -6081,7 +6088,7 @@ int hkObjectSerialize::writeObject(int a1, int a2, uint64_t a3, hkClass::Self *a
           hkOArchive::write32((hkOArchive::Self *)v64, *(uint32_t *)(v70 + v22 - 20 + 4));
           v24 = *v51;
           LODWORD(v84) = (uint32_t)(uintptr_t)(v51);
-          (*(void (**)(int))(v24 + 20))(v49);
+          (*(void (**)(int, int))(v24 + 20))(v49, (int)(uintptr_t)(v51));
           if ( HIBYTE(v58) == 0 )
             break;
           v22 += 8;
@@ -6112,7 +6119,7 @@ LABEL_24:
             hkOArchive::write64u((hkOArchive::Self *)v64, *(unsigned int *)(v73 + v31 + 8));
             v32 = *v51;
             LODWORD(v84) = (uint32_t)(uintptr_t)(v51);
-            (*(void (**)(int))(v32 + 20))(v49);
+            (*(void (**)(int, int))(v32 + 20))(v49, (int)(uintptr_t)(v51));
             if ( HIBYTE(v58) == 0 )
               break;
             v54 += 20;
@@ -6127,7 +6134,7 @@ LABEL_29:
           hkOArchive::write32u((hkOArchive::Self *)v64, HIDWORD(v41));
           v33 = *v51;
           LODWORD(v84) = (uint32_t)(uintptr_t)(v51);
-          (*(void (**)(int))(v33 + 20))(v49);
+          (*(void (**)(int, int))(v33 + 20))(v49, (int)(uintptr_t)(v51));
           if ( HIBYTE(v58) != 0 )
           {
             v34 = *v51;
@@ -7571,88 +7578,8 @@ void hkProcessContext::Destroy_ea18eff10(hkProcessContext::Self *self)
 // ----------------------------------------------------------------------------
 int hkProcessContext::addThreadPoolTimers(uint32_t *a1, int a2, int a3, int a4, int a5, int a6)
 {
-  int address;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  uint32_t *v14;
-  int result;
-  int savedregs;
-  hkMemoryAllocator::Self *retaddr;
-  hkMemoryAllocator::Self *v24;
-  int v25;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef uint32_t _g4_t_v21[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v16)) > _g4_s0 ? (12u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v17)) > _g4_s1 ? (16u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v18)) > _g4_s2 ? (20u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v19)) > _g4_s3 ? (24u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v20)) > _g4_s4 ? (28u + sizeof(_g4_t_v20)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v21)) > _g4_s5 ? (32u + sizeof(_g4_t_v21)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 16u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 20u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 24u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 28u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 32u);
-
-  v21[0] = 0;
-  v21[1] = 0;
-  v21[2] = 0x80000000;
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  G4_VCALL<void>(a2, 44, v21, *(uint32_t *)(*(uint32_t *)address + 40), v16, v17, v18, v19, v20);
-  retaddr = (hkMemoryAllocator::Self *)(a1 + 2);
-  v24 = (hkMemoryAllocator::Self *)(a1 + 11);
-  v25 = 0;
-  if ( a5 > 0 )
-  {
-    v8 = 0;
-    do
-    {
-      v12 = 8 * v8;
-      v13 = a1[3];
-      v14 = (uint32_t *)(8 * v8 + a4);
-      if ( v13 == (a1[4] & 0x3FFFFFFF) )
-      {
-        hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, retaddr, 4, savedregs);
-        v13 = a1[3];
-        v14 = (uint32_t *)(v12 + a4);
-      }
-      *(uint32_t *)(a1[2] + 4 * v13) = *v14;
-      v9 = a1[12];
-      v10 = a1[13] & 0x3FFFFFFF;
-      ++a1[3];
-      v11 = a4 + v12;
-      if ( v9 == v10 )
-      {
-        hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, v24, 4, savedregs);
-        v9 = a1[12];
-      }
-      ++v25;
-      *(uint32_t *)(a1[11] + 4 * v9) = *(uint32_t *)(v11 + 4);
-      v8 = v25;
-      ++a1[12];
-    }
-    while ( a5 > v25 );
-  }
-  result = a6;
-  if ( a6 >= 0 )
-    return (*(int (**)(uint32_t *, int, int))(hkContainerTempAllocator::s_alloc[0] + 20))(
-             (uint32_t *)(hkContainerTempAllocator::s_alloc),
-             a4,
-             8 * a6);
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18eff60)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -9234,66 +9161,8 @@ int hkDisplayMesh::getSeriaizedMeshData(hkDisplayMesh::Self *self)
 // ----------------------------------------------------------------------------
 void hkDisplayMesh::Construct(hkDisplayMesh::Self *self, hkMeshBody::Self *a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36)
 {
-  int v36;
-  int32_t v37; // kr00_4
-  uint8_t v38[380];
-
-  *((uint32_t *)self + 4) = 1065353216;
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 6) = 0;
-  *((uint32_t *)self + 7) = 0;
-  *((uint32_t *)self + 8) = 0;
-  *((uint32_t *)self + 9) = 1065353216;
-  *((uint32_t *)self + 10) = 0;
-  *((uint32_t *)self + 11) = 0;
-  *((uint32_t *)self + 12) = 0;
-  *((uint32_t *)self + 13) = 0;
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 20) = 11;
-  *((uint32_t *)self + 14) = 1065353216;
-  *((uint32_t *)self + 15) = 0;
-  *((uint32_t *)self + 16) = 0;
-  *((uint32_t *)self + 17) = 0;
-  *((uint32_t *)self + 18) = 0;
-  *((uint32_t *)self + 19) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A8FA8);
-  if ( a2 != nullptr && *((uint16_t *)a2 + 3) != 0 )
-  {
-    do
-    {
-      v37 = *((uint32_t *)a2 + 1);
-      HIWORD(v36) = HIWORD(v37);
-      LOWORD(v36) = 0;
-    }
-    while ( v37 != __sync_val_compare_and_swap(
-                     (volatile int32_t *)a2 + 1,
-                     v37,
-                     v36 | (uint16_t)(v37 + 1)) );
-  }
-  *((uint32_t *)self + 21) = (uint32_t)(uintptr_t)(a2);
-  *((uint32_t *)self + 22) = 0;
-  *((uint32_t *)self + 23) = 0;
-  *((uint32_t *)self + 24) = 0x80000000;
-  G4_VCALL<void>(a2, 24, v38);
-  hkMatrixDecompositionImpl_float_id_8c470d::decomposeMatrix((int)(uintptr_t)(v38), &a32);
-  hkRotationf::set((hkRotationf::Self *)&a16, (const hkQuaternionf::Self *)&a36);
-  *((uint32_t *)self + 4) = a16;
-  *((uint32_t *)self + 5) = a17;
-  *((uint32_t *)self + 6) = a18;
-  *((uint32_t *)self + 7) = a19;
-  *((uint32_t *)self + 8) = a20;
-  *((uint32_t *)self + 9) = a21;
-  *((uint32_t *)self + 10) = a22;
-  *((uint32_t *)self + 11) = a23;
-  *((uint32_t *)self + 12) = a24;
-  *((uint32_t *)self + 13) = a25;
-  *((uint32_t *)self + 14) = a26;
-  *((uint32_t *)self + 15) = a27;
-  *((uint32_t *)self + 16) = a32;
-  *((uint32_t *)self + 17) = a33;
-  *((uint32_t *)self + 18) = a34;
-  *((uint32_t *)self + 19) = a35;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_18f2d20)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -19970,408 +19839,8 @@ int hkJobQueue::setMasterThreadFinishingFlags(pthread_mutex_t *self, int a2)
 // ----------------------------------------------------------------------------
 int hkJobQueue::finishJob(pthread_mutex_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, uint32_t *a11, int a12, int a13, int a14, int a15, int16_t a16)
 {
-  uint32_t *address;
-  uint32_t *v17;
-  uint64_t v18; // rax
-  uint64_t v19; // rax
-  uint32_t *v20;
-  pthread_mutex_t *v21;
-  int v22;
-  int kind;
-  int v24;
-  int v25;
-  int16_t *v26;
-  char *v27;
-  unsigned int v28;
-  int v29;
-  char *v30;
-  int16_t *v31;
-  int v32;
-  hkString::Self *v33;
-  int owner;
-  int v35;
-  hkString::Self *v36;
-  int v37;
-  int v38;
-  unsigned int count;
-  int v40;
-  int v41;
-  unsigned int v42;
-  uint32_t *v43;
-  int v44;
-  hkString::Self *v45;
-  unsigned int v46;
-  uint32_t *v47;
-  hkString::Self *v48;
-  int v49;
-  unsigned int v50;
-  hkString::Self *v58;
-  int v59;
-  int v60;
-  pthread_mutex_t *v61;
-  hkString::Self *v62;
-  uint32_t *v63;
-  uint32_t *v64;
-  int v65;
-  hkString::Self *v66;
-  hkString::Self *v67;
-  size_t v68;
-  size_t v69;
-  size_t v70;
-  hkString::Self *v71;
-  size_t v72;
-  pthread_mutex_t *v73;
-  pthread_mutex_t *v74;
-  pthread_mutex_t *v75;
-  hkString::Self *v76;
-  int v77;
-  int v78;
-  int v79;
-  hkString::Self *v80;
-  int lock;
-  hkString::Self *v82;
-  int QueueIndexForJob;
-  typedef int _g4_t_v52;
-  typedef int _g4_t_v53;
-  typedef int _g4_t_v54;
-  typedef hkString::Self *_g4_t_v55;
-  typedef void *_g4_t_v56;
-  typedef size_t _g4_t_v57;
-  enum : size_t {
-    _g4_s0 = 720u,
-    _g4_s1 = (8u + sizeof(_g4_t_v52)) > _g4_s0 ? (8u + sizeof(_g4_t_v52)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v53)) > _g4_s1 ? (12u + sizeof(_g4_t_v53)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v54)) > _g4_s2 ? (16u + sizeof(_g4_t_v54)) : _g4_s2,
-    _g4_s4 = (624u + sizeof(_g4_t_v55)) > _g4_s3 ? (624u + sizeof(_g4_t_v55)) : _g4_s3,
-    _g4_s5 = (628u + sizeof(_g4_t_v56)) > _g4_s4 ? (628u + sizeof(_g4_t_v56)) : _g4_s4,
-    _g4_s6 = (632u + sizeof(_g4_t_v57)) > _g4_s5 ? (632u + sizeof(_g4_t_v57)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 8u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 12u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 16u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 624u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 628u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 632u);
-
-  address = _emutls_get_address(g4_emutls_v_hkMonitorStream__m_instance);
-  v52 = *address;
-  v17 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v17) < *(uint32_t *)(*address + 12) )
-  {
-    *v17 = (uint32_t)(uintptr_t)("TtfinishJob");
-    v18 = __rdtsc();
-    v17[1] = v18;
-    *(uint32_t *)(v52 + 4) = (uint32_t)(uintptr_t)(v17 + 3);
-  }
-  v53 = hkJobQueue::lockQueue(a1);
-  if ( ((int (*)(pthread_mutex_t *, int, int, int *))((int32_t *)(a1))[4])(a1, v53, a2, &v54) == 0 )
-  {
-    QueueIndexForJob = hkJobQueue::getQueueIndexForJob((int)(uintptr_t)(a1), (uint8_t *)(&a16));
-    if ( a12 != 0 )
-    {
-      v21 = (pthread_mutex_t *)&a11[5 * QueueIndexForJob + 13];
-      v22 = a11[5 * QueueIndexForJob + 14];
-      if ( a11[5 * QueueIndexForJob + 17] >= v22 )
-      {
-        if ( v22 != 0 )
-        {
-          v77 = 2 * v22;
-          if ( v22 < 2 * v22 )
-          {
-            v63 = _emutls_get_address(g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-            v36 = (hkString::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*v63 + 44) + 8))(
-                                *(uint32_t *)(*v63 + 44),
-                                v22 << 8);
-            v37 = a11[5 * QueueIndexForJob + 13];
-            v21 = (pthread_mutex_t *)&a11[5 * QueueIndexForJob + 13];
-            if ( v36 != nullptr && v37 != 0 )
-            {
-              v38 = a11[5 * QueueIndexForJob + 17];
-              if ( v38 != 0 )
-              {
-                a2 = a11[5 * QueueIndexForJob + 16];
-                a3 = a11[5 * QueueIndexForJob + 15];
-                if ( a2 > a3 )
-                {
-                  hkString::memCpy(v36, (void *)((a3 << 7) + a11[5 * QueueIndexForJob + 13]), v38 << 7);
-                }
-                else
-                {
-                  v68 = (a11[5 * QueueIndexForJob + 14] - a3) << 7;
-                  hkString::memCpy(v36, (void *)((a3 << 7) + a11[5 * QueueIndexForJob + 13]), v68);
-                  hkString::memCpy((hkString::Self *)((char *)v36 + v68), (void *)a11[5 * QueueIndexForJob + 13], a2 << 7);
-                }
-                v21 = (pthread_mutex_t *)&a11[5 * QueueIndexForJob + 13];
-                v38 = a11[5 * QueueIndexForJob + 17];
-              }
-              ((int32_t *)(v21))[2] = 0;
-              ((int32_t *)(v21))[3] = v38;
-              v37 = a11[5 * QueueIndexForJob + 13];
-            }
-            count = ((int32_t *)(v21))[1];
-            if ( count != 0 )
-            {
-              v61 = v21;
-              a3 = v37;
-              (*(void (**)(uint32_t, int, unsigned int))(**(uint32_t **)(*v63 + 44) + 12))(
-                *(uint32_t *)(*v63 + 44),
-                v37,
-                count << 7);
-              v21 = v61;
-            }
-            a11[5 * QueueIndexForJob + 13] = (uint32_t)(uintptr_t)(v36);
-            ((int32_t *)(v21))[1] = v77;
-            v22 = v77;
-          }
-        }
-        else
-        {
-          v47 = _emutls_get_address(g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-          v48 = (hkString::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*v47 + 44) + 8))(
-                              *(uint32_t *)(*v47 + 44),
-                              1024);
-          v21 = (pthread_mutex_t *)&a11[5 * QueueIndexForJob + 13];
-          lock = ((int32_t *)(v21))[0];
-          if ( v48 != nullptr && a11[5 * QueueIndexForJob + 13] != 0 )
-          {
-            v49 = a11[5 * QueueIndexForJob + 17];
-            if ( v49 != 0 )
-            {
-              v65 = a11[5 * QueueIndexForJob + 17];
-              a3 = a11[5 * QueueIndexForJob + 16];
-              v60 = a11[5 * QueueIndexForJob + 15];
-              if ( a3 > v60 )
-              {
-                v56 = (void *)(lock + (v60 << 7));
-                v82 = v48;
-                hkString::memCpy(v48, v56, v65 << 7);
-              }
-              else
-              {
-                v72 = (a11[5 * QueueIndexForJob + 14] - v60) << 7;
-                v56 = (void *)(lock + (v60 << 7));
-                v82 = v48;
-                hkString::memCpy(v48, v56, v72);
-                hkString::memCpy((hkString::Self *)((char *)v82 + v72), (void *)a11[5 * QueueIndexForJob + 13], a3 << 7);
-              }
-              v21 = (pthread_mutex_t *)&a11[5 * QueueIndexForJob + 13];
-              v48 = v82;
-              v49 = a11[5 * QueueIndexForJob + 17];
-            }
-            ((int32_t *)(v21))[2] = 0;
-            ((int32_t *)(v21))[3] = v49;
-            lock = a11[5 * QueueIndexForJob + 13];
-          }
-          v50 = ((int32_t *)(v21))[1];
-          if ( v50 != 0 )
-          {
-            v74 = v21;
-            v66 = v48;
-            (*(void (**)(uint32_t, int, unsigned int))(**(uint32_t **)(*v47 + 44) + 12))(
-              *(uint32_t *)(*v47 + 44),
-              lock,
-              v50 << 7);
-            v48 = v66;
-            v21 = v74;
-          }
-          a11[5 * QueueIndexForJob + 13] = (uint32_t)(uintptr_t)(v48);
-          v22 = 8;
-          ((int32_t *)(v21))[1] = 8;
-        }
-      }
-      kind = ((int32_t *)(v21))[3];
-      if ( kind == v22 )
-      {
-        v24 = 0;
-        v25 = 1;
-      }
-      else
-      {
-        v24 = kind << 7;
-        v25 = ((int32_t *)(v21))[3] + 1;
-      }
-      v26 = &a16;
-      v27 = (char *)(v24 + a11[5 * QueueIndexForJob + 13]);
-      ((int32_t *)(v21))[3] = v25;
-      v28 = 120;
-      if ( ((uint8_t)(uintptr_t)(v27) & 1) == 0 )
-        goto LABEL_14;
-      goto LABEL_26;
-    }
-    v21 = (pthread_mutex_t *)&a11[5 * QueueIndexForJob + 13];
-    v32 = a11[5 * QueueIndexForJob + 14];
-    if ( a11[5 * QueueIndexForJob + 17] < v32 )
-      goto LABEL_22;
-    if ( v32 != 0 )
-    {
-      v78 = 2 * v32;
-      if ( v32 >= 2 * v32 )
-      {
-LABEL_22:
-        v33 = (hkString::Self *)a11[5 * QueueIndexForJob + 13];
-        goto LABEL_23;
-      }
-      v64 = _emutls_get_address(g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-      v33 = (hkString::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*v64 + 44) + 8))(
-                          *(uint32_t *)(*v64 + 44),
-                          v32 << 8);
-      v40 = a11[5 * QueueIndexForJob + 13];
-      v21 = (pthread_mutex_t *)&a11[5 * QueueIndexForJob + 13];
-      if ( v33 != nullptr && v40 != 0 )
-      {
-        v41 = a11[5 * QueueIndexForJob + 17];
-        if ( v41 != 0 )
-        {
-          v58 = v33;
-          a2 = a11[5 * QueueIndexForJob + 16];
-          a3 = a11[5 * QueueIndexForJob + 15];
-          if ( a2 > a3 )
-          {
-            v76 = v33;
-            hkString::memCpy(v33, (void *)(v40 + (a3 << 7)), v41 << 7);
-            v21 = (pthread_mutex_t *)&a11[5 * QueueIndexForJob + 13];
-            v40 = ((int32_t *)(v21))[0];
-            v33 = v76;
-          }
-          else
-          {
-            a1 = (pthread_mutex_t *)&a11[5 * QueueIndexForJob + 13];
-            v69 = (a11[5 * QueueIndexForJob + 14] - a3) << 7;
-            hkString::memCpy(v33, (void *)(v40 + (a3 << 7)), v69);
-            hkString::memCpy((hkString::Self *)((char *)v58 + v69), (void *)((int32_t *)(a1))[0], a2 << 7);
-            v21 = a1;
-            v40 = ((int32_t *)(a1))[0];
-            v33 = v58;
-          }
-          v41 = a11[5 * QueueIndexForJob + 17];
-        }
-        ((int32_t *)(v21))[2] = 0;
-        ((int32_t *)(v21))[3] = v41;
-      }
-      v42 = ((int32_t *)(v21))[1];
-      if ( v42 != 0 )
-      {
-        v73 = v21;
-        v62 = v33;
-        (*(void (**)(uint32_t, int, unsigned int))(**(uint32_t **)(*v64 + 44) + 12))(
-          *(uint32_t *)(*v64 + 44),
-          v40,
-          v42 << 7);
-        v33 = v62;
-        v21 = v73;
-      }
-      a11[5 * QueueIndexForJob + 13] = (uint32_t)(uintptr_t)(v33);
-      v32 = v78;
-      ((int32_t *)(v21))[1] = v78;
-    }
-    else
-    {
-      v43 = _emutls_get_address(g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-      v33 = (hkString::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*v43 + 44) + 8))(*(uint32_t *)(*v43 + 44), 1024);
-      v21 = (pthread_mutex_t *)&a11[5 * QueueIndexForJob + 13];
-      v79 = ((int32_t *)(v21))[0];
-      if ( v33 != nullptr && a11[5 * QueueIndexForJob + 13] != 0 )
-      {
-        v44 = a11[5 * QueueIndexForJob + 17];
-        if ( v44 != 0 )
-        {
-          a3 = a11[5 * QueueIndexForJob + 16];
-          v59 = a11[5 * QueueIndexForJob + 15];
-          if ( a3 > v59 )
-          {
-            v57 = v44 << 7;
-            v56 = (void *)(v79 + (v59 << 7));
-            v55 = v33;
-            v71 = v33;
-          }
-          else
-          {
-            v70 = (a11[5 * QueueIndexForJob + 14] - v59) << 7;
-            v56 = (void *)(v79 + (v59 << 7));
-            v80 = v33;
-            hkString::memCpy(v33, v56, v70);
-            v57 = a3 << 7;
-            v56 = (void *)a11[5 * QueueIndexForJob + 13];
-            v45 = (hkString::Self *)((char *)v80 + v70);
-            v71 = v80;
-            v55 = v45;
-          }
-          hkString::memCpy(v55, v56, v57);
-          v21 = (pthread_mutex_t *)&a11[5 * QueueIndexForJob + 13];
-          v79 = ((int32_t *)(v21))[0];
-          v33 = v71;
-          v44 = a11[5 * QueueIndexForJob + 17];
-        }
-        ((int32_t *)(v21))[2] = 0;
-        ((int32_t *)(v21))[3] = v44;
-      }
-      v46 = ((int32_t *)(v21))[1];
-      if ( v46 != 0 )
-      {
-        v75 = v21;
-        v67 = v33;
-        (*(void (**)(uint32_t, int, unsigned int))(**(uint32_t **)(*v43 + 44) + 12))(
-          *(uint32_t *)(*v43 + 44),
-          v79,
-          v46 << 7);
-        v33 = v67;
-        v21 = v75;
-      }
-      a11[5 * QueueIndexForJob + 13] = (uint32_t)(uintptr_t)(v33);
-      v32 = 8;
-      ((int32_t *)(v21))[1] = 8;
-    }
-LABEL_23:
-    owner = ((int32_t *)(v21))[2];
-    v28 = 120;
-    if ( owner == 0 )
-      owner = v32;
-    v26 = &a16;
-    v35 = owner - 1;
-    ((int32_t *)(v21))[2] = v35;
-    v27 = (char *)v33 + 128 * v35;
-    if ( ((uint8_t)(uintptr_t)(v27) & 1) != 0 )
-    {
-LABEL_26:
-      *v27++ = a16;
-      v26 = (int16_t *)((char *)&a16 + 1);
-      v28 = 119;
-    }
-LABEL_14:
-    if ( ((uint8_t)(uintptr_t)(v27) & 2) != 0 )
-    {
-      v27 += 2;
-      *((uint16_t *)v27 - 1) = *v26++;
-      v28 -= 2;
-    }
-    std::memcpy(v27, v26, 4 * (v28 >> 2));
-    v31 = &v26[2 * (v28 >> 2)];
-    v30 = &v27[4 * (v28 >> 2)];
-    v29 = 0;
-    if ( (v28 & 2) != 0 )
-    {
-      *(uint16_t *)v30 = *v31;
-      v29 = 1;
-    }
-    if ( (v28 & 1) != 0 )
-      v30[v29 * 2] = v31[v29];
-    ++((int32_t *)(v21))[4];
-    hkJobQueue::checkQueueAndReleaseOneWaitingThread((uint32_t *)(a1), QueueIndexForJob, (int)(uintptr_t)(a11));
-  }
-  if ( a3 == 0 )
-    --*((uint16_t *)a11 + *(uint8_t *)(a2 + 1));
-  v56 = a11;
-  LODWORD(v19) = hkJobQueue::unlockQueue(a1);
-  v20 = *(uint32_t **)(a10 + 4);
-  if ( (unsigned int)(uintptr_t)(v20) < *(uint32_t *)(a10 + 12) )
-  {
-    *v20 = (uint32_t)(uintptr_t)("Et");
-    v19 = __rdtsc();
-    v20[1] = v19;
-    *(uint32_t *)(a10 + 4) = (uint32_t)(uintptr_t)(v20 + 3);
-  }
-  return v19;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1a7c1a0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

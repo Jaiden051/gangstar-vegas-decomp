@@ -6131,7 +6131,7 @@ char gaia::Gaia_Seshat::DeprecatedGetData(gaia::Gaia::Self *a1, uint32_t *a2, vo
             if ( *(uint32_t *)(*a7 - 12) != 0 && g4_std::string::compare((int)(uintptr_t)(a7), "me") != 0 )
             {
               g4_std_compat::string_assign((int)(uintptr_t)(&v27), &unk_1B15112, 0);
-              gaia::BaseServiceManager::GetCredentialString(v28);
+              gaia::BaseServiceManager::GetCredentialString(v28, (uint32_t *)(uintptr_t)(&a6));
               g4_std::string::append_str(&v27, v28);
               g4_std::string::Destroy(v28);
               g4_std::string::append((int)(uintptr_t)(&v27), ":", 1u);
@@ -6285,7 +6285,7 @@ int gaia::Gaia_Seshat::GetDataCheckEtag(gaia::Gaia::Self *a1, uint32_t *a2, uint
           if ( *(uint32_t *)(*a8 - 12) != 0 && g4_std::string::compare((int)(uintptr_t)(a8), "me") != 0 )
           {
             g4_std_compat::string_assign((int)(uintptr_t)(&v28), &unk_1B15112, 0);
-            gaia::BaseServiceManager::GetCredentialString(v29);
+            gaia::BaseServiceManager::GetCredentialString(v29, (uint32_t *)(uintptr_t)(&a7));
             g4_std::string::append_str(&v28, v29);
             g4_std::string::Destroy(v29);
             g4_std::string::append((int)(uintptr_t)(&v28), ":", 1u);
@@ -6440,7 +6440,7 @@ char gaia::Gaia_Seshat::PutData(gaia::Gaia::Self *a1, uint32_t *a2, uint32_t *a3
             if ( *(uint32_t *)(*a6 - 12) != 0 && g4_std::string::compare((int)(uintptr_t)(a6), "me") != 0 )
             {
               g4_std_compat::string_assign((int)(uintptr_t)(&v29), &unk_1B15112, 0);
-              gaia::BaseServiceManager::GetCredentialString(v30);
+              gaia::BaseServiceManager::GetCredentialString(v30, (uint32_t *)(uintptr_t)(&a5));
               g4_std::string::append_str(&v29, v30);
               g4_std::string::Destroy(v30);
               g4_std::string::append((int)(uintptr_t)(&v29), ":", 1u);
@@ -6650,7 +6650,7 @@ char gaia::Gaia_Seshat::PutDataCheckEtag(gaia::Gaia::Self *a1, uint32_t *a2, uin
             if ( *(uint32_t *)(*a7 - 12) != 0 && g4_std::string::compare((int)(uintptr_t)(a7), "me") != 0 )
             {
               g4_std_compat::string_assign((int)(uintptr_t)(&v31), &unk_1B15112, 0);
-              gaia::BaseServiceManager::GetCredentialString(v32);
+              gaia::BaseServiceManager::GetCredentialString(v32, (uint32_t *)(uintptr_t)(&a6));
               g4_std::string::append_str(&v31, v32);
               g4_std::string::Destroy(v32);
               g4_std::string::append((int)(uintptr_t)(&v31), ":", 1u);

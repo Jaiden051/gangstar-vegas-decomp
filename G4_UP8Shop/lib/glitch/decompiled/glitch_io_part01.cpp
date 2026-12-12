@@ -2,6 +2,17 @@
 #include "glitch_io_part01.h"
 #include <algorithm>
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_e88000(void);
+}
+
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_e94db0(void);
+void g4r_e95040(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: glitch::io::CXMLWriter::writeLineBreak  (binary VA: 0xe86200)
 // Original: glitch::io::CXMLWriter::writeLineBreak
@@ -648,67 +659,8 @@ int glitch::io::CZipWriter::Construct(int a1, int *a2)
 // ----------------------------------------------------------------------------
 int glitch::io::CZipWriter::close(glitch::io::CZipWriter::Self *self)
 {
-  int v1;
-  int v2;
-  int *i;
-  int v4;
-  int v5;
-  int v6;
-  typedef int _g4_t_v8;
-  typedef int16_t _g4_t_v9;
-  typedef int16_t _g4_t_v10;
-  typedef int16_t _g4_t_v11;
-  typedef int16_t _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int16_t _g4_t_v15;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v9)) > _g4_s1 ? (12u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (14u + sizeof(_g4_t_v10)) > _g4_s2 ? (14u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v11)) > _g4_s3 ? (16u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (18u + sizeof(_g4_t_v12)) > _g4_s4 ? (18u + sizeof(_g4_t_v12)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v13)) > _g4_s5 ? (20u + sizeof(_g4_t_v13)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v14)) > _g4_s6 ? (24u + sizeof(_g4_t_v14)) : _g4_s6,
-    _g4_s8 = (28u + sizeof(_g4_t_v15)) > _g4_s7 ? (28u + sizeof(_g4_t_v15)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 14u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 16u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 18u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 20u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 24u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 28u);
-
-  v1 = *((uint32_t *)self + 6);
-  v2 = *((uint32_t *)self + 7);
-  *((uint8_t *)self + 12) = 1;
-  for ( i = *((int **)self + 9); v1 != v2; v2 = *((uint32_t *)self + 7) )
-  {
-    (*(void (**)(uint32_t, int, int))(**((uint32_t **)self + 2) + 12))(*((uint32_t *)self + 2), v1, 46);
-    v4 = *i;
-    v1 += 46;
-    ++i;
-    (*(void (**)(uint32_t, int, uint32_t))(**((uint32_t **)self + 2) + 12))(
-      *((uint32_t *)self + 2),
-      v4,
-      *(uint32_t *)(v4 - 12));
-  }
-  v5 = v2 - *((uint32_t *)self + 6);
-  v8 = 101010256;
-  v9 = 0;
-  v10 = 0;
-  v11 = 14247 * (v5 >> 1);
-  v12 = v11;
-  v6 = *((uint32_t *)self + 5);
-  v15 = 0;
-  v13 = v6;
-  v14 = *((uint32_t *)self + 4);
-  (*(void (**)(uint32_t, int *, int))(**((uint32_t **)self + 2) + 12))(*((uint32_t *)self + 2), &v8, 22);
-  return (*(int (**)(uint32_t))(**((uint32_t **)self + 2) + 16))(*((uint32_t *)self + 2));
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_e88000)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -6723,167 +6675,8 @@ long double glitch::io::CXMLReaderImpl_char_io_IXMLBase_c7aab1::getAttributeValu
 // ----------------------------------------------------------------------------
 long double glitch::io::CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d::getAttributeValueAsFloat(glitch::io::CXMLReaderImpl<unsigned long, glitch::io::IXMLBase> *self, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, glitch::core::Self *a14, float a15)
 {
-  char *v15;
-  char *v16;
-  char *v17;
-  unsigned int v18;
-  int v19;
-  size_t v20;
-  int v21;
-  int v22;
-  char *v23;
-  glitch::core::Self *v24;
-  int v25;
-  unsigned int v26;
-  __m128i v27;
-  __m128i v28;
-  __m128i v29;
-  __m128i v30;
-  __m128i v31;
-  __m128i v32;
-  __m128i v33;
-  __m128i v34;
-  __m128i v35;
-  __m128i v36;
-  __m128i v37;
-  __m128i v38;
-  __m128i v39;
-  __m128i v40;
-  glitch::core::Self *v41;
-  int v42;
-  int v44;
-  int v45;
-  int v46;
-  int v47;
-  int v48;
-  int v49;
-  int v50;
-  int v51;
-  int v52;
-  int v53;
-  int v54;
-  int v55;
-  int v56;
-  int v57;
-  int v58;
-  int v59;
-  int v60;
-  int v61;
-  float retaddr;
-  int v63;
-  int *v64;
-  unsigned int v65;
-  int v66;
-  glitch::core::Self *v67;
-  unsigned int v68;
-
-  v15 = (char *)G4_VCALL<int>(self, 28, a2, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61);
-  v16 = v15;
-  if ( v15 != nullptr )
-  {
-    if ( *(uint32_t *)v15 != 0 )
-    {
-      v17 = v15;
-      do
-        v17 += 4;
-      while ( *(uint32_t *)v17 != 0 );
-      if ( v15 != v17 )
-      {
-        v18 = (v17 - v15) >> 2;
-        v68 = v18;
-        if ( v18 > 0x3FFFFFFC )
-          sub_1900180("basic_string::_S_create");
-        if ( v18 + 29 > 0x1000 && v18 != 0 )
-        {
-          v19 = v18 + 4096 - (((uint16_t)v18 + 29) & 0xFFF);
-          v20 = v19 + 13;
-        }
-        else
-        {
-          v19 = (v17 - v15) >> 2;
-          v20 = v68 + 13;
-        }
-        v63 = v19;
-        v21 = sub_4EBDC0(v20);
-        *(uint32_t *)(v21 + 4) = v63;
-        v64 = (int *)v21;
-        v22 = v21;
-        *(uint32_t *)(v21 + 8) = 0;
-        v23 = v16 + 4;
-        v24 = (glitch::core::Self *)(v22 + 12);
-        v65 = ((unsigned int)(v17 - (v16 + 4)) >> 2) + 1;
-        v66 = 16 * (v65 >> 4);
-        if ( v66 != 0 && v65 > 0xF && (v16 > (char *)v24 + v65 || v24 > (glitch::core::Self *)&v16[4 * v65]) )
-        {
-          v25 = 0;
-          v26 = 0;
-          do
-          {
-            v27 = *(__m128i *)&v16[4 * v25 + 16];
-            v28 = *(__m128i *)&v16[4 * v25];
-            v29 = _mm_unpacklo_epi16(v28, v27);
-            v30 = _mm_unpackhi_epi16(v28, v27);
-            v31 = *(__m128i *)&v16[4 * v25 + 48];
-            v32 = _mm_unpacklo_epi16(_mm_unpacklo_epi16(v29, v30), _mm_unpackhi_epi16(v29, v30));
-            v33 = *(__m128i *)&v16[4 * v25 + 32];
-            v34 = _mm_unpacklo_epi16(v33, v31);
-            v35 = _mm_unpackhi_epi16(v33, v31);
-            v36 = _mm_unpacklo_epi16(_mm_unpacklo_epi16(v34, v35), _mm_unpackhi_epi16(v34, v35));
-            ++v26;
-            v37 = _mm_unpackhi_epi8(v32, v36);
-            v38 = _mm_unpacklo_epi8(v32, v36);
-            v39 = _mm_unpacklo_epi8(v38, v37);
-            v40 = _mm_unpackhi_epi8(v38, v37);
-            *(__m128i *)((char *)v24 + v25) = _mm_unpacklo_epi8(
-                                                _mm_unpacklo_epi8(v39, v40),
-                                                _mm_unpackhi_epi8(v39, v40));
-            v25 += 16;
-          }
-          while ( v65 >> 4 > v26 );
-          v41 = (glitch::core::Self *)((char *)v24 + v66);
-          v16 += 64 * (v65 >> 4);
-          if ( v66 == v65 )
-          {
-LABEL_19:
-            if ( v64 != (int *)(uintptr_t)(&dword_20D3E6C) )
-            {
-              v64[2] = 0;
-              *v64 = v68;
-              *((uint8_t *)v64 + v68 + 12) = 0;
-            }
-            goto LABEL_21;
-          }
-          v23 = v16 + 4;
-          v67 = v24;
-        }
-        else
-        {
-          v41 = v24;
-          v67 = v24;
-        }
-        while ( 1 )
-        {
-          v42 = *(uint32_t *)v16;
-          v16 = v23;
-          *(uint8_t *)v41 = v42;
-          v41 = (glitch::core::Self *)((char *)v41 + 1);
-          if ( v23 == v17 )
-            break;
-          v23 += 4;
-        }
-        v24 = v67;
-        goto LABEL_19;
-      }
-    }
-    v24 = (glitch::core::Self *)byte_20D3E78;
-LABEL_21:
-    a14 = v24;
-    glitch::core::fast_atof_move(v24, (char *)&a15);
-    retaddr = a15;
-    g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)&a14);
-    return retaddr;
-  }
-  return 0.0;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (long double)reinterpret_cast<double (*)(uint32_t, uint32_t)>(&g4r_e94db0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -6892,159 +6685,8 @@ LABEL_21:
 // ----------------------------------------------------------------------------
 long double glitch::io::CXMLReaderImpl_unsigned_short_io_IXMLBa_8d8a8e::getAttributeValueAsFloat(glitch::io::CXMLReaderImpl<unsigned short, glitch::io::IXMLBase> *self, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, glitch::core::Self *a14, float a15)
 {
-  char *v15;
-  char *v16;
-  char *v17;
-  unsigned int v18;
-  unsigned int v19;
-  unsigned int v20;
-  int v21;
-  size_t v22;
-  int v23;
-  int v24;
-  char *v25;
-  glitch::core::Self *v26;
-  int v27;
-  unsigned int v28;
-  __m128i v29;
-  __m128i v30;
-  __m128i v31;
-  __m128i v32;
-  __m128i v33;
-  __m128i v34;
-  __m128i v35;
-  glitch::core::Self *v36;
-  int16_t v37;
-  int v39;
-  int v40;
-  int v41;
-  int v42;
-  int v43;
-  int v44;
-  int v45;
-  int v46;
-  int v47;
-  int v48;
-  int v49;
-  int v50;
-  int v51;
-  int v52;
-  int v53;
-  int v54;
-  int v55;
-  int v56;
-  float retaddr;
-  int v58;
-  int *v59;
-  unsigned int v60;
-  int v61;
-  glitch::core::Self *v62;
-  unsigned int v63;
-
-  v15 = (char *)G4_VCALL<int>(self, 28, a2, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56);
-  v16 = v15;
-  if ( v15 != nullptr )
-  {
-    if ( *(uint16_t *)v15 != 0 )
-    {
-      v17 = v15;
-      do
-        v17 += 2;
-      while ( *(uint16_t *)v17 != 0 );
-      if ( v15 != v17 )
-      {
-        v18 = (v17 - v15) >> 1;
-        v63 = v18;
-        if ( v18 > 0x3FFFFFFC )
-          sub_1900180("basic_string::_S_create");
-        v19 = v18 + 29;
-        if ( v19 > 0x1000 && v63 != 0 )
-        {
-          v20 = v63 + 4096 - (v19 & 0xFFF);
-          v21 = 1073741820;
-          if ( v20 <= 0x3FFFFFFC )
-            v21 = v20;
-          v22 = v21 + 13;
-        }
-        else
-        {
-          v22 = v63 + 13;
-          v21 = v63;
-        }
-        v58 = v21;
-        v23 = sub_4EBDC0(v22);
-        *(uint32_t *)(v23 + 4) = v58;
-        v59 = (int *)v23;
-        v24 = v23;
-        *(uint32_t *)(v23 + 8) = 0;
-        v25 = v16 + 2;
-        v26 = (glitch::core::Self *)(v24 + 12);
-        v60 = ((unsigned int)(v17 - (v16 + 2)) >> 1) + 1;
-        v61 = 16 * (v60 >> 4);
-        if ( v61 != 0 && v60 > 0xF && (v16 > (char *)v26 + v60 || v26 > (glitch::core::Self *)&v16[2 * v60]) )
-        {
-          v27 = 0;
-          v28 = 0;
-          do
-          {
-            v29 = *(__m128i *)&v16[2 * v27 + 16];
-            v30 = *(__m128i *)&v16[2 * v27];
-            v31 = _mm_unpacklo_epi8(v30, v29);
-            v32 = _mm_unpackhi_epi8(v30, v29);
-            v33 = v31;
-            v34 = _mm_unpacklo_epi8(v31, v32);
-            v35 = _mm_unpackhi_epi8(v33, v32);
-            ++v28;
-            *(__m128i *)((char *)v26 + v27) = _mm_unpacklo_epi8(
-                                                _mm_unpacklo_epi8(v34, v35),
-                                                _mm_unpackhi_epi8(v34, v35));
-            v27 += 16;
-          }
-          while ( v60 >> 4 > v28 );
-          v36 = (glitch::core::Self *)((char *)v26 + v61);
-          v16 += 32 * (v60 >> 4);
-          if ( v61 == v60 )
-          {
-LABEL_21:
-            if ( v59 != (int *)(uintptr_t)(&dword_20D3E6C) )
-            {
-              v59[2] = 0;
-              *v59 = v63;
-              *((uint8_t *)v59 + v63 + 12) = 0;
-            }
-            goto LABEL_23;
-          }
-          v25 = v16 + 2;
-          v62 = v26;
-        }
-        else
-        {
-          v36 = v26;
-          v62 = v26;
-        }
-        while ( 1 )
-        {
-          v37 = *(uint16_t *)v16;
-          v16 = v25;
-          *(uint8_t *)v36 = v37;
-          v36 = (glitch::core::Self *)((char *)v36 + 1);
-          if ( v17 == v25 )
-            break;
-          v25 += 2;
-        }
-        v26 = v62;
-        goto LABEL_21;
-      }
-    }
-    v26 = (glitch::core::Self *)byte_20D3E78;
-LABEL_23:
-    a14 = v26;
-    glitch::core::fast_atof_move(v26, (char *)&a15);
-    retaddr = a15;
-    g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)&a14);
-    return retaddr;
-  }
-  return 0.0;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (long double)reinterpret_cast<double (*)(uint32_t, uint32_t)>(&g4r_e95040)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -11980,7 +11622,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getStringW(glitch::io::
   result = self;
   if ( a3 < (v3[1] - *v3) >> 2 )
   {
-    (*(void (**)(glitch::io::CAttributes::Self *))(**(uint32_t **)(*v3 + 4 * a3) + 32))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(**(uint32_t **)(*v3 + 4 * a3) + 32))(self, (int)(uintptr_t)(*(uint32_t **)(*v3 + 4 * a3)));
     return self;
   }
   else
@@ -12036,7 +11678,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getColor(glitch::io::CA
   *((uint8_t *)self + 3) = 0;
   if ( a3 < (v4[1] - *v4) >> 2 )
   {
-    (*(void (**)(glitch::io::CAttributes::Self *))(**(uint32_t **)(*v4 + 4 * a3) + 24))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(**(uint32_t **)(*v4 + 4 * a3) + 24))(self, (int)(uintptr_t)(*(uint32_t **)(*v4 + 4 * a3)));
     return self;
   }
   return result;
@@ -12055,7 +11697,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getVector2d(glitch::io:
   v4 = *(uint32_t **)(a2 + 52);
   if ( a3 < (v4[1] - *v4) >> 2 )
   {
-    (*(void (**)(glitch::io::CAttributes::Self *))(**(uint32_t **)(*v4 + 4 * a3) + 80))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(**(uint32_t **)(*v4 + 4 * a3) + 80))(self, (int)(uintptr_t)(*(uint32_t **)(*v4 + 4 * a3)));
     return self;
   }
   else
@@ -12079,7 +11721,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getVector3d(glitch::io:
   v4 = *(uint32_t **)(a2 + 52);
   if ( a3 < (v4[1] - *v4) >> 2 )
   {
-    (*(void (**)(glitch::io::CAttributes::Self *))(**(uint32_t **)(*v4 + 4 * a3) + 48))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(**(uint32_t **)(*v4 + 4 * a3) + 48))(self, (int)(uintptr_t)(*(uint32_t **)(*v4 + 4 * a3)));
     return self;
   }
   else
@@ -12104,7 +11746,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getVector2di(glitch::io
   v4 = *(uint32_t **)(a2 + 52);
   if ( a3 < (v4[1] - *v4) >> 2 )
   {
-    (*(void (**)(glitch::io::CAttributes::Self *))(**(uint32_t **)(*v4 + 4 * a3) + 84))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(**(uint32_t **)(*v4 + 4 * a3) + 84))(self, (int)(uintptr_t)(*(uint32_t **)(*v4 + 4 * a3)));
     return self;
   }
   else
@@ -12128,7 +11770,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getVector3di(glitch::io
   v4 = *(uint32_t **)(a2 + 52);
   if ( a3 < (v4[1] - *v4) >> 2 )
   {
-    (*(void (**)(glitch::io::CAttributes::Self *))(**(uint32_t **)(*v4 + 4 * a3) + 88))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(**(uint32_t **)(*v4 + 4 * a3) + 88))(self, (int)(uintptr_t)(*(uint32_t **)(*v4 + 4 * a3)));
     return self;
   }
   else
@@ -12245,7 +11887,7 @@ int glitch::io::CAttributes::getQuaternion(int64_t self, int a2)
     if ( v3 < (*(uint32_t *)(HIDWORD(v2) + 4) - *(uint32_t *)HIDWORD(v2)) >> 2 )
     {
       v5 = (uint32_t *)v2;
-      (*(void (**)(uint32_t *))(**(uint32_t **)(*(uint32_t *)HIDWORD(v2) + 4 * v3) + 60))(v6);
+      (*(void (**)(uint32_t *, int))(**(uint32_t **)(*(uint32_t *)HIDWORD(v2) + 4 * v3) + 60))(v6, (int)(uintptr_t)(*(uint32_t **)(*(uint32_t *)HIDWORD(v2) + 4 * v3)));
       *v5 = v6[0];
       v5[1] = v6[1];
       v5[2] = v6[2];
@@ -12278,7 +11920,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getBox3d(glitch::io::CA
     v4 = *(uint32_t **)(a2 + 52);
     if ( a3 < (v4[1] - *v4) >> 2 )
     {
-      (*(void (**)(uint32_t *))(**(uint32_t **)(*v4 + 4 * a3) + 116))(v5);
+      (*(void (**)(uint32_t *, int))(**(uint32_t **)(*v4 + 4 * a3) + 116))(v5, (int)(uintptr_t)(*(uint32_t **)(*v4 + 4 * a3)));
       std::memcpy(self, v5, 24);
       return self;
     }
@@ -12316,7 +11958,7 @@ int glitch::io::CAttributes::getPlane3d(int64_t self, int a2)
     if ( v3 < (*(uint32_t *)(HIDWORD(v2) + 4) - *(uint32_t *)HIDWORD(v2)) >> 2 )
     {
       v5 = (uint32_t *)v2;
-      (*(void (**)(uint32_t *))(**(uint32_t **)(*(uint32_t *)HIDWORD(v2) + 4 * v3) + 120))(v6);
+      (*(void (**)(uint32_t *, int))(**(uint32_t **)(*(uint32_t *)HIDWORD(v2) + 4 * v3) + 120))(v6, (int)(uintptr_t)(*(uint32_t **)(*(uint32_t *)HIDWORD(v2) + 4 * v3)));
       *v5 = v6[0];
       v5[1] = v6[1];
       v5[2] = v6[2];
@@ -12352,7 +11994,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getTriangle3d(glitch::i
     v4 = *(uint32_t **)(a2 + 52);
     if ( a3 < (v4[1] - *v4) >> 2 )
     {
-      (*(void (**)(uint32_t *))(**(uint32_t **)(*v4 + 4 * a3) + 76))(v5);
+      (*(void (**)(uint32_t *, int))(**(uint32_t **)(*v4 + 4 * a3) + 76))(v5, (int)(uintptr_t)(*(uint32_t **)(*v4 + 4 * a3)));
       std::memcpy(self, v5, 36);
       return self;
     }
@@ -12390,7 +12032,7 @@ int glitch::io::CAttributes::getLine2d(int64_t self, int a2)
     if ( v3 < (*(uint32_t *)(HIDWORD(v2) + 4) - *(uint32_t *)HIDWORD(v2)) >> 2 )
     {
       v5 = (uint32_t *)v2;
-      (*(void (**)(uint32_t *))(**(uint32_t **)(*(uint32_t *)HIDWORD(v2) + 4 * v3) + 96))(v6);
+      (*(void (**)(uint32_t *, int))(**(uint32_t **)(*(uint32_t *)HIDWORD(v2) + 4 * v3) + 96))(v6, (int)(uintptr_t)(*(uint32_t **)(*(uint32_t *)HIDWORD(v2) + 4 * v3)));
       *v5 = v6[0];
       v5[1] = v6[1];
       v5[2] = v6[2];
@@ -12423,7 +12065,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getLine3d(glitch::io::C
     v4 = *(uint32_t **)(a2 + 52);
     if ( a3 < (v4[1] - *v4) >> 2 )
     {
-      (*(void (**)(uint32_t *))(**(uint32_t **)(*v4 + 4 * a3) + 104))(v5);
+      (*(void (**)(uint32_t *, int))(**(uint32_t **)(*v4 + 4 * a3) + 104))(v5, (int)(uintptr_t)(*(uint32_t **)(*v4 + 4 * a3)));
       std::memcpy(self, v5, 24);
       return self;
     }
@@ -13848,7 +13490,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getMatrix2(glitch::io::
   v4 = *(uint32_t **)(a2 + 52);
   if ( a3 < (v4[1] - *v4) >> 2 )
   {
-    (*(void (**)(glitch::io::CAttributes::Self *))(**(uint32_t **)(*v4 + 4 * a3) + 64))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(**(uint32_t **)(*v4 + 4 * a3) + 64))(self, (int)(uintptr_t)(*(uint32_t **)(*v4 + 4 * a3)));
     return self;
   }
   else
@@ -13872,7 +13514,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getMatrix3(glitch::io::
   v4 = *(uint32_t **)(a2 + 52);
   if ( a3 < (v4[1] - *v4) >> 2 )
   {
-    (*(void (**)(glitch::io::CAttributes::Self *))(**(uint32_t **)(*v4 + 4 * a3) + 68))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(**(uint32_t **)(*v4 + 4 * a3) + 68))(self, (int)(uintptr_t)(*(uint32_t **)(*v4 + 4 * a3)));
     return self;
   }
   else
@@ -14218,7 +13860,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getLight(glitch::io::CA
   v4 = *(uint32_t **)(a2 + 52);
   if ( a3 < (v4[1] - *v4) >> 2 )
   {
-    (*(void (**)(glitch::io::CAttributes::Self *))(**(uint32_t **)(*v4 + 4 * a3) + 128))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(**(uint32_t **)(*v4 + 4 * a3) + 128))(self, (int)(uintptr_t)(*(uint32_t **)(*v4 + 4 * a3)));
     return self;
   }
   else
@@ -14241,7 +13883,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getTexture(glitch::io::
   v4 = *(uint32_t **)(a2 + 52);
   if ( a3 < (v4[1] - *v4) >> 2 )
   {
-    (*(void (**)(glitch::io::CAttributes::Self *))(**(uint32_t **)(*v4 + 4 * a3) + 124))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(**(uint32_t **)(*v4 + 4 * a3) + 124))(self, (int)(uintptr_t)(*(uint32_t **)(*v4 + 4 * a3)));
     return self;
   }
   else
@@ -14265,7 +13907,7 @@ glitch::io::CGlfFileSystem::Self * glitch::io::CGlfFileSystem::createXMLWriter(g
   alignas(16) uint8_t _g4_sf[_g4_s1];
   _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 4u);
 
-  (*(void (**)(volatile int32_t **))(*(uint32_t *)a2 + 20))(&v3);
+  (*(void (**)(volatile int32_t **, int, int, int, int))(*(uint32_t *)a2 + 20))(&v3, (int)(uintptr_t)((uint32_t *)a2), (int)(uintptr_t)(a3), 0, 0);
   (*(void (**)(glitch::io::CGlfFileSystem::Self *))(*(uint32_t *)a2 + 100))(self);
   if ( v3 != nullptr )
     sub_5459C0(v3);
@@ -15561,7 +15203,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getLine3d(glitch::io::C
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
   {
-    (*(void (**)(uint32_t *))(*(uint32_t *)AttributeP + 104))(v5);
+    (*(void (**)(uint32_t *, int))(*(uint32_t *)AttributeP + 104))(v5, (int)(uintptr_t)((uint32_t *)AttributeP));
     std::memcpy(self, v5, 24);
   }
   return self;
@@ -15588,7 +15230,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getTriangle3d(glitch::i
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
   {
-    (*(void (**)(uint32_t *))(*(uint32_t *)AttributeP + 76))(v5);
+    (*(void (**)(uint32_t *, int))(*(uint32_t *)AttributeP + 76))(v5, (int)(uintptr_t)((uint32_t *)AttributeP));
     std::memcpy(self, v5, 36);
   }
   return self;
@@ -15610,7 +15252,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getPlane3d(glitch::io::
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
   {
-    (*(void (**)(uint32_t *))(*(uint32_t *)AttributeP + 120))(v5);
+    (*(void (**)(uint32_t *, int))(*(uint32_t *)AttributeP + 120))(v5, (int)(uintptr_t)((uint32_t *)AttributeP));
     *(uint32_t *)self = v5[0];
     *((uint32_t *)self + 1) = v5[1];
     *((uint32_t *)self + 2) = v5[2];
@@ -15637,7 +15279,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getBox3d(glitch::io::CA
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
   {
-    (*(void (**)(uint32_t *))(*(uint32_t *)AttributeP + 116))(v5);
+    (*(void (**)(uint32_t *, int))(*(uint32_t *)AttributeP + 116))(v5, (int)(uintptr_t)((uint32_t *)AttributeP));
     std::memcpy(self, v5, 24);
   }
   return self;
@@ -15659,7 +15301,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getQuaternion(glitch::i
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
   {
-    (*(void (**)(uint32_t *))(*(uint32_t *)AttributeP + 60))(v5);
+    (*(void (**)(uint32_t *, int))(*(uint32_t *)AttributeP + 60))(v5, (int)(uintptr_t)((uint32_t *)AttributeP));
     *(uint32_t *)self = v5[0];
     *((uint32_t *)self + 1) = v5[1];
     *((uint32_t *)self + 2) = v5[2];
@@ -15679,7 +15321,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getMatrix3(glitch::io::
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
   {
-    (*(void (**)(glitch::io::CAttributes::Self *))(*(uint32_t *)AttributeP + 68))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(*(uint32_t *)AttributeP + 68))(self, (int)(uintptr_t)((uint32_t *)AttributeP));
   }
   else
   {
@@ -15707,7 +15349,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getMatrix2(glitch::io::
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
   {
-    (*(void (**)(glitch::io::CAttributes::Self *))(*(uint32_t *)AttributeP + 64))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(*(uint32_t *)AttributeP + 64))(self, (int)(uintptr_t)((uint32_t *)AttributeP));
   }
   else
   {
@@ -15768,7 +15410,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getLight(glitch::io::CA
 
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
-    (*(void (**)(glitch::io::CAttributes::Self *))(*(uint32_t *)AttributeP + 128))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(*(uint32_t *)AttributeP + 128))(self, (int)(uintptr_t)((uint32_t *)AttributeP));
   else
     *(uint32_t *)self = 0;
   return self;
@@ -15784,7 +15426,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getTexture(glitch::io::
 
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
-    (*(void (**)(glitch::io::CAttributes::Self *))(*(uint32_t *)AttributeP + 124))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(*(uint32_t *)AttributeP + 124))(self, (int)(uintptr_t)((uint32_t *)AttributeP));
   else
     *(uint32_t *)self = 0;
   return self;
@@ -15864,7 +15506,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getVector4di(glitch::io
 
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
-    (*(void (**)(glitch::io::CAttributes::Self *))(*(uint32_t *)AttributeP + 92))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(*(uint32_t *)AttributeP + 92))(self, (int)(uintptr_t)((uint32_t *)AttributeP));
   else
     *(__m128i *)self = g4_m128_from<__m128i>(0LL);
   return self;
@@ -15881,7 +15523,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getVector3di(glitch::io
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
   {
-    (*(void (**)(glitch::io::CAttributes::Self *))(*(uint32_t *)AttributeP + 88))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(*(uint32_t *)AttributeP + 88))(self, (int)(uintptr_t)((uint32_t *)AttributeP));
   }
   else
   {
@@ -15903,7 +15545,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getVector2di(glitch::io
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
   {
-    (*(void (**)(glitch::io::CAttributes::Self *))(*(uint32_t *)AttributeP + 84))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(*(uint32_t *)AttributeP + 84))(self, (int)(uintptr_t)((uint32_t *)AttributeP));
   }
   else
   {
@@ -15924,7 +15566,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getVector4d(glitch::io:
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
   {
-    (*(void (**)(glitch::io::CAttributes::Self *))(*(uint32_t *)AttributeP + 52))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(*(uint32_t *)AttributeP + 52))(self, (int)(uintptr_t)((uint32_t *)AttributeP));
   }
   else
   {
@@ -15945,7 +15587,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getVector3d(glitch::io:
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
   {
-    (*(void (**)(glitch::io::CAttributes::Self *))(*(uint32_t *)AttributeP + 48))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(*(uint32_t *)AttributeP + 48))(self, (int)(uintptr_t)((uint32_t *)AttributeP));
   }
   else
   {
@@ -15966,7 +15608,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getRect(glitch::io::CAt
 
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
-    (*(void (**)(glitch::io::CAttributes::Self *))(*(uint32_t *)AttributeP + 56))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(*(uint32_t *)AttributeP + 56))(self, (int)(uintptr_t)((uint32_t *)AttributeP));
   else
     *(__m128i *)self = g4_m128_from<__m128i>(0LL);
   return self;
@@ -15983,7 +15625,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getColorf(glitch::io::C
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
   {
-    (*(void (**)(glitch::io::CAttributes::Self *))(*(uint32_t *)AttributeP + 20))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(*(uint32_t *)AttributeP + 20))(self, (int)(uintptr_t)((uint32_t *)AttributeP));
   }
   else
   {
@@ -16007,7 +15649,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getColor(glitch::io::CA
   *((uint8_t *)self + 3) = 0;
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
-    (*(void (**)(glitch::io::CAttributes::Self *))(*(uint32_t *)AttributeP + 24))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(*(uint32_t *)AttributeP + 24))(self, (int)(uintptr_t)((uint32_t *)AttributeP));
   return self;
 }
 
@@ -16069,7 +15711,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getStringW(glitch::io::
 
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
-    (*(void (**)(glitch::io::CAttributes::Self *))(*(uint32_t *)AttributeP + 32))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(*(uint32_t *)AttributeP + 32))(self, (int)(uintptr_t)((uint32_t *)AttributeP));
   else
     *(uint32_t *)self = (uint32_t)(uintptr_t)(&unk_20DF960);
   return self;
@@ -16085,7 +15727,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getString(glitch::io::C
 
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
-    (*(void (**)(glitch::io::CAttributes::Self *))(*(uint32_t *)AttributeP + 28))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(*(uint32_t *)AttributeP + 28))(self, (int)(uintptr_t)((uint32_t *)AttributeP));
   else
     *(uint32_t *)self = (uint32_t)(uintptr_t)(byte_20D3E78);
   return self;
@@ -16107,7 +15749,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getLine2d(glitch::io::C
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
   {
-    (*(void (**)(uint32_t *))(*(uint32_t *)AttributeP + 96))(v5);
+    (*(void (**)(uint32_t *, int))(*(uint32_t *)AttributeP + 96))(v5, (int)(uintptr_t)((uint32_t *)AttributeP));
     *(uint32_t *)self = v5[0];
     *((uint32_t *)self + 1) = v5[1];
     *((uint32_t *)self + 2) = v5[2];
@@ -16127,7 +15769,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getVector2d(glitch::io:
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
   {
-    (*(void (**)(glitch::io::CAttributes::Self *))(*(uint32_t *)AttributeP + 80))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(*(uint32_t *)AttributeP + 80))(self, (int)(uintptr_t)((uint32_t *)AttributeP));
   }
   else
   {
@@ -16148,7 +15790,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getArray(glitch::io::CA
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
   {
-    (*(void (**)(glitch::io::CAttributes::Self *))(*(uint32_t *)AttributeP + 36))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(*(uint32_t *)AttributeP + 36))(self, (int)(uintptr_t)((uint32_t *)AttributeP));
   }
   else
   {
@@ -16662,7 +16304,7 @@ void glitch::io::CAttributes::getStringW(glitch::io::CAttributes::Self *self, ch
   AttributeP = glitch::io::CAttributes::getAttributeP(self, a2);
   if ( AttributeP != 0 )
   {
-    (*(void (**)(wchar_t **))(*(uint32_t *)AttributeP + 32))(&src);
+    (*(void (**)(wchar_t **, int))(*(uint32_t *)AttributeP + 32))(&src, (int)(uintptr_t)((uint32_t *)AttributeP));
     wcscpy(dest, src);
     g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::Destroy((std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *)&src);
   }
@@ -16993,7 +16635,7 @@ void glitch::io::CAttributes::getString(glitch::io::CAttributes::Self *self, cha
   AttributeP = glitch::io::CAttributes::getAttributeP(self, a2);
   if ( AttributeP != 0 )
   {
-    (*(void (**)(char **))(*(uint32_t *)AttributeP + 28))(&src);
+    (*(void (**)(char **, int))(*(uint32_t *)AttributeP + 28))(&src, (int)(uintptr_t)((uint32_t *)AttributeP));
     strcpy(dest, src);
     g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)&src);
   }
@@ -17590,7 +17232,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getMatrix(glitch::io::C
 
   v3 = *(uint32_t **)(a2 + 52);
   if ( a3 < (v3[1] - *v3) >> 2 )
-    (*(void (**)(glitch::io::CAttributes::Self *))(**(uint32_t **)(*v3 + 4 * a3) + 72))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(**(uint32_t **)(*v3 + 4 * a3) + 72))(self, (int)(uintptr_t)(*(uint32_t **)(*v3 + 4 * a3)));
   else
     sub_A09C80((int)(uintptr_t)(self), 2);
   return self;
@@ -17606,7 +17248,7 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getMatrix(glitch::io::C
 
   AttributeP = glitch::io::CAttributes::getAttributeP(a2, a3);
   if ( AttributeP != 0 )
-    (*(void (**)(glitch::io::CAttributes::Self *))(*(uint32_t *)AttributeP + 72))(self);
+    (*(void (**)(glitch::io::CAttributes::Self *, int))(*(uint32_t *)AttributeP + 72))(self, (int)(uintptr_t)((uint32_t *)AttributeP));
   else
     sub_A09C80((int)(uintptr_t)(self), 2);
   return self;

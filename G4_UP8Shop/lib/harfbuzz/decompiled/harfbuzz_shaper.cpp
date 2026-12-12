@@ -1,5 +1,15 @@
 #include "Core/Utils/DecompTypes.h"
 #include "harfbuzz_shaper.h"
+
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_12de350(void);
+}
+
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_12b0dc0(void);
+}
 extern "C" int g4_noop_ret0();
 
 // ----------------------------------------------------------------------------
@@ -5450,179 +5460,8 @@ int hb_font_glyph_to_string(int a1, int a2, char *s, size_t maxlen)
 // ----------------------------------------------------------------------------
 bool hb_font_glyph_from_string(int a1, char *s, int n, unsigned int *a4, int a5, int a6, int a7, char *endptr, int a9, int a10, int a11, ...)
 {
-  int v11;
-  size_t v12;
-  int v13;
-  int v14;
-  int v15;
-  size_t v16;
-  int v17;
-  int v18;
-  unsigned int v19;
-  int v20;
-  int v21;
-  uint32_t *v22;
-  int v23;
-  bool v25;
-  size_t v26;
-  int v27;
-  int v28;
-  unsigned int v29;
-  int v30;
-  int v31;
-  size_t v32;
-  int v33;
-  int v34;
-  unsigned int v35;
-  int v36;
-  int v37;
-  int v38;
-  int v39;
-  int v40;
-  int v41;
-  int v42;
-  int v43;
-  int v44;
-  int v45;
-  int v46;
-  int v47;
-  int v48;
-  int v49;
-  int v50;
-  int v51;
-  int v52;
-  int v53;
-  int v54;
-  int v55;
-  int v56;
-  int v57;
-  int v58;
-  int v59;
-  int v60;
-  int v61;
-  int v62;
-  int v63;
-  int v65;
-  int v66;
-  va_list va;
-
-  va_start(va, a11);
-  v11 = a1;
-  *a4 = 0;
-  v12 = n;
-  if ( n == -1 )
-  {
-    v12 = strlen(s);
-    v11 = a1;
-  }
-  v13 = 1;
-  v14 = (*(int (**)(int, uint32_t, char *, size_t, unsigned int *, uint32_t, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)(v11 + 72) + 88))(
-          v11,
-          *(uint32_t *)(v11 + 76),
-          s,
-          v12,
-          a4,
-          *(uint32_t *)(*(uint32_t *)(v11 + 72) + 132),
-          v39,
-          v40,
-          v41,
-          v42,
-          v43,
-          v11,
-          v44,
-          v45,
-          v46,
-          v47,
-          v48,
-          v49,
-          v50,
-          v51,
-          v52,
-          v53,
-          v54,
-          v55,
-          v56,
-          v57,
-          v58,
-          v59,
-          v60,
-          v61,
-          v62,
-          v63);
-  v15 = a7;
-  if ( v14 == 0 )
-  {
-    if ( n == -1 )
-    {
-      n = strlen(s);
-      v15 = a7;
-    }
-    v16 = 63;
-    if ( (unsigned int)n <= 0x3F )
-      v16 = n;
-    v65 = v15;
-    strncpy(g4_va_cast<char *>(va), s, v16);
-    *(g4_va_cast<char *>(va) + v16) = 0;
-    *(uint32_t *)__errno(v18, v17) = 0;
-    v19 = strtoul(g4_va_cast<const char *>(va), &endptr, 10);
-    v22 = (uint32_t *)__errno(v21, v20);
-    v23 = v65;
-    if ( *v22 != 0 || *endptr != 0 )
-    {
-      v13 = 0;
-      if ( n > 3 )
-      {
-        if ( memcmp(s, "gid", 3u) != 0 )
-          goto LABEL_14;
-        v32 = 63;
-        if ( (unsigned int)(n - 3) <= 0x3F )
-          v32 = n - 3;
-        strncpy(g4_va_cast<char *>(va), s + 3, v32);
-        *(g4_va_cast<char *>(va) + v32) = 0;
-        *(uint32_t *)__errno(v34, v33) = 0;
-        v35 = strtoul(g4_va_cast<const char *>(va), &endptr, 10);
-        v38 = *(uint32_t *)__errno(v37, v36);
-        v23 = v65;
-        if ( v38 != 0 || *endptr != 0 )
-        {
-LABEL_14:
-          v25 = memcmp(s, "uni", 3u) == 0;
-          v13 = 0;
-          if ( v25 )
-          {
-            v26 = 63;
-            v66 = v23;
-            if ( (unsigned int)(n - 3) <= 0x3F )
-              v26 = n - 3;
-            strncpy(g4_va_cast<char *>(va), s + 3, v26);
-            *(g4_va_cast<char *>(va) + v26) = 0;
-            *(uint32_t *)__errno(v28, v27) = 0;
-            v29 = strtoul(g4_va_cast<const char *>(va), &endptr, 16);
-            if ( *(uint32_t *)__errno(v31, v30) == 0 && *endptr == 0 )
-            {
-              *a4 = 0;
-              return (*(int (**)(int, uint32_t, unsigned int, uint32_t))(*(uint32_t *)(v66 + 72) + 48))(
-                       v66,
-                       *(uint32_t *)(v66 + 76),
-                       v29,
-                       0) != 0;
-            }
-          }
-        }
-        else
-        {
-          *a4 = v35;
-          return true;
-        }
-      }
-    }
-    else
-    {
-      *a4 = v19;
-      return true;
-    }
-  }
-  return v13;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_12b0dc0)((uint32_t)a1, (uint32_t)(uintptr_t)s, (uint32_t)n, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -24853,103 +24692,8 @@ LABEL_10:
 // ----------------------------------------------------------------------------
 int * OT::Sanitizer_OT_GSUB_65cf56::sanitize(int *a1)
 {
-  int *v1;
-  OT::GSUBGPOS::Self *data;
-  int length;
-  char *v4;
-  char v6; // si
-  typedef int _g4_t_v7;
-  typedef OT::GSUBGPOS::Self *_g4_t_data_writable;
-  typedef char *_g4_t_v9;
-  typedef char _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int *_g4_t_v12;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_data_writable)) > _g4_s1 ? (4u + sizeof(_g4_t_data_writable)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v9)) > _g4_s2 ? (8u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v10)) > _g4_s3 ? (12u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v11)) > _g4_s4 ? (16u + sizeof(_g4_t_v11)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v12)) > _g4_s5 ? (20u + sizeof(_g4_t_v12)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_data_writable &data_writable = *reinterpret_cast<_g4_t_data_writable *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 16u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 20u);
-
-  v7 = 0;
-  data_writable = nullptr;
-  v9 = nullptr;
-  v11 = 0;
-  v1 = (int *)(hb_blob_reference(a1));
-  v12 = v1;
-  v10 = 0;
-  while ( 1 )
-  {
-    data = (OT::GSUBGPOS::Self *)hb_blob_get_data((int)(uintptr_t)(v1), nullptr);
-    data_writable = data;
-    length = hb_blob_get_length((int)(uintptr_t)(v12));
-    v11 = 0;
-    v9 = (char *)data + length;
-    v4 = (char *)data_writable;
-    v7 = 0;
-    if ( data_writable == nullptr )
-      goto LABEL_9;
-    if ( (uint8_t)OT::GSUBGPOS::sanitize(data_writable, (OT::hb_sanitize_context_t::Self *)&v7) != 0
-      && (uint8_t)OT::OffsetTo_OT_OffsetListOf_OT_Subst_5bed97::sanitize(
-                            (OT::OffsetTo<OT::OffsetListOf<OT::SubstLookup::Self>, OT::IntType<unsigned short, 2u>> *)(v4 + 8),
-                            (OT::hb_sanitize_context_t::Self *)&v7,
-                            v4) != 0 )
-    {
-      break;
-    }
-    if ( v11 == 0 )
-      goto LABEL_11;
-    if ( v10 != 0 )
-      goto LABEL_11;
-    data_writable = (OT::GSUBGPOS::Self *)hb_blob_get_data_writable((int)(uintptr_t)(a1), nullptr);
-    v9 = (char *)data_writable + hb_blob_get_length((int)(uintptr_t)(a1));
-    if ( data_writable == nullptr )
-      goto LABEL_11;
-    v10 = 1;
-    v1 = v12;
-  }
-  if ( v11 == 0 )
-  {
-LABEL_9:
-    hb_blob_destroy(v12);
-    return a1;
-  }
-  v11 = 0;
-  if ( (uint8_t)OT::GSUBGPOS::sanitize((OT::GSUBGPOS::Self *)v4, (OT::hb_sanitize_context_t::Self *)&v7) != 0 )
-    v6 = OT::OffsetTo_OT_OffsetListOf_OT_Subst_5bed97::sanitize(
-           (OT::OffsetTo<OT::OffsetListOf<OT::SubstLookup::Self>, OT::IntType<unsigned short, 2u>> *)(v4 + 8),
-           (OT::hb_sanitize_context_t::Self *)&v7,
-           v4);
-  else
-    v6 = 0;
-  if ( v11 == 0 )
-  {
-    hb_blob_destroy(v12);
-    v12 = nullptr;
-    v9 = nullptr;
-    data_writable = nullptr;
-    if ( v6 == 0 )
-      goto LABEL_12;
-    return a1;
-  }
-LABEL_11:
-  hb_blob_destroy(v12);
-  v12 = nullptr;
-  v9 = nullptr;
-  data_writable = nullptr;
-LABEL_12:
-  hb_blob_destroy(a1);
-  return (int *)hb_blob_get_empty();
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_12de350)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------

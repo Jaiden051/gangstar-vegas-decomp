@@ -3995,7 +3995,7 @@ void glitch::streaming::detail::fillBatchInfo(uint32_t *a1, int a2, int a3, int 
   v61 = 0;
   v60 = v8 + 3;
   v59 = v54;
-  glitch::io::loadHeadersAndSkipData(v55);
+  glitch::io::loadHeadersAndSkipData((glitch::video::CVertexStreams::Self **)(uintptr_t)(v55), (uint32_t *)(uintptr_t)(v54), (int)(uintptr_t)(((uint32_t *)(uintptr_t)v8) + 3), 0);
   v25 = v55[0];
   if ( v55[0] != nullptr )
     __sync_add_and_fetch(v55[0], 1u);

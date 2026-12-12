@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_collada_part01.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_d1b370(void);
+}
+
 // Overloads defined in glitch_collada_part04.cpp that DecompForwardDecls.h lacks.
 namespace glitch { namespace collada { namespace CColladaDatabase {
   glitch::collada::CMorphingMesh::Self ** constructController_eadb9090(glitch::collada::CMorphingMesh::Self **a1, glitch::collada::CColladaDatabase::Self *a2, int a3, int a4, glitch::collada::CRootSceneNode::Self **a5);
@@ -48,35 +53,14 @@ int glitch::collada::CParametricController1DBase::getClipWeights(uint32_t *a1, u
   float v26; // xmm0_4
   float v27; // xmm1_4
   float v28; // xmm1_4
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  int v36;
-  int v37;
-  int v38;
   float v39;
   int v40;
   int v41;
   int v42;
   uint32_t *v43;
+  int v44;
 
-  v39 = ((long double (*)(uint32_t *, uint32_t *, int, int, int, int, int, int, int, int, int, int))*(uint32_t *)(*a1 + 28))(
-          a1,
-          a2,
-          v29,
-          v30,
-          v31,
-          v32,
-          v33,
-          v34,
-          v35,
-          v36,
-          v37,
-          v38);
+  v39 = ((long double (*)(uint32_t *, uint32_t *))*(uint32_t *)(*a1 + 28))(a1, a2);
   if ( a4 != nullptr )
   {
     *a4 = *a2;
@@ -94,7 +78,7 @@ int glitch::collada::CParametricController1DBase::getClipWeights(uint32_t *a1, u
     {
       v41 = v4[8] + 4;
       v8 = *v6;
-      a4 = (uint32_t *)(2 * (v8 + v7));
+      v44 = 2 * (v8 + v7);
       v9 = 2 * v8;
       v40 = (int)(uintptr_t)(v4) + v4[4] + 16;
       v10 = (int)(uintptr_t)(v4) + v4[2] + 8;
@@ -112,10 +96,10 @@ int glitch::collada::CParametricController1DBase::getClipWeights(uint32_t *a1, u
           if ( v15 >= v39 )
           {
             v28 = (float)(v15 - v39) * v11[1];
-            *(uint32_t *)LODWORD(v39) = *(uint32_t *)v12;
-            *(float *)(LODWORD(v39) + 4) = v28;
-            *(uint32_t *)(LODWORD(v39) + 8) = *(uint32_t *)v14;
-            *(float *)(LODWORD(v39) + 12) = 1.0 - v28;
+            *(uint32_t *)a3 = *(uint32_t *)v12;
+            *(float *)(a3 + 4) = v28;
+            *(uint32_t *)(a3 + 8) = *(uint32_t *)v14;
+            *(float *)(a3 + 12) = 1.0 - v28;
             return 2;
           }
         }
@@ -123,15 +107,15 @@ int glitch::collada::CParametricController1DBase::getClipWeights(uint32_t *a1, u
         {
 LABEL_12:
           v16 = (float)(v39 - v13) * v11[1];
-          *(uint32_t *)LODWORD(v39) = *(uint32_t *)v12;
-          *(float *)(LODWORD(v39) + 4) = 1.0 - v16;
-          *(uint32_t *)(LODWORD(v39) + 8) = *(uint32_t *)v14;
-          *(float *)(LODWORD(v39) + 12) = v16;
+          *(uint32_t *)a3 = *(uint32_t *)v12;
+          *(float *)(a3 + 4) = 1.0 - v16;
+          *(uint32_t *)(a3 + 8) = *(uint32_t *)v14;
+          *(float *)(a3 + 12) = v16;
           return 2;
         }
         v9 += 2;
       }
-      while ( (uint32_t *)v9 != a4 );
+      while ( v9 != v44 );
     }
   }
   v42 = v43[1];
@@ -168,8 +152,8 @@ g4_m128_lane<float>(v23, 0) = v39 - *(float *)(v21 + v20 + 16);
         a4[1] = v22[2];
         a4[2] = v22[3];
       }
-      *(uint32_t *)LODWORD(v39) = *v22;
-      *(uint32_t *)(LODWORD(v39) + 4) = 1065353216;
+      *(uint32_t *)a3 = *v22;
+      *(uint32_t *)(a3 + 4) = 1065353216;
       return 1;
     }
     else
@@ -533,7 +517,7 @@ void glitch::collada::CColladaFactoryWrapperBase::Destroy(glitch::collada::CColl
 // ----------------------------------------------------------------------------
 glitch::collada::CColladaFactoryWrapperBase::Self * glitch::collada::CColladaFactoryWrapperBase::createAnimator(glitch::collada::CColladaFactoryWrapperBase::Self *self, const glitch::collada::CColladaDatabase::Self *a2)
 {
-  (*(void (**)(glitch::collada::CColladaFactoryWrapperBase::Self *))(**((uint32_t **)a2 + 1) + 12))(self);
+  (*(void (**)(glitch::collada::CColladaFactoryWrapperBase::Self *, int, int))(**((uint32_t **)a2 + 1) + 12))(self, (int)(uintptr_t)(*((uint32_t **)a2 + 1)), (int)(uintptr_t)(a3));
   return self;
 }
 
@@ -585,9 +569,9 @@ int glitch::collada::CColladaFactoryWrapperBase::getAdditionalEffects(int a1, in
 // Function: glitch::collada::CColladaFactoryWrapperBase::getEffectName  (binary VA: 0xcfbbd0)
 // Original: glitch::collada::CColladaFactoryWrapperBase::getEffectName
 // ----------------------------------------------------------------------------
-glitch::collada::CColladaFactoryWrapperBase::Self * glitch::collada::CColladaFactoryWrapperBase::getEffectName(glitch::collada::CColladaFactoryWrapperBase::Self *self, const glitch::collada::CColladaDatabase::Self *a2, const char *a3, const char *a4)
+glitch::collada::CColladaFactoryWrapperBase::Self * glitch::collada::CColladaFactoryWrapperBase::getEffectName(glitch::collada::CColladaFactoryWrapperBase::Self *self, const glitch::collada::CColladaDatabase::Self *a2, const char *a3, const char *a4, const char *a5)
 {
-  (*(void (**)(glitch::collada::CColladaFactoryWrapperBase::Self *))(**((uint32_t **)a2 + 1) + 32))(self);
+  (*(void (**)(glitch::collada::CColladaFactoryWrapperBase::Self *, int, int, int, int))(**((uint32_t **)a2 + 1) + 32))(self, (int)(uintptr_t)(*((uint32_t **)a2 + 1)), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4), (int)(uintptr_t)(a5));
   return self;
 }
 
@@ -919,7 +903,7 @@ int glitch::collada::CColladaFactoryWrapperBase::createModularSkinNode(int a1, i
 // ----------------------------------------------------------------------------
 glitch::collada::CColladaFactoryWrapperBase::Self * glitch::collada::CColladaFactoryWrapperBase::createScene(glitch::collada::CColladaFactoryWrapperBase::Self *self, const glitch::collada::CColladaDatabase::Self *a2)
 {
-  (*(void (**)(glitch::collada::CColladaFactoryWrapperBase::Self *))(**((uint32_t **)a2 + 1) + 160))(self);
+  (*(void (**)(glitch::collada::CColladaFactoryWrapperBase::Self *, int, int))(**((uint32_t **)a2 + 1) + 160))(self, (int)(uintptr_t)(*((uint32_t **)a2 + 1)), (int)(uintptr_t)(a3));
   return self;
 }
 
@@ -2042,7 +2026,7 @@ int glitch::collada::ISkinnedMesh::setTransform(int a1, int a2, int a3, int a4)
 {
   uint8_t v5[68];
 
-  (*(void (**)(uint8_t *))(*(uint32_t *)a1 + 116))(v5);
+  (*(void (**)(uint8_t *, int, int))(*(uint32_t *)a1 + 116))(v5, (int)(uintptr_t)((uint32_t *)a1), (int)(uintptr_t)(a3));
   return (int)(uintptr_t)(glitch::video::IVideoDriver::setTransform(a2, 2, v5, a4, 0));
 }
 
@@ -6573,7 +6557,7 @@ volatile int32_t *glitch::collada::ps::CGeometryDomain::start(volatile int32_t *
   result = *(self + 33);
   if ( result == nullptr )
     return result;
-  (*(void (**)(volatile int32_t **))(*result + 20))(v11);
+  (*(void (**)(volatile int32_t **, int, int))(*result + 20))(v11, (int)(uintptr_t)(result), 0);
   v3 = *((uint32_t *)v11[0] + 3);
   if ( v3 != 0 )
     sub_8B1B00((volatile int32_t *)(v3 + 4));
@@ -7598,7 +7582,7 @@ int glitch::collada::CParametricController2DBase::getSurfaceIndex(uint32_t *a1, 
     && *(uint32_t *)(*(uint32_t *)(a1[11] + 56) + a1[11] + (a2 << 6) + 104) != 0 )
   {
     v19 = *(uint32_t *)(a1[11] + 56) + a1[11] + (a2 << 6) + 56;
-    (*(void (**)(float *))(*a1 + 28))(v22);
+    (*(void (**)(float *, int, int, int))(*a1 + 28))(v22, (int)(uintptr_t)(a1), (int)(uintptr_t)(a2), (int)(uintptr_t)(a3));
     result = -1;
     v5 = v22[0] - *(float *)(v19 + 8);
     if ( v5 >= 0.0 )
@@ -8851,7 +8835,7 @@ int glitch::collada::CCylindricalParametricController3D::getClipWeights(int a1, 
   v4 = a1;
   v5 = a3;
   v13 = a4;
-  (*(void (**)(uint8_t *))(*(uint32_t *)a1 + 28))(v17);
+  (*(void (**)(uint8_t *, int, int))(*(uint32_t *)a1 + 28))(v17, (int)(uintptr_t)((uint32_t *)a1), (int)(uintptr_t)(a2));
   v6 = v5[3];
   v7 = v5[2];
   v8 = *v5;
@@ -10349,7 +10333,7 @@ int glitch::collada::CModularSkinnedMesh::forceUpdateBuffer(glitch::collada::CMo
   {
     do
     {
-      (*(void (**)(glitch::video::CMaterial::Self **))(**(uint32_t **)(*((uint32_t *)v1 + 45) + v13 + 4) + 24))(v14);
+      (*(void (**)(glitch::video::CMaterial::Self **, int, int))(**(uint32_t **)(*((uint32_t *)v1 + 45) + v13 + 4) + 24))(v14, (int)(uintptr_t)(*(uint32_t **)(*((uint32_t *)v1 + 45) + v13 + 4)), 0);
       v3 = *((uint32_t *)v1 + 45) + v13;
       v4 = v14[0];
       v5 = *(uint32_t **)(v3 + 20);
@@ -25082,14 +25066,8 @@ glitch::collada::ps::CParticleSystemRenderDataModel::Self * glitch::collada::ps:
 // ----------------------------------------------------------------------------
 int glitch::collada::ps::CParticleSystemManager::updateBatchIndex(pthread_mutex_t **self, unsigned int a2)
 {
-  pthread_mutex_t **i;
-
-  glf::Mutex::Lock(self + 12);
-  for ( i = (pthread_mutex_t **)*(self + 2); i != self + 2; i = (pthread_mutex_t **)*i )
-    glitch::collada::ps::CParticleSystemRenderDataModel::updateBatchIndex(
-      (glitch::collada::ps::CParticleSystemRenderDataModel::Self *)((long *)&i[2][19] + 3),
-      a2);
-  return glf::Mutex::Unlock(self + 12);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_d1b370)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 

@@ -2708,3 +2708,67 @@ glitch::scene::CLightSceneNode::Self *glitch::scene::CLightSceneNode::ConstructB
   glitch::scene::CLightSceneNode::doLightRecalc(self);
   return self;
 }
+
+// ----------------------------------------------------------------------------
+// Function: glitch::scene::ISceneNode::setAbsoluteTransformation  (binary VA: 0xf60c20)
+// Original: glitch::scene::ISceneNode::setAbsoluteTransformation
+// ----------------------------------------------------------------------------
+glitch::scene::ISceneNode::Self *glitch::scene::ISceneNode::setAbsoluteTransformation(glitch::scene::ISceneNode::Self *self, const glitch::core::CMatrix4<float> *a2)
+{
+  uint32_t *t = (uint32_t *)self;
+  float *f = (float *)self;
+  const uint32_t *src = (const uint32_t *)a2;
+
+  // absolute matrix at +16, relative matrix at +80
+  for ( int i = 0; i < 16; ++i )
+    t[4 + i] = src[i];
+  uint32_t parent = t[52];
+  if ( parent != 0 && (*(uint8_t *)(uintptr_t)(parent + 246) & 0x10) == 0 )
+  {
+    alignas(16) float inverse[16];
+    alignas(16) float local[16];
+    float *parentAbs = (float *)(uintptr_t)(*(int (**)(uint32_t))(uintptr_t)(*(uint32_t *)(uintptr_t)parent + 72))(parent);
+    sub_5F6220(parentAbs, inverse);
+    sub_5F87C0(local, inverse, (float *)(uintptr_t)a2);
+    for ( int i = 0; i < 16; ++i )
+      f[20 + i] = local[i];
+  }
+  else
+  {
+    for ( int i = 0; i < 16; ++i )
+      t[20 + i] = src[i];
+  }
+
+  // decompose the relative matrix: position +144, rotation +156, scale +172
+  t[36] = t[32];
+  t[37] = t[33];
+  t[38] = t[34];
+  alignas(16) float rot[16] = { 0.0f };
+  rot[15] = 1.0f;
+  for ( int i = 0; i < 3; ++i )
+  {
+    const float *row = f + 20 + 4 * i;
+    float len = sqrtf(row[1] * row[1] + row[0] * row[0] + row[2] * row[2]);
+    float inv = 1.0f / len;
+    f[43 + i] = len;
+    rot[4 * i] = row[0] * inv;
+    rot[4 * i + 1] = row[1] * inv;
+    rot[4 * i + 2] = row[2] * inv;
+  }
+  sub_6544F0(f + 39, rot);
+
+  uint32_t flags = t[61];
+  flags = (f[43] == 1.0f && f[44] == 1.0f && f[45] == 1.0f) ? flags | 0x80000u : flags & ~0x80000u;
+  flags = (f[39] == 0.0f && f[40] == 0.0f && f[41] == 0.0f && f[42] == 1.0f) ? flags | 0x40000u : flags & ~0x40000u;
+  flags = (f[36] == 0.0f && f[37] == 0.0f && f[38] == 0.0f) ? flags | 0x20000u : flags & ~0x20000u;
+  flags = (flags & 0xE0000u) == 0xE0000u ? flags | 0x10000u : flags & ~0x10000u;
+  bool parentIdentity = parent == 0 || (*(uint8_t *)(uintptr_t)(parent + 246) & 0x10) != 0;
+  flags = (parentIdentity && (flags & 0x10000u) != 0) ? flags | 0x100000u : flags & ~0x100000u;
+  t[61] = flags;
+
+  // mark the children (intrusive list at +212, hook at +4) as needing an update
+  uint32_t *end = t + 53;
+  for ( uint32_t *it = (uint32_t *)(uintptr_t)t[53]; it != end; it = (uint32_t *)(uintptr_t)*it )
+    it[60] |= 0x100u;
+  return self;
+}

@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_ASBitmapData.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_115e140(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: gameswf::ASBitmapData::getPixel  (binary VA: 0x114eea0)
 // Original: gameswf::ASBitmapData::getPixel
@@ -687,112 +692,8 @@ LABEL_52:
 // ----------------------------------------------------------------------------
 int gameswf::ASBitmapData::init(gameswf::ASBitmapData::Self *self, int a2, int a3, bool a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, ...)
 {
-  int result;
-  int v13;
-  char *v14;
-  gameswf::Self *v15;
-  gameswf::RefCounted::Self *v16;
-  gameswf::RefCounted::Self *v17;
-  int v30;
-  va_list va;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef uint32_t _g4_t_v24[11];
-  typedef char _g4_t_v25;
-  typedef char _g4_t_v26;
-  typedef char *_g4_t_v27;
-  typedef gameswf::Self *_g4_t_v28;
-  typedef int _g4_t_v29;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v18)) > _g4_s0 ? (12u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v19)) > _g4_s1 ? (16u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v20)) > _g4_s2 ? (20u + sizeof(_g4_t_v20)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v21)) > _g4_s3 ? (24u + sizeof(_g4_t_v21)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v22)) > _g4_s4 ? (28u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v23)) > _g4_s5 ? (32u + sizeof(_g4_t_v23)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v24)) > _g4_s6 ? (36u + sizeof(_g4_t_v24)) : _g4_s6,
-    _g4_s8 = (80u + sizeof(_g4_t_v25)) > _g4_s7 ? (80u + sizeof(_g4_t_v25)) : _g4_s7,
-    _g4_s9 = (81u + sizeof(_g4_t_v26)) > _g4_s8 ? (81u + sizeof(_g4_t_v26)) : _g4_s8,
-    _g4_s10 = (84u + sizeof(_g4_t_v27)) > _g4_s9 ? (84u + sizeof(_g4_t_v27)) : _g4_s9,
-    _g4_s11 = (92u + sizeof(_g4_t_v28)) > _g4_s10 ? (92u + sizeof(_g4_t_v28)) : _g4_s10,
-    _g4_s12 = (96u + sizeof(_g4_t_v29)) > _g4_s11 ? (96u + sizeof(_g4_t_v29)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 20u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 24u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 28u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 32u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 36u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 80u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 81u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 84u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 92u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 96u);
-
-  va_start(va, a12);
-  result = a3;
-  if ( *((uint32_t *)self + 16) == 0 )
-  {
-    *((uint32_t *)self + 10) = a2;
-    *((uint32_t *)self + 11) = a3;
-    v24[2] = a3;
-    v24[1] = a2;
-    LOWORD(v29) = -1;
-    v24[0] = 6;
-    BYTE2(v29) = 127;
-    HIBYTE(v29) |= 1u;
-    v13 = *((uint32_t *)self + 11);
-    v24[3] = *((uint32_t *)self + 10);
-    memset(&v24[5], 0, 24);
-    v25 = 1;
-    v26 = 0;
-    v24[4] = v13;
-    gameswf::String::resize((gameswf::String::Self *)&v25, 10);
-    if ( v25 == -1 )
-    {
-      v14 = v27;
-      v15 = v28;
-    }
-    else
-    {
-      v14 = (char *)v25;
-      v15 = (gameswf::Self *)&v26;
-    }
-    gameswf::Strcpy_s(v15, v14, (gameswf::Self *)"BitmapData");
-    v29 |= 0x7FFFFFu;
-    v16 = (gameswf::RefCounted::Self *)(*(int (**)(uint32_t *, uint32_t *, int, int, int, int, int, int))(*gameswf::s_render_handler + 8))(
-                                   (uint32_t *)(gameswf::s_render_handler),
-                                   v24,
-                                   v18,
-                                   v19,
-                                   v20,
-                                   v21,
-                                   v22,
-                                   v23);
-    v17 = *((gameswf::RefCounted::Self **)self + 16);
-    if ( v16 != v17 )
-    {
-      if ( v17 != nullptr )
-      {
-        v30 = (int)(uintptr_t)(v16);
-        gameswf::RefCounted::dropRef(v17);
-        v16 = (gameswf::RefCounted::Self *)v30;
-      }
-      *((uint32_t *)self + 16) = (uint32_t)(uintptr_t)(v16);
-      if ( v16 != nullptr )
-        gameswf::RefCounted::addRef(v16);
-    }
-    sub_59CE50((int)(uintptr_t)(&v25));
-    return sub_5ED480(g4_va_cast<int *>(va));
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_115e140)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

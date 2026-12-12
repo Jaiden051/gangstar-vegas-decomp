@@ -31,6 +31,12 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
     if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
         add_compile_options(-ftrivial-auto-var-init=zero "SHELL:-Xclang -no-enable-noundef-analysis" -fno-delete-null-pointer-checks)
     endif()
+    # x86 tolerates unaligned loads and the game relies on it (world-streaming records are packed
+    # back to back). ARM's plain LDR does too, but LDRD/LDM fault, so stop clang from merging
+    # neighbouring loads and stores into them.
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^arm")
+        add_compile_options("SHELL:-mllvm -arm-load-store-opt=false")
+    endif()
     if(CMAKE_SYSTEM_PROCESSOR MATCHES "i686|i386|x86_64|AMD64|x86")
         add_compile_options(-msse3)
     endif()

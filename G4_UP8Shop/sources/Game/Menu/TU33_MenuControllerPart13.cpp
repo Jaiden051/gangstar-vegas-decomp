@@ -199,7 +199,7 @@ int sub_C1C960(int a1)
       {
         v16 = a1 + 68;
         lpdso_handle = (void *)(a1 + 44);
-        sub_5C6B50(v7, *(uint32_t *)(a1 + 132));
+        sub_5C6B50((int)(uintptr_t)(v7), (glf::Gamepad::Self *)(uintptr_t)(*(uint32_t *)(a1 + 132)), (std::map<int,bool> *)(uintptr_t)(((int)(uintptr_t)a1) + 44), (std::map<int,AnalogStickMov> *)(uintptr_t)(((int)(uintptr_t)a1) + 68));
       }
       v8 = *(uint32_t *)(a1 + 92);
       if ( v8 != -1 )
@@ -2526,7 +2526,7 @@ LABEL_22:
             default:
               break;
           }
-          sub_C1C8E0();
+          sub_C1C8E0((int)(uintptr_t)(v37), (uint32_t *)(uintptr_t)(&v36));
           sub_5BAA10(*(uint32_t *)(v2 + 12), v37);
           g4_std::string::Destroy(v37);
           g4_std::string::Destroy(&v36);

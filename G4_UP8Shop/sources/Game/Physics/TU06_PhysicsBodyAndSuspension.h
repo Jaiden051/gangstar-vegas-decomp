@@ -420,11 +420,11 @@
 // [0x687740] (15 bytes) sub_687740
 // int sub_687740(uint32_t *a1, int a2, int a3);
 // [0x687750] (176 bytes) sub_687750
-// int sub_687750(int a1, float *a2);
+// int sub_687750(int a1, float *a2, int a3);
 // [0x687800] (15 bytes) sub_687800
 // int sub_687800(uint32_t *a1, int a2, int a3);
 // [0x687810] (176 bytes) sub_687810
-// int sub_687810(int a1, float *a2);
+// int sub_687810(int a1, float *a2, int a3);
 // [0x6878c0] (125 bytes) sub_6878C0
 // int sub_6878C0(uint32_t *a1, int a2);
 // [0x687940] (314 bytes) sub_687940

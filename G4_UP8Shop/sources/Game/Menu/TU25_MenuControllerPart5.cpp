@@ -2858,7 +2858,7 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
                                            + (float)((float)(*(float *)&v261 * v277) + v301))
                                    * 100.0)
                            + v336[0];
-                      sub_BFEE60(v335);
+                      sub_BFEE60((float *)(uintptr_t)(v335), (float *)(uintptr_t)(xb));
                       v303 = v330;
                       v295 = *(float *)v335;
                       v292 = *(float *)&v335[1];

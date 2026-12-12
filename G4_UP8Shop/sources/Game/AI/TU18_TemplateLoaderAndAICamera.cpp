@@ -1,5 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU18_TemplateLoaderAndAICamera.h"
+
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_a44dc0(void);
+}
 extern "C" int g4_noop_ret0();
 
 // ----------------------------------------------------------------------------
@@ -23370,7 +23375,7 @@ int * sub_A3E880(int a1)
     G4_VCALL<void>(v58, 100);
     if ( (uint8_t)sub_B7CD00(v58 + 176) == 0 && *(uint8_t *)(v58 + 168) == 0 )
     {
-      pugi::xml_node::first_child(&v64[1]);
+      pugi::xml_node::first_child(&v64[1], (int)(uintptr_t)(nptr));
       while ( 1 )
       {
         if ( (uint8_t)pugi::xml_node::empty(&v64[1]) != 0 )
@@ -23380,12 +23385,12 @@ int * sub_A3E880(int a1)
         }
         if ( (pugi::xml_node::attribute(&s), pugi::xml_attribute::as_int(&s) != -1) && (v18 = (char *)pugi::xml_attribute::value(&s)) != nullptr
           || (sub_B7E810(v65), pugi::xml_node::child(v65) != -1)
-          && (pugi::xml_node::attribute(&s), pugi::xml_attribute::as_int(&s) != -1)
+          && (pugi::xml_node::attribute(&s, (int)(uintptr_t)(v65), (glf::Self *)(uintptr_t)("value")), pugi::xml_attribute::as_int(&s) != -1)
           && (v18 = (char *)pugi::xml_attribute::value(&s)) != nullptr )
         {
           if ( (pugi::xml_node::attribute(&s), pugi::xml_attribute::as_int(&s) != -1) && (v53 = (char *)pugi::xml_attribute::value(&s)) != nullptr
             || (sub_B7E810(v65), pugi::xml_node::child(v65) != -1)
-            && (pugi::xml_node::attribute(&s), pugi::xml_attribute::as_int(&s) != -1)
+            && (pugi::xml_node::attribute(&s, (int)(uintptr_t)(v65), (glf::Self *)(uintptr_t)("value")), pugi::xml_attribute::as_int(&s) != -1)
             && (v53 = (char *)pugi::xml_attribute::value(&s)) != nullptr )
           {
             if ( *v18 != 96 )
@@ -28131,100 +28136,8 @@ int sub_A44B20(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_A44DC0(int a1, int a2)
 {
-  typedef int (**_g4_t_v3)(int);
-  typedef int _g4_t_v4;
-  typedef int (**_g4_t_v5)(int);
-  typedef uint32_t _g4_t_v6[7];
-  typedef uint8_t _g4_t_v7[4];
-  typedef int _g4_t_v8;
-  typedef uint32_t *_g4_t_v9;
-  typedef uint32_t _g4_t_v10[29];
-  typedef char _g4_t_v11;
-  typedef char _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  enum : size_t {
-    _g4_s0 = 288u,
-    _g4_s1 = (4u + sizeof(_g4_t_v3)) > _g4_s0 ? (4u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v4)) > _g4_s1 ? (8u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v5)) > _g4_s2 ? (12u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v6)) > _g4_s3 ? (16u + sizeof(_g4_t_v6)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v7)) > _g4_s4 ? (44u + sizeof(_g4_t_v7)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v8)) > _g4_s5 ? (48u + sizeof(_g4_t_v8)) : _g4_s5,
-    _g4_s7 = (52u + sizeof(_g4_t_v9)) > _g4_s6 ? (52u + sizeof(_g4_t_v9)) : _g4_s6,
-    _g4_s8 = (56u + sizeof(_g4_t_v10)) > _g4_s7 ? (56u + sizeof(_g4_t_v10)) : _g4_s7,
-    _g4_s9 = (172u + sizeof(_g4_t_v11)) > _g4_s8 ? (172u + sizeof(_g4_t_v11)) : _g4_s8,
-    _g4_s10 = (173u + sizeof(_g4_t_v12)) > _g4_s9 ? (173u + sizeof(_g4_t_v12)) : _g4_s9,
-    _g4_s11 = (176u + sizeof(_g4_t_v13)) > _g4_s10 ? (176u + sizeof(_g4_t_v13)) : _g4_s10,
-    _g4_s12 = (180u + sizeof(_g4_t_v14)) > _g4_s11 ? (180u + sizeof(_g4_t_v14)) : _g4_s11,
-    _g4_s13 = (184u + sizeof(_g4_t_v15)) > _g4_s12 ? (184u + sizeof(_g4_t_v15)) : _g4_s12,
-    _g4_s14 = (188u + sizeof(_g4_t_v16)) > _g4_s13 ? (188u + sizeof(_g4_t_v16)) : _g4_s13
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s14];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 4u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 44u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 48u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 52u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 56u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 172u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 173u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 176u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 180u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 184u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 188u);
-
-  sub_1900810(v10);
-  v10[28] = 0;
-  v10[0] = (uint32_t)(uintptr_t)(&off_20AA2C0);
-  v11 = 0;
-  v12 = 0;
-  v13 = 0;
-  v14 = 0;
-  v3 = (int (**)(int))(uintptr_t)(&off_20AAF2C);
-  v15 = 0;
-  v16 = 0;
-  *(int (***)(int))((char *)&v3 + (uint32_t)*(&off_20AAF2C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF40);
-  v4 = 0;
-  sub_19119D0((char *)&v3 + (uint32_t)(uintptr_t)(*(v3 - 3)), 0);
-  v5 = (int (**)(int))(uintptr_t)(&off_20AAEEC);
-  *(uint32_t *)((char *)&v6[-1] + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
-  sub_19119D0((char *)&v6[-1] + (uint32_t)(uintptr_t)(*(v5 - 3)), 0);
-  v3 = (int (**)(int))(uintptr_t)(&off_20AAF6C);
-  *(int (***)(int))((char *)&v3 + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF94);
-  memset(&v6[1], 0, 24);
-  v3 = (int (**)(int))(uintptr_t)(&off_20AAFEC);
-  v5 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
-  v10[0] = (uint32_t)(uintptr_t)(&off_20AB014);
-  v6[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
-  sub_1903A70(v7);
-  v6[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  v8 = 24;
-  v9 = &dword_213B814;
-  sub_19119D0(v10, v6);
-  g4_std::ostream::op_shl_int(&v5, a2);
-  sub_1931AF0((uint32_t *)(uintptr_t)a1, (int)(uintptr_t)v6);
-  v3 = (int (**)(int))(uintptr_t)(&off_20AAFEC);
-  v10[0] = (uint32_t)(uintptr_t)(&off_20AB014);
-  v5 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
-  v6[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  g4_std::string::Destroy(&v9);
-  v6[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
-  sub_1902180(v7);
-  v3 = (int (**)(int))(uintptr_t)(&off_20AAF6C);
-  *(int (***)(int))((char *)&v3 + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF94);
-  v5 = (int (**)(int))(uintptr_t)(&off_20AAEEC);
-  *(uint32_t *)((char *)&v6[-1] + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
-  v3 = (int (**)(int))(uintptr_t)(&off_20AAF2C);
-  *(int (***)(int))((char *)&v3 + (uint32_t)*(&off_20AAF2C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF40);
-  v4 = 0;
-  v10[0] = (uint32_t)(uintptr_t)(&off_20AA2C0);
-  sub_1900B90(v10);
-  return a1;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_a44dc0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -67740,16 +67653,16 @@ int sub_A69950(int a1)
       pugi::xml_node::first_child(&v6);
       while ( (uint8_t)pugi::xml_node::empty(&v6) == 0 )
       {
-        pugi::xml_node::attribute(v8);
+        pugi::xml_node::attribute(v8, (int)(uintptr_t)(&v6), (glf::Self *)(uintptr_t)("name"));
         if ( pugi::xml_attribute::as_int(v8) != -1 && (v2 = (char *)pugi::xml_attribute::value(v8)) != nullptr
           || (sub_B7E810(v7), pugi::xml_node::child(v7) != -1)
           && (pugi::xml_node::attribute(v8), pugi::xml_attribute::as_int(v8) != -1)
           && (v2 = (char *)pugi::xml_attribute::value(v8)) != nullptr )
         {
-          pugi::xml_node::attribute(v8);
+          pugi::xml_node::attribute(v8, (int)(uintptr_t)(v7), (glf::Self *)(uintptr_t)("value"));
           if ( pugi::xml_attribute::as_int(v8) != -1 && (v3 = (char *)pugi::xml_attribute::value(v8)) != nullptr
-            || (sub_B7E810(v7), pugi::xml_node::child(v7) != -1)
-            && (pugi::xml_node::attribute(v8), pugi::xml_attribute::as_int(v8) != -1)
+            || (sub_B7E810((uint32_t *)(uintptr_t)(v7), (int)(uintptr_t)(&v6), (glf::Self *)(uintptr_t)("property"), (glf::Self *)(uintptr_t)("name"), (glf::Self *)(uintptr_t)("name")), pugi::xml_node::child(v7) != -1)
+            && (pugi::xml_node::attribute(v8, (int)(uintptr_t)(v7), (glf::Self *)(uintptr_t)("value")), pugi::xml_attribute::as_int(v8) != -1)
             && (v3 = (char *)pugi::xml_attribute::value(v8)) != nullptr )
           {
             if ( *v2 != 96 )
@@ -67760,7 +67673,7 @@ int sub_A69950(int a1)
             }
           }
         }
-        pugi::xml_node::next_sibling(&v5);
+        pugi::xml_node::next_sibling((uint32_t *)(uintptr_t)(&v5), (int)(uintptr_t)(&v6));
         v6 = v5;
       }
       *(uint8_t *)(a1 + 168) = 1;
@@ -68863,7 +68776,7 @@ int sub_A6AC90()
     sub_B7E810(v2);
     if ( pugi::xml_node::child(v2) != -1 )
     {
-      pugi::xml_node::attribute(v3);
+      pugi::xml_node::attribute(v3, (int)(uintptr_t)(v2), (glf::Self *)(uintptr_t)("value"));
       if ( pugi::xml_attribute::as_int(v3) != -1 )
         return (int)(uintptr_t)(pugi::xml_attribute::value(v3));
     }
@@ -73260,7 +73173,7 @@ int sub_A70DD0(char *a1)
   {
     sub_B7D2D0(v23);
     sub_B811F0(v28);
-    sub_BAF000(v29);
+    sub_BAF000((int *)(uintptr_t)(v29), (int *)(uintptr_t)(v23), (uint32_t *)(uintptr_t)("primitives/primitive"));
     sub_B81600(v28, v29);
     sub_B81220(v29);
     v20 = sub_B81260(v28);
@@ -73293,7 +73206,7 @@ LABEL_18:
         v5 = (int *)(&dword_20D50F8);
       if ( (uint8_t)pugi::xml_node::empty(&v24) != 0 )
         goto LABEL_5;
-      pugi::xml_node::attribute(v26);
+      pugi::xml_node::attribute(v26, (int)(uintptr_t)(&v24), (glf::Self *)(uintptr_t)("id"));
       v6 = (char *)pugi::xml_attribute::value(v26);
       v7 = v6;
       if ( v6 == nullptr || *v6 == 0 )
@@ -75596,10 +75509,10 @@ LABEL_4:
         v13 = v12;
         if ( v12 != nullptr && *v12 != nullptr )
         {
-          sub_A37E00();
-          sub_A37E00();
-          sub_A37E00();
-          gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v55, *v13, (const gameswf::String::Self *)v70);
+          sub_A37E00((int)(uintptr_t)(v78), const_cast<char *>("onMenuInput"));
+          sub_A37E00((int)(uintptr_t)(&v74), const_cast<char *>("IGMOverlay"));
+          sub_A37E00((int)(uintptr_t)(v70), const_cast<char *>("elements.overlays"));
+          gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v55, *v13, (const gameswf::String::Self *)v70, (gameswf::String::Self *)(uintptr_t)(&v74));
           gameswf::ASClassHandle::invokeStaticMethod(
             (gameswf::ASClassHandle::Self *)v67,
             (const gameswf::String::Self *)v55,
@@ -75619,10 +75532,10 @@ LABEL_4:
         v16 = v15;
         if ( v15 != nullptr && *v15 != nullptr )
         {
-          sub_A37E00();
-          sub_A37E00();
-          sub_A37E00();
-          gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v56, *v16, (const gameswf::String::Self *)v80);
+          sub_A37E00((int)(uintptr_t)(v88), const_cast<char *>("onMenuInput"));
+          sub_A37E00((int)(uintptr_t)(&v84), const_cast<char *>("IGMOverlay"));
+          sub_A37E00((int)(uintptr_t)(v80), const_cast<char *>("elements.overlays"));
+          gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v56, *v16, (const gameswf::String::Self *)v80, (gameswf::String::Self *)(uintptr_t)(&v84));
           gameswf::ASClassHandle::invokeStaticMethod(
             (gameswf::ASClassHandle::Self *)v68,
             (const gameswf::String::Self *)v56,
@@ -75642,10 +75555,10 @@ LABEL_4:
         v19 = v18;
         if ( v18 != nullptr && *v18 != nullptr )
         {
-          sub_A37E00();
-          sub_A37E00();
-          sub_A37E00();
-          gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v57, *v19, (const gameswf::String::Self *)v90);
+          sub_A37E00((int)(uintptr_t)(v98), const_cast<char *>("onMenuInput"));
+          sub_A37E00((int)(uintptr_t)(&v94), const_cast<char *>("IGMOverlay"));
+          sub_A37E00((int)(uintptr_t)(v90), const_cast<char *>("elements.overlays"));
+          gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v57, *v19, (const gameswf::String::Self *)v90, (gameswf::String::Self *)(uintptr_t)(&v94));
           gameswf::ASClassHandle::invokeStaticMethod(
             (gameswf::ASClassHandle::Self *)v69,
             (const gameswf::String::Self *)v57,
@@ -75718,10 +75631,10 @@ LABEL_4:
       if ( (uint8_t)gameswf::CharacterHandle::opNe((gameswf::CharacterHandle::Self *)v135, (gameswf::Character::Self *)nullptr) != 0
         && (uint8_t)gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v135) != 0 )
       {
-        sub_A37E00();
-        sub_A37E00();
-        sub_A37E00();
-        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v50, *v48, (const gameswf::String::Self *)v100);
+        sub_A37E00((int)(uintptr_t)(v102), const_cast<char *>("hidePopup"));
+        sub_A37E00((int)(uintptr_t)(v101), const_cast<char *>("PopupItemReward"));
+        sub_A37E00((int)(uintptr_t)(v100), const_cast<char *>("menus.overlay"));
+        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v50, *v48, (const gameswf::String::Self *)v100, (gameswf::String::Self *)(uintptr_t)(v101));
         gameswf::ASClassHandle::invokeStaticMethod(
           (gameswf::ASClassHandle::Self *)v61,
           (const gameswf::String::Self *)v50,
@@ -75751,11 +75664,11 @@ LABEL_4:
         gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v135, nullptr);
         if ( byte_20D5684 == 0 )
           goto LABEL_87;
-        sub_A37E00();
-        sub_A37E00();
-        sub_A37E00();
-        sub_A37E00();
-        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v51, v49, (const gameswf::String::Self *)v103);
+        sub_A37E00((int)(uintptr_t)(v106), const_cast<char *>("name"));
+        sub_A37E00((int)(uintptr_t)(v105), const_cast<char *>("getMenuOnTopOfStack"));
+        sub_A37E00((int)(uintptr_t)(v104), const_cast<char *>("MenusStack"));
+        sub_A37E00((int)(uintptr_t)(v103), const_cast<char *>("gluic.components.menus"));
+        gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v51, v49, (const gameswf::String::Self *)v103, (gameswf::String::Self *)(uintptr_t)(v104));
         gameswf::ASClassHandle::invokeStaticMethod(
           (gameswf::ASClassHandle::Self *)v62,
           (const gameswf::String::Self *)v51,
@@ -75814,11 +75727,11 @@ LABEL_4:
         else
         {
 LABEL_87:
-          sub_A37E00();
-          sub_A37E00();
-          sub_A37E00();
-          sub_A37E00();
-          gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v52, v49, (const gameswf::String::Self *)v107);
+          sub_A37E00((int)(uintptr_t)(v110), const_cast<char *>("name"));
+          sub_A37E00((int)(uintptr_t)(v109), const_cast<char *>("getMenuOnTopOfStack"));
+          sub_A37E00((int)(uintptr_t)(v108), const_cast<char *>("MenusStack"));
+          sub_A37E00((int)(uintptr_t)(v107), const_cast<char *>("gluic.components.menus"));
+          gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v52, v49, (const gameswf::String::Self *)v107, (gameswf::String::Self *)(uintptr_t)(v108));
           gameswf::ASClassHandle::invokeStaticMethod(
             (gameswf::ASClassHandle::Self *)v63,
             (const gameswf::String::Self *)v52,
@@ -75844,10 +75757,10 @@ LABEL_87:
           sub_59CE50(v108);
           sub_59CE50(v109);
           sub_59CE50(v110);
-          sub_A37E00();
-          sub_A37E00();
-          sub_A37E00();
-          gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v53, *v43, (const gameswf::String::Self *)v111);
+          sub_A37E00((int)(uintptr_t)(v113), const_cast<char *>("onBackInput"));
+          sub_A37E00((int)(uintptr_t)(v112), const_cast<char *>("IGMOverlay"));
+          sub_A37E00((int)(uintptr_t)(v111), const_cast<char *>("elements.overlays"));
+          gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v53, *v43, (const gameswf::String::Self *)v111, (gameswf::String::Self *)(uintptr_t)(v112));
           gameswf::ASClassHandle::invokeStaticMethod(
             (gameswf::ASClassHandle::Self *)v65,
             (const gameswf::String::Self *)v53,
@@ -75865,10 +75778,10 @@ LABEL_87:
     }
     if ( v27 != nullptr && *v27 != nullptr )
     {
-      sub_A37E00();
-      sub_A37E00();
-      sub_A37E00();
-      gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v54, *v27, (const gameswf::String::Self *)v114);
+      sub_A37E00((int)(uintptr_t)(v116), const_cast<char *>("onBackInput"));
+      sub_A37E00((int)(uintptr_t)(v115), const_cast<char *>("IGMOverlay"));
+      sub_A37E00((int)(uintptr_t)(v114), const_cast<char *>("elements.overlays"));
+      gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v54, *v27, (const gameswf::String::Self *)v114, (gameswf::String::Self *)(uintptr_t)(v115));
       gameswf::ASClassHandle::invokeStaticMethod(
         (gameswf::ASClassHandle::Self *)v66,
         (const gameswf::String::Self *)v54,
@@ -81774,7 +81687,7 @@ int sub_A7C590(int a1, int a2)
           if ( v5 != 0 )
           {
             v6 = *(uint32_t *)(v4 + 20);
-            (*(void (**)(int *))(*(uint32_t *)v5 + 8))(&v8);
+            (*(void (**)(int *, int, int))(*(uint32_t *)v5 + 8))(&v8, (int)(uintptr_t)((uint32_t *)v5), (int)(uintptr_t)(a1));
             sprintf((char *)&dword_20DA700, "\t%s ==> %s\n", *(uint32_t *)(v6 + 8), v8);
             g4_std::string::Destroy(&v8);
             G4_VCALL<void>(a2, 20, &dword_20DA700, strlen((const char *)&dword_20DA700) - (uint32_t)(uintptr_t)(&dword_20B9FF4 - 8579069));
@@ -83077,19 +82990,19 @@ int sub_A7DF80(uint32_t *a1)
     return result;
   v17 = "parent-id";
   v16 = (char *)v22;
-  pugi::xml_node::attribute(v25);
+  pugi::xml_node::attribute(v25, (int)(uintptr_t)(v22), (glf::Self *)(uintptr_t)("parent-id"));
   if ( pugi::xml_attribute::as_int(v25) == -1 || (v3 = (char *)pugi::xml_attribute::value(v25)) == nullptr )
   {
     v19 = "parent-id";
     v18 = "name";
     v16 = (char *)v22;
     v17 = "property";
-    sub_B7E810(v24);
+    sub_B7E810((uint32_t *)(uintptr_t)(v24), (int)(uintptr_t)(v22), (glf::Self *)(uintptr_t)("property"), (glf::Self *)(uintptr_t)("name"), (glf::Self *)(uintptr_t)("parent-id"));
     if ( pugi::xml_node::child(v24) == -1 )
       goto LABEL_5;
     v17 = "value";
     v16 = v24;
-    pugi::xml_node::attribute(v25);
+    pugi::xml_node::attribute(v25, (int)(uintptr_t)(v24), (glf::Self *)(uintptr_t)("value"));
     if ( pugi::xml_attribute::as_int(v25) == -1 )
       goto LABEL_5;
     v3 = (char *)pugi::xml_attribute::value(v25);

@@ -776,7 +776,7 @@ LABEL_36:
         v130 = (glitch::core::Self *)((char *)v115 + v23);
         glitch::video::CMaterialRendererManager::SCreationContext::getTechniqueID(
           (glitch::video::CMaterialRendererManager::SCreationContext::Self *)v172,
-          (const char *)v179);
+          (const char *)v179, (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)(uintptr_t)(s));
         *(uint32_t *)v130 = v172[0];
         if ( *(uint32_t *)v130 != 0 )
           goto LABEL_37;
@@ -1900,7 +1900,7 @@ LABEL_36:
         v114 = (glitch::core::Self *)((char *)v95 + v23);
         glitch::video::CMaterialRendererManager::SCreationContext::getTechniqueID(
           (glitch::video::CMaterialRendererManager::SCreationContext::Self *)v146,
-          (const char *)v150);
+          (const char *)v150, (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)(uintptr_t)(v110));
         *(uint32_t *)v114 = v146[0];
         if ( *(uint32_t *)v114 == 0 )
         {
@@ -1923,7 +1923,7 @@ LABEL_41:
                 v102 = *((char **)v107 + 112);
                 v29 = g4_fnstatic_55bbc547e1++;
                 snprintf(s, 7u, "%u", v29, v75);
-                glitch::video::CNullShaderManager::createShader((glitch::video::CNullShaderManager::Self *)&v148, v102);
+                glitch::video::CNullShaderManager::createShader((glitch::video::CNullShaderManager::Self *)&v148, (glitch::video::IShaderManager::Self *)(uintptr_t)(v102), (char *)(uintptr_t)(s));
                 if ( v148 == nullptr )
                 {
                   v30 = 0;

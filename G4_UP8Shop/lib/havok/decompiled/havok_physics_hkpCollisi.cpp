@@ -1882,7 +1882,7 @@ hkpCollisionFilterList::Self * hkpCollisionFilterList::isCollisionEnabled(hkpCol
     while ( 1 )
     {
       v7 = v3;
-      (*(void (**)(uint8_t *))(**(uint32_t **)(*((uint32_t *)v3 + 12) + v5) + 24))(v8);
+      (*(void (**)(uint8_t *, int, int, int))(**(uint32_t **)(*((uint32_t *)v3 + 12) + v5) + 24))(v8, (int)(uintptr_t)(*(uint32_t **)(*((uint32_t *)v3 + 12) + v5)), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4));
       v3 = v7;
       if ( v8[0] == 0 )
         break;

@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_base_part06.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_18c4e50(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkMap_hkDataObject_Handle_hkDa_4d7046::Construct  (binary VA: 0x18b3ec0)
 // Original: hkMap<hkDataObject_Handle,hkDataObject_Handle,hkMapOperations<hkDataObject_Handle>,hkContainerHeapAllocator>::hkMap
@@ -8770,26 +8775,8 @@ int hkDataClass::getCinfo(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int hkDataObject_Value::getType(hkDataObject_Value::Self *self)
 {
-  typedef uint32_t _g4_t_v2[2];
-  typedef int _g4_t_v3;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v2)) > _g4_s0 ? (0u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v3)) > _g4_s1 ? (8u + sizeof(_g4_t_v3)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v4)) > _g4_s2 ? (12u + sizeof(_g4_t_v4)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 0u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-
-  v2[0] = 0;
-  v2[1] = 0;
-  v3 = 0;
-  v4 = 0;
-  (*(void (**)(uint32_t, uint32_t, uint32_t *))(**(uint32_t **)self + 104))(*(uint32_t *)self, *((uint32_t *)self + 1), v2);
-  return v3;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18c4e50)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -17623,7 +17610,7 @@ hkDataWorldCloner::Self * hkDataWorldCloner::copyObject(hkDataWorldCloner::Self 
   v27 = a3;
   if ( *(uint32_t *)a3 != 0 )
   {
-    (*(void (**)(int *))(**(uint32_t **)a3 + 8))(&v29);
+    (*(void (**)(int *, int))(**(uint32_t **)a3 + 8))(&v29, (int)(uintptr_t)(*(uint32_t **)a3));
     v4 = v3;
     v5 = *((uint32_t *)v3 + 2);
     v6 = *((uint32_t *)v4 + 4);
@@ -17665,13 +17652,13 @@ LABEL_10:
         v16 = v15;
         LOWORD(v15) = 0;
         v14[1] = v15 | (uint16_t)(v16 + 1);
-        (*(void (**)(int *))(*v14 + 8))(&v29);
+        (*(void (**)(int *, int))(*v14 + 8))(&v29, (int)(uintptr_t)(v14));
         v10 = v29;
         v13 = v30;
       }
       if ( *(uint32_t *)v27 != 0 )
       {
-        (*(void (**)(int *))(**(uint32_t **)v27 + 8))(&v29);
+        (*(void (**)(int *, int))(**(uint32_t **)v27 + 8))(&v29, (int)(uintptr_t)(*(uint32_t **)v27));
         v17 = v29;
         v18 = v30;
       }

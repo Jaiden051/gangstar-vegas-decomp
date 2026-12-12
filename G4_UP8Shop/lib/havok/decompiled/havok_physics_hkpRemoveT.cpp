@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpRemoveT.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_16b4370(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkpRemoveTerminalsMoppModifier::staticClass  (binary VA: 0x16972c0)
 // Original: hkpRemoveTerminalsMoppModifier::staticClass
@@ -166,62 +171,8 @@ void hkpRemoveTerminalsMoppModifier::Destroy_ea16b4300(hkpRemoveTerminalsMoppMod
 // ----------------------------------------------------------------------------
 void hkpRemoveTerminalsMoppModifier::Construct(hkpRemoveTerminalsMoppModifier::Self *self, const hkpMoppCode::Self *a2, const hkpShapeContainer::Self *a3, const hkArray<unsigned int, hkContainerHeapAllocator::Self> *a4, int a5, int a6, int a7, float a8, float a9, float a10, float a11, float a12, float a13, float a14, float a15, float a16, float a17, float a18, float a19, float a20, float a21, float a22, float a23)
 {
-  const hkArray<unsigned int, hkContainerHeapAllocator::Self> *v23;
-  int *v24;
-  int v25;
-  int v26;
-  const hkArray<unsigned int, hkContainerHeapAllocator::Self> *v27;
-  int v28;
-  int v29;
-  int v30;
-  bool v31; // cc
-  uint32_t v32[131];
-  float *savedregs;
-  const hkArray<unsigned int, hkContainerHeapAllocator::Self> *v34;
-
-  v23 = a4;
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 2) = ((uint32_t)(uintptr_t)&off_209A2AC);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209A288);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 4) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  if ( *((uint32_t *)a4 + 1) != 0 )
-  {
-    v24 = (int *)G4_VCALL<int>(a3, 24, **(uint32_t **)a4, v32);
-    v25 = *v24;
-    savedregs = &a8;
-    (*(void (**)(int *, void *, uint32_t, float *))(v25 + 24))(v24, &unk_1D12FD0, 0, &a8);
-    v26 = 1;
-    if ( *((int *)a4 + 1) > 1 )
-    {
-      v27 = a4;
-      do
-      {
-        v28 = *(uint32_t *)a2;
-        v32[130] = a6;
-        v34 = v27;
-        v29 = *(uint32_t *)(*(uint32_t *)v27 + 4 * v26++);
-        v30 = (*(int (**)(const hkpMoppCode::Self *, int, int))(v28 + 24))(a2, v29, a6);
-        G4_VCALL<void>(v30, 24, a4, 0, &a16);
-        v27 = v34;
-        v31 = *((uint32_t *)v34 + 1) <= v26;
-        a8 = fminf(a8, a16);
-        a9 = fminf(a9, a17);
-        a10 = fminf(a10, a18);
-        a11 = fminf(a11, a19);
-        a12 = fmaxf(a12, a20);
-        a13 = fmaxf(a13, a21);
-        a14 = fmaxf(a14, a22);
-        a15 = fmaxf(a15, a23);
-      }
-      while ( !v31 );
-      v23 = v34;
-    }
-    *((uint32_t *)self + 6) = (uint32_t)(uintptr_t)(v23);
-    hkMoppModifyVirtualMachine_queryAabb(a2, (hkAabb::Self *)&a8, (hkpRemoveTerminalsMoppModifier::Self *)((char *)self + 8));
-    *((uint32_t *)self + 6) = 0;
-  }
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16b4370)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------

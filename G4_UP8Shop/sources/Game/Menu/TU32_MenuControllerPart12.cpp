@@ -1,5 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU32_MenuControllerPart12.h"
+
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_c184b0(void);
+void g4r_c18a00(void);
+}
 extern "C" int g4_noop_ret0();
 
 // ----------------------------------------------------------------------------
@@ -4423,7 +4429,7 @@ long double sub_C16A00(uint32_t *a1)
     result = 1.0;
     if ( v3 != 0 )
     {
-      (*(void (**)(uint32_t *))(*a1 + 52))(v5);
+      (*(void (**)(uint32_t *, int))(*a1 + 52))(v5, (int)(uintptr_t)(a1));
       v6[0] = *(float *)v5;
       v6[1] = *(float *)&v5[1];
       v6[2] = *(float *)&v5[2];
@@ -5384,7 +5390,7 @@ int sub_C17D80(uint32_t *a1)
   else if ( G4_VCALL<int>(a1, 168) != 0 )
   {
 LABEL_8:
-    (*(void (**)(float *))(*a1 + 52))(v10);
+    (*(void (**)(float *, int))(*a1 + 52))(v10, (int)(uintptr_t)(a1));
     sprintf(s, "(%f, %f, %f)", v10[0], v10[1], v10[2]);
     goto LABEL_9;
   }
@@ -5617,128 +5623,8 @@ int sub_C18480(int a1)
 // ----------------------------------------------------------------------------
 glitch::scene::ISceneNode::Self * sub_C184B0(float a1, float a2, float a3, __m128 a4, float a5, int32_t a6, float a7, float a8, float a9, float a10, float a11, float a12, float a13, float a14, float a15, int a16, float a17, float a18, float a19, int a20, float a21, float a22, float a23, int a24, float a25, float a26, float a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37, int a38, int a39, int a40, float a41, float a42, float a43, int a44, float a45, float a46, float a47, int a48, float a49, float a50, float a51, int a52, float a53, float a54, float a55, int a56, float a57, float a58, float a59, int a60)
 {
-  float v60;
-  int v61;
-  glitch::scene::ISceneNode::Self *result;
-  int v63;
-  int v64;
-  int v65;
-  __m128 v66;
-  __m128 v67;
-  float v68; // xmm0_4
-  volatile int32_t *v69;
-  glitch::scene::ISceneNode::Self *retaddr;
-
-  v60 = a2;
-  v61 = (*(int (**)(float))(*(uint32_t *)LODWORD(a1) + 168))(COERCE_FLOAT(LODWORD(a1)));
-  result = (glitch::scene::ISceneNode::Self *)(*(int (**)(float))(*(uint32_t *)LODWORD(v60) + 168))(COERCE_FLOAT(LODWORD(v60)));
-  retaddr = result;
-  if ( result != nullptr )
-  {
-    __sync_add_and_fetch((volatile int32_t *)((char *)result + *(uint32_t *)(*(uint32_t *)result - 16) + 4), 1u);
-    result = retaddr;
-    if ( v61 == 0 )
-      goto LABEL_8;
-    v63 = G4_VCALL<int>(v61, 72);
-    a13 = *(float *)v63;
-    a14 = *(float *)(v63 + 4);
-    a15 = *(float *)(v63 + 8);
-    a16 = *(uint32_t *)(v63 + 12);
-    a17 = *(float *)(v63 + 16);
-    a18 = *(float *)(v63 + 20);
-    a19 = *(float *)(v63 + 24);
-    a20 = *(uint32_t *)(v63 + 28);
-    a21 = *(float *)(v63 + 32);
-    a22 = *(float *)(v63 + 36);
-    a23 = *(float *)(v63 + 40);
-    a24 = *(uint32_t *)(v63 + 44);
-    a25 = *(float *)(v63 + 48);
-    a26 = *(float *)(v63 + 52);
-    a27 = *(float *)(v63 + 56);
-    a28 = *(uint32_t *)(v63 + 60);
-    v64 = G4_VCALL<int>(retaddr, 72);
-    a29 = *(uint32_t *)v64;
-    a30 = *(uint32_t *)(v64 + 4);
-    a31 = *(uint32_t *)(v64 + 8);
-    a32 = *(uint32_t *)(v64 + 12);
-    a33 = *(uint32_t *)(v64 + 16);
-    a34 = *(uint32_t *)(v64 + 20);
-    a35 = *(uint32_t *)(v64 + 24);
-    a36 = *(uint32_t *)(v64 + 28);
-    a37 = *(uint32_t *)(v64 + 32);
-    a38 = *(uint32_t *)(v64 + 36);
-    a39 = *(uint32_t *)(v64 + 40);
-    a40 = *(uint32_t *)(v64 + 44);
-    a41 = *(float *)(v64 + 48);
-    a42 = *(float *)(v64 + 52);
-    a43 = *(float *)(v64 + 56);
-    a44 = *(uint32_t *)(v64 + 60);
-    sub_C12080();
-    sub_C12080();
-    if ( (uint8_t)sub_C11970(&a13, &a45) != 0 )
-    {
-      a13 = a45;
-      a14 = a46;
-      a15 = a47;
-      a16 = a48;
-      a17 = a49;
-      a18 = a50;
-      a19 = a51;
-      a20 = a52;
-      a21 = a53;
-      a22 = a54;
-      a23 = a55;
-      a24 = a56;
-      a25 = a57;
-      a26 = a58;
-      a27 = a59;
-      a28 = a60;
-    }
-    v65 = *((uint32_t *)retaddr + 52);
-    a2 = (float)((float)((float)(a14 * a41) + (float)(a18 * a42)) + a26) + (float)(a22 * a43);
-    a3 = (float)((float)((float)(a15 * a41) + (float)(a19 * a42)) + a27) + (float)(a23 * a43);
-    a1 = (float)((float)((float)(a41 * a13) + (float)(a42 * a17)) + a25) + (float)(a43 * a21);
-    G4_VCALL<void>(v65, 116, &retaddr);
-    (*(void (**)(float, float *))(*(uint32_t *)LODWORD(v60) + 308))(COERCE_FLOAT(LODWORD(v60)), &a1);
-    v66 = _mm_xor_ps(g4_to_m128((unsigned int)a6), g4_m128_from<__m128>(0x80000000));
-    a5 = -a5;
-    a6 =g4_m128_lane<int32_t>(v66, 0);
-    a7 = -a7;
-g4_m128_lane<float>(a4, 3) = (float)((float)((float)(a8 * a12) - (float)(a9 * a5)) - (float)(a10 *g4_m128_lane<float>(v66, 0)))
-                   - (float)(a11 * a7);
-    v67 = v66;
-g4_m128_lane<float>(a4, 2) = (float)((float)((float)(a7 * a12) + (float)(a10 * a5)) + (float)(a11 * a8))
-                   - (float)(a9 *g4_m128_lane<float>(v66, 0));
-g4_m128_lane<float>(a4, 1) = (float)((float)((float)(g4_m128_lane<float>(v66, 0) * a12) + (float)(a9 * a7)) + (float)(a10 * a8))
-                   - (float)(a11 * a5);
-g4_m128_lane<float>(a4, 0) = (float)((float)((float)(a5 * a12) + (float)(g4_m128_lane<float>(v66, 0) * a11)) + (float)(a9 * a8))
-                   - (float)(a7 * a10);
-g4_m128_lane<float>(v67, 0) = (float)((float)((float)(g4_m128_lane<float>(a4, 1) *g4_m128_lane<float>(a4, 1)) + (float)(g4_m128_lane<float>(a4, 0) *g4_m128_lane<float>(a4, 0)))
-                            + (float)(g4_m128_lane<float>(a4, 2) *g4_m128_lane<float>(a4, 2)))
-                    + (float)(g4_m128_lane<float>(a4, 3) *g4_m128_lane<float>(a4, 3));
-    if (g4_m128_lane<float>(v67, 0) != 0.0 )
-    {
-      v68 = 1.0 / fsqrt(g4_m128_lane<float>(v67, 0));
-g4_m128_lane<float>(v67, 0) = (float)((float)((float)(g4_m128_lane<float>(v67, 0) * v68) * v68) + -3.0) * (float)(v68 * -0.5);
-      a4 = _mm_mul_ps(_mm_shuffle_ps(v67, v67, 0), a4);
-    }
-    (*(void (**)(float, __m128 *))(*(uint32_t *)LODWORD(v60) + 316))(COERCE_FLOAT(LODWORD(v60)), &a4);
-    G4_VCALL<void>(v61, 104, &retaddr);
-    glitch::scene::ISceneNode::updateAbsolutePosition(retaddr, false);
-    result = retaddr;
-    if ( retaddr != nullptr )
-    {
-LABEL_8:
-      v69 = (volatile int32_t *)((char *)result + *(uint32_t *)(*(uint32_t *)result - 16));
-      result = (glitch::scene::ISceneNode::Self *)__sync_fetch_and_add(v69 + 1, 0xFFFFFFFF);
-      if ( result == (glitch::scene::ISceneNode::Self *)((char *)&dword_0 + 1) )
-      {
-        G4_VCALL<void>(v69, 8);
-        return (glitch::scene::ISceneNode::Self *)G4_VCALL<int>(v69, 4);
-      }
-    }
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (glitch::scene::ISceneNode::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c184b0)(LODWORD(a1), LODWORD(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -5747,161 +5633,8 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 uint32_t * sub_C18A00(uint8_t *a1, int a2, int a3, uint32_t *a4, int a5, int a6, uint8_t *a7, uint32_t *a8, float a9, float a10, float a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31)
 {
-  uint32_t *result;
-  int *v32;
-  int v33;
-  float *v34;
-  float v35;
-  float v36;
-  float v37;
-  void *v38;
-  int v39;
-  volatile int32_t *v40;
-  volatile int32_t *v41;
-  float *v42;
-  float v43; // xmm0_4
-  float v44; // xmm2_4
-  int v45;
-  int v46;
-  int v47;
-  int v48;
-  int v49;
-  int v50;
-  int v51;
-  int v52;
-  int v53;
-  int v54;
-  int v55;
-  int v56;
-  int v57;
-  int v58;
-  int v59;
-  int v60;
-  int v61;
-  int v62;
-  int v63;
-  int v64;
-  int v65;
-  int v66;
-  int v67;
-  int v68;
-  int v69;
-  int v70;
-  int v71;
-  int v72;
-  int v73;
-  int v74;
-  int v75;
-  int v76;
-  int v77;
-  int v78;
-  int v79;
-  int v80;
-  int v81;
-
-  v81 = G4_VCALL<int>(a1, 168, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63, v64, v65, v66, v67, v68, v69, v70, v71, v72, v73, v74, v75, v76, v77, v78, v79, v80);
-  result = (uint32_t *)G4_VCALL<int>(a2, 168);
-  a7 = (uint8_t *)(result);
-  if ( result != nullptr )
-  {
-    __sync_add_and_fetch((uint32_t *)((char *)result + *(uint32_t *)(*result - 16) + 4), 1u);
-    result = (uint32_t *)(a7);
-    if ( a7 != nullptr )
-    {
-      if ( v81 == 0 )
-        goto LABEL_17;
-      v32 = (int *)G4_VCALL<int>(a7, 72);
-      a16 = *v32;
-      a17 = v32[1];
-      a18 = v32[2];
-      a19 = v32[3];
-      a20 = v32[4];
-      a21 = v32[5];
-      a22 = v32[6];
-      a23 = v32[7];
-      a24 = v32[8];
-      a25 = v32[9];
-      a26 = v32[10];
-      a27 = v32[11];
-      a28 = v32[12];
-      a29 = v32[13];
-      a30 = v32[14];
-      a31 = v32[15];
-      sub_C12080((float *)&a12, (float *)&a16);
-      v33 = *(uint32_t *)a7;
-      if ( (a7[245] & 8) != 0 )
-      {
-        v42 = (float *)(*(int (**)(uint8_t *))(v33 + 64))(a7);
-        v43 = (float)(v42[5] + v42[2]) * 0.5;
-        v44 = (float)(v42[3] + *v42) * 0.5;
-        a10 = (float)(v42[4] + v42[1]) * 0.5;
-        a11 = v43;
-        a9 = v44;
-      }
-      else
-      {
-        v34 = (float *)(*(int (**)(uint8_t *))(v33 + 72))(a7);
-        v35 = v34[14];
-        v36 = v34[13];
-        v37 = v34[12];
-        a10 = v36;
-        a9 = v37;
-        a11 = v35;
-      }
-      G4_VCALL<void>(v81, 116, &a7);
-      a4 = (uint32_t *)(a7);
-      if ( a7 != nullptr )
-        __sync_add_and_fetch((volatile int32_t *)&a7[*(uint32_t *)(*(uint32_t *)a7 - 16) + 4], 1u);
-      if ( a1[380] != 0 )
-      {
-        v45 = *(uint32_t *)(sub_B97E00() + 16);
-        a8 = a4;
-        if ( a4 != nullptr )
-          __sync_add_and_fetch((uint32_t *)((char *)a4 + *(uint32_t *)(*a4 - 16) + 4), 1u);
-        sub_871E70(v45, (int)(uintptr_t)(&a8));
-        if ( a8 != nullptr )
-          sub_5459C0((uint32_t *)((char *)a8 + *(uint32_t *)(*a8 - 16)));
-      }
-      else
-      {
-        if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
-        {
-          sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
-          __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
-        }
-        v38 = nullptr;
-        if ( byte_20D4D84 == 0 )
-          v38 = &unk_20D4D80;
-        v39 = sub_5B9810((int)(uintptr_t)(v38));
-        G4_VCALL<void>(v39, 104, &a4);
-      }
-      if ( a4 != nullptr )
-      {
-        v40 = (volatile int32_t *)((uint32_t *)((char *)a4 + *(uint32_t *)(*a4 - 16)));
-        if ( __sync_fetch_and_add(v40 + 1, 0xFFFFFFFF) == 1 )
-        {
-          G4_VCALL<void>(v40, 8);
-          G4_VCALL<void>(v40, 4);
-        }
-      }
-      G4_VCALL<void>(a2, 308, &a9);
-      G4_VCALL<void>(a2, 316, &a12);
-      result = (uint32_t *)(a7);
-      if ( a7 != nullptr )
-      {
-LABEL_17:
-        v41 = (volatile int32_t *)((uint32_t *)((char *)result + *(uint32_t *)(*result - 16)));
-        result = (uint32_t *)__sync_fetch_and_add(v41 + 1, 0xFFFFFFFF);
-        if ( result == (uint32_t *)(uintptr_t)((int *)((char *)&dword_0 + 1)) )
-        {
-          G4_VCALL<void>(v41, 8);
-          return (uint32_t *)G4_VCALL<int>(v41, 4);
-        }
-      }
-    }
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c18a00)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -7646,7 +7379,7 @@ int sub_C1B440(int a1, int a2, char a3, int a4)
       {
         v15 = *(uint32_t *)v4;
         v22 = nullptr;
-        (*(void (**)(uint32_t *))(v15 + 52))(v24);
+        (*(void (**)(uint32_t *, int))(v15 + 52))(v24, (int)(uintptr_t)((uint32_t *)v4));
         if ( byte_20D4B60 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60) != 0 )
         {
           sub_7B3590(v18, &dword_20D4B80);

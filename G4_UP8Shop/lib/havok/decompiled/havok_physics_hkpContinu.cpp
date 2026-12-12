@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpContinu.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_1742230(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkpContinuousSimulation::assertThereIsNoCollisionInformationForEntities  (binary VA: 0x1740630)
 // Original: hkpContinuousSimulation::assertThereIsNoCollisionInformationForEntities
@@ -1440,260 +1445,8 @@ LABEL_3:
 // ----------------------------------------------------------------------------
 int hkpContinuousSimulation::handleSimpleToi(uint32_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19)
 {
-  uint32_t *v19;
-  int *address;
-  int v21;
-  uint32_t *v22;
-  uint64_t v23; // rax
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  bool v28;
-  uint64_t v29; // rax
-  hkSweptTransformUtil::Self *v30;
-  uint32_t *v31;
-  int v32;
-  int v33;
-  int v34;
-  uint32_t *v35;
-  int v36;
-  hkMotionState::Self *v37;
-  int v38;
-  int *v39;
-  int v40;
-  int v41;
-  int v42;
-  int *v43;
-  uint32_t *v44;
-  int v45;
-  int v46;
-  int v47;
-  int v48;
-  int v49;
-  int v50;
-  int v51;
-  int v52;
-  int v53;
-  int v54;
-  int v55;
-  int v56;
-  int v57;
-  int v58;
-  uint32_t *v72;
-  int v73;
-  int v74;
-  int v75;
-  int v76;
-  int v77;
-  typedef int _g4_t_v60;
-  typedef int _g4_t_v61;
-  typedef int _g4_t_v62;
-  typedef int *_g4_t_v63;
-  typedef int _g4_t_v64;
-  typedef int _g4_t_v65;
-  typedef int _g4_t_v66;
-  typedef int _g4_t_v67;
-  typedef uint32_t _g4_t_v68[3];
-  typedef uint32_t _g4_t_v69[15];
-  typedef hkMotionState::Self *_g4_t_v70;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v60)) > _g4_s0 ? (0u + sizeof(_g4_t_v60)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v61)) > _g4_s1 ? (4u + sizeof(_g4_t_v61)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v62)) > _g4_s2 ? (8u + sizeof(_g4_t_v62)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v63)) > _g4_s3 ? (12u + sizeof(_g4_t_v63)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v64)) > _g4_s4 ? (16u + sizeof(_g4_t_v64)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v65)) > _g4_s5 ? (20u + sizeof(_g4_t_v65)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v66)) > _g4_s6 ? (24u + sizeof(_g4_t_v66)) : _g4_s6,
-    _g4_s8 = (28u + sizeof(_g4_t_v67)) > _g4_s7 ? (28u + sizeof(_g4_t_v67)) : _g4_s7,
-    _g4_s9 = (32u + sizeof(_g4_t_v68)) > _g4_s8 ? (32u + sizeof(_g4_t_v68)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v69)) > _g4_s9 ? (44u + sizeof(_g4_t_v69)) : _g4_s9,
-    _g4_s11 = (104u + sizeof(_g4_t_v70)) > _g4_s10 ? (104u + sizeof(_g4_t_v70)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 0u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 4u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 8u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 12u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 16u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 20u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 24u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 28u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 32u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 44u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 104u);
-
-  v19 = a1;
-  address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
-  v21 = *address;
-  v63 = address;
-  v22 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v22) < *(uint32_t *)(*address + 12) )
-  {
-    *v22 = (uint32_t)(uintptr_t)("TtSimpleTOI");
-    v23 = __rdtsc();
-    v22[1] = v23;
-    *(uint32_t *)(v21 + 4) = (uint32_t)(uintptr_t)(v22 + 3);
-  }
-  v24 = a1[3];
-  v68[1] = 0;
-  v68[2] = -2147483646;
-  ++*(uint32_t *)(v24 + 140);
-  v68[0] = (uint32_t)(uintptr_t)(v69);
-  (*(void (**)(uint32_t, int, int, uint32_t *, int, int, int, int *, int, int, int, int))(**(uint32_t **)(a3 + 20)
-                                                                                              + 80))(
-    *(uint32_t *)(a3 + 20),
-    a3,
-    a5,
-    v68,
-    v60,
-    v61,
-    v62,
-    v63,
-    v64,
-    v65,
-    v66,
-    v67);
-  v77 = 0;
-  v76 = a3;
-  do
-  {
-    v25 = *(uint32_t *)(v76 + 12);
-    if ( *(uint8_t *)(v25 + 42) == 3 )
-    {
-      v74 = *(uint32_t *)(v76 + 12);
-      v69[14] = v25 + 240;
-      hkSweptTransformUtil::freezeMotionState(*(hkSweptTransformUtil::Self **)a3, (int)(uintptr_t)(v25 + 240));
-      hkpWorldAgentUtil::invalidateTim(v74, *(uint32_t *)(a2 + 112));
-      v32 = v74;
-      v33 = v19[13] - 1;
-      if ( v33 >= 0 )
-      {
-        v73 = v74;
-        v75 = 112 * v33;
-        v34 = v19[13] - 1;
-        v72 = v19;
-        do
-        {
-          while ( 1 )
-          {
-            v35 = (uint32_t *)(v72[12] + v75);
-            v36 = v35[3];
-            if ( v73 == v36 || v73 == v35[4] )
-            {
-              if ( *(uint8_t *)(v36 + 232) == 5 )
-                v36 = v35[4];
-              v37 = (hkMotionState::Self *)(v35 + 6);
-              v38 = *(uint32_t *)(v36 + 200);
-              v39 = *((int **)v37 - 1);
-              a2 = v34;
-              v40 = *v39;
-              v70 = v37;
-              (*(void (**)(int *, int))(v40 + 40))(v39, v38);
-              v34 = a2;
-              v41 = v72[12];
-              v42 = v72[13] - 1;
-              v72[13] = v42;
-              if ( a2 != v42 )
-                break;
-            }
-            --v34;
-            v75 -= 112;
-            if ( v34 == -1 )
-              goto LABEL_31;
-          }
-          v34 = a2 - 1;
-          v43 = (int *)(112 * v42 + v41);
-          v44 = (uint32_t *)(v75 + v41);
-          v45 = *v43;
-          v44[1] = v43[1];
-          *v44 = v45;
-          v46 = v43[2];
-          v44[3] = v43[3];
-          v44[2] = v46;
-          v47 = v43[4];
-          v44[5] = v43[5];
-          v44[4] = v47;
-          v48 = v43[6];
-          v44[7] = v43[7];
-          v44[6] = v48;
-          v49 = v43[8];
-          v44[9] = v43[9];
-          v44[8] = v49;
-          v50 = v43[10];
-          v44[11] = v43[11];
-          v44[10] = v50;
-          v51 = v43[12];
-          v44[13] = v43[13];
-          v44[12] = v51;
-          v52 = v43[14];
-          v44[15] = v43[15];
-          v44[14] = v52;
-          v53 = v43[17];
-          v44[16] = v43[16];
-          v44[17] = v53;
-          v54 = v43[18];
-          v44[19] = v43[19];
-          v44[18] = v54;
-          v55 = v43[20];
-          v44[21] = v43[21];
-          v44[20] = v55;
-          v56 = v43[22];
-          v44[23] = v43[23];
-          v44[22] = v56;
-          v57 = v43[24];
-          v44[25] = v43[25];
-          v44[24] = v57;
-          v75 -= 112;
-          v58 = v43[27];
-          v44[26] = v43[26];
-          v44[27] = v58;
-        }
-        while ( a2 != 0 );
-LABEL_31:
-        v32 = v73;
-        v19 = v72;
-      }
-      *(&a19 + v77++) = v32;
-    }
-    v76 += 4;
-  }
-  while ( v76 != a3 + 8 );
-  v26 = *(uint32_t *)(a3 + 12);
-  if ( *(uint8_t *)(v26 + 232) == 5 )
-    v26 = *(uint32_t *)(a3 + 16);
-  (*(void (**)(uint32_t, uint32_t, int))(**(uint32_t **)(a3 + 20) + 40))(
-    *(uint32_t *)(a3 + 20),
-    *(uint32_t *)(v26 + 200),
-    a3 + 24);
-  if ( v77 != 0 )
-    G4_VCALL<void>(v19, 84, &a19, v77, *(uint32_t *)(a2 + 112));
-  if ( a10 >= 0 )
-    (*(void (**)(uint32_t *, int, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      a8,
-      4 * a10);
-  v27 = v19[3];
-  v28 = (*(uint32_t *)(v27 + 140))-- == 1;
-  if ( v28 && *(uint8_t *)(v27 + 148) == 0 )
-  {
-    if ( *(uint32_t *)(v27 + 132) != 0 )
-      hkpWorld::internal_executePendingOperations((hkpWorld::Self *)v27);
-    if ( *(uint32_t *)(v27 + 156) == 1 && *(uint32_t *)(v27 + 136) != 0 )
-      hkpWorld::internal_executePendingBodyOperations((hkpWorld::Self *)v27);
-  }
-  LODWORD(v29) = a3;
-  v30 = *(hkSweptTransformUtil::Self **)a3;
-  v31 = *(uint32_t **)(*(uint32_t *)a3 + 4);
-  if ( (unsigned int)(uintptr_t)(v31) < *(uint32_t *)(*(uint32_t *)a3 + 12) )
-  {
-    *v31 = (uint32_t)(uintptr_t)("Et");
-    v29 = __rdtsc();
-    v31[1] = v29;
-    *((uint32_t *)v30 + 1) = (uint32_t)(uintptr_t)(v31 + 3);
-  }
-  return v29;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1742230)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -2170,8 +1923,7 @@ int hkpContinuousSimulation::advanceTimeInternal(long double a1, hkpContinuousSi
     }
   }
   v30 = v4;
-  hkpSimulation::snapSimulateTimeAndGetTimeToAdvanceTo(self);
-  v29 = a1;
+  v29 = hkpSimulation::snapSimulateTimeAndGetTimeToAdvanceTo(self);
   if ( *((uint32_t *)self + 13) == 0 )
   {
 LABEL_12:

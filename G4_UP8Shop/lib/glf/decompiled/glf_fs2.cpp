@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_fs2.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_ca9b30(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: glf::fs2::LockedSearchPaths::Destroy  (binary VA: 0xc96e50)
 // Original: glf::fs2::LockedSearchPaths::~LockedSearchPaths
@@ -291,7 +296,7 @@ LABEL_8:
   }
   while ( 1 )
   {
-    (*(void (**)(void **))(*(uint32_t *)*v2 + 20))(&s1);
+    (*(void (**)(void **, int))(*(uint32_t *)*v2 + 20))(&s1, (int)(uintptr_t)((uint32_t *)*v2));
     v3 = (volatile int32_t *)s1;
     v4 = false;
     if ( *((uint32_t *)s1 - 3) == *((uint32_t *)*a2 - 3) )
@@ -11236,7 +11241,7 @@ LABEL_9:
       v11 = 1;
       do
       {
-        (*(void (**)(int *))(**(uint32_t **)(v10 + 4 * v11) + 20))(&v66);
+        (*(void (**)(int *, int))(**(uint32_t **)(v10 + 4 * v11) + 20))(&v66, (int)(uintptr_t)(*(uint32_t **)(v10 + 4 * v11)));
         v69 = *(uint32_t *)(v66 - 12);
         sub_192C9E0(&v73, &v69, 4);
         v12 = v66;
@@ -12638,28 +12643,8 @@ LABEL_107:
 // ----------------------------------------------------------------------------
 unsigned int glf::fs2::IndexData::GetFolderIdx(glf::fs2::IndexData::Self *a1, int a2)
 {
-  unsigned int EntryIdx;
-  int v3;
-  typedef uint8_t _g4_t_v5[4];
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-
-  g4_std::string::construct_copy(v5, a2);
-  v6 = 0;
-  glf::fs2::Path::Init((glf::fs2::Path::Self *)v5);
-  EntryIdx = glf::fs2::IndexData::GetEntryIdx(a1, (const glf::fs2::Path::Self *)v5);
-  glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v5);
-  v3 = -1;
-  if ( EntryIdx < -1431655765 * ((*((uint32_t *)a1 + 71) - *((uint32_t *)a1 + 70)) >> 2) )
-    return EntryIdx;
-  return v3;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_ca9b30)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

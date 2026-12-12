@@ -1703,7 +1703,7 @@ LABEL_17:
       v16 = &v42;
       v20 = v6;
       v18 = v38;
-      glitch::collada::CColladaDatabase::getExternalLightSceneNode(&v44);
+      glitch::collada::CColladaDatabase::getExternalLightSceneNode((int)(uintptr_t)(&v44), (int)(uintptr_t)((char *)v40 + 288), (int)(uintptr_t)(&v42), v38, (int)(uintptr_t)(v6), (int)(uintptr_t)(v4));
       v8 = v44;
       if ( v44 != nullptr )
       {
@@ -1799,7 +1799,7 @@ LABEL_18:
     v16 = (glitch::video::CMaterial::Self **)(&v43);
     v20 = v6;
     v18 = v38;
-    glitch::collada::CColladaDatabase::getExternalLightSceneNode(&v45);
+    glitch::collada::CColladaDatabase::getExternalLightSceneNode((int)(uintptr_t)(&v45), (int)(uintptr_t)((char *)v40 + 288), (int)(uintptr_t)(&v43), v38, (int)(uintptr_t)(v6), (int)(uintptr_t)(v4));
     v8 = v45;
     if ( v45 != nullptr )
     {
@@ -3469,7 +3469,7 @@ int glitch::collada::CParticleSystemEmitterSceneNode::initParticleSystem(uint32_
     sub_5459C0(v7);
   if ( *v230 != nullptr )
   {
-    (*(void (**)(int *))(**v230 + 20))(&v233);
+    (*(void (**)(int *, int, int))(**v230 + 20))(&v233, (int)(uintptr_t)(*v230), 0);
     v8 = (volatile int32_t *)v233;
     v4[82] = *(uint32_t *)(*(uint32_t *)(v233 + 8) + 4);
     sub_5459C0(v8);

@@ -217,13 +217,19 @@ G4R_CAST(_mm_castps_si128, __m128i, __m128) G4R_CAST(_mm_castsi128_ps, __m128, _
 G4R_CAST(_mm_castpd_si128, __m128i, __m128d) G4R_CAST(_mm_castsi128_pd, __m128d, __m128i)
 
 // Hex-Rays bit-reinterpretation helpers
-#define G4R_COERCE(T, x) ({ __typeof__(x) g4r_s_ = (x); T g4r_d_; memset(&g4r_d_, 0, sizeof(g4r_d_)); \
+#define G4R_COERCE(T, x) ({ __typeof__((0, (x))) g4r_s_ = (x); T g4r_d_; memset(&g4r_d_, 0, sizeof(g4r_d_)); \
   memcpy(&g4r_d_, &g4r_s_, sizeof(g4r_d_) < sizeof(g4r_s_) ? sizeof(g4r_d_) : sizeof(g4r_s_)); g4r_d_; })
 #define COERCE_FLOAT(x) G4R_COERCE(float, x)
 #define COERCE_DOUBLE(x) G4R_COERCE(double, x)
-#define COERCE_UNSIGNED_INT(x) G4R_COERCE(uint32_t, x)
+// the 4 bytes of a float expression; `f + 0.0` is a double in C but a float in the x86 code
+#define G4R_COERCE32(T, x) ({ __typeof__((0, (x))) g4r_s_ = (x); T g4r_d_; memset(&g4r_d_, 0, sizeof(g4r_d_)); \
+  if (__builtin_types_compatible_p(__typeof__(g4r_s_), double)) { \
+    double g4r_w_ = 0; memcpy(&g4r_w_, &g4r_s_, sizeof(g4r_s_) < 8 ? sizeof(g4r_s_) : 8); \
+    float g4r_f_ = (float)g4r_w_; memcpy(&g4r_d_, &g4r_f_, 4); \
+  } else memcpy(&g4r_d_, &g4r_s_, sizeof(g4r_d_) < sizeof(g4r_s_) ? sizeof(g4r_d_) : sizeof(g4r_s_)); g4r_d_; })
+#define COERCE_UNSIGNED_INT(x) G4R_COERCE32(uint32_t, x)
 #define COERCE_UNSIGNED_INT64(x) G4R_COERCE(uint64_t, x)
-#define COERCE_INT(x) G4R_COERCE(int32_t, x)
+#define COERCE_INT(x) G4R_COERCE32(int32_t, x)
 #define COERCE_INT64(x) G4R_COERCE(int64_t, x)
 #define COERCE_LONG_DOUBLE(x) G4R_COERCE(double, x)
 #define fabs(x) __builtin_fabs(x)

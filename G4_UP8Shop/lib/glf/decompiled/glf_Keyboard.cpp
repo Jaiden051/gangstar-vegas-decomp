@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_Keyboard.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_cb3c10(void);
+void g4r_cb3cb0(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: glf::Keyboard::PreSendEvent  (binary VA: 0xcb3690)
 // Original: glf::Keyboard::PreSendEvent
@@ -35,44 +41,8 @@ int glf::Keyboard::PreSendEvent(glf::InputDevice::Self *a1, int a2)
 // ----------------------------------------------------------------------------
 int glf::Keyboard::RaiseButtonEvent(glf::Keyboard::Self *self, int a2, bool a3, int a4)
 {
-  int EventMgr;
-  typedef uint16_t _g4_t_v6[2];
-  typedef glf::Keyboard::Self *_g4_t_v7;
-  typedef int64_t _g4_t_Milliseconds;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v7)) > _g4_s1 ? (4u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_Milliseconds)) > _g4_s2 ? (8u + sizeof(_g4_t_Milliseconds)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v9)) > _g4_s3 ? (16u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v10)) > _g4_s4 ? (20u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v11)) > _g4_s5 ? (24u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v12)) > _g4_s6 ? (28u + sizeof(_g4_t_v12)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_Milliseconds &Milliseconds = *reinterpret_cast<_g4_t_Milliseconds *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 24u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
-
-  v6[1] = 0;
-  v6[0] = 205 - a3;
-  v7 = nullptr;
-  Milliseconds = glf::GetMilliseconds();
-  v9 = *((uint32_t *)self + a2 + 123);
-  v7 = self;
-  v10 = a2;
-  v11 = 0;
-  v12 = a4;
-  EventMgr = glf::GetEventMgr();
-  return glf::EventManager::PostEvent(EventMgr, v6);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_cb3c10)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -81,46 +51,8 @@ int glf::Keyboard::RaiseButtonEvent(glf::Keyboard::Self *self, int a2, bool a3, 
 // ----------------------------------------------------------------------------
 int glf::Keyboard::RaiseButtonEvent(glf::Keyboard::Self *self, int a2, bool a3)
 {
-  int v3;
-  int EventMgr;
-  typedef uint16_t _g4_t_v6[2];
-  typedef glf::Keyboard::Self *_g4_t_v7;
-  typedef int64_t _g4_t_Milliseconds;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v7)) > _g4_s1 ? (4u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_Milliseconds)) > _g4_s2 ? (8u + sizeof(_g4_t_Milliseconds)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v9)) > _g4_s3 ? (16u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v10)) > _g4_s4 ? (20u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v11)) > _g4_s5 ? (24u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v12)) > _g4_s6 ? (28u + sizeof(_g4_t_v12)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_Milliseconds &Milliseconds = *reinterpret_cast<_g4_t_Milliseconds *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 24u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
-
-  v6[1] = 0;
-  v6[0] = 205 - a3;
-  v7 = nullptr;
-  Milliseconds = glf::GetMilliseconds();
-  v3 = *((uint32_t *)self + a2 + 123);
-  v7 = self;
-  v10 = a2;
-  v11 = 0;
-  v12 = 0;
-  v9 = v3;
-  EventMgr = glf::GetEventMgr();
-  return glf::EventManager::PostEvent(EventMgr, v6);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_cb3cb0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

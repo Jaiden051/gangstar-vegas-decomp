@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpCaching.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_1762580(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkpCachingShapePhantom::staticClass  (binary VA: 0x175b150)
 // Original: hkpCachingShapePhantom::staticClass
@@ -232,151 +237,8 @@ void hkpCachingShapePhantom::Destroy(hkpCachingShapePhantom::Self *self)
 // ----------------------------------------------------------------------------
 int * hkpCachingShapePhantom::setPositionAndLinearCast(hkpPhantom::Self *a1, float *a2, int a3, int a4, int a5, const hkAabb::Self *a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, unsigned int a36, float a37, float a38, float a39, int a40, float a41, int a42)
 {
-  unsigned int v43; // xmm3_4
-  float v44; // xmm1_4
-  float v45; // xmm4_4
-  int *v46;
-  float v47; // xmm0_4
-  int v48;
-  int v49;
-  int v50; // xmm5_4
-  __m128i v51;
-  int v52;
-  float v53; // xmm2_4
-  float v54; // xmm1_4
-  int v55; // xmm0_4
-  int v56;
-  int *result;
-  int v58;
-  int v59;
-  int *v60;
-  int *savedregs;
-  int retaddr;
-  float v70;
-  int v71;
-  char *v72;
-  int v73;
-  typedef int _g4_t_v61;
-  typedef int _g4_t_v62;
-  typedef int _g4_t_v63;
-  typedef int _g4_t_v64;
-  typedef int _g4_t_v65;
-  typedef int _g4_t_v66;
-  typedef uint8_t _g4_t_v67[156];
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (0u + sizeof(_g4_t_v61)) > _g4_s0 ? (0u + sizeof(_g4_t_v61)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v62)) > _g4_s1 ? (4u + sizeof(_g4_t_v62)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v63)) > _g4_s2 ? (8u + sizeof(_g4_t_v63)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v64)) > _g4_s3 ? (12u + sizeof(_g4_t_v64)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v65)) > _g4_s4 ? (16u + sizeof(_g4_t_v65)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v66)) > _g4_s5 ? (20u + sizeof(_g4_t_v66)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v67)) > _g4_s6 ? (32u + sizeof(_g4_t_v67)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 0u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 4u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 8u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 12u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 16u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 20u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 32u);
-
-  *((float *)a1 + 52) = *a2;
-  *((float *)a1 + 53) = a2[1];
-  *((float *)a1 + 54) = a2[2];
-  *((float *)a1 + 55) = a2[3];
-  (*(void (**)(uint32_t, char *, uint32_t, uint8_t *, int, int, int, int, int, int, uint8_t *, uint32_t))(**((uint32_t **)a1 + 4) + 24))(
-    *((uint32_t *)a1 + 4),
-    (char *)a1 + 160,
-    (float)(0.5 * *(float *)(*(uint32_t *)(*((uint32_t *)a1 + 2) + 112) + 12)) + *(float *)(a3 + 20),
-    v67,
-    v61,
-    v62,
-    v63,
-    v64,
-    v65,
-    v66,
-    v67,
-    **((uint32_t **)a1 + 4));
-  *(float *)&v43 = *(float *)a3 - *a2;
-  v44 = *(float *)(a3 + 8) - a2[2];
-  v45 = *(float *)(a3 + 12) - a2[3];
-  v70 = *(float *)(a3 + 4) - a2[1];
-  v71 = LODWORD(v44);
-  hkpPhantom::updateBroadPhase(a1, a6);
-  a40 = 872415232;
-  a18 = 0;
-  v46 = *(int **)(*((uint32_t *)a1 + 2) + 112);
-  a16 = *v46;
-  a17 = v46[1];
-  a18 = v46[2];
-  a20 = v46[4];
-  a21 = v46[5];
-  a22 = v46[6];
-  a24 = v46[8];
-  a25 = v46[9];
-  a26 = v46[10];
-  a27 = v46[11];
-  a28 = v46[12];
-  a29 = v46[13];
-  a30 = v46[14];
-  a31 = v46[15];
-  a32 = v46[16];
-g4_m128_raw(v51) = v43;
-  a33 = v46[17];
-  a34 = v46[18];
-  v47 = 0.0;
-  v48 = v46[19];
-  a36 = v43;
-  v49 = v46[28];
-  a37 = v70;
-  a35 = v48;
-  a42 = v49;
-  a38 = v44;
-  v50 = *(uint32_t *)(a3 + 20);
-  a39 = v45;
-  *(float *)g4_m128_ptr<int32_t>(v51) = (float)((float)(*(float *)&v43 * *(float *)&v43) + (float)(a37 * a37)) + (float)(a38 * a38);
-  if ( *(float *)g4_m128_ptr<int32_t>(v51) > 0.0 )
-  {
-    v52 = ((_mm_cvtsi128_si32(v51) + 2139095040) >> 31) & (1597463174 - (_mm_cvtsi128_si32(v51) >> 1));
-    v53 = (float)(*(float *)&v52 * 1.5)
-        - (float)((float)((float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v51)) * *(float *)&v52)
-                * (float)(*(float *)&v52 * *(float *)&v52));
-    v54 = (float)(v53 * 1.5) - (float)((float)((float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v51)) * v53) * (float)(v53 * v53));
-    v47 = (float)((float)(1.5 * v54)
-                - (float)((float)((float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v51)) * v54) * (float)(v54 * v54)))
-        * *(float *)g4_m128_ptr<int32_t>(v51);
-  }
-  a41 = v47;
-  v55 = *(uint32_t *)(a3 + 16);
-  a19 = v50;
-  a40 = v55;
-  v56 = *((uint32_t *)a1 + 85) - 1;
-  v72 = (char *)a1 + 16;
-  result = &a16;
-  v58 = 8 * v56;
-  if ( v56 >= 0 )
-  {
-    do
-    {
-      --v56;
-      v59 = *((uint32_t *)a1 + 84) + v58;
-      v58 -= 8;
-      v60 = *(int **)v59;
-      v73 = **(uint32_t **)v59;
-      a1 = (hkpPhantom::Self *)&a16;
-      retaddr = v71;
-      savedregs = &a16;
-      result = (int *)(*(int (**)(int *, char *, uint32_t, int *))(v73 + 28))(
-                        v60,
-                        v72,
-                        *(uint32_t *)(v59 + 4),
-                        &a16);
-    }
-    while ( v56 != -1 );
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1762580)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------

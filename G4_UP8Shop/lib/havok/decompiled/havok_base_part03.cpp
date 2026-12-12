@@ -1,6 +1,16 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_base_part03.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_1620df0(void);
+}
+
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_1590b60(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkFixedSizeAllocator::getMemoryStatistics  (binary VA: 0x157bf40)
 // Original: hkFixedSizeAllocator::getMemoryStatistics
@@ -7865,7 +7875,7 @@ int hkSocket::ReaderAdapter::read(hkSocket::ReaderAdapter::Self *self, char *a2,
 // ----------------------------------------------------------------------------
 hkSocket::ReaderAdapter::Self * hkSocket::ReaderAdapter::isOk(hkSocket::ReaderAdapter::Self *self, int a2)
 {
-  (*(void (**)(hkSocket::ReaderAdapter::Self *))(**(uint32_t **)(a2 + 8) + 20))(self);
+  (*(void (**)(hkSocket::ReaderAdapter::Self *, int))(**(uint32_t **)(a2 + 8) + 20))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 8)));
   return self;
 }
 
@@ -7902,7 +7912,7 @@ int hkSocket::WriterAdapter::write(hkSocket::WriterAdapter::Self *self, char *a2
 // ----------------------------------------------------------------------------
 hkSocket::WriterAdapter::Self * hkSocket::WriterAdapter::isOk(hkSocket::WriterAdapter::Self *self, int a2)
 {
-  (*(void (**)(hkSocket::WriterAdapter::Self *))(**(uint32_t **)(a2 + 8) + 20))(self);
+  (*(void (**)(hkSocket::WriterAdapter::Self *, int))(**(uint32_t **)(a2 + 8) + 20))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 8)));
   return self;
 }
 
@@ -15221,56 +15231,8 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 hkTransformf::Self * hkLocalFrame::getTransformToRoot(hkLocalFrame::Self *self, hkTransformf::Self *a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, ...)
 {
-  bool v15;
-  int v16;
-  hkLocalFrame::Self *v17;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  int v36;
-  int v37;
-  int v38;
-  int v39;
-  int v40;
-  int v41;
-  int v42;
-  int v43;
-  int v44;
-  int v45;
-  int v46;
-  int v47;
-  int v48;
-  int v49;
-  int v50;
-  int v51;
-  int v52;
-  int v53;
-  void *retaddr;
-  va_list va;
-
-  va_start(va, a15);
-  v15 = G4_VCALL<int>(self, 40, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53) == 0;
-  v16 = *(uint32_t *)self;
-  if ( v15 )
-    return (hkTransformf::Self *)(*(int (**)(hkLocalFrame::Self *, hkTransformf::Self *))(v16 + 20))(self, a2);
-  v17 = (hkLocalFrame::Self *)(*(int (**)(hkLocalFrame::Self *))(v16 + 40))(self);
-  hkLocalFrame::getTransformToRoot(v17, (hkTransformf::Self *)&retaddr);
-  G4_VCALL<void>(self, 20, g4_va_cast<int *>(va));
-  return hkTransformf::setMul(a2, (const hkTransformf::Self *)&retaddr, g4_va_cast<const hkTransformf::Self *>(va));
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (hkTransformf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1590b60)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -30841,37 +30803,8 @@ LABEL_28:
 // ----------------------------------------------------------------------------
 uint32_t * hkGeometryUtils::getGeometryInsideAabb(uint32_t *a1, uint32_t *a2, uint32_t *a3, float *a4, int a5)
 {
-  uint32_t *v5;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef uint32_t **_g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v8)) > _g4_s1 ? (4u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v9)) > _g4_s2 ? (8u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v10)) > _g4_s3 ? (24u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 24u);
-
-  v10 = &a1;
-  v5 = a1;
-  v7 = 0;
-  v8 = 0;
-  v9 = 0x80000000;
-  hkGeometryUtils::getGeometryInsideAabb(a1, a2, a3, a4, &v7, a5);
-  v8 = 0;
-  if ( v9 >= 0 )
-    (*(void (**)(uint32_t *, int, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      v7,
-      4 * v9);
-  return v5;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1620df0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------

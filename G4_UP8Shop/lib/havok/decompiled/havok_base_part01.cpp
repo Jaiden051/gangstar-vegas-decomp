@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_base_part01.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_1547800(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkCheckFlushDenormals  (binary VA: 0x1545750)
 // Original: hkCheckFlushDenormals
@@ -847,42 +852,8 @@ int hkFreeListAllocator::getApproxTotalAllocated(hkFreeListAllocator::Self *self
 // ----------------------------------------------------------------------------
 int hkFreeListAllocator::resetPeakMemoryStatistics(hkFreeListAllocator::Self *self)
 {
-  int v1;
-  int result;
-  typedef int _g4_t_v3;
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v4)) > _g4_s1 ? (4u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v5)) > _g4_s2 ? (8u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v6)) > _g4_s3 ? (12u + sizeof(_g4_t_v6)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v7)) > _g4_s4 ? (16u + sizeof(_g4_t_v7)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v8)) > _g4_s5 ? (20u + sizeof(_g4_t_v8)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 20u);
-
-  v3 = -1;
-  v4 = -1;
-  v5 = -1;
-  v6 = -1;
-  v7 = -1;
-  v1 = *(uint32_t *)self;
-  v8 = -1;
-  (*(void (**)(hkFreeListAllocator::Self *, int *))(v1 + 36))(self, &v3);
-  result = v4;
-  *((uint32_t *)self + 5) = v4;
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1547800)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -7379,7 +7350,7 @@ hkOstream::Self * hkOstream::isOk(hkOstream::Self *self, int a2)
   v3 = *(uint32_t *)(a2 + 8);
   if ( v3 != 0 )
   {
-    (*(void (**)(uint8_t *))(*(uint32_t *)v3 + 20))(v4);
+    (*(void (**)(uint8_t *, int))(*(uint32_t *)v3 + 20))(v4, (int)(uintptr_t)((uint32_t *)v3));
     *(uint8_t *)self = v4[0] != 0;
     return self;
   }
@@ -10399,7 +10370,7 @@ hkOArchive::Self * hkOArchive::getByteSwap(hkOArchive::Self *self, int a2)
 // ----------------------------------------------------------------------------
 hkOArchive::Self * hkOArchive::isOk(hkOArchive::Self *self, int a2)
 {
-  (*(void (**)(hkOArchive::Self *))(**(uint32_t **)(a2 + 8) + 20))(self);
+  (*(void (**)(hkOArchive::Self *, int))(**(uint32_t **)(a2 + 8) + 20))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 8)));
   return self;
 }
 
@@ -11679,7 +11650,7 @@ hkFreeListMemorySystem::Self * hkFreeListMemorySystem::setHeapSoftLimit(hkFreeLi
   v3 = *(uint32_t *)(a2 + 16);
   if ( v3 != 0 )
   {
-    (*(void (**)(hkFreeListMemorySystem::Self *))(*(uint32_t *)v3 + 16))(self);
+    (*(void (**)(hkFreeListMemorySystem::Self *, int, int))(*(uint32_t *)v3 + 16))(self, (int)(uintptr_t)((uint32_t *)v3), (int)(uintptr_t)(a3));
     return self;
   }
   else

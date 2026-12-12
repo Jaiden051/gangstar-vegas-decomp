@@ -1,5 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_internal_2.h"
+
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_1a86e10(void);
+}
 extern "C" int g4_noop_ret0();
 
 // ----------------------------------------------------------------------------
@@ -10206,78 +10211,8 @@ LABEL_25:
 // ----------------------------------------------------------------------------
 int sub_1A86E10(int a1, int a2, int a3, int a4, int16_t a5)
 {
-  int i;
-  int v6;
-  int v7;
-  char v8;
-  int v9;
-  char *v10;
-  char v11;
-  uint8_t v14[268];
-  float v15;
-
-  for ( i = a1; ; i = a1 )
-  {
-    v6 = G4_VCALL<int>(i, 32, v14, 64);
-    if ( v6 == 0 )
-      break;
-    if ( v6 > 0 )
-    {
-      v7 = 0;
-      while ( 1 )
-      {
-        v8 = v14[v7];
-        if ( v8 != 32 && (uint8_t)(v8 - 9) > 1u && v8 != 13 )
-          break;
-        if ( ++v7 == v6 )
-          goto LABEL_24;
-      }
-      G4_VCALL<void>(a1, 28, v7);
-      break;
-    }
-LABEL_24:
-    G4_VCALL<void>(a1, 28, v6);
-  }
-  v9 = G4_VCALL<int>(a1, 32, v14, 255);
-  if ( v9 == 0 || (uint8_t)(a5 - 48) > 9u && (uint8_t)(a5 - 43) > 3u )
-  {
-    G4_VCALL<void>(a3, 28, 1);
-    return -1082130432;
-  }
-  v10 = (char *)&dword_0 + 1;
-  if ( v9 <= 1 )
-  {
-    G4_VCALL<void>(a3, 28, 1);
-    HIBYTE(a5) = 0;
-    goto LABEL_23;
-  }
-  do
-  {
-    while ( 1 )
-    {
-      v11 = v14[(uint32_t)(uintptr_t)(v10)];
-      if ( (uint8_t)(v11 - 48) > 9u && v11 != 43 && v11 != 45 && (v11 & 0xDF) != 0x45 )
-      {
-        if ( (v11 & 0xFD) != 0x2C )
-          goto LABEL_22;
-        goto LABEL_18;
-      }
-      if ( (v11 & 0xFD) != 0x2C )
-        break;
-LABEL_18:
-      v14[(uint32_t)(uintptr_t)(v10++)] = 46;
-      if ( v10 == (char *)v9 )
-        goto LABEL_22;
-    }
-    ++v10;
-  }
-  while ( v10 != (char *)v9 );
-LABEL_22:
-  G4_VCALL<void>(a3, 28, v10);
-  *((uint8_t *)&a5 + (uint32_t)(uintptr_t)(v10)) = 0;
-LABEL_23:
-  v15 = hkString::atof((hkString::Self *)v14);
-  return LODWORD(v15);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1a86e10)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

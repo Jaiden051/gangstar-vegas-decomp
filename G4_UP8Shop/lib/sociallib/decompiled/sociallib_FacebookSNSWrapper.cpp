@@ -16,7 +16,7 @@ int sociallib::FacebookSNSWrapper::handleOpenUrl()
 // ----------------------------------------------------------------------------
 sociallib::FacebookSNSWrapper::Self * sociallib::FacebookSNSWrapper::GetSecret(sociallib::FacebookSNSWrapper::Self *self, int a2)
 {
-  (*(void (**)(sociallib::FacebookSNSWrapper::Self *))(*(uint32_t *)a2 + 228))(self);
+  (*(void (**)(sociallib::FacebookSNSWrapper::Self *, int))(*(uint32_t *)a2 + 228))(self, (int)(uintptr_t)((uint32_t *)a2));
   return self;
 }
 

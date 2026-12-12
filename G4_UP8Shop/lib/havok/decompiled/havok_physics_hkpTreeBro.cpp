@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpTreeBro.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_17cfa90(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkpTreeBroadPhase::getAabbCacheSize  (binary VA: 0x17ce8e0)
 // Original: hkpTreeBroadPhase::getAabbCacheSize
@@ -613,30 +618,8 @@ LABEL_7:
 // ----------------------------------------------------------------------------
 char hkpTreeBroadPhase::areAabbsOverlapping(hkpTreeBroadPhase::Self *self, const hkpBroadPhaseHandle *a2, const hkpBroadPhaseHandle *a3, int a4, int a5, int a6, int a7, ...)
 {
-  int v7;
-  int v8;
-  const hkAabb::Self *savedregs;
-  va_list va;
-  typedef int _g4_t_v10;
-  typedef uint32_t _g4_t_v11[19];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v10)) > _g4_s0 ? (12u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v11)) > _g4_s1 ? (16u + sizeof(_g4_t_v11)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 16u);
-
-  va_start(va, a7);
-  v7 = *((uint32_t *)self + 76);
-  if ( v7 != 0 && *(int *)a2 >= 0 && *(int *)a3 >= 0 )
-    return G4_VCALL<int>(v7, 92, a2, a3, v10, v11[0], v11[1], v11[2], v11[3], v11[4], v11[5], v11[6], v11[7], v11[8], v11[9], v11[10], v11[11], v11[12], v11[13], v11[14], v11[15]);
-  G4_VCALL<void>(self, 72, a2, v11, v10);
-  v8 = *(uint32_t *)self;
-  savedregs = va_arg(va, const hkAabb::Self *);
-  (*(void (**)(hkpTreeBroadPhase::Self *, const hkpBroadPhaseHandle *, int *))(v8 + 72))(self, a3, g4_va_cast<int *>(va));
-  return hkAabb::overlaps((hkAabb::Self *)v11, savedregs);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (char)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17cfa90)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

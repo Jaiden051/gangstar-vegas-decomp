@@ -120,9 +120,41 @@ static inline uint64_t __ROR8__(uint64_t v, int n) { n &= 63; return n ? (v >> n
 #define __SETS__(x) ((x) < 0)
 #define __SETP__(x, y) (__builtin_parity((uint8_t)((x) - (y))) == 0)
 #define abs32(x) ((int32_t)(x) < 0 ? -(int32_t)(x) : (int32_t)(x))
+static inline float g4r_fsqrt(float x) { return __builtin_sqrtf(x); }
+#define fsqrt(x) g4r_fsqrt(x)
+#define __halt() __builtin_trap()
+#define _mm_storel_ps(p, v) do { __m128 g4r_v_ = (v); __builtin_memcpy((void *)(p), &g4r_v_, 8); } while (0)
+#define _mm_storeh_ps(p, v) do { __m128 g4r_v_ = (v); __builtin_memcpy((void *)(p), (char *)&g4r_v_ + 8, 8); } while (0)
+// no TSC on ARM; 0 like DecompTypes.h
+#define __rdtsc() ((uint64_t)0)
+#define _bittest(p, n) ((uint8_t)((*(const uint32_t *)(p) >> ((n) & 31)) & 1))
+#define abs8(x) ((int8_t)(x) < 0 ? -(int8_t)(x) : (int8_t)(x))
 #define JUMPOUT(x) __builtin_trap()
 #define __debugbreak() __builtin_trap()
 #define BUG() __builtin_trap()
+
+// 16-byte store; a narrower source is zero-extended (movd / movq)
+#define G4R_SET16(dst, src) \
+  ({ \
+    __typeof__(src) g4r_t_ = (src); \
+    __builtin_memset(&(dst), 0, 16); \
+    __builtin_memcpy(&(dst), &g4r_t_, sizeof(g4r_t_) < 16 ? sizeof(g4r_t_) : 16); \
+    (void)0; \
+  })
+// bits of any value, zero-extended to 16 bytes (the x86 movss/movd/movq loads)
+#define G4R_TO16(T, x) \
+  ({ \
+    __typeof__((0, (x))) g4r_s_ = (x); \
+    T g4r_d_; \
+    __builtin_memset(&g4r_d_, 0, 16); \
+    __builtin_memcpy(&g4r_d_, &g4r_s_, sizeof(g4r_s_) < 16 ? sizeof(g4r_s_) : 16); \
+    g4r_d_; \
+  })
+#define g4r_to128(x) G4R_TO16(__m128, x)
+#define g4r_to128i(x) G4R_TO16(__m128i, x)
+static inline __m128i g4r_mk128i_ones(void) { __m128i r; __builtin_memset(&r, 0xFF, 16); return r; }
+// null-based access Hex-Rays prints as MEMORY[x]
+#define MEMORY ((uint8_t *)0)
 
 // ---- links into the port ----
 extern uint8_t g4_rwdata_image[];

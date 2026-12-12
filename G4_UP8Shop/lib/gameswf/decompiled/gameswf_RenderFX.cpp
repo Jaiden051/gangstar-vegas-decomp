@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_RenderFX.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_1116800(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: gameswf::RenderFX::notifyClassInitialized  (binary VA: 0x1115430)
 // Original: gameswf::RenderFX::notifyClassInitialized
@@ -1052,140 +1057,8 @@ int gameswf::RenderFX::preloadGlyphs(int a1, char *a2, char *s, int a4, char a5,
 // ----------------------------------------------------------------------------
 uint32_t * gameswf::RenderFX::replaceTexture(int a1, char *s, int a3, int *a4, int a5, int a6, gameswf::Self *a7, int a8)
 {
-  int RootMovie;
-  uint32_t *result;
-  size_t v10;
-  char *v11;
-  gameswf::Self *v12;
-  int v13;
-  int *v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  int v36;
-  int v37;
-  int v38;
-  int v39;
-  int v40;
-  int v41;
-  int v42;
-  int retaddr;
-  char *sa;
-  int v45;
-  int v46;
-
-  RootMovie = gameswf::Root::getRootMovie(*(gameswf::Root::Self **)(a1 + 40));
-  result = (uint32_t *)G4_VCALL<int>(RootMovie, 304, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42);
-  if ( result != nullptr )
-  {
-    result = (uint32_t *)G4_VCALL<int>(result, 8, 12);
-    if ( (uint8_t)(uintptr_t)result != 0 )
-    {
-      LOWORD(a4) = 1;
-      if ( s != nullptr )
-      {
-        v10 = strlen(s);
-        v11 = (char *)(v10 + 1);
-        gameswf::String::resize((gameswf::String::Self *)&a4, v10);
-        v12 = (gameswf::Self *)((char *)&a4 + 1);
-        if ( (uint8_t)(uintptr_t)a4 == 0xFF )
-          v12 = a7;
-        gameswf::Strcpy_s(v12, v11, (gameswf::Self *)s);
-      }
-      LOWORD(a8) = -1;
-      BYTE2(a8) = 127;
-      HIBYTE(a8) |= 1u;
-      sa = gameswf::Player::getChardefLibrary(*(gameswf::Player::Self **)(a1 + 36));
-      result = *(uint32_t **)sa;
-      if ( *(uint32_t *)sa != 0 )
-      {
-        v13 = 0;
-        if ( (int)result[1] >= 0 && result[2] == -2 )
-        {
-          v22 = 10;
-          v23 = 1;
-          do
-          {
-            v13 = v23;
-            if ( v23 > result[1] )
-              break;
-            v24 = result[v22];
-            ++v23;
-            v22 += 8;
-          }
-          while ( v24 == -2 );
-        }
-        if ( sa != nullptr )
-        {
-          v45 = v13;
-          v14 = a4;
-          while ( result != nullptr && v45 <= result[1] )
-          {
-            v15 = result[8 * v45 + 9];
-            if ( v15 != 0 && G4_VCALL<uint8_t>(v15, 8, 12) == 0 )
-              v15 = 0;
-            v16 = G4_VCALL<int>(v15, 84, &a4);
-            v17 = v16;
-            if ( v16 != 0 && G4_VCALL<uint8_t>(v16, 8, 38) != 0 )
-            {
-              if ( v14 != nullptr )
-              {
-                v18 = G4_VCALL<int>(v17, 40);
-                v19 = *v14;
-                *(uint32_t *)(v18 + 20) = v14[1];
-                *(uint32_t *)(v18 + 16) = v19;
-              }
-              v20 = G4_VCALL<int>(v17, 40);
-              G4_VCALL<void>(v20, 36, v45);
-            }
-            result = *(uint32_t **)sa;
-            v21 = *(uint32_t *)(*(uint32_t *)sa + 4);
-            if ( v45 > v21 )
-              break;
-            v25 = v45 + 1;
-            if ( v21 >= v45 + 1 && result[8 * v25 + 2] == -2 )
-            {
-              retaddr = *(uint32_t *)(*(uint32_t *)sa + 4);
-              v26 = v45 + 2;
-              v46 = 32 * (v45 + 2) + 8;
-              do
-              {
-                v25 = v26;
-                if ( retaddr < v26 )
-                  break;
-                v27 = v46;
-                ++v26;
-                v46 += 32;
-              }
-              while ( *(uint32_t *)((char *)result + v27) == -2 );
-            }
-            v45 = v25;
-          }
-        }
-      }
-      if ( (uint8_t)(uintptr_t)a4 == 0xFF && (a8 & 0x1000000) != 0 )
-        return (uint32_t *)gameswf::free_internal(a7);
-    }
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1116800)((uint32_t)a1, (uint32_t)(uintptr_t)s, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------

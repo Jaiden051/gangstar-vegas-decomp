@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_internal_1_part02.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_1a3f130(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: UI_dup_input_boolean  (binary VA: 0x1a27f50)
 // Original: UI_dup_input_boolean
@@ -8461,49 +8466,8 @@ int CONF_add_string(int a1, uint32_t *a2, uint32_t *a3)
 // ----------------------------------------------------------------------------
 char * CONF_get_string(int a1, const char *a2, const char *name)
 {
-  const char *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  char *result;
-  typedef const char *_g4_t_v7;
-  typedef const char *_g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v8)) > _g4_s1 ? (8u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-
-  v3 = name;
-  if ( name == nullptr )
-    return nullptr;
-  if ( a1 == 0 )
-    return getenv(name);
-  if ( a2 != nullptr )
-  {
-    v4 = *(uint32_t **)(a1 + 8);
-    v8 = name;
-    v7 = a2;
-    v5 = lh_retrieve(v4, (int)(uintptr_t)(&v7));
-    v3 = name;
-    if ( v5 != nullptr )
-      return (char *)v5[2];
-    if ( strcmp(a2, "ENV") == 0 )
-    {
-      result = getenv(name);
-      v3 = name;
-      if ( result != nullptr )
-        return result;
-    }
-  }
-  v7 = "default";
-  v8 = v3;
-  v5 = lh_retrieve(*(uint32_t **)(a1 + 8), (int)(uintptr_t)(&v7));
-  if ( v5 != nullptr )
-    return (char *)v5[2];
-  return nullptr;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1a3f130)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)name);
 }
 
 // ----------------------------------------------------------------------------

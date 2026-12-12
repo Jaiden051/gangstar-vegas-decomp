@@ -32,8 +32,7 @@ int vox::AmbienceInternal::Pause(long double a1, vox::AmbienceInternal::Self *se
   if ( *((uint8_t *)self + 28) != 0 && *((uint32_t *)self + 8) == 1 )
   {
     *((uint32_t *)self + 8) = 2;
-    GetTime();
-    *(double *)((char *)self + 60) = a1;
+    *(double *)((char *)self + 60) = GetTime();
   }
   return (int)(uintptr_t)(vox::Mutex::Unlock((vox::AmbienceInternal::Self *)((char *)self + 80)));
 }
@@ -51,8 +50,7 @@ int vox::AmbienceInternal::Resume(long double a1, vox::AmbienceInternal::Self *s
   {
     v3 = *(double *)((char *)self + 52);
     *((uint32_t *)self + 8) = 1;
-    GetTime();
-    *(double *)((char *)self + 52) = v3 - *(double *)((char *)self + 60) + (double)a1;
+    *(double *)((char *)self + 52) = v3 - *(double *)((char *)self + 60) + (double)GetTime();
   }
   return (int)(uintptr_t)(vox::Mutex::Unlock((vox::AmbienceInternal::Self *)((char *)self + 80)));
 }
@@ -510,8 +508,7 @@ int vox::AmbienceInternal::Play(long double a1, vox::AmbienceInternal::Self *a2,
   vox::Mutex::Lock((vox::AmbienceInternal::Self *)((char *)a2 + 80));
   if ( *((uint8_t *)a2 + 28) != 0 )
   {
-    GetTime();
-    *(double *)((char *)a2 + 52) = a1;
+    *(double *)((char *)a2 + 52) = GetTime();
     *((uint8_t *)a2 + 36) = 1;
     if ( *a3 != 0 )
     {
@@ -557,8 +554,7 @@ int vox::AmbienceInternal::Play(long double a1, vox::AmbienceInternal::Self *sel
   vox::Mutex::Lock((vox::AmbienceInternal::Self *)((char *)self + 80));
   if ( *((uint8_t *)self + 28) == 0 )
     return (int)(uintptr_t)(vox::Mutex::Unlock(v2));
-  GetTime();
-  *(double *)((char *)self + 52) = a1;
+  *(double *)((char *)self + 52) = GetTime();
   *((uint8_t *)self + 36) = 1;
   vox::AmbienceInternal::SetNextTriggerTimeInterval((char **)self);
   if ( *((uint32_t *)self + 8) == 2 )

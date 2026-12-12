@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_ASKey.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_112eb80(void);
+void g4r_112ec00(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: gameswf::ASKey::isToggled  (binary VA: 0x112c220)
 // Original: gameswf::ASKey::isToggled
@@ -156,35 +162,8 @@ int gameswf::ASKey::isDown(int a1)
 // ----------------------------------------------------------------------------
 gameswf::ASKey::Self * gameswf::ASKey::setKeyDown(gameswf::ASKey::Self *self, int a2)
 {
-  gameswf::ASKey::Self *result;
-  typedef uint8_t _g4_t_v3[2];
-  typedef int16_t _g4_t_v4;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (10u + sizeof(_g4_t_v4)) > _g4_s1 ? (10u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v5)) > _g4_s2 ? (12u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 10u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-
-  result = self;
-  if ( (unsigned int)a2 <= 0xDE )
-  {
-    *((uint32_t *)self + 17) = a2;
-    v3[0] = 16;
-    v3[1] = 0;
-    v4 = 0;
-    v5 = 0;
-    *((uint8_t *)self + (a2 >> 3) + 40) |= 1 << (a2 & 7);
-    return (gameswf::Listener::notify(
-                               (gameswf::ASKey::Self *)((char *)self + 72),
-                               (const gameswf::EventId::Self *)v3), (gameswf::ASKey::Self *)0);
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (gameswf::ASKey::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_112eb80)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -193,35 +172,8 @@ gameswf::ASKey::Self * gameswf::ASKey::setKeyDown(gameswf::ASKey::Self *self, in
 // ----------------------------------------------------------------------------
 gameswf::ASKey::Self * gameswf::ASKey::setKeyUp(gameswf::ASKey::Self *self, int a2)
 {
-  gameswf::ASKey::Self *result;
-  typedef uint8_t _g4_t_v3[2];
-  typedef int16_t _g4_t_v4;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (10u + sizeof(_g4_t_v4)) > _g4_s1 ? (10u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v5)) > _g4_s2 ? (12u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 10u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-
-  result = self;
-  if ( (unsigned int)a2 <= 0xDE )
-  {
-    *((uint32_t *)self + 17) = a2;
-    v3[0] = 17;
-    v3[1] = 0;
-    v4 = 0;
-    *((uint8_t *)self + (a2 >> 3) + 40) &= ~(uint8_t)(1 << (a2 & 7));
-    v5 = 0;
-    return (gameswf::Listener::notify(
-                               (gameswf::ASKey::Self *)((char *)self + 72),
-                               (const gameswf::EventId::Self *)v3), (gameswf::ASKey::Self *)0);
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (gameswf::ASKey::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_112ec00)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpBvTreeS.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_1692f70(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkpBvTreeShape::Destroy  (binary VA: 0x1692ef0)
 // Original: hkpBvTreeShape::~hkpBvTreeShape
@@ -33,133 +38,8 @@ void hkpBvTreeShape::Destroy_ea1692f10(hkpBvTreeShape::Self *self)
 // ----------------------------------------------------------------------------
 hkLifoAllocator::Self * hkpBvTreeShape::castAabbImpl(hkpBvTreeShape::Self *self, const hkAabb::Self *a2, const hkVector4f::Self *a3, hkpAabbCastCollector::Self *a4, int a5, int a6, int a7, int a8, hkLifoAllocator::Self **a9, int a10, char *a11)
 {
-  float v11; // xmm2_4
-  float v12; // xmm1_4
-  float v13; // xmm3_4
-  float v14; // xmm4_4
-  float v15; // xmm4_4
-  float v16; // xmm7_4
-  float v17; // xmm3_4
-  float v18; // xmm5_4
-  float v19; // xmm6_4
-  float v20; // xmm7_4
-  float v21; // xmm5_4
-  float v22; // xmm4_4
-  hkLifoAllocator::Self *v23;
-  int v24;
-  int v25;
-  char *v26;
-  hkLifoAllocator::Self *result;
-  int v29;
-  int v31;
-  int v44;
-  hkpAabbCastCollector::Self *v45;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef float _g4_t_v35;
-  typedef float _g4_t_v36;
-  typedef hkLifoAllocator::Self **_g4_t_address;
-  typedef float _g4_t_v38;
-  typedef float _g4_t_v39[4];
-  typedef float _g4_t_v40;
-  typedef float _g4_t_v41;
-  typedef float _g4_t_v42;
-  typedef float _g4_t_v43;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v32)) > _g4_s0 ? (0u + sizeof(_g4_t_v32)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v33)) > _g4_s1 ? (4u + sizeof(_g4_t_v33)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v34)) > _g4_s2 ? (8u + sizeof(_g4_t_v34)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v35)) > _g4_s3 ? (16u + sizeof(_g4_t_v35)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v36)) > _g4_s4 ? (20u + sizeof(_g4_t_v36)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_address)) > _g4_s5 ? (36u + sizeof(_g4_t_address)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v38)) > _g4_s6 ? (44u + sizeof(_g4_t_v38)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v39)) > _g4_s7 ? (48u + sizeof(_g4_t_v39)) : _g4_s7,
-    _g4_s9 = (64u + sizeof(_g4_t_v40)) > _g4_s8 ? (64u + sizeof(_g4_t_v40)) : _g4_s8,
-    _g4_s10 = (68u + sizeof(_g4_t_v41)) > _g4_s9 ? (68u + sizeof(_g4_t_v41)) : _g4_s9,
-    _g4_s11 = (72u + sizeof(_g4_t_v42)) > _g4_s10 ? (72u + sizeof(_g4_t_v42)) : _g4_s10,
-    _g4_s12 = (76u + sizeof(_g4_t_v43)) > _g4_s11 ? (76u + sizeof(_g4_t_v43)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 0u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 4u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 8u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 16u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 20u);
-  _g4_t_address &address = *reinterpret_cast<_g4_t_address *>(_g4_sf + 36u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 44u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 48u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 64u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 68u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 72u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 76u);
-
-  v11 = *(float *)a2;
-  v12 = *((float *)a2 + 4) + *(float *)a2;
-  v13 = *((float *)a2 + 1);
-  v14 = *((float *)a2 + 5);
-  v40 = *((float *)a2 + 4);
-  v15 = v14 + v13;
-  v16 = *(float *)a3;
-  v41 = *((float *)a2 + 5);
-  v36 = v13;
-  v17 = *((float *)a3 + 1);
-  v42 = *((float *)a2 + 6);
-  v18 = *((float *)a2 + 2);
-  v19 = *((float *)a2 + 3);
-  v43 = *((float *)a2 + 7);
-  v35 = v18;
-  v20 = v16 - (float)(v12 * 0.5);
-  v38 = v17 - (float)(v15 * 0.5);
-  v21 = *((float *)a3 + 2) - (float)((float)(*((float *)a2 + 6) + v18) * 0.5);
-  v22 = *((float *)a3 + 3) - (float)((float)(*((float *)a2 + 7) + v19) * 0.5);
-  v39[0] = fminf(v20, 0.0) + v11;
-  v39[1] = fminf(v38, 0.0) + v36;
-  v39[2] = fminf(v21, 0.0) + v35;
-  v39[3] = fminf(v22, 0.0) + v19;
-  v40 = fmaxf(v20, 0.0) + v40;
-  v41 = fmaxf(v38, 0.0) + v41;
-  v42 = fmaxf(v21, 0.0) + v42;
-  v43 = fmaxf(v22, 0.0) + v43;
-  address = (hkLifoAllocator::Self **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-  v23 = *address;
-  v24 = *((uint32_t *)*address + 3);
-  if ( *((int *)*address + 2) > 0x1FFF && (unsigned int)(v24 + 0x2000) <= *((uint32_t *)v23 + 4) )
-    *((uint32_t *)v23 + 3) = v24 + 0x2000;
-  else
-    v24 = hkLifoAllocator::allocateFromNewSlab(v23, 0x2000);
-  v25 = G4_VCALL<int>(self, 84, v39, v24, 2048, v32, v33, v34, COERCE_FLOAT(LODWORD(v19)), COERCE_FLOAT(LODWORD(v35)), COERCE_FLOAT(LODWORD(v36)), COERCE_FLOAT(LODWORD(v11)), 0, 0, address, 0, v24);
-  v26 = a11;
-  if ( v25 > 2047 )
-  {
-    v44 = 2048;
-LABEL_11:
-    v29 = 0;
-    do
-    {
-      v31 = *(uint32_t *)&a11[4 * v29];
-      v45 = a4;
-      ++v29;
-      (**(void (***)(hkpAabbCastCollector::Self *, int))a4)(a4, v31);
-      a4 = v45;
-    }
-    while ( v44 > v29 );
-    v26 = a11;
-    goto LABEL_7;
-  }
-  if ( v25 != 0 )
-  {
-    v44 = v25;
-    if ( v25 > 0 )
-      goto LABEL_11;
-  }
-LABEL_7:
-  result = *a9;
-  if ( *((int *)*a9 + 2) <= 0x1FFF || *((char **)result + 3) != v26 + 0x2000 || v26 == *((char **)result + 5) )
-    return hkLifoAllocator::slowBlockFree(result, v26, 0x2000);
-  *((uint32_t *)result + 3) = (uint32_t)(uintptr_t)(v26);
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (hkLifoAllocator::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1692f70)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 

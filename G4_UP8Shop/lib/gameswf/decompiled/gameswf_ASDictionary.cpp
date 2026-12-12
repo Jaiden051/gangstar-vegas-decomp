@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_ASDictionary.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_116f2f0(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: gameswf::ASDictionary::init  (binary VA: 0x116ef50)
 // Original: gameswf::ASDictionary::init
@@ -176,57 +181,8 @@ gameswf::String::Self * gameswf::ASDictionary::getIdentity(gameswf::ASDictionary
 // ----------------------------------------------------------------------------
 int gameswf::ASDictionary::deleteMemberByKey(gameswf::ASDictionary::Self *self, const gameswf::ASValue::Self *a2, int a3, char a4, int a5, int a6, gameswf::Self *a7, int a8)
 {
-  int result;
-  uint8_t v19;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef gameswf::Self *_g4_t_v15[4];
-  typedef int16_t _g4_t_v16;
-  typedef int16_t _g4_t_v17;
-  typedef int _g4_t_v18;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (8u + sizeof(_g4_t_v9)) > _g4_s0 ? (8u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v10)) > _g4_s1 ? (12u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v11)) > _g4_s2 ? (16u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v12)) > _g4_s3 ? (20u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v13)) > _g4_s4 ? (24u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v14)) > _g4_s5 ? (28u + sizeof(_g4_t_v14)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v15)) > _g4_s6 ? (32u + sizeof(_g4_t_v15)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v16)) > _g4_s7 ? (48u + sizeof(_g4_t_v16)) : _g4_s7,
-    _g4_s9 = (50u + sizeof(_g4_t_v17)) > _g4_s8 ? (50u + sizeof(_g4_t_v17)) : _g4_s8,
-    _g4_s10 = (68u + sizeof(_g4_t_v18)) > _g4_s9 ? (68u + sizeof(_g4_t_v18)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 16u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 20u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 24u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 32u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 48u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 50u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 68u);
-
-  v16 = -1;
-  HIBYTE(v17) = ((uint16_t)(v17 | 0x7F) >> 8) | 1;
-  LOBYTE(v17) = 127;
-  LOWORD(v15[0]) = 1;
-  gameswf::ASDictionary::getIdentity(self, a2, v15);
-  result = G4_VCALL<int>(self, 40, v15, v9, v10, v11, v12, v13, v14);
-  if ( a4 == -1 && (a8 & 0x1000000) != 0 )
-  {
-    v19 = result;
-    v18 = a6;
-    gameswf::free_internal(a7);
-    return v19;
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_116f2f0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
