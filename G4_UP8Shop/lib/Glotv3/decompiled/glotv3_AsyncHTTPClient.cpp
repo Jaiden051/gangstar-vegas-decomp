@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glotv3_AsyncHTTPClient.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_136e360(void);
+}
+
 namespace {
 typedef uint64_t __attribute__((aligned(4))) g4_u64_a4;
 struct g4_x86_epoll_event {
@@ -1876,105 +1881,8 @@ void glotv3::AsyncHTTPClient::HandleResolve(int a1, int *a2, uint32_t *a3)
 // ----------------------------------------------------------------------------
 void glotv3::AsyncHTTPClient::Destroy(int a1, int a2, glotv3::AsyncHTTPClient::Self *self)
 {
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  uint32_t *i;
-  void (*v11)(uint32_t, uint32_t *, uint32_t *, uint32_t);
-  bool v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  volatile int32_t *v18;
-  typedef bool _g4_t_v19[4];
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef volatile int32_t *_g4_t_v22;
-  typedef uint32_t _g4_t_v23[9];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v19)) > _g4_s0 ? (8u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v20)) > _g4_s1 ? (12u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v21)) > _g4_s2 ? (16u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v22)) > _g4_s3 ? (20u + sizeof(_g4_t_v22)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v23)) > _g4_s4 ? (24u + sizeof(_g4_t_v23)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 8u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 12u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 16u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 20u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 24u);
-
-  if ( *((uint8_t *)self + 28) == 0 )
-    glotv3::AsyncHTTPClient::HandleStop(a1, a2, self);
-  glotv3::AsyncHTTPClient::HandlePushbackOnQueue(self);
-  *((uint32_t *)self + 38) = ((uint32_t)(uintptr_t)&off_20928A8);
-  if ( *((uint32_t *)self + 47) != 0 )
-    opDelete(*((void **)self + 47));
-  *((uint32_t *)self + 38) = (uint32_t)(uintptr_t)(&off_20AB2C8);
-  sub_1902180((char *)self + 180);
-  *((uint32_t *)self + 26) = ((uint32_t)(uintptr_t)&off_20928A8);
-  if ( *((uint32_t *)self + 35) != 0 )
-    opDelete(*((void **)self + 35));
-  *((uint32_t *)self + 26) = (uint32_t)(uintptr_t)(&off_20AB2C8);
-  sub_1902180((char *)self + 132);
-  v3 = *((uint32_t *)self + 17);
-  *(uint32_t *)v19 = 0;
-  v20 = (int)(uintptr_t)(sub_18F81E0(v5, v4));
-  boost::asio::detail::deadline_timer_service<boost::asio::time_traits<boost::posix_time::ptime>>::cancel(
-    v7,
-    v6,
-    (uint32_t *)(v3 + 20),
-    (int)(uintptr_t)(self) + 72,
-    (uint32_t *)(uintptr_t)(v19));
-  for ( i = *((uint32_t **)self + 21); i != nullptr; i = *((uint32_t **)self + 21) )
-  {
-    v12 = *i == 0;
-    *((uint32_t *)self + 21) = *i;
-    if ( v12 )
-      *((uint32_t *)self + 22) = 0;
-    *i = 0;
-    v11 = (void (*)(uint32_t, uint32_t *, uint32_t *, uint32_t))i[1];
-    v23[0] = 0;
-    v23[1] = (uint32_t)(uintptr_t)(sub_18F81E0(v9, v8));
-    v11(0, i, v23, 0);
-  }
-  if ( *((uint32_t *)self + 13) != -1 )
-  {
-    g4_asio_epoll_deregister_descriptor(
-      *(void **)(*((uint32_t *)self + 12) + 20),
-      *((uint32_t *)self + 13),
-      (void *)((pthread_mutex_t **)self + 15),
-      (*((uint8_t *)self + 56) & 0x40) == 0);
-    *(uint32_t *)v19 = 0;
-    v20 = (int)(uintptr_t)(sub_18F81E0(v14, v13));
-    g4_asio_socket_ops_close(
-      v16,
-      v15,
-      (void *)(uintptr_t)*((uint32_t *)self + 13),
-      (uint8_t *)self + 56,
-      (uint8_t *)&dword_0 + 1,
-      (uint32_t *)v19);
-  }
-  v17 = *((uint32_t *)self + 10);
-  *((uint32_t *)self + 10) = 0;
-  v21 = v17;
-  v18 = *((volatile int32_t **)self + 11);
-  *((uint32_t *)self + 11) = 0;
-  v22 = v18;
-  boost::detail::shared_count::Destroy(&v22);
-  boost::detail::shared_count::Destroy((volatile int32_t **)self + 11);
-  g4_std::string::Destroy((char *)self + 20);
-  g4_std::string::Destroy((char *)self + 16);
-  g4_std::string::Destroy((char *)self + 12);
-  g4_std::string::Destroy((char *)self + 8);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_136e360)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

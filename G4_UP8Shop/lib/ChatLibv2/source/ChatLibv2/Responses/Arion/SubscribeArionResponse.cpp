@@ -92,7 +92,7 @@ int chatv2::Responses::SubscribeArionResponse::Execute(chatv2::Responses::Subscr
   v12 = (char *)v1 + 20;
   v11 = (char *)v1 + 28;
   v10 = (char *)v1 + 8;
-  chatv2::Core::ArionExecutor::GetRequestFactory((chatv2::Core::ArionExecutor::Self *)&v17);
+  chatv2::Core::ArionExecutor::GetRequestFactory((chatv2::Core::ArionExecutor::Self *)&v17, (int)(uintptr_t)(*((uint32_t *)v1 + 4)));
   v5 = v17;
   if ( v17 == 0 )
   {

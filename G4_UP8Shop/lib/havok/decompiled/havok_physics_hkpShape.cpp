@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpShape.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_16990e0(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkpShape::staticClass  (binary VA: 0x1696ef0)
 // Original: hkpShape::staticClass
@@ -16,68 +21,8 @@ void * hkpShape::staticClass()
 // ----------------------------------------------------------------------------
 long double hkpShape::getMaximumProjection(hkpShape::Self *self, const hkVector4f::Self *a2, int a3, float a4, float a5, float a6, int a7, float a8, float a9, float a10)
 {
-  float v10; // xmm5_4
-  float v11; // xmm2_4
-  float v12; // xmm1_4
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef uint32_t _g4_t_v19[19];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v14)) > _g4_s0 ? (0u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v15)) > _g4_s1 ? (4u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v16)) > _g4_s2 ? (8u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v17)) > _g4_s3 ? (12u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v18)) > _g4_s4 ? (16u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v19)) > _g4_s5 ? (48u + sizeof(_g4_t_v19)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 4u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 12u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 16u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 48u);
-
-  v19[0] = 1065353216;
-  memset(&v19[1], 0, 16);
-  v19[5] = 1065353216;
-  memset(&v19[6], 0, 16);
-  v19[10] = 1065353216;
-  memset(&v19[11], 0, 20);
-  G4_VCALL<void>(self, 24, v19, 0, &v18, v14, v15, v16, v17);
-  v10 = (float)(a9 - a5) * 0.5;
-  v11 = (float)(a8 - a4) * 0.5;
-  if ( *(int *)a2 >= 0 )
-  {
-    if ( *((int *)a2 + 1) >= 0 )
-      goto LABEL_3;
-LABEL_6:
-    v10 = -v10;
-    v12 = (float)(a10 - a6) * 0.5;
-    if ( *((int *)a2 + 2) >= 0 )
-      return (float)((float)((float)((float)((float)((float)(a4 + a8) * 0.5) + v11) * *(float *)a2)
-                           + (float)(*((float *)a2 + 1) * (float)((float)((float)(a9 + a5) * 0.5) + v10)))
-                   + (float)((float)(v12 + (float)((float)(a10 + a6) * 0.5)) * *((float *)a2 + 2)));
-LABEL_7:
-    v12 = -v12;
-    return (float)((float)((float)((float)((float)((float)(a4 + a8) * 0.5) + v11) * *(float *)a2)
-                         + (float)(*((float *)a2 + 1) * (float)((float)((float)(a9 + a5) * 0.5) + v10)))
-                 + (float)((float)(v12 + (float)((float)(a10 + a6) * 0.5)) * *((float *)a2 + 2)));
-  }
-  v11 = -v11;
-  if ( *((int *)a2 + 1) < 0 )
-    goto LABEL_6;
-LABEL_3:
-  v12 = (float)(a10 - a6) * 0.5;
-  if ( *((int *)a2 + 2) < 0 )
-    goto LABEL_7;
-  return (float)((float)((float)((float)((float)((float)(a4 + a8) * 0.5) + v11) * *(float *)a2)
-                       + (float)(*((float *)a2 + 1) * (float)((float)((float)(a9 + a5) * 0.5) + v10)))
-               + (float)((float)(v12 + (float)((float)(a10 + a6) * 0.5)) * *((float *)a2 + 2)));
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (long double)reinterpret_cast<double (*)(uint32_t, uint32_t)>(&g4r_16990e0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

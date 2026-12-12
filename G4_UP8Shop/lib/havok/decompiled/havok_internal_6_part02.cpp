@@ -204,7 +204,7 @@ int StructArrayImplementation::Object::hasMember(StructArrayImplementation::Obje
   alignas(16) uint8_t _g4_sf[_g4_s1];
   _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
 
-  (*(void (**)(int *))(*(uint32_t *)self + 128))(&v6);
+  (*(void (**)(int *, int, int))(*(uint32_t *)self + 128))(&v6, (int)(uintptr_t)((uint32_t *)self), (int)(uintptr_t)(a2));
   v1 = *((uint32_t *)self + 3);
   v2 = *(uint32_t *)(v1 + 16);
   if ( v2 <= 0 )
@@ -8341,7 +8341,7 @@ LABEL_49:
             v22 = -v22;
           v134[1] = v22;
           v25 = 1;
-          (*(void (**)(uint32_t *))(**(uint32_t **)(a2 + 20) + 32))(v132);
+          (*(void (**)(uint32_t *, int))(**(uint32_t **)(a2 + 20) + 32))(v132, (int)(uintptr_t)(*(uint32_t **)(a2 + 20)));
           if ( v132[0] == 0 )
             goto LABEL_37;
           hkIArchive::readArrayGeneric(v131, v133, 1, 1);

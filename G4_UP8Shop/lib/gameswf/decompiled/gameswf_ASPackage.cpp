@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_ASPackage.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_117dfc0(void);
+void g4r_117e310(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: gameswf::ASPackage::toString  (binary VA: 0x117cb60)
 // Original: gameswf::ASPackage::toString
@@ -222,48 +228,8 @@ int gameswf::ASPackage::hasFunction(gameswf::ASPackage::Self *self, const gamesw
 // ----------------------------------------------------------------------------
 int gameswf::ASPackage::getMemberByName(gameswf::ASPackage::Self *self, const gameswf::StringI::Self *a2, gameswf::ASValue::Self *a3)
 {
-  gameswf::RefCounted::Self *Class;
-  int result;
-  int index;
-  typedef uint8_t _g4_t_v6[4];
-  typedef gameswf::RefCounted::Self *_g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v6)) > _g4_s0 ? (4u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v7)) > _g4_s1 ? (8u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-
-  Class = (gameswf::RefCounted::Self *)gameswf::ASPackage::findClass(self, a2, true);
-  if ( Class != nullptr )
-  {
-    v7 = Class;
-    v6[0] = 5;
-    v6[1] = 0;
-    gameswf::RefCounted::addRef(Class);
-    gameswf::ASValue::opAssign(a3, (const gameswf::ASValue::Self *)v6);
-    gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v6);
-    return 1;
-  }
-  else
-  {
-    index = gameswf::hash_gameswf_String_gameswf_A_0f1111::find_index(
-              (gameswf::ASPackage::Self *)((char *)self + 44),
-              a2);
-    result = 0;
-    if ( index >= 0 )
-    {
-      result = 1;
-      if ( a3 != nullptr )
-      {
-        gameswf::ASValue::opAssign(a3, (const gameswf::ASValue::Self *)(*((uint32_t *)self + 11) + 40 * index + 8 + 28));
-        return 1;
-      }
-    }
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_117dfc0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -438,38 +404,8 @@ gameswf::Self * gameswf::ASPackage::registerPrimitiveClass(gameswf::ASPackage::S
 // ----------------------------------------------------------------------------
 void * gameswf::ASPackage::registerFunction(gameswf::ASPackage::Self *self, const gameswf::String::Self *a2, const gameswf::ASValue::Self *a3)
 {
-  gameswf::hash<gameswf::String::Self, gameswf::ASValue::Self, gameswf::string_hash_functor<gameswf::String::Self>> *v3;
-  int index;
-  typedef uint8_t _g4_t_v6[4];
-  typedef int64_t _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v6)) > _g4_s0 ? (4u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v7)) > _g4_s1 ? (8u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-
-  v3 = (gameswf::hash<gameswf::String::Self, gameswf::ASValue::Self, gameswf::string_hash_functor<gameswf::String::Self>> *)((gameswf::ASPackage::Self *)((char *)self + 44));
-  index = gameswf::hash_gameswf_String_gameswf_A_0f1111::find_index(
-            (gameswf::ASPackage::Self *)((char *)self + 44),
-            a2);
-  if ( index < 0 )
-  {
-    v7 = 0;
-    v6[0] = 2;
-    v6[1] = 0;
-    gameswf::hash_gameswf_String_gameswf_A_0f1111::add(
-      v3,
-      a2,
-      (const gameswf::ASValue::Self *)v6);
-    gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v6);
-    index = gameswf::hash_gameswf_String_gameswf_A_0f1111::find_index(
-              v3,
-              a2);
-  }
-  return gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(*((uint32_t *)self + 11) + 40 * index + 8 + 28), a3);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_117e310)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,5 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU05_WorldPhysicsAndMissions.h"
+
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_65b680(void);
+void g4r_668020(void);
+}
 extern "C" int g4_noop_ret0();
 
 // ----------------------------------------------------------------------------
@@ -363,7 +369,7 @@ int sub_657DC0(uint32_t *a1)
   v10 = &a1;
   v1 = a1;
   v2 = 0;
-  (*(void (**)(uint8_t *))(*(uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12)) + 172))(v8);
+  (*(void (**)(uint8_t *, int, int))(*(uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12)) + 172))(v8, (int)(uintptr_t)((uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12))), 0);
   v7 = v9;
   v3 = (uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 12));
   if ( v3[10] != 0 && G4_VCALL<int>(v3, 68, 1, 0) != 0 )
@@ -709,7 +715,7 @@ int sub_658190(int a1, char *needle, char *a3)
       v7 = v4;
       if ( *v4 != 0 )
       {
-        (*(void (**)(char **))(*(uint32_t *)*v4 + 260))(haystack);
+        (*(void (**)(char **, int))(*(uint32_t *)*v4 + 260))(haystack, (int)(uintptr_t)((uint32_t *)*v4));
         v5 = haystack[0];
         if ( strstr(haystack[0], needle) != nullptr && strstr(v5, a3) != nullptr )
           goto LABEL_6;
@@ -724,7 +730,7 @@ int sub_658190(int a1, char *needle, char *a3)
     v7 = v4;
     if ( *v4 != 0 )
     {
-      (*(void (**)(char **))(*(uint32_t *)*v4 + 260))(haystack);
+      (*(void (**)(char **, int))(*(uint32_t *)*v4 + 260))(haystack, (int)(uintptr_t)((uint32_t *)*v4));
       if ( strstr(haystack[0], needle) != nullptr )
       {
 LABEL_6:
@@ -775,7 +781,7 @@ int sub_6582C0(int a1, char *needle, char *a3)
       v7 = v4;
       if ( *v4 != 0 )
       {
-        (*(void (**)(char **))(*(uint32_t *)*v4 + 260))(haystack);
+        (*(void (**)(char **, int))(*(uint32_t *)*v4 + 260))(haystack, (int)(uintptr_t)((uint32_t *)*v4));
         v5 = haystack[0];
         if ( strstr(haystack[0], needle) != nullptr && strstr(v5, a3) != nullptr )
           goto LABEL_6;
@@ -790,7 +796,7 @@ int sub_6582C0(int a1, char *needle, char *a3)
     v7 = v4;
     if ( *v4 != 0 )
     {
-      (*(void (**)(char **))(*(uint32_t *)*v4 + 260))(haystack);
+      (*(void (**)(char **, int))(*(uint32_t *)*v4 + 260))(haystack, (int)(uintptr_t)((uint32_t *)*v4));
       if ( strstr(haystack[0], needle) != nullptr )
       {
 LABEL_6:
@@ -2294,7 +2300,7 @@ int sub_659ED0(uint32_t *a1, int a2)
   _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
   _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
 
-  result = (*(int (**)(float *))(*(uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12)) + 100))(&v4);
+  result = (*(int (**)(float *, int))(*(uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12)) + 100))(&v4, (int)(uintptr_t)((uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12))));
   *(uint32_t *)(a2 + 12) = 1;
   v3 = v4;
   *(uint32_t *)a2 = 0;
@@ -2324,7 +2330,7 @@ int sub_659F50(uint32_t *a1, int a2)
   _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
   _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
 
-  result = (*(int (**)(float *))(*(uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12)) + 100))(&v4);
+  result = (*(int (**)(float *, int))(*(uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12)) + 100))(&v4, (int)(uintptr_t)((uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12))));
   *(uint32_t *)(a2 + 12) = 1;
   v3 = v4;
   *(uint32_t *)a2 = 0;
@@ -2367,7 +2373,7 @@ int sub_659FD0(int a1, float *a2)
     v4 = a2[1];
     v3 = a2[2];
     v5 = *a2;
-    (*(void (**)(float *))(**(uint32_t **)(a1 + 40) + 52))(&v6);
+    (*(void (**)(float *, int))(**(uint32_t **)(a1 + 40) + 52))(&v6, (int)(uintptr_t)(*(uint32_t **)(a1 + 40)));
     if ( fsqrt(
            (float)((float)((float)(v4 - v7) * (float)(v4 - v7)) + (float)((float)(v5 - v6) * (float)(v5 - v6)))
          + (float)((float)(v3 - v8) * (float)(v3 - v8))) <= 50.0 )
@@ -2628,7 +2634,7 @@ g4_m128_lane<int32_t>(v42, 0) = 0;
   v60 = v44[2];
   v6 = *(uint32_t *)((char *)v2 + *(uint32_t *)(*(uint32_t *)v2 - 12));
   v86 = (int **)((char *)v2 + *(uint32_t *)(*(uint32_t *)v2 - 12));
-  (*(void (**)(uint32_t *))(v6 + 108))(v45);
+  (*(void (**)(uint32_t *, int))(v6 + 108))(v45, (int)(uintptr_t)((uint32_t *)((char *)v2 + *(uint32_t *)(*(uint32_t *)v2 - 12))));
   v61 = *(float *)v45;
   v62 = *(float *)&v45[1];
   v63 = *(float *)&v45[2];
@@ -2643,14 +2649,14 @@ g4_m128_lane<int32_t>(v42, 0) = 0;
   v67 = *(float *)&v46[2];
   v10 = *(uint32_t *)((char *)v2 + *(uint32_t *)(*(uint32_t *)v2 - 12));
   v86 = (int **)((char *)v2 + *(uint32_t *)(*(uint32_t *)v2 - 12));
-  (*(void (**)(uint32_t *))(v10 + 148))(v50);
+  (*(void (**)(uint32_t *, int))(v10 + 148))(v50, (int)(uintptr_t)((uint32_t *)((char *)v2 + *(uint32_t *)(*(uint32_t *)v2 - 12))));
   v68 = v50[0];
   v69 = v50[1];
   v70 = v50[2];
   v71 = v50[3];
   v11 = *(uint32_t *)((char *)v2 + *(uint32_t *)(*(uint32_t *)v2 - 12));
   v86 = (int **)((char *)v2 + *(uint32_t *)(*(uint32_t *)v2 - 12));
-  (*(void (**)(uint32_t *))(v11 + 156))(v55);
+  (*(void (**)(uint32_t *, int))(v11 + 156))(v55, (int)(uintptr_t)((uint32_t *)((char *)v2 + *(uint32_t *)(*(uint32_t *)v2 - 12))));
   std::memcpy(v72, v55, 64);
   v75 = 0;
   v76 = 0;
@@ -2667,9 +2673,9 @@ g4_m128_lane<int32_t>(v42, 0) = 0;
   if ( !v14 && *((uint8_t *)v2 + 42) != 0 )
   {
     v87 = (int)(uintptr_t)(v2) + *(uint32_t *)(*(uint32_t *)v2 - 12);
-    sub_69FE40(&g4_m128_lane<uint8_t>(v42, 8));
+    sub_69FE40((float *)(uintptr_t)(&g4_m128_lane<uint8_t>(v42, 8)), (int)(uintptr_t)(((int)(uintptr_t)v2) + *(uint32_t *)(*(uint32_t *)((int)(uintptr_t)v2) - 12)));
     v87 = (int)(uintptr_t)(v2) + *(uint32_t *)(*(uint32_t *)v2 - 12);
-    sub_69FCB0(&v47);
+    sub_69FCB0(&v47, (int)(uintptr_t)(((int)(uintptr_t)v2) + *(uint32_t *)(*(uint32_t *)((int)(uintptr_t)v2) - 12)));
     v23 = v2[11] - v65;
     v24 = v2[12] - v66;
 g4_m128_lane<float>(v42, 1) = v49;
@@ -2772,7 +2778,7 @@ int sub_65A930(int a1)
   uint8_t v2[24];
 
   if ( *(uint32_t *)(a1 + 32) == 0 )
-    (*(void (**)(uint8_t *))(**(uint32_t **)(a1 + 40) + 52))(v2);
+    (*(void (**)(uint8_t *, int))(**(uint32_t **)(a1 + 40) + 52))(v2, (int)(uintptr_t)(*(uint32_t **)(a1 + 40)));
   return 0;
 }
 
@@ -2966,7 +2972,7 @@ int sub_65A970(float *a1, float a2)
   v48 = v34[2];
   v3 = *(uint32_t *)((char *)v2 + *(uint32_t *)(*(uint32_t *)v2 - 12));
   v71 = (int **)((char *)v2 + *(uint32_t *)(*(uint32_t *)v2 - 12));
-  (*(void (**)(uint32_t *))(v3 + 108))(v35);
+  (*(void (**)(uint32_t *, int))(v3 + 108))(v35, (int)(uintptr_t)((uint32_t *)((char *)v2 + *(uint32_t *)(*(uint32_t *)v2 - 12))));
   v49 = v35[0];
   v50 = v35[1];
   v51 = v35[2];
@@ -2981,14 +2987,14 @@ int sub_65A970(float *a1, float a2)
   v55 = v36[2];
   v7 = *(uint32_t *)((char *)v2 + *(uint32_t *)(*(uint32_t *)v2 - 12));
   v71 = (int **)((char *)v2 + *(uint32_t *)(*(uint32_t *)v2 - 12));
-  (*(void (**)(uint32_t *))(v7 + 148))(v37);
+  (*(void (**)(uint32_t *, int))(v7 + 148))(v37, (int)(uintptr_t)((uint32_t *)((char *)v2 + *(uint32_t *)(*(uint32_t *)v2 - 12))));
   v56 = v37[0];
   v57 = v37[1];
   v58 = v37[2];
   v59 = v37[3];
   v8 = *(uint32_t *)((char *)v2 + *(uint32_t *)(*(uint32_t *)v2 - 12));
   v71 = (int **)((char *)v2 + *(uint32_t *)(*(uint32_t *)v2 - 12));
-  (*(void (**)(uint32_t *))(v8 + 156))(v43);
+  (*(void (**)(uint32_t *, int))(v8 + 156))(v43, (int)(uintptr_t)((uint32_t *)((char *)v2 + *(uint32_t *)(*(uint32_t *)v2 - 12))));
   std::memcpy(v60, v43, 64);
   v63 = 0;
   v64 = 0;
@@ -3631,162 +3637,8 @@ LABEL_10:
 // ----------------------------------------------------------------------------
 int sub_65B680(uint32_t *i, char *a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, uint32_t *a16, int a17, int a18, int a19)
 {
-  int result;
-  uint32_t *v20;
-  size_t v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  size_t v24;
-  int v25;
-  uint32_t *v26;
-  uint32_t *v27;
-  uint32_t *v28;
-  size_t v29;
-  int v30;
-  int v31;
-  size_t v32;
-  size_t v33;
-  int v34;
-  int v35;
-  int v36;
-  int v37;
-  int v38;
-  int v39;
-  int v40;
-  int v41;
-  int v42;
-  int v43;
-  int v44;
-  int v45;
-  int v46;
-  int v47;
-  int v48;
-  int v49;
-  int v50;
-  int v51;
-  int v52;
-  int v53;
-  int v54;
-  int v55;
-  int v56;
-  int v57;
-  int v58;
-  uint32_t *v59;
-  uint32_t *v60;
-  size_t v61;
-  char v62;
-  size_t v63;
-  uint32_t *v64;
-  uint32_t *v65;
-  char v66;
-
-  result = G4_VCALL<int>(i, 132, a2, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58);
-  if ( result == 0 )
-  {
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&a15), a2, (int)(uintptr_t)(&a14) + 3);
-    g4_std::string::construct_copy(&a18, &a15);
-    a19 = a3;
-    g4_std::string::construct_copy(&a16, &a18);
-    a17 = a19;
-    v64 = i + 38;
-    if ( i[39] != 0 )
-    {
-      v20 = (uint32_t *)i[39];
-      v65 = a16;
-      v21 = *(a16 - 3);
-      for ( i = (uint32_t *)v21; ; v21 = (size_t)i )
-      {
-        v23 = (uint32_t *)v20[4];
-        v24 = *(v23 - 3);
-        if ( (unsigned int)(uintptr_t)(i) > v24 )
-          v21 = *(v23 - 3);
-        v61 = v21;
-        v59 = v20;
-        v25 = memcmp(v65, v23, v21);
-        if ( v25 == 0 )
-          v25 = (int)(uintptr_t)(i) - v24;
-        if ( v25 < 0 )
-        {
-          v22 = (uint32_t *)v59[2];
-          v66 = 1;
-        }
-        else
-        {
-          v22 = (uint32_t *)v59[3];
-          v66 = 0;
-        }
-        if ( v22 == nullptr )
-          break;
-        v20 = v22;
-      }
-      v26 = v23;
-      v27 = i;
-      v28 = v59;
-      v29 = v61;
-      if ( v66 == 0 )
-        goto LABEL_14;
-    }
-    else
-    {
-      v28 = i + 38;
-    }
-    if ( (uint32_t *)i[40] == v28 )
-    {
-      v62 = 1;
-      if ( v64 != v28 )
-      {
-        v32 = *(uint32_t *)(v28[4] - 12);
-        v33 = *(a16 - 3);
-        v63 = v32;
-        if ( v32 > v33 )
-          v32 = *(a16 - 3);
-        v34 = memcmp(a16, (const void *)v28[4], v32);
-        v35 = v33 - v63;
-        if ( v34 == 0 )
-          v34 = v35;
-        v62 = v34 < 0;
-      }
-      v36 = opNew(0x18u);
-      if ( v36 != -16 )
-      {
-        g4_std::string::construct_copy(v36 + 16, &a16);
-        *(uint32_t *)(v36 + 20) = a17;
-      }
-      goto LABEL_31;
-    }
-    v26 = *(uint32_t **)(sub_19048F0(v28) + 16);
-    v65 = a16;
-    v24 = *(v26 - 3);
-    v27 = (uint32_t *)*(a16 - 3);
-    v29 = v24;
-    if ( (unsigned int)(uintptr_t)(v27) <= v24 )
-      v29 = *(a16 - 3);
-LABEL_14:
-    v60 = v27;
-    v30 = memcmp(v26, v65, v29);
-    v31 = v24 - (uint32_t)(uintptr_t)(v60);
-    if ( v30 == 0 )
-      v30 = v31;
-    if ( v30 < 0 )
-    {
-      v62 = 1;
-      if ( v64 != v28 )
-        v62 = (int)g4_std::string::compare_str(&a16, v28 + 4) < 0;
-      v36 = opNew(0x18u);
-      if ( v36 != -16 )
-      {
-        g4_std::string::construct_copy(v36 + 16, &a16);
-        *(uint32_t *)(v36 + 20) = a17;
-      }
-LABEL_31:
-      sub_1904970(v62, v36, v28, v64);
-      ++i[42];
-    }
-    g4_std::string::Destroy(&a16);
-    g4_std::string::Destroy(&a18);
-    return ((g4_std::string::Destroy(&a15)), (int)0);
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_65b680)((uint32_t)(uintptr_t)i, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -4485,7 +4337,7 @@ int sub_65C790(int a1, int a2, int a3, float *a4)
     v7 = 0;
     while ( 1 )
     {
-      (*(void (**)(float *))(**(uint32_t **)(v4 + 4 * v6) + 52))(&v31);
+      (*(void (**)(float *, int))(**(uint32_t **)(v4 + 4 * v6) + 52))(&v31, (int)(uintptr_t)(*(uint32_t **)(v4 + 4 * v6)));
       if ( fsqrt(
              (float)((float)((float)(v29 - v32) * (float)(v29 - v32)) + (float)((float)(v28 - v31) * (float)(v28 - v31)))
            + (float)((float)(v30 - v33) * (float)(v30 - v33))) <= 50.0 )
@@ -6842,7 +6694,7 @@ LABEL_25:
         return result;
       v18 = 1064514355;
       v14 = (float *)sub_69FC70((char *)a1 + *(uint32_t *)(*a1 - 12), &v18);
-      (*(void (**)(float *))(*(uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12)) + 100))(&v19);
+      (*(void (**)(float *, int))(*(uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12)) + 100))(&v19, (int)(uintptr_t)((uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12))));
       result = v14;
       if ( (uint8_t)(uintptr_t)(v14) == 0
         && ((float)((float)((float)(v20 * 0.01f) * (float)(v20 * 0.01f))
@@ -7205,20 +7057,20 @@ void sub_65FBF0(int a1, int a2)
   v71[7] = v54[2];
   v5 = *(uint32_t *)(v2 + *(uint32_t *)(*(uint32_t *)v2 - 12));
   v87 = (int *)(v2 + *(uint32_t *)(*(uint32_t *)v2 - 12));
-  (*(void (**)(uint32_t *))(v5 + 140))(v55);
+  (*(void (**)(uint32_t *, int))(v5 + 140))(v55, (int)(uintptr_t)((uint32_t *)(v2 + *(uint32_t *)(*(uint32_t *)v2 - 12))));
   v71[9] = v55[0];
   v71[10] = v55[1];
   v71[11] = v55[2];
   v6 = *(uint32_t *)(v2 + *(uint32_t *)(*(uint32_t *)v2 - 12));
   v87 = (int *)(v2 + *(uint32_t *)(*(uint32_t *)v2 - 12));
-  (*(void (**)(uint32_t *))(v6 + 148))(v61);
+  (*(void (**)(uint32_t *, int))(v6 + 148))(v61, (int)(uintptr_t)((uint32_t *)(v2 + *(uint32_t *)(*(uint32_t *)v2 - 12))));
   v71[12] = v61[0];
   v71[13] = v61[1];
   v71[14] = v61[2];
   v71[15] = v61[3];
   v7 = *(uint32_t *)(v2 + *(uint32_t *)(*(uint32_t *)v2 - 12));
   v87 = (int *)(v2 + *(uint32_t *)(*(uint32_t *)v2 - 12));
-  (*(void (**)(uint32_t *))(v7 + 156))(v70);
+  (*(void (**)(uint32_t *, int))(v7 + 156))(v70, (int)(uintptr_t)((uint32_t *)(v2 + *(uint32_t *)(*(uint32_t *)v2 - 12))));
   std::memcpy(v72, v70, sizeof(v72));
   v8 = ((long double (*)(int))*(uint32_t *)(*(uint32_t *)(v2 + *(uint32_t *)(*(uint32_t *)v2 - 12)) + 180))(v2 + *(uint32_t *)(*(uint32_t *)v2 - 12));
   v9 = *(uint32_t *)v2;
@@ -8025,7 +7877,7 @@ uint32_t ** sub_660A20(uint32_t **a1, float *a2, int a3, float *a4)
     v32 = result;
     v35 = (float)((float)(v40 * v20) + (float)(v6 * v21)) + (float)(v37 * v19);
     v34 = (float)((float)(v20 * v39) + (float)(v21 * v38)) + (float)(v19 * v42);
-    (*(void (**)(float *))(*(uint32_t *)((char *)*result + *(uint32_t *)(**result - 12)) + 208))(&v52);
+    (*(void (**)(float *, int))(*(uint32_t *)((char *)*result + *(uint32_t *)(**result - 12)) + 208))(&v52, (int)(uintptr_t)((uint32_t *)((char *)*result + *(uint32_t *)(**result - 12))));
     v38 = v61;
     v22 = v52 * (float)((float)((float)(v7 * v20) + (float)(v5 * v21)) + (float)(v41 * v19));
     v40 = v59;
@@ -8268,7 +8120,7 @@ float * sub_660F30(uint32_t **a1, float *a2, int a3, float *a4)
       (*(void (**)(float *, uint32_t))(**(uint32_t **)(v8 + 28) + 100))(&v73, *(uint32_t *)(v8 + 28));
       v17 = *(uint32_t *)((char *)*v46 + *(uint32_t *)(**v46 - 12));
       v79 = (int)(uintptr_t)(*v46) + *(uint32_t *)(**v46 - 12);
-      (*(void (**)(float *))(v17 + 100))(&v70);
+      (*(void (**)(float *, int))(v17 + 100))(&v70, (int)(uintptr_t)((uint32_t *)((char *)*v46 + *(uint32_t *)(**v46 - 12))));
       v5 = v46;
       v18 = (float)((float)(v65 * (float)(v71 - v74)) + (float)(v66 * (float)(v70 - v73)))
           + (float)(v64 * (float)(v72 - v75));
@@ -8355,7 +8207,7 @@ LABEL_21:
     v35 = (int *)((uint32_t *)((char *)*v5 + *(uint32_t *)(**v5 - 12)));
     v36 = *v35;
     v79 = (int)(uintptr_t)(v35);
-    (*(void (**)(float *))(v36 + 100))(v76);
+    (*(void (**)(float *, int))(v36 + 100))(v76, (int)(uintptr_t)(v35));
     v56 = v56 - fabs((float)((float)(v28 * v76[1]) + (float)(v29 * v76[0])) + (float)(v26 * v76[2]));
     goto LABEL_21;
   }
@@ -8403,8 +8255,8 @@ int sub_6616D0(uint32_t **a1, float *a2)
   _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
 
   v2 = 0;
-  sub_69FE40(&v12);
-  (*(void (**)(float *))(*(uint32_t *)((char *)*a1 + *(uint32_t *)(**a1 - 12)) + 100))(v15);
+  sub_69FE40(&v12, (int)(uintptr_t)((int)*((uint32_t *)(uintptr_t)a1) + *(uint32_t *)(*(uint32_t *)(uintptr_t)(*((uint32_t *)(uintptr_t)a1)) - 12)));
+  (*(void (**)(float *, int))(*(uint32_t *)((char *)*a1 + *(uint32_t *)(**a1 - 12)) + 100))(v15, (int)(uintptr_t)((uint32_t *)((char *)*a1 + *(uint32_t *)(**a1 - 12))));
   v3 = (int *)(a1[1]);
   v4 = *v3;
   v5 = (float)((float)(v13 * v15[1]) + (float)(v12 * v15[0])) + (float)(v14 * v15[2]);
@@ -8421,7 +8273,7 @@ int sub_6616D0(uint32_t **a1, float *a2)
       v7 = a1[30 * v2 + 11];
       if ( v7 != nullptr )
       {
-        (*(void (**)(float *))(*v7 + 100))(v16);
+        (*(void (**)(float *, int))(*v7 + 100))(v16, (int)(uintptr_t)(v7));
         v3 = (int *)(a1[1]);
         v6 = v5 - (float)((float)((float)(v12 * v16[0]) + (float)(v13 * v16[1])) + (float)(v14 * v16[2]));
       }
@@ -12815,7 +12667,7 @@ glitch::video::CVertexStreams::Self * sub_666A10(int a1, int a2, int a3, int a4,
   {
     v15 = **(uint32_t **)(v6 + 8);
     v27[4] = *(volatile int32_t **)(v6 + 8);
-    (*(void (**)(glitch::video::CVertexStreams::Self **))(v15 + 116))(&v26);
+    (*(void (**)(glitch::video::CVertexStreams::Self **, int))(v15 + 116))(&v26, (int)(uintptr_t)(*(uint32_t **)(v6 + 8)));
     result = v26;
     if ( v26 != nullptr )
       return (glitch::video::CVertexStreams::Self *)sub_5459C0((volatile int32_t *)v26);
@@ -12861,7 +12713,7 @@ int sub_666BE0(int a1)
     result = dword_20D90F0 + 540 * dword_20BAD70;
     if ( *(uint8_t *)(result + 290) != 0 )
     {
-      (*(void (**)(volatile int32_t **))(**(uint32_t **)(a1 + 8) + 116))(&v16);
+      (*(void (**)(volatile int32_t **, int))(**(uint32_t **)(a1 + 8) + 116))(&v16, (int)(uintptr_t)(*(uint32_t **)(a1 + 8)));
       if ( v16 != nullptr )
         sub_5459C0(v16);
       glitch::video::detail::IMaterialParameters_video_CGlobalMaterialPar_81937e::getParameter_float_id_7a7507(
@@ -13783,75 +13635,8 @@ LABEL_29:
 // ----------------------------------------------------------------------------
 int32_t sub_668020(int a1, int a2, int a3, volatile int32_t *a4, int a5, int a6, volatile int32_t *a7)
 {
-  glitch::video::CMaterialVertexAttributeMap::Self *v7;
-  int v8;
-  int v9;
-  volatile int32_t *v10;
-  int *v11;
-  int v12;
-  int32_t result;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef volatile int32_t *_g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef uint32_t _g4_t_v19[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v14)) > _g4_s0 ? (12u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v15)) > _g4_s1 ? (16u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v16)) > _g4_s2 ? (20u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v17)) > _g4_s3 ? (24u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v18)) > _g4_s4 ? (32u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v19)) > _g4_s5 ? (36u + sizeof(_g4_t_v19)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 20u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 32u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 36u);
-
-  v18 = 0;
-  glitch::video::IVideoDriver::setMaterial(*(glitch::video::IVideoDriver::Self **)(a1 + 8), a1 + 12, (int)(uintptr_t)(&v18));
-  v7 = (glitch::video::CMaterialVertexAttributeMap::Self *)v18;
-  if ( v18 != 0 && __sync_fetch_and_add((volatile int32_t *)v18, 0xFFFFFFFF) == 1 )
-  {
-    glitch::video::CMaterialVertexAttributeMap::Destroy(v7);
-    gll_operator_delete_arr((int)(uintptr_t)(v7));
-  }
-  v8 = *(uint32_t *)(a1 + 28);
-  v9 = v8 + 12;
-  v10 = *(volatile int32_t **)(v8 + 8);
-  v17 = v10;
-  if ( v10 != nullptr )
-    __sync_add_and_fetch(v10, 1u);
-  v11 = *(int **)(a1 + 8);
-  v12 = *v11;
-  v19[0] = 0;
-  (*(void (**)(int *, volatile int32_t **, int, uint32_t, uint32_t *, int, int, int))(v12 + 60))(
-    v11,
-    &v17,
-    v9,
-    0,
-    v19,
-    v14,
-    v15,
-    v16);
-  result = (int32_t)(uintptr_t)(a7);
-  if ( a7 != nullptr )
-    result = sub_5459C0(a7);
-  if ( a4 != nullptr )
-  {
-    result = __sync_fetch_and_add(a4, 0xFFFFFFFF);
-    if ( result == 1 )
-    {
-      glitch::video::CVertexStreams::Destroy((glitch::video::CVertexStreams::Self *)a4);
-      return gll_operator_delete_arr((int)(uintptr_t)(a4));
-    }
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int32_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_668020)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -17129,7 +16914,7 @@ uint32_t * sub_66C970(uint32_t *a1)
   {
     v4 = *v3;
     v37 = (uint32_t *)v1[1];
-    (*(void (**)(float *))(v4 + 52))(&v30);
+    (*(void (**)(float *, int))(v4 + 52))(&v30, (int)(uintptr_t)(v3));
     v5 = v30;
     v6 = v31;
     v7 = v32;
@@ -17529,7 +17314,7 @@ int sub_66D0B0(int **a1, float *a2)
   _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 64u);
   _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 68u);
 
-  (*(void (**)(uint32_t *))(*(uint32_t *)**a1 + 52))(v23);
+  (*(void (**)(uint32_t *, int))(*(uint32_t *)**a1 + 52))(v23, (int)(uintptr_t)((uint32_t *)**a1));
   v16 = *a2;
   v2 = **a1;
   v14 = a2[1];
@@ -17578,7 +17363,7 @@ int sub_66D0B0(int **a1, float *a2)
       if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_1AA64)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
         v9 = (int *)(&dword_20D4A60);
       sub_5B4BF0((int)(uintptr_t)(v9), v10);
-      (*(void (**)(float *))(*(uint32_t *)(*a1)[v17] + 52))(&v24);
+      (*(void (**)(float *, int))(*(uint32_t *)(*a1)[v17] + 52))(&v24, (int)(uintptr_t)((uint32_t *)(*a1)[v17]));
       if ( v15 > (float)((float)((float)((float)(a2[1] - v25) * (float)(a2[1] - v25))
                                + (float)((float)(*a2 - v24) * (float)(*a2 - v24)))
                        + (float)((float)(a2[2] - v26) * (float)(a2[2] - v26))) )
@@ -17734,7 +17519,7 @@ int sub_66D550(float *a1, int *a2)
       v7 = a1[1];
       v6 = a1[2];
       v8 = *a1;
-      (*(void (**)(float *))(**(uint32_t **)(v3 + 4 * v4) + 52))(&v9);
+      (*(void (**)(float *, int))(**(uint32_t **)(v3 + 4 * v4) + 52))(&v9, (int)(uintptr_t)(*(uint32_t **)(v3 + 4 * v4)));
       if ( fsqrt(
              (float)((float)((float)(v7 - v10) * (float)(v7 - v10)) + (float)((float)(v8 - v9) * (float)(v8 - v9)))
            + (float)((float)(v6 - v11) * (float)(v6 - v11))) <= 50.0 )
@@ -17941,7 +17726,7 @@ char * sub_66D9D0(int a1, int a2)
   if ( result != nullptr && *(uint8_t *)(a1 + 28) != 0 )
   {
     (*(void (**)(float *, uint32_t))(*(uint32_t *)result + 52))(v35, (uint32_t)(uintptr_t)(result));
-    result = (char *)(*(int (**)(float *))(*(uint32_t *)v3 + 52))(&v32);
+    result = (char *)(*(int (**)(float *, int))(*(uint32_t *)v3 + 52))(&v32, (int)(uintptr_t)((uint32_t *)v3));
     if ( fsqrt(
            (float)((float)((float)(v33 - v35[1]) * (float)(v33 - v35[1]))
                  + (float)((float)(v32 - v35[0]) * (float)(v32 - v35[0])))
@@ -17953,7 +17738,7 @@ char * sub_66D9D0(int a1, int a2)
   }
   if ( v4 != 0 )
   {
-    v6 = (*(int (**)(int *))(*(uint32_t *)v4 + 52))(&v38);
+    v6 = (*(int (**)(int *, int))(*(uint32_t *)v4 + 52))(&v38, (int)(uintptr_t)((uint32_t *)v4));
     result = (char *)&dword_20B9FF4 + (uint32_t)jpt_66DB24[*(uint32_t *)(a1 + 4)];
     switch ( *(uint32_t *)(a1 + 4) )
     {
@@ -19541,7 +19326,7 @@ LABEL_22:
         v66 = *(uint32_t *)(*(uint32_t *)(v1[7] + v17) + 1908) + 1;
         v16 = sub_8F0680(v24);
         sub_8EFD40(*(uint32_t *)(v16 + 4280), v66, &v75);
-        (*(void (**)(float *))(**(uint32_t **)(v1[7] + v17) + 52))(&v81);
+        (*(void (**)(float *, int))(**(uint32_t **)(v1[7] + v17) + 52))(&v81, (int)(uintptr_t)(*(uint32_t **)(v1[7] + v17)));
         if ( (float)v60 > (float)((float)((float)((float)(v82 - v76) * (float)(v82 - v76))
                                         + (float)((float)(v81 - v75) * (float)(v81 - v75)))
                                 + (float)((float)(v83 - v77) * (float)(v83 - v77))) )
@@ -19556,7 +19341,7 @@ LABEL_13:
       }
       v25 = sub_8F0680(v24);
       sub_8EFD40(*(uint32_t *)(v25 + 4280), 0, &v75);
-      (*(void (**)(float *))(**(uint32_t **)(v1[7] + v17) + 52))(&v78);
+      (*(void (**)(float *, int))(**(uint32_t **)(v1[7] + v17) + 52))(&v78, (int)(uintptr_t)(*(uint32_t **)(v1[7] + v17)));
       if ( (float)v60 <= (float)((float)((float)((float)(v79 - v76) * (float)(v79 - v76))
                                        + (float)((float)(v78 - v75) * (float)(v78 - v75)))
                                + (float)((float)(v80 - v77) * (float)(v80 - v77))) )
@@ -20997,8 +20782,8 @@ LABEL_12:
         *(uint32_t *)(v6 + 32) = *(uint32_t *)(v23[3] + 40 * v26 + 24);
         goto LABEL_4;
       }
-      (*(void (**)(float *))(*(uint32_t *)(*(uint32_t *)(*(uint32_t *)*v22 - 12) + *v22) + 112))(v27);
-      (*(void (**)(float *))(*(uint32_t *)v39[0] + 112))(v28);
+      (*(void (**)(float *, int, int))(*(uint32_t *)(*(uint32_t *)(*(uint32_t *)*v22 - 12) + *v22) + 112))(v27, (int)(uintptr_t)(*(uint32_t *)(*(uint32_t *)*v22 - 12) + *v22), (int)(uintptr_t)(&v45));
+      (*(void (**)(float *, int, int))(*(uint32_t *)v39[0] + 112))(v28, (int)(uintptr_t)(v39[0]), (int)(uintptr_t)(&v45));
       v4 = v27[1];
       *(uint32_t *)(v6 + 40) = 1065353216;
       *(float *)(v6 + 36) = (float)((float)((float)(v4 - v28[1]) * v43) + (float)((float)(v27[0] - v28[0]) * v42))
@@ -21992,20 +21777,20 @@ LABEL_14:
   v87 = a2;
   v16 = *(int *)((char *)v48 + *(uint32_t *)(*v48 - 12));
   v125 = (int (***)(int))((char *)v48 + *(uint32_t *)(*v48 - 12));
-  (*(void (**)(uint32_t *))(v16 + 140))(v52);
+  (*(void (**)(uint32_t *, int))(v16 + 140))(v52, (int)(uintptr_t)((int *)((char *)v48 + *(uint32_t *)(*v48 - 12))));
   v88 = v52[0];
   v89 = v52[1];
   v90 = v52[2];
   v17 = *(int *)((char *)v48 + *(uint32_t *)(*v48 - 12));
   v125 = (int (***)(int))((char *)v48 + *(uint32_t *)(*v48 - 12));
-  (*(void (**)(uint32_t *))(v17 + 148))(v53);
+  (*(void (**)(uint32_t *, int))(v17 + 148))(v53, (int)(uintptr_t)((int *)((char *)v48 + *(uint32_t *)(*v48 - 12))));
   v91 = v53[0];
   v92 = v53[1];
   v93 = v53[2];
   v94 = v53[3];
   v18 = *(int *)((char *)v48 + *(uint32_t *)(*v48 - 12));
   v125 = (int (***)(int))((char *)v48 + *(uint32_t *)(*v48 - 12));
-  (*(void (**)(uint32_t *))(v18 + 156))(v78);
+  (*(void (**)(uint32_t *, int))(v18 + 156))(v78, (int)(uintptr_t)((int *)((char *)v48 + *(uint32_t *)(*v48 - 12))));
   std::memcpy(v95, v78, 64);
   v97 = v48 + 1;
   v19 = sub_6C4B60(v48[15]);

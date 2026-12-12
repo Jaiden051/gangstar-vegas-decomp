@@ -142,7 +142,7 @@ void sub_BE0440(int a1, const char **a2, unsigned int a3, char a4)
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v29);
     if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v28) != 0 )
     {
-      gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)v27);
+      gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)v27, (gameswf::CharacterHandle::Self *)v28);
       Player = (gameswf::RenderFX::Self *)gameswf::CharacterHandle::getPlayer((gameswf::CharacterHandle::Self *)v28);
       Root = (gameswf::Root::Self *)gameswf::RenderFX::getRoot(Player);
       gameswf::Root::logicalToScreen(Root, (gameswf::Point::Self *)v27);
@@ -1480,7 +1480,7 @@ void sub_BE1B20(int a1, char a2, int a3)
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v61);
       if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v63) != 0 )
       {
-        gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)&v59);
+        gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)&v59, (gameswf::CharacterHandle::Self *)v63);
         Player = (gameswf::RenderFX::Self *)gameswf::CharacterHandle::getPlayer((gameswf::CharacterHandle::Self *)v63);
         Root = (gameswf::Root::Self *)gameswf::RenderFX::getRoot(Player);
         gameswf::Root::logicalToScreen(Root, (gameswf::Point::Self *)&v59);
@@ -1515,7 +1515,7 @@ void sub_BE1B20(int a1, char a2, int a3)
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v62);
     if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v63) == 0 )
       goto LABEL_29;
-    gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)&v59);
+    gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)&v59, (gameswf::CharacterHandle::Self *)v63);
     v31 = (gameswf::RenderFX::Self *)gameswf::CharacterHandle::getPlayer((gameswf::CharacterHandle::Self *)v63);
     v32 = (gameswf::Root::Self *)gameswf::RenderFX::getRoot(v31);
     gameswf::Root::logicalToScreen(v32, (gameswf::Point::Self *)&v59);
@@ -1549,7 +1549,7 @@ LABEL_19:
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v60);
     if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v63) == 0 )
       goto LABEL_29;
-    gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)&v59);
+    gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)&v59, (gameswf::CharacterHandle::Self *)v63);
     v15 = (gameswf::RenderFX::Self *)gameswf::CharacterHandle::getPlayer((gameswf::CharacterHandle::Self *)v63);
     v16 = (gameswf::Root::Self *)gameswf::RenderFX::getRoot(v15);
     gameswf::Root::logicalToScreen(v16, (gameswf::Point::Self *)&v59);
@@ -1572,7 +1572,7 @@ LABEL_19:
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v64);
     if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v63) != 0 )
     {
-      gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)&v59);
+      gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)&v59, (gameswf::CharacterHandle::Self *)v63);
       v5 = (gameswf::RenderFX::Self *)gameswf::CharacterHandle::getPlayer((gameswf::CharacterHandle::Self *)v63);
       v6 = (gameswf::Root::Self *)gameswf::RenderFX::getRoot(v5);
       gameswf::Root::logicalToScreen(v6, (gameswf::Point::Self *)&v59);
@@ -1742,7 +1742,7 @@ void sub_BE2300(int a1, char a2, int a3)
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v57);
       if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v58) == 0 )
         goto LABEL_26;
-      gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)&v53);
+      gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)&v53, (gameswf::CharacterHandle::Self *)v58);
       Player = (gameswf::RenderFX::Self *)gameswf::CharacterHandle::getPlayer((gameswf::CharacterHandle::Self *)v58);
       Root = (gameswf::Root::Self *)gameswf::RenderFX::getRoot(Player);
       gameswf::Root::logicalToScreen(Root, (gameswf::Point::Self *)&v53);
@@ -1767,7 +1767,7 @@ void sub_BE2300(int a1, char a2, int a3)
           gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v59);
           if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v58) == 0 )
             goto LABEL_26;
-          gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)&v53);
+          gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)&v53, (gameswf::CharacterHandle::Self *)v58);
           v6 = (gameswf::RenderFX::Self *)gameswf::CharacterHandle::getPlayer((gameswf::CharacterHandle::Self *)v58);
           v7 = (gameswf::Root::Self *)gameswf::RenderFX::getRoot(v6);
           gameswf::Root::logicalToScreen(v7, (gameswf::Point::Self *)&v53);
@@ -1791,7 +1791,7 @@ void sub_BE2300(int a1, char a2, int a3)
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v55);
       if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v58) == 0 )
         goto LABEL_26;
-      gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)&v53);
+      gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)&v53, (gameswf::CharacterHandle::Self *)v58);
       v14 = (gameswf::RenderFX::Self *)gameswf::CharacterHandle::getPlayer((gameswf::CharacterHandle::Self *)v58);
       v15 = (gameswf::Root::Self *)gameswf::RenderFX::getRoot(v14);
       gameswf::Root::logicalToScreen(v15, (gameswf::Point::Self *)&v53);
@@ -1822,7 +1822,7 @@ void sub_BE2300(int a1, char a2, int a3)
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v56);
     if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v58) != 0 )
     {
-      gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)&v53);
+      gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)&v53, (gameswf::CharacterHandle::Self *)v58);
       v24 = (gameswf::RenderFX::Self *)gameswf::CharacterHandle::getPlayer((gameswf::CharacterHandle::Self *)v58);
       v25 = (gameswf::Root::Self *)gameswf::RenderFX::getRoot(v24);
       gameswf::Root::logicalToScreen(v25, (gameswf::Point::Self *)&v53);
@@ -2067,7 +2067,7 @@ void sub_BE2ED0(int a1, char a2, int a3)
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v60);
     if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v59) != 0 )
     {
-      gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)v57);
+      gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)v57, (gameswf::CharacterHandle::Self *)v59);
       Player = (gameswf::RenderFX::Self *)gameswf::CharacterHandle::getPlayer((gameswf::CharacterHandle::Self *)v59);
       Root = (gameswf::Root::Self *)gameswf::RenderFX::getRoot(Player);
       gameswf::Root::logicalToScreen(Root, (gameswf::Point::Self *)v57);
@@ -3306,7 +3306,7 @@ LABEL_7:
         gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v46);
         return;
       }
-      gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)&v43);
+      gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)&v43, (gameswf::CharacterHandle::Self *)v46);
       Player = (gameswf::RenderFX::Self *)gameswf::CharacterHandle::getPlayer((gameswf::CharacterHandle::Self *)v46);
       Root = (gameswf::Root::Self *)gameswf::RenderFX::getRoot(Player);
       gameswf::Root::logicalToScreen(Root, (gameswf::Point::Self *)&v43);
@@ -3355,7 +3355,7 @@ LABEL_7:
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v45);
     if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v46) == 0 )
       goto LABEL_7;
-    gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)&v43);
+    gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)&v43, (gameswf::CharacterHandle::Self *)v46);
     v10 = (gameswf::RenderFX::Self *)gameswf::CharacterHandle::getPlayer((gameswf::CharacterHandle::Self *)v46);
     v11 = (gameswf::Root::Self *)gameswf::RenderFX::getRoot(v10);
     gameswf::Root::logicalToScreen(v11, (gameswf::Point::Self *)&v43);
@@ -3867,7 +3867,7 @@ LABEL_22:
       }
       if ( (uint8_t)gameswf::CharacterHandle::isValid(v30) != 0 )
       {
-        gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)v110);
+        gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)v110, (gameswf::CharacterHandle::Self *)v86);
         Player = (gameswf::RenderFX::Self *)gameswf::CharacterHandle::getPlayer(v86);
         Root = (gameswf::Root::Self *)gameswf::RenderFX::getRoot(Player);
         gameswf::Root::logicalToScreen(Root, (gameswf::Point::Self *)v110);
@@ -3911,7 +3911,7 @@ LABEL_13:
       gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v110);
       return ((g4_std::string::Destroy((char *)&v88 + 4)), (int)0);
     }
-    gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)v97);
+    gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)v97, (gameswf::CharacterHandle::Self *)v110);
     v17 = (gameswf::RenderFX::Self *)gameswf::CharacterHandle::getPlayer((gameswf::CharacterHandle::Self *)v110);
     v18 = (gameswf::Root::Self *)gameswf::RenderFX::getRoot(v17);
     gameswf::Root::logicalToScreen(v18, (gameswf::Point::Self *)v97);
@@ -4111,7 +4111,7 @@ void sub_BE7650(int a1, const char **a2, unsigned int a3, char a4)
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v27);
     if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v26) != 0 )
     {
-      gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)v25);
+      gameswf::CharacterHandle::getWorldPosition((gameswf::CharacterHandle::Self *)v25, (gameswf::CharacterHandle::Self *)v26);
       Player = (gameswf::RenderFX::Self *)gameswf::CharacterHandle::getPlayer((gameswf::CharacterHandle::Self *)v26);
       Root = (gameswf::Root::Self *)gameswf::RenderFX::getRoot(Player);
       gameswf::Root::logicalToScreen(Root, (gameswf::Point::Self *)v25);

@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpConvexL.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_16c9700(void);
+void g4r_16c9ae0(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkpConvexListShape::staticClass  (binary VA: 0x169baa0)
 // Original: hkpConvexListShape::staticClass
@@ -265,157 +271,8 @@ char * hkpConvexListShape::getContainer(hkpConvexListShape::Self *self)
 // ----------------------------------------------------------------------------
 float * hkpConvexListShape::getAabb(hkpConvexListShape::Self *self, const hkTransformf::Self *a2, float a3, hkAabb::Self *a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, float a16, float a17, float a18, float a19, float a20, float a21, float a22, float a23)
 {
-  int v23;
-  int v24;
-  float *result;
-  int v26;
-  float v27; // xmm4_4
-  float v28; // xmm0_4
-  float v29; // xmm3_4
-  float v30; // xmm7_4
-  float v31; // xmm5_4
-  float v32; // xmm2_4
-  float v33; // xmm6_4
-  float v34; // xmm0_4
-  float v35; // xmm4_4
-  float v36; // xmm3_4
-  float v37; // xmm2_4
-  float v38; // xmm1_4
-  float v39; // xmm6_4
-  int v40;
-  int v41;
-  float v42;
-  int v43;
-  float v44;
-  int v45;
-  float v46;
-  int v47;
-  float v48;
-  int v49;
-  float v50;
-  int v51;
-  float v52;
-  int v53;
-  float v54;
-  int v55;
-  float v56;
-  int v57;
-  float v58;
-  int v59;
-  float v60;
-  int v61;
-  float v62;
-  int v63;
-  float v64;
-  int v65;
-  float v66;
-  int v67;
-  float v68;
-  int v69;
-  int v70;
-  int v71;
-  int v72;
-  int v73;
-  int v74;
-  int v75;
-  int v76;
-  int v77;
-
-  if ( *((uint8_t *)self + 64) != 0 )
-  {
-    v27 = *((float *)self + 8);
-    v66 = *((float *)a2 + 1);
-    v58 = *((float *)a2 + 5);
-    v56 = *((float *)a2 + 7);
-    v54 = *((float *)a2 + 9);
-    v28 = *((float *)self + 10);
-    v62 = *((float *)a2 + 3);
-    v60 = *((float *)a2 + 4);
-    v29 = *((float *)self + 9);
-    v48 = *((float *)a2 + 6);
-    v46 = *((float *)a2 + 8);
-    v64 = *((float *)a2 + 2);
-    v52 = *((float *)a2 + 10);
-    v50 = *((float *)a2 + 11);
-    v44 = (float)(fabs(*(float *)a2 * v27) + fabs(v60 * v29))
-        + (float)((float)(a3 + *((float *)self + 4)) + fabs(v46 * v28));
-    v30 = v52 * v28;
-    v42 = (float)(fabs(v66 * v27) + fabs(v58 * v29)) + (float)((float)(a3 + *((float *)self + 4)) + fabs(v54 * v28));
-    v31 = *((float *)self + 13);
-    v32 = fabs(v64 * v27) + fabs(v48 * v29);
-    v33 = *((float *)self + 12);
-    v34 = (float)((float)(a3 + *((float *)self + 4)) + fabs(v28 * v50)) + (float)(fabs(v27 * v62) + fabs(v29 * v56));
-    v35 = *((float *)self + 14);
-    v68 = (float)((float)(a3 + *((float *)self + 4)) + fabs(v30)) + v32;
-    v36 = (float)((float)((float)(*(float *)a2 * v33) + (float)(v60 * v31)) + (float)(v46 * v35)) + *((float *)a2 + 12);
-    v37 = (float)((float)((float)(v66 * v33) + (float)(v58 * v31)) + (float)(v54 * v35)) + *((float *)a2 + 13);
-    v38 = (float)((float)((float)(v64 * v33) + (float)(v48 * v31)) + (float)(v52 * v35)) + *((float *)a2 + 14);
-    v39 = (float)((float)((float)(v33 * v62) + (float)(v31 * v56)) + (float)(v35 * v50)) + *((float *)a2 + 15);
-    *((float *)a4 + 4) = v44 + v36;
-    *((float *)a4 + 5) = v42 + v37;
-    *(float *)a4 = v36 - v44;
-    *((float *)a4 + 1) = v37 - v42;
-    *((float *)a4 + 6) = v68 + v38;
-    *((float *)a4 + 2) = v38 - v68;
-    *((float *)a4 + 7) = v34 + v39;
-    *((float *)a4 + 3) = v39 - v34;
-    return (float *)a2;
-  }
-  else
-  {
-    v23 = 1;
-    (*(void (**)(uint32_t, const hkTransformf::Self *, uint32_t, hkAabb::Self *, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, hkpConvexListShape::Self *, int, int, int, int, int, int, int, int))(***((uint32_t ***)self + 17) + 24))(
-      **((uint32_t **)self + 17),
-      a2,
-      LODWORD(a3),
-      a4,
-      v40,
-      v41,
-      v43,
-      v45,
-      v47,
-      v49,
-      v51,
-      v53,
-      v55,
-      v57,
-      v59,
-      v61,
-      v63,
-      v65,
-      v67,
-      self,
-      v69,
-      v70,
-      v71,
-      v72,
-      v73,
-      v74,
-      v75,
-      v76);
-    v24 = a15;
-    result = &a16;
-    if ( *(int *)(a15 + 72) > 1 )
-    {
-      do
-      {
-        v77 = v24;
-        v26 = *(uint32_t *)(*(uint32_t *)(v24 + 68) + 4 * v23++);
-        result = (float *)G4_VCALL<int>(v26, 24, a2, LODWORD(a3), &a16);
-        v24 = v77;
-        *(float *)a4 = fminf(*(float *)a4, a16);
-        *((float *)a4 + 1) = fminf(*((float *)a4 + 1), a17);
-        *((float *)a4 + 2) = fminf(*((float *)a4 + 2), a18);
-        *((float *)a4 + 3) = fminf(*((float *)a4 + 3), a19);
-        *((float *)a4 + 4) = fmaxf(*((float *)a4 + 4), a20);
-        *((float *)a4 + 5) = fmaxf(*((float *)a4 + 5), a21);
-        *((float *)a4 + 6) = fmaxf(*((float *)a4 + 6), a22);
-        *((float *)a4 + 7) = fmaxf(*((float *)a4 + 7), a23);
-      }
-      while ( v23 < *(uint32_t *)(v77 + 72) );
-    }
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16c9700)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, LODWORD(a3), (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -424,46 +281,8 @@ float * hkpConvexListShape::getAabb(hkpConvexListShape::Self *self, const hkTran
 // ----------------------------------------------------------------------------
 uint32_t * hkpConvexListShape::castRayWithCollector(uint32_t *a1, int a2, int a3, int a4, int a5, int a6, int *a7, int a8, int a9, int a10)
 {
-  int *address;
-  uint32_t *v11;
-  uint64_t v12; // rax
-  int i;
-  uint32_t *result;
-  uint32_t *v15;
-  uint64_t v16; // rax
-  int v17;
-
-  address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
-  v17 = *address;
-  v11 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v11) < *(uint32_t *)(*address + 12) )
-  {
-    *v11 = (uint32_t)(uintptr_t)("TtrcShpCollect");
-    v12 = __rdtsc();
-    v11[1] = v12;
-    *(uint32_t *)(v17 + 4) = (uint32_t)(uintptr_t)(v11 + 3);
-  }
-  for ( i = G4_VCALL<int>(a1, 88);
-        i != -1;
-        i = G4_VCALL<int>(a1, 92, i) )
-  {
-    a4 = G4_VCALL<int>(a1, 100, i, &a8);
-    a7 = &a8;
-    a5 = i;
-    a6 = a10;
-    G4_VCALL<void>(a4, 32, &a4, &a4, a4);
-  }
-  result = a1;
-  v15 = (uint32_t *)a1[1];
-  if ( (unsigned int)(uintptr_t)(v15) < a1[3] )
-  {
-    *v15 = (uint32_t)(uintptr_t)("Et");
-    v16 = __rdtsc();
-    v15[1] = v16;
-    a1[1] = (uint32_t)(uintptr_t)(v15 + 3);
-    return a1;
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16c9ae0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

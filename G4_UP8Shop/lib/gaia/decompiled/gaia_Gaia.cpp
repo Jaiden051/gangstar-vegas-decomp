@@ -2481,7 +2481,7 @@ LABEL_15:
       }
       else
       {
-        gaia::BaseServiceManager::GetCredentialString(v28);
+        gaia::BaseServiceManager::GetCredentialString(v28, (uint32_t *)(uintptr_t)(&a2));
         g4_std::string::append_str(a4, v28);
         g4_std::string::Destroy(v28);
       }
@@ -2498,7 +2498,7 @@ LABEL_15:
       }
       else
       {
-        gaia::BaseServiceManager::GetCredentialString(v29);
+        gaia::BaseServiceManager::GetCredentialString(v29, (uint32_t *)(uintptr_t)(&a2));
         g4_std::string::append_str(a4, v29);
         g4_std::string::Destroy(v29);
       }

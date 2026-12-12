@@ -5692,7 +5692,7 @@ void gameswf::render_handler_glitch::setTargetImpl(gameswf::render_handler_glitc
   }
   else
   {
-    (*(void (**)(int *))(**((uint32_t **)self + 90) + 116))(&v49);
+    (*(void (**)(int *, int))(**((uint32_t **)self + 90) + 116))(&v49, (int)(uintptr_t)(*((uint32_t **)self + 90)));
     v24 = v49;
     if ( v49 != 0 && __sync_fetch_and_add((volatile int32_t *)(v49 + 4), 0xFFFFFFFF) == 1 )
     {

@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_io2.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_ccd8a0(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: glf::io2::Device::Clone  (binary VA: 0xc71bb0)
 // Original: glf::io2::Device::Clone
@@ -1176,25 +1181,8 @@ glf::io2::Device::Self * glf::io2::FilePosix::CheckLastError(glf::io2::FilePosix
 // ----------------------------------------------------------------------------
 glf::io2::File::Self * glf::io2::File::GetAbsolutePath(glf::io2::File::Self *self, const glf::fs2::Path::Self **a2)
 {
-  char *Filename;
-  typedef uint8_t _g4_t_v4[4];
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v4)) > _g4_s0 ? (8u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-
-  Filename = glf::io2::FileDevice::GetFilename((glf::io2::FileDevice::Self *)a2);
-  g4_std::string::construct_copy(v4, Filename);
-  v5 = 0;
-  glf::fs2::Path::Init((glf::fs2::Path::Self *)v4);
-  glf::fs2::FileSystem::Canonical(self, a2[12], (glf::fs2::Path::Self *)v4);
-  glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v4);
-  return self;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (glf::io2::File::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_ccd8a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

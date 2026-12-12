@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpWorldCo.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_175ed80(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkpWorldConstraintUtil::addConstraint  (binary VA: 0x175e030)
 // Original: hkpWorldConstraintUtil::addConstraint
@@ -947,116 +952,8 @@ int hkpWorldConstraintUtil::findLastModifier(hkpWorldConstraintUtil::Self *self)
 // ----------------------------------------------------------------------------
 hkpConstraintOwner::Self * hkpWorldConstraintUtil::addModifier(hkpConstraintOwner::Self **self, hkpConstraintInstance::Self *a2, hkpConstraintOwner::Self *a3, hkpModifierConstraintAtom::Self *a4, __m128i a5, int a6, hkpConstraintOwner::Self *a7, int a8)
 {
-  int LastModifier;
-  int v10;
-  hkpConstraintOwner::Self *result;
-  int32_t v12;
-  uint16_t *v13;
-  int16_t v14;
-  int v15;
-  uint16_t v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  int v36;
-  uint16_t v37;
-  hkpConstraintOwner::Self *v38;
-  uint8_t v39;
-
-  G4_VCALL<void>(a2, 32, v19, v20, v21, v22, v23, a3, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36);
-  LastModifier = hkpWorldConstraintUtil::findLastModifier((hkpWorldConstraintUtil::Self *)self);
-  v38 = *(self + 12);
-  if ( *(uint16_t *)a2 == 33 && LastModifier != 0 )
-  {
-    *((uint32_t *)a2 + 5) = *(uint32_t *)(LastModifier + 20);
-    *((uint16_t *)a2 + 9) = *(uint16_t *)(LastModifier + 18);
-    *(uint32_t *)(LastModifier + 20) = (uint32_t)(uintptr_t)(a2);
-    *(uint16_t *)(LastModifier + 18) = *((uint16_t *)a2 + 8);
-    goto LABEL_19;
-  }
-  v10 = (int)(uintptr_t)(*(self + 4));
-  if ( v10 != 0 && *(uint16_t *)v10 == 34 )
-  {
-    *((uint32_t *)a2 + 5) = *(uint32_t *)(v10 + 20);
-    *((uint16_t *)a2 + 9) = *((uint16_t *)*(self + 4) + 9);
-    *((uint32_t *)*(self + 4) + 5) = (uint32_t)(uintptr_t)(a2);
-    *((uint16_t *)*(self + 4) + 9) = *((uint16_t *)a2 + 8);
-LABEL_19:
-    result = v38;
-    if ( v38 == nullptr )
-      return result;
-    goto LABEL_6;
-  }
-  *(self + 4) = (hkpConstraintOwner::Self *)(a2);
-  if ( v38 == nullptr )
-  {
-    v18 = (int)(uintptr_t)(*(self + 3));
-    a8 = 0;
-    G4_VCALL<void>(v18, 24, &a5);
-    *((uint32_t *)a2 + 5) = a6;
-    result = a7;
-    *((uint16_t *)a2 + 9) = (uint16_t)(uintptr_t)a7;
-    return result;
-  }
-  *((uint32_t *)a2 + 5) = *((uint32_t *)v38 + 3);
-  *((uint16_t *)a2 + 9) = *((uint16_t *)v38 + 8);
-  *((uint32_t *)v38 + 3) = (uint32_t)(uintptr_t)(a2);
-  *((uint16_t *)v38 + 8) = *((uint16_t *)a2 + 8);
-LABEL_6:
-  a5 = g4_to_m128i(0);
-  LOBYTE(a4) = 0;
-  v39 = hkpModifierConstraintAtom::addModifierDataToConstraintInfo(a2, &a5, &a4);
-  result = *(self + 12);
-  if ( result != nullptr )
-  {
-    v12 =g4_m128_lane<int32_t>(a5, 0);
-    if ( *((uint32_t *)a2 + 2) >=g4_m128_lane<int32_t>(a5, 0) )
-      v12 = *((uint32_t *)a2 + 2);
-    if ( v12 <g4_m128_lane<int32_t>(a5, 1) )
-      v12 =g4_m128_lane<int32_t>(a5, 1);
-    *((uint32_t *)a2 + 3) +=g4_m128_lane<int32_t>(a5, 1);
-    *((uint32_t *)a2 + 2) = v12;
-    *((uint32_t *)a2 + 4) +=g4_m128_lane<int32_t>(a5, 2);
-    *((uint32_t *)a2 + 5) +=g4_m128_lane<int32_t>(a5, 3);
-    v13 = (uint16_t *)(*(self + 12));
-    v37 =g4_m128_lane<int16_t>(a5, 6) + v13[12];
-    v14 =g4_m128_lane<int16_t>(a5, 2) + v13[10];
-    v13[11] +=g4_m128_lane<int16_t>(a5, 4);
-    result = (hkpConstraintOwner::Self *)v37;
-    v13[10] = v14;
-    v13[12] = v37;
-    v15 = *((uint32_t *)a2 + 2);
-    if ( *((uint16_t *)*(self + 12) + 10) >= v15 )
-      v15 = *((uint16_t *)*(self + 12) + 10);
-    *((uint32_t *)a2 + 2) = v15;
-  }
-  LOBYTE(a4) = (uint8_t)(uintptr_t)a4 & (*((uint8_t *)*(self + 5) + 206) | *((uint8_t *)*(self + 6) + 206));
-  v16 = hkpResponseModifier::tableOfAdditionalSchemaSizes[(uint8_t)(uintptr_t)a4 & 7];
-  *((uint32_t *)a2 + 3) -= v16;
-  *((uint16_t *)*(self + 12) + 10) -= v16;
-  v17 = (int)(uintptr_t)(*(self + 12));
-  if ( v17 != 0 )
-  {
-    result = (hkpConstraintOwner::Self *)v39;
-    *(uint8_t *)(v17 + 18) |= v39;
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (hkpConstraintOwner::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_175ed80)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

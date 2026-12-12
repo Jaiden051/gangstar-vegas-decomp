@@ -342,7 +342,7 @@ int gaia::Pandora::GetServerTimeStamp(gaia::Pandora::Self *self, int *a2, gaia::
     }
     else
     {
-      (*(void (**)(int *))(*(uint32_t *)self + 32))(v11);
+      (*(void (**)(int *, int))(*(uint32_t *)self + 32))(v11, (int)(uintptr_t)((uint32_t *)self));
       *a2 = gaia::Pandora::ConvertTimeStringToSec((int)(uintptr_t)(self), v11);
       g4_std::string::Destroy(v11);
     }

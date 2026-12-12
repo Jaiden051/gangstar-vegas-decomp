@@ -286,7 +286,7 @@ void sub_C012C0(int a1, int a2, uint32_t *a3)
     {
       sub_9DA470(a2, 1);
       v17 = *(uint32_t *)(a2 + 3908);
-      sub_C17BB0(v20);
+      sub_C17BB0((uint32_t *)(uintptr_t)(v20), (uint32_t *)(uintptr_t)(a2));
       sub_9D9CA0(a2, v20, v17, 1044975579, 0);
     }
   }

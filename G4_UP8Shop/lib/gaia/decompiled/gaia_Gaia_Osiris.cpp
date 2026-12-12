@@ -13105,7 +13105,7 @@ int gaia::Gaia_Osiris::ListAchievements(gaia::Gaia::Self *a1, int a2, int a3, in
     if ( InitializationAndLoginStatus == 0 )
     {
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), (char *)&unk_1B15112, (int)(uintptr_t)(&v23));
-      gaia::BaseServiceManager::GetCredentialString(&v25);
+      gaia::BaseServiceManager::GetCredentialString(&v25, (uint32_t *)(uintptr_t)(&a4));
       g4_std::string::append_str(&v24, &v25);
       v12 = (void *)(v25 - 12);
       if ( (uint32_t *)(v25 - 12) != dword_213B808
@@ -13430,7 +13430,7 @@ int gaia::Gaia_Osiris::ViewFeed(gaia::Gaia::Self *a1, int a2, int a3, int a4, in
     if ( *(uint32_t *)(*a6 - 12) != 0 && g4_std::string::compare((int)(uintptr_t)(a6), "me") != 0 )
     {
       g4_std_compat::string_assign((int)(uintptr_t)(&v30), &unk_1B15112, 0);
-      gaia::BaseServiceManager::GetCredentialString(v31);
+      gaia::BaseServiceManager::GetCredentialString(v31, (uint32_t *)(uintptr_t)(&a5));
       g4_std::string::append_str(&v30, v31);
       g4_std::string::Destroy(v31);
       g4_std::string::append((int)(uintptr_t)(&v30), ":", 1u);
@@ -13935,7 +13935,7 @@ unsigned int gaia::Gaia_Osiris::MemberUpdateCustomFields(gaia::Gaia::Self *a1, u
     if ( result == 0 )
     {
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), (char *)&unk_1B15112, (int)(uintptr_t)(&v26));
-      gaia::BaseServiceManager::GetCredentialString(&v28);
+      gaia::BaseServiceManager::GetCredentialString(&v28, (uint32_t *)(uintptr_t)(&a5));
       g4_std::string::append_str(&v27, &v28);
       v12 = (void *)(v28 - 12);
       if ( (uint32_t *)(v28 - 12) != dword_213B808
@@ -15424,7 +15424,7 @@ unsigned int gaia::Gaia_Osiris::DeleteMemberFromGroup(gaia::Gaia::Self *a1, int 
     if ( result == 0 )
     {
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), (char *)&unk_1B15112, (int)(uintptr_t)(&v25));
-      gaia::BaseServiceManager::GetCredentialString(&v27);
+      gaia::BaseServiceManager::GetCredentialString(&v27, (uint32_t *)(uintptr_t)(&a4));
       g4_std::string::append_str(&v26, &v27);
       v11 = (void *)(v27 - 12);
       if ( (uint32_t *)(v27 - 12) != dword_213B808
@@ -15702,7 +15702,7 @@ int gaia::Gaia_Osiris::MembershipCheck(gaia::Gaia::Self *a1, int a2, int a3, uin
   if ( InitializationAndLoginStatus != 0 )
     return InitializationAndLoginStatus;
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), (char *)&unk_1B15112, (int)(uintptr_t)(&v26));
-  gaia::BaseServiceManager::GetCredentialString(&v28);
+  gaia::BaseServiceManager::GetCredentialString(&v28, (uint32_t *)(uintptr_t)(&a5));
   g4_std::string::append_str(&v27, &v28);
   v12 = (void *)(v28 - 12);
   if ( (uint32_t *)(v28 - 12) != dword_213B808
@@ -16830,7 +16830,7 @@ unsigned int gaia::Gaia_Osiris::AddMemberToGroup(gaia::Gaia::Self *a1, int a2, u
     if ( result == 0 )
     {
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), (char *)&unk_1B15112, (int)(uintptr_t)(&v25));
-      gaia::BaseServiceManager::GetCredentialString(&v27);
+      gaia::BaseServiceManager::GetCredentialString(&v27, (uint32_t *)(uintptr_t)(&a4));
       g4_std::string::append_str(&v26, &v27);
       v11 = (void *)(v27 - 12);
       if ( (uint32_t *)(v27 - 12) != dword_213B808
@@ -17602,7 +17602,7 @@ int gaia::Gaia_Osiris::GetProfile(gaia::Gaia::Self *a1, int a2, int a3, int a4, 
   if ( InitializationAndLoginStatus != 0 )
     return InitializationAndLoginStatus;
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), (char *)&unk_1B15112, (int)(uintptr_t)(&v24));
-  gaia::BaseServiceManager::GetCredentialString(&v26);
+  gaia::BaseServiceManager::GetCredentialString(&v26, (uint32_t *)(uintptr_t)(&a4));
   g4_std::string::append_str(&v25, &v26);
   v11 = (void *)(v26 - 12);
   if ( (uint32_t *)(v26 - 12) != dword_213B808
@@ -18706,7 +18706,7 @@ int gaia::Gaia_Osiris::Import(gaia::Gaia::Self *a1, int a2, int a3, int a4, uint
     if ( InitializationAndLoginStatus == 0 )
     {
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), (char *)&unk_1B15112, (int)(uintptr_t)(&v25));
-      gaia::BaseServiceManager::GetCredentialString(&v27);
+      gaia::BaseServiceManager::GetCredentialString(&v27, (uint32_t *)(uintptr_t)(&a4));
       g4_std::string::append_str(&v26, &v27);
       v13 = (void *)(v27 - 12);
       if ( (uint32_t *)(v27 - 12) != dword_213B808
@@ -18863,7 +18863,7 @@ int gaia::Gaia_Osiris::ImportFriends(gaia::Gaia::Self *a1, int a2, int a3, int a
     if ( InitializationAndLoginStatus == 0 )
     {
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), (char *)&unk_1B15112, (int)(uintptr_t)(&v25));
-      gaia::BaseServiceManager::GetCredentialString(&v27);
+      gaia::BaseServiceManager::GetCredentialString(&v27, (uint32_t *)(uintptr_t)(&a5));
       g4_std::string::append_str(&v26, &v27);
       v13 = (void *)(v27 - 12);
       if ( (uint32_t *)(v27 - 12) != dword_213B808
@@ -19021,7 +19021,7 @@ unsigned int gaia::Gaia_Osiris::ConnectionExists(gaia::Gaia::Self *a1, int a2, i
     if ( result == 0 )
     {
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), (char *)&unk_1B15112, (int)(uintptr_t)(&v25));
-      gaia::BaseServiceManager::GetCredentialString(&v27);
+      gaia::BaseServiceManager::GetCredentialString(&v27, (uint32_t *)(uintptr_t)(&a4));
       g4_std::string::append_str(&v26, &v27);
       v11 = (void *)(v27 - 12);
       if ( (uint32_t *)(v27 - 12) != dword_213B808
@@ -19166,7 +19166,7 @@ unsigned int gaia::Gaia_Osiris::DeleteConnection(gaia::Gaia::Self *a1, int a2, i
     if ( result == 0 )
     {
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), (char *)&unk_1B15112, (int)(uintptr_t)(&v25));
-      gaia::BaseServiceManager::GetCredentialString(&v27);
+      gaia::BaseServiceManager::GetCredentialString(&v27, (uint32_t *)(uintptr_t)(&a4));
       g4_std::string::append_str(&v26, &v27);
       v11 = (void *)(v27 - 12);
       if ( (uint32_t *)(v27 - 12) != dword_213B808

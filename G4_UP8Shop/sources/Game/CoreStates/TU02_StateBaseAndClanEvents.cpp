@@ -916,7 +916,7 @@ void sub_54F970(int a1, Json::Value::Self *a2)
   Json::Value::Destroy((Json::Value::Self *)v20);
   Json::Value::Construct((Json::Value::Self *)v18, (const char *)&unk_1B15112);
   Json::Value::get((Json::Value::Self *)v19, (const char *)a2, (const Json::Value::Self *)"gameVersion");
-  Json::Value::asString((Json::Value::Self *)v10);
+  Json::Value::asString((Json::Value::Self *)v10, (int)(uintptr_t)(v19));
   g4_std::string::assign_str(a1 + 68, v10);
   g4_std::string::Destroy(v10);
   Json::Value::Destroy((Json::Value::Self *)v19);
@@ -6517,7 +6517,7 @@ int sub_5568D0(int a1, int a2, iap::StoreItemLegacy::Self *a3)
     BillingMethod = (const char *)iap::StoreItemLegacy::GetBillingMethod(a3, 0);
     if ( BillingMethod != nullptr )
     {
-      iap::BillingMethod::GetExtendedField((iap::BillingMethod::Self *)((char *)v6 + 1), BillingMethod);
+      iap::BillingMethod::GetExtendedField((iap::BillingMethod::Self *)((char *)v6 + 1), BillingMethod, const_cast<char *>("content_id"));
       v4 = (int)(uintptr_t)(glwebtools::CustomArgument::ToString((glwebtools::CustomArgument::Self *)((char *)v6 + 1)));
       g4_std::string::assign_str(a1, v4);
       g4_std::string::Destroy((char *)v6 + 1);
@@ -10355,7 +10355,7 @@ int sub_55BB10(int a1, char *a2)
 
   Json::Value::Construct((Json::Value::Self *)v5, (const char *)&unk_1B15112);
   Json::Value::get((Json::Value::Self *)v6, a2, (const Json::Value::Self *)"status");
-  Json::Value::asString((Json::Value::Self *)&v4);
+  Json::Value::asString((Json::Value::Self *)&v4, (int)(uintptr_t)(v6));
   Json::Value::Destroy((Json::Value::Self *)v6);
   v2 = 0;
   Json::Value::Destroy((Json::Value::Self *)v5);
@@ -15506,7 +15506,7 @@ LABEL_6:
     ++v2;
   }
   BillingMethod = (const char *)iap::StoreItemLegacy::GetBillingMethod(v5, 0);
-  iap::BillingMethod::GetExtendedField((iap::BillingMethod::Self *)v10, BillingMethod);
+  iap::BillingMethod::GetExtendedField((iap::BillingMethod::Self *)v10, BillingMethod, const_cast<char *>("content_id"));
   v7 = (int)(uintptr_t)(glwebtools::CustomArgument::ToString((glwebtools::CustomArgument::Self *)v10));
   g4_std::string::construct_copy(v9, v7);
   g4_std::string::Destroy(v10);
@@ -17872,7 +17872,7 @@ LABEL_4:
     v12 = (const char *)iap::StoreItemLegacy::GetBillingMethod(v7, 0);
     if ( v12 != nullptr )
     {
-      iap::BillingMethod::GetExtendedField((iap::BillingMethod::Self *)v31, v12);
+      iap::BillingMethod::GetExtendedField((iap::BillingMethod::Self *)v31, v12, const_cast<char *>("content_id"));
       v13 = (int)(uintptr_t)(glwebtools::CustomArgument::ToString((glwebtools::CustomArgument::Self *)v31));
       g4_std::string::assign_str(&v28, v13);
       g4_std::string::Destroy(v31);
@@ -24592,7 +24592,7 @@ char * sub_56F1F0(gaia::GaiaRequest::Self *a1)
             {
               gaia::GaiaRequest::Construct((gaia::GaiaRequest::Self *)v124);
               sub_1937EB0(v129, 58, 0);
-              sub_193A770(v80);
+              sub_193A770((uint32_t *)(uintptr_t)(v80), (uint32_t *)(uintptr_t)(v129), 0, (unsigned int)(uintptr_t)(v61));
               CredentialFromString = gaia::BaseServiceManager::GetCredentialFromString(v80);
               g4_std::string::Destroy(v80);
               sub_193A770(v81);
@@ -28281,7 +28281,7 @@ void sub_575780(uint32_t *a1, int a2)
     BillingMethod = (const char *)iap::StoreItemLegacy::GetBillingMethod(v4, 0);
     if ( BillingMethod != nullptr )
     {
-      iap::BillingMethod::GetExtendedField((iap::BillingMethod::Self *)&v9, BillingMethod);
+      iap::BillingMethod::GetExtendedField((iap::BillingMethod::Self *)&v9, BillingMethod, const_cast<char *>("content_id"));
       g4_std::string::Destroy(&v9);
     }
     ++v3;
@@ -28499,7 +28499,7 @@ int sub_5758C0(long double a1, int a2, int a3)
     BillingMethod = (const char *)iap::StoreItemLegacy::GetBillingMethod(v7, 0);
     if ( BillingMethod != nullptr )
     {
-      iap::BillingMethod::GetExtendedField((iap::BillingMethod::Self *)&v70, BillingMethod);
+      iap::BillingMethod::GetExtendedField((iap::BillingMethod::Self *)&v70, BillingMethod, const_cast<char *>("content_id"));
       g4_std::string::Destroy(&v70);
     }
     ++v5;
@@ -40642,7 +40642,7 @@ int sub_587CC0(long double a1, int a2)
         iap::StoreItemLegacy::GetAmount(v5);
         iap::StoreItemLegacy::GetSubType(v5);
         BillingMethod = (const char *)iap::StoreItemLegacy::GetBillingMethod(v5, 0);
-        iap::BillingMethod::GetExtendedField((iap::BillingMethod::Self *)v86, BillingMethod);
+        iap::BillingMethod::GetExtendedField((iap::BillingMethod::Self *)v86, BillingMethod, const_cast<char *>("content_id"));
         v8 = (int)(uintptr_t)(glwebtools::CustomArgument::ToString((glwebtools::CustomArgument::Self *)v86));
         g4_std::string::assign_str(&v84, v8);
         g4_std::string::Destroy(v86);
@@ -40653,13 +40653,13 @@ int sub_587CC0(long double a1, int a2)
       }
       else
       {
-        iap::TransactionInfoLegacy::GetExtendedField((iap::TransactionInfoLegacy::Self *)v87, v90);
+        iap::TransactionInfoLegacy::GetExtendedField((iap::TransactionInfoLegacy::Self *)v87, v90, const_cast<char *>("item_id"));
         v30 = (int)(uintptr_t)(glwebtools::CustomArgument::ToString((glwebtools::CustomArgument::Self *)v87));
         g4_std::string::assign_str(&v84, v30);
         g4_std::string::Destroy(v87);
         if ( g4_std::string::compare((int)(uintptr_t)(&v84), (char *)&unk_1B15112) == 0 )
         {
-          iap::TransactionInfoLegacy::GetExtendedField((iap::TransactionInfoLegacy::Self *)v88, v90);
+          iap::TransactionInfoLegacy::GetExtendedField((iap::TransactionInfoLegacy::Self *)v88, v90, const_cast<char *>("content_id"));
           v39 = (int)(uintptr_t)(glwebtools::CustomArgument::ToString((glwebtools::CustomArgument::Self *)v88));
           g4_std::string::assign_str(&v84, v39);
           g4_std::string::Destroy(v88);
@@ -44008,8 +44008,7 @@ LABEL_8:
   v39 = g4_std::opEq_35f83b(v68, &unk_20D4060);
   if ( v59 != nullptr && oi::ItemPriceArray::Size(v59) != 0 )
   {
-    oi::ItemPriceArray::GetPrice(v59, 0);
-    v36 = (int)(double)a3;
+    v36 = (int)(double)oi::ItemPriceArray::GetPrice(v59, 0);
   }
   else
   {
@@ -44092,7 +44091,7 @@ LABEL_8:
         if ( *(uint32_t *)(v70[0] - 12) != 0 )
         {
           g4_std::string::construct_copy(v98, v70);
-          sub_A44A10(v99);
+          sub_A44A10((int)(uintptr_t)(v99), (uint32_t *)(uintptr_t)(v98));
           g4_std::string::assign_str(v70, v99);
           g4_std::string::Destroy(v99);
           g4_std::string::Destroy(v98);
@@ -44100,7 +44099,7 @@ LABEL_8:
         if ( *(uint32_t *)(v71[0] - 12) != 0 )
         {
           g4_std::string::construct_copy(v96, v71);
-          sub_A44A10(v97);
+          sub_A44A10((int)(uintptr_t)(v97), (uint32_t *)(uintptr_t)(v96));
           g4_std::string::assign_str(v71, v97);
           g4_std::string::Destroy(v97);
           g4_std::string::Destroy(v96);
@@ -45829,7 +45828,7 @@ int sub_5912B0(int a1, int a2)
           G4_VCALL<void>(v4, 12);
       }
     }
-    sub_8F5CD0(&v31);
+    sub_8F5CD0(&v31, (int)(uintptr_t)(v28));
     sub_C05120(v31, 0);
     v6 = v32;
     if ( v32 != nullptr )
@@ -45925,7 +45924,7 @@ LABEL_13:
       }
       else if ( v28 != 0 )
       {
-        sub_8F5CD0(&v33);
+        sub_8F5CD0(&v33, (int)(uintptr_t)(v28));
         sub_C049B0(v33, v10);
         v18 = v34;
         if ( v34 != nullptr )
@@ -45939,7 +45938,7 @@ LABEL_13:
               G4_VCALL<void>(v18, 12);
           }
         }
-        sub_8F5CD0(&v35);
+        sub_8F5CD0(&v35, (int)(uintptr_t)(v28));
         sub_C05120(v35, 0);
         v19 = v36;
         if ( v36 != nullptr )
@@ -50226,7 +50225,7 @@ LABEL_441:
               while ( (unsigned int)(uintptr_t)(v348) < -858993459 * ((v762 - s) >> 2) );
               v1 = v338;
             }
-            sub_19398F0(&v399);
+            sub_19398F0((uint32_t *)(uintptr_t)(&v399), (const void **)(uintptr_t)(&v663));
             sub_19393F0(&v399);
             g4_std::string::construct_from_cstr((int)(uintptr_t)(&v430), "_shared_profile", (int)(uintptr_t)(&v403));
             sub_59E340((uint32_t *)v431, (char *)"credential,", (uint32_t *)&v430);
@@ -51699,7 +51698,7 @@ LABEL_166:
         {
 
           Json::Value::asString((Json::Value::Self *)v462, (int)(uintptr_t)(Json::Value::opIndex(v10, "eventId")));
-          sub_59E340(v463);
+          sub_59E340(v463, const_cast<char *>("_event_"), (uint32_t *)(uintptr_t)(v462));
           g4_std::opAdd_35f83b(v464);
 
           Json::Value::asString((Json::Value::Self *)v461, (int)(uintptr_t)(Json::Value::opIndex(v10, "clanId")));

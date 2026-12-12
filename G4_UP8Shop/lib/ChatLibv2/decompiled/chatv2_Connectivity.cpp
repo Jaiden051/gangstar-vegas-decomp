@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "chatv2_Connectivity.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_1262020(void);
+}
+
 int g4_asio_create_stream_socket_tcp(uint32_t a1);
 void g4_asio_resolver_basic_io_object_construct(void *self, void *io_svc);
 pthread_mutex_t *g4_asio_epoll_deregister_descriptor(void *self, int fd, void *a3, bool a4);
@@ -4464,155 +4469,8 @@ void chatv2::Connectivity::TCPClient::Construct(int a1, int a2, boost::asio::io_
 // ----------------------------------------------------------------------------
 void chatv2::Connectivity::TCPClient::Construct(int a1, int a2, boost::asio::io_service *a3, int a4, volatile int32_t *a5, int a6, int a7, int a8, volatile int32_t *a9, int a10, int a11, chatv2::Connectivity::SimpleSocket::Self *a12, volatile int32_t *a13)
 {
-  int v13;
-  int v14;
-  int v15;
-  uint8_t *v16;
-  chatv2::Connectivity::SimpleSocket::Self *v17;
-  chatv2::Connectivity::SimpleSocket::Self *v18;
-  volatile int32_t *v19;
-  chatv2::Connectivity::SimpleSocket::Self *v20;
-  volatile int32_t *v21;
-  char *v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  int v36;
-  chatv2::Connectivity::SimpleSocket::Self *v37;
-
-  chatv2::Connectivity::IClient::Construct((uint32_t *)a1, a2);
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20927C8);
-  *(uint32_t *)(a1 + 116) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 120) = (uint32_t)(uintptr_t)(&dword_213B814);
-  g4_asio_resolver_basic_io_object_construct(
-    (void *)(a1 + 132),
-    a3);
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 144) = (uint32_t)(uintptr_t)(&off_20AB2C8);
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint32_t *)(a1 + 168) = 0;
-  sub_1903A70(a1 + 172);
-  *(uint32_t *)(a1 + 176) = -1;
-  *(uint32_t *)(a1 + 144) = ((uint32_t)(uintptr_t)&off_20928A8);
-  *(uint32_t *)(a1 + 180) = 0;
-  *(uint32_t *)(a1 + 184) = 0;
-  *(uint32_t *)(a1 + 188) = 0;
-  sub_125E1C0((char *)(a1 + 180), 128);
-  v13 = *(uint32_t *)(a1 + 180);
-  *(uint32_t *)(a1 + 148) = v13;
-  *(uint32_t *)(a1 + 152) = v13;
-  *(uint32_t *)(a1 + 156) = v13;
-  *(uint32_t *)(a1 + 164) = v13;
-  *(uint32_t *)(a1 + 160) = v13;
-  *(uint32_t *)(a1 + 168) = v13 + 128;
-  sub_1900810(a1 + 236);
-  *(uint32_t *)(a1 + 348) = 0;
-  *(uint32_t *)(a1 + 236) = (uint32_t)(uintptr_t)(&off_20AA2C0);
-  *(uint8_t *)(a1 + 352) = 0;
-  *(uint8_t *)(a1 + 353) = 0;
-  *(uint32_t *)(a1 + 356) = 0;
-  *(uint32_t *)(a1 + 360) = 0;
-  *(uint32_t *)(a1 + 192) = (uint32_t)(uintptr_t)(&off_20AAE6C);
-  *(uint32_t *)(a1 + 364) = 0;
-  *(uint32_t *)(a1 + 368) = 0;
-  *(uint32_t *)((char *)*(&off_20AAE6C - 3) + a1 + 192) = (uint32_t)(uintptr_t)(&off_20AAE80);
-  sub_19119D0(*(uint32_t *)(*(uint32_t *)(a1 + 192) - 12) + a1 + 192, 0);
-  *(uint32_t *)(a1 + 200) = 0;
-  *(uint32_t *)(a1 + 204) = 0;
-  *(uint32_t *)(a1 + 208) = 0;
-  *(uint32_t *)(a1 + 212) = 0;
-  *(uint32_t *)(a1 + 216) = 0;
-  *(uint32_t *)(a1 + 220) = 0;
-  *(uint32_t *)(a1 + 236) = (uint32_t)(uintptr_t)(&off_20AAEC0);
-  *(uint32_t *)(a1 + 192) = (uint32_t)(uintptr_t)(&off_20AAEAC);
-  *(uint32_t *)(a1 + 196) = (uint32_t)(uintptr_t)(&off_20AB2C8);
-  sub_1903A70(a1 + 224);
-  *(uint32_t *)(a1 + 232) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 228) = 16;
-  *(uint32_t *)(a1 + 196) = (uint32_t)(uintptr_t)(&off_20AADA8);
-  sub_19119D0(a1 + 236, a1 + 196);
-  *(uint32_t *)(a1 + 372) = 0;
-  *(uint32_t *)(a1 + 376) = 0;
-  *(uint32_t *)(a1 + 380) = 0;
-  v22 = (char *)opNew(0x800u);
-  *(uint32_t *)(a1 + 372) = (uint32_t)(uintptr_t)(v22);
-  *(uint32_t *)(a1 + 380) = (uint32_t)(uintptr_t)(v22 + 2048);
-  *(uint32_t *)(a1 + 376) = (uint32_t)(uintptr_t)(v22);
-  memset(v22, 0, 0x800u);
-  *(uint32_t *)(a1 + 376) = *(uint32_t *)(a1 + 380);
-  v14 = opNew(0x2Cu);
-  *(uint32_t *)(v14 + 4) = 1;
-  *(uint32_t *)(v14 + 8) = 1;
-  *(uint32_t *)v14 = ((uint32_t)(uintptr_t)&off_2092808);
-  v15 = *(uint32_t *)v14;
-  *(uint32_t *)(v14 + 12) = 0;
-  *(uint8_t *)(v14 + 16) = 0;
-  v16 = (uint8_t *)(*(int (**)(int, int, int, int, int, int, int, int (**)(int), int, int, int, int, uint32_t, int, int, int, int, int, int, int))(v15 + 20))(
-                   v14,
-                   v23,
-                   v24,
-                   v25,
-                   v26,
-                   a1 + 196,
-                   a1 + 236,
-                   (int (**)(int))(uintptr_t)(&off_20AB2C8),
-                   v27,
-                   v28,
-                   v29,
-                   v30,
-                   0,
-                   v14,
-                   v31,
-                   v32,
-                   v33,
-                   v34,
-                   v35,
-                   v36);
-  v17 = (chatv2::Connectivity::SimpleSocket::Self *)(v16 + 4);
-  if ( v16 != (uint8_t *)-4 )
-  {
-    chatv2::Connectivity::SimpleSocket::Construct(v17, a3);
-    v17 = (chatv2::Connectivity::SimpleSocket::Self *)(v16 + 4);
-  }
-  *v16 = 1;
-  v37 = v17;
-  a5 = a9;
-  if ( a9 != nullptr )
-    __sync_add_and_fetch(a9 + 1, 1);
-  boost::detail::shared_count::Destroy(&a9);
-  v18 = v37;
-  v19 = nullptr;
-  a12 = v37;
-  a13 = a5;
-  if ( a5 != nullptr )
-  {
-    __sync_add_and_fetch(a5 + 1, 1);
-    v18 = a12;
-    v19 = a13;
-  }
-  v20 = *(chatv2::Connectivity::SimpleSocket::Self **)(a1 + 124);
-  *(uint32_t *)(a1 + 124) = (uint32_t)(uintptr_t)(v18);
-  a12 = v20;
-  v21 = *(volatile int32_t **)(a1 + 128);
-  *(uint32_t *)(a1 + 128) = (uint32_t)(uintptr_t)(v19);
-  a13 = v21;
-  boost::detail::shared_count::Destroy(&a13);
-  boost::detail::shared_count::Destroy(&a5);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1262020)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpPointTo.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_17227f0(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkpPointToPlaneConstraintData::Atoms::staticClass  (binary VA: 0x17161f0)
 // Original: hkpPointToPlaneConstraintData::Atoms::staticClass
@@ -707,133 +712,8 @@ const hkTransformf::Self * hkpPointToPathConstraintData::calcPivot(hkpPointToPat
 // ----------------------------------------------------------------------------
 int hkpPointToPathConstraintData::setInWorldSpace(hkpPointToPathConstraintData::Self *self, const hkTransformf::Self *a2, const hkTransformf::Self *a3, const hkVector4f::Self *a4, hkpParametricCurve::Self *a5, const hkTransformf::Self *a6, int a7, float a8, float a9, float a10, int a11, float a12, float a13, float a14, int a15, char a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37, int a38, int a39, int a40, int a41, int a42, int a43, int a44, int a45, int a46, int a47, float a48, float a49, float a50, int a51, float a52, float a53, float a54, int a55, float a56, float a57, float a58, int a59, const hkVector4f::Self *a60, hkpParametricCurve::Self *a61, const hkTransformf::Self *a62, int a63)
 {
-  hkpPointToPathConstraintData::Self *v63;
-  int v64;
-  int v65;
-  int32_t v66; // kr00_4
-  int32_t v67;
-  int32_t v68; // ett
-  int v69;
-  float v70; // xmm0_4
-  float v71; // xmm4_4
-  float v72; // xmm3_4
-  int result;
-  int v74;
-  int32_t v75; // kr04_4
-  float v80;
-  typedef float _g4_t_v76[2];
-  typedef float _g4_t_v77;
-  typedef float _g4_t_v78;
-  typedef float _g4_t_v79[35];
-  enum : size_t {
-    _g4_s0 = 320u,
-    _g4_s1 = (0u + sizeof(_g4_t_v76)) > _g4_s0 ? (0u + sizeof(_g4_t_v76)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v77)) > _g4_s1 ? (8u + sizeof(_g4_t_v77)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v78)) > _g4_s2 ? (12u + sizeof(_g4_t_v78)) : _g4_s2,
-    _g4_s4 = (112u + sizeof(_g4_t_v79)) > _g4_s3 ? (112u + sizeof(_g4_t_v79)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v76 &v76 = *reinterpret_cast<_g4_t_v76 *>(_g4_sf + 0u);
-  _g4_t_v77 &v77 = *reinterpret_cast<_g4_t_v77 *>(_g4_sf + 8u);
-  _g4_t_v78 &v78 = *reinterpret_cast<_g4_t_v78 *>(_g4_sf + 12u);
-  _g4_t_v79 &v79 = *reinterpret_cast<_g4_t_v79 *>(_g4_sf + 112u);
-
-  v63 = self;
-  if ( a5 != nullptr && *((uint16_t *)a5 + 3) != 0 )
-  {
-    do
-    {
-      v75 = *((uint32_t *)a5 + 1);
-      HIWORD(v74) = HIWORD(v75);
-      LOWORD(v74) = 0;
-    }
-    while ( v75 != __sync_val_compare_and_swap(
-                     (volatile int32_t *)a5 + 1,
-                     v75,
-                     v74 | (uint16_t)(v75 + 1)) );
-  }
-  v64 = *((uint32_t *)self + 8);
-  if ( v64 != 0 && *(uint16_t *)(v64 + 6) != 0 )
-  {
-    do
-    {
-      v66 = *(uint32_t *)(v64 + 4);
-      HIWORD(v65) = HIWORD(v66);
-      LOWORD(v65) = 0;
-      v67 = v65 | (uint16_t)(v66 - 1);
-      v68 = v66;
-    }
-    while ( v68 != __sync_val_compare_and_swap((volatile int32_t *)(v64 + 4), v68, v67) );
-    v63 = self;
-    if ( (uint16_t)v67 == 0 )
-      G4_VCALL<void>(v64, 16);
-  }
-  *((uint32_t *)v63 + 8) = (uint32_t)(uintptr_t)(a5);
-  *((uint32_t *)v63 + 28) = *(uint32_t *)a6;
-  *((uint32_t *)v63 + 29) = *((uint32_t *)a6 + 1);
-  *((uint32_t *)v63 + 30) = *((uint32_t *)a6 + 2);
-  *((uint32_t *)v63 + 31) = *((uint32_t *)a6 + 3);
-  *((uint32_t *)v63 + 32) = *((uint32_t *)a6 + 4);
-  *((uint32_t *)v63 + 33) = *((uint32_t *)a6 + 5);
-  *((uint32_t *)v63 + 34) = *((uint32_t *)a6 + 6);
-  *((uint32_t *)v63 + 35) = *((uint32_t *)a6 + 7);
-  *((uint32_t *)v63 + 36) = *((uint32_t *)a6 + 8);
-  *((uint32_t *)v63 + 37) = *((uint32_t *)a6 + 9);
-  *((uint32_t *)v63 + 38) = *((uint32_t *)a6 + 10);
-  *((uint32_t *)v63 + 39) = *((uint32_t *)a6 + 11);
-  *((uint32_t *)v63 + 40) = *((uint32_t *)a6 + 12);
-  *((uint32_t *)v63 + 41) = *((uint32_t *)a6 + 13);
-  *((uint32_t *)v63 + 42) = *((uint32_t *)a6 + 14);
-  *((uint32_t *)v63 + 43) = *((uint32_t *)a6 + 15);
-  hkTransformf::setMul((hkTransformf::Self *)v79, a3, a6);
-  v69 = *((uint32_t *)v63 + 8);
-  v70 = *(float *)a4 - v79[12];
-  v71 = *((float *)a4 + 1) - v79[13];
-  v72 = *((float *)a4 + 2) - v79[14];
-  v76[1] = (float)((float)(v79[4] * v70) + (float)(v79[5] * v71)) + (float)(v79[6] * v72);
-  v77 = (float)((float)(v70 * v79[8]) + (float)(v71 * v79[9])) + (float)(v79[10] * v72);
-  v76[0] = (float)((float)(v79[0] * v70) + (float)(v79[1] * v71)) + (float)(v72 * v79[2]);
-  v78 = v77;
-  v80 = ((long double (*)(int, uint32_t, float *, float *))*(uint32_t *)(*(uint32_t *)v69 + 24))(v69, 0, v76, v76);
-  (*(void (**)(uint32_t, uint32_t, float *))(**((uint32_t **)v63 + 8) + 28))(*((uint32_t *)v63 + 8), LODWORD(v80), &a8);
-  (*(void (**)(uint32_t, uint32_t, float *))(**((uint32_t **)v63 + 8) + 44))(*((uint32_t *)v63 + 8), LODWORD(v80), &a12);
-  a59 = 0;
-  a48 = a8;
-  a49 = a9;
-  a50 = a10;
-  a51 = a11;
-  a52 = a12;
-  a53 = a13;
-  a54 = a14;
-  a55 = a15;
-  a60 = a4;
-  a56 = (float)(a9 * a14) - (float)(a10 * a13);
-  a61 = a5;
-  a57 = (float)(a10 * a12) - (float)(a14 * a8);
-  a58 = (float)(a8 * a13) - (float)(a12 * a9);
-  a62 = a6;
-  a63 = a7;
-  hkTransformf::setMul((hkTransformf::Self *)&a16, a6, (const hkTransformf::Self *)&a48);
-  hkTransformf::setMul((hkTransformf::Self *)&a48, a3, (const hkTransformf::Self *)&a16);
-  hkTransformf::setMulInverseMul(a3, (const hkTransformf::Self *)&a48, (const hkTransformf::Self *)&a48);
-  *((uint32_t *)v63 + 12) = a32;
-  *((uint32_t *)v63 + 13) = a33;
-  *((uint32_t *)v63 + 14) = a34;
-  *((uint32_t *)v63 + 15) = a35;
-  *((uint32_t *)v63 + 16) = a36;
-  *((uint32_t *)v63 + 17) = a37;
-  *((uint32_t *)v63 + 18) = a38;
-  *((uint32_t *)v63 + 19) = a39;
-  *((uint32_t *)v63 + 20) = a40;
-  *((uint32_t *)v63 + 21) = a41;
-  *((uint32_t *)v63 + 22) = a42;
-  *((uint32_t *)v63 + 23) = a43;
-  *((uint32_t *)v63 + 24) = a44;
-  *((uint32_t *)v63 + 25) = a45;
-  *((uint32_t *)v63 + 26) = a46;
-  result = a47;
-  *((uint32_t *)v63 + 27) = a47;
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_17227f0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------

@@ -2674,7 +2674,7 @@ g4_m128_raw(v11) = *((unsigned int *)v5 + 26);
             v49 = v4;
             v47 = v13 - (float)v58;
             v51 = v12 - (float)v54;
-            (*(void (**)(char *))(*(uint32_t *)v5 + 92))(v61);
+            (*(void (**)(char *, int))(*(uint32_t *)v5 + 92))(v61, (int)(uintptr_t)((uint32_t *)v5));
             if ( v61[0] != 0 )
             {
               v41 = v49;

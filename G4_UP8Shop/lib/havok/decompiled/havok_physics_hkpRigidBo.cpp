@@ -1,6 +1,17 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpRigidBo.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_175d2b0(void);
+void g4r_175d560(void);
+}
+
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_175ba00(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkpRigidBody::staticClass  (binary VA: 0x172db40)
 // Original: hkpRigidBody::staticClass
@@ -152,54 +163,8 @@ void hkpRigidBody::Destroy_ea175b9a0(hkpRigidBody::Self *self)
 // ----------------------------------------------------------------------------
 int hkpRigidBody::updateCachedShapeInfo(hkpRigidBody::Self *self, const hkpShape::Self *a2, hkVector4f::Self *a3, float a4, float a5, float a6, float a7)
 {
-  int result;
-  float v8; // xmm6_4
-  float v9; // xmm4_4
-  float v10; // xmm2_4
-  __m128i v11;
-  float v12; // xmm2_4
-  float v13; // xmm1_4
-  float retaddr;
-  typedef int _g4_t_v14;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v14)) > _g4_s0 ? (0u + sizeof(_g4_t_v14)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-
-  *(float *)&result = COERCE_FLOAT(
-                        G4_VCALL<int>(a2, 24, &unk_1D12FD0, 0, &v14));
-g4_m128_raw(v11) = LODWORD(a4);
-  *(float *)a3 = a4 - retaddr;
-  *((float *)a3 + 1) = a5 - *(float *)&self;
-  *((float *)a3 + 2) = a6 - *(float *)&a2;
-  *((float *)a3 + 3) = a7 - *(float *)&a3;
-  v8 = *((float *)self + 92);
-  v9 = *((float *)self + 93);
-  v10 = 0.0;
-  *(float *)g4_m128_ptr<int32_t>(v11) = fmaxf(
-                              (float)((float)((float)(*(float *)g4_m128_ptr<int32_t>(v11) - v8)
-                                            * (float)(*(float *)g4_m128_ptr<int32_t>(v11) - v8))
-                                    + (float)((float)(a5 - v9) * (float)(a5 - v9)))
-                            + (float)((float)(a6 - *((float *)self + 94)) * (float)(a6 - *((float *)self + 94))),
-                              (float)((float)((float)(retaddr - v8) * (float)(retaddr - v8))
-                                    + (float)((float)(*(float *)&self - v9) * (float)(*(float *)&self - v9)))
-                            + (float)((float)(*(float *)&a2 - *((float *)self + 94))
-                                    * (float)(*(float *)&a2 - *((float *)self + 94))));
-  if ( *(float *)g4_m128_ptr<int32_t>(v11) > 0.0 )
-  {
-    result = ((_mm_cvtsi128_si32(v11) + 2139095040) >> 31) & (1597463174 - (_mm_cvtsi128_si32(v11) >> 1));
-    v12 = (float)(*(float *)&result * 1.5)
-        - (float)((float)((float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v11)) * *(float *)&result)
-                * (float)(*(float *)&result * *(float *)&result));
-    v13 = (float)(v12 * 1.5) - (float)((float)((float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v11)) * v12) * (float)(v12 * v12));
-    v10 = (float)((float)(1.5 * v13)
-                - (float)((float)((float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v11)) * v13) * (float)(v13 * v13)))
-        * *(float *)g4_m128_ptr<int32_t>(v11);
-  }
-  *((float *)self + 100) = v10;
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_175ba00)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1330,46 +1295,8 @@ int hkpRigidBody::setInertiaInvLocal(hkpRigidBody::Self *self, const hkMatrix3f:
 // ----------------------------------------------------------------------------
 hkpEntity::Self * hkpRigidBody::setPositionAndRotationAsCriticalOperation(hkpRigidBody::Self *self, const hkVector4f::Self *a2, const hkQuaternionf::Self *a3)
 {
-  int v3;
-  int address;
-  uint32_t *v6;
-  int v7;
-  uint32_t *v8;
-  typedef char _g4_t_v9[4];
-  typedef hkpRigidBody::Self *_g4_t_v10;
-  typedef uint32_t *_g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v9)) > _g4_s0 ? (4u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v10)) > _g4_s1 ? (8u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v11)) > _g4_s2 ? (12u + sizeof(_g4_t_v11)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-
-  v3 = *((uint32_t *)self + 2);
-  if ( v3 == 0 || *(uint32_t *)(v3 + 140) == 0 )
-    return hkpRigidBody::setPositionAndRotation(self, a2, a3);
-  v10 = self;
-  v9[0] = 25;
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v6 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                   *(uint32_t *)(*(uint32_t *)address + 44),
-                   32);
-  v7 = *(uint32_t *)a2;
-  v11 = v6;
-  *v6 = v7;
-  v6[1] = *((uint32_t *)a2 + 1);
-  v6[2] = *((uint32_t *)a2 + 2);
-  v6[3] = *((uint32_t *)a2 + 3);
-  v8 = v11;
-  v11[4] = *(uint32_t *)a3;
-  v8[5] = *((uint32_t *)a3 + 1);
-  v8[6] = *((uint32_t *)a3 + 2);
-  v8[7] = *((uint32_t *)a3 + 3);
-  return (hkpEntity::Self *)hkpWorld::queueOperation(*((uint32_t *)self + 2), (int)(uintptr_t)(v9));
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (hkpEntity::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_175d2b0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1597,55 +1524,8 @@ int hkpRigidBody::applyLinearImpulseAsCriticalOperation(hkpRigidBody::Self *self
 // ----------------------------------------------------------------------------
 int hkpRigidBody::applyPointImpulseAsCriticalOperation(hkpRigidBody::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3)
 {
-  int v3;
-  int address;
-  uint32_t *v6;
-  int v7;
-  uint32_t *v8;
-  typedef char _g4_t_v9[4];
-  typedef hkpRigidBody::Self *_g4_t_v10;
-  typedef uint32_t *_g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v9)) > _g4_s0 ? (4u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v10)) > _g4_s1 ? (8u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v11)) > _g4_s2 ? (12u + sizeof(_g4_t_v11)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-
-  v3 = *((uint32_t *)self + 2);
-  if ( v3 != 0 && *(uint32_t *)(v3 + 140) != 0 )
-  {
-    v10 = self;
-    v9[0] = 29;
-    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    v6 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                     *(uint32_t *)(*(uint32_t *)address + 44),
-                     32);
-    v7 = *(uint32_t *)a3;
-    v11 = v6;
-    *v6 = v7;
-    v6[1] = *((uint32_t *)a3 + 1);
-    v6[2] = *((uint32_t *)a3 + 2);
-    v6[3] = *((uint32_t *)a3 + 3);
-    v8 = v11;
-    v11[4] = *(uint32_t *)a2;
-    v8[5] = *((uint32_t *)a2 + 1);
-    v8[6] = *((uint32_t *)a2 + 2);
-    v8[7] = *((uint32_t *)a2 + 3);
-    return hkpWorld::queueOperation(*((uint32_t *)self + 2), (int)(uintptr_t)(v9));
-  }
-  else
-  {
-    hkpEntity::activate(self);
-    return (*(int (**)(char *, const hkVector4f::Self *, const hkVector4f::Self *))(*((uint32_t *)self + 56) + 100))(
-             (char *)self + 224,
-             a2,
-             a3);
-  }
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_175d560)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

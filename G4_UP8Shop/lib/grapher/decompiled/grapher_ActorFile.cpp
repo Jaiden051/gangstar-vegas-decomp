@@ -1726,14 +1726,14 @@ int grapher::ActorFile::Load(grapher::ActorFile::Self *self, bool a2)
       grapher::ActorBase::SetNewFileId(*((grapher::ActorBase::Self **)v3 + 1), v127);
       grapher::ActorVariable::SetNewFileId(*((grapher::ActorVariable::Self **)v3 + 1), v128);
       sub_B7F7C0(v229);
-      sub_B80300(v228);
+      sub_B80300(v228, (uint32_t **)(uintptr_t)(v229), (int)(uintptr_t)(*((uint32_t *)v3 + 2)), 116, 0);
       sub_B7CE80(v212);
       sub_B7CE80(v211);
-      pugi::xml_node::first_child(&v222);
+      pugi::xml_node::first_child(&v222, (int)(uintptr_t)(v211));
       while ( pugi::xml_node::child(&v222) != -1 )
       {
         sub_B7C550(v225);
-        pugi::xml_node::attribute(&v193);
+        pugi::xml_node::attribute(&v193, (int)(uintptr_t)(&v222), (glf::Self *)(uintptr_t)("name"));
         v225[0] = v193;
         if ( pugi::xml_attribute::as_int(v225) != -1 )
         {
@@ -1815,22 +1815,22 @@ int grapher::ActorFile::Load(grapher::ActorFile::Self *self, bool a2)
             *((uint32_t *)v3 + 4) = v10 + 4;
           }
         }
-        pugi::xml_node::next_sibling(&v193);
+        pugi::xml_node::next_sibling((uint32_t *)(uintptr_t)(&v193), (int)(uintptr_t)(&v222));
         v222 = v193;
       }
       sub_B7CE80(v215);
       sub_B7CE80(v214);
-      pugi::xml_node::first_child(&v222);
+      pugi::xml_node::first_child(&v222, (int)(uintptr_t)(v214));
       while ( pugi::xml_node::child(&v222) != -1 )
       {
         sub_B7C550(v225);
-        pugi::xml_node::attribute(&v193);
+        pugi::xml_node::attribute(&v193, (int)(uintptr_t)(&v222), (glf::Self *)(uintptr_t)("name"));
         v225[0] = v193;
         if ( pugi::xml_attribute::as_int(v225) != -1 )
         {
           v11 = (char *)pugi::xml_attribute::value(v225);
           g4_std::string::construct_from_cstr((int)(uintptr_t)(v220), v11, (int)(uintptr_t)(&v194));
-          pugi::xml_node::attribute(&v193);
+          pugi::xml_node::attribute(&v193, (int)(uintptr_t)(&v222), (glf::Self *)(uintptr_t)("actortemplate"));
           v225[0] = v193;
           if ( pugi::xml_attribute::as_int(v225) != -1 )
           {
@@ -1929,12 +1929,12 @@ int grapher::ActorFile::Load(grapher::ActorFile::Self *self, bool a2)
             g4_std::string::Rep::M_destroy(v17);
           }
         }
-        pugi::xml_node::next_sibling(&v193);
+        pugi::xml_node::next_sibling((uint32_t *)(uintptr_t)(&v193), (int)(uintptr_t)(&v222));
         v222 = v193;
       }
       sub_B7CE80(v218);
       sub_B7CE80(v217);
-      pugi::xml_node::first_child(&v219);
+      pugi::xml_node::first_child(&v219, (int)(uintptr_t)(v217));
       v167 = v3;
       while ( pugi::xml_node::child(&v219) != -1 )
       {
@@ -1950,15 +1950,15 @@ int grapher::ActorFile::Load(grapher::ActorFile::Self *self, bool a2)
         {
           if ( g4_std::string::compare((int)(uintptr_t)(v198), "pin_property") == 0 )
           {
-            pugi::xml_node::attribute(&v193);
+            pugi::xml_node::attribute(&v193, (int)(uintptr_t)(&v219), (glf::Self *)(uintptr_t)("actorname"));
             v221 = v193;
             if ( pugi::xml_attribute::as_int(&v221) != -1 )
             {
-              pugi::xml_node::attribute(&v193);
+              pugi::xml_node::attribute(&v193, (int)(uintptr_t)(&v219), (glf::Self *)(uintptr_t)("name"));
               v222 = v193;
               if ( pugi::xml_attribute::as_int(&v222) != -1 )
               {
-                pugi::xml_node::first_child(v225);
+                pugi::xml_node::first_child(v225, (int)(uintptr_t)(&v219));
                 while ( pugi::xml_node::child(v225) != -1 )
                 {
                   g4_std::string::construct_from_cstr((int)(uintptr_t)(v206), "pin_input", (int)(uintptr_t)(&v196) + 1);
@@ -1967,7 +1967,7 @@ int grapher::ActorFile::Load(grapher::ActorFile::Self *self, bool a2)
                   v36 = false;
                   if ( v35 == 0 )
                   {
-                    pugi::xml_node::attribute(&v193);
+                    pugi::xml_node::attribute(&v193, (int)(uintptr_t)(v225), (glf::Self *)(uintptr_t)("variablename"));
                     v220[0] = v193;
                     v36 = pugi::xml_attribute::as_int(v220) != -1;
                   }
@@ -2007,7 +2007,7 @@ int grapher::ActorFile::Load(grapher::ActorFile::Self *self, bool a2)
                       g4_std::string::Rep::M_destroy(v42);
                     }
                   }
-                  pugi::xml_node::next_sibling(&v193);
+                  pugi::xml_node::next_sibling((uint32_t *)(uintptr_t)(&v193), (int)(uintptr_t)(v225));
                   v225[0] = v193;
                 }
               }
@@ -2016,18 +2016,18 @@ int grapher::ActorFile::Load(grapher::ActorFile::Self *self, bool a2)
         }
         else
         {
-          pugi::xml_node::attribute(&v193);
+          pugi::xml_node::attribute(&v193, (int)(uintptr_t)(&v219), (glf::Self *)(uintptr_t)("actorname"));
           v221 = v193;
-          if ( pugi::xml_attribute::as_int(&v221) == -1 || (pugi::xml_node::attribute(&v193), v222 = v193, pugi::xml_attribute::as_int(&v222) == -1) )
+          if ( pugi::xml_attribute::as_int(&v221) == -1 || (pugi::xml_node::attribute(&v193, (int)(uintptr_t)(&v219), (glf::Self *)(uintptr_t)("variablename")), v222 = v193, pugi::xml_attribute::as_int(&v222) == -1) )
           {
-            pugi::xml_node::attribute(&v193);
+            pugi::xml_node::attribute(&v193, (int)(uintptr_t)(v225), (glf::Self *)(uintptr_t)("actorname"));
             v220[0] = v193;
             if ( pugi::xml_attribute::as_int(v220) != -1 )
             {
               v43 = (char *)pugi::xml_attribute::value(v220);
               v44 = strlen(v43);
               g4_std_compat::string_assign((int)(uintptr_t)(v200), v43, v44);
-              pugi::xml_node::first_child(v225);
+              pugi::xml_node::first_child(v225, (int)(uintptr_t)(&v219));
               while ( pugi::xml_node::child(v225) != -1 )
               {
                 g4_std::string::construct_from_cstr((int)(uintptr_t)(v204), "pin_property", (int)(uintptr_t)(&v195) + 2);
@@ -2035,11 +2035,11 @@ int grapher::ActorFile::Load(grapher::ActorFile::Self *self, bool a2)
                 v185 = false;
                 if ( g4_std::string::compare((int)(uintptr_t)(v204), v46) == 0 )
                 {
-                  pugi::xml_node::attribute(&v193);
+                  pugi::xml_node::attribute(&v193, (int)(uintptr_t)(v225), (glf::Self *)(uintptr_t)("name"));
                   v221 = v193;
                   if ( pugi::xml_attribute::as_int(&v221) != -1 )
                   {
-                    pugi::xml_node::attribute(&v193);
+                    pugi::xml_node::attribute(&v193, (int)(uintptr_t)(v225), (glf::Self *)(uintptr_t)("actorname"));
                     v222 = v193;
                     v185 = pugi::xml_attribute::as_int(&v222) != -1;
                   }
@@ -2070,7 +2070,7 @@ int grapher::ActorFile::Load(grapher::ActorFile::Self *self, bool a2)
                     g4_std::string::Rep::M_destroy(v50);
                   }
                 }
-                pugi::xml_node::next_sibling(&v193);
+                pugi::xml_node::next_sibling((uint32_t *)(uintptr_t)(&v193), (int)(uintptr_t)(v225));
                 v225[0] = v193;
               }
             }
@@ -2083,7 +2083,7 @@ int grapher::ActorFile::Load(grapher::ActorFile::Self *self, bool a2)
             v21 = (char *)pugi::xml_attribute::value(&v222);
             v22 = strlen(v21);
             g4_std_compat::string_assign((int)(uintptr_t)(v199), v21, v22);
-            pugi::xml_node::first_child(v225);
+            pugi::xml_node::first_child(v225, (int)(uintptr_t)(&v219));
             while ( pugi::xml_node::child(v225) != -1 )
             {
               g4_std::string::construct_from_cstr((int)(uintptr_t)(v202), "pin_input", (int)(uintptr_t)(&v194) + 3);
@@ -2091,11 +2091,11 @@ int grapher::ActorFile::Load(grapher::ActorFile::Self *self, bool a2)
               v184 = false;
               if ( g4_std::string::compare((int)(uintptr_t)(v202), v24) == 0 )
               {
-                pugi::xml_node::attribute(&v193);
+                pugi::xml_node::attribute(&v193, (int)(uintptr_t)(v225), (glf::Self *)(uintptr_t)("name"));
                 v221 = v193;
                 if ( pugi::xml_attribute::as_int(&v221) != -1 )
                 {
-                  pugi::xml_node::attribute(&v193);
+                  pugi::xml_node::attribute(&v193, (int)(uintptr_t)(&v219), (glf::Self *)(uintptr_t)("name"));
                   v222 = v193;
                   v184 = pugi::xml_attribute::as_int(&v222) != -1;
                 }
@@ -2126,7 +2126,7 @@ int grapher::ActorFile::Load(grapher::ActorFile::Self *self, bool a2)
                   g4_std::string::Rep::M_destroy(v32);
                 }
               }
-              pugi::xml_node::next_sibling(&v193);
+              pugi::xml_node::next_sibling((uint32_t *)(uintptr_t)(&v193), (int)(uintptr_t)(v225));
               v225[0] = v193;
             }
           }
@@ -2155,7 +2155,7 @@ int grapher::ActorFile::Load(grapher::ActorFile::Self *self, bool a2)
         {
           g4_std::string::Rep::M_destroy(v28);
         }
-        pugi::xml_node::next_sibling(&v193);
+        pugi::xml_node::next_sibling((uint32_t *)(uintptr_t)(&v193), (int)(uintptr_t)(&v219));
         v219 = v193;
       }
       grapher::ActorFile::LoadingFinish(v167);

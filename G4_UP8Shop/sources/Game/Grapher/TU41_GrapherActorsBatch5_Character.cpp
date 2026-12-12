@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU41_GrapherActorsBatch5_Character.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_c5bbb0(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: sub_C5AA50  (binary VA: 0xc5aa50)
 // Original: sub_C5AA50
@@ -846,140 +851,8 @@ int sub_C5BAD0_eac5bad0(grapher::ActorBase::Self *a1, grapher::ActorContext::Sel
 // ----------------------------------------------------------------------------
 int sub_C5BBB0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10)
 {
-  int v10;
-  int v11;
-  unsigned int v12;
-  int v13;
-  int v14;
-  int v15;
-  grapher::HolderT<int> *v16;
-  grapher::HolderT<int> *v18;
-  int v36;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef const char *_g4_t_v31;
-  typedef const char *_g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef int _g4_t_v35[4];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v19)) > _g4_s0 ? (8u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v20)) > _g4_s1 ? (8u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v21)) > _g4_s2 ? (12u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v22)) > _g4_s3 ? (12u + sizeof(_g4_t_v22)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v23)) > _g4_s4 ? (16u + sizeof(_g4_t_v23)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v24)) > _g4_s5 ? (20u + sizeof(_g4_t_v24)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v25)) > _g4_s6 ? (24u + sizeof(_g4_t_v25)) : _g4_s6,
-    _g4_s8 = (24u + sizeof(_g4_t_v26)) > _g4_s7 ? (24u + sizeof(_g4_t_v26)) : _g4_s7,
-    _g4_s9 = (28u + sizeof(_g4_t_v27)) > _g4_s8 ? (28u + sizeof(_g4_t_v27)) : _g4_s8,
-    _g4_s10 = (32u + sizeof(_g4_t_v28)) > _g4_s9 ? (32u + sizeof(_g4_t_v28)) : _g4_s9,
-    _g4_s11 = (36u + sizeof(_g4_t_v29)) > _g4_s10 ? (36u + sizeof(_g4_t_v29)) : _g4_s10,
-    _g4_s12 = (40u + sizeof(_g4_t_v30)) > _g4_s11 ? (40u + sizeof(_g4_t_v30)) : _g4_s11,
-    _g4_s13 = (44u + sizeof(_g4_t_v31)) > _g4_s12 ? (44u + sizeof(_g4_t_v31)) : _g4_s12,
-    _g4_s14 = (48u + sizeof(_g4_t_v32)) > _g4_s13 ? (48u + sizeof(_g4_t_v32)) : _g4_s13,
-    _g4_s15 = (52u + sizeof(_g4_t_v33)) > _g4_s14 ? (52u + sizeof(_g4_t_v33)) : _g4_s14,
-    _g4_s16 = (56u + sizeof(_g4_t_v34)) > _g4_s15 ? (56u + sizeof(_g4_t_v34)) : _g4_s15,
-    _g4_s17 = (60u + sizeof(_g4_t_v35)) > _g4_s16 ? (60u + sizeof(_g4_t_v35)) : _g4_s16
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s17];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 8u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 8u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 12u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 16u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 20u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 24u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 24u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 28u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 32u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 36u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 40u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 44u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 48u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 52u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 56u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 60u);
-
-  v10 = *(uint32_t *)(a1 + 4);
-  v28 = (int)(uintptr_t)(&dword_213B814);
-  if ( v10 != 0 )
-    G4_VCALL<void>(v10, 32, &v28);
-  v11 = sub_1938090((int)(uintptr_t)(&v28), "..", 0, 2u);
-  if ( v11 == -1 )
-  {
-    v35[0] = 0;
-    v18 = (grapher::HolderT<int> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
-    *(uint32_t *)v18 = (uint32_t)(uintptr_t)(&off_205C508);
-    grapher::HolderT_int_id_fe4c74::From(v18, v35);
-    (**(void (***)(grapher::HolderT<int> *, int *, int, int, int, int, int, int, int, int, int, const char *, const char *))v18)(
-      v18,
-      &v33,
-      v20,
-      v21,
-      v23,
-      v24,
-      v25,
-      v27,
-      v28,
-      v29,
-      v30,
-      v31,
-      v32);
-    v36 = a10;
-    G4_VCALL<void>(v18, 44);
-  }
-  else
-  {
-    v12 = v11 + 2;
-    sub_193A6F0(&v31, &v28, 0, v11);
-    if ( v12 > *(uint32_t *)(v28 - 12) )
-      sub_1900210("basic_string::substr");
-    sub_193A6F0(&v32, &v28, v12, -1);
-    v13 = atoi(v31);
-    v14 = atoi(v32);
-    v15 = v14;
-    if ( v13 > v14 )
-    {
-      v15 = v13;
-      v13 = v14;
-    }
-    v26 = v15;
-    v34 = lrand48() % (v15 - v13 + 1) + v13;
-    v16 = (grapher::HolderT<int> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
-    *(uint32_t *)v16 = (uint32_t)(uintptr_t)(&off_205C508);
-    grapher::HolderT_int_id_fe4c74::From(v16, &v34);
-    (**(void (***)(grapher::HolderT<int> *, int *, int, int, int, int, int, int, int, int, int, const char *, const char *))v16)(
-      v16,
-      &v33,
-      v19,
-      v22,
-      v23,
-      v24,
-      v26,
-      v27,
-      v28,
-      v29,
-      v30,
-      v31,
-      v32);
-    v36 = a10;
-    G4_VCALL<void>(v16, 44);
-    g4_std::string::Destroy(&a9);
-    g4_std::string::Destroy(&a8);
-  }
-  g4_std::string::Destroy(&v28);
-  return v36;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c5bbb0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -6850,14 +6723,14 @@ int sub_C681F0_eac681f0(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
         {
           v36 = lrand48() % (unsigned int)((v43 - (uint8_t *)v42) >> 2);
           sub_9239B0((int)(uintptr_t)(v5), *((uint32_t *)v42 + v36));
-          (*(void (**)(float *))(**((uint32_t **)v42 + v36) + 52))(&v48);
-          (*(void (**)(float *))(*v5 + 52))(&v45);
+          (*(void (**)(float *, int))(**((uint32_t **)v42 + v36) + 52))(&v48, (int)(uintptr_t)(*((uint32_t **)v42 + v36)));
+          (*(void (**)(float *, int))(*v5 + 52))(&v45, (int)(uintptr_t)(v5));
           v14 = v42;
           if ( (float)((float)((float)((float)(v46 - v49) * (float)(v46 - v49))
                              + (float)((float)(v45 - v48) * (float)(v45 - v48)))
                      + (float)((float)(v47 - v50) * (float)(v47 - v50))) > 10000.0 )
           {
-            (*(void (**)(float *))(**((uint32_t **)v42 + v36) + 52))(v51);
+            (*(void (**)(float *, int))(**((uint32_t **)v42 + v36) + 52))(v51, (int)(uintptr_t)(*((uint32_t **)v42 + v36)));
             sub_9B4460((int)(uintptr_t)(v5), v51, 0, 100, 0, 3);
             v14 = v42;
           }
@@ -6879,7 +6752,7 @@ int sub_C681F0_eac681f0(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
 LABEL_46:
               sub_9239B0((int)(uintptr_t)(v5), v34);
               (*(void (**)(float *, uint32_t))(*(uint32_t *)v34 + 52))(&v55, (uint32_t)(uintptr_t)(v34));
-              (*(void (**)(float *))(*v5 + 52))(&v52);
+              (*(void (**)(float *, int))(*v5 + 52))(&v52, (int)(uintptr_t)(v5));
               if ( (float)((float)((float)((float)(v53 - v56) * (float)(v53 - v56))
                                  + (float)((float)(v52 - v55) * (float)(v52 - v55)))
                          + (float)((float)(v54 - v57) * (float)(v54 - v57))) > 10000.0 )
@@ -9334,7 +9207,7 @@ LABEL_52:
       sub_837C70(&nptr);
       if ( *((uint32_t *)nptr - 3) != 0 )
       {
-        v45 = sub_C6A190();
+        v45 = sub_C6A190((const char *)(uintptr_t)(nptr));
         sub_9FFF40(v72, v79, v45, 1, 1);
       }
       else if ( *(uint8_t *)(v72 + 2357) == 0
@@ -9790,7 +9663,7 @@ LABEL_9:
           v8 = *v4;
           v4[721] = -1;
           (*(void (**)(float *, int *))(v8 + 52))(v34, v4);
-          (*(void (**)(float *))(*(uint32_t *)v4[574] + 52))(v33);
+          (*(void (**)(float *, int))(*(uint32_t *)v4[574] + 52))(v33, (int)(uintptr_t)((uint32_t *)v4[574]));
           v9 = v33[0] - v33[3];
           v10 = v33[1] - v34[0];
           v11 = (float)(v10 * v10) + (float)(v9 * v9);

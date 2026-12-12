@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_crypto_ssl_part04.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_19de500(void);
+void g4r_19f3640(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: PKCS7_free  (binary VA: 0x19c85e0)
 // Original: PKCS7_free
@@ -5209,40 +5215,8 @@ int X509_issuer_name_hash_old(int a1)
 // ----------------------------------------------------------------------------
 int * X509_find_by_issuer_and_serial(int *a1, int a2, int a3)
 {
-  int v3;
-  int *v4;
-  typedef char _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9[33];
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (4u + sizeof(_g4_t_v6)) > _g4_s0 ? (4u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v7)) > _g4_s1 ? (8u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v8)) > _g4_s2 ? (16u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (56u + sizeof(_g4_t_v9)) > _g4_s3 ? (56u + sizeof(_g4_t_v9)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 56u);
-
-  if ( a1 != nullptr )
-  {
-    v9[0] = (int)(uintptr_t)(&v6);
-    v3 = 0;
-    v7 = a3;
-    v8 = a2;
-    while ( v3 < sk_num((int)(uintptr_t)(a1)) )
-    {
-      v4 = (int *)sk_value(a1, v3);
-      if ( X509_issuer_and_serial_cmp(v4, v9) == 0 )
-        return v4;
-      ++v3;
-    }
-  }
-  return nullptr;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_19de500)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -13073,36 +13047,8 @@ int ASN1_TIME_to_generalizedtime(int a1, int *a2)
 // ----------------------------------------------------------------------------
 bool ASN1_TIME_set_string(int a1, char *s)
 {
-  bool result;
-  int v3;
-  typedef size_t _g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef char *_g4_t_v6;
-  typedef int _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v5)) > _g4_s1 ? (4u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v6)) > _g4_s2 ? (8u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v7)) > _g4_s3 ? (12u + sizeof(_g4_t_v7)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-
-  v4 = strlen(s);
-  v6 = s;
-  v7 = 0;
-  v5 = 23;
-  if ( ASN1_TIME_check((int *)&v4) != 0 || (v5 = 24, v3 = ASN1_TIME_check((int *)&v4), result = false, v3 != 0) )
-  {
-    result = true;
-    if ( a1 != 0 )
-      return ASN1_STRING_copy(a1, (int)(uintptr_t)(&v4)) != 0;
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_19f3640)((uint32_t)a1, (uint32_t)(uintptr_t)s);
 }
 
 // ----------------------------------------------------------------------------

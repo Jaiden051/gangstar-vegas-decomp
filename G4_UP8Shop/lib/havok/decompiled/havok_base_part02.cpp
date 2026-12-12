@@ -4639,13 +4639,10 @@ int hkColor::getRandomColor(long double a1, hkColor::Self *self)
   float v5;
   float v6;
 
-  hkPseudoRandomGenerator::getRandReal01(self);
-  v3 = a1;
-  hkPseudoRandomGenerator::getRandReal01(self);
-  v4 = a1;
+  v3 = hkPseudoRandomGenerator::getRandReal01(self);
+  v4 = hkPseudoRandomGenerator::getRandReal01(self);
   v6 = v4;
-  hkPseudoRandomGenerator::getRandReal01(self);
-  v5 = a1;
+  v5 = hkPseudoRandomGenerator::getRandReal01(self);
   return hkColor::rgbFromFloats((hkColor::Self *)(uintptr_t)(COERCE_UNSIGNED_INT(v3 + 0.0)), COERCE_UNSIGNED_INT(v6 + 0.0), v5 + 0.0, 0x3F800000u);
 }
 

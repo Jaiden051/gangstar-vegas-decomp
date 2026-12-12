@@ -8265,8 +8265,8 @@ void sub_C4E810(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2)
   {
     do
     {
-      (*(void (**)(float *))(*(uint32_t *)v3[2] + 52))(&v21);
-      (*(void (**)(float *))(**((uint32_t **)v2 + 13) + 52))(&v18);
+      (*(void (**)(float *, int))(*(uint32_t *)v3[2] + 52))(&v21, (int)(uintptr_t)((uint32_t *)v3[2]));
+      (*(void (**)(float *, int))(**((uint32_t **)v2 + 13) + 52))(&v18, (int)(uintptr_t)(*((uint32_t **)v2 + 13)));
       if ( fsqrt(
              (float)((float)((float)(v19 - v22) * (float)(v19 - v22)) + (float)((float)(v18 - v21) * (float)(v18 - v21)))
            + (float)((float)(v20 - v23) * (float)(v20 - v23))) <= *((float *)v2 + 14)

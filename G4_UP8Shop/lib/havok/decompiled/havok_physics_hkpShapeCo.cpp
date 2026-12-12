@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpShapeCo.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_16c0930(void);
+void g4r_16ef1e0(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkpShapeContainer::Destroy  (binary VA: 0x1696ff0)
 // Original: hkpShapeContainer::~hkpShapeContainer
@@ -483,66 +489,8 @@ int hkpShapeCollectionAgent::staticGetPenetrations(uint32_t *a1, int a2, int a3,
 // ----------------------------------------------------------------------------
 int hkpShapeCollectionAgent::getPenetrations(int a1, uint32_t *a2, int *a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, uint32_t *a11, int a12, char a13)
 {
-  int *address;
-  int v14;
-  uint32_t *v15;
-  uint64_t v16; // rax
-  int v17;
-  int *v18;
-  int v19;
-  int v20;
-  uint64_t v21; // rax
-  int v22;
-  uint32_t *v23;
-  int *retaddr;
-  int v26;
-  int v27;
-
-  address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
-  v14 = *address;
-  v15 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v15) < *(uint32_t *)(*address + 12) )
-  {
-    *v15 = (uint32_t)(uintptr_t)("TtShapeCollection");
-    v16 = __rdtsc();
-    v15[1] = v16;
-    *(uint32_t *)(v14 + 4) = (uint32_t)(uintptr_t)(v15 + 3);
-  }
-  v17 = G4_VCALL<int>(*a2, 64);
-  a10 = a2[2];
-  a11 = a2;
-  v18 = *(int **)(a1 + 12);
-  v19 = *(uint32_t *)(a1 + 16) - 1;
-  if ( v19 >= 0 )
-  {
-    do
-    {
-      v20 = *v18;
-      v26 = v19;
-      v27 = v17;
-      a8 = G4_VCALL<int>(v17, 24, *v18, &a12);
-      a9 = v20;
-      retaddr = &a12;
-      G4_VCALL<void>(v18[1], 20, &a8, a3, &a8);
-      if ( a13 != 0 )
-        break;
-      v18 += 2;
-      v19 = v26 - 1;
-      v17 = v27;
-    }
-    while ( v26 != 0 );
-  }
-  LODWORD(v21) = (uint32_t)(uintptr_t)(a3);
-  v22 = *a3;
-  v23 = *(uint32_t **)(*a3 + 4);
-  if ( (unsigned int)(uintptr_t)(v23) < *(uint32_t *)(*a3 + 12) )
-  {
-    *v23 = (uint32_t)(uintptr_t)("Et");
-    v21 = __rdtsc();
-    v23[1] = v21;
-    *(uint32_t *)(v22 + 4) = (uint32_t)(uintptr_t)(v23 + 3);
-  }
-  return v21;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16c0930)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1495,87 +1443,8 @@ long double hkpShapeCollection::getMaximumProjection(hkpShapeCollection::Self *s
 // ----------------------------------------------------------------------------
 int hkpShapeCollection::getAabb(hkpShapeCollection::Self *self, const hkTransformf::Self *a2, uint32_t *a3, hkAabb::Self *a4, int a5, int a6, int a7, ...)
 {
-  int *address;
-  int v8;
-  uint32_t *v9;
-  uint64_t v10; // rax
-  float v11; // xmm1_4
-  int v12;
-  int i;
-  int v14;
-  uint64_t v15; // rax
-  int v16;
-  uint32_t *v17;
-  int v19;
-  float v20;
-  va_list va;
-  float v22;
-  float v23;
-  float v24;
-  float v25;
-  float v26;
-  float v27;
-  float v28;
-  va_list va1;
-
-  va_start(va1, a7);
-  va_start(va, a7);
-  v20 = COERCE_FLOAT(va_arg(va1, uint32_t));
-  v22 = COERCE_FLOAT(va_arg(va1, uint32_t));
-  v23 = COERCE_FLOAT(va_arg(va1, uint32_t));
-  v24 = COERCE_FLOAT(va_arg(va1, uint32_t));
-  v25 = COERCE_FLOAT(va_arg(va1, uint32_t));
-  v26 = COERCE_FLOAT(va_arg(va1, uint32_t));
-  v27 = COERCE_FLOAT(va_arg(va1, uint32_t));
-  v28 = COERCE_FLOAT(va_arg(va1, uint32_t));
-  address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
-  v8 = *address;
-  v9 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v9) < *(uint32_t *)(*address + 12) )
-  {
-    *v9 = (uint32_t)(uintptr_t)("TthkpShapeCollection::getAabb");
-    v10 = __rdtsc();
-    v9[1] = v10;
-    *(uint32_t *)(v8 + 4) = (uint32_t)(uintptr_t)(v9 + 3);
-  }
-  *(uint32_t *)a4 = 2139095022;
-  v11 = *(float *)a4;
-  *((uint32_t *)a4 + 1) = 2139095022;
-  *((uint32_t *)a4 + 2) = 2139095022;
-  *((float *)a4 + 4) = -v11;
-  *((uint32_t *)a4 + 3) = 2139095022;
-  *((float *)a4 + 5) = -*((float *)a4 + 1);
-  *((float *)a4 + 6) = -*((float *)a4 + 2);
-  *((float *)a4 + 7) = -*((float *)a4 + 3);
-  v12 = (*(int (**)(char *))(*((uint32_t *)self + 4) + 12))((char *)self + 16);
-  if ( v12 != -1 )
-  {
-    for ( i = v12; i != -1; i = (*(int (**)(int, int))(*((uint32_t *)self + 4) + 16))(a7, v19) )
-    {
-      v19 = i;
-      v14 = (*(int (**)(int, int, int *))(*((uint32_t *)self + 4) + 24))(a7, i, g4_va_cast<int *>(va1));
-      G4_VCALL<void>(v14, 24, a2, a3, g4_va_cast<float *>(va));
-      *(float *)a4 = fminf(*(float *)a4, v20);
-      *((float *)a4 + 1) = fminf(*((float *)a4 + 1), v22);
-      *((float *)a4 + 2) = fminf(*((float *)a4 + 2), v23);
-      *((float *)a4 + 3) = fminf(*((float *)a4 + 3), v24);
-      *((float *)a4 + 4) = fmaxf(*((float *)a4 + 4), v25);
-      *((float *)a4 + 5) = fmaxf(*((float *)a4 + 5), v26);
-      *((float *)a4 + 6) = fmaxf(*((float *)a4 + 6), v27);
-      *((float *)a4 + 7) = fmaxf(*((float *)a4 + 7), v28);
-    }
-  }
-  LODWORD(v15) = (uint32_t)(uintptr_t)(a3);
-  v16 = *a3;
-  v17 = *(uint32_t **)(*a3 + 4);
-  if ( (unsigned int)(uintptr_t)(v17) < *(uint32_t *)(*a3 + 12) )
-  {
-    *v17 = (uint32_t)(uintptr_t)("Et");
-    v15 = __rdtsc();
-    v17[1] = v15;
-    *(uint32_t *)(v16 + 4) = (uint32_t)(uintptr_t)(v17 + 3);
-  }
-  return v15;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16ef1e0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------

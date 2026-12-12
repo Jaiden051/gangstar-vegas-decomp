@@ -6386,7 +6386,7 @@ LABEL_8:
     g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique((int *)v5, (uint32_t *)(a2 + 4), (int)(uintptr_t)(v3), (int *)&v5[3]);
     v3 = (uint32_t *)v5[0];
   }
-  (*(void (**)(sociallib::ClientSNSInterface::Self *))(*(uint32_t *)v3[5] + 228))(self);
+  (*(void (**)(sociallib::ClientSNSInterface::Self *, int))(*(uint32_t *)v3[5] + 228))(self, (int)(uintptr_t)((uint32_t *)v3[5]));
   return self;
 }
 
@@ -7021,7 +7021,7 @@ LABEL_13:
       g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique((int *)&v6, (uint32_t *)(a2 + 4), (int)(uintptr_t)(v5), (int *)&v7[1]);
       v5 = v6;
     }
-    (*(void (**)(int))(*(uint32_t *)v5[5] + 228))(a1);
+    (*(void (**)(int, int))(*(uint32_t *)v5[5] + 228))(a1, (int)(uintptr_t)((uint32_t *)v5[5]));
   }
   else
   {
@@ -7080,7 +7080,7 @@ LABEL_13:
       g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique((int *)&v6, (uint32_t *)(a2 + 4), (int)(uintptr_t)(v5), (int *)&v7[1]);
       v5 = v6;
     }
-    (*(void (**)(int))(*(uint32_t *)v5[5] + 232))(a1);
+    (*(void (**)(int, int))(*(uint32_t *)v5[5] + 232))(a1, (int)(uintptr_t)((uint32_t *)v5[5]));
   }
   else
   {

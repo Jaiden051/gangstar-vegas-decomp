@@ -120,7 +120,7 @@ namespace CColladaDatabase {
   glitch::collada::CColladaDatabase::Self * constructAllImages(glitch::collada::CColladaDatabase::Self *self, glitch::video::IVideoDriver::Self *a2, boost::intrusive_ptr<glitch::video::ITexture::Self> *a3);
   uint32_t * getAnimationTrackEx(uint32_t *a1);
   int getBlendableAnimation_ead8fb0(glitch::collada::CColladaDatabase::Self *a1, int a2);
-  int getExternalLightSceneNode_ead9410(int a1, int a2);
+  int getExternalLightSceneNode_ead9410(int a1, int a2, int a3, int a4, int a5, int a6);
   int getDefaultValue_ead9a80(glitch::collada::CColladaDatabase::Self *a1, int a2, int *a3);
   glitch::collada::CMorphingMesh::Self ** constructController_eadb9090(glitch::collada::CMorphingMesh::Self **a1, glitch::collada::CColladaDatabase::Self *a2, int a3, int a4, glitch::collada::CRootSceneNode::Self **a5);
   template <typename A1> static inline uint32_t *constructNode(A1 a1) { if (a1) *(uintptr_t *)a1 = 0; return (uint32_t *)(uintptr_t)a1; }
@@ -7765,9 +7765,9 @@ int glitch::collada::CColladaDatabase::getExternalBinding(glitch::collada::CColl
 // Symbol:    _ZNK6glitch7collada16CColladaDatabase25getExternalLightSceneNodeERKN5boost13intrusive_ptrIKNS_5video9CMaterialEEEtjPKc
 // Demangled: glitch::collada::CColladaDatabase::getExternalLightSceneNode(boost::intrusive_ptr<glitch::video::CMaterial const> const&,unsigned short,unsigned int,char const*)const
 // ============================================================================
-int glitch::collada::CColladaDatabase::getExternalLightSceneNode(int a1, int a2)
+int glitch::collada::CColladaDatabase::getExternalLightSceneNode(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 224))(a1);
+  (*(void (**)(int, int, int, int, int, int, int))(**(uint32_t **)(a2 + 4) + 224))(a1, (int)(uintptr_t)(*(uint32_t **)(a2 + 4)), (int)(uintptr_t)(a2), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4), (int)(uintptr_t)(a5), (int)(uintptr_t)(a6));
   return a1;
 }
 
@@ -7777,9 +7777,9 @@ int glitch::collada::CColladaDatabase::getExternalLightSceneNode(int a1, int a2)
 // Symbol:    _ZNK6glitch7collada16CColladaDatabase25getExternalLightSceneNodeERKN5boost13intrusive_ptrIKNS_5video17CMaterialRendererEEEtjPKc
 // Demangled: glitch::collada::CColladaDatabase::getExternalLightSceneNode(boost::intrusive_ptr<glitch::video::CMaterialRenderer const> const&,unsigned short,unsigned int,char const*)const
 // ============================================================================
-int glitch::collada::CColladaDatabase::getExternalLightSceneNode_ead9410(int a1, int a2)
+int glitch::collada::CColladaDatabase::getExternalLightSceneNode_ead9410(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 228))(a1);
+  (*(void (**)(int, int, int, int, int, int, int))(**(uint32_t **)(a2 + 4) + 228))(a1, (int)(uintptr_t)(*(uint32_t **)(a2 + 4)), (int)(uintptr_t)(a2), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4), (int)(uintptr_t)(a5), (int)(uintptr_t)(a6));
   return a1;
 }
 
@@ -9230,16 +9230,16 @@ uint32_t *glitch::collada::CColladaDatabase::constructForce(uint32_t *a1, int a2
     switch ( v4 )
     {
       case 1:
-        (*(void (**)(uint32_t *))(**(uint32_t **)(a2 + 4) + 212))(a1);
+        (*(void (**)(uint32_t *, int, int, int))(**(uint32_t **)(a2 + 4) + 212))(a1, (int)(uintptr_t)(*(uint32_t **)(a2 + 4)), (int)(uintptr_t)(a2), (int)(uintptr_t)(a3));
         return a1;
       case 0:
-        (*(void (**)(uint32_t *))(**(uint32_t **)(a2 + 4) + 208))(a1);
+        (*(void (**)(uint32_t *, int, int, int))(**(uint32_t **)(a2 + 4) + 208))(a1, (int)(uintptr_t)(*(uint32_t **)(a2 + 4)), (int)(uintptr_t)(a2), (int)(uintptr_t)(a3));
         return a1;
       case 2:
-        (*(void (**)(uint32_t *))(**(uint32_t **)(a2 + 4) + 216))(a1);
+        (*(void (**)(uint32_t *, int, int, int))(**(uint32_t **)(a2 + 4) + 216))(a1, (int)(uintptr_t)(*(uint32_t **)(a2 + 4)), (int)(uintptr_t)(a2), (int)(uintptr_t)(a3));
         return a1;
       case 3:
-        (*(void (**)(uint32_t *))(**(uint32_t **)(a2 + 4) + 220))(a1);
+        (*(void (**)(uint32_t *, int, int, int))(**(uint32_t **)(a2 + 4) + 220))(a1, (int)(uintptr_t)(*(uint32_t **)(a2 + 4)), (int)(uintptr_t)(a2), (int)(uintptr_t)(a3));
         return a1;
       default:
         break;
@@ -9418,7 +9418,7 @@ volatile int32_t **glitch::collada::CColladaDatabase::constructAnimationSet(
 // ============================================================================
 int glitch::collada::CColladaDatabase::constructIKSolver(int a1, int a2)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 4) + 200))(a1);
+  (*(void (**)(int, int, int, int))(**(uint32_t **)(a2 + 4) + 200))(a1, (int)(uintptr_t)(*(uint32_t **)(a2 + 4)), (int)(uintptr_t)(a2), (int)(uintptr_t)(a3));
   return a1;
 }
 
@@ -9894,7 +9894,7 @@ int glitch::collada::CResFileManager::checkVersion(glitch::collada::CResFileMana
   alignas(16) uint8_t _g4_sf[_g4_s1];
   _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
 
-  (*(void (**)(volatile int32_t **))(**(uint32_t **)(*((uint32_t *)self + 8) + 32) + 12))(&v3);
+  (*(void (**)(volatile int32_t **, int, int))(**(uint32_t **)(*((uint32_t *)self + 8) + 32) + 12))(&v3, (int)(uintptr_t)(*(uint32_t **)(*((uint32_t *)self + 8) + 32)), (int)(uintptr_t)(a2));
   v1 = glitch::collada::CResFileManager::checkVersion();
   if ( v3 != nullptr )
     sub_5459C0(v3);

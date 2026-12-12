@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_internal_1_part01.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_19e5920(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: RIPEMD160_Init  (binary VA: 0x19ce400)
 // Original: RIPEMD160_Init
@@ -8433,25 +8438,8 @@ LABEL_19:
 // ----------------------------------------------------------------------------
 int policy_cache_find_data(int a1, int a2)
 {
-  int v2;
-  int result;
-  typedef uint8_t _g4_t_v4[4];
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v5)) > _g4_s1 ? (4u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-
-  v5 = a2;
-  v2 = sk_find(*(uint32_t *)(a1 + 4), (int)(uintptr_t)(v4));
-  result = 0;
-  if ( v2 != -1 )
-    return sk_value(*(int **)(a1 + 4), v2);
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_19e5920)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

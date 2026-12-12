@@ -100,7 +100,7 @@ LABEL_15:
 // ----------------------------------------------------------------------------
 hkpMapPointsToSubShapeContactMgr::Self * hkpMapPointsToSubShapeContactMgr::reserveContactPointsImpl(hkpMapPointsToSubShapeContactMgr::Self *self, int a2)
 {
-  (*(void (**)(hkpMapPointsToSubShapeContactMgr::Self *))(**(uint32_t **)(a2 + 12) + 24))(self);
+  (*(void (**)(hkpMapPointsToSubShapeContactMgr::Self *, int, int))(**(uint32_t **)(a2 + 12) + 24))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 12)), (int)(uintptr_t)(a3));
   return self;
 }
 

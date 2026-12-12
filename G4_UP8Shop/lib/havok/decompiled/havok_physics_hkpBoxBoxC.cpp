@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpBoxBoxC.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_16fc8a0(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkpBoxBoxCollisionDetection::checkCompleteness  (binary VA: 0x16f9000)
 // Original: hkpBoxBoxCollisionDetection::checkCompleteness
@@ -2049,76 +2054,8 @@ char hkpBoxBoxCollisionDetection::addAdditionalEdgeHelper(float *a1, uint8_t *a2
 // ----------------------------------------------------------------------------
 char hkpBoxBoxCollisionDetection::tryToAddPointOnEdge(float *a1, uint8_t *a2, int a3, int a4, char a5, char a6, float *a7, float *a8, float *a9)
 {
-  float v9;
-  float v10;
-  char v11;
-  char v12;
-  typedef uint8_t _g4_t_v14;
-  typedef char _g4_t_v15;
-  typedef int16_t _g4_t_v16;
-  typedef float _g4_t_v17;
-  typedef float _g4_t_v18;
-  typedef float _g4_t_v19;
-  typedef float _g4_t_v20;
-  typedef float _g4_t_v21;
-  typedef float _g4_t_v22;
-  typedef float _g4_t_v23;
-  typedef float _g4_t_v24;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v14)) > _g4_s0 ? (0u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (1u + sizeof(_g4_t_v15)) > _g4_s1 ? (1u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (2u + sizeof(_g4_t_v16)) > _g4_s2 ? (2u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v17)) > _g4_s3 ? (16u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v18)) > _g4_s4 ? (20u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v19)) > _g4_s5 ? (24u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v20)) > _g4_s6 ? (28u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v21)) > _g4_s7 ? (32u + sizeof(_g4_t_v21)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v22)) > _g4_s8 ? (36u + sizeof(_g4_t_v22)) : _g4_s8,
-    _g4_s10 = (40u + sizeof(_g4_t_v23)) > _g4_s9 ? (40u + sizeof(_g4_t_v23)) : _g4_s9,
-    _g4_s11 = (44u + sizeof(_g4_t_v24)) > _g4_s10 ? (44u + sizeof(_g4_t_v24)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 1u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 2u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 16u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 20u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 24u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 28u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 32u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 36u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 40u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 44u);
-
-  v16 = 0;
-  v17 = *a7;
-  v18 = a7[1];
-  v9 = a7[3];
-  v19 = a7[2];
-  v20 = v9;
-  v21 = *a8;
-  v22 = a8[1];
-  v10 = a8[3];
-  v23 = a8[2];
-  v24 = v10;
-  *(&v17 + a3) = 0.0;
-  *(&v21 + a4) = 0.0;
-  v11 = 4 * (v19 < 0.0);
-  if ( v20 < 0.0 )
-    v11 = 4 * (v19 < 0.0) + 8;
-  v12 = 4 * (v23 < 0.0);
-  if ( v24 < 0.0 )
-    v12 = 4 * (v23 < 0.0) + 8;
-  v14 = (16 * (v11 & 7 | (v17 < 0.0) | (2 * (v18 < 0.0)))) | a3 | 0x80;
-  v15 = a4 + 16 * ((v12 & 7 | (v21 < 0.0) | (2 * (v22 < 0.0))) ^ 7);
-  hkpBoxBoxCollisionDetection::addAdditionalEdgeHelper(a1, a2, &v14, a9);
-  v14 ^= 1 << (a5 + 4);
-  hkpBoxBoxCollisionDetection::addAdditionalEdgeHelper(a1, a2, &v14, a9);
-  v15 ^= 1 << (a6 + 4);
-  hkpBoxBoxCollisionDetection::addAdditionalEdgeHelper(a1, a2, &v14, a9);
-  v14 ^= 1 << (a5 + 4);
-  return hkpBoxBoxCollisionDetection::addAdditionalEdgeHelper(a1, a2, &v14, a9);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (char)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16fc8a0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)(uintptr_t)a7, (uint32_t)(uintptr_t)a8, (uint32_t)(uintptr_t)a9);
 }
 
 // ----------------------------------------------------------------------------

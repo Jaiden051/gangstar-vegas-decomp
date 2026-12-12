@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_CharacterHandle.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_1085810(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: gameswf::CharacterHandle::Destroy  (binary VA: 0x1082cc0)
 // Original: gameswf::CharacterHandle::~CharacterHandle
@@ -2474,20 +2479,8 @@ LABEL_4:
 // ----------------------------------------------------------------------------
 gameswf::Character::Self * gameswf::CharacterHandle::setY(gameswf::CharacterHandle::Self *self, float a2)
 {
-  typedef uint8_t _g4_t_v3[4];
-  typedef float _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v4)) > _g4_s1 ? (12u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-
-  gameswf::CharacterHandle::getPosition((gameswf::CharacterHandle::Self *)v3, self);
-  v4 = a2;
-  return gameswf::CharacterHandle::setPosition(self, (const gameswf::Point::Self *)v3);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (gameswf::Character::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1085810)((uint32_t)(uintptr_t)self, LODWORD(a2));
 }
 
 // ----------------------------------------------------------------------------

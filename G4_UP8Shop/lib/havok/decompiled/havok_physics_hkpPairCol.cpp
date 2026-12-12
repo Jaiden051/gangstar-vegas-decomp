@@ -272,7 +272,7 @@ hkpPairCollisionFilter::Self * hkpPairCollisionFilter::isCollisionEnabled(hkpPai
   v4 = *((uint32_t *)a2 + 15);
   if ( v4 != 0 )
   {
-    (*(void (**)(uint8_t *))(*(uint32_t *)v4 + 24))(v9);
+    (*(void (**)(uint8_t *, int, int, int))(*(uint32_t *)v4 + 24))(v9, (int)(uintptr_t)((uint32_t *)v4), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4));
     if ( v9[0] == 0 )
     {
       *(uint8_t *)self = 0;

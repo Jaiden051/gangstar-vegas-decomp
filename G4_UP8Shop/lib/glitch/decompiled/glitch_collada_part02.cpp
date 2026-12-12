@@ -12351,7 +12351,7 @@ LABEL_255:
           if ( v153 != 0 )
           {
             v251 = *(uint32_t *)(v152 + 4);
-            (*(void (**)(int *))(*(uint32_t *)v153 + 140))(&v418);
+            (*(void (**)(int *, int))(*(uint32_t *)v153 + 140))(&v418, (int)(uintptr_t)((uint32_t *)v153));
             v154 = *(uint32_t *)(v152 + 8);
             if ( v154 == 0 || *(uint32_t *)(v154 + 36) == 0 )
               break;
@@ -17967,7 +17967,7 @@ glitch::collada::CMeshSceneNode::Self *glitch::collada::CMeshSceneNode::getMater
         glitch::collada::CMeshSceneNode::Self *self,
         unsigned int a2)
 {
-  (*(void (**)(glitch::collada::CMeshSceneNode::Self *))(**(uint32_t **)(a2 + 264) + 24))(self);
+  (*(void (**)(glitch::collada::CMeshSceneNode::Self *, int, int))(**(uint32_t **)(a2 + 264) + 24))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 264)), (int)(uintptr_t)(a3));
   return self;
 }
 

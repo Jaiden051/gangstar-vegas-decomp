@@ -1,5 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_internal.h"
+
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_1168270(void);
+}
 extern "C" int g4_noop_ret0();
 
 // ----------------------------------------------------------------------------
@@ -8375,7 +8380,7 @@ uint32_t * sub_10C6AB0(int a1, float **a2, char a3, uint32_t *a4, float *a5, uin
     }
     v47 = **(uint32_t **)(a1 + 360);
     v105 = *(uint32_t *)(a1 + 360);
-    result = (uint32_t *)(*(int (**)(int *))(v47 + 116))(&v94);
+    result = (uint32_t *)(*(int (**)(int *, int))(v47 + 116))(&v94, (int)(uintptr_t)(*(uint32_t **)(a1 + 360)));
     v48 = v94;
     if ( v94 != 0 )
     {
@@ -9700,7 +9705,7 @@ int sub_10F0980(int a1, gameswf::MeshSet::Self *a2, int a3)
         if ( v91 != nullptr )
           *(uint8_t *)v91 = 1;
         v75 = (gameswf::Self *)v14;
-        gameswf::TesselatorAccepter::getEdgeOffset((gameswf::TesselatorAccepter::Self *)&v113, a1, nullptr);
+        gameswf::TesselatorAccepter::getEdgeOffset((gameswf::TesselatorAccepter::Self *)&v113, a1, nullptr, (uint8_t *)(uintptr_t)(&v115));
         v106 = v114;
         v20 = v117;
         v102 = v113;
@@ -9838,7 +9843,7 @@ int sub_10F0980(int a1, gameswf::MeshSet::Self *a2, int a3)
             v30 = (uint8_t *)((char *)v91 + 2 * (uint32_t)(uintptr_t)(v95));
             if ( v30 != nullptr )
               *v30 = 1;
-            gameswf::TesselatorAccepter::getEdgeOffset((gameswf::TesselatorAccepter::Self *)&v113, a1, v95);
+            gameswf::TesselatorAccepter::getEdgeOffset((gameswf::TesselatorAccepter::Self *)&v113, a1, v95, (uint8_t *)(uintptr_t)(&v115));
             v110 = v113;
             v31 = v117;
             v112 = v114;
@@ -14130,7 +14135,7 @@ LABEL_24:
     LOWORD(v122) = v29;
     BYTE2(v122) = BYTE2(v30) & 0x7F;
     HIBYTE(v122) = HIBYTE(v30) | 1;
-    sub_111D530(a3, &v117);
+    sub_111D530((gameswf::ASValue::Self *)(uintptr_t)(v96), (const gameswf::ASValue::Self *)(uintptr_t)(v89), (int)(uintptr_t)(a3), (int)(uintptr_t)(&v117));
     if ( v118 == -1 && (v122 & 0x1000000) != 0 )
       gameswf::free_internal(v121);
     result = ((char *)v97 - (char *)a1);
@@ -18433,43 +18438,8 @@ LABEL_15:
 // ----------------------------------------------------------------------------
 int sub_1168270(gameswf::hash<gameswf::String::Self, gameswf::array<gameswf::ASEventDispatcher::Entry>, gameswf::string_hash_functor<gameswf::String::Self>> *a1, const gameswf::String::Self *a2)
 {
-  typedef unsigned int _g4_t_v5[2];
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v6)) > _g4_s1 ? (8u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v7)) > _g4_s2 ? (12u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-
-  v5[0] = 0;
-  v5[1] = 0;
-  v6 = 0;
-  v7 = 0;
-  gameswf::array_gameswf_ASEventDispatche_897fc7::resize((gameswf::array<gameswf::ASEventDispatcher::Entry> *)v5, 0);
-  gameswf::hash_gameswf_String_gameswf_a_5510e3::add(
-    a1,
-    a2,
-    (const gameswf::array<gameswf::ASEventDispatcher::Entry> *)v5);
-  gameswf::array_gameswf_ASEventDispatche_897fc7::resize((gameswf::array<gameswf::ASEventDispatcher::Entry> *)v5, 0);
-  if ( v7 == 0 )
-  {
-    v6 = 0;
-    if ( v5[0] != 0 )
-      gameswf::free_internal((gameswf::Self *)v5[0]);
-    v5[0] = 0;
-  }
-  return *(uint32_t *)a1
-       + 44
-       * gameswf::hash_gameswf_String_gameswf_a_5510e3::find_index(
-           a1,
-           a2)
-       + 36;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1168270)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,5 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU04_VehicleCollisionEffects.h"
+
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_62a2a0(void);
+}
 extern "C" int g4_noop_ret0();
 
 // ----------------------------------------------------------------------------
@@ -699,7 +704,7 @@ float * sub_61F450(float *a1, int a2)
   {
     if ( *(uint32_t *)(a2 + 24) == 0 )
     {
-      (*(void (**)(float *))(*(uint32_t *)(a2 + 4 - *(uint32_t *)(a2 + 4)) + 296))(a1);
+      (*(void (**)(float *, int))(*(uint32_t *)(a2 + 4 - *(uint32_t *)(a2 + 4)) + 296))(a1, (int)(uintptr_t)((uint32_t *)(a2 + 4 - *(uint32_t *)(a2 + 4))));
       return a1;
     }
     glitch::scene::ISceneNode::updateAbsolutePosition(*(glitch::scene::ISceneNode::Self **)(a2 + 24), false);
@@ -857,7 +862,7 @@ int sub_61F7C0(int a1, int a2)
   v3 = sub_5B18C0((int)(uintptr_t)(v2) - *v2);
   v7 = (float)sub_5B2260(a1 + 4 - *(uint32_t *)(a1 + 4));
   v8 = (float)sub_5B2200(a1 + 4 - *(uint32_t *)(a1 + 4));
-  (*(void (**)(uint8_t *))(*(uint32_t *)(a1 + 4 - *(uint32_t *)(a1 + 4)) + 52))(v9);
+  (*(void (**)(uint8_t *, int))(*(uint32_t *)(a1 + 4 - *(uint32_t *)(a1 + 4)) + 52))(v9, (int)(uintptr_t)((uint32_t *)(a1 + 4 - *(uint32_t *)(a1 + 4))));
   if ( byte_20D4D58 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D58) != 0 )
   {
     sub_8082D0(&unk_20D4D60);
@@ -3687,7 +3692,7 @@ int * sub_622AB0(float *a1, int *a2)
   (*(void (**)(float *, int))(**((uint32_t **)a1 + 3) + 32))(&v59, *((uint32_t *)a1 + 3));
   v4 = **((uint32_t **)v2 + 3);
   v72 = *((int ***)v2 + 3);
-  (*(void (**)(float *))(v4 + 28))(&v62);
+  (*(void (**)(float *, int))(v4 + 28))(&v62, (int)(uintptr_t)(*((uint32_t **)v2 + 3)));
   (*(void (**)(int))(**((uint32_t **)v2 + 3) + 52))(*((uint32_t *)v2 + 3));
   v5 = (float)((float)(v63 * v63) + (float)(v62 * v62)) + (float)(v64 * v64);
   if ( v5 != 0.0 )
@@ -5672,7 +5677,7 @@ uint32_t * sub_625C20(int a1)
     sub_5EDFE0(&v20);
     if ( v4 != nullptr )
     {
-      (*(void (**)(glitch::video::CMaterial::Self **))(*v4 + 156))(&v19);
+      (*(void (**)(glitch::video::CMaterial::Self **, int, int))(*v4 + 156))(&v19, (int)(uintptr_t)(v4), 0);
       v5 = v19;
       if ( v19 != nullptr )
       {
@@ -5861,7 +5866,7 @@ float * sub_6260C0(float *a1, uint32_t *a2)
   if ( v2 != nullptr )
     sub_5EBF20(a1, v2);
   else
-    (*(void (**)(float *))(*(uint32_t *)((char *)a2 - a2[1] + 4) + 52))(a1);
+    (*(void (**)(float *, int))(*(uint32_t *)((char *)a2 - a2[1] + 4) + 52))(a1, (int)(uintptr_t)((uint32_t *)((char *)a2 - a2[1] + 4)));
   return a1;
 }
 
@@ -5877,7 +5882,7 @@ float * sub_626120(float *a1, uint32_t *a2)
   if ( v2 != nullptr )
     sub_5EBF20(a1, v2);
   else
-    (*(void (**)(float *))(*(uint32_t *)((char *)a2 - a2[1] + 4) + 52))(a1);
+    (*(void (**)(float *, int))(*(uint32_t *)((char *)a2 - a2[1] + 4) + 52))(a1, (int)(uintptr_t)((uint32_t *)((char *)a2 - a2[1] + 4)));
   return a1;
 }
 
@@ -8624,7 +8629,7 @@ LABEL_38:
           {
 LABEL_22:
             v15 = v6;
-            (*(void (**)(float *))(*v6 + 52))(&v23);
+            (*(void (**)(float *, int))(*v6 + 52))(&v23, (int)(uintptr_t)(v6));
             v6 = v15;
             v10 = (float)((float)((float)(v20 - v23) * (float)(v20 - v23))
                         + (float)((float)(v21 - v24) * (float)(v21 - v24)))
@@ -8654,8 +8659,8 @@ LABEL_42:
                     goto LABEL_42;
                 }
 LABEL_30:
-                (*(void (**)(float *))(*v15 + 52))(&v29);
-                (*(void (**)(float *))(*v11 + 52))(&v26);
+                (*(void (**)(float *, int))(*v15 + 52))(&v29, (int)(uintptr_t)(v15));
+                (*(void (**)(float *, int))(*v11 + 52))(&v26, (int)(uintptr_t)(v11));
                 if ( (float)((float)((float)((float)(v27 - v30) * (float)(v27 - v30))
                                    + (float)((float)(v26 - v29) * (float)(v26 - v29)))
                            + (float)((float)(v28 - v31) * (float)(v28 - v31))) >= 640000.0 )
@@ -8805,334 +8810,8 @@ LABEL_21:
 // ----------------------------------------------------------------------------
 int sub_62A2A0(glitch::scene::ISceneNode::Self *a1, char a2, int i, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, char a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37, int a38, int a39, int a40)
 {
-  int Children;
-  int v42;
-  char *v43;
-  char *v44;
-  glitch::scene::ISceneNode::Self *v45;
-  int v46;
-  glitch::scene::ISceneNode::Self *v47;
-  int v48;
-  glitch::scene::ISceneNode::Self *v49;
-  int v50;
-  int v51;
-  glitch::scene::ISceneNode::Self *v52;
-  int v53;
-  int v54;
-  glitch::scene::ISceneNode::Self *v55;
-  int v56;
-  int v57;
-  int v58;
-  uint32_t *v59;
-  bool v60;
-  glitch::scene::ISceneNode::Self *v61;
-  int v63;
-  int v64;
-  int v65;
-  int v66;
-  int v67;
-  int v68;
-  int v69;
-  int v70;
-  int v71;
-  int v72;
-  int v73;
-  int v74;
-  int v75;
-  int v76;
-  int v77;
-  int v78;
-  int v79;
-  int v80;
-  int v81;
-  int v82;
-  int v83;
-  int v84;
-  int v85;
-  int v86;
-  int v87;
-  int v88;
-  int v89;
-  int v90;
-  int v91;
-  int v92;
-  int v93;
-  int v94;
-  int v95;
-  int v96;
-  int v97;
-  int v98;
-  int v99;
-  int v100;
-  int v101;
-  int v102;
-  int v103;
-  int v104;
-  int v105;
-  int v106;
-  int v107;
-  int v108;
-  int v109;
-  glitch::scene::ISceneNode::Self *v110;
-  glitch::scene::ISceneNode::Self *v111;
-  glitch::scene::ISceneNode::Self *v112;
-  glitch::scene::ISceneNode::Self *v113;
-  glitch::scene::ISceneNode::Self *v114;
-  uint32_t *v115;
-  int v116;
-  int v117;
-  uint32_t *v118;
-  int v119;
-  glitch::scene::ISceneNode::Self *v120;
-  uint32_t *v121;
-  uint32_t *v122;
-  int v123;
-  uint32_t *v124;
-  uint32_t *j;
-  int v126;
-  uint32_t *v127;
-  char *v128;
-  glitch::scene::ISceneNode::Self *v129;
-  glitch::scene::ISceneNode::Self *v130;
-  glitch::scene::ISceneNode::Self *v131;
-  glitch::scene::ISceneNode::Self *v132;
-  uint32_t *v133;
-
-  LOBYTE(v84) = a2;
-  v117 = G4_VCALL<int>(a1, 212, v63, v64, v65, v66, v67, v68, v69, v70, v71, v72, v73, v74, v75, v76, v77, v78, v79, v80, v81, v82, v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97, v98, v99, v100, v101, v102, v103, v104, v105, v106, v107, v108, v109) == 2037673317
-      || G4_VCALL<int>(a1, 212) == 1852137828
-      || G4_VCALL<int>(a1, 212) == 1919380851;
-  Children = (int)(uintptr_t)(glitch::scene::ISceneNode::getChildren(a1));
-  if ( Children == *(uint32_t *)glitch::scene::ISceneNode::getChildren(a1)
-    && G4_VCALL<int>(a1, 212) != 1835360612 )
-  {
-    G4_VCALL<void>(a1, 212);
-  }
-  a20 = (int)(uintptr_t)(&dword_213B814);
-  if ( i > 0 )
-  {
-    v42 = 0;
-    v43 = "  ";
-    do
-    {
-      v110 = (glitch::scene::ISceneNode::Self *)v43;
-      ++v42;
-      g4_std::string::append((int)(uintptr_t)(&a20), v43, 2u);
-      v43 = (char *)v110;
-    }
-    while ( v42 != i );
-  }
-  if ( a18 != 0 )
-  {
-    v120 = *((glitch::scene::ISceneNode::Self **)a1 + 53);
-    v114 = (glitch::scene::ISceneNode::Self *)((char *)a1 + 212);
-    if ( v120 != (glitch::scene::ISceneNode::Self *)((char *)a1 + 212) )
-    {
-      v44 = "  ";
-      do
-      {
-        v45 = nullptr;
-        if ( v120 != nullptr )
-          v45 = (glitch::scene::ISceneNode::Self *)((char *)v120 - 4);
-        if ( G4_VCALL<int>(v45, 212) == 2037673317
-          || G4_VCALL<int>(v45, 212) == 1852137828
-          || (v116 = 0, G4_VCALL<int>(v45, 212) == 1919380851) )
-        {
-          v116 = 1;
-        }
-        v111 = (glitch::scene::ISceneNode::Self *)glitch::scene::ISceneNode::getChildren(v45);
-        if ( v111 == *(glitch::scene::ISceneNode::Self **)glitch::scene::ISceneNode::getChildren(v45)
-          && G4_VCALL<int>(v45, 212) != 1835360612 )
-        {
-          G4_VCALL<void>(v45, 212);
-        }
-        a24 = (int)(uintptr_t)(&dword_213B814);
-        if ( i >= 0 )
-        {
-          v46 = 1;
-          do
-          {
-            v112 = (glitch::scene::ISceneNode::Self *)v46;
-            g4_std::string::append((int)(uintptr_t)(&a24), v44, 2u);
-            v46 = (int)(uintptr_t)(v112) + 1;
-          }
-          while ( (glitch::scene::ISceneNode::Self *)((char *)v112 + 1) != (glitch::scene::ISceneNode::Self *)(i + 2) );
-        }
-        v118 = *((uint32_t **)v45 + 53);
-        for ( i = (int)(uintptr_t)(v45) + 212; v118 != (uint32_t *)i; v118 = (uint32_t *)*v118 )
-        {
-          v47 = nullptr;
-          if ( v118 != nullptr )
-            v47 = (glitch::scene::ISceneNode::Self *)(v118 - 1);
-          if ( G4_VCALL<int>(v47, 212) == 2037673317
-            || G4_VCALL<int>(v47, 212) == 1852137828
-            || (v119 = 0, G4_VCALL<int>(v47, 212) == 1919380851) )
-          {
-            v119 = 1;
-          }
-          v113 = (glitch::scene::ISceneNode::Self *)glitch::scene::ISceneNode::getChildren(v47);
-          if ( v113 == *(glitch::scene::ISceneNode::Self **)glitch::scene::ISceneNode::getChildren(v47)
-            && G4_VCALL<int>(v47, 212) != 1835360612 )
-          {
-            G4_VCALL<void>(v47, 212);
-          }
-          a28 = (int)(uintptr_t)(&dword_213B814);
-          if ( i >= -1 )
-          {
-            v129 = v47;
-            v48 = 1;
-            do
-            {
-              ++v48;
-              g4_std::string::append((int)(uintptr_t)(&a28), v44, 2u);
-            }
-            while ( v48 != i + 3 );
-            v47 = v129;
-          }
-          v121 = *((uint32_t **)v47 + 53);
-          v115 = (uint32_t *)((char *)v47 + 212);
-          if ( v121 != (uint32_t *)((char *)v47 + 212) )
-          {
-            v128 = v44;
-            do
-            {
-              v49 = (glitch::scene::ISceneNode::Self *)(v121 - 1);
-              if ( v121 == nullptr )
-                v49 = nullptr;
-              v130 = v49;
-              if ( G4_VCALL<int>(v49, 212) == 2037673317
-                || G4_VCALL<int>(v130, 212) == 1852137828
-                || (v123 = 0,
-                    G4_VCALL<int>(v130, 212) == 1919380851) )
-              {
-                v123 = 1;
-              }
-              v50 = (int)(uintptr_t)(glitch::scene::ISceneNode::getChildren(v130));
-              if ( v50 == *(uint32_t *)glitch::scene::ISceneNode::getChildren(v130)
-                && G4_VCALL<int>(v130, 212) != 1835360612 )
-              {
-                G4_VCALL<void>(v130, 212);
-              }
-              a32 = (int)(uintptr_t)(&dword_213B814);
-              if ( i >= -2 )
-              {
-                v51 = 1;
-                do
-                {
-                  ++v51;
-                  g4_std::string::append((int)(uintptr_t)(&a32), v128, 2u);
-                }
-                while ( v51 != i + 4 );
-              }
-              v124 = *((uint32_t **)v130 + 53);
-              v122 = (uint32_t *)((char *)v130 + 212);
-              if ( (uint32_t *)((char *)v130 + 212) != v124 )
-              {
-                do
-                {
-                  v52 = (glitch::scene::ISceneNode::Self *)(v124 - 1);
-                  if ( v124 == nullptr )
-                    v52 = nullptr;
-                  v131 = v52;
-                  if ( G4_VCALL<int>(v52, 212) == 2037673317
-                    || G4_VCALL<int>(v131, 212) == 1852137828
-                    || (v126 = 0,
-                        G4_VCALL<int>(v131, 212) == 1919380851) )
-                  {
-                    v126 = 1;
-                  }
-                  v53 = (int)(uintptr_t)(glitch::scene::ISceneNode::getChildren(v131));
-                  if ( v53 == *(uint32_t *)glitch::scene::ISceneNode::getChildren(v131)
-                    && G4_VCALL<int>(v131, 212) != 1835360612 )
-                  {
-                    G4_VCALL<void>(v131, 212);
-                  }
-                  a36 = (int)(uintptr_t)(&dword_213B814);
-                  if ( i >= -3 )
-                  {
-                    v54 = 1;
-                    do
-                    {
-                      ++v54;
-                      g4_std::string::append((int)(uintptr_t)(&a36), v128, 2u);
-                    }
-                    while ( v54 != i + 5 );
-                  }
-                  v127 = *((uint32_t **)v131 + 53);
-                  for ( j = (uint32_t *)((char *)v131 + 212); v127 != j; v127 = (uint32_t *)*v127 )
-                  {
-                    v55 = (glitch::scene::ISceneNode::Self *)(v127 - 1);
-                    if ( v127 == nullptr )
-                      v55 = nullptr;
-                    v132 = v55;
-                    if ( G4_VCALL<int>(v55, 212) == 2037673317
-                      || G4_VCALL<int>(v132, 212) == 1852137828
-                      || (v56 = 0,
-                          G4_VCALL<int>(v132, 212) == 1919380851) )
-                    {
-                      v56 = 1;
-                    }
-                    v57 = (int)(uintptr_t)(glitch::scene::ISceneNode::getChildren(v132));
-                    if ( v57 == *(uint32_t *)glitch::scene::ISceneNode::getChildren(v132)
-                      && G4_VCALL<int>(v132, 212) != 1835360612 )
-                    {
-                      G4_VCALL<void>(v132, 212);
-                    }
-                    a40 = (int)(uintptr_t)(&dword_213B814);
-                    if ( i >= -4 )
-                    {
-                      v58 = 1;
-                      do
-                      {
-                        ++v58;
-                        g4_std::string::append((int)(uintptr_t)(&a40), v128, 2u);
-                      }
-                      while ( v58 != i + 6 );
-                    }
-                    v59 = *((uint32_t **)v132 + 53);
-                    v60 = v59 == (uint32_t *)((char *)v132 + 212);
-                    v133 = (uint32_t *)((char *)v132 + 212);
-                    if ( !v60 )
-                    {
-                      do
-                      {
-                        v61 = (glitch::scene::ISceneNode::Self *)(v59 - 1);
-                        if ( v59 == nullptr )
-                          v61 = nullptr;
-                        v56 += sub_62A2A0(v61, 1, i + 6);
-                        v59 = (uint32_t *)*v59;
-                      }
-                      while ( v59 != v133 );
-                    }
-                    g4_std::string::Destroy(&a40);
-                    v126 += v56;
-                  }
-                  g4_std::string::Destroy(&a36);
-                  v123 += v126;
-                  v60 = v122 == (uint32_t *)*v124;
-                  v124 = (uint32_t *)*v124;
-                }
-                while ( !v60 );
-              }
-              g4_std::string::Destroy(&a32);
-              v119 += v123;
-              v121 = (uint32_t *)*v121;
-            }
-            while ( v121 != v115 );
-            v44 = v128;
-          }
-          g4_std::string::Destroy(&a28);
-          v116 += v119;
-        }
-        g4_std::string::Destroy(&a24);
-        v117 += v116;
-        v120 = *(glitch::scene::ISceneNode::Self **)v120;
-      }
-      while ( v120 != v114 );
-    }
-  }
-  g4_std::string::Destroy(&a20);
-  return v117;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_62a2a0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)i);
 }
 
 // ----------------------------------------------------------------------------
@@ -10442,7 +10121,7 @@ void sub_62C940(int a1)
   v3 = *(uint16_t *)(v2 + 40);
   if ( v3 == -1 )
     LOBYTE(v3) = glitch::video::CMaterialRendererManager::createMaterialRenderer(v2, (int)(uintptr_t)(v43), 0, nullptr);
-  glitch::video::CMaterialRendererManager::getMaterialInstance((glitch::video::CMaterialRendererManager::Self *)&v45, v2, v3);
+  glitch::video::CMaterialRendererManager::getMaterialInstance((glitch::video::CMaterial::Self **)&v45, (int)(uintptr_t)(v2), v3, 1);
   glitch::video::IVideoDriver::setMaterial(v43, (int)(uintptr_t)(&v45), (int)(uintptr_t)(&v44));
   v4 = v45;
   if ( v45 != nullptr )
@@ -10504,7 +10183,7 @@ void sub_62C940(int a1)
     v83 = v25 + 10.0;
     sub_62C770(&v78);
     v26 = sub_8F0680();
-    (*(void (**)(float *))(*(uint32_t *)v26 + 296))(v53);
+    (*(void (**)(float *, int))(*(uint32_t *)v26 + 296))(v53, (int)(uintptr_t)((uint32_t *)v26));
     v42 = v53[0] * 30.0;
     v41 = v53[1] * 30.0;
     v40 = 30.0 * v53[2];
@@ -10591,7 +10270,7 @@ LABEL_44:
     if ( v17 != 0 )
     {
       v33 = *((uint32_t *)v16 + 14);
-      sub_5EBF20(v76);
+      sub_5EBF20(v76, (int *)(uintptr_t)(*((uint32_t *)v16 + 14)));
       v17 = *((uint32_t *)v16 + 14);
       v18 = v76[1] + v16[16];
       v19 = v76[2] + v16[17];
@@ -10653,9 +10332,9 @@ LABEL_16:
   if ( byte_20D596E != 0 )
   {
     v20 = sub_8F0680();
-    (*(void (**)(float *))(*(uint32_t *)v20 + 296))(v63);
+    (*(void (**)(float *, int))(*(uint32_t *)v20 + 296))(v63, (int)(uintptr_t)((uint32_t *)v20));
     v21 = sub_8F0680();
-    (*(void (**)(float *))(*(uint32_t *)v21 + 292))(v64);
+    (*(void (**)(float *, int))(*(uint32_t *)v21 + 292))(v64, (int)(uintptr_t)((uint32_t *)v21));
     v22 = sub_8F0680();
     (*(void (**)(float *, uint32_t))(*(uint32_t *)v22 + 52))(&v65, (uint32_t)(uintptr_t)(v22));
     v68 = v66;
@@ -11509,7 +11188,7 @@ unsigned int sub_62E5F0(int a1)
     v6 = *(uint16_t *)(v5 + 40);
     if ( v6 == -1 )
       LOBYTE(v6) = glitch::video::CMaterialRendererManager::createMaterialRenderer(v5, (int)(uintptr_t)(v1), 0, nullptr);
-    glitch::video::CMaterialRendererManager::getMaterialInstance((glitch::video::CMaterialRendererManager::Self *)v22, v5, v6);
+    glitch::video::CMaterialRendererManager::getMaterialInstance((glitch::video::CMaterial::Self **)v22, (int)(uintptr_t)(v5), v6, 1);
     glitch::video::IVideoDriver::setMaterial(v1, (int)(uintptr_t)(v22), (int)(uintptr_t)(&v21));
     v7 = v22[0];
     if ( v22[0] != nullptr )
@@ -17284,9 +16963,11 @@ int sub_6363A0(int a1, glf::Self **a2)
 // Function: sub_6366B0  (binary VA: 0x6366b0)
 // Original: sub_6366B0
 // ----------------------------------------------------------------------------
-int sub_6366B0(int a1)
+int sub_6366B0(int a1, int a2)
 {
-  sub_654730(a1);
+  float down[3] = {0.0f, -1.0f, 0.0f};
+
+  sub_654730(a1, a2 + 524, down);
   return a1;
 }
 
@@ -17319,7 +17000,7 @@ float * sub_636710(float *a1, float *a2)
   v11[5] = 0.0;
   v10 = v2;
   v11[4] = -1.0;
-  sub_654730(v11);
+  sub_654730(v11, a2 + 131, &v11[3]);
   v4 = a2[125];
   v5 = v11[0];
   v6 = v11[1];
@@ -22762,16 +22443,16 @@ LABEL_13:
       v43 = (g4_cxa_guard_t *)sub_8F0680(v39);
       v44 = *v43;
       v109 = v43;
-      (*(void (**)(char *))(v44 + 52))(v92);
+      (*(void (**)(char *, int))(v44 + 52))(v92, (int)(uintptr_t)(v43));
       v45 = *v5;
       v109 = v5;
-      (*(void (**)(char *))(v45 + 52))(v93);
+      (*(void (**)(char *, int))(v45 + 52))(v93, (int)(uintptr_t)(v5));
       v46 = *v5;
       v109 = v5;
-      (*(void (**)(uint32_t *))(v46 + 52))(v95);
+      (*(void (**)(uint32_t *, int))(v46 + 52))(v95, (int)(uintptr_t)(v5));
       v47 = *v87;
       v109 = v87;
-      (*(void (**)(uint32_t *))(v47 + 52))(v94);
+      (*(void (**)(uint32_t *, int))(v47 + 52))(v94, (int)(uintptr_t)(v87));
       v85 = *(float *)v94;
       v84 = *(float *)&v94[1];
       v83 = *(float *)&v94[2];
@@ -22824,11 +22505,11 @@ LABEL_13:
         {
           v55 = *v5;
           v109 = v5;
-          (*(void (**)(float *))(v55 + 52))(&v99);
+          (*(void (**)(float *, int))(v55 + 52))(&v99, (int)(uintptr_t)(v5));
           v56 = (g4_cxa_guard_t *)sub_86F970(v5);
           v57 = *v56;
           v109 = v56;
-          (*(void (**)(float *))(v57 + 52))(&v96);
+          (*(void (**)(float *, int))(v57 + 52))(&v96, (int)(uintptr_t)(v56));
           if ( v53 > (float)((float)((float)((float)(v97 - v100) * (float)(v97 - v100))
                                    + (float)((float)(v96 - v99) * (float)(v96 - v99)))
                            + (float)((float)(v98 - v101) * (float)(v98 - v101))) )
@@ -26467,14 +26148,14 @@ uint32_t * sub_644540(int a1)
   {
     v2 = (uint32_t *)G4_VCALL<int>(a1 + 4 - *(uint32_t *)(a1 + 4), 168);
     sub_621930(v5, v2);
-    (*(void (**)(void))(*(uint32_t *)(a1 + 4 - *(uint32_t *)(a1 + 4)) + 52))();
+    (*(void (**)(void *, int))(*(uint32_t *)(a1 + 4 - *(uint32_t *)(a1 + 4)) + 52))(v6, a1 + 4 - *(uint32_t *)(a1 + 4));
     if ( byte_20D4B60 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60) != 0 )
     {
       sub_7B3590(v3, &unk_20D4B80, v6);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4B60);
       __cxa_atexit((void (*)(void *))sub_7B7D00, &unk_20D4B80, &unk_20D1280);
     }
-    sub_7B30D0(&v4);
+    sub_7B30D0(&v4, byte_20D4B84 == 0 ? (int)(uintptr_t)(&unk_20D4B80) : 0, *(uint32_t *)(*(uint32_t *)(a1 + 8) + 4), (uint32_t *)v6, a1 + 4 - *(uint32_t *)(a1 + 4), (uint32_t **)v5, 0);
     sub_5F7820(&v4, 0);
     return sub_5EDFE0(v5);
   }
@@ -26520,7 +26201,7 @@ void sub_6446B0(int a1, int a2, float *a3, float *a4)
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4B60);
       __cxa_atexit((void (*)(void *))sub_7B7D00, &unk_20D4B80, &unk_20D1280);
     }
-    sub_7B30D0(&v11);
+    sub_7B30D0(&v11, byte_20D4B84 == 0 ? (int)(uintptr_t)(&unk_20D4B80) : 0, v4, (uint32_t *)a3, (int)(uintptr_t)(a2), (uint32_t **)&v12, 0);
     sub_5EDFE0(&v12);
     if ( v11 != 0 )
     {
@@ -26569,14 +26250,14 @@ uint32_t * sub_6448A0(int a1)
   {
     v2 = (uint32_t *)G4_VCALL<int>(a1 + 4 - *(uint32_t *)(a1 + 4), 168);
     sub_621930(v5, v2);
-    (*(void (**)(void))(*(uint32_t *)(a1 + 4 - *(uint32_t *)(a1 + 4)) + 52))();
+    (*(void (**)(void *, int))(*(uint32_t *)(a1 + 4 - *(uint32_t *)(a1 + 4)) + 52))(v6, a1 + 4 - *(uint32_t *)(a1 + 4));
     if ( byte_20D4B60 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60) != 0 )
     {
       sub_7B3590(v3, &unk_20D4B80, v6);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4B60);
       __cxa_atexit((void (*)(void *))sub_7B7D00, &unk_20D4B80, &unk_20D1280);
     }
-    sub_7B30D0(&v4);
+    sub_7B30D0(&v4, byte_20D4B84 == 0 ? (int)(uintptr_t)(&unk_20D4B80) : 0, *(uint32_t *)(*(uint32_t *)(a1 + 8) + 4), (uint32_t *)v6, a1 + 4 - *(uint32_t *)(a1 + 4), (uint32_t **)v5, 0);
     sub_5F7820(&v4, 0);
     return sub_5EDFE0(v5);
   }
@@ -26677,7 +26358,7 @@ uint32_t * sub_644AC0(int a1)
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4B60);
         __cxa_atexit((void (*)(void *))sub_7B7D00, &unk_20D4B80, &unk_20D1280);
       }
-      sub_7B30D0(&v11);
+      sub_7B30D0(&v11, byte_20D4B84 == 0 ? (int)(uintptr_t)(&unk_20D4B80) : 0, *(uint32_t *)(*(uint32_t *)(a1 + 8) + 4), (uint32_t *)v16, v2 - *(uint32_t *)(a1 + 4), (uint32_t **)&v10, 0);
       sub_5F7820(&v11, 0);
       result = sub_5EDFE0(&v10);
       *(uint8_t *)(a1 + 16) ^= 1u;
@@ -26686,19 +26367,19 @@ uint32_t * sub_644AC0(int a1)
     {
       v5 = (uint32_t *)G4_VCALL<int>(v2 - *(uint32_t *)(a1 + 4), 168);
       sub_621930(&v13, v5);
-      (*(void (**)(void))(*(uint32_t *)(v2 - *(uint32_t *)(a1 + 4)) + 52))();
+      (*(void (**)(void *, int))(*(uint32_t *)(v2 - *(uint32_t *)(a1 + 4)) + 52))(v17, v2 - *(uint32_t *)(a1 + 4));
       if ( byte_20D4B60 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60) != 0 )
       {
         sub_7B3590(v8, &unk_20D4B80, v17);
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4B60);
         __cxa_atexit((void (*)(void *))sub_7B7D00, &unk_20D4B80, &unk_20D1280);
       }
-      sub_7B30D0(&v12);
+      sub_7B30D0(&v12, byte_20D4B84 == 0 ? (int)(uintptr_t)(&unk_20D4B80) : 0, *(uint32_t *)(*(uint32_t *)(a1 + 8) + 4), (uint32_t *)v17, v2 - *(uint32_t *)(a1 + 4), (uint32_t **)&v13, 0);
       sub_5F7820(&v12, 0);
       sub_5EDFE0(&v13);
       v6 = (uint32_t *)G4_VCALL<int>(v2 - *(uint32_t *)(a1 + 4), 332);
       sub_621930(&v15, v6);
-      (*(void (**)(void))(*(uint32_t *)(v2 - *(uint32_t *)(a1 + 4)) + 52))();
+      (*(void (**)(void *, int))(*(uint32_t *)(v2 - *(uint32_t *)(a1 + 4)) + 52))(v18, v2 - *(uint32_t *)(a1 + 4));
       if ( byte_20D4B60 == 0 )
       {
         v9 = *(void **)(*(uint32_t *)(a1 + 8) + 4);
@@ -26709,7 +26390,7 @@ uint32_t * sub_644AC0(int a1)
           __cxa_atexit((void (*)(void *))sub_7B7D00, &unk_20D4B80, &unk_20D1280);
         }
       }
-      sub_7B30D0(&v14);
+      sub_7B30D0(&v14, byte_20D4B84 == 0 ? (int)(uintptr_t)(&unk_20D4B80) : 0, *(uint32_t *)(*(uint32_t *)(a1 + 8) + 4), (uint32_t *)v18, v2 - *(uint32_t *)(a1 + 4), (uint32_t **)&v15, 0);
       sub_5F7820(&v14, 0);
       return sub_5EDFE0(&v15);
     }
@@ -26762,15 +26443,15 @@ void sub_644ED0(uint32_t *a1, int a2)
     if ( v6 >= 0 && v6 < (unsigned int)dword_20D94C0 )
     {
       v7 = (uint32_t *)(*(int (**)(int))(*(uint32_t *)((char *)v2 - a1[1]) + 168))((int)(uintptr_t)(v2) - a1[1]);
-      sub_621930(&v10, v7);
-      (*(void (**)(void))(*(uint32_t *)((char *)v2 - a1[1]) + 52))();
+      sub_621930((uint32_t *)&v9, v7);
+      (*(void (**)(void *, int))(*(uint32_t *)((char *)v2 - a1[1]) + 52))(v11, (int)(uintptr_t)(v2) - a1[1]);
       if ( byte_20D4B60 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60) != 0 )
       {
         sub_7B3590(v8, &unk_20D4B80, v11);
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4B60);
         __cxa_atexit((void (*)(void *))sub_7B7D00, &unk_20D4B80, &unk_20D1280);
       }
-      sub_7B30D0(&v10);
+      sub_7B30D0(&v10, byte_20D4B84 == 0 ? (int)(uintptr_t)(&unk_20D4B80) : 0, v6, (uint32_t *)v11, (int)(uintptr_t)(v2) - a1[1], (uint32_t **)&v9, 0);
       sub_5F7820(a1 + 3, v10);
       sub_5F7820(&v10, 0);
       sub_5EDFE0(&v9);
@@ -28042,7 +27723,7 @@ uint32_t * sub_647100(int a1, float *a2, uint32_t *a3)
   v48[0] = 0;
   v48[1] = -1082130432;
   v48[2] = 0;
-  sub_654730(&v44);
+  sub_654730(&v44, a1 + 524, v48);
   if ( a3 == nullptr
     || *(uint32_t *)(a3[102] - 12) == 0
     || (v8 = a3[101]) == 0
@@ -28091,7 +27772,7 @@ uint32_t * sub_647100(int a1, float *a2, uint32_t *a3)
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4B60);
       __cxa_atexit((void (*)(void *))sub_7B7D00, &unk_20D4B80, &unk_20D1280);
     }
-    sub_7B30D0(&v42);
+    sub_7B30D0(&v42, byte_20D4B84 == 0 ? (int)(uintptr_t)(&unk_20D4B80) : 0, v37, (uint32_t *)&v47[3], 0, (uint32_t **)&v41, 0);
     sub_5F7820(&v42, 0);
     sub_5EDFE0(&v41);
   }
@@ -28400,7 +28081,7 @@ int sub_6476C0(int a1, float *a2, int a3)
   v126[0] = 0;
   v126[1] = -1082130432;
   v126[2] = 0;
-  sub_654730(&v123);
+  sub_654730(&v123, v3 + 524, v126);
   v4 = *(uint32_t *)(v3 + 724);
   if ( v4 >= 0 && v4 < (unsigned int)dword_20D9EA0 )
   {
@@ -28416,7 +28097,7 @@ int sub_6476C0(int a1, float *a2, int a3)
       v66 = &unk_20D4B80;
     if ( (uint8_t)sub_78CBA0(v66, v107) != 0 )
     {
-      sub_621930(v126, 0);
+      sub_621930((uint32_t *)v114, nullptr);
       if ( byte_20D4B60 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60) != 0 )
       {
         sub_7B3590(v126, &unk_20D4B80, v69, v70);
@@ -28426,7 +28107,7 @@ int sub_6476C0(int a1, float *a2, int a3)
       v74 = v114;
       v75 = 0;
       v73 = 0;
-      sub_7B30D0(v115);
+      sub_7B30D0((uint32_t *)v115, byte_20D4B84 == 0 ? (int)(uintptr_t)(&unk_20D4B80) : 0, v107, (uint32_t *)(v108 + 16), 0, (uint32_t **)v114, 0);
       sub_5F7820(v115, 0);
       sub_5EDFE0((int)(uintptr_t)(v114));
     }
@@ -28469,7 +28150,7 @@ int sub_6476C0(int a1, float *a2, int a3)
     v71 = v104;
     v68 = v116;
     v72 = 1;
-    sub_520B60(&v117);
+    sub_520B60(&v117, (const char **)(uintptr_t)(v116), (int)(uintptr_t)(v105));
     sub_621930(v14, v117);
     v15 = v120;
     v120 = v112[0];
@@ -28653,7 +28334,7 @@ LABEL_20:
   v126[20] = v105;
   v126[19] = (uint32_t)(uintptr_t)(v118);
   v126[21] = 1;
-  sub_520B60(&v119);
+  sub_520B60(&v119, (const char **)(uintptr_t)(v118), (int)(uintptr_t)(v105));
   sub_621930(v33, v119);
   v34 = v121;
   v121 = v112[0];
@@ -28868,7 +28549,7 @@ LABEL_20:
     v20[6] = 0.0;
     v20[7] = -1.0;
     v20[8] = 0.0;
-    sub_654730(v20);
+    sub_654730(v20, a1 + 524, &v20[6]);
     v11 = *(float *)(a2 + 72) - (float)(v20[2] * v16);
     v12 = *(float *)(a2 + 64) - (float)(v20[0] * v16);
     v20[4] = *(float *)(a2 + 68) - (float)(v20[1] * v16);
@@ -28880,7 +28561,7 @@ LABEL_20:
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4B60);
       __cxa_atexit((void (*)(void *))sub_7B7D00, &unk_20D4B80, &unk_20D1280);
     }
-    sub_7B30D0(&v19);
+    sub_7B30D0(&v19, byte_20D4B84 == 0 ? (int)(uintptr_t)(&unk_20D4B80) : 0, v9, (uint32_t *)&v20[3], 0, (uint32_t **)&v18, 0);
     sub_5F7820(&v19, 0);
     return (int *)(sub_5EDFE0(&v18));
   }
@@ -29189,7 +28870,7 @@ int sub_648B10(int a1, float *a2, int a3)
   v129 = 0.0;
   v71 = &v127;
   v68 = a1 + 524;
-  sub_654730(&v124);
+  sub_654730(&v124, a1 + 524, &v127);
   v3 = *(uint32_t *)(a1 + 724);
   if ( v3 >= 0 && v3 < (unsigned int)dword_20D9EA0 )
   {
@@ -29205,7 +28886,7 @@ int sub_648B10(int a1, float *a2, int a3)
       v64 = &unk_20D4B80;
     if ( (uint8_t)sub_78CBA0(v64, v105) != 0 )
     {
-      sub_621930(v65, 0);
+      sub_621930((uint32_t *)v119, nullptr);
       if ( byte_20D4B60 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60) != 0 )
       {
         sub_7B3590(a2 + 16, &unk_20D4B80, v70, v71);
@@ -29215,7 +28896,7 @@ int sub_648B10(int a1, float *a2, int a3)
       v75 = v119;
       v76 = 0;
       v74 = 0;
-      sub_7B30D0(v120);
+      sub_7B30D0((uint32_t *)v120, byte_20D4B84 == 0 ? (int)(uintptr_t)(&unk_20D4B80) : 0, v105, (uint32_t *)(a2 + 16), 0, (uint32_t **)v119, 0);
       sub_5F7820(v120, 0);
       sub_5EDFE0((int)(uintptr_t)(v119));
     }
@@ -29256,7 +28937,7 @@ int sub_648B10(int a1, float *a2, int a3)
     v72 = v107;
     v69 = v117;
     v73 = 1;
-    sub_520B60(&v118);
+    sub_520B60(&v118, (const char **)(uintptr_t)(v117), (int)(uintptr_t)(v109));
     sub_621930(v12, v118);
     v13 = v121;
     v121 = v113[0];
@@ -29442,7 +29123,7 @@ LABEL_20:
   v141 = v103;
   v142 = 1;
   v140 = v115;
-  sub_520B60(&v116);
+  sub_520B60(&v116, (const char **)(uintptr_t)(v115), (int)(uintptr_t)(v103));
   sub_621930(v32, v116);
   v33 = v122;
   v122 = v113[0];
@@ -29743,7 +29424,7 @@ int sub_64AB70(int a1, int a2, int a3, float *a4)
   v17[0] = 0;
   v17[1] = -1054867456;
   v17[2] = 0;
-  sub_654730(v16);
+  sub_654730(v16, v5 + 524, v17);
   *(uint32_t *)(v5 + 680) = v16[0];
   *(uint32_t *)(v5 + 684) = v16[1];
   *(uint32_t *)(v5 + 688) = v16[2];
@@ -30662,7 +30343,7 @@ int sub_64BF50(int a1, int a2)
   *(uint32_t *)(a1 + 168) = *(uint32_t *)(a2 + 168);
   g4_std::string::assign_str(a1 + 172, a2 + 172);
   *(uint32_t *)(a1 + 176) = *(uint32_t *)(a2 + 176);
-  (*(void (**)(uint32_t **))(**(uint32_t **)(a2 + 72) + 224))(&v9);
+  (*(void (**)(uint32_t **, int))(**(uint32_t **)(a2 + 72) + 224))(&v9, (int)(uintptr_t)(*(uint32_t **)(a2 + 72)));
   v2 = nullptr;
   v11 = v9;
   if ( v9 != nullptr )

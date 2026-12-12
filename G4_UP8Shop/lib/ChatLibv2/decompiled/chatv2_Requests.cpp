@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "chatv2_Requests.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_123b280(void);
+void g4r_123b360(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: chatv2::Requests::IRequest::CheckFailure  (binary VA: 0x123a500)
 // Original: chatv2::Requests::IRequest::CheckFailure
@@ -243,71 +249,8 @@ void chatv2::Requests::ArionRequestFactory::OnChannelCommandClientReadWriteFaile
 // ----------------------------------------------------------------------------
 chatv2::Requests::IRequest::Self ** chatv2::Requests::ArionRequestFactory::CreateChangeNicknameRequest(chatv2::Requests::IRequest::Self **a1, int a2, int a3, int a4, volatile int32_t *a5, int a6, int a7, int a8, volatile int32_t *a9)
 {
-  int v9;
-  int v10;
-  uint8_t *v11;
-  chatv2::Requests::IRequest::Self *v12;
-  volatile int32_t *v13;
-  bool v14;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  chatv2::Requests::IRequest::Self *v29;
-
-  v9 = opNew(0x30u);
-  *(uint32_t *)(v9 + 4) = 1;
-  *(uint32_t *)(v9 + 8) = 1;
-  *(uint32_t *)v9 = ((uint32_t)(uintptr_t)&off_2092428);
-  v10 = *(uint32_t *)v9;
-  *(uint32_t *)(v9 + 12) = 0;
-  *(uint8_t *)(v9 + 16) = 0;
-  v11 = (uint8_t *)(*(int (**)(int, int, int, int, int, int, int, int, int, int, int, int, uint32_t, int, int, int))(v10 + 20))(
-                   v9,
-                   v16,
-                   v17,
-                   v18,
-                   v19,
-                   v20,
-                   v21,
-                   v22,
-                   v23,
-                   v24,
-                   v25,
-                   v26,
-                   0,
-                   v9,
-                   v27,
-                   v28);
-  v12 = (chatv2::Requests::IRequest::Self *)(v11 + 4);
-  if ( v11 != (uint8_t *)-4 )
-  {
-    chatv2::Requests::ChangeNicknameRequest::Construct(v12, *(uint32_t *)(a2 + 84), a3);
-    v12 = (chatv2::Requests::IRequest::Self *)(v11 + 4);
-  }
-  *v11 = 1;
-  v29 = v12;
-  a5 = a9;
-  if ( a9 != nullptr )
-    __sync_add_and_fetch(a9 + 1, 1);
-  boost::detail::shared_count::Destroy(&a9);
-  *a1 = v29;
-  v13 = a5;
-  v14 = a5 == nullptr;
-  a1[1] = (chatv2::Requests::IRequest::Self *)a5;
-  if ( !v14 )
-    __sync_add_and_fetch(v13 + 1, 1);
-  boost::detail::shared_count::Destroy(&a5);
-  return a1;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (chatv2::Requests::IRequest::Self **)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_123b280)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -316,71 +259,8 @@ chatv2::Requests::IRequest::Self ** chatv2::Requests::ArionRequestFactory::Creat
 // ----------------------------------------------------------------------------
 int * chatv2::Requests::ArionRequestFactory::CreateLeaveChannelRequest(int *a1, int a2, int a3, int a4, volatile int32_t *a5, int a6, int a7, int a8, volatile int32_t *a9)
 {
-  int v9;
-  int v10;
-  uint8_t *v11;
-  chatv2::Requests::IRequest::Self *v12;
-  volatile int32_t *v13;
-  bool v14;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-
-  v9 = opNew(0x38u);
-  *(uint32_t *)(v9 + 4) = 1;
-  *(uint32_t *)(v9 + 8) = 1;
-  *(uint32_t *)v9 = ((uint32_t)(uintptr_t)&off_2092448);
-  v10 = *(uint32_t *)v9;
-  *(uint32_t *)(v9 + 12) = 0;
-  *(uint8_t *)(v9 + 16) = 0;
-  v11 = (uint8_t *)(*(int (**)(int, int, int, int, int, int, int, int, int, int, int, int, uint32_t, int, int, int))(v10 + 20))(
-                   v9,
-                   v16,
-                   v17,
-                   v18,
-                   v19,
-                   v20,
-                   v21,
-                   v22,
-                   v23,
-                   v24,
-                   v25,
-                   v26,
-                   0,
-                   v9,
-                   v27,
-                   v28);
-  v12 = (chatv2::Requests::IRequest::Self *)(v11 + 4);
-  if ( v11 != (uint8_t *)-4 )
-  {
-    chatv2::Requests::LeaveChannelRequest::Construct(v12, *(uint32_t *)(a2 + 84), a3, a4);
-    v12 = (chatv2::Requests::IRequest::Self *)(v11 + 4);
-  }
-  *v11 = 1;
-  v29 = (int)(uintptr_t)(v12);
-  a5 = a9;
-  if ( a9 != nullptr )
-    __sync_add_and_fetch(a9 + 1, 1);
-  boost::detail::shared_count::Destroy(&a9);
-  *a1 = v29;
-  v13 = a5;
-  v14 = a5 == nullptr;
-  a1[1] = (int)(uintptr_t)(a5);
-  if ( !v14 )
-    __sync_add_and_fetch(v13 + 1, 1);
-  boost::detail::shared_count::Destroy(&a5);
-  return a1;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_123b360)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -4848,7 +4728,7 @@ int chatv2::Requests::LeaveChannelRequest::CheckFailure(chatv2::Requests::LeaveC
   if ( (uint8_t)chatv2::Requests::IRequest::CheckFailure((chatv2::Requests::IRequest::Self *)(self)) == 0 )
   {
     v4 = *((uint32_t *)v1 + 7);
-    chatv2::Core::ArionExecutor::GetRequestFactory((chatv2::Core::ArionExecutor::Self *)&v17);
+    chatv2::Core::ArionExecutor::GetRequestFactory((chatv2::Core::ArionExecutor::Self *)&v17, (int)(uintptr_t)(((uint32_t *)(uintptr_t)v1)[5]));
     v5 = v17;
     if ( v17 == 0 )
     {
@@ -6909,7 +6789,7 @@ chatv2::Requests::SendMessageArionRequest::Self * chatv2::Requests::SendMessageA
   {
     v17 = v104 + 32;
     v96 = *(void **)(v104 + 40);
-    chatv2::Core::ArionExecutor::GetRequestFactory((chatv2::Core::ArionExecutor::Self *)&v151);
+    chatv2::Core::ArionExecutor::GetRequestFactory((chatv2::Core::ArionExecutor::Self *)&v151, (int)(uintptr_t)(((uint32_t *)(uintptr_t)v105)[7]));
     v18 = v151;
     if ( v151 == 0 )
     {
@@ -12475,7 +12355,7 @@ int chatv2::Requests::IArionServerRequest::Execute(chatv2::Requests::IArionServe
   {
     v5 = *(uint32_t *)v1;
     v51 = v1;
-    result = (*(int (**)(int *))(v5 + 28))(&v36);
+    result = (*(int (**)(int *, int))(v5 + 28))(&v36, (int)(uintptr_t)((uint32_t *)v1));
     if ( v36 != 0 )
     {
       v6 = *((volatile int32_t **)v1 + 6);

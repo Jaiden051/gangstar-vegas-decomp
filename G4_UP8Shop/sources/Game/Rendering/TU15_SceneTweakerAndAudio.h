@@ -1796,7 +1796,7 @@
 // [0x8ae3b0] (12 bytes) sub_8AE3B0
 // int sub_8AE3B0();
 // [0x8ae3c0] (67 bytes) sub_8AE3C0
-// int sub_8AE3C0(int a1, int a2);
+// int sub_8AE3C0(int a1, int a2, int a3);
 // [0x8ae410] (72 bytes) sub_8AE410
 // int sub_8AE410(int a1, int a2, char a3);
 // [0x8ae460] (34 bytes) sub_8AE460
@@ -2142,7 +2142,7 @@
 // [0x8b22d0] (206 bytes) sub_8B22D0
 // int (**sub_8B22D0(glitch::collada::ISceneNodeAnimator *a1))(int);
 // [0x8b23a0] (116 bytes) sub_8B23A0
-// uint32_t *sub_8B23A0(uint32_t *a1, int a2);
+// uint32_t *sub_8B23A0(uint32_t *a1, int a2, int a3);
 // [0x8b2420] (15 bytes) sub_8B2420
 // int sub_8B2420(glitch::scene::CSceneManager *a1);
 // [0x8b2430] (15 bytes) sub_8B2430

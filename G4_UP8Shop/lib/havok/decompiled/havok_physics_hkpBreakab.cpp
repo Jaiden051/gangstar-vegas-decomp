@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpBreakab.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_1766b10(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkpBreakableBody::Controller::Destroy  (binary VA: 0x172b0e0)
 // Original: hkpBreakableBody::Controller::~Controller
@@ -1607,68 +1612,8 @@ hkpBridgeConstraintAtom::Self * hkpBreakableConstraintData::Construct(hkpConstra
 // ----------------------------------------------------------------------------
 uint8_t * hkpBreakableConstraintData::setBroken(int a1, int a2, char a3, int a4)
 {
-  uint8_t *result;
-  int v5;
-  int v6;
-  int v7;
-  int v8; // xmm0_4
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef void *_g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v9)) > _g4_s0 ? (8u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v10)) > _g4_s1 ? (12u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v11)) > _g4_s2 ? (16u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v12)) > _g4_s3 ? (20u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v13)) > _g4_s4 ? (24u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v14)) > _g4_s5 ? (28u + sizeof(_g4_t_v14)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 16u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 20u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 24u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-
-  result = (uint8_t *)(*(uint32_t *)(*(uint32_t *)(a2 + 48) + 28) + *(uint16_t *)(a1 + 32));
-  if ( (*result != 0) != (a3 != 0) )
-  {
-    *result = a3;
-    v5 = *(uint32_t *)(a2 + 48);
-    if ( a3 != 0 )
-    {
-      *(uint8_t *)(v5 + 18) &= ~4u;
-      v7 = *(uint32_t *)(*(uint32_t *)(a2 + 8) + 24);
-      v10 = a2;
-      v11 = &hkpBreakableConstraintDataClass;
-      v13 = a4;
-      v9 = v7;
-      v8 = *(uint32_t *)(a1 + 36);
-      v12 = 0;
-      v14 = v8;
-      if ( *(uint16_t *)(a2 + 36) != 0 )
-        hkpConstraintCallbackUtil::fireConstraintBroken(&v9);
-      return (uint8_t *)hkpWorldCallbackUtil::fireConstraintBroken(v7, &v9);
-    }
-    else
-    {
-      *(uint8_t *)(v5 + 18) |= 4u;
-      v6 = *(uint32_t *)(*(uint32_t *)(a2 + 8) + 24);
-      v10 = a2;
-      v11 = &hkpBreakableConstraintDataClass;
-      v9 = v6;
-      v12 = 0;
-      if ( *(uint16_t *)(a2 + 36) != 0 )
-        hkpConstraintCallbackUtil::fireConstraintRepaired(&v9);
-      return (uint8_t *)hkpWorldCallbackUtil::fireConstraintRepaired(v6, &v9);
-    }
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (uint8_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1766b10)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

@@ -6750,7 +6750,7 @@ LABEL_12:
             if ( (uint8_t)sub_9815E0(v8) != 0 )
             {
               (*(void (**)(int *, uint32_t))(*(uint32_t *)v6 + 52))(v11, (uint32_t)(uintptr_t)(v6));
-              (*(void (**)(int *))(*v8 + 52))(v10);
+              (*(void (**)(int *, int))(*v8 + 52))(v10, (int)(uintptr_t)(v8));
               sub_62AB50(v10, v11, -12829496);
             }
             v8[1078] = 500;
@@ -8582,7 +8582,7 @@ LABEL_11:
         if ( *(uint32_t *)(v43 + 4104) == 0 )
           return (int)(uintptr_t)(grapher::ActorBase::FireEvent(v3, 1, v44));
         sub_989330(v43, *(uint32_t *)(v43 + 4104));
-        (*(void (**)(uint32_t *))(**(uint32_t **)(v43 + 4104) + 52))(v53);
+        (*(void (**)(uint32_t *, int))(**(uint32_t **)(v43 + 4104) + 52))(v53, (int)(uintptr_t)(*(uint32_t **)(v43 + 4104)));
         v50 = (void *)v53[0];
         v51 = *(float *)&v53[1];
         v52 = *(float *)&v53[2];
@@ -8593,7 +8593,7 @@ LABEL_11:
       {
         if ( (uint8_t)sub_986BB0(v43) != 0 )
         {
-          sub_986B80(v54);
+          sub_986B80(v54, (int)(uintptr_t)(v43));
           v50 = (void *)v54[0];
           v51 = *(float *)&v54[1];
           v52 = *(float *)&v54[2];
@@ -8639,7 +8639,7 @@ LABEL_11:
           v30 = *(uint32_t *)(v43 + 1872);
           if ( (v30 & 0x200000) != 0 || (v30 & 0x400000) != 0 )
           {
-            (*(void (**)(float *))(*v46 + 52))(v57);
+            (*(void (**)(float *, int))(*v46 + 52))(v57, (int)(uintptr_t)(v46));
             (*(void (**)(float *, uint32_t))(*(uint32_t *)v43 + 52))(v56, (uint32_t)(uintptr_t)(v43));
             v58[0] = v56[0] - v57[0];
             v58[1] = v56[1] - v57[1];
@@ -8662,7 +8662,7 @@ LABEL_11:
             v21 = *(uint32_t *)(v43 + 1872);
             if ( (v21 & 0x200000) != 0 || (v21 & 0x400000) != 0 )
             {
-              (*(void (**)(float *))(*v46 + 52))(v62);
+              (*(void (**)(float *, int))(*v46 + 52))(v62, (int)(uintptr_t)(v46));
               (*(void (**)(float *, uint32_t))(*(uint32_t *)v43 + 52))(v61, (uint32_t)(uintptr_t)(v43));
               v63[0] = v61[0] - v62[0];
               v63[1] = v61[1] - v62[1];
@@ -8685,19 +8685,19 @@ LABEL_62:
           }
           goto LABEL_65;
         }
-        sub_9A5920(&v48);
+        sub_9A5920((uint32_t *)(uintptr_t)(&v48), (int)(uintptr_t)(v43));
         v37 = v48;
         sub_5F76C0(&v48, 0);
         if ( v37 != 0 )
         {
-          sub_9A5920(&v49);
+          sub_9A5920((uint32_t *)(uintptr_t)(&v49), (int)(uintptr_t)(v43));
           v27 = v49;
           sub_5F76C0(&v49, 0);
           if ( v27 == nullptr )
             return (int)(uintptr_t)(grapher::ActorBase::FireEvent(v3, 1, v44));
           goto LABEL_66;
         }
-        sub_986390(v60);
+        sub_986390(v60, (uint32_t *)(uintptr_t)(v43));
         v50 = (void *)v60[0];
         v51 = *(float *)&v60[1];
         v52 = *(float *)&v60[2];

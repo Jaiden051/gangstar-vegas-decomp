@@ -288,7 +288,7 @@ int gaia::Gaia_GlobalDeviceID::GetDeviceId(gaia::Gaia_GlobalDeviceID::Self *self
           {
             g4_std::string::construct_copy(v29, &unk_2119B58);
             gaia::GaiaRequest::GetInputValue((Json::Value::Self *)v39);
-            Json::Value::asString((Json::Value::Self *)v30);
+            Json::Value::asString((Json::Value::Self *)v30, (int)(uintptr_t)(v39));
             g4_std::string::assign_str(&v23, v30);
             g4_std::string::Destroy(v30);
             Json::Value::Destroy((Json::Value::Self *)v39);
@@ -299,7 +299,7 @@ int gaia::Gaia_GlobalDeviceID::GetDeviceId(gaia::Gaia_GlobalDeviceID::Self *self
           {
             g4_std::string::construct_copy(v31, &unk_2119B5C);
             gaia::GaiaRequest::GetInputValue((Json::Value::Self *)v40);
-            Json::Value::asString((Json::Value::Self *)v32);
+            Json::Value::asString((Json::Value::Self *)v32, (int)(uintptr_t)(v40));
             g4_std::string::assign_str(&v24, v32);
             g4_std::string::Destroy(v32);
             Json::Value::Destroy((Json::Value::Self *)v40);
@@ -310,7 +310,7 @@ int gaia::Gaia_GlobalDeviceID::GetDeviceId(gaia::Gaia_GlobalDeviceID::Self *self
           {
             g4_std::string::construct_copy(v33, &unk_2119B98);
             gaia::GaiaRequest::GetInputValue((Json::Value::Self *)v41);
-            Json::Value::asString((Json::Value::Self *)v34);
+            Json::Value::asString((Json::Value::Self *)v34, (int)(uintptr_t)(v41));
             g4_std::string::assign_str(&v25, v34);
             g4_std::string::Destroy(v34);
             Json::Value::Destroy((Json::Value::Self *)v41);
@@ -321,7 +321,7 @@ int gaia::Gaia_GlobalDeviceID::GetDeviceId(gaia::Gaia_GlobalDeviceID::Self *self
           {
             g4_std::string::construct_copy(v35, &unk_2119B9C);
             gaia::GaiaRequest::GetInputValue((Json::Value::Self *)v42);
-            Json::Value::asString((Json::Value::Self *)v36);
+            Json::Value::asString((Json::Value::Self *)v36, (int)(uintptr_t)(v42));
             g4_std::string::assign_str(&v26, v36);
             g4_std::string::Destroy(v36);
             Json::Value::Destroy((Json::Value::Self *)v42);
@@ -332,7 +332,7 @@ int gaia::Gaia_GlobalDeviceID::GetDeviceId(gaia::Gaia_GlobalDeviceID::Self *self
           {
             g4_std::string::construct_copy(v37, &unk_2119B60);
             gaia::GaiaRequest::GetInputValue((Json::Value::Self *)v43);
-            Json::Value::asString((Json::Value::Self *)v38);
+            Json::Value::asString((Json::Value::Self *)v38, (int)(uintptr_t)(v43));
             g4_std::string::assign_str(&v28, v38);
             g4_std::string::Destroy(v38);
             Json::Value::Destroy((Json::Value::Self *)v43);

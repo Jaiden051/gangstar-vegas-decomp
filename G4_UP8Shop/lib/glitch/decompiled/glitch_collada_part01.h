@@ -70,7 +70,7 @@
 // [0xcfbba0] (48 bytes) glitch::collada::CColladaFactoryWrapperBase::getAdditionalEffects(glitch::collada::CColladaDatabase const&,glitch::collada::SEffect *,glitch::collada::SEffectList &)
 // int glitch::collada::CColladaFactoryWrapperBase::getAdditionalEffects(int a1, int a2, int a3, int a4);
 // [0xcfbbd0] (65 bytes) glitch::collada::CColladaFactoryWrapperBase::getEffectName(glitch::collada::CColladaDatabase const&,char const*,char const*)
-// glitch::collada::CColladaFactoryWrapperBase *glitch::collada::CColladaFactoryWrapperBase::getEffectName( glitch::collada::CColladaFactoryWrapperBase *this, const glitch::collada::CColladaDatabase *a2, const char *a3, const char *a4);
+// glitch::collada::CColladaFactoryWrapperBase *glitch::collada::CColladaFactoryWrapperBase::getEffectName( glitch::collada::CColladaFactoryWrapperBase *this, const glitch::collada::CColladaDatabase *a2, const char *a3, const char *a4, const char *a5);
 // [0xcfbc20] (48 bytes) glitch::collada::CColladaFactoryWrapperBase::getSamplerState(glitch::collada::CColladaDatabase const&,boost::intrusive_ptr<glitch::video::ITexture> &,glitch::collada::SSamplerState &)
 // int glitch::collada::CColladaFactoryWrapperBase::getSamplerState(int a1, int a2, int a3, int a4);
 // [0xcfbc50] (48 bytes) glitch::collada::CColladaFactoryWrapperBase::getEffectPlatform(glitch::collada::CColladaDatabase const&,glitch::collada::SEffect *,glitch::collada::SPlatformTechniqueMap &)

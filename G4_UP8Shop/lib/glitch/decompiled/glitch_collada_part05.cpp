@@ -1,6 +1,20 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_collada_part05.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_dd56a0(void);
+void g4r_dd5730(void);
+void g4r_dd57c0(void);
+void g4r_dd5850(void);
+void g4r_dd5bf0(void);
+void g4r_dd5c80(void);
+void g4r_dd5d10(void);
+void g4r_dd5df0(void);
+void g4r_dd6120(void);
+void g4r_dd6200(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: glitch::collada::animation_track::CVirtualEx_collada_animation_track_5149af::retrieveValue  (binary VA: 0xdcc6d0)
 // Original: glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<unsigned char [4],glitch::collada::animation_track::CMixin<unsigned char,4,glitch::collada::animation_track::SMaterialSetParam<glitch::collada::animation_track::SAnimationTypes<unsigned char [4],glitch::video::SColor>>,-1,unsigned char>>>::retrieveValue
@@ -8904,43 +8918,8 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_bd9a4d:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_6c2bf1::applyKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::vector3d<float>, glitch::collada::animation_track::CSceneNodePositionComponentMixin<glitch::collada::animation_track::CSceneNodePositionZEx<float>, 2, float>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, void *a4)
 {
-  int v4;
-  int *v5;
-  int v6;
-  int v7;
-  int v8;
-  int *v9;
-  int v10;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v12)) > _g4_s0 ? (4u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v13)) > _g4_s1 ? (8u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v14)) > _g4_s2 ? (12u + sizeof(_g4_t_v14)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 4u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 8u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-
-  v12 = 0;
-  v13 = 0;
-  v14 = 0;
-  v4 = *(uint32_t *)a2;
-  v5 = (int *)sub_D8C1A0(*(uint32_t *)a2, *((uint32_t *)a2 + 1), a3);
-  v6 = *(uint32_t *)(v4 + 24);
-  v7 = 0;
-  v8 = v4 + v6 + 24;
-  if ( v6 != 0 )
-    v7 = v8;
-  v9 = (int *)(v7 + *(uint32_t *)(v7 + 8) + 8);
-  v10 = *v9;
-  v13 = v9[1];
-  v12 = v10;
-  v14 = *v5;
-  return G4_VCALL<int>(a4, 184, &v12);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_dd56a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -8949,43 +8928,8 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_6c2bf1:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_c6b072::applyKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::vector3d<float>, glitch::collada::animation_track::CSceneNodeScaleComponentMixin<glitch::collada::animation_track::CSceneNodeScaleZEx<float>, 2, float>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, void *a4)
 {
-  int v4;
-  int *v5;
-  int v6;
-  int v7;
-  int v8;
-  int *v9;
-  int v10;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v12)) > _g4_s0 ? (4u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v13)) > _g4_s1 ? (8u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v14)) > _g4_s2 ? (12u + sizeof(_g4_t_v14)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 4u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 8u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-
-  v12 = 0;
-  v13 = 0;
-  v14 = 0;
-  v4 = *(uint32_t *)a2;
-  v5 = (int *)sub_D8C1A0(*(uint32_t *)a2, *((uint32_t *)a2 + 1), a3);
-  v6 = *(uint32_t *)(v4 + 24);
-  v7 = 0;
-  v8 = v4 + v6 + 24;
-  if ( v6 != 0 )
-    v7 = v8;
-  v9 = (int *)(v7 + *(uint32_t *)(v7 + 8) + 8);
-  v10 = *v9;
-  v13 = v9[1];
-  v12 = v10;
-  v14 = *v5;
-  return G4_VCALL<int>(a4, 168, &v12);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_dd5730)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -8994,41 +8938,8 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_c6b072:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_c06440::applyKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::vector3d<float>, glitch::collada::animation_track::CSceneNodeScaleComponentMixin<glitch::collada::animation_track::CSceneNodeScaleXEx<float>, 0, float>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, void *a4)
 {
-  int v4;
-  int *v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v11)) > _g4_s0 ? (4u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v12)) > _g4_s1 ? (8u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v13)) > _g4_s2 ? (12u + sizeof(_g4_t_v13)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-
-  v11 = 0;
-  v12 = 0;
-  v13 = 0;
-  v4 = *(uint32_t *)a2;
-  v5 = (int *)sub_D8C1A0(*(uint32_t *)a2, *((uint32_t *)a2 + 1), a3);
-  v6 = *(uint32_t *)(v4 + 24);
-  v7 = 0;
-  v11 = *v5;
-  v8 = v4 + v6 + 24;
-  if ( v6 != 0 )
-    v7 = v8;
-  v9 = v7 + *(uint32_t *)(v7 + 8) + 8;
-  v12 = *(uint32_t *)(v9 + 4);
-  v13 = *(uint32_t *)(v9 + 8);
-  return G4_VCALL<int>(a4, 168, &v11);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_dd57c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -9037,41 +8948,8 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_c06440:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_0bcb07::applyKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::vector3d<float>, glitch::collada::animation_track::CSceneNodePositionComponentMixin<glitch::collada::animation_track::CSceneNodePositionXEx<float>, 0, float>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, void *a4)
 {
-  int v4;
-  int *v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v11)) > _g4_s0 ? (4u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v12)) > _g4_s1 ? (8u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v13)) > _g4_s2 ? (12u + sizeof(_g4_t_v13)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-
-  v11 = 0;
-  v12 = 0;
-  v13 = 0;
-  v4 = *(uint32_t *)a2;
-  v5 = (int *)sub_D8C1A0(*(uint32_t *)a2, *((uint32_t *)a2 + 1), a3);
-  v6 = *(uint32_t *)(v4 + 24);
-  v7 = 0;
-  v11 = *v5;
-  v8 = v4 + v6 + 24;
-  if ( v6 != 0 )
-    v7 = v8;
-  v9 = v7 + *(uint32_t *)(v7 + 8) + 8;
-  v12 = *(uint32_t *)(v9 + 4);
-  v13 = *(uint32_t *)(v9 + 8);
-  return G4_VCALL<int>(a4, 184, &v11);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_dd5850)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -9293,41 +9171,8 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_d809b4:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_715729::applyKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::vector3d<float>, glitch::collada::animation_track::CSceneNodeScaleComponentMixin<glitch::collada::animation_track::CSceneNodeScaleYEx<float>, 1, float>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, void *a4)
 {
-  int v4;
-  int *v5;
-  int v6;
-  int v7;
-  int v8;
-  int *v9;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v11)) > _g4_s0 ? (4u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v12)) > _g4_s1 ? (8u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v13)) > _g4_s2 ? (12u + sizeof(_g4_t_v13)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-
-  v11 = 0;
-  v12 = 0;
-  v13 = 0;
-  v4 = *(uint32_t *)a2;
-  v5 = (int *)sub_D8C1A0(*(uint32_t *)a2, *((uint32_t *)a2 + 1), a3);
-  v6 = *(uint32_t *)(v4 + 24);
-  v7 = 0;
-  v8 = v4 + v6 + 24;
-  if ( v6 != 0 )
-    v7 = v8;
-  v9 = (int *)(v7 + *(uint32_t *)(v7 + 8) + 8);
-  v11 = *v9;
-  v12 = *v5;
-  v13 = v9[2];
-  return G4_VCALL<int>(a4, 168, &v11);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_dd5bf0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -9336,41 +9181,8 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_715729:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_402786::applyKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::vector3d<float>, glitch::collada::animation_track::CSceneNodePositionComponentMixin<glitch::collada::animation_track::CSceneNodePositionYEx<float>, 1, float>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, void *a4)
 {
-  int v4;
-  int *v5;
-  int v6;
-  int v7;
-  int v8;
-  int *v9;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v11)) > _g4_s0 ? (4u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v12)) > _g4_s1 ? (8u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v13)) > _g4_s2 ? (12u + sizeof(_g4_t_v13)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-
-  v11 = 0;
-  v12 = 0;
-  v13 = 0;
-  v4 = *(uint32_t *)a2;
-  v5 = (int *)sub_D8C1A0(*(uint32_t *)a2, *((uint32_t *)a2 + 1), a3);
-  v6 = *(uint32_t *)(v4 + 24);
-  v7 = 0;
-  v8 = v4 + v6 + 24;
-  if ( v6 != 0 )
-    v7 = v8;
-  v9 = (int *)(v7 + *(uint32_t *)(v7 + 8) + 8);
-  v11 = *v9;
-  v12 = *v5;
-  v13 = v9[2];
-  return G4_VCALL<int>(a4, 184, &v11);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_dd5c80)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -9379,53 +9191,8 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_402786:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_6c2bf1::applyKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::vector3d<float>, glitch::collada::animation_track::CSceneNodePositionComponentMixin<glitch::collada::animation_track::CSceneNodePositionZEx<float>, 2, float>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, int a4, float a5, int *a6)
 {
-  int v6;
-  int v7;
-  float *v8;
-  float *v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  float v15; // xmm0_4
-  int v16;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef float _g4_t_v20;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v18)) > _g4_s0 ? (4u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v19)) > _g4_s1 ? (8u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v20)) > _g4_s2 ? (12u + sizeof(_g4_t_v20)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 4u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 8u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 12u);
-
-  v18 = 0;
-  v19 = 0;
-  v20 = 0.0;
-  v6 = *(uint32_t *)a2;
-  v7 = *((uint32_t *)a2 + 1);
-  v8 = (float *)sub_D8C1A0(*(uint32_t *)a2, v7, a3);
-  v9 = (float *)sub_D8C1A0(v6, v7, a4);
-  v10 = *(uint32_t *)(v6 + 24);
-  v11 = 0;
-  if ( v10 != 0 )
-    v11 = v6 + v10 + 24;
-  v12 = v6 + v10 + 24;
-  v13 = *(uint32_t *)(v11 + 8);
-  v18 = *(uint32_t *)(v11 + v13 + 8);
-  v14 = 0;
-  if ( v10 != 0 )
-    v14 = v12;
-  v19 = *(uint32_t *)(v14 + v13 + 12);
-  v15 = *v9;
-  v16 = *a6;
-  v20 = (float)((float)(v15 - *v8) * a5) + *v8;
-  return (*(int (**)(int *, int *))(v16 + 184))(a6, &v18);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, float, uint32_t)>(&g4r_dd5d10)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -9434,53 +9201,8 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_6c2bf1:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_c6b072::applyKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::vector3d<float>, glitch::collada::animation_track::CSceneNodeScaleComponentMixin<glitch::collada::animation_track::CSceneNodeScaleZEx<float>, 2, float>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, int a4, float a5, int *a6)
 {
-  int v6;
-  int v7;
-  float *v8;
-  float *v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  float v15; // xmm0_4
-  int v16;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef float _g4_t_v20;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v18)) > _g4_s0 ? (4u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v19)) > _g4_s1 ? (8u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v20)) > _g4_s2 ? (12u + sizeof(_g4_t_v20)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 4u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 8u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 12u);
-
-  v18 = 0;
-  v19 = 0;
-  v20 = 0.0;
-  v6 = *(uint32_t *)a2;
-  v7 = *((uint32_t *)a2 + 1);
-  v8 = (float *)sub_D8C1A0(*(uint32_t *)a2, v7, a3);
-  v9 = (float *)sub_D8C1A0(v6, v7, a4);
-  v10 = *(uint32_t *)(v6 + 24);
-  v11 = 0;
-  if ( v10 != 0 )
-    v11 = v6 + v10 + 24;
-  v12 = v6 + v10 + 24;
-  v13 = *(uint32_t *)(v11 + 8);
-  v18 = *(uint32_t *)(v11 + v13 + 8);
-  v14 = 0;
-  if ( v10 != 0 )
-    v14 = v12;
-  v19 = *(uint32_t *)(v14 + v13 + 12);
-  v15 = *v9;
-  v16 = *a6;
-  v20 = (float)((float)(v15 - *v8) * a5) + *v8;
-  return (*(int (**)(int *, int *))(v16 + 168))(a6, &v18);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, float, uint32_t)>(&g4r_dd5df0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -9599,59 +9321,8 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_6a1135:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_c06440::applyKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::vector3d<float>, glitch::collada::animation_track::CSceneNodeScaleComponentMixin<glitch::collada::animation_track::CSceneNodeScaleXEx<float>, 0, float>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, int a4, float a5, int *a6)
 {
-  int v6;
-  int v7;
-  int v8;
-  float *v9;
-  float v10; // xmm0_4
-  int v11;
-  int v12;
-  float v13; // xmm1_4
-  float v14; // xmm0_4
-  int v15;
-  int v16;
-  float v17; // xmm0_4
-  int v18;
-  int v19;
-  typedef float _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v21)) > _g4_s0 ? (4u + sizeof(_g4_t_v21)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v22)) > _g4_s1 ? (8u + sizeof(_g4_t_v22)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v23)) > _g4_s2 ? (12u + sizeof(_g4_t_v23)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 4u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 8u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 12u);
-
-  v21 = 0.0;
-  v22 = 0;
-  v6 = *(uint32_t *)a2;
-  v7 = *((uint32_t *)a2 + 1);
-  v8 = *(uint32_t *)a2;
-  v23 = 0;
-  v9 = (float *)sub_D8C1A0(v8, v7, a3);
-  v10 = *(float *)sub_D8C1A0(v6, v7, a4);
-  v11 = *(uint32_t *)(v6 + 24);
-  v12 = 0;
-  v13 = *v9;
-  v14 = v10 - *v9;
-  if ( v11 != 0 )
-    v12 = v6 + v11 + 24;
-  v15 = v6 + v11 + 24;
-  v16 = *(uint32_t *)(v12 + 8);
-  v17 = v14 * a5;
-  v22 = *(uint32_t *)(v12 + v16 + 12);
-  v18 = 0;
-  if ( v11 != 0 )
-    v18 = v15;
-  v23 = *(uint32_t *)(v18 + v16 + 16);
-  v19 = *a6;
-  v21 = v17 + v13;
-  return (*(int (**)(int *, float *))(v19 + 168))(a6, &v21);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, float, uint32_t)>(&g4r_dd6120)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -9660,59 +9331,8 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_c06440:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_0bcb07::applyKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::vector3d<float>, glitch::collada::animation_track::CSceneNodePositionComponentMixin<glitch::collada::animation_track::CSceneNodePositionXEx<float>, 0, float>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, int a4, float a5, int *a6)
 {
-  int v6;
-  int v7;
-  int v8;
-  float *v9;
-  float v10; // xmm0_4
-  int v11;
-  int v12;
-  float v13; // xmm1_4
-  float v14; // xmm0_4
-  int v15;
-  int v16;
-  float v17; // xmm0_4
-  int v18;
-  int v19;
-  typedef float _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v21)) > _g4_s0 ? (4u + sizeof(_g4_t_v21)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v22)) > _g4_s1 ? (8u + sizeof(_g4_t_v22)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v23)) > _g4_s2 ? (12u + sizeof(_g4_t_v23)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 4u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 8u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 12u);
-
-  v21 = 0.0;
-  v22 = 0;
-  v6 = *(uint32_t *)a2;
-  v7 = *((uint32_t *)a2 + 1);
-  v8 = *(uint32_t *)a2;
-  v23 = 0;
-  v9 = (float *)sub_D8C1A0(v8, v7, a3);
-  v10 = *(float *)sub_D8C1A0(v6, v7, a4);
-  v11 = *(uint32_t *)(v6 + 24);
-  v12 = 0;
-  v13 = *v9;
-  v14 = v10 - *v9;
-  if ( v11 != 0 )
-    v12 = v6 + v11 + 24;
-  v15 = v6 + v11 + 24;
-  v16 = *(uint32_t *)(v12 + 8);
-  v17 = v14 * a5;
-  v22 = *(uint32_t *)(v12 + v16 + 12);
-  v18 = 0;
-  if ( v11 != 0 )
-    v18 = v15;
-  v23 = *(uint32_t *)(v18 + v16 + 16);
-  v19 = *a6;
-  v21 = v17 + v13;
-  return (*(int (**)(int *, float *))(v19 + 184))(a6, &v21);
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, float, uint32_t)>(&g4r_dd6200)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------

@@ -25613,7 +25613,7 @@ namespace glitch {
       int useImageIDAsTextureHashName(int a1, int a2, int a3);
       int createImage(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
       int getAdditionalEffects(int a1, int a2, int a3, int a4);
-      glitch::collada::CColladaFactoryWrapperBase::Self * getEffectName(glitch::collada::CColladaFactoryWrapperBase::Self *self, const glitch::collada::CColladaDatabase::Self *a2, const char *a3, const char *a4);
+      glitch::collada::CColladaFactoryWrapperBase::Self * getEffectName(glitch::collada::CColladaFactoryWrapperBase::Self *self, const glitch::collada::CColladaDatabase::Self *a2, const char *a3, const char *a4, const char *a5);
       int getSamplerState(int a1, int a2, int a3, int a4);
       int getEffectPlatform(int a1, int a2, int a3, int a4);
       int getEffectPlatformTechniqueMap(int a1, int a2, int a3, int a4, int a5);
@@ -50645,7 +50645,7 @@ int sub_AB43A0(int a1, char *a2, int *a3);
 int sub_AB44F0(int a1, char *a2);
 long double sub_AB4650(float a1, float a2, float a3);
 void sub_AB46B0(int a1, vox::EmitterHandle::Self *a2, int a3, char a4);
-long double sub_AB48A0(int a1);
+long double sub_AB48A0(int a1, vox::EmitterHandle::Self *a2);
 void sub_AB4920(int a2, vox::EmitterHandle::Self *a3, int a4, int a5);
 bool sub_AB4A00(int a1, int a2);
 uint32_t * sub_AB4A50(int a1, int a2);
@@ -53383,19 +53383,19 @@ unsigned int sub_97AD90(int a1, int a2, float *a3, float *a4, float *a5, int a6)
 int sub_97B570(uint32_t *a1);
 int sub_97B650(int a1, int *a2, int a3, int a4, int a5);
 uint32_t * sub_97B6C0(int a1, uint32_t *a2, int a3);
-uint32_t * sub_97BF40(int a1);
+uint32_t * sub_97BF40(int a1, int a2);
 int sub_97BFB0(uint32_t *a1, int a2, int a3);
 uint32_t * sub_97C3E0(int a1, int a2);
-uint32_t * sub_97C450(uint32_t *a1, int a2);
+uint32_t * sub_97C450(uint32_t *a1, int a2, int a3);
 uint32_t * sub_97C4D0(int a1, int a2);
 int sub_97C540(uint32_t *a1, uint8_t a2, int a3, uint8_t a4);
 int sub_97C840(uint32_t *a1, uint8_t a2, int a3, uint8_t a4);
 uint32_t * sub_97C850(int a1);
 int sub_97C8B0(int a1, int a2, int a3);
 int sub_97C920(int a1, int a2, int a3, int a4);
-int sub_97C970(int a1);
+int sub_97C970(int a1, int a2);
 long double sub_97C9F0(int a1, int a2);
-int sub_97CC40(int a1);
+int sub_97CC40(int a1, int a2);
 int sub_97CD30(int a1, int a2, int a3);
 long double sub_97CE20(int a1, int a2);
 int sub_97CF30(int a1, uint8_t a2);
@@ -53674,7 +53674,7 @@ uint32_t * sub_993B70(int a1);
 int sub_994260(int a1, uint8_t a2);
 int sub_994340(int **a1, glitch::scene::ISceneNode::Self **a2);
 int sub_994480(int a1, char a2);
-char sub_994620(int *a1, char a2, int a3, int a4, int a5, int a6, int a7, uint32_t *a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, uint32_t *a16);
+char sub_994620(int *a1, char a2);
 void sub_994780(uint32_t **a1);
 uint32_t * sub_9947E0(int a1);
 uint32_t * sub_995110(int *a1, int a2);
@@ -58062,8 +58062,8 @@ unsigned int sub_7FCEE0(uint32_t *a1);
 uint32_t * sub_7FCF70(uint32_t *a1);
 int sub_7FCF90(int a1);
 int sub_7FD190(int *a1);
-int sub_7FD3D0(int a1, int a2);
-int sub_7FD410(uint32_t *a1);
+int sub_7FD3D0(int a1, int a2, int a3, int a4);
+int sub_7FD410(uint32_t *a1, int a2, int a3);
 int sub_7FD4D0(uint32_t *a1);
 int sub_7FD530(uint32_t *a1);
 int sub_7FD590(int a1, int a2);
@@ -61480,9 +61480,9 @@ float * sub_687120(long double a1, float *a2, int a3, int a4, int a5, int a6, in
 int sub_6876C0(uint32_t *a1, int a2);
 int sub_6876D0(int *a1, int *a2);
 int sub_687740(uint32_t *a1, int a2, int a3);
-int sub_687750(int a1, float *a2);
+int sub_687750(int a1, float *a2, int a3);
 int sub_687800(uint32_t *a1, int a2, int a3);
-int sub_687810(int a1, float *a2);
+int sub_687810(int a1, float *a2, int a3);
 int sub_6878C0(uint32_t *a1, int a2);
 int sub_687940(int *a1, int a2);
 bool sub_687A80(int a1);
@@ -62936,7 +62936,7 @@ int sub_8AE2B0(int a1, int a2, uint32_t *a3, uint32_t *a4);
 int sub_8AE2F0(int a1, int a2, uint32_t *a3, uint32_t *a4);
 int sub_8AE330(int a1, int a2, int a3);
 int sub_8AE3B0();
-int sub_8AE3C0(int a1, int a2);
+int sub_8AE3C0(int a1, int a2, int a3);
 int sub_8AE410(int a1, int a2, char a3);
 int sub_8AE460(int a1, int a2);
 int sub_8AE490(int a1, int a2);
@@ -63099,7 +63099,7 @@ int sub_8B1D90(uint32_t *a1, int a2, int a3, int a4, char a5, int a6, int a7, in
 volatile int32_t * sub_8B2090(int a1, int a2, const boost::intrusive_ptr<glitch::io::IReadFile> *a3, int a4, char a5);
 int sub_8B22B0(glitch::collada::ISceneNodeAnimator::Self *a1);
 int sub_8B22C0(int a1);
-uint32_t * sub_8B23A0(uint32_t *a1, int a2);
+uint32_t * sub_8B23A0(uint32_t *a1, int a2, int a3);
 int sub_8B2420(glitch::scene::CSceneManager::Self *a1);
 int sub_8B2430(glitch::scene::CSceneManager::Self *a1);
 int sub_8B2510(glitch::scene::CSceneManager::Self *a1);
@@ -64448,7 +64448,7 @@ int sub_635D60(int a1);
 void nullsub_96();
 uint32_t * sub_635F70(int a1, int a2);
 int sub_6363A0(int a1, glf::Self **a2);
-int sub_6366B0(int a1);
+int sub_6366B0(int a1, int a2);
 float * sub_636710(float *a1, float *a2);
 int sub_6368E0(int a1, float *a2);
 float * sub_636920(float *a1, float *a2, float *a3, float a4, char a5);
@@ -82617,7 +82617,7 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
   int getJointDOF(int a1, int a2, int a3, int a4);
   int getDummy(int a1, char *s2, uint32_t *a3);
   int getNode(int a1, char *s2, int a3);
-  int getExternalLightSceneNode(int a1, int a2);
+  int getExternalLightSceneNode(int a1, int a2, int a3, int a4, int a5, int a6);
   int constructEffect(int a1, int a2);
   int constructEffectBase(int a1, glitch::collada::CColladaDatabase::Self *a2, int a3, int a4, uint32_t *a5);
   int constructEffectByIndex(int a1, glitch::collada::CColladaDatabase::Self *a2, int a3, int a4, uint32_t *a5);
@@ -92898,8 +92898,8 @@ template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)),
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int sub_672250(A1 a1, A2 a2) { return ::sub_672250(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1> inline float * sub_687120(A1 a1) { return ::sub_687120(0.0L, g4_arg_cast<float *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int *>::value)), int>::type = 0> inline int sub_6876D0(A1 a1, A2 a2) { return ::sub_6876D0(g4_arg_cast<int *>(a1), g4_arg_cast<int *>(a2)); }
-template <typename A1, typename A2, typename A3> inline int sub_687750(A1 a1, A2 a2, A3) { return ::sub_687750(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2)); }
-template <typename A1, typename A2, typename A3> inline int sub_687810(A1 a1, A2 a2, A3) { return ::sub_687810(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2)); }
+template <typename A1, typename A2, typename A3> inline int sub_687750(A1 a1, A2 a2, A3 a3) { return ::sub_687750(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<int>(a3)); }
+template <typename A1, typename A2, typename A3> inline int sub_687810(A1 a1, A2 a2, A3 a3) { return ::sub_687810(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1> inline uint32_t * sub_687B00(A1 a1) { return ::sub_687B00(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value)), int>::type = 0> inline int sub_687DE0(A1 a1, A2 a2) { return ::sub_687DE0(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2)); }
 template <typename A1, typename A2> inline char * sub_6E6AB0(A1 a1, A2) { return ::sub_6E6AB0(g4_arg_cast<long double>(a1)); }
@@ -96235,9 +96235,6 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, i
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, char>::value)), int>::type = 0> inline int sub_977DC0(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_977DC0(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<char>(a5)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline int sub_978520(A1 a1) { return ::sub_978520(g4_arg_cast<uint32_t *>(a1)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline uint32_t * sub_97B6C0(A1 a1, A2 a2, A3 a3) { return ::sub_97B6C0(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3)); }
-template <typename A1, typename A2> inline uint32_t * sub_97BF40(A1 a1, A2) { return ::sub_97BF40(g4_arg_cast<int>(a1)); }
-template <typename A1> inline uint32_t * sub_97C450(A1 a1) { return ::sub_97C450(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0)); }
-template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline uint32_t * sub_97C450(A1 a1, A2 a2) { return ::sub_97C450(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
 
 template <typename A1, typename A2> inline int sub_97C840(A1 a1, A2 a2) { return ::sub_97C840(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint8_t>(a2), g4_arg_cast<int>(0), g4_arg_cast<uint8_t>(0)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint8_t>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, uint8_t>::value)), int>::type = 0> inline int sub_97D320(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_97D320(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint8_t>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint8_t>(a5)); }
@@ -96315,7 +96312,6 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, i
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_992D70(A1 a1) { return ::sub_992D70(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, glitch::scene::ISceneNode::Self **>::value && g4_can_pass<A3, glitch::scene::ISceneNode::Self **>::value)), int>::type = 0> inline glitch::scene::ISceneNode::Self * sub_993010(A1 a1, A2 a2, A3 a3) { return ::sub_993010(g4_arg_cast<int>(a1), g4_arg_cast<glitch::scene::ISceneNode::Self **>(a2), g4_arg_cast<glitch::scene::ISceneNode::Self **>(a3)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint8_t>::value)), int>::type = 0> inline int sub_994260(A1 a1, A2 a2) { return ::sub_994260(g4_arg_cast<int>(a1), g4_arg_cast<uint8_t>(a2)); }
-template <typename A1, typename A2> inline char sub_994620(A1 a1, A2 a2) { return ::sub_994620(g4_arg_cast<int *>(a1), g4_arg_cast<char>(a2), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<uint32_t *>(0)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline uint32_t * sub_995110(A1 a1, A2 a2) { return ::sub_995110(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int * sub_995450(A1 a1, A2 a2) { return ::sub_995450(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline uint32_t * sub_9954F0(A1 a1, A2 a2, A3 a3) { return ::sub_9954F0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
@@ -98869,7 +98865,8 @@ namespace glitch { namespace scene { namespace CSceneManager {
   template <typename... Args> inline int addShadowReceiverTarget(Args...) { return 0; }
 } } }
 namespace glitch { namespace scene { namespace ISceneNode {
-  template <typename... Args> inline int setAbsoluteTransformation(Args...) { return 0; }
+  glitch::scene::ISceneNode::Self *setAbsoluteTransformation(glitch::scene::ISceneNode::Self *self, const glitch::core::CMatrix4<float> *a2);
+  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::scene::ISceneNode::Self *>::value && g4_can_pass<A2, const glitch::core::CMatrix4<float> *>::value)), int>::type = 0> inline glitch::scene::ISceneNode::Self *setAbsoluteTransformation(A1 a1, A2 a2) { return setAbsoluteTransformation((glitch::scene::ISceneNode::Self *)(uintptr_t)(a1), (const glitch::core::CMatrix4<float> *)(uintptr_t)(a2)); }
   template <typename... Args> inline int cloneMembers(Args...) { return 0; }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::scene::ISceneNode::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int getSceneNodesFromType(A1 a1, A2 a2, A3 a3) { return glitch::scene::ISceneNode::getSceneNodesFromType(g4_arg_cast<glitch::scene::ISceneNode::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int removeChild(A1 a1, A2 a2) { return glitch::scene::ISceneNode::removeChild(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
@@ -100173,7 +100170,6 @@ namespace glf { namespace fs2 { namespace FileSystem {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t **>::value && g4_can_pass<A2, const glf::fs2::Path::Self *>::value && g4_can_pass<A3, glf::fs2::IndexData::Self *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, uint16_t>::value && g4_can_pass<A6, const glf::fs2::Path::Self *>::value && g4_can_pass<A7, bool>::value)), int>::type = 0> inline unsigned int Walk(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return glf::fs2::FileSystem::Walk(g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<const glf::fs2::Path::Self *>(a2), g4_arg_cast<glf::fs2::IndexData::Self *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint16_t>(a5), g4_arg_cast<const glf::fs2::Path::Self *>(a6), g4_arg_cast<bool>(a7)); }
 } } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
-  template <typename A1> inline int getExternalLightSceneNode(A1 a1) { return glitch::collada::CColladaDatabase::getExternalLightSceneNode(g4_arg_cast<int>(a1), g4_arg_cast<int>(0)); }
 } } }
 namespace glitch { namespace collada { namespace CMorphingMesh {
   // [Step 2: glitch::collada::CMorphingMesh::Destroy wired at end of header]
@@ -101938,7 +101934,19 @@ namespace glitch { namespace collada { namespace ps { namespace CParticleSystemE
   void Destroy( Self *self);
 } } } }
 namespace glitch { namespace scene { namespace ISceneNodeAnimator {
-  template <typename... Args> inline int setTimelineCtrl(Args...) { return 0; }
+  // x86 0xea5c20: store the controller at +12, AddRef the new one, release the old one.
+  template <typename T> inline uint32_t *setTimelineCtrl(T *self, uint32_t *ctrl)
+  {
+    uint32_t *slot = (uint32_t *)(uintptr_t)self + 3;
+    uint32_t next = *ctrl;
+    if ( next != 0 )
+      sub_8B1B00((volatile int32_t *)(uintptr_t)(next + *(int32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)next - 12) + 4));
+    uint32_t prev = *slot;
+    *slot = next;
+    if ( prev != 0 )
+      sub_5459C0((volatile int32_t *)(uintptr_t)(prev + *(int32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)prev - 12)));
+    return slot;
+  }
 } } }
 namespace glitch { namespace video { namespace CCommonGLDriverBase {
   void Destroy(Self *self);

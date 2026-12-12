@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU07_HavokVehicleAndBuoyancy.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_6bc160(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: sub_6B9E80  (binary VA: 0x6b9e80)
 // Original: sub_6B9E80
@@ -1782,233 +1787,8 @@ int sub_6BC0D0(uint32_t *a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 int sub_6BC160(float *a1, float a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int64_t a30, float a31, float a32, float a33, int a34, float a35, float a36, float a37, int a38, float a39, float a40, float a41, float a42, float a43, float a44, float a45, float a46)
 {
-  int result;
-  int v47;
-  int v48;
-  const hkVector4f::Self *v49;
-  int v50;
-  float v51; // xmm1_4
-  float v52; // xmm0_4
-  float v53; // xmm2_4
-  float v54; // xmm3_4
-  __m128i v55;
-  float v56; // xmm2_4
-  __m128i v57;
-  int v58;
-  int v59;
-  float v60; // xmm4_4
-  __m128 v61;
-  float v62; // xmm3_4
-  float v63; // xmm6_4
-  float v64; // xmm4_4
-  __m128 v65;
-  __m128 v66;
-  __m128 v67;
-  float v68; // xmm7_4
-  float v69; // xmm3_4
-  __m128 v70;
-  __m128 v71;
-  float v72; // xmm5_4
-  __m128 v73;
-  __m128 v74;
-  __m128 v75;
-  float *v76;
-  float v77; // xmm1_4
-  float v78; // xmm0_4
-  float v79; // xmm5_4
-  float v80; // xmm4_4
-  float v81; // xmm3_4
-  float v82; // xmm1_4
-  int v83;
-  hkpEntity::Self *v84;
-  int v85;
-  int v86;
-  int v87;
-  int v88;
-  int v89;
-  int v90;
-  int v91;
-  int v92;
-  int v93;
-  int v94;
-  int v95;
-  int v96;
-  int v97;
-  int v98;
-  int v99;
-  int v100;
-  int v101;
-  int v102;
-  int v103;
-  int v104;
-  int v105;
-  int v106;
-  int v107;
-  int v108;
-  int v109;
-  int v110;
-  int v111;
-  int v112;
-  int v113;
-  int v114;
-  int v115;
-  int v116;
-  int v117;
-  int v118;
-  int v119;
-  int v120;
-  int v121;
-  int v122;
-  int v123;
-  int v124;
-  int v125;
-  int v126;
-  int v127;
-  int v128;
-  int v129;
-  int v130;
-  int v131;
-  int v132;
-  int v133;
-  int v134;
-  int v135;
-  unsigned int retaddr;
-  float v137;
-  float v138;
-  float v139;
-  float v140;
-  float v141;
-  float v142;
-  float v143;
-  float v144;
-
-  result = G4_VCALL<int>(a1, 108, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95, v96, v97, v98, v99, v100, v101, v102, v103, v104, v105, v106, v107, v108, v109, v110, v111, v112, v113, v114, v115, v116, v117, v118, v119, v120, v121, v122, v123, v124, v125, v126, v127, v128, v129, v130, v131, v132, v133, v134, v135);
-  if ( (uint8_t)result == 0 )
-  {
-    v47 = *(uint32_t *)a1;
-    a33 = 1.0;
-    a31 = 0.0;
-    a32 = 0.0;
-    a34 = 0;
-    *(float *)&retaddr = 0.0;
-    v140 = 1.0 / a2;
-    v48 = (*(int (**)(float *))(v47 + 104))(a1);
-    hkVector4f::setRotatedDir((hkVector4f::Self *)&a35, (const hkQuaternionf::Self *)(v48 + 352), (const hkVector4f::Self *)&a31);
-    v49 = (const hkVector4f::Self *)(*(uint32_t *)(*(uint32_t *)(*((uint32_t *)a1 + 2) + 24) + 28) + 80);
-    v50 = G4_VCALL<int>(a1, 104);
-    hkVector4f::setRotatedDir((hkVector4f::Self *)&a39, (const hkQuaternionf::Self *)(v50 + 352), v49);
-    v143 = a39;
-    v144 = a40;
-    v51 = 0.0;
-    v52 = a41;
-    v53 = -(float)((float)((float)(a40 * a32) + (float)(a39 * a31)) + (float)(a41 * a33));
-    v54 = (float)(a39 * v53) + a31;
-g4_m128_raw(v55) = LODWORD(a40);
-    *(float *)g4_m128_ptr<int32_t>(v55) = (float)(a40 * v53) + a32;
-    v56 = (float)(v53 * a41) + a33;
-    v57 = v55;
-    *(float *)g4_m128_ptr<int32_t>(v57) = (float)((float)(*(float *)g4_m128_ptr<int32_t>(v55) * *(float *)g4_m128_ptr<int32_t>(v55)) + (float)(v54 * v54))
-                            + (float)(v56 * v56);
-    if ( *(float *)g4_m128_ptr<int32_t>(v57) <= 0.0 )
-    {
-      v64 = *(float *)&retaddr;
-      v68 = *(float *)&retaddr;
-      v141 = a36;
-g4_m128_raw(v67) = 0x7FFFFFFFu;
-g4_m128_raw(v65) = LODWORD(a35);
-g4_m128_raw(v61) = LODWORD(a37);
-      v142 = *(float *)&retaddr;
-      a30 = retaddr | 0x3FC90FDB00000000LL;
-    }
-    else
-    {
-      v58 = _mm_cvtsi128_si32(v57) >> 1;
-      v59 = (_mm_cvtsi128_si32(v57) + 2139095040) >> 31;
-      *(float *)&a30 = COERCE_FLOAT(v59 & (1597463174 - v58))
-                     * (float)(1.5
-                             - (float)((float)(COERCE_FLOAT(v59 & (1597463174 - v58))
-                                             * COERCE_FLOAT(v59 & (1597463174 - v58)))
-                                     * (float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v57))));
-      v60 = (float)(1.5
-                  - (float)((float)((float)(*(float *)&a30
-                                          * (float)(1.5
-                                                  - (float)((float)(*(float *)&a30 * *(float *)&a30)
-                                                          * (float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v57)))))
-                                  * (float)(*(float *)&a30
-                                          * (float)(1.5
-                                                  - (float)((float)(*(float *)&a30 * *(float *)&a30)
-                                                          * (float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v57))))))
-                          * (float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v57))))
-          * (float)(*(float *)&a30
-                  * (float)(1.5
-                          - (float)((float)(*(float *)&a30 * *(float *)&a30) * (float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v57)))));
-g4_m128_raw(v61) = LODWORD(a37);
-      v62 = v54 * v60;
-      v63 = *(float *)g4_m128_ptr<int32_t>(v55) * v60;
-      v64 = v60 * v56;
-      *(float *)&a30 = v62;
-      v142 = v63;
-      v141 = a36;
-g4_m128_raw(v65) = LODWORD(a35);
-g4_m128_lane<float>(v66, 0) = (float)((float)(v142 * a36) + (float)(v62 * a35)) + (float)(v64 * a37);
-g4_m128_raw(v67) = 0x7FFFFFFFu;
-      if ( fabs(g4_m128_lane<float>(v66, 0)) < 1.0 )
-      {
-        v139 = a41;
-        v137 = a37;
-        v138 = a35;
-        *((float *)&a30 + 1) = acosf(g4_m128_lane<float>(v66, 0));
-g4_m128_raw(v65) = LODWORD(v138);
-g4_m128_raw(v61) = LODWORD(v137);
-        v51 = *(float *)&retaddr;
-        v52 = v139;
-      }
-      else
-      {
-        HIDWORD(a30) =g4_m128_lane<uint32_t>(_mm_andnot_ps(_mm_cmplt_ss(G4_BITCAST<__m128>(retaddr), v66), g4_m128_u32(0x40490FDBu)), 0);
-      }
-      v68 = v142;
-    }
-    v69 = (float)(v141 * v64) - (float)(v68 *g4_m128_lane<float>(v61, 0));
-g4_m128_lane<float>(v61, 0) = (float)(g4_m128_lane<float>(v61, 0) * *(float *)&a30) - (float)(v64 *g4_m128_lane<float>(v65, 0));
-g4_m128_lane<float>(v65, 0) = (float)(g4_m128_lane<float>(v65, 0) * v142) - (float)(*(float *)&a30 * v141);
-    v70 = _mm_and_ps(v61, v67);
-    if (g4_m128_lane<float>(v70, 0) < COERCE_FLOAT(LODWORD(v69) &g4_m128_lane<int32_t>(v67, 0)) )
-    {
-g4_m128_lane<float>(v61, 0) = v69;
-g4_m128_raw(v70) = (unsigned int)(LODWORD(v69) &g4_m128_lane<int32_t>(v67, 0));
-    }
-    LODWORD(a30) =g4_m128_lane<int32_t>(v65, 0) &g4_m128_lane<int32_t>(v67, 0);
-    v71 = _mm_cmpgt_ss(v70, *(__m128 *)&a30);
-    LODWORD(v72) =g4_m128_lane<uint32_t>(_mm_andnot_ps(v71, v65), 0) |g4_m128_lane<int32_t>(v61, 0) &g4_m128_lane<int32_t>(v71, 0);
-    v73 = _mm_and_ps(g4_m128_from<__m128>(LODWORD(v143)), v67);
-    v74 = _mm_and_ps(g4_m128_from<__m128>(LODWORD(v144)), v67);
-g4_m128_lane<int32_t>(v67, 0) &= LODWORD(v52);
-    if (g4_m128_lane<float>(v74, 0) <g4_m128_lane<float>(v73, 0) )
-    {
-      v144 = v143;
-      v74 = v73;
-    }
-    v75 = _mm_cmple_ss(v74, v67);
-    if ( v51 > COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v75, g4_m128_from<__m128>(LODWORD(v144))), 0) | LODWORD(v52) &g4_m128_lane<int32_t>(v75, 0)) != v51 > v72 )
-      *((float *)&a30 + 1) = -*((float *)&a30 + 1);
-    v76 = (float *)G4_VCALL<int>(a1, 104);
-    v77 = v140 * a1[3];
-    v78 = (float)(v140 * a1[4]) * *((float *)&a30 + 1);
-    v79 = v76[113] * v77;
-    v80 = v76[114] * v77;
-    v81 = v76[115] * v77;
-    v82 = v77 * v76[112];
-    v83 = *(uint32_t *)a1;
-    a44 = (float)(a40 * v78) - v79;
-    a45 = (float)(a41 * v78) - v80;
-    a46 = (float)(a42 * v78) - v81;
-    a43 = (float)(v78 * a39) - v82;
-    v84 = (hkpEntity::Self *)(*(int (**)(float *))(v83 + 104))(a1);
-    hkpEntity::activate(v84);
-    return (*(int (**)(uint32_t *, float *))(*((uint32_t *)v84 + 56) + 104))((uint32_t *)v84 + 56, &a43);
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, float)>(&g4r_6bc160)((uint32_t)(uintptr_t)a1, a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -8503,7 +8283,7 @@ LABEL_81:
     v126 = v30;
     sub_6D3970(v248, v141, &v236);
     v206 = 0;
-    (*(void (**)(char *))(*(uint32_t *)v189 + 8))(v205);
+    (*(void (**)(char *, int, int, int))(*(uint32_t *)v189 + 8))(v205, (int)(uintptr_t)(v189), (int)(uintptr_t)(v23), (int)(uintptr_t)(v24));
     if ( v205[0] != 0 )
     {
       v182 = (hkpShape::Self *)hkpStaticGeometryUtil::createCompressedMeshShape(v153, *(uint32_t *)(v126 + 48), v248, v176, v135, &v236, &v206, v189);
@@ -12101,7 +11881,7 @@ g4_m128_lane<float>(v216, 0) = fmaxf(0.0,g4_m128_lane<float>(v214, 0));
         goto LABEL_80;
       if ( v88 <= -0.999999f )
       {
-        sub_6BD6B0();
+        sub_6BD6B0((int)(uintptr_t)(&v326), (float *)(uintptr_t)(&v317));
         v91 = *(float *)&v326;
         v92 = *((float *)&v326 + 1);
         v93 = *((float *)&v326 + 2);
@@ -12194,7 +11974,7 @@ LABEL_80:
         goto LABEL_94;
       if ( v141 <= -0.999999f )
       {
-        sub_6BD6B0();
+        sub_6BD6B0((int)(uintptr_t)(&v327), (float *)(uintptr_t)(&v320));
         v142 = v327;
         v143 = v328;
         v307 = v329;
@@ -12328,7 +12108,7 @@ g4_m128_lane<int32_t>(v146, 0) = 0;
         goto LABEL_62;
       if ( v177 <= -0.999999f )
       {
-        sub_6BD6B0();
+        sub_6BD6B0((int)(uintptr_t)(&v331), (float *)(uintptr_t)(&v323));
         LODWORD(v180) = (uint32_t)(uintptr_t)(v331);
         v181 = *((float *)&v331 + 1);
         v182 = *((float *)&v331 + 2);

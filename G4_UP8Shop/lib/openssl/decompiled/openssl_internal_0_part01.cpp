@@ -1,5 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_internal_0_part01.h"
+
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_1950820(void);
+}
 extern "C" int g4_noop_ret0();
 
 namespace __gnu_cxx { void __noreturn __verbose_terminate_handler(); }
@@ -1664,36 +1669,8 @@ void g4_std::bad_typeid::Destroy_ea19507e0(std::bad_typeid *self)
 // ----------------------------------------------------------------------------
 int g4_cxxabi::class_type_info::do_upcast(__cxxabiv1::__class_type_info *self, const __cxxabiv1::__class_type_info *a2, void **a3)
 {
-  int result;
-  typedef void *_g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v5)) > _g4_s1 ? (4u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v6)) > _g4_s2 ? (8u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v7)) > _g4_s3 ? (12u + sizeof(_g4_t_v7)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-
-  v4 = nullptr;
-  v5 = 0;
-  v6 = 16;
-  v7 = 0;
-  G4_VCALL<void>(self, 24, a2, *a3, &v4);
-  result = 0;
-  if ( (v5 & 6) == 6 )
-  {
-    *a3 = v4;
-    return 1;
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1950820)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

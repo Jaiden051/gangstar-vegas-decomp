@@ -4347,7 +4347,7 @@ glitch::scene::CTerrainSceneNode::Self *glitch::scene::CTerrainSceneNode::getMat
         glitch::scene::CTerrainSceneNode::Self *self,
         unsigned int a2)
 {
-  (*(void (**)(glitch::scene::CTerrainSceneNode::Self *))(**(uint32_t **)(a2 + 384) + 24))(self);
+  (*(void (**)(glitch::scene::CTerrainSceneNode::Self *, int, int))(**(uint32_t **)(a2 + 384) + 24))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 384)), (int)(uintptr_t)(a3));
   return self;
 }
 
@@ -7837,7 +7837,7 @@ glitch::scene::CMeshSceneNode::Self *glitch::scene::CMeshSceneNode::getMaterial(
 
   v3 = *(uint32_t *)(a2 + 260);
   if ( v3 != 0 && (*(int (**)(uint32_t))(*(uint32_t *)v3 + 16))(*(uint32_t *)(a2 + 260)) > a3 )
-    (*(void (**)(glitch::scene::CMeshSceneNode::Self *))(**(uint32_t **)(a2 + 260) + 24))(self);
+    (*(void (**)(glitch::scene::CMeshSceneNode::Self *, int, int))(**(uint32_t **)(a2 + 260) + 24))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 260)), (int)(uintptr_t)(a3));
   else
     *(uint32_t *)self = 0;
   return self;
@@ -8277,7 +8277,7 @@ int glitch::scene::CSceneManager::loadScene(int a1, int a2, int a3)
   v3 = a1;
   v7 = a3;
   v5 = a2;
-  (*(void (**)(volatile int32_t **))(**(uint32_t **)(a1 + 24) + 12))(v8);
+  (*(void (**)(volatile int32_t **, int, int))(**(uint32_t **)(a1 + 24) + 12))(v8, (int)(uintptr_t)(*(uint32_t **)(a1 + 24)), (int)(uintptr_t)(a2));
   if ( v8[0] != nullptr )
   {
     result = (*(int (**)(int, volatile int32_t **, int))(*(uint32_t *)v3 + 112))(v3, v8, v7);
@@ -9753,11 +9753,11 @@ int *glitch::scene::CTerrainSceneNode::renderInternal(glitch::scene::CTerrainSce
         result = (int *)(glitch::video::IVideoDriver::setTransform(v15, 2, glitch::core::IdentityMatrix, 0));
         if ( v3 != nullptr )
         {
-          (*(void (**)(glitch::video::CMaterialVertexAttributeMap::Self **))(**((uint32_t **)v2 + 96) + 28))(&v16);
+          (*(void (**)(glitch::video::CMaterialVertexAttributeMap::Self **, int, int))(**((uint32_t **)v2 + 96) + 28))(&v16, (int)(uintptr_t)(*((uint32_t **)v2 + 96)), 0);
           v19 = v16;
           if ( v16 != nullptr )
             __sync_add_and_fetch((volatile int32_t *)v16, 1u);
-          (*(void (**)(int *))(**((uint32_t **)v2 + 96) + 24))(&v20);
+          (*(void (**)(int *, int, int))(**((uint32_t **)v2 + 96) + 24))(&v20, (int)(uintptr_t)(*((uint32_t **)v2 + 96)), 0);
           glitch::video::IVideoDriver::setMaterial(
             v15,
             (glitch::video::CMaterial::Self **)&v20,
@@ -23900,7 +23900,7 @@ int glitch::scene::CTerrainSceneNode::applyTransformation(glitch::scene::CTerrai
     v22 = **((uint32_t **)v1 + 96);
     v86 = *((uint32_t *)v1 + 96);
     v87 = 0;
-    (*(void (**)(volatile int32_t **))(v22 + 20))(v85);
+    (*(void (**)(volatile int32_t **, int, int))(v22 + 20))(v85, (int)(uintptr_t)(*((uint32_t **)v1 + 96)), 0);
     v23 = *((uint32_t *)v85[0] + 2);
     v80 = *(uint32_t *)(v23 + 24) + *(uint32_t *)(*(uint32_t *)(v23 + 20) + 12);
     sub_5459C0(v85[0]);
@@ -23913,7 +23913,7 @@ int glitch::scene::CTerrainSceneNode::applyTransformation(glitch::scene::CTerrai
     v77 = v24;
     v75 = v25;
     v73 = v26;
-    (*(void (**)(volatile int32_t **))(v27 + 20))(v84);
+    (*(void (**)(volatile int32_t **, int, int))(v27 + 20))(v84, (int)(uintptr_t)(*((uint32_t **)v1 + 96)), 0);
     v28 = *((uint32_t *)v84[0] + 2);
     if ( v28 != 0 )
       __sync_add_and_fetch((volatile int32_t *)v28, 1u);
@@ -24848,7 +24848,7 @@ g4_m128_lane<float>(v15, 0) = (float)(int)g4_m128_lane<float>(v16, 0);
 g4_m128_lane<float>(v13, 0) = (float)(int)g4_m128_lane<float>(v17, 0);
       v19 =g4_m128_lane<float>(v13, 0) - COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_cmpgt_ss(v13, v17), 0) & 0x3F800000);
     }
-    (*(void (**)(volatile int32_t **))(**((uint32_t **)v3 + 96) + 20))(v38);
+    (*(void (**)(volatile int32_t **, int, int))(**((uint32_t **)v3 + 96) + 20))(v38, (int)(uintptr_t)(*((uint32_t **)v3 + 96)), 0);
     v20 = *((uint32_t *)v38[0] + 2);
     v36 = *(uint32_t *)(*(uint32_t *)(v20 + 20) + 12);
     v33 = *(uint32_t *)(v20 + 24);

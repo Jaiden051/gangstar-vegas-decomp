@@ -1008,7 +1008,7 @@ int hkpSweptTransformDisplayViewer::entityAddedCallback(hkpSweptTransformDisplay
     return result;
   if ( *((uint32_t *)v66 + 5) != 0 || *((uint32_t *)v66 + 4) != 0 )
   {
-    (*(void (**)(char *))(**((uint32_t **)v66 + 6) + 140))(&v67);
+    (*(void (**)(char *, int))(**((uint32_t **)v66 + 6) + 140))(&v67, (int)(uintptr_t)(*((uint32_t **)v66 + 6)));
     if ( v67 != 0 )
     {
       v8 = *((uint32_t *)v5 + 32);

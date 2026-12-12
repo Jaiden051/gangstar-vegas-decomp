@@ -47,7 +47,17 @@ def proto_str(p, fallback_ret="int32_t"):
     return "%s (*)(%s)" % (ret, params)
 
 
+# data the port defines itself instead of aliasing into the x86 image
+PORT_DATA = {
+    0x20C6D48: "g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE",
+    0x20C7054: "g4_emutls_v_hkMonitorStream__m_instance",
+    0x2116684: "_ZN5boost4asio6detail12service_baseINS0_2ip16resolver_serviceINS3_3tcpEEEE2idE",
+}
+
+
 def data_macro(o, ident):
+    if o["ea"] in PORT_DATA:
+        return "extern uint32_t g4sym_%x[4] __asm__(\"%s\");\n#define %s g4sym_%x" % (o["ea"], PORT_DATA[o["ea"]], ident, o["ea"])
     ct = o.get("etype") or o.get("ctype")
     et = (o.get("etype") or "").strip()
     gs = (o.get("guess") or "").strip()
@@ -70,9 +80,21 @@ def data_macro(o, ident):
     return "#define %s (*(%s *)g4r_data(0x%xu))" % (ident, base, o["ea"])
 
 
+def data_ident(macros, o):
+    """Macro for a global; functions that see it with another type get their own."""
+    n = 1
+    while True:
+        dm = "G4D_%x" % o["ea"] + ("_%d" % n if n > 1 else "")
+        text = data_macro(o, dm)
+        if macros.setdefault(dm, text) == text:
+            return dm
+        n += 1
+
+
 SITE_PROTOS = {}
 SYMMAP = {}
 RECOVERED = set()
+UDT_SIZES = {}
 TYPE_QUAL_RE = re.compile(r"\b(?:[A-Za-z_]\w*::)+~?[A-Za-z_]\w*")
 
 
@@ -109,6 +131,60 @@ def strip_templates(s):
     return "".join(out)
 
 
+def skip_group(s, i):
+    d = 0
+    while i < len(s):
+        if s[i] in "([":
+            d += 1
+        elif s[i] in ")]":
+            d -= 1
+            if d == 0:
+                return i + 1
+        i += 1
+    return i
+
+
+def unary_end(s, i):
+    """End of the C unary expression that starts at s[i] (the operand of a cast)."""
+    while i < len(s) and s[i] in " \n":
+        i += 1
+    while i < len(s) and s[i] in "*&-~!":
+        i += 1
+    if s[i:i + 1] == "(":
+        e = skip_group(s, i)
+        # a cast binds to the unary expression after it
+        if re.match(r"\((?:const |unsigned |signed )*[A-Za-z_]\w*(?: \*+)?\)$", s[i:e]) and re.match(r"[\w(*&~-]", s[e:e + 1] or " "):
+            return unary_end(s, e)
+        i = e
+    else:
+        m = re.match(r"[\w.]+", s[i:])
+        i += m.end() if m else 0
+    while i < len(s):
+        if s[i] in "([":
+            i = skip_group(s, i)
+            continue
+        m = re.match(r"(?:\.|->)\w+", s[i:])
+        if not m:
+            break
+        i += m.end()
+    return i
+
+
+def convert_sse_casts(t):
+    """(__m128)x / (__m128i)x -> g4r_to128(x) / g4r_to128i(x): takes the bits of any
+    operand and zero-extends narrower ones (movss/movd loads), which a C cast cannot."""
+    out, i = [], 0
+    for m in re.finditer(r"(?<![\w*])\((__m128i?)\)(?=[\w(*&-])", t):
+        if m.start() < i:
+            continue
+        e = unary_end(t, m.end())
+        out.append(t[i:m.start()])
+        out.append("g4r_to%s(%s)" % (m.group(1)[3:], convert_sse_casts(t[m.end():e])))
+        i = e
+    out.append(t[i:])
+    return "".join(out)
+
+
 ARGNAME_RE = re.compile(r"(?m)(\(|,\s|^\s+)([A-Za-z_]\w*): (?=[^\s:])")
 
 
@@ -119,6 +195,7 @@ def clean_text(t, types, enums, protect):
     t = re.sub(r"@<[\w:]+>", "", t)
     t = strip_templates(t)
     t = TYPE_QUAL_RE.sub("void", t)
+    t = re.sub(r"\w+(?:::\$)+::\w+", "void", t)  # anonymous-namespace types
     # local type names -> C replacement
     def tyrep(m):
         w = m.group(0)
@@ -134,7 +211,14 @@ def clean_text(t, types, enums, protect):
     t = re.sub(r"\((__m128[di]?)\)\s*(0x[0-9A-Fa-f]+|\d+)(u?L{0,2}L?)",
                lambda m: "g4r_mk%s(%suLL)" % (m.group(1)[len("__m"):], m.group(2)), t)
     # (__m128d)G4D_x : reinterpret the 16 bytes of a global
-    t = re.sub(r"\((__m128[di]?|_OWORD)\)\s*(G4D_[0-9a-f]+)", r"(*(\1 *)&\2)", t)
+    t = re.sub(r"\((__m128[di]?|_OWORD)\)\s*(G4D_[0-9a-f_]+)", r"(*(\1 *)&\2)", t)
+    # (__m128)<32-bit value>: movss load, upper lanes zero
+    w32 = r"(\*\(unsigned int \*\)(?:\w+|\([^()]*\))|\*\(\(unsigned int \*\)\w+ \+ \d+\)|LODWORD\(\w+\)|0x[0-9A-F]+u)"
+    t = t.replace("(__m128i)-1LL", "g4r_mk128i_ones()")
+    t = re.sub(r"(\*\(_OWORD \*\)\w+) = " + w32 + ",", r"G4R_SET16(\1, \2),", t)
+    # p + q - r with explicit char * casts: p + (q - r)
+    cp = r"(\(char \*\)&?\w+(?:\[\w+\])?)"
+    t = re.sub(cp + r" \+ " + cp + " - " + cp, r"\1 + (\2 - \3)", t)
     # *(_OWORD *)p = 0;  (_OWORD is a struct in C)
     t = re.sub(r"(?m)^(\s*)(\*\((?:_OWORD|__m128[di]?) \*\)[^;=\n]+?) = 0;", r"\1__builtin_memset(&(\2), 0, 16);", t)
     return t
@@ -144,6 +228,9 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
     ea = f["ea"]
     fname = "%s%x" % (prefix, ea)
     text = f["text"]
+    # a cast to a struct pointer keeps the size of the struct: (T *)p + 1
+    text = re.sub(r"\(((?:[\w$]|::)+) \*\)", lambda m: "(g4r_blob%d *)" % UDT_SIZES[m.group(1)]
+                  if UDT_SIZES.get(m.group(1)) and not m.group(1).startswith("__m") else m.group(0), text)
     lines = text.split("\n")
     # locate signature / decl block / body
     sig_end = 0
@@ -157,6 +244,11 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
         j += 1
     if j < len(lines) and lines[j].strip() == "":
         j += 1
+    elif "" in (st := [l.strip() for l in lines[body_start:]]) and (n := st.index("")) and all(
+            re.search(r";\s*// (\[|[a-z][a-z0-9]{1,4}(?:_\d+)?\b)", l) for l in st[:n]):
+        # every line carries a register/stack comment: a declaration block with
+        # a type the pattern above does not know
+        j = body_start + n + 1
     elif j > body_start:
         # Hex-Rays ends a declaration block with a blank line. Without one the
         # function has no locals and those "declarations" are statements
@@ -173,7 +265,18 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
     objs = sorted(f["objs"], key=lambda o: -len(o["text"]))
     for o in objs:
         if o["ea"] < 0x400000:
-            continue  # literal numbers (0, 1, true) Hex-Rays printed as objects
+            # a small immediate. Hex-Rays prints it as a number, as dword_C8 (handled in
+            # main), or under the name of whatever sits at that file offset (p, nullsub_1)
+            tx = o["text"] or ""
+            if re.match(r"(?!true$|false$)[A-Za-z_]\w*$", tx) and not re.match(r"(byte|word|dword|qword|off|unk|stru|flt|dbl|loc)_[0-9A-F]+$", tx):
+                btxt = re.sub(r"&%s\b" % re.escape(tx), "((uint8_t *)0x%xul)" % o["ea"], btxt)
+                btxt = re.sub(r"(?<![\w.>])%s\b(?!\s*\()" % re.escape(tx),
+                              "((uint8_t *)0x%xul)" % o["ea"], btxt)
+            continue
+        mem = "MEMORY[0x%X]" % o["ea"]
+        if mem in btxt:  # unnamed item
+            dm = data_ident(glob_macros, dict(o, ctype=o.get("ctype") or o.get("guess")))
+            btxt = btxt.replace(mem, dm)
         tx = o["text"] if o["text"] and o["text"] != "(null)" else (o.get("name") or "")
         if not tx:
             continue
@@ -214,19 +317,21 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
             if o["called"]:
                 ps = SITE_PROTOS.get(o["ea"], o.get("site_proto"))
                 cm = "G4C_%s" % h
-                glob_macros.setdefault(cm, "#define %s ((%s)%s)" % (cm, proto_str(None if ps == "KR" else (ps or o.get("proto")), o.get("site_ret") or "int32_t"), ptr))
+                pr = proto_str(None if ps == "KR" else (ps or o.get("proto")), o.get("site_ret") or "int32_t")
+                # other functions in the file may use the result of a callee that
+                # looks void here; reading r0 of a void call is harmless
+                pr = re.sub(r"^void \(\*\)", "int32_t (*)", pr)
+                glob_macros.setdefault(cm, "#define %s ((%s)%s)" % (cm, pr, ptr))
                 btxt = re.sub(r"(?<![\w.])" + esc + r"(?=\s*\()", cm, btxt)
             vm = "G4V_%s" % h
             glob_macros.setdefault(vm, "#define %s %s" % (vm, ptr))
             btxt = re.sub(r"&\s*" + esc + r"(?![\w])", vm, btxt)
             btxt = re.sub(r"(?<![\w.])" + esc + r"(?![\w])", vm, btxt)
         elif kind == "data" or kind == "none":
-            dm = "G4D_%s" % h
-            glob_macros.setdefault(dm, data_macro(o, dm))
+            dm = data_ident(glob_macros, o)
             btxt = re.sub(r"(?<![\w.])" + esc + r"(?![\w])", dm, btxt)
         else:
-            dm = "G4D_%s" % h
-            glob_macros.setdefault(dm, data_macro(o, dm))
+            dm = data_ident(glob_macros, o)
             btxt = re.sub(r"(?<![\w.])" + esc + r"(?![\w])", dm, btxt)
     btxt = clean_text(btxt, types, enums, protect | {k for k in glob_macros})
 
@@ -291,12 +396,10 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
     bs = "\n".join(bl)
     # (char *)p + q - r with q, r both pointers: Hex-Rays means p + (q - r)
     ptrs = {lv["name"] for lv in f["lvars"] if lv["name"] and lv["ctype"].rstrip().endswith("*")}
+    bs = re.sub(r"(\(char \*\)\w+) \+ (\w+) - (\(char \*\)\w+)\b",
+                lambda m: "%s + (%s - %s)" % m.groups() if m.group(2) in ptrs else m.group(0), bs)
     bs = re.sub(r"\(char \*\)(\w+) \+ (\w+) - (\w+)\b",
                 lambda m: "(char *)%s + (%s - %s)" % m.groups() if m.group(2) in ptrs and m.group(3) in ptrs else m.group(0), bs)
-    # return (T)voidcall(...);  ->  { voidcall(...); return 0; }
-    voids = set(re.findall(r"#define (G4C_\w+) \(\(void \(\*\)", "\n".join(glob_macros.values())))
-    bs = re.sub(r"return \([^()]*\)\s*((G4C_\w+)\([^;]*\));",
-                lambda m: "{ %s; return 0; }" % m.group(1) if m.group(2) in voids else m.group(0), bs)
     # struct-sized locals (g4r_blobN) that Hex-Rays reads as a scalar: take the
     # low word/dword through the macros, which work on any lvalue
     for lv in f["lvars"]:
@@ -306,10 +409,32 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
             bs = re.sub(r"(\w+(?:\[\d+\])? = )%s;" % n, r"\g<1>LODWORD(%s);" % lv["name"], bs)
             bs = re.sub(r"\(((?:unsigned )?int)\)%s\b" % n, r"(\1)LODWORD(%s)" % lv["name"], bs)
             bs = re.sub(r"(?<![\w&(])%s(?= [&|^] )" % n, "LODWORD(%s)" % lv["name"], bs)
+            bs = re.sub(r"(?<= [-+] )%s\b(?![.\[])" % n, "LODWORD(%s)" % lv["name"], bs)
+            bs = re.sub(r"(LODWORD\([^()]*\) = )%s," % n, r"\g<1>LODWORD(%s)," % lv["name"], bs)
+            bs = re.sub(r"(\*\(+_DWORD \*\)[^=;\n]+ = )%s;" % n, r"\g<1>LODWORD(%s);" % lv["name"], bs)
+            bs = re.sub(r"\(_DWORD\)%s\b" % n, "LODWORD(%s)" % lv["name"], bs)
+            bs = re.sub(r"(__PAIR64__\([^;\n]*, )%s\)" % n, r"\g<1>LODWORD(%s))" % lv["name"], bs)
             bs = re.sub(r"(abs\()%s\)" % n, r"\g<1>(int)LODWORD(%s))" % lv["name"], bs)
     # setjmp/longjmp through the x86 PLT stubs: call the real ones on a native jmp_buf
     bs = bs.replace("G4C_4bcdbc(", "G4R_SETJMP(").replace("G4C_4bcdac(", "G4R_LONGJMP(")
-    bs = bs.replace("(struct void *)", "(void *)").replace("__int128", "_OWORD")
+    bs = re.sub(r"(= )(\w+)( - \(const wchar_t \*\))", r"\1(const wchar_t *)\2\3", bs)
+    bs = re.sub(r"COERCE_(?:_\w*|UNSIGNED_INT_)\(", "COERCE_UNSIGNED_INT(", bs)
+    for lv in f["lvars"]:
+        if lv["name"] and lv["ctype"] == "void *":
+            bs = re.sub(r"(?<![\w.>])%s->m128" % re.escape(lv["name"]), "((__m128i *)%s)->m128" % lv["name"], bs)
+    bs = convert_sse_casts(bs)
+    bs = re.sub(r"\bstruct void\b", "void", bs).replace("__int128", "_OWORD")
+    # 16-byte stores of a narrower value (movd/movq zero-extend)
+    b16 = [re.escape(lv["name"]) for lv in f["lvars"] if lv["name"] and split_decl(lv["ctype"])[0] in ("g4r_blob16", "_OWORD", "g4r_blob16 *", "_OWORD *")]
+    lhs = r"\*\(_OWORD \*\)(?:\w+|\((?:[^()\n]|\([^()\n]*\))*\))"
+    if b16:
+        nm = "(?:%s)" % "|".join(b16)
+        lhs += r"|\*%s|\*\(%s [-+] \w+\)|%s(?:\[\w+\])?" % (nm, nm, nm)
+        ptr16 = {lv["name"] for lv in f["lvars"] if lv["ctype"].endswith(" *")}
+    else:
+        ptr16 = set()
+    bs = re.sub(r"(?m)^(\s*)(%s) = ([^;=\n]+);$" % lhs,
+                lambda m: m.group(0) if m.group(2) in ptr16 else "%sG4R_SET16(%s, %s);" % m.groups(), bs)
     out.extend(bs.split("\n"))
     out.append("}")
     for u in undef:
@@ -318,13 +443,65 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
     return fname
 
 
+NARROW_ADDR = re.compile(r"\((?:char|bool|_BOOL1|_BYTE|unsigned char|(?:unsigned |signed )?__int(?:8|16)|_WORD|short)\)(?=&)")
+
+
+def widen_address_args(text, glob):
+    """`f((char)&v40)`: the prototype stored in the IDB has a narrow type where the
+    caller really passes an address. Pass it whole and widen that parameter of the
+    callee's macro."""
+    out, last = [], 0
+    for m in NARROW_ADDR.finditer(text):
+        # enclosing open paren and argument index
+        i, depth, idx = m.start() - 1, 0, 0
+        while i >= 0 and text[i] not in ";{}":
+            c = text[i]
+            if c in ")]":
+                depth += 1
+            elif c in "([":
+                if depth == 0:
+                    break
+                depth -= 1
+            elif c == "," and depth == 0:
+                idx += 1
+            i -= 1
+        callee = re.search(r"(G4C_[0-9a-f]+)$", text[max(0, i - 24):i]) if i >= 0 and text[i] == "(" else None
+        if callee and callee.group(1) in glob:
+            d = glob[callee.group(1)]
+            k = d.index("(*)(") + 4
+            e, depth = k, 1
+            while depth:
+                depth += {"(": 1, ")": -1}.get(d[e], 0)
+                e += 1
+            ps, depth, cur = [], 0, ""
+            for c in d[k:e - 1]:
+                depth += {"(": 1, ")": -1}.get(c, 0)
+                if c == "," and depth == 0:
+                    ps.append(cur)
+                    cur = ""
+                else:
+                    cur += c
+            ps = [x.strip() for x in ps + [cur] if x.strip()]
+            if idx < len(ps):
+                ps[idx] = "uint32_t"
+                glob[callee.group(1)] = d[:k] + ", ".join(ps) + d[e - 1:]
+        out.append(text[last:m.start()] + "(int)")
+        last = m.end()
+    out.append(text[last:])
+    return "".join(out)
+
+
 def main():
     src, dst = sys.argv[1], sys.argv[2]
     if len(sys.argv) > 3:
         SYMMAP.update(json.load(open(sys.argv[3])))
     prefix = "g4r_"
     d = json.load(open(src))
+    if len(sys.argv) > 5:  # file with VAs whose output does not compile
+        skip = {int(x, 16) for x in open(sys.argv[5]).read().split()}
+        d["funcs"] = [f for f in d["funcs"] if f["ea"] not in skip]
     types = d.get("types", {})
+    UDT_SIZES.update(d.get("udt_sizes", {}))
     enums = d.get("enums", {})
     glob = {}
     body = []
@@ -346,6 +523,7 @@ def main():
         if "text" not in f:
             continue
         done.append((f["ea"], emit_func(f, prefix, types, enums, body, glob)))
+    body = widen_address_args("\n".join(body), glob).split("\n")
     o = ["// Generated by tools/recover/recover_emit.py from x86 Hex-Rays output. Do not edit by hand;",
          "// fix the extractor/emitter or add an override and regenerate.",
          '#include "g4r_runtime.h"', "#ifndef qmemcpy", "#define qmemcpy __builtin_memcpy", "#endif", ""]
@@ -355,9 +533,30 @@ def main():
     o.extend("typedef _OWORD g4r_blob16;" if b == 16 else "typedef struct { unsigned char b[%d]; } g4r_blob%d;" % (b, b) for b in blobs)
     o.extend(v for k, v in sorted(glob.items()) if k.startswith("imp_"))
     o.extend(v for k, v in sorted(glob.items()) if not k.startswith("imp_"))
+    # small immediates Hex-Rays printed as symbols (dword_C8 is just address 0xC8)
+    elf = {"st_name": (0, "uint32_t"), "st_value": (4, "uint32_t"), "st_size": (8, "uint32_t"),
+           "st_info": (12, "uint8_t"), "st_other": (13, "uint8_t"), "st_shndx": (14, "uint16_t")}
+    # nothing is mapped down there, so with or without & the name means its address
+    body = [re.sub(r"&((?:byte|word|dword|qword|off|unk|stru|flt|dbl|loc)_[0-9A-F]{1,6}\b)",
+                   lambda m: m.group(1) if int(m.group(1).split("_")[1], 16) < 0x400000 else m.group(0),
+                   re.sub(r"(?<![\w.>])stru_([0-9A-F]{1,5})\.(st_\w+)",
+                          lambda m: "(*(%s *)0x%xul)" % (elf[m.group(2)][1], int(m.group(1), 16) + elf[m.group(2)][0]), l))
+            for l in body]
+    low = {}
+    for m in re.finditer(r"(?<![\w.>])(byte|word|dword|qword|off|unk|stru|flt|dbl|loc)_([0-9A-F]{1,6})\b", "\n".join(body)):
+        if int(m.group(2), 16) < 0x400000:
+            low[m.group(0)] = m
+    for nm, m in sorted(low.items()):
+        t = "uint8_t"  # only ever an integer: `&dword_0 + 1` is 1
+        o.append("#define %s ((%s *)0x%sul)" % (nm, t, m.group(2)))
     o.append("")
+    sigs = {}
+    for l in body:
+        m = re.match(r"^\S.*? (g4r_[0-9a-f]+)\(", l)
+        if m:
+            sigs.setdefault(m.group(1), l)
     for ea, fn in done:
-        o.append("%s;" % body[[i for i, l in enumerate(body) if re.match(r"^\S.* %s\(" % fn, l)][0]])
+        o.append("%s;" % sigs[fn])
     o.append("")
     o.extend(body)
     # optional 4th arg: name of the lookup function, so a second recovered file

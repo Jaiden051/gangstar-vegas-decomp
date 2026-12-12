@@ -764,13 +764,13 @@
 // [0x97b6c0] (2165 bytes) sub_97B6C0
 // uint32_t *sub_97B6C0(int a1, uint32_t *a2, int a3);
 // [0x97bf40] (100 bytes) sub_97BF40
-// uint32_t *sub_97BF40(int a1);
+// uint32_t *sub_97BF40(int a1, int a2);
 // [0x97bfb0] (1069 bytes) sub_97BFB0
 // int sub_97BFB0(uint32_t *a1, int a2, int a3);
 // [0x97c3e0] (106 bytes) sub_97C3E0
 // uint32_t *sub_97C3E0(int a1, int a2);
 // [0x97c450] (113 bytes) sub_97C450
-// uint32_t *sub_97C450(uint32_t *a1, int a2);
+// uint32_t *sub_97C450(uint32_t *a1, int a2, int a3);
 // [0x97c4d0] (100 bytes) sub_97C4D0
 // uint32_t *sub_97C4D0(int a1);
 // [0x97c540] (766 bytes) sub_97C540
@@ -784,11 +784,11 @@
 // [0x97c920] (72 bytes) sub_97C920
 // int sub_97C920(int a1, int a2, int a3, int a4);
 // [0x97c970] (114 bytes) sub_97C970
-// int sub_97C970(int a1);
+// int sub_97C970(int a1, int a2);
 // [0x97c9f0] (577 bytes) sub_97C9F0
 // long double sub_97C9F0(int a1, int a2);
 // [0x97cc40] (236 bytes) sub_97CC40
-// int sub_97CC40(int a1);
+// int sub_97CC40(int a1, int a2);
 // [0x97cd30] (233 bytes) sub_97CD30
 // int sub_97CD30(int a1, int a2, int a3);
 // [0x97ce20] (236 bytes) sub_97CE20
@@ -1350,7 +1350,7 @@
 // [0x994480] (411 bytes) sub_994480
 // int sub_994480(int a1, char a2);
 // [0x994620] (342 bytes) sub_994620
-// char sub_994620( int *a1, char a2, int a3, int a4, int a5, int a6, int a7, uint32_t *a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, uint32_t *a16);
+// char sub_994620(int *a1, char a2);
 // [0x994780] (93 bytes) sub_994780
 // void sub_994780(uint32_t **a1);
 // [0x9947e0] (2343 bytes) sub_9947E0

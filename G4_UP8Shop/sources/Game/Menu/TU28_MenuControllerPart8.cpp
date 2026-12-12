@@ -623,7 +623,7 @@ int sub_C05270(uint8_t *a1)
           else if ( ProfileField == nullptr )
           {
             *(uint32_t *)v26 = 0;
-            Json::Value::asString((Json::Value::Self *)&v27);
+            Json::Value::asString((Json::Value::Self *)&v27, (int)(uintptr_t)(v28));
             glwebtools::Time::ConvertISOTimeUTCToTimestamp(v27, v26, lpdso_handle);
             if ( byte_20D12E0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D12E0) != 0 )
             {

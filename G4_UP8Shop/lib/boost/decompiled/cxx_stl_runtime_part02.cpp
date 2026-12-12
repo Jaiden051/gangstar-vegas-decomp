@@ -7400,7 +7400,7 @@ int sub_191A930(int a1)
 // ----------------------------------------------------------------------------
 int sub_191A950(int a1, int a2)
 {
-  (*(void (**)(int))(*(uint32_t *)a2 + 16))(a1);
+  (*(void (**)(int, int))(*(uint32_t *)a2 + 16))(a1, (int)(uintptr_t)((uint32_t *)a2));
   return a1;
 }
 
@@ -7410,7 +7410,7 @@ int sub_191A950(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_191A980(int a1, int a2)
 {
-  (*(void (**)(int))(*(uint32_t *)a2 + 20))(a1);
+  (*(void (**)(int, int))(*(uint32_t *)a2 + 20))(a1, (int)(uintptr_t)((uint32_t *)a2));
   return a1;
 }
 
@@ -7420,7 +7420,7 @@ int sub_191A980(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_191A9B0(int a1, int a2)
 {
-  (*(void (**)(int))(*(uint32_t *)a2 + 24))(a1);
+  (*(void (**)(int, int))(*(uint32_t *)a2 + 24))(a1, (int)(uintptr_t)((uint32_t *)a2));
   return a1;
 }
 
@@ -7430,7 +7430,7 @@ int sub_191A9B0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_191A9E0(int a1, int a2)
 {
-  (*(void (**)(int))(*(uint32_t *)a2 + 28))(a1);
+  (*(void (**)(int, int))(*(uint32_t *)a2 + 28))(a1, (int)(uintptr_t)((uint32_t *)a2));
   return a1;
 }
 
@@ -7449,7 +7449,7 @@ int sub_191AA10(int a1)
 // ----------------------------------------------------------------------------
 int sub_191AA30(int a1, int a2)
 {
-  (*(void (**)(int))(*(uint32_t *)a2 + 36))(a1);
+  (*(void (**)(int, int))(*(uint32_t *)a2 + 36))(a1, (int)(uintptr_t)((uint32_t *)a2));
   return a1;
 }
 
@@ -7459,7 +7459,7 @@ int sub_191AA30(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_191AA60(int a1, int a2)
 {
-  (*(void (**)(int))(*(uint32_t *)a2 + 40))(a1);
+  (*(void (**)(int, int))(*(uint32_t *)a2 + 40))(a1, (int)(uintptr_t)((uint32_t *)a2));
   return a1;
 }
 
@@ -7523,7 +7523,7 @@ int sub_191AC30(int a1)
 // ----------------------------------------------------------------------------
 int sub_191AC50(int a1, int a2)
 {
-  (*(void (**)(int))(*(uint32_t *)a2 + 16))(a1);
+  (*(void (**)(int, int))(*(uint32_t *)a2 + 16))(a1, (int)(uintptr_t)((uint32_t *)a2));
   return a1;
 }
 
@@ -7533,7 +7533,7 @@ int sub_191AC50(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_191AC80(int a1, int a2)
 {
-  (*(void (**)(int))(*(uint32_t *)a2 + 20))(a1);
+  (*(void (**)(int, int))(*(uint32_t *)a2 + 20))(a1, (int)(uintptr_t)((uint32_t *)a2));
   return a1;
 }
 
@@ -7543,7 +7543,7 @@ int sub_191AC80(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_191ACB0(int a1, int a2)
 {
-  (*(void (**)(int))(*(uint32_t *)a2 + 24))(a1);
+  (*(void (**)(int, int))(*(uint32_t *)a2 + 24))(a1, (int)(uintptr_t)((uint32_t *)a2));
   return a1;
 }
 
@@ -7553,7 +7553,7 @@ int sub_191ACB0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_191ACE0(int a1, int a2)
 {
-  (*(void (**)(int))(*(uint32_t *)a2 + 28))(a1);
+  (*(void (**)(int, int))(*(uint32_t *)a2 + 28))(a1, (int)(uintptr_t)((uint32_t *)a2));
   return a1;
 }
 
@@ -7572,7 +7572,7 @@ int sub_191AD10(int a1)
 // ----------------------------------------------------------------------------
 int sub_191AD30(int a1, int a2)
 {
-  (*(void (**)(int))(*(uint32_t *)a2 + 36))(a1);
+  (*(void (**)(int, int))(*(uint32_t *)a2 + 36))(a1, (int)(uintptr_t)((uint32_t *)a2));
   return a1;
 }
 
@@ -7582,7 +7582,7 @@ int sub_191AD30(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_191AD60(int a1, int a2)
 {
-  (*(void (**)(int))(*(uint32_t *)a2 + 40))(a1);
+  (*(void (**)(int, int))(*(uint32_t *)a2 + 40))(a1, (int)(uintptr_t)((uint32_t *)a2));
   return a1;
 }
 
@@ -7824,7 +7824,7 @@ int sub_191B4B0(int a1)
 // ----------------------------------------------------------------------------
 int sub_191B4D0(int a1, int a2)
 {
-  (*(void (**)(int))(*(uint32_t *)a2 + 16))(a1);
+  (*(void (**)(int, int))(*(uint32_t *)a2 + 16))(a1, (int)(uintptr_t)((uint32_t *)a2));
   return a1;
 }
 
@@ -7834,7 +7834,7 @@ int sub_191B4D0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_191B500(int a1, int a2)
 {
-  (*(void (**)(int))(*(uint32_t *)a2 + 20))(a1);
+  (*(void (**)(int, int))(*(uint32_t *)a2 + 20))(a1, (int)(uintptr_t)((uint32_t *)a2));
   return a1;
 }
 
@@ -7844,7 +7844,7 @@ int sub_191B500(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_191B530(int a1, int a2)
 {
-  (*(void (**)(int))(*(uint32_t *)a2 + 24))(a1);
+  (*(void (**)(int, int))(*(uint32_t *)a2 + 24))(a1, (int)(uintptr_t)((uint32_t *)a2));
   return a1;
 }
 
@@ -9158,7 +9158,7 @@ void * sub_191D9E0(int a1, int a2)
   *(uint8_t *)(a1 + 17) = G4_VCALL<int>(v2, 8, src);
   *(uint8_t *)(a1 + 18) = G4_VCALL<int>(v2, 12);
   *(uint32_t *)(a1 + 44) = G4_VCALL<int>(v2, 32);
-  (*(void (**)(int *))(*(uint32_t *)v2 + 16))(&v38);
+  (*(void (**)(int *, int))(*(uint32_t *)v2 + 16))(&v38, (int)(uintptr_t)((uint32_t *)v2));
   v3 = v38;
   v27 = *(uint32_t *)(v38 - 12);
   *(uint32_t *)(a1 + 12) = v27;
@@ -9182,7 +9182,7 @@ void * sub_191D9E0(int a1, int a2)
     while ( v4 != v5 );
   }
   v28 = *(uint32_t *)(a1 + 12);
-  (*(void (**)(int *))(*(uint32_t *)v2 + 16))(&v39);
+  (*(void (**)(int *, int))(*(uint32_t *)v2 + 16))(&v39, (int)(uintptr_t)((uint32_t *)v2));
   sub_1937C00((int)(uintptr_t)(&v39), v33, v28, 0);
   v6 = (void *)(v39 - 12);
   if ( (uint32_t *)(v39 - 12) != dword_213B808
@@ -9196,7 +9196,7 @@ void * sub_191D9E0(int a1, int a2)
   if ( v7 != 0 && *v33 > 0 )
     v8 = *v33 != 127;
   *(uint8_t *)(a1 + 16) = v8;
-  (*(void (**)(int *))(*(uint32_t *)v2 + 20))(&v40);
+  (*(void (**)(int *, int))(*(uint32_t *)v2 + 20))(&v40, (int)(uintptr_t)((uint32_t *)v2));
   v9 = v40;
   v10 = (void *)(v40 - 12);
   v11 = *(uint32_t *)(v40 - 12);
@@ -9210,7 +9210,7 @@ void * sub_191D9E0(int a1, int a2)
   }
   v35 = (void *)opNewArray(v11);
   v29 = *(uint32_t *)(a1 + 24);
-  (*(void (**)(int *))(*(uint32_t *)v2 + 20))(&v41);
+  (*(void (**)(int *, int))(*(uint32_t *)v2 + 20))(&v41, (int)(uintptr_t)((uint32_t *)v2));
   sub_1937C00((int)(uintptr_t)(&v41), v35, v29, 0);
   v13 = (void *)(v41 - 12);
   if ( (uint32_t *)(v41 - 12) != dword_213B808
@@ -9219,7 +9219,7 @@ void * sub_191D9E0(int a1, int a2)
     g4_std::string::Rep::M_destroy(v13);
   }
   *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(v35);
-  (*(void (**)(int *))(*(uint32_t *)v2 + 24))(&v42);
+  (*(void (**)(int *, int))(*(uint32_t *)v2 + 24))(&v42, (int)(uintptr_t)((uint32_t *)v2));
   v14 = v42;
   v15 = (void *)(v42 - 12);
   v16 = *(uint32_t *)(v42 - 12);
@@ -9233,7 +9233,7 @@ void * sub_191D9E0(int a1, int a2)
   }
   v34 = (void *)opNewArray(v16);
   v30 = *(uint32_t *)(a1 + 32);
-  (*(void (**)(int *))(*(uint32_t *)v2 + 24))(&v43);
+  (*(void (**)(int *, int))(*(uint32_t *)v2 + 24))(&v43, (int)(uintptr_t)((uint32_t *)v2));
   sub_1937C00((int)(uintptr_t)(&v43), v34, v30, 0);
   v17 = (void *)(v43 - 12);
   if ( (uint32_t *)(v43 - 12) != dword_213B808
@@ -9242,7 +9242,7 @@ void * sub_191D9E0(int a1, int a2)
     g4_std::string::Rep::M_destroy(v17);
   }
   *(uint32_t *)(a1 + 28) = (uint32_t)(uintptr_t)(v34);
-  (*(void (**)(int *))(*(uint32_t *)v2 + 28))(&v44);
+  (*(void (**)(int *, int))(*(uint32_t *)v2 + 28))(&v44, (int)(uintptr_t)((uint32_t *)v2));
   v18 = v44;
   v19 = (void *)(v44 - 12);
   v20 = *(uint32_t *)(v44 - 12);
@@ -9256,7 +9256,7 @@ void * sub_191D9E0(int a1, int a2)
   }
   v31 = (void *)opNewArray(v20);
   v36 = *(uint32_t *)(a1 + 40);
-  (*(void (**)(int *))(*(uint32_t *)v2 + 28))(v45);
+  (*(void (**)(int *, int))(*(uint32_t *)v2 + 28))(v45, (int)(uintptr_t)((uint32_t *)v2));
   sub_1937C00((int)(uintptr_t)(v45), v31, v36, 0);
   v21 = (void *)(v45[0] - 12);
   if ( (uint32_t *)(v45[0] - 12) != dword_213B808
@@ -9405,7 +9405,7 @@ void * sub_191E050(int a1, int a2)
   *(uint8_t *)(a1 + 17) = G4_VCALL<int>(v2, 8, src);
   *(uint8_t *)(a1 + 18) = G4_VCALL<int>(v2, 12);
   *(uint32_t *)(a1 + 44) = G4_VCALL<int>(v2, 32);
-  (*(void (**)(int *))(*(uint32_t *)v2 + 16))(&v38);
+  (*(void (**)(int *, int))(*(uint32_t *)v2 + 16))(&v38, (int)(uintptr_t)((uint32_t *)v2));
   v3 = v38;
   v27 = *(uint32_t *)(v38 - 12);
   *(uint32_t *)(a1 + 12) = v27;
@@ -9429,7 +9429,7 @@ void * sub_191E050(int a1, int a2)
     while ( v4 != v5 );
   }
   v28 = *(uint32_t *)(a1 + 12);
-  (*(void (**)(int *))(*(uint32_t *)v2 + 16))(&v39);
+  (*(void (**)(int *, int))(*(uint32_t *)v2 + 16))(&v39, (int)(uintptr_t)((uint32_t *)v2));
   sub_1937C00((int)(uintptr_t)(&v39), v33, v28, 0);
   v6 = (void *)(v39 - 12);
   if ( (uint32_t *)(v39 - 12) != dword_213B808
@@ -9443,7 +9443,7 @@ void * sub_191E050(int a1, int a2)
   if ( v7 != 0 && *v33 > 0 )
     v8 = *v33 != 127;
   *(uint8_t *)(a1 + 16) = v8;
-  (*(void (**)(int *))(*(uint32_t *)v2 + 20))(&v40);
+  (*(void (**)(int *, int))(*(uint32_t *)v2 + 20))(&v40, (int)(uintptr_t)((uint32_t *)v2));
   v9 = v40;
   v10 = (void *)(v40 - 12);
   v11 = *(uint32_t *)(v40 - 12);
@@ -9457,7 +9457,7 @@ void * sub_191E050(int a1, int a2)
   }
   v35 = (void *)opNewArray(v11);
   v29 = *(uint32_t *)(a1 + 24);
-  (*(void (**)(int *))(*(uint32_t *)v2 + 20))(&v41);
+  (*(void (**)(int *, int))(*(uint32_t *)v2 + 20))(&v41, (int)(uintptr_t)((uint32_t *)v2));
   sub_1937C00((int)(uintptr_t)(&v41), v35, v29, 0);
   v13 = (void *)(v41 - 12);
   if ( (uint32_t *)(v41 - 12) != dword_213B808
@@ -9466,7 +9466,7 @@ void * sub_191E050(int a1, int a2)
     g4_std::string::Rep::M_destroy(v13);
   }
   *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(v35);
-  (*(void (**)(int *))(*(uint32_t *)v2 + 24))(&v42);
+  (*(void (**)(int *, int))(*(uint32_t *)v2 + 24))(&v42, (int)(uintptr_t)((uint32_t *)v2));
   v14 = v42;
   v15 = (void *)(v42 - 12);
   v16 = *(uint32_t *)(v42 - 12);
@@ -9480,7 +9480,7 @@ void * sub_191E050(int a1, int a2)
   }
   v34 = (void *)opNewArray(v16);
   v30 = *(uint32_t *)(a1 + 32);
-  (*(void (**)(int *))(*(uint32_t *)v2 + 24))(&v43);
+  (*(void (**)(int *, int))(*(uint32_t *)v2 + 24))(&v43, (int)(uintptr_t)((uint32_t *)v2));
   sub_1937C00((int)(uintptr_t)(&v43), v34, v30, 0);
   v17 = (void *)(v43 - 12);
   if ( (uint32_t *)(v43 - 12) != dword_213B808
@@ -9489,7 +9489,7 @@ void * sub_191E050(int a1, int a2)
     g4_std::string::Rep::M_destroy(v17);
   }
   *(uint32_t *)(a1 + 28) = (uint32_t)(uintptr_t)(v34);
-  (*(void (**)(int *))(*(uint32_t *)v2 + 28))(&v44);
+  (*(void (**)(int *, int))(*(uint32_t *)v2 + 28))(&v44, (int)(uintptr_t)((uint32_t *)v2));
   v18 = v44;
   v19 = (void *)(v44 - 12);
   v20 = *(uint32_t *)(v44 - 12);
@@ -9503,7 +9503,7 @@ void * sub_191E050(int a1, int a2)
   }
   v31 = (void *)opNewArray(v20);
   v36 = *(uint32_t *)(a1 + 40);
-  (*(void (**)(int *))(*(uint32_t *)v2 + 28))(v45);
+  (*(void (**)(int *, int))(*(uint32_t *)v2 + 28))(v45, (int)(uintptr_t)((uint32_t *)v2));
   sub_1937C00((int)(uintptr_t)(v45), v31, v36, 0);
   v21 = (void *)(v45[0] - 12);
   if ( (uint32_t *)(v45[0] - 12) != dword_213B808

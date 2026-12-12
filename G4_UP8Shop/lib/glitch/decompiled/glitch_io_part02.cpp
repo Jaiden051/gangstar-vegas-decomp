@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_io_part02.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_ef5850(void);
+void g4r_f05450(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: glitch::io::CGlfFileSystem::createXMLReaderUTF8  (binary VA: 0xeefe40)
 // Original: glitch::io::CGlfFileSystem::createXMLReaderUTF8
@@ -23,7 +29,7 @@ volatile int32_t ** glitch::io::CGlfFileSystem::createXMLReaderUTF8(volatile int
 
   v7[3] = (volatile int32_t *)&self;
   v2 = self;
-  (*(void (**)(volatile int32_t **))(*(uint32_t *)a2 + 12))(v6);
+  (*(void (**)(volatile int32_t **, int, int))(*(uint32_t *)a2 + 12))(v6, (int)(uintptr_t)((uint32_t *)a2), (int)(uintptr_t)(a3));
   if ( v6[0] != nullptr )
   {
     glitch::io::createIXMLReaderUTF8((glitch::io::Self *)v7, (const boost::intrusive_ptr<glitch::io::IReadFile> *)v6);
@@ -563,150 +569,8 @@ void glitch::io::CBinaryAttributesReader::readGroup(glitch::io::CBinaryAttribute
 // ----------------------------------------------------------------------------
 int glitch::io::CXMLAttributesReader::read(glitch::io::CXMLAttributesReader::Self *self, glitch::io::IAttributes::Self *a2, int a3, wchar_t *a4, int a5, int a6, const wchar_t *a7)
 {
-  const wchar_t *v8;
-  wchar_t *v9;
-  int v10;
-  const wchar_t *v11;
-  size_t v12;
-  size_t v13;
-  size_t v14;
-  size_t v15;
-  int v16;
-  unsigned int v18;
-  const wchar_t *v19;
-  size_t v20;
-  size_t v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  const wchar_t *v33;
-  glitch::io::CXMLAttributesReader::Self *thisa;
-  size_t v35;
-  size_t v36;
-  size_t v37;
-  glitch::io::CXMLAttributesReader::Self *v38;
-
-  G4_VCALL<void>(a2, 44, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32);
-  sub_EA31B0(&a4, dword_1CB9ED4);
-  v8 = *((const wchar_t **)self + 3);
-  if ( v8 == nullptr )
-    goto LABEL_5;
-  v35 = wcslen(*((const wchar_t **)self + 3));
-  v9 = a4;
-  if ( v35 > 0xFFFFFFE )
-    sub_1900180("basic_string::assign");
-  if ( v8 >= a4 && v8 <= &a4[*(a4 - 3)] && *(a4 - 1) <= 0 )
-  {
-    v18 = v8 - a4;
-    if ( v35 <= v18 )
-    {
-      if ( v35 != 1 )
-      {
-        wmemcpy(a4, v8, v35);
-        v9 = a4;
-        goto LABEL_28;
-      }
-    }
-    else
-    {
-      if ( v18 == 0 )
-        goto LABEL_28;
-      if ( v35 != 1 )
-      {
-        wmemmove(a4, v8, v35);
-        v9 = a4;
-        goto LABEL_28;
-      }
-    }
-    *a4 = *v8;
-    v9 = a4;
-LABEL_28:
-    if ( v9 - 3 != (wchar_t *)(uintptr_t)(g4_empty_rep_glw) )
-    {
-      *(v9 - 1) = 0;
-      *(v9 - 3) = v35;
-      v9[v35] = 0;
-    }
-    goto LABEL_5;
-  }
-  g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::M_mutate(
-    (std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *)&a4,
-    0,
-    *(a4 - 3),
-    v35);
-  if ( v35 != 0 )
-  {
-    if ( v35 == 1 )
-      *a4 = *v8;
-    else
-      wmemcpy(a4, v8, v35);
-  }
-LABEL_5:
-  if ( *((uint8_t *)self + 8) == 0 )
-    goto LABEL_6;
-  v19 = (const wchar_t *)(*(int (**)(uint32_t))(**((uint32_t **)self + 1) + 60))(*((uint32_t *)self + 1));
-  v38 = (glitch::io::CXMLAttributesReader::Self *)*(a4 - 3);
-  v20 = wcslen(v19);
-  v21 = (size_t)v38;
-  v33 = v19;
-  if ( v20 <= (unsigned int)(uintptr_t)(v38) )
-    v21 = v20;
-  thisa = (glitch::io::CXMLAttributesReader::Self *)v20;
-  v16 = 0;
-  if ( wmemcmp(a4, v33, v21) == 0 && v38 == thisa )
-  {
-LABEL_6:
-    if ( (*(uint8_t (**)(uint32_t))(**((uint32_t **)self + 1) + 12))(*((uint32_t *)self + 1)) != 0 )
-    {
-      while ( 1 )
-      {
-        v10 = (*(int (**)(uint32_t))(**((uint32_t **)self + 1) + 20))(*((uint32_t *)self + 1));
-        if ( v10 == 1 )
-        {
-          glitch::io::CXMLAttributesReader::readAttributeFromXML(self, (glitch::io::IAttributes::Self *)U"group");
-          goto LABEL_6;
-        }
-        if ( v10 != 2 )
-          goto LABEL_6;
-        v11 = (const wchar_t *)(*(int (**)(uint32_t))(**((uint32_t **)self + 1) + 60))(*((uint32_t *)self + 1));
-        sub_EA31B0(&a7, v11);
-        v12 = *(a4 - 3);
-        v13 = *(a7 - 3);
-        v36 = v13;
-        if ( v13 > v12 )
-          v13 = *(a4 - 3);
-        if ( wmemcmp(a4, a7, v13) == 0 && v12 == v36 )
-          break;
-        v37 = *(a7 - 3);
-        v14 = wcslen(U"group");
-        v15 = v37;
-        if ( v14 <= v37 )
-          v15 = v14;
-        if ( wmemcmp(a7, U"group", v15) == 0 && v37 == v14 )
-          (*(void (**)(const wchar_t *))(aGroup_2 /* "group" */[0] + 60))((const wchar_t *)(U"group"));
-        g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::Destroy((std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *)&a7);
-        if ( (*(uint8_t (**)(uint32_t))(**((uint32_t **)self + 1) + 12))(*((uint32_t *)self + 1)) == 0 )
-          goto LABEL_19;
-      }
-      v16 = 1;
-      g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::Destroy((std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *)&a7);
-    }
-    else
-    {
-LABEL_19:
-      v16 = 1;
-    }
-  }
-  g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::Destroy((std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *)&a4);
-  return v16;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_ef5850)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1793,7 +1657,7 @@ glitch::io::CNumbersAttribute::Self * glitch::io::CNumbersAttribute::getColor(gl
   float v4; // xmm1_4
   float v6[7];
 
-  (*(void (**)(float *))(*(uint32_t *)a2 + 20))(v6);
+  (*(void (**)(float *, int))(*(uint32_t *)a2 + 20))(v6, (int)(uintptr_t)((uint32_t *)a2));
   v2 = v6[1];
   *((uint8_t *)self + 2) = (int)(float)(v6[2] * 255.0);
   v3 = (int)(float)(v2 * 255.0);
@@ -2610,7 +2474,7 @@ int glitch::io::CColorfAttribute::getInt(glitch::io::CColorfAttribute::Self *sel
   _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 15u);
   _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
 
-  (*(void (**)(int16_t *))(*(uint32_t *)self + 24))(&v2);
+  (*(void (**)(int16_t *, int))(*(uint32_t *)self + 24))(&v2, (int)(uintptr_t)((uint32_t *)self));
   *(uint16_t *)((char *)&v5 + 1) = v2;
   LOBYTE(v5) = v4;
   HIBYTE(v5) = v3;
@@ -2640,7 +2504,7 @@ long double glitch::io::CColorfAttribute::getFloat(glitch::io::CColorfAttribute:
   _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 15u);
   _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
 
-  (*(void (**)(int16_t *))(*(uint32_t *)self + 24))(&v2);
+  (*(void (**)(int16_t *, int))(*(uint32_t *)self + 24))(&v2, (int)(uintptr_t)((uint32_t *)self));
   *(uint16_t *)((char *)&v5 + 1) = v2;
   LOBYTE(v5) = v4;
   HIBYTE(v5) = v3;
@@ -2713,7 +2577,7 @@ int glitch::io::CColorAttribute::getInt(glitch::io::CColorAttribute::Self *self)
   _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 15u);
   _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
 
-  (*(void (**)(int16_t *))(*(uint32_t *)self + 24))(&v2);
+  (*(void (**)(int16_t *, int))(*(uint32_t *)self + 24))(&v2, (int)(uintptr_t)((uint32_t *)self));
   *(uint16_t *)((char *)&v5 + 1) = v2;
   LOBYTE(v5) = v4;
   HIBYTE(v5) = v3;
@@ -2743,7 +2607,7 @@ long double glitch::io::CColorAttribute::getFloat(glitch::io::CColorAttribute::S
   _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 15u);
   _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
 
-  (*(void (**)(int16_t *))(*(uint32_t *)self + 24))(&v2);
+  (*(void (**)(int16_t *, int))(*(uint32_t *)self + 24))(&v2, (int)(uintptr_t)((uint32_t *)self));
   *(uint16_t *)((char *)&v5 + 1) = v2;
   LOBYTE(v5) = v4;
   HIBYTE(v5) = v3;
@@ -4403,7 +4267,7 @@ glitch::io::CMatrixAttribute::Self * glitch::io::CMatrixAttribute::getQuaternion
 {
   float v3[17];
 
-  (*(void (**)(float *))(*(uint32_t *)a2 + 72))(v3);
+  (*(void (**)(float *, int))(*(uint32_t *)a2 + 72))(v3, (int)(uintptr_t)((uint32_t *)a2));
   sub_EA20A0((float *)self, v3);
   return self;
 }
@@ -7042,7 +6906,7 @@ glitch::io::CColorAttribute::Self * glitch::io::CColorAttribute::getStringW(glit
   _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
   _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 10u);
 
-  (*(void (**)(unsigned int *))(*(uint32_t *)a2 + 24))(&v3);
+  (*(void (**)(unsigned int *, int))(*(uint32_t *)a2 + 24))(&v3, (int)(uintptr_t)((uint32_t *)a2));
   sprintf(s, "%02x%02x%02x%02x", HIBYTE(v3), (uint8_t)v3, BYTE1(v3), BYTE2(v3));
   glitch::core::stringc2stringw(self, s);
   return self;
@@ -7792,7 +7656,7 @@ void glitch::io::CTextureAttribute::getString(glitch::io::CTextureAttribute::Sel
 
   if ( *((uint32_t *)self + 4) != 0 )
   {
-    (*(void (**)(char **))(*(uint32_t *)self + 28))(&src);
+    (*(void (**)(char **, int))(*(uint32_t *)self + 28))(&src, (int)(uintptr_t)((uint32_t *)self));
     strcpy(dest, src);
     g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)&src);
   }
@@ -8778,7 +8642,7 @@ glitch::core::Self * glitch::io::CTextureAttribute::getStringW(glitch::io::CText
     glitch::core::stringc2stringw(self, (char *)&unk_1B15112);
     return v30;
   }
-  (*(void (**)(uint32_t *))(*a2 + 28))(v31);
+  (*(void (**)(uint32_t *, int))(*a2 + 28))(v31, (int)(uintptr_t)(a2));
   v2 = (char *)v31[0];
   v3 = v31[0] + *(uint32_t *)(v31[0] - 12);
   if ( v31[0] != v3 )
@@ -10654,146 +10518,8 @@ LABEL_21:
 // ----------------------------------------------------------------------------
 long double glitch::io::CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::getAttributeValueAsFloat(glitch::io::CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *self, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, glitch::core::Self *a17, float a18, char *a19)
 {
-  const wchar_t *v19;
-  const wchar_t *v20;
-  long double result; // fst7
-  size_t v22;
-  const wchar_t *v23;
-  const wchar_t *v24;
-  char *v25;
-  int v26;
-  unsigned int v27;
-  __m128i v28;
-  __m128i v29;
-  __m128i v30;
-  __m128i v31;
-  __m128i v32;
-  __m128i v33;
-  __m128i v34;
-  __m128i v35;
-  __m128i v36;
-  __m128i v37;
-  __m128i v38;
-  __m128i v39;
-  __m128i v40;
-  __m128i v41;
-  char *v42;
-  wchar_t v43;
-  int v44;
-  int v45;
-  int v46;
-  int v47;
-  int v48;
-  int v49;
-  int v50;
-  int v51;
-  int v52;
-  int v53;
-  int v54;
-  int v55;
-  int v56;
-  int v57;
-  int v58;
-  int v59;
-  int v60;
-  int v61;
-  int v62;
-  int v63;
-  int v64;
-  int v65;
-  float v66;
-  int *v67;
-  int v68;
-  unsigned int v69;
-  unsigned int v70;
-  char *v71;
-
-  v19 = (const wchar_t *)G4_VCALL<int>(self, 32, a2, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63, v64, v65);
-  v20 = v19;
-  result = 0.0;
-  if ( v19 != nullptr )
-  {
-    v22 = wcslen(v19);
-    v23 = &v20[v22];
-    if ( v20 == v23 )
-    {
-      v25 = (char *)(uintptr_t)(byte_20D3E78);
-LABEL_14:
-      a19 = v25;
-      g4_std::basic_string_char_char_traits_char_SA_77cf59::Construct(
-        (std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)&a17,
-        (const std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)&a19);
-      g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)&a19);
-      glitch::core::fast_atof_move(a17, (char *)&a18);
-      v66 = a18;
-      g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)&a17);
-      return v66;
-    }
-    v69 = (int)(4 * v22) >> 2;
-    v67 = (int *)sub_EA0970(v69, 0);
-    v24 = v20 + 1;
-    v25 = (char *)(v67 + 3);
-    v70 = ((unsigned int)((char *)v23 - (char *)(v20 + 1)) >> 2) + 1;
-    v68 = 16 * (v70 >> 4);
-    if ( v68 != 0 && (v25 > (char *)&v20[v70] || v20 > (const wchar_t *)&v25[v70]) && v70 > 0xF )
-    {
-      v26 = 0;
-      v27 = 0;
-      do
-      {
-        v28 = *(__m128i *)&v20[v26 + 4];
-        v29 = *(__m128i *)&v20[v26];
-        v30 = _mm_unpacklo_epi16(v29, v28);
-        v31 = _mm_unpackhi_epi16(v29, v28);
-        v32 = *(__m128i *)&v20[v26 + 12];
-        v33 = _mm_unpacklo_epi16(_mm_unpacklo_epi16(v30, v31), _mm_unpackhi_epi16(v30, v31));
-        v34 = *(__m128i *)&v20[v26 + 8];
-        v35 = _mm_unpacklo_epi16(v34, v32);
-        v36 = _mm_unpackhi_epi16(v34, v32);
-        v37 = _mm_unpacklo_epi16(_mm_unpacklo_epi16(v35, v36), _mm_unpackhi_epi16(v35, v36));
-        ++v27;
-        v38 = _mm_unpackhi_epi8(v33, v37);
-        v39 = _mm_unpacklo_epi8(v33, v37);
-        v40 = _mm_unpacklo_epi8(v39, v38);
-        v41 = _mm_unpackhi_epi8(v39, v38);
-        *(__m128i *)&v25[v26] = _mm_unpacklo_epi8(_mm_unpacklo_epi8(v40, v41), _mm_unpackhi_epi8(v40, v41));
-        v26 += 16;
-      }
-      while ( v70 >> 4 > v27 );
-      v42 = &v25[v68];
-      v20 += 16 * (v70 >> 4);
-      if ( v70 == v68 )
-      {
-LABEL_12:
-        if ( v67 != (int *)(uintptr_t)(&dword_20D3E6C) )
-        {
-          v67[2] = 0;
-          *v67 = v69;
-          *((uint8_t *)v67 + v69 + 12) = 0;
-        }
-        goto LABEL_14;
-      }
-      v24 = v20 + 1;
-      v71 = (char *)(v67 + 3);
-    }
-    else
-    {
-      v42 = (char *)(v67 + 3);
-      v71 = (char *)(v67 + 3);
-    }
-    while ( 1 )
-    {
-      v43 = *v20;
-      v20 = v24;
-      *v42++ = v43;
-      if ( v23 == v24 )
-        break;
-      ++v24;
-    }
-    v25 = v71;
-    goto LABEL_12;
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (long double)reinterpret_cast<double (*)(uint32_t, uint32_t)>(&g4r_f05450)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

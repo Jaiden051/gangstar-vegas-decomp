@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_crypto_ssl_part03.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_19c0e50(void);
+void g4r_19c2ca0(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: ERR_load_strings  (binary VA: 0x19afe60)
 // Original: ERR_load_strings
@@ -5964,53 +5970,8 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 int OBJ_NAME_get(int a1, int a2)
 {
-  uint32_t *v2;
-  int v3;
-  uint32_t *v4;
-  int result;
-  bool v6;
-  typedef unsigned int _g4_t_v7;
-  typedef int _g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v8)) > _g4_s1 ? (8u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-
-  if ( a1 == 0 )
-    return 0;
-  v2 = (uint32_t *)dword_2141D00;
-  if ( dword_2141D00 != 0 )
-  {
-LABEL_3:
-    v8 = a1;
-    v7 = a2 & 0xFFFF7FFF;
-    v3 = 11;
-    while ( 1 )
-    {
-      v4 = lh_retrieve(v2, (int)(uintptr_t)(&v7));
-      if ( v4 == nullptr )
-        break;
-      if ( (a2 & 0x8000) != 0 || v4[1] == 0 )
-        return v4[3];
-      if ( --v3 == 0 )
-        return 0;
-      v8 = v4[3];
-      v2 = (uint32_t *)dword_2141D00;
-    }
-    return 0;
-  }
-  v6 = OBJ_NAME_init();
-  result = 0;
-  if ( v6 )
-  {
-    v2 = (uint32_t *)dword_2141D00;
-    goto LABEL_3;
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_19c0e50)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -7244,50 +7205,8 @@ int OBJ_find_sigid_algs(int a1, uint32_t *a2, uint32_t *a3)
 // ----------------------------------------------------------------------------
 int OBJ_find_sigid_by_algs(uint32_t *a1, int a2, int a3)
 {
-  int v3;
-  uint32_t *v4;
-  int result;
-  uint32_t **v6;
-  typedef uint8_t *_g4_t_v7;
-  typedef uint8_t _g4_t_v8[4];
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v8)) > _g4_s1 ? (4u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v9)) > _g4_s2 ? (8u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v10)) > _g4_s3 ? (12u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-
-  v9 = a2;
-  v10 = a3;
-  v7 = v8;
-  if ( sigx_app != 0 )
-  {
-    v3 = sk_find(sigx_app, v8);
-    if ( v3 >= 0 )
-    {
-      v4 = (uint32_t *)sk_value(sigx_app, v3);
-      v7 = (uint8_t *)(v4);
-LABEL_4:
-      *a1 = *v4;
-      return 1;
-    }
-  }
-  v6 = (uint32_t **)OBJ_bsearch((int)(uintptr_t)(&v7), (int)(uintptr_t)(&off_2044FE0), 29, 4, sub_19C2BD0);
-  result = 0;
-  if ( v6 != nullptr )
-  {
-    v4 = *v6;
-    goto LABEL_4;
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_19c2ca0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 static int g4_loc_19C2BB0(const int *const *a, const int *const *b)

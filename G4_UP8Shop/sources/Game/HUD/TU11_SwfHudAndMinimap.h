@@ -286,9 +286,9 @@
 // [0x7fd190] (573 bytes) sub_7FD190
 // int sub_7FD190(int *a1);
 // [0x7fd3d0] (54 bytes) sub_7FD3D0
-// int sub_7FD3D0(int a1, int a2);
+// int sub_7FD3D0(int a1, int a2, int a3, int a4);
 // [0x7fd410] (192 bytes) sub_7FD410
-// int sub_7FD410(uint32_t *a1);
+// int sub_7FD410(uint32_t *a1, int a2, int a3);
 // [0x7fd4d0] (94 bytes) sub_7FD4D0
 // int sub_7FD4D0(uint32_t *a1);
 // [0x7fd530] (95 bytes) sub_7FD530

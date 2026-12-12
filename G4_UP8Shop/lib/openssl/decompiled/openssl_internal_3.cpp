@@ -3152,7 +3152,7 @@ void sub_1B107F0(int a1)
   v7 = 0;
   if ( v15 != 0 )
   {
-    (*(void (**)(int *))(*(uint32_t *)v15 + 20))(&v8);
+    (*(void (**)(int *, int))(*(uint32_t *)v15 + 20))(&v8, (int)(uintptr_t)((uint32_t *)v15));
     v7 = v8;
     if ( v8 != 0 )
       G4_VCALL<void>(v8, 12);
@@ -3351,7 +3351,7 @@ int sub_1B10CF0(int a1)
   v8 = 0;
   if ( v5 != 0 )
   {
-    (*(void (**)(uint32_t *))(*(uint32_t *)v5 + 20))(v9);
+    (*(void (**)(uint32_t *, int))(*(uint32_t *)v5 + 20))(v9, (int)(uintptr_t)((uint32_t *)v5));
     v4 = v9[0];
     v8 = v9[0];
     if ( v9[0] != 0 )

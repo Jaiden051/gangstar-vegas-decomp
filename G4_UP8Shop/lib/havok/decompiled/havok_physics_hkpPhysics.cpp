@@ -3242,7 +3242,7 @@ hkpAgentRegisterUtil::Self ** hkpPhysicsData::createWorld(int a1, char a2)
       hkpWorld::addPhysicsSystem((hkpWorld::Self *)v30, *(const hkpPhysicsSystem::Self **)(*(uint32_t *)(v2 + 12) + 4 * i));
       v5 = **(uint32_t **)(*(uint32_t *)(v2 + 12) + 4 * i);
       v42 = *(uint32_t *)(*(uint32_t *)(v2 + 12) + 4 * i);
-      (*(void (**)(uint8_t *))(v5 + 24))(v31);
+      (*(void (**)(uint8_t *, int))(v5 + 24))(v31, (int)(uintptr_t)(*(uint32_t **)(*(uint32_t *)(v2 + 12) + 4 * i)));
       if ( v31[0] != 0 )
         break;
       if ( *(uint32_t *)(v2 + 16) <= ++i )

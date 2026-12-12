@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_AppEventReceiver.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_c6d1d0(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: glf::AppEventReceiver::Increment  (binary VA: 0xc6c9c0)
 // Original: glf::AppEventReceiver::Increment
@@ -376,118 +381,8 @@ int glf::AppEventReceiver::Update(glf::AppEventReceiver::Self *self)
 // ----------------------------------------------------------------------------
 int glf::AppEventReceiver::OnEvent(glf::Self *a1, int a2)
 {
-  glf::PropertyMap::Self *v3;
-  int v4;
-  volatile int32_t *v5;
-  void *v6;
-  int v7;
-  int v8;
-  volatile int32_t *v9;
-  void *v10;
-  int64_t v11; // rax
-  int64_t v12; // rax
-  typedef glf::Self *_g4_t_v13;
-  typedef glf::Self *_g4_t_v14;
-  typedef long double _g4_t_v15 __attribute__((aligned(1)));
-  typedef glf::Self *_g4_t_v16;
-  typedef int64_t _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20[4];
-  typedef int _g4_t_v21[3];
-  typedef uint32_t _g4_t_v22[4];
-  typedef volatile int32_t *_g4_t_v23;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v13)) > _g4_s0 ? (4u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v14)) > _g4_s1 ? (4u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v15)) > _g4_s2 ? (4u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v16)) > _g4_s3 ? (4u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (8u + sizeof(_g4_t_v17)) > _g4_s4 ? (8u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (16u + sizeof(_g4_t_v18)) > _g4_s5 ? (16u + sizeof(_g4_t_v18)) : _g4_s5,
-    _g4_s7 = (46u + sizeof(_g4_t_v19)) > _g4_s6 ? (46u + sizeof(_g4_t_v19)) : _g4_s6,
-    _g4_s8 = (52u + sizeof(_g4_t_v20)) > _g4_s7 ? (52u + sizeof(_g4_t_v20)) : _g4_s7,
-    _g4_s9 = (68u + sizeof(_g4_t_v21)) > _g4_s8 ? (68u + sizeof(_g4_t_v21)) : _g4_s8,
-    _g4_s10 = (80u + sizeof(_g4_t_v22)) > _g4_s9 ? (80u + sizeof(_g4_t_v22)) : _g4_s9,
-    _g4_s11 = (96u + sizeof(_g4_t_v23)) > _g4_s10 ? (96u + sizeof(_g4_t_v23)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 4u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 4u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 4u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 16u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 46u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 52u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 68u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 80u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 96u);
-
-  if ( *(uint16_t *)a2 == 101 )
-  {
-    v3 = (glf::PropertyMap::Self *)glf::PropertyMap::sThis;
-    v4 = *(uint32_t *)(a2 + 4);
-    if ( v4 == 1 )
-    {
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(v20), "state.foreground", (int)(uintptr_t)(&v19));
-      v22[0] = 0;
-      v22[1] = 4;
-      LOBYTE(v22[2]) = 1;
-      v23 = (volatile int32_t *)&dword_213B814;
-      glf::PropertyMap::SetProperty(v3, (int)(uintptr_t)(v20), (int)(uintptr_t)(v22), 0);
-      v9 = v23 - 3;
-      if ( v23 - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(v23 - 1, 0xFFFFFFFF) <= 0 )
-        g4_std::string::Rep::M_destroy((void *)v9);
-      v10 = (void *)(v20[0] - 12);
-      if ( (uint32_t *)(v20[0] - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v20[0] - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v10);
-      }
-      LODWORD(v11) = glf::GetTicks((glf::Self *)LODWORD(v15));
-      *(uint64_t *)&v15 = v11 - *((uint64_t *)a1 + 3);
-      glf::OffsetTimer((glf::Self *)(v11 - *((uint32_t *)a1 + 6)), *(int64_t *)((char *)&v15 + 4));
-      LODWORD(v12) = glf::GetMilliseconds(v16);
-      v17 = v12 - *((uint64_t *)a1 + 2);
-      glf::AppEventReceiver::Increment(
-        (glf::AppEventReceiver::Self *)glf::gPropertySessionTimeInBackground[0],
-        (const char *)(v12 - *((uint32_t *)a1 + 4)),
-        *(int64_t *)(&v18 - 1));
-      glf::AppEventReceiver::Increment(
-        (glf::AppEventReceiver::Self *)glf::gPropertySessionResumeCount[0],
-        (const char *)&dword_0 + 1);
-    }
-    else if ( v4 == 2 )
-    {
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(v21), "state.foreground", (int)(uintptr_t)(&v19) + 1);
-      v22[0] = 0;
-      v22[1] = 4;
-      LOBYTE(v22[2]) = 0;
-      v23 = (volatile int32_t *)&dword_213B814;
-      glf::PropertyMap::SetProperty(v3, (int)(uintptr_t)(v21), (int)(uintptr_t)(v22), 0);
-      v5 = v23 - 3;
-      if ( v23 - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(v23 - 1, 0xFFFFFFFF) <= 0 )
-        g4_std::string::Rep::M_destroy((void *)v5);
-      v6 = (void *)(v21[0] - 12);
-      if ( (uint32_t *)(v21[0] - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v21[0] - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v6);
-      }
-      glf::AppEventReceiver::ResetIdleTime((glf::AppEventReceiver::Self *)(a1));
-      *((uint32_t *)a1 + 4) = glf::GetMilliseconds(v13);
-      *((uint32_t *)a1 + 5) = v7;
-      *((uint32_t *)a1 + 6) = glf::GetTicks(v14);
-      *((uint32_t *)a1 + 7) = v8;
-    }
-  }
-  else if ( *(uint16_t *)a2 == 217 )
-  {
-    glf::AppEventReceiver::ResetIdleTime((glf::AppEventReceiver::Self *)(a1));
-    return 0;
-  }
-  return 0;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c6d1d0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

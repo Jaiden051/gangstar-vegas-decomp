@@ -1152,7 +1152,7 @@ LABEL_17:
       {
 LABEL_22:
         if ( v9 != v8 )
-          return (char *)sub_1939370(v15);
+          return (char *)sub_1939370((uint32_t *)(uintptr_t)(v15), (const void **)(uintptr_t)(a1), (int)(uintptr_t)(v9), (int)(uintptr_t)(v8));
       }
       else
       {

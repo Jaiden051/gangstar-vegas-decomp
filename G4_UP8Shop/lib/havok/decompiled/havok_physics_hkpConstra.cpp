@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpConstra.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_18580c0(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkpConstraintMotor::Destroy  (binary VA: 0x1711d80)
 // Original: hkpConstraintMotor::~hkpConstraintMotor
@@ -6832,7 +6837,7 @@ hkpConstrainedSystemFilter::Self * hkpConstrainedSystemFilter::isCollisionEnable
   v6 = *((uint32_t *)a2 + 13);
   if ( v6 != 0 )
   {
-    (*(void (**)(uint8_t *))(*(uint32_t *)v6 + 24))(v15);
+    (*(void (**)(uint8_t *, int, int, int))(*(uint32_t *)v6 + 24))(v15, (int)(uintptr_t)((uint32_t *)v6), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4));
     if ( v15[0] == 0 )
     {
 LABEL_7:
@@ -7740,180 +7745,8 @@ int hkpConstraintUtils::convertToLimits(hkpConstraintDataUtils::Self **self)
 // ----------------------------------------------------------------------------
 int hkpConstraintUtils::setHingePivotToOptimalPosition(hkpConstraintUtils::Self *self, hkpConstraintInstance::Self *a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, float a13, float a14, int a15, int a16, float a17, float a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31)
 {
-  int v31;
-  int result;
-  int v33;
-  int v34;
-  float v35; // xmm1_4
-  __m128i v36;
-  __m128i v37;
-  int v38;
-  int v39;
-  float v40; // xmm3_4
-  float v41; // xmm6_4
-  float v42; // xmm3_4
-  __m128i v43;
-  int v44;
-  int v45;
-  float v46; // xmm2_4
-  float v47; // xmm5_4
-  float v48; // xmm4_4
-  float v49; // xmm0_4
-  float v50; // xmm5_4
-  float v51; // xmm3_4
-  float v52; // xmm1_4
-  float v53; // xmm4_4
-  float v54; // xmm0_4
-  float v55; // xmm0_4
-  float v56; // xmm0_4
-  float v57; // xmm5_4
-  int v58;
-  int v59;
-  float v60; // xmm2_4
-  int v61;
-  int v62;
-  int v63;
-  int v64;
-  int v65;
-  int v66;
-  int v67;
-  int v68;
-  int v69;
-  int v70;
-  int v71;
-  int v72;
-  int v73;
-  int v74;
-  int v75;
-  int v76;
-  int v77;
-  int v78;
-  int v79;
-  int v80;
-  int v81;
-  int v82;
-  int v83;
-  int v84;
-  int v85;
-  int v86;
-  int v87;
-  int v88;
-  int v89;
-  int v90;
-  int v91;
-  int v92;
-  int v93;
-  int v94;
-  int v95;
-  float retaddr;
-  float thisa;
-  float v98;
-  float v99;
-  int v100;
-  float v101;
-
-  v31 = *((uint32_t *)self + 3);
-  result = G4_VCALL<int>(v31, 20, v61, v62, v63, v64, v65, v66, v67, v68, v69, v70, v71, v72, v73, v74, v75, v76, v77, v78, v79, v80, v81, v82, v83, v84, v85, v86, v87, v88, v89, v90, v91, v92, v93, v94, v95);
-  if ( result == 1 || result == 2 )
-  {
-    v33 = v31 + 16;
-    v34 = *((uint32_t *)self + 6);
-    v100 = *((uint32_t *)self + 5);
-    G4_VCALL<void>(v100 + 224, 52, &a8);
-    a20 = *(uint32_t *)(v33 + 16);
-    a21 = *(uint32_t *)(v33 + 20);
-    a22 = *(uint32_t *)(v33 + 24);
-    a23 = *(uint32_t *)(v33 + 28);
-    a24 = *(uint32_t *)(v33 + 32);
-    a25 = *(uint32_t *)(v33 + 36);
-    a26 = *(uint32_t *)(v33 + 40);
-    a27 = *(uint32_t *)(v33 + 44);
-    a28 = *(uint32_t *)(v33 + 48);
-    a29 = *(uint32_t *)(v33 + 52);
-    a30 = *(uint32_t *)(v33 + 56);
-    a31 = *(uint32_t *)(v33 + 60);
-    hkMatrix3f::transpose((hkMatrix3f::Self *)&a20);
-    hkMatrix3f::changeBasis((hkMatrix3f::Self *)&a8, (const hkRotationf::Self *)&a20);
-    v35 = (float)((float)(a13 + a17) + 0.0) + (float)(a14 + a18);
-g4_m128_raw(v36) = *(unsigned int *)(v100 + 428);
-    if ( *(float *)g4_m128_ptr<int32_t>(v36) > 0.00000011920929f )
-    {
-      v58 = _mm_cvtsi128_si32(v36);
-      v59 = (2130706432 - v58) & ((v58 ^ (v58 + 2139095040)) >> 31);
-      v60 = (float)(2.0
-                  - (float)(*(float *)g4_m128_ptr<int32_t>(v36)
-                          * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v36) * *(float *)&v59)) * *(float *)&v59)))
-          * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v36) * *(float *)&v59)) * *(float *)&v59);
-      v35 = v35 * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v36) * v60)) * v60);
-    }
-    G4_VCALL<void>(v34 + 224, 52, &a8);
-    a20 = *(uint32_t *)(v33 + 80);
-    a21 = *(uint32_t *)(v33 + 84);
-    a22 = *(uint32_t *)(v33 + 88);
-    a23 = *(uint32_t *)(v33 + 92);
-    a24 = *(uint32_t *)(v33 + 96);
-    a25 = *(uint32_t *)(v33 + 100);
-    a26 = *(uint32_t *)(v33 + 104);
-    a27 = *(uint32_t *)(v33 + 108);
-    a28 = *(uint32_t *)(v33 + 112);
-    a29 = *(uint32_t *)(v33 + 116);
-    a30 = *(uint32_t *)(v33 + 120);
-    a31 = *(uint32_t *)(v33 + 124);
-    hkMatrix3f::transpose((hkMatrix3f::Self *)&a20);
-    hkMatrix3f::changeBasis((hkMatrix3f::Self *)&a8, (const hkRotationf::Self *)&a20);
-    result = v100;
-    v101 = (float)((float)(a13 + a17) + 0.0) + (float)(a14 + a18);
-g4_m128_raw(v37) = *(unsigned int *)(v34 + 428);
-    if ( *(float *)g4_m128_ptr<int32_t>(v37) > 0.00000011920929f )
-    {
-      v38 = _mm_cvtsi128_si32(v37);
-      v39 = (2130706432 - v38) & ((v38 ^ (v38 + 2139095040)) >> 31);
-      v40 = (float)(2.0
-                  - (float)(*(float *)g4_m128_ptr<int32_t>(v37)
-                          * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v37) * *(float *)&v39)) * *(float *)&v39)))
-          * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v37) * *(float *)&v39)) * *(float *)&v39);
-      v101 = (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v37) * v40)) * v40) * v101;
-    }
-    v99 = *(float *)(v33 + 72) - *(float *)(v100 + 376);
-    v41 = *(float *)(v33 + 68) - *(float *)(v100 + 372);
-    thisa = *(float *)(v33 + 132) - *(float *)(v34 + 372);
-    v42 = (float)((float)(*(float *)(v33 + 16) * (float)(*(float *)(v33 + 64) - *(float *)(v100 + 368)))
-                + (float)(*(float *)(v33 + 20) * v41))
-        + (float)(v99 * *(float *)(v33 + 24));
-g4_m128_raw(v43) = LODWORD(v101);
-    *(float *)g4_m128_ptr<int32_t>(v43) = v101 + v35;
-    v98 = *(float *)(v33 + 128) - *(float *)(v34 + 368);
-    v44 = _mm_cvtsi128_si32(v43);
-    retaddr = *(float *)(v33 + 136) - *(float *)(v34 + 376);
-    v45 = (2130706432 - v44) & ((v44 ^ (v44 + 2139095040)) >> 31);
-    v46 = (float)((float)(v98 * *(float *)(v33 + 80)) + (float)(*(float *)(v33 + 84) * thisa))
-        + (float)(retaddr * *(float *)(v33 + 88));
-    v47 = (float)(2.0
-                - (float)((float)(v101 + v35)
-                        * (float)((float)(2.0 - (float)((float)(v101 + v35) * *(float *)&v45)) * *(float *)&v45)))
-        * (float)((float)(2.0 - (float)((float)(v101 + v35) * *(float *)&v45)) * *(float *)&v45);
-    v48 = (float)(2.0 - (float)((float)(v101 + v35) * v47)) * v47;
-    v49 = (float)((float)(v101 * (float)(v42 - v46)) * v48) - v42;
-    v50 = (float)((float)((float)-(float)(v42 - v46) * v35) * v48) - v46;
-    v51 = (float)(*(float *)(v33 + 76) - *(float *)(v100 + 380)) + (float)(*(float *)(v33 + 28) * v49);
-    v52 = (float)(*(float *)(v33 + 140) - *(float *)(v34 + 380)) + (float)(*(float *)(v33 + 92) * v50);
-    *(float *)(v33 + 64) = (float)((float)(*(float *)(v33 + 64) - *(float *)(v100 + 368))
-                                 + (float)(*(float *)(v33 + 16) * v49))
-                         + *(float *)(v100 + 368);
-    v53 = *(float *)(v33 + 20) * v49;
-    v54 = (float)(v49 * *(float *)(v33 + 24)) + v99;
-    *(float *)(v33 + 68) = (float)(v41 + v53) + *(float *)(v100 + 372);
-    *(float *)(v33 + 72) = v54 + *(float *)(v100 + 376);
-    v55 = (float)(*(float *)(v33 + 80) * v50) + v98;
-    *(float *)(v33 + 76) = v51 + *(float *)(v100 + 380);
-    *(float *)(v33 + 128) = v55 + *(float *)(v34 + 368);
-    v56 = *(float *)(v33 + 84) * v50;
-    v57 = (float)(v50 * *(float *)(v33 + 88)) + retaddr;
-    *(float *)(v33 + 132) = (float)(v56 + thisa) + *(float *)(v34 + 372);
-    *(float *)(v33 + 136) = v57 + *(float *)(v34 + 376);
-    *(float *)(v33 + 140) = v52 + *(float *)(v34 + 380);
-  }
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18580c0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

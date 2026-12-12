@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_core.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_d238f0(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: opNew_eacd6760  (binary VA: 0xcd6760)
 // Original: operator new
@@ -1403,46 +1408,8 @@ int * glitch::createDeviceEx(int *a1, glf::App::Self *a2, uint32_t *a3)
 // ----------------------------------------------------------------------------
 glitch::Self * glitch::createDeviceEx(glitch::Self *self, glf::App::Self *a2)
 {
-  typedef uint32_t _g4_t_v3[2];
-  typedef char _g4_t_v4;
-  typedef char _g4_t_v5;
-  typedef const char *_g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v4)) > _g4_s1 ? (8u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (9u + sizeof(_g4_t_v5)) > _g4_s2 ? (9u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v6)) > _g4_s3 ? (12u + sizeof(_g4_t_v6)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v7)) > _g4_s4 ? (16u + sizeof(_g4_t_v7)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v8)) > _g4_s5 ? (20u + sizeof(_g4_t_v8)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v9)) > _g4_s6 ? (24u + sizeof(_g4_t_v9)) : _g4_s6,
-    _g4_s8 = (28u + sizeof(_g4_t_v10)) > _g4_s7 ? (28u + sizeof(_g4_t_v10)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 9u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 20u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 24u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
-
-  v6 = "0.1.0.2";
-  v3[0] = 0x40000;
-  v3[1] = 128;
-  v4 = 0;
-  v5 = 0;
-  v7 = 5242880;
-  v8 = 655360;
-  v9 = 0x20000;
-  v10 = 0x4000;
-  glitch::createDeviceEx((int *)self, a2, v3);
-  return self;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (glitch::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_d238f0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

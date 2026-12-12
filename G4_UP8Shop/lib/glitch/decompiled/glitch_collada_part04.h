@@ -558,9 +558,9 @@
 // [0xda9370] (33 bytes) glitch::collada::CColladaDatabase::getExternalBinding(int)const
 // int glitch::collada::CColladaDatabase::getExternalBinding(glitch::collada::CColladaDatabase *this, int a2);
 // [0xda93a0] (104 bytes) glitch::collada::CColladaDatabase::getExternalLightSceneNode(boost::intrusive_ptr<glitch::video::CMaterial const> const&,unsigned short,unsigned int,char const*)const
-// int glitch::collada::CColladaDatabase::getExternalLightSceneNode(int a1, int a2);
+// int glitch::collada::CColladaDatabase::getExternalLightSceneNode(int a1, int a2, int a3, int a4, int a5, int a6);
 // [0xda9410] (104 bytes) glitch::collada::CColladaDatabase::getExternalLightSceneNode(boost::intrusive_ptr<glitch::video::CMaterialRenderer const> const&,unsigned short,unsigned int,char const*)const
-// int glitch::collada::CColladaDatabase::getExternalLightSceneNode(int a1, int a2);
+// int glitch::collada::CColladaDatabase::getExternalLightSceneNode(int a1, int a2, int a3, int a4, int a5, int a6);
 // [0xda9480] (45 bytes) glitch::collada::CColladaDatabase::getVisualScene(int)const
 // int glitch::collada::CColladaDatabase::getVisualScene(glitch::collada::CColladaDatabase *this, int a2);
 // [0xda94b0] (138 bytes) glitch::collada::CColladaDatabase::getDummy(char const*)const

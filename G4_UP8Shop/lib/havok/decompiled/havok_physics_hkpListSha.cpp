@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpListSha.h"
 
+// recovered from x86 (sources/Recovered)
+extern "C" {
+void g4r_16a43d0(void);
+}
+
 // ----------------------------------------------------------------------------
 // Function: hkpListShape::ChildInfo::staticClass  (binary VA: 0x1690860)
 // Original: hkpListShape::ChildInfo::staticClass
@@ -654,104 +659,8 @@ int hkpListShape::setEnabledChildren(hkpListShape::Self *self, const hkBitField:
 // ----------------------------------------------------------------------------
 int * hkpListShape::recalcAabbExtents(hkpListShape::Self *self, hkAabb::Self *a2, int a3, float a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11)
 {
-  int *result;
-  int v12;
-  uint32_t *v13;
-  float v14; // xmm7_4
-  float v15; // xmm5_4
-  float v16; // xmm3_4
-  float v17; // xmm1_4
-  float v18; // xmm6_4
-  float v19; // xmm4_4
-  float v20; // xmm2_4
-  float v21; // xmm0_4
-  float v22; // xmm2_4
-  float v23; // xmm1_4
-  float v24; // xmm4_4
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int *retaddr;
-  int *v37;
-  float v38;
-
-  (*(void (**)(uint32_t, void *, uint32_t, hkAabb::Self *, hkpListShape::Self *, int, int, void *, int, int, int, int, int, int, int, int))(***((uint32_t ***)self + 6) + 24))(
-    **((uint32_t **)self + 6),
-    &unk_1D12FD0,
-    0,
-    a2,
-    self,
-    v25,
-    v26,
-    &unk_1D12FD0,
-    v27,
-    v28,
-    v29,
-    v30,
-    v31,
-    v32,
-    v33,
-    v34);
-  result = retaddr;
-  v12 = 1;
-  if ( retaddr[7] <= 1 )
-  {
-    v14 = *(float *)a2;
-    v18 = *((float *)a2 + 4);
-    v15 = *((float *)a2 + 1);
-    v19 = *((float *)a2 + 5);
-    v16 = *((float *)a2 + 2);
-    v20 = *((float *)a2 + 6);
-    v17 = *((float *)a2 + 3);
-    v38 = *((float *)a2 + 7);
-  }
-  else
-  {
-    do
-    {
-      v37 = result;
-      v13 = (uint32_t *)(result[6] + 16 * v12++);
-      G4_VCALL<void>(*v13, 24, a3, 0, &a4);
-      result = v37;
-      v14 = fminf(*(float *)a2, a4);
-      v15 = fminf(*((float *)a2 + 1), a5);
-      v16 = fminf(*((float *)a2 + 2), a6);
-      v17 = fminf(*((float *)a2 + 3), a7);
-      v18 = fmaxf(*((float *)a2 + 4), a8);
-      v19 = fmaxf(*((float *)a2 + 5), a9);
-      v20 = fmaxf(*((float *)a2 + 6), a10);
-      v21 = fmaxf(*((float *)a2 + 7), a11);
-      *(float *)a2 = v14;
-      *((float *)a2 + 1) = v15;
-      *((float *)a2 + 2) = v16;
-      *((float *)a2 + 3) = v17;
-      *((float *)a2 + 4) = v18;
-      *((float *)a2 + 5) = v19;
-      *((float *)a2 + 6) = v20;
-      *((float *)a2 + 7) = v21;
-    }
-    while ( v37[7] > v12 );
-    v38 = v21;
-  }
-  *((float *)result + 18) = (float)(v20 + v16) * 0.5;
-  *((float *)result + 19) = (float)(v17 + v38) * 0.5;
-  *((float *)result + 16) = (float)(v18 + v14) * 0.5;
-  *((float *)result + 17) = (float)(v19 + v15) * 0.5;
-  v22 = (float)(*((float *)a2 + 6) - *((float *)a2 + 2)) * 0.5;
-  v23 = (float)(*((float *)a2 + 7) - *((float *)a2 + 3)) * 0.5;
-  v24 = (float)(*((float *)a2 + 4) - *(float *)a2) * 0.5;
-  *((float *)result + 13) = (float)(*((float *)a2 + 5) - *((float *)a2 + 1)) * 0.5;
-  *((float *)result + 14) = v22;
-  *((float *)result + 15) = v23;
-  *((float *)result + 12) = v24;
-  return result;
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16a43d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
