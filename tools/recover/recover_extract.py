@@ -191,6 +191,140 @@ def retype_callee_at(call_ea):
     return False
 
 
+def callee_pops(h, nxt, end):
+    """Bytes the callee of the call at h removes from the stack (struct returns: 4)."""
+    # the caller takes the space back right after the call: sub esp,4 / lea esp,[esp-4]
+    x = nxt
+    while x < end:
+        m = idc.print_insn_mnem(x)
+        o0 = idc.print_operand(x, 0)
+        if o0 == "esp" and m in ("sub", "lea"):
+            if m == "sub":
+                return 4 if idc.get_operand_value(x, 1) == 4 else 0
+            raw = ida_bytes.get_bytes(x, 4)
+            return 4 if raw == bytes((0x8D, 0x64, 0x24, 0xFC)) else 0
+        if m in ("call", "push", "pop", "leave") or m.startswith(("j", "ret")):
+            break
+        x = idc.next_head(x, end)
+    if idc.get_operand_type(h, 0) == ida_ua.o_near:
+        f = ida_funcs.get_func(idc.get_operand_value(h, 0))
+        if f and 0 < f.argsize <= 12:
+            return f.argsize
+    return 0
+
+
+def flow_sp(ea):
+    """The stack pointer before every instruction, worked out from the control flow.
+    None if the function moves esp in a way this does not follow (alloca) or if the
+    result is not 0 at every return."""
+    f = ida_funcs.get_func(ea)
+    if not f:
+        return None
+    items = list(idautils.FuncItems(ea))
+    inset = set(items)
+    sp, bp, cp, work = {f.start_ea: 0}, {f.start_ea: None}, {f.start_ea: None}, [f.start_ea]
+    while work:
+        h = work.pop()
+        cur, ebp, ecx = sp[h], bp[h], cp[h]
+        m, o0, o1 = idc.print_insn_mnem(h), idc.print_operand(h, 0), idc.print_operand(h, 1)
+        nxt = idc.next_head(h, f.end_ea)
+        new = cur
+        if m == "push":
+            new = cur - 4
+        elif m == "pop":
+            new = cur + 4
+            if o0 == "ebp":
+                ebp = None
+        elif m == "leave":
+            if ebp is None:
+                return None
+            new, ebp = ebp + 4, None
+        elif m == "mov" and o0 == "ebp" and o1 == "esp":
+            ebp = cur
+        elif m in ("sub", "add") and o0 == "esp":
+            if idc.get_operand_type(h, 1) != ida_ua.o_imm:
+                return None  # alloca
+            v = idc.get_operand_value(h, 1) & 0xFFFFFFFF
+            v = v - (1 << 32) if v >> 31 else v
+            new = cur + (v if m == "add" else -v)
+        elif m in ("lea", "mov") and o0 == "esp":
+            insn = ida_ua.insn_t()
+            ida_ua.decode_insn(insn, h)
+            raw = ida_bytes.get_bytes(h, insn.size)
+            disp = 0
+            if m == "lea":
+                mod, rm = raw[1] >> 6, raw[1] & 7
+                base = raw[2] & 7 if rm == 4 else rm
+                if rm == 4 and (raw[2] >> 3) & 7 != 4:
+                    return None  # indexed: alloca
+                disp = int.from_bytes(raw[-1:], "little", signed=True) if mod == 1 else \
+                    int.from_bytes(raw[-4:], "little", signed=True) if mod == 2 else 0
+                # `lea ecx,[esp+4]` frames end with `lea esp,[ecx-4]`
+                basev = cur if base == 4 else ebp if base == 5 else 4 if base == 1 and ecx else None
+            else:
+                basev = ebp if o1 == "ebp" else None
+            if basev is None:
+                return None
+            new = basev + disp
+        elif m == "lea" and o0 == "ecx" and h == f.start_ea:
+            ecx = True
+        elif m == "call" and nxt in inset:
+            new = cur + callee_pops(h, nxt, f.end_ea)
+        elif m.startswith("ret") and cur != 0:
+            return None
+        succ = [x for x in idautils.CodeRefsFrom(h, 1) if x in inset] if m != "call" else [nxt] if nxt in inset else []
+        for x in succ:
+            if x not in sp:
+                sp[x], bp[x], cp[x] = new, ebp, ecx
+                work.append(x)
+            elif sp[x] != new:
+                return None
+    # landing pads are only reached by the unwinder: they run with the body's sp
+    body = min(sp.values())
+    prev = None
+    for h in items:
+        if h not in sp:
+            m = idc.print_insn_mnem(prev) if prev is not None else ""
+            if m == "call" and prev in sp:
+                sp[h] = sp[prev] + callee_pops(prev, h, f.end_ea)
+            else:
+                sp[h] = body if prev not in sp or m == "jmp" or m.startswith("ret") else sp[prev]
+        prev = h
+    return sp
+
+
+def sp_errors(ea, sp):
+    """[(address, delta it should have)] where IDA's stack tracking is wrong."""
+    out, prev = [], None
+    for h in idautils.FuncItems(ea):
+        if prev is not None:
+            d = sp[h] - sp[prev]
+            if (idc.get_sp_delta(h) or 0) != d:
+                out.append((h, d))
+        prev = h
+    return out
+
+
+def repair_sp(ea):
+    """In `push ebp; mov ebp,esp; ...; and esp,-16; lea esp,[esp-N]` functions IDA
+    often puts a bogus +N correction after the first call. Every later [esp+x] local
+    then lands above the return address and shows up as a fake incoming argument
+    (a3..a57) next to the local it really is. Calls that return a struct (the callee
+    pops 4 bytes) go wrong the same way, 4 bytes at a time. Override IDA wherever it
+    disagrees with the control flow. Returns the number of corrected points."""
+    sp = flow_sp(ea)
+    errs = sp_errors(ea, sp) if sp else []
+    f = ida_funcs.get_func(ea)
+    for h, d in errs:
+        ida_frame.add_user_stkpnt(h, d)
+    if errs:
+        # the stored type was derived from the broken frame
+        if not ida_name.get_name(ea).startswith("_Z"):
+            ida_nalt.del_tinfo(ea)
+        ida_hexrays.mark_cfunc_dirty(f.start_ea)
+    return len(errs)
+
+
 def fix_sp(ea):
     fixes = []
     tried_calls = set()
@@ -229,39 +363,51 @@ def fix_sp(ea):
 def outgoing_arg_words(call_ea):
     """Count the stack words written as outgoing args for the call at call_ea:
     'mov [esp+disp], x' since the previous call, rebased to the sp at the call.
+    Stores made before a branch reach the call too, so walk the control flow
+    backwards; where paths merge, only words written on every path count.
     Only words written contiguously from [esp] count: esp-based locals further up
     are not args."""
     f = ida_funcs.get_func(call_ea)
     sp_call = idc.get_spd(call_ea)
-    written = set()
-    h = call_ea
-    for _ in range(40):
-        h = idc.prev_head(h, f.start_ea)
-        if h == ida_idaapi.BADADDR or h < f.start_ea:
-            break
-        mn = idc.print_insn_mnem(h)
-        if mn == "call" or mn == "jmp" or mn in ("retn", "leave"):
-            break
-        if mn.startswith("j"):
-            continue  # conditional jump: the stores before it still reach the call
+    budget = [400]
+
+    def preds(h):
+        # preds of h that flow into it, without call edges
+        return [x for x in idautils.CodeRefsTo(h, 1)
+                if f.start_ea <= x < f.end_ea and not (idc.print_insn_mnem(x) == "call" and idc.next_head(x, f.end_ea) != h)]
+
+    def walk(h, seen):
+        """Words stored on every path that ends just before h."""
+        written = set()
+        while True:
+            ps = [x for x in preds(h) if x not in seen]
+            if not ps or budget[0] <= 0:
+                return written
+            if len(ps) > 1:
+                sets = [store(x) | walk(x, seen | {x}) if not stops(x) else set() for x in ps]
+                return written | set.intersection(*sets)
+            h = ps[0]
+            budget[0] -= 1
+            seen = seen | {h}
+            if stops(h):
+                return written
+            written |= store(h)
+
+    def stops(h):
+        return idc.print_insn_mnem(h) in ("call", "retn", "leave")
+
+    def store(h):
         insn = ida_ua.insn_t()
-        if not ida_ua.decode_insn(insn, h) or not mn.startswith("mov"):
-            continue
+        if not idc.print_insn_mnem(h).startswith("mov") or not ida_ua.decode_insn(insn, h):
+            return set()
         op = insn.ops[0]
-        if op.type not in (ida_ua.o_phrase, ida_ua.o_displ) or not idc.print_operand(h, 0).startswith(("[esp", "dword ptr [esp", "qword ptr [esp", "byte ptr [esp", "word ptr [esp")):
-            continue
+        if op.type not in (ida_ua.o_phrase, ida_ua.o_displ) or not re.match(r"(?:\w+ ptr )?\[esp", idc.print_operand(h, 0)):
+            return set()
         disp = (op.addr if op.type == ida_ua.o_displ else 0) + (idc.get_spd(h) - sp_call)
         size = max(ida_ua.get_dtype_size(op.dtype), 1)
-        if 0 <= disp < 0x40:
-            written.update(range(disp // 4, (disp + size + 3) // 4))
-        refs = list(idautils.CodeRefsTo(h, 1))
-        if refs and refs != [idc.prev_head(h)]:
-            # block start. Reached only by one conditional jump: its block's
-            # stores still reach the call, so keep scanning before the jump.
-            if len(refs) == 1 and idc.print_insn_mnem(refs[0]).startswith("j") and idc.print_insn_mnem(refs[0]) != "jmp":
-                h = refs[0]
-                continue
-            break  # earlier stores may belong to another path
+        return set(range(disp // 4, (disp + size + 3) // 4)) if 0 <= disp < 0x40 else set()
+
+    written = walk(call_ea, {call_ea})
     words = 0
     while words in written:
         words += 1
@@ -350,8 +496,9 @@ def fix_ptr_sub(cfunc):
     return n[0]
 
 
-GP_REGS = {"eax", "ecx", "edx", "ebx", "esi", "edi", "ebp", "ax", "cx", "dx", "bx", "si", "di",
-           "al", "cl", "dl", "bl", "ah", "ch", "dh", "bh"}
+# i386 gcc passes register args only in eax/edx/ecx; ebx/esi/edi/ebp "args" are just
+# callee-saved pushes that Hex-Rays took for inputs (`lea ecx,[esp+4]` frames)
+GP_REGS = {"eax", "ecx", "edx", "ax", "cx", "dx", "al", "cl", "dl", "ah", "ch", "dh"}
 
 
 def loc_desc(a):
@@ -444,10 +591,15 @@ def fix_callee_types(cfunc):
             continue
         cur = ida_typeinf.tinfo_t()
         has = ida_nalt.get_tinfo(cur, ea)
-        try:
-            cc = ida_hexrays.decompile(ea)
-        except Exception:
-            cc = None
+        if ida_name.get_name(ea).startswith("_Z"):
+            # the mangled name gives the real (cdecl) parameter list; decompiling a
+            # callee that realigns the stack would replace it with a wrong one
+            _callee_done.add(ea)
+            continue
+        # fix_sp: a callee that realigns the stack otherwise decompiles with
+        # wrong args, and that signature would then truncate this call
+        repair_sp(ea)
+        cc, _ = fix_sp(ea)
         if cc:
             # only once it decompiled: a failure here (e.g. while another caller's
             # decompilation is in a bad state) must not hide the callee for good
@@ -603,6 +755,17 @@ def local_types():
     return out
 
 
+def udt_sizes():
+    """Sizes of the IDB's structs, for pointer arithmetic on casts to them."""
+    out = {}
+    til = ida_typeinf.get_idati()
+    for i in range(1, ida_typeinf.get_ordinal_limit(til)):
+        t = ida_typeinf.tinfo_t()
+        if t.get_numbered_type(til, i) and t.get_type_name() and t.is_udt() and t.get_size() != ida_idaapi.BADADDR:
+            out[t.get_type_name()] = t.get_size()
+    return out
+
+
 def enum_members():
     out = {}
     til = ida_typeinf.get_idati()
@@ -649,6 +812,18 @@ def fix_indirect_calls(ea):
     return changed
 
 
+def ensure_func(ea):
+    """Vtable-only leaf functions are often left as loc_/byte_ items: make them functions."""
+    f = ida_funcs.get_func(ea)
+    if f and f.start_ea == ea:
+        return
+    if not ida_bytes.is_code(ida_bytes.get_flags(ea)):
+        ida_bytes.del_items(ea, ida_bytes.DELIT_SIMPLE, 1)
+        ida_ua.create_insn(ea)
+    ida_funcs.add_func(ea)
+    ida_auto.auto_wait()
+
+
 def main():
     out_path = sys.argv[2]
     vas = []
@@ -660,34 +835,42 @@ def main():
                     vas.append(int(line[0], 16))
         else:
             vas.append(int(a, 16))
-    res = {"funcs": [], "types": local_types(), "enums": enum_members()}
+    res = {"funcs": [], "types": local_types(), "udt_sizes": udt_sizes(), "enums": enum_members()}
     for ea in vas:
+        ensure_func(ea)
         rec = {"ea": ea, "name": ida_name.get_name(ea)}
+        repair_sp(ea)
         c, fixes = fix_sp(ea)
         rec["sp_fixes"] = fixes
         if fix_indirect_calls(ea):
-            c, more = fix_sp(ea)  # call types change the sp analysis
+            repair_sp(ea)  # call types change the sp analysis
+            c, more = fix_sp(ea)
             rec["sp_fixes"] = fixes + more
+        good = c  # fall back to this if a later refinement breaks the decompile
         if c and drop_phantom(ea):
             try:
                 c = ida_hexrays.decompile(ea, flags=ida_hexrays.DECOMP_NO_CACHE)
             except Exception:
                 c = None
+        good = c or good
         if c and fix_callee_types(c):
             try:
                 c = ida_hexrays.decompile(ea, flags=ida_hexrays.DECOMP_NO_CACHE)
             except Exception:
                 c = None
+        good = c or good
         if c and fix_call_arity(c):
             try:
                 c = ida_hexrays.decompile(ea, flags=ida_hexrays.DECOMP_NO_CACHE)
             except Exception:
                 c = None
+        good = c or good
         if c and retype_lvars(ea, c):
             try:
                 c = ida_hexrays.decompile(ea, flags=ida_hexrays.DECOMP_NO_CACHE)
             except Exception:
                 c = None
+        c = c or good
         if not c:
             rec["error"] = "decompile failed"
             res["funcs"].append(rec)
@@ -707,5 +890,6 @@ def main():
     json.dump(res, open(out_path, "w"), indent=1)
 
 
-main()
-idapro.close_database(False)
+if __name__ == "__main__":
+    main()
+    idapro.close_database(False)

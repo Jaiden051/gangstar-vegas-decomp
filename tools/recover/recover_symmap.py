@@ -19,6 +19,8 @@ TOOLS = os.environ.get("G4_LLVM_BIN") or os.path.join(os.path.dirname(os.path.ab
                      "windows-x86_64", "bin")
 
 # x86 names with no port symbol of the same name, mapped to an equivalent one.
+# port versions adapted to the target (open flags differ between x86 and ARM; TLS)
+KEEP_PORT = {0xcc0970, 0x195fcc0}
 ALIASES = {
     "_ZnwjN6glitch6memory13E_MEMORY_HINTE": "_Znwj",
     "_ZnajN6glitch6memory13E_MEMORY_HINTE": "_Znaj",
@@ -121,8 +123,10 @@ def phantom_pad(params):
     None if an SSE param sits anywhere else."""
     if not params:
         return 0, params
-    sse = [i for i, t in enumerate(params) if "__m128" in t or "__m64" in t]
+    sse = [i for i, t in enumerate(params) if ("__m128" in t or "__m64" in t) and not t.rstrip().endswith(("*", "&"))]
     if not sse:
+        if params[0].startswith("long double"):
+            return 8, params[1:]  # phantom st0 input; a real x87 arg never leads
         return 0, params
     if sse == [0]:
         return (8 if "__m64" in params[0] else 16), params[1:]
@@ -197,13 +201,19 @@ def main():
     symset = {s for _, s in syms}
     dem = demangle([s for _, s in syms])
     index, by_ea = {}, {}
+    param_count = {}
+    phantom = []
     for (kind, s), d in zip(syms, dem):
+        if s.startswith("_ZL"):
+            continue  # static: another object file can't link to it
         base, params = split_sig(d)
         if params is None or "..." in params:
             continue  # catch-all variadic stubs
         pad, params = phantom_pad(params)
         if pad is None:
             continue  # SSE params in odd places: can't call it from the recovered C
+        # mapped by plain name there is no padding thunk: count the pad as a param
+        param_count[s] = len(params) + (1 if pad else 0)
         m = re.search(r"_ea([0-9a-f]+)$", base)
         if m:
             # X_ea<va> is the port's name for one specific x86 function
@@ -212,6 +222,7 @@ def main():
         index.setdefault(norm(base), []).append((kind, s, len(params), params, pad))
 
     d = json.load(open(ext))
+    fewest = {}  # fewest args any call site passes
     callees = {}
     for f in d["funcs"]:
         for o in f.get("objs", []):
@@ -219,7 +230,9 @@ def main():
                 continue
             nm_ = o.get("name") or o.get("text") or ""
             sp = o.get("site_proto")
-            argc = None if sp in (None, "KR") else len(sp)
+            argc = None if sp in (None, "KR") else len(sp["params"])
+            if argc is not None and not sp.get("vararg"):
+                fewest[o["ea"]] = min(argc, fewest.get(o["ea"], argc))
             prev = callees.get(o["ea"])
             if prev and prev[1] != argc:
                 argc = None
@@ -244,7 +257,14 @@ def main():
         if len(src) == 1 and not cands:
             # fall back to the port's own name for this VA (its headers are sometimes
             # off by one function, so the IDA name is tried first)
-            sc = index.get(norm(next(iter(src))), [])
+            port = next(iter(src))
+            m = re.match(r"sub_([0-9A-F]+)$", port)
+            if m and int(m.group(1), 16) != ea:
+                # the lift failed on this function and exported its neighbour here:
+                # the port has no body for it, so it has to be recovered too
+                miss.append("%x %s (port has %s there)" % (ea, name, port))
+                continue
+            sc = index.get(norm(port), [])
             if sc:
                 cands = sc
         strong = [c for c in cands if c[0] in "Tt"] or cands
@@ -268,10 +288,26 @@ def main():
                 strong = top
         pick = strong[0] if len(strong) == 1 else None
         if pick:
+            if pick[2] > fewest.get(ea, pick[2]) and ea not in KEEP_PORT:
+                # the port's version has params the x86 function does not (stack
+                # or register leftovers the lift took for args), so a call with the
+                # real args would fill the wrong ones: recover this one too
+                phantom.append("%x" % ea)
+                continue
             res["%x" % ea] = pick[1] + ("|pad%d" % pick[4] if pick[4] else "")
         else:
             miss.append("%x %s (%d candidates)" % (ea, name, len(strong)))
+    # the port keeps its thread-local state behind its own copy of this function;
+    # the compiler runtime's one (same name as in the x86 file) has a separate TLS key
+    if "195fcc0" in res:
+        res["195fcc0"] = "_Z19_emutls_get_addressPj"
+    for k in [k for k in res if k not in phantom]:
+        n = param_count.get(res[k])
+        if n is not None and n > fewest.get(int(k, 16), n) and int(k, 16) not in KEEP_PORT:
+            phantom.append(k)
+            del res[k]
     json.dump(res, open(out, "w"), indent=1, sort_keys=True)
+    json.dump(sorted(phantom), open(re.sub(r"(\.json)?$", "_phantom.json", out, count=1), "w"))
     print("mapped %d / %d callees" % (len(res), len(callees)))
     for m in miss:
         print("unmapped:", m)
