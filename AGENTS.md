@@ -81,7 +81,7 @@ docs/                              status page (docs/status.js drives it)
 ## Portability (future target)
 
 The cleaned-up source is meant to be ported later to other platforms: desktop x86_64, 64-bit
-Android, iOS, Nintendo Switch and others. 64-bit can't work until phases 2–3 are done, because
+Android, iOS, Nintendo Switch, and others. 64-bit can't work until phases 2–3 are done, because
 8-byte pointers change every struct layout that the x86 images and raw offsets rely on. The
 porting itself is **out of scope for now**. Don't start it, but don't make it harder either:
 
