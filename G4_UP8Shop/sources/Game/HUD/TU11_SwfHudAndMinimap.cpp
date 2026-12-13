@@ -17331,7 +17331,7 @@ int sub_80C950(int a1)
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
       __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
     }
-    sub_974130(&v23);
+    sub_974130((int)(uintptr_t)&v23, byte_20D4E64 == 0 ? (int)(uintptr_t)&unk_20D4E60 : 0);
     if ( byte_20D4E40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
     {
       sub_9C9CC0(&unk_20D4E60);
@@ -17342,7 +17342,7 @@ int sub_80C950(int a1)
     if ( byte_20D4E64 == 0 )
       v3 = &unk_20D4E60;
     v17 = v3;
-    sub_974210(v26);
+    sub_974210((uint32_t *)v26, (int)(uintptr_t)v17);
     v20 = v26[0] - v23;
     v19 = v26[1] - v24;
     v18 = v26[2] - v25;
@@ -21180,14 +21180,14 @@ int sub_8113F0(int a1, int a2)
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
       __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
     }
-    sub_974130(v59);
+    sub_974130((int)(uintptr_t)v59, byte_20D4E64 == 0 ? (int)(uintptr_t)&unk_20D4E60 : 0);
     if ( byte_20D4E40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
     {
       sub_9C9CC0(&unk_20D4E60);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
       __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
     }
-    sub_974210(&v55);
+    sub_974210((uint32_t *)&v55, byte_20D4E64 == 0 ? (int)(uintptr_t)&unk_20D4E60 : 0);
     v57 = 0;
     v55 = v55 - v59[0];
     v18 = v55;

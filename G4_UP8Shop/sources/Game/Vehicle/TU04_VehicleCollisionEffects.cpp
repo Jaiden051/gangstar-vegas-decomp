@@ -3732,7 +3732,7 @@ int * sub_622AB0(float *a1, int *a2)
         if ( byte_20D4E64 == 0 )
           v35 = (int *)&unk_20D4E60;
         v73 = v35;
-        sub_974130(v65);
+        sub_974130((int)(uintptr_t)v65, (int)(uintptr_t)v73);
         v59 = *(float *)v65;
         v60 = *(float *)&v65[1];
         v61 = *(float *)&v65[2];
@@ -3746,7 +3746,7 @@ int * sub_622AB0(float *a1, int *a2)
         if ( byte_20D4E64 == 0 )
           v36 = (int *)&unk_20D4E60;
         v73 = v36;
-        sub_974210(v66);
+        sub_974210((uint32_t *)v66, (int)(uintptr_t)v73);
         v22 = v59;
         v23 = v60;
         v20 = v66[0] - v59;

@@ -34127,10 +34127,12 @@ int sub_90B960(int a1, float a2, float a3)
   v21 = *v8;
   v20 = v8[1];
   v19 = v8[2];
-  sub_5F2A60();
-  sub_974130(v27);
+  {
+    void *v_cam = sub_5F2A60();
+    sub_974130((int)(uintptr_t)v27, (int)(uintptr_t)v_cam);
+  }
   v13 = sub_5F2A60();
-  sub_974210(v28);
+  sub_974210((uint32_t *)v28, (int)(uintptr_t)v13);
   v26[0] = v28[0] - v27[0];
   v26[1] = v28[1] - v27[1];
   v26[2] = v28[2] - v27[2];
@@ -34414,8 +34416,10 @@ char sub_90C1F0(int *a1, int a2)
     if ( *((uint8_t *)a1 + 548) != 0 )
     {
       (*(void (**)(int, float *))(*a1 + 52))(v3, &v23);
-      sub_5F2A60();
-      LOBYTE(v4) = sub_974130(&v20);
+      {
+        void *v_cam = sub_5F2A60();
+        LOBYTE(v4) = sub_974130((int)(uintptr_t)&v20, (int)(uintptr_t)v_cam);
+      }
       v5 = (float)((float)(*((float *)a1 + 121)
                          - (float)((float)((float)(v22 - v25) * (float)(v22 - v25))
                                  + (float)((float)(v21 - v24) * (float)(v21 - v24))))
