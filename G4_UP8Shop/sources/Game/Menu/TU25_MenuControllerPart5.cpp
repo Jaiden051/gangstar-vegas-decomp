@@ -2480,9 +2480,14 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
   _g4_t_v354 &v354 = *reinterpret_cast<_g4_t_v354 *>(_g4_sf + 552u);
   _g4_t_v355 &v355 = *reinterpret_cast<_g4_t_v355 *>(_g4_sf + 556u);
 
-  v228 = a3;
-  v352 = a4;
-  result = sub_973DD0(a3);
+  (void)a3; (void)a4;
+  int real_this;
+  float real_dt;
+  memcpy(&real_this, &a1, sizeof(real_this));
+  memcpy(&real_dt, &a2, sizeof(real_dt));
+  v228 = real_this;
+  v352 = real_dt;
+  result = sub_973DD0(real_this);
   if ( result != 0 && *(uint32_t *)(*(uint32_t *)(result + 408) - 12) != 0 )
   {
     result = *(uint32_t *)(result + 404);
@@ -2491,19 +2496,9 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
       result = G4_VCALL<int>(result, 32);
       if ( (result & 2) != 0 )
       {
-        v230 = v352;
-        v231 = v228;
-        v232 = v354;
-        v233 = v355;
-        v355 = retaddr;
-        v354 = a1;
-        v353 = a2;
-        v352 = v233;
-        v4 = v231;
-        v351[19] = v232;
-        LODWORD(v351[18]) = (uint32_t)(uintptr_t)(&a3);
-        v307 = v230;
-        v5 = sub_973DD0(v231);
+        v4 = v228;
+        v307 = v352;
+        v5 = sub_973DD0(v228);
         v6 = *(float *)(v4 + 328);
         v311 = (uint8_t *)v5;
         *(float *)(v4 + 332) = v6;
