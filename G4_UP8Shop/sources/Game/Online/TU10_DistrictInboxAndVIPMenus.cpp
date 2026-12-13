@@ -41742,7 +41742,7 @@ LABEL_16:
               v20 = v75;
             }
             obj = (void *)(a1 + 284);
-            G4_VCALL<void>(v20, 104);
+            G4_VCALL<void>(v20, 104, obj);
             sub_5EDFE0(&v75);
           }
           if ( *(uint32_t *)(a1 + 32) != 1 )
@@ -41900,7 +41900,7 @@ LABEL_38:
             return v13;
           v58 = *(g4_cxa_guard_t **)(a1 + 284);
           obj = (void *)(a1 + 148);
-          (*(void (**)(uint32_t))(*(uint32_t *)v13 + 168))((uint32_t)(uintptr_t)(v13));
+          (*(void (**)(uint32_t, void *))(*(uint32_t *)v13 + 168))((uint32_t)(uintptr_t)(v13), obj);
           v13 = *(uint32_t *)(a1 + 52);
           if ( v13 == *(uint32_t *)(a1 + 60) - 4 )
             goto LABEL_69;
