@@ -20091,7 +20091,7 @@ int sub_80F8D0(long double a1, uint32_t *a2, float *a3, uint32_t *a4, char a5, i
       v16 = nullptr;
 LABEL_16:
       v44 = v16;
-      sub_80F630();
+      sub_80F630((int)(uintptr_t)(v52 + 1), (gameswf::CharacterHandle::Self *)v125, 0);
       *(uint8_t *)(v52[2] - 16) = 0;
       v17 = v44;
       goto LABEL_32;
@@ -20131,7 +20131,7 @@ LABEL_16:
       v16 = nullptr;
 LABEL_31:
       v45 = v16;
-      sub_80F630();
+      sub_80F630((int)(uintptr_t)(v52 + 14), (gameswf::CharacterHandle::Self *)v125, 0);
       *(uint8_t *)(v52[15] - 16) = 0;
       v17 = v45;
       goto LABEL_32;
