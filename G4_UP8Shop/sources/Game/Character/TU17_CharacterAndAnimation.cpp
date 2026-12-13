@@ -44024,7 +44024,7 @@ void sub_9A2B80(float *a1, float a2)
           goto LABEL_10;
         goto LABEL_78;
       }
-      sub_5EBF20(&v250);
+      sub_5EBF20(&v250, *(int **)(*((uint32_t *)v2 + 12) + 636));
     }
     v7 = *((uint32_t *)v2 + 5);
     if ( v7 != 0 )
@@ -45270,7 +45270,7 @@ LABEL_62:
   else
     v53 = *((uint32_t *)v2 + 3);
   v216 = v53;
-  sub_5EBF20(v279);
+  sub_5EBF20(v279, (int *)(uintptr_t)v216);
   v54 = *((uint32_t *)v2 + 5);
   if ( v54 == *((uint32_t *)v2 + 12) )
     v55 = *(uint32_t *)(v54 + 636);
@@ -45287,7 +45287,7 @@ LABEL_62:
   {
     if ( *(uint32_t *)(*((uint32_t *)v2 + 12) + 636) != 0 )
     {
-      sub_5EBF20(v280);
+      sub_5EBF20(v280, *(int **)(*((uint32_t *)v2 + 12) + 636));
       v60 = (int)(uintptr_t)(sub_5F28E0());
       sub_AB1340(v60, v280);
       v281[0] = 0.0;
@@ -90665,7 +90665,7 @@ LABEL_139:
       (*(void (**)(int *, float))(v76 + 16))(v75, COERCE_FLOAT(LODWORD(v245)));
     }
     v245 = *(float *)&v69;
-    sub_5EBF20(v216);
+    sub_5EBF20(v216, (int *)(uintptr_t)v69);
     if ( byte_20D5D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5D70) != 0 )
     {
       sub_785A60(&dword_20D5D78);
