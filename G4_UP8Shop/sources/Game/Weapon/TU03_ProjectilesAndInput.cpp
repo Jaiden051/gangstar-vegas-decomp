@@ -51607,7 +51607,11 @@ int sub_5EB8B0(int a1)
 
   v8[7] = (glitch::video::CMaterial::Self *)&a1;
   v1 = a1;
-  glitch::collada::CColladaDatabase::constructMaterial(v8);
+  glitch::collada::CColladaDatabase::constructMaterial(
+    (glitch::video::Self **)v8,
+    *(glitch::collada::CColladaDatabase::Self **)(v1 + 4),
+    *(int *)(v1 + 12),
+    (int)*(uint16_t *)(v1 + 8));
   v2 = v8[0];
   v3 = *(glitch::video::CMaterial::Self ***)(v1 + 16);
   if ( v8[0] != nullptr )
@@ -90815,7 +90819,11 @@ LABEL_16:
     {
       v73 = &v93;
       v93 = nullptr;
-      glitch::collada::CColladaDatabase::constructMaterial(&v94);
+      glitch::collada::CColladaDatabase::constructMaterial(
+        (glitch::video::Self **)&v94,
+        *(glitch::collada::CColladaDatabase::Self **)(v81 + 172),
+        *(int *)(v81 + 188),
+        (int)(uint16_t)v86[0]);
       v8 = nullptr;
       v96 = v94;
       if ( v94 != nullptr )
