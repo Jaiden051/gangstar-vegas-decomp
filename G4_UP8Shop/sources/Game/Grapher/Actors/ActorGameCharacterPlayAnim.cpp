@@ -579,7 +579,7 @@ LABEL_61:
     {
       do
       {
-        sub_837C70(v81);
+        sub_837C70((uint32_t *)v81, (int)(uintptr_t)v69, (grapher::ActorVariable::Self *)(uintptr_t)((uint32_t *)v25)[v24], (grapher::ActorContext::Self *)v76, 0, 0, 0, 0, 0, 0, 0);
         if ( v92 == v93 )
         {
           g4_std::vector_string_86c307::M_insert_aux(&v91, v92, v81);
@@ -626,7 +626,7 @@ LABEL_52:
       v52 = grapher::ActorBase::GetVariable(v69, 5);
       v54 = v76;
       v50 = v69;
-      sub_837C70(&nptr);
+      sub_837C70((uint32_t *)&nptr, (int)(uintptr_t)v50, (grapher::ActorVariable::Self *)(uintptr_t)v52, (grapher::ActorContext::Self *)v54, 0, 0, 0, 0, 0, 0, 0);
       if ( *((uint32_t *)nptr - 3) != 0 )
       {
         v45 = sub_C6A190();

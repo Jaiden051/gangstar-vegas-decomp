@@ -5325,7 +5325,7 @@ void sub_8560A0(grapher::ActorBase::Self *a1, int a2, int a3, int a4, int a5)
   {
     for ( i = 0; i != v46; ++i )
     {
-      sub_837C70(v52);
+      sub_837C70((uint32_t *)v52, (int)(uintptr_t)a1, (grapher::ActorVariable::Self *)(uintptr_t)((uint32_t *)v5)[i], (grapher::ActorContext::Self *)v45, 0, 0, 0, 0, 0, 0, 0);
       if ( v54 == v55 )
       {
         g4_std::vector_string_86c307::M_insert_aux(&v53, v54, v52);
@@ -5719,7 +5719,7 @@ void sub_856780(grapher::ActorBase::Self *a1, int a2, int a3, int a4, int a5)
   {
     for ( i = 0; i != n; ++i )
     {
-      sub_837C70(v60);
+      sub_837C70((uint32_t *)v60, (int)(uintptr_t)a1, (grapher::ActorVariable::Self *)(uintptr_t)((uint32_t *)v66)[i], (grapher::ActorContext::Self *)v52, 0, 0, 0, 0, 0, 0, 0);
       if ( v64 == v65 )
       {
         g4_std::vector_string_86c307::M_insert_aux(&v63, v64, v60);
