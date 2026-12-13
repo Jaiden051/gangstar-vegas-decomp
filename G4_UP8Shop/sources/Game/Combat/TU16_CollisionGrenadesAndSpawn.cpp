@@ -35204,44 +35204,52 @@ int sub_90C710(float *a1, int a2, float *a3, int *a4, int *a5, uint32_t *a6)
         v128 = *v101;
         sub_8E1420((uint32_t *)(uintptr_t)(v157), (uint32_t *)(uintptr_t)(v150));
         sub_520B60(&v158, (const char **)(uintptr_t)(v157), (int)(uintptr_t)("lens_flare_05-node"));
-        v102 = *(void (**)(int, float *, const char *, int))(*(uint32_t *)v158 + 184);
-        v103 = v138[28];
-        v185[0] = (float)(v128 * v103) + v128;
-        v185[1] = (float)(v126 * v103) + v126;
-        v185[2] = (float)(v103 * v124) + v124;
-        v102(v158, v185, "lens_flare_05-node", 1);
+        if ( v158 != 0 ) {
+          v102 = *(void (**)(int, float *, const char *, int))(*(uint32_t *)v158 + 184);
+          v103 = v138[28];
+          v185[0] = (float)(v128 * v103) + v128;
+          v185[1] = (float)(v126 * v103) + v126;
+          v185[2] = (float)(v103 * v124) + v124;
+          v102(v158, v185, "lens_flare_05-node", 1);
+        }
         sub_5EDFE0((int)(uintptr_t)(&v158));
         sub_5EDFE0((int)(uintptr_t)(v157));
         sub_8E1420((uint32_t *)(uintptr_t)(v159), (uint32_t *)(uintptr_t)(v150));
         sub_520B60(&v160, (const char **)(uintptr_t)(v159), (int)(uintptr_t)("lens_flare_04-node"));
-        v104 = *(void (**)(int, float *, const char *, int))(*(uint32_t *)v160 + 184);
-        v105 = v138[29];
-        v186[0] = (float)(v128 * v105) + v128;
-        v186[1] = (float)(v126 * v105) + v126;
-        v186[2] = (float)(v105 * v124) + v124;
-        v104(v160, v186, "lens_flare_04-node", 1);
+        if ( v160 != 0 ) {
+          v104 = *(void (**)(int, float *, const char *, int))(*(uint32_t *)v160 + 184);
+          v105 = v138[29];
+          v186[0] = (float)(v128 * v105) + v128;
+          v186[1] = (float)(v126 * v105) + v126;
+          v186[2] = (float)(v105 * v124) + v124;
+          v104(v160, v186, "lens_flare_04-node", 1);
+        }
         sub_5EDFE0((int)(uintptr_t)(&v160));
         sub_5EDFE0((int)(uintptr_t)(v159));
         sub_8E1420((uint32_t *)(uintptr_t)(v161), (uint32_t *)(uintptr_t)(v150));
         sub_520B60(&v162, (const char **)(uintptr_t)(v161), (int)(uintptr_t)("lens_flare_03-node"));
-        v106 = *(void (**)(int, float *, const char *, int))(*(uint32_t *)v162 + 184);
-        v107 = v138[30];
-        v187[0] = (float)(v128 * v107) + v128;
-        v187[1] = (float)(v126 * v107) + v126;
-        v187[2] = (float)(v107 * v124) + v124;
-        v106(v162, v187, "lens_flare_03-node", 1);
+        if ( v162 != 0 ) {
+          v106 = *(void (**)(int, float *, const char *, int))(*(uint32_t *)v162 + 184);
+          v107 = v138[30];
+          v187[0] = (float)(v128 * v107) + v128;
+          v187[1] = (float)(v126 * v107) + v126;
+          v187[2] = (float)(v107 * v124) + v124;
+          v106(v162, v187, "lens_flare_03-node", 1);
+        }
         v53 = &v164;
         sub_5EDFE0((int)(uintptr_t)(&v162));
         v54 = &v163;
         sub_5EDFE0((int)(uintptr_t)(v161));
         sub_8E1420((uint32_t *)(uintptr_t)(&v163), (uint32_t *)(uintptr_t)(v150));
         sub_520B60(&v164, (const char **)(uintptr_t)(&v163), (int)(uintptr_t)("lens_flare_02-node"));
-        v108 = v138[31];
-        v109 = *(void (**)(int, float *, const char *, int))(*(uint32_t *)v164 + 184);
-        v188[0] = (float)(v128 * v108) + v128;
-        v188[1] = (float)(v126 * v108) + v126;
-        v188[2] = (float)(v124 * v108) + v124;
-        v109(v164, v188, "lens_flare_02-node", 1);
+        if ( v164 != 0 ) {
+          v108 = v138[31];
+          v109 = *(void (**)(int, float *, const char *, int))(*(uint32_t *)v164 + 184);
+          v188[0] = (float)(v128 * v108) + v128;
+          v188[1] = (float)(v126 * v108) + v126;
+          v188[2] = (float)(v124 * v108) + v124;
+          v109(v164, v188, "lens_flare_02-node", 1);
+        }
       }
       else
       {
@@ -35283,44 +35291,52 @@ int sub_90C710(float *a1, int a2, float *a3, int *a4, int *a5, uint32_t *a6)
         v127 = *v46;
         sub_8E1420((uint32_t *)(uintptr_t)(v166), (uint32_t *)(uintptr_t)(v150));
         sub_520B60(&v167, (const char **)(uintptr_t)(v166), (int)(uintptr_t)("lens_flare_05-node"));
-        v47 = *(void (**)(int, float *, const char *, int))(*(uint32_t *)v167 + 184);
-        v48 = v138[28];
-        v196[0] = (float)(v127 * v48) + v127;
-        v196[1] = (float)(v125 * v48) + v125;
-        v196[2] = (float)(v48 * v123) + v123;
-        v47(v167, v196, "lens_flare_05-node", 1);
+        if ( v167 != 0 ) {
+          v47 = *(void (**)(int, float *, const char *, int))(*(uint32_t *)v167 + 184);
+          v48 = v138[28];
+          v196[0] = (float)(v127 * v48) + v127;
+          v196[1] = (float)(v125 * v48) + v125;
+          v196[2] = (float)(v48 * v123) + v123;
+          v47(v167, v196, "lens_flare_05-node", 1);
+        }
         sub_5EDFE0((int)(uintptr_t)(&v167));
         sub_5EDFE0((int)(uintptr_t)(v166));
         sub_8E1420((uint32_t *)(uintptr_t)(v168), (uint32_t *)(uintptr_t)(v150));
         sub_520B60(&v169, (const char **)(uintptr_t)(v168), (int)(uintptr_t)("lens_flare_04-node"));
-        v49 = *(void (**)(int, float *, const char *, int))(*(uint32_t *)v169 + 184);
-        v50 = v138[29];
-        v197[0] = (float)(v127 * v50) + v127;
-        v197[1] = (float)(v125 * v50) + v125;
-        v197[2] = (float)(v50 * v123) + v123;
-        v49(v169, v197, "lens_flare_04-node", 1);
+        if ( v169 != 0 ) {
+          v49 = *(void (**)(int, float *, const char *, int))(*(uint32_t *)v169 + 184);
+          v50 = v138[29];
+          v197[0] = (float)(v127 * v50) + v127;
+          v197[1] = (float)(v125 * v50) + v125;
+          v197[2] = (float)(v50 * v123) + v123;
+          v49(v169, v197, "lens_flare_04-node", 1);
+        }
         sub_5EDFE0((int)(uintptr_t)(&v169));
         sub_5EDFE0((int)(uintptr_t)(v168));
         sub_8E1420((uint32_t *)(uintptr_t)(v170), (uint32_t *)(uintptr_t)(v150));
         sub_520B60(&v171, (const char **)(uintptr_t)(v170), (int)(uintptr_t)("lens_flare_03-node"));
-        v51 = *(void (**)(int, float *, const char *, int))(*(uint32_t *)v171 + 184);
-        v52 = v138[30];
-        v198[0] = (float)(v127 * v52) + v127;
-        v198[1] = (float)(v125 * v52) + v125;
-        v198[2] = (float)(v52 * v123) + v123;
-        v51(v171, v198, "lens_flare_03-node", 1);
+        if ( v171 != 0 ) {
+          v51 = *(void (**)(int, float *, const char *, int))(*(uint32_t *)v171 + 184);
+          v52 = v138[30];
+          v198[0] = (float)(v127 * v52) + v127;
+          v198[1] = (float)(v125 * v52) + v125;
+          v198[2] = (float)(v52 * v123) + v123;
+          v51(v171, v198, "lens_flare_03-node", 1);
+        }
         v53 = &v173;
         sub_5EDFE0((int)(uintptr_t)(&v171));
         v54 = &v172;
         sub_5EDFE0((int)(uintptr_t)(v170));
         sub_8E1420((uint32_t *)(uintptr_t)(&v172), (uint32_t *)(uintptr_t)(v150));
         sub_520B60(&v173, (const char **)(uintptr_t)(&v172), (int)(uintptr_t)("lens_flare_02-node"));
-        v55 = v138[31];
-        v56 = *(void (**)(int, float *, const char *, int))(*(uint32_t *)v173 + 184);
-        v199[0] = (float)(v127 * v55) + v127;
-        v199[1] = (float)(v125 * v55) + v125;
-        v199[2] = (float)(v123 * v55) + v123;
-        v56(v173, v199, "lens_flare_02-node", 1);
+        if ( v173 != 0 ) {
+          v55 = v138[31];
+          v56 = *(void (**)(int, float *, const char *, int))(*(uint32_t *)v173 + 184);
+          v199[0] = (float)(v127 * v55) + v127;
+          v199[1] = (float)(v125 * v55) + v125;
+          v199[2] = (float)(v123 * v55) + v123;
+          v56(v173, v199, "lens_flare_02-node", 1);
+        }
       }
       sub_5EDFE0((int)(uintptr_t)(v53));
       result = (int)(uintptr_t)(sub_5EDFE0((int)(uintptr_t)(v54)));
