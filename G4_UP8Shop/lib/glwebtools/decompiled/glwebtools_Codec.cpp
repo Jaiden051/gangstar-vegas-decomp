@@ -1756,7 +1756,7 @@ int glwebtools::Codec::EncryptXXTEA(glwebtools::Codec::Self *self, size_t n, glw
 // Function: glwebtools::Codec::DecryptXXTEA  (binary VA: 0x13d74e0)
 // Original: glwebtools::Codec::DecryptXXTEA
 // ----------------------------------------------------------------------------
-int glwebtools::Codec::DecryptXXTEA(int a1, glwebtools::Codec::Self *self, size_t n, glwebtools::Codec::Self *dest, void *a5, unsigned int a6)
+int glwebtools::Codec::DecryptXXTEA(glwebtools::Codec::Self *self, size_t n, glwebtools::Codec::Self *dest, void *a5, unsigned int a6)
 {
   int v6;
   int result;
@@ -1770,8 +1770,7 @@ int glwebtools::Codec::DecryptXXTEA(int a1, glwebtools::Codec::Self *self, size_
 
   if ( dest == nullptr )
     return 0;
-  LOBYTE(a1) = self == nullptr;
-  v6 = a1;
+  v6 = (self == nullptr) ? 1 : 0;
   if ( self == nullptr )
     return 0;
   result = 0;

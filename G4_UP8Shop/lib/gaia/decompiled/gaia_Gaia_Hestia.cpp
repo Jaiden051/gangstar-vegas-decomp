@@ -78,7 +78,6 @@ char * gaia::Gaia_Hestia::DecryptConfig(int a1, int *a2, int a3)
   s2a = (char *)v5;
   memset(s, 0, n);
   v7 = glwebtools::Codec::DecryptXXTEA(
-         *a2,
          (glwebtools::Codec::Self *)*a2,
          (size_t)s2a,
          (glwebtools::Codec::Self *)s,

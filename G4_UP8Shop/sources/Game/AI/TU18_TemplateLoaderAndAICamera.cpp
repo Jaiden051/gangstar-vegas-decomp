@@ -27557,8 +27557,7 @@ int sub_A43F50(void **a1, uint32_t *a2)
              (size_t)v2,
              v3,
              v2,
-             (unsigned int)(uintptr_t)(&dword_20DA2B0),
-             v5);
+             (unsigned int)(uintptr_t)(&dword_20DA2B0));
   if ( *a1 != nullptr )
   {
     v6 = result;
@@ -27591,8 +27590,7 @@ int sub_A43FF0(size_t *a1, int a2, uint32_t *a3, uint32_t *a4)
              (size_t)v4,
              v5,
              v4,
-             (unsigned int)(uintptr_t)(&dword_20DA2B0),
-             v7);
+             (unsigned int)(uintptr_t)(&dword_20DA2B0));
   *a4 = (uint32_t)(uintptr_t)(v4);
   return result;
 }

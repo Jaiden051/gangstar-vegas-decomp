@@ -7343,8 +7343,7 @@ int sub_5574C0(int a1, uint32_t *a2, int a3, unsigned int a4)
                                      n,
                                      v12,
                                      v13,
-                                     (unsigned int)(uintptr_t)(v17),
-                                     v14) != 0;
+                                     (unsigned int)(uintptr_t)(v17)) != 0;
   }
   if ( s != nullptr )
   {

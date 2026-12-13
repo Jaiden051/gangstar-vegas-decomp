@@ -646,7 +646,6 @@ void * gaia::GameloftID::DecodeAndDecryptIDData(int *a1, unsigned int a2)
   v5 = malloc(n);
   memset(v5, 0, n);
   if ( (uint8_t)glwebtools::Codec::DecryptXXTEA(
-                          a2,
                           (glwebtools::Codec::Self *)v4,
                           (size_t)v7,
                           (glwebtools::Codec::Self *)v5,

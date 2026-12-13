@@ -334,7 +334,6 @@ unsigned int gaia::UserProfile::DecodeData(int a1, int *a2, Json::Value::Self *a
   v5 = malloc((size_t)size);
   memset(v5, 0, (size_t)size);
   v27 = glwebtools::Codec::DecryptXXTEA(
-          (int)(uintptr_t)(&unk_20C68BC),
           (glwebtools::Codec::Self *)v4,
           (size_t)size,
           (glwebtools::Codec::Self *)v5,

@@ -66,7 +66,7 @@
 // [0x13d7310] (451 bytes) glwebtools::Codec::EncryptXXTEA(void const*,unsigned int,void *,unsigned int,unsigned int const*)
 // int glwebtools::Codec::EncryptXXTEA( glwebtools::Codec *this, size_t n, glwebtools::Codec *dest, void *a4, unsigned int a5);
 // [0x13d74e0] (395 bytes) glwebtools::Codec::DecryptXXTEA(void const*,unsigned int,void *,unsigned int,unsigned int const*)
-// int glwebtools::Codec::DecryptXXTEA( int a1, glwebtools::Codec *this, size_t n, glwebtools::Codec *dest, void *a5, unsigned int a6);
+// int glwebtools::Codec::DecryptXXTEA(glwebtools::Codec *this, size_t n, glwebtools::Codec *dest, void *a5, unsigned int a6);
 // [0x13d7670] (17 bytes) glwebtools::Codec::GetEncryptedTEADataSize(unsigned int)
 // glwebtools::Codec *glwebtools::Codec::GetEncryptedTEADataSize(glwebtools::Codec *this);
 // [0x13d7690] (17 bytes) glwebtools::Codec::GetEncryptedXTEADataSize(unsigned int)

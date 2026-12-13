@@ -2221,7 +2221,7 @@ int savemanager::SaveGameManager::LoadBufferWithGLUID(FILE **self, void **a2, in
         if ( v5 != nullptr )
         {
           fread(v12, 1u, n, *(self + 6));
-          if ( (uint8_t)glwebtools::Codec::DecryptXXTEA(v12, v15, v4, (void *)v15, (unsigned int)(uintptr_t)(a4) + 4, v9) != 0 )
+          if ( (uint8_t)glwebtools::Codec::DecryptXXTEA(v12, v15, v4, (void *)v15, (unsigned int)(uintptr_t)(a4) + 4) != 0 )
           {
             v17 = *(uint32_t *)&v4[v16 - 4];
             v6 = *a2;

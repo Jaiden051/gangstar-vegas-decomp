@@ -309,7 +309,6 @@ unsigned int oi::OfflineStore::DecryptOfflineItems(oi::OfflineStore::Self *self,
 
   v6 = (size_t *)calloc(a3 + 1, 1u);
   if ( (uint8_t)glwebtools::Codec::DecryptXXTEA(
-                          (int)(uintptr_t)(*a2),
                           (glwebtools::Codec::Self *)*a2,
                           a3,
                           (glwebtools::Codec::Self *)v6,

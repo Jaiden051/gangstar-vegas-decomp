@@ -244,7 +244,7 @@ int glotv3::Porting::DecodeBase64DecryptXXTEA(uint32_t *a1, void **a2)
       sub_19397C0(a2);
       v11 = *a2;
     }
-    v13 = glwebtools::Codec::DecryptXXTEA((glwebtools::Codec::Self *)s, n, v11, v12, (unsigned int)(uintptr_t)(v18), v14);
+    v13 = glwebtools::Codec::DecryptXXTEA((glwebtools::Codec::Self *)s, n, v11, v12, (unsigned int)(uintptr_t)(v18));
     LOBYTE(v13) = (uint8_t)v13 != 0;
     v9 = v13;
     if ( s != nullptr )
