@@ -241,8 +241,9 @@ int sub_83A430(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2)
 // Function: sub_846830  (binary VA: 0x0)
 // Original: sub_846830
 // ----------------------------------------------------------------------------
-int sub_846830(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
+int sub_846830(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
 {
+  grapher::ActorContext::Self *a1 = nullptr;
   grapher::ActorVariable::Self *Variable;
   grapher::ActorContext::Self *v6;
   int *v7;

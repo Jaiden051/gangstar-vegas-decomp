@@ -209,8 +209,9 @@ int * sub_C3F6B0(int a1, int a2)
 // Function: sub_C59BA0  (binary VA: 0x0)
 // Original: sub_C59BA0
 // ----------------------------------------------------------------------------
-int sub_C59BA0(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
+int sub_C59BA0(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
 {
+  grapher::ActorContext::Self *a1 = nullptr;
   int v4;
   int *v5;
   int result;

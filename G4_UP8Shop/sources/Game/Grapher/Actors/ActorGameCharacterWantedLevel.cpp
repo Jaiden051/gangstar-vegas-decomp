@@ -115,8 +115,9 @@ int sub_83AE90(grapher::ActorBase::Self *a1)
 // Function: sub_846140  (binary VA: 0x0)
 // Original: sub_846140
 // ----------------------------------------------------------------------------
-int sub_846140(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
+int sub_846140(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
 {
+  grapher::ActorContext::Self *a1 = nullptr;
   grapher::ActorVariable::Self *v4;
   grapher::ActorContext::Self *v5;
   int *v6;

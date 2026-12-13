@@ -172,8 +172,9 @@ int sub_C44620(grapher::ActorBase::Self *a1)
 // Function: sub_C543E0  (binary VA: 0x0)
 // Original: sub_C543E0
 // ----------------------------------------------------------------------------
-int sub_C543E0(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
+int sub_C543E0(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
 {
+  grapher::ActorContext::Self *a1 = nullptr;
   return sub_C54180(a1, a2, a4);
 }
 

@@ -7843,8 +7843,9 @@ int sub_C395A0_eac395a0(grapher::ActorContext::Self *a1, grapher::ActorBase::Sel
 // Function: sub_C396C0  (binary VA: 0xc396c0)
 // Original: sub_C396C0
 // ----------------------------------------------------------------------------
-int sub_C396C0(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
+int sub_C396C0(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
 {
+  grapher::ActorContext::Self *a1 = nullptr;
   grapher::ActorVariable::Self *Variable;
   int v5;
   char *v6;

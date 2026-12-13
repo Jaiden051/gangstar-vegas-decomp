@@ -240,8 +240,9 @@ int sub_C2EEE0(grapher::ActorBase::Self *a1)
 // Function: sub_C3D040  (binary VA: 0x0)
 // Original: sub_C3D040
 // ----------------------------------------------------------------------------
-int sub_C3D040(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
+int sub_C3D040(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
 {
+  grapher::ActorContext::Self *a1 = nullptr;
   grapher::ActorVariable::Self *v4;
   grapher::ActorVariable::Self *v5;
   g4_cxa_guard_t *v6;

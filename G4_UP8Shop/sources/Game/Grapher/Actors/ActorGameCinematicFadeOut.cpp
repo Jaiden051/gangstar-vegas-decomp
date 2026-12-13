@@ -181,8 +181,9 @@ int sub_83A350(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2)
 // Function: sub_8464A0  (binary VA: 0x0)
 // Original: sub_8464A0
 // ----------------------------------------------------------------------------
-int sub_8464A0(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
+int sub_8464A0(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
 {
+  grapher::ActorContext::Self *a1 = nullptr;
   int *v4;
   int *v5;
   grapher::ActorVariable::Self *Variable;

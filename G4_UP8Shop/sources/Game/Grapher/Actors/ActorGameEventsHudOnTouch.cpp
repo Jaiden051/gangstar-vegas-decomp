@@ -191,8 +191,9 @@ int sub_C3F730(int a1, int a2)
 // Function: sub_C52BD0  (binary VA: 0x0)
 // Original: sub_C52BD0
 // ----------------------------------------------------------------------------
-int sub_C52BD0(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
+int sub_C52BD0(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
 {
+  grapher::ActorContext::Self *a1 = nullptr;
   grapher::ActorVariable::Self *Variable;
   grapher::ActorContext::Self *v5;
   int *v6;
@@ -269,8 +270,9 @@ LABEL_7:
 // Function: sub_C52D50  (binary VA: 0x0)
 // Original: sub_C52D50
 // ----------------------------------------------------------------------------
-int sub_C52D50(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
+int sub_C52D50(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
 {
+  grapher::ActorContext::Self *a1 = nullptr;
   grapher::ActorVariable::Self *Variable;
   grapher::ActorContext::Self *v5;
   bool v6;

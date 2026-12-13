@@ -125,8 +125,9 @@ int sub_C64F90(grapher::ActorBase::Self *a1)
 // Function: sub_C690F0  (binary VA: 0x0)
 // Original: sub_C690F0
 // ----------------------------------------------------------------------------
-int sub_C690F0(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
+int sub_C690F0(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
 {
+  grapher::ActorContext::Self *a1 = nullptr;
   grapher::ActorVariable::Self *Variable;
   grapher::ActorContext::Self *v5;
   grapher::ActorVariable::Self *v6;

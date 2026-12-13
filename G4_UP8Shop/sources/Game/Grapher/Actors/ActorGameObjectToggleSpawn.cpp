@@ -129,8 +129,9 @@ int sub_C37250(grapher::ActorBase::Self *a1)
 // Function: sub_C39290  (binary VA: 0x0)
 // Original: sub_C39290
 // ----------------------------------------------------------------------------
-int sub_C39290(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
+int sub_C39290(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
 {
+  grapher::ActorContext::Self *a1 = nullptr;
   grapher::ActorVariable::Self *Variable;
   grapher::ActorContext::Self *v5;
   int *v6;

@@ -131,8 +131,9 @@ int sub_C46D30(grapher::ActorBase::Self *a1)
 // Function: sub_C532E0  (binary VA: 0x0)
 // Original: sub_C532E0
 // ----------------------------------------------------------------------------
-int sub_C532E0(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
+int sub_C532E0(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
 {
+  grapher::ActorContext::Self *a1 = nullptr;
   int *v4;
   uint32_t *v5;
   grapher::ActorVariable::Self *Variable;
