@@ -18613,50 +18613,38 @@ int glitch::scene::SGetSceneNodesFromTypeTraversal::traverse(
   glitch::scene::ISceneNode::Self *v37;
   int v38;
 
+  (void)a3; (void)a4; (void)a5; (void)a6; (void)a7; (void)a8;
+  uint32_t *local_a4;
+  uint32_t *local_a8;
+
   v8 = *((uint32_t *)self + 1);
-  if ( v8 == (*(int (**)(glitch::scene::ISceneNode::Self *, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)a2 + 212))(
-               a2,
-               v22,
-               v23,
-               v24,
-               v25,
-               v26,
-               v27,
-               v28,
-               v29,
-               v30,
-               v31,
-               v32,
-               v33,
-               v34,
-               v35,
-               v36)
+  if ( v8 == (*(int (**)(glitch::scene::ISceneNode::Self *))(*(uint32_t *)a2 + 212))(a2)
     || v8 == 1601793633 )
   {
-    a4 = (uint32_t *)(a2);
+    local_a4 = (uint32_t *)(a2);
     __sync_add_and_fetch((volatile int32_t *)((char *)a2 + *(uint32_t *)(*(uint32_t *)a2 - 16) + 4), 1u);
     v18 = *(uint32_t **)self;
     v19 = *(uint32_t ***)(*(uint32_t *)self + 4);
     if ( v19 == *(uint32_t ***)(*(uint32_t *)self + 8) )
     {
-      sub_F307B0(v18, v19, &a4);
+      sub_F307B0(v18, v19, &local_a4);
     }
     else
     {
       v20 = 0;
       if ( v19 != nullptr )
       {
-        v21 = a4;
-        v16 = a4 == nullptr;
-        *v19 = a4;
+        v21 = local_a4;
+        v16 = local_a4 == nullptr;
+        *v19 = local_a4;
         if ( !v16 )
           __sync_add_and_fetch((uint32_t *)((char *)v21 + *(uint32_t *)(*v21 - 16) + 4), 1u);
         v20 = v18[1];
       }
       v18[1] = v20 + 4;
     }
-    if ( a4 != nullptr )
-      sub_5459C0((uint32_t *)((char *)a4 + *(uint32_t *)(*a4 - 16)));
+    if ( local_a4 != nullptr )
+      sub_5459C0((uint32_t *)((char *)local_a4 + *(uint32_t *)(*local_a4 - 16)));
   }
   v38 = 1;
   v9 = *((glitch::scene::ISceneNode::Self **)a2 + 53);
@@ -18674,30 +18662,30 @@ int glitch::scene::SGetSceneNodesFromTypeTraversal::traverse(
         if ( v37 == (glitch::scene::ISceneNode::Self *)(*(int (**)(uint32_t *))(*v11 + 212))(v11)
           || v37 == (glitch::scene::ISceneNode::Self *)1601793633 )
         {
-          a8 = v11;
+          local_a8 = v11;
           __sync_add_and_fetch((uint32_t *)((char *)v11 + *(uint32_t *)(*v11 - 16) + 4), 1u);
           v12 = *(uint32_t **)self;
           v13 = *(uint32_t ***)(*(uint32_t *)self + 4);
           if ( v13 == *(uint32_t ***)(*(uint32_t *)self + 8) )
           {
-            sub_F307B0(v12, v13, &a8);
+            sub_F307B0(v12, v13, &local_a8);
           }
           else
           {
             v14 = 0;
             if ( v13 != nullptr )
             {
-              v15 = a8;
-              v16 = a8 == nullptr;
-              *v13 = a8;
+              v15 = local_a8;
+              v16 = local_a8 == nullptr;
+              *v13 = local_a8;
               if ( !v16 )
                 __sync_add_and_fetch((uint32_t *)((char *)v15 + *(uint32_t *)(*v15 - 16) + 4), 1u);
               v14 = v12[1];
             }
             v12[1] = v14 + 4;
           }
-          if ( a8 != nullptr )
-            sub_5459C0((uint32_t *)((char *)a8 + *(uint32_t *)(*a8 - 16)));
+          if ( local_a8 != nullptr )
+            sub_5459C0((uint32_t *)((char *)local_a8 + *(uint32_t *)(*local_a8 - 16)));
         }
         v10 = nullptr;
         if ( v9 != nullptr )
