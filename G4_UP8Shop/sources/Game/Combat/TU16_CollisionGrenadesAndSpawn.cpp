@@ -49209,13 +49209,13 @@ LABEL_4:
   sub_873A60(v183, *(uint32_t *)(v147 + 8) == 3);
   v178 = *(uint32_t *)(sub_B97E00() + 16);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v195), "Fog._FogStartend", (int)(uintptr_t)(&v193));
-  sub_804820(v191, &v195);
+  int v_fogStartEnd = sub_804820(v191, &v195);
   g4_std::string::Destroy(&v195);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v196), "Fog._FogColor", (int)(uintptr_t)(&v193) + 1);
-  sub_804820(v191, &v196);
+  int v_fogColor = sub_804820(v191, &v196);
   g4_std::string::Destroy(&v196);
-  sub_81A160(&v208);
-  sub_81A290(v214);
+  sub_81A160((int)(uintptr_t)(&v208), (int)(uintptr_t)(v191), v_fogStartEnd);
+  sub_81A290((double *)(v214), (int)(uintptr_t)(v191), v_fogColor);
   HIBYTE(v197) = 1;
   BYTE1(v197) = (int)(float)(255.0 * v214[1]);
   BYTE2(v197) = (int)(float)(255.0 * v214[2]);
