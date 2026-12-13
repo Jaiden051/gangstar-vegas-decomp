@@ -5814,9 +5814,10 @@ gameswf::Self * sub_7FA7B0(int a1, int a2, int a3)
   _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 196u);
   _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 200u);
 
-  v9 = a3;
-  v10 = *(gameswf::Self **)(a3 + 116);
-  v11 = sub_8F0680(a1);
+  (void)a2; (void)a3;
+  v9 = a1;
+  v10 = *(gameswf::Self **)(a1 + 116);
+  v11 = sub_8F0680(0);
   result = (gameswf::Self *)sub_983C00(v11);
   if ( v10 != result )
   {
@@ -5825,16 +5826,7 @@ gameswf::Self * sub_7FA7B0(int a1, int a2, int a3)
     v16 = sub_8F0680(v15);
     if ( G4_VCALL<uint8_t>(v16, 740) != 0 )
     {
-      v20 = v9;
-      v21 = v33;
-      v22 = v34;
-      v34 = retaddr;
-      v33 = a2;
-      v30 = v32;
-      v29 = &a3;
-      v31 = v21;
-      v32 = v22;
-      v3 = v20;
+      v3 = v9;
       v4 = sub_732CE0();
       result = (gameswf::Self *)sub_733A60(v4, 1u);
       v5 = (const gameswf::String::Self **)result;
@@ -5847,25 +5839,20 @@ gameswf::Self * sub_7FA7B0(int a1, int a2, int a3)
           sub_776320((gameswf::String::Self *)&v27, (gameswf::Self *)"Strings");
           sub_776320((gameswf::String::Self *)v26, (gameswf::Self *)"managers");
           gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v24, *v5, (const gameswf::String::Self *)v26, (gameswf::String::Self *)&v27);
-          v23 = v28;
           gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v25, (const gameswf::String::Self *)v24, (gameswf::String::Self *)v28);
           v6 = (uint8_t *)gameswf::ASValue::toCStr((gameswf::ASValue::Self *)v25);
           v7 = *(uint32_t *)(*(uint32_t *)(v3 + 12) + 4);
           if ( v7 != 0 )
           {
-            v23 = v6;
-            G4_VCALL<void>(v7, 44, "qty");
+            G4_VCALL<void>(v7, 44, "qty", v6, v3 + 24, 0);
           }
           gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v25);
           result = (gameswf::Self *)v24[0];
           if ( v24[0] != 0 && (*(uint16_t *)v24[0])-- == 1 )
-            result = (gameswf::Self *)gameswf::free_internal(result, nullptr, (unsigned int)(uintptr_t)(v23));
-          if ( v26[0] == 0xFF )
-            G4_JUMPOUT(0x7FA5A8);
-          if ( v27 == -1 )
-            G4_JUMPOUT(0x7FA5C8);
-          if ( v28[0] == 0xFF )
-            G4_JUMPOUT(0x7FA5E8);
+            result = (gameswf::Self *)gameswf::free_internal(result, nullptr, 0);
+          sub_59CE50((int)(uintptr_t)(v26));
+          sub_59CE50((int)(uintptr_t)(&v27));
+          sub_59CE50((int)(uintptr_t)(v28));
         }
       }
     }
