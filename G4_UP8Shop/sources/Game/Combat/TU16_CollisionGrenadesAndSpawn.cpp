@@ -49310,19 +49310,26 @@ LABEL_4:
   v13 = sub_804820(v191, &v199);
   v198 = sub_81A110(v191, v13, LODWORD(v189));
   g4_std::string::Destroy(&v199);
-  (*(void (**)(glitch::video::CMaterial::Self **, uint32_t, uint32_t))(**(uint32_t **)(*(uint32_t *)(v151 + 200) + 348) + 156))(
-    &v200,
-    *(uint32_t *)(*(uint32_t *)(v151 + 200) + 348),
-    0);
-  ParameterID = glitch::video::CMaterialRenderer::getParameterID(
-                  *((glitch::video::CMaterialRenderer::Self **)v200 + 1),
-                  "Object_Alpha",
-                  0);
-  glitch::video::detail::IMaterialParameters_video_CMaterial_ISharedM_2c2257::setParameter_float_id_ca1afb(
-    v200,
-    ParameterID,
-    0,
-    &v198);
+  v200 = nullptr;
+  if ( *(uint32_t *)(*(uint32_t *)(v151 + 200) + 348) != 0 )
+  {
+    (*(void (**)(glitch::video::CMaterial::Self **, uint32_t, uint32_t))(**(uint32_t **)(*(uint32_t *)(v151 + 200) + 348) + 156))(
+      &v200,
+      *(uint32_t *)(*(uint32_t *)(v151 + 200) + 348),
+      0);
+    if ( v200 != nullptr )
+    {
+      ParameterID = glitch::video::CMaterialRenderer::getParameterID(
+                      *((glitch::video::CMaterialRenderer::Self **)v200 + 1),
+                      "Object_Alpha",
+                      0);
+      glitch::video::detail::IMaterialParameters_video_CMaterial_ISharedM_2c2257::setParameter_float_id_ca1afb(
+        v200,
+        ParameterID,
+        0,
+        &v198);
+    }
+  }
   v15 = (int)(uintptr_t)(sub_5F2A60());
   v16 = (int *)sub_974E20(v15);
   v17 = (*((uint8_t *)v16 + 245) & 8) == 0;
@@ -49338,7 +49345,7 @@ LABEL_4:
   }
   else
   {
-    v80 = (float *)(*(int (**)(int, int *))(v18 + 64))(v151, v244);
+    v80 = (float *)(*(int (**)(int *))(v18 + 64))(v244);
     v21 = v151;
     v23 = (float)(v80[3] + *v80) * 0.5;
     v22 = (float)(v80[4] + v80[1]) * 0.5;
