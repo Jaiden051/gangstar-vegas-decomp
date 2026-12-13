@@ -36015,7 +36015,7 @@ g4_m128_lane<int64_t>(v25, 1) =g4_m128_lane<uint64_t>(_mm_unpacklo_epi32(v24, _m
   {
     if ( v154 != nullptr )
     {
-      (*(void (**)(uint32_t *))(((unsigned int)(uintptr_t)(v154) & 0xFFFFFFFE) + 4))(&v124);
+      (*(void (**)(uint32_t *, void *, uint32_t, uint32_t))(((unsigned int)(uintptr_t)(v154) & 0xFFFFFFFE) + 4))(&v124, &v155, (uint32_t)(uintptr_t)v5, v7);
       v7 = v124;
       v27 = v125;
       v5 = (uint32_t *)g4_m128_lane<int32_t>(v156, 2);
@@ -36359,7 +36359,7 @@ LABEL_123:
     v67 =g4_m128_lane<int32_t>(v197, 2);
     if ( v195 != 0 )
     {
-      (*(void (**)(uint32_t *))((v195 & 0xFFFFFFFE) + 4))(&v124);
+      (*(void (**)(uint32_t *, void *, int, int))((v195 & 0xFFFFFFFE) + 4))(&v124, &v196, v67, v66);
       s1b = (void *)g4_m128_lane<int32_t>(v197, 3);
       v68 = v124;
       v66 = v125;
