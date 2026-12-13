@@ -316,7 +316,8 @@ LABEL_42:
     v51[2] = v6;
     g4_std::map_void_grapher_ActorContex_7fce1e::find(
       (std::map<void *,grapher::ActorContext::ICVar *> *)v49,
-      &dword_20D6724);
+      (void *const *)&dword_20D6724,
+      (unsigned int *)&v51[2]);
     *((uint8_t *)v4 + 64) = *(uint8_t *)(*(uint32_t *)(v49[0] + 20) + 4);
     v9 = gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorContext.h"), 177);
     *(uint32_t *)v9 = (uint32_t)(uintptr_t)(&off_206CC10);
@@ -526,7 +527,8 @@ LABEL_42:
     v27[1] = (char *)a1 + 64;
     g4_std::map_void_grapher_ActorContex_7fce1e::find(
       (std::map<void *,grapher::ActorContext::ICVar *> *)&v26,
-      &dword_20D6724);
+      (void *const *)&dword_20D6724,
+      (unsigned int *)&v27[1]);
     *((uint8_t *)a1 + 64) = *(uint8_t *)(*((uint32_t *)v26 + 5) + 4);
     v7 = gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorContext.h"), 177);
     *(uint32_t *)v7 = (uint32_t)(uintptr_t)(&off_206CC10);
