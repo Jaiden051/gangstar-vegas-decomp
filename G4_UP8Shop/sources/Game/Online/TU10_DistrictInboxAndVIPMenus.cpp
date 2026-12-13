@@ -14501,7 +14501,7 @@ void sub_78CC40(int a1, uint32_t **a2, uint8_t (*a3)(uint32_t), int a4)
     if ( a3 != nullptr )
     {
       v5 = a3;
-      if ( ((uint8_t)(uintptr_t)(a3) & 1) != 0 )
+      if ( (uintptr_t)(a3) < 0x10000u && ((uintptr_t)(a3) & 1) != 0 )
       {
         while ( 1 )
         {
@@ -41930,7 +41930,7 @@ void sub_7B7490(int a1, uint32_t *a2, uint8_t (*a3)(int), int a4)
   {
     if ( a3 != nullptr )
     {
-      if ( ((uint8_t)(uintptr_t)(a3) & 1) != 0 )
+      if ( (uintptr_t)(a3) < 0x10000u && ((uintptr_t)(a3) & 1) != 0 )
       {
         do
         {
