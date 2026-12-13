@@ -591,7 +591,7 @@ LABEL_10:
         v27 = *v25;
         v100 = v26;
         v99 = v25;
-        (*(void ( **)(uint32_t **))(v27 + 156))(v54);
+        (*(void ( **)(uint32_t **, uint32_t *, uint32_t))(v27 + 156))(v54, v25, (uint32_t)(uintptr_t)v26);
         if ( v54[0] != nullptr )
         {
           ParameterID = glitch::video::CMaterialRenderer::getParameterID(
