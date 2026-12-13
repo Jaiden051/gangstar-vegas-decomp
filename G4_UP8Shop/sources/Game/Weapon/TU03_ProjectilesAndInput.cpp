@@ -90809,11 +90809,12 @@ LABEL_15:
   {
 LABEL_16:
     v92[0] = (uint32_t)(uintptr_t)(sub_615750((uint32_t *)(v81 + 96)));
-    (*(void (**)(uint32_t, int))(**(uint32_t **)(v81 + 204) + 24))(
+    (*(void (**)(uint32_t, int, int))(**(uint32_t **)(v81 + 204) + 24))(
       *(uint32_t *)(v81 + 204),
-      *(uint32_t *)(v81 + 208) * a2 + 4);
+      *(uint32_t *)(v81 + 208) * a2 + 4,
+      0);
     v71 = *(glf::App::Self **)(v81 + 204);
-    (*(void (**)(uint32_t))(*(uint32_t *)v71 + 12))((uint32_t)(uintptr_t)(v71));
+    (*(void (**)(uint32_t, void *, int))(*(uint32_t *)v71 + 12))((uint32_t)(uintptr_t)(v71), (void *)v86, 2);
     Instance = (glf::App::Self *)glf::App::GetInstance(v71);
     if ( (uint8_t)glf::App::HasContext(Instance) != 0 )
     {
@@ -90965,7 +90966,7 @@ LABEL_16:
       v88,
       *(uint32_t *)(v81 + 404) * *(uint32_t *)(*(uint32_t *)(v81 + 352) + 24 * *(uint32_t *)v92[0] + 4) + 16);
     *((uint32_t *)v88 + 2) = 0xFFFF;
-    glitch::video::CVertexStreams::clone((glitch::video::CVertexStreams::Self *)&v89);
+    glitch::video::CVertexStreams::clone(&v89, (int)(uintptr_t)v88);
     v25 = v88;
     if ( *((uint8_t *)v88 + 13) != 0 )
     {
