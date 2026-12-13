@@ -28402,6 +28402,7 @@ LABEL_52:
               }
               break;
             case 1347307844:
+              v251[0] = (uint32_t)(uintptr_t)(&off_2058880);
 LABEL_45:
               v14 = sub_6E4750(v2, v251);
               v251[0] = (uint32_t)(uintptr_t)(&off_2058860);
@@ -28914,6 +28915,7 @@ LABEL_119:
           }
           if ( v244 != 1297368148 )
             goto LABEL_47;
+          v251[0] = (uint32_t)(uintptr_t)(&off_2058900);
           v252 = (int)(uintptr_t)(&dword_213B814);
           v14 = sub_6E4750(v2, v251);
           g4_std::string::Destroy(&v252);
@@ -29015,7 +29017,10 @@ LABEL_119:
             goto LABEL_72;
           }
           if ( v244 == 1196442451 )
+          {
+            v251[0] = (uint32_t)(uintptr_t)(&off_2058880);
             goto LABEL_45;
+          }
           if ( v244 != 1196573524 )
             goto LABEL_47;
           v251[0] = (uint32_t)(uintptr_t)(&off_2058960);
@@ -29184,6 +29189,7 @@ LABEL_119:
               }
               break;
             case 1145525325:
+              v251[0] = (uint32_t)(uintptr_t)(&off_2058880);
               goto LABEL_45;
             default:
               goto LABEL_47;
@@ -29315,7 +29321,10 @@ LABEL_119:
       else
       {
         if ( v244 == 1112296241 )
+        {
+          v251[0] = (uint32_t)(uintptr_t)(&off_20588A0);
           goto LABEL_45;
+        }
         if ( v244 > 1112296241 )
         {
           switch ( v244 )
@@ -29323,6 +29332,7 @@ LABEL_119:
             case 1112296242:
             case 1112426317:
             case 1112429379:
+              v251[0] = (uint32_t)(uintptr_t)(&off_20588A0);
               goto LABEL_45;
             case 1128417603:
               v251[0] = (uint32_t)(uintptr_t)(&off_2058880);
@@ -29431,6 +29441,7 @@ LABEL_72:
             v251[0] = (uint32_t)(uintptr_t)(&off_2058860);
             break;
           case -1:
+            v251[0] = (uint32_t)(uintptr_t)(&off_2058880);
             goto LABEL_45;
           default:
             goto LABEL_47;

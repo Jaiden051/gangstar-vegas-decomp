@@ -1315,15 +1315,15 @@ Json::Value::Self * gaia::Gaia::InternalInitialize(gaia::BaseServiceManager::Sel
     v30[14] = 0;
     v30[15] = 0;
     v30[16] = 0;
-    Json::Value::Construct((int)(uintptr_t)(v60), a2);
+    Json::Value::Construct_ea11a1e10((int)(uintptr_t)(v60), a2);
     v31 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v30 + 3), (char *)("clientID"));
     Json::Value::opAssign(v31, (const Json::Value::Self *)v60);
     Json::Value::Destroy((Json::Value::Self *)v60);
-    Json::Value::Construct((int)(uintptr_t)(v61), a3);
+    Json::Value::Construct_ea11a1e10((int)(uintptr_t)(v61), a3);
     v32 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v30 + 3), (char *)("dataCenterName"));
     Json::Value::opAssign(v32, (const Json::Value::Self *)v61);
     Json::Value::Destroy((Json::Value::Self *)v61);
-    Json::Value::Construct((int)(uintptr_t)(v62), a4);
+    Json::Value::Construct_ea11a1e10((int)(uintptr_t)(v62), a4);
     v33 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v30 + 3), (char *)("dataCenterCountry"));
     Json::Value::opAssign(v33, (const Json::Value::Self *)v62);
     Json::Value::Destroy((Json::Value::Self *)v62);
@@ -1664,7 +1664,7 @@ LABEL_3:
   v10[14] = 0;
   v10[15] = 0;
   v10[16] = 0;
-  Json::Value::Construct((int)(uintptr_t)(v17), a2);
+  Json::Value::Construct_ea11a1e10((int)(uintptr_t)(v17), a2);
   v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), (char *)("clientID"));
   Json::Value::opAssign(v11, (const Json::Value::Self *)v17);
   Json::Value::Destroy((Json::Value::Self *)v17);

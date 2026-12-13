@@ -1594,15 +1594,14 @@ LABEL_5:
       {
 LABEL_51:
         v83 = *(uint32_t *)(v4 + 92);
-        sub_A04F10(v90);
+        sub_A04F10((uint32_t *)v90, *(uint32_t **)(v4 + 92));
         v36 = -v90[1];
         v35 = -v90[0];
       }
       else
       {
 LABEL_43:
-        (*(void (**)(uint32_t))(***(uint32_t ***)(v4 + 92) + 72))(**(uint32_t **)(v4 + 92));
-        sub_BFB2C0();
+        sub_BFB2C0((uint32_t *)&v94, (*(uint32_t * (**)(uint32_t))(***(uint32_t ***)(v4 + 92) + 72))(**(uint32_t **)(v4 + 92)));
         v36 = v95;
         v35 = v94;
       }
@@ -1615,13 +1614,12 @@ LABEL_43:
           goto LABEL_51;
         case 1:
           v83 = *(uint32_t *)(v4 + 92);
-          sub_A04F10(v91);
+          sub_A04F10((uint32_t *)v91, *(uint32_t **)(v4 + 92));
           v35 = *(float *)v91;
           v36 = *(float *)&v91[1];
           break;
         case 2:
-          (*(void (**)(uint32_t))(***(uint32_t ***)(v4 + 92) + 72))(**(uint32_t **)(v4 + 92));
-          sub_BFB2C0();
+          sub_BFB2C0((uint32_t *)&v94, (*(uint32_t * (**)(uint32_t))(***(uint32_t ***)(v4 + 92) + 72))(**(uint32_t **)(v4 + 92)));
           v36 = -v95;
           v35 = -v94;
           break;
