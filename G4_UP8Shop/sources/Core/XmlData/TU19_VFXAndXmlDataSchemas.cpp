@@ -26210,7 +26210,7 @@ int sub_AC3C50(long double a1, int a2)
     v18 = 0.0;
     if ( *(uint8_t *)(a2 + 72) != 0 )
     {
-      vox::VoxEngine::GetData((vox::VoxEngine::Self *)v32, *(vox::EmitterHandle::Self **)(a2 + 8), (int)(uintptr_t)(v26));
+      vox::VoxEngine::GetData((vox::VoxEngine::Self *)v32, *(vox::EmitterHandle::Self **)(a2 + 8), (int)(uintptr_t)(v27));
       v25 = vox::VoxEngine::GetDuration(*(vox::VoxEngine::Self **)(a2 + 8), (vox::DataHandle::Self *)v32);
       vox::DataHandle::Destroy((vox::DataHandle::Self *)v32);
       v18 = v25 * 1000.0;
