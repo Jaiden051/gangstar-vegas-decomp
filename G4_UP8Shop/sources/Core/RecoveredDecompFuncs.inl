@@ -19347,7 +19347,8 @@ static int g4_glf_fs_RmDir_impl(int a1, char *a2, char *a3)
 
   EphemeralAllocation = (glf::Self *)glf::allocateEphemeralAllocation((glf::Self *)&reinterpret_cast<G4Elf32Sym *>(stru_7F4)->st_info, (unsigned int)(uintptr_t)s);
   glf::Fs::ResolvePath(a1, a2, (unsigned int)(uintptr_t)a3, EphemeralAllocation, (char *)&reinterpret_cast<G4Elf32Sym *>(stru_7F4)->st_info);
-  v6 = (*(int ( **)(uint32_t))(**(uint32_t **)(a1 + 316) + 16))(*(uint32_t *)(a1 + 316));
+  // Impl::MkDir/RmDir(impl, resolvedPath): the path argument was dropped by the lift.
+  v6 = (*(int ( **)(uint32_t, char *))(**(uint32_t **)(a1 + 316) + 16))(*(uint32_t *)(a1 + 316), (char *)EphemeralAllocation);
   glf::freeEphemeralAllocation(EphemeralAllocation, EphemeralAllocation);
   return v6;
 }
@@ -19361,7 +19362,8 @@ static int g4_glf_fs_MkDir_impl(int a1, char *a2, char *a3)
 
   EphemeralAllocation = (glf::Self *)glf::allocateEphemeralAllocation((glf::Self *)&reinterpret_cast<G4Elf32Sym *>(stru_7F4)->st_info, (unsigned int)(uintptr_t)s);
   glf::Fs::ResolvePath(a1, a2, (unsigned int)(uintptr_t)a3, EphemeralAllocation, (char *)&reinterpret_cast<G4Elf32Sym *>(stru_7F4)->st_info);
-  v6 = (*(int ( **)(uint32_t))(**(uint32_t **)(a1 + 316) + 12))(*(uint32_t *)(a1 + 316));
+  // Impl::MkDir/RmDir(impl, resolvedPath): the path argument was dropped by the lift.
+  v6 = (*(int ( **)(uint32_t, char *))(**(uint32_t **)(a1 + 316) + 12))(*(uint32_t *)(a1 + 316), (char *)EphemeralAllocation);
   glf::freeEphemeralAllocation(EphemeralAllocation, EphemeralAllocation);
   return v6;
 }
