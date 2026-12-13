@@ -15810,7 +15810,7 @@ LABEL_320:
           v69 = (int)(uintptr_t)&v9[v67 + 4];
           if ( v67 != 0 )
             v68 = v69;
-          glitch::collada::CColladaDatabase::constructController((glitch::collada::CMorphingMesh::Self **)&v278, v232, (int)(uintptr_t)v226, v68, v231);
+          glitch::collada::CColladaDatabase::constructController_eadb9090((glitch::collada::CMorphingMesh::Self **)&v278, v232, (int)(uintptr_t)v226, v68, v231);
           if ( v278 != nullptr
             && (G4_VCALL<int>(v278, 56) == 2
              || G4_VCALL<int>(v278, 56) == 3) )
@@ -16617,7 +16617,7 @@ LABEL_149:
       v99 = (int)(uintptr_t)&v96[v97 + 4];
       if ( v97 != 0 )
         v98 = v99;
-      glitch::collada::CColladaDatabase::constructController(&v275, v232, (int)(uintptr_t)v226, v98, v231);
+      glitch::collada::CColladaDatabase::constructController_eadb9090(&v275, v232, (int)(uintptr_t)v226, v98, v231);
       v100 = (volatile int32_t *)v275;
       if ( v275 == nullptr )
         goto LABEL_160;
