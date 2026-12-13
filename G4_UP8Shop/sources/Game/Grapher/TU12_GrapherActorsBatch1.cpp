@@ -9308,7 +9308,7 @@ int sub_82E090(int a1, int a2)
 LABEL_11:
   if ( (uint32_t *)(a1 + 20) != v7 && v6 >= v7[4] )
   {
-    sub_82CF90();
+    sub_82CF90(a1, (char)v6);
     v8 = byte_20D2D50 == 0;
     *(uint32_t *)(a1 + 48) = a2;
     if ( !v8 )
@@ -9334,7 +9334,7 @@ LABEL_14:
     v9 = (char *)&unk_20D2D60;
   sub_795720(v9 + 36, -1);
   if ( *(uint8_t *)(a1 + 68) == 0 )
-    sub_82D0E0();
+    sub_82D0E0(a1, v39);
   if ( v39 && (*(uint8_t *)(a1 + 52) & 0x18) == 0 && (a2 & 0x18) == 0 )
   {
     v25 = **(uint32_t **)(a1 + 12);

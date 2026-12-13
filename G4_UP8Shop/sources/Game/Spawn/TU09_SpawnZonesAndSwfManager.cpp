@@ -51580,7 +51580,7 @@ int sub_762200(int a1)
 
   v279 = &a1;
   v97 = a1;
-  v1 = (gameswf::Player::Self *)sub_718550();
+  v1 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(v97 + 12));
   v98 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
   gameswf::ASObject::ASObject(v98, v1);
   v2 = sub_656420();
@@ -51603,7 +51603,7 @@ int sub_762200(int a1)
     v79 = *((uint32_t *)v6 + 32);
     v73 = G4_VCALL<int>(v6, 44) > 0;
     v71 = v79 == 36;
-    sub_91D250(v249);
+    sub_91D250((int)(uintptr_t)v249, (int)(uintptr_t)v74);
     v8 = *((std::vector<std::string> **)v6 + 17);
     if ( v256 != 0 )
       v8 = v257;
@@ -51627,7 +51627,7 @@ int sub_762200(int a1)
     if ( v79 != 36 )
       goto LABEL_15;
     v57 = sub_8F0680(v12);
-    sub_8F5CD0(&v104);
+    sub_8F5CD0((uint32_t *)&v104, v57);
     v78 = (gameswf::Self *)sub_C04770(v104);
     v22 = sub_9214D0(v74);
     v23 = v105;
@@ -51837,7 +51837,7 @@ LABEL_15:
     if ( (uint8_t)gameswf::ASValue::toBool((gameswf::ASValue::Self *)(**(uint32_t **)(v97 + 12)
                                                                       + 4 * (3 * *(uint32_t *)(v97 + 20) - 3))) == 0 )
     {
-      v26 = (gameswf::Player::Self *)sub_718550();
+      v26 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(v97 + 12));
       v70 = (gameswf::RefCounted::Self *)sub_4EBBF0(0x4Cu, 1);
       gameswf::ASArray::Construct(v70, v26);
       if ( *((uint8_t *)v6 + 65) != 0 )
@@ -51846,7 +51846,7 @@ LABEL_15:
       }
       else
       {
-        sub_8F7500(&v99[3]);
+        sub_8F7500((uint32_t *)&v99[3], (int)(uintptr_t)v6);
         v147[0] = 0;
         v147[1] = 0;
         gameswf::ASValue::setString((gameswf::ASValue::Self *)v147, *(const char **)&v99[3]);
@@ -51895,7 +51895,7 @@ LABEL_15:
           v276 = nullptr;
           v277 = 0;
           v278 = 0;
-          sub_A44DC0(v101);
+          sub_A44DC0((int)(uintptr_t)v101, -v252);
           if ( v277 == v278 )
           {
             g4_std::vector_string_86c307::M_insert_aux(&v276, v277, v101);
@@ -51943,7 +51943,7 @@ LABEL_15:
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v155);
         if ( *((uint32_t *)v6 + 38) != *((uint32_t *)v6 + 40) + 8 * (*((uint32_t *)v6 + 39) - *((uint32_t *)v6 + 37)) )
         {
-          v35 = (gameswf::Player::Self *)sub_718550();
+          v35 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(v97 + 12));
           v69 = (gameswf::RefCounted::Self *)sub_4EBBF0(0x4Cu, 1);
           gameswf::ASArray::Construct(v69, v35);
           if ( *((uint32_t *)v6 + 40) - *((uint32_t *)v6 + 38) + 8 * (*((uint32_t *)v6 + 39) - *((uint32_t *)v6 + 37)) != 0 )
@@ -51953,7 +51953,7 @@ LABEL_15:
             v95 = v6;
             do
             {
-              v36 = (gameswf::Player::Self *)sub_718550();
+              v36 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(v97 + 12));
               v37 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
               gameswf::ASObject::ASObject(v37, v36);
               v157 = (double)(int)(uintptr_t)(v88);
@@ -51986,7 +51986,7 @@ LABEL_15:
                 v40 = *(uint32_t *)(*(uint32_t *)(dword_20D9C70 + 28 * v39 + 12) + 4 * (uint32_t)(uintptr_t)(v82));
                 if ( v40 >= 0 && v40 < (unsigned int)dword_20D9180 )
                 {
-                  nf = (gameswf::Player::Self *)sub_718550();
+                  nf = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(v97 + 12));
                   v83 = (gameswf::RefCounted::Self *)sub_4EBBF0(0x4Cu, 1);
                   gameswf::ASArray::Construct(v83, nf);
                   v160[0] = 2;
@@ -52048,7 +52048,7 @@ LABEL_15:
         {
           if ( v76 == (gameswf::RefCounted::Self *)((char *)&dword_0 + 2) )
           {
-            sub_91D720(v272);
+            sub_91D720((int)(uintptr_t)v272, (int)(uintptr_t)v6);
             v48 = (double)(int)sub_BDEDA0(v273);
             v180[0] = 2;
             v181 = v48;
@@ -52090,15 +52090,15 @@ LABEL_15:
             v44 = *(uint32_t *)(dword_20D7E90 + 276 * *((uint32_t *)v6 + 1) + 156);
             if ( v44 >= 0 && v44 < (unsigned int)dword_20D9C60 )
             {
-              nd = (gameswf::Player::Self *)sub_718550();
+              nd = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(v97 + 12));
               v77 = (gameswf::RefCounted::Self *)sub_4EBBF0(0x4Cu, 1);
               gameswf::ASArray::Construct(v77, nd);
               v86 = (gameswf::Self *)(36 * v44);
               if ( v79 == 36 )
               {
-                sub_9214D0(v74);
-                sub_C0BDD0();
-                sub_C09510(v186);
+                uint32_t v_921 = (uint32_t)sub_9214D0(v74);
+                int v_c0b = sub_C0BDD0();
+                sub_C09510((const void **)v186, v_c0b, v_921);
                 v90 = nullptr;
                 v55 = (v186[1] - v186[0]) >> 2;
                 if ( v55 != 0 )
@@ -52125,7 +52125,7 @@ LABEL_15:
                 v75 = v6;
                 do
                 {
-                  ne = (gameswf::Player::Self *)sub_718550();
+                  ne = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(v97 + 12));
                   v47 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
                   gameswf::ASObject::ASObject(v47, ne);
                   if ( v71 )
@@ -52204,7 +52204,7 @@ LABEL_15:
           {
             v58 = sub_655DD0();
             v59 = v41;
-            sub_78D010(v103);
+            sub_78D010(((uint64_t)(uint32_t)(uintptr_t)v58 << 32) | (uint32_t)(uintptr_t)v103, v59);
             if ( v103[0] != nullptr )
             {
               v92 = nullptr;
@@ -52214,7 +52214,7 @@ LABEL_15:
                 v51 = sub_8F0680(v50);
                 v92 = (gameswf::Self *)sub_8ED5B0(*(uint32_t *)(v51 + 1132), v49);
               }
-              sub_91D2F0(v268);
+              sub_91D2F0((int)(uintptr_t)v268, (int)(uintptr_t)v6);
               v168[4] = sub_78D8A0(v103);
               v168[0] = 1;
               v168[1] = 0;
@@ -52273,13 +52273,13 @@ LABEL_15:
                 sub_59CE50(v236);
                 gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v178);
               }
-              sub_7478F0(v103, v79, (unsigned int)(uintptr_t)(v89) <= 1);
+              sub_7478F0(v97, (gameswf::ASArray::Self *)v70, (uint32_t *)v103, v79, (unsigned int)(uintptr_t)(v89) <= 1);
               g4_std::string::Destroy(v268);
             }
           }
         }
       }
-      n = G4_VCALL<int>(v6, 44, v58, v59);
+      n = G4_VCALL<int>(v6, 44);
       v27 = G4_VCALL<int>(v6, 52);
       if ( n > 0 )
       {
