@@ -44613,7 +44613,7 @@ LABEL_128:
                                     (*(void (**)(char *, int))(*(uint32_t *)v122 + 16))(v272, (int)(uintptr_t)((uint32_t *)v122));
                                     v300 = v273;
                                     v124 = sub_6645E0(v123);
-                                    v117 = G4_VCALL<uint8_t>(v124, 60) == 0;
+                                    v117 = G4_VCALL<uint8_t>(v124, 60, &v294, &v259) == 0;
                                     v125 = (char *)v259;
                                     if ( v117 )
                                     {
