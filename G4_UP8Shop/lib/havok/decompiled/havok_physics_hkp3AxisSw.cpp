@@ -1637,7 +1637,7 @@ g4_m128_lane<int8_t>(*(v170), v32[1]) ^= v155;
   v187 = v170;
   v37 = v144;
   v195 = *(uint32_t **)(a1 + 160);
-  v167 = (unsigned int)(uintptr_t)(g4_m128_lane<uint32_t>(*(v170), (*(int *)(a1 + 164) >> 2) + 1));
+  v167 = (unsigned int)(uintptr_t)((uint32_t *)v170 + ((*(int *)(a1 + 164) >> 2) + 1));
   if ( v167 > (unsigned int)(uintptr_t)(v170) )
   {
     while ( ((g4_m128_lane<int32_t>(*(v187), 0) + 16843009) & 0x8080808) == 0 )
@@ -1746,7 +1746,7 @@ g4_m128_lane<int8_t>(*(v170), 0) = -120;
     goto LABEL_138;
   v38 = *(int *)(a1 + 164) >> 2;
   v164 = 0;
-  v135 = (unsigned int)(uintptr_t)(g4_m128_lane<uint32_t>(*(v170), v38 + 1));
+  v135 = (unsigned int)(uintptr_t)((uint32_t *)v170 + (v38 + 1));
   v131 = ((unsigned int)(4 * v38 + 3) >> 3) + 1;
   v39 = &v170[v131 >> 1];
   if ( v131 <= 1 || 2 * (v131 >> 1) == 0 )
