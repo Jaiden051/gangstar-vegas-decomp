@@ -21226,7 +21226,7 @@ int sub_8113F0(int a1, int a2)
       if ( v29 != 0 )
         G4_VCALL<void>(v29, 40, "rotation", (float)*(int *)(v2 + 136), v4, v27);
     }
-    sub_810F00(v27, v58);
+    sub_810F00(v2, (float *)v58, 0.0L);
     if ( *(uint32_t *)(v2 + 184) != 0 && *(uint32_t *)(v2 + 120) != 0 )
     {
       if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
