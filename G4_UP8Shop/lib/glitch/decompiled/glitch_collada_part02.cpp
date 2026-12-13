@@ -23971,30 +23971,9 @@ volatile int32_t *glitch::collada::CMeshSceneNode::onVisibilityChange(
   _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 100u);
 
   v40 = &self;
+  v36 = (uint32_t)(uintptr_t)self;
   HIBYTE(v29) = a2;
-  result = (volatile int32_t *)(*(int (**)(uint32_t, int, int, int, int, int, int, int, int, int, int, int, int, int, int, glitch::collada::CMeshSceneNode::Self *, glitch::video::CMaterial::Self *, glitch::video::CMaterial::Self *, int, volatile int32_t *, volatile int32_t *, volatile int32_t *))(**((uint32_t **)self + 66) + 16))(
-                                        *((uint32_t *)self + 66),
-                                        v13,
-                                        v14,
-                                        v15,
-                                        v16,
-                                        v17,
-                                        v18,
-                                        v19,
-                                        v20,
-                                        v24,
-                                        v26,
-                                        v28,
-                                        v29,
-                                        v32,
-                                        v34,
-                                        self,
-                                        v37[0],
-                                        v37[1],
-                                        v38,
-                                        v39[0],
-                                        v39[1],
-                                        v39[2]);
+  result = (volatile int32_t *)(*(int (**)(uint32_t))(**((uint32_t **)self + 66) + 16))(*((uint32_t *)self + 66));
   v33 = result;
   if ( result != nullptr )
   {
