@@ -34415,7 +34415,7 @@ char sub_90C1F0(int *a1, int a2)
     v5 = v3;
     if ( *((uint8_t *)a1 + 548) != 0 )
     {
-      (*(void (**)(int, float *))(*a1 + 52))(v3, &v23);
+      (*(void (**)(float *, int *))(*a1 + 52))(&v23, a1);
       {
         void *v_cam = sub_5F2A60();
         LOBYTE(v4) = sub_974130((int)(uintptr_t)&v20, (int)(uintptr_t)v_cam);
