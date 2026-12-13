@@ -22750,7 +22750,11 @@ int glitch::collada::ps::CParticleSystemEmitterModel::initPPosition(int a1, uint
       v6 = v11;
       do
       {
-        (*(void (**)(uint32_t *))(**(uint32_t **)(a1 + 8) + 16))(v12);
+        (*(void (**)(uint32_t *, uint32_t, int *, float))(**(uint32_t **)(a1 + 8) + 16))(
+          v12,
+          *(uint32_t *)(a1 + 8),
+          (int *)((char *)(uintptr_t)a1 + *(int32_t *)(*(uint32_t *)a1 - 12) + 100),
+          v6);
         v7 = *v5++;
         *v7 = v12[0];
         v7[1] = v12[1];
@@ -22768,7 +22772,10 @@ int glitch::collada::ps::CParticleSystemEmitterModel::initPPosition(int a1, uint
       v9 = a2;
       do
       {
-        (*(void (**)(uint32_t *))(**(uint32_t **)(a1 + 8) + 20))(v13);
+        (*(void (**)(uint32_t *, uint32_t, int *))(**(uint32_t **)(a1 + 8) + 20))(
+          v13,
+          *(uint32_t *)(a1 + 8),
+          (int *)((char *)(uintptr_t)a1 + *(int32_t *)(*(uint32_t *)a1 - 12) + 100));
         v10 = *v9++;
         *v10 = v13[0];
         v10[1] = v13[1];
