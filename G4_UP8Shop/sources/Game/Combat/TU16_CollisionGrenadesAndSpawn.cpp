@@ -14756,10 +14756,11 @@ int sub_8EE120(int a1, char a2, float a3, char a4)
   _g4_t_v80 &v80 = *reinterpret_cast<_g4_t_v80 *>(_g4_sf + 112u);
 
   v78 = &a1;
+  v59 = a1;
   LOBYTE(v55) = a4;
   if ( a2 == 0 )
   {
-    result = G4_VCALL<int>(a1, 168, v42, v43, v44, obj, v54, v55, &a1, a1, v60, v61, v64, v67[0], v67[1], v67[2], v67[3], v68, v69, v70, v71, v72, v73, v74, v75, v76, v77);
+    result = G4_VCALL<int>(a1, 168);
     v63 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)result;
     if ( result == 0 || *(int *)((result = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(result + 288) + 16) + 32)) + 124) <= 0 )
     {
