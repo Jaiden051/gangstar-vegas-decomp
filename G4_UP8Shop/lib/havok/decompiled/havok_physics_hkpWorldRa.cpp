@@ -185,11 +185,11 @@ LABEL_6:
   v17[4] = 1;
   v17[5] = (uint32_t)(uintptr_t)(a3 + 4);
   v17[6] = 16;
-  G4_VCALL<void>(a2, 108, v17, a1, 0, v13, v14, v15, address);
-  LODWORD(v8) = (uint32_t)(uintptr_t)(a3);
-  v9 = *a3;
-  v10 = *(uint32_t **)(*a3 + 4);
-  if ( (unsigned int)(uintptr_t)(v10) < *(uint32_t *)(*a3 + 12) )
+  G4_VCALL<void>(a2, 108, v17, a1, 0);
+  LODWORD(v8) = (uint32_t)(uintptr_t)(address);
+  v9 = *address;
+  v10 = *(uint32_t **)(*address + 4);
+  if ( (unsigned int)(uintptr_t)(v10) < *(uint32_t *)(*address + 12) )
   {
     *v10 = (uint32_t)(uintptr_t)("Et");
     v8 = __rdtsc();

@@ -17693,6 +17693,24 @@ void (**glitch::collada::CSceneNodeAnimatorTrackBlender::CSceneNodeAnimatorTrack
   return (void (**)(glitch::collada::CSceneNodeAnimatorTrackBlender::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2078C00));
 }
 // ----------------------------------------------------------------------------
+// Function: glitch::scene::ISceneNodeAnimator::setTimelineCtrl  (binary VA: 0xea5c20)
+// Original: glitch::scene::ISceneNodeAnimator::setTimelineCtrl
+// ----------------------------------------------------------------------------
+namespace glitch { namespace scene { namespace ISceneNodeAnimator {
+int setTimelineCtrl(uint32_t *a1, uint32_t **a2)
+{
+  uint32_t *esi = *a2;
+  if ( esi != nullptr )
+    sub_8B1B00((volatile int32_t *)((char *)esi + *(int32_t *)(*esi - 12) + 4));
+  uint32_t *old = (uint32_t *)(uintptr_t)a1[3];
+  a1[3] = (uint32_t)(uintptr_t)esi;
+  if ( old != nullptr )
+    sub_5459C0((volatile int32_t *)((char *)old + *(int32_t *)(*old - 12)));
+  return 0;
+}
+} } }
+
+// ----------------------------------------------------------------------------
 // Function: glitch::collada::CSceneNodeAnimatorSynchronizedBlender::Construct  (binary VA: 0xd619e0)
 // Original: glitch::collada::CSceneNodeAnimatorSynchronizedBlender::CSceneNodeAnimatorSynchronizedBlender
 // ----------------------------------------------------------------------------
@@ -17747,7 +17765,7 @@ int glitch::collada::CSceneNodeAnimatorSynchronizedBlender::Construct(uint32_t *
   v11[0] = (uint32_t)(uintptr_t)(v10);
   if ( v10 != nullptr )
     sub_8B1B00((uint32_t *)((char *)v10 + *(uint32_t *)(*v10 - 12) + 4));
-  glitch::scene::ISceneNodeAnimator::setTimelineCtrl(v2, v11);
+  glitch::scene::ISceneNodeAnimator::setTimelineCtrl(v2, (uint32_t **)v11);
   if ( v11[0] != 0 )
     sub_5459C0((volatile int32_t *)(*(uint32_t *)(*(uint32_t *)v11[0] - 12) + v11[0]));
   result = (int)(uintptr_t)(v10);
@@ -17830,7 +17848,7 @@ int glitch::collada::CSceneNodeAnimatorSynchronizedBlender::Construct(glitch::co
   v17[0] = (uint32_t)(uintptr_t)(v16);
   if ( v16 != nullptr )
     sub_8B1B00((uint32_t *)((char *)v16 + *(uint32_t *)(*v16 - 12) + 4));
-  glitch::scene::ISceneNodeAnimator::setTimelineCtrl(v3, v17);
+  glitch::scene::ISceneNodeAnimator::setTimelineCtrl((uint32_t *)v3, (uint32_t **)v17);
   if ( v17[0] != 0 )
     sub_5459C0((volatile int32_t *)(*(uint32_t *)(*(uint32_t *)v17[0] - 12) + v17[0]));
   result = (int)(uintptr_t)(v16);

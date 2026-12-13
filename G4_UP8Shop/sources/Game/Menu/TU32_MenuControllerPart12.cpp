@@ -98,13 +98,13 @@ int sub_C10ED0(int a1)
 // ----------------------------------------------------------------------------
 int sub_C10EE0(int a1, int a2)
 {
-  int (*v2)(int);
+  int (*v2)(int, uint8_t *, int);
   uint8_t v4[12];
 
-  v2 = *(int (**)(int))(*(uint32_t *)a1 + 320);
-  G4_VCALL<void>(a2, 56);
+  v2 = *(int (**)(int, uint8_t *, int))(*(uint32_t *)a1 + 320);
+  int rot = G4_VCALL<int>(a2, 56);
   (*(void (**)(uint8_t *, int))(*(uint32_t *)a2 + 52))(v4, a2);
-  return v2(a1);
+  return v2(a1, v4, rot);
 }
 
 // ----------------------------------------------------------------------------
@@ -6959,62 +6959,50 @@ int sub_C1AE70(int a1, float *a2, unsigned int a3, float a4, float a5, int a6, u
   int v88;
   uint8_t v89;
 
-  v36 = G4_VCALL<int>(a1, 328, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63, v64, v65, v66, v67, v68, v69, v70, v71, v72, v73, v74, v75, v76, v77, v78, v79, v80, v81, v82, v83, v84, v85, v86, v87, v88);
+  v36 = G4_VCALL<int>(a1, 328);
   v37 = a2[2];
-  v38 = 0;
+  v38 = (a3 < 0x20) ? a3 : 0;
   v39 = a4 + v37;
   v40 = *((uint32_t *)a2 + 1);
   v41 = v37 + a5;
-  if ( a3 < 0x20 )
-    v38 = a3;
   v42 = *(uint32_t *)a2;
-  a11 = *((uint32_t *)a2 + 1);
-  a14 = v40;
-  a7 = v38;
-  a9 = v36;
-  a10 = v42;
-  a5 = COERCE_FLOAT(&off_204B138);
-  a13 = v42;
-  a12 = v39;
-  a6 = 0;
-  a15 = v41;
-  a8 = 1;
-  a18 = 0;
-  a19 = 0;
-  a20 = 0;
-  a21 = 0;
-  a22 = 0;
-  a23 = 0;
-  a24 = 0;
-  a25 = 0;
-  a26 = 0;
-  a29 = 0;
-  a30 = 0;
-  a31 = 0;
-  a32 = 0;
-  a33 = 0;
-  a34 = 0;
-  a17 = 0;
-  a27 = -1;
-  a28 = -1;
-  a16 = -1;
-  a35 = 0;
-  a36 = 0;
+
+  uint32_t ray[11] = {};
+  ray[0] = (uint32_t)(uintptr_t)&off_204B138;
+  ray[1] = 0;
+  ray[2] = v38;
+  *(uint8_t *)&ray[3] = 1;
+  ray[4] = (uint32_t)v36;
+  ray[5] = v42;
+  ray[6] = v40;
+  *(float *)&ray[7] = v39;
+  ray[8] = v42;
+  ray[9] = v40;
+  *(float *)&ray[10] = v41;
+
+  uint32_t hit[21] = {};
+  hit[0] = 0xFFFFFFFFu;
+  hit[11] = 0xFFFFFFFFu;
+  hit[12] = 0xFFFFFFFFu;
+
   v43 = sub_6645E0();
-  result = G4_VCALL<int>(v43, 48, &a5, &a16);
-  if ( (uint8_t)result != 0
-    || (a15 = (float)((float)-a5 - a5) + a15,
-        v45 = sub_6645E0(),
-        (uint8_t)(result = G4_VCALL<int>(v45, 48, &a5, &a16)) != 0) )
+  result = G4_VCALL<int>(v43, 48, ray, hit);
+  if ( (uint8_t)result == 0 )
   {
-    *(uint32_t *)a2 = a32;
-    *((uint32_t *)a2 + 1) = a33;
-    *((uint32_t *)a2 + 2) = a34;
+    *(float *)&ray[10] = (float)((float)-a5 - a5) + *(float *)&ray[10];
+    v45 = sub_6645E0();
+    result = G4_VCALL<int>(v45, 48, ray, hit);
   }
-  if ( a17 != 0 )
+  if ( (uint8_t)result != 0 )
+  {
+    *(uint32_t *)a2 = hit[16];
+    *((uint32_t *)a2 + 1) = hit[17];
+    *((uint32_t *)a2 + 2) = hit[18];
+  }
+  if ( hit[1] != 0 )
   {
     v89 = result;
-    sub_5459F0((int)(uintptr_t)(&a17), a17 + 4);
+    sub_5459F0((int)(uintptr_t)(&hit[1]), hit[1] + 4);
     return v89;
   }
   return result;

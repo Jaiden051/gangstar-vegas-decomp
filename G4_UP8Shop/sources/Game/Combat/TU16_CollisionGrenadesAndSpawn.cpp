@@ -37833,7 +37833,8 @@ unsigned int sub_911830(glitch::os::Timer::Self *a1, int a2)
   v3 = *(uint32_t *)a1;
   *((uint32_t *)a1 + 917) = 0;
   (*(void (**)(glitch::os::Timer::Self *, int))(v3 + 720))(a1, 1);
-  (*(void (**)(uint32_t, uint32_t))(**((uint32_t **)a1 + 459) + 28))(*((uint32_t *)a1 + 459), 0);
+  if ( *((uint32_t **)a1 + 459) != nullptr )
+    (*(void (**)(uint32_t, uint32_t))(**((uint32_t **)a1 + 459) + 28))(*((uint32_t *)a1 + 459), 0);
   sub_9E1DB0(a1, 156);
   sub_9E9C10(a1, a2);
   if ( G4_VCALL<uint8_t>(a1, 568) != 0 )
@@ -48287,7 +48288,7 @@ void sub_924350(uint32_t *a1)
     {
       sub_987490(v59);
       sub_987840(v59, 0);
-      sub_9879B0(v59, 0);
+      sub_9879B0((int)(uintptr_t)v59, 0);
       v59[721] = -1;
       sub_9D6900(v59, 0);
       sub_9D4450(v59, 357, 1065353216, 125, 0, 0);

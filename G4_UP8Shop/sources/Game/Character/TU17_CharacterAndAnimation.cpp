@@ -25624,20 +25624,20 @@ char sub_9878F0(int a1)
 // Function: sub_9879B0  (binary VA: 0x9879b0)
 // Original: sub_9879B0
 // ----------------------------------------------------------------------------
-int sub_9879B0(int64_t a1)
+int sub_9879B0(int a1, uint8_t a2)
 {
   int result;
   char v2;
 
   result = a1;
   v2 = *(uint8_t *)(a1 + 2864);
-  *(uint8_t *)(a1 + 2864) = BYTE4(a1);
+  *(uint8_t *)(a1 + 2864) = a2;
   if ( v2 != 0 )
   {
-    if ( BYTE4(a1) == 0 )
+    if ( a2 == 0 )
       *(uint32_t *)(a1 + 2868) = 0;
   }
-  else if ( BYTE4(a1) != 0 )
+  else if ( a2 != 0 )
   {
     *(uint32_t *)(a1 + 2868) = dword_20DDD80;
   }
@@ -70853,7 +70853,7 @@ g4_m128_raw(v63) = 0x3F800000u;
         if ( v204 > 5.0 )
         {
           HIDWORD(v257) = v2[23];
-          sub_A04F10(&v253);
+          sub_A04F10((uint32_t *)&v253, (uint32_t *)(uintptr_t)v2[23]);
           v255 = 0.0;
           xk = (float)(v254 * v229) + (float)(v253 * v228);
           v210 = sub_A0A260(&v228);
@@ -74545,9 +74545,9 @@ int sub_9D78D0(int a1, uint32_t *a2, float a3, float a4, uint8_t a5)
   v176 = 0.0;
   sub_5ED3D0(&v174);
   v14 = sub_520290(a1 + 496);
-  G4_VCALL<void>(v14, 72, 1, v181);
-  sub_969B00();
-  sub_969080((float *)(uintptr_t)(v186));
+  uint32_t *v14_mat = (uint32_t *)(uintptr_t)G4_VCALL<int>(v14, 72);
+  sub_969B00((uint32_t *)v186, v14_mat);
+  sub_969080((float *)v186);
   v171 = 0;
   v172 = 0;
   v173 = 0;

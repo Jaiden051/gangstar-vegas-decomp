@@ -240,7 +240,7 @@ LABEL_26:
       sub_97E8D0(v4, 4, 0);
       *((uint8_t *)v4 + 3404) = 1;
       sub_987840(v4, 0);
-      sub_9879B0(v4, 0);
+      sub_9879B0((int)(uintptr_t)v4, 0);
       v4[721] = -1;
       goto LABEL_16;
     }
@@ -261,7 +261,7 @@ LABEL_9:
           sub_97E8D0(v4, 4, 0);
           *((uint8_t *)v4 + 3404) = 1;
           sub_987840(v4, 0);
-          sub_9879B0(v4, 0);
+          sub_9879B0((int)(uintptr_t)v4, 0);
           v8 = *v4;
           v4[721] = -1;
           (*(void (**)(float *, int *))(v8 + 52))(v34, v4);
