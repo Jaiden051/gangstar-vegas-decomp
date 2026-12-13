@@ -40808,10 +40808,10 @@ int sub_917D50(int a1)
 
   sub_881310(a1);
   v46 = &dword_213B814;
-  sub_8DF240(a1 + 2568, &v46);
+  sub_8DF240(a1, (char *)"heliImpactEventLabel", a1 + 2568, (int)(uintptr_t)(&v46));
   g4_std::string::Destroy(&v46);
   v47 = &dword_213B814;
-  sub_8DF240(a1 + 2572, &v47);
+  sub_8DF240(a1, (char *)"pedImpactEventLabel", a1 + 2572, (int)(uintptr_t)(&v47));
   g4_std::string::Destroy(&v47);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v44[4]), "car_taxi.hkt", (int)(uintptr_t)(&v41));
   g4_std::string::construct_copy(v49, &v44[4]);
@@ -42460,7 +42460,7 @@ int sub_91BB80(int a1)
   *v3 = (uint32_t)(uintptr_t)(&off_204A448);
   sub_A7A910(a1, "canLandOnWater", v3);
   v38 = &dword_213B814;
-  sub_8DF240(a1 + 2768, &v38);
+  sub_8DF240(a1, (char *)"pedImpactEventLabel", a1 + 2768, (int)(uintptr_t)(&v38));
   g4_std::string::Destroy(&v38);
   v39 = &dword_213B814;
   g4_std::string::construct_copy(v41, &v39);
