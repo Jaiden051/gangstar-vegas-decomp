@@ -60,7 +60,7 @@ float * hkp3AxisSweep::set32BitOffsetAndScale(hkp3AxisSweep::Self *self, const h
   *((uint32_t *)self + 16) = *(uint32_t *)a2;
   *((uint32_t *)self + 17) = *((uint32_t *)a2 + 1);
   v5 = result[12] - result[8];
-  v6 = hkp3AxisSweep::s_MaxVal;
+  v6 = (*(const float *)&hkp3AxisSweep::s_MaxVal);
   *((uint32_t *)self + 18) = *((uint32_t *)a2 + 2);
   v7 = result[13] - result[9];
   v8 = *(float *)(unk_20C7924);
@@ -765,7 +765,7 @@ g4_m128_raw(v13) = *((unsigned int *)self + 26);
   v14 = _mm_cvtsi128_si32(v13);
   v15 = (2130706432 - v14) & ((v14 ^ (v14 + 2139095040)) >> 31);
   *((uint32_t *)a3 + 3) = 1065353216;
-  v16 = v8 * hkp3AxisSweep::s_MaxVal;
+  v16 = v8 * (*(const float *)&hkp3AxisSweep::s_MaxVal);
   v17 = (float)(2.0
               - (float)(*(float *)g4_m128_ptr<int32_t>(v13)
                       * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v13) * *(float *)&v15)) * *(float *)&v15)))
@@ -775,7 +775,7 @@ g4_m128_raw(v13) = *((unsigned int *)self + 26);
   v19 = v18 * v17;
   *((float *)a3 + 2) = v19;
   *(float *)g4_m128_ptr<int32_t>(v9) = (*(const float *)&unk_20C7928) * v19;
-  v20 = (*(const double *)&unk_20C792C) * 1.0;
+  v20 = (*(const float *)unk_20C792C) * 1.0;
   *(float *)a3 = v16;
   *((uint32_t *)a3 + 1) =g4_m128_lane<int32_t>(v13, 0);
   *((uint32_t *)a3 + 2) =g4_m128_lane<int32_t>(v9, 0);
@@ -1366,15 +1366,15 @@ g4_m128_raw(v4) = *(unsigned int *)a2;
 g4_m128_raw(v5) = *((unsigned int *)a2 + 1);
   *(float *)g4_m128_ptr<int32_t>(v4) = fminf(
                              (float)(*(float *)g4_m128_ptr<int32_t>(v4) + *(float *)(a1 + 64)) * *(float *)(a1 + 96),
-                             hkp3AxisSweep::s_MaxVal);
+                             (*(const float *)&hkp3AxisSweep::s_MaxVal));
 g4_m128_raw(v6) = *((unsigned int *)a2 + 2);
   *(float *)g4_m128_ptr<int32_t>(v5) = fminf(
                              (float)(*(float *)g4_m128_ptr<int32_t>(v5) + *(float *)(a1 + 68)) * *(float *)(a1 + 100),
-                             unk_20C7924);
+                             *(const float *)unk_20C7924);
 g4_m128_raw(v7) = *((unsigned int *)a2 + 3);
   *(float *)g4_m128_ptr<int32_t>(v6) = fminf(
                              (float)(*(float *)g4_m128_ptr<int32_t>(v6) + *(float *)(a1 + 72)) * *(float *)(a1 + 104),
-                             unk_20C7928);
+                             *(const float *)unk_20C7928);
   *(float *)g4_m128_ptr<int32_t>(v7) = fminf(
                              (float)(*(float *)g4_m128_ptr<int32_t>(v7) + *(float *)(a1 + 76)) * *(float *)(a1 + 108),
                              (*(const float *)unk_20C792C));
@@ -2636,12 +2636,12 @@ g4_m128_raw(v11) = LODWORD(v170);
 g4_m128_raw(v12) = LODWORD(v168);
   v176 = *(float *)(a1 + 104);
 g4_m128_raw(v10) = *(unsigned int *)(a1 + 76);
-  *(float *)g4_m128_ptr<int32_t>(v11) = fminf((float)(v170 + *(float *)g4_m128_ptr<int32_t>(v9)) * v180, hkp3AxisSweep::s_MaxVal);
+  *(float *)g4_m128_ptr<int32_t>(v11) = fminf((float)(v170 + *(float *)g4_m128_ptr<int32_t>(v9)) * v180, (*(const float *)&hkp3AxisSweep::s_MaxVal));
 g4_m128_raw(v13) = COERCE_UNSIGNED_INT(v233 - v4);
-  *(float *)g4_m128_ptr<int32_t>(v12) = fminf((float)(v168 + *(float *)g4_m128_ptr<int32_t>(v8)) * v178, unk_20C7924);
+  *(float *)g4_m128_ptr<int32_t>(v12) = fminf((float)(v168 + *(float *)g4_m128_ptr<int32_t>(v8)) * v178, *(const float *)unk_20C7924);
   v173 = *(float *)(a1 + 108);
 g4_m128_raw(v14) = LODWORD(v164);
-  *(float *)g4_m128_ptr<int32_t>(v13) = fminf((float)(v166 + v183) * v176, unk_20C7928);
+  *(float *)g4_m128_ptr<int32_t>(v13) = fminf((float)(v166 + v183) * v176, *(const float *)unk_20C7928);
   *(float *)g4_m128_ptr<int32_t>(v14) = fminf((float)(v164 + *(float *)g4_m128_ptr<int32_t>(v10)) * v173, (*(const float *)unk_20C792C));
   if ( *(float *)g4_m128_ptr<int32_t>(v11) <= 0.0 )
   {
@@ -2747,11 +2747,11 @@ LABEL_21:
 g4_m128_raw(v30) = LODWORD(v183);
   *(float *)v264 = v281;
   *(float *)&v264[1] = v282;
-  *(float *)g4_m128_ptr<int32_t>(v9) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v9) + v163) * v180, hkp3AxisSweep::s_MaxVal);
+  *(float *)g4_m128_ptr<int32_t>(v9) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v9) + v163) * v180, (*(const float *)&hkp3AxisSweep::s_MaxVal));
   *(float *)&v264[2] = v283;
   v264[3] = v29;
-  *(float *)g4_m128_ptr<int32_t>(v8) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v8) + v161) * v178, unk_20C7924);
-  *(float *)g4_m128_ptr<int32_t>(v30) = fminf((float)(v183 + v160) * v176, unk_20C7928);
+  *(float *)g4_m128_ptr<int32_t>(v8) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v8) + v161) * v178, *(const float *)unk_20C7924);
+  *(float *)g4_m128_ptr<int32_t>(v30) = fminf((float)(v183 + v160) * v176, *(const float *)unk_20C7928);
   *(float *)g4_m128_ptr<int32_t>(v10) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v10) + v159) * v173, (*(const float *)unk_20C792C));
   if ( *(float *)g4_m128_ptr<int32_t>(v9) <= 0.0 )
   {
@@ -4694,10 +4694,10 @@ g4_m128_raw(v17) = a3[1];
       v14 = *(float *)(a1 + 100);
       *(float *)g4_m128_ptr<int32_t>(v15) = fminf(
                                   (float)(*(float *)g4_m128_ptr<int32_t>(v15) + *(float *)(a1 + 64)) * v13,
-                                  hkp3AxisSweep::s_MaxVal);
+                                  (*(const float *)&hkp3AxisSweep::s_MaxVal));
       v16 = *(float *)(a1 + 104);
-      *(float *)g4_m128_ptr<int32_t>(v17) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v17) + *(float *)(a1 + 68)) * v14, unk_20C7924);
-      *(float *)g4_m128_ptr<int32_t>(v18) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v18) + *(float *)(a1 + 72)) * v16, unk_20C7928);
+      *(float *)g4_m128_ptr<int32_t>(v17) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v17) + *(float *)(a1 + 68)) * v14, *(const float *)unk_20C7924);
+      *(float *)g4_m128_ptr<int32_t>(v18) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v18) + *(float *)(a1 + 72)) * v16, *(const float *)unk_20C7928);
       if ( *(float *)g4_m128_ptr<int32_t>(v15) > 0.0 )
       {
         *(float *)g4_m128_ptr<int32_t>(v15) = *(float *)g4_m128_ptr<int32_t>(v15) + 65536.0;
@@ -4733,11 +4733,11 @@ g4_m128_raw(v9) = *v7;
       v8 = 1;
       *(float *)g4_m128_ptr<int32_t>(v9) = (float)(*(float *)g4_m128_ptr<int32_t>(v9) + *(float *)(a1 + 80)) * v13;
 g4_m128_raw(v10) = v7[1];
-      *(float *)g4_m128_ptr<int32_t>(v9) = fminf(*(float *)g4_m128_ptr<int32_t>(v9), hkp3AxisSweep::s_MaxVal);
+      *(float *)g4_m128_ptr<int32_t>(v9) = fminf(*(float *)g4_m128_ptr<int32_t>(v9), (*(const float *)&hkp3AxisSweep::s_MaxVal));
       *(float *)g4_m128_ptr<int32_t>(v10) = (float)(*(float *)g4_m128_ptr<int32_t>(v10) + *(float *)(a1 + 84)) * v14;
 g4_m128_raw(v11) = v7[2];
-      *(float *)g4_m128_ptr<int32_t>(v10) = fminf(*(float *)g4_m128_ptr<int32_t>(v10), unk_20C7924);
-      *(float *)g4_m128_ptr<int32_t>(v11) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v11) + *(float *)(a1 + 88)) * v16, unk_20C7928);
+      *(float *)g4_m128_ptr<int32_t>(v10) = fminf(*(float *)g4_m128_ptr<int32_t>(v10), *(const float *)unk_20C7924);
+      *(float *)g4_m128_ptr<int32_t>(v11) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v11) + *(float *)(a1 + 88)) * v16, *(const float *)unk_20C7928);
       if ( *(float *)g4_m128_ptr<int32_t>(v9) > 0.0 )
       {
         *(float *)g4_m128_ptr<int32_t>(v9) = *(float *)g4_m128_ptr<int32_t>(v9) + 65536.0;
@@ -5228,7 +5228,7 @@ g4_m128_raw(v12) = 0x41300000u;
       v14 = v13;
       *(float *)g4_m128_ptr<int32_t>(v14) = fminf(
                                   (float)((float)(*(float *)g4_m128_ptr<int32_t>(v13) + 1.0) + 0.0) * v10,
-                                  hkp3AxisSweep::s_MaxVal);
+                                  (*(const float *)&hkp3AxisSweep::s_MaxVal));
       if ( *(float *)g4_m128_ptr<int32_t>(v14) <= 0.0 )
         break;
       *(float *)g4_m128_ptr<int32_t>(v14) = *(float *)g4_m128_ptr<int32_t>(v14) + 65536.0;
@@ -6994,9 +6994,9 @@ g4_m128_raw(v14) = *a2;
 g4_m128_raw(v15) = a2[1];
   v13 = *(float *)(a1 + 104);
 g4_m128_raw(v16) = a2[2];
-  *(float *)g4_m128_ptr<int32_t>(v14) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v14) + *(float *)(a1 + 64)) * v11, hkp3AxisSweep::s_MaxVal);
-  *(float *)g4_m128_ptr<int32_t>(v15) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v15) + *(float *)(a1 + 68)) * v12, unk_20C7924);
-  *(float *)g4_m128_ptr<int32_t>(v16) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v16) + *(float *)(a1 + 72)) * v13, unk_20C7928);
+  *(float *)g4_m128_ptr<int32_t>(v14) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v14) + *(float *)(a1 + 64)) * v11, (*(const float *)&hkp3AxisSweep::s_MaxVal));
+  *(float *)g4_m128_ptr<int32_t>(v15) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v15) + *(float *)(a1 + 68)) * v12, *(const float *)unk_20C7924);
+  *(float *)g4_m128_ptr<int32_t>(v16) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v16) + *(float *)(a1 + 72)) * v13, *(const float *)unk_20C7928);
   if ( *(float *)g4_m128_ptr<int32_t>(v14) <= 0.0 )
   {
     v45 = 0;
@@ -7029,11 +7029,11 @@ g4_m128_raw(v16) = a2[2];
 g4_m128_raw(v18) = a2[4];
   *(float *)g4_m128_ptr<int32_t>(v18) = (float)(*(float *)g4_m128_ptr<int32_t>(v18) + *(float *)(a1 + 80)) * v11;
 g4_m128_raw(v19) = a2[5];
-  *(float *)g4_m128_ptr<int32_t>(v18) = fminf(*(float *)g4_m128_ptr<int32_t>(v18), hkp3AxisSweep::s_MaxVal);
+  *(float *)g4_m128_ptr<int32_t>(v18) = fminf(*(float *)g4_m128_ptr<int32_t>(v18), (*(const float *)&hkp3AxisSweep::s_MaxVal));
   *(float *)g4_m128_ptr<int32_t>(v19) = (float)(*(float *)g4_m128_ptr<int32_t>(v19) + *(float *)(a1 + 84)) * v12;
 g4_m128_raw(v20) = a2[6];
-  *(float *)g4_m128_ptr<int32_t>(v19) = fminf(*(float *)g4_m128_ptr<int32_t>(v19), unk_20C7924);
-  *(float *)g4_m128_ptr<int32_t>(v20) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v20) + *(float *)(a1 + 88)) * v13, unk_20C7928);
+  *(float *)g4_m128_ptr<int32_t>(v19) = fminf(*(float *)g4_m128_ptr<int32_t>(v19), *(const float *)unk_20C7924);
+  *(float *)g4_m128_ptr<int32_t>(v20) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v20) + *(float *)(a1 + 88)) * v13, *(const float *)unk_20C7928);
   if ( *(float *)g4_m128_ptr<int32_t>(v18) <= 0.0 )
   {
     v42 = 1;
@@ -7761,9 +7761,9 @@ g4_m128_raw(v27) = *((unsigned int *)v22 + 1);
 g4_m128_raw(v28) = *((unsigned int *)v22 + 2);
       *(float *)g4_m128_ptr<int32_t>(v26) = fminf(
                                   (float)(*(float *)g4_m128_ptr<int32_t>(v26) + *(float *)(v105 + 64)) * v25,
-                                  hkp3AxisSweep::s_MaxVal);
-      *(float *)g4_m128_ptr<int32_t>(v27) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v27) + *(float *)(v105 + 68)) * v24, unk_20C7924);
-      *(float *)g4_m128_ptr<int32_t>(v28) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v28) + *(float *)(v105 + 72)) * v23, unk_20C7928);
+                                  (*(const float *)&hkp3AxisSweep::s_MaxVal));
+      *(float *)g4_m128_ptr<int32_t>(v27) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v27) + *(float *)(v105 + 68)) * v24, *(const float *)unk_20C7924);
+      *(float *)g4_m128_ptr<int32_t>(v28) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v28) + *(float *)(v105 + 72)) * v23, *(const float *)unk_20C7928);
       if ( *(float *)g4_m128_ptr<int32_t>(v26) > 0.0 )
       {
         *(float *)g4_m128_ptr<int32_t>(v26) = *(float *)g4_m128_ptr<int32_t>(v26) + 65536.0;
@@ -7798,11 +7798,11 @@ LABEL_16:
 g4_m128_raw(v16) = *((unsigned int *)v22 + 4);
       *(float *)g4_m128_ptr<int32_t>(v16) = (float)(*(float *)g4_m128_ptr<int32_t>(v16) + *(float *)(v105 + 80)) * v25;
 g4_m128_raw(v17) = *((unsigned int *)v22 + 5);
-      *(float *)g4_m128_ptr<int32_t>(v16) = fminf(*(float *)g4_m128_ptr<int32_t>(v16), hkp3AxisSweep::s_MaxVal);
+      *(float *)g4_m128_ptr<int32_t>(v16) = fminf(*(float *)g4_m128_ptr<int32_t>(v16), (*(const float *)&hkp3AxisSweep::s_MaxVal));
       *(float *)g4_m128_ptr<int32_t>(v17) = (float)(*(float *)g4_m128_ptr<int32_t>(v17) + *(float *)(v105 + 84)) * v24;
 g4_m128_raw(v18) = *((unsigned int *)v22 + 6);
-      *(float *)g4_m128_ptr<int32_t>(v17) = fminf(*(float *)g4_m128_ptr<int32_t>(v17), unk_20C7924);
-      *(float *)g4_m128_ptr<int32_t>(v18) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v18) + *(float *)(v105 + 88)) * v23, unk_20C7928);
+      *(float *)g4_m128_ptr<int32_t>(v17) = fminf(*(float *)g4_m128_ptr<int32_t>(v17), *(const float *)unk_20C7924);
+      *(float *)g4_m128_ptr<int32_t>(v18) = fminf((float)(*(float *)g4_m128_ptr<int32_t>(v18) + *(float *)(v105 + 88)) * v23, *(const float *)unk_20C7928);
       if ( *(float *)g4_m128_ptr<int32_t>(v16) <= 0.0 )
       {
         v133 = 1;
