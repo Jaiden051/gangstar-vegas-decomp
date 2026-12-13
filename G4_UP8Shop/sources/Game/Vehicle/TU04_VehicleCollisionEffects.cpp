@@ -26764,7 +26764,7 @@ LABEL_36:
         v28 = v78;
         if ( v27 != 0 )
         {
-          v29 = (*(int (**)(int, int))(*(uint32_t *)i + 168))(v78, i);
+          v29 = G4_VCALL<int>(i, 168);
           v28 = v78;
           if ( (*(uint32_t *)(v29 + 244) & 0x18) == 0x18 )
             goto LABEL_48;
