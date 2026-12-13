@@ -36230,49 +36230,37 @@ int sub_997A80(int a1, char *a2, char *a3)
 // ----------------------------------------------------------------------------
 int sub_997C60(int a1, int a2, int a3, int a4, int a5, int a6, uint32_t *a7, char *a8, char *a9, int a10)
 {
+  (void)a2; (void)a3; (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a9; (void)a10;
   uint32_t *v10;
-  int v11;
   int *v12;
   int v13;
-  void (*v14)(int *, int, char **, uint32_t **);
+  void (*v14)(int *, int, void *, uint32_t **);
   char *v15;
   int v16;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
   uint32_t **v33;
   int v34;
+  uint32_t *rootNode;
+  struct {
+    char *begin;
+    char *end;
+    int cap;
+  } vec = { nullptr, nullptr, 0 };
 
-  v10 = (uint32_t *)G4_VCALL<int>(a1, 168, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32);
-  a8 = nullptr;
-  a9 = nullptr;
-  a10 = 0;
-  v12 = *(int **)(sub_B97E00(v11) + 16);
+  v10 = (uint32_t *)G4_VCALL<int>(a1, 168);
+  v12 = *(int **)(sub_B97E00(0) + 16);
   v13 = *v12;
-  a7 = v10;
-  v14 = *(void (**)(int *, int, char **, uint32_t **))(v13 + 36);
+  rootNode = v10;
+  v14 = *(void (**)(int *, int, void *, uint32_t **))(v13 + 36);
   if ( v10 != nullptr )
     __sync_add_and_fetch((uint32_t *)((char *)v10 + *(uint32_t *)(*v10 - 16) + 4), 1u);
-  v14(v12, 1298489700, &a8, &a7);
-  sub_5EDFE0(&a7);
-  v15 = a9;
-  v16 = (int)(uintptr_t)(a8);
+  v14(v12, 1298489700, &vec, &rootNode);
+  sub_5EDFE0(&rootNode);
+  v15 = vec.end;
+  v16 = (int)(uintptr_t)(vec.begin);
   v34 = 0;
-  if ( (unsigned int)(a9 - a8) >> 2 != 0 )
-    v34 = *(uint32_t *)a8;
-  if ( a8 != a9 )
+  if ( (unsigned int)(vec.end - vec.begin) >> 2 != 0 )
+    v34 = *(uint32_t *)vec.begin;
+  if ( vec.begin != vec.end )
   {
     do
     {
@@ -36281,7 +36269,7 @@ int sub_997C60(int a1, int a2, int a3, int a4, int a5, int a6, uint32_t *a7, cha
       sub_5EDFE0(v33);
     }
     while ( v15 != (char *)v16 );
-    v16 = (int)(uintptr_t)(a8);
+    v16 = (int)(uintptr_t)(vec.begin);
   }
   if ( v16 != 0 )
     gll_operator_delete_arr(v16);
@@ -36294,51 +36282,39 @@ int sub_997C60(int a1, int a2, int a3, int a4, int a5, int a6, uint32_t *a7, cha
 // ----------------------------------------------------------------------------
 int sub_997D40(int a1, char *a2, int a3, int a4, int a5, int a6, uint32_t *a7, glitch::collada::CModularSkinnedMeshSceneNode::Self **a8, glitch::collada::CModularSkinnedMeshSceneNode::Self **a9, int a10)
 {
+  (void)a3; (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a9; (void)a10;
   uint32_t *v10;
-  int v11;
   int *v12;
   int v13;
-  void (*v14)(int *, int, glitch::collada::CModularSkinnedMeshSceneNode::Self ***, uint32_t **);
+  void (*v14)(int *, int, void *, uint32_t **);
   glitch::collada::CModularSkinnedMeshSceneNode::Self *v15;
   int v16;
   int result;
   int CategoryId;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
   uint32_t **v34;
   glitch::collada::CModularSkinnedMeshSceneNode::Self **v35;
+  uint32_t *rootNode;
+  struct {
+    glitch::collada::CModularSkinnedMeshSceneNode::Self **begin;
+    glitch::collada::CModularSkinnedMeshSceneNode::Self **end;
+    int cap;
+  } vec = { nullptr, nullptr, 0 };
 
-  v10 = (uint32_t *)G4_VCALL<int>(a1, 168, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33);
-  a8 = nullptr;
-  a9 = nullptr;
-  a10 = 0;
-  v12 = *(int **)(sub_B97E00(v11) + 16);
+  v10 = (uint32_t *)G4_VCALL<int>(a1, 168);
+  v12 = *(int **)(sub_B97E00(0) + 16);
   v13 = *v12;
-  a7 = v10;
-  v14 = *(void (**)(int *, int, glitch::collada::CModularSkinnedMeshSceneNode::Self ***, uint32_t **))(v13 + 36);
+  rootNode = v10;
+  v14 = *(void (**)(int *, int, void *, uint32_t **))(v13 + 36);
   if ( v10 != nullptr )
     __sync_add_and_fetch((uint32_t *)((char *)v10 + *(uint32_t *)(*v10 - 16) + 4), 1u);
-  v14(v12, 1298489700, &a8, &a7);
+  v14(v12, 1298489700, &vec, &rootNode);
   v15 = nullptr;
-  sub_5EDFE0(&a7);
-  v16 = (int)(uintptr_t)(a8);
-  v35 = a9;
-  if ( (unsigned int)((char *)a9 - (char *)a8) >> 2 != 0 )
-    v15 = *a8;
-  if ( a8 != a9 )
+  sub_5EDFE0(&rootNode);
+  v16 = (int)(uintptr_t)(vec.begin);
+  v35 = vec.end;
+  if ( (unsigned int)((char *)vec.end - (char *)vec.begin) >> 2 != 0 )
+    v15 = *vec.begin;
+  if ( vec.begin != vec.end )
   {
     do
     {
@@ -36347,7 +36323,7 @@ int sub_997D40(int a1, char *a2, int a3, int a4, int a5, int a6, uint32_t *a7, g
       sub_5EDFE0(v34);
     }
     while ( v35 != (glitch::collada::CModularSkinnedMeshSceneNode::Self **)v16 );
-    v16 = (int)(uintptr_t)(a8);
+    v16 = (int)(uintptr_t)(vec.begin);
   }
   if ( v16 != 0 )
     gll_operator_delete_arr(v16);
@@ -36366,50 +36342,38 @@ int sub_997D40(int a1, char *a2, int a3, int a4, int a5, int a6, uint32_t *a7, g
 // ----------------------------------------------------------------------------
 int sub_997E40(int a1, int a2, int a3, int a4, int a5, int a6, uint32_t *a7, glitch::collada::CModularSkinnedMeshSceneNode::Self **a8, glitch::collada::CModularSkinnedMeshSceneNode::Self **a9, int a10)
 {
+  (void)a2; (void)a3; (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a9; (void)a10;
   uint32_t *v10;
-  int v11;
   int *v12;
   int v13;
-  void (*v14)(int *, int, glitch::collada::CModularSkinnedMeshSceneNode::Self ***, uint32_t **);
+  void (*v14)(int *, int, void *, uint32_t **);
   glitch::collada::CModularSkinnedMeshSceneNode::Self **v15;
   int v16;
   int result;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
   uint32_t **v33;
   glitch::collada::CModularSkinnedMeshSceneNode::Self *v34;
+  uint32_t *rootNode;
+  struct {
+    glitch::collada::CModularSkinnedMeshSceneNode::Self **begin;
+    glitch::collada::CModularSkinnedMeshSceneNode::Self **end;
+    int cap;
+  } vec = { nullptr, nullptr, 0 };
 
-  v10 = (uint32_t *)G4_VCALL<int>(a1, 168, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32);
-  a8 = nullptr;
-  a9 = nullptr;
-  a10 = 0;
-  v12 = *(int **)(sub_B97E00(v11) + 16);
+  v10 = (uint32_t *)G4_VCALL<int>(a1, 168);
+  v12 = *(int **)(sub_B97E00(0) + 16);
   v13 = *v12;
-  a7 = v10;
-  v14 = *(void (**)(int *, int, glitch::collada::CModularSkinnedMeshSceneNode::Self ***, uint32_t **))(v13 + 36);
+  rootNode = v10;
+  v14 = *(void (**)(int *, int, void *, uint32_t **))(v13 + 36);
   if ( v10 != nullptr )
     __sync_add_and_fetch((uint32_t *)((char *)v10 + *(uint32_t *)(*v10 - 16) + 4), 1u);
-  v14(v12, 1298489700, &a8, &a7);
-  sub_5EDFE0(&a7);
-  v15 = a9;
-  v16 = (int)(uintptr_t)(a8);
+  v14(v12, 1298489700, &vec, &rootNode);
+  sub_5EDFE0(&rootNode);
+  v15 = vec.end;
+  v16 = (int)(uintptr_t)(vec.begin);
   v34 = nullptr;
-  if ( (unsigned int)((char *)a9 - (char *)a8) >> 2 != 0 )
-    v34 = *a8;
-  if ( a8 != a9 )
+  if ( (unsigned int)((char *)vec.end - (char *)vec.begin) >> 2 != 0 )
+    v34 = *vec.begin;
+  if ( vec.begin != vec.end )
   {
     do
     {
@@ -36418,7 +36382,7 @@ int sub_997E40(int a1, int a2, int a3, int a4, int a5, int a6, uint32_t *a7, gli
       sub_5EDFE0(v33);
     }
     while ( v15 != (glitch::collada::CModularSkinnedMeshSceneNode::Self **)v16 );
-    v16 = (int)(uintptr_t)(a8);
+    v16 = (int)(uintptr_t)(vec.begin);
   }
   if ( v16 != 0 )
     gll_operator_delete_arr(v16);
