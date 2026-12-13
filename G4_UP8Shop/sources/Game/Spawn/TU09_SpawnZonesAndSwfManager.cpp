@@ -10729,7 +10729,8 @@ void sub_723270(int a1)
       }
       else
       {
-        sub_A441F0(v21);
+        int v_slot = *((int *)v16 + 10);
+        sub_A441F0((int)(uintptr_t)(v21), (char *)"%d", v_slot != 0 ? v_slot : 1);
         v4 = (char *)sub_A449D0(12596);
         g4_std::string::construct_from_cstr((int)(uintptr_t)(&s), v4, (int)(uintptr_t)(&v17));
         g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "^n", (int)(uintptr_t)(&v17) + 1);
