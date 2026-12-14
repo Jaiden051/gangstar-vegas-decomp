@@ -8183,6 +8183,7 @@ uint32_t * sub_10C6AB0(int a1, float **a2, char a3, uint32_t *a4, float *a5, uin
   _g4_t_v105 &v105 = *reinterpret_cast<_g4_t_v105 *>(_g4_sf + 176u);
 
   v104 = &a3;
+  v88 = (int)(uintptr_t)a2;
   v7 = a4;
   v91 = a5;
   v85 = a6;
