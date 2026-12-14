@@ -69591,7 +69591,7 @@ LABEL_12:
       v15 = *(uint32_t *)(v12 + 43);
       v165[11] = v12 + 47;
       v104 = v15 + v12 + 47;
-      *(uint8_t *)(a1 + 4) = v141 & G4_VCALL<int>(v121, 24, v165);
+      *(uint8_t *)(a1 + 4) = v141 & G4_VCALL<int>(v121, 24, v165, v104, v165[8] + v104, v165[9], 0);
       if ( v12 != 0 )
         opDeleteArray((void *)v12);
       continue;
@@ -70005,7 +70005,7 @@ LABEL_62:
     }
     (*(void (**)(uint32_t, int, uint32_t))(**(uint32_t **)(a1 + 16) + 24))(*(uint32_t *)(a1 + 16), v129, 0);
     v104 = v131;
-    (*(void (**)(uint32_t, int))(**(uint32_t **)(a1 + 16) + 12))(*(uint32_t *)(a1 + 16), a2);
+    (*(void (**)(uint32_t, int, size_t))(**(uint32_t **)(a1 + 16) + 12))(*(uint32_t *)(a1 + 16), a2, v131);
     v55 = v157;
     if ( v157 == v158 )
       goto LABEL_78;
@@ -70041,13 +70041,13 @@ LABEL_62:
         v156 = *(uint32_t *)(v59 + 43);
         v165[11] = v59 + 47;
         v104 = v156 + v59 + 47;
-        if ( (*(uint8_t (**)(uint32_t, uint32_t *))(*(uint32_t *)v63 + 24))(*(uint32_t *)(a1 + 20), v165) != 0 )
+        if ( (*(uint8_t (**)(uint32_t, uint32_t *, uint32_t, uint32_t, uint32_t, int))(*(uint32_t *)v63 + 24))(*(uint32_t *)(a1 + 20), v165, v104, v165[8] + v104, v165[9], 0) != 0 )
         {
           v56 = (unsigned int)(uintptr_t)(v55[1]);
           if ( v56 > 1 )
           {
             v104 = v56 - 1;
-            (*(void (**)(uint32_t, void *))(**(uint32_t **)(a1 + 20) + 28))(*(uint32_t *)(a1 + 20), *v55);
+            (*(void (**)(uint32_t, void *, unsigned int))(**(uint32_t **)(a1 + 20) + 28))(*(uint32_t *)(a1 + 20), *v55, v56 - 1);
           }
           goto LABEL_67;
         }
