@@ -630,7 +630,7 @@ extern char g4sym_d5cb40[] __asm__("_ZN6glitch7collada21CSceneNodeAnimatorSet22a
 extern char g4sym_d5d2f0[] __asm__("_ZN6glitch7collada21CSceneNodeAnimatorSet30prepareAnimationHandlingValuesEPPiPvji");
 extern char g4sym_d5d5a0[] __asm__("_ZN6glitch7collada21CSceneNodeAnimatorSet28applyAnimationHandlingValuesEPNS0_18ISceneNodeAnimator4SelfEPvPPVi");
 #define G4C_d3f740 ((int32_t (*)(int32_t *, float))((void *)g4sym_d3f740))
-#define G4C_d41960 ((uint32_t (*)(float *, uint32_t))((void *)g4sym_d41960))
+#define G4C_d41960 ((uint8_t (*)(uint32_t *, int32_t *, float, float *, int32_t))((void *)g4sym_d41960))
 #define G4C_d434a0 ((int32_t (*)(int32_t, uint32_t *, char))((void *)g4sym_d434a0))
 #define G4C_d460d0 ((void (*)(void *))((void *)g4sym_d460d0))
 #define G4C_d54fe0 ((int32_t (*)(void *, void *))((void *)g4sym_d54fe0))
@@ -16099,7 +16099,7 @@ LABEL_22:
       LODWORD(v82[3]) = v62;
       v23 = (_DWORD *)a1[11];
       LODWORD(v82[4]) = v92;
-      if ( ((unsigned __int8)G4C_d41960(v82, *v23) & v58) == 0 )
+      if ( ((unsigned __int8)G4C_d41960((uint32_t *)&v82[2], &v81, v60, v82, *v23) & v58) == 0 )
       {
         *(_DWORD *)a1[11] = 0;
 LABEL_42:
