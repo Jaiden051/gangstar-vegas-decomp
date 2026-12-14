@@ -657,9 +657,8 @@ int sub_715450(int a1, int a2)
     v3 = *(uint32_t *)(a1 + 36);
     if ( v3 != 0 )
     {
-      v4 = *(void (**)(int))(*(uint32_t *)v3 + 184);
       (*(void (**)(uint8_t *, int))(*(uint32_t *)a2 + 52))(v5, a2);
-      v4(v3);
+      (*(void (**)(int, uint8_t *))(*(uint32_t *)v3 + 184))(v3, v5);
       return G4_VCALL<int>(v3, 76, 1);
     }
   }
