@@ -8514,11 +8514,11 @@ int glitch::video::IVideoDriver::createRenderTarget(int a1, int a2, int a3, int 
 // ----------------------------------------------------------------------------
 int glitch::video::IVideoDriver::createMultipleRenderTarget(int a1, int a2, int a3)
 {
-  void (*v3)(int);
+  void (*v3)(int, int, int);
 
-  v3 = *(void (**)(int))(*(uint32_t *)a2 + 108);
-  glitch::video::IVideoDriver::validateAntiAliasSetting(a2, a3);
-  v3(a1);
+  v3 = *(void (**)(int, int, int))(*(uint32_t *)a2 + 108);
+  int aa = glitch::video::IVideoDriver::validateAntiAliasSetting(a2, a3);
+  v3(a1, a2, aa);
   return a1;
 }
 
