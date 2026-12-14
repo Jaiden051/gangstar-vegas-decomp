@@ -69590,8 +69590,10 @@ LABEL_12:
       BYTE2(v165[10]) = *(uint8_t *)(v12 + 42);
       v15 = *(uint32_t *)(v12 + 43);
       v165[11] = v12 + 47;
-      v104 = v15 + v12 + 47;
-      *(uint8_t *)(a1 + 4) = v141 & G4_VCALL<int>(v121, 24, v165, v104, v165[8] + v104, v165[9], 0);
+      {
+        uint32_t vtxPtr = (uint32_t)(v15 + v12 + 47);
+        *(uint8_t *)(a1 + 4) = v141 & G4_VCALL<int>(v121, 24, v165, vtxPtr, v165[8] + vtxPtr, v165[9], 0);
+      }
       if ( v12 != 0 )
         opDeleteArray((void *)v12);
       continue;
@@ -70040,8 +70042,8 @@ LABEL_62:
         BYTE2(v165[10]) = *(uint8_t *)(v59 + 42);
         v156 = *(uint32_t *)(v59 + 43);
         v165[11] = v59 + 47;
-        v104 = v156 + v59 + 47;
-        if ( (*(uint8_t (**)(uint32_t, uint32_t *, uint32_t, uint32_t, uint32_t, int))(*(uint32_t *)v63 + 24))(*(uint32_t *)(a1 + 20), v165, v104, v165[8] + v104, v165[9], 0) != 0 )
+        uint32_t vtxPtr2 = (uint32_t)(v156 + v59 + 47);
+        if ( (*(uint8_t (**)(uint32_t, uint32_t *, uint32_t, uint32_t, uint32_t, int))(*(uint32_t *)v63 + 24))(*(uint32_t *)(a1 + 20), v165, vtxPtr2, v165[8] + vtxPtr2, v165[9], 0) != 0 )
         {
           v56 = (unsigned int)(uintptr_t)(v55[1]);
           if ( v56 > 1 )
