@@ -90163,7 +90163,7 @@ LABEL_2:
               if ( v99[0][7] != 0 )
               {
                 *(uint32_t *)(a1 + 680) += a2[8];
-                sub_BBF380(v25, *a2, a1, a2[11], 0);
+                sub_BBF380(__m128i{}, __m128i{}, (int)(uintptr_t)v25, *a2, (unsigned int)a1, a2[11], 0);
                 v96 = v99[0][7];
                 v34 = *(uint32_t *)(*(uint32_t *)(a1 + 352) + 24 * *(uint32_t *)v85 + 4);
                 v107 = nullptr;
@@ -90483,7 +90483,7 @@ LABEL_52:
         }
         else
         {
-          sub_BBF380(v19, *a2, a1, a2[11], 0);
+          sub_BBF380(__m128i{}, __m128i{}, (int)(uintptr_t)v19, *a2, (unsigned int)a1, a2[11], 0);
           v99[0][3] = 0;
           sub_616B30(a1 + 17, (unsigned int **)(v85 + 28), a2, v99);
           sub_6157B0((glf::SpinLock::Self *)(a1 + 20), (uint32_t **)(a1 + 52), a2, v99);
