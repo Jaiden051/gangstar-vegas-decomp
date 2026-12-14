@@ -19015,12 +19015,12 @@ int glitch::collada::IParametricController::getWidth(glitch::collada::IParametri
 char *glitch::collada::CSkinnedMeshSceneNode::getAbsoluteTransformation(
         glitch::collada::CSkinnedMeshSceneNode *self)
 {
-  void (*v1)(uint32_t *);
+  uint32_t *mesh = *((uint32_t **)self + 66);
+  void (*v1)(uint32_t *, uint32_t *, int) = *(void (**)(uint32_t *, uint32_t *, int))(*mesh + 116);
   uint32_t v3[19];
 
-  v1 = *(void (**)(uint32_t *))(**((uint32_t **)self + 66) + 116);
-  glitch::scene::ISceneNode::getAbsoluteTransformation((glitch::scene::ISceneNode::Self *)self);
-  v1(v3);
+  int absTf = (int)(uintptr_t)glitch::scene::ISceneNode::getAbsoluteTransformation((glitch::scene::ISceneNode::Self *)self);
+  v1(v3, mesh, absTf);
   std::memcpy((char *)self + 276, v3, 64);
   return (char *)self + 276;
 }
