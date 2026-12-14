@@ -2537,8 +2537,8 @@ glitch::collada::ps::CParticleSystem::Self *glitch::collada::ps::CParticleSystem
   glitch::collada::ps::CParticleSystemRenderDataModel::Construct(
     (glitch::collada::ps::CParticleSystemRenderDataModel::Self *)((char *)self + 468),
     a2 + 15);
-  glitch::collada::ps::CParticleSystemForcesModel::CParticleSystemForcesModel(
-    (glitch::collada::ps::CParticleSystem::Self *)((char *)self + 616),
+  glitch::collada::ps::CParticleSystemForcesModel::Construct(
+    (glitch::collada::ps::CParticleSystemForcesModel::Self *)((char *)self + 616),
     a2 + 17);
   v2 = *a2;
   *(uint32_t *)self = *a2;
@@ -2590,8 +2590,8 @@ void (**glitch::collada::ps::CParticleSystem::Construct(
   glitch::collada::ps::CParticleSystemRenderDataModel::Construct(
     (glitch::collada::ps::CParticleSystemRenderDataModel::Self *)((char *)self + 468),
     (int *)((uint32_t)(uintptr_t)&off_20701DC));
-  glitch::collada::ps::CParticleSystemForcesModel::CParticleSystemForcesModel(
-    (glitch::collada::ps::CParticleSystem::Self *)((char *)self + 616),
+  glitch::collada::ps::CParticleSystemForcesModel::Construct(
+    (glitch::collada::ps::CParticleSystemForcesModel::Self *)((char *)self + 616),
     (int *)((uint32_t)(uintptr_t)&off_20701E4));
   *((uint32_t *)self + 159) = 0;
   *((uint8_t *)self + 640) = 0;
