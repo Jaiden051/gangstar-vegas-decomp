@@ -4849,11 +4849,11 @@ int sub_5AC7B0(int a1, uint32_t *a2)
     v7 = *(uint32_t *)(a2[2] + 16);
     _mm_mfence();
     if ( (v7 & 0x3FFFFFFF) == 0 )
-      sub_5AC7B0();
+      sub_5AC7B0(a1, (uint32_t *)a2[2]);
     v8 = *(uint32_t *)(a2[3] + 16);
     _mm_mfence();
     if ( (v8 & 0x3FFFFFFF) == 0 )
-      sub_5AC7B0();
+      sub_5AC7B0(a1, (uint32_t *)a2[3]);
   }
   if ( byte_20D53CC == 0 )
   {
