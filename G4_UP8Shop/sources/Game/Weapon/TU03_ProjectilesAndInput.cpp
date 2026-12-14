@@ -69914,7 +69914,7 @@ LABEL_117:
               *(v40 - 2) = (void *)(v42 + 4);
             }
             v122 = (unsigned int)(uintptr_t)(v32);
-            LOBYTE(v131) = v150 + v146 - v129;
+            v131 = v150 + v146 - v129;
           }
 LABEL_53:
           v151 = 0;
