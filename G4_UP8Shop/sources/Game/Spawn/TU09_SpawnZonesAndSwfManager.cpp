@@ -24600,7 +24600,8 @@ char * sub_738620(int a1)
   _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 104u);
 
   v37[3] = (uint32_t)(uintptr_t)(&a1);
-  result = (char *)G4_VCALL<int>(a1, 168, v16, v17, v18, v19, v20, v21, v22, obj, v29, v32, a1, v34[0], v34[1], v34[2], v34[3], v35[0], v35[1], v36, v37[0], v37[1], v37[2]);
+  v33 = (uint32_t *)(uintptr_t)a1;
+  result = (char *)G4_VCALL<int>(a1, 168);
   v2 = result;
   if ( result != nullptr )
   {
