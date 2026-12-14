@@ -33657,7 +33657,7 @@ int sub_748000(int a1, int a2, int a3, char a4)
     sub_776540(v38, v78, v45);
     sub_59CE50((int)(uintptr_t)(v78));
     gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v45);
-    sub_8F7500(&v43);
+    sub_8F7500((unsigned int *)&v43, v40);
     v11 = v43;
     if ( *((uint32_t *)v43 - 3) == 0 )
     {
