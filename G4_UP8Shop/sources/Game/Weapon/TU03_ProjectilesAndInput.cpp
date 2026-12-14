@@ -91539,7 +91539,7 @@ int sub_61B4E0(int a1, int a2, uint32_t *a3, int a4)
         v15 = (int *)((char *)v15 + 50 * v8);
       }
       v19 = *v15;
-      sub_BBFC80(v17 + 16 * (v16 + 2) + 4, v16, *(uint32_t *)(a1 + 148), v15 + 1, 0);
+      sub_BBFC80(__m128i{}, __m128i{}, (int *)(uintptr_t)(v17 + 16 * (v16 + 2) + 4), (int16_t)v16, (int)*(uint32_t *)(a1 + 148), (unsigned int)(uintptr_t)(v15 + 1), 0);
       ++v16;
       v5 = (unsigned int *)((char *)v15 + v19 + 4);
     }
