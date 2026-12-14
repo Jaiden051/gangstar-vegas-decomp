@@ -46029,7 +46029,7 @@ char sub_5E5A90(int a1, int a2)
   }
   if ( (*(uint8_t *)(a1 + 368) & 4) != 0 )
   {
-    sub_61DA30(a1);
+    sub_61DA30(__m128d{}, a1);
     *(uint8_t *)(a1 + 368) &= ~4u;
   }
   glitch::video::IVideoDriver::setTransform(*(uint32_t *)(a1 + 288), 2, a1 + 16, 0);
