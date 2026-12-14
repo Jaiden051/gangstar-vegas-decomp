@@ -1915,6 +1915,11 @@ int * sub_C0F250()
 // Function: nullsub_521  (binary VA: 0xc0f278)
 // Original: nullsub_521
 // ----------------------------------------------------------------------------
+extern "C" char *g4_sub_C0ECC0_vslot(int a3)
+{
+  return sub_C0ECC0(0, 0.0L, a3);
+}
+
 void nullsub_521()
 {
   ;
