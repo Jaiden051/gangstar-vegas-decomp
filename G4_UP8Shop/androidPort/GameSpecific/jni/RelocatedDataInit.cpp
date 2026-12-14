@@ -6575,6 +6575,7 @@ extern "C" {
   void g4_relfn_15413(void) __asm__("_ZN6g4_std47basic_stringbuf_char_char_traits_char_SA_69cbb09pbackfailEPNSt6__ndk115basic_stringbufIcNS1_11char_traitsIcEEN6glitch4core10SAllocatorIcLy0EEEEEi");
   void g4_relfn_15414(void) __asm__("_ZN6g4_std47basic_stringbuf_char_char_traits_char_SA_69cbb09showmanycEPNSt6__ndk115basic_stringbufIcNS1_11char_traitsIcEEN6glitch4core10SAllocatorIcLy0EEEEE");
   void g4_relfn_15415(void) __asm__("_ZN6g4_std47basic_stringbuf_char_char_traits_char_SA_69cbb09underflowEPNSt6__ndk115basic_stringbufIcNS1_11char_traitsIcEEN6glitch4core10SAllocatorIcLy0EEEEE");
+  int g4_stringbuf_salloc_overflow_654050(uint32_t *self, int a2);
   void g4_relfn_15416(void) __asm__("_ZN6g4_std6string7DestroyEPj");
   void g4_relfn_15417(void) __asm__("_ZN6g4_std8bad_cast17Destroy_ea1950750EPSt8bad_cast");
   void g4_relfn_15418(void) __asm__("_ZN6g4_std8bad_cast4whatEv");
@@ -31547,6 +31548,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x653db0u, reinterpret_cast<const void *>(&g4_relfn_15410) },
   { 0x653e30u, reinterpret_cast<const void *>(&g4_relfn_15409) },
   { 0x653ea0u, reinterpret_cast<const void *>(&g4_relfn_15397) },
+  { 0x654050u, reinterpret_cast<const void *>(&g4_stringbuf_salloc_overflow_654050) },
   { 0x654ce0u, reinterpret_cast<const void *>(&g4_relfn_20985) },
   { 0x655090u, reinterpret_cast<const void *>(&g4_relfn_20986) },
   { 0x6550f0u, reinterpret_cast<const void *>(&g4_relfn_20987) },

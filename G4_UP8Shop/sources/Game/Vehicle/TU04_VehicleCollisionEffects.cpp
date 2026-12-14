@@ -35713,6 +35713,134 @@ void g4_std::basic_stringbuf_char_char_traits_char_SA_69cbb0::Destroy_ea653e30(s
 }
 
 // ----------------------------------------------------------------------------
+// Function: g4_std::basic_stringbuf_char_char_traits_char_SA_69cbb0::overflow  (binary VA: 0x654050)
+// Original: std::basic_stringbuf<char,std::char_traits<char>,glitch::core::SAllocator<char,(glitch::memory::E_MEMORY_HINT)0>>::overflow
+// ----------------------------------------------------------------------------
+extern "C" int g4_stringbuf_salloc_overflow_654050(uint32_t *self, int a2)
+{
+  if ( (*((uint8_t *)self + 32) & 0x10) == 0 )
+    return -1;
+  if ( a2 == -1 )
+    return 0;
+  int v2 = *(int *)(self[9] - 8);
+  char *v3 = (char *)self[5];
+  if ( (uintptr_t)v3 < (uintptr_t)self[6] )
+  {
+    *v3 = (char)a2;
+    self[5] = (uint32_t)(uintptr_t)(v3 + 1);
+    return a2;
+  }
+  if ( v2 == 1073741820 )
+    return -1;
+  unsigned int v4 = (unsigned int)(2 * v2);
+  if ( v4 <= 0x1FFu )
+    v4 = 512u;
+  else if ( v4 > 0x3FFFFFFCu )
+    v4 = 1073741820u;
+  uint32_t v30 = (uint32_t)(uintptr_t)byte_20D3E78;
+  char *v5 = (char *)byte_20D3E78;
+  if ( v4 != *(uint32_t *)unk_20D3E70 || *(int32_t *)unk_20D3E74 > 0 )
+  {
+    sub_621C60(&v30, v4);
+    v5 = (char *)(uintptr_t)v30;
+  }
+  char *v6 = (char *)(uintptr_t)self[4];
+  if ( v6 != nullptr )
+  {
+    unsigned int v7 = (unsigned int)((uintptr_t)self[6] - (uintptr_t)v6);
+    int v29 = *((int *)v5 - 3);
+    if ( v7 > 0x3FFFFFFCu )
+      sub_1900180((char *)"basic_string::assign");
+    if ( v6 < v5 || v6 > v5 + v29 || *((int *)v5 - 1) > 0 )
+    {
+      sub_621DC0((int *)&v30, v29, (int)v7);
+      v5 = (char *)(uintptr_t)v30;
+      if ( v7 != 0 )
+      {
+        if ( v7 == 1 )
+          *v5 = *v6;
+        else
+          memcpy(v5, v6, v7);
+      }
+    }
+    else
+    {
+      if ( v7 != 1 )
+      {
+        if ( v6 != v5 )
+          memmove(v5, v6, v7);
+      }
+      else
+      {
+        *v5 = *v6;
+      }
+      if ( v5 - 12 != (char *)&unk_20D3E6C )
+      {
+        *((int *)v5 - 1) = 0;
+        *((int *)v5 - 3) = (int)v7;
+        v5[v7] = 0;
+      }
+    }
+  }
+  int v8 = *((int *)v5 - 3);
+  int v9 = v8 + 1;
+  if ( (unsigned int)v9 > *((uint32_t *)v5 - 2) || *((int *)v5 - 1) > 0 )
+  {
+    sub_621C60(&v30, (unsigned int)v9);
+    v5 = (char *)(uintptr_t)v30;
+    v8 = *((int *)v5 - 3);
+  }
+  v5[v8] = (char)a2;
+  if ( v5 - 12 != (char *)&unk_20D3E6C )
+  {
+    *((int *)v5 - 1) = 0;
+    *((int *)v5 - 3) = v9;
+    v5[v9] = 0;
+  }
+  char *oldStr = (char *)(uintptr_t)self[9];
+  if ( *((int *)oldStr - 1) < 0 )
+    *((int *)oldStr - 1) = 0;
+  char *newStr = (char *)(uintptr_t)v30;
+  if ( *((int *)newStr - 1) < 0 )
+    *((int *)newStr - 1) = 0;
+  uintptr_t oldPbase = (uintptr_t)self[4];
+  uintptr_t oldGptr  = (uintptr_t)self[2];
+  uintptr_t oldEback = (uintptr_t)self[1];
+  uint32_t mode = self[8];
+  self[9] = (uint32_t)(uintptr_t)newStr;
+  bool isIn  = (mode & 8) != 0;
+  bool isOut = (mode & 0x10) != 0;
+  char *newEnd = newStr + *((int *)newStr - 3);
+  uint32_t newCap = *((uint32_t *)newStr - 2);
+  char *oldPptr = (char *)(uintptr_t)self[5];
+  if ( isIn )
+  {
+    self[1] = (uint32_t)(uintptr_t)newStr;
+    self[2] = (uint32_t)(uintptr_t)(newStr + (oldGptr - oldEback));
+    self[3] = (uint32_t)(uintptr_t)newEnd;
+  }
+  if ( isOut )
+  {
+    self[4] = (uint32_t)(uintptr_t)newStr;
+    self[6] = (uint32_t)(uintptr_t)(newStr + newCap);
+    self[5] = (uint32_t)(uintptr_t)(newStr + ((uintptr_t)oldPptr - oldPbase));
+    if ( !isIn )
+    {
+      self[1] = (uint32_t)(uintptr_t)newEnd;
+      self[2] = (uint32_t)(uintptr_t)newEnd;
+      self[3] = (uint32_t)(uintptr_t)newEnd;
+    }
+  }
+  if ( oldStr - 12 != (char *)&unk_20D3E6C
+    && __sync_fetch_and_add((volatile int32_t *)(oldStr - 4), 0xFFFFFFFF) <= 0 )
+  {
+    gll_operator_delete_arr((int)(uintptr_t)(oldStr - 12));
+  }
+  self[5] = self[5] + 1;
+  return a2;
+}
+
+// ----------------------------------------------------------------------------
 // Function: g4_std::vector_Gangstar_Handle_Player_f_a5db52::Destroy  (binary VA: 0x653ea0)
 // Original: std::vector<Gangstar::Handle<Player,false>,GameAllocator<Gangstar::Handle<Player,false>>>::~vector
 // ----------------------------------------------------------------------------

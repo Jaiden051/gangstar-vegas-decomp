@@ -12913,7 +12913,10 @@ volatile int32_t ** glitch::video::CGenericBaker::getBatchMaterial(volatile int3
     goto LABEL_8;
   }
   v34 = *(const char **)(*(uint32_t *)(v6 + 4) + 452);
-  glitch::video::CMaterialRendererManager::getUniqueName((glitch::video::CMaterialRendererManager::Self *)v55, v34);
+  glitch::video::CMaterialRendererManager::getUniqueName(
+    (glitch::video::CMaterialRendererManager::Self *)v55,
+    (glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::CMaterialRenderer::Self>, unsigned short, false, glitch::video::detail::materialrenderermanager::SProperties::Self, glitch::core::detail::sidedcollection::SValueTraits, 1> *)(uintptr_t)v34,
+    *(char **)(v6 + 8));
   v53 = v46;
   v10 = v34;
   v61 = *(glitch::video::CMaterialRenderer::Self **)(*v4 + 4);
