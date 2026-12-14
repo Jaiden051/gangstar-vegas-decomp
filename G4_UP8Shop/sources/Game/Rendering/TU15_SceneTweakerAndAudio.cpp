@@ -55110,7 +55110,7 @@ LABEL_3:
   v18 = 0;
   if ( *(uint32_t *)v15 != 0 )
   {
-    v18 = (*(int (**)(uint32_t, uint32_t))(**(uint32_t **)v15 + 240))(0, *(uint32_t *)v15);
+    v18 = G4_VCALL<int>(*(uint32_t *)v15, 240);
     v17 = *(uint32_t *)v15;
   }
   v19 = *((uint32_t *)v15 + 1);
