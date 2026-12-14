@@ -21497,7 +21497,7 @@ LABEL_12:
       176,
       "std::string GetClientID()",
       "clientID != \"\"");
-  sub_197B6E0(v28);
+  sub_197B6E0((int)(uintptr_t)v28, (int)(uintptr_t)&v26, (uint8_t **)v27);
   if ( v28[0] != 0 )
   {
     sub_1967C90((int)(uintptr_t)(&v31), &v29);
