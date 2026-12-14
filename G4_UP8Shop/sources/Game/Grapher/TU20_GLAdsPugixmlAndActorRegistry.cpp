@@ -37620,8 +37620,7 @@ LABEL_30:
         }
         v17 = *v38;
         v39 = nullptr;
-        obj = COERCE_FLOAT(&v39);
-        (*(void (**)(g4_cxa_guard_t *))(v17 + 64))(v38);
+        (*(void (**)(g4_cxa_guard_t *, uint32_t **, char, uint8_t))(v17 + 64))(v38, &v39, 0, 1);
         if ( v39 != nullptr )
         {
           v18 = (volatile int32_t *)((uint32_t *)((char *)v39 + *(uint32_t *)(*v39 - 16)));
