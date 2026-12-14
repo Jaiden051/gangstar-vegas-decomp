@@ -87548,8 +87548,9 @@ int sub_616BA0(glitch::core::interleaved_data_allocator::SInPlaceMetaDataPolicy:
     v47 = *(uint32_t *)(v40 + v10 + a2 * v9);
     glitch::core::interleaved_data_allocator::SInPlaceMetaDataPolicy::getFreeBlockInfo(
       (glitch::core::interleaved_data_allocator::SInPlaceMetaDataPolicy::Self *)&v51,
-      (unsigned int)(uintptr_t)(a1),
-      a2);
+      (uint32_t *)(uintptr_t)((unsigned int)(uintptr_t)(a1)),
+      (unsigned int)(uintptr_t)(a2),
+      (int)(uintptr_t)(v40));
     v25 = v52;
     v26 = *(uint32_t *)a8;
     v45 = *a9;
@@ -88175,8 +88176,9 @@ int sub_617770(glitch::core::interleaved_data_allocator::SInPlaceMetaDataPolicy:
     v47 = *(uint32_t *)(v40 + v10 + a2 * v9);
     glitch::core::interleaved_data_allocator::SInPlaceMetaDataPolicy::getFreeBlockInfo(
       (glitch::core::interleaved_data_allocator::SInPlaceMetaDataPolicy::Self *)&v51,
-      (unsigned int)(uintptr_t)(a1),
-      a2);
+      (uint32_t *)(uintptr_t)((unsigned int)(uintptr_t)(a1)),
+      (unsigned int)(uintptr_t)(a2),
+      (int)(uintptr_t)(v40));
     v25 = v52;
     v26 = *(uint32_t *)a8;
     v45 = *a9;
