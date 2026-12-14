@@ -932,7 +932,7 @@ LABEL_47:
           {
             v46 = (int *)v61;
 LABEL_104:
-            sub_C0D1C0(v46, &v69);
+            sub_C0D1C0((int *)&v65, 0, (int)(uintptr_t)v46, (const void **)&v69);
 LABEL_105:
             v57 = v65;
             goto LABEL_79;
@@ -960,7 +960,7 @@ LABEL_105:
           goto LABEL_79;
         if ( (int *)dword_20DE790 == v57 )
         {
-          sub_C0D1C0(v57, &v69);
+          sub_C0D1C0((int *)&v65, 0, (int)(uintptr_t)v57, (const void **)&v69);
           goto LABEL_105;
         }
         v42 = sub_19048E0(v57);
@@ -977,7 +977,7 @@ LABEL_105:
           v46 = v57;
           if ( v57[3] != 0 )
           {
-            sub_C0D1C0(v42, &v69);
+            sub_C0D1C0((int *)&v65, v42, v42, (const void **)&v69);
             v57 = v65;
             goto LABEL_79;
           }
@@ -999,17 +999,17 @@ LABEL_105:
         if ( v37 >= 0 )
         {
 LABEL_94:
-          sub_C0D2D0();
+          sub_C0D2D0((int)(uintptr_t)&v64, (const void **)&v69);
           v57 = v64;
           goto LABEL_79;
         }
         if ( *(uint32_t *)(v34 + 12) == 0 )
         {
-          sub_C0D1C0(v34, &v69);
+          sub_C0D1C0((int *)&v65, 0, v34, (const void **)&v69);
           goto LABEL_105;
         }
       }
-      sub_C0D1C0(v57, &v69);
+      sub_C0D1C0((int *)&v65, (int)(uintptr_t)v57, (int)(uintptr_t)v57, (const void **)&v69);
       v57 = v65;
 LABEL_79:
       g4_std::string::Destroy(v70);
