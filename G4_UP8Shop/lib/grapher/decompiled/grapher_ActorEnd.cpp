@@ -235,7 +235,7 @@ char * grapher::ActorEnd::Event(grapher::ActorEnd::Self *self, int a2, grapher::
   sub_837C70(v22, (int)(uintptr_t)(v3), Variable, v4, v12, v13, (int)(uintptr_t)(v22), v15, v17, v18, v19);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v23), "END_", (int)(uintptr_t)(&v20));
   g4_std::string::construct_copy(v21, v23);
-  g4_std::string::append_str(v21, v14);
+  g4_std::string::append_str(v21, v22);
   v6 = (void *)(v23[0] - 12);
   if ( (uint32_t *)(v23[0] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v23[0] - 4), 0xFFFFFFFF) <= 0 )
