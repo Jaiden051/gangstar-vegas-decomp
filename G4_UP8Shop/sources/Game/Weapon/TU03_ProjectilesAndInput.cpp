@@ -46060,7 +46060,7 @@ LABEL_51:
         Technique = glitch::video::CMaterial::getTechnique(v18);
         v20 = v27;
         if ( **(int **)(*(uint32_t *)(*((uint32_t *)v18 + 1) + 24) + 12 * Technique + 4) >= 0 )
-          sub_61E270(v35, i, v27);
+          sub_61E270(__m128d{}, v35, i, v27);
         if ( *(uint32_t *)(v38[2] + 136) != 0 )
           break;
         i = 0;
@@ -46211,7 +46211,7 @@ LABEL_18:
         {
           NextRenderedNode = *v7;
           if ( *v7 != 0 )
-            LOBYTE(NextRenderedNode) = sub_61E270(a1, a2, NextRenderedNode);
+            LOBYTE(NextRenderedNode) = sub_61E270(__m128d{}, a1, a2, NextRenderedNode);
         }
       }
     }
