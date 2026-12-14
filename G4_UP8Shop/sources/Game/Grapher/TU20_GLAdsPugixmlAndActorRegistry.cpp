@@ -59702,11 +59702,18 @@ unsigned int sub_BBFAD0(__m128i a1, __m128i a2, int *a3, int a4, unsigned int a5
   int v20;
   uint16_t v21;
   char v22;
-  int v23;
-  int v24;
-  int v25;
-  unsigned int v26;
-  unsigned int v27;
+  struct {
+    int v23;
+    int v24;
+    int v25;
+    unsigned int v26;
+    unsigned int v27;
+  } _g4_rdr = {};
+  int &v23 = _g4_rdr.v23;
+  int &v24 = _g4_rdr.v24;
+  int &v25 = _g4_rdr.v25;
+  unsigned int &v26 = _g4_rdr.v26;
+  unsigned int &v27 = _g4_rdr.v27;
   unsigned int v28;
   int v29;
   unsigned int v30;
