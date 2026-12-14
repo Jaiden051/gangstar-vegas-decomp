@@ -91482,7 +91482,7 @@ int sub_61B4E0(int a1, int a2, uint32_t *a3, int a4)
   *(uint32_t *)(a4 + 48) = v4;
   *(uint32_t *)(a4 + 4) = v4;
   v18 = a3[8];
-  sub_BBFAD0(a4 + 16, *(uint32_t *)(a1 + 148), a3 + 9, 0);
+  sub_BBFAD0(__m128i{}, __m128i{}, (int *)(uintptr_t)(a4 + 16), (int)*(uint32_t *)(a1 + 148), (unsigned int)(uintptr_t)(a3 + 9), 0);
   if ( *(uint32_t *)(a4 + 48) != 0 )
   {
     v5 = (uint32_t *)((char *)a3 + v18 + 36);
