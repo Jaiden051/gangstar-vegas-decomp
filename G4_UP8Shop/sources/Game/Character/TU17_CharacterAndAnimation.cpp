@@ -44811,7 +44811,7 @@ LABEL_59:
                                         *((uint32_t *)v2 + 3),
                                         v2 + 65);
                                       if ( *((uint32_t *)v2 + 4) != 6 )
-                                        (*(void (**)(uint32_t, uint32_t))(**((uint32_t **)v2 + 3) + 348))(
+                                        (*(void (**)(uint32_t, float))(**((uint32_t **)v2 + 3) + 348))(
                                           *((uint32_t *)v2 + 3),
                                           0.017453292f * v2[97]);
                                       glitch::scene::ISceneNode::updateAbsolutePosition(

@@ -41298,7 +41298,7 @@ void sub_7B5980(int a1, int a2)
           G4_VCALL<void>(v53, 340, 1184645120);
           v35 = (uint32_t **)v53;
           G4_VCALL<void>(v53, 344, v45 / v47);
-          ((void (*)(uint32_t **, uint32_t))(*v35)[87])(v35, (float)(v47 + v47) / v32);
+          ((void (*)(uint32_t **, float))(*v35)[87])(v35, (float)(v47 + v47) / v32);
           (*(void (**)(uint32_t *, uint32_t))(*v35[59] + 8))(v35[59], 0);
           v36 = sub_B97E00();
           glitch::video::IVideoDriver::clearBuffers(*(glitch::video::IVideoDriver::Self **)(v36 + 8), 6);
