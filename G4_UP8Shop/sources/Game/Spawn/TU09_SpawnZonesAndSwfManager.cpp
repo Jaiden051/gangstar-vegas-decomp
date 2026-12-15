@@ -53230,7 +53230,8 @@ LABEL_19:
   sub_5B82B0((int)(uintptr_t)(v11), (int)(uintptr_t)(&v53), 0, v46);
   v54 = (int)(uintptr_t)(&dword_213B814);
   v12 = (char *)sub_AC5E50(v10, *(uint32_t *)(dword_20D9ED0 + 68 * a1[26] + 36));
-  sub_AF1D00(v10, (int)(uintptr_t)(&v54), v12, v49);
+  extern int sub_AF1D00_var(uint32_t *a1, int a2, char *a3, ...);
+  sub_AF1D00_var(v10, (int)(uintptr_t)(&v54), v12, v49, (int)(uintptr_t)v47, (const char *)(uintptr_t)v53);
   sub_765480((int)(uintptr_t)(a1), (gameswf::Self **)&v54, *(uint32_t *)(dword_20D9ED0 + 68 * a1[26] + 32));
   v14 = sub_8F0680(v13);
   sub_8F3C20(v14, 36, 1);

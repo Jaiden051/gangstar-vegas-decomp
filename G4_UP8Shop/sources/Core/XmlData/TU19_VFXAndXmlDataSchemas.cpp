@@ -1,4 +1,5 @@
 #include "TU19_VFXAndXmlDataSchemas.h"
+#include <cstdarg>
 
 // recovered from x86 (sources/Recovered)
 extern "C" {
@@ -43786,7 +43787,7 @@ int sub_AF1C80(uint32_t *a1)
 // Function: sub_AF1D00  (binary VA: 0xaf1d00)
 // Original: sub_AF1D00
 // ----------------------------------------------------------------------------
-int sub_AF1D00(uint32_t *a1, int a2, char *a3, int a4)
+static int sub_AF1D00_v(uint32_t *a1, int a2, char *a3, va_list ap)
 {
   const char *v5;
   int v6;
@@ -44364,7 +44365,7 @@ int sub_AF1D00(uint32_t *a1, int a2, char *a3, int a4)
   v152 = a1;
   v149 = a2;
   v174 = a3;
-  v160 = (const char **)&a4;
+  v160 = nullptr;
   if ( a3 == nullptr || *a3 == 0 )
     return 0;
   v143 = (char *)sub_AC5E50(a1, 21068);
@@ -44747,13 +44748,13 @@ LABEL_78:
                     v125 = v87;
                     goto LABEL_232;
                   case '$':
-                    v108 = v160;
                     v89 = 0;
-                    v160 += 2;
                     v90 = 1;
-                    v109 = (char *)*v108;
-                    v159 = v108[1];
-                    v110 = **v108;
+                    v109 = va_arg(ap, char *);
+                    v159 = va_arg(ap, const char *);
+                    if ( !v109 )
+                      break;
+                    v110 = *v109;
                     if ( v110 == 0 )
                       break;
                     p_s = &s;
@@ -44792,11 +44793,12 @@ LABEL_271:
                           if ( *v112 == 0 )
                           {
                             v137 = p_s;
-                            v142 = (char *)*v160;
-                            v120 = strlen(*v160);
+                            v142 = va_arg(ap, char *);
+                            if ( !v142 )
+                              v142 = (char *)"";
+                            v120 = strlen(v142);
                             g4_std::string::append(v149, v142, v120);
                             p_s = v137;
-                            ++v160;
                             v165 = 1;
                           }
                         }
@@ -44826,22 +44828,25 @@ LABEL_271:
                     switch ( v88 )
                     {
                       case 'd':
-                        v182 = (int)(uintptr_t)(*v160++);
+                        v182 = va_arg(ap, int);
                         break;
                       case 'k':
-                        v122 = *v160;
-                        v123 = (int)((uint64_t)(274877907LL * (int)(uintptr_t)(*v160)) >> 32) >> 6;
-LABEL_302:
-                        ++v160;
-                        v182 = v123 - ((int)(uintptr_t)(v122) >> 31);
+                      {
+                        int _g4_v = va_arg(ap, int);
+                        v123 = (int)((uint64_t)(274877907LL * _g4_v) >> 32) >> 6;
+                        v182 = v123 - (_g4_v >> 31);
                         break;
+                      }
                       case 'p':
-                        v182 = 100 * (uint32_t)(uintptr_t)(*v160++);
+                        v182 = 100 * va_arg(ap, uint32_t);
                         break;
                       case 'v':
-                        v122 = *v160;
-                        v123 = (int)((uint64_t)(1717986919LL * (int)(uintptr_t)(*v160)) >> 32) >> 1;
-                        goto LABEL_302;
+                      {
+                        int _g4_v = va_arg(ap, int);
+                        v123 = (int)((uint64_t)(1717986919LL * _g4_v) >> 32) >> 1;
+                        v182 = v123 - (_g4_v >> 31);
+                        break;
+                      }
                       default:
                         break;
                     }
@@ -44889,23 +44894,19 @@ LABEL_232:
                     {
                       case 'o':
                       case 'f':
-                        v96 = *(double *)v160;
+                        v96 = va_arg(ap, double);
                         v173 = v96;
-                        v160 += 2;
                         break;
                       case 'g':
-                        v121 = *(double *)v160;
-                        v160 += 2;
+                        v121 = va_arg(ap, double);
                         v173 = v121 * 0.001f;
                         break;
                       case 'h':
-                        v124 = *(double *)v160;
-                        v160 += 2;
+                        v124 = va_arg(ap, double);
                         v173 = v124 * 100.0;
                         break;
                       case 'i':
-                        v113 = *(double *)v160;
-                        v160 += 2;
+                        v113 = va_arg(ap, double);
                         v173 = v113 * 0.2f;
                         break;
                       default:
@@ -44980,10 +44981,11 @@ LABEL_232:
                     v125 = &s;
                     goto LABEL_232;
                   case 's':
-                    v135 = (char *)*v160;
-                    v95 = strlen(*v160);
+                    v135 = va_arg(ap, char *);
+                    if ( !v135 )
+                      v135 = (char *)"";
+                    v95 = strlen(v135);
                     g4_std::string::append(v149, v135, v95);
-                    ++v160;
                     v90 = 1;
                     v89 = 0;
                     break;
@@ -45045,9 +45047,10 @@ LABEL_213:
             break;
           if ( v41 != 115 )
             goto LABEL_93;
-          v46 = v160++;
           v47 = v229;
-          v200 = *v46;
+          v200 = va_arg(ap, const char *);
+          if ( !v200 )
+            v200 = "";
           if ( v231 == 0 )
             goto LABEL_99;
           ne = (size_t)v221;
@@ -45183,9 +45186,8 @@ LABEL_89:
           if ( *v174 == 0 )
             goto LABEL_194;
         }
-        v42 = (int *)v160++;
-        v43 = *v42;
-        if ( v148 > *v42 )
+        v43 = va_arg(ap, int);
+        if ( v148 > v43 )
         {
           snprintf(&s, 0x20u, "%d", v43);
           v44 = v229;
@@ -45588,6 +45590,20 @@ LABEL_214:
     }
   }
   sub_18FFF30(v10);
+}
+
+int sub_AF1D00_var(uint32_t *a1, int a2, char *a3, ...)
+{
+  va_list ap;
+  va_start(ap, a3);
+  int r = sub_AF1D00_v(a1, a2, a3, ap);
+  va_end(ap);
+  return r;
+}
+
+int sub_AF1D00(uint32_t *a1, int a2, char *a3, int a4)
+{
+  return sub_AF1D00_var(a1, a2, a3, a4, "", "", "", "");
 }
 
 // ----------------------------------------------------------------------------
