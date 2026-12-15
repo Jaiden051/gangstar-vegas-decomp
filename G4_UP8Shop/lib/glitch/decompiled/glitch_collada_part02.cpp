@@ -13021,6 +13021,11 @@ int glitch::collada::CModularSkinnedMesh::updateMeshBuffers(
   return glitch::collada::CModularSkinnedMesh::updateMeshBuffersInternal(a1, a2, a3, self);
 }
 
+extern "C" int g4_CModularSkinnedMesh_updateMeshBuffers_vslot(glitch::collada::CModularSkinnedMesh::Self *self)
+{
+  return glitch::collada::CModularSkinnedMesh::updateMeshBuffers(0, 0, __m128d{}, self);
+}
+
 
 // ============================================================================
 // Address:   0xd315f0 (size: 135 bytes)

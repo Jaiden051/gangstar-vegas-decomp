@@ -9506,7 +9506,7 @@ extern "C" {
   void g4_relfn_17959(void) __asm__("_ZN6glitch7collada19CModularSkinnedMesh15updateTechniqueEPNS1_4SelfE");
   void g4_relfn_1796(void) __asm__("_Z10sub_6B1C80i");
   void g4_relfn_17960(void) __asm__("_ZN6glitch7collada19CModularSkinnedMesh16needOutputBufferEPNS1_4SelfE");
-  void g4_relfn_17961(void) __asm__("_ZN6glitch7collada19CModularSkinnedMesh17updateMeshBuffersEii7__m128dPNS1_4SelfE");
+  void g4_relfn_17961(void) __asm__("g4_CModularSkinnedMesh_updateMeshBuffers_vslot");
   void g4_relfn_17962(void) __asm__("_ZN6glitch7collada19CModularSkinnedMesh18getBindShapeMatrixEv");
   void g4_relfn_17963(void) __asm__("_ZN6glitch7collada19CModularSkinnedMesh18getMeshBufferCountEPNS1_4SelfE");
   void g4_relfn_17964(void) __asm__("_ZN6glitch7collada19CModularSkinnedMesh20setIsSkinningEnabledEPNS1_4SelfEb");
