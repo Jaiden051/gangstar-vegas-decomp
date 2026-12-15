@@ -8264,7 +8264,7 @@ extern "C" {
   void g4_relfn_16840(void) __asm__("_ZN6glitch7collada14CMeshSceneNode18onVisibilityChangeEPNS1_4SelfEb");
   void g4_relfn_16841(void) __asm__("_ZN6glitch7collada14CMeshSceneNode19getAutomaticCullingEPNS1_4SelfE");
   void g4_relfn_16842(void) __asm__("_ZN6glitch7collada14CMeshSceneNode19setAutomaticCullingEiii");
-  void g4_relfn_16843(void) __asm__("_ZN6glitch7collada14CMeshSceneNode20getRenderVertexCountEPNS1_4SelfE");
+  void g4_relfn_16843(void) __asm__("g4_CMeshSceneNode_getRenderVertexCount_vslot");
   void g4_relfn_16844(void) __asm__("_ZN6glitch7collada14CMeshSceneNode21onChangedSceneManagerEPNS1_4SelfE");
   void g4_relfn_16845(void) __asm__("_ZN6glitch7collada14CMeshSceneNode25getTransformedBoundingBoxEPNS1_4SelfE");
   void g4_relfn_16846(void) __asm__("_ZN6glitch7collada14CMeshSceneNode27onRegisterSceneNodeInternalEPNS1_4SelfEPKv");

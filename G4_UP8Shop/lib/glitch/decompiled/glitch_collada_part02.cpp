@@ -23985,7 +23985,10 @@ int glitch::collada::CLODMeshSceneNode::onRegisterSceneNodeInternal(
         {
           for ( i = 1; ; ++i )
           {
-            (*(void (**)(volatile int32_t **))(*(uint32_t *)*v3 + 20))(v19);
+            (*(void (**)(volatile int32_t **, uint32_t, unsigned int))(*(uint32_t *)*v3 + 20))(
+              v19,
+              *v3,
+              i - 1);
             if ( v19[0] != nullptr )
             {
               sub_5459C0(v19[0]);
@@ -24375,7 +24378,10 @@ char *glitch::collada::CMeshSceneNode::getTransformedBoundingBox(glitch::collada
       v25 = v1;
       do
       {
-        (*(void (**)(volatile int32_t **))(**((uint32_t **)v25 + 66) + 20))(v30);
+        (*(void (**)(volatile int32_t **, uint32_t, unsigned int))(**((uint32_t **)v25 + 66) + 20))(
+          v30,
+          *((uint32_t *)v25 + 66),
+          v28);
         v4 = v30[0];
         v5 = *((uint32_t *)v30[0] + 2);
         v6 = glitch::video::IBuffer::mapInternal(
@@ -24560,6 +24566,33 @@ int glitch::collada::detail::CSoftwareSkinTechnique::onPrepareBufferForRendering
 // Symbol:    _ZNK6glitch7collada14CMeshSceneNode20getRenderVertexCountEPv
 // Demangled: glitch::collada::CMeshSceneNode::getRenderVertexCount(void *)const
 // ============================================================================
+extern "C" int g4_CMeshSceneNode_getRenderVertexCount_vslot(
+        glitch::collada::CMeshSceneNode::Self *self,
+        void *a2)
+{
+  volatile int32_t *v1;
+  int v2;
+  int result;
+  volatile int32_t *v5 = nullptr;
+  (*(void (**)(volatile int32_t **, uint32_t, uint32_t))(**((uint32_t **)self + 66) + 20))(
+    &v5,
+    *((uint32_t *)self + 66),
+    (uint32_t)(uintptr_t)a2 - 1);
+  v1 = v5;
+  if ( v5 != nullptr )
+    sub_5459C0(v5);
+  v2 = *((uint32_t *)v1 + 2);
+  if ( v2 != 0 )
+    sub_8B1B00((volatile int32_t *)v2);
+  result = *(uint32_t *)(v2 + 8);
+  if ( __sync_fetch_and_add((volatile int32_t *)v2, 0xFFFFFFFF) == 1 )
+  {
+    glitch::video::CVertexStreams::Destroy((glitch::video::CVertexStreams::Self *)v2);
+    gll_operator_delete_arr(v2);
+  }
+  return result;
+}
+
 int glitch::collada::CMeshSceneNode::getRenderVertexCount(glitch::collada::CMeshSceneNode::Self *self)
 {
   volatile int32_t *v1;
