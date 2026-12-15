@@ -13021,6 +13021,24 @@ int glitch::collada::CModularSkinnedMesh::updateMeshBuffers(
   return glitch::collada::CModularSkinnedMesh::updateMeshBuffersInternal(a1, a2, a3, self);
 }
 
+extern "C" int g4_CModularSkinnedMesh_onPrepareBufferForRendering_vslot(
+        glitch::collada::CModularSkinnedMesh::Self *self,
+        int a4,
+        int a5,
+        int a6)
+{
+  return glitch::collada::CModularSkinnedMesh::onPrepareBufferForRendering(0, __m128d{}, self, a4, a5, a6);
+}
+
+extern "C" int g4_CModularSkinnedMesh_init_vslot(
+        glitch::collada::CModularSkinnedMesh::Self *self,
+        int a5,
+        char a6,
+        int a7)
+{
+  return glitch::collada::CModularSkinnedMesh::init(0, 0, __m128d{}, self, a5, a6, a7);
+}
+
 extern "C" int g4_CModularSkinnedMesh_updateMeshBuffers_vslot(glitch::collada::CModularSkinnedMesh::Self *self)
 {
   return glitch::collada::CModularSkinnedMesh::updateMeshBuffers(0, 0, __m128d{}, self);

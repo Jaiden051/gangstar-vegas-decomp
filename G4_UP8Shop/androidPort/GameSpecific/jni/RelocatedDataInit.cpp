@@ -9512,9 +9512,9 @@ extern "C" {
   void g4_relfn_17964(void) __asm__("_ZN6glitch7collada19CModularSkinnedMesh20setIsSkinningEnabledEPNS1_4SelfEb");
   void g4_relfn_17965(void) __asm__("_ZN6glitch7collada19CModularSkinnedMesh22getProcessBufferConfigEPNS1_4SelfEPj");
   void g4_relfn_17966(void) __asm__("_ZN6glitch7collada19CModularSkinnedMesh23getMaterialByCategoryIdEPNS1_4SelfEji");
-  void g4_relfn_17967(void) __asm__("_ZN6glitch7collada19CModularSkinnedMesh27onPrepareBufferForRenderingEi7__m128dPNS1_4SelfEiii");
+  void g4_relfn_17967(void) __asm__("g4_CModularSkinnedMesh_onPrepareBufferForRendering_vslot");
   void g4_relfn_17968(void) __asm__("_ZN6glitch7collada19CModularSkinnedMesh29getMaterialVertexAttributeMapEPNS1_4SelfEji");
-  void g4_relfn_17969(void) __asm__("_ZN6glitch7collada19CModularSkinnedMesh4initEii7__m128dPNS1_4SelfEici");
+  void g4_relfn_17969(void) __asm__("g4_CModularSkinnedMesh_init_vslot");
   void g4_relfn_1797(void) __asm__("_Z10sub_6B1D00i");
   void g4_relfn_17970(void) __asm__("_ZN6glitch7collada19CModularSkinnedMesh4skinEPNS0_12ISkinnedMesh4SelfEiiic");
   void g4_relfn_17971(void) __asm__("_ZN6glitch7collada19CModularSkinnedMesh4skinEj");
