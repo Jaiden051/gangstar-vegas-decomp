@@ -23832,7 +23832,10 @@ int glitch::collada::CMeshSceneNode::onRegisterSceneNodeInternal(
     {
       while ( 1 )
       {
-        (*(void (**)(volatile int32_t **))(**((uint32_t **)v2 + 66) + 20))(v14);
+        (*(void (**)(volatile int32_t **, uint32_t, unsigned int))(**((uint32_t **)v2 + 66) + 20))(
+          v14,
+          *((uint32_t *)v2 + 66),
+          v4 - 1);
         if ( v14[0] != nullptr )
         {
           sub_5459C0(v14[0]);

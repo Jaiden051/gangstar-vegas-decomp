@@ -4092,10 +4092,12 @@ glitch::collada::CModularSkinnedMesh::Self * glitch::collada::CModularSkinnedMes
   }
   else
   {
-    (*(void (**)(glitch::collada::CModularSkinnedMesh::Self *))(**(uint32_t **)(*(uint32_t *)(a2 + 180)
-                                                                                + 36 * **(uint32_t **)(v3 + 24)
-                                                                                + 4)
-                                                                  + 20))(self);
+    uint32_t *entry = *(uint32_t **)(v3 + 24);
+    uint32_t subMesh = *(uint32_t *)(*(uint32_t *)(a2 + 180) + 36 * entry[0] + 4);
+    (*(void (**)(glitch::collada::CModularSkinnedMesh::Self *, uint32_t, uint32_t))(*(uint32_t *)subMesh + 20))(
+      self,
+      subMesh,
+      entry[1]);
     return self;
   }
 }
