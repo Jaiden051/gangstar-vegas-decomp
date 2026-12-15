@@ -204,11 +204,13 @@ void sub_C53110(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Sel
   uint32_t *v29;
   uint32_t v30[7];
 
+  v29 = v30;
   v30[0] = (uint32_t)(uintptr_t)(v30);
   v30[1] = (uint32_t)(uintptr_t)(v30);
   sub_8560A0(a1, 0, (int)(uintptr_t)(v30), (int)(uintptr_t)(a3), 0x7FFFFFFF);
   Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
   v23 = sub_837200((int)(uintptr_t)(a1), Variable, a3, v10, v12, v14, v16, v18, v20, v22, v25, (grapher::ActorContext::Self *)v30);
+  v24 = (int)(uintptr_t)(v23);
   v4 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 2);
   v5 = sub_837200((int)(uintptr_t)(a1), v4, a3, v11, v13, v15, v17, v19, v21, (int)(uintptr_t)(v23), v26, v28);
   v6 = (uint32_t *)v30[0];
