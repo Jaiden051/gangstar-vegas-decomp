@@ -17103,7 +17103,7 @@ int glitch::video::IVideoDriver::drawPendingBatch(glitch::video::IVideoDriver::S
           sub_8B1B00(*((volatile int32_t **)v1 + 121));
         v7 = **((uint32_t **)v1 + 204);
         v37 = nullptr;
-        (*(void (**)(glitch::video::CMaterialVertexAttributeMap::Self **))(v7 + 20))(&v36);
+        (*(void (**)(glitch::video::CMaterialVertexAttributeMap::Self **, uint32_t, glitch::video::CVertexStreams::Self **))(v7 + 20))(&v36, *((uint32_t *)v1 + 204), &v37);
         v8 = v36;
         if ( *((uint32_t *)v1 + 122) != 0 )
         {
@@ -23610,7 +23610,7 @@ g4_m128_lane<int32_t>(v282, 3) = (int32_t)v108[4];
         v120 = *(void (**)(glitch::video::CMaterialVertexAttributeMap::Self **))(v119 + 20);
         v287 = (int)(uintptr_t)(v118);
         v288 = &v239;
-        v120(&v246);
+        ((void (*)(glitch::video::CMaterialVertexAttributeMap::Self **, int *, glitch::video::CVertexStreams::Self **))v120)(&v246, v118, &v239);
         v121 = v246;
         v274 = (char *)(((uint32_t *)v246
                        - 153391689
