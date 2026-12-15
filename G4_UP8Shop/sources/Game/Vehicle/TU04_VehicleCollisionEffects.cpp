@@ -31901,7 +31901,7 @@ char sub_64D8C0(int a1)
         v49 = sub_655B90();
         v50 = sub_5B9810(v49);
         needleb = *(char **)(*(uint32_t *)v50 + 104);
-        sub_621930(v51, dword_20D5900);
+        sub_621930((uint32_t *)v117, (uint32_t *)(uintptr_t)dword_20D5900);
         ((void (*)(int, uint8_t *))needleb)(v50, v117);
         sub_5EDFE0((int)(uintptr_t)(v117));
         v103 = (char *)sub_4EBBF0(0x288u, 1);
