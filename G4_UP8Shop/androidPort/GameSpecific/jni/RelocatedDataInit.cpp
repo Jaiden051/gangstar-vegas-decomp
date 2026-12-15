@@ -52973,6 +52973,7 @@ static const void *lookup_manual_fn_target(uint32_t orig_va) {
 extern "C" const void *g4_recovered_fn_target(uint32_t va);
 extern "C" const void *g4_recovered_fn_target_freetype(uint32_t va);
 extern "C" const void *g4_recovered_fn_target_vslots(uint32_t va);
+extern "C" const void *g4_recovered_fn_target_bake(uint32_t va);
 extern "C" const void *g4_recovered_thunk_target(uint32_t va);
 
 static const void *lookup_fn_target(uint32_t orig_va) {
@@ -52981,6 +52982,7 @@ static const void *lookup_fn_target(uint32_t orig_va) {
   if (const void *r = g4_recovered_fn_target(orig_va)) return r;
   if (const void *r = g4_recovered_fn_target_freetype(orig_va)) return r;
   if (const void *r = g4_recovered_fn_target_vslots(orig_va)) return r;
+  if (const void *r = g4_recovered_fn_target_bake(orig_va)) return r;
   // this-adjusting thunks: the lift missed most of them, and in others it
   // dropped the struct-return pointer and adjusted that instead of this.
   if (const void *r = g4_recovered_thunk_target(orig_va)) return r;
