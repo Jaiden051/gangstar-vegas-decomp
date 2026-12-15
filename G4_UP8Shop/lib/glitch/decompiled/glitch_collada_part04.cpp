@@ -156,11 +156,29 @@ namespace CParticleSystemEmitterSceneNode {
   }
 }
 namespace CLODMeshSceneNode {
-  template <typename... Args> static inline void CLODMeshSceneNode(Args...) {}
+  extern "C" void g4r_d69320(uint32_t *, uint32_t *, int32_t, int32_t, int32_t, int32_t, int32_t);
+  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename... Rest>
+  static inline void CLODMeshSceneNode(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, Rest...)
+  {
+    g4r_d69320(
+      (uint32_t *)(uintptr_t)a1,
+      (uint32_t *)(uintptr_t)a2,
+      (int32_t)(intptr_t)a3,
+      (int32_t)(intptr_t)a4,
+      (int32_t)(intptr_t)a5,
+      (int32_t)(intptr_t)a6,
+      (int32_t)(intptr_t)a7);
+  }
 }
 namespace CRootSceneNode {
-  static inline int onPostLoad(glitch::collada::CRootSceneNode::Self *self) { (void)self; return 0; }
-  template <typename A1, typename A2, typename A3> static inline char *resolveExternals(A1, A2, A3) { return nullptr; }
+  extern "C" int32_t g4r_d76b70(uint32_t *);
+  extern "C" void g4r_d6a480(uint32_t *, uint32_t *, uint32_t);
+  static inline int onPostLoad(glitch::collada::CRootSceneNode::Self *self) { return g4r_d76b70((uint32_t *)self); }
+  template <typename A1, typename A2, typename A3> static inline char *resolveExternals(A1 a1, A2 a2, A3 a3)
+  {
+    g4r_d6a480((uint32_t *)(uintptr_t)a1, (uint32_t *)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
+    return nullptr;
+  }
 }
 namespace animation_track { namespace CVirtualEx_collada_animation_track_5149af {
   uint32_t *getInstance();

@@ -8177,7 +8177,7 @@ extern "C" {
   void g4_relfn_16762(void) __asm__("_ZN6glitch7collada10CSceneNode10getScopeIDEPS1_");
   void g4_relfn_16763(void) __asm__("_ZN6glitch7collada10CSceneNode14resetTransformEPS1_b");
   void g4_relfn_16764(void) __asm__("_ZN6glitch7collada10CSceneNode15getUserPropertyEPS1_");
-  void g4_relfn_16765(void) __asm__("_ZN6glitch7collada10CSceneNode18computeBoundingBoxEPNS_5scene10ISceneNode4SelfEPf");
+  void g4_relfn_16765(void) __asm__("_ZN6glitch7collada10CSceneNode18computeBoundingBoxEPS1_");
   void g4_relfn_16766(void) __asm__("_ZN6glitch7collada10CSceneNode18getUserPropertyStrEPS1_");
   void g4_relfn_16767(void) __asm__("_ZN6glitch7collada10CSceneNode6getUIDEPS1_");
   void g4_relfn_16768(void) __asm__("_ZN6glitch7collada10CSceneNode7getTypeEv");
@@ -52974,6 +52974,7 @@ extern "C" const void *g4_recovered_fn_target(uint32_t va);
 extern "C" const void *g4_recovered_fn_target_freetype(uint32_t va);
 extern "C" const void *g4_recovered_fn_target_vslots(uint32_t va);
 extern "C" const void *g4_recovered_fn_target_bake(uint32_t va);
+extern "C" const void *g4_recovered_fn_target_collada_nodes(uint32_t va);
 extern "C" const void *g4_recovered_thunk_target(uint32_t va);
 
 static const void *lookup_fn_target(uint32_t orig_va) {
@@ -52983,6 +52984,7 @@ static const void *lookup_fn_target(uint32_t orig_va) {
   if (const void *r = g4_recovered_fn_target_freetype(orig_va)) return r;
   if (const void *r = g4_recovered_fn_target_vslots(orig_va)) return r;
   if (const void *r = g4_recovered_fn_target_bake(orig_va)) return r;
+  if (const void *r = g4_recovered_fn_target_collada_nodes(orig_va)) return r;
   // this-adjusting thunks: the lift missed most of them, and in others it
   // dropped the struct-return pointer and adjusted that instead of this.
   if (const void *r = g4_recovered_thunk_target(orig_va)) return r;
