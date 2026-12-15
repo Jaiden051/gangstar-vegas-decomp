@@ -5753,7 +5753,10 @@ int glitch::video::IVideoDriver::setMaterial(glitch::video::IVideoDriver::Self *
           v5 = v33;
         }
         v20 = v40;
-        v10 = v22(v5);
+        v10 = ((int (*)(uint32_t, glitch::video::Self **, uint8_t))v22)(
+                v5,
+                v40,
+                *(void **)(a2) ? (uint8_t)glitch::video::CMaterial::getTechnique(*(glitch::video::CMaterial::Self **)(a2)) : 0xFF);
         if ( v40[0] != nullptr )
         {
           v27 = v10;
