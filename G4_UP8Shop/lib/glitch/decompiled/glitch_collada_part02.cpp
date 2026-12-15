@@ -7510,6 +7510,85 @@ LABEL_13:
 // Symbol:    _ZN6glitch7collada2ps30CParticleSystemRenderDataModel8allocateEv
 // Demangled: glitch::collada::ps::CParticleSystemRenderDataModel::allocate(void)
 // ============================================================================
+namespace glitch { namespace collada { namespace ps { namespace CParticleSystemRenderDataModel {
+static inline int g4_registerParticleSystem(
+  glitch::collada::ps::CParticleSystemBatchingManager::Self *mgr,
+  glitch::collada::ps::CParticleSystem::Self *ps,
+  unsigned int *outIdx)
+{
+  return glitch::collada::ps::CParticleSystemBatchingManager::registerParticleSystem(
+    mgr, ps, outIdx,
+    0, nullptr, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0u, 0, 0, nullptr,
+    0, 0, 0, 0, 0, 0, 0, 0, nullptr, 0, 0, nullptr, 0, 0, nullptr, 0, 0, 0, 0, 0);
+}
+
+void allocate(glitch::collada::ps::CParticleSystemRenderDataModel::Self *self)
+{
+  if ( *((uint8_t *)self + 45) != 0 )
+  {
+    unsigned int batchIdx = *((uint32_t *)self + 12);
+    auto *mgr = (glitch::collada::ps::CParticleSystemBatchingManager::Self *)(uintptr_t)*((uint32_t *)self + 14);
+    auto *ps = (glitch::collada::ps::CParticleSystem::Self *)((char *)self - 468);
+    if ( batchIdx == 0xFFFFFFFFu )
+    {
+      g4_registerParticleSystem(mgr, ps, (unsigned int *)self + 12);
+    }
+    else if ( !glitch::collada::ps::CParticleSystemBatchingManager::isCompatible(
+                 mgr,
+                 *((uint32_t *)self + 21),
+                 batchIdx) )
+    {
+      glitch::collada::ps::CParticleSystemBatchingManager::unregisterParticleSystem(
+        (pthread_mutex_t **)mgr,
+        ps,
+        *((uint32_t *)self + 12));
+      g4_registerParticleSystem(mgr, ps, (unsigned int *)self + 12);
+    }
+    return;
+  }
+  if ( *((uint8_t *)self + 44) != 0 )
+  {
+    void *buf = (void *)(uintptr_t)*((uint32_t *)self + 20);
+    if ( buf != nullptr )
+    {
+      G4_VCALL<void>(buf, 4);
+      *((uint32_t *)self + 20) = 0;
+    }
+    return;
+  }
+  int32_t vbaseOff = *(int32_t *)(*(uint32_t *)self - 12);
+  void *vbase = (char *)self + vbaseOff;
+  uint32_t maxParticles = *G4_VCALL<uint32_t *>(vbase, 8, 14);
+  if ( maxParticles == 0 )
+    return;
+  void *driver = (void *)(uintptr_t)*((uint32_t *)self + 36);
+  uint32_t arg48 = *((uint32_t *)self + 18);
+  uint32_t arg4C = *((uint8_t *)self + 76);
+  uint32_t arg44 = *((uint32_t *)self + 17);
+  void *outBuf = (char *)self + 80;
+  volatile int32_t *vs = (volatile int32_t *)(uintptr_t)*((uint32_t *)self + 4);
+  if ( vs != nullptr )
+    sub_8B1B00(vs);
+  void *baker = (void *)(uintptr_t)*((uint32_t *)self + 3);
+  uint32_t flags = *((uint32_t *)self + 21);
+  uint32_t vertsPerParticle = G4_VCALL<uint32_t>(baker, 24);
+  G4_VCALL<void>(
+    driver,
+    180,
+    vertsPerParticle * maxParticles,
+    flags,
+    &vs,
+    outBuf,
+    arg44,
+    arg48,
+    arg4C);
+  if ( vs != nullptr && __sync_fetch_and_add(vs, -1) == 1 )
+  {
+    glitch::video::CVertexStreams::Destroy((glitch::video::CVertexStreams::Self *)vs);
+    gll_operator_delete_arr((int)(uintptr_t)vs);
+  }
+}
+} } } }
 
 
 // ============================================================================
@@ -7586,7 +7665,7 @@ LABEL_5:
     v5[11] = v13 + v15;
   }
   v12 = v3;
-  glitch::collada::ps::CParticleSystemRenderDataModel::allocate((glitch::collada::ps::CParticleSystem::Self *)((char *)v3 + 468));
+  glitch::collada::ps::CParticleSystemRenderDataModel::allocate((glitch::collada::ps::CParticleSystemRenderDataModel::Self *)((char *)v3 + 468));
   result = *(uint32_t *)(glitch::collada::ps::CParticleSystem::ParameterOffsets + 60);
   if ( result >= 0 )
     *(uint32_t *)((char *)v12 + result) = a3;
@@ -7626,12 +7705,27 @@ int glitch::collada::ps::CSmoothRandomGenerator::registerGenerator(
     v8[0] = 0;
     if ( (unsigned int)a2 + 1 > v4 )
     {
-      g4_std_compat::vector_fill_insert(
-        (int *)self,
-        v7,
-        a2 + 1 - v4,
-        v8);
-      v3 = *(uint32_t *)self;
+      unsigned int newSize = (unsigned int)a2 + 1;
+      uint32_t oldBegin = *(uint32_t *)self;
+      uint32_t oldCap = *((uint32_t *)self + 2);
+      unsigned int oldCapCount = (oldCap - oldBegin) >> 2;
+      if ( newSize > oldCapCount )
+      {
+        unsigned int newCap = oldCapCount * 2;
+        if ( newCap < newSize )
+          newCap = newSize;
+        float *newBuf = (float *)operator new(newCap * sizeof(float));
+        if ( v4 > 0 )
+          memcpy(newBuf, (const void *)(uintptr_t)oldBegin, v4 * sizeof(float));
+        if ( oldBegin != 0 )
+          operator delete((void *)(uintptr_t)oldBegin);
+        *(uint32_t *)self = (uint32_t)(uintptr_t)newBuf;
+        *((uint32_t *)self + 2) = (uint32_t)(uintptr_t)(newBuf + newCap);
+        oldBegin = (uint32_t)(uintptr_t)newBuf;
+      }
+      memset((char *)(uintptr_t)oldBegin + v4 * sizeof(float), 0, (newSize - v4) * sizeof(float));
+      *((uint32_t *)self + 1) = oldBegin + newSize * sizeof(float);
+      v3 = oldBegin;
     }
     else if ( (unsigned int)a2 + 1 < v4 )
     {
@@ -14964,6 +15058,111 @@ LABEL_13:
 // Symbol:    _ZN6glitch7collada2ps30CParticleSystemRenderDataModel19initRenderDataModelEv
 // Demangled: glitch::collada::ps::CParticleSystemRenderDataModel::initRenderDataModel(void)
 // ============================================================================
+namespace glitch { namespace collada { namespace ps { namespace CParticleSystemRenderDataModel {
+int initRenderDataModel(glitch::collada::ps::CParticleSystemRenderDataModel::Self *self)
+{
+  glitch::collada::ps::CParticleSystemRenderDataModel::deallocate(self);
+  void *oldBaker = (void *)(uintptr_t)*((uint32_t *)self + 3);
+  if ( oldBaker != nullptr )
+  {
+    G4_VCALL<void>(oldBaker, 4);
+    *((uint32_t *)self + 3) = 0;
+  }
+  uint32_t *p8 = (uint32_t *)(uintptr_t)*((uint32_t *)self + 2);
+  uint32_t *p8_4 = (uint32_t *)(uintptr_t)p8[1];
+  *((uint32_t *)self + 36) = p8_4[1];
+  int32_t vbaseOff = *(int32_t *)(*(uint32_t *)self - 12);
+  char *vbase = (char *)self + vbaseOff;
+  uint32_t renderType = *(uint32_t *)(vbase + 192);
+  void *baker = nullptr;
+  if ( renderType == 1 )
+  {
+    G4_VCALL<glitch::collada::ps::CParticleSystem::Self *>(vbase, 12);
+    baker = operator new(0x30u);
+    glitch::collada::ps::CParticleSystemGeometryBaker::CParticleSystemGeometryBaker(
+      (glitch::collada::ps::CParticleSystemGeometryBaker::Self *)baker);
+    *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)baker;
+  }
+  else if ( renderType == 2 )
+  {
+    auto *ps = G4_VCALL<glitch::collada::ps::CParticleSystem::Self *>(vbase, 12);
+    baker = operator new(0x38u);
+    glitch::collada::ps::CParticleSystemStripBaker::CParticleSystemStripBaker(
+      (void ***)baker,
+      ps,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, nullptr, nullptr, 0, 0, nullptr, nullptr);
+    *((uint8_t *)self + 45) = 0;
+    *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)baker;
+  }
+  else if ( renderType == 0 )
+  {
+    bool flag = (*((uint32_t *)self + 21) & 0x10000u) != 0;
+    auto *ps = G4_VCALL<glitch::collada::ps::CParticleSystem::Self *>(vbase, 12);
+    baker = operator new(0x34u);
+    glitch::collada::ps::CParticleSystemBillboardBaker::Construct(
+      (glitch::collada::ps::CParticleSystemBillboardBaker::Self *)baker,
+      ps,
+      flag);
+    *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)baker;
+  }
+  if ( baker != nullptr )
+    G4_VCALL<void>(baker, 20, *((uint32_t *)self + 1));
+  unsigned int mapFlag = 1;
+  if ( *((uint8_t *)self + 45) != 0 )
+  {
+    uint8_t *drv = (uint8_t *)(uintptr_t)*((uint32_t *)self + 36);
+    if ( (drv[257] & 2) != 0 )
+      mapFlag = 5;
+  }
+  glitch::collada::ps::IParticleSystemBaker::setBufferMappingFlag(
+    (glitch::collada::ps::IParticleSystemBaker::Self *)(uintptr_t)*((uint32_t *)self + 3),
+    mapFlag);
+  float maxVal = *((float *)self + 28);
+  float v7c = *((float *)self + 31);
+  if ( v7c > maxVal || v7c < 0.0f )
+    *((float *)self + 31) = maxVal;
+  float v80 = *((float *)self + 32);
+  if ( v80 > maxVal || v80 < 0.0f )
+    *((float *)self + 32) = maxVal;
+  if ( *((uint8_t *)self + 45) != 0 )
+  {
+    int mgr = glitch::collada::ps::CParticleSystemBatchingManager::getInstancePtr();
+    *((uint32_t *)self + 14) = (uint32_t)mgr;
+    *((uint32_t *)self + 15) = 0xFFFFFFFFu;
+    *((uint8_t *)self + 64) = 0;
+    int32_t vbOff = *(int32_t *)(*(uint32_t *)self - 12);
+    void *vb = (char *)self + vbOff;
+    auto *ps = G4_VCALL<glitch::collada::ps::CParticleSystem::Self *>(vb, 12);
+    g4_registerParticleSystem(
+      (glitch::collada::ps::CParticleSystemBatchingManager::Self *)(uintptr_t)mgr,
+      ps,
+      (unsigned int *)self + 12);
+  }
+  else
+  {
+    int32_t vbOff = *(int32_t *)(*(uint32_t *)self - 12);
+    void *vb = (char *)self + vbOff;
+    auto *ps1 = G4_VCALL<glitch::collada::ps::CParticleSystem::Self *>(vb, 12);
+    G4_VCALL<void>(
+      (void *)(uintptr_t)*((uint32_t *)self + 3),
+      8,
+      ps1,
+      *((uint32_t *)self + 1),
+      (char *)self + 20);
+    vbOff = *(int32_t *)(*(uint32_t *)self - 12);
+    vb = (char *)self + vbOff;
+    auto *ps2 = G4_VCALL<glitch::collada::ps::CParticleSystem::Self *>(vb, 12);
+    G4_VCALL<void>(
+      (void *)(uintptr_t)*((uint32_t *)self + 3),
+      12,
+      ps2,
+      *((uint32_t *)self + 1),
+      *((uint32_t *)self + 21),
+      (char *)self + 16);
+  }
+  return 0;
+}
+} } } }
 
 
 // ============================================================================
@@ -15073,7 +15272,7 @@ int glitch::collada::ps::CParticleSystem::init(glitch::collada::ps::CParticleSys
   glitch::collada::ps::CParticleSystemForcesModel::initPForcesModel((glitch::collada::ps::CParticleSystemForcesModel::Self *)((glitch::collada::ps::CParticleSystem::Self *)((char *)v1 + 616)));
   glitch::collada::ps::CParticleSystemSpinModel::initPSpinModel();
   glitch::collada::ps::CParticleSystemLifeModel::initPLifeModel();
-  return glitch::collada::ps::CParticleSystemRenderDataModel::initRenderDataModel((glitch::collada::ps::CParticleSystem::Self *)((char *)v1 + 468));
+  return glitch::collada::ps::CParticleSystemRenderDataModel::initRenderDataModel((glitch::collada::ps::CParticleSystemRenderDataModel::Self *)((char *)v1 + 468));
 }
 
 
@@ -22966,31 +23165,7 @@ void glitch::collada::CParticleSystemEmitterSceneNode::renderInternal(
   if ( v19 != nullptr
     && glitch::collada::ps::CParticleSystemRenderDataModel::getBuffer((glitch::collada::ps::CParticleSystemRenderDataModel::Self *)(*((uint32_t *)self + 71) + 468)) == 4 )
   {
-    v20 = *(uint8_t *)(*(int (**)(uint32_t, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int))(**((uint32_t **)self + 71) + 12))(
-                      *((uint32_t *)self + 71),
-                      86,
-                      v28,
-                      v29,
-                      v30,
-                      v31,
-                      v32,
-                      v33,
-                      v34,
-                      v35,
-                      v36,
-                      v37,
-                      v38,
-                      v39,
-                      v40,
-                      v41,
-                      v42,
-                      v43,
-                      v44,
-                      v45,
-                      v46,
-                      v47,
-                      v48,
-                      v49) == 0;
+    v20 = *G4_VCALL<uint8_t *>((void *)(uintptr_t)*((uint32_t *)self + 71), 12, 86) == 0;
     v21 = *((uint32_t *)self + 71);
     if ( v20 )
     {
@@ -23042,7 +23217,13 @@ void glitch::collada::CParticleSystemEmitterSceneNode::renderInternal(
         a19 = nullptr;
         retaddr = &a19;
         savedregs = 0;
-        (*(void (**)(glitch::video::IVideoDriver::Self *))(v26 + 60))(v19);
+        G4_VCALL<void>(
+          v19,
+          60,
+          &a12,
+          (void *)(uintptr_t)(*((uint32_t *)self + 71) + 488),
+          0,
+          &a19);
         if ( a19 != nullptr )
           sub_5459C0(a19);
         v27 = a12;

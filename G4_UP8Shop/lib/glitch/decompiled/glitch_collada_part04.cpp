@@ -13,7 +13,147 @@ namespace CAnimationStreamingManager {
   static inline uint32_t *release(glitch::collada::CAnimationStreamingManager::Self *self, glitch::collada::CColladaDatabase::Self *a2) { (void)self; (void)a2; return nullptr; }
 }
 namespace CParticleSystemEmitterSceneNode {
-  template <typename A1, typename A2, typename A3> static inline int init(A1, A2, A3) { return 0; }
+  // Address: 0xd69810 (3028 bytes)
+  // glitch::collada::CParticleSystemEmitterSceneNode::init(bool, glitch::collada::SProcessBufferConfig const&)
+  static inline int init(uint32_t *a1, char a2, uint32_t *a3)
+  {
+    char v86 = a2;
+    uint32_t v4 = a1[66];
+    if ( v4 != 0 )
+    {
+      auto *db = (glitch::collada::CColladaDatabase::Self *)(a1 + 66);
+      uint32_t v5 = *(uint32_t *)(*(uint32_t *)(v4 + 16) + 32);
+      int v6;
+      if ( *(uint32_t *)(v5 + 60) != 0 )
+        v6 = glitch::collada::CColladaDatabase::getAnimationClip(db, 0);
+      else
+        v6 = (int)(v5 + 24);
+      int v7 = (*(int *)(uintptr_t)(v6 + 4) >= 0) ? *(int *)(uintptr_t)(v6 + 4) : 0;
+      int v8 = *(int *)(uintptr_t)(v6 + 8);
+      if ( v7 > v8 )
+        v7 = v8;
+      struct { uint32_t *f0; int f1; int f2; } key = { a1 + 66, v6, v7 };
+      glitch::collada::CAnimationBlock::Self *v102 = nullptr;
+      glitch::collada::CAnimationStreamingManager::getAnimationBlock(
+        (int)glitch::collada::CAnimationStreamingManager::Instance,
+        (int)(uintptr_t)&key,
+        &v102);
+      auto *v9 = v102;
+      if ( v9 != nullptr )
+        glitch::collada::CAnimationBlock::grab(v9);
+      int off0 = *(int *)glitch::collada::ps::CParticleSystem::ParameterOffsets;
+      if ( off0 >= 0 )
+      {
+        auto **slot = (glitch::collada::CAnimationBlock::Self **)(uintptr_t)(a1[71] + off0);
+        if ( v9 != nullptr )
+          glitch::collada::CAnimationBlock::grab(v9);
+        auto *oldBlk = *slot;
+        *slot = v9;
+        if ( oldBlk != nullptr )
+          glitch::collada::CAnimationBlock::drop(oldBlk);
+      }
+      if ( v9 != nullptr )
+        glitch::collada::CAnimationBlock::drop(v9);
+      const char *baseName = *(const char **)(uintptr_t)a1[72];
+      if ( baseName != nullptr )
+      {
+        static const struct { const char *suffix; int paramOff; } kAnims[] = {
+          { "_rate_value", 36 },
+          { "_particle_size_scale", 84 },
+          { "_particle_speed_scale", 192 },
+          { "_spin_scale", 224 },
+          { "_motion_random_scale", 296 },
+          { "_motion_random_change_time", 308 },
+          { "_motion_random_randomness", 320 },
+          { "_birth_rate_lod", 384 },
+          { "_size_lod", 388 },
+          { "_uv", 92 },
+          { "_diffuse_color", 100 },
+        };
+        for ( size_t i = 0; i < sizeof(kAnims) / sizeof(kAnims[0]); ++i )
+        {
+          char buf[256];
+          snprintf(buf, sizeof(buf), "%s%s", baseName, kAnims[i].suffix);
+          const char **anim = glitch::collada::CColladaDatabase::getAnimation(db, buf);
+          if ( anim != nullptr )
+          {
+            int po = *(int *)(glitch::collada::ps::CParticleSystem::ParameterOffsets + kAnims[i].paramOff);
+            if ( po >= 0 )
+              *(const char ***)(uintptr_t)(a1[71] + po) = anim;
+          }
+        }
+        {
+          char buf[256];
+          snprintf(buf, sizeof(buf), "%s_update_rate_lod", baseName);
+          const char **anim = glitch::collada::CColladaDatabase::getAnimation(db, buf);
+          if ( anim != nullptr )
+          {
+            int po = *(int *)(glitch::collada::ps::CParticleSystem::ParameterOffsets + 380);
+            if ( po >= 0 )
+              *(const char ***)(uintptr_t)(a1[71] + po) = anim;
+            if ( v86 != 0 )
+              v86 = 0;
+          }
+        }
+      }
+      if ( v102 != nullptr )
+        glitch::collada::CAnimationBlock::drop(v102);
+    }
+    volatile int32_t *v43 = (volatile int32_t *)(uintptr_t)a1[74];
+    if ( v43 != nullptr )
+      sub_8B1B00(v43);
+    int v44 = *(int *)(glitch::collada::ps::CParticleSystem::ParameterOffsets + 332);
+    if ( v44 >= 0 )
+    {
+      auto **v45 = (glitch::video::CMaterial::Self **)(uintptr_t)(v44 + a1[71]);
+      if ( v43 != nullptr )
+        sub_8B1B00(v43);
+      auto *v46 = *v45;
+      *v45 = (glitch::video::CMaterial::Self *)v43;
+      if ( v46 != nullptr )
+      {
+        bool isTwo = (*(volatile int32_t *)v46 == 2);
+        __sync_synchronize();
+        if ( isTwo )
+          glitch::video::CMaterial::removeFromRootSceneNode(v46);
+        if ( __sync_fetch_and_add((volatile int32_t *)v46, -1) == 1 )
+        {
+          glitch::video::CMaterial::Destroy(v46);
+          gll_operator_delete_arr((int)(uintptr_t)v46);
+        }
+      }
+    }
+    if ( v43 != nullptr )
+    {
+      bool isTwo = (*v43 == 2);
+      __sync_synchronize();
+      if ( isTwo )
+        glitch::video::CMaterial::removeFromRootSceneNode((glitch::video::CMaterial::Self *)v43);
+      if ( __sync_fetch_and_add(v43, -1) == 1 )
+      {
+        glitch::video::CMaterial::Destroy((glitch::video::CMaterial::Self *)v43);
+        gll_operator_delete_arr((int)(uintptr_t)v43);
+      }
+    }
+    uintptr_t poBase = glitch::collada::ps::CParticleSystem::ParameterOffsets;
+    uint32_t psPtr = a1[71];
+    int v50 = *(int *)(poBase + 340);
+    if ( v50 >= 0 )
+      *(uint8_t *)(uintptr_t)(psPtr + v50) = (uint8_t)v86;
+    int v52 = *(int *)(poBase + 348);
+    if ( v52 >= 0 )
+    {
+      char *v53 = (char *)(uintptr_t)(psPtr + v52);
+      *(uint32_t *)v53 = a3[0];
+      *((uint32_t *)v53 + 1) = a3[1];
+      v53[8] = (char)a3[2];
+    }
+    return glitch::collada::ps::CParticleSystem::init((glitch::collada::ps::CParticleSystem::Self *)(uintptr_t)a1[71]);
+  }
+  template <typename A1, typename A2, typename A3> static inline int init(A1 a1, A2 a2, A3 a3)
+  {
+    return init((uint32_t *)(uintptr_t)a1, (char)a2, (uint32_t *)(uintptr_t)a3);
+  }
 }
 namespace CLODMeshSceneNode {
   template <typename... Args> static inline void CLODMeshSceneNode(Args...) {}
