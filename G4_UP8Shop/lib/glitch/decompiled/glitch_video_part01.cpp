@@ -17488,7 +17488,10 @@ int glitch::video::IVideoDriver::appendBatch(
   v57[2] = *((uint32_t *)v4 + 203);
   v17 = *((uint32_t *)v4 + 204);
   v57[0] = v16;
-  (*(void (**)(glitch::video::CMaterialVertexAttributeMap::Self **))(*(uint32_t *)v17 + 20))(&v55);
+  {
+    void *g4_null_vs = nullptr;
+    (*(void (**)(glitch::video::CMaterialVertexAttributeMap::Self **, uint32_t, void **))(*(uint32_t *)v17 + 20))(&v55, v17, &g4_null_vs);
+  }
   v18 = v55;
   v57[3] = ((uint32_t *)v55
           - 153391689
