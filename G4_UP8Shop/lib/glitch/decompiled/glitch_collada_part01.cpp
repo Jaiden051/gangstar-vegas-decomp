@@ -6288,12 +6288,15 @@ volatile int32_t *glitch::collada::CSkinnedMesh::skin(
   _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
   _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 32u);
 
-  v4 = *(void (**)(int))(*((uint32_t *)self + 44) + 48 * a2 + 12);
+  uint32_t g4_entry = *((uint32_t *)self + 44) + 48 * a2;
+  uint32_t g4_skinner = *(uint32_t *)(g4_entry + 12);
+  void (*g4_skinFn)(uint32_t, unsigned int, uint32_t, volatile int32_t *) =
+      *(void (**)(uint32_t, unsigned int, uint32_t, volatile int32_t *))(*(uint32_t *)g4_skinner + 20);
   (*(void (**)(volatile int32_t **, uint32_t, unsigned int))(**((uint32_t **)self + 47) + 20))(
     &v5,
     *((uint32_t *)self + 47),
     a2);
-  v4(v3);
+  g4_skinFn(g4_skinner, a2, g4_entry, v5);
   result = v5;
   if ( v5 != nullptr )
     return (volatile int32_t *)sub_5459C0(v5);
@@ -6348,7 +6351,12 @@ volatile int32_t *glitch::collada::CSkinnedMesh::skin(int a1, int a2, volatile i
     v11,
     *(uint32_t *)(v4 + 188),
     v3);
-  v8(v9);
+  ((void (*)(uint32_t, int, uint32_t, volatile int32_t *, glitch::video::CMaterial::Self **))v8)(
+    v9,
+    v3,
+    *(uint32_t *)(v4 + 176) + 48 * v3,
+    v11[0],
+    &v10);
   result = v11[0];
   if ( v11[0] != nullptr )
     result = (volatile int32_t *)sub_5459C0(v11[0]);
