@@ -6388,67 +6388,42 @@ int glitch::collada::ISkinnedMesh::releaseProcessBuffer(
         char a3,
         int a4)
 {
-  glitch::video::CMaterial::Self *v4;
-  uint8_t Technique;
-  glitch::video::CMaterial::Self *v6;
-  bool v7;
-  int result;
-  typedef glitch::video::CMaterial::Self *_g4_t_v9;
-  typedef void (*_g4_t_v10)(glitch::video::IVideoDriver::Self *, uint32_t, char *, int, uint32_t);
-  typedef int _g4_t_v11;
-  typedef uint8_t _g4_t_v12[4];
-  typedef glitch::video::CMaterial::Self *_g4_t_v13;
-  typedef uint8_t _g4_t_v14[28];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v10)) > _g4_s1 ? (16u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v11)) > _g4_s2 ? (20u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v12)) > _g4_s3 ? (32u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v13)) > _g4_s4 ? (36u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v14)) > _g4_s5 ? (40u + sizeof(_g4_t_v14)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 20u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 32u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 36u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 40u);
-
-  if ( (*((uint8_t *)self + 40) & 4) == 0 )
+  (void)a4;
+  uint32_t idx = (uint32_t)(uint8_t)a3;
+  uint8_t wasLocked = (*((uint8_t *)self + 40) & 4) != 0;
+  if ( !wasLocked )
     (*(void (**)(glitch::collada::ISkinnedMesh::Self *, int))(*(uint32_t *)self + 112))(self, 1);
-  (*(void (**)(uint8_t *, glitch::collada::ISkinnedMesh::Self *))(*(uint32_t *)self + 20))(v12, (glitch::collada::ISkinnedMesh::Self *)(self));
-  v4 = v13;
-  if ( v13 != nullptr )
-    sub_5459C0((volatile int32_t *)v13);
-  v11 = *(uint32_t *)(*(uint32_t *)a2 + 188);
-  (*(void (**)(uint8_t *, glitch::collada::ISkinnedMesh::Self *, int))(*(uint32_t *)self + 24))(v14, (glitch::collada::ISkinnedMesh::Self *)(self), a4);
-  v9 = v13;
-  Technique = glitch::video::CMaterial::getTechnique(v13);
-  v10(
+  volatile int32_t *meshBuf = nullptr;
+  (*(void (**)(volatile int32_t **, glitch::collada::ISkinnedMesh::Self *, uint32_t))(*(uint32_t *)self + 20))(&meshBuf, self, idx);
+  if ( meshBuf != nullptr )
+    sub_5459C0(meshBuf);
+  void (*unlockFn)(glitch::video::IVideoDriver::Self *, uint32_t, char *, int, uint32_t) =
+      *(void (**)(glitch::video::IVideoDriver::Self *, uint32_t, char *, int, uint32_t))(*(uint32_t *)a2 + 188);
+  glitch::video::CMaterial::Self *mat = nullptr;
+  (*(void (**)(glitch::video::CMaterial::Self **, glitch::collada::ISkinnedMesh::Self *, uint32_t))(*(uint32_t *)self + 24))(&mat, self, idx);
+  uint8_t Technique = glitch::video::CMaterial::getTechnique(mat);
+  unlockFn(
     a2,
     0,
-    (char *)v4 + 8,
-    *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(*(uint32_t *)(*((uint32_t *)v9 + 1) + 24) + 12 * Technique + 4) + 32) + 40)
+    (char *)meshBuf + 8,
+    *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(*(uint32_t *)(*((uint32_t *)mat + 1) + 24) + 12 * Technique + 4) + 32) + 40)
   & 0x10001,
     0);
-  v6 = v13;
-  if ( v13 != nullptr )
+  if ( mat != nullptr )
   {
-    v7 = *(uint32_t *)v13 == 2;
+    bool v7 = *(uint32_t *)mat == 2;
     _mm_mfence();
     if ( v7 )
-      glitch::video::CMaterial::removeFromRootSceneNode(v6);
-    if ( __sync_fetch_and_add((volatile int32_t *)v6, 0xFFFFFFFF) == 1 )
+      glitch::video::CMaterial::removeFromRootSceneNode(mat);
+    if ( __sync_fetch_and_add((volatile int32_t *)mat, 0xFFFFFFFF) == 1 )
     {
-      glitch::video::CMaterial::Destroy(v6);
-      gll_operator_delete_arr((int)(uintptr_t)(v6));
+      glitch::video::CMaterial::Destroy(mat);
+      gll_operator_delete_arr((int)(uintptr_t)(mat));
     }
   }
-  result = ~(1 << a3);
+  int result = ~(1 << idx);
   *((uint32_t *)self + 8) &= result;
-  if ( HIBYTE(v11) == 0 )
+  if ( !wasLocked )
     return (*(int (**)(glitch::collada::ISkinnedMesh::Self *, uint32_t))(*(uint32_t *)self + 112))(self, 0);
   return result;
 }
@@ -6511,7 +6486,7 @@ int glitch::collada::CMorphingMesh::releaseProcessBuffer(
   _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
   _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
 
-  (*(void (**)(volatile int32_t **))(*(uint32_t *)self + 20))(&v8);
+  (*(void (**)(volatile int32_t **, glitch::collada::CMorphingMesh::Self *, unsigned int))(*(uint32_t *)self + 20))(&v8, self, a3);
   v3 = v8;
   if ( v8 != nullptr )
     sub_5459C0(v8);
