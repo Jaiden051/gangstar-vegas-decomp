@@ -53250,7 +53250,7 @@ LABEL_19:
     {
       g4_std::string::construct_copy(&s, v34 + 28);
       g4_std::string::append((int)(uintptr_t)(&s), ".tga", 4u);
-      sub_8F7500(&v56);
+      sub_8F7500((uint32_t *)&v56, (int)(uintptr_t)v35);
       memset(v60, 0, sizeof(v60));
       v61[0] = 0;
       v61[1] = 0;
