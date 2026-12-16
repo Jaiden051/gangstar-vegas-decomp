@@ -15599,7 +15599,7 @@ LABEL_109:
                 v95 = v115;
                 v94 = (int *)(v101 + 20);
               }
-              (*(void (**)(volatile int32_t **))(*(uint32_t *)v86 + 20))(&v126);
+              (*(void (**)(volatile int32_t **, uint32_t, uint32_t))(*(uint32_t *)v86 + 20))(&v126, v86, v14[1]);
               v27 = v126;
               if ( v126 != nullptr )
                 sub_5459C0(v126);
