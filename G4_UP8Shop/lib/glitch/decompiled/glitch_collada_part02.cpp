@@ -22726,18 +22726,19 @@ int glitch::collada::detail::CSoftwareSkinTechnique::skin(
     sub_8B1B00(v18);
     v8 = v17;
   }
-  result = v8(a1, a2, a3, a4, (uint32_t)(uintptr_t)(&v18), v11, v12, v13, v14, v15, v16, (uint32_t)(uintptr_t)v17);
-  if ( a8 != nullptr )
+  result = ((int (*)(int, int, int, int, volatile int32_t **))v8)(a1, a2, a3, a4, &v18);
+  if ( v18 != nullptr )
   {
-    v10 = *(uint32_t *)a8 == 2;
+    glitch::video::CMaterial::Self *g4_mat = (glitch::video::CMaterial::Self *)v18;
+    v10 = *(uint32_t *)g4_mat == 2;
     _mm_mfence();
     if ( v10 )
-      glitch::video::CMaterial::removeFromRootSceneNode(a8);
-    result = __sync_fetch_and_add((volatile int32_t *)a8, 0xFFFFFFFF);
+      glitch::video::CMaterial::removeFromRootSceneNode(g4_mat);
+    result = __sync_fetch_and_add((volatile int32_t *)g4_mat, 0xFFFFFFFF);
     if ( result == 1 )
     {
-      glitch::video::CMaterial::Destroy(a8);
-      return gll_operator_delete_arr((int)(uintptr_t)a8);
+      glitch::video::CMaterial::Destroy(g4_mat);
+      return gll_operator_delete_arr((int)(uintptr_t)g4_mat);
     }
   }
   return result;
@@ -22818,18 +22819,19 @@ int glitch::collada::detail::CHardwareMatrixSkinTechnique::skin(
     sub_8B1B00(v18);
     v8 = v17;
   }
-  result = v8(a1, a2, a3, a4, (uint32_t)(uintptr_t)(&v18), v11, v12, v13, v14, v15, v16, (uint32_t)(uintptr_t)v17);
-  if ( a8 != nullptr )
+  result = ((int (*)(int, int, int, int, volatile int32_t **))v8)(a1, a2, a3, a4, &v18);
+  if ( v18 != nullptr )
   {
-    v10 = *(uint32_t *)a8 == 2;
+    glitch::video::CMaterial::Self *g4_mat = (glitch::video::CMaterial::Self *)v18;
+    v10 = *(uint32_t *)g4_mat == 2;
     _mm_mfence();
     if ( v10 )
-      glitch::video::CMaterial::removeFromRootSceneNode(a8);
-    result = __sync_fetch_and_add((volatile int32_t *)a8, 0xFFFFFFFF);
+      glitch::video::CMaterial::removeFromRootSceneNode(g4_mat);
+    result = __sync_fetch_and_add((volatile int32_t *)g4_mat, 0xFFFFFFFF);
     if ( result == 1 )
     {
-      glitch::video::CMaterial::Destroy(a8);
-      return gll_operator_delete_arr((int)(uintptr_t)a8);
+      glitch::video::CMaterial::Destroy(g4_mat);
+      return gll_operator_delete_arr((int)(uintptr_t)g4_mat);
     }
   }
   return result;
