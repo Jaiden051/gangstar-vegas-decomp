@@ -2235,7 +2235,7 @@ grapher::ActorBase::Self **grapher::ActorManager::QueueEvent(
     __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D5B60, &unk_20D1280);
   }
   if ( (*(uint8_t *)unk_20D5BE4) == 0 )
-    return (grapher::ActorBase::Self **)(uintptr_t)(G4_MEM_CALL((uintptr_t)(grapher::ActorBase::_FireEvent), a2, a3, a4));
+    return grapher::ActorBase::FireEvent(a2, a3, a4);
   v4 = (uint32_t *)gll_operator_new(0x14u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
   if ( v4 != (uint32_t *)-8 )
   {
@@ -2886,7 +2886,7 @@ LABEL_22:
           (grapher::ActorManager::Self *)result != (grapher::ActorManager::Self *)((char *)self + 100);
           result = *((uint32_t *)self + 25) )
     {
-      G4_MEM_CALL((uintptr_t)(grapher::ActorBase::_FireEvent), 
+      grapher::ActorBase::FireEvent(
         *(grapher::ActorBase::Self **)(result + 8),
         *(grapher::ActorBase::Self ***)(result + 16),
         *(grapher::ActorContext::Self **)(result + 12));
