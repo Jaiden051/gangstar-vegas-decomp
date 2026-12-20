@@ -1089,7 +1089,7 @@ int mpc_demux_decode(uint32_t *a1, int a2)
     v63 = *(uint64_t *)(v48 + 16) - 1LL - *(uint64_t *)(v48 + 24);
     if ( v63 <= 0x47F )
       *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_10174)->st_name + (uint32_t)(uintptr_t)(a1)) = v19 + 11;
-    mpc_decoder_decode_frame(v48, a1 + 16475, a2);
+    mpc_decoder_decode_frame(_mm_setzero_ps(), (int)v48, (int *)(a1 + 16475), a2);
     result = 0;
     if ( *(uint32_t *)(a2 + 4) != -1 )
     {
@@ -1147,7 +1147,7 @@ LABEL_3:
       {
         v52 = a1[16476];
       }
-      mpc_decoder_decode_frame(a1[1], v44, a2);
+      mpc_decoder_decode_frame(_mm_setzero_ps(), (int)a1[1], (int *)v44, a2);
       v4 = a1[16475];
       v5 = a1[16476];
       v6 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_10174)->st_name + (uint32_t)(uintptr_t)(a1)) + v5 - v52 - 8 * (v4 - v39);
@@ -1323,11 +1323,11 @@ int mpc_set_replay_level(int a1, float a2, uint8_t a3, char a4, uint8_t a5)
       {
 LABEL_6:
         if ( (uint8_t)result == 0 )
-          return mpc_decoder_scale_output(*(uint32_t *)(a1 + 4), COERCE__INT64(v11));
+          return mpc_decoder_scale_output(*(uint32_t *)(a1 + 4), (double)v11);
 LABEL_10:
         if ( v11 > v10 || v5 == 0 )
           v11 = v10;
-        return mpc_decoder_scale_output(*(uint32_t *)(a1 + 4), COERCE__INT64(v11));
+        return mpc_decoder_scale_output(*(uint32_t *)(a1 + 4), (double)v11);
       }
     }
     v13 = result;
@@ -1335,7 +1335,7 @@ LABEL_10:
     v11 = pow(10.0, (float)((float)(a2 - (float)(v9 * 0.00390625)) * 0.05f));
     v5 = v14;
     if ( v13 == 0 )
-      return mpc_decoder_scale_output(*(uint32_t *)(a1 + 4), COERCE__INT64(v11));
+      return mpc_decoder_scale_output(*(uint32_t *)(a1 + 4), (double)v11);
     goto LABEL_10;
   }
   return result;
@@ -2698,8 +2698,8 @@ LABEL_118:
               case 16:
               case 17:
                 v179 = 0;
-                v196 = Res_bit[(int16_t)v79];
-                v187 = (&__Dc)[(int16_t)v79 + 1];
+                v196 = ((const uint8_t *)Res_bit)[(int16_t)v79];
+                v187 = ((const int16_t *)&__Dc)[(int16_t)v79 + 1];
                 v202 = (1 << v196) - 1;
                 if ( v196 <= 0x18 )
                 {
@@ -3542,14 +3542,14 @@ LABEL_40:
                                 + (uint8_t)(*(uint8_t *)(nn + 3)
                                                   - ((int)(uint16_t)v40 >> (16 - *(uint8_t *)(nn + 2)))));
                         }
-                        *(uint16_t *)(kk + 2 * v231) = byte_1CC0EA0[v43];
-                        *(uint16_t *)(kk + 2 * v231 + 2) = byte_1CC0F20[v43];
-                        *(uint16_t *)(kk + 2 * v231 + 4) = byte_1CC0FA0[v43];
+                        *(int16_t *)(kk + 2 * v231) = (int8_t)byte_1CC0EA0[v43];
+                        *(int16_t *)(kk + 2 * v231 + 2) = (int8_t)byte_1CC0F20[v43];
+                        *(int16_t *)(kk + 2 * v231 + 4) = (int8_t)byte_1CC0FA0[v43];
                         v231 += 3;
                         if ( v231 == 36 )
                           break;
                         v179 = (v179 >> 1) + byte_1CC1020[v43];
-                        v187 = (&v243)[v179 > 3];
+                        v187 = (v179 > 3) ? v244 : v243;
                       }
                       break;
                     case 1:
@@ -3730,7 +3730,7 @@ LABEL_40:
                               *(uint16_t *)(kk + 2 * v236) = i5;
                               v90 = v236;
                             }
-                            *(uint16_t *)(kk + 2 * v90) = i5 - (&__Dc)[v185 + 1];
+                            *(uint16_t *)(kk + 2 * v90) = i5 - ((const int16_t *)&__Dc)[v185 + 1];
                             v236 = v90 + 1;
                           }
                           while ( v90 != 35 );
@@ -3746,7 +3746,7 @@ LABEL_40:
                           do
                           {
                             v235 = (uint8_t *)*a2;
-                            v191 = (uint32_t *)((&v243)[v169 < v180]);
+                            v191 = (uint32_t *)((v169 < v180) ? v244 : v243);
                             v202 = a2[1];
                             v75 = (v235[2] | (v235[1] << 8) | (*v235 << 16)) >> v202;
                             v76 = (char *)v191 + 2 * ((uint16_t)v75 >> 10);
@@ -3825,7 +3825,7 @@ LABEL_40:
     }
     v228 = false;
 LABEL_17:
-    v171 = (uint32_t *)((&v243)[v228]);
+    v171 = (uint32_t *)(v228 ? v244 : v243);
     v183 = a2[1];
     v196 = (uint8_t *)*a2;
     v15 = (v196[2] | (v196[1] << 8) | (*v196 << 16)) >> v183;

@@ -104,8 +104,7 @@ void vox::StreamCFileCursor::Init(vox::StreamCFileCursor::Self *self)
           }
           else
           {
-            (*(void (**)(vox::FileSystemStdio::Self *, uint32_t, uint32_t, uint32_t))(**((uint32_t **)self + 2) + 12))(
-              v5,
+            (*(void (**)(uint32_t, uint32_t, uint32_t))(**((uint32_t **)self + 2) + 12))(
               *((uint32_t *)self + 2),
               0,
               0);

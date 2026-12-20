@@ -8155,7 +8155,10 @@ LABEL_11:
         (vox::VoxSoundPackXML::Self *)(a1 + 12),
         a2,
         (vox::data_source::CreationSettings::Self *)v9);
-      vox::VoxEngine::LoadDataSource((vox::VoxEngine::Self *)v8, *(const vox::data_source::CreationSettings::Self **)(a1 + 8));
+      vox::VoxEngine::LoadDataSource(
+        (vox::VoxEngine::Self *)v8,
+        *(vox::VoxEngine::Self **)(a1 + 8),
+        (const vox::data_source::CreationSettings::Self *)v9);
       IsValid = vox::VoxEngine::IsValid(*(vox::VoxEngine::Self **)(a1 + 8), (vox::DataHandle::Self *)v8);
       if ( IsValid != 0 )
       {
@@ -8377,7 +8380,10 @@ LABEL_28:
       (vox::VoxSoundPackXML::Self *)(v5 + 12),
       v41,
       (vox::data_source::CreationSettings::Self *)v43);
-    vox::VoxEngine::LoadDataSource((vox::VoxEngine::Self *)v42, *(const vox::data_source::CreationSettings::Self **)(v5 + 8));
+    vox::VoxEngine::LoadDataSource(
+      (vox::VoxEngine::Self *)v42,
+      *(vox::VoxEngine::Self **)(v5 + 8),
+      (const vox::data_source::CreationSettings::Self *)v43);
     if ( (uint8_t)vox::VoxEngine::IsValid(*(vox::VoxEngine::Self **)(v5 + 8), (vox::DataHandle::Self *)v42) == 0 )
     {
       vox::DataHandle::Destroy((vox::DataHandle::Self *)v42);

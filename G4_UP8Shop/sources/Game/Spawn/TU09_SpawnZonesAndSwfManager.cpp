@@ -18943,7 +18943,7 @@ LABEL_14:
 // Symbol:    sub_7307B0
 // Demangled: sub_7307B0
 // ============================================================================
-int (**sub_7307B0(long double a1, int a2))(int)
+int (**sub_7307B0(int a2))(int)
 {
   const char *v2;
   float v3; // xmm0_4
@@ -18987,8 +18987,8 @@ int (**sub_7307B0(long double a1, int a2))(int)
   _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 36u);
 
   v2 = (const char *)gameswf::ASValue::toCStr((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 12 * *(uint32_t *)(a2 + 20)));
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 4 * (3 * *(uint32_t *)(a2 + 20) - 3)));
-  v3 = a1;
+  double a1 = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 4 * (3 * *(uint32_t *)(a2 + 20) - 3)));
+  v3 = (float)a1;
   if ( strcmp(v2, "global") == 0 )
   {
     if ( byte_20D4AB0 == 0 )

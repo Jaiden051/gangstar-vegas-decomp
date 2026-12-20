@@ -176,7 +176,7 @@ char vox::PriorityBank::CanAddEmitter(long double Attenuation, vox::PriorityBank
   float v50;
 
 LABEL_1:
-  if ( *((uint32_t *)self + 1) > a4 )
+  if ( *((int32_t *)self + 1) > a4 )
     return 0;
   while ( 1 )
   {
@@ -280,7 +280,7 @@ LABEL_27:
         if ( *((uint8_t *)v45 + 20) != 0 )
           a4 = *((uint32_t *)v45 + 6);
         self = *((vox::PriorityBank::Self **)v45 + 4);
-        if ( *((uint32_t *)self + 1) <= a4 )
+        if ( *((int32_t *)self + 1) <= a4 )
           continue;
       }
     }
@@ -641,7 +641,7 @@ int vox::PriorityBank::AddEmitter(long double a1, vox::PriorityBank::Self *self,
   _g4_t_v95 &v95 = *reinterpret_cast<_g4_t_v95 *>(_g4_sf + 172u);
 
   result = 0;
-  if ( a3 == nullptr || *((uint32_t *)self + 1) > a5 )
+  if ( a3 == nullptr || *((int32_t *)self + 1) > a5 )
     return result;
   v6 = *((vox::PriorityBank::Self **)self + 4);
   v7 = *((vox::EmitterObj::Self ***)self + 7);

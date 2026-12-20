@@ -15038,7 +15038,7 @@ long double sub_AB0FD0(int a1, char *a2)
 
   result = 0.0;
   if ( *(uint8_t *)(a1 + 72) != 0 )
-    vox::VoxEngine::GetGroupVolume(*(vox::VoxEngine::Self **)(a1 + 8), a2);
+    result = vox::VoxEngine::GetGroupVolume(*(vox::VoxEngine::Self **)(a1 + 8), a2);
   return result;
 }
 
@@ -15052,7 +15052,7 @@ long double sub_AB1010(int a1)
 
   result = 0.0;
   if ( *(uint8_t *)(a1 + 72) != 0 )
-    vox::VoxEngine::GetMasterGain(*(vox::VoxEngine::Self **)(a1 + 8));
+    result = vox::VoxEngine::GetMasterGain(*(vox::VoxEngine::Self **)(a1 + 8));
   return result;
 }
 
@@ -15493,8 +15493,9 @@ LABEL_20:
     }
     vox::VoxEngine::CreateEmitterAsync(
       (vox::VoxEngine::Self *)v15,
-      *(vox::DataHandle::Self **)(v4 + 8),
-      (const vox::emitter::CreationSettings::Self *)(v9 + 5));
+      *(vox::VoxEngine::Self **)(v4 + 8),
+      (vox::DataHandle::Self *)(v9 + 5),
+      (const vox::emitter::CreationSettings::Self *)v19);
     v10 = *(float *)(v13 + 20);
     if ( v10 != 1.0 && *(uint8_t *)(v4 + 72) != 0 )
       vox::VoxEngine::SetGain(*(vox::VoxEngine::Self **)(v4 + 8), (vox::EmitterHandle::Self *)v15, v10, 0.0);
@@ -18058,11 +18059,11 @@ int sub_AB4FD0(int a1, int a2)
       *(uint32_t *)(result + 48) = v4 + 4;
       return result;
     }
-    return ((sub_A97E50(a2)), (int)0);
+    return ((sub_A97E50(result + 44, (uint32_t *)&a2)), (int)0);
   }
   v5 = *(uint32_t **)(result + 36);
   if ( v5 == *(uint32_t **)(result + 40) )
-    return ((sub_A97E50(a2)), (int)0);
+    return ((sub_A97E50(result + 32, (uint32_t *)&a2)), (int)0);
   v6 = 0;
   if ( v5 != nullptr )
   {

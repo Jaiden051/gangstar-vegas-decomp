@@ -867,13 +867,14 @@ pthread_mutex_t * vox::VoxEngineInternal::SetMasterGain(pthread_mutex_t **self, 
 long double vox::VoxEngineInternal::GetMasterGain(pthread_mutex_t **self)
 {
   vox::GroupManager::Self *v1;
+  long double result = 0.0;
 
   vox::Mutex::Lock(self + 55);
   v1 = (vox::GroupManager::Self *)*(self + 54);
   if ( v1 != nullptr )
-    vox::GroupManager::GetVolume(v1, 0);
+    result = vox::GroupManager::GetVolume(v1, 0);
   vox::Mutex::Unlock(self + 55);
-  return (float)0.0;
+  return result;
 }
 
 // ----------------------------------------------------------------------------
@@ -1045,11 +1046,12 @@ pthread_mutex_t * vox::VoxEngineInternal::SetGroupVolume(pthread_mutex_t **self,
 // ----------------------------------------------------------------------------
 long double vox::VoxEngineInternal::GetGroupVolume(vox::VoxEngineInternal::Self *self, unsigned int a2)
 {
+  long double result = 0.0;
   vox::Mutex::Lock((pthread_mutex_t **)self + 55);
   if ( *((uint32_t *)self + 54) != 0 )
-    vox::GroupManager::GetVolume(*((vox::GroupManager::Self **)self + 54), a2);
+    result = vox::GroupManager::GetVolume(*((vox::GroupManager::Self **)self + 54), a2);
   vox::Mutex::Unlock((pthread_mutex_t **)self + 55);
-  return (float)0.0;
+  return result;
 }
 
 // ----------------------------------------------------------------------------
@@ -1058,11 +1060,12 @@ long double vox::VoxEngineInternal::GetGroupVolume(vox::VoxEngineInternal::Self 
 // ----------------------------------------------------------------------------
 long double vox::VoxEngineInternal::GetGroupEffectiveVolume(vox::VoxEngineInternal::Self *self, unsigned int a2)
 {
+  long double result = 0.0;
   vox::Mutex::Lock((pthread_mutex_t **)self + 55);
   if ( *((uint32_t *)self + 54) != 0 )
-    vox::GroupManager::GetEffectiveVolume(*((vox::GroupManager::Self **)self + 54), a2);
+    result = vox::GroupManager::GetEffectiveVolume(*((vox::GroupManager::Self **)self + 54), a2);
   vox::Mutex::Unlock((pthread_mutex_t **)self + 55);
-  return (float)0.0;
+  return result;
 }
 
 // ----------------------------------------------------------------------------
@@ -1086,11 +1089,12 @@ pthread_mutex_t * vox::VoxEngineInternal::SetGroupPitch(pthread_mutex_t **self, 
 // ----------------------------------------------------------------------------
 long double vox::VoxEngineInternal::GetGroupPitch(vox::VoxEngineInternal::Self *self, unsigned int a2)
 {
+  long double result = 0.0;
   vox::Mutex::Lock((pthread_mutex_t **)self + 55);
   if ( *((uint32_t *)self + 54) != 0 )
-    vox::GroupManager::GetPitch(*((vox::GroupManager::Self **)self + 54), a2);
+    result = vox::GroupManager::GetPitch(*((vox::GroupManager::Self **)self + 54), a2);
   vox::Mutex::Unlock((pthread_mutex_t **)self + 55);
-  return (float)0.0;
+  return result;
 }
 
 // ----------------------------------------------------------------------------
@@ -2740,7 +2744,7 @@ vox::VoxEngineInternal::Self * vox::VoxEngineInternal::LoadDataSource(vox::VoxEn
                   v25 = v14[2],
                   v24 = v14[3],
                   v23 = v14[4],
-                  (*(void (**)(int, int, uint32_t *))(*(uint32_t *)v21 + 20))(v18, v21, v14),
+                  (*(void (**)(int, uint32_t *))(*(uint32_t *)v21 + 20))(v21, v14),
                   v15 = v18,
                   v22 > 0) )
             {

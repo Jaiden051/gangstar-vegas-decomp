@@ -2996,7 +2996,7 @@ void vox::DecoderNativeCursor::Construct(int a1, int a2, int a3)
     }
     if ( *(uint32_t *)(v3 + 76) != 0 )
     {
-      vox::VoxNativeSubDecoder::GetTrackParams((vox::VoxNativeSubDecoder::Self *)&v24);
+      vox::VoxNativeSubDecoder::GetTrackParams((vox::VoxNativeSubDecoder::Self *)&v24, *(uint32_t *)(v3 + 76));
       *(uint32_t *)(v3 + 4) = v24;
       v6 = v25;
       *(uint32_t *)(v3 + 8) = v25;
