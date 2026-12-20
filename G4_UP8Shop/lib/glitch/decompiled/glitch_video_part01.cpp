@@ -31406,7 +31406,7 @@ void glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHan
         }
         goto LABEL_30;
       case 0x1D:
-        v12 = *((uint8_t *)a2 + 4696) >= 0;
+        v12 = *((int8_t *)a2 + 4696) >= 0;
         v40 = 0;
         updated = (float *)((char *)a2 + 3480);
         if ( !v12 )
@@ -31432,7 +31432,7 @@ void glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHan
           goto LABEL_22;
         goto LABEL_31;
       case 0x1F:
-        v12 = *((uint8_t *)a2 + 4696) >= 0;
+        v12 = *((int8_t *)a2 + 4696) >= 0;
         v40 = 0;
         updated = (float *)((char *)a2 + 3480);
         if ( !v12 )
