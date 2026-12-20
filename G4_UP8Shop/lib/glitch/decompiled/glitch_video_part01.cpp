@@ -31474,37 +31474,37 @@ LABEL_22:
           goto LABEL_23;
         return;
       case 0x20:
-        goto LABEL_16;
+        // x86 0xde98a0: glUniform3fv(loc, 1, a4 + 0x38)
+        glUniform3fv(*((uint32_t *)a5 + 1), 1, (const GLfloat *)((const char *)a4 + 0x38));
+        return;
       case 0x21:
+        // x86 0xde9888: glUniform1f(loc, *(float*)(a4 + 0x24))
+        glUniform1f(*((uint32_t *)a5 + 1), *(const GLfloat *)((const char *)a4 + 0x24));
+        return;
       case 0x2C:
-        glUniform1f(*((uint32_t *)a5 + 1));
+        // x86 0xde9b40: glUniform1f(loc, *(float*)(a4 + 0x4C))
+        glUniform1f(*((uint32_t *)a5 + 1), *(const GLfloat *)((const char *)a4 + 0x4C));
         return;
       case 0x22:
         v11 = *((uint8_t *)a5 + 9);
         if ( v11 == 7 )
-          goto LABEL_16;
-        if ( v11 == 8 )
-          goto LABEL_14;
+          glUniform3fv(*((uint32_t *)a5 + 1), 1, (const GLfloat *)((const char *)a4 + 4));
+        else if ( v11 == 8 )
+          glUniform4fv(*((uint32_t *)a5 + 1), 1, (const GLfloat *)((const char *)a4 + 4));
         return;
       case 0x23:
         v10 = *((uint8_t *)a5 + 9);
         if ( v10 == 7 )
-          goto LABEL_16;
-        if ( v10 == 8 )
-          goto LABEL_14;
+          glUniform3fv(*((uint32_t *)a5 + 1), 1, (const GLfloat *)((const char *)a4 + 0x14));
+        else if ( v10 == 8 )
+          glUniform4fv(*((uint32_t *)a5 + 1), 1, (const GLfloat *)((const char *)a4 + 0x14));
         return;
       case 0x24:
         v27 = *((uint8_t *)a5 + 9);
         if ( v27 == 7 )
-        {
-LABEL_16:
-          glUniform3fv(*((uint32_t *)a5 + 1));
-        }
+          glUniform3fv(*((uint32_t *)a5 + 1), 1, (const GLfloat *)((const char *)a4 + 0x28));
         else if ( v27 == 8 )
-        {
-LABEL_14:
-          glUniform4fv(*((uint32_t *)a5 + 1));
-        }
+          glUniform4fv(*((uint32_t *)a5 + 1), 1, (const GLfloat *)((const char *)a4 + 0x28));
         return;
       case 0x26:
         v25 = *((uint8_t *)a5 + 9);
@@ -31551,7 +31551,7 @@ LABEL_53:
           *((float *)&v40 + 1) = *((float *)&v40 + 1) * v29;
           *((float *)&v40 + 2) = v29 * *((float *)&v40 + 2);
 LABEL_31:
-          glUniform3fv(*((uint32_t *)a5 + 1));
+          glUniform3fv(*((uint32_t *)a5 + 1), 1, (const GLfloat *)&v40);
         }
         else if ( v22 == 8 )
         {
@@ -31566,12 +31566,12 @@ LABEL_41:
           *((float *)&v40 + 1) = *((float *)&v40 + 1) * v26;
           *((float *)&v40 + 2) = v26 * *((float *)&v40 + 2);
 LABEL_23:
-          glUniform4fv(*((uint32_t *)a5 + 1));
+          glUniform4fv(*((uint32_t *)a5 + 1), 1, (const GLfloat *)&v40);
         }
         break;
       case 0x2B:
         *((uint8_t *)a4 + 102) |= 8u;
-        glUniform1f(*((uint32_t *)a5 + 1));
+        glUniform1f(*((uint32_t *)a5 + 1), *(const GLfloat *)((const char *)a4 + 0x50));
         return;
       case 0x2E:
         if ( (*((uint8_t *)a4 + 102) & 4) != 0 )
@@ -33573,25 +33573,59 @@ LABEL_13:
 // ----------------------------------------------------------------------------
 int glitch::video::CProgrammableShaderHandlerBase_video_CGLSLShaderHandler_e01c81::applyTexCoordScaleOffset_vector4d_float_1bb30a(int a1, int a2, int a3, int a4, int a5, int a6, int a7, uint32_t *a8)
 {
-  uint8_t v8;
-  unsigned int v9;
-  int v11;
-
-  v8 = *(uint8_t *)(a5 + *(uint8_t *)(a3 + 10));
+  // x86 0xdec160: restore dropped texcoord scale/offset math and glUniform4fv(loc, 1, ptr) args
+  uint8_t v8 = *(uint8_t *)(a5 + *(uint8_t *)(a3 + 10));
+  const GLfloat *in = (const GLfloat *)(uintptr_t)a6;
   if ( v8 != 0xFF )
   {
-    v9 = *(uint16_t *)(a4 + 16 * v8 + 28);
-    if ( v9 <= *(uint8_t *)(a4 + 12) && (*(uint16_t *)(a4 + 14) & (4 << v9)) != 0 )
+    unsigned int v9 = *(uint16_t *)(a4 + 16 * v8 + 28);
+    if ( v9 <= *(uint8_t *)(a4 + 12) && (*(uint16_t *)(a4 + 14) & (4u << v9)) != 0 )
     {
-      v11 = *(uint8_t *)(a3 + 8) - 55;
-      if ( *(uint8_t *)(a3 + 8) == 56 )
+      int mode = (int)*(uint8_t *)(a3 + 8) - 55;
+      GLfloat out[4] = { in[0], in[1], in[2], in[3] };
+      const float *base = (const float *)(uintptr_t)(*(uint32_t *)(a4 + 16) + 24 * v9);
+      if ( mode == 1 )
       {
-        *(uint32_t *)(a7 + 4 * v9) = a6;
-        *a8 |= v11 << v9;
+        *(uint32_t *)(a7 + 4 * v9) = (uint32_t)a6;
+        *a8 |= (1u << v9);
+        out[0] = base[0] * in[0];
+        out[1] = base[1] * in[1];
+        out[2] = base[2] * in[2];
+        out[3] = base[3] * in[3];
       }
+      else if ( mode == 2 )
+      {
+        const float *o = base + 3;
+        if ( (*a8 & (1u << v9)) != 0 )
+        {
+          const float *sc = (const float *)(uintptr_t)*(uint32_t *)(a7 + 4 * v9);
+          out[0] = o[0] * sc[0] + in[0];
+          out[1] = o[1] * sc[1] + in[1];
+          out[2] = o[2] * sc[2] + in[2];
+          out[3] = o[3] * sc[3] + in[3];
+        }
+        else
+        {
+          out[0] = o[0] + in[0];
+          out[1] = o[1] + in[1];
+          out[2] = o[2] + in[2];
+          out[3] = o[3] + in[3];
+        }
+      }
+      else if ( mode == 0 )
+      {
+        const float *o = base + 3;
+        out[0] = in[0] * base[0];
+        out[1] = in[1] * base[1];
+        out[2] = in[2] + o[0] * in[0];
+        out[3] = in[3] + o[1] * in[1];
+      }
+      glUniform4fv(*(uint32_t *)(a3 + 4), 1, out);
+      return 0;
     }
   }
-  return ((glUniform4fv(*(uint32_t *)(a3 + 4))), (int)0);
+  glUniform4fv(*(uint32_t *)(a3 + 4), 1, in);
+  return 0;
 }
 
 
