@@ -34456,11 +34456,12 @@ int sub_652650(long double a1, int a2)
     v52 = &v57;
     obj = (int *)Id;
     *(float *)&v57 = 0.0;
+    // x86 0x6526ca: getParameter<float>(mgr, id, 0u, &v57) — avoid matching (uint32_t *dest, int count) overload!
     glitch::video::detail::IMaterialParameters_video_CGlobalMaterialPar_81937e::getParameter_float_id_7a7507(
-      v3,
+      (glitch::video::CGlobalMaterialParameterManager::Self *)v3,
       Id,
-      0,
-      (int)(uintptr_t)(&v57));
+      0u,
+      (uint32_t *)&v57);
     v54 = (uint16_t)dword_20D58C4;
     p_st_size = (char *)HIWORD(dword_20D58C4);
     *(float *)&v57 = (float)((float)((float)((float)HIWORD(dword_20D58C4) * 65536.0)
@@ -34469,11 +34470,12 @@ int sub_652650(long double a1, int a2)
                    + *(float *)&v57;
     if ( *(float *)&v57 > 240.0 )
       *(float *)&v57 = 0.0;
+    // x86 0x652732: setParameter<float>(mgr, id, 0u, &v57)
     glitch::video::detail::IMaterialParameters_video_CGlobalMaterialPar_81937e::setParameter_float_id_ca1afb(
-      v3,
-      (int16_t)(uintptr_t)(obj),
-      0,
-      (int)(uintptr_t)(&v57));
+      (glitch::video::CGlobalMaterialParameterManager::Self *)v3,
+      (uint16_t)(uintptr_t)(obj),
+      0u,
+      (uint32_t *)&v57);
   }
   sub_B97E20(v5);
   if ( dword_20BAD50 > 0 )
