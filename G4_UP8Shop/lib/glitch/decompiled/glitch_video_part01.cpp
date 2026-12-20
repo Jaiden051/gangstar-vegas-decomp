@@ -28013,7 +28013,7 @@ int glitch::video::CCommonGLDriver<glitch::video::CProgrammableGLDriver<glitch::
   v1 = *((glitch::video::IVideoDriver::Self **)self + 2);
   if ( (*((uint8_t *)v1 + 257) & 8) != 0 )
   {
-    glBindFramebuffer(&reinterpret_cast<G4Elf32Sym *>(stru_8D34)->st_info, *((uint32_t *)self + 15));
+    glBindFramebuffer(0x8D40u, *((uint32_t *)self + 15)); // GL_FRAMEBUFFER
     Instance = (glf::App::Self *)glf::App::GetInstance();
     glf::App::HasContext(Instance);
   }
@@ -30602,8 +30602,8 @@ LABEL_9:
           *((uint32_t *)self + 6));
         break;
       case 1:
-        (*(void (**)(uint8_t *, uint32_t, GLenum, uint32_t, uint32_t))(v34 + 2940))(
-          &reinterpret_cast<G4Elf32Sym *>(stru_DD4)->st_other,
+        (*(void (**)(GLenum, uint32_t, GLenum, uint32_t, uint32_t))(v34 + 2940))(
+          0x0DE1u, // GL_TEXTURE_2D
           *(uint8_t *)(v6 + 47),
           v42[2],
           *((uint32_t *)self + 5),
@@ -31316,12 +31316,12 @@ int glitch::video::CCommonGLDriver<glitch::video::CProgrammableGLDriver<glitch::
   }
   v26 = *((uint32_t *)v1 + 244);
   _mm_mfence();
-  glBindBuffer(&reinterpret_cast<G4Elf32Sym *>(stru_8884)->st_shndx, v26);
+  glBindBuffer(0x8892u, v26); // GL_ARRAY_BUFFER
   v27 = (glf::App::Self *)glf::App::GetInstance();
   glf::App::HasContext(v27);
   v28 = *((uint32_t *)v1 + 245);
   _mm_mfence();
-  glBindBuffer((char *)&reinterpret_cast<G4Elf32Sym *>(stru_8884)->st_shndx + 1, v28);
+  glBindBuffer(0x8893u, v28); // GL_ELEMENT_ARRAY_BUFFER
   v29 = (glf::App::Self *)glf::App::GetInstance();
   return glf::App::HasContext(v29);
 }
@@ -31785,10 +31785,10 @@ LABEL_5:
     glGenRenderbuffers((char *)&dword_0 + 1, v18);
     v13 = (glf::App::Self *)glf::App::GetInstance();
     glf::App::HasContext(v13);
-    glBindRenderbuffer(&reinterpret_cast<G4Elf32Sym *>(stru_8D34)->st_other, v18[0]);
+    glBindRenderbuffer(0x8D41u, v18[0]); // GL_RENDERBUFFER
     v14 = (glf::App::Self *)glf::App::GetInstance();
     glf::App::HasContext(v14);
-    glRenderbufferStorage(&reinterpret_cast<G4Elf32Sym *>(stru_8D34)->st_other, *(uint32_t *)(v17 + 24 * v12 + 1524), v8[3], v8[4]);
+    glRenderbufferStorage(0x8D41u, *(uint32_t *)(v17 + 24 * v12 + 1524), v8[3], v8[4]); // GL_RENDERBUFFER
     v15 = (glf::App::Self *)glf::App::GetInstance();
     glf::App::HasContext(v15);
     v8[6] = v18[0];

@@ -2608,7 +2608,7 @@ unsigned int glitch::video::CCommonGLDriver_video_CProgrammableGLDri_1e114d::CRe
     v3 = glitch::video::CCommonGLDriver_video_CProgrammableGLDri_1e114d::CRenderTarget::checkDirty(self);
     result = glitch::video::CCommonGLDriver_video_CProgrammableGLDri_1e114d::CRenderTarget::bind(
                self,
-               (glf::App::Self *)&reinterpret_cast<G4Elf32Sym *>(stru_8D34)->st_info,
+               (glf::App::Self *)0x8D40u,
                *((uint32_t *)self + 23),
                0,
                v3);
@@ -2731,7 +2731,7 @@ LABEL_21:
 LABEL_14:
     result = glitch::video::CCommonGLDriver_video_CProgrammableGLDri_1e114d::CRenderTarget::bind(
                self,
-               (glf::App::Self *)&reinterpret_cast<G4Elf32Sym *>(stru_8D34)->st_info,
+               (glf::App::Self *)0x8D40u,
                *((uint32_t *)self + 23),
                v1[375],
                v11);
@@ -2745,7 +2745,7 @@ LABEL_15:
     v21 = glitch::video::CCommonGLDriver_video_CProgrammableGLDri_1e114d::CRenderTarget::checkDirty((glitch::video::CCommonGLDriver<glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHandler::Self>>, glitch::video::detail::CProgrammableGLFunctionPointerSet>::CRenderTarget *)(self));
     result = glitch::video::CCommonGLDriver_video_CProgrammableGLDri_1e114d::CRenderTarget::bind(
                self,
-               (glf::App::Self *)&reinterpret_cast<G4Elf32Sym *>(stru_8D34)->st_info,
+               (glf::App::Self *)0x8D40u,
                *((uint32_t *)self + 23),
                0,
                v21);
@@ -2797,7 +2797,7 @@ int glitch::video::CCommonGLDriver_video_CProgrammableGLDri_1e114d::CRenderTarge
   {
     v5[v1++] = 36128;
 LABEL_10:
-    (*(void (**)(uint32_t *, int, uint32_t *))(*((uint32_t *)self + 2) + 2908))(&reinterpret_cast<G4Elf32Sym *>(stru_8CA4)->st_value, v1, v5);
+    (*(void (**)(uint32_t, int, uint32_t *))(*((uint32_t *)self + 2) + 2908))(0x8CA8u, v1, v5);
     Instance = (glf::App::Self *)glf::App::GetInstance();
     return glf::App::HasContext(Instance);
   }
@@ -2928,7 +2928,7 @@ void glitch::video::CCommonGLDriver_video_CProgrammableGLDri_1e114d::CRenderTarg
       {
         *((uint32_t *)self + 24) = glitch::video::CCommonGLDriver_video_CProgrammableGLDri_1e114d::CRenderTarget::bind(
                                    self,
-                                   (glf::App::Self *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_8CA4)->st_value + 1),
+                                   (glf::App::Self *)0x8CA9u,
                                    *((uint32_t *)self + 24),
                                    v2 | 2,
                                    true);
@@ -2961,7 +2961,7 @@ void glitch::video::CCommonGLDriver_video_CProgrammableGLDri_1e114d::CRenderTarg
         {
           v14[v4++] = 36128;
 LABEL_13:
-          (*(void (**)(uint32_t *, int, uint32_t *))(v1 + 2908))(&reinterpret_cast<G4Elf32Sym *>(stru_8CA4)->st_value, v4, v14);
+          (*(void (**)(uint32_t, int, uint32_t *))(v1 + 2908))(0x8CA8u, v4, v14);
           v7 = (glf::App::Self *)glf::App::GetInstance();
           glf::App::HasContext(v7);
           return;
@@ -2974,7 +2974,7 @@ LABEL_13:
     {
       *((uint32_t *)self + 24) = glitch::video::CCommonGLDriver_video_CProgrammableGLDri_1e114d::CRenderTarget::bind(
                                  self,
-                                 (glf::App::Self *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_8CA4)->st_value + 1),
+                                 (glf::App::Self *)0x8CA9u,
                                  *((uint32_t *)self + 24),
                                  v2 | 2,
                                  true);
@@ -3000,15 +3000,15 @@ int glitch::video::CCommonGLDriver_video_CProgrammableGLDri_1e114d::createBoundR
   glGenRenderbuffers((char *)&dword_0 + 1, v9);
   Instance = (glf::App::Self *)glf::App::GetInstance();
   glf::App::HasContext(Instance);
-  glBindRenderbuffer(&reinterpret_cast<G4Elf32Sym *>(stru_8D34)->st_other, v9[0]);
+  glBindRenderbuffer(0x8D41u, v9[0]);
   v5 = (glf::App::Self *)glf::App::GetInstance();
   glf::App::HasContext(v5);
   v6 = *(uint32_t *)(a1 + 24 * a2 + 1524);
   if ( a4 <= 1u )
     glRenderbufferStorage(36161, v6, *a3, a3[1]);
   else
-    (*(void (**)(uint8_t *, uint32_t, int, uint32_t, uint32_t))(a1 + 2892))(
-      &reinterpret_cast<G4Elf32Sym *>(stru_8D34)->st_other,
+    (*(void (**)(uint32_t, uint32_t, int, uint32_t, uint32_t))(a1 + 2892))(
+      0x8D41u,
       a4,
       v6,
       *a3,
@@ -3137,15 +3137,15 @@ void glitch::video::CCommonGLDriver_video_CProgrammableGLDri_1e114d::CRenderTarg
       glGenRenderbuffers((char *)&dword_0 + 1, &v31);
       v23 = (glf::App::Self *)glf::App::GetInstance();
       glf::App::HasContext(v23);
-      glBindRenderbuffer(&reinterpret_cast<G4Elf32Sym *>(stru_8D34)->st_other, v31);
+      glBindRenderbuffer(0x8D41u, v31);
       v24 = (glf::App::Self *)glf::App::GetInstance();
       glf::App::HasContext(v24);
       v25 = *(uint32_t *)(v6 + 24 * v29 + 1524);
       if ( v30 <= 1u )
         glRenderbufferStorage(36161, v25, *(self + 3), *(self + 4));
       else
-        (*(void (**)(uint8_t *, uint32_t, int, uint32_t, uint32_t))(v6 + 2892))(
-          &reinterpret_cast<G4Elf32Sym *>(stru_8D34)->st_other,
+        (*(void (**)(uint32_t, uint32_t, int, uint32_t, uint32_t))(v6 + 2892))(
+          0x8D41u,
           v30,
           v25,
           (uint32_t)(uintptr_t)(*(self + 3)),
