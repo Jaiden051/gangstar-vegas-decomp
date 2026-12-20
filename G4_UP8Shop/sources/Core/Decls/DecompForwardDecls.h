@@ -50217,7 +50217,7 @@ void sub_542450(glitch::collada::CMorphingMesh::Self *a1);
 int sub_542480(int a1);
 int sub_542530(int a1);
 void sub_542570(glf::FileStreamImpl::Self *a1);
-int sub_5425A0(int a1);
+int sub_5425A0(int a1, int a2, int a3, int a4, int a5);
 int sub_542670(volatile int32_t *a1);
 void sub_5426A0(glitch::collada::CColladaFactory::Self *a1);
 void sub_5426E0(glitch::collada::CMorphingMesh::Self *a1);
@@ -50254,7 +50254,7 @@ int sub_543670(int a1, int a2, int a3, int a4);
 int sub_543740(int a1, int a2, int a3, int a4);
 int sub_543810(int a1, int a2, int a3, int a4);
 glitch::collada::CColladaFactory::Self * sub_5438D0(glitch::collada::CColladaFactory::Self *a1, int a2, glitch::collada::CColladaDatabase::Self *a3, char *a4, char *a5);
-int sub_5439A0(int a1);
+int sub_5439A0(int a1, int a2, int a3, int a4, int a5);
 int sub_543A70(int a1, int a2, int a3, int a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a7);
 glitch::collada::CColladaFactory::Self * sub_543B40(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
 int sub_543C00(int a1, int a2, int a3, int a4, int a5);
@@ -50264,7 +50264,7 @@ int sub_543E70(int a1, int a2, int a3, int a4);
 int sub_543F40(int a1, int a2, int a3, int a4);
 int sub_544010(int a1, int a2, int a3, int a4);
 glitch::collada::CColladaFactory::Self * sub_5440D0(glitch::collada::CColladaFactory::Self *a1, int a2, glitch::collada::CColladaDatabase::Self *a3, char *a4, char *a5);
-int sub_5441A0(int a1);
+int sub_5441A0(int a1, int a2, int a3, int a4, int a5);
 glitch::collada::CColladaFactory::Self * sub_544270(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
 int sub_544330(int a1, int a2, int a3, int a4, int a5);
 int sub_544400(int a1, int a2, int a3, int a4, int a5);
@@ -50273,7 +50273,7 @@ int sub_5445A0(int a1, int a2, int a3, int a4);
 int sub_544670(int a1, int a2, int a3, int a4);
 int sub_544740(int a1, int a2, int a3, int a4);
 glitch::collada::CColladaFactory::Self * sub_544800(glitch::collada::CColladaFactory::Self *a1, int a2, glitch::collada::CColladaDatabase::Self *a3, char *a4, char *a5);
-int sub_5448D0(int a1);
+int sub_5448D0(int a1, int a2, int a3, int a4, int a5);
 int sub_5449A0(int a1, int a2, int a3, int a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a7);
 glitch::collada::CColladaFactory::Self * sub_544A70(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
 int sub_544B30(int a1, int a2, int a3, int a4, int a5);
@@ -50283,7 +50283,7 @@ int sub_544DA0(int a1, int a2, int a3, int a4);
 int sub_544E70(int a1, int a2, int a3, int a4);
 int sub_544F40(int a1, int a2, int a3, int a4);
 glitch::collada::CColladaFactory::Self * sub_545000(glitch::collada::CColladaFactory::Self *a1, int a2, glitch::collada::CColladaDatabase::Self *a3, char *a4, char *a5);
-int sub_5450D0(int a1);
+int sub_5450D0(int a1, int a2, int a3, int a4, int a5);
 int sub_5451A0(int a1, int a2, int a3, int a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a7);
 glitch::collada::CColladaFactory::Self * sub_545270(glitch::collada::CColladaFactory::Self *a1, int a2, int a3);
 int sub_545330(int a1, int a2, int a3, int a4, int a5);
@@ -65643,7 +65643,7 @@ int sub_5EC7C0(int a1, int a2, int a3, int a4);
 int sub_5EC820(int a1, int a2, int a3, int a4);
 int sub_5EC880(int a1, int a2, int a3, int a4);
 glitch::collada::CColladaFactory::Self * sub_5EC8D0(glitch::collada::CColladaFactory::Self *a1, int a2, glitch::collada::CColladaDatabase::Self *a3, char *a4, char *a5);
-int sub_5EC940(int a1);
+int sub_5EC940(int a1, int a2, int a3, int a4, int a5);
 int sub_5EC9B0(uint32_t *a1);
 bool sub_5ECA00(int a1);
 int sub_5ECA40(int a1);
@@ -95984,7 +95984,6 @@ template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)),
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, glitch::collada::CColladaFactory::Self *>::value)), int>::type = 0> inline uint32_t * sub_87FBA0(A1 a1, A2 a2, A3 a3) { return ::sub_87FBA0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<glitch::collada::CColladaFactory::Self *>(a3)); }
 inline int sub_886A00() { return ::sub_886A00(g4_arg_cast<uint32_t *>(0)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, glitch::video::CMaterial::Self **>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int sub_88AED0(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_88AED0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<glitch::video::CMaterial::Self **>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-template <typename A1> inline int * sub_88BDD0(A1 a1) { return ::sub_88BDD0(g4_arg_cast<int *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<char>(0)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, const void **>::value && g4_can_pass<A4, const char **>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *>::value && g4_can_pass<A7, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *>::value && g4_can_pass<A8, char>::value)), int>::type = 0> inline char * sub_88C370(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ::sub_88C370(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const void **>(a3), g4_arg_cast<const char **>(a4), g4_arg_cast<int>(a5), g4_arg_cast<std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *>(a6), g4_arg_cast<std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *>(a7), g4_arg_cast<char>(a8)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int * sub_88C980(A1 a1, A2 a2) { return ::sub_88C980(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2)); }
 inline int sub_88EC70() { return ::sub_88EC70(g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }

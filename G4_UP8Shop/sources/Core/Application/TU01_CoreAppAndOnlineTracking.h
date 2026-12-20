@@ -1054,7 +1054,7 @@
 // [0x542570] (42 bytes) sub_542570
 // void sub_542570(glf::FileStreamImpl *a1);
 // [0x5425a0] (202 bytes) sub_5425A0
-// int sub_5425A0(int a1);
+// int sub_5425A0(int a1, int a2, int a3, int a4, int a5);
 // [0x542670] (40 bytes) sub_542670
 // int sub_542670(volatile int32_t *a1);
 // [0x5426a0] (64 bytes) sub_5426A0
@@ -1134,7 +1134,7 @@
 // [0x5438d0] (202 bytes) sub_5438D0
 // glitch::collada::CColladaFactory *sub_5438D0(glitch::collada::CColladaFactory *a1);
 // [0x5439a0] (202 bytes) sub_5439A0
-// int sub_5439A0(int a1);
+// int sub_5439A0(int a1, int a2, int a3, int a4, int a5);
 // [0x543a70] (202 bytes) sub_543A70
 // int sub_543A70( int a1, int a2, int a3, int a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *a7);
 // [0x543b40] (186 bytes) sub_543B40
@@ -1154,7 +1154,7 @@
 // [0x5440d0] (202 bytes) sub_5440D0
 // glitch::collada::CColladaFactory *sub_5440D0(glitch::collada::CColladaFactory *a1);
 // [0x5441a0] (202 bytes) sub_5441A0
-// int sub_5441A0(int a1);
+// int sub_5441A0(int a1, int a2, int a3, int a4, int a5);
 // [0x544270] (186 bytes) sub_544270
 // glitch::collada::CColladaFactory *sub_544270(glitch::collada::CColladaFactory *a1);
 // [0x544330] (202 bytes) sub_544330
@@ -1172,7 +1172,7 @@
 // [0x544800] (202 bytes) sub_544800
 // glitch::collada::CColladaFactory *sub_544800(glitch::collada::CColladaFactory *a1);
 // [0x5448d0] (202 bytes) sub_5448D0
-// int sub_5448D0(int a1);
+// int sub_5448D0(int a1, int a2, int a3, int a4, int a5);
 // [0x5449a0] (202 bytes) sub_5449A0
 // int sub_5449A0( int a1, int a2, int a3, int a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *a7);
 // [0x544a70] (186 bytes) sub_544A70
@@ -1192,7 +1192,7 @@
 // [0x545000] (202 bytes) sub_545000
 // glitch::collada::CColladaFactory *sub_545000(glitch::collada::CColladaFactory *a1);
 // [0x5450d0] (202 bytes) sub_5450D0
-// int sub_5450D0(int a1);
+// int sub_5450D0(int a1, int a2, int a3, int a4, int a5);
 // [0x5451a0] (202 bytes) sub_5451A0
 // int sub_5451A0( int a1, int a2, int a3, int a4, int a5, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *a6, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *a7);
 // [0x545270] (186 bytes) sub_545270

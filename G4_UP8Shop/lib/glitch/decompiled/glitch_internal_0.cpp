@@ -7321,7 +7321,12 @@ int sub_D20290(int a1, glitch::video::detail::IMaterialParameters<glitch::video:
               v66 = (uint32_t *)((char *)v64 + *v64);
             if ( *v66 != 0 )
             {
-              glitch::collada::CColladaDatabase::constructImage(v127);
+              // x86 0xd20641: CColladaDatabase::constructImage(sret, db, driver, SImage*)
+              glitch::collada::CColladaDatabase::constructImage(
+                (uint32_t *)v127,
+                (int)a1,
+                *(int *)(*(uint32_t *)(*(uint32_t *)a2 + 4) + 4),
+                (int)(uintptr_t)((char *)v66 + *v66));
               glitch::video::detail::IMaterialParameters_video_CMaterial_ISharedM_2c2257::setParameter_intrusive_ptr_video_ITex_4a91ce(
                 *a2,
                 v105,
@@ -7379,7 +7384,12 @@ int sub_D20290(int a1, glitch::video::detail::IMaterialParameters<glitch::video:
               v59 = (uint32_t *)((char *)v57 + *v57);
             if ( *v59 != 0 )
             {
-              glitch::collada::CColladaDatabase::constructImage(v127);
+              // x86 0xd20841: CColladaDatabase::constructImage(sret, db, driver, SImage*)
+              glitch::collada::CColladaDatabase::constructImage(
+                (uint32_t *)v127,
+                (int)a1,
+                *(int *)(*(uint32_t *)(*(uint32_t *)a2 + 4) + 4),
+                (int)(uintptr_t)((char *)v59 + *v59));
               glitch::video::detail::IMaterialParameters_video_CMaterial_ISharedM_2c2257::setParameter_intrusive_ptr_video_ITex_4a91ce(
                 *a2,
                 v105,
@@ -7438,7 +7448,12 @@ int sub_D20290(int a1, glitch::video::detail::IMaterialParameters<glitch::video:
             if ( *v51 != 0 )
             {
               xb = v49;
-              glitch::collada::CColladaDatabase::constructImage(v127);
+              // x86 0xd20a99: CColladaDatabase::constructImage(sret, db, driver, SImage*)
+              glitch::collada::CColladaDatabase::constructImage(
+                (uint32_t *)v127,
+                (int)a1,
+                *(int *)(*(uint32_t *)(*(uint32_t *)a2 + 4) + 4),
+                (int)(uintptr_t)((char *)v51 + *v51));
               glitch::video::detail::IMaterialParameters_video_CMaterial_ISharedM_2c2257::setParameter_intrusive_ptr_video_ITex_4a91ce(
                 *a2,
                 v121,
@@ -7520,7 +7535,12 @@ int sub_D20290(int a1, glitch::video::detail::IMaterialParameters<glitch::video:
             if ( *v42 != 0 )
             {
               xa = v40;
-              glitch::collada::CColladaDatabase::constructImage(v127);
+              // x86 0xd20ce1: CColladaDatabase::constructImage(sret, db, driver, SImage*)
+              glitch::collada::CColladaDatabase::constructImage(
+                (uint32_t *)v127,
+                (int)a1,
+                *(int *)(*(uint32_t *)(*(uint32_t *)a2 + 4) + 4),
+                (int)(uintptr_t)((char *)v42 + *v42));
               glitch::video::detail::IMaterialParameters_video_CMaterial_ISharedM_2c2257::setParameter_intrusive_ptr_video_ITex_4a91ce(
                 *a2,
                 v121,
@@ -7601,7 +7621,12 @@ int sub_D20290(int a1, glitch::video::detail::IMaterialParameters<glitch::video:
               v34 = (uint32_t *)((char *)v32 + *v32);
             if ( *v34 != 0 )
             {
-              glitch::collada::CColladaDatabase::constructImage(v127);
+              // x86 0xd20ed1: CColladaDatabase::constructImage(sret, db, driver, SImage*)
+              glitch::collada::CColladaDatabase::constructImage(
+                (uint32_t *)v127,
+                (int)a1,
+                *(int *)(*(uint32_t *)(*(uint32_t *)a2 + 4) + 4),
+                (int)(uintptr_t)((char *)v34 + *v34));
               glitch::video::detail::IMaterialParameters_video_CMaterial_ISharedM_2c2257::setParameter_intrusive_ptr_video_ITex_4a91ce(
                 *a2,
                 v105,

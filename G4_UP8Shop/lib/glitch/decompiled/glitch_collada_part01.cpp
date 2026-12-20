@@ -3254,38 +3254,13 @@ glitch::video::CTextureManager::Self * glitch::collada::CColladaFactory::createI
   _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 120u);
 
   v5 = (int *)a3;
-  v6 = (*(int (**)(uint32_t, int, int, int, int, int, int, size_t, int, int, int, int, int, int, int, int, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, const char *, volatile int32_t *, int, int, int, int, int *))(**(uint32_t **)(a3 + 4) + 20))(
+  v58 = (glitch::video::CTextureManager::Self *)(uintptr_t)a1;
+  v56 = (char *)(uintptr_t)a4;
+  s = (char *)(uintptr_t)a5;
+  v6 = (*(int (**)(uint32_t, int, int))(**(uint32_t **)(a3 + 4) + 20))(
          *(uint32_t *)(a3 + 4),
          a3,
-         a5,
-         v38,
-         v39,
-         v40,
-         v41,
-         n,
-         v47,
-         v49,
-         v50,
-         v52,
-         a4,
-         a1,
-         a5,
-         v61,
-         v66[0],
-         v66[1],
-         v66[2],
-         v66[3],
-         v67[0],
-         v67[1],
-         v67[2],
-         v67[3],
-         v68,
-         v69,
-         v70,
-         v71[0],
-         v71[1],
-         v71[2],
-         &a1);
+         a5);
   v51 = 0;
   if ( v6 != 0 )
     v51 = *(uint32_t *)s;

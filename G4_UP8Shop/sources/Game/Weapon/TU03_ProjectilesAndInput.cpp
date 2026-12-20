@@ -52388,10 +52388,10 @@ glitch::collada::CColladaFactory::Self * sub_5EC8D0(glitch::collada::CColladaFac
 // Function: sub_5EC940  (binary VA: 0x5ec940)
 // Original: sub_5EC940
 // ----------------------------------------------------------------------------
-int sub_5EC940(int a1)
+int sub_5EC940(int a1, int a2, int a3, int a4, int a5)
 {
-  sub_5EC570();
-  sub_88BDD0(a1);
+  (void)a2;
+  sub_88BDD0((int *)(uintptr_t)a1, (int)(uintptr_t)sub_5EC570(), a3, a4, a5, 0x2C);
   return a1;
 }
 

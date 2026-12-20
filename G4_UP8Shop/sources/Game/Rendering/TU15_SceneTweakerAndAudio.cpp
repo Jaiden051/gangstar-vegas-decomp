@@ -22372,8 +22372,17 @@ int sub_876BC0(int a1, glitch::video::ITexture::Self *a2, char *a3, char a4)
   sub_193A6F0(v16, v4 + 12, 0, *(uint32_t *)(*(uint32_t *)(v4 + 12) - 12) - 5);
   g4_std::string::assign_str(v4 + 16, v16);
   g4_std::string::Destroy(v16);
-  sub_B97E20(v5);
-  glitch::video::CTextureManager::addTexture(v18);
+  // x86 0x876d4f: CTextureManager::addTexture(sret=v18, mgr=*(drv+0x1C8), name=*(v4+12), img=&v14[1], 1, 0)
+  {
+    int drv = sub_B97E20();
+    glitch::video::CTextureManager::addTexture(
+      (int *)v18,
+      *(int *)(drv + 456),
+      *(char **)(v4 + 12),
+      (uint32_t *)&v14[1],
+      (char)1,
+      0);
+  }
   v6 = 0;
   v17 = v18[0];
   if ( v18[0] != 0 )
@@ -29056,8 +29065,9 @@ int sub_87E990(const char **a1, int a2, char *a3)
   v9 = *((void (**)(volatile int32_t **, const char **, uint32_t *, int, int, int, int, int, volatile int32_t **, glitch::video::CVertexStreams::Self *, int, char *))v8
        + 22);
   v61[3] = v4 + 304;
-  v9(v46, v3, v61, v29, v30, v31, v32, v33, v46, v40, v42, v44);
-  glitch::video::CVertexStreams::setupStreams(*(glitch::video::CVertexStreams::Self **)(v4 + 448), (int)(uintptr_t)(objb), -1, 0, 0);
+  // x86 0x87eb95: IVideoDriver::createBuffer(sret=&v46, driver=v3, desc=v61), then setupStreams(..., &v46, -1, 0, 0)
+  (*((void (**)(volatile int32_t **, const char **, uint32_t *))v8 + 22))(v46, v3, v61);
+  glitch::video::CVertexStreams::setupStreams(*(glitch::video::CVertexStreams::Self **)(v4 + 448), (int)(uintptr_t)(v46), -1, 0, 0);
   v10 = *(uint32_t *)(v4 + 448);
   v64[0] = 1;
   v64[1] = 0;
@@ -29092,9 +29102,8 @@ int sub_87E990(const char **a1, int a2, char *a3)
   v65 = 0;
   v12 = *((void (**)(volatile int32_t **))v11 + 22);
   v66 = 1;
-  v69 = v64;
-  v68 = (glitch::video::CMaterialRenderer::Self **)v3;
-  v12(&v47);
+  // x86 0x87ecc8: IVideoDriver::createBuffer(sret=&v47, driver=v3, desc=v64)
+  (*((void (**)(volatile int32_t **, const char **, uint32_t *))v11 + 22))(&v47, v3, v64);
   v13 = v47;
   if ( v47 != nullptr )
   {

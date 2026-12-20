@@ -57915,15 +57915,16 @@ void sub_542570(glf::FileStreamImpl::Self *a1)
 // Function: sub_5425A0  (binary VA: 0x5425a0)
 // Original: sub_5425A0
 // ----------------------------------------------------------------------------
-int sub_5425A0(int a1)
+int sub_5425A0(int a1, int a2, int a3, int a4, int a5)
 {
+  (void)a2;
   if ( byte_20D2410 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2410) != 0 )
   {
     dword_20D2418 = (int)((uint32_t)(uintptr_t)&off_2061508);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2410);
     __cxa_atexit((void (*)(void *))sub_542140, &dword_20D2418, &unk_20D1280);
   }
-  sub_88BDD0(a1);
+  sub_88BDD0((int *)(uintptr_t)a1, (int)(uintptr_t)&dword_20D2418, a3, a4, a5, 0x19);
   return a1;
 }
 
@@ -58525,15 +58526,16 @@ glitch::collada::CColladaFactory::Self * sub_5438D0(glitch::collada::CColladaFac
 // Function: sub_5439A0  (binary VA: 0x5439a0)
 // Original: sub_5439A0
 // ----------------------------------------------------------------------------
-int sub_5439A0(int a1)
+int sub_5439A0(int a1, int a2, int a3, int a4, int a5)
 {
+  (void)a2;
   if ( byte_20D2410 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2410) != 0 )
   {
     dword_20D2418 = (int)((uint32_t)(uintptr_t)&off_2061508);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2410);
     __cxa_atexit((void (*)(void *))sub_542140, &dword_20D2418, &unk_20D1280);
   }
-  sub_88BDD0(a1);
+  sub_88BDD0((int *)(uintptr_t)a1, (int)(uintptr_t)&dword_20D2418, a3, a4, a5, 0);
   return a1;
 }
 
@@ -58685,15 +58687,16 @@ glitch::collada::CColladaFactory::Self * sub_5440D0(glitch::collada::CColladaFac
 // Function: sub_5441A0  (binary VA: 0x5441a0)
 // Original: sub_5441A0
 // ----------------------------------------------------------------------------
-int sub_5441A0(int a1)
+int sub_5441A0(int a1, int a2, int a3, int a4, int a5)
 {
+  (void)a2;
   if ( byte_20D2410 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2410) != 0 )
   {
     dword_20D2418 = (int)((uint32_t)(uintptr_t)&off_2061508);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2410);
     __cxa_atexit((void (*)(void *))sub_542140, &dword_20D2418, &unk_20D1280);
   }
-  sub_88BDD0(a1);
+  sub_88BDD0((int *)(uintptr_t)a1, (int)(uintptr_t)&dword_20D2418, a3, a4, a5, 1);
   return a1;
 }
 
@@ -58830,15 +58833,16 @@ glitch::collada::CColladaFactory::Self * sub_544800(glitch::collada::CColladaFac
 // Function: sub_5448D0  (binary VA: 0x5448d0)
 // Original: sub_5448D0
 // ----------------------------------------------------------------------------
-int sub_5448D0(int a1)
+int sub_5448D0(int a1, int a2, int a3, int a4, int a5)
 {
+  (void)a2;
   if ( byte_20D2410 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2410) != 0 )
   {
     dword_20D2418 = (int)((uint32_t)(uintptr_t)&off_2061508);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2410);
     __cxa_atexit((void (*)(void *))sub_542140, &dword_20D2418, &unk_20D1280);
   }
-  sub_88BDD0(a1);
+  sub_88BDD0((int *)(uintptr_t)a1, (int)(uintptr_t)&dword_20D2418, a3, a4, a5, 0x1A);
   return a1;
 }
 
@@ -58990,15 +58994,16 @@ glitch::collada::CColladaFactory::Self * sub_545000(glitch::collada::CColladaFac
 // Function: sub_5450D0  (binary VA: 0x5450d0)
 // Original: sub_5450D0
 // ----------------------------------------------------------------------------
-int sub_5450D0(int a1)
+int sub_5450D0(int a1, int a2, int a3, int a4, int a5)
 {
+  (void)a2;
   if ( byte_20D2410 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2410) != 0 )
   {
     dword_20D2418 = (int)((uint32_t)(uintptr_t)&off_2061508);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2410);
     __cxa_atexit((void (*)(void *))sub_542140, &dword_20D2418, &unk_20D1280);
   }
-  sub_88BDD0(a1);
+  sub_88BDD0((int *)(uintptr_t)a1, (int)(uintptr_t)&dword_20D2418, a3, a4, a5, 9);
   return a1;
 }
 

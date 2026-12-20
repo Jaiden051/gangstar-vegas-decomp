@@ -2014,7 +2014,7 @@
 // [0x5ec8d0] (97 bytes) sub_5EC8D0
 // glitch::collada::CColladaFactory *sub_5EC8D0(glitch::collada::CColladaFactory *a1);
 // [0x5ec940] (97 bytes) sub_5EC940
-// int sub_5EC940(int a1);
+// int sub_5EC940(int a1, int a2, int a3, int a4, int a5);
 // [0x5ec9b0] (79 bytes) sub_5EC9B0
 // int sub_5EC9B0(uint32_t *a1);
 // [0x5eca00] (60 bytes) sub_5ECA00
