@@ -26986,7 +26986,11 @@ long double sub_81A110(int a1, int a2, int a3)
   {
     v5 = *(uint32_t *)(v4 + 4 * (a2 >> 3));
     if ( v5 != 0 )
-      (*(void (**)(uint32_t, int))(**(uint32_t **)(v5 + 8) + 4))(*(uint32_t *)(v5 + 8), a3);
+    {
+      float t;
+      memcpy(&t, &a3, sizeof(t));
+      return (*(long double (**)(uint32_t, float))(**(uint32_t **)(v5 + 8) + 4))(*(uint32_t *)(v5 + 8), t);
+    }
   }
   return result;
 }
@@ -26995,7 +26999,7 @@ long double sub_81A110(int a1, int a2, int a3)
 // Function: sub_81A160  (binary VA: 0x81a160)
 // Original: sub_81A160
 // ----------------------------------------------------------------------------
-int sub_81A160(int a1, int a2, int a3)
+int sub_81A160(int a1, int a2, int a3, int a4)
 {
   int result;
   int v4;
@@ -27028,7 +27032,7 @@ int sub_81A160(int a1, int a2, int a3)
 // Function: sub_81A1F0  (binary VA: 0x81a1f0)
 // Original: sub_81A1F0
 // ----------------------------------------------------------------------------
-uint32_t * sub_81A1F0(uint32_t *a1, int a2, int a3)
+uint32_t * sub_81A1F0(uint32_t *a1, int a2, int a3, int a4)
 {
   uint32_t *result;
   int v4;
@@ -27058,7 +27062,7 @@ uint32_t * sub_81A1F0(uint32_t *a1, int a2, int a3)
 // Function: sub_81A290  (binary VA: 0x81a290)
 // Original: sub_81A290
 // ----------------------------------------------------------------------------
-double * sub_81A290(double *a1, int a2, int a3)
+double * sub_81A290(double *a1, int a2, int a3, int a4)
 {
   double *result;
   int v4;

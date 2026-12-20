@@ -24016,7 +24016,7 @@ int sub_8FBD90(int a1, float a2, glitch::scene::ISceneNode::Self *a3, glitch::sc
     v15 = sub_804A00((int)(uintptr_t)(v14));
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27) + 1, "Environment.MoonCinematicDirection", (int)(uintptr_t)(&v27));
     v16 = sub_804820(v15, (int)(uintptr_t)(&v27) + 1);
-    sub_81A1F0(v28, v15, v16);
+    sub_81A1F0((uint32_t *)v28, v15, v16, LODWORD(v25));
     x = -v28[1];
     v20 = -v28[0];
     v21 = -v28[2];
@@ -29139,15 +29139,15 @@ void sub_904A40(int a1)
   v2 = sub_804A00((int)(uintptr_t)(v1));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v63), "Environment.SunLuminanceXYZ", (int)(uintptr_t)(&v59));
   v3 = sub_804820(v2, (int)(uintptr_t)(&v63));
-  sub_81A1F0(v73, v2, v3);
+  sub_81A1F0((uint32_t *)v73, v2, v3, v54);
   g4_std::string::Destroy(&v63);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v64), "Environment.MoonLuminance", (int)(uintptr_t)(&v59) + 1);
   v4 = sub_804820(v2, (int)(uintptr_t)(&v64));
-  sub_81A1F0(v74, v2, v4);
+  sub_81A1F0((uint32_t *)v74, v2, v4, v54);
   g4_std::string::Destroy(&v64);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v65), "Environment.SkyLuminanceXYZ", (int)(uintptr_t)(&v59) + 2);
   v5 = sub_804820(v2, (int)(uintptr_t)(&v65));
-  sub_81A1F0(v75, v2, v5);
+  sub_81A1F0((uint32_t *)v75, v2, v5, v54);
   g4_std::string::Destroy(&v65);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v66), "AuxiliaryParameters.Exposition", (int)(uintptr_t)(&v59) + 3);
   v6 = sub_804820(v2, (int)(uintptr_t)(&v66));
@@ -29155,7 +29155,7 @@ void sub_904A40(int a1)
   g4_std::string::Destroy(&v66);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v67), "AuxiliaryParameters.AmbientPercents", (int)(uintptr_t)(&v60));
   v7 = sub_804820(v2, (int)(uintptr_t)(&v67));
-  sub_81A160((int)(uintptr_t)(&v71), v2, v7);
+  sub_81A160((int)(uintptr_t)(&v71), v2, v7, v54);
   g4_std::string::Destroy(&v67);
   v8 = *(volatile int32_t **)(*(uint32_t *)(v57 + 192) + 264);
   v58 = v8;
@@ -29220,7 +29220,7 @@ LABEL_12:
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v68), "MainLight.Direction", (int)(uintptr_t)(&v60) + 1);
     obj = (void *)sub_804820(v2, (int)(uintptr_t)(&v68));
     g4_std::string::Destroy(&v68);
-    sub_81A1F0(v84, v2, (int)(uintptr_t)(obj));
+    sub_81A1F0(v84, v2, (int)(uintptr_t)(obj), v54);
     v18 = v57;
     *(uint32_t *)(v57 + 224) = v84[0];
     *(uint32_t *)(v57 + 228) = v84[1];
@@ -29362,7 +29362,7 @@ LABEL_12:
   glitch::scene::ISceneNode::setAbsoluteTransformation(v25, (const glitch::core::CMatrix4<float> *)v89);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v70), "Environment.SkyDirection", (int)(uintptr_t)(&v60) + 3);
   v26 = sub_804820(v2, (int)(uintptr_t)(&v70));
-  sub_81A1F0(v85, v2, v26);
+  sub_81A1F0(v85, v2, v26, v54);
   g4_std::string::Destroy(&v70);
   memset(v89, 0, 0x40u);
   v89[8] = (uint32_t *)v85[0];
@@ -49231,8 +49231,8 @@ LABEL_4:
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v196), "Fog._FogColor", (int)(uintptr_t)(&v193) + 1);
   int v_fogColor = sub_804820(v191, &v196);
   g4_std::string::Destroy(&v196);
-  sub_81A160((int)(uintptr_t)(&v208), (int)(uintptr_t)(v191), v_fogStartEnd);
-  sub_81A290((double *)(v214), (int)(uintptr_t)(v191), v_fogColor);
+  sub_81A160((int)(uintptr_t)(&v208), (int)(uintptr_t)(v191), v_fogStartEnd, LODWORD(v189));
+  sub_81A290((double *)(v214), (int)(uintptr_t)(v191), v_fogColor, LODWORD(v189));
   HIBYTE(v197) = 1;
   BYTE1(v197) = (int)(float)(255.0 * v214[1]);
   BYTE2(v197) = (int)(float)(255.0 * v214[2]);

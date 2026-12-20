@@ -1024,11 +1024,11 @@
 // [0x81a110] (67 bytes) sub_81A110
 // long double sub_81A110(int a1, int a2, int a3);
 // [0x81a160] (144 bytes) sub_81A160
-// int sub_81A160(int a1, int a2, int a3);
+// int sub_81A160(int a1, int a2, int a3, int a4);
 // [0x81a1f0] (159 bytes) sub_81A1F0
-// uint32_t *sub_81A1F0(uint32_t *a1, int a2, int a3);
+// uint32_t *sub_81A1F0(uint32_t *a1, int a2, int a3, int a4);
 // [0x81a290] (148 bytes) sub_81A290
-// double *sub_81A290(double *a1, int a2, int a3);
+// double *sub_81A290(double *a1, int a2, int a3, int a4);
 // [0x81a330] (279 bytes) sub_81A330
 // void sub_81A330(int a1, float *a2);
 // [0x81a450] (199 bytes) sub_81A450
