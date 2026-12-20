@@ -31420,7 +31420,7 @@ void glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHan
         v19 = *(uint32_t *)(v14 + 56);
         *(uint64_t *)&v40 = *(uint64_t *)(v14 + 48);
         *((uint64_t *)&v40 + 1) = v19 | 0x3F80000000000000LL;
-        glitch::core::CMatrix4<float>::transformVect(updated, (float *)&v40);
+        glitch::core::CMatrix4_float_id_d51f95::transformVect(updated, (float *)&v40);
         goto LABEL_30;
       case 0x1E:
         v16 = *((uint32_t *)a4 + 21);
@@ -31462,7 +31462,7 @@ LABEL_57:
           v15 = *(uint32_t *)(v14 + 56);
           *(uint64_t *)&v40 = *(uint64_t *)(v14 + 48);
           *((uint64_t *)&v40 + 1) = v15 | 0x3F80000000000000LL;
-          glitch::core::CMatrix4<float>::transformVect(updated, (float *)&v40);
+          glitch::core::CMatrix4_float_id_d51f95::transformVect(updated, (float *)&v40);
           glitch::core::detail::CVector4Base_float_id_71a1c1::normalize((glitch::core::detail::CVector4Base<float> *)&v40);
         }
 LABEL_30:
