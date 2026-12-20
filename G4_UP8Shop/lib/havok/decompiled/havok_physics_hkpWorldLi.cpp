@@ -32,7 +32,10 @@ long double hkpWorldLinearCaster::addBroadPhaseHandle(hkpWorldLinearCaster::Self
   v4 = *v2;
   if ( *v2 != 0 && *((int **)self + 5) != v2 )
   {
-    (*(void (**)(uint8_t *))(**((uint32_t **)self + 2) + 8))(v5);
+    // x86 0x1ad24d0: filter->isCollisionEnabled(sret=v5, this=filter, collA=self[5], collB=v2)
+    uint32_t g4_filter = *((uint32_t *)self + 2);
+    (*(void (**)(uint8_t *, uint32_t, uint32_t, int *))(*(uint32_t *)(uintptr_t)g4_filter + 8))(
+        v5, g4_filter, *((uint32_t *)self + 5), v2);
     if ( v5[0] != 0 )
       (*(void (**)(uint32_t, int *, char *, uint32_t, uint32_t))(*((uint32_t *)self + 8)
                                                                  + 20
