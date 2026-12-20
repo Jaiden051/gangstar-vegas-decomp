@@ -1195,7 +1195,7 @@ LABEL_7:
   }
   if ( *((float *)a2 + 4) != *(float *)(a1 + 724) )
   {
-    glClearDepthf(*((uint32_t *)a2 + 4));
+    glClearDepthf(*((float *)a2 + 4));
     v16 = (glf::App::Self *)glf::App::GetInstance();
     glf::App::HasContext(v16);
   }

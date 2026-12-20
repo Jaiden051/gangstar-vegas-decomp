@@ -434,7 +434,7 @@ int glf::App::HasContext(glf::App::Self *self)
   v1 = *((uint32_t *)self + 195);
   SequentialThreadId = glf::Thread::GetSequentialThreadId(v6);
   v3 = 0;
-  if ( (&dword_20DEC60)[SequentialThreadId] >= 0 )
+  if ( (int32_t)(&dword_20DEC60)[SequentialThreadId] >= 0 )
   {
     v3 = 1;
     if ( (&dword_20DEC60)[SequentialThreadId] == 0 )
