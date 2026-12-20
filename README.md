@@ -25,9 +25,9 @@ Phases 2–4 are done on ARM32, one subsystem at a time, so every change can be 
 
 Live progress tracker: https://jaiden051.github.io/gangstar-vegas-decomp/
 
-- **Build**: All 1,567 translation units compile with zero errors and link cleanly (`--no-undefined`) into 16 KB–aligned `libGangstar4.so` and `libgenerator.so`.
-- **On-Device Bring-Up (`armeabi-v7a`)**: Boots on hardware, completes all 32 loading steps (OBB mount, CRM/XML parsing, GLES2 shaders, textures, FreeType fonts, `gameswf::initialize`, Havok `.hkx` binary tagfile & physics, Vox soundpack/ambience/reverb data), saves profile data, and runs the ActionScript menu flow (`toMainMenu`) without crashing. GameSWF menus now render on screen with FreeType text and bitmap fills (the age-gate screen draws fully); current work is button labels and the remaining ActionScript errors.
-- **Remaining Code**: ~110 stubbed functions/templates (zero shadowing real definitions) and an ongoing clean C++14 refactor pass.
+- **Build**: All 1,562 translation units compile with zero errors and link cleanly (`--no-undefined`) into 16 KB–aligned `libGangstar4.so` and `libgenerator.so`.
+- **On-Device Bring-Up (`armeabi-v7a`)**: Boots on hardware, completes all 32 loading steps (OBB mount, CRM/XML parsing, GLES2 shaders, textures, FreeType fonts, `gameswf::initialize`, Havok `.hkx` binary tagfile & physics, Vox soundpack/ambience/reverb data), and runs at a stable 30 FPS through the age gate, main menu, world map, Video Poker minigame, and into live gameplay with HUD and textured, dynamically lit 3D geometry. Current work is Vox audio playback bring-up and fixing the remaining 3D gameplay issues (player/camera spawn position and white skybox).
+- **Remaining Code**: ~100 stubbed functions/templates (zero shadowing real definitions) and an ongoing clean C++14 refactor pass.
 
 ## Why decompile the x86 binary?
 

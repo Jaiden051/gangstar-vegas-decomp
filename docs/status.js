@@ -15,19 +15,19 @@
 window.STATUS = {
   title: "Gangstar Vegas Decomp",
   subtitle: "Decompiled libGangstar4.so (v1.8.2f) running natively on Android (armeabi-v7a)",
-  updated: "2026-12-15",
+  updated: "2026-12-20",
   device: "Sony Xperia 1 III (Android 17)",
   repo: "https://github.com/Jaiden051/gangstar-vegas-decomp",
 
   // One-line headline shown in the big Metro tile at the top.
   headline: {
-    phase: "Phase 3: On-device bring-up (3D gameplay)",
-    summary: "New Game loads into gameplay with zero crashes: full gameplay HUD, Las Vegas world map, Video Poker minigame, background LOD streaming, particle systems, and 3D scene culling/registration all run natively on ARM32. Currently fixing remaining 3D mesh render calls to bring up live 3D Las Vegas."
+    phase: "Phase 3: On-device bring-up (3D gameplay & audio)",
+    summary: "Textured, dynamically lit 3D geometry now renders on hardware in live gameplay alongside the full HUD, Las Vegas world map, and Video Poker minigame. Next up: bringing up Vox audio playback, fixing player/camera spawn position, and resolving the white skybox."
   },
 
   // Quick-fact Metro tiles under the headline.
   stats: [
-    { label: "Translation units", value: "1,569" },
+    { label: "Translation units", value: "1,562" },
     { label: "Loading steps",     value: "32 / 32" },
     { label: "Main loop",         value: "30 FPS" },
     { label: "Menu boot crashes", value: "0" },
@@ -42,39 +42,40 @@ window.STATUS = {
     { name: "Physics (Havok)",         percent: 90,  note: "Tagfile load, world, shapes, stepping verified" },
     { name: "Profile & save data",     percent: 85,  note: "Local save/load and age gate persistence work; Gaia sync stubbed" },
     { name: "Main loop & timing",      percent: 90,  note: "Stable 30 FPS in menus and gameplay loop" },
-    { name: "Renderer (Glitch/GLES2)", percent: 70,  note: "Camera frustum, Collada scene graph, particles, and 3D mesh registration active" },
+    { name: "Renderer (Glitch/GLES2)", percent: 80,  note: "Textured, dynamically lit 3D meshes render with valid GLES2 shaders, VBOs, fog, and camera; fixing white skybox" },
     { name: "UI (GameSWF)",            percent: 85,  note: "Main menu, gameplay HUD, world map, and Video Poker render cleanly" },
-    { name: "Touch & input",           percent: 85,  note: "Full menu navigation, New Game/Continue, map, and minigame taps work" },
-    { name: "Game logic & world",      percent: 55,  note: "Background LOD streaming completes cleanly; Grapher actors and scene updates run" },
-    { name: "Audio (Vox)",             percent: 25,  note: "Soundpack XML, ambiences and reverb banks load; playback unverified" },
+    { name: "Touch & input",           percent: 85,  note: "Menu navigation, New Game/Continue, map, minigames, and 3D camera swipe rotation work" },
+    { name: "Game logic & world",      percent: 60,  note: "Background LOD streaming, weather/lighting curves, and world shaders run; fixing player/camera stuck at origin" },
+    { name: "Audio (Vox)",             percent: 25,  note: "Soundpack XML, ambiences and reverb banks load; bringing up audio output now" },
     { name: "Online (Gaia/WebTools)",  percent: 25,  note: "Calls return safely; original servers are offline" }
   ],
 
   milestones: [
-    { name: "Decompile & recover source", status: "done",     note: "Full library decompiled to 1,569 buildable C/C++ translation units" },
+    { name: "Decompile & recover source", status: "done",     note: "Full library decompiled to 1,562 buildable C/C++ translation units" },
     { name: "Build for Android ARM32",    status: "done",     note: "Clean --no-undefined link, 16 KB aligned, packages & signs APK" },
     { name: "Boot on device",             status: "done",     note: "Native library loads, mounts OBB, starts game thread" },
     { name: "Loading sequence",           status: "done",     note: "All 32 loading steps complete (CRM, XML, fonts, textures)" },
     { name: "Physics (Havok)",            status: "done",     note: "Binary .hkx tagfile loading, world and entity stepping work" },
     { name: "Stable main loop",           status: "done",     note: "Rock-solid 30 FPS with zero idle crashes" },
     { name: "UI rendering (GameSWF)",     status: "done",     note: "Menus, gameplay HUD, full world map, and Video Poker minigame render" },
-    { name: "Touch input",                status: "done",     note: "Full menu/HUD/map touch navigation and virtual keyboard input work" },
+    { name: "Touch input",                status: "done",     note: "Full menu/HUD/map touch navigation, virtual keyboard, and 3D camera orbit work" },
     { name: "Menus & frontend",           status: "done",     note: "Age gate, main menu, Continue/New Game, world map, and pause menu work" },
-    { name: "3D world rendering",         status: "progress", percent: 70, note: "LOD streaming, Collada scenes, particles, and camera frustum working; fixing mesh draw path" },
-    { name: "Gameplay",                   status: "progress", percent: 45, note: "Gameplay loop, HUD, and Grapher actors running live; bringing up 3D city view" },
-    { name: "Audio",                      status: "progress", percent: 25, note: "Vox data loads at boot; playback not verified" },
+    { name: "3D world rendering",         status: "progress", percent: 80, note: "Textured, lit 3D geometry renders on device; fixing white skybox and async texture streaming" },
+    { name: "Gameplay",                   status: "progress", percent: 50, note: "Gameplay loop, HUD, 3D scene, and camera swipe work; fixing player/camera stuck at (0,0,0)" },
+    { name: "Audio",                      status: "progress", percent: 25, note: "Vox soundpacks load at boot; bringing up Android audio playback now" },
     { name: "Online services",            status: "todo",     note: "Original servers are shut down; will be cleanly stubbed" }
   ],
 
   // Current blockers holding back the next milestone.
   blockers: [
-    "Fixing remaining dropped-argument and phantom-parameter virtual calls along the 3D mesh rendering path.",
-    "Some lifted functions still carry phantom x87/SSE leading parameters when called via vtables.",
-    "Placeholder '???' glyph strings in some HUD/minigame text fields need investigation."
+    "Bringing up Vox audio output on Android (DriverAndroid / OpenSL ES / AudioTrack).",
+    "Player and camera currently remain at map origin (0, 0, 0) in New Game; SkyMaterial-fx draws white placeholder.",
+    "Intermittent sub_867A90 (pass 9) CMaterial::Destroy crash on a corrupted render-queue entry."
   ],
 
   // Newest entries first.
   log: [
+    { date: "2026-12-20", text: "First textured, dynamically lit 3D geometry on hardware! Fixed 17 GLES2 enum mis-relocations (VBO/IBO/FBO/GL_TEXTURE_2D), glf::App::HasContext unsigned >= 0 bug, weather/lighting curve getters (sub_81A110..81A290), commitLightParameter no-op template & CMatrix4::transformVect calls, and dropped arguments across the entire Collada .bdae createImage / constructImage texture pipeline." },
     { date: "2026-12-15", text: "Opened the 3D camera frustum (fixed float-to-uint32 truncation in CCameraSceneNode::setFOV virtual calls), recovered CRootSceneNode::onPostLoad / resolveExternals and CParticleSystemBillboardBaker::bake via tools/recover, and fixed CModularSkinnedMesh vtable wrappers. Gameplay HUD, full Las Vegas world map, and Video Poker all run with zero crashes; 3D mesh drawing is now executing." },
     { date: "2026-12-14", text: "Fixed ARM32 unmasked bitmap shifts in chunk allocator so background LOD streaming (Thread-14) completes cleanly; implemented missing CParticleSystemRenderDataModel::allocate / initRenderDataModel and CParticleSystemEmitterSceneNode::init." },
     { date: "2026-12-12", text: "Reached live gameplay HUD from New Game after fixing dropped/shifted arguments in scene manager drawAll, in-place metadata allocator, and projectile/input streaming." },
