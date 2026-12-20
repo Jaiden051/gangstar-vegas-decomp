@@ -74,7 +74,11 @@ long double hkpWorldRayCaster::addBroadPhaseHandle(hkpWorldRayCaster::Self *self
   {
     v22 = *((uint32_t *)self + 3) + a3 * *((uint32_t *)self + 4);
     v4 = *((uint32_t *)self + 1) + 48 * a3;
-    (*(void (**)(uint8_t *))(**((uint32_t **)self + 2) + 8))(v25);
+    (*(void (**)(uint8_t *, uint32_t, uint32_t, int *))(**((uint32_t **)self + 2) + 8))(
+      v25,
+      *((uint32_t *)self + 2),
+      v4,
+      v24);
     v3 = v22;
     if ( v25[0] != 0 )
     {
