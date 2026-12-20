@@ -29588,7 +29588,9 @@ volatile int32_t * sub_E47D30(int a1, int a2)
   v37 = &a2;
   v3 = *(uint32_t **)(a1 + 8);
   v4 = *(uint32_t *)(v3[4] + 12);
-  v5 = G4_VCALL<int>(v3, 20, v18, v19, v20, v21, v22, v23, *(uint32_t *)(*(uint32_t *)v4 + 56), v25[0], v25[1], v25[2], v25[3], v26[0], v26[1], v26[2], v26[3], v27, v28, v29, v30, v31, v32, v33, v34, v35, v36);
+  // x86 0xe47d5b..0xe47d72: v24 = v4->vtbl[14] (+56); v5 = v3->vtbl[5] (+20); v24(v4, v5)
+  v24 = *(uint8_t (**)(int, int))(*(uint32_t *)v4 + 56);
+  v5 = G4_VCALL<int>(v3, 20);
   if ( v24(v4, v5) == 0
     || G4_VCALL<uint8_t>(v4, 44, *(uint32_t *)(a1 + 8)) == 0 )
   {

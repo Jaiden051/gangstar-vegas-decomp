@@ -3479,8 +3479,8 @@ LABEL_73:
     sub_1900180("basic_string::append");
   }
 LABEL_45:
-  v73 = v51;
-  glitch::video::CTextureManager::getTexture(v58, v57, v27);
+  // x86 0xd01018: CTextureManager::getTexture(sret, mgr, path, options)
+  glitch::video::CTextureManager::getTexture(v58, v57, v27, (const char *)(uintptr_t)v51);
   v31 = (int)(uintptr_t)(v68 - 12);
   if ( v68 - 12 != (const char *)&dword_20D3E6C
     && __sync_fetch_and_add((volatile int32_t *)v68 - 1, 0xFFFFFFFF) <= 0 )
@@ -3495,8 +3495,8 @@ LABEL_45:
   }
   if ( *(uint32_t *)v58 == 0 )
   {
-    v73 = v51;
-    glitch::video::CTextureManager::getTexture((glitch::video::CTextureManager::Self *)&v70, v57, sa);
+    // x86 0xd0116b: CTextureManager::getTexture(sret, mgr, path, options)
+    glitch::video::CTextureManager::getTexture((glitch::video::CTextureManager::Self *)&v70, v57, sa, (const char *)(uintptr_t)v51);
     v36 = 0;
     v71[0] = v70;
     if ( v70 != 0 )

@@ -1777,7 +1777,7 @@ LABEL_73:
             }
             else
             {
-              sub_E47D30();
+              sub_E47D30((int)(uintptr_t)&v107, 0);
             }
             sub_5ED480((int *)&v109);
             if ( v108 != nullptr )
