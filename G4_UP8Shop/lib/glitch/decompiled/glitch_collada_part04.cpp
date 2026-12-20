@@ -12615,7 +12615,7 @@ LABEL_6:
     {
       v9 = (uint32_t *)((char *)v169 + v169[32] + v160 + 128);
       v10 = v9[6];
-      if ( v10 <= v169[29] )
+      if ( v10 <= (int)v169[29] ) // x86 0xdb6f07: signed jg; v10==-1 is external effect!
       {
         v172 = v9[4];
         if ( v172 > 0 )
