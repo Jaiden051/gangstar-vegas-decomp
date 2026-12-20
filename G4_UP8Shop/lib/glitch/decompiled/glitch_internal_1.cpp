@@ -6457,7 +6457,7 @@ LABEL_15:
           glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHandler::Self>::commitLightParameter(
             a1,
             (glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHandler::Self>> *)a2,
-            a3,
+            (const glitch::video::CGLSLShader::Self *)a3,
             *(const glitch::video::CLight::Self **)(v99 + *(uint32_t *)(v12 + 4)),
             (const glitch::video::SShaderParameterDef::Self *)v9);
           if ( v8 != a6 )

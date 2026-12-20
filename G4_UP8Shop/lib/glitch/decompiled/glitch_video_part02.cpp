@@ -863,8 +863,8 @@ LABEL_18:
         case 0x13:
           glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHandler::Self>::commitLightParameter(
             a1,
-            a2,
-            a3,
+            (glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHandler::Self>> *)a2,
+            (const glitch::video::CGLSLShader::Self *)a3,
             *(const glitch::video::CLight::Self **)(v95 + v13[1]),
             (const glitch::video::SShaderParameterDef::Self *)v10);
           a5 += 2;
