@@ -12533,9 +12533,11 @@ int sub_666980(int a1)
   if ( dword_20BAD70 != -1 )
   {
     result = dword_20D90F0 + 540 * dword_20BAD70;
-    if ( *(uint8_t *)(result + 290) != 0 )
+    if ( *(uint8_t *)(result + 290) != 0 && *(uint32_t *)(a1 + 56) != 0 )
     {
       sub_666800((uint32_t *)a1);
+      if ( *(uint32_t *)(a1 + 56) == 0 )
+        return result;
       (*(void (**)(uint32_t, uint32_t))(**(uint32_t **)(a1 + 8) + 112))(*(uint32_t *)(a1 + 8), *(uint32_t *)(a1 + 56));
       return ((glitch::video::IVideoDriver::clearBuffers(*(glitch::video::IVideoDriver::Self **)(a1 + 8), -1)), (int)0);
     }
@@ -12711,7 +12713,7 @@ int sub_666BE0(int a1)
   if ( dword_20BAD70 != -1 )
   {
     result = dword_20D90F0 + 540 * dword_20BAD70;
-    if ( *(uint8_t *)(result + 290) != 0 )
+    if ( *(uint8_t *)(result + 290) != 0 && *(uint32_t *)(a1 + 56) != 0 )
     {
       (*(void (**)(volatile int32_t **, int))(**(uint32_t **)(a1 + 8) + 116))(&v16, (int)(uintptr_t)(*(uint32_t **)(a1 + 8)));
       if ( v16 != nullptr )
@@ -12838,7 +12840,7 @@ glitch::video::CVertexStreams::Self * sub_666E30(int a1)
   if ( dword_20BAD70 != -1 )
   {
     result = (glitch::video::CVertexStreams::Self *)(dword_20D90F0 + 540 * dword_20BAD70);
-    if ( *((uint8_t *)result + 290) != 0 )
+    if ( *((uint8_t *)result + 290) != 0 && *(uint32_t *)(a1 + 56) != 0 )
       return sub_666A10(a1, **(uint32_t **)(*(uint32_t *)(a1 + 56) + 4), 0, *(uint32_t *)(a1 + 64), 0);
   }
   return result;
