@@ -12691,9 +12691,12 @@ LABEL_6:
           glitch::collada::CColladaDatabase::Construct((glitch::collada::CColladaDatabase::Self *)&v216, v140, nullptr);
           if ( v216 != nullptr )
             goto LABEL_204;
-          v209 = *(void (**)(char **))(**(uint32_t **)(*((uint32_t *)v166 + 8) + 32) + 60);
-          sub_D8D940(&v214, *(const char **)(*(uint32_t *)v167 + 12));
-          v209(v211);
+          {
+            uint32_t g4_fs = *(uint32_t *)(*((uint32_t *)v166 + 8) + 32);
+            sub_D8D940(&v214, *(const char **)(*(uint32_t *)v167 + 12));
+            // x86 0xdb7c5b: fs->getFileDir(sret=v211, this=fs, &v214)
+            (*(void (**)(char **, uint32_t, char **))(*(uint32_t *)(uintptr_t)g4_fs + 60))(v211, g4_fs, &v214);
+          }
           v146 = v214 - 12;
           if ( v214 - 12 != (char *)&dword_20D3E6C
             && __sync_fetch_and_add((volatile int32_t *)v214 - 1, 0xFFFFFFFF) <= 0 )
