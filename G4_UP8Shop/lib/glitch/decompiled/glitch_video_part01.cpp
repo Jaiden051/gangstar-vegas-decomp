@@ -31224,10 +31224,10 @@ int glitch::video::CCommonGLDriver<glitch::video::CProgrammableGLDriver<glitch::
   glf::App::HasContext(v10);
   glDepthFunc(dword_1CAB1E0[*((uint32_t *)self + 187) & 7]);
   glDepthMask(*((uint8_t *)self + 751) & 1);
-  glClearDepthf(*((uint32_t *)self + 181));
+  glClearDepthf(*((float *)self + 181));
   v11 = (glf::App::Self *)glf::App::GetInstance();
   glf::App::HasContext(v11);
-  glDepthRangef(*((uint32_t *)self + 179), *((uint32_t *)self + 180));
+  glDepthRangef(*((float *)self + 179), *((float *)self + 180));
   v12 = (glf::App::Self *)glf::App::GetInstance();
   glf::App::HasContext(v12);
   if ( (*((uint8_t *)self + 710) & 1) != 0 )

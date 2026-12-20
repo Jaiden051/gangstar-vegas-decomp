@@ -1412,7 +1412,7 @@ void glitch::video::IVideoDriver::SApplyRenderState::result_video_CCommonGLDrive
   {
     if ( (v3 & 0x200000) != 0 )
     {
-      v4 = (uint32_t)a2[1] & 0x18000;
+      v4 = *((uint32_t *)a2 + 1) & 0x18000;
       if ( (v3 & 0x18000) == v4 )
         goto LABEL_9;
       mode = dword_1CAB2BC[v4 >> 15];
@@ -1422,7 +1422,7 @@ void glitch::video::IVideoDriver::SApplyRenderState::result_video_CCommonGLDrive
       glEnable(0xB44u);
       v42 = (glf::App::Self *)glf::App::GetInstance();
       glf::App::HasContext(v42);
-      mode = dword_1CAB2BC[((uint32_t)a2[1] & 0x18000u) >> 15];
+      mode = dword_1CAB2BC[(*((uint32_t *)a2 + 1) & 0x18000u) >> 15];
     }
     glCullFace(mode);
     v6 = (glf::App::Self *)glf::App::GetInstance();
@@ -1453,7 +1453,7 @@ LABEL_10:
   if ( (v3 & 0x800000) == 0 )
   {
     glEnable(0xB71u);
-    glDepthFunc(dword_1CAB1E0[(uint32_t)a2[1] & 7]);
+    glDepthFunc(dword_1CAB1E0[*((uint32_t *)a2 + 1) & 7]);
     v43 = (glf::App::Self *)glf::App::GetInstance();
     glf::App::HasContext(v43);
     glDepthMask(*((uint8_t *)a2 + 7) & 1);
@@ -1486,9 +1486,9 @@ LABEL_16:
   if ( (((unsigned int)v2 >> 11) & 0x10000 | v11 & 0xFF00FFFF) != 0 )
   {
     v12 = (v3 & 0x2000000) != 0;
-    if ( (((uint32_t)a2[1] & 0x2000000) != 0) != v12 )
+    if ( ((*((uint32_t *)a2 + 1) & 0x2000000) != 0) != v12 )
     {
-      if ( ((uint32_t)a2[1] & 0x2000000) != 0 )
+      if ( (*((uint32_t *)a2 + 1) & 0x2000000) != 0 )
         glEnable(0x8037u);
       else
         glDisable(0x8037u);
@@ -1564,15 +1564,15 @@ LABEL_30:
       v35 = (glf::App::Self *)glf::App::GetInstance();
       glf::App::HasContext(v35);
       glStencilFunc(
-        dword_1CAB1E0[((uint32_t)a2[1] & 0x38u) >> 3],
+        dword_1CAB1E0[(*((uint32_t *)a2 + 1) & 0x38u) >> 3],
         BYTE1(*(uint32_t *)a2),
         (*(uint32_t *)a2 & 0xFF0000u) >> 16);
       v36 = (glf::App::Self *)glf::App::GetInstance();
       glf::App::HasContext(v36);
       glStencilOp(
-        dword_1CAB2E0[((uint32_t)a2[1] & 0x1C0u) >> 6],
-        dword_1CAB2E0[((uint32_t)a2[1] & 0xE00u) >> 9],
-        dword_1CAB2E0[((uint32_t)a2[1] & 0x7000u) >> 12]);
+        dword_1CAB2E0[(*((uint32_t *)a2 + 1) & 0x1C0u) >> 6],
+        dword_1CAB2E0[(*((uint32_t *)a2 + 1) & 0xE00u) >> 9],
+        dword_1CAB2E0[(*((uint32_t *)a2 + 1) & 0x7000u) >> 12]);
       v37 = (glf::App::Self *)glf::App::GetInstance();
       glf::App::HasContext(v37);
     }
@@ -1597,11 +1597,11 @@ LABEL_30:
     v21 = (glf::App::Self *)glf::App::GetInstance();
     glf::App::HasContext(v21);
   }
-  if ( (*(uint32_t *)(self + 187) & 0x400000) != ((uint32_t)a2[1] & 0x400000) )
+  if ( (*(uint32_t *)(self + 187) & 0x400000) != (*((uint32_t *)a2 + 1) & 0x400000) )
   {
-    v22 = ((uint32_t)a2[1] & 0x400000) != 0;
+    v22 = (*((uint32_t *)a2 + 1) & 0x400000) != 0;
     if ( *((uint8_t *)self + 1488) != 0 )
-      v22 = ((uint32_t)a2[1] & 0x400000) == 0;
+      v22 = (*((uint32_t *)a2 + 1) & 0x400000) == 0;
     glFrontFace(dword_1CAB300[v22]);
     v23 = (glf::App::Self *)glf::App::GetInstance();
     glf::App::HasContext(v23);
@@ -1644,9 +1644,9 @@ LABEL_30:
     v30 = (glf::App::Self *)glf::App::GetInstance();
     glf::App::HasContext(v30);
   }
-  *(self + 186) = *a2;
-  *(self + 187) = a2[1];
-  *(self + 188) = a2[2];
+  *((uint32_t *)self + 186) = *((uint32_t *)a2 + 0);
+  *((uint32_t *)self + 187) = *((uint32_t *)a2 + 1);
+  *((uint32_t *)self + 188) = *((uint32_t *)a2 + 2);
   *(self + 189) = a2[3];
   *(self + 190) = a2[4];
   *(self + 191) = a2[5];
