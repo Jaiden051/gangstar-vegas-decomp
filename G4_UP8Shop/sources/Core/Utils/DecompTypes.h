@@ -1551,7 +1551,44 @@ inline void Unwind_DeleteException(T s) { ::Unwind_DeleteException(g4_arg_cast<v
 namespace g4_std_compat {
 template <typename... Args> inline int vector_range_insert(Args...) { return 0; }
 template <typename... Args> inline int vector_insert_aux(Args...) { return 0; }
-template <typename... Args> inline int convert_to_v(Args...) { return 0; }
+inline void convert_to_v(const char *s, float *out, uint32_t *err) {
+    if (!s || !out) { if (err) *err |= 4u; return; }
+    char *endptr = nullptr;
+    double v = std::strtod(s, &endptr);
+    if (endptr == s || *endptr != '\0') {
+        *out = 0.0f;
+        if (err) *err |= 4u;
+    } else if (v > 3.4028234663852886e+38) {
+        *out = 3.4028234663852886e+38f;
+        if (err) *err |= 4u;
+    } else if (v < -3.4028234663852886e+38) {
+        *out = -3.4028234663852886e+38f;
+        if (err) *err |= 4u;
+    } else {
+        *out = static_cast<float>(v);
+    }
+}
+inline void convert_to_v(const char *s, double *out, uint32_t *err) {
+    if (!s || !out) { if (err) *err |= 4u; return; }
+    char *endptr = nullptr;
+    double v = std::strtod(s, &endptr);
+    if (endptr == s || *endptr != '\0') {
+        *out = 0.0;
+        if (err) *err |= 4u;
+    } else {
+        *out = v;
+    }
+}
+inline void convert_to_v(const char *s, int64_t *out, uint32_t *err) {
+    double d = 0.0;
+    convert_to_v(s, &d, err);
+    if (out) std::memcpy(out, &d, sizeof(d));
+}
+inline void convert_to_v(const char *s, long double *out, uint32_t *err) {
+    double d = 0.0;
+    convert_to_v(s, &d, err);
+    if (out) *out = static_cast<long double>(d);
+}
 template <typename... Args> inline int unguarded_partition_pivot(Args...) { return 0; }
 template <typename... Args> inline int inplace_stable_sort(Args...) { return 0; }
 template <typename... Args> inline int unguarded_linear_insert(Args...) { return 0; }
