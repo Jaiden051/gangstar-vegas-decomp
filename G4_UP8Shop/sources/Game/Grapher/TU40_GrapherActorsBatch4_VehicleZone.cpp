@@ -14366,7 +14366,7 @@ LABEL_11:
       v129 = v65;
       v125 = v68;
       sub_C50000();
-      v70 = *(uint32_t **)(sub_655F30() + 52);
+      v70 = *(uint32_t **)((char *)sub_655F30() + 52);
       v66 = (g4_cxa_guard_t *)(v70 + 30);
       v33 = (g4_cxa_guard_t *)v70[31];
       v34 = (g4_cxa_guard_t *)(v70 + 30);
