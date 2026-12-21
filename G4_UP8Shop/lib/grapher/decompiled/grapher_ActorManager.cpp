@@ -2194,7 +2194,7 @@ void grapher::ActorManager::ManualCancel(
     v11 = *((grapher::ActorBase::Self ***)self + 21);
     if ( v11 != nullptr )
     {
-      v12 = (grapher::ActorBase::Self **)((char *)nullptr + 80);
+      v12 = (grapher::ActorBase::Self **)((char *)self + 80);
       do
       {
         while ( (unsigned int)(uintptr_t)(v11[4]) >= v6 )

@@ -344,17 +344,17 @@ LABEL_16:
                   (grapher::ActorContext::Self *)v39[3]);
           if ( v11 == (grapher::ActorContext::Self *)-1 )
           {
-            v22 = sub_5B18B0(v38);
+            v22 = sub_5B18B0(v37);
             sub_9803D0((int)(uintptr_t)(v5), v22, 1);
           }
           else
           {
             v30 = v11;
-            v12 = sub_5B18B0(v38);
+            v12 = sub_5B18B0(v37);
             sub_9803D0((int)(uintptr_t)(v5), v12, 0);
-            v13 = sub_5B2340(v38);
-            sub_8ED510(v5[283], v38, (uint32_t)(uintptr_t)(v30) * v13);
-            v31 = sub_5B2340(v38);
+            v13 = sub_5B2340(v37);
+            sub_8ED510(v5[283], v37, (uint32_t)(uintptr_t)(v30) * v13);
+            v31 = sub_5B2340(v37);
             v14 = G4_VCALL<int>(v5, 428);
             sub_5B1960(v14, v31);
           }

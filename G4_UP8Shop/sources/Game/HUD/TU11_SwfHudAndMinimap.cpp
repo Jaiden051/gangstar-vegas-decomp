@@ -12471,7 +12471,7 @@ int * sub_8043D0(uint32_t *a1, float a2)
         *(uint32_t *)(v4 + 4) = (uint16_t)glitch::core::detail::SIDedCollection_video_SShaderParameterDe_d5840b::getId(
                                                   *(glitch::core::detail::SIDedCollection<glitch::video::SShaderParameterDef::Self, unsigned short, false, glitch::video::detail::globalmaterialparametermanager::SPropeties::Self, glitch::video::detail::globalmaterialparametermanager::SValueTraits, 1> **)(v4 + 12),
                                                   *(const char **)v4);
-      *(float *)&v14 = ((float (*)(uint32_t, float))*(uint32_t *)(**(uint32_t **)(v4 + 8) + 4))(
+      *(float *)&v14 = (float)((long double (*)(uint32_t, float))*(uint32_t *)(**(uint32_t **)(v4 + 8) + 4))(
                          *(uint32_t *)(v4 + 8),
                          a2);
       glitch::video::detail::IMaterialParameters_video_CGlobalMaterialPar_81937e::setParameter_float_id_ca1afb(

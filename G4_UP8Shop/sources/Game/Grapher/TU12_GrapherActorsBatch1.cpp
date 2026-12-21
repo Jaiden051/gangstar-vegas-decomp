@@ -14241,7 +14241,7 @@ uint32_t * sub_8363E0(int a1, uint32_t *a2)
   uint32_t v3[5];
 
   v3[0] = (uint32_t)(uintptr_t)(&off_205C4C8);
-  grapher::HolderT_float_id_458ea9::From(v3, a1 + 4);
+  grapher::HolderT_float_id_458ea9::From((int)(uintptr_t)v3, (const char **)(uintptr_t)(a1 + 4));
   *a2 = v3[1];
   return a2;
 }
@@ -14385,7 +14385,7 @@ uint8_t * sub_836650(int a1, uint8_t *a2)
   _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
 
   v3 = (int (**)(int, int))(uintptr_t)(&off_205C448);
-  grapher::HolderT_bool_id_87484c::From(&v3, a1 + 4);
+  grapher::HolderT_bool_id_87484c::From((int)(uintptr_t)&v3, (uint32_t *)(uintptr_t)(a1 + 4));
   *a2 = v4;
   return a2;
 }
@@ -14514,7 +14514,7 @@ uint64_t * sub_836850(int a1, uint64_t *a2)
   _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
 
   v3 = (int (**)(int, int))(uintptr_t)(&off_205C488);
-  grapher::HolderT_double_id_90764b::From(&v3, a1 + 4);
+  grapher::HolderT_double_id_90764b::From((int)(uintptr_t)&v3, (const char **)(uintptr_t)(a1 + 4));
   *a2 = v4;
   return a2;
 }
@@ -14598,7 +14598,7 @@ uint32_t * sub_836A50(int a1, uint32_t *a2)
   uint32_t v3[5];
 
   v3[0] = (uint32_t)(uintptr_t)(&off_205C508);
-  grapher::HolderT_int_id_fe4c74::From(v3, a1 + 4);
+  grapher::HolderT_int_id_fe4c74::From((int)(uintptr_t)v3, (const char **)(uintptr_t)(a1 + 4));
   *a2 = v3[1];
   return a2;
 }

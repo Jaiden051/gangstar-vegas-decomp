@@ -80755,21 +80755,19 @@ namespace grapher { namespace ActorVariable {
   }
 } }
 namespace grapher { namespace HolderT_bool_id_87484c {
-  template <typename A1, typename A2, typename std::enable_if<!std::is_convertible<A1, grapher::HolderT<bool> *>::value && !std::is_same<A1, int>::value, int>::type = 0> inline grapher::HolderT<bool> * From(A1 a1, A2 a2) { return From((grapher::HolderT<bool> *)(uintptr_t)a1, (const int *)(uintptr_t)a2); }
+  template <typename A1, typename A2, typename std::enable_if<!std::is_convertible<A1, grapher::HolderT<bool> *>::value && !std::is_same<A1, int>::value, int>::type = 0> inline grapher::HolderT<bool> * From(A1 a1, A2 a2) { return From((grapher::HolderT<bool> *)(uintptr_t)a1, (const bool *)(uintptr_t)a2); }
 } }
 namespace grapher { namespace HolderT_double_id_90764b {
-  template <typename A1, typename A2, typename std::enable_if<!std::is_convertible<A1, grapher::HolderT<double> *>::value && !std::is_same<A1, int>::value, int>::type = 0> inline grapher::HolderT<double> * From(A1 a1, A2 a2) { return From((grapher::HolderT<double> *)(uintptr_t)a1, (const int *)(uintptr_t)a2); }
+  template <typename A1, typename A2, typename std::enable_if<!std::is_convertible<A1, grapher::HolderT<double> *>::value && !std::is_same<A1, int>::value, int>::type = 0> inline grapher::HolderT<double> * From(A1 a1, A2 a2) { return From((grapher::HolderT<double> *)(uintptr_t)a1, (const double *)(uintptr_t)a2); }
 } }
 namespace grapher { namespace HolderT_float_id_458ea9 {
-  template <typename A1, typename A2, typename std::enable_if<!std::is_convertible<A1, grapher::HolderT<float> *>::value && !std::is_same<A1, int>::value, int>::type = 0> inline grapher::HolderT<float> * From(A1 a1, A2 a2) { return From((grapher::HolderT<float> *)(uintptr_t)a1, (const int *)(uintptr_t)a2); }
+  template <typename A1, typename A2, typename std::enable_if<!std::is_convertible<A1, grapher::HolderT<float> *>::value && !std::is_same<A1, int>::value, int>::type = 0> inline grapher::HolderT<float> * From(A1 a1, A2 a2) { return From((grapher::HolderT<float> *)(uintptr_t)a1, (const float *)(uintptr_t)a2); }
 } }
 namespace grapher { namespace HolderT_int_id_fe4c74 {
   template <typename A1, typename A2, typename std::enable_if<!std::is_convertible<A1, grapher::HolderT<int> *>::value && !std::is_same<A1, int>::value, int>::type = 0> inline grapher::HolderT<int> * From(A1 a1, A2 a2) { return From((grapher::HolderT<int> *)(uintptr_t)a1, (const int *)(uintptr_t)a2); }
 } }
 namespace grapher { namespace HolderT_string_e830be {
-  template <typename A1, typename A2, typename std::enable_if<!std::is_convertible<A1, grapher::HolderT<std::string> *>::value && std::is_pointer<A2>::value, int>::type = 0>
-  inline int From(A1 a1, A2 a2) { return grapher::HolderT_string_e830be::From((grapher::HolderT<std::string> *)(uintptr_t)a1, (const int *)(uintptr_t)a2); }
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value) && !std::is_pointer<A2>::value, int>::type = 0>
+  template <typename A1, typename A2, typename std::enable_if<!std::is_convertible<A1, grapher::HolderT<std::string> *>::value && !(std::is_same<A1, int>::value && std::is_same<A2, int>::value), int>::type = 0>
   inline int From(A1 a1, A2 a2) { return grapher::HolderT_string_e830be::From((int)(uintptr_t)a1, (int)(uintptr_t)a2); }
 } }
 enum hkMathAccuracyMode : int;
@@ -83785,7 +83783,7 @@ extern uintptr_t g4_fnstatic_9a8b85c263;
 extern uintptr_t g4_fnstatic_9b085563aa[64];
 extern uintptr_t g4_fnstatic_9b6e2f00a4;
 extern uintptr_t g4_fnstatic_9d08110647[64];
-extern uint8_t g4_fnstatic_9e962ebe99[1024];
+extern uint32_t g4_fnstatic_9e962ebe99[256];
 extern uintptr_t g4_fnstatic_a27819595a;
 extern uintptr_t g4_fnstatic_a2d9673185[64];
 extern uintptr_t g4_fnstatic_a5392085d9[64];

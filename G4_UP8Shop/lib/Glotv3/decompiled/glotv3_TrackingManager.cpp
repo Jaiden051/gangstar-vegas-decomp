@@ -5744,30 +5744,9 @@ int glotv3::TrackingManager::AddEvent(int a1, int a2, glotv3::EventValue::Self *
   *(uint32_t *)(v43 + 4) = 1;
   *(uint32_t *)(v43 + 8) = 1;
   *(uint32_t *)v43 = ((uint32_t)(uintptr_t)&off_20936A8);
-  v44 = *(uint32_t *)v43;
   *(uint32_t *)(v43 + 12) = 0;
   *(uint8_t *)(v43 + 16) = 0;
-  v45 = (uint8_t *)(*(int (**)(int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, uint32_t, int, int, int))(v44 + 20))(
-                   v43,
-                   v170,
-                   v171,
-                   v172,
-                   v173,
-                   v174,
-                   v175,
-                   v176,
-                   v177,
-                   v178,
-                   v179,
-                   v180,
-                   v181,
-                   v182,
-                   v183,
-                   v184,
-                   0,
-                   v43,
-                   v185,
-                   v186);
+  v45 = (uint8_t *)G4_VCALL<int>(v43, 20);
   v46 = (glotv3::EventParams *)(v45 + 4);
   if ( v45 != (uint8_t *)-4 )
   {
@@ -5776,10 +5755,7 @@ int glotv3::TrackingManager::AddEvent(int a1, int a2, glotv3::EventValue::Self *
   }
   *v45 = 1;
   v188 = (glotv3::EventValue::Self *)(v46);
-  a5 = a13;
-  if ( a13 != nullptr )
-    __sync_add_and_fetch((volatile int32_t *)a13 + 1, 1);
-  boost::detail::shared_count::Destroy((volatile int32_t **)&a13);
+  volatile int32_t *sp_pn = (volatile int32_t *)(uintptr_t)v43;
   if ( !glotv3::EventValue::opEq(a3, (const glotv3::EventValue::Self *)&glotv3::TrackingManager::k_Empty) )
   {
     v50 = v188;
@@ -6944,13 +6920,15 @@ LABEL_45:
   }
   *((uint32_t *)v53 + 6) = v55 + 48;
 LABEL_46:
-  a8 = v47;
-  a9 = a5;
-  if ( a5 != nullptr )
-    __sync_add_and_fetch((volatile int32_t *)a5 + 1, 1);
-  v48 = glotv3::TrackingManager::AddEvent(a1, &a8);
-  boost::detail::shared_count::Destroy((volatile int32_t **)&a9);
-  boost::detail::shared_count::Destroy((volatile int32_t **)&a5);
+  struct {
+    glotv3::EventValue::Self *px;
+    volatile int32_t *pn;
+  } sp_copy = { v47, sp_pn };
+  if ( sp_pn != nullptr )
+    __sync_add_and_fetch(sp_pn + 1, 1);
+  v48 = glotv3::TrackingManager::AddEvent(a1, &sp_copy);
+  boost::detail::shared_count::Destroy(&sp_copy.pn);
+  boost::detail::shared_count::Destroy(&sp_pn);
   return v48;
 }
 
