@@ -9276,7 +9276,7 @@ LABEL_52:
       goto LABEL_61;
     }
 LABEL_94:
-    v79 = (g4_cxa_guard_t *)sub_C6A190();
+    v79 = (g4_cxa_guard_t *)sub_C6A190(*(const char **)&v91[v27 * 4]);
     goto LABEL_52;
   }
 LABEL_64:

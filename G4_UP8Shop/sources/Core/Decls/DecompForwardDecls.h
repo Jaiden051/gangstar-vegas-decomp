@@ -83441,7 +83441,6 @@ namespace glitch { namespace scene {
     /* Self already defined */
     glitch::scene::ISceneNode::Self * updateAbsolutePosition(glitch::scene::ISceneNode::Self *self, bool a2);
     int getAnimators(void *self);
-    int getSceneNodeFromType(void *self, int a2);
     int getSceneNodeFromName(void *self, const char *a2);
     int setRelativeTransformation(void *self, void *a2);
     int getChildren(void *self);
@@ -92549,7 +92548,6 @@ namespace glitch { namespace os { namespace Timer {
 namespace glitch { namespace scene { namespace CSceneManager {
 } } }
 namespace glitch { namespace scene { namespace ISceneNode {
-  template <typename A1> inline int getSceneNodeFromType(A1 a1) { return glitch::scene::ISceneNode::getSceneNodeFromType(g4_arg_cast<void *>(a1), g4_arg_cast<int>(0)); }
 } } }
 namespace glitch { namespace video { namespace CFPSCounter {
   template <typename A1, typename A2, typename A3, typename A4, typename A5> inline void registerFrame(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { glitch::video::CFPSCounter::registerFrame((void *)(uintptr_t)a1, (uint64_t)a2, (unsigned int)(uintptr_t)a3, (const unsigned int *)(uintptr_t)a4, (unsigned int)(uintptr_t)a5); }

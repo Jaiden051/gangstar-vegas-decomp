@@ -312,12 +312,14 @@ void sub_C6A920(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Sel
   int Constant;
   int v89;
   void *v90[2];
-  char *v91;
-  char *v92;
-  char *v93;
-  void *v94;
-  int v95;
-  int v96;
+  struct { char *v91; char *v92; char *v93; } _g4_vec_v91;
+  char *&v91 = _g4_vec_v91.v91;
+  char *&v92 = _g4_vec_v91.v92;
+  char *&v93 = _g4_vec_v91.v93;
+  struct { void *v94; int v95; int v96; } _g4_vec_v94;
+  void *&v94 = _g4_vec_v94.v94;
+  int &v95 = _g4_vec_v94.v95;
+  int &v96 = _g4_vec_v94.v96;
   grapher::ActorBase::Self **v97;
 
   v97 = &a1;
@@ -629,7 +631,7 @@ LABEL_52:
       sub_837C70((uint32_t *)&nptr, (int)(uintptr_t)v50, (grapher::ActorVariable::Self *)(uintptr_t)v52, (grapher::ActorContext::Self *)v54, 0, 0, 0, 0, 0, 0, 0);
       if ( *((uint32_t *)nptr - 3) != 0 )
       {
-        v45 = sub_C6A190();
+        v45 = sub_C6A190((const char *)nptr);
         sub_9FFF40(v72, v79, v45, 1, 1);
       }
       else if ( *(uint8_t *)(v72 + 2357) == 0
@@ -698,7 +700,7 @@ LABEL_52:
       goto LABEL_61;
     }
 LABEL_94:
-    v79 = (g4_cxa_guard_t *)sub_C6A190();
+    v79 = (g4_cxa_guard_t *)sub_C6A190(*(const char **)&v91[v27 * 4]);
     goto LABEL_52;
   }
 LABEL_64:

@@ -90606,12 +90606,12 @@ LABEL_25:
       v68 = sub_5B9810(v67);
       G4_VCALL<void>(v68, 104, v170 + 92);
     }
-    glitch::scene::ISceneNode::getSceneNodeFromType(&v209);
+    glitch::scene::ISceneNode::getSceneNodeFromType((uint32_t *)&v209, *(glitch::scene::ISceneNode::Self **)(v170 + 60), 0x43656164);
     v69 = v209;
     sub_5EDFE0((int)(uintptr_t)(&v209));
     if ( v69 == nullptr )
     {
-      glitch::scene::ISceneNode::getSceneNodeFromType(&v210);
+      glitch::scene::ISceneNode::getSceneNodeFromType((uint32_t *)&v210, *(glitch::scene::ISceneNode::Self **)(v170 + 60), 0x63656164);
       v69 = v210;
       sub_5EDFE0((int)(uintptr_t)(&v210));
       if ( v69 == nullptr )

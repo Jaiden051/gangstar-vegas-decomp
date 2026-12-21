@@ -26171,7 +26171,7 @@ int sub_8FFEB0(int a1)
   {
     *(uint32_t *)v8 = G4_VCALL<int>(a1, 168);
     v9 = 1936023908;
-    glitch::scene::ISceneNode::getSceneNodeFromType(&v10);
+    glitch::scene::ISceneNode::getSceneNodeFromType((uint32_t *)&v10, *(glitch::scene::ISceneNode::Self **)v8, 0x73656164);
     *(uint32_t *)(a1 + 460) = (uint32_t)(uintptr_t)(v10);
     sub_5EDFE0(&v10);
   }

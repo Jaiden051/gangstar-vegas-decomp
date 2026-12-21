@@ -336,13 +336,13 @@ int sub_848A00(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self
         v45 = *(g4_cxa_guard_t **)(*(uint32_t *)dword_20D6790 + 184);
         v38 = (grapher::ActorManager::Self *)dword_20D6790;
         (*(void (**)(uint8_t *, g4_cxa_guard_t *))(*v47 + 52))(v52, v47);
-        ((void (*)(grapher::ActorManager::Self *))v45)(v38);
+        ((void (*)(grapher::ActorManager::Self *, uint8_t *))v45)(v38, v52);
         v46 = *(g4_cxa_guard_t **)(*(uint32_t *)dword_20D6790 + 176);
         v39 = (grapher::ActorManager::Self *)dword_20D6790;
         v21 = G4_VCALL<int>(v47, 56);
         ((void (*)(grapher::ActorManager::Self *, int))v46)(v39, v21);
         v33 = dword_20D6790;
-        glitch::scene::ISceneNode::getSceneNodeFromType(&v49);
+        glitch::scene::ISceneNode::getSceneNodeFromType((uint32_t *)&v49, (glitch::scene::ISceneNode::Self *)dword_20D6790, 0x43656164);
         v22 = (int)(uintptr_t)(v49);
         if ( v49 != nullptr )
           __sync_add_and_fetch((uint32_t *)((char *)v49 + *(uint32_t *)(*v49 - 16) + 4), 1u);
@@ -372,8 +372,8 @@ int sub_848A00(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self
         if ( dword_20D6780 != 0 )
           goto LABEL_46;
         v34 = dword_20D6790;
-        glitch::scene::ISceneNode::getSceneNodeFromType(&v51);
-        sub_8443E0(v32, v34, 1667588452);
+        glitch::scene::ISceneNode::getSceneNodeFromType((uint32_t *)&v51, (glitch::scene::ISceneNode::Self *)dword_20D6790, 0x63656164);
+        sub_8443E0(v51);
         if ( v51 != nullptr )
           sub_5459C0((char *)v51 + *(uint32_t *)(*v51 - 16));
         v26 = dword_20D6780;
