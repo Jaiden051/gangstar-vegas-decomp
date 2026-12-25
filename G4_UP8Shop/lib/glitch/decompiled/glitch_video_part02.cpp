@@ -1140,7 +1140,7 @@ int glitch::video::IVideoDriver::SApplyRenderState::result_video_CCommonGLDriver
   v2 = *((float *)a2 + 2);
   if ( v2 != *(float *)(a1 + 716) || *(float *)(a1 + 720) != *((float *)a2 + 3) )
   {
-    glDepthRangef(LODWORD(v2), *((uint32_t *)a2 + 3));
+    glDepthRangef(v2, *((float *)a2 + 3));
     Instance = (glf::App::Self *)glf::App::GetInstance();
     glf::App::HasContext(Instance);
     v15 = (glf::App::Self *)glf::App::GetInstance();
