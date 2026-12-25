@@ -6694,7 +6694,7 @@ int glitch::collada::CMorphingMesh::init(int a1, int a2, uint8_t a3, int *a4)
     v32 = 0;
     do
     {
-      (*(void (**)(volatile int32_t **))(***(uint32_t ***)(a1 + 52) + 20))(&v40);
+      (*(void (**)(volatile int32_t **, uint32_t, int))(***(uint32_t ***)(a1 + 52) + 20))(&v40, **(uint32_t **)(a1 + 52), v32);
       v7 = v40;
       if ( v40 != nullptr )
       {

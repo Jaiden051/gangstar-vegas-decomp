@@ -56188,6 +56188,7 @@ void sub_768E40(int a1, int a2)
         v209 = 0;
         v207 = &v284;
         v206 = (int *)&v292;
+        v11 = (byte_20D4D84 == 0) ? (uint32_t)(uintptr_t)(&unk_20D4D80) : 0;
         sub_705340(&v275, (int)(uintptr_t)(((uint32_t *)(uintptr_t)v11)[19]), (float *)(uintptr_t)(&v320), (float *)(uintptr_t)(&v292), (int *)(uintptr_t)(&v284), (float *)(uintptr_t)(v313), 0, 0);
         v228 = 0;
         v227 = 0;
@@ -57091,8 +57092,7 @@ LABEL_66:
               *(uint32_t *)(a1 + 72) = v298[0];
               *(uint32_t *)(a1 + 76) = v298[1];
               *(uint32_t *)(a1 + 80) = v298[2];
-              G4_VCALL<void>(v40, 56);
-              sub_776210(v324);
+              sub_776210((float *)v324, G4_VCALL<float *>(v40, 56), &v320);
               v41 = a1;
               *(uint32_t *)(a1 + 84) = v324[0];
               *(uint32_t *)(a1 + 88) = v324[1];
@@ -57356,8 +57356,7 @@ LABEL_286:
         *(uint32_t *)(a1 + 72) = v302[0];
         *(uint32_t *)(a1 + 76) = v302[1];
         *(uint32_t *)(a1 + 80) = v302[2];
-        G4_VCALL<void>(v40, 56);
-        sub_776210(v325);
+        sub_776210((float *)v325, G4_VCALL<float *>(v40, 56), &v320);
         v41 = a1;
         *(uint32_t *)(a1 + 84) = v325[0];
         *(uint32_t *)(a1 + 88) = v325[1];

@@ -69,6 +69,9 @@ int hkpLinkedCollidable::getCollisionEntriesSorted(int a1, int a2, int *a3)
   _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 16u);
   _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 20u);
 
+  // x86 0x16da160 takes (this, hkArray& out); Hex-Rays added a phantom 1st arg, shifting a2/a3.
+  a3 = (int *)(uintptr_t)a2;
+  a2 = a1;
   v3 = a3;
   v4 = a3[1];
   v5 = *(uint32_t *)(a2 + 84);
