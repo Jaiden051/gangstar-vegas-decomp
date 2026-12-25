@@ -5273,11 +5273,12 @@ int glotv3::TrackingManager::AddEvent(int a1, uint32_t *a2)
     v12 = *(uint32_t *)(v3 + 132);
     v10 = v47;
   }
-  v45 = v10;
   v48 = v10;
-  v46 = 0;
-  v44 = v12;
-  glotv3::SingletonMutexedProcessor::GetEventParameters(&v97);
+  glotv3::SingletonMutexedProcessor::GetEventParameters(
+    (int)(uintptr_t)(&v97),
+    (glotv3::SingletonMutexedProcessor::Self *)v12,
+    v10,
+    0);
   v62 = (uint32_t *)*v2;
   v13 = v48;
   if ( *v2 == 0 )

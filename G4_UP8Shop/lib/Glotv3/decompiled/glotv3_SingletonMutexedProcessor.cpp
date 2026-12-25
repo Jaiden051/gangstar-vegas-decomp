@@ -9480,11 +9480,9 @@ LABEL_394:
         v170[3] = v171;
         v169 = v171 + 512;
         v37 = (glotv3::Event::Self *)sub_134C470();
-        glotv3::Event::getEventType(v37);
-        glotv3::SingletonMutexedProcessor::GetEventParameters(&v307);
+        glotv3::SingletonMutexedProcessor::GetEventParameters((int)(uintptr_t)(&v307), self, glotv3::Event::getEventType(v37), 0);
         v38 = (glotv3::Event::Self *)sub_134C470();
-        glotv3::Event::getEventType(v38);
-        glotv3::SingletonMutexedProcessor::GetEventParameters(&v314);
+        glotv3::SingletonMutexedProcessor::GetEventParameters((int)(uintptr_t)(&v314), self, glotv3::Event::getEventType(v38), 1);
         v176 = v310;
         v180 = (unsigned int)(uintptr_t)(v170 + 3);
         v39 = v308;
