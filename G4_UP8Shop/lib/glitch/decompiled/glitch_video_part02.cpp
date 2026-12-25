@@ -2510,15 +2510,17 @@ unsigned int glitch::video::CCommonGLDriver_video_CProgrammableGLDri_1e114d::CRe
   {
     if ( v22 != 0 )
     {
-      (*((void (**)(uint32_t, void *))v21 + 732))(
+      static const GLenum kDrawBuffersColor[4] = { 0x8CE0u, 0x8CE1u, 0x8CE2u, 0x8CE3u };
+      (*((void (**)(uint32_t, const GLenum *))v21 + 732))(
         v22,
-        &g4_fnstatic_c2549983f6);
+        kDrawBuffersColor);
     }
     else
     {
-      (*((void (**)(int, void *))v21 + 732))(
+      static const GLenum kDrawBuffersNone[4] = { 0u, 0u, 0u, 0u };
+      (*((void (**)(int, const GLenum *))v21 + 732))(
         4,
-        &g4_fnstatic_c2549983f6);
+        kDrawBuffersNone);
       (*((void (**)(uint32_t))v21 + 733))(0);
     }
     v14 = (glf::App::Self *)glf::App::GetInstance();
@@ -2933,10 +2935,11 @@ void glitch::video::CCommonGLDriver_video_CProgrammableGLDri_1e114d::CRenderTarg
                                    v2 | 2,
                                    true);
         (*(void (**)(void))(v1 + 2900))();
-        (*(void (**)(int, int, void *))(v1 + 2908))(
+        static const GLenum kDiscardAttachments[3] = { 0x8CE0u, 0x8D00u, 0x8D20u };
+        (*(void (**)(int, int, const GLenum *))(v1 + 2908))(
           36008,
           3,
-          &g4_fnstatic_efad0bbe5e);
+          kDiscardAttachments);
         glBindFramebuffer(36008, 0);
       }
       else
