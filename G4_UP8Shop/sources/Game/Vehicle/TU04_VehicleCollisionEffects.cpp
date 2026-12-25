@@ -20775,7 +20775,7 @@ int sub_63CE70(long double a1, int a2)
     }
     else if ( dword_20D57C0 == 1 )
     {
-      if ( dword_20D57B0 <= 0 )
+      if ( (int32_t)dword_20D57B0 <= 0 )
       {
         dword_20D57C0 = 0;
         dword_20D5790 = 0;
