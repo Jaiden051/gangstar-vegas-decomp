@@ -5473,7 +5473,7 @@ extern "C" {
   void g4_relfn_14434(void) __asm__("_ZN3vox17DecoderMPC8Cursor10IsSeekableEPNS0_4SelfE");
   void g4_relfn_14435(void) __asm__("_ZN3vox17DecoderMPC8Cursor16Destroy_eafdfdd0EPNS0_4SelfE");
   void g4_relfn_14436(void) __asm__("_ZN3vox17DecoderMPC8Cursor6DecodeEPNS0_4SelfEPsi");
-  void g4_relfn_14437(void) __asm__("_ZN3vox17DecoderMPC8Cursor7DestroyEPNS0_4SelfE");
+  void g4_relfn_14437(void) __asm__("_ZN3vox17DecoderMPC8Cursor4SeekEPNS0_4SelfEj");
   void g4_relfn_14438(void) __asm__("_ZN3vox17DecoderMPC8Cursor7HasDataEPNS0_4SelfE");
   void g4_relfn_14439(void) __asm__("_ZN3vox17DecoderMPC8Cursor9SerializeEPjiic");
   void g4_relfn_1444(void) __asm__("_Z10sub_685E40Pj");

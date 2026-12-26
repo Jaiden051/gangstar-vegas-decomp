@@ -10,7 +10,7 @@
 // [0xfdf960] (78 bytes) vox::DecoderMPC8Cursor::HasData(void)
 // bool vox::DecoderMPC8Cursor::HasData(vox::DecoderMPC8Cursor *this);
 // [0xfdf9b0] (246 bytes) vox::DecoderMPC8Cursor::Seek(unsigned int)
-// 0xfdf9b0 vox::DecoderMPC8Cursor::Seek(unsigned int)
+// int vox::DecoderMPC8Cursor::Seek(vox::DecoderMPC8Cursor *this, unsigned int a2);
 // [0xfdfd30] (145 bytes) vox::DecoderMPC8Cursor::~DecoderMPC8Cursor()
 // void vox::DecoderMPC8Cursor::~DecoderMPC8Cursor(vox::DecoderMPC8Cursor *this);
 // [0xfdfdd0] (56 bytes) vox::DecoderMPC8Cursor::~DecoderMPC8Cursor()

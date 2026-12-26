@@ -28,7 +28,46 @@ bool vox::DecoderMPC8Cursor::HasData(vox::DecoderMPC8Cursor::Self *self)
 }
 
 // ----------------------------------------------------------------------------
-// Function: vox::DecoderMPC8Cursor::Destroy  (binary VA: 0xfdf9b0)
+// Function: vox::DecoderMPC8Cursor::Seek  (binary VA: 0xfdf9b0)
+// Original: vox::DecoderMPC8Cursor::Seek
+// ----------------------------------------------------------------------------
+int vox::DecoderMPC8Cursor::Seek(vox::DecoderMPC8Cursor::Self *self, unsigned int a2)
+{
+  int result;
+  uint32_t *demux;
+  unsigned int sampleCount;
+  int error;
+
+  vox::VoxThread::GetCurThreadId();
+  sub_BA06A0();
+  result = -1;
+  demux = *((uint32_t **)self + 11);
+  if ( demux != nullptr )
+  {
+    sampleCount = *((uint32_t *)self + 4);
+    if ( a2 > sampleCount )
+    {
+      if ( *((uint8_t *)self + 28) == 0 )
+        a2 = sampleCount;
+      else
+        a2 = sampleCount != 0 ? a2 % sampleCount : 0;
+    }
+    error = mpc_demux_seek_sample(demux, a2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    *((uint32_t *)self + 19) = error;
+    if ( error == 0 )
+    {
+      *((uint32_t *)self + 8) = a2;
+      *((uint32_t *)self + 9) = 0;
+      *((uint32_t *)self + 10) = 0;
+      result = 0;
+    }
+  }
+  sub_BA06B0();
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: vox::DecoderMPC8Cursor::Destroy  (binary VA: 0xfdfd30)
 // Original: vox::DecoderMPC8Cursor::~DecoderMPC8Cursor
 // ----------------------------------------------------------------------------
 void vox::DecoderMPC8Cursor::Destroy(vox::DecoderMPC8Cursor::Self *self)

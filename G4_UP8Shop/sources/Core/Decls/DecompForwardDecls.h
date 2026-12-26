@@ -47227,6 +47227,7 @@ namespace vox {
   } // namespace DecoderMPC8
   namespace DecoderMPC8Cursor {
     bool HasData(vox::DecoderMPC8Cursor::Self *self);
+    int Seek(vox::DecoderMPC8Cursor::Self *self, unsigned int a2);
     void Destroy(vox::DecoderMPC8Cursor::Self *self);
     void Destroy_eafdfdd0(vox::DecoderMPC8Cursor::Self *self);
     bool IsSeekable(vox::DecoderMPC8Cursor::Self *self);
