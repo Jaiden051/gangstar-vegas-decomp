@@ -5788,7 +5788,7 @@ int glotv3::TrackingManager::AddEvent(int a1, int a2, glotv3::EventValue::Self *
       *((uint32_t *)v50 + 6) = v52 + 48;
     }
   }
-  if ( !glotv3::EventValue::opEq(v188, (const glotv3::EventValue::Self *)&glotv3::TrackingManager::k_Empty) )
+  if ( !glotv3::EventValue::opEq(a4, (const glotv3::EventValue::Self *)&glotv3::TrackingManager::k_Empty) )
   {
     v167 = v188;
     if ( v188 == nullptr )
@@ -5804,14 +5804,14 @@ int glotv3::TrackingManager::AddEvent(int a1, int a2, glotv3::EventValue::Self *
     v168 = *((uint32_t *)v167 + 6);
     if ( v168 == *((uint32_t *)v167 + 8) - 48 )
     {
-      sub_1320240((void **)v167, v188);
+      sub_1320240((void **)v167, a4);
     }
     else
     {
       v169 = 0;
       if ( v168 != 0 )
       {
-        glotv3::EventValue::Construct(*((glotv3::EventValue::Self **)v167 + 6), v188);
+        glotv3::EventValue::Construct(*((glotv3::EventValue::Self **)v167 + 6), a4);
         v169 = *((uint32_t *)v167 + 6);
       }
       *((uint32_t *)v167 + 6) = v169 + 48;
