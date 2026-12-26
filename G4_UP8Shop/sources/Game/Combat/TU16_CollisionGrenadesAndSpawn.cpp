@@ -14940,7 +14940,7 @@ LABEL_60:
     goto LABEL_63;
   }
   a3 = fminf(fmaxf(a3, 0.0), 1.0);
-  result = G4_VCALL<int>(a1, 168, v42, v43, v44, obj, v54, v55, &a1, a1, v60, v61, v64, v67[0], v67[1], v67[2], v67[3], v68, v69, v70, v71, v72, v73, v74, v75, v76, v77);
+  result = G4_VCALL<int>(a1, 168);
   if ( result != 0 )
   {
     v62 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)G4_VCALL<int>(v58, 168);
@@ -14991,10 +14991,10 @@ LABEL_9:
              0);
       if ( v9 != -1 )
         glitch::video::detail::IMaterialParameters_video_CMaterial_ISharedM_2c2257::setParameter_float_id_ca1afb(
-          v67[0],
-          v9,
-          0,
-          v57 + 2);
+          (uint32_t *)v67[0],
+          (uint16_t)v9,
+          0u,
+          &a3);
       if ( v58[1101] != 0 )
         goto LABEL_17;
       v11 = *(glitch::video::CMaterialRenderer::Self **)(v67[0] + 4);
@@ -60782,7 +60782,7 @@ void sub_938580(long double a1, int a2, int a3)
       sub_924350((uint32_t *)a2);
       (*(void (**)(uint8_t *, int))(*(uint32_t *)a2 + 52))(v39, a2);
       v6 = sub_6645E0();
-      sub_665920(*(uint32_t **)(v6 + 12), 0, v36, v35);
+      sub_665920(*(uint32_t **)(v6 + 12), 0, (float *)v39, (float)*(int *)(dword_20D90F0 + 540 * dword_20BAD70 + 64));
       if ( (uint8_t)sub_62F450(0) != 0 )
       {
         if ( (uint8_t)sub_978260(*(uint32_t *)(dword_20DDDC0 + 868)) == 0 )
@@ -67566,6 +67566,8 @@ unsigned int sub_95A810(int a1, int a2, int a3)
   _g4_t_v112 &v112 = *reinterpret_cast<_g4_t_v112 *>(_g4_sf + 352u);
   _g4_t_v113 &v113 = *reinterpret_cast<_g4_t_v113 *>(_g4_sf + 356u);
 
+  // x86 0x95a810 takes only (this) via vtable; Hex-Rays added 2 phantom register args before a3.
+  a3 = a1;
   v44 = a3;
   if ( (uint8_t)sub_97EB90(a3) != 0 )
   {
@@ -68090,6 +68092,9 @@ unsigned int sub_95A8E0(int a1, int a2, int a3)
   _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 356u);
   _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 360u);
 
+  // x86 0x95a8e0 is byte-for-byte identical to 0x95a810 (both tail-call 0x959bb0),
+  // whereas Hex-Rays broke 0x95a8e0's inlined copy with G4_JUMPOUTs.
+  return sub_95A810(a1, a2, a3);
   v18 = a3;
   if ( (uint8_t)sub_97EB90(a3) != 0 )
   {

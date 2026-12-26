@@ -5468,7 +5468,7 @@ LABEL_53:
               {
                 if ( g4_std::string::compare((int)(uintptr_t)(v11), "#MeleeSpot") != 0 )
                 {
-                  sub_193A770(v51);
+                  sub_193A770((uint32_t *)v51, (uint32_t *)v11, 1u, 0xFFFFFFFFu);
                   v42 = (int)(uintptr_t)(sub_655CB0());
                   *(uint32_t *)&v49[1] = sub_5B44E0(v42, v51, v47);
                   g4_std::string::Destroy(v51);

@@ -16824,7 +16824,7 @@ void sub_AB3030(long double a1, int a2, int a3, int *a4, int **a5)
         }
         vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v87);
       }
-      (*(void (**)(uint8_t *, uint32_t))(**(uint32_t **)(a3 + 24) + 96))(v88, *(uint32_t *)(a3 + 24));
+      (*(void (**)(uint8_t *, uint32_t))(**(uint32_t **)(a2 + 24) + 96))(v88, *(uint32_t *)(a2 + 24));
       if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
       {
         sub_A9ED00();
@@ -16859,72 +16859,39 @@ void sub_AB3030(long double a1, int a2, int a3, int *a4, int **a5)
     {
       if ( v73 != v5 )
       {
-        _BitScanReverse(&v7, v7);
-        sub_A993A0(2 * (31 - (v7 ^ 0x1F)));
-        if ( v6 <= 67 )
-        {
-          sub_A97450();
-        }
-        else
-        {
-          v8 = v5 + 64;
-          sub_A97450();
-          if ( v73 != v5 + 64 )
-          {
-            do
-            {
-              v9 = *(uint32_t *)v8;
-              v10 = *((uint32_t *)v8 - 1);
-              v11 = v8;
-              v12 = v8;
-              if ( *(uint32_t *)(*(uint32_t *)v8 + 80) > *(uint32_t *)(v10 + 80) )
-              {
-                v13 = v8 - 4;
-                while ( 1 )
-                {
-                  *(uint32_t *)v11 = v10;
-                  v10 = *((uint32_t *)v13 - 1);
-                  v12 = v13;
-                  v13 -= 4;
-                  if ( *(uint32_t *)(v9 + 80) <= *(uint32_t *)(v10 + 80) )
-                    break;
-                  v11 = v12;
-                }
-              }
-              v8 += 4;
-              *(uint32_t *)v12 = v9;
-            }
-            while ( v73 != v8 );
-          }
-        }
+        uint32_t *sb = (uint32_t *)v5;
+        uint32_t *se = (uint32_t *)v73;
+        std::sort(sb, se, [](uint32_t x, uint32_t y) {
+          return *(uint32_t *)(uintptr_t)(x + 80) > *(uint32_t *)(uintptr_t)(y + 80);
+        });
       }
       v59 = ((long double (*)(uint32_t, g4_cxa_guard_t *))*(uint32_t *)(**(uint32_t **)(a2 + 24) + 76))(
               *(uint32_t *)(a2 + 24),
               v50);
       v63 = v59;
-      v14 = ((long double (*)(int))*(uint32_t *)(*(uint32_t *)a4[6] + 64))(a4[6]);
+      v14 = ((long double (*)(int))*(uint32_t *)(*(uint32_t *)((int *)a2)[6] + 64))(((int *)a2)[6]);
       v60 = v14;
       if ( v63 > v60 )
       {
-        v15 = *a5;
-        v16 = a5[1] - *a5;
+        v15 = *(int **)a3;
+        v16 = ((int **)a3)[1] - *(int **)a3;
         if ( v16 > 0 )
         {
-          v17 = a4[6];
+          v17 = ((int *)a2)[6];
           v18 = 0;
           while ( 1 )
           {
             v19 = v15[v18];
             if ( v19 != v17 )
-              a4[7] = v19;
+              ((int *)a2)[7] = v19;
             if ( ++v18 == v16 )
               break;
-            v15 = *a5;
+            v15 = *(int **)a3;
           }
         }
-        if ( G4_VCALL<uint8_t>(a4[7], 100) != 0 )
+        if ( G4_VCALL<uint8_t>(((int *)a2)[7], 100) != 0 )
         {
-          (*(void (**)(uint8_t *, int))(*(uint32_t *)a4[7] + 96))(v87, a4[7]);
+          (*(void (**)(uint8_t *, int))(*(uint32_t *)((int *)a2)[7] + 96))(v87, ((int *)a2)[7]);
           if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
           {
             sub_A9ED00();
@@ -16949,8 +16916,8 @@ void sub_AB3030(long double a1, int a2, int a3, int *a4, int **a5)
         }
         else
         {
-          G4_VCALL<void>(a4[7], 84);
-          (*(void (**)(uint8_t *, int))(*(uint32_t *)a4[7] + 96))(v87, a4[7]);
+          G4_VCALL<void>(((int *)a2)[7], 84);
+          (*(void (**)(uint8_t *, int))(*(uint32_t *)((int *)a2)[7] + 96))(v87, ((int *)a2)[7]);
           if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
           {
             sub_A9ED00();
@@ -16975,7 +16942,7 @@ void sub_AB3030(long double a1, int a2, int a3, int *a4, int **a5)
           }
         }
         vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v87);
-        (*(void (**)(uint8_t *, uint32_t))(**(uint32_t **)(a3 + 28) + 96))(v88, *(uint32_t *)(a3 + 28));
+        (*(void (**)(uint8_t *, uint32_t))(**(uint32_t **)(a2 + 28) + 96))(v88, *(uint32_t *)(a2 + 28));
         if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
         {
           sub_A9ED00();
@@ -17007,25 +16974,25 @@ void sub_AB3030(long double a1, int a2, int a3, int *a4, int **a5)
         vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v88);
         return;
       }
-      v26 = **a5;
-      a4[6] = v26;
-      v61 = ((long double (*)(int))*(uint32_t *)(*(uint32_t *)v26 + 76))(v26);
+      v26 = **(int **)a3;
+      ((int *)a2)[6] = v26;
+      v61 = ((long double (*)(int, int *))*(uint32_t *)(*(uint32_t *)v26 + 76))(v26, a4);
       v64 = v61;
-      v62 = ((long double (*)(int))*(uint32_t *)(*(uint32_t *)a4[6] + 64))(a4[6]);
+      v62 = ((long double (*)(int))*(uint32_t *)(*(uint32_t *)((int *)a2)[6] + 64))(((int *)a2)[6]);
       if ( v64 > v62 )
       {
-        v27 = (*a5)[1];
-        a4[6] = v27;
+        v27 = (*(int **)a3)[1];
+        ((int *)a2)[6] = v27;
       }
       else
       {
-        v27 = a4[6];
+        v27 = ((int *)a2)[6];
       }
       if ( G4_VCALL<uint8_t>(v27, 100) == 0 )
-        G4_VCALL<void>(a4[6], 84);
-      v75 = ((long double (*)(int))*(uint32_t *)(*(uint32_t *)a4[6] + 76))(a4[6]);
-      (*(void (**)(char *, int))(*(uint32_t *)a4[6] + 96))(v83, a4[6]);
-      v56 = ((long double (*)(int))*(uint32_t *)(*(uint32_t *)a4[6] + 68))(a4[6]);
+        G4_VCALL<void>(((int *)a2)[6], 84);
+      v75 = ((long double (*)(int, int *))*(uint32_t *)(*(uint32_t *)((int *)a2)[6] + 76))(((int *)a2)[6], a4);
+      (*(void (**)(char *, int))(*(uint32_t *)((int *)a2)[6] + 96))(v83, ((int *)a2)[6]);
+      v56 = ((long double (*)(int))*(uint32_t *)(*(uint32_t *)((int *)a2)[6] + 68))(((int *)a2)[6]);
       if ( v56 > v74 )
       {
         if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
@@ -17039,40 +17006,40 @@ void sub_AB3030(long double a1, int a2, int a3, int *a4, int **a5)
           v29 = (int *)(&dword_20D4AC0);
         if ( *((uint8_t *)v29 + 72) != 0 )
           vox::VoxEngine::SetGain((vox::VoxEngine::Self *)v29[2], (vox::EmitterHandle::Self *)v82, 1.0, 0.0);
-        v30 = *a4;
-        v31 = (a4[1] - *a4) >> 2;
+        v30 = *(int *)a3;
+        v31 = (((int *)a3)[1] - *(int *)a3) >> 2;
         if ( v31 <= 0 )
         {
-          v23 = *(uint32_t *)(a3 + 24);
+          v23 = *(uint32_t *)(a2 + 24);
         }
         else
         {
           v32 = 0;
-          v23 = *(uint32_t *)(a3 + 24);
+          v23 = *(uint32_t *)(a2 + 24);
           while ( 1 )
           {
             v33 = *(uint32_t *)(v30 + 4 * v32);
             if ( v23 != v33 )
             {
               G4_VCALL<void>(v33, 88);
-              v23 = *(uint32_t *)(a3 + 24);
+              v23 = *(uint32_t *)(a2 + 24);
             }
             if ( ++v32 == v31 )
               break;
-            v30 = *a4;
+            v30 = *(int *)a3;
           }
         }
         goto LABEL_37;
       }
-      v55 = ((long double (*)(uint32_t))*(uint32_t *)(**(uint32_t **)(a3 + 24) + 64))(*(uint32_t *)(a3 + 24));
+      v55 = ((long double (*)(uint32_t))*(uint32_t *)(**(uint32_t **)(a2 + 24) + 64))(*(uint32_t *)(a2 + 24));
       if ( v55 <= v74 )
       {
-        v23 = *(uint32_t *)(a3 + 24);
+        v23 = *(uint32_t *)(a2 + 24);
         goto LABEL_37;
       }
-      v57 = ((long double (*)(uint32_t))*(uint32_t *)(**(uint32_t **)(a3 + 24) + 68))(*(uint32_t *)(a3 + 24));
+      v57 = ((long double (*)(uint32_t))*(uint32_t *)(**(uint32_t **)(a2 + 24) + 68))(*(uint32_t *)(a2 + 24));
       v69 = v57;
-      v58 = ((long double (*)(uint32_t))*(uint32_t *)(**(uint32_t **)(a3 + 24) + 64))(*(uint32_t *)(a3 + 24));
+      v58 = ((long double (*)(uint32_t))*(uint32_t *)(**(uint32_t **)(a2 + 24) + 64))(*(uint32_t *)(a2 + 24));
       v39 = (float)((float)(v69 - v74) + (float)(v58 - v69)) / (float)(v58 - v69);
       if ( byte_20D4AB0 == 0 )
       {
@@ -17091,11 +17058,11 @@ void sub_AB3030(long double a1, int a2, int a3, int *a4, int **a5)
         v40 = (int *)(&dword_20D4AC0);
       if ( *((uint8_t *)v40 + 72) != 0 )
         vox::VoxEngine::SetGain((vox::VoxEngine::Self *)v40[2], (vox::EmitterHandle::Self *)v82, v39, 0.0);
-      v41 = *a4;
-      v77 = (a4[1] - *a4) >> 2;
+      v41 = *(int *)a3;
+      v77 = (((int *)a3)[1] - *(int *)a3) >> 2;
       if ( v77 <= 0 )
       {
-        v23 = *(uint32_t *)(a3 + 24);
+        v23 = *(uint32_t *)(a2 + 24);
 LABEL_37:
         (*(void (**)(uint8_t *, int))(*(uint32_t *)v23 + 96))(v88, v23);
         if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
@@ -17144,7 +17111,7 @@ LABEL_37:
         vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v81);
         return;
       }
-      v23 = *(uint32_t *)(a3 + 24);
+      v23 = *(uint32_t *)(a2 + 24);
       v76 = 0;
       v42 = 0;
       *(float *)&v79 = 1.0 - v39;
@@ -32351,15 +32318,16 @@ void sub_ACBCB0(uint32_t *a1, int *a2, uint32_t *a3)
   }
   else
   {
-    sub_A98380(v5, v4);
+    sub_A98380((char *)v30, v4);
     v3 = v37[11];
     v5 = 0;
     v36 = (v37[12] - v3) >> 2;
     v4 = v36;
   }
+  memset(_g4_sf + 68u, 0, 12);
   if ( v4 != 0 )
   {
-    sub_A98380(v5, v4);
+    sub_A98380((char *)(_g4_sf + 68u), v4);
     v3 = v37[11];
     v36 = (v37[12] - v3) >> 2;
   }
@@ -32388,7 +32356,7 @@ void sub_ACBCB0(uint32_t *a1, int *a2, uint32_t *a3)
     v40[4] = v7[1];
     v13 = *(long double (**)(uint8_t *))(v12 + 72);
     v40[5] = v7[2];
-    v35 = v13(v10);
+    v35 = ((long double (*)(uint8_t *, uint32_t *))v13)(v10, &v40[3]);
     v32 = v10[85];
     v14 = 0.0;
     v15 = v37[1];
@@ -32666,9 +32634,9 @@ void sub_ACC270(long double a1, int a2, uint32_t *a3)
         (*(void (**)(int *, uint32_t))(**(uint32_t **)(v6 + 4 * (uint32_t)(uintptr_t)(v41)) + 96))(
           &v68,
           *(uint32_t *)(v6 + 4 * (uint32_t)(uintptr_t)(v41)));
-        (*(void (**)(uint32_t *))(**(uint32_t **)(*(uint32_t *)(v3 + 32) + 4 * (uint32_t)(uintptr_t)(v41)) + 60))(v59);
         v7 = *(uint32_t *)(*(uint32_t *)(v3 + 32) + 4 * (uint32_t)(uintptr_t)(v41));
-        v37 = ((long double (*)(int))*(uint32_t *)(*(uint32_t *)v7 + 72))(v7);
+        (*(void (**)(uint32_t *, uint32_t, uint32_t *))(*(uint32_t *)v7 + 60))(v59, v7, a3);
+        v37 = ((long double (*)(int, uint32_t *))*(uint32_t *)(*(uint32_t *)v7 + 72))(v7, a3);
         a1 = ((long double (*)(uint32_t))*(uint32_t *)(**(uint32_t **)(*(uint32_t *)(v3 + 32) + 4 * (uint32_t)(uintptr_t)(v41)) + 64))(*(uint32_t *)(*(uint32_t *)(v3 + 32) + 4 * (uint32_t)(uintptr_t)(v41)));
         v31 = a1;
         v8 = **(uint32_t **)(*(uint32_t *)(v3 + 32) + 4 * (uint32_t)(uintptr_t)(v41));

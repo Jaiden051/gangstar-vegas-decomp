@@ -23981,7 +23981,7 @@ LABEL_10:
   v20 = sin(x);
   a1[1] = (float)(v19 * v14) + (float)(v20 * v13);
   *a1 = (float)(v13 * v19) - (float)(v14 * v20);
-  (*(void (**)(float *, uint32_t))(**(uint32_t **)(a3 + 4) + 52))(v33, *(uint32_t *)(a3 + 4));
+  (*(void (**)(float *, uint32_t))(**(uint32_t **)(a2 + 4) + 52))(&v32, *(uint32_t *)(a2 + 4));
   v22 = v27 + v33[1];
   a1[1] = v29 + v33[0];
   a1[2] = v22;
@@ -56730,14 +56730,12 @@ LABEL_126:
         if ( (*(int (**)(uint32_t))(*(uint32_t *)v197 + 28))(*(uint32_t *)(a1 + 28)) == 8 )
         {
           v202 = sub_8F0680(v198);
-          sub_8F1F00(v202, 4);
-          sub_737570(v309);
+          sub_737570(v309, a1, (int)(uintptr_t)sub_8F1F00(v202, 4));
           v203 = v309[2] + 2000.0;
           *(float *)(a1 + 72) = v309[0];
           *(float *)(a1 + 76) = v309[1];
           *(float *)(a1 + 80) = v203;
-          lrand48();
-          sub_716E20();
+          sub_716E20((int)(uintptr_t)&v325[4], (float)(lrand48() % 360) * 0.017453292f);
           v74 = *(float *)(a1 + 44) > 0.0;
           *(uint32_t *)(a1 + 84) = v325[4];
           *(uint32_t *)(a1 + 88) = v325[5];
@@ -57376,8 +57374,7 @@ LABEL_291:
         break;
       case 4:
         v73 = sub_8F0680(&a2);
-        sub_8F1F00(v73, 1);
-        sub_737570(&v320);
+        sub_737570(&v320, a1, (int)(uintptr_t)sub_8F1F00(v73, 1));
         v74 = *(float *)(a1 + 44) > 0.0;
         v322 = 0.0;
         if ( v74 )
@@ -57396,8 +57393,7 @@ LABEL_291:
         *(float *)(a1 + 72) = v320;
         *(float *)(a1 + 76) = v321;
         *(uint32_t *)(a1 + 80) = v76;
-        lrand48();
-        sub_716E20();
+        sub_716E20((int)(uintptr_t)&v325[8], (float)(lrand48() % 360) * 0.017453292f);
         *(uint32_t *)(a1 + 84) = v325[8];
         *(uint32_t *)(a1 + 88) = v325[9];
         *(uint32_t *)(a1 + 92) = v325[10];

@@ -45699,7 +45699,7 @@ LABEL_6:
   }
   v4 = sub_6645E0();
   obj = (float)*(int *)(a2 + 1076) * 0.001f;
-  G4_VCALL<void>(v4, 32);
+  G4_VCALL<void>(v4, 32, obj, (int)(v3 == 0));
   if ( *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 372) != 0 )
   {
     sub_6645E0();

@@ -4449,7 +4449,7 @@ int sub_686B30(uint32_t *a1, int a2, float *a3)
   v15 = (uint32_t *)((char *)v3 + *(uint32_t *)(v14 - 12));
   v16 = *v15;
   v76 = v15;
-  (*(void (**)(float *))(v16 + 108))(v37);
+  (*(void (**)(float *, int))(v16 + 108))(v37, (int)(uintptr_t)(v15));
   v17 = *v3;
   v49 = v37[0] * 0.01f;
   v50 = v37[1] * 0.01f;
@@ -26682,21 +26682,11 @@ long double sub_6A6740(int *a1, int a2, int a3, int a4, int a5)
 
   v46 = &a1;
   v5 = a1;
-  (*(void (**)(uint32_t *, int, int, int, int, int, int, int, int, int, int, int, int, int))(*(int *)((char *)v5 + *(uint32_t *)(*v5 - 12)) + 140))(
+  v25 = (uint8_t *)(uintptr_t)a5;
+  v26 = a3;
+  (*(void (**)(uint32_t *, int))(*(int *)((char *)v5 + *(uint32_t *)(*v5 - 12)) + 140))(
     v32,
-    (int)(uintptr_t)(v5) + *(uint32_t *)(*v5 - 12),
-    v15,
-    v16,
-    v17,
-    v20,
-    v21,
-    v22,
-    v23,
-    a5,
-    a3,
-    v27,
-    v30,
-    v31);
+    (int)(uintptr_t)(v5) + *(uint32_t *)(*v5 - 12));
   v43[0] = 0;
   sub_67E990(v43, 0);
   memset(&v43[1], 0, 36);
@@ -28196,7 +28186,7 @@ LABEL_3:
     v7 = *v6;
     v66 = &v37;
     v65 = v28;
-    v8 = (*(int (**)(int *))(v7 + 48))(v6);
+    v8 = (*(int (**)(int *, uint32_t *, int *))(v7 + 48))(v6, v28, &v37);
     *(uint8_t *)(v4 + 108) = v8 ^ 1;
     *(uint32_t *)(v4 + 20) = v8 == 0 ? 3 : 0;
     sub_67E990(&v38, 0);
