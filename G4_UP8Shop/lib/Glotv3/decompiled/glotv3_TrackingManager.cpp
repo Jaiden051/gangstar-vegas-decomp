@@ -12,7 +12,7 @@ namespace glotv3 { namespace Utils {
 // Function: glotv3::TrackingManager::GetGameTime  (binary VA: 0x1321f70)
 // Original: glotv3::TrackingManager::GetGameTime
 // ----------------------------------------------------------------------------
-int glotv3::TrackingManager::GetGameTime(glotv3::TrackingManager::Self *self)
+long double glotv3::TrackingManager::GetGameTime(glotv3::TrackingManager::Self *self)
 {
   glotv3::SingletonMutexedProcessor::Self *v1;
 

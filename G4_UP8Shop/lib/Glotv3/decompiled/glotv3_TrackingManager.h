@@ -8,7 +8,7 @@
 #include "Core/Utils/DecompTypes.h"
 
 // [0x1321f70] (114 bytes) glotv3::TrackingManager::GetGameTime(void)
-// int glotv3::TrackingManager::GetGameTime(glotv3::TrackingManager *this);
+// long double glotv3::TrackingManager::GetGameTime(glotv3::TrackingManager *this);
 // [0x1321ff0] (37 bytes) glotv3::TrackingManager::GetTimeBetweenSessions(bool)const
 // unsigned int glotv3::TrackingManager::GetTimeBetweenSessions(glotv3::TrackingManager *this, bool a2);
 // [0x1322020] (15 bytes) glotv3::TrackingManager::GetPreviousTimeSpent(void)const

@@ -31980,7 +31980,7 @@ namespace glotv3 {
     extern uint8_t s_OnNetworkMemory;
     extern uintptr_t s_OneInstance;
     extern uintptr_t s_StaticInitializationMutex;
-    int GetGameTime(glotv3::TrackingManager::Self *self);
+    long double GetGameTime(glotv3::TrackingManager::Self *self);
     unsigned int GetTimeBetweenSessions(glotv3::TrackingManager::Self *self, bool a2);
     int GetPreviousTimeSpent(glotv3::TrackingManager::Self *self);
     int GetCurrentSessionIdentifier(glotv3::TrackingManager::Self *self);

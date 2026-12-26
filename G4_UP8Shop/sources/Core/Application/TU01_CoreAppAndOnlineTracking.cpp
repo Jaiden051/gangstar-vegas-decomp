@@ -2594,7 +2594,7 @@ void sub_4F1630(uint8_t *a1, int a2, long double a3)
   _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 1872u);
   _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 1920u);
 
-  glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
+  a3 = glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
   v5 = a2 + 26;
   v6 = *(uint32_t *)&a1[8 * a2 + 212];
   v7 = *(uint32_t *)&a1[8 * a2 + 216];
@@ -15247,7 +15247,7 @@ int sub_502490(long double a1, int a2, int a3, int a4, char *a5)
   s = (char *)sub_AA3740(v8);
   v10 = strlen(s);
   g4_std::string::append((int)(uintptr_t)(&v12) + 1, s, v10);
-  glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
+  a1 = glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
   *(double *)(a2 + 4) = a1;
   return ((g4_std::string::Destroy((char *)&v12 + 1)), (int)0);
 }
@@ -26843,7 +26843,7 @@ void sub_5130E0(long double a1, uint8_t *a2, unsigned int a3, char a4)
     {
       if ( a3 == 4 || a3 == 1 )
       {
-        glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
+        a1 = glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
         if ( (int)(double)a1 == 0 )
         {
           *(uint32_t *)&a2[8 * a3 + 212] = 1;
@@ -26855,7 +26855,7 @@ void sub_5130E0(long double a1, uint8_t *a2, unsigned int a3, char a4)
       if ( a3 != 2 || (uint8_t)sub_B97EF0(dword_20DDDC0) != 0 )
       {
 LABEL_6:
-        glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
+        a1 = glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
         *(uint64_t *)&a2[8 * a3 + 212] = (uint64_t)(double)a1;
       }
     }
@@ -27350,7 +27350,7 @@ LABEL_4:
       v5 = *a4;
       if ( strcmp(*a4, off_20BBAFC[0]) == 0 || strcmp(v5, off_20BBAF8[0]) == 0 )
       {
-        glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
+        a1 = glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
         *(uint64_t *)(a2 + 236) = (uint64_t)(double)a1;
       }
       return;
@@ -27623,7 +27623,7 @@ unsigned int sub_514010(long double a1, int a2, int a3, char *nptr, char *a5)
   v9 = (char *)sub_AA3740(v8);
   v10 = strlen(v9);
   g4_std::string::append((int)(uintptr_t)(&v15), v9, v10);
-  glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
+  a1 = glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
   *(double *)(a2 + 4) = a1;
   g4_std::string::Destroy(&v15);
   *(uint32_t *)(a2 + 24) = 182705;
@@ -27632,10 +27632,10 @@ unsigned int sub_514010(long double a1, int a2, int a3, char *nptr, char *a5)
     *(uint32_t *)(a2 + 8 * i + 212) = 0;
     *(uint32_t *)(a2 + 8 * i + 216) = 0;
   }
-  glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
+  a1 = glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
   if ( (int)(double)a1 != 0 )
   {
-    glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
+    a1 = glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
     *(uint64_t *)(a2 + 220) = (uint64_t)(double)a1;
   }
   else
@@ -27643,10 +27643,10 @@ unsigned int sub_514010(long double a1, int a2, int a3, char *nptr, char *a5)
     *(uint32_t *)(a2 + 220) = 1;
     *(uint32_t *)(a2 + 224) = 0;
   }
-  glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
+  a1 = glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
   if ( (int)(double)a1 != 0 )
   {
-    glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
+    a1 = glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
     *(uint64_t *)(a2 + 244) = (uint64_t)(double)a1;
   }
   else
@@ -28511,9 +28511,9 @@ int sub_515810(long double a1, int a2)
   if ( *(uint8_t *)(a2 + 356) != 0 && *(uint8_t *)(a2 + 137) != 0 && *(uint8_t *)(a2 + 365) == 0 )
   {
     v3 = (double)*(int *)(a2 + 352);
-    glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
+    a1 = glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
     *(uint32_t *)(a2 + 352) = (int)(v3 - (double)*(int *)(a2 + 360) + (double)a1);
-    glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
+    a1 = glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
     result = (int)(double)a1;
     *(uint32_t *)(a2 + 360) = result;
   }
@@ -38803,7 +38803,7 @@ void sub_526240(long double a1, int a2, int a3)
       return;
     if ( *(uint8_t *)(a2 + 356) != 0 )
     {
-      glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
+      a1 = glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
       *(uint8_t *)(a2 + 364) = 0;
       *(uint32_t *)(a2 + 360) = (int)(double)a1;
       return;
@@ -38836,7 +38836,7 @@ void sub_526240(long double a1, int a2, int a3)
       v13 = dword_1C7FB6C[v8];
     v9 = (glotv3::TrackingManager::Self *)dword_20D18C0;
     *(uint8_t *)(a2 + 356) = 1;
-    glotv3::TrackingManager::GetGameTime(v9);
+    a1 = glotv3::TrackingManager::GetGameTime(v9);
     v14 = (Elf32_Sym *)(&stru_1ABF4 + 14);
     *(uint8_t *)(a2 + 364) = 0;
     *(uint32_t *)(a2 + 360) = (int)(double)a1;
@@ -38845,7 +38845,7 @@ void sub_526240(long double a1, int a2, int a3)
   if ( a3 == 2 && *(uint8_t *)(a2 + 356) != 0 )
   {
     v12 = (double)*(int *)(a2 + 352);
-    glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
+    a1 = glotv3::TrackingManager::GetGameTime((glotv3::TrackingManager::Self *)dword_20D18C0);
     *(uint32_t *)(a2 + 352) = (int)(v12 - (double)*(int *)(a2 + 360) + (double)a1);
     v3 = *(uint32_t *)(a2 + 348);
     if ( v3 == -1 )
