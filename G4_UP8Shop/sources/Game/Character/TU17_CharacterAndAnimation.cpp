@@ -93805,7 +93805,7 @@ int * sub_9FE1A0(int a1, int a2, int a3)
   _g4_t_v85 &v85 = *reinterpret_cast<_g4_t_v85 *>(_g4_sf + 264u);
   _g4_t_v86 &v86 = *reinterpret_cast<_g4_t_v86 *>(_g4_sf + 268u);
 
-  v41 = a2;
+  v41 = a1; // x86 0x9fe1a0: arg1 at [esp+4] is SEventData*, tailcalls 0x9fd4a0(arg1, 0)
   if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
   {
     sub_96C600();

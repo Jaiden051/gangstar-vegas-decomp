@@ -14902,7 +14902,7 @@ long double sub_AB0D10(int a1, vox::EmitterHandle::Self *a2)
 
   result = 0.0;
   if ( *(uint8_t *)(a1 + 72) != 0 )
-    vox::VoxEngine::GetPlayCursor(*(vox::VoxEngine::Self **)(a1 + 8), a2);
+    result = vox::VoxEngine::GetPlayCursor(*(vox::VoxEngine::Self **)(a1 + 8), a2);
   return result;
 }
 
