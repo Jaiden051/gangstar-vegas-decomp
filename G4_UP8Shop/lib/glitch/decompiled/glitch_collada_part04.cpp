@@ -15096,7 +15096,12 @@ int glitch::collada::CColladaDatabase::fillLodSceneNode(int a1, uint32_t *a2, in
   *(uint32_t *)(a3 + 4) = a4;
   v59 = v7;
   v58 = v8;
-  glitch::collada::CColladaDatabase::constructNode(&v66);
+  glitch::collada::CColladaDatabase::constructNode(
+    (uint32_t *)&v66,
+    (glitch::collada::CColladaDatabase::Self *)(uintptr_t)v60,
+    (glitch::video::IVideoDriver::Self *)(uintptr_t)v59,
+    (int *)((char *)v63 + 8),
+    (glitch::collada::CRootSceneNode::Self **)(uintptr_t)v58);
   v9 = v66;
   if ( v66 != nullptr )
     sub_8B1B00((uint32_t *)((char *)v66 + *(uint32_t *)(*v66 - 16) + 4));
@@ -15111,7 +15116,12 @@ int glitch::collada::CColladaDatabase::fillLodSceneNode(int a1, uint32_t *a2, in
     v64 = 0;
     do
     {
-      glitch::collada::CColladaDatabase::constructNode(v67);
+      glitch::collada::CColladaDatabase::constructNode(
+        (uint32_t *)v67,
+        (glitch::collada::CColladaDatabase::Self *)(uintptr_t)v60,
+        (glitch::video::IVideoDriver::Self *)(uintptr_t)v59,
+        (int *)((char *)v63 + 92 + v63[23] + v61),
+        (glitch::collada::CRootSceneNode::Self **)(uintptr_t)v58);
       v12 = (uint32_t *)v67[0];
       if ( v67[0] != 0 )
         sub_8B1B00((volatile int32_t *)(v67[0] + *(uint32_t *)(*(uint32_t *)v67[0] - 16) + 4));
@@ -17012,10 +17022,15 @@ LABEL_93:
     do
     {
       v171 = &v230[*((uint32_t *)v228 + 15) + 4 + v53];
-      glitch::collada::CColladaDatabase::constructNode(&v278);
+      glitch::collada::CColladaDatabase::constructNode(
+        (uint32_t *)&v278,
+        (glitch::collada::CColladaDatabase::Self *)v232,
+        (glitch::video::IVideoDriver::Self *)v226,
+        (int *)v171,
+        (glitch::collada::CRootSceneNode::Self **)v231);
       if ( v278 != nullptr )
       {
-        G4_VCALL<void>(v234, 104, &v278, v226, v171, v231, v172);
+        G4_VCALL<void>(v234, 104, &v278);
         if ( v278 != nullptr )
           sub_5459C0((volatile int32_t *)((char *)v278 + *(uint32_t *)(*(uint32_t *)v278 - 16)));
       }

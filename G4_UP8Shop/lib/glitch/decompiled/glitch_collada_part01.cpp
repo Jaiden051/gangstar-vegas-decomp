@@ -13086,7 +13086,10 @@ LABEL_4:
           }
           goto LABEL_9;
         }
-        (*(void (**)(volatile int32_t **))(**((uint32_t **)self + 47) + 20))(&v12);
+        (*(void (**)(volatile int32_t **, uint32_t *, int))(**((uint32_t **)self + 47) + 20))(
+          &v12,
+          *((uint32_t **)self + 47),
+          (int)((v3 - *((uint32_t ***)self + 44)) / 12));
         glitch::video::CVertexStreams::setStreams(
           (glitch::video::CVertexStreams::Self *)(*v3)[2],
           (int)(uintptr_t)(v12 + 2),

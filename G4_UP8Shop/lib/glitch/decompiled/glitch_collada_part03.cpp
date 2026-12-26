@@ -16044,7 +16044,7 @@ int glitch::collada::CSceneNodeAnimatorTrackBlender::computeAnimationValues(int 
       v70 = v61;
       v69 = COERCE_FLOAT(&v73);
       v44 = (void *)a2;
-      if ( (*(uint8_t (**)(uint32_t))(**(uint32_t **)(*(uint32_t *)(a1 + 64) + 4 * LODWORD(v61)) + 104))(*(uint32_t *)(*(uint32_t *)(a1 + 64) + 4 * LODWORD(v61))) != 0 )
+      if ( G4_VCALL<uint8_t>(*(uint32_t *)(*(uint32_t *)(a1 + 64) + 4 * LODWORD(v61)), 104, (uint32_t)a2, HIDWORD(a2), &v69) != 0 )
       {
         v4 = 1;
         goto LABEL_69;
@@ -16213,7 +16213,7 @@ LABEL_69:
     }
     return v4;
   }
-  return G4_VCALL<int>(*v6, 104, (int)(a2), HIDWORD(a2), a3, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v56, v58, v60, v62, v64, v66, COERCE_FLOAT(LODWORD(v69)), COERCE_FLOAT(LODWORD(v70)), v71, v72, v73, v74, v75, v76);
+  return G4_VCALL<int>(*v6, 104, (int)(a2), HIDWORD(a2), a3);
 }
 
 // ----------------------------------------------------------------------------

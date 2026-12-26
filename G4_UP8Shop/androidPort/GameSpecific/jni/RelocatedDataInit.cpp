@@ -8257,7 +8257,7 @@ extern "C" {
   void g4_relfn_16834(void) __asm__("_ZN6glitch7collada14CEventsManager7DestroyEPNS1_4SelfE");
   void g4_relfn_16835(void) __asm__("_ZN6glitch7collada14CEventsManager8onUpdateEPNS1_4SelfEff");
   void g4_relfn_16836(void) __asm__("_ZN6glitch7collada14CMeshSceneNode10renderTaskEPNS1_4SelfEj");
-  void g4_relfn_16837(void) __asm__("_ZN6glitch7collada14CMeshSceneNode11getMaterialEPNS1_4SelfEj");
+  void g4_relfn_16837(void) __asm__("_ZN6glitch7collada14CMeshSceneNode11getMaterialEPNS1_4SelfEjj");
   void g4_relfn_16838(void) __asm__("_ZN6glitch7collada14CMeshSceneNode14getBoundingBoxEPNS1_4SelfE");
   void g4_relfn_16839(void) __asm__("_ZN6glitch7collada14CMeshSceneNode16getMaterialCountEPNS1_4SelfE");
   void g4_relfn_1684(void) __asm__("_Z10sub_6B0E90v");
@@ -14466,7 +14466,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_4200(void) __asm__("_Z10sub_8A10E0i");
   void g4_relfn_4201(void) __asm__("_Z10sub_8A35B0i");
   void g4_relfn_4202(void) __asm__("_Z10sub_8A4A80Pch");
-  void g4_relfn_4203(void) __asm__("_Z10sub_8A68A0iii");
+  void g4_relfn_4203(void) __asm__("sub_8A6700");
   void g4_relfn_4204(void) __asm__("_Z10sub_8A8030i");
   void g4_relfn_4205(void) __asm__("_Z10sub_8A8800Pv");
   void g4_relfn_4206(void) __asm__("_Z10sub_8A8C40ii");

@@ -18185,12 +18185,19 @@ int glitch::collada::CMeshSceneNode::getBoundingBox(glitch::collada::CMeshSceneN
 // Symbol:    _ZNK6glitch7collada14CMeshSceneNode11getMaterialEj
 // Demangled: glitch::collada::CMeshSceneNode::getMaterial(unsigned int)const
 // ============================================================================
+namespace glitch { namespace collada { namespace CMeshSceneNode {
+Self *getMaterial(Self *self, unsigned int a2, unsigned int a3)
+{
+  (*(void (**)(Self *, int, int))(**(uint32_t **)(a2 + 264) + 24))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 264)), (int)(uintptr_t)(a3));
+  return self;
+}
+}}}
+
 glitch::collada::CMeshSceneNode::Self *glitch::collada::CMeshSceneNode::getMaterial(
         glitch::collada::CMeshSceneNode::Self *self,
         unsigned int a2)
 {
-  (*(void (**)(glitch::collada::CMeshSceneNode::Self *, int, int))(**(uint32_t **)(a2 + 264) + 24))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 264)), (int)(uintptr_t)(a3));
-  return self;
+  return glitch::collada::CMeshSceneNode::getMaterial(self, a2, 0u);
 }
 
 
