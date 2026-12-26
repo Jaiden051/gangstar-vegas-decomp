@@ -14324,7 +14324,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_4073(void) __asm__("_Z10sub_861710Pj");
   void g4_relfn_4074(void) __asm__("_Z10sub_861870i");
   void g4_relfn_4075(void) __asm__("_Z10sub_861E00iPf");
-  void g4_relfn_4076(void) __asm__("_Z10sub_862670fii");
+  void g4_relfn_4076(void) __asm__("g4_sub_862670");
   void g4_relfn_4077(void) __asm__("_Z10sub_862FC0Pj");
   void g4_relfn_4078(void) __asm__("_Z10sub_8630B0icf");
   void g4_relfn_4079(void) __asm__("_Z10sub_863B50Pi");
@@ -52845,6 +52845,7 @@ static const char *g4_lod_getName(const void *self) {
 }
 static uint32_t g4_lod_proj_getType(const void *) { return 0x6a6f7270u; }
 static uint32_t g4_lod_rng_getType(const void *) { return 0x676e6172u; }
+static int g4_ret_const_0(const void *) { return 0; }
 static int g4_ret_const_1(const void *) { return 1; }
 static int g4_ret_const_2(const void *) { return 2; }
 static int g4_ret_const_m1(const void *) { return -1; }
@@ -52888,6 +52889,8 @@ static const void *lookup_manual_fn_target(uint32_t orig_va) {
       return reinterpret_cast<const void *>(&g4_lod_proj_getType);
     case 0xe9dce0u:  // CRangedBasedLODSelector::getType
       return reinterpret_cast<const void *>(&g4_lod_rng_getType);
+    case 0x5e6580u:
+      return reinterpret_cast<const void *>(&g4_ret_const_0);
     case 0x5e65a0u:
       return reinterpret_cast<const void *>(&g4_ret_const_1);
     case 0x5e6560u:  // off_204A1F0[0]: physics body desc type = 2

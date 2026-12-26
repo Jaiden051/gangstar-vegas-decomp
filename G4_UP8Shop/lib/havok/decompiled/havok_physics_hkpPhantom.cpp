@@ -1454,12 +1454,12 @@ int hkpPhantomBroadPhaseListener::addCollisionPair(int a1, uint32_t *a2)
   int v3;
 
   if ( *(uint8_t *)(*a2 + 4) == 2 )
-    G4_VCALL<void>(*a2 + *(char *)(*a2 + 5) + *(char *)(*a2 + *(char *)(*a2 + 5) + 16), 40, *(char *)(a2[1] + 5) + a2[1]);
+    G4_VCALL<void>(*a2 + *(int8_t *)(*a2 + 5) + *(int8_t *)(*a2 + *(int8_t *)(*a2 + 5) + 16), 40, *(int8_t *)(a2[1] + 5) + a2[1]);
   result = a2[1];
   if ( *(uint8_t *)(result + 4) == 2 )
   {
-    v3 = result + *(char *)(result + 5) + *(char *)(result + *(char *)(result + 5) + 16);
-    return G4_VCALL<int>(v3, 40, *(char *)(*a2 + 5) + *a2);
+    v3 = result + *(int8_t *)(result + 5) + *(int8_t *)(result + *(int8_t *)(result + 5) + 16);
+    return G4_VCALL<int>(v3, 40, *(int8_t *)(*a2 + 5) + *a2);
   }
   return result;
 }
@@ -1474,12 +1474,12 @@ int hkpPhantomBroadPhaseListener::removeCollisionPair(int a1, uint32_t *a2)
   int v3;
 
   if ( *(uint8_t *)(*a2 + 4) == 2 )
-    G4_VCALL<void>(*a2 + *(char *)(*a2 + 5) + *(char *)(*a2 + *(char *)(*a2 + 5) + 16), 48, *(char *)(a2[1] + 5) + a2[1]);
+    G4_VCALL<void>(*a2 + *(int8_t *)(*a2 + 5) + *(int8_t *)(*a2 + *(int8_t *)(*a2 + 5) + 16), 48, *(int8_t *)(a2[1] + 5) + a2[1]);
   result = a2[1];
   if ( *(uint8_t *)(result + 4) == 2 )
   {
-    v3 = result + *(char *)(result + 5) + *(char *)(result + *(char *)(result + 5) + 16);
-    return G4_VCALL<int>(v3, 48, *(char *)(*a2 + 5) + *a2);
+    v3 = result + *(int8_t *)(result + 5) + *(int8_t *)(result + *(int8_t *)(result + 5) + 16);
+    return G4_VCALL<int>(v3, 48, *(int8_t *)(*a2 + 5) + *a2);
   }
   return result;
 }

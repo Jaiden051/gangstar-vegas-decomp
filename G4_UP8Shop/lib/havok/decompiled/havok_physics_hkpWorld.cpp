@@ -4827,28 +4827,31 @@ LABEL_23:
     }
     while ( 1 )
     {
-      v16 = *(uint32_t *)&v66[8 * v15 + 4] + *(char *)(*(uint32_t *)&v66[8 * v15 + 4] + 5);
+      v16 = *(uint32_t *)&v66[8 * v15 + 4] + *(int8_t *)(*(uint32_t *)&v66[8 * v15 + 4] + 5);
       if ( *(uint8_t *)(v16 + 24) != 2 )
         goto LABEL_13;
-      v17 = v16 + *(char *)(v16 + 16);
+      v17 = v16 + *(int8_t *)(v16 + 16);
       if ( v17 == 0 )
         goto LABEL_13;
       v57 = *((uint32_t *)v59 + 29);
-      (*(void (**)(char *))(*(uint32_t *)v17 + 44))(&v65);
+      (*(void (**)(char *, int, hkpLinkedCollidable::Self *))(*(uint32_t *)v17 + 44))(&v65, v17, v60);
       v55 = v65;
       v61 = v17 + 16;
       v51 = v58 + 16;
-      (*(void (**)(char *))(*(uint32_t *)v57 + 24))(&v65);
+      (*(void (**)(char *, uint32_t, int, hkpLinkedCollidable::Self *))(*(uint32_t *)v57 + 24))(&v65, v57, v61, v60);
       if ( v65 == 0 )
       {
         if ( v55 != 0 )
           G4_VCALL<void>(v17, 48, v60);
         if ( *(uint8_t *)(v58 + 40) == 2 )
         {
-          (*(void (**)(char *))(*(uint32_t *)((char *)v60 + *(char *)(v58 + 32)) + 44))(&v65);
+          (*(void (**)(char *, int, int))(*(uint32_t *)((char *)v60 + *(int8_t *)(v58 + 32)) + 44))(
+            &v65,
+            (int)(uintptr_t)(v60) + *(int8_t *)(v58 + 32),
+            v61);
           if ( v65 != 0 )
-            (*(void (**)(int, int))(*(uint32_t *)((char *)v60 + *(char *)(v58 + 32)) + 48))(
-              (int)(uintptr_t)(v60) + *(char *)(v58 + 32),
+            (*(void (**)(int, int))(*(uint32_t *)((char *)v60 + *(int8_t *)(v58 + 32)) + 48))(
+              (int)(uintptr_t)(v60) + *(int8_t *)(v58 + 32),
               v61);
         }
         goto LABEL_19;
@@ -4866,10 +4869,13 @@ LABEL_23:
         if ( *(uint8_t *)(v58 + 40) == 2 )
         {
 LABEL_72:
-          (*(void (**)(char *))(*(uint32_t *)((char *)v60 + *(char *)(v18 + 32)) + 44))(&v65);
+          (*(void (**)(char *, int, int))(*(uint32_t *)((char *)v60 + *(int8_t *)(v18 + 32)) + 44))(
+            &v65,
+            (int)(uintptr_t)(v60) + *(int8_t *)(v18 + 32),
+            v61);
           if ( v65 == 0 )
-            (*(void (**)(int, int))(*(uint32_t *)((char *)v60 + *(char *)(v58 + 32)) + 40))(
-              (int)(uintptr_t)(v60) + *(char *)(v58 + 32),
+            (*(void (**)(int, int))(*(uint32_t *)((char *)v60 + *(int8_t *)(v58 + 32)) + 40))(
+              (int)(uintptr_t)(v60) + *(int8_t *)(v58 + 32),
               v61);
         }
       }
@@ -4917,7 +4923,11 @@ LABEL_31:
       {
         v63 = (uint8_t **)(8 * v31 + *(uint32_t *)v62);
         v52 = (int)(uintptr_t)(v63[1]);
-        (*(void (**)(char *))(**((uint32_t **)v59 + 29) + 24))(&v65);
+        (*(void (**)(char *, uint32_t, hkpLinkedCollidable::Self *, uint8_t *))(**((uint32_t **)v59 + 29) + 24))(
+          &v65,
+          *((uint32_t *)v59 + 29),
+          v60,
+          v63[1]);
         if ( v65 != 0 )
         {
           v34 = v63[1];

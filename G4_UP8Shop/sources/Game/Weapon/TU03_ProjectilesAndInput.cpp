@@ -19056,7 +19056,9 @@ int sub_5BE440(int a1, int a2, char a3)
 
   v56[3] = (uint32_t)(uintptr_t)(&a1);
   HIBYTE(v34) = a3;
-  result = G4_VCALL<int>(a2, 160, v27, v28, v29, v30, v31, v34, v36, v38, v40, v41, a1, v44, a2, v46, v48, v50[0], v50[1], v50[2], v51, v52[0], v52[1], v52[2], v52[3], v53, v54, v55, v56[0], v56[1], v56[2]);
+  v43 = a1;
+  v45 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)(uintptr_t)a2;
+  result = G4_VCALL<int>(a2, 160);
   v42 = (char *)result;
   if ( result > 0 )
   {

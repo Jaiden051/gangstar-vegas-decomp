@@ -4335,10 +4335,10 @@ int glitch::video::CDriverBinding::allocateStaticProcessBuffer(int a1, int a2, g
   v8 = a3;
   v20 = a4;
   v9 = a7;
-  if ( a5 == (volatile int32_t *)&loc_4 )
+  if ( a5 == (volatile int32_t *)4 )
     v9 = 1;
   v10 = 1;
-  if ( a5 != (volatile int32_t *)&loc_4 )
+  if ( a5 != (volatile int32_t *)4 )
     v10 = a6;
   v23 = v9;
   v11 = 8;
@@ -4375,7 +4375,7 @@ int glitch::video::CDriverBinding::allocateStaticProcessBuffer(int a1, int a2, g
     if ( v23 == 0 || (v18 = v13, v14 = (void *)opNewArray(v13), v11 = 8, v13 = v18, v14 != nullptr) )
     {
       glitch::video::IBuffer::reset(v17, v13, v14, true);
-      if ( v7 == (volatile int32_t *)&loc_4
+      if ( v7 == (volatile int32_t *)4
         || v23 != 0
         || (glitch::video::IBuffer::bind(v17, 6u, 0), v11 = 8, (*((uint8_t *)v17 + 34) & 8) == 0) )
       {

@@ -572,14 +572,13 @@ int sub_85B9B0(int a1)
   v2 = *(uint32_t **)(a1 + 780);
   if ( v2 == nullptr )
     return v1;
-  v3 = (*(int (**)(int, int))(*(uint32_t *)((char *)v2 + *(uint32_t *)(*v2 - 12)) + 220))(
-         1,
+  v3 = (*(uint8_t (**)(int))(*(uint32_t *)((char *)v2 + *(uint32_t *)(*v2 - 12)) + 220))(
          (int)(uintptr_t)(v2) + *(uint32_t *)(*v2 - 12));
   v1 = 0;
   if ( v3 != 0 )
     return v1;
   v6 = *(uint32_t *)(**(uint32_t **)(a1 + 780) - 12) + *(uint32_t *)(a1 + 780);
-  LOBYTE(v5) = (*(int (**)(uint32_t, int, int, uint32_t))(*(uint32_t *)v6 + 68))(0, v6, 1, 0) == 0;
+  v5 = (*(int (**)(int, int, uint32_t))(*(uint32_t *)v6 + 68))(v6, 1, 0) == 0;
   return v5;
 }
 
@@ -6510,6 +6509,11 @@ int sub_8624A0(int *a1, int a2, int a3)
   return result;
 }
 
+extern "C" int g4_sub_862670(int a2, int a3)
+{
+  return sub_862670(0.0f, a2, a3);
+}
+
 // ----------------------------------------------------------------------------
 // Function: sub_862670  (binary VA: 0x862670)
 // Original: sub_862670
@@ -6733,7 +6737,7 @@ int sub_862670(float a1, int a2, int a3)
   _g4_t_v89 &v89 = *reinterpret_cast<_g4_t_v89 *>(_g4_sf + 200u);
   _g4_t_v90 &v90 = *reinterpret_cast<_g4_t_v90 *>(_g4_sf + 204u);
 
-  v90 = a1;
+  v90 = 0.0f;
   v89 = (int)(uintptr_t)(&a2);
   v3 = (unsigned int *)a2;
   v45 = a3;
@@ -38675,7 +38679,7 @@ LABEL_29:
   v59 = 0;
   v60 = 0;
   v61 = 0;
-  v65 = COERCE_FLOAT(v51);
+  *(uint32_t *)&v65 = (uint32_t)(uintptr_t)v51;
   v52 = nullptr;
   v53 = nullptr;
   v54 = 0;
@@ -48113,7 +48117,7 @@ int sub_89DAD0(int a1)
       v47 = 0;
       do
       {
-        (*(void (**)(int *))(**(uint32_t **)(v1 + 780) + 40))(&v74);
+        (*(void (**)(int *, uint32_t, int))(**(uint32_t **)(v1 + 780) + 40))(&v74, *(uint32_t *)(v1 + 780), v55);
         x = (float)(0.5 * *(float *)(v1 + 888)) * (float)-*(float *)(v1 + 884);
         v37 = sinf(x);
         v36 = x;
@@ -48248,15 +48252,13 @@ int sub_89DAD0(int a1)
     v65[0] = xc + v66[0];
     v65[1] = v66[1] + v56;
     v65[2] = v66[2] + v48;
-    v52(v23);
+    (*(void (**)(int, float *))(*(uint32_t *)v23 + 184))(v23, v65);
     v25 = G4_VCALL<int>(v1, 168);
-    v57 = *(void (**)(int))(*(uint32_t *)v25 + 176);
     (*(void (**)(uint8_t *, int))(*(uint32_t *)(*(uint32_t *)(**(uint32_t **)(v1 + 780) - 12) + *(uint32_t *)(v1 + 780))
                                       + 148))(
       v73,
       *(uint32_t *)(**(uint32_t **)(v1 + 780) - 12) + *(uint32_t *)(v1 + 780));
-    v108 = (float *)v73;
-    v57(v25);
+    (*(void (**)(int, uint8_t *))(*(uint32_t *)v25 + 176))(v25, v73);
     v26 = (glitch::scene::ISceneNode::Self *)G4_VCALL<int>(v1, 168);
     glitch::scene::ISceneNode::updateAbsolutePosition(v26, true);
     if ( (uint8_t)sub_62F450(0) == 0 )

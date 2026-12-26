@@ -13864,7 +13864,10 @@ volatile int32_t *glitch::collada::CMorphingMesh::Construct(
   v75 = *(uint32_t *)(v10 + 144);
   if ( *(uint32_t *)(v10 + 4) != 0 )
   {
-    (*(void (**)(volatile int32_t **))(**(uint32_t **)(*((uint32_t *)v71 + 111) + 32) + 12))(&v87);
+    (*(void (**)(volatile int32_t **, uint32_t, uint32_t))(**(uint32_t **)(*((uint32_t *)v71 + 111) + 32) + 12))(
+      &v87,
+      *(uint32_t *)(*((uint32_t *)v71 + 111) + 32),
+      **(uint32_t **)(v10 + 4));
     v11 = v87;
     v9 = v53;
     if ( v87 != nullptr )

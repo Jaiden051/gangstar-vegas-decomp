@@ -436,7 +436,13 @@ const hkVector4f::Self * hkpCapsuleShape::closestInfLineSegInfLineSeg(hkpCapsule
   v13 = a7;
   v10 = a8;
   v15 = a5;
-  hkLineSegmentUtil::closestPointInfLineInfLine(v16);
+  hkLineSegmentUtil::closestPointInfLineInfLine(
+    (int *)v16,
+    (float *)self,
+    (int)(uintptr_t)a2,
+    (float *)a3,
+    (float *)a4,
+    (int)(uintptr_t)&v17);
   v11 = v18;
   *(uint32_t *)v10 = v20;
   *((uint32_t *)v10 + 1) = v21;
