@@ -2044,10 +2044,7 @@ int hkpWorld::getClosestPoints(int a1, uint32_t *a2, int a3, int a4)
       if ( v25 != (uint32_t *)v12 )
       {
         v13 = **(uint32_t **)(v22 + 116);
-        v31[260] = *(uint32_t *)(v22 + 116);
-        v31[262] = v12;
-        v31[261] = (uint32_t)(uintptr_t)(v25);
-        (*(void (**)(char *))(v13 + 24))(&v26);
+        (*(void (**)(char *, uint32_t, uint32_t *, int))(v13 + 24))(&v26, *(uint32_t *)(v22 + 116), v25, v12);
         if ( v26 != 0 && *(uint32_t *)v12 != 0 )
           (*(void (**)(uint32_t *, int, uint32_t *, int))(*v21
                                                             + 20
@@ -2204,10 +2201,7 @@ int hkpWorld::getPenetrations(int a1, uint32_t *a2, int a3, int a4)
       if ( v25 != (uint32_t *)v12 )
       {
         v13 = **(uint32_t **)(v22 + 116);
-        v31[260] = *(uint32_t *)(v22 + 116);
-        v31[262] = v12;
-        v31[261] = (uint32_t)(uintptr_t)(v25);
-        (*(void (**)(char *))(v13 + 24))(&v26);
+        (*(void (**)(char *, uint32_t, uint32_t *, int))(v13 + 24))(&v26, *(uint32_t *)(v22 + 116), v25, v12);
         if ( v26 != 0 && *(uint32_t *)v12 != 0 )
         {
           (*(void (**)(uint32_t *, int, uint32_t *, int))(*v21
@@ -3699,16 +3693,11 @@ int hkpWorld::updateCollisionFilterOnPhantom(hkpWorld::Self *a1, int a2, int a3)
         v16 = v15 + *(char *)(v15 + 5);
         v51 = *((uint32_t **)v53 + 29);
         v17 = *v56;
-        v65 = v56;
-        v66 = (uint32_t *)v16;
-        (*(void (**)(char *))(v17 + 44))((char *)&v58 + 3);
+        (*(void (**)(char *, uint32_t *, int))(v17 + 44))((char *)&v58 + 3, v56, v16);
         BYTE2(v58) = HIBYTE(v58);
         v18 = *v51;
-        v65 = v51;
         v48 = v56 + 4;
-        v67 = v16;
-        v66 = v56 + 4;
-        (*(void (**)(char *))(v18 + 24))((char *)&v58 + 3);
+        (*(void (**)(char *, uint32_t *, uint32_t *, int))(v18 + 24))((char *)&v58 + 3, v51, v56 + 4, v16);
         if ( HIBYTE(v58) != 0 )
         {
           if ( BYTE2(v58) != 0 )
@@ -3724,9 +3713,7 @@ int hkpWorld::updateCollisionFilterOnPhantom(hkpWorld::Self *a1, int a2, int a3)
 LABEL_26:
               v25 = (uint32_t *)(*(char *)(v16 + 16) + v16);
               v26 = *v25;
-              v66 = v56 + 4;
-              v65 = v25;
-              (*(void (**)(char *))(v26 + 44))((char *)&v58 + 3);
+              (*(void (**)(char *, uint32_t *, uint32_t *))(v26 + 44))((char *)&v58 + 3, v25, v56 + 4);
               if ( HIBYTE(v58) == 0 )
                 G4_VCALL<void>(v16 + *(char *)(v16 + 16), 40, v48);
             }
@@ -3740,9 +3727,7 @@ LABEL_26:
           {
             v19 = (uint32_t *)(*(char *)(v16 + 16) + v16);
             v20 = *v19;
-            v66 = v56 + 4;
-            v65 = v19;
-            (*(void (**)(char *))(v20 + 44))((char *)&v58 + 3);
+            (*(void (**)(char *, uint32_t *, uint32_t *))(v20 + 44))((char *)&v58 + 3, v19, v56 + 4);
             if ( HIBYTE(v58) != 0 )
               G4_VCALL<void>(v16 + *(char *)(v16 + 16), 48, v48);
           }
@@ -7507,7 +7492,11 @@ LABEL_38:
               while ( 1 )
               {
                 v32 = *(uint32_t *)(v24 + 20);
-                (*(void (**)(char *))(**(uint32_t **)(v47 + 116) + 24))(&v48);
+                (*(void (**)(char *, uint32_t, uint32_t, uint32_t))(**(uint32_t **)(v47 + 116) + 24))(
+                  &v48,
+                  *(uint32_t *)(v47 + 116),
+                  *(uint32_t *)(v24 + 16),
+                  *(uint32_t *)(v24 + 20));
                 if ( v48 == 0
                   || *(uint8_t *)((v25 = *(char *)(*(uint32_t *)(v24 + 20) + 26))
                               + *(uint32_t *)(v47 + 120)

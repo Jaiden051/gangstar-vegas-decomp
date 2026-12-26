@@ -10,7 +10,64 @@ struct CResFile {
   static CResFile *Construct(CResFile *self, const char *a2, const boost::intrusive_ptr<glitch::io::IReadFile> *a3, bool a4);
 };
 namespace CAnimationStreamingManager {
-  static inline uint32_t *release(glitch::collada::CAnimationStreamingManager::Self *self, glitch::collada::CColladaDatabase::Self *a2) { (void)self; (void)a2; return nullptr; }
+  // Address: 0xd6b0b0
+  // glitch::collada::CAnimationStreamingManager::release(glitch::collada::CColladaDatabase *)
+  static inline uint32_t *release(glitch::collada::CAnimationStreamingManager::Self *self, glitch::collada::CColladaDatabase::Self *a2)
+  {
+    if ( !self || !a2 )
+      return nullptr;
+    uint32_t *cur = *((uint32_t **)self + 3);
+    uint32_t *end = *((uint32_t **)self + 4);
+    while ( cur != end )
+    {
+      uint32_t res = *(uint32_t *)a2;
+      uint32_t dbId = res ? *(uint32_t *)(uintptr_t)(res + 12) : 0;
+      if ( cur[2] == dbId )
+      {
+        *((uint32_t *)self + 7) -= cur[0];
+        uint32_t *dst = cur;
+        uint32_t *src = cur + 3;
+        while ( src != end )
+        {
+          dst[0] = src[0];
+          volatile int32_t *nextPtr = (volatile int32_t *)(uintptr_t)src[1];
+          if ( nextPtr )
+            __sync_add_and_fetch(nextPtr, 1u);
+          volatile int32_t *oldPtr = (volatile int32_t *)(uintptr_t)dst[1];
+          if ( oldPtr && __sync_fetch_and_add(oldPtr, 0xFFFFFFFF) == 1 )
+          {
+            void *buf = *(void **)((char *)oldPtr + 16);
+            if ( buf )
+              opDeleteArray(buf);
+            *(uint32_t *)((char *)oldPtr + 16) = 0;
+          }
+          dst[1] = src[1];
+          dst[2] = src[2];
+          dst += 3;
+          src += 3;
+        }
+        end -= 3;
+        *((uint32_t **)self + 4) = end;
+        volatile int32_t *tailPtr = (volatile int32_t *)(uintptr_t)end[1];
+        if ( tailPtr )
+        {
+          if ( __sync_fetch_and_add(tailPtr, 0xFFFFFFFF) == 1 )
+          {
+            void *buf = *(void **)((char *)tailPtr + 16);
+            if ( buf )
+              opDeleteArray(buf);
+            *(uint32_t *)((char *)tailPtr + 16) = 0;
+          }
+          end[1] = 0;
+        }
+      }
+      else
+      {
+        cur += 3;
+      }
+    }
+    return nullptr;
+  }
 }
 namespace CParticleSystemEmitterSceneNode {
   // Address: 0xd69810 (3028 bytes)

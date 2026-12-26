@@ -81100,7 +81100,7 @@ LABEL_71:
     if ( v27 != 0 )
     {
       v109 = (char *)v117[2];
-      G4_VCALL<void>(v27, 8);
+      G4_VCALL<void>(v27, 8, v117[2], v26 + 2);
     }
     v28 = v26[6];
     _mm_mfence();
@@ -81276,7 +81276,7 @@ LABEL_73:
       if ( v46 != 0 )
       {
         v109 = v41;
-        G4_VCALL<void>(v46, 8);
+        G4_VCALL<void>(v46, 8, v41, v45 + 2);
       }
       v47 = v45[6];
       _mm_mfence();

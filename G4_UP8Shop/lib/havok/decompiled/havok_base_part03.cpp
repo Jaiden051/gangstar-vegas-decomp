@@ -26411,8 +26411,7 @@ LABEL_4:
   if ( v5 != 0 )
   {
     v34 = 8 * v5;
-    v8 = (*(int (**)(uint32_t, uint32_t *, int *))(hkContainerHeapAllocator::s_alloc + 16))(
-           hkContainerHeapAllocator::s_alloc,
+    v8 = (*(int (**)(uint32_t *, int *))(hkContainerHeapAllocator::s_alloc + 16))(
            (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
            &v34);
     v10 = v34 / 8;
@@ -26616,8 +26615,7 @@ LABEL_4:
   if ( v6 != 0 )
   {
     v28 = 8 * v6;
-    v9 = (*(int (**)(uint32_t, uint32_t *, int *))(hkContainerHeapAllocator::s_alloc + 16))(
-           hkContainerHeapAllocator::s_alloc,
+    v9 = (*(int (**)(uint32_t *, int *))(hkContainerHeapAllocator::s_alloc + 16))(
            (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
            &v28);
     v11 = v28 / 8;
@@ -31827,7 +31825,7 @@ int hkGeometryUtils::removeDuplicateTriangles(hkGeometryUtils::Self *self, hkGeo
         v49 = *((uint32_t *)v9 + 1);
         if ( v49 == (*((uint32_t *)v9 + 2) & 0x3FFFFFFF) )
         {
-          hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, v9, &loc_4, v56);
+          hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, v9, (void *)4, v56);
           v49 = *((uint32_t *)v9 + 1);
         }
         ++v64;
@@ -31869,7 +31867,7 @@ int hkGeometryUtils::removeDuplicateTriangles(hkGeometryUtils::Self *self, hkGeo
         v50 = *((uint32_t *)v107 + 1);
         if ( v50 == (*((uint32_t *)v107 + 2) & 0x3FFFFFFF) )
         {
-          hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, v107, &loc_4, v57);
+          hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, v107, (void *)4, v57);
           v50 = *((uint32_t *)v107 + 1);
         }
         *(uint32_t *)(*(uint32_t *)v107 + 4 * v50) = v86;
@@ -31936,7 +31934,7 @@ int hkGeometryUtils::removeDuplicateTriangles(hkGeometryUtils::Self *self, hkGeo
         v15 = *((uint32_t *)v38 + 1);
         if ( v15 == (*((uint32_t *)v38 + 2) & 0x3FFFFFFF) )
         {
-          hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, v38, &loc_4, v58);
+          hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, v38, (void *)4, v58);
           v15 = *((uint32_t *)v38 + 1);
         }
         ++v64;
@@ -31978,7 +31976,7 @@ int hkGeometryUtils::removeDuplicateTriangles(hkGeometryUtils::Self *self, hkGeo
         v44 = *((uint32_t *)v108 + 1);
         if ( v44 == (*((uint32_t *)v108 + 2) & 0x3FFFFFFF) )
         {
-          hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, v108, &loc_4, v59);
+          hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, v108, (void *)4, v59);
           v44 = *((uint32_t *)v108 + 1);
         }
         *(uint32_t *)(*(uint32_t *)v108 + 4 * v44) = v89;

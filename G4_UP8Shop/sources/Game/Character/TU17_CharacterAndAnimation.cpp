@@ -37049,7 +37049,7 @@ LABEL_153:
             v49 = *(uint32_t **)v70;
             v111 = v70;
             v112 = j;
-            ((void (*)(uint32_t *))v49[37])(v96);
+            ((void (*)(uint32_t *, int, int))v49[37])(v96, (int)(uintptr_t)(v70), (int)(uintptr_t)(j));
             v50 = (const char **)v101;
             sf = ((char *)v102 - (char *)((uint8_t *)v101)) >> 2;
             if ( sf > 0 )
@@ -37920,7 +37920,7 @@ uint32_t * sub_999B20(const char *a1, char *a2, int a3)
     while ( 1 )
     {
       v6 = *v5;
-      sub_999B20();
+      sub_999B20(a1, (char *)v5 - 4, 0);
       if ( v6 == s )
         break;
       v5 = (char **)v6;
@@ -90341,7 +90341,7 @@ LABEL_25:
         g4_std::string::Destroy(v242);
       }
     }
-    sub_999B20();
+    sub_999B20(*(const char **)(v170 + 60), *(char **)(v170 + 60), 0);
     v158 = "scene_master_dummy-node";
     glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v205, *(const char **)(v170 + 60), "scene_master_dummy-node"); // (sret, node, uid)
     v29 = v205;
@@ -90520,11 +90520,10 @@ LABEL_25:
     {
       v140 = *(uint32_t *)(v170 + 60);
       v188 = *(g4_cxa_guard_t **)(*(uint32_t *)v140 + 184);
-      (*(void (**)(char *, uint32_t, const char *))(**(uint32_t **)(v170 + 136) + 52))(
+      (*(void (**)(char *, uint32_t))(**(uint32_t **)(v170 + 136) + 52))(
         v215,
-        *(uint32_t *)(v170 + 136),
-        "marker_scene_position-node");
-      ((void (*)(int))v188)(v140);
+        *(uint32_t *)(v170 + 136));
+      ((void (*)(int, char *))v188)(v140, v215);
       v141 = *(uint32_t *)(v170 + 60);
       v142 = *(void (**)(int, int))(*(uint32_t *)v141 + 176);
       v143 = (*(int (**)(uint32_t))(**(uint32_t **)(v170 + 136) + 56))(*(uint32_t *)(v170 + 136));
@@ -90718,7 +90717,7 @@ LABEL_139:
       v194[0] = 0;
     }
     v83 = opNew(0x10u, 0);
-    glitch::collada::CAnimationFilterBase::Construct(v83, v194);
+    glitch::collada::CAnimationFilterBase::Construct((volatile int32_t *)(uintptr_t)v83, (int)(uintptr_t)v194);
     *(uint32_t *)v83 = ((uint32_t)(uintptr_t)&off_2067930);
     MaskAllocationSize = glitch::collada::CAnimationFilterBase::getMaskAllocationSize((glitch::collada::CAnimationFilterBase::Self *)v83);
     v245 = 0.0;
@@ -90830,7 +90829,7 @@ LABEL_139:
           G4_VCALL<void>(v175, 16, (float)v103);
           G4_VCALL<void>(v186, 16, *(uint32_t *)(v170 + 60), 0);
           if ( *(uint32_t *)(v170 + 240) != 0 )
-            sub_9B0EC0();
+            sub_9B0EC0(v170, v102, 0);
           v103 = *(uint32_t *)(v170 + 232);
         }
         *(uint32_t *)(v170 + 232) = *(uint32_t *)(v170 + 224) + v103;
