@@ -23137,25 +23137,14 @@ uint32_t *glitch::collada::CRootSceneNode::onAnimate(glitch::collada::CRootScene
 // ============================================================================
 void glitch::collada::CParticleSystemEmitterSceneNode::renderInternal(
         glitch::collada::CParticleSystemEmitterSceneNode::Self *self,
-        void *a2,
-        int a3,
-        int a4,
-        int a5,
-        int a6,
-        int a7,
-        int a8,
-        int a9,
-        int a10,
-        int a11,
-        glitch::video::CVertexStreams::Self *a12,
-        int a13,
-        int a14,
-        int a15,
-        int a16,
-        int a17,
-        int a18,
-        volatile int32_t *a19)
+        void *a2)
 {
+  int a8 = 0;
+  glitch::video::CVertexStreams::Self *a12 = nullptr;
+  int a16 = 0;
+  int a17 = 0;
+  int a18 = 0;
+  volatile int32_t *a19 = nullptr;
   glitch::video::IVideoDriver::Self *v19;
   bool v20;
   int v21;

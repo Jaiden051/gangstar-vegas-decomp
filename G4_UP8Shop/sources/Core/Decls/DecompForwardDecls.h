@@ -102854,7 +102854,7 @@ namespace glitch { namespace scene { namespace CShadowVolumeStaticSceneNode {
   Self *clone( Self *self);
   int onRegisterSceneNodeInternal( Self *self, const void *a2);
   int save( Self *self, char *a2);
-  int32_t renderInternal( Self *self, char *a2, int a3, volatile int32_t *a4, int a5, int a6, volatile int32_t *a7);
+  int32_t renderInternal( Self *self, char *a2);
 } } }
 namespace glitch { namespace scene { namespace CSkyBoxSceneNode {
   Self *getMaterial( Self *self, unsigned int a2, int a3);
@@ -105455,7 +105455,7 @@ namespace glitch {
     }
     namespace CRootSceneNode { uint32_t *onAnimate(Self *self, float a2); }
     namespace CParticleSystemEmitterSceneNode {
-      void renderInternal(Self *self, void *a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, glitch::video::CVertexStreams::Self *a12, int a13, int a14, int a15, int a16, int a17, int a18, volatile int32_t *a19);
+      void renderInternal(Self *self, void *a2);
       void Destroy(Self *self);
       int onAnimate(glitch::collada::ps::CParticleSystem::Self **self, float a2);
     }

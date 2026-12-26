@@ -8637,12 +8637,7 @@ volatile int32_t **glitch::scene::CSceneManager::clear(glitch::scene::CSceneMana
 // ============================================================================
 int32_t glitch::scene::CShadowVolumeStaticSceneNode::renderInternal(
         glitch::scene::CShadowVolumeStaticSceneNode::Self *self,
-        char *a2,
-        int a3,
-        volatile int32_t *a4,
-        int a5,
-        int a6,
-        volatile int32_t *a7)
+        char *a2)
 {
   glitch::video::IVideoDriver::Self *v7;
   glitch::video::CMaterialVertexAttributeMap::Self **v8;
@@ -8707,25 +8702,22 @@ int32_t glitch::scene::CShadowVolumeStaticSceneNode::renderInternal(
     __sync_add_and_fetch(v16, 1u);
   v9 = *(uint32_t *)v7;
   v18[0] = 0;
-  (*(void (**)(glitch::video::IVideoDriver::Self *, volatile int32_t **, char *, uint32_t, uint32_t *, int, int, int))(v9 + 60))(
+  (*(void (**)(glitch::video::IVideoDriver::Self *, volatile int32_t **, char *, uint32_t, uint32_t *))(v9 + 60))(
     v7,
     &v16,
     (char *)self + 288,
     0,
-    v18,
-    v13,
-    v14,
-    v15);
-  result = (int32_t)(uintptr_t)(a7);
-  if ( a7 != nullptr )
-    result = sub_5459C0(a7);
-  if ( a4 != nullptr )
+    v18);
+  result = (int32_t)(v18[0]);
+  if ( v18[0] != 0 )
+    result = sub_5459C0((volatile int32_t *)(uintptr_t)v18[0]);
+  if ( v16 != nullptr )
   {
-    result = __sync_fetch_and_add(a4, 0xFFFFFFFF);
+    result = __sync_fetch_and_add(v16, 0xFFFFFFFF);
     if ( result == 1 )
     {
-      glitch::video::CVertexStreams::Destroy((glitch::video::CVertexStreams::Self *)a4);
-      return gll_operator_delete_arr((int)(uintptr_t)(a4));
+      glitch::video::CVertexStreams::Destroy((glitch::video::CVertexStreams::Self *)v16);
+      return gll_operator_delete_arr((int)(uintptr_t)(v16));
     }
   }
   return result;

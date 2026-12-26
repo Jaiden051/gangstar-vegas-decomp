@@ -7731,7 +7731,7 @@ extern "C" {
   void g4_relfn_16370(void) __asm__("_ZN6glitch5scene27CProjectionBasedLODSelector7setNameEPPKvPc");
   void g4_relfn_16371(void) __asm__("_ZN6glitch5scene28CShadowVolumeStaticSceneNode13setShadowMeshEv");
   void g4_relfn_16372(void) __asm__("_ZN6glitch5scene28CShadowVolumeStaticSceneNode14getBoundingBoxEPNS1_4SelfE");
-  void g4_relfn_16373(void) __asm__("_ZN6glitch5scene28CShadowVolumeStaticSceneNode14renderInternalEPNS1_4SelfEPciPViiiS6_");
+  void g4_relfn_16373(void) __asm__("_ZN6glitch5scene28CShadowVolumeStaticSceneNode14renderInternalEPNS1_4SelfEPc");
   void g4_relfn_16374(void) __asm__("_ZN6glitch5scene28CShadowVolumeStaticSceneNode19updateShadowVolumesEv");
   void g4_relfn_16375(void) __asm__("_ZN6glitch5scene28CShadowVolumeStaticSceneNode27onRegisterSceneNodeInternalEPNS1_4SelfEPKv");
   void g4_relfn_16376(void) __asm__("_ZN6glitch5scene28CShadowVolumeStaticSceneNode4saveEPNS1_4SelfEPc");
@@ -9801,7 +9801,7 @@ extern "C" {
   void g4_relfn_18222(void) __asm__("_ZN6glitch7collada31CParticleSystemEmitterSceneNode11getMaterialEPNS1_4SelfEj");
   void g4_relfn_18223(void) __asm__("_ZN6glitch7collada31CParticleSystemEmitterSceneNode14getBoundingBoxEPNS1_4SelfE");
   void g4_relfn_18224(void) __asm__("_ZN6glitch7collada31CParticleSystemEmitterSceneNode14getCullingDataEPNS1_4SelfEPNS_5scene20ICullingDataConsumerE");
-  void g4_relfn_18225(void) __asm__("_ZN6glitch7collada31CParticleSystemEmitterSceneNode14renderInternalEPNS1_4SelfEPviiiiiiiiiPNS_5video14CVertexStreams4SelfEiiiiiiPVi");
+  void g4_relfn_18225(void) __asm__("_ZN6glitch7collada31CParticleSystemEmitterSceneNode14renderInternalEPNS1_4SelfEPv");
   void g4_relfn_18226(void) __asm__("_ZN6glitch7collada31CParticleSystemEmitterSceneNode16getMaterialCountEv");
   void g4_relfn_18227(void) __asm__("_ZN6glitch7collada31CParticleSystemEmitterSceneNode21renderCompileInternalEPNS1_4SelfEPv");
   void g4_relfn_18228(void) __asm__("_ZN6glitch7collada31CParticleSystemEmitterSceneNode25getTransformedBoundingBoxEPNS1_4SelfE");

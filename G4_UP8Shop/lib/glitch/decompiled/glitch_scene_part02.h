@@ -506,7 +506,7 @@
 // [0xf2f000] (104 bytes) glitch::scene::CSceneManager::clear(void)
 // volatile int32_t **glitch::scene::CSceneManager::clear(glitch::scene::CSceneManager *this);
 // [0xf2f070] (442 bytes) glitch::scene::CShadowVolumeStaticSceneNode::renderInternal(void *)
-// int32_t glitch::scene::CShadowVolumeStaticSceneNode::renderInternal( glitch::scene::CShadowVolumeStaticSceneNode *this, char *a2, int a3, volatile int32_t *a4, int a5, int a6, volatile int32_t *a7);
+// int32_t glitch::scene::CShadowVolumeStaticSceneNode::renderInternal( glitch::scene::CShadowVolumeStaticSceneNode *this, char *a2);
 // [0xf2f230] (199 bytes) glitch::scene::ISceneNode::removeAnimators(void)
 // char *glitch::scene::ISceneNode::removeAnimators(glitch::scene::ISceneNode *this);
 // [0xf2f5a0] (7 bytes) `non-virtual thunk to'glitch::scene::CBillboardSceneNode::renderInternal(void *)
