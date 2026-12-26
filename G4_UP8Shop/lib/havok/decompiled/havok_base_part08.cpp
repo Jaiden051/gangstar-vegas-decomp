@@ -20795,7 +20795,7 @@ g4_m128_lane<float>(v26[-1], 3) = (float)((float)((float)(v37 *g4_m128_lane<floa
                                     + (float)(v38 *g4_m128_lane<float>(v24[-1], 2)))
                             + (float)(v39 *g4_m128_lane<float>(v24[-1], 3));
       }
-      while ( result != (hkMatrix4f::Self *)&loc_4 );
+      while ( result != (hkMatrix4f::Self *)4 );
     }
   }
   return result;
@@ -21083,7 +21083,7 @@ g4_m128_raw(v66) = (g4_int128_t)_mm_cvtsi32_si128(g4_m128_lane<uint32_t>(v116, 2
                                     + (float)(*(float *)&v52 * *(v82 - 2)))
                             + (float)(*((float *)&v52 + 1) * *(v82 - 1));
       }
-      while ( result != (hkMatrix4f::Self *)&loc_4 );
+      while ( result != (hkMatrix4f::Self *)4 );
     }
   }
   else
@@ -21232,7 +21232,7 @@ g4_m128_raw(v42) = (g4_int128_t)_mm_cvtsi32_si128(g4_m128_lane<uint32_t>(v117, 2
                                     + (float)(*((float *)&v31 + 1) * *(v73 - 2)))
                             + (float)(v100 * *(v73 - 1));
       }
-      while ( result != (hkMatrix4f::Self *)&loc_4 );
+      while ( result != (hkMatrix4f::Self *)4 );
     }
   }
   return result;

@@ -732,7 +732,7 @@ LABEL_39:
           v82 = (uint32_t *)(*(uint32_t *)v74 + 4 * i);
           if ( v47 == (*((uint32_t *)v71 + 2) & 0x3FFFFFFF) )
           {
-            hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, v71, &loc_4, v105);
+            hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, v71, (void *)4, v105);
             v47 = *((uint32_t *)v71 + 1);
           }
           *(uint32_t *)(*(uint32_t *)v71 + 4 * v47) = *v82;
@@ -824,7 +824,7 @@ LABEL_64:
       hkArrayUtil::reserveMore(
         (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
         (hkMemoryAllocator::Self *)(v79 + 8),
-        &loc_4,
+        (void *)4,
         v105);
       v24 = v79[9];
     }

@@ -3145,7 +3145,7 @@ hkpConstraintListener::Self * hkpConstraintInstance::addConstraintListener(hkpCo
 LABEL_7:
     if ( (uint16_t)v3 == (*((uint16_t *)v2 + 19) & 0x3FFF) )
     {
-      hkSmallArrayUtil::reserveMore((hkpConstraintInstance::Self *)((char *)self + 32), &loc_4, v10);
+      hkSmallArrayUtil::reserveMore((hkpConstraintInstance::Self *)((char *)self + 32), (void *)4, v10);
       v8 = self;
       v3 = *((uint16_t *)self + 18);
       v4 = *((uint32_t **)self + 8);

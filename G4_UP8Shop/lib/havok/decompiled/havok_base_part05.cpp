@@ -4208,7 +4208,7 @@ int hkSerializeUtil::isLoadable(hkSerializeUtil::Self *self)
   v3 = v12[0];
   if ( v12[0] == 2 )
   {
-    if ( hkString::memCmp((hkString::Self *)v14, &hkStructureLayout::HostLayoutRules, (size_t)&loc_4) != 0 )
+    if ( hkString::memCmp((hkString::Self *)v14, &hkStructureLayout::HostLayoutRules, 4u) != 0 )
     {
       v3 = v12[0];
       goto LABEL_5;
@@ -5030,7 +5030,7 @@ int hkSerializeUtil::load(hkNativePackfileUtils::Self *a1, size_t a2, hkStringPt
   v18 = 0;
   if ( v6
     && *((uint32_t *)a1 + 1) == 281067536
-    && hkString::memCmp((hkNativePackfileUtils::Self *)((char *)a1 + 16), &hkStructureLayout::HostLayoutRules, (size_t)&loc_4) == 0 )
+    && hkString::memCmp((hkNativePackfileUtils::Self *)((char *)a1 + 16), &hkStructureLayout::HostLayoutRules, 4u) == 0 )
   {
     CurrentVersion = (char *)hkVersionUtil::getCurrentVersion(v10);
     if ( hkString::strCmp((hkNativePackfileUtils::Self *)((char *)a1 + 40), CurrentVersion) == 0 )
@@ -12438,7 +12438,7 @@ LABEL_6:
     v4 = 2;
     goto LABEL_6;
   }
-  if ( result == (char *)&loc_4 )
+  if ( result == (char *)4 )
   {
     v4 = 4;
     goto LABEL_6;
@@ -13463,7 +13463,7 @@ void hkDataArrayNative::setAll(hkString::Self **self, void *a2, int a3)
 {
   char *ClassMemberTypeProperties;
 
-  if ( *(self + 7) == (hkString::Self *)((char *)&loc_6 + 1) )
+  if ( *(self + 7) == (hkString::Self *)7 )
   {
     (*((void (**)(hkString::Self **, int))*self + 5))(self, a3);
     ClassMemberTypeProperties = hkClassMember::getClassMemberTypeProperties(7);
@@ -13543,7 +13543,7 @@ void hkDataArrayNative::setAll(hkString::Self **self, int16_t *a2, int a3)
 {
   char *ClassMemberTypeProperties;
 
-  if ( *(self + 7) == (hkString::Self *)((char *)&loc_4 + 1) )
+  if ( *(self + 7) == (hkString::Self *)5 )
   {
     (*((void (**)(hkString::Self **, int))*self + 5))(self, a3);
     ClassMemberTypeProperties = hkClassMember::getClassMemberTypeProperties(5);
@@ -13559,7 +13559,7 @@ void hkDataArrayNative::setAll(hkString::Self **self, uint16_t *a2, int a3)
 {
   char *ClassMemberTypeProperties;
 
-  if ( *(self + 7) == (hkString::Self *)&loc_6 )
+  if ( *(self + 7) == (hkString::Self *)6 )
   {
     (*((void (**)(hkString::Self **, int))*self + 5))(self, a3);
     ClassMemberTypeProperties = hkClassMember::getClassMemberTypeProperties(6);
@@ -20667,7 +20667,7 @@ void hkDataWorldDict::ObjectTracker::Destroy(hkDataWorldDict::ObjectTracker::Sel
           hkArrayUtil::reserveMore(
             (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
             (hkMemoryAllocator::Self *)&v74,
-            &loc_4,
+            (void *)4,
             v56);
           v7 = v75;
           v8 = v65;

@@ -1114,7 +1114,7 @@ LABEL_26:
       hkArrayUtil::reserveMore(
         (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
         (hkMemoryAllocator::Self *)(v64 + 1),
-        &loc_4,
+        (void *)4,
         savedregs);
       v41 = v64[2];
     }
@@ -1144,7 +1144,7 @@ LABEL_26:
       hkArrayUtil::reserveMore(
         (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
         (hkMemoryAllocator::Self *)(v64 + 1),
-        &loc_4,
+        (void *)4,
         savedregs);
       v46 = v64[2];
     }
@@ -1215,7 +1215,7 @@ LABEL_26:
         hkArrayUtil::reserveMore(
           (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
           (hkMemoryAllocator::Self *)(v64 + 1),
-          &loc_4,
+          (void *)4,
           v52);
         v14 = v64[2];
       }
@@ -1232,7 +1232,7 @@ LABEL_26:
         hkArrayUtil::reserveMore(
           (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
           (hkMemoryAllocator::Self *)(v64 + 1),
-          &loc_4,
+          (void *)4,
           v55);
         v15 = v64[2];
       }

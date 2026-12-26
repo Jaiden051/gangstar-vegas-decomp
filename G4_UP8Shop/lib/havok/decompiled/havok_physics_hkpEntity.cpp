@@ -262,7 +262,7 @@ int hkpEntity::addEntityListener(int a1, int a2)
 LABEL_8:
     if ( v13 == (v2[7] & 0x3FFF) )
     {
-      hkSmallArrayUtil::reserveMore((hkSmallArrayUtil::Self *)(v2 + 4), &loc_4, v12);
+      hkSmallArrayUtil::reserveMore((hkSmallArrayUtil::Self *)(v2 + 4), (void *)4, v12);
       result = (uint16_t)v2[6];
       v4 = *((uint32_t **)v2 + 2);
     }
@@ -389,7 +389,7 @@ int hkpEntity::addEntityActivationListener(int a1, int a2)
 LABEL_8:
     if ( v13 == (*((uint16_t *)v2 + 3) & 0x3FFF) )
     {
-      hkSmallArrayUtil::reserveMore(v2, &loc_4, v12);
+      hkSmallArrayUtil::reserveMore(v2, (void *)4, v12);
       result = *((uint16_t *)v2 + 2);
       v4 = *(uint32_t **)v2;
     }
@@ -479,7 +479,7 @@ int hkpEntity::addContactListener(int a1, int a2)
 LABEL_7:
     if ( (uint16_t)v3 == (*(uint16_t *)(v2 + 518) & 0x3FFF) )
     {
-      hkSmallArrayUtil::reserveMore((hkSmallArrayUtil::Self *)(a1 + 512), &loc_4, v10);
+      hkSmallArrayUtil::reserveMore((hkSmallArrayUtil::Self *)(a1 + 512), (void *)4, v10);
       v8 = a1;
       v3 = *(uint16_t *)(a1 + 516);
       v4 = *(uint32_t **)(a1 + 512);

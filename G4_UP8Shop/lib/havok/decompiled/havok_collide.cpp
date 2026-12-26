@@ -58446,7 +58446,7 @@ LABEL_53:
           hkArrayUtil::reserveMore(
             (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
             (hkMemoryAllocator::Self *)&v123,
-            &loc_4,
+            (void *)4,
             v85);
           v61 = v124;
         }

@@ -5534,7 +5534,7 @@ hkBinaryTagfileReader::Self * hkBinaryTagfileReader::load(hkBinaryTagfileReader:
   hkArrayUtil::reserveMore(
     (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
     (hkMemoryAllocator::Self *)&v17,
-    (int)(uintptr_t)(&loc_4),
+    4,
     v12);
   *(uint32_t *)(v17 + 4 * v18) = 0;
   v4 = v21;

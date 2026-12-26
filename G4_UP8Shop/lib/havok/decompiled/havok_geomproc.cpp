@@ -46631,7 +46631,7 @@ LABEL_19:
       hkArrayUtil::reserveMore(
         (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
         (hkgpJobQueue *)((char *)self + 60),
-        &loc_4,
+        (void *)4,
         v9);
       v4 = *((uint32_t *)self + 16);
     }
@@ -46646,7 +46646,7 @@ LABEL_19:
         hkArrayUtil::reserveMore(
           (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
           (hkgpJobQueue *)((char *)self + 84),
-          &loc_4,
+          (void *)4,
           v9);
         v6 = *((uint32_t *)self + 22);
         v5 = *((uint32_t *)a2 + 1);
