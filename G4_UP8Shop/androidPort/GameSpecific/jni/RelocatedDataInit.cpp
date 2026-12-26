@@ -15836,7 +15836,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_5434(void) __asm__("_Z10sub_9D7500i");
   void g4_relfn_5435(void) __asm__("_Z10sub_9D75B0i");
   void g4_relfn_5436(void) __asm__("_Z10sub_9D75F0i");
-  void g4_relfn_5437(void) __asm__("_Z10sub_9DA090ieiPf");
+  void g4_relfn_5437(void) __asm__("_Z10sub_9DA090iPf");
   void g4_relfn_5438(void) __asm__("_Z10sub_9DBC20Pj");
   void g4_relfn_5439(void) __asm__("_Z10sub_9DCD00ix");
   void g4_relfn_544(void) __asm__("_Z10sub_5E6720i");

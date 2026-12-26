@@ -53985,7 +53985,7 @@ int sub_9D78D0(int a1, uint32_t *a2, float a3, float a4, uint8_t a5);
 int sub_9D9CA0(uint8_t *a1, uint32_t *a2, float a3, float a4, uint8_t a5);
 char sub_9D9D60(int a1, int a2);
 void sub_9D9ED0(int a1, int a2, long double a3, int a4, int a5);
-void sub_9DA090(int a1, long double a2, int a3, float *a4);
+void sub_9DA090(int a3, float *a4);
 char sub_9DA250(int a1, int a2);
 unsigned int sub_9DA470(int a1, char a2);
 long double sub_9DA760(int a1, float a2, char a3);

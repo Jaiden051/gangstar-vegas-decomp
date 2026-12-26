@@ -75641,30 +75641,15 @@ LABEL_20:
 // Function: sub_9DA090  (binary VA: 0x9da090)
 // Original: sub_9DA090
 // ----------------------------------------------------------------------------
-void sub_9DA090(int a1, long double a2, int a3, float *a4)
+void sub_9DA090(int a3, float *a4)
 {
   int v4;
   uint32_t *v5;
   int v6;
   float v7; // xmm3_4
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
   int savedregs;
 
-  if ( G4_VCALL<int>(a4, 8, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22) == 13
+  if ( G4_VCALL<int>(a4, 8) == 13
     && *((uint32_t *)a4 + 3) == 7 )
   {
     if ( *(uint8_t *)(*(uint32_t *)(dword_20DDDC0 + 868) + 32) != 0 )
@@ -75683,7 +75668,7 @@ void sub_9DA090(int a1, long double a2, int a3, float *a4)
         sub_979010(a3);
         break;
       case 13:
-        sub_9D9ED0((int)(uintptr_t)(&savedregs), a1, a2, a3, (int)(uintptr_t)(a4));
+        sub_9D9ED0((int)(uintptr_t)(&savedregs), 0, 0.0, a3, (int)(uintptr_t)(a4));
         break;
       case 7:
         if ( a4[3] > 0.0 )
