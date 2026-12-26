@@ -2847,7 +2847,7 @@ LABEL_68:
             }
             else
             {
-              v35 = *loc_4;
+              v35 = *(uint8_t *)4;
             }
             v46 = v8;
             v37 = EC_METHOD_get_field_type(v35);

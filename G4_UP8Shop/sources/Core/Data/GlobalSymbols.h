@@ -59793,6 +59793,12 @@ struct G4ConstAddrSym {
   constexpr operator uintptr_t() const { return Addr; }
   template <typename P> constexpr operator P*() const { return reinterpret_cast<P *>(Addr); }
   constexpr G4ByteAddr operator&() const { return G4ByteAddr{Addr}; }
+  template <typename I, typename std::enable_if<std::is_integral<I>::value, int>::type = 0>
+  constexpr G4ByteAddr operator+(I n) const { return G4ByteAddr{Addr + (uintptr_t)n}; }
+  template <typename I, typename std::enable_if<std::is_integral<I>::value, int>::type = 0>
+  constexpr G4ByteAddr operator-(I n) const { return G4ByteAddr{Addr - (uintptr_t)n}; }
+  template <typename I, typename std::enable_if<std::is_integral<I>::value, int>::type = 0>
+  uint8_t &operator[](I n) const { return *reinterpret_cast<uint8_t *>(Addr + (uintptr_t)n); }
   template <typename V> volatile T &operator=(V v) const {
     return *reinterpret_cast<volatile T *>(Addr) = static_cast<T>(v);
   }
@@ -59852,4 +59858,23 @@ inline To g4_arg_cast(G4ConstAddrSym<T, Addr>) { return static_cast<To>(Addr); }
 #define dword_60  (G4ConstAddrSym<uint32_t, 0x60u>{})
 #define dword_4C  (G4ConstAddrSym<uint32_t, 0x4Cu>{})
 #define dword_40  (G4ConstAddrSym<uint32_t, 0x40u>{})
+#define loc_4      (G4ConstAddrSym<uint32_t, 0x4u>{})
+#define loc_6      (G4ConstAddrSym<uint32_t, 0x6u>{})
+#define byte_9     (G4ConstAddrSym<uint8_t, 0x9u>{})
+#define word_2A    (G4ConstAddrSym<uint16_t, 0x2Au>{})
+#define word_30    (G4ConstAddrSym<uint16_t, 0x30u>{})
+#define off_3C     (G4ConstAddrSym<uint32_t, 0x3Cu>{})
+#define dword_48   (G4ConstAddrSym<uint32_t, 0x48u>{})
+#define dword_6C   (G4ConstAddrSym<uint32_t, 0x6Cu>{})
+#define dword_70   (G4ConstAddrSym<uint32_t, 0x70u>{})
+#define dword_84   (G4ConstAddrSym<uint32_t, 0x84u>{})
+#define dword_88   (G4ConstAddrSym<uint32_t, 0x88u>{})
+#define dword_90   (G4ConstAddrSym<uint32_t, 0x90u>{})
+#define dword_A0   (G4ConstAddrSym<uint32_t, 0xA0u>{})
+#define dword_B0   (G4ConstAddrSym<uint32_t, 0xB0u>{})
+#define dword_B8   (G4ConstAddrSym<uint32_t, 0xB8u>{})
+#define dword_D0   (G4ConstAddrSym<uint32_t, 0xD0u>{})
+#define dword_DC   (G4ConstAddrSym<uint32_t, 0xDCu>{})
+#define dword_104  (G4ConstAddrSym<uint32_t, 0x104u>{})
+#define dword_10C  (G4ConstAddrSym<uint32_t, 0x10Cu>{})
 #endif
