@@ -3928,71 +3928,9 @@ int hkpVehicleDefaultSimulation::init(hkpVehicleDefaultSimulation::Self *self, h
     while ( *(char *)(v3 + 32) > v39 );
   }
   address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v28 = (volatile int32_t *)(*(int (**)(uint32_t, int, int, int, uint32_t *, int, int, int, float, float, float, float, float, float, float, float, float, float, float, float, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, int, int, int, int, float, float, float, float, float, float, float, float, float, float, float, float, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, int, int, int, int, int, int, int, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
+  v28 = (volatile int32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
                                      *(uint32_t *)(*(uint32_t *)address + 44),
-                                     216,
-                                     v35,
-                                     v36,
-                                     v52,
-                                     v37,
-                                     v38,
-                                     v39,
-                                     COERCE_FLOAT(LODWORD(v40)),
-                                     COERCE_FLOAT(LODWORD(v41)),
-                                     COERCE_FLOAT(LODWORD(v42)),
-                                     COERCE_FLOAT(LODWORD(v43)),
-                                     COERCE_FLOAT(LODWORD(v44)),
-                                     COERCE_FLOAT(LODWORD(v45)),
-                                     COERCE_FLOAT(LODWORD(v46)),
-                                     COERCE_FLOAT(LODWORD(v47)),
-                                     COERCE_FLOAT(LODWORD(v48)),
-                                     COERCE_FLOAT(LODWORD(v49)),
-                                     COERCE_FLOAT(LODWORD(v50)),
-                                     COERCE_FLOAT(LODWORD(v51)),
-                                     v52[0],
-                                     v52[1],
-                                     v52[2],
-                                     v52[3],
-                                     v52[4],
-                                     v52[5],
-                                     v52[6],
-                                     v52[7],
-                                     v53,
-                                     v54,
-                                     v55,
-                                     v56,
-                                     COERCE_FLOAT(LODWORD(v57)),
-                                     COERCE_FLOAT(LODWORD(v58)),
-                                     COERCE_FLOAT(LODWORD(v59)),
-                                     COERCE_FLOAT(LODWORD(v60)),
-                                     COERCE_FLOAT(LODWORD(v61)),
-                                     COERCE_FLOAT(LODWORD(v62)),
-                                     COERCE_FLOAT(LODWORD(v63)),
-                                     COERCE_FLOAT(LODWORD(v64)),
-                                     COERCE_FLOAT(LODWORD(v65)),
-                                     COERCE_FLOAT(LODWORD(v66)),
-                                     COERCE_FLOAT(LODWORD(v67)),
-                                     COERCE_FLOAT(LODWORD(v68)),
-                                     v69[0],
-                                     v69[1],
-                                     v69[2],
-                                     v69[3],
-                                     v69[4],
-                                     v69[5],
-                                     v69[6],
-                                     v69[7],
-                                     v69[8],
-                                     v69[9],
-                                     v69[10],
-                                     v69[11],
-                                     v70,
-                                     v71,
-                                     v72,
-                                     v73,
-                                     v74,
-                                     v75,
-                                     v76,
-                                     v77);
+                                     216);
   *((uint32_t *)v28 + 1) = -65535;
   *v28 = (volatile int32_t)((uint32_t)(uintptr_t)&off_209DD00);
   v29 = *((volatile int32_t **)self + 20);
@@ -4013,7 +3951,7 @@ int hkpVehicleDefaultSimulation::init(hkpVehicleDefaultSimulation::Self *self, h
       G4_VCALL<void>(v29, 16);
   }
   *((uint32_t *)self + 20) = (uint32_t)(uintptr_t)(v28);
-  return ((hkVehicleFrictionDescriptionInitValues(retaddr, v28)), (int)0);
+  return ((hkVehicleFrictionDescriptionInitValues(v52, v28)), (int)0);
 }
 
 // ----------------------------------------------------------------------------

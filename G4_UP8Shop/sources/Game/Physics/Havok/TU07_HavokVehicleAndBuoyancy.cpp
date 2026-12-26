@@ -9580,7 +9580,7 @@ int sub_6CB430(hkpUnaryAction::Self *a1, int a2, int a3)
       (*(void (**)(uint32_t))(**(uint32_t **)(v58 + 4 * v47) + 20))(*(uint32_t *)(v58 + 4 * v47));
       v48 = *(uint32_t *)(v58 + 4 * v47);
       v7 = *(hkGeometryUtils::Self **)(v48 + 8);
-      hkGeometryUtils::weldVertices(v7, (hkGeometry::Self *)0x3A83126F, v43);
+      hkGeometryUtils::weldVertices(v7, (hkGeometry::Self *)0x3A83126F);
       v8 = *((uint32_t *)v7 + 2);
       v51 = *((uint32_t *)v7 + 3);
       v49 = *((uint32_t *)v53 + 11);

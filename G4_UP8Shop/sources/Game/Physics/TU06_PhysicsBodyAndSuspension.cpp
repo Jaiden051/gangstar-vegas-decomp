@@ -3585,13 +3585,13 @@ unsigned int sub_685B60(uint32_t *a1, int a2)
   v2 = a2;
   v3 = a1;
   a1[8] = *(uint32_t *)(a2 + 24) + 16;
-  G4_VCALL<void>(v3, 80, v2, v44, v23, v24, v25, v26, v27, v44, v31, v32, v34, v36, v38, v40, v43);
+  G4_VCALL<void>(v3, 80, v2, v44);
   address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
   v5 = (hkpAabbPhantom::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
                            *(uint32_t *)(*(uint32_t *)address + 44),
                            208);
   v6 = v3[3];
-  v46 = v28;
+  v46 = (hkAabb::Self *)v44;
   v29 = (hkAabb::Self *)(v5);
   hkpAabbPhantom::Construct(v5, v46, v6);
   v3[10] = (uint32_t)(uintptr_t)(v29);

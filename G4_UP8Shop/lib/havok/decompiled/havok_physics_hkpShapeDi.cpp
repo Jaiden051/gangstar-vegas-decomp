@@ -442,7 +442,10 @@ int hkpShapeDisplayBuilder::buildShapeDisplay_ConvexVertices(int a1, int *a2, in
 
   v66 = (hkArrayUtil::Self *)&a1;
   v5 = a2;
-  result = G4_VCALL<int>(a2, 52, v29, v30, v31, v32, v33, v34, v36, a4, a5, a3, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59[0], v59[1], v59[2], v59[3], v59[4], v59[5], v59[6], v59[7], v60, v61, v62, v63, v64, v65);
+  v38 = (_g4_t_v38)(uintptr_t)a4;
+  v39 = (_g4_t_v39)(uintptr_t)a5;
+  v41 = (_g4_t_v41)(uintptr_t)a3;
+  result = G4_VCALL<int>(a2, 52);
   v7 = result;
   if ( result != 0 )
   {
@@ -760,7 +763,7 @@ uint8_t * hkpShapeDisplayBuilder::buildShapeDisplay_UserShapes(uint8_t *a1, int 
   v5 = 0;
   *a1 = 0;
   v6 = (int)(uintptr_t)(hkSingleton<hkpUserShapeDisplayBuilder::Self>::s_instance);
-  v7 = *(uint32_t *)(hkSingleton<hkpUserShapeDisplayBuilder::Self>::s_instance + 12);
+  v7 = v6 ? *(uint32_t *)(v6 + 12) : 0;
   if ( v7 > 0 )
   {
     do
@@ -777,7 +780,7 @@ uint8_t * hkpShapeDisplayBuilder::buildShapeDisplay_UserShapes(uint8_t *a1, int 
       (*(void (**)(int, int, int, int))v8)(a3, a4, a5, a2);
       *a1 = 1;
       v6 = (int)(uintptr_t)(hkSingleton<hkpUserShapeDisplayBuilder::Self>::s_instance);
-      v7 = *(uint32_t *)(hkSingleton<hkpUserShapeDisplayBuilder::Self>::s_instance + 12);
+      v7 = v6 ? *(uint32_t *)(v6 + 12) : 0;
     }
     while ( v5 < v7 );
   }
