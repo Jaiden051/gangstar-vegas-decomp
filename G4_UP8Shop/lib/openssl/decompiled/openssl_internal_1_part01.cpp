@@ -13969,7 +13969,7 @@ LABEL_60:
       v36 = v18;
       if ( v37 != (uint32_t *)((uint8_t *)(uintptr_t)0x600000u) )
       {
-        if ( v18 == 0 || v37 == &stru_3FFFFC.r_info )
+        if ( v18 == 0 || v37 == (uint32_t *)(uintptr_t)0x400000u )
         {
           OBJ_obj2txt(v46, 80, object, 1);
           v19 = 0;

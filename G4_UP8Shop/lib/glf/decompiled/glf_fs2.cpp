@@ -10854,7 +10854,7 @@ int glf::fs2::IndexData::Clear(glf::fs2::IndexData::Self *self, int a2)
     if ( v7 != nullptr )
       glf::Free(v7);
   }
-  if ( glf::fs2::IndexData::IsIndexed(self, (int)(uintptr_t)("nD0Ev")) )
+  if ( glf::fs2::IndexData::IsIndexed(self, 0x100000) )
   {
     v12 = *((glf::Self **)self + 88);
     *((uint32_t *)self + 89) = 0;
@@ -10863,7 +10863,7 @@ int glf::fs2::IndexData::Clear(glf::fs2::IndexData::Self *self, int a2)
     if ( v12 != nullptr )
       glf::Free(v12);
   }
-  if ( glf::fs2::IndexData::IsIndexed(self, (int)(uintptr_t)("E0EEEEEESD_RNS0_11SAtlasArrayEPNS_5video12IVideoDriverE")) )
+  if ( glf::fs2::IndexData::IsIndexed(self, 0x200000) )
   {
     v11 = *((glf::Self **)self + 91);
     *((uint32_t *)self + 92) = 0;
@@ -10872,7 +10872,7 @@ int glf::fs2::IndexData::Clear(glf::fs2::IndexData::Self *self, int a2)
     if ( v11 != nullptr )
       glf::Free(v11);
   }
-  if ( glf::fs2::IndexData::IsIndexed(self, (int)(uintptr_t)(&stru_3FFFFC.r_info)) )
+  if ( glf::fs2::IndexData::IsIndexed(self, 0x400000) )
   {
     v10 = *((glf::Self **)self + 94);
     *((uint32_t *)self + 95) = 0;
@@ -10881,7 +10881,7 @@ int glf::fs2::IndexData::Clear(glf::fs2::IndexData::Self *self, int a2)
     if ( v10 != nullptr )
       glf::Free(v10);
   }
-  if ( glf::fs2::IndexData::IsIndexed(self, (int)(uintptr_t)(sub_800000)) )
+  if ( glf::fs2::IndexData::IsIndexed(self, 0x800000) )
   {
     v9 = *((glf::Self **)self + 97);
     *((uint32_t *)self + 98) = 0;
