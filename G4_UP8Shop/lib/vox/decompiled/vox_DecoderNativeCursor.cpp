@@ -2537,10 +2537,10 @@ LABEL_167:
               }
             }
             v154 = *((uint32_t **)v164 + 14);
+            v174 = (size_t)(v154 + 1);
             v75 = v154[2];
             if ( v75 == 0 )
               goto LABEL_186;
-            v174 = (size_t)(v154 + 1);
             v76 = *(ng - 3);
             do
             {
@@ -2633,7 +2633,7 @@ LABEL_186:
               }
               v196 = v86;
               v197 = 0;
-              g4_std::Rb_tree_basic_string_char_char_t_fd25b5::M_insert_unique(&v193);
+              g4_std::Rb_tree_basic_string_char_char_t_fd25b5::M_insert_unique((int *)&v193, v154, v174, (int)(uintptr_t)&v196);
               v174 = v193;
               v87 = v196 - 3;
               if ( v196 - 3 != (int *)(void *)g4_empty_rep_vox

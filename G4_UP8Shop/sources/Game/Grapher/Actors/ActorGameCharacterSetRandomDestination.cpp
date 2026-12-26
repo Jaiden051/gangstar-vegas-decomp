@@ -199,10 +199,12 @@ int sub_C67340(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self
   uint32_t v28[4];
   uint8_t v29[12];
   uint8_t v30[12];
-  int v31;
-  int v32;
-  int v33;
-  int v34;
+  float v31[3];
+  float v32[3];
+  float v33[3];
+  float v34[3];
+  float v_center[3] = { 0.0f, 0.0f, 0.0f };
+  float v_radius = 5000.0f;
   uint8_t v35[12];
   uint32_t v36[9];
 
@@ -269,7 +271,7 @@ LABEL_15:
        || (v18 & 4) != 0) )
     {
       (*(void (**)(uint8_t *, uint32_t))(*(uint32_t *)v5 + 52))(v29, (uint32_t)(uintptr_t)(v5));
-      sub_9BBB00(v30);
+      sub_9BBB00((float *)v30, (uint32_t *)v5, (float *)v29, 5000.0f);
       sub_9B4460(v5, v30, 0, 100, 0, 3);
     }
     else if ( v25 != 0
@@ -278,8 +280,8 @@ LABEL_15:
     {
       if ( v23 != 0 && dword_20D75D0 != 0 )
       {
-        (*(void (**)(int *, int))(*(uint32_t *)dword_20D75D0 + 52))(&v32, dword_20D75D0);
-        (*(void (**)(int *, uint32_t))(*(uint32_t *)v5 + 52))(&v31, (uint32_t)(uintptr_t)(v5));
+        (*(void (**)(float *, int))(*(uint32_t *)dword_20D75D0 + 52))(v32, dword_20D75D0);
+        (*(void (**)(float *, uint32_t))(*(uint32_t *)v5 + 52))(v31, (uint32_t)(uintptr_t)(v5));
         if ( G4_VCALL<int>(v5, 456) == 0
           || (v19 = *(uint32_t *)(v5 + 1872), v20 = *(uint32_t *)(v5 + 1876), (v19 & 0x100) == 0)
           || v19 < 0
@@ -288,7 +290,8 @@ LABEL_15:
         {
           G4_VCALL<void>(v5, 456);
         }
-        (*(void (**)(int *, int))(*(uint32_t *)dword_20D75D0 + 52))(&v33, dword_20D75D0);
+        (*(void (**)(float *, int))(*(uint32_t *)dword_20D75D0 + 52))(v33, dword_20D75D0);
+        memcpy(v_center, v33, 12);
         if ( G4_VCALL<int>(v5, 456) == 0
           || (v21 = *(uint32_t *)(v5 + 1872), v22 = *(uint32_t *)(v5 + 1876), (v21 & 0x100) == 0)
           || v21 < 0
@@ -300,7 +303,8 @@ LABEL_15:
       }
       else
       {
-        (*(void (**)(int *, int))(*(uint32_t *)v5 + 52))(&v34, v5);
+        (*(void (**)(float *, int))(*(uint32_t *)v5 + 52))(v34, v5);
+        memcpy(v_center, v34, 12);
         if ( G4_VCALL<int>(v5, 456) != 0
           && (v13 = *(uint32_t *)(v5 + 1872), v14 = *(uint32_t *)(v5 + 1876), (v13 & 0x100) != 0)
           && v13 >= 0
@@ -328,7 +332,7 @@ LABEL_15:
         else
         {
           if ( v24 != 0 )
-            sub_9BBB00(v27);
+            sub_9BBB00((float *)v27, (uint32_t *)v5, v_center, v_radius);
           else
             memset(v27, 0, 12);
           sub_9B4460(v5, v27, 1, 500, 1, 2);
@@ -342,7 +346,7 @@ LABEL_15:
       else
       {
         if ( v24 != 0 )
-          sub_9BBB00(v28);
+          sub_9BBB00((float *)v28, (uint32_t *)v5, v_center, v_radius);
         else
           memset(v28, 0, 12);
         sub_9B4460(v5, v28, 0, 100, 0, 2);

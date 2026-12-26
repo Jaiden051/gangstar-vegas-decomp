@@ -375,7 +375,7 @@ int vox::NativePlaylist::AddGroup(int a1, int a2)
   if ( *(uint32_t *)(a2 + 8) == 0 )
   {
     v2 = VoxAllocInternal(0x34u, 0, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_native_playlists.cpp"), (int)(uintptr_t)("AddGroup"), 771);
-    vox::SequentialGroup::Construct(v2, a2);
+    vox::SequentialGroup::Construct((uint32_t *)(uintptr_t)v2, (uint32_t *)(uintptr_t)a2);
     if ( v2 != 0 )
       goto LABEL_3;
 LABEL_9:
@@ -383,7 +383,7 @@ LABEL_9:
     { sub_BA06B0("NativePlaylist::AddGroup", CurThreadId); return 0; }
   }
   v2 = VoxAllocInternal(0x6Cu, 0, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_native_playlists.cpp"), (int)(uintptr_t)("AddGroup"), 775);
-  vox::RandomGroup::Construct(v2, a2);
+  vox::RandomGroup::Construct((uint32_t *)(uintptr_t)v2, (uint32_t *)(uintptr_t)a2);
   if ( v2 == 0 )
     goto LABEL_9;
 LABEL_3:

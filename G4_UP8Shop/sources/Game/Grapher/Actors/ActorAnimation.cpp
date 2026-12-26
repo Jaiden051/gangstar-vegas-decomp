@@ -234,30 +234,30 @@ LABEL_28:
         {
           Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
           v11 = (uint8_t)sub_837730((int)(uintptr_t)(a1), Variable, a3, v18, (int)(uintptr_t)(v20), v23, v26, v29, v32, v34) != 0
-              ? *(uint32_t *)(v30 + 720)
-              : *(uint32_t *)(v30 + 676);
+              ? *(uint32_t *)(v29 + 720)
+              : *(uint32_t *)(v29 + 676);
           v24 = v11;
           v12 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
           v13 = (uint8_t)sub_837730((int)(uintptr_t)(a1), v12, a3, v19, v21, v24, v27, v30, v33, v35) != 0
-              ? *(uint8_t *)(v31 + 698)
-              : *(uint8_t *)(v31 + 654);
+              ? *(uint8_t *)(v29 + 698)
+              : *(uint8_t *)(v29 + 654);
           result = *((int **)a1 + 13);
           if ( result == (int *)-1 )
           {
-            *((uint32_t *)a1 + 13) = (uint32_t)(uintptr_t)(v25);
+            *((uint32_t *)a1 + 13) = v24;
             v22 = v13;
             sub_84BEC0(a3, v3);
             v13 = v22;
             result = *((int **)a1 + 13);
           }
-          if ( v25 != result || v13 != 0 )
+          if ( (int *)(uintptr_t)v24 != result || v13 != 0 )
           {
             v37[0] = (char *)a1 + 52;
             *((uint32_t *)a1 + 13) = -1;
             v14 = *((uint32_t **)a3 + 3);
             if ( v14 == nullptr )
               goto LABEL_48;
-            v15 = v28;
+            v15 = (uint32_t *)(uintptr_t)v26;
             do
             {
               while ( (unsigned int)(uintptr_t)(v3) <= v14[4] )
@@ -271,7 +271,7 @@ LABEL_28:
             }
             while ( v14 != nullptr );
 LABEL_42:
-            if ( v28 == v15 || (unsigned int)(uintptr_t)(v3) < v15[4] )
+            if ( (uint32_t *)(uintptr_t)v26 == v15 || (unsigned int)(uintptr_t)(v3) < v15[4] )
             {
 LABEL_48:
               v16 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorContext.h"), 193);

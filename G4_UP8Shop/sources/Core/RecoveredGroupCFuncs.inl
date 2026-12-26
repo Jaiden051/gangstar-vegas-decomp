@@ -2940,7 +2940,7 @@ void sub_9B8A30(int *a1, int *a2, char a3, int a4)
   if ( v90 != 0 )
   {
     v71 = v4 + 251;
-    (*(void ( **)(uint8_t *))(*v4 + 52))(v99);
+    (*(void ( **)(uint8_t *, int *))(*v4 + 52))(v99, v4);
     if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
     {
       sub_5BEF40((int)(uintptr_t)&unk_20D4D80);
@@ -2958,7 +2958,7 @@ void sub_9B8A30(int *a1, int *a2, char a3, int a4)
     v122 = 1128792064;
     v121 = 1170735104;
     v123 = 3000;
-    (*(void ( **)(uint8_t *))(v11 + 52))(v100);
+    (*(void ( **)(uint8_t *, int *))(v11 + 52))(v100, v4);
     v75 = sub_707A10(v74, &v120, v100, 0);
     if ( v74 != 0 )
       v8 = v74 + 76;
@@ -3075,7 +3075,7 @@ void sub_9B8A30(int *a1, int *a2, char a3, int a4)
     v81 = v22[2];
     v70 = *v20;
     v69 = v20[1];
-    (*(void ( **)(float *))(*v4 + 52))(&v102);
+    (*(void ( **)(float *, int *))(*v4 + 52))(&v102, v4);
     if ( (float)((float)((float)((float)((float)((float)(v82 - v85) * (float)(v68 - v81))
                                        - (float)((float)(v73 - v81) * (float)(v70 - v85)))
                                * (float)((float)((float)(v102 - v85) * (float)(v68 - v81))
@@ -3198,7 +3198,7 @@ LABEL_29:
   {
     v28 = *v4;
     *((uint8_t *)v4 + 996) = 1;
-    (*(void ( **)(int *))(v28 + 52))(v109);
+    (*(void ( **)(int *, int *))(v28 + 52))(v109, v4);
     v29 = v97;
     v30 = v98;
     if ( v97 == v98 )
@@ -3245,7 +3245,7 @@ LABEL_29:
     v33 = (char *)v96;
     *((uint8_t *)v4 + 996) = 1;
     v97 = v33;
-    (*(void ( **)(int *))(*v4 + 52))(v110);
+    (*(void ( **)(int *, int *))(*v4 + 52))(v110, v4);
     v34 = v97;
     v35 = v98;
     if ( v97 == v98 )

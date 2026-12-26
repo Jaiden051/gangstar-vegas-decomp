@@ -6357,7 +6357,10 @@ g4_m128_lane<int32_t>(v112, 0) = v49 + 4;
             {
 LABEL_56:
               if (g4_m128_lane<int32_t>(v111, 1) ==g4_m128_lane<int32_t>(v111, 2) )
-                goto LABEL_98;
+              {
+                sub_C117F0((int *)&v111, (uint32_t *)&v94);
+                break;
+              }
               v42 = 0;
               if (g4_m128_lane<int32_t>(v111, 1) != 0 )
               {

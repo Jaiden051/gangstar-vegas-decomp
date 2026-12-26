@@ -26448,7 +26448,7 @@ g4_m128_lane<float>(v11, 0) = (float)(*(float *)(v10 + 16) - *(float *)(v10 + 4)
     sub_86D100();
     sub_86C480();
     if ( (*((uint8_t *)v33 + 176) & 1) != 0 )
-      G4_VCALL<void>(v33, 460, 0);
+      G4_VCALL<void>(v33, 460);
   }
   return v31;
 }
@@ -68550,7 +68550,13 @@ void sub_95A9B0(int a1, int a2, uint32_t *a3)
 
   v121 = &a3;
   v3 = a3;
-  v4 = G4_VCALL<int>(a3, 168, v48, v49, v50, v51, v52, v53, s, v63, v65, v68, v70, v72, v74, v75, v76, v77, v78, v79, v80, a1, v82, a2, a3[42], v89[0], v89[1], v89[2], v90, 0, 0, 0, v94, v95, v96, v97, v98, COERCE_FLOAT(LODWORD(v99)), COERCE_FLOAT(LODWORD(v100)), COERCE_FLOAT(LODWORD(v101)), COERCE_FLOAT(LODWORD(v102)), COERCE_FLOAT(LODWORD(v103)), COERCE_FLOAT(LODWORD(v104)), COERCE_FLOAT(LODWORD(v105)), COERCE_FLOAT(LODWORD(v106)), COERCE_FLOAT(LODWORD(v107)), COERCE_FLOAT(LODWORD(v108)), COERCE_FLOAT(LODWORD(v109)), COERCE_FLOAT(LODWORD(v110)), v111, v112, v113, v114, v115, v116, v117, v118, v119, v120);
+  v81 = a1;
+  v85 = a2;
+  v87 = (char *)(uintptr_t)a3[42];
+  v91 = nullptr;
+  v92 = nullptr;
+  v93 = nullptr;
+  v4 = G4_VCALL<int>(a3, 168);
   v5 = (glitch::collada::CModularSkinnedMesh::Self *)v4;
   v73 = nullptr;
   if ( v4 == 0 )

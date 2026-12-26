@@ -3146,7 +3146,7 @@ LABEL_15:
         }
       }
     }
-    v12 = G4_VCALL<int>(a1, 40, v8 * 0.75);
+    v12 = G4_VCALL<int>(a1, 40, (float)(v8 * 0.75f));
     v13 = *((uint32_t *)a1 + 29);
     v14 = v12;
     v19 = *((uint32_t *)a1 + 30);

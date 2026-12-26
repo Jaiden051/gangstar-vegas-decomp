@@ -219212,7 +219212,7 @@ LABEL_9:
     }
     while ( v9 != v8 );
   }
-  v26 = (_DWORD *)(*(int (__cdecl **)())(*(_DWORD *)v2 + 168))();
+  v26 = (_DWORD *)(*(int (__cdecl **)(int))(*(_DWORD *)v2 + 168))(v2);
   G4C_866f00((volatile signed __int32 *)&v44, v26);
   *(_DWORD *)(v2 + 2300) = G4C_87fa20((const char **)&v44, (int)G4D_1b2dd36, -1);
   G4C_5edfe0(&v44);
@@ -219255,8 +219255,8 @@ LABEL_17:
       G4C_866f00((volatile signed __int32 *)&v41, v26);
       if ( v41 != ((uint8_t *)0x0ul) )
       {
-        G4C_4bc82c((char *)v47, G4D_1b2c795, G4D_1b2dd48);
-        G4C_f4a450((void *)&v46, v41);
+        G4C_4bc82c((char *)v47, G4D_1b2c795, G4D_1b2dd48, v14);
+        G4C_f4a450((void *)&v46, v41, (const char *)v47);
         v28 = v46;
         G4C_5edfe0(&v46);
         if ( v28 != ((uint8_t *)0x0ul) )
@@ -219266,8 +219266,8 @@ LABEL_21:
           *(_DWORD *)(v24 + 4 * v15++ + 2308) = v28;
           goto LABEL_22;
         }
-        G4C_4bc82c((char *)v47, G4D_1b2c79f, G4D_1b2dd48);
-        G4C_f4a450((void *)&v45, v41);
+        G4C_4bc82c((char *)v47, G4D_1b2c79f, G4D_1b2dd48, v14);
+        G4C_f4a450((void *)&v45, v41, (const char *)v47);
         v28 = v45;
         G4C_5edfe0(&v45);
         G4C_5edfe0((_DWORD **)&v41);
@@ -219329,10 +219329,10 @@ LABEL_22:
       if ( v26 == ((uint8_t *)0x0ul) )
         goto LABEL_25;
 LABEL_29:
-      if ( *(_DWORD *)(v24 + 2384) == 0 && (*(unsigned __int8 (__cdecl **)())(*(_DWORD *)v24 + 548))() != 0 )
+      if ( *(_DWORD *)(v24 + 2384) == 0 && (*(unsigned __int8 (__cdecl **)(int))(*(_DWORD *)v24 + 548))(v24) != 0 )
       {
         G4C_862340(v47, G4D_1b9b24c);
-        v17 = (const char *)(*(int (__cdecl **)())(*v26 + 96))();
+        v17 = (const char *)(*(int (__cdecl **)(uint32_t *))(*v26 + 96))(v26);
         G4C_8b7c10(
           (void *)v47,
           v17);
@@ -219345,7 +219345,7 @@ LABEL_29:
 LABEL_25:
     v16 = *(_DWORD *)v24;
     *(_BYTE *)(v24 + 316) = 1;
-    return (*(int (__cdecl **)())(v16 + 132))();
+    return (*(int (__cdecl **)(int, int))(v16 + 132))(v24, 0);
   }
   *(_BYTE *)v13 = 0;
   goto LABEL_17;

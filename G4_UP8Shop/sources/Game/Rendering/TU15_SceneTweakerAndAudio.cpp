@@ -10744,6 +10744,7 @@ LABEL_4:
 // Function: sub_867A90  (binary VA: 0x867a90)
 // Original: sub_867A90
 // ----------------------------------------------------------------------------
+extern "C" int __android_log_print(int, const char *, const char *, ...);
 int sub_867A90(uint32_t *a1, int a2, int **a3)
 {
   int result;
@@ -23960,8 +23961,14 @@ int sub_878870(uint8_t *a1)
   _g4_t_v95 &v95 = *reinterpret_cast<_g4_t_v95 *>(_g4_sf + 148u);
 
   v92 = &a1;
+  v70 = (int)(uintptr_t)a1;
   if ( a1[997] != 0 )
   {
+    v61 = -1;
+    v60 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"InteriorFade";
+    v64 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"SkinnedWheel";
+    v59 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"SkinnedWheelFade";
+    v69 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"L1_----_Al_----_----_----_Dm";
     if ( a1[388] != 0 )
     {
       v62 = "WheelGold";
@@ -23974,16 +23981,28 @@ int sub_878870(uint8_t *a1)
       v57 = "WheelFade";
       v65 = "BodyFade";
     }
-    v1 = G4_VCALL<int>(a1, 168, v44, v45, v46, v47, v49, v57, "SkinnedWheelFade", "InteriorFade", -1, v62, "SkinnedWheel", v65, v67, "L1_----_Al_----_----_----_Dm", a1, v71, v72, v73, *(bool **)v75, v78, v79, v80, v81, v82, v83, v84, v85, v86, v87, v88, v89, v90, v91);
-  }
-  else if ( a1[388] != 0 )
-  {
-    v1 = G4_VCALL<int>(a1, 168, v44, v45, v46, v47, v49, "WheelGold", "SkinnedWheel", "Interior", 1, "WheelFadeGold", "SkinnedWheelFade", "BodyGold", v67, "L1_----_----_----_----_----_----", a1, v71, v72, v73, *(bool **)v75, v78, v79, v80, v81, v82, v83, v84, v85, v86, v87, v88, v89, v90, v91);
   }
   else
   {
-    v1 = G4_VCALL<int>(a1, 168, v44, v45, v46, v47, v49, "Wheel", "SkinnedWheel", "Interior", 1, "WheelFade", "SkinnedWheelFade", "Body", v67, "L1_----_----_----_----_----_----", a1, v71, v72, v73, *(bool **)v75, v78, v79, v80, v81, v82, v83, v84, v85, v86, v87, v88, v89, v90, v91);
+    v61 = 1;
+    v60 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"Interior";
+    v64 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"SkinnedWheelFade";
+    v59 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"SkinnedWheel";
+    v69 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"L1_----_----_----_----_----_----";
+    if ( a1[388] != 0 )
+    {
+      v62 = "WheelFadeGold";
+      v57 = "WheelGold";
+      v65 = "BodyGold";
+    }
+    else
+    {
+      v62 = "WheelFade";
+      v57 = "Wheel";
+      v65 = "Body";
+    }
   }
+  v1 = G4_VCALL<int>(a1, 168);
   v74 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)v1;
   if ( *(uint32_t *)(v70 + 1048) != 0
     && (uint8_t)sub_8ED150(*(uint32_t *)(v70 + 1048)) != 0
@@ -42270,10 +42289,10 @@ int sub_894DC0(float *a1)
     v16 = *(uint32_t *)(*(uint32_t *)(dword_20DDDC0 + 832) + 32);
     v75 = *(void (**)(int *, int, int *))(*(uint32_t *)v16 + 56);
     sub_862340(&v83, *((const char **)a1 + 1223));
-    v75(&v83, v16, &v83);
+    v75((int *)&v82, v16, &v83);
     v17 = strlen(v82);
     g4_std_compat::string_assign((int)(uintptr_t)(a1 + 639), v82, v17);
-    g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy(v66);
+    g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)&v82);
     g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)&v83);
     v18 = *((uint32_t *)a1 + 701);
     a1[906] = 0.0;
@@ -50673,7 +50692,8 @@ uint32_t * sub_8A10E0(int a1)
   _g4_t_v92 &v92 = *reinterpret_cast<_g4_t_v92 *>(_g4_sf + 212u);
 
   v89 = &a1;
-  v48 = (glitch::scene::ISceneNode::Self *)G4_VCALL<int>(a1, 168, v33, v34, v35, v36, v37, v38, v39, v40, v44, v46, v47, v49, v51, v53, v55, v57, v59, v60, v64, v67, v68, a1, v71, v73[0], v73[1], v73[2], v73[3], v74[0], v74[1], v74[2], v74[3], v75[0], v75[1], v75[2], v76, v77[0], v77[1], v77[2], v78, v79, v80, v81, v82, v83, COERCE_FLOAT(LODWORD(v84)), COERCE_FLOAT(LODWORD(v85)), COERCE_FLOAT(LODWORD(v86)), v87, v88);
+  v70 = a1;
+  v48 = (glitch::scene::ISceneNode::Self *)G4_VCALL<int>(a1, 168);
   sub_8A0B10((uint32_t *)(v70 + 1240), v48);
   v1 = *(uint32_t *)(v70 + 1240);
   v54 = -1431655765 * ((*(uint32_t *)(v70 + 1244) - v1) >> 3);
@@ -52987,13 +53007,9 @@ char * sub_8A4A80(char *a1, uint8_t a2)
   v133 = 1;
   v5 = (glitch::scene::ISceneNode::Self *)(*(int (**)(char *))(v4 + 168))(v2);
   glitch::scene::SSetAsShadowCasterTraversal::traverse((glitch::scene::SSetAsShadowCasterTraversal::Self *)&v133, v5);
-  G4_VCALL<void>(v2, 168);
-  sub_866F00();
-  v173 = "collision-mesh";
-  v174 = 0;
-  v172 = v140;
-  sub_520B60(&v141);
-  sub_866F00();
+  sub_866F00((uint32_t *)v140, (uint32_t *)G4_VCALL<int>(v2, 168));
+  sub_520B60((uint32_t *)&v141, (const char **)v140, (int)(uintptr_t)"collision-mesh");
+  sub_866F00((uint32_t *)&v139, (uint32_t *)v141);
   sub_5EDFE0((int)(uintptr_t)(&v141));
   sub_5EDFE0((int)(uintptr_t)(v140));
   if ( v139 != 0 )
@@ -53001,12 +53017,12 @@ char * sub_8A4A80(char *a1, uint8_t a2)
   g4_std::string::assign_str(v116, v138);
   if ( v111 == nullptr )
     goto LABEL_55;
-  sub_866F00();
+  sub_866F00((uint32_t *)&v164, nullptr);
   v6 = *((uint32_t *)v2 + 225);
   *((uint32_t *)v2 + 225) = v164;
   v164 = v6;
   sub_5EDFE0((int)(uintptr_t)(&v164));
-  sub_866F00();
+  sub_866F00((uint32_t *)&v165, nullptr);
   v7 = *((uint32_t *)v2 + 226);
   *((uint32_t *)v2 + 226) = v165;
   v165 = v7;
@@ -53057,11 +53073,8 @@ char * sub_8A4A80(char *a1, uint8_t a2)
         if ( v16 >= 0 && v16 < v10[2] )
           v11 = 48 * v16;
         v95 = *(g4_cxa_guard_t **)(*(uint32_t *)(dword_20D7D50 + v11 + 20) + 4 * v9);
-        sub_866F00();
-        v173 = (const char *)v95;
-        v174 = 0;
-        v172 = v142;
-        sub_520B60(&v143);
+        sub_866F00((uint32_t *)v142, (uint32_t *)v111);
+        sub_520B60((uint32_t *)&v143, (const char **)v142, (int)(uintptr_t)v95);
         *((uint32_t *)v126 + 7) = v143;
         sub_5EDFE0((int)(uintptr_t)(&v143));
         sub_5EDFE0((int)(uintptr_t)(v142));
@@ -53182,11 +53195,8 @@ LABEL_37:
       if ( v28 >= 0 && v28 < v26[2] )
         v27 = 48 * v28;
       v96 = *(g4_cxa_guard_t **)(*(uint32_t *)(dword_20D7D50 + v27 + 40) + 4 * v25++);
-      sub_866F00();
-      v173 = (const char *)v96;
-      v174 = 0;
-      v172 = v144;
-      sub_520B60(&v145);
+      sub_866F00((uint32_t *)v144, (uint32_t *)v111);
+      sub_520B60((uint32_t *)&v145, (const char **)v144, (int)(uintptr_t)v96);
       *((uint32_t *)v130 + 1) = v145;
       sub_5EDFE0((int)(uintptr_t)(&v145));
       sub_5EDFE0((int)(uintptr_t)(v144));
@@ -53396,11 +53406,8 @@ LABEL_71:
   g4_std::string::construct_copy(&v150, &v149);
   g4_std::string::append((int)(uintptr_t)(&v150), "-skin", 5u);
   v97 = (g4_cxa_guard_t *)v150;
-  sub_866F00();
-  v173 = (const char *)v97;
-  v174 = 0;
-  v172 = v151;
-  sub_520B60(&v152);
+  sub_866F00((uint32_t *)v151, (uint32_t *)v111);
+  sub_520B60((uint32_t *)&v152, (const char **)v151, (int)(uintptr_t)v97);
   sub_520270(v2 + 944, v152, v2);
   sub_5EDFE0((int)(uintptr_t)(&v152));
   sub_5EDFE0((int)(uintptr_t)(v151));
@@ -53408,20 +53415,14 @@ LABEL_71:
   if ( (uint8_t)sub_520300(v2 + 944) == 0 || *((uint32_t *)v2 + 238) == 0 )
   {
     v98 = (g4_cxa_guard_t *)v149;
-    sub_866F00();
-    v173 = (const char *)v98;
-    v174 = 0;
-    v172 = v153;
-    sub_520B60(&v154);
+    sub_866F00((uint32_t *)v153, (uint32_t *)v111);
+    sub_520B60((uint32_t *)&v154, (const char **)v153, (int)(uintptr_t)v98);
     sub_520270(v2 + 944, v154, v2);
     sub_5EDFE0((int)(uintptr_t)(&v154));
     sub_5EDFE0((int)(uintptr_t)(v153));
   }
-  sub_866F00();
-  v173 = "shadow-node";
-  v174 = 0;
-  v172 = v155;
-  sub_520B60(&v156);
+  sub_866F00((uint32_t *)v155, (uint32_t *)v111);
+  sub_520B60((uint32_t *)&v156, (const char **)v155, (int)(uintptr_t)"shadow-node");
   sub_520270(v2 + 672, v156, v2);
   sub_5EDFE0((int)(uintptr_t)(&v156));
   sub_5EDFE0((int)(uintptr_t)(v155));
@@ -53431,7 +53432,7 @@ LABEL_71:
     v172 = (char *)((uint8_t *)(&dword_0 + 1));
     if ( v111 != *(char **)(sub_520290(v2 + 672) + 208) )
     {
-      sub_862340();
+      sub_862340((uint32_t *)&v159, "");
       g4_std::basic_string_char_char_traits_char_SA_77cf59::append(
         (std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)&v159,
         "Please verify file: ");
@@ -53444,12 +53445,9 @@ LABEL_71:
         (const char *)&a0[1]);
       g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)&v159);
     }
-    sub_866F00();
-    v173 = "shadow-mesh";
-    v174 = 1;
-    v172 = v157;
-    sub_520B60(&v158);
-    sub_866F00();
+    sub_866F00((uint32_t *)v157, (uint32_t *)v111);
+    sub_520B60((uint32_t *)&v158, (const char **)v157, (int)(uintptr_t)"shadow-mesh");
+    sub_866F00((uint32_t *)&v163, (uint32_t *)v158);
     sub_5EDFE0((int)(uintptr_t)(&v158));
     sub_5EDFE0((int)(uintptr_t)(v157));
     if ( v163 != nullptr )
@@ -53459,7 +53457,7 @@ LABEL_71:
         v172 = nullptr;
       else
         v172 = (char *)((uint8_t *)(&stru_2324 + 6));
-      (*((void (**)(glitch::video::CMaterialRenderer::Self **))v43 + 59))(v163);
+      (*((void (**)(glitch::video::CMaterialRenderer::Self **, int))v43 + 59))(v163, (int)(uintptr_t)v172);
       (*((void (**)(uint32_t *, glitch::video::CMaterialRenderer::Self **))*v163 + 72))(v137, v163);
       if ( G4_VCALL<int>(v137[0], 16) != 0 )
       {
@@ -53505,7 +53503,7 @@ LABEL_71:
   }
   else
   {
-    sub_862340();
+    sub_862340((uint32_t *)&v163, "");
     g4_std::basic_string_char_char_traits_char_SA_77cf59::append(
       (std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)&v163,
       "Please verify file: ");
@@ -53698,7 +53696,48 @@ int sub_8A62D0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, i
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_8A68A0  (binary VA: 0x8a6700)
+// Function: sub_8A6700  (binary VA: 0x8a6700)
+// Original: sub_8A6700
+// ----------------------------------------------------------------------------
+extern "C" void * sub_8A6700(char *a1, uint8_t a2)
+{
+  uint32_t *scene = (uint32_t *)sub_8A4A80(a1, a2);
+  uint32_t *wheels = *(uint32_t **)(a1 + 0x534);
+  uint32_t *tmp1 = nullptr, *res1 = nullptr;
+  sub_866F00((uint32_t *)&tmp1, scene);
+  sub_520B60((uint32_t *)&res1, (const char **)&tmp1, (int)(uintptr_t)"wheel_front-node");
+  wheels[0] = (uint32_t)(uintptr_t)res1;
+  sub_5EDFE0((int)(uintptr_t)&res1);
+  sub_5EDFE0((int)(uintptr_t)&tmp1);
+
+  uint32_t *tmp2 = nullptr, *res2 = nullptr;
+  sub_866F00((uint32_t *)&tmp2, scene);
+  sub_520B60((uint32_t *)&res2, (const char **)&tmp2, (int)(uintptr_t)"wheel_back-node");
+  wheels[23] = (uint32_t)(uintptr_t)res2;
+  sub_5EDFE0((int)(uintptr_t)&res2);
+  sub_5EDFE0((int)(uintptr_t)&tmp2);
+
+  int count = *(int *)(a1 + 0x448);
+  for (int i = 0; i < count; ++i)
+  {
+    uint32_t *arr = *(uint32_t **)(a1 + 0x450);
+    uint32_t *node = *(uint32_t **)((char *)arr + 20 * i + 4);
+    if (node != nullptr && *(uint32_t **)((char *)node + 0xd0) != scene)
+    {
+      uint32_t *childRef = nullptr;
+      sub_866F00((uint32_t *)&childRef, node);
+      G4_VCALL<void>(scene, 0x68, &childRef);
+      sub_5EDFE0((int)(uintptr_t)&childRef);
+    }
+  }
+  reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_8a62d0)((uint32_t)(uintptr_t)a1);
+  if ((*(uint8_t *)(a1 + 0xb0) & 1) != 0)
+    G4_VCALL<void>(a1, 0x1cc);
+  return scene;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_8A68A0  (binary VA: 0x8a68a0)
 // Original: sub_8A68A0
 // ----------------------------------------------------------------------------
 uint32_t * sub_8A68A0(int a1, int a2, int a3)
@@ -53764,13 +53803,14 @@ uint32_t * sub_8A68A0(int a1, int a2, int a3)
   volatile int32_t *v62[2];
   glitch::video::CMaterialRenderer::Self **v63;
   uint32_t *v64;
-  int v65;
-  void **v66;
-  int v67;
+  struct { int v65; void **v66; int v67; } _g4_vec65 = { 0, nullptr, 0 };
+  int &v65 = _g4_vec65.v65;
+  void **&v66 = _g4_vec65.v66;
+  int &v67 = _g4_vec65.v67;
   int v68[3];
   int v69[3];
   int v70[4];
-  char s[4];
+  char s[64];
   int *v72;
 
   v72 = &a1;
@@ -53864,7 +53904,7 @@ uint32_t * sub_8A68A0(int a1, int a2, int a3)
       {
         for ( i = 0; i != v55; ++i )
         {
-          (*(void (**)(glitch::video::CMaterialRenderer::Self ***))(*v62[0] + 24))(&v63);
+          (*(void (**)(glitch::video::CMaterialRenderer::Self ***, volatile int32_t *, int))(*v62[0] + 24))(&v63, v62[0], i);
           *(uint16_t *)(v3 + 432) = glitch::video::CMaterialRenderer::getParameterID(v63[1], "Object_Alpha", 0);
           sub_5ED4F0((glitch::video::CMaterial::Self **)&v63);
         }
@@ -53901,8 +53941,8 @@ uint32_t * sub_8A68A0(int a1, int a2, int a3)
         }
         *(uint32_t *)(v3 + 356) = v32 + 4;
       }
-      (*(void (**)(volatile int32_t **))(*(uint32_t *)v30 + 288))(v62);
-      (*(void (**)(glitch::video::CMaterialRenderer::Self ***))(*v62[0] + 24))(&v63);
+      (*(void (**)(volatile int32_t **, uint32_t))(*(uint32_t *)v30 + 288))(v62, v30);
+      (*(void (**)(glitch::video::CMaterialRenderer::Self ***, volatile int32_t *, int))(*v62[0] + 24))(&v63, v62[0], 0);
       ParameterID = glitch::video::CMaterialRenderer::getParameterID(v63[1], "Object_Alpha", 0);
       v34 = *(uint16_t **)(v3 + 424);
       v35 = v34 == *(uint16_t **)(v3 + 428);
