@@ -38046,7 +38046,7 @@ g4_m128_lane<float>(v17, 0) = (float)(v14 * v14) + (float)(v15 * v15);
     v33[0] = v29;
     v33[2] =g4_m128_lane<float>(v9, 0);
     v33[3] =g4_m128_lane<float>(v10, 0);
-    g4_std::partition_vector3d_float_util_SLin_52f405(
+    int v_mid1 = g4_std::partition_vector3d_float_util_SLin_52f405(
       (int)(uintptr_t)(a1),
       a2,
       v33);
@@ -38054,12 +38054,12 @@ g4_m128_lane<float>(v17, 0) = (float)(v14 * v14) + (float)(v15 * v15);
     *(float *)&v32[1] = v28;
     v32[2] =g4_m128_lane<int32_t>(v9, 0);
     v32[3] =g4_m128_lane<int32_t>(v10, 0);
-    sub_5DB890(v32, a4);
+    sub_5DB890(a1, v_mid1, (float *)v32, a4);
     v31[0] =g4_m128_lane<float>(v9, 0);
     v31[1] =g4_m128_lane<float>(v10, 0);
     v31[2] = v27;
     v31[3] = v24;
-    g4_std::partition_vector3d_float_util_SLin_52f405(
+    int v_mid2 = g4_std::partition_vector3d_float_util_SLin_52f405(
       (int)(uintptr_t)(a1),
       a2,
       v31);
@@ -38067,7 +38067,7 @@ g4_m128_lane<float>(v17, 0) = (float)(v14 * v14) + (float)(v15 * v15);
     v30[0] =g4_m128_lane<int32_t>(v9, 0);
     *(float *)&v30[2] = v27;
     *(float *)&v30[3] = v24;
-    return (float *)sub_5DB890(v30, a4);
+    return (float *)sub_5DB890(a1, v_mid2, (float *)v30, a4);
   }
   return result;
 }

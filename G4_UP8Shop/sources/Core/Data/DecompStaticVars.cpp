@@ -1797,8 +1797,13 @@ uintptr_t hkpExtendedMeshShape::_getNumChildShapesInShapesSubpart = 0;
 uintptr_t hkpExtendedMeshShape::_getNumChildShapesInTrianglesSubpart = 0;
 // [relocated -> GlobalSymbols @ 0x209ec20 (_ZN24hkpGenericConstraintData7MembersE)] uintptr_t hkpGenericConstraintData::Members = 0;
 uintptr_t hkpGsk::GetClosesetPointInput = 0;
-uintptr_t hkpGskBaseAgent::staticGetClosestPoints = 0;
-uintptr_t hkpGskBaseAgent::staticGetPenetrations = 0;
+extern "C" int32_t g4r_16bfd40(int32_t, int32_t *, int32_t, uint32_t *);
+static int g4_hkpGskBaseAgent_staticGetClosestPoints(int *a1, int *a2, int a3, int a4) {
+  alignas(16) uint8_t dummyAgent[64] = {};
+  return hkpGskBaseAgent::getClosestPoints((int)(uintptr_t)dummyAgent, a1, a2, a3, a4);
+}
+uintptr_t hkpGskBaseAgent::staticGetClosestPoints = reinterpret_cast<uintptr_t>(&g4_hkpGskBaseAgent_staticGetClosestPoints);
+uintptr_t hkpGskBaseAgent::staticGetPenetrations = reinterpret_cast<uintptr_t>(&g4r_16bfd40);
 uintptr_t hkpGunProjectile::_destroyBody = 0;
 // [relocated -> GlobalSymbols @ 0x2137640 (_ZN29hkpInactiveContactPointViewer5s_tagE)] uintptr_t hkpInactiveContactPointViewer::s_tag = 0;
 // [relocated -> GlobalSymbols @ 0x2137630 (_ZN28hkpInconsistentWindingViewer5m_tagE)] uintptr_t hkpInconsistentWindingViewer::m_tag = 0;
