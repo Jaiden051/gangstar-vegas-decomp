@@ -1011,7 +1011,7 @@ int hkpAabbPhantom::castRay(uint32_t *a1, int a2, hkVector4f::Self *a3)
         v48 = v31;
         v49 = v31;
         v52 = *v11;
-        (*(void (**)(char *))(*(uint32_t *)v12 + 28))(&v41);
+        (*(void (**)(char *, int, float *, hkVector4f::Self *))(*(uint32_t *)v12 + 28))(&v41, v12, &v42, v38);
         if ( v41 != 0 )
           *((uint32_t *)v38 + 17) = (uint32_t)(uintptr_t)(*v11);
       }
@@ -1256,7 +1256,7 @@ g4_m128_raw(v19) = *(unsigned int *)v5;
     do
     {
       v26 = *(uint32_t **)(v36[48] + 4 * v24);
-      (*(void (**)(char *))(*(uint32_t *)v35 + 24))(&v38);
+      (*(void (**)(char *, uint32_t, uint32_t *, uint32_t *))(*(uint32_t *)v35 + 24))(&v38, v35, v37, v26);
       if ( *v26 != 0 && v26 != v37 && v38 != 0 )
         (*(void (**)(uint32_t *, uint32_t *, int64_t *, int, int))(v33
                                                                      + 20

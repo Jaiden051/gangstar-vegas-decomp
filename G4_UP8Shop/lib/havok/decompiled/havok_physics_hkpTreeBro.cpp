@@ -945,6 +945,14 @@ void hkpTreeBroadPhase::Construct(hkpTreeBroadPhase::Self *self, hkpBroadPhase::
   int v8;
 
   hkpBroadPhase::Construct((int)(uintptr_t)(self), 2, 224, 7);
+  // x86 0x1708100: initialize hkpBroadPhase base fields (Construct is an empty stub)
+  *((uint32_t *)self + 1) = 0xFFFF0001u;
+  *((uint16_t *)self + 4) = 2;
+  *((uint16_t *)self + 5) = 224;
+  *((uint32_t *)self + 3) = 7;
+  *((uint32_t *)self + 4) = 0xFFFFFFF1u;
+  *((uint16_t *)self + 12) = 0x8000u;
+  *((uint32_t *)self + 7) = 0;
   *((uint32_t *)self + 48) = 0;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A0C88);
   *((uint32_t *)self + 49) = 0;
@@ -6252,6 +6260,14 @@ void hkpTreeBroadPhase32::Construct(hkpTreeBroadPhase32::Self *self, hkpBroadPha
   int v8;
 
   hkpBroadPhase::Construct((int)(uintptr_t)(self), 3, 224, 0);
+  // x86 0x1708100: initialize hkpBroadPhase base fields (Construct is an empty stub)
+  *((uint32_t *)self + 1) = 0xFFFF0001u;
+  *((uint16_t *)self + 4) = 3;
+  *((uint16_t *)self + 5) = 224;
+  *((uint32_t *)self + 3) = 0;
+  *((uint32_t *)self + 4) = 0xFFFFFFF1u;
+  *((uint16_t *)self + 12) = 0x8000u;
+  *((uint32_t *)self + 7) = 0;
   *((uint32_t *)self + 48) = 0;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A1028);
   *((uint32_t *)self + 49) = 0;

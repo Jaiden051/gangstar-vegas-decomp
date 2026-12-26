@@ -5153,6 +5153,15 @@ void hkp3AxisSweep::Construct(hkp3AxisSweep::Self *self, const hkVector4f::Self 
   v57 = a2;
   v60 = a3;
   hkpBroadPhase::Construct(self, 0, 224, 4123);
+  // hkpBroadPhase::Construct (x86 0x1708100) is currently an empty stub in DecompForwardDecls.h;
+  // initialize base fields here so m_criticalSection (+28) isn't uninitialized heap garbage.
+  *((uint32_t *)v4 + 1) = 0xFFFF0001u;
+  *((uint16_t *)v4 + 4) = 0;
+  *((uint16_t *)v4 + 5) = 224;
+  *((uint32_t *)v4 + 3) = 4123;
+  *((uint32_t *)v4 + 4) = 0xFFFFFFF1u;
+  *((uint16_t *)v4 + 12) = 0x8000u;
+  *((uint32_t *)v4 + 7) = 0;
   *((uint32_t *)v4 + 40) = 0;
   *(uint32_t *)v4 = ((uint32_t)(uintptr_t)&off_209A108);
   *((uint32_t *)v4 + 41) = 0;

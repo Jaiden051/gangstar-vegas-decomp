@@ -105,7 +105,7 @@ int hkpSimulation::stepDeltaTime(hkpSimulation::Self *self, hkpWorld::Self *a2)
   if ( v2 <= 1 )
   {
     v4 = a2;
-    G4_VCALL<void>(self, 24);
+    G4_VCALL<void>(self, 24, a2);
     v2 = *((uint32_t *)self + 10);
   }
   if ( (v2 & 0xFFFFFFFD) == 0 )
