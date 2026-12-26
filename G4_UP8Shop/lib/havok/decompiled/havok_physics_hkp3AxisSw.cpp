@@ -1674,7 +1674,7 @@ LABEL_55:
       for ( j = v195[3]; ; j = v195[3] )
       {
         v182 = v120;
-        v123 = ((long double (*)(int, int, int))*(uint32_t *)(*(uint32_t *)v121 + 8))(v121, j, v119);
+        v123 = ((float (*)(int, int, int))*(uint32_t *)(*(uint32_t *)v121 + 8))(v121, j, v119);
         v120 = v182;
         v183 = v123;
         v121 += a4;
@@ -1692,7 +1692,7 @@ LABEL_55:
       for ( k = v195[7]; ; k = v195[7] )
       {
         v180 = v115;
-        v118 = ((long double (*)(int, int, int))*(uint32_t *)(*(uint32_t *)v116 + 8))(v116, k, v114);
+        v118 = ((float (*)(int, int, int))*(uint32_t *)(*(uint32_t *)v116 + 8))(v116, k, v114);
         v115 = v180;
         v181 = v118;
         v116 += a4;
@@ -1710,7 +1710,7 @@ LABEL_55:
       for ( m = v195[11]; ; m = v195[11] )
       {
         v178 = v110;
-        v113 = ((long double (*)(int, int, int))*(uint32_t *)(*(uint32_t *)v111 + 8))(v111, m, v109);
+        v113 = ((float (*)(int, int, int))*(uint32_t *)(*(uint32_t *)v111 + 8))(v111, m, v109);
         v110 = v178;
         v179 = v113;
         v111 += a4;
@@ -1728,7 +1728,7 @@ LABEL_55:
       for ( n = v195[15]; ; n = v195[15] )
       {
         v176 = v105;
-        v108 = ((long double (*)(int, int, int))*(uint32_t *)(*(uint32_t *)v106 + 8))(v106, n, v104);
+        v108 = ((float (*)(int, int, int))*(uint32_t *)(*(uint32_t *)v106 + 8))(v106, n, v104);
         v105 = v176;
         v177 = v108;
         v106 += a4;
@@ -6691,7 +6691,123 @@ LABEL_14:
 }
 
 // ----------------------------------------------------------------------------
-// Function: hkp3AxisSweep::checkConsistency  (binary VA: 0x16afeb0)
+// Function: hkp3AxisSweep::removeObject  (binary VA: 0x16afeb0)
+// Original: hkp3AxisSweep::removeObject(hkpBroadPhaseHandle*, hkArray<hkpBroadPhaseHandlePair>&)
+// ----------------------------------------------------------------------------
+extern "C" void g4_hkp3AxisSweep_removeObject(uint8_t *self, uint32_t *handle, hkMemoryAllocator::Self *pairsOut)
+{
+  uint32_t numNodes = *(uint32_t *)(self + 0xa4);
+  uint32_t nodeIdx = *handle;
+  uint8_t *nodesBase = *(uint8_t **)(self + 0xa0);
+  uint8_t *node = nodesBase + 16 * nodeIdx;
+
+  uint32_t bufBytes = 4u * ((numNodes >> 5) + 8u);
+  unsigned int *bitfield = (unsigned int *)(*(int (**)(uint32_t *, uint32_t *))(hkContainerTempAllocator::s_alloc[0] + 16))(
+    (uint32_t *)(hkContainerTempAllocator::s_alloc), &bufBytes);
+  int numWords = (int)bufBytes / 4;
+
+  uint16_t minXIdx = *(uint16_t *)(node + 8);
+  uint8_t *axisX = *(uint8_t **)(self + 0xac);
+  uint16_t minXVal = *(uint16_t *)(axisX + 4 * minXIdx);
+
+  hkp3AxisSweep::setBitsBasedOnXInterval(
+    (uint32_t *)self, (int)numNodes, (int)minXVal, (int)(uintptr_t)node, (int16_t)nodeIdx, (int)(uintptr_t)bitfield);
+  hkp3AxisSweep::querySingleAabbRemoveObject(
+    (uint32_t *)self, (int)(uintptr_t)handle, (int16_t)nodeIdx, bitfield, (uint32_t *)node, pairsOut);
+
+  if ( numWords > 0 )
+  {
+    (*(void (**)(uint32_t *, unsigned int *, int))(hkContainerTempAllocator::s_alloc[0] + 20))(
+      (uint32_t *)(hkContainerTempAllocator::s_alloc), bitfield, 4 * numWords);
+  }
+
+  nodesBase = *(uint8_t **)(self + 0xa0);
+  hkp3AxisSweep::hkpBpAxis::remove((hkp3AxisSweep::hkpBpAxis::Self *)(self + 0xac), *(uint16_t *)(node + 8), *(uint16_t *)(node + 10));
+  hkp3AxisSweep::hkpBpAxis::remove((hkp3AxisSweep::hkpBpAxis::Self *)(self + 0xb8), *(uint16_t *)(node + 0), *(uint16_t *)(node + 4));
+  hkp3AxisSweep::hkpBpAxis::remove((hkp3AxisSweep::hkpBpAxis::Self *)(self + 0xc4), *(uint16_t *)(node + 2), *(uint16_t *)(node + 6));
+  hkp3AxisSweep::updateNodesAfterDelete((int)(uintptr_t)self, (int)(uintptr_t)nodesBase, (int)numNodes, (uint16_t *)node);
+
+  uint32_t lastIdx = numNodes - 1;
+  if ( nodeIdx < lastIdx )
+  {
+    uint8_t *lastNode = *(uint8_t **)(self + 0xa0) + 16 * lastIdx;
+    *(uint32_t *)(node + 0) = *(uint32_t *)(lastNode + 0);
+    *(uint32_t *)(node + 4) = *(uint32_t *)(lastNode + 4);
+    *(uint32_t *)(node + 8) = *(uint32_t *)(lastNode + 8);
+    *(uint32_t *)(node + 12) = *(uint32_t *)(lastNode + 12);
+
+    uint8_t *ax0 = *(uint8_t **)(self + 0xac);
+    *(uint16_t *)(ax0 + 4 * *(uint16_t *)(node + 8) + 2) = (uint16_t)nodeIdx;
+    *(uint16_t *)(ax0 + 4 * *(uint16_t *)(node + 10) + 2) = (uint16_t)nodeIdx;
+
+    uint32_t h = *(uint32_t *)(node + 12);
+    if ( (h & 1) != 0 )
+    {
+      uint8_t *markers = *(uint8_t **)(self + 0xd8);
+      *(uint16_t *)(markers + (h & ~1u)) = (uint16_t)nodeIdx;
+    }
+    else
+    {
+      uint8_t *ax1 = *(uint8_t **)(self + 0xb8);
+      *(uint16_t *)(ax1 + 4 * *(uint16_t *)(node + 0) + 2) = (uint16_t)nodeIdx;
+      *(uint16_t *)(ax1 + 4 * *(uint16_t *)(node + 4) + 2) = (uint16_t)nodeIdx;
+      uint8_t *ax2 = *(uint8_t **)(self + 0xc4);
+      *(uint16_t *)(ax2 + 4 * *(uint16_t *)(node + 2) + 2) = (uint16_t)nodeIdx;
+      *(uint16_t *)(ax2 + 4 * *(uint16_t *)(node + 6) + 2) = (uint16_t)nodeIdx;
+      *(uint32_t *)(uintptr_t)h = nodeIdx;
+    }
+
+    if ( *(uint32_t *)(self + 0xd0) != 0 && (*(uint32_t *)(node + 12) & 1) == 0 )
+    {
+      int shift = 16 - *(int *)(self + 0xd4);
+      uint16_t minX = *(uint16_t *)(node + 8);
+      uint8_t *ax = *(uint8_t **)(self + 0xac);
+      int startM = (int)*(uint16_t *)(ax + 4 * minX) >> shift;
+      if ( startM > 0 )
+      {
+        uint8_t *mEntry = *(uint8_t **)(self + 0xd8) + 16 * (startM - 1);
+        uint16_t mNodeIdx = *(uint16_t *)mEntry;
+        uint8_t *mNode = *(uint8_t **)(self + 0xa0) + 16 * mNodeIdx;
+        if ( minX < *(uint16_t *)(mNode + 10) )
+          startM--;
+      }
+      int endM = (int)*(uint16_t *)(ax + 4 * *(uint16_t *)(node + 10)) >> shift;
+      for ( int m = startM; m < endM; ++m )
+      {
+        uint8_t *mEntry = *(uint8_t **)(self + 0xd8) + 16 * m;
+        int cnt = *(int *)(mEntry + 8);
+        uint16_t *arr = *(uint16_t **)(mEntry + 4);
+        for ( int k = 0; k < cnt; ++k )
+        {
+          if ( arr[k] == (uint16_t)lastIdx )
+          {
+            arr[k] = (uint16_t)nodeIdx;
+            break;
+          }
+        }
+      }
+    }
+    hkp3AxisSweep::fixDeterministicOrderAfterNodeIdWasDecreased((hkp3AxisSweep::Self *)self, nodeIdx);
+  }
+  *(uint32_t *)(self + 0xa4) = lastIdx;
+}
+
+// ----------------------------------------------------------------------------
+// Function: hkp3AxisSweep::removeObjectBatch  (binary VA: 0x16ae280)
+// Original: hkp3AxisSweep::removeObjectBatch(hkArrayBase<hkpBroadPhaseHandle*> const&, hkArray<hkpBroadPhaseHandlePair>&)
+// ----------------------------------------------------------------------------
+extern "C" void g4_hkp3AxisSweep_removeObjectBatch(uint8_t *self, uint32_t *handlesArray, hkMemoryAllocator::Self *pairsOut)
+{
+  uint32_t **data = *(uint32_t ***)handlesArray;
+  int count = *(int *)(handlesArray + 1);
+  for ( int i = 0; i < count; ++i )
+  {
+    g4_hkp3AxisSweep_removeObject(self, data[i], pairsOut);
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Function: hkp3AxisSweep::checkConsistency  (binary VA: 0x16b0310)
 // Original: hkp3AxisSweep::checkConsistency
 // ----------------------------------------------------------------------------
 void hkp3AxisSweep::checkConsistency()

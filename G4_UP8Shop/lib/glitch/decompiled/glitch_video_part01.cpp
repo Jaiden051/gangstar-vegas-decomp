@@ -4067,6 +4067,10 @@ int glitch::video::detail::getStrides(glitch::video::detail::Self *self, uint32_
   result = 0;
   if ( self != nullptr )
   {
+    uint32_t vs_mask = *(uint32_t *)(*a2 + 4);
+    v2 &= vs_mask;
+    if ( v2 == 0 )
+      return 0;
     v4 = *a2 + 20;
     v5 = 0;
     do
@@ -4110,6 +4114,10 @@ glitch::video::CVertexStreams::Self ** glitch::video::detail::assignBuffer(int *
   v6 = a4;
   if ( a4 != 0 )
   {
+    uint32_t vs_mask = *((uint32_t *)*a5 + 1);
+    v6 &= vs_mask;
+    if ( v6 == 0 )
+      return result;
     v7 = (int)(uintptr_t)(*a5) + 20;
     do
     {

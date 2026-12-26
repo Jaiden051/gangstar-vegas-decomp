@@ -840,7 +840,7 @@ extern "C" {
   void g4_relfn_10308(void) __asm__("_ZN13hkp3AxisSweep15shiftAllObjectsEiiiPN17hkMemoryAllocator4SelfE");
   void g4_relfn_10309(void) __asm__("_ZN13hkp3AxisSweep15shiftBroadPhaseEiP6__m128Pfi");
   void g4_relfn_1031(void) __asm__("_Z10sub_6530C0v");
-  void g4_relfn_10310(void) __asm__("_ZN13hkp3AxisSweep16checkConsistencyEv");
+  void g4_relfn_10310(void) __asm__("g4_hkp3AxisSweep_removeObject");
   void g4_relfn_10311(void) __asm__("_ZN13hkp3AxisSweep16checkDeterminismEv");
   void g4_relfn_10312(void) __asm__("_ZN13hkp3AxisSweep16getAabbCacheSizeEPNS_4SelfE");
   void g4_relfn_10313(void) __asm__("_ZN13hkp3AxisSweep17Destroy_ea16a7580EPNS_4SelfE");
@@ -851,7 +851,7 @@ extern "C" {
   void g4_relfn_10318(void) __asm__("_ZN13hkp3AxisSweep22set32BitOffsetAndScaleEPNS_4SelfEPKN10hkVector4f4SelfES5_S5_");
   void g4_relfn_10319(void) __asm__("_ZN13hkp3AxisSweep28querySingleAabbWithCollectorEiPji");
   void g4_relfn_1032(void) __asm__("_Z10sub_6530D0Pj");
-  void g4_relfn_10320(void) __asm__("_ZN13hkp3AxisSweep31updateNodesAfterBatchTailInsertEijisPt");
+  void g4_relfn_10320(void) __asm__("g4_hkp3AxisSweep_removeObjectBatch");
   void g4_relfn_10321(void) __asm__("_ZN13hkp3AxisSweep7DestroyEPNS_4SelfE");
   void g4_relfn_10322(void) __asm__("_ZN13hkp3AxisSweep7castRayEiPfii");
   void g4_relfn_10323(void) __asm__("_ZN13hkp3AxisSweep7getAabbEPNS_4SelfEPK19hkpBroadPhaseHandlePN6hkAabb4SelfE");
