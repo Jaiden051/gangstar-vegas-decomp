@@ -205,29 +205,18 @@ void (**grapher::ActorCompareBool::ActorCompareBool(
 // Function: grapher::ActorCompareBool::Event  (binary VA: 0x13a1880)
 // Original: grapher::ActorCompareBool::Event
 // ----------------------------------------------------------------------------
-void grapher::ActorCompareBool::Event(int a1, int a2, int a3, grapher::ActorCompareBool::Self *self, int a5, grapher::ActorContext::Self *a6)
+void grapher::ActorCompareBool::Event(grapher::ActorCompareBool::Self *self, int a5, grapher::ActorContext::Self *a6)
 {
   grapher::ActorVariable::Self *Variable;
   char v7; // bp
   grapher::ActorVariable::Self *v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
 
   if ( a5 == 0 )
   {
     Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(self, 0);
-    v7 = sub_837730((int)(uintptr_t)(self), Variable, a6, v9, v11, v13, v15, a1, a3, a2);
+    v7 = sub_837730((int)(uintptr_t)(self), Variable, a6, 0, 0, 0, 0, 0, 0, 0);
     v8 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(self, 1);
-    if ( v7 == (uint8_t)sub_837730((int)(uintptr_t)(self), v8, a6, v10, v12, v14, v16, v17, v18, v19) )
+    if ( v7 == (uint8_t)sub_837730((int)(uintptr_t)(self), v8, a6, 0, 0, 0, 0, 0, 0, 0) )
       grapher::ActorBase::FireEvent(self, 1, a6);
     else
       grapher::ActorBase::FireEvent(self, 2, a6);

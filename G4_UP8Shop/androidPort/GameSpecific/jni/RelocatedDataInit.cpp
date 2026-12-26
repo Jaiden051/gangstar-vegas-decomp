@@ -4941,7 +4941,7 @@ extern "C" {
   void g4_relfn_13966(void) __asm__("_ZN3glf3io29FilePosix19GetMapSizeAlignmentEv");
   void g4_relfn_13967(void) __asm__("_ZN3glf3io29FilePosix19IsClosedTemporarilyEPNS1_4SelfE");
   void g4_relfn_13968(void) __asm__("_ZN3glf3io29FilePosix21GetMapOffsetAlignmentEv");
-  void g4_relfn_13969(void) __asm__("_ZN3glf3io29FilePosix23ReopenClosedTemporarilyEiPNS1_4SelfE");
+  void g4_relfn_13969(void) __asm__("_ZN3glf3io29FilePosix23ReopenClosedTemporarilyEPNS1_4SelfE");
   void g4_relfn_1397(void) __asm__("_Z10sub_6845A0Pji");
   void g4_relfn_13970(void) __asm__("_ZN3glf3io29FilePosix4MapVEPNS1_4SelfElij");
   void g4_relfn_13971(void) __asm__("_ZN3glf3io29FilePosix4OpenEPNS0_4File4SelfEPci");
@@ -9552,7 +9552,7 @@ extern "C" {
   void g4_relfn_180(void) __asm__("_Z10sub_5425A0iiiii");
   void g4_relfn_1800(void) __asm__("_Z10sub_6B1E30PN17hkMemoryAllocator4SelfE");
   void g4_relfn_18000(void) __asm__("_ZN6glitch7collada20CAnimationDictionary18getAnimationClipIDEPNS1_4SelfEPKc");
-  void g4_relfn_18001(void) __asm__("_ZN6glitch7collada20CCameraFreeSceneNode19recalculateMatricesEPNS1_4SelfEiiifiiif");
+  void g4_relfn_18001(void) __asm__("_ZN6glitch7collada20CCameraFreeSceneNode19recalculateMatricesEPNS1_4SelfE");
   void g4_relfn_18002(void) __asm__("_ZN6glitch7collada20CCameraFreeSceneNode7getTypeEv");
   void g4_relfn_18003(void) __asm__("_ZN6glitch7collada20CDynamicAnimationSet10getChannelEPKNS1_4SelfEj");
   void g4_relfn_18004(void) __asm__("_ZN6glitch7collada20CDynamicAnimationSet12remAnimationEPji");
@@ -11510,7 +11510,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_19716(void) __asm__("_ZN7grapher15ActorSetterBool7DestroyEPNS0_4SelfE");
   void g4_relfn_19717(void) __asm__("_ZN7grapher16ActorCompareBool17Destroy_ea139feb0EPNS0_4SelfE");
   void g4_relfn_19718(void) __asm__("_ZN7grapher16ActorCompareBool4InitEPNS0_4SelfE");
-  void g4_relfn_19719(void) __asm__("_ZN7grapher16ActorCompareBool5EventEiiiPNS0_4SelfEiPNS_12ActorContext4SelfE");
+  void g4_relfn_19719(void) __asm__("_ZN7grapher16ActorCompareBool5EventEPNS0_4SelfEiPNS_12ActorContext4SelfE");
   void g4_relfn_1972(void) __asm__("_Z10sub_6BBE10PjS_S_");
   void g4_relfn_19720(void) __asm__("_ZN7grapher16ActorCompareBool7DestroyEPNS0_4SelfE");
   void g4_relfn_19721(void) __asm__("_ZN7grapher16ActorDivideFloat17Destroy_ea13a7400EPNS0_4SelfE");

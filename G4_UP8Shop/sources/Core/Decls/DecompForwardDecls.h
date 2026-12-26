@@ -24944,7 +24944,7 @@ namespace glf {
       void Destroy(glf::io2::FilePosix::Self *self);
       void Destroy_eacc0930(glf::io2::FilePosix::Self *self);
       int OpenFileDesc(int a1, char *file, char a3);
-      void ReopenClosedTemporarily(int a1, glf::io2::FilePosix::Self *self);
+      void ReopenClosedTemporarily(glf::io2::FilePosix::Self *self);
       int Open(glf::io2::File::Self *a1, char *s, int a3);
       glf::io2::Device::Self * CheckLastError(glf::io2::FilePosix::Self *self, char *a2);
     } // namespace FilePosix
@@ -33209,7 +33209,7 @@ namespace grapher {
     void Destroy(grapher::ActorCompareBool::Self *self);
     void Destroy_ea139feb0(grapher::ActorCompareBool::Self *self);
     int Init(grapher::ActorCompareBool::Self *self);
-    void Event(int a1, int a2, int a3, grapher::ActorCompareBool::Self *self, int a5, grapher::ActorContext::Self *a6);
+    void Event(grapher::ActorCompareBool::Self *self, int a5, grapher::ActorContext::Self *a6);
   } // namespace ActorCompareBool
   namespace ActorCompareFloat {
     void Destroy(grapher::ActorCompareFloat::Self *self);
@@ -105377,7 +105377,7 @@ namespace glitch { namespace collada {
     int onRegisterSceneNodeCompileInternal(Self *self);
   }
   namespace CCameraFreeSceneNode {
-    int recalculateMatrices(Self *self, int a2, int a3, int a4, float a5, int a6, int a7, int a8, float a9);
+    int recalculateMatrices(Self *self);
   }
   namespace CCoronasSceneNode {
     void Destroy(Self *self);

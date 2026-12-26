@@ -21072,15 +21072,7 @@ LABEL_4:
 // Demangled: glitch::collada::CCameraFreeSceneNode::recalculateMatrices(void)
 // ============================================================================
 int glitch::collada::CCameraFreeSceneNode::recalculateMatrices(
-        glitch::collada::CCameraFreeSceneNode::Self *self,
-        int a2,
-        int a3,
-        int a4,
-        float a5,
-        int a6,
-        int a7,
-        int a8,
-        float a9)
+        glitch::collada::CCameraFreeSceneNode::Self *self)
 {
   float *v10;
   bool v11;
@@ -21096,45 +21088,21 @@ int glitch::collada::CCameraFreeSceneNode::recalculateMatrices(
   float v21; // xmm0_4
   float *v22;
   float *v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  int v36;
   float thisa;
   float v38;
   float v39;
+  const float *cfg = *((const float **)self + 216);
+  float vx = cfg[6]; // offset 0x18
+  float vy = cfg[7]; // offset 0x1c
+  float vz = cfg[8]; // offset 0x20
 
-  v10 = (float *)(*(int (**)(glitch::collada::CCameraFreeSceneNode::Self *, int, int, int, uint32_t, int, int, int, uint32_t, int, int, int, uint32_t, int, int, int))(*(uint32_t *)self + 72))(
-                   self,
-                   v25,
-                   v26,
-                   v27,
-                   *(uint32_t *)(*((uint32_t *)self + 216) + 28),
-                   v28,
-                   v29,
-                   v30,
-                   *(uint32_t *)(*((uint32_t *)self + 216) + 24),
-                   v31,
-                   v32,
-                   v33,
-                   *(uint32_t *)(*((uint32_t *)self + 216) + 32),
-                   v34,
-                   v35,
-                   v36);
+  v10 = (float *)(*(int (**)(glitch::collada::CCameraFreeSceneNode::Self *))(*(uint32_t *)self + 72))(self);
   v11 = (*((uint8_t *)self + 245) & 8) == 0;
-  *((float *)self + 70) = (float)((float)(v10[4] * *(float *)&self) + (float)(*v10 * a5)) + (float)(v10[8] * a9);
-  *((float *)self + 71) = (float)((float)(v10[5] * *(float *)&self) + (float)(v10[1] * a5)) + (float)(v10[9] * a9);
-  v12 = *(float *)&self * v10[6];
-  v13 = a5 * v10[2];
-  v14 = a9 * v10[10];
+  *((float *)self + 70) = (float)((float)(v10[4] * vy) + (float)(*v10 * vx)) + (float)(v10[8] * vz);
+  *((float *)self + 71) = (float)((float)(v10[5] * vy) + (float)(v10[1] * vx)) + (float)(v10[9] * vz);
+  v12 = vy * v10[6];
+  v13 = vx * v10[2];
+  v14 = vz * v10[10];
   v15 = *(uint32_t *)self;
   *((float *)self + 72) = (float)(v12 + v13) + v14;
   if ( v11 )

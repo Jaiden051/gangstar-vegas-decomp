@@ -16,4 +16,4 @@
 // [0x13a1540] (173 bytes) grapher::ActorCompareBool::ActorCompareBool(unsigned int)
 // void (**grapher::ActorCompareBool::ActorCompareBool( grapher::ActorCompareBool *this, unsigned int a2))(grapher::ActorCompareBool *__hidden this);
 // [0x13a1880] (189 bytes) grapher::ActorCompareBool::Event(int,grapher::ActorContext *)
-// void grapher::ActorCompareBool::Event( int a1, int a2, int a3, grapher::ActorCompareBool *this, int a5, grapher::ActorContext *a6);
+// void grapher::ActorCompareBool::Event(grapher::ActorCompareBool *this, int a5, grapher::ActorContext *a6);

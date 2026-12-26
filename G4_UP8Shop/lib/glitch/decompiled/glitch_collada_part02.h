@@ -724,7 +724,7 @@
 // [0xd43230] (465 bytes) glitch::collada::CBillboardSceneNode::computeBoundingBox(void)
 // int glitch::collada::CBillboardSceneNode::computeBoundingBox(glitch::collada::CBillboardSceneNode *this);
 // [0xd43610] (553 bytes) glitch::collada::CCameraFreeSceneNode::recalculateMatrices(void)
-// int glitch::collada::CCameraFreeSceneNode::recalculateMatrices( glitch::collada::CCameraFreeSceneNode *this, int a2, int a3, int a4, float a5, int a6, int a7, int a8, float a9);
+// int glitch::collada::CCameraFreeSceneNode::recalculateMatrices(glitch::collada::CCameraFreeSceneNode *this);
 // [0xd43840] (258 bytes) glitch::collada::animation_track::CTextureTransformEx::getAddedValue(void const*,float const*,int,void *)const
 // void glitch::collada::animation_track::CTextureTransformEx::getAddedValue( glitch::collada::animation_track::CTextureTransformEx *this, float *a2, const float *a3, int a4, float *a5);
 // [0xd43950] (434 bytes) glitch::collada::animation_track::CTextureTransformEx::applyValue(void const*,void *,glitch::collada::animation_track::CApplicatorInfo *)const
