@@ -15,14 +15,14 @@
 window.STATUS = {
   title: "Gangstar Vegas Decomp",
   subtitle: "Decompiled libGangstar4.so (v1.8.2f) running natively on Android (armeabi-v7a)",
-  updated: "2026-12-20",
+  updated: "2026-12-26",
   device: "Sony Xperia 1 III (Android 17)",
   repo: "https://github.com/Jaiden051/gangstar-vegas-decomp",
 
   // One-line headline shown in the big Metro tile at the top.
   headline: {
     phase: "Phase 3: On-device bring-up (3D gameplay & audio)",
-    summary: "Vox audio playback and MPC8 SV8 music streaming now work cleanly on hardware through OpenSL ES alongside textured, dynamically lit 3D geometry, HUD, world map, and Video Poker. Next up: fixing player/camera spawn position, resolving the white skybox, and auditing gameplay SFX/radio."
+    summary: "Mission 1 now boots into live 3D Las Vegas gameplay with Jason Malone, Fremont Street canopy, textured night skyline, neon signs, and full gameplay HUD running 20+ seconds with zero crashes! Next up: fixing Jason's A-pose / animation playback, ground mesh streaming, the 10s HUD/FBO tiling glitch, and the intermittent sub_867A90 CMaterial::Destroy crash."
   },
 
   // Quick-fact Metro tiles under the headline.
@@ -39,13 +39,13 @@ window.STATUS = {
   // Update "percent" (0-100) as each subsystem is verified on hardware.
   subsystems: [
     { name: "Startup & loading",       percent: 100, note: "All 32 loading steps, OBB mount, CRM/XML" },
-    { name: "Physics (Havok)",         percent: 90,  note: "Tagfile load, world, shapes, stepping verified" },
+    { name: "Physics (Havok)",         percent: 95,  note: "Tagfile load, world, 3-axis sweep add/remove, convex GSK penetrations/closestPoints, vehicles, and stepping verified" },
     { name: "Profile & save data",     percent: 85,  note: "Local save/load and age gate persistence work; Gaia sync stubbed" },
     { name: "Main loop & timing",      percent: 90,  note: "Stable 30 FPS in menus and gameplay loop" },
-    { name: "Renderer (Glitch/GLES2)", percent: 80,  note: "Textured, dynamically lit 3D meshes render with valid GLES2 shaders, VBOs, fog, and camera; fixing white skybox" },
+    { name: "Renderer (Glitch/GLES2)", percent: 85,  note: "Night skybox, Fremont Street canopy, Las Vegas skyline, neon signs, and character meshes render; fixing 10s FBO/HUD tiling and ground streaming" },
     { name: "UI (GameSWF)",            percent: 85,  note: "Main menu, gameplay HUD, world map, and Video Poker render cleanly" },
     { name: "Touch & input",           percent: 85,  note: "Menu navigation, New Game/Continue, map, minigames, and 3D camera swipe rotation work" },
-    { name: "Game logic & world",      percent: 60,  note: "Background LOD streaming, weather/lighting curves, and world shaders run; fixing player/camera stuck at origin" },
+    { name: "Game logic & world",      percent: 70,  note: "Mission 1 loads into live 3D Las Vegas gameplay with player spawned and HUD active (20s+ zero crashes); fixing character animation/A-pose" },
     { name: "Audio (Vox)",             percent: 75,  note: "OpenSL ES output, VoxSoundPackXML, PriorityBank, volume preferences, and MPC8 SV8 music streaming verified on hardware" },
     { name: "Online (Gaia/WebTools)",  percent: 25,  note: "Calls return safely; original servers are offline" }
   ],
@@ -60,21 +60,22 @@ window.STATUS = {
     { name: "UI rendering (GameSWF)",     status: "done",     note: "Menus, gameplay HUD, full world map, and Video Poker minigame render" },
     { name: "Touch input",                status: "done",     note: "Full menu/HUD/map touch navigation, virtual keyboard, and 3D camera orbit work" },
     { name: "Menus & frontend",           status: "done",     note: "Age gate, main menu, Continue/New Game, world map, and pause menu work" },
-    { name: "3D world rendering",         status: "progress", percent: 80, note: "Textured, lit 3D geometry renders on device; fixing white skybox and async texture streaming" },
-    { name: "Gameplay",                   status: "progress", percent: 50, note: "Gameplay loop, HUD, 3D scene, and camera swipe work; fixing player/camera stuck at (0,0,0)" },
+    { name: "3D world rendering",         status: "progress", percent: 85, note: "Night skybox, Fremont Street canopy, skyline, neon signs, and Jason Malone render on device; fixing 10s FBO/HUD tiling and ground streaming" },
+    { name: "Gameplay",                   status: "progress", percent: 65, note: "Mission 1 enters live 3D gameplay + HUD and runs 20s+ with zero crashes; fixing character animation (A-pose) and interactive controls" },
     { name: "Audio",                      status: "progress", percent: 75, note: "Vox + OpenSL ES + MPC8 SV8 main menu music and volume preferences work cleanly on hardware; verifying gameplay SFX & radio" },
     { name: "Online services",            status: "todo",     note: "Original servers are shut down; will be cleanly stubbed" }
   ],
 
   // Current blockers holding back the next milestone.
   blockers: [
-    "Player and camera currently remain at map origin (0, 0, 0) in New Game; SkyMaterial-fx draws white placeholder.",
-    "Intermittent sub_867A90 (pass 9) CMaterial::Destroy crash on a corrupted render-queue entry.",
-    "Verify gameplay SFX, radio streams, and 3D spatialized emitters in live gameplay."
+    "Jason Malone spawns in A-pose and immediate ground mesh under player is missing/flat.",
+    "After ~10s of Mission 1 gameplay, left/bottom-right quads show tiled HUD/FBO artifacts.",
+    "Intermittent sub_867A90 (pass 4) CMaterial::Destroy crash (fault addr 0x20011) on a corrupted render-queue entry."
   ],
 
   // Newest entries first.
   log: [
+    { date: "2026-12-26", text: "Mission 1 enters live 3D Las Vegas gameplay (20s+ zero crashes)! Implemented hkp3AxisSweep::removeObject/removeObjectBatch and CAnimationStreamingManager::release (0xd6b0b0), wired hkpGskBaseAgent::staticGetPenetrations/staticGetClosestPoints, fixed 17 &loc_4/&loc_6 PIC address bugs in Havok, restored dropped/shifted args in hkpWorld, hkGeometryUtils::weldVertices, TU17 (sub_999B20/sub_998200/sub_9F4A70/sub_9B0EC0), and TU03 (sub_60F3A0/sub_5DB890), and fixed CAnimationFilterBase::Construct overload resolution." },
     { date: "2026-12-20", text: "Vox audio & MPC8 SV8 music playback working on hardware! Fixed 15 sret wrappers in VoxEngine, VoxSoundPackXML SFINAE pointer-overload hijack, PriorityBank signed minPriority check, ActionScript setOption (sub_7307B0) & 19 Vox volume getters so preferences persist, plus MPC8 SV8 decoder bugs (COERCE__INT64 replay gain, int16_t __Dc / uint8_t Res_bit strides, and signed int8_t Res=2 tables)." },
     { date: "2026-12-20", text: "First textured, dynamically lit 3D geometry on hardware! Fixed 17 GLES2 enum mis-relocations (VBO/IBO/FBO/GL_TEXTURE_2D), glf::App::HasContext unsigned >= 0 bug, weather/lighting curve getters (sub_81A110..81A290), commitLightParameter no-op template & CMatrix4::transformVect calls, and dropped arguments across the entire Collada .bdae createImage / constructImage texture pipeline." },
     { date: "2026-12-15", text: "Opened the 3D camera frustum (fixed float-to-uint32 truncation in CCameraSceneNode::setFOV virtual calls), recovered CRootSceneNode::onPostLoad / resolveExternals and CParticleSystemBillboardBaker::bake via tools/recover, and fixed CModularSkinnedMesh vtable wrappers. Gameplay HUD, full Las Vegas world map, and Video Poker all run with zero crashes; 3D mesh drawing is now executing." },
