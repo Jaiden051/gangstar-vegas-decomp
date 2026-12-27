@@ -66,6 +66,7 @@ echo "[install + run ${SECS}s]"
 adb install -r "$BW/_deploy_signed.apk" | tail -1
 adb logcat -c
 adb shell am force-stop $PKG
+adb shell input keyevent KEYCODE_WAKEUP  # a sleeping screen keeps the game from starting
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1
 sleep "$SECS"
 adb logcat -d > "$BW/_run_$TAG.txt"
