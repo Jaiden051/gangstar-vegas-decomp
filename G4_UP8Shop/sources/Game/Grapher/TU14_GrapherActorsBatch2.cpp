@@ -1,5 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU14_GrapherActorsBatch2.h"
+extern "C" void g4r_84dd50(void);
+extern "C" void g4r_85a6e0(void);
+extern "C" void g4r_85abd0(void);
+extern "C" void g4r_85ad40(void);
 extern "C" void g4r_85aa00(void);
 
 
@@ -1074,71 +1078,7 @@ int sub_84DD40(int a1)
 // ----------------------------------------------------------------------------
 void sub_84DD50(uint32_t *a1)
 {
-  glitch::video::CMaterial::Self *v1;
-  bool v2;
-  volatile int32_t *v3;
-  glitch::video::CVertexStreams::Self *v4;
-  glitch::video::CMaterial::Self *v5;
-
-  v1 = (glitch::video::CMaterial::Self *)a1[121];
-  *a1 = (uint32_t)(uintptr_t)(&off_205D4D0);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205D52C);
-  a1[122] = ((uint32_t)(uintptr_t)&off_205D660);
-  a1[123] = (uint32_t)(uintptr_t)(&off_205D680);
-  if ( v1 != nullptr )
-  {
-    v2 = *(uint32_t *)v1 == 2;
-    _mm_mfence();
-    if ( v2 )
-      glitch::video::CMaterial::removeFromRootSceneNode(v1);
-    if ( __sync_fetch_and_add((volatile int32_t *)v1, 0xFFFFFFFF) == 1 )
-    {
-      glitch::video::CMaterial::Destroy(v1);
-      gll_operator_delete_arr((int)(uintptr_t)(v1));
-    }
-  }
-  v3 = (volatile int32_t *)a1[115];
-  *a1 = (uint32_t)(uintptr_t)(&off_205D290);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205D2EC);
-  a1[122] = ((uint32_t)(uintptr_t)&off_205D420);
-  a1[123] = (uint32_t)(uintptr_t)(&off_205D440);
-  if ( v3 != nullptr && __sync_fetch_and_add(v3 + 1, 0xFFFFFFFF) == 1 )
-  {
-    G4_VCALL<void>(v3, 8);
-    G4_VCALL<void>(v3, 4);
-  }
-  v4 = (glitch::video::CVertexStreams::Self *)a1[112];
-  *a1 = (uint32_t)(uintptr_t)(&off_205D0B0);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205D10C);
-  a1[122] = ((uint32_t)(uintptr_t)&off_205D240);
-  a1[123] = (uint32_t)(uintptr_t)(&off_205D260);
-  if ( v4 != nullptr && __sync_fetch_and_add((volatile int32_t *)v4, 0xFFFFFFFF) == 1 )
-  {
-    glitch::video::CVertexStreams::Destroy(v4);
-    gll_operator_delete_arr((int)(uintptr_t)(v4));
-  }
-  v5 = (glitch::video::CMaterial::Self *)a1[74];
-  if ( v5 != nullptr )
-  {
-    v2 = *(uint32_t *)v5 == 2;
-    _mm_mfence();
-    if ( v2 )
-      glitch::video::CMaterial::removeFromRootSceneNode(v5);
-    if ( __sync_fetch_and_add((volatile int32_t *)v5, 0xFFFFFFFF) == 1 )
-    {
-      glitch::video::CMaterial::Destroy(v5);
-      gll_operator_delete_arr((int)(uintptr_t)(v5));
-    }
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_205CF10);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205CF40);
-  a1[122] = (uint32_t)(uintptr_t)(&off_205D074);
-  a1[123] = (uint32_t)(uintptr_t)(&off_205D094);
-  glitch::scene::ISceneNode::Destroy((glitch::scene::ISceneNode::Self *)(a1 + 1));
-  *a1 = (uint32_t)(uintptr_t)(&off_205DD08);
-  a1[122] = ((uint32_t)(uintptr_t)&off_205CD4C);
-  a1[123] = (uint32_t)(uintptr_t)(&off_20483C0);
-  opDelete(a1);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_84dd50)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -5330,16 +5270,7 @@ int sub_85A6D0(int a1)
 // ----------------------------------------------------------------------------
 void sub_85A6E0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_208ACF0);
-  a1[1] = ((uint32_t)(uintptr_t)&off_208AD20);
-  a1[66] = (uint32_t)(uintptr_t)(&off_208AE54);
-  a1[67] = (uint32_t)(uintptr_t)(&off_208AE74);
-  glitch::scene::ISceneNode::Destroy((glitch::scene::ISceneNode::Self *)(a1 + 1));
-  *a1 = (uint32_t)(uintptr_t)(&off_205DD08);
-  a1[66] = (uint32_t)(uintptr_t)(off_208AAEC);
-  *(uint32_t *)((char *)off_208AAEC[-3] + (uint32_t)(uintptr_t)(a1) + 264) = (uint32_t)(uintptr_t)(&off_208AB0C);
-  a1[67] = (uint32_t)(uintptr_t)(&off_20483C0);
-  opDelete(a1);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_85a6e0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -5519,43 +5450,7 @@ int sub_85ABC0(int a1)
 // ----------------------------------------------------------------------------
 void sub_85ABD0(uint32_t *a1)
 {
-  glitch::video::CVertexStreams::Self *v1;
-  glitch::video::CMaterial::Self *v2;
-  bool v3;
-
-  v1 = (glitch::video::CVertexStreams::Self *)a1[112];
-  *a1 = (uint32_t)(uintptr_t)(&off_2086150);
-  a1[1] = ((uint32_t)(uintptr_t)&off_20861AC);
-  a1[113] = ((uint32_t)(uintptr_t)&off_20862E0);
-  a1[114] = (uint32_t)(uintptr_t)(&off_2086300);
-  if ( v1 != nullptr && __sync_fetch_and_add((volatile int32_t *)v1, 0xFFFFFFFF) == 1 )
-  {
-    glitch::video::CVertexStreams::Destroy(v1);
-    gll_operator_delete_arr((int)(uintptr_t)(v1));
-  }
-  v2 = (glitch::video::CMaterial::Self *)a1[74];
-  if ( v2 != nullptr )
-  {
-    v3 = *(uint32_t *)v2 == 2;
-    _mm_mfence();
-    if ( v3 )
-      glitch::video::CMaterial::removeFromRootSceneNode(v2);
-    if ( __sync_fetch_and_add((volatile int32_t *)v2, 0xFFFFFFFF) == 1 )
-    {
-      glitch::video::CMaterial::Destroy(v2);
-      gll_operator_delete_arr((int)(uintptr_t)(v2));
-    }
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_2085F70);
-  a1[1] = ((uint32_t)(uintptr_t)&off_2085FA0);
-  *(uint32_t *)((char *)*(&off_2085F70 - 3) + (uint32_t)(uintptr_t)(a1)) = (uint32_t)(uintptr_t)(&off_20860D4);
-  *(uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 16)) = (uint32_t)(uintptr_t)(&off_20860F4);
-  glitch::scene::ISceneNode::Destroy((glitch::scene::ISceneNode::Self *)(a1 + 1));
-  *a1 = (uint32_t)(uintptr_t)(&off_205DD08);
-  a1[113] = (uint32_t)(uintptr_t)(off_2085DAC);
-  *(uint32_t *)((char *)off_2085DAC[-3] + (uint32_t)(uintptr_t)(a1) + 452) = (uint32_t)(uintptr_t)(&off_2085DCC);
-  a1[114] = (uint32_t)(uintptr_t)(&off_20483C0);
-  opDelete(a1);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_85abd0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -5591,54 +5486,7 @@ int sub_85AD30(int a1)
 // ----------------------------------------------------------------------------
 void sub_85AD40(uint32_t *a1)
 {
-  volatile int32_t *v1;
-  glitch::video::CVertexStreams::Self *v2;
-  glitch::video::CMaterial::Self *v3;
-  bool v4;
-
-  v1 = (volatile int32_t *)a1[115];
-  *a1 = (uint32_t)(uintptr_t)(&off_205F910);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205F96C);
-  a1[121] = ((uint32_t)(uintptr_t)&off_205FAA0);
-  a1[122] = (uint32_t)(uintptr_t)(&off_205FAC0);
-  if ( v1 != nullptr && __sync_fetch_and_add(v1 + 1, 0xFFFFFFFF) == 1 )
-  {
-    G4_VCALL<void>(v1, 8);
-    G4_VCALL<void>(v1, 4);
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_205F6D0);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205F72C);
-  *(uint32_t *)((char *)*(&off_205F6D0 - 3) + (uint32_t)(uintptr_t)(a1)) = ((uint32_t)(uintptr_t)&off_205F860);
-  *(uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 16)) = (uint32_t)(uintptr_t)(&off_205F880);
-  v2 = (glitch::video::CVertexStreams::Self *)a1[112];
-  if ( v2 != nullptr && __sync_fetch_and_add((volatile int32_t *)v2, 0xFFFFFFFF) == 1 )
-  {
-    glitch::video::CVertexStreams::Destroy(v2);
-    gll_operator_delete_arr((int)(uintptr_t)(v2));
-  }
-  v3 = (glitch::video::CMaterial::Self *)a1[74];
-  if ( v3 != nullptr )
-  {
-    v4 = *(uint32_t *)v3 == 2;
-    _mm_mfence();
-    if ( v4 )
-      glitch::video::CMaterial::removeFromRootSceneNode(v3);
-    if ( __sync_fetch_and_add((volatile int32_t *)v3, 0xFFFFFFFF) == 1 )
-    {
-      glitch::video::CMaterial::Destroy(v3);
-      gll_operator_delete_arr((int)(uintptr_t)(v3));
-    }
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_205F530);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205F560);
-  *(uint32_t *)((char *)*(&off_205F530 - 3) + (uint32_t)(uintptr_t)(a1)) = (uint32_t)(uintptr_t)(&off_205F694);
-  *(uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 16)) = (uint32_t)(uintptr_t)(&off_205F6B4);
-  glitch::scene::ISceneNode::Destroy((glitch::scene::ISceneNode::Self *)(a1 + 1));
-  *a1 = (uint32_t)(uintptr_t)(&off_205DD08);
-  a1[121] = (uint32_t)(uintptr_t)(off_205F36C);
-  *(uint32_t *)((char *)off_205F36C[-3] + (uint32_t)(uintptr_t)(a1) + 484) = (uint32_t)(uintptr_t)(&off_205F38C);
-  a1[122] = (uint32_t)(uintptr_t)(&off_20483C0);
-  opDelete(a1);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_85ad40)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------

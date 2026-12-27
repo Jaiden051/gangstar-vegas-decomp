@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU03_ProjectilesAndInput.h"
+extern "C" void g4r_5e9570(void);
 extern "C" void g4r_5a8ab0(void);
 extern "C" void g4r_5b03d0(void);
 extern "C" void g4r_5b4770(void);
@@ -32149,14 +32150,7 @@ int sub_5E9560(glitch::scene::ISceneNode::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_5E9570(glitch::scene::ISceneNode::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_208B430);
-  *((uint32_t *)a1 + 65) = (uint32_t)(uintptr_t)(&off_208B56C);
-  *((uint32_t *)a1 + 66) = ((uint32_t)(uintptr_t)&off_208B58C);
-  glitch::scene::ISceneNode::Destroy(a1);
-  *((uint32_t *)a1 + 65) = (uint32_t)(uintptr_t)(off_208B24C);
-  *(uint32_t *)((char *)off_208B24C[-3] + (uint32_t)(uintptr_t)(a1) + 260) = (uint32_t)(uintptr_t)(&off_208B26C);
-  *((uint32_t *)a1 + 66) = (uint32_t)(uintptr_t)(&off_20483C0);
-  opDelete(a1);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_5e9570)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------

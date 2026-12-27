@@ -1,5 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_collada_part02.h"
+extern "C" void g4r_d44160(void);
+extern "C" void g4r_d46e00(void);
+extern "C" void g4r_d47bb0(void);
+extern "C" void g4r_d4ceb0(void);
+extern "C" void g4r_d4e5d0(void);
 extern "C" void g4r_d40270(void);
 extern "C" void g4r_d3fa70(void);
 extern "C" void g4r_d40800(void);
@@ -17144,35 +17149,7 @@ void g4_thunk_0xd44150_42(
 // ============================================================================
 void glitch::collada::CCoronasSceneNode::Destroy(glitch::collada::CCoronasSceneNode::Self *self)
 {
-  glitch::video::CVertexStreams::Self *v1;
-  glitch::video::CMaterial::Self *v2;
-  bool v3;
-
-  v1 = *((glitch::video::CVertexStreams::Self **)self + 114);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2073650);
-  *((uint32_t *)self + 116) = ((uint32_t)(uintptr_t)&off_2073788);
-  *((uint32_t *)self + 117) = ((uint32_t)(uintptr_t)&off_20737A8);
-  if ( v1 != nullptr && __sync_fetch_and_add((volatile int32_t *)v1, 0xFFFFFFFF) == 1 )
-  {
-    glitch::video::CVertexStreams::Destroy(v1);
-    gll_operator_delete_arr((int)(uintptr_t)v1);
-  }
-  v2 = *((glitch::video::CMaterial::Self **)self + 77);
-  if ( v2 != nullptr )
-  {
-    v3 = *(uint32_t *)v2 == 2;
-    _mm_mfence();
-    if ( v3 )
-      glitch::video::CMaterial::removeFromRootSceneNode(v2);
-    if ( __sync_fetch_and_add((volatile int32_t *)v2, 0xFFFFFFFF) == 1 )
-    {
-      glitch::video::CMaterial::Destroy(v2);
-      gll_operator_delete_arr((int)(uintptr_t)v2);
-    }
-  }
-  glitch::scene::ISceneNode::Destroy(self);
-  *((uint32_t *)self + 116) = ((uint32_t)(uintptr_t)&off_207346C);
-  *((uint32_t *)self + 117) = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_d44160)((uint32_t)(uintptr_t)self);
 }
 
 
@@ -18795,17 +18772,7 @@ void g4_thunk_0xd46df0_58(glitch::collada::CMeshSceneNode::Self *self)
 // ============================================================================
 void glitch::collada::CMeshSceneNode::Destroy(glitch::collada::CMeshSceneNode::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20746D0);
-  *((uint32_t *)self + 69) = (uint32_t)(uintptr_t)(&off_207480C);
-  *((uint32_t *)self + 70) = ((uint32_t)(uintptr_t)&off_207482C);
-  if ( *((uint32_t *)self + 66) != 0 )
-    sub_5459C0(*((volatile int32_t **)self + 66));
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2074510);
-  *((uint32_t *)self + 70) = ((uint32_t)(uintptr_t)&off_207466C);
-  *((uint32_t *)self + 69) = (uint32_t)(uintptr_t)(&off_207464C);
-  glitch::scene::ISceneNode::Destroy(self);
-  *((uint32_t *)self + 69) = ((uint32_t)(uintptr_t)&off_207434C);
-  *((uint32_t *)self + 70) = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_d46e00)((uint32_t)(uintptr_t)self);
 }
 
 
@@ -19268,27 +19235,7 @@ void g4_thunk_0xd47ba0_68(
 // ============================================================================
 void glitch::collada::CCameraSceneNode::Destroy(glitch::collada::CCameraSceneNode *self)
 {
-  uint32_t *v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2073270);
-  *((uint32_t *)self + 217) = (uint32_t)(uintptr_t)(&off_2073424);
-  *((uint32_t *)self + 218) = ((uint32_t)(uintptr_t)&off_2073444);
-  *((uint32_t *)self + 65) = ((uint32_t)(uintptr_t)&off_2073400);
-  glitch::collada::CColladaDatabase::Destroy((glitch::collada::CCameraSceneNode *)((char *)self + 844));
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2073030);
-  *((uint32_t *)self + 218) = ((uint32_t)(uintptr_t)&off_20731F0);
-  *((uint32_t *)self + 217) = (uint32_t)(uintptr_t)(&off_20731D0);
-  *((uint32_t *)self + 65) = ((uint32_t)(uintptr_t)&off_2087060);
-  v1 = *((uint32_t **)self + 209);
-  if ( v1 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 16)));
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2072C70);
-  *((uint32_t *)self + 218) = ((uint32_t)(uintptr_t)&off_2072E1C);
-  *((uint32_t *)self + 217) = (uint32_t)(uintptr_t)(&off_2072DFC);
-  *((uint32_t *)self + 65) = ((uint32_t)(uintptr_t)&off_206D428);
-  glitch::scene::ISceneNode::Destroy(self);
-  *((uint32_t *)self + 217) = ((uint32_t)(uintptr_t)&off_2072AAC);
-  *((uint32_t *)self + 218) = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_d47bb0)((uint32_t)(uintptr_t)self);
 }
 
 
@@ -23201,37 +23148,7 @@ LABEL_9:
 // ============================================================================
 void glitch::collada::CCameraSceneNode::Destroy(glitch::collada::CCameraSceneNode *self, int *a2)
 {
-  int v2;
-  int v3;
-  uint32_t *v4;
-  int v5;
-  int v6;
-
-  v2 = *a2;
-  *(uint32_t *)self = *a2;
-  *(uint32_t *)((char *)self + *(uint32_t *)(v2 - 12)) = a2[13];
-  *(uint32_t *)((char *)self + *(uint32_t *)(*(uint32_t *)self - 16)) = a2[14];
-  *((uint32_t *)self + 65) = ((uint32_t)(uintptr_t)&off_2073400);
-  glitch::collada::CColladaDatabase::Destroy((glitch::collada::CCameraSceneNode *)((char *)self + 844));
-  v3 = a2[1];
-  *(uint32_t *)self = v3;
-  *(uint32_t *)((char *)self + *(uint32_t *)(v3 - 12)) = a2[11];
-  *(uint32_t *)((char *)self + *(uint32_t *)(*(uint32_t *)self - 16)) = a2[12];
-  *((uint32_t *)self + 65) = ((uint32_t)(uintptr_t)&off_2087060);
-  v4 = *((uint32_t **)self + 209);
-  if ( v4 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v4 + *(uint32_t *)(*v4 - 16)));
-  v5 = a2[2];
-  *(uint32_t *)self = v5;
-  *(uint32_t *)((char *)self + *(uint32_t *)(v5 - 12)) = a2[9];
-  *(uint32_t *)((char *)self + *(uint32_t *)(*(uint32_t *)self - 16)) = a2[10];
-  *((uint32_t *)self + 65) = ((uint32_t)(uintptr_t)&off_20868A0);
-  v6 = a2[3];
-  *(uint32_t *)self = v6;
-  *(uint32_t *)((char *)self + *(uint32_t *)(v6 - 12)) = a2[7];
-  *(uint32_t *)((char *)self + *(uint32_t *)(*(uint32_t *)self - 16)) = a2[8];
-  *((uint32_t *)self + 65) = ((uint32_t)(uintptr_t)&off_206D428);
-  glitch::scene::ISceneNode::Destroy(self);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_d4ceb0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 
@@ -23648,35 +23565,7 @@ volatile int32_t *glitch::collada::CCoronasSceneNode::CCoronasSceneNode(
 // ============================================================================
 void glitch::collada::CCoronasSceneNode::Destroy(glitch::collada::CCoronasSceneNode::Self *self, int *a2)
 {
-  int v2;
-  glitch::video::CVertexStreams::Self *v3;
-  glitch::video::CMaterial::Self *v4;
-  bool v5;
-
-  v2 = *a2;
-  *(uint32_t *)self = *a2;
-  *(uint32_t *)((char *)self + *(uint32_t *)(v2 - 12)) = a2[4];
-  *(uint32_t *)((char *)self + *(uint32_t *)(*(uint32_t *)self - 16)) = a2[5];
-  v3 = *((glitch::video::CVertexStreams::Self **)self + 114);
-  if ( v3 != nullptr && __sync_fetch_and_add((volatile int32_t *)v3, 0xFFFFFFFF) == 1 )
-  {
-    glitch::video::CVertexStreams::Destroy(v3);
-    gll_operator_delete_arr((int)(uintptr_t)v3);
-  }
-  v4 = *((glitch::video::CMaterial::Self **)self + 77);
-  if ( v4 != nullptr )
-  {
-    v5 = *(uint32_t *)v4 == 2;
-    _mm_mfence();
-    if ( v5 )
-      glitch::video::CMaterial::removeFromRootSceneNode(v4);
-    if ( __sync_fetch_and_add((volatile int32_t *)v4, 0xFFFFFFFF) == 1 )
-    {
-      glitch::video::CMaterial::Destroy(v4);
-      gll_operator_delete_arr((int)(uintptr_t)v4);
-    }
-  }
-  glitch::scene::ISceneNode::Destroy(self);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_d4e5d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 

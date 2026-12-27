@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU17_CharacterAndAnimation.h"
+extern "C" void g4r_96c4e0(void);
+extern "C" void g4r_97ddc0(void);
 extern "C" void g4r_9ce6b0(void);
 extern "C" void g4r_965b70(void);
 extern "C" void g4r_97a990(void);
@@ -6032,42 +6034,7 @@ int sub_96C4D0(glitch::scene::ISceneNode::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_96C4E0(glitch::scene::ISceneNode::Self *a1)
 {
-  volatile int32_t *v1;
-  glitch::video::CVertexStreams::Self *v2;
-  glitch::video::CMaterial::Self *v3;
-  bool v4;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2067410);
-  *((uint32_t *)a1 + 73) = ((uint32_t)(uintptr_t)&off_206756C);
-  v1 = *((volatile int32_t **)a1 + 71);
-  *((uint32_t *)a1 + 72) = (uint32_t)(uintptr_t)(&off_206754C);
-  if ( v1 != nullptr )
-    sub_5459C0(v1);
-  v2 = *((glitch::video::CVertexStreams::Self **)a1 + 70);
-  if ( v2 != nullptr && __sync_fetch_and_add((volatile int32_t *)v2, 0xFFFFFFFF) == 1 )
-  {
-    glitch::video::CVertexStreams::Destroy(v2);
-    gll_operator_delete_arr((int)(uintptr_t)(v2));
-  }
-  v3 = *((glitch::video::CMaterial::Self **)a1 + 69);
-  if ( v3 != nullptr )
-  {
-    v4 = *(uint32_t *)v3 == 2;
-    _mm_mfence();
-    if ( v4 )
-      glitch::video::CMaterial::removeFromRootSceneNode(v3);
-    if ( __sync_fetch_and_add((volatile int32_t *)v3, 0xFFFFFFFF) == 1 )
-    {
-      glitch::video::CMaterial::Destroy(v3);
-      gll_operator_delete_arr((int)(uintptr_t)(v3));
-    }
-  }
-  if ( *((uint32_t *)a1 + 65) != 0 )
-    opDelete(*((void **)a1 + 65));
-  glitch::scene::ISceneNode::Destroy(a1);
-  *((uint32_t *)a1 + 72) = ((uint32_t)(uintptr_t)&off_206722C);
-  *((uint32_t *)a1 + 73) = (uint32_t)(uintptr_t)(&off_20483C0);
-  opDelete(a1);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_96c4e0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -15494,39 +15461,7 @@ int sub_97D8B0(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_97DDC0(glitch::scene::ISceneNode::Self *a1, int *a2)
 {
-  int v2;
-  glitch::video::CVertexStreams::Self *v3;
-  glitch::video::CMaterial::Self *v4;
-  bool v5;
-
-  v2 = *a2;
-  *(uint32_t *)a1 = *a2;
-  *(uint32_t *)((char *)a1 + *(uint32_t *)(v2 - 12)) = a2[4];
-  *(uint32_t *)((char *)a1 + *(uint32_t *)(*(uint32_t *)a1 - 16)) = a2[5];
-  if ( *((uint32_t *)a1 + 71) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 71));
-  v3 = *((glitch::video::CVertexStreams::Self **)a1 + 70);
-  if ( v3 != nullptr && __sync_fetch_and_add((volatile int32_t *)v3, 0xFFFFFFFF) == 1 )
-  {
-    glitch::video::CVertexStreams::Destroy(v3);
-    gll_operator_delete_arr((int)(uintptr_t)(v3));
-  }
-  v4 = *((glitch::video::CMaterial::Self **)a1 + 69);
-  if ( v4 != nullptr )
-  {
-    v5 = *(uint32_t *)v4 == 2;
-    _mm_mfence();
-    if ( v5 )
-      glitch::video::CMaterial::removeFromRootSceneNode(v4);
-    if ( __sync_fetch_and_add((volatile int32_t *)v4, 0xFFFFFFFF) == 1 )
-    {
-      glitch::video::CMaterial::Destroy(v4);
-      gll_operator_delete_arr((int)(uintptr_t)(v4));
-    }
-  }
-  if ( *((uint32_t *)a1 + 65) != 0 )
-    opDelete(*((void **)a1 + 65));
-  glitch::scene::ISceneNode::Destroy(a1);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_97ddc0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

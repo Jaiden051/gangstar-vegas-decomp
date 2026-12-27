@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_collada_part03.h"
+extern "C" void g4r_d4f510(void);
 extern "C" void g4r_d4fc50(void);
 extern "C" void g4r_d4f5d0(void);
 
@@ -108,20 +109,7 @@ glitch::collada::CMeshSceneNode::Self * glitch::collada::CMeshSceneNode::clone(g
 // ----------------------------------------------------------------------------
 void glitch::collada::CMeshSceneNode::Destroy(volatile int32_t **self, volatile int32_t **a2)
 {
-  volatile int32_t *v2;
-  volatile int32_t *v3;
-
-  v2 = *a2;
-  *self = *a2;
-  *(volatile int32_t **)((char *)self + *((uint32_t *)v2 - 3)) = a2[7];
-  *(volatile int32_t **)((char *)self + *((uint32_t *)*self - 4)) = a2[8];
-  if ( *(self + 66) != nullptr )
-    sub_5459C0(*(self + 66));
-  v3 = a2[1];
-  *self = v3;
-  *(volatile int32_t **)((char *)self + *((uint32_t *)v3 - 3)) = a2[5];
-  *(volatile int32_t **)((char *)self + *((uint32_t *)*self - 4)) = a2[6];
-  glitch::scene::ISceneNode::Destroy((glitch::scene::ISceneNode::Self *)self);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_d4f510)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
