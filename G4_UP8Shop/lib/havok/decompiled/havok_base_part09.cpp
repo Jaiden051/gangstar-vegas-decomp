@@ -424,7 +424,7 @@ g4_m128_raw(v39) = LODWORD(v61);
         v47 = (float)(1.5 * v46) - (float)((float)(v69 * v46) * (float)(v46 * v46));
       }
       v48 = v41 * v47;
-g4_m128_lane<int32_t>(v29, 0) = fabs(
+g4_m128_lane<float>(v29, 0) = fabs(
                            (float)((float)(*(float *)g4_m128_ptr<int32_t>(v7) * (float)(*(float *)g4_m128_ptr<int32_t>(v39) * v47))
                                  + (float)(v50 * (float)(v40 * v47)))
                          + (float)(v56 * v48));

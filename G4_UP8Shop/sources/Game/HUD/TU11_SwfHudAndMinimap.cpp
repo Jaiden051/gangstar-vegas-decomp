@@ -6883,7 +6883,7 @@ int sub_7FD190(int *a1)
     (*(void (**)(uint32_t, int *, uint32_t, int))(*(uint32_t *)result + 48))(
       *(uint32_t *)(a1[3] + 4),
       a1 + 6,
-      (float)v2 / (float)a1[27],
+      COERCE_INT((float)((float)v2 / (float)a1[27])),
       a1[26]);
     result = *(uint32_t *)(a1[3] + 4);
 LABEL_12:
@@ -8700,8 +8700,8 @@ uint32_t * sub_8003F0(uint8_t *a1, int a2)
           v7 = (uint32_t **)&unk_20D4E60;
         result = (uint32_t *)(*(int (**)(uint32_t *, uint32_t, uint32_t))(*v7[5] + 40))(
                              v7[5],
-                             (float)*(int16_t *)(a2 + 20) * v8,
-                             (float)*(int16_t *)(a2 + 22) * v8);
+                             COERCE_INT((float)((float)*(int16_t *)(a2 + 20) * v8)),
+                             COERCE_INT((float)((float)*(int16_t *)(a2 + 22) * v8)));
         a1[152] = 1;
       }
     }
@@ -10620,7 +10620,7 @@ void sub_8030C0(int a1, char *a2, float a3, char *a4)
 
   sub_8026F0((gameswf::CharacterHandle::Self *)v4, a1, a2, a4);
   if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v4) != 0 && a3 >= 0.0 )
-    gameswf::CharacterHandle::setAlpha((gameswf::CharacterHandle::Self *)v4, a3);
+    gameswf::CharacterHandle::setAlpha((gameswf::CharacterHandle::Self *)v4, COERCE_INT((float)(a3)));
   gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v4);
 }
 

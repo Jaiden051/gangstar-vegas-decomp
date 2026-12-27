@@ -6342,7 +6342,7 @@ int sub_5B03D0(float *a1, int a2)
         }
         v37 = (float)((float)(v49 * 0.017453292f) * (float)((float)v3 * 0.001f))
             * fminf(fmaxf((float)(v51 - v50) / (float)v52, 0.0), 1.0);
-        sub_662870(v53, -1068953637);
+        sub_662870(v53, COERCE_FLOAT(-1068953637));
         v26 = v37;
         v27 = (float)v3 * 0.001f;
         if ( v37 >= v53[0] )
@@ -42724,6 +42724,7 @@ int sub_5F4E30(int a1, int a2, int a3, int a4)
   _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 36u);
   _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 40u);
   _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 42u);
+  *(uint32_t *)(_g4_sf + 44u) = (uint32_t)(a4 + 47);  // the tail of a struct passed by address
 
   v4 = *(uint32_t *)(a4 + 8);
   v10[1] = a3;

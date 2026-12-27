@@ -2543,7 +2543,7 @@ void vox::DriverCallbackSourceInterface::Set3DParameters(int a1, int a2, int a3,
 
   vox::VoxThread::GetCurThreadId(v39);
   sub_BA06A0();
-  vox::DriverCallbackSourceInterface::s_listenerParameters = a1;
+  vox::DriverCallbackSourceInterface::s_listenerParameters = COERCE_FLOAT(a1);
   *(uintptr_t *)(unk_20E2024) = (uintptr_t)(a2);
   *(uintptr_t *)(unk_20E2028) = (uintptr_t)(a3);
   *(uintptr_t *)(unk_20E202C) = (uintptr_t)(a4);

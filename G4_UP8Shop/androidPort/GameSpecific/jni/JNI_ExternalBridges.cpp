@@ -722,7 +722,11 @@ int Java_com_gameloft_android_GAND_GloftGGSS_GL2JNILib_keyboardKeyPressed(int a1
 
   v17[0] = 204;
   v17[1] = 0;
-  Milliseconds = glf::GetMilliseconds(v14);
+  {
+    int64_t t64 = glf::GetMilliseconds(v14);
+    Milliseconds = (int)t64;
+    v5 = (int)(t64 >> 32);
+  }
   v20 = v5;
   v19 = Milliseconds;
   v21 = 0;

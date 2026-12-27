@@ -27764,7 +27764,7 @@ void sub_99AFB0(int a1, int a2)
       v4 = 1065353216;
       if ( dword_20C1830 == 1 )
         v4 = 1048576000;
-      sub_B9BCD0(dword_20DDDC0, v4);
+      sub_B9BCD0(dword_20DDDC0, COERCE_FLOAT(v4));
       if ( dword_20C1830 == 1 )
       {
         v8 = *(float *)(a1 + 96);
@@ -45378,7 +45378,7 @@ LABEL_4:
   v6 = fabs(a3) * 0.00625;
   v11 = fminf(fmaxf(v6, 0.0), 1.0);
   v7 = sub_97C4D0(a1, 3);
-  sub_A04A90(v7 + 10, 0, 1.0 - v11);
+  sub_A04A90(v7 + 10, 0, COERCE_INT((float)(1.0 - v11)));
   v8 = sub_97C4D0(a1, 3);
   return sub_A04A90(v8 + 10, 1, LODWORD(v11));
 }
@@ -45516,14 +45516,14 @@ g4_m128_raw(v7) = 0x3F800000u;
   v22 = (float)((float)(a3 * v14) - v13) / v12;
   v23 = (float)((float)(v11 + v6) / v12) + v22;
   v15 = sub_97C4D0(a1, 1);
-  sub_A04A90(v15 + 10, 0, fabs(v23));
+  sub_A04A90(v15 + 10, 0, COERCE_INT((float)(fabs(v23))));
   v16 = sub_97C4D0(a1, 1);
-  sub_A04A90(v16 + 10, 1, fabs(1.0 - v23));
+  sub_A04A90(v16 + 10, 1, COERCE_INT((float)(fabs(1.0 - v23))));
   v21 = fminf(fmaxf(0.0, v22), 1.0);
   v17 = sub_97C4D0(a1, 2);
   sub_A04A90(v17 + 10, 0, LODWORD(v21));
   v18 = sub_97C4D0(a1, 2);
-  return sub_A04A90(v18 + 10, 1, 1.0 - v21);
+  return sub_A04A90(v18 + 10, 1, COERCE_INT((float)(1.0 - v21)));
 }
 
 // ----------------------------------------------------------------------------
@@ -48494,7 +48494,7 @@ g4_m128_raw(v93) = 0x42FA0000u;
       v143 = ((long double (*)(uint32_t))*(uint32_t *)(*(uint32_t *)*v107 + 48))(*v107);
       v137 = v104;
       v6 = 1;
-      v105(v137, v108 + v143);
+      v105(v137, COERCE_INT((float)(v108 + v143)));
       v78 = a1;
       if ( *(uint8_t *)(a1 + 2864) == 0 )
         goto LABEL_188;
@@ -48893,7 +48893,7 @@ LABEL_159:
                 v73 = (int)(uintptr_t)(sub_97BF40(*(uint32_t *)(a1 + 600), 8));
                 v74 = (uint32_t *)G4_VCALL<int>(v73, 68);
                 v139 = ((long double (*)(uint32_t))*(uint32_t *)(*(uint32_t *)*v74 + 48))(*v74);
-                v72(v71, v139 + 0.25);
+                v72(v71, COERCE_INT((float)(v139 + 0.25)));
               }
               *(float *)(a1 + 2352) = v153;
               *(uint32_t *)(a1 + 2348) = 0;

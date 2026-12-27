@@ -1567,7 +1567,7 @@ int hkpStaticCompoundShape::queryAabb(uint8_t **self, const hkAabb::Self *a2, hk
   v29 = v18;
   v32 = v18;
   v31 = -2147483584;
-  hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkcdStaticTree::DefaultTreeStorage6::Self,hkcdTreeQueriesStacks::Dynamic<64,hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6::Self>::Slot>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::AabbOverlapsNoEarlyExitWrapper<hkpStaticCompoundShape_Internals::UnlimitedAabbQuery>>(
+  g4_recovered_call<int, 3>(&g4r_180e6e0,
     self + 16,
     (int *)&v29,
     v34);
@@ -1757,7 +1757,7 @@ int hkpStaticCompoundShape::queryAabbImpl(uint8_t **self, const hkAabb::Self *a2
   v31 = v19;
   v34 = v19;
   v33 = -2147483584;
-  hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkcdStaticTree::DefaultTreeStorage6::Self,hkcdTreeQueriesStacks::Dynamic<64,hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6::Self>::Slot>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::AabbOverlapsWithEarlyExitWrapper<hkpStaticCompoundShape_Internals::LimitedAabbQuery>>(
+  g4_recovered_call<int, 3>(&g4r_180fb80,
     self + 16,
     &v31,
     (int)(uintptr_t)(v36));
@@ -2078,7 +2078,7 @@ LABEL_14:
   v60 = v33;
   v63 = v33;
   v62 = -2147483584;
-  hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkcdStaticTree::DefaultTreeStorage6::Self,hkcdTreeQueriesStacks::Dynamic<64,hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6::Self>::Slot>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::AabbCastWrapper<hkpStaticCompoundShape_Internals::AabbCastQuery::Self>>(
+  g4_recovered_call<int, 3>(&g4r_1810d20,
     self + 16,
     &v60,
     v66);
@@ -2527,7 +2527,7 @@ g4_m128_raw(v20) = 0;
   v114 = v36;
   v117 = v36;
   v116 = -2147483584;
-  hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkcdStaticTree::DefaultTreeStorage6::Self,hkcdTreeQueriesStacks::Dynamic<64,hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6::Self>::Slot>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::RayCastWrapper<hkpStaticCompoundShape_Internals::RayCastQuery>>(
+  g4_recovered_call<int, 3>(&g4r_1812e20,
     (uint8_t **)(a2 + 64),
     &v114,
     v123);
@@ -2912,7 +2912,7 @@ g4_m128_raw(v11) = 0;
   v48 = v27;
   v51 = v27;
   v50 = -2147483584;
-  hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkcdStaticTree::DefaultTreeStorage6::Self,hkcdTreeQueriesStacks::Dynamic<64,hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6::Self>::Slot>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::RayCastWrapper<hkpStaticCompoundShape_Internals::RayCastQuery>>(
+  g4_recovered_call<int, 3>(&g4r_1812e20,
     (uint8_t **)(a1 + 64),
     &v48,
     v57);

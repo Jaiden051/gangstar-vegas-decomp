@@ -368,8 +368,8 @@ uint32_t * hkpMeshShape::addSubpart(hkpMeshShape::Self *self, const hkpMeshShape
   if ( result[8] == 0 )
   {
     result[12] = 1;
-    result[10] = flt_1D12E20;
-    result[8] = flt_1D12E20;
+    result[10] = COERCE_INT((float)(flt_1D12E20));
+    result[8] = COERCE_INT((float)(flt_1D12E20));
   }
   return result;
 }

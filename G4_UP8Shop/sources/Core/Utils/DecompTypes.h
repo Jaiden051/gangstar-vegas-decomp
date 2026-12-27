@@ -833,7 +833,7 @@ template <typename To, typename From,
 inline To g4_arg_cast(From v) { return (To)(uintptr_t)(v); }
 
 template <typename To, typename From,
-          typename std::enable_if<std::is_arithmetic<To>::value && std::is_pointer<typename std::decay<From>::type>::value, int>::type = 0>
+          typename std::enable_if<std::is_arithmetic<To>::value && !std::is_same<To, float>::value && std::is_pointer<typename std::decay<From>::type>::value, int>::type = 0>
 inline To g4_arg_cast(From&& v) { return (To)(uintptr_t)(v); }
 
 template <typename T>
@@ -856,7 +856,7 @@ inline To g4_arg_cast(From&& v) { return g4_to_m128i(v); }
 
 template <typename To, typename From,
           typename std::enable_if<std::is_pointer<To>::value && std::is_floating_point<typename std::decay<From>::type>::value, int>::type = 0>
-inline To g4_arg_cast(From&& v) { return reinterpret_cast<To>(static_cast<uintptr_t>(static_cast<intptr_t>(v))); }
+inline To g4_arg_cast(From&& v) { uint32_t bits; float f = (float)v; __builtin_memcpy(&bits, &f, 4); return reinterpret_cast<To>((uintptr_t)bits); }  // G4_PTR32: x86 passes the raw float bits
 
 template <typename To, typename From,
           typename std::enable_if<std::is_pointer<To>::value && !std::is_pointer<typename std::decay<From>::type>::value && !std::is_arithmetic<typename std::decay<From>::type>::value && !std::is_same<typename std::decay<From>::type, std::nullptr_t>::value && !std::is_convertible<From, To>::value, int>::type = 0>
@@ -871,8 +871,21 @@ template <typename To, typename From,
 inline To g4_arg_cast(From&& v) { (void)v; va_list _g4_va{}; return _g4_va; }
 
 template <typename To, typename From,
-          typename std::enable_if<!std::is_same<typename std::decay<From>::type, std::nullptr_t>::value && !std::is_same<typename std::decay<To>::type, va_list>::value && !g4_is_simd<typename std::decay<To>::type>::value && !(std::is_pointer<To>::value && (std::is_pointer<typename std::decay<From>::type>::value || std::is_integral<typename std::decay<From>::type>::value || std::is_floating_point<typename std::decay<From>::type>::value)) && !(std::is_pointer<To>::value && !std::is_pointer<typename std::decay<From>::type>::value && !std::is_arithmetic<typename std::decay<From>::type>::value && !std::is_convertible<From, To>::value) && !(std::is_arithmetic<To>::value && std::is_pointer<typename std::decay<From>::type>::value), int>::type = 0>
+          typename std::enable_if<!std::is_same<typename std::decay<From>::type, std::nullptr_t>::value && !std::is_same<typename std::decay<To>::type, va_list>::value && !g4_is_simd<typename std::decay<To>::type>::value && !(std::is_pointer<To>::value && (std::is_pointer<typename std::decay<From>::type>::value || std::is_integral<typename std::decay<From>::type>::value || std::is_floating_point<typename std::decay<From>::type>::value)) && !(std::is_pointer<To>::value && !std::is_pointer<typename std::decay<From>::type>::value && !std::is_arithmetic<typename std::decay<From>::type>::value && !std::is_convertible<From, To>::value) && !(std::is_arithmetic<To>::value && std::is_pointer<typename std::decay<From>::type>::value) && !(std::is_integral<To>::value && !std::is_same<To, bool>::value && std::is_floating_point<typename std::decay<From>::type>::value) && !(std::is_same<To, float>::value && std::is_integral<typename std::decay<From>::type>::value) && !(std::is_same<To, double>::value && std::is_integral<typename std::decay<From>::type>::value && sizeof(typename std::decay<From>::type) == 8), int>::type = 0>
 inline To g4_arg_cast(From&& v) { return (To)(v); }
+
+// A float and an integer or pointer in the same argument slot share raw bits on x86: 1065353216 is 1.0f.
+template <typename To, typename From,
+          typename std::enable_if<(std::is_integral<To>::value && !std::is_same<To, bool>::value && std::is_floating_point<typename std::decay<From>::type>::value), int>::type = 0>
+inline To g4_arg_cast(From&& v) { int32_t bits; float f = (float)v; __builtin_memcpy(&bits, &f, 4); return (To)bits; }
+
+template <typename To, typename From,
+          typename std::enable_if<(std::is_same<To, float>::value && std::is_integral<typename std::decay<From>::type>::value) || (std::is_same<To, float>::value && std::is_pointer<typename std::decay<From>::type>::value), int>::type = 0>
+inline To g4_arg_cast(From&& v) { float f; uint32_t bits = (uint32_t)(v); __builtin_memcpy(&f, &bits, 4); return f; }  // G4_PTR32
+
+template <typename To, typename From,
+          typename std::enable_if<(std::is_same<To, double>::value && std::is_integral<typename std::decay<From>::type>::value && sizeof(typename std::decay<From>::type) == 8), int>::type = 0>
+inline To g4_arg_cast(From&& v) { double d; int64_t bits = (int64_t)v; __builtin_memcpy(&d, &bits, 8); return d; }
 
 template <typename From, typename To>
 struct g4_can_pass {

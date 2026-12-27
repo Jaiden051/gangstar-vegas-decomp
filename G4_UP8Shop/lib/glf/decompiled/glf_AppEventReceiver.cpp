@@ -240,7 +240,7 @@ int64_t glf::AppEventReceiver::GetIdleTime(glf::AppEventReceiver::Self *self)
   int64_t v1; // rax
   glf::Self *v3;
 
-  LODWORD(v1) = glf::GetMilliseconds(v3);
+  v1 = glf::GetMilliseconds(v3);
   return v1 - *((uint64_t *)self + 4);
 }
 
@@ -303,7 +303,7 @@ int glf::AppEventReceiver::ResetIdleTime(glf::AppEventReceiver::Self *self)
 
   v21 = &self;
   v12 = self;
-  LODWORD(v1) = glf::GetMilliseconds(v9);
+  v1 = glf::GetMilliseconds(v9);
   v2 = v1;
   v3 = v1 - *((uint64_t *)v12 + 4);
   v13 = v3;
@@ -386,7 +386,7 @@ int glf::AppEventReceiver::Update(glf::AppEventReceiver::Self *self)
   _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 64u);
   _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 80u);
 
-  LODWORD(v1) = glf::GetMilliseconds(v7);
+  v1 = glf::GetMilliseconds(v7);
   v8 = (glf::PropertyMap::Self *)glf::PropertyMap::sThis;
   v2 = v1 - *((uint64_t *)self + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v10), glf::gPropertySessionRunningDuration[0], (int)(uintptr_t)(&v9));
@@ -494,7 +494,11 @@ glf::AppEventReceiver::Self * glf::AppEventReceiver::Construct(glf::AppEventRece
 
   *((uint8_t *)self + 4) = 1;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_206D360);
-  Milliseconds = glf::GetMilliseconds(v14);
+  {
+    int64_t t64 = glf::GetMilliseconds(v14);
+    Milliseconds = (int)t64;
+    v3 = (int)(t64 >> 32);
+  }
   *((uint32_t *)self + 2) = Milliseconds;
   *((uint32_t *)self + 4) = Milliseconds;
   *((uint32_t *)self + 8) = Milliseconds;

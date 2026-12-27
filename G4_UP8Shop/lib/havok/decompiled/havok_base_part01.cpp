@@ -10976,7 +10976,7 @@ LABEL_10:
       DWORD2(varC) = a7;
       *(uint64_t *)&varC = v38 * (int64_t)(int)v41;
       HIDWORD(varC) = a7 >> 31;
-      v41 = (int64_t)varC / (int32_t)(*((uint64_t *)&varC + 1));
+      v41 = (int64_t)varC / (int64_t)(*((uint64_t *)&varC + 1));
     }
     hkOstream::printf((hkOstream::Self *)"-------", "%20i (%2i%%) unused in thread local freelists\n", v38, (uint32_t)v41);
   }
@@ -10990,7 +10990,7 @@ LABEL_10:
     DWORD2(varC) = a7;
     HIDWORD(varC) = a7 >> 31;
     *(uint64_t *)&varC = v42 * (int64_t)(int)v43;
-    v43 = (int64_t)varC / (int32_t)(*((uint64_t *)&varC + 1));
+    v43 = (int64_t)varC / (int64_t)(*((uint64_t *)&varC + 1));
   }
   hkOstream::printf((hkOstream::Self *)"-------", "%20i (%2i%%) unused in main heap\n", v42, (uint32_t)v43);
   LODWORD(v44) = 0;
@@ -11001,7 +11001,7 @@ LABEL_10:
     DWORD2(varC) = a7;
     *(uint64_t *)&varC = v45 * (int64_t)(int)v44;
     HIDWORD(varC) = a7 >> 31;
-    v44 = (int64_t)varC / (int32_t)(*((uint64_t *)&varC + 1));
+    v44 = (int64_t)varC / (int64_t)(*((uint64_t *)&varC + 1));
   }
   hkOstream::printf((hkOstream::Self *)"-------", "%20i (%2i%%) used in main heap\n", v45, (uint32_t)v44);
   hkOstream::printf((hkOstream::Self *)"-------", "%20s\n", "-------");
@@ -11016,7 +11016,7 @@ LABEL_10:
       DWORD2(varC) = a9;
       *(uint64_t *)&varC = v45 * (int64_t)(int)v46;
       HIDWORD(varC) = a9 >> 31;
-      v46 = (int64_t)varC / (int32_t)(*((uint64_t *)&varC + 1));
+      v46 = (int64_t)varC / (int64_t)(*((uint64_t *)&varC + 1));
     }
     hkOstream::printf((hkOstream::Self *)"-------", "%20i (%2i%%) peak heap used (versus current)\n", a9, (uint32_t)v46);
   }
@@ -11027,7 +11027,7 @@ LABEL_10:
     DWORD2(varC) = *(uint32_t *)"or(Debug)" - *(uint32_t *)"ocator(Debug)";
     *(uint64_t *)&varC = *(int *)"o many threads" * (int64_t)(int)v47;
     HIDWORD(varC) = ((int32_t)(*(uint32_t *)"or(Debug)" - *(uint32_t *)"ocator(Debug)")) >> 31;
-    v47 = (int64_t)varC / (int32_t)(*((uint64_t *)&varC + 1));
+    v47 = (int64_t)varC / (int64_t)(*((uint64_t *)&varC + 1));
   }
   hkOstream::printf(
     (hkOstream::Self *)"-------",

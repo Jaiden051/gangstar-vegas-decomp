@@ -308,7 +308,7 @@ void nullsub_121()
 // ----------------------------------------------------------------------------
 int sub_6821C0(int a1, int a2)
 {
-  return sub_6821D0(a1 - 36, a2);
+  return sub_6821D0(a1 - 36, COERCE_FLOAT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -916,7 +916,7 @@ uint32_t * sub_682A50(uint32_t *a1, int a2)
 // Function: sub_682AD0  (binary VA: 0x682ad0)
 // Original: sub_682AD0
 // ----------------------------------------------------------------------------
-int sub_682AD0(uint32_t *a1)
+long double sub_682AD0(uint32_t *a1)
 {
   return sub_682AF0((char *)a1 + *(uint32_t *)(*a1 - 196));
 }
@@ -934,7 +934,7 @@ long double sub_682AF0(int a1)
 // Function: sub_682B10  (binary VA: 0x682b10)
 // Original: sub_682B10
 // ----------------------------------------------------------------------------
-int sub_682B10(uint32_t *a1)
+long double sub_682B10(uint32_t *a1)
 {
   return sub_682B30((char *)a1 + *(uint32_t *)(*a1 - 204));
 }
@@ -2222,7 +2222,7 @@ void sub_684130(int a1, int a2)
 // Function: sub_6841D0  (binary VA: 0x6841d0)
 // Original: sub_6841D0
 // ----------------------------------------------------------------------------
-int sub_6841D0(uint32_t *a1)
+long double sub_6841D0(uint32_t *a1)
 {
   return sub_6841F0((char *)a1 + *(uint32_t *)(*a1 - 188));
 }
@@ -2231,7 +2231,7 @@ int sub_6841D0(uint32_t *a1)
 // Function: sub_6841F0  (binary VA: 0x6841f0)
 // Original: sub_6841F0
 // ----------------------------------------------------------------------------
-int sub_6841F0(int a1)
+long double sub_6841F0(int a1)
 {
   int v1;
 
@@ -2478,7 +2478,7 @@ int sub_684690(int a1, uint32_t *a2)
 // Function: sub_684700  (binary VA: 0x684700)
 // Original: sub_684700
 // ----------------------------------------------------------------------------
-int sub_684700(uint32_t *a1)
+long double sub_684700(uint32_t *a1)
 {
   return sub_684710((char *)a1 + *(uint32_t *)(*a1 - 128));
 }
@@ -2506,7 +2506,7 @@ long double sub_684710(int a1)
 // Function: sub_684770  (binary VA: 0x684770)
 // Original: sub_684770
 // ----------------------------------------------------------------------------
-int sub_684770(uint32_t *a1)
+long double sub_684770(uint32_t *a1)
 {
   return sub_684790((char *)a1 + *(uint32_t *)(*a1 - 136));
 }
@@ -5695,7 +5695,7 @@ int sub_689A70(int a1, char *a2, float *a3)
 // Function: sub_689CB0  (binary VA: 0x689cb0)
 // Original: sub_689CB0
 // ----------------------------------------------------------------------------
-int sub_689CB0(uint32_t *a1, int a2, float a3)
+long double sub_689CB0(uint32_t *a1, int a2, float a3)
 {
   return sub_689CC0((int)(uintptr_t)(a1) + *(uint32_t *)(*a1 - 80), a2, a3);
 }
@@ -10289,13 +10289,12 @@ int sub_691860(long double a1, int a2, int a3, int a4, int a5)
           v16 = *(float *)(a3 + 1084);
           if ( v16 > 0.0 && *(float *)(a3 + 4 * result + 960) > 0.0 )
           {
-            result = hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio(
+            *(float *)(a5 + 16) = hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio(
                        COERCE_UNSIGNED_INT(v14 * 0.62150407f),
                        v15,
                        v16,
                        *(float *)(a3 + 4 * result + 960),
                        v17);
-            *(float *)(a5 + 16) = a1;
           }
         }
       }
@@ -11746,14 +11745,13 @@ int sub_693B50(long double a1, int a2, char a3, int a4)
   if ( (a3 & 4) != 0 )
   {
     v6 = *(uint32_t *)(*(uint32_t *)(a2 + 24) + 44);
-    hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio(
+    *(float *)(v6 + 16) = hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio(
       COERCE_UNSIGNED_INT(0.62150407f * *(float *)(a4 + 1076)),
       *(float *)(a4 + 1080),
       *(float *)(a4 + 1084),
       *(float *)(a4 + 4 * *(uint32_t *)(a4 + 944) + 960),
       v5);
     result = v6;
-    *(float *)(v6 + 16) = a1;
   }
   if ( (a3 & 2) != 0 )
   {
@@ -27159,14 +27157,13 @@ int sub_6B3B30(long double a1, int a2, char a3, int a4)
     if ( (a3 & 4) != 0 )
     {
       v7 = *(uint32_t *)(*(uint32_t *)(v5 + 24) + 44);
-      hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio(
+      *(float *)(v7 + 16) = hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio(
         COERCE_UNSIGNED_INT(0.62150407f * *(float *)(a4 + 1076)),
         *(float *)(a4 + 1080),
         *(float *)(a4 + 1084),
         *(float *)(a4 + 4 * *(uint32_t *)(a4 + 944) + 960),
         v6);
       result = v7;
-      *(float *)(v7 + 16) = a1;
     }
     if ( (a3 & 2) != 0 )
     {

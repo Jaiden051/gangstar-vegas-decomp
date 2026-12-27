@@ -1403,7 +1403,7 @@ g4_m128_lane<float>(v4, 0) =g4_m128_lane<float>(v4, 0) - *((float *)self + 10);
   *(float *)g4_m128_ptr<int32_t>(v3) = *(float *)g4_m128_ptr<int32_t>(v3) * v11;
 g4_m128_lane<float>(v4, 0) =g4_m128_lane<float>(v4, 0) * v11;
   v12 = fabs(*(float *)g4_m128_ptr<int32_t>(v2));
-g4_m128_lane<int32_t>(v13, 0) = fabs(*(float *)g4_m128_ptr<int32_t>(v3));
+g4_m128_lane<float>(v13, 0) = fabs(*(float *)g4_m128_ptr<int32_t>(v3));
   v14 = _mm_and_ps(g4_m128_u32(0x7FFFFFFFu), v4);
   if ( v12 >g4_m128_lane<float>(v13, 0) )
   {

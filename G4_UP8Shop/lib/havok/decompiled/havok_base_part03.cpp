@@ -3663,7 +3663,7 @@ hkQuaternionf::Self * hkQuaternionf::getAngleSr(hkQuaternionf::Self *self, int a
   hkQuaternionf::Self *result;
   float v4;
 
-g4_m128_lane<int32_t>(v2, 0) = fabs(*(float *)(a2 + 12));
+g4_m128_lane<float>(v2, 0) = fabs(*(float *)(a2 + 12));
   result = self;
   if ( fabs(g4_m128_lane<float>(v2, 0)) < 1.0 )
   {
@@ -4369,7 +4369,7 @@ g4_m128_lane<int32_t>(v4, 0) = *((uint32_t *)a2 + 2);
     else
     {
       v13 = fabs(v2);
-g4_m128_lane<int32_t>(v14, 0) = fabs(*(float *)g4_m128_ptr<int32_t>(v3));
+g4_m128_lane<float>(v14, 0) = fabs(*(float *)g4_m128_ptr<int32_t>(v3));
       v15 = _mm_and_ps(g4_m128_u32(0x7FFFFFFFu), v4);
       if ( v13 >g4_m128_lane<float>(v14, 0) )
       {
@@ -14507,7 +14507,7 @@ void hkStopwatch::secondsFromTicks(hkStopwatch::Self *self, uint64_t a2)
   int64_t v2; // rax
   hkStopwatch::Self *v3;
 
-  LODWORD(v2) = hkSystemClock::getTicksPerSecond(v3);
+  v2 = hkSystemClock::getTicksPerSecond(v3);
   hkStopwatch::divide64(__SPAIR64__(a2, (unsigned int)(uintptr_t)(self)), v2);
 }
 

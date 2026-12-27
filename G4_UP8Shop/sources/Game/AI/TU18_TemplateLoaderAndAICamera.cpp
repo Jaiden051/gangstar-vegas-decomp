@@ -48503,7 +48503,11 @@ LABEL_3:
             v13[0] = 207;
             v13[1] = 0;
             v14 = 0;
-            Milliseconds = glf::GetMilliseconds((glf::Self *)v11);
+            {
+              int64_t t64 = glf::GetMilliseconds((glf::Self *)v11);
+              Milliseconds = (int)t64;
+              v7 = (int)(t64 >> 32);
+            }
             v16 = v7;
             v15 = Milliseconds;
             EventMgr = glf::GetEventMgr((glf::Self *)v12);
@@ -49640,7 +49644,11 @@ LABEL_30:
             {
               v120[0] = 207;
               v120[1] = 0;
-              v34 = glf::GetMilliseconds(v95);
+              {
+                int64_t t64 = glf::GetMilliseconds(v95);
+                v34 = (int)t64;
+                v35 = (int)(t64 >> 32);
+              }
               v120[3] = v35;
               v120[2] = v34;
               EventMgr = glf::GetEventMgr(v99);
@@ -49781,7 +49789,11 @@ LABEL_123:
             {
               v120[0] = 207;
               v120[1] = 0;
-              v58 = glf::GetMilliseconds(v96);
+              {
+                int64_t t64 = glf::GetMilliseconds(v96);
+                v58 = (int)t64;
+                v59 = (int)(t64 >> 32);
+              }
               v120[3] = v59;
               v120[2] = v58;
               v60 = glf::GetEventMgr(v102);
@@ -49925,7 +49937,11 @@ LABEL_130:
             {
               v120[0] = 207;
               v120[1] = 0;
-              v66 = glf::GetMilliseconds(v97);
+              {
+                int64_t t64 = glf::GetMilliseconds(v97);
+                v66 = (int)t64;
+                v67 = (int)(t64 >> 32);
+              }
               v120[3] = v67;
               v120[2] = v66;
               v68 = glf::GetEventMgr(v103);
@@ -50071,7 +50087,11 @@ LABEL_75:
               {
                 v120[0] = 207;
                 v120[1] = 0;
-                v50 = glf::GetMilliseconds(v98);
+                {
+                  int64_t t64 = glf::GetMilliseconds(v98);
+                  v50 = (int)t64;
+                  v51 = (int)(t64 >> 32);
+                }
                 v120[3] = v51;
                 v120[2] = v50;
                 v52 = glf::GetEventMgr(v101);
@@ -50239,7 +50259,11 @@ LABEL_106:
               {
                 v120[0] = 207;
                 v120[1] = 0;
-                v73 = glf::GetMilliseconds(v100);
+                {
+                  int64_t t64 = glf::GetMilliseconds(v100);
+                  v73 = (int)t64;
+                  v74 = (int)(t64 >> 32);
+                }
                 v120[3] = v74;
                 v120[2] = v73;
                 v75 = glf::GetEventMgr(v104);

@@ -1148,7 +1148,11 @@ LABEL_111:
             {
               g4_std::string::Rep::M_destroy(v32);
             }
-            Int64Param = sociallib::SNSRequestState::getInt64Param(a2);
+            {
+              int64_t t64 = sociallib::SNSRequestState::getInt64Param(a2);
+              Int64Param = (int)t64;
+              v34 = (int)(t64 >> 32);
+            }
             sub_192DD40(&v115, Int64Param, v34);
             v94 = (char *)&dword_213B814;
             if ( v121 != nullptr )

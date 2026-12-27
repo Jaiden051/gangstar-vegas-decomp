@@ -176,7 +176,7 @@
 // [0x85d1f0] (30 bytes) sub_85D1F0
 // int sub_85D1F0(int a1, int a2, char a3);
 // [0x85d210] (10 bytes) sub_85D210
-// int sub_85D210(int a1, int a2, int a3, int a4);
+// long double sub_85D210(int a1, int a2, int a3, int a4);
 // [0x85d220] (114 bytes) sub_85D220
 // long double sub_85D220(int a1, int a2, int a3, float a4);
 // [0x85d2a0] (48 bytes) sub_85D2A0

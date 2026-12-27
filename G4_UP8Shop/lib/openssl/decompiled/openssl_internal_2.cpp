@@ -3310,7 +3310,7 @@ size_t sub_1A63890(void *dest, int a2, int a3, uint32_t *a4)
   {
     n = a3 * a2;
     *(uint8_t *)(*a4 + 259) = *(uint32_t *)(v5 + 76) == 1;
-    if ( (int32_t)*(uint64_t *)(v5 + 4) > (int64_t)n )
+    if ( (int64_t)*(uint64_t *)(v5 + 4) > (int64_t)n )
     {
       memcpy(dest, *(const void **)(v5 + 12), n);
       *(uint32_t *)(v5 + 12) += n;
@@ -5228,7 +5228,7 @@ LABEL_97:
       goto LABEL_11;
     case 0xCu:
       v119 = *(uint64_t *)(v6 + 456);
-      if ( v119 > 0 && v119 < (int32_t)*(uint64_t *)(v6 + 1016) )
+      if ( v119 > 0 && v119 < (int64_t)*(uint64_t *)(v6 + 1016) )
       {
         v84 = v4;
         sub_1A6B670(v5[2], v5 + 4, 13);
@@ -5240,7 +5240,7 @@ LABEL_97:
         goto LABEL_25;
       }
       v120 = *(uint64_t *)(v6 + 464);
-      if ( v120 > 0 && v120 < (int32_t)*(uint64_t *)(v6 + 1008) )
+      if ( v120 > 0 && v120 < (int64_t)*(uint64_t *)(v6 + 1008) )
       {
         v84 = v4;
         sub_1A6B670(v5[2], v5 + 4, 13);

@@ -48,8 +48,8 @@ bool glf::WaitForTime::check(glf::WaitForTime::Self *self)
   v1 = 1;
   if ( (*(uint8_t (**)(glf::WaitForTime::Self *))(*(uint32_t *)self + 8))(self) != 0 )
   {
-    LODWORD(v3) = glf::GetMilliseconds(self);
-    return v3 > (int32_t)(*(uint64_t *)((char *)self + 12) + *(uint64_t *)((char *)self + 4));
+    v3 = glf::GetMilliseconds(self);
+    return v3 > (int64_t)(*(uint64_t *)((char *)self + 12) + *(uint64_t *)((char *)self + 4));
   }
   return v1;
 }
@@ -65,7 +65,11 @@ int glf::WaitForTime::start(glf::WaitForTime::Self *self, int64_t a2)
   glf::Self *v4;
 
   *(uint64_t *)((char *)self + 12) = a2;
-  result = glf::GetMilliseconds(v4);
+  {
+    int64_t t64 = glf::GetMilliseconds(v4);
+    result = (int)t64;
+    v3 = (int)(t64 >> 32);
+  }
   *((uint32_t *)self + 1) = result;
   *((uint32_t *)self + 2) = v3;
   return result;

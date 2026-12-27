@@ -6451,7 +6451,7 @@ int hkcdSimdTreeUtils::Build::IRefit::refitNode_hkcdSimdTreeUtils_Build_f16f63(i
           v9 += 16;
           v16 = (float *)(32 * (v15 & 0xC0FFFFFF) + v88);
           *(float *)&v112 = fminf(*(float *)&v112, v16[1]);
-          HIDWORD(v112) = fminf(v85, v16[2]);
+          HIDWORD(v112) = COERCE_INT((float)(fminf(v85, v16[2])));
           v18 = fminf(v78, *v16);
           v12 = fminf(v12, v16[3]);
           v13 = fmaxf(v13, v16[4]);
@@ -6549,7 +6549,7 @@ g4_m128_lane<uint64_t>(v102, 1) = 0x7F7FFFEE7F7FFFEELL;
     v56 += 16;
     v63 = (float *)(32 * (v62 & 0xC0FFFFFF) + v90);
     *(float *)&v114 = fminf(*(float *)&v114, v63[1]);
-    HIDWORD(v114) = fminf(v87, v63[2]);
+    HIDWORD(v114) = COERCE_INT((float)(fminf(v87, v63[2])));
     v65 = fminf(v84, *v63);
     v59 = fminf(v59, v63[3]);
     v60 = fmaxf(v60, v63[4]);
@@ -6603,7 +6603,7 @@ LABEL_10:
         v26 += 16;
         v33 = (float *)(32 * (v32 & 0xC0FFFFFF) + v89);
         *(float *)&v113 = fminf(*(float *)&v113, v33[1]);
-        HIDWORD(v113) = fminf(v86, v33[2]);
+        HIDWORD(v113) = COERCE_INT((float)(fminf(v86, v33[2])));
         v35 = fminf(v83, *v33);
         v29 = fminf(v29, v33[3]);
         v30 = fmaxf(v30, v33[4]);

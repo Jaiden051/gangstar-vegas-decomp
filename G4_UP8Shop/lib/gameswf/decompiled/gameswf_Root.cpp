@@ -1661,7 +1661,7 @@ int gameswf::Root::advance(gameswf::Root::Self *self, float a2, bool a3)
   gameswf::ASLoaderManager::advance(*((gameswf::ASLoaderManager::Self **)self + 77));
   *((float *)self + 57) = a2 + *((float *)self + 57);
   *((float *)self + 59) = *((float *)self + 59) - a2;
-  LODWORD(v6) = gameswf::timer::getMilliseconds(v40);
+  v6 = gameswf::timer::getMilliseconds(v40);
   if ( *((float *)self + 57) >= *((float *)self + 58) )
   {
     gameswf::random::nextRandom(v41);
@@ -1790,7 +1790,7 @@ int gameswf::Root::advance(gameswf::Root::Self *self, float a2, bool a3)
         *((float *)self + 57) = *((float *)self + 57) - *((float *)self + 58);
       }
     }
-    LODWORD(v22) = gameswf::timer::getMilliseconds(Stage);
+    v22 = gameswf::timer::getMilliseconds(Stage);
     v7 = *((int *)self + 60) + v22;
     if ( *((float *)self + 59) > 0.0 || *((int *)self + 61) <= 0 || *((uint32_t *)self + 63) < *((uint32_t *)self + 62) )
     {

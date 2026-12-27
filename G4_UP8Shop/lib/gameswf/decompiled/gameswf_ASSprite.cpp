@@ -1522,7 +1522,7 @@ gameswf::Canvas::Self * gameswf::ASSprite::lineTo(int a1)
     v4 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 4 * (3 * *(uint32_t *)(a1 + 20) - 3)));
     v6 = v4;
     v5 = v7;
-    return (gameswf::Canvas::Self *)gameswf::Canvas::lineTo(v3, v5, v6);
+    return (gameswf::Canvas::Self *)gameswf::Canvas::lineTo(v3, COERCE_INT((float)(v5)), COERCE_INT((float)(v6)));
   }
   return result;
 }
@@ -1562,7 +1562,7 @@ gameswf::Canvas::Self * gameswf::ASSprite::curveTo(int a1)
     v6 = v12;
     v8 = v6;
     v7 = v11;
-    return (gameswf::Canvas::Self *)gameswf::Canvas::curveTo(v3, v7, v8, v9, v10);
+    return (gameswf::Canvas::Self *)gameswf::Canvas::curveTo(v3, COERCE_INT((float)(v7)), COERCE_INT((float)(v8)), COERCE_INT((float)(v9)), COERCE_INT((float)(v10)));
   }
   return result;
 }

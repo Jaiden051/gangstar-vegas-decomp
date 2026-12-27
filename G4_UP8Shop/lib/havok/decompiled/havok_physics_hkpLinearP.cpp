@@ -345,7 +345,7 @@ g4_m128_raw(v13) = 0;
   else
   {
     v6 = fabs(retaddr);
-g4_m128_lane<int32_t>(v7, 0) = fabs(*(float *)&self);
+g4_m128_lane<float>(v7, 0) = fabs(*(float *)&self);
     v8 = _mm_and_ps(g4_m128_u32(0x7FFFFFFFu), G4_BITCAST<__m128>(a2));
     if ( v6 >g4_m128_lane<float>(v7, 0) )
     {

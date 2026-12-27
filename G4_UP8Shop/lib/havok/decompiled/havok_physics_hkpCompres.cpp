@@ -4926,7 +4926,7 @@ g4_m128_lane<float>(v10, 0) = v232 - v228;
   v182 = v234;
   v181 = v230;
   v13 = _mm_and_ps(v10, g4_m128_u32(0x7FFFFFFFu));
-g4_m128_lane<int32_t>(v14, 0) = fabs(v233 - v229);
+g4_m128_lane<float>(v14, 0) = fabs(v233 - v229);
   if (g4_m128_lane<float>(v13, 0) < fabs(*(float *)&v12) )
   {
 g4_m128_raw(v10) = (g4_int128_t)_mm_cvtsi32_si128(v12);
@@ -7655,7 +7655,7 @@ g4_m128_lane<float>(v11, 0) = fmaxf(fmaxf(fmaxf(g4_m128_lane<float>(v11, 0), v52
                         - fminf(fminf(fminf(3.40282e38f, v52[2]), v8[2]), v55[2]);
         v12 = _mm_and_ps(v9, *(__m128 *)&dword_1C7C1C0);
         v13 = _mm_and_ps(v10, *(__m128 *)&dword_1C7C1C0);
-g4_m128_lane<int32_t>(v14, 0) = fabs(g4_m128_lane<float>(v11, 0));
+g4_m128_lane<float>(v14, 0) = fabs(g4_m128_lane<float>(v11, 0));
         if (g4_m128_lane<float>(v13, 0) <g4_m128_lane<float>(v12, 0) )
         {
 g4_m128_lane<int32_t>(v10, 0) =g4_m128_lane<int32_t>(v9, 0);

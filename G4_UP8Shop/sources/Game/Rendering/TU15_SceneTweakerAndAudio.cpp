@@ -1714,9 +1714,9 @@ int sub_85D1F0(int a1, int a2, char a3)
 // Function: sub_85D210  (binary VA: 0x85d210)
 // Original: sub_85D210
 // ----------------------------------------------------------------------------
-int sub_85D210(int a1, int a2, int a3, int a4)
+long double sub_85D210(int a1, int a2, int a3, int a4)
 {
-  return sub_85D220(a1 - 460, a2, a3, a4);
+  return sub_85D220(a1 - 460, a2, a3, COERCE_FLOAT(a4));
 }
 
 // ----------------------------------------------------------------------------

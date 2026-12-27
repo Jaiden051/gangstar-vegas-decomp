@@ -15701,7 +15701,7 @@ int hkgpMesh::enumerateTriangleOverlaps(
   v30 = v13;
   v33 = v13;
   v32 = -2147483584;
-  hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr::Self>,hkcdTreeQueriesStacks::Dynamic<64,unsigned long>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::AabbOverlapsWithEarlyExitWrapper<hkgpMeshInternals::SimpleCollector>>(
+  hkcdTreeQueries_hkcdTreeQueriesStacks_Dy_799dd9::unary_hkcdDynamicTree_Tree_hkc_c56f53(
     v8,
     (hkMemoryAllocator::Self *)&v30,
     (int)(uintptr_t)&v37);
@@ -15864,7 +15864,7 @@ int hkgpMesh::checkTriangleOverlap(
   v18 = v12;
   v21 = v12;
   v20 = -2147483584;
-  hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr::Self>,hkcdTreeQueriesStacks::Dynamic<64,unsigned long>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::AabbOverlapsWithEarlyExitWrapper<hkgpMeshInternals::TriangleOverlap>>(
+  hkcdTreeQueries_hkcdTreeQueriesStacks_Dy_799dd9::unary_hkcdDynamicTree_Tree_hkc_437bbb(
     v7,
     (hkMemoryAllocator::Self *)&v18,
     v24);
@@ -17879,10 +17879,10 @@ g4_m128_lane<int32_t>(v100, 0) = (int32_t)(uintptr_t)&v94;
       v109 = (int)(uintptr_t)v49;
       v112 = v49;
       v111 = -2147483584;
-      hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::binary<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr::Self>,hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr::Self>,hkcdTreeQueriesStacks::Dynamic<64,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::SlotPair<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr::Self>,hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr::Self>>>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::AllPairsWrapper<TrianglePairCollector>>(
+      hkcdTreeQueries_hkcdTreeQueriesStacks_Dy_799dd9::binary_hkcdDynamicTree_Tree_hkc_d92e81(
         0,
         v45,
-        v88,
+        (uint32_t *)v88,
         (hkArrayBase<hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag, 64, 0>::SlotPair<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr::Self>, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr::Self>>> *)&v109,
         (hkMemoryAllocator::Self ***)&v100,
         nullptr,

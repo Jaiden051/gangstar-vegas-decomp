@@ -1673,7 +1673,7 @@ int hkVersionPatchManager::findLastPatchIndexForUid(hkVersionPatchManager::Self 
             return v5;
           v7 = *(hkString::Self **)(v6 + 4);
         }
-        LODWORD(v8) = hkVersionPatchManager::UidFromClassVersion::get(
+        v8 = hkVersionPatchManager::UidFromClassVersion::get(
                         *((hkVersionPatchManager::UidFromClassVersion::Self **)self + 2),
                         v7);
         v5 = hkMapBase_unsigned_long_long_unsig_cbedf5::getWithDefault(
@@ -1689,7 +1689,7 @@ int hkVersionPatchManager::findLastPatchIndexForUid(hkVersionPatchManager::Self 
     }
     while ( 1 )
     {
-      LODWORD(v10) = hkVersionPatchManager::UidFromClassVersion::get(
+      v10 = hkVersionPatchManager::UidFromClassVersion::get(
                        *((hkVersionPatchManager::UidFromClassVersion::Self **)self + 2),
                        *(hkString::Self **)(v6 + 4));
       v11 = hkMapBase_unsigned_long_long_unsig_cbedf5::getWithDefault(
@@ -14631,11 +14631,11 @@ hkVisualDebugger::Self * hkVisualDebugger::step(hkVisualDebugger::Self *self, fl
     v25 = *(uint64_t *)((char *)self + 116);
     if ( *((uint8_t *)self + 140) != 0 )
     {
-      LODWORD(v16) = hkStopwatch::getTickCounter();
+      v16 = hkStopwatch::getTickCounter();
       v25 = v16 + v25 - *(uint64_t *)((char *)self + 108);
     }
     hkStopwatch::divide64(v25, v17);
-    LODWORD(v13) = hkStopwatch::getTickCounter();
+    v13 = hkStopwatch::getTickCounter();
     v14 = self;
     *((uint8_t *)self + 140) = 0;
     v26 = *(uint64_t *)((char *)v14 + 116) + v13 - *(uint64_t *)((char *)v14 + 108);
@@ -14704,7 +14704,11 @@ LABEL_9:
     *((uint32_t *)self + 34) = 0;
     *((uint32_t *)self + 36) = 0;
     *((uint8_t *)self + 140) = 1;
-    result = (hkVisualDebugger::Self *)hkStopwatch::getTickCounter();
+    {
+      int64_t t64 = hkStopwatch::getTickCounter();
+      result = (hkVisualDebugger::Self *)(uintptr_t)(uint32_t)t64;
+      v10 = (int)(t64 >> 32);
+    }
     *((uint32_t *)self + 27) = (uint32_t)(uintptr_t)(result);
     *((uint32_t *)self + 28) = v10;
     *((uint32_t *)self + 31) = (uint32_t)(uintptr_t)(result);

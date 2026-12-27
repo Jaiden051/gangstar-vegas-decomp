@@ -496,7 +496,7 @@ g4_m128_lane<float>(v155, 3) = -g4_m128_lane<float>(v155, 3);
     do
     {
       v37 = fabs(v164);
-g4_m128_lane<int32_t>(v10, 0) = fabs(v165);
+g4_m128_lane<float>(v10, 0) = fabs(v165);
       v143 = v164;
       v147 = v7 * 0.99f;
       v146 = v165;

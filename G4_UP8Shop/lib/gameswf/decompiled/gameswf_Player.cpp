@@ -520,7 +520,7 @@ LABEL_6:
           if ( v4 )
           {
 LABEL_27:
-            LODWORD(v23) = gameswf::timer::getMilliseconds(v29);
+            v23 = gameswf::timer::getMilliseconds(v29);
             if ( v23 <= a2 )
             {
               LODWORD(v3) = *((uint32_t *)v2 + 27);
@@ -577,7 +577,7 @@ LABEL_33:
     if ( v25 == 0 )
     {
       LODWORD(v3) = gameswf::timer::getMilliseconds(v29);
-      if ( (int32_t)a2 < v3 )
+      if ( a2 < v3 )
         return v3;
       HIDWORD(v3) = *((uint32_t *)self + 27);
       goto LABEL_33;

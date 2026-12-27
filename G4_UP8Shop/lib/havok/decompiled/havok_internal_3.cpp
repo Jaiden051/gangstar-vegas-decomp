@@ -143,7 +143,7 @@ uint32_t * sub_16C9250()
 }
 
 // ----------------------------------------------------------------------------
-// Function: hkpBroadPhaseBorder::thunk_postSimulationCallback  (binary VA: 0x16c9650)
+// Function: hkpBroadPhaseBorder::thunk_postSimulationCallback  (binary VA: 0x172c9e0)
 // Original: `non-virtual thunk to'hkpBroadPhaseBorder::postSimulationCallback
 // ----------------------------------------------------------------------------
 hkpBroadPhaseBorder::Self * hkpBroadPhaseBorder::thunk_postSimulationCallback(hkpBroadPhaseBorder::Self *self)

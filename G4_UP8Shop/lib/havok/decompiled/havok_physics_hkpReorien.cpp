@@ -178,14 +178,14 @@ g4_m128_lane<float>(v26, 0) = (float)(v54 * v16) - (float)(v18 * v52);
 g4_m128_lane<int32_t>(v20, 0) =g4_m128_lane<int32_t>(v25, 0);
     v27 = v28;
   }
-g4_m128_lane<int32_t>(v29, 0) = fabs(g4_m128_lane<float>(v26, 0));
+g4_m128_lane<float>(v29, 0) = fabs(g4_m128_lane<float>(v26, 0));
   v30 = _mm_cmpgt_ss(v27, v29);
   LODWORD(v31) =g4_m128_lane<uint32_t>(_mm_andnot_ps(v30, v26), 0) |g4_m128_lane<int32_t>(v20, 0) &g4_m128_lane<int32_t>(v30, 0);
   v32 = _mm_and_ps(g4_m128_from<__m128>(_mm_cvtsi32_si128(LODWORD(v22))), g4_m128_u32(0x7FFFFFFFu));
   v33 = _mm_and_ps(v24, g4_m128_u32(0x7FFFFFFFu));
 g4_m128_raw(v34) = LODWORD(v56);
   v35 =g4_m128_lane<float>(v24, 0);
-g4_m128_lane<int32_t>(v36, 0) = fabs(v56);
+g4_m128_lane<float>(v36, 0) = fabs(v56);
   if (g4_m128_lane<float>(v33, 0) <g4_m128_lane<float>(v32, 0) )
   {
     v35 = v22;

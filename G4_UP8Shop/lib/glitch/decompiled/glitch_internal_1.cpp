@@ -1624,7 +1624,7 @@ uint8_t * sub_D89BF0()
     byte_20D3F40 = 1;
     dword_20D3F50 = (int)(uintptr_t)("static char const* boost::detail::sp_typeid_<T>::name() [with T = void]");
   }
-  glitch::collada::IParametricController::EPSILON_NEAR_ZERO = 927465472;
+  glitch::collada::IParametricController::EPSILON_NEAR_ZERO = COERCE_FLOAT(927465472);
   if ( g4_guard_83b5c90d56[0] == 0 )
   {
     *(uintptr_t *)(g4_guard_933df89ab5) = (uintptr_t)(1);

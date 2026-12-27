@@ -31795,7 +31795,7 @@ g4_m128_raw(v64) = 0u;
              + ((HIDWORD(v135) * (uint64_t)(unsigned int)v232) >> 32)
              + HIDWORD(v135) * v180
              + v135 * v101
-             + ((int32_t)v251 > v220)
+             + (v251 > v220)
              + (v187 > v251);
       }
       v241 = (-(HIDWORD(v215) >> 31 != 0) >> 31) & 0xF;

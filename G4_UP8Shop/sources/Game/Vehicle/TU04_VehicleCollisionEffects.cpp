@@ -15600,7 +15600,7 @@ void sub_638050(int a1)
     gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v12, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v3, 1)), (char *)"hudFade_mc", (gameswf::CharacterHandle::Self *)v13);
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v13);
     gameswf::CharacterHandle::gotoAndStop((gameswf::CharacterHandle::Self *)v12, "black");
-    gameswf::CharacterHandle::setAlpha((gameswf::CharacterHandle::Self *)v12, 0.003921569f * v7);
+    gameswf::CharacterHandle::setAlpha((gameswf::CharacterHandle::Self *)v12, COERCE_INT((float)(0.003921569f * v7)));
     if ( v1 <= 0 )
     {
       gameswf::CharacterHandle::setVisible((gameswf::CharacterHandle::Self *)v12, false);
@@ -19526,7 +19526,7 @@ void sub_6446B0(int a1, int a2, float *a3, float *a4)
         v7 = (float)((float)(a4[1] - a3[1]) * (float)(a4[1] - a3[1])) + (float)((float)(*a4 - *a3) * (float)(*a4 - *a3));
         v8 = *(float *)(v5 + 12);
         v13[2] = 1065353216;
-        v13[1] = fminf(fmaxf(fsqrt(v7 + (float)(v6 * v6)) / fmaxf(v8, 0.0), 0.0), 100.0);
+        v13[1] = COERCE_INT((float)(fminf(fmaxf(fsqrt(v7 + (float)(v6 * v6)) / fmaxf(v8, 0.0), 0.0), 100.0)));
         sub_7AFC20(v11, v13);
       }
     }

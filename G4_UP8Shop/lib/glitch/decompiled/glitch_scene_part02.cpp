@@ -22536,15 +22536,15 @@ int glitch::scene::ISceneNode::setRelativeTransformation(
   v6 = *(void (**)(glitch::scene::ISceneNode::Self *, uint32_t *))(*(uint32_t *)self + 168);
   v7 = *((float *)a2 + 4) * *((float *)a2 + 4);
   v8 = *((float *)a2 + 6) * *((float *)a2 + 6);
-  v16[0] = fsqrt(
+  v16[0] = COERCE_INT((float)(fsqrt(
              (float)((float)(*((float *)a2 + 1) * *((float *)a2 + 1)) + (float)(*(float *)a2 * *(float *)a2))
-           + (float)(*((float *)a2 + 2) * *((float *)a2 + 2)));
+           + (float)(*((float *)a2 + 2) * *((float *)a2 + 2)))));
   v9 = (float)(*((float *)a2 + 5) * *((float *)a2 + 5)) + v7;
   v10 = *((float *)a2 + 8) * *((float *)a2 + 8);
   v11 = v9 + v8;
   v12 = *((float *)a2 + 10) * *((float *)a2 + 10);
-  v16[1] = fsqrt(v11);
-  v16[2] = fsqrt((float)((float)(*((float *)a2 + 9) * *((float *)a2 + 9)) + v10) + v12);
+  v16[1] = COERCE_INT((float)(fsqrt(v11)));
+  v16[2] = COERCE_INT((float)(fsqrt((float)((float)(*((float *)a2 + 9) * *((float *)a2 + 9)) + v10) + v12)));
   v6(self, v16);
   *((uint32_t *)self + 20) = *(uint32_t *)a2;
   *((uint32_t *)self + 21) = *((uint32_t *)a2 + 1);

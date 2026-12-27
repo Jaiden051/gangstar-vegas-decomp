@@ -251,7 +251,7 @@ const hkTransformf::Self * hkpShapePhantom::setTransform(hkpShapePhantom::Self *
     (*(void (**)(uint32_t, const hkTransformf::Self *, uint32_t, uint8_t *))(**((uint32_t **)self + 4) + 24))(
       *((uint32_t *)self + 4),
       a2,
-      0.5 * *(float *)(*(uint32_t *)(v3 + 112) + 12),
+      COERCE_INT((float)(0.5 * *(float *)(*(uint32_t *)(v3 + 112) + 12))),
       v4);
     return (const hkTransformf::Self *)hkpPhantom::updateBroadPhase(self, (const hkAabb::Self *)v4);
   }
@@ -279,7 +279,7 @@ int hkpShapePhantom::setPosition(hkpShapePhantom::Self *self, const hkVector4f::
     (*(void (**)(uint32_t, char *, uint32_t, uint8_t *))(**((uint32_t **)self + 4) + 24))(
       *((uint32_t *)self + 4),
       (char *)self + 160,
-      (float)(0.5 * *(float *)(*(uint32_t *)(v3 + 112) + 12)) + a3,
+      COERCE_INT((float)((float)(0.5 * *(float *)(*(uint32_t *)(v3 + 112) + 12)) + a3)),
       v5);
     return hkpPhantom::updateBroadPhase(self, (const hkAabb::Self *)v5);
   }

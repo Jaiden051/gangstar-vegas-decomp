@@ -97,6 +97,7 @@ char * gameswf::BitmapCharacter::display(gameswf::BitmapCharacter::Self *self, g
   _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 36u);
   _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 40u);
   _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 44u);
+  *(uint32_t *)(_g4_sf + 12u) = (uint32_t)(uintptr_t)((char *)self + 48);  // the tail of a struct passed by address
 
   WorldMatrix = gameswf::Character::getWorldMatrix(a2);
   v3 = (uint32_t *)(gameswf::s_render_handler);

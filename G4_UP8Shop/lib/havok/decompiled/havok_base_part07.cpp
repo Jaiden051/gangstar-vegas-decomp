@@ -2143,7 +2143,7 @@ g4_m128_raw(v7) = *((unsigned int *)a3 + 2);
     v44 = v10;
     v54 = v10;
     v11 = fabs(*(float *)g4_m128_ptr<int32_t>(v4));
-g4_m128_lane<int32_t>(v12, 0) = fabs(g4_m128_lane<float>(v5, 0));
+g4_m128_lane<float>(v12, 0) = fabs(g4_m128_lane<float>(v5, 0));
     v13 = _mm_and_ps(g4_m128_u32(0x7FFFFFFFu), v7);
     if ( v11 >g4_m128_lane<float>(v12, 0) )
     {
@@ -6503,7 +6503,7 @@ int hkDisplayCone::generateConeVertices(hkDisplayCone::Self *self, hkArray<hkVec
   v6 = *((float *)v2 + 29);
   v7 = fabs(*((float *)v2 + 28));
 g4_m128_raw(v8) = *((unsigned int *)v2 + 30);
-g4_m128_lane<int32_t>(v9, 0) = fabs(v6);
+g4_m128_lane<float>(v9, 0) = fabs(v6);
   v10 = _mm_and_ps(g4_m128_u32(0x7FFFFFFFu), v8);
   if ( v7 >g4_m128_lane<float>(v9, 0) )
   {

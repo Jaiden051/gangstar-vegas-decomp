@@ -220,7 +220,7 @@ g4_m128_lane<float>(v6, 0) = (float)(int)g4_m128_lane<float>(v19, 0);
 g4_m128_lane<float>(v19, 0) =g4_m128_lane<float>(v6, 0) - COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_cmpgt_ss(v6, v19), 0) & 0x3F800000);
     }
     v20 = (float)(g4_m128_lane<float>(v19, 0) * v25) - v18;
-g4_m128_lane<int32_t>(v21, 0) = fabs(v20);
+g4_m128_lane<float>(v21, 0) = fabs(v20);
     v22 = _mm_cmpge_ss(_mm_and_ps(v17, g4_m128_u32(0x7FFFFFFFu)), v21);
     LODWORD(v23) =g4_m128_lane<uint32_t>(_mm_andnot_ps(v22, v17), 0) | LODWORD(v20) &g4_m128_lane<int32_t>(v22, 0);
     *((float *)*a2 + 1) = *((float *)*a2 + 1) + v23;

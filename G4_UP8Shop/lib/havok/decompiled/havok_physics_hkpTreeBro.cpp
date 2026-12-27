@@ -7394,7 +7394,7 @@ int hkpTreeBroadPhase32::removeHandlesStandalone(uint32_t *a1, int a2, int a3, i
         v28 = v14;
         v31 = v14;
         v30 = -2147483584;
-        hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkpTreeBroadPhaseSpatialTree32,hkcdTreeQueriesStacks::Dynamic<64,unsigned int>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::AabbOverlapsNoEarlyExitWrapper<hkpTreeBroadPhaseInternals::NewPairsQuery::Self>>(
+        g4_recovered_call<int, 3>(&g4r_1803830,
           v12,
           (int *)&v28,
           v41);
@@ -7751,7 +7751,7 @@ g4_m128_lane<int32_t>(v66, 0) = (int32_t)(uintptr_t)(v62);
           v63[0] = v27;
           v63[3] = v27;
           v63[2] = -2147483584;
-          hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkpTreeBroadPhaseSpatialTree32,hkcdTreeQueriesStacks::Dynamic<64,unsigned int>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::KineticAabbOverlapsWrapper<hkpTreeBroadPhaseInternals::UpdatePairsQuery::Self>>(
+          g4_recovered_call<int, 3>(&g4r_18042d0,
             v22,
             (hkMemoryAllocator::Self *)v60,
             (float *)v52);
@@ -7785,7 +7785,7 @@ g4_m128_lane<int32_t>(v66, 0) = (int32_t)(uintptr_t)(v62);
           v63[0] = v25;
           v63[3] = v25;
           v63[2] = -2147483584;
-          hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkpTreeBroadPhaseSpatialTree32,hkcdTreeQueriesStacks::Dynamic<64,unsigned int>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::CoherentKineticAabbOverlapsWrapper<hkpTreeBroadPhaseInternals::UpdatePairsQuery::Self>>(
+          g4_recovered_call<int, 3>(&g4r_1804950,
             v22,
             (hkMemoryAllocator::Self *)v60,
             (float *)v52);
@@ -8073,7 +8073,7 @@ g4_m128_lane<uint64_t>(v18, 1) =g4_m128_lane<uint64_t>(_mm_unpacklo_ps(
     v40 = v22;
     v43 = v22;
     v42 = -2147483584;
-    hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkpTreeBroadPhaseSpatialTree32,hkcdTreeQueriesStacks::Dynamic<64,unsigned int>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::AabbCastWrapper<hkpTreeBroadPhaseInternals::AabbCastQuery::Self>>(
+    g4_recovered_call<int, 3>(&g4r_1805e60,
       v31,
       (hkMemoryAllocator::Self *)&v40,
       (float *)&v45);
@@ -8180,7 +8180,7 @@ int hkpTreeBroadPhase32::querySingleAabb(int a1, float *a2, int a3, int a4)
     v14 = v5;
     v17 = v5;
     v16 = -2147483584;
-    hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkpTreeBroadPhaseSpatialTree32,hkcdTreeQueriesStacks::Dynamic<64,unsigned int>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::AabbOverlapsNoEarlyExitWrapper<hkpTreeBroadPhaseInternals::AabbQuery::Self>>(
+    g4_recovered_call<int, 3>(&g4r_1806900,
       v11,
       (hkMemoryAllocator::Self *)&v14,
       v19);
@@ -8307,7 +8307,7 @@ int hkpTreeBroadPhase32::queryConvex(int a1, int a2, int a3, int a4, int a5)
       v17 = v10;
       v20 = v10;
       v19 = -2147483584;
-      hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkpTreeBroadPhaseSpatialTree32,hkcdTreeQueriesStacks::Dynamic<64,unsigned int>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::ConvexOverlapsWrapper<hkpTreeBroadPhaseInternals::ConvexQuery::Self>>(
+      g4_recovered_call<int, 3>(&g4r_1807ac0,
         v6,
         (hkMemoryAllocator::Self *)&v17,
         v16);
@@ -8483,7 +8483,7 @@ int hkpTreeBroadPhase32::queryConvexSorted(int a1, int *a2, int a3, int a4, int 
       v32 = v24;
       v35 = v24;
       v34 = 0x80000040;
-      hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkpTreeBroadPhaseSpatialTree32,hkcdTreeQueriesStacks::Dynamic<64,unsigned int>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::ConvexOverlapsWrapper<hkpTreeBroadPhaseInternals::ConvexQuerySorted::Self>>(
+      g4_recovered_call<int, 3>(&g4r_1808320,
         v12,
         &v32,
         v31);
@@ -9012,7 +9012,7 @@ LABEL_22:
         v81 = v33;
         v84 = v33;
         v83 = -2147483584;
-        hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::binary<hkcdDynamicTree::Tree<hkcdDynamicTree::InplaceStorage<8,hkcdDynamicTree::AnisotropicMetric::Self,hkcdDynamicTree::CodecRawUlong::Self>>,hkpTreeBroadPhaseSpatialTree32,hkcdTreeQueriesStacks::Dynamic<64,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::SlotPair<hkcdDynamicTree::Tree<hkcdDynamicTree::InplaceStorage<8,hkcdDynamicTree::AnisotropicMetric::Self,hkcdDynamicTree::CodecRawUlong::Self>>,hkpTreeBroadPhaseSpatialTree32>>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::AllPairsWrapper<hkpTreeBroadPhaseInternals::InsertionQuery::Self>>(
+        g4_recovered_call<int, 7>(&g4r_1808e30,
           0,
           (int)(uintptr_t)(v86),
           v31,
@@ -9428,7 +9428,7 @@ void hkpTreeBroadPhase32::castRay(int a1, int a2, float a3, int a4)
       v48 = v28;
       v47 = -2147483584;
       ++v23;
-      hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkpTreeBroadPhaseSpatialTree32,hkcdTreeQueriesStacks::Dynamic<64,unsigned int>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::RayCastWrapper<hkpTreeBroadPhaseInternals::RayCastQuery::Self>>(
+      g4_recovered_call<int, 3>(&g4r_180aa70,
         v38,
         (hkMemoryAllocator::Self *)&v45,
         (float *)v60);
@@ -9553,7 +9553,7 @@ void hkpTreeBroadPhase32::castRay(int a1, int a2, float a3, int a4)
           LODWORD(v50[0]) = v22;
           v51 = v22;
           LODWORD(v50[2]) = -2147483584;
-          hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkpTreeBroadPhaseSpatialTree32,hkcdTreeQueriesStacks::Dynamic<64,unsigned int>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::RayCastBatchWrapper<hkpTreeBroadPhaseInternals::RayCastFanQuery>>(
+          g4_recovered_call<int, 3>(&g4r_18072a0,
             v31,
             (int *)v50,
             (int)(uintptr_t)(v60));

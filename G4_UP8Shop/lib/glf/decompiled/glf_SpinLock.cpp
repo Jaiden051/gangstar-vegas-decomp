@@ -64,7 +64,7 @@ uint32_t * glf::SpinLock::Unlock(glf::SpinLock::Self *self)
   uint32_t *result;
 
   result = *(uint32_t **)self;
-  **(uint32_t **)self = 0;
+  __atomic_store_n(result, 0u, __ATOMIC_RELEASE);
   return result;
 }
 

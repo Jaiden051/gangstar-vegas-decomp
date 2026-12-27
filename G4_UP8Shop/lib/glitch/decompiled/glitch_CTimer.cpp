@@ -46,7 +46,7 @@ int glitch::CTimer::isStopped()
 // Function: glitch::CTimer::getSpeed  (binary VA: 0xcef4c0)
 // Original: glitch::CTimer::getSpeed
 // ----------------------------------------------------------------------------
-int glitch::CTimer::getSpeed()
+long double glitch::CTimer::getSpeed()
 {
   glitch::os::Timer::Self *v1;
 

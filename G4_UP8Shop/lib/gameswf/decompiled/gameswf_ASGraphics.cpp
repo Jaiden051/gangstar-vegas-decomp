@@ -238,7 +238,7 @@ void gameswf::ASGraphics::lineTo(int a1)
     v2 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 4 * (3 * *(uint32_t *)(a1 + 20) - 3)));
     v4 = v2 * 20.0;
     v3 = v5;
-    gameswf::Canvas::lineTo(v1[10], v3 * 20.0, v4);
+    gameswf::Canvas::lineTo(v1[10], COERCE_INT((float)(v3 * 20.0)), COERCE_INT((float)(v4)));
     gameswf::Character::invalidateBitmapCache(v1[11]);
   }
 }
@@ -271,10 +271,10 @@ int gameswf::ASGraphics::drawRect(int a1)
     v5 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 4 * (3 * *(uint32_t *)(a1 + 20) - 9)));
     v8 = (float)(v5 * 20.0) + (float)(v3 * 20.0);
     gameswf::Canvas::moveTo(v1[10], v9, v3 * 20.0);
-    gameswf::Canvas::lineTo(v1[10], v9, v8);
-    gameswf::Canvas::lineTo(v1[10], v7, v8);
-    gameswf::Canvas::lineTo(v1[10], v7, v3 * 20.0);
-    gameswf::Canvas::lineTo(v1[10], v9, v3 * 20.0);
+    gameswf::Canvas::lineTo(v1[10], COERCE_INT((float)(v9)), COERCE_INT((float)(v8)));
+    gameswf::Canvas::lineTo(v1[10], COERCE_INT((float)(v7)), COERCE_INT((float)(v8)));
+    gameswf::Canvas::lineTo(v1[10], COERCE_INT((float)(v7)), COERCE_INT((float)(v3 * 20.0)));
+    gameswf::Canvas::lineTo(v1[10], COERCE_INT((float)(v9)), COERCE_INT((float)(v3 * 20.0)));
   }
   (*(void (**)(uint32_t, int))(**((uint32_t **)v1[11] + 53) + 20))(*((uint32_t *)v1[11] + 53), (int)(uintptr_t)(v1[11]) + 216);
   return gameswf::Character::invalidateBitmapCache(v1[11]);
@@ -313,7 +313,7 @@ void gameswf::ASGraphics::curveTo(int a1)
     v4 = v10;
     v6 = v4 * 20.0;
     v5 = v9;
-    gameswf::Canvas::curveTo(v1[10], v5 * 20.0, v6, v7, v8);
+    gameswf::Canvas::curveTo(v1[10], COERCE_INT((float)(v5 * 20.0)), COERCE_INT((float)(v6)), COERCE_INT((float)(v7)), COERCE_INT((float)(v8)));
     gameswf::Character::invalidateBitmapCache(v1[11]);
   }
 }

@@ -493,7 +493,7 @@ g4_m128_raw(v19) = *((unsigned int *)v50 + 12);
 g4_m128_raw(v38) = v79;
 g4_m128_lane<float>(v38, 0) = *(float *)&v79 - v75;
       v39 = fabs(v77 - v73);
-g4_m128_lane<int32_t>(v40, 0) = fabs(v78 - v74);
+g4_m128_lane<float>(v40, 0) = fabs(v78 - v74);
       v41 = _mm_and_ps(g4_m128_u32(0x7FFFFFFFu), v38);
       if ( v39 >g4_m128_lane<float>(v40, 0) )
       {
@@ -805,7 +805,7 @@ g4_m128_raw(v20) = *(unsigned int *)(v59 + 48);
 g4_m128_raw(v46) = LODWORD(v80[2]);
 g4_m128_lane<float>(v46, 0) = v80[2] - v79[2];
       v47 = fabs(v80[0] - v79[0]);
-g4_m128_lane<int32_t>(v48, 0) = fabs(v80[1] - v79[1]);
+g4_m128_lane<float>(v48, 0) = fabs(v80[1] - v79[1]);
       v49 = _mm_and_ps(g4_m128_u32(0x7FFFFFFFu), v46);
       if ( v47 >g4_m128_lane<float>(v48, 0) )
       {
@@ -1162,7 +1162,7 @@ g4_m128_raw(v20) = *((unsigned int *)v51 + 12);
 g4_m128_raw(v39) = v80;
 g4_m128_lane<float>(v39, 0) = *(float *)&v80 - v76;
       v40 = fabs(v78 - v74);
-g4_m128_lane<int32_t>(v41, 0) = fabs(v79 - v75);
+g4_m128_lane<float>(v41, 0) = fabs(v79 - v75);
       v42 = _mm_and_ps(g4_m128_u32(0x7FFFFFFFu), v39);
       if ( v40 >g4_m128_lane<float>(v41, 0) )
       {
@@ -1461,7 +1461,7 @@ g4_m128_raw(v15) = *(unsigned int *)(v48 + 48);
 g4_m128_raw(v38) = LODWORD(v69[2]);
 g4_m128_lane<float>(v38, 0) = v69[2] - v68[2];
       v39 = fabs(v69[0] - v68[0]);
-g4_m128_lane<int32_t>(v40, 0) = fabs(v69[1] - v68[1]);
+g4_m128_lane<float>(v40, 0) = fabs(v69[1] - v68[1]);
       v41 = _mm_and_ps(g4_m128_u32(0x7FFFFFFFu), v38);
       if ( v39 >g4_m128_lane<float>(v40, 0) )
       {

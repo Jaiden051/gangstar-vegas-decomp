@@ -352,6 +352,14 @@ int sub_523B90(int a1)
   return a1;
 }
 
+// Android's old dlmalloc left at least 12 usable bytes (then 8n + 4) in every block. The game
+// writes into that slack, e.g. blend weights in CAnimationGraph::connectNodes (0xd6ecb0).
+static void *g4_malloc_with_slack(size_t size)
+{
+  size_t padded = size < 12 ? 12 : size + ((4 - size) & 7);
+  return malloc(padded < size ? size : padded);
+}
+
 // ----------------------------------------------------------------------------
 // Function: Core::Memory::AllocateTracked  (binary VA: 0x523eb0)
 // Original: Core::Memory::AllocateTracked
@@ -391,7 +399,7 @@ void * Core::Memory::AllocateTracked(size_t a1, int a2, int a3, char a4)
 
   size = a1;
   if ( a4 == 0 )
-    return malloc(size);
+    return g4_malloc_with_slack(size);
   G4_MEM_CALL((uintptr_t)(off_20BAC10));
   if ( byte_20D1980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D1980) != 0 )
   {
@@ -413,7 +421,7 @@ void * Core::Memory::AllocateTracked(size_t a1, int a2, int a3, char a4)
     __cxa_atexit((void (*)(void *))sub_542480, dword_20D19A0, &unk_20D1280);
   }
   if ( a1 > 0x40 )
-    return malloc(size);
+    return g4_malloc_with_slack(size);
   glf::debugger::ScopeMutex::ScopeMutex((glf::debugger::ScopeMutex::Self *)v19);
   v6 = (int *)(&dword_20D19A0[40 * ((a1 + 3) >> 2) - 40]);
   v7 = nullptr;
@@ -469,7 +477,7 @@ LABEL_11:
   glf::debugger::ScopeMutex::Destroy((glf::debugger::ScopeMutex::Self *)v19);
   result = (void *)v15;
   if ( v15 == 0 )
-    return malloc(size);
+    return g4_malloc_with_slack(size);
   return result;
 }
 

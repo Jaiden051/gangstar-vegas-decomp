@@ -3548,7 +3548,7 @@ int hkMoppBvTreeShapeBase::queryAabb(hkMoppBvTreeShapeBase::Self *self, const hk
   v15 = fminf(v8, *((float *)a2 + 5));
   v16 = fminf(v9, *((float *)a2 + 6));
   v17 = fminf(v10, *((float *)a2 + 7));
-  v20[0] = fmaxf(v4, *(float *)a2);
+  v20[0] = COERCE_INT((float)(fmaxf(v4, *(float *)a2)));
   *(float *)&v20[1] = v11;
   *(float *)&v20[2] = v12;
   *(float *)&v20[3] = v13;
@@ -5969,13 +5969,11 @@ const hkTransformf::Self * hkAgent1nMachine_initInputAtTime(uint32_t *a1, uint32
   hkSweptTransformUtil::lerp2(
     (hkSweptTransformUtil::Self *)(*(uint32_t *)(*a1 + 8) + 64),
     *(const hkSweptTransformf::Self **)(a1[3] + 80),
-    COERCE_FLOAT(a2 + 8),
-    v6);
+    (float *)(a2 + 8));
   hkSweptTransformUtil::lerp2(
     (hkSweptTransformUtil::Self *)(*(uint32_t *)(a1[1] + 8) + 64),
     *(const hkSweptTransformf::Self **)(a1[3] + 80),
-    COERCE_FLOAT(a2 + 24),
-    v7);
+    (float *)(a2 + 24));
   *a3 = (uint32_t)(uintptr_t)(a2);
   a3[1] = (uint32_t)(uintptr_t)(a2 + 4);
   a3[4] = a1[4];
@@ -9330,7 +9328,7 @@ void hkLs_backstepAndFreezeEntireIsland(hkSweptTransformUtil::Self *a1, uint32_t
     do
     {
       v5 = *(uint32_t *)(a2[19] + 4 * v4);
-      hkSweptTransformUtil::backStepMotionState(a1, COERCE_FLOAT(v5 + 240), v8);
+      hkSweptTransformUtil::backStepMotionState((hkSweptTransformUtil::Self *)(a1), v5 + 240);
       if ( *(uint8_t *)(*a3 + v4) != 16 )
       {
         v6 = a4;
@@ -9819,7 +9817,7 @@ uint32_t * hkLs_toiActivateEntitiesAndCheckConstraints(int a1, int a2, hkSweptTr
       if ( *v15 == 0 )
       {
         *v15 = 1;
-        hkSweptTransformUtil::lerp2((hkSweptTransformUtil::Self *)(v14 + 304), a3, COERCE_FLOAT(v14 + 240), v76);
+        hkSweptTransformUtil::lerp2((hkSweptTransformUtil::Self *)(v14 + 304), a3, (float *)(v14 + 240));
         v16 = (uint8_t *)(*a5 + *(uint16_t *)(v14 + 164));
       }
       *v16 = 8;
@@ -9943,7 +9941,7 @@ LABEL_28:
           if ( *v74 == 0 )
           {
             *v74 = 1;
-            hkSweptTransformUtil::lerp2((hkSweptTransformUtil::Self *)(v32 + 304), a3, COERCE_FLOAT(v32 + 240), v77);
+            hkSweptTransformUtil::lerp2((hkSweptTransformUtil::Self *)(v32 + 304), a3, (float *)(v32 + 240));
             v75 = (uint8_t *)(*a5 + *(uint16_t *)(v32 + 164));
           }
           *v75 = 2;
@@ -10012,7 +10010,7 @@ LABEL_34:
           if ( *v70 == 0 )
           {
             *v70 = 1;
-            hkSweptTransformUtil::lerp2((hkSweptTransformUtil::Self *)(v38 + 304), a3, COERCE_FLOAT(v38 + 240), v77);
+            hkSweptTransformUtil::lerp2((hkSweptTransformUtil::Self *)(v38 + 304), a3, (float *)(v38 + 240));
             v71 = (uint8_t *)(*a5 + *(uint16_t *)(v38 + 164));
           }
           *v71 = 2;
@@ -13768,7 +13766,7 @@ int hkMoppObbVirtualMachine_queryObb(int a1, int a2, int a3, int64_t a4)
   alignas(16) uint8_t _g4_sf[_g4_s1];
   _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
 
-  return hkpMoppObbVirtualMachine::queryObb(&v5, a1, a2, a3, a4, HIDWORD(a4));
+  return hkpMoppObbVirtualMachine::queryObb(&v5, a1, a2, a3, COERCE_FLOAT((uint32_t)a4), HIDWORD(a4));
 }
 
 // ----------------------------------------------------------------------------

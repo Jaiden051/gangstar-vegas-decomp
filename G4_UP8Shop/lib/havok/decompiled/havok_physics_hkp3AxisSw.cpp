@@ -4566,7 +4566,7 @@ LABEL_5:
     while ( 1 )
     {
       v22 = (float *)(*v87 + 32 * v11);
-      v143 = fminf(v8, *v22);
+      v143 = COERCE_INT((float)(fminf(v8, *v22)));
       v144 = fminf(v14, v22[1]);
       v145 = fminf(v13, v22[2]);
       v146 = fminf(v12, v22[3]);

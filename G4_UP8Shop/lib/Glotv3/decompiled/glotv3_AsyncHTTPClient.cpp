@@ -701,7 +701,7 @@ int glotv3::AsyncHTTPClient::HandleCheck(glotv3::AsyncHTTPClient::Self *self)
   if ( (uint8_t)result != 0 )
     return result;
   sub_1369440(&v32);
-  if ( (int32_t)(*((uint64_t *)self + 9)) <= v32 )
+  if ( (int64_t)(*((uint64_t *)self + 9)) <= v32 )
   {
     event.events = 0;
     v12 = (int)(uintptr_t)(sub_18F81E0(v2, HIDWORD(v32)));

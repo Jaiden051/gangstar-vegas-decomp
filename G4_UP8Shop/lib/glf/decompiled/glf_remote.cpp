@@ -841,7 +841,7 @@ int glf::remote::Controller::Connect(glf::remote::Controller::Self *self)
     glf::Socket::ClearError(v1);
   }
   Milliseconds = glf::GetMilliseconds();
-  if ( Milliseconds < (int32_t)(*(uint64_t *)((char *)self + 60)) )
+  if ( Milliseconds < (int64_t)(*(uint64_t *)((char *)self + 60)) )
     return 0;
   *((uint32_t *)self + 15) = Milliseconds + 250;
   v4 = *((uint8_t *)self + 20) == 0;

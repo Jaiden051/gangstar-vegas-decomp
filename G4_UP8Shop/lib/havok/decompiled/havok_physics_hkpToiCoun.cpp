@@ -443,7 +443,7 @@ g4_m128_raw(v1) = *((unsigned int *)self + 1);
   v2 = _mm_and_ps(g4_m128_u32(*(unsigned int *)self), g4_m128_u32(0x7FFFFFFFu));
   v3 = *((float *)self + 2);
   v4 = _mm_and_ps(v1, g4_m128_u32(0x7FFFFFFFu));
-g4_m128_lane<int32_t>(v5, 0) = fabs(v3);
+g4_m128_lane<float>(v5, 0) = fabs(v3);
   v6 = 1;
   if (g4_m128_lane<float>(v4, 0) <g4_m128_lane<float>(v2, 0) )
   {

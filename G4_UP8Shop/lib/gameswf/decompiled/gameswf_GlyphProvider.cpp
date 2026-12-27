@@ -137,8 +137,8 @@ int gameswf::GlyphProvider::lineToCallback(gameswf::GlyphProvider::Self *self, F
 {
   gameswf::Canvas::lineTo(
     (gameswf::Canvas::Self *)a2[3].y,
-    (float)*(int *)self * *(float *)&a2->y,
-    (float)(int32_t)(-*((uint32_t *)self + 1)) * *(float *)&a2->y);
+    COERCE_INT((float)((float)*(int *)self * *(float *)&a2->y)),
+    COERCE_INT((float)((float)(int32_t)(-*((uint32_t *)self + 1)) * *(float *)&a2->y)));
   return 0;
 }
 
@@ -150,10 +150,10 @@ int gameswf::GlyphProvider::conicToCallback(gameswf::GlyphProvider::Self *self, 
 {
   gameswf::Canvas::curveTo(
     (gameswf::Canvas::Self *)a3[3].y,
-    (float)*(int *)self * *(float *)&a3->y,
-    (float)(int32_t)(-*((uint32_t *)self + 1)) * *(float *)&a3->y,
-    (float)a2->x * *(float *)&a3->y,
-    (float)-a2->y * *(float *)&a3->y);
+    COERCE_INT((float)((float)*(int *)self * *(float *)&a3->y)),
+    COERCE_INT((float)((float)(int32_t)(-*((uint32_t *)self + 1)) * *(float *)&a3->y)),
+    COERCE_INT((float)((float)a2->x * *(float *)&a3->y)),
+    COERCE_INT((float)((float)-a2->y * *(float *)&a3->y)));
   return 0;
 }
 
@@ -172,7 +172,7 @@ int gameswf::GlyphProvider::cubicToCallback(gameswf::GlyphProvider::Self *self, 
   v5 = (double)((int32_t)(a2->y - *((uint32_t *)self + 1))) * 0.5 + (double)*((int *)self + 1);
   v8 = (float)-v5 * v4;
   v6 = (double)((int32_t)(a2->x - *(uint32_t *)self)) * 0.5 + (double)*(int *)self;
-  gameswf::Canvas::curveTo((gameswf::Canvas::Self *)a4[3].y, v6 * v4, v8, (float)a3->x * v4, (float)-a3->y * v4);
+  gameswf::Canvas::curveTo((gameswf::Canvas::Self *)a4[3].y, COERCE_INT((float)(v6 * v4)), COERCE_INT((float)(v8)), COERCE_INT((float)((float)a3->x * v4)), COERCE_INT((float)((float)-a3->y * v4)));
   return 0;
 }
 

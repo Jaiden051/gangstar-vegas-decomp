@@ -2223,7 +2223,7 @@ LABEL_21:
             v30[0] = (uint32_t)(uintptr_t)(&off_205B680);
             v19 = fminf(fmaxf(v18 / a6, -1.0), 1.0);
             LOBYTE(v30[2]) = v19 > 0.0;
-            v30[3] = fabs(v19);
+            v30[3] = COERCE_INT((float)(fabs(v19)));
             if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
             {
               sub_A6BF60(&dword_20D54A0);
@@ -2564,7 +2564,7 @@ LABEL_37:
             if ( v12 != 2 )
             {
 LABEL_38:
-              v26(v11, 10.0 * *(float *)(v13 + v15), LODWORD(v14));
+              v26(v11, COERCE_INT((float)(10.0 * *(float *)(v13 + v15))), LODWORD(v14));
               goto LABEL_39;
             }
           }

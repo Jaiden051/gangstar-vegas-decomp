@@ -3172,7 +3172,7 @@ glitch::io::CUnZipReader::Self * glitch::io::CUnZipReader::Construct(glitch::io:
 }
 
 // ----------------------------------------------------------------------------
-// Function: glitch::io::createIrrXMLReader  (binary VA: 0xe93100)
+// Function: glitch::io::createIrrXMLReader  (binary VA: 0xe931e0)
 // Original: glitch::io::createIrrXMLReader
 // ----------------------------------------------------------------------------
 glitch::io::CXMLReaderImpl<char, glitch::io::IXMLBase> * glitch::io::createIrrXMLReader(glitch::io::Self *self)

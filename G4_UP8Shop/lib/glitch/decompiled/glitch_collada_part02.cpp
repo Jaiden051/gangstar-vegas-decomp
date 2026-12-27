@@ -437,7 +437,7 @@ LABEL_41:
         (*(void (**)(uint32_t *, uint32_t ***, uint32_t, float *, int *, int))(*v64[5] + 68))(
           v64[5],
           &v64,
-          (float)v58 * (*v4)[21],
+          COERCE_INT((float)((float)v58 * (*v4)[21])),
           &v63,
           &v62,
           1);
@@ -7025,7 +7025,7 @@ LABEL_9:
     (*(void (**)(uint32_t, int *, uint32_t, float *, int *, int))(**(uint32_t **)(v51 + 20) + 68))(
       *(uint32_t *)(v51 + 20),
       &v77,
-      (float)v16 * *(float *)((char *)v2 + *(uint32_t *)(LODWORD(v3) - 12) + 96),
+      COERCE_INT((float)((float)v16 * *(float *)((char *)v2 + *(uint32_t *)(LODWORD(v3) - 12) + 96))),
       &v75,
       &v76,
       1);

@@ -1475,7 +1475,7 @@ g4_m128_raw(v22) = *(unsigned int *)(v76 + 48);
 g4_m128_raw(v63) = LODWORD(v100[2]);
 g4_m128_lane<float>(v63, 0) = v100[2] - v99[2];
       v64 = fabs(v100[0] - v99[0]);
-g4_m128_lane<int32_t>(v65, 0) = fabs(v100[1] - v99[1]);
+g4_m128_lane<float>(v65, 0) = fabs(v100[1] - v99[1]);
       v66 = _mm_and_ps(g4_m128_u32(0x7FFFFFFFu), v63);
       if ( v64 >g4_m128_lane<float>(v65, 0) )
       {

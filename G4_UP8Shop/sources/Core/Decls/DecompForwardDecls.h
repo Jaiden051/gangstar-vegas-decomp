@@ -136,6 +136,24 @@ void g4r_156dc00(void);
 void g4r_15d3ae0(void);
 void g4r_1628200(void);
 void g4r_1628260(void);
+void g4r_17bb9a0(void);
+void g4r_17bd330(void);
+void g4r_17be350(void);
+void g4r_17c1810(void);
+void g4r_1803830(void);
+void g4r_18042d0(void);
+void g4r_1804950(void);
+void g4r_1805e60(void);
+void g4r_1806900(void);
+void g4r_18072a0(void);
+void g4r_1807ac0(void);
+void g4r_1808320(void);
+void g4r_1808e30(void);
+void g4r_180aa70(void);
+void g4r_180e6e0(void);
+void g4r_180fb80(void);
+void g4r_1810d20(void);
+void g4r_1812e20(void);
 void g4r_1629930(void);
 void g4r_1658f30(void);
 void g4r_1667090(void);
@@ -229,10 +247,6 @@ template <typename T0, unsigned long long N1, unsigned long long N2> struct hkcd
   template <typename A> struct ConvexOverlapsWrapper {};
   template <typename A> struct AllPairsWrapper {};
   template <typename A> struct RayCastBatchWrapper {};
-  template <typename T1, typename T2, typename T3, typename... Args>
-  static inline int unary(Args...) { return 0; }
-  template <typename T1, typename T2, typename T3, typename T4 = void, typename... Args>
-  static inline int binary(Args...) { return 0; }
 };
 template <typename T0, typename T1, typename T2> struct hkcdConvexCellsTree;
 template <typename T0> struct ISingleton { static T0 *s_instance; uint8_t opaque[256]; };
@@ -16545,8 +16559,7 @@ namespace boost {
     static unsigned int is_from(singleton_pool *self, int a2);
     static unsigned int is_from(singleton_pool *self);
   };
-  template <typename Tag, unsigned ReqSize, typename Alloc, typename Mutex, unsigned NextSize, unsigned MaxSize>
-  g4_singleton_storage singleton_pool<Tag, ReqSize, Alloc, Mutex, NextSize, MaxSize>::storage = {};
+  // storage: defined per pool in GlobalSymbols.cpp, at its place in the data image
   extern uintptr_t th;
   extern uintptr_t thread_attributes;
   extern uintptr_t thread_interrupted;
@@ -25521,7 +25534,7 @@ namespace glitch {
     void Destroy_eacef270(glitch::CTimer::Self *self);
     int tick();
     int isStopped();
-    int getSpeed();
+    long double getSpeed();
     int setSpeed(glitch::CTimer::Self *self, glitch::os::Timer::Self *a2);
     int start();
     int stop();
@@ -41111,7 +41124,7 @@ namespace hkpConvexVerticesShape {
 namespace hkpCylinderShape {
   extern uintptr_t Members;
   extern float s_intRoundUpThreshold;
-  extern uintptr_t s_virtualTesselationParameter;
+  extern float s_virtualTesselationParameter;
   extern float s_virtualTesselationParameterInv;
   int getSize();
   int calcSizeForSpu();
@@ -47557,13 +47570,13 @@ namespace vox {
     vox::DriverCallbackSourceInterface::Self * CreateDriverSource(vox::DriverCallbackInterface::Self *self);
   } // namespace DriverCallbackInterface
   namespace DriverCallbackSourceInterface {
-    extern uintptr_t s_alteredSpeedOfSound;
+    extern float s_alteredSpeedOfSound;
     extern uintptr_t s_distanceModel;
     extern uintptr_t s_dopplerFactor;
     extern uintptr_t s_driverCallbackPeriod;
     extern uintptr_t s_driverSampleRate;
     extern uintptr_t s_enable3dSimulation;
-    extern uintptr_t s_listenerParameters;
+    extern float s_listenerParameters;
     extern uintptr_t s_tweakParameters;
     int FreeDisposableData(vox::DriverCallbackSourceInterface::Self *self, int a2, int *a3, int *a4);
     void Init(vox::DriverCallbackSourceInterface::Self *self, uint32_t *a2, const vox::DriverSourceParam::Self *a3);
@@ -61480,9 +61493,9 @@ int sub_682990(int a1);
 float * sub_6829B0(float *a1, int a2);
 int sub_682A30(int a1);
 uint32_t * sub_682A50(uint32_t *a1, int a2);
-int sub_682AD0(uint32_t *a1);
+long double sub_682AD0(uint32_t *a1);
 long double sub_682AF0(int a1);
-int sub_682B10(uint32_t *a1);
+long double sub_682B10(uint32_t *a1);
 long double sub_682B30(int a1);
 int sub_682B50(int a1);
 uint32_t * sub_682B70(uint32_t *a1, int a2);
@@ -61555,8 +61568,8 @@ int sub_6840C0(int a1, uint32_t *a2);
 int sub_6840F0(char *s);
 int sub_684120(int a1, int a2);
 void sub_684130(int a1, int a2);
-int sub_6841D0(uint32_t *a1);
-int sub_6841F0(int a1);
+long double sub_6841D0(uint32_t *a1);
+long double sub_6841F0(int a1);
 int sub_684220(uint32_t *a1, int a2, int a3);
 int sub_684230(int a1, int a2, int a3);
 int sub_6842F0(uint32_t *a1, int a2, int a3);
@@ -61573,9 +61586,9 @@ int sub_684610(uint32_t *a1, float a2);
 int sub_684630(int a1, float a2);
 int sub_684670(uint32_t *a1, int a2);
 int sub_684690(int a1, uint32_t *a2);
-int sub_684700(uint32_t *a1);
+long double sub_684700(uint32_t *a1);
 long double sub_684710(int a1);
-int sub_684770(uint32_t *a1);
+long double sub_684770(uint32_t *a1);
 long double sub_684790(int a1);
 int sub_6847E0(uint32_t *a1);
 int sub_6847F0(int a1);
@@ -61667,7 +61680,7 @@ float * sub_689190(float *result, float *a2, float *a3);
 int sub_689330(int a1);
 void sub_689490(int *a1, int a2, unsigned int a3, float a4, int a5);
 int sub_689A70(int a1, char *a2, float *a3);
-int sub_689CB0(uint32_t *a1, int a2, float a3);
+long double sub_689CB0(uint32_t *a1, int a2, float a3);
 long double sub_689CC0(int a1, int a2, float a3);
 int sub_689D80(uint32_t *a1, int a2, int a3);
 int sub_689D90(int a1, int a2, int a3);
@@ -62306,7 +62319,7 @@ int sub_85D0C0(int *a1, char a2);
 bool sub_85D110(uint32_t *a1);
 int sub_85D180(int a1, uint8_t a2);
 int sub_85D1F0(int a1, int a2, char a3);
-int sub_85D210(int a1, int a2, int a3, int a4);
+long double sub_85D210(int a1, int a2, int a3, int a4);
 long double sub_85D220(int a1, int a2, int a3, float a4);
 int sub_85D2A0(int a1, int *a2);
 int sub_85D2D0(int a1, int a2, int a3);
@@ -76437,7 +76450,7 @@ int sub_16C1EF0(...);
 int sub_16C22E0(...);
 int sub_16CA950(...);
 int sub_16D9EF0(...);
-int sub_16F4B90(...);
+float sub_16F4B90(...);
 int sub_16F52C0(...);
 int sub_16F57D0(...);
 int sub_1704450(...);
@@ -76450,7 +76463,7 @@ int sub_1777E30(...);
 int sub_17785B0(...);
 int sub_1788800(...);
 int sub_178DD90(...);
-int sub_179BEC0(...);
+float sub_179BEC0(...);
 int sub_179BF90(...);
 int sub_179C0D0(...);
 int sub_179C3F0(...);
@@ -76458,7 +76471,7 @@ int sub_179C780(...);
 int sub_179CC20(...);
 int sub_179D4F0(...);
 int sub_17A61D0(...);
-int sub_17A6A70(...);
+float sub_17A6A70(...);
 int sub_17A6B00(...);
 int sub_18180E0(...);
 int sub_1821450(...);
@@ -83848,8 +83861,8 @@ namespace chatv2 {
 }
 extern uint8_t g4_fnstatic_01bb1a9ef5[1024];
 extern uintptr_t g4_fnstatic_0452fd96fc;
-extern uintptr_t g4_fnstatic_05076f5131;
-extern uintptr_t g4_fnstatic_0653798aa6;
+extern uint8_t g4_fnstatic_05076f5131[];
+extern uint8_t g4_fnstatic_0653798aa6[];
 extern uintptr_t g4_fnstatic_1187730cf0;
 extern uintptr_t g4_fnstatic_1ad28c918c[64];
 extern uintptr_t g4_fnstatic_1b54e9463a[64];
@@ -83861,47 +83874,47 @@ extern uintptr_t g4_fnstatic_2405bc886a;
 extern uintptr_t g4_fnstatic_243e8f3061[64];
 extern uintptr_t g4_fnstatic_2469f3fa0d[64];
 extern uintptr_t g4_fnstatic_25185ba0b9;
-extern uintptr_t g4_fnstatic_2616da3ba6;
+extern uint8_t g4_fnstatic_2616da3ba6[];
 extern uintptr_t g4_fnstatic_279a76c190[64];
-extern uintptr_t g4_fnstatic_29d926b053;
+extern uint8_t g4_fnstatic_29d926b053[];
 extern uintptr_t g4_fnstatic_2ad668b718;
 extern uintptr_t g4_fnstatic_2c882fa5ac;
 extern uintptr_t g4_fnstatic_3607360f1c;
 extern uint8_t g4_fnstatic_3a8d764d72[1024];
-extern uintptr_t g4_fnstatic_3cc1b794c0;
+extern uint8_t g4_fnstatic_3cc1b794c0[];
 extern uintptr_t g4_fnstatic_3e0698616f[64];
-extern uintptr_t g4_fnstatic_3e432e7110;
-extern uintptr_t g4_fnstatic_3f5d3bdf1b;
+extern uint8_t g4_fnstatic_3e432e7110[];
+extern uint8_t g4_fnstatic_3f5d3bdf1b[];
 extern uintptr_t g4_fnstatic_4002a44d4d[64];
 extern uint8_t g4_fnstatic_418705717e[1024];
 extern uintptr_t g4_fnstatic_4313606cc3[64];
-extern uintptr_t g4_fnstatic_43fe77743a;
+extern uint8_t g4_fnstatic_43fe77743a[];
 extern uintptr_t g4_fnstatic_449f78b0a3[64];
 extern uint8_t g4_fnstatic_46320b0105[1024];
 extern uintptr_t g4_fnstatic_48b6cb2f9d[64];
 extern uintptr_t g4_fnstatic_4b6500fd46[64];
 extern uint8_t g4_fnstatic_4b77f5626e[1024];
-extern uintptr_t g4_fnstatic_4ba97c92f5;
+extern uintptr_t g4_fnstatic_4ba97c92f5[64];
 extern uintptr_t g4_fnstatic_4d802b4039;
 extern uint8_t g4_fnstatic_4e63cd852d[1024];
 extern uint8_t g4_fnstatic_4ebcb74380[1024];
 extern uintptr_t g4_fnstatic_5010b9ba22[64];
 extern uintptr_t g4_fnstatic_538af4c790;
 extern uintptr_t g4_fnstatic_5544d82de2[64];
-extern uintptr_t g4_fnstatic_558abf34a7;
-extern uintptr_t g4_fnstatic_55badd6722[64];
+extern uint8_t g4_fnstatic_558abf34a7[];
+extern const uint8_t g4_fnstatic_55badd6722[];
 extern uintptr_t g4_fnstatic_55bbc547e1;
-extern uintptr_t g4_fnstatic_567d6b585a;
+extern uint8_t g4_fnstatic_567d6b585a[];
 extern uintptr_t g4_fnstatic_581b20a6bd[64];
-extern uintptr_t g4_fnstatic_58473961d8;
+extern uint8_t g4_fnstatic_58473961d8[];
 extern uintptr_t g4_fnstatic_588581bf4f;
-extern uintptr_t g4_fnstatic_5917231d03;
-extern uintptr_t g4_fnstatic_596ba7a005[64];
+extern uint8_t g4_fnstatic_5917231d03[];
+extern const double g4_fnstatic_596ba7a005[];
 extern uintptr_t g4_fnstatic_5bd04e6586[64];
 extern uint8_t g4_fnstatic_5c32905263[1024];
 extern uintptr_t g4_fnstatic_5edc344fd2[64];
 extern uintptr_t g4_fnstatic_5faf494a27[64];
-extern uintptr_t g4_fnstatic_604cb83706;
+extern uint8_t g4_fnstatic_604cb83706[];
 extern uintptr_t g4_fnstatic_605b953bf5[64];
 extern uint8_t g4_fnstatic_615ab4152b[1024];
 extern uintptr_t g4_fnstatic_634bba05a6[64];
@@ -83909,50 +83922,50 @@ extern uint8_t g4_fnstatic_6787f5077d[1024];
 extern uintptr_t g4_fnstatic_69eabb6420[64];
 extern uintptr_t g4_fnstatic_69f150382b[64];
 extern uintptr_t g4_fnstatic_6af7250dec[64];
-extern uintptr_t g4_fnstatic_6d9389d40e;
+extern char g4_fnstatic_6d9389d40e[50];
 extern uintptr_t g4_fnstatic_70fec2a8b9[64];
 extern uintptr_t g4_fnstatic_72b5a402d8;
 extern uint8_t g4_fnstatic_73344a3f5d[1024];
-extern uintptr_t g4_fnstatic_734ff770bd;
+extern uint8_t g4_fnstatic_734ff770bd[];
 extern uintptr_t g4_fnstatic_735d64f80e;
 extern uintptr_t g4_fnstatic_745de2dcec;
 extern uintptr_t g4_fnstatic_76e1cf7686[64];
-extern uintptr_t g4_fnstatic_7873c7b567;
-extern uintptr_t g4_fnstatic_7b835cb4db;
+extern uint8_t g4_fnstatic_7873c7b567[];
+extern uint8_t g4_fnstatic_7b835cb4db[];
 extern uint8_t g4_fnstatic_7e9f31557d[1024];
 extern uintptr_t g4_fnstatic_7f64e3fac5[64];
-extern uintptr_t g4_fnstatic_82b7ff7ec6;
+extern uint8_t g4_fnstatic_82b7ff7ec6[];
 extern uintptr_t g4_fnstatic_84828ebece[64];
 extern uintptr_t g4_fnstatic_872eb036c0[64];
 extern uintptr_t g4_fnstatic_88b0a933d7[64];
 extern uintptr_t g4_fnstatic_89dbeab342[64];
 extern uintptr_t g4_fnstatic_8bd640cfa7[64];
-extern uintptr_t g4_fnstatic_8df2beb269;
+extern uintptr_t g4_fnstatic_8df2beb269[64];
 extern uintptr_t g4_fnstatic_8f79b6c075[64];
 extern uintptr_t g4_fnstatic_91a89bb5b6[64];
-extern uintptr_t g4_fnstatic_93dc20bf9e;
-extern uintptr_t g4_fnstatic_95836cfefd[64];
-extern uintptr_t g4_fnstatic_9676729256[64];
+extern uint8_t g4_fnstatic_93dc20bf9e[];
+extern const uint32_t g4_fnstatic_95836cfefd[];
+extern const uint32_t g4_fnstatic_9676729256[];
 extern uintptr_t g4_fnstatic_97debe3d22[64];
 extern uintptr_t g4_fnstatic_9a8b85c263;
 extern uintptr_t g4_fnstatic_9b085563aa[64];
-extern uintptr_t g4_fnstatic_9b6e2f00a4;
+extern uint8_t g4_fnstatic_9b6e2f00a4[];
 extern uintptr_t g4_fnstatic_9d08110647[64];
 extern uint32_t g4_fnstatic_9e962ebe99[256];
-extern uintptr_t g4_fnstatic_a27819595a;
-extern uintptr_t g4_fnstatic_a2d9673185[64];
+extern uint8_t g4_fnstatic_a27819595a[];
+extern const uint32_t g4_fnstatic_a2d9673185[];
 extern uintptr_t g4_fnstatic_a5392085d9[64];
 extern uintptr_t g4_fnstatic_a53f21ef0d[64];
 extern uintptr_t g4_fnstatic_a7a194b715[64];
-extern uintptr_t g4_fnstatic_a881895c1a;
+extern uint8_t g4_fnstatic_a881895c1a[];
 extern uintptr_t g4_fnstatic_aa14cdda2c[64];
 extern uint8_t g4_fnstatic_aaa2ccdcdc[1024];
-extern uintptr_t g4_fnstatic_ac03424b86;
-extern uintptr_t g4_fnstatic_ac47d74b61[64];
+extern uint8_t g4_fnstatic_ac03424b86[];
+extern const uint32_t g4_fnstatic_ac47d74b61[];
 extern uintptr_t g4_fnstatic_accde38ab3[64];
 extern uintptr_t g4_fnstatic_adbeab3fbb[64];
 extern uintptr_t g4_fnstatic_adef253ceb[64];
-extern uintptr_t g4_fnstatic_ae1e1d9c2d;
+extern uint8_t g4_fnstatic_ae1e1d9c2d[];
 extern uintptr_t g4_fnstatic_aeb7d31a03[64];
 extern uint8_t g4_fnstatic_af447c4bb6[1024];
 extern uintptr_t g4_fnstatic_afcd01af5d[64];
@@ -83961,23 +83974,23 @@ extern uintptr_t g4_fnstatic_b0a8e9b6f5[64];
 extern uint8_t g4_fnstatic_b0c6332fcd[1024];
 extern uintptr_t g4_fnstatic_b10aa8ac17[64];
 extern uintptr_t g4_fnstatic_b1e7ab4a55;
-extern uintptr_t g4_fnstatic_b21a6088a3;
+extern uint8_t g4_fnstatic_b21a6088a3[];
 extern uint8_t g4_fnstatic_b719f5d536[1024];
 extern uintptr_t g4_fnstatic_b977fcf5e3[64];
 extern uintptr_t g4_fnstatic_b9a2892b88[64];
 extern uintptr_t g4_fnstatic_bc409eceb7[64];
-extern uintptr_t g4_fnstatic_bd0e8c3cc3;
+extern uint8_t g4_fnstatic_bd0e8c3cc3[];
 extern uintptr_t g4_fnstatic_c2549983f6;
 extern uintptr_t g4_fnstatic_c402463645[64];
-extern uintptr_t g4_fnstatic_c57c7dfe34;
-extern uintptr_t g4_fnstatic_c67d36d3b5;
+extern uint8_t g4_fnstatic_c57c7dfe34[];
+extern uint8_t g4_fnstatic_c67d36d3b5[];
 extern uintptr_t g4_fnstatic_c8b8ad8588[64];
 extern uintptr_t g4_fnstatic_ca3da53c6f;
-extern uintptr_t g4_fnstatic_cf3e0ca267;
+extern uint8_t g4_fnstatic_cf3e0ca267[];
 extern uintptr_t g4_fnstatic_cf9b0cf2a5[64];
-extern uintptr_t g4_fnstatic_d91797fdaa;
-extern uintptr_t g4_fnstatic_da49ab8827[64];
-extern uintptr_t g4_fnstatic_da4e12a6bf;
+extern uint8_t g4_fnstatic_d91797fdaa[];
+extern const uint8_t g4_fnstatic_da49ab8827[];
+extern uint8_t g4_fnstatic_da4e12a6bf[];
 extern uintptr_t g4_fnstatic_daf5dd5106;
 extern uintptr_t g4_fnstatic_dd69ccfcf8[64];
 extern uintptr_t g4_fnstatic_e1769be281[64];
@@ -83988,19 +84001,19 @@ extern uintptr_t g4_fnstatic_e4cb0757ff;
 extern uintptr_t g4_fnstatic_e7b3943d0f;
 extern uintptr_t g4_fnstatic_e848853457;
 extern uintptr_t g4_fnstatic_e8cfd5640c;
-extern uintptr_t g4_fnstatic_e91f79d78f;
-extern uintptr_t g4_fnstatic_e9ed6164d2;
+extern uint8_t g4_fnstatic_e91f79d78f[];
+extern uint8_t g4_fnstatic_e9ed6164d2[];
 extern uintptr_t g4_fnstatic_eb19216e30[64];
 extern uintptr_t g4_fnstatic_ec81e02332;
-extern uintptr_t g4_fnstatic_ecae1979f7;
+extern uint8_t g4_fnstatic_ecae1979f7[];
 extern uintptr_t g4_fnstatic_ed04fc2e38[64];
 extern uintptr_t g4_fnstatic_efad0bbe5e;
 extern uintptr_t g4_fnstatic_f10bd83e67;
 extern uintptr_t g4_fnstatic_f1af529e8e[64];
-extern uintptr_t g4_fnstatic_f78031612d;
+extern uintptr_t g4_fnstatic_f78031612d[64];
 extern uint8_t g4_fnstatic_febe39a7d7[1024];
 extern uintptr_t g4_fnstatic_febf7ad827[64];
-extern uintptr_t g4_fnstatic_feeaa548c4;
+extern uint8_t g4_fnstatic_feeaa548c4[];
 
 // Batch 5B: Upgraded ADL-safe SFINAE, extra-arg, fewer-arg & fnptr adapters
 template <typename A1, typename A2, typename A3> inline grapher::ActorContext::Self * sub_837200(A1 a1, A2 a2, A3 a3) { return ::sub_837200(g4_arg_cast<int>(a1), g4_arg_cast<grapher::ActorVariable::Self *>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<grapher::ActorContext::Self *>(0)); }
@@ -87726,7 +87739,7 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, i
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value)), int>::type = 0> inline int sub_683DC0(A1 a1, A2 a2) { return ::sub_683DC0(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int sub_683E80(A1 a1, A2 a2, A3 a3) { return ::sub_683E80(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, void **>::value)), int>::type = 0> inline int sub_683F90(A1 a1, A2 a2) { return ::sub_683F90(g4_arg_cast<int>(a1), g4_arg_cast<void **>(a2)); }
-template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_6841F0(A1 a1) { return ::sub_6841F0(g4_arg_cast<int>(a1)); }
+template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline long double sub_6841F0(A1 a1) { return ::sub_6841F0(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int sub_684230(A1 a1, A2 a2, A3 a3) { return ::sub_684230(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_6BAA20(A1 a1) { return ::sub_6BAA20(g4_arg_cast<int>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int *>::value)), int>::type = 0> inline void sub_6BAE40(A1 a1) { ::sub_6BAE40(g4_arg_cast<int *>(a1)); }
@@ -89346,7 +89359,7 @@ namespace hkSubString {
   template <typename A1, typename A2> inline hkSubString::Self * opEq(A1 a1, A2 a2) { return hkSubString::opEq(g4_arg_cast<hkSubString::Self *>(a1), g4_arg_cast<const hkSubString::Self *>(a2), g4_arg_cast<int>(0)); }
 }
 namespace hkSweptTransformUtil {
-  template <typename A1, typename A2, typename A3, typename A4> inline hkRotationf::Self * lerp2(A1 a1, A2 a2, A3 a3, A4) { return hkSweptTransformUtil::lerp2(g4_arg_cast<float *>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<float *>(a3)); }
+  template <typename A1, typename A2, typename A3, typename A4> inline hkRotationf::Self * lerp2(A1 a1, A2 a2, A3 a3, A4) { return hkSweptTransformUtil::lerp2(g4_arg_cast<hkSweptTransformUtil::Self *>(a1), g4_arg_cast<const hkSweptTransformf::Self *>(a2), g4_arg_cast<float *>(a3)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkSweptTransformUtil::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, const hkQuaternionf::Self *>::value)), int>::type = 0> inline int warpTo(A1 a1, A2 a2, A3 a3) { return hkSweptTransformUtil::warpTo(g4_arg_cast<hkSweptTransformUtil::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkQuaternionf::Self *>(a3)); }
   template <typename A1, typename A2, typename A3, typename A4> inline int warpTo(A1 a1, A2 a2, A3 a3, A4) { return hkSweptTransformUtil::warpTo(g4_arg_cast<hkSweptTransformUtil::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkQuaternionf::Self *>(a3)); }
 }
@@ -101517,7 +101530,7 @@ namespace glitch { namespace collada { namespace CTimelineController {
 } } }
 namespace glitch { namespace collada { namespace IParametricController {
   template <typename... Args> inline int setAnimatorMode(Args... a) { return g4_recovered_call<int, 3>(&g4r_d66090, a...); }
-  extern uintptr_t EPSILON_NEAR_ZERO;
+  extern float EPSILON_NEAR_ZERO;
 } } }
 namespace glitch { namespace collada { namespace ps { namespace CConeDomain {
   float *generatePointInDomain(float *a1, int a2, int *a3);

@@ -1860,9 +1860,9 @@ extern uint32_t dword_1CB80AC[64]; // 0x1cb80ac
 extern uint32_t dword_1CB9ED4[64]; // 0x1cb9ed4
 extern uint32_t dword_1CB9F0C[64]; // 0x1cb9f0c
 extern uint32_t dword_1CB9F34[64]; // 0x1cb9f34
-extern uint32_t dword_1CBA4C0[64]; // 0x1cba4c0
+extern float dword_1CBA4C0[64]; // 0x1cba4c0
 extern uint32_t dword_1CBA830; // 0x1cba830
-extern uint32_t dword_1CBAAC0[64]; // 0x1cbaac0
+extern float dword_1CBAAC0[64]; // 0x1cbaac0
 extern uint32_t dword_1CBD460; // 0x1cbd460
 extern uint32_t dword_1CBD480; // 0x1cbd480
 extern uint32_t dword_1CBD550; // 0x1cbd550
@@ -2116,7 +2116,7 @@ extern uint32_t dword_20C3D50[64]; // 0x20c3d50
 extern uint32_t dword_20C3D5C[64]; // 0x20c3d5c
 extern uint32_t dword_20C3D68[64]; // 0x20c3d68
 extern uint32_t dword_20C3D74[64]; // 0x20c3d74
-extern uint32_t dword_20C4390; // 0x20c4390
+extern float dword_20C4390; // 0x20c4390
 extern uint32_t dword_20C43A0[64]; // 0x20c43a0
 extern uint32_t dword_20C43A8[64]; // 0x20c43a8
 extern uint32_t dword_20C43C0[64]; // 0x20c43c0

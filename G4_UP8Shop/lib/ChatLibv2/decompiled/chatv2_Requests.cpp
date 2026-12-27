@@ -98,7 +98,7 @@ bool chatv2::Requests::IRequest::CanExecute(chatv2::Requests::IRequest::Self *se
       79,
       "static boost::chrono::steady_clock::time_point boost::chrono::steady_clock::now()",
       "0 && \"Boost::Chrono - Internal Error\"");
-  return (int32_t)(*(uint64_t *)((char *)self + 4)) < tp.tv_nsec + 1000000000LL * tp.tv_sec;
+  return (int64_t)(*(uint64_t *)((char *)self + 4)) < tp.tv_nsec + 1000000000LL * tp.tv_sec;
 }
 
 // ----------------------------------------------------------------------------

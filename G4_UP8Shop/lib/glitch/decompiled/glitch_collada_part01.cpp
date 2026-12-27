@@ -6958,7 +6958,7 @@ float *glitch::collada::CParametricController3d::getVolume(int a1, float *a2, fl
           if ( (int)v14[1] > 0 )
           {
             v15 = 0;
-            LODWORD(v25) = glitch::collada::IParametricController::EPSILON_NEAR_ZERO ^ 0x80000000;
+            v25 = -glitch::collada::IParametricController::EPSILON_NEAR_ZERO;
             while ( 1 )
             {
               result = (float *)(v3
@@ -16910,7 +16910,7 @@ int glitch::collada::ps::CParticleSystemColorModel::applyUVAnimation(int a1, int
       (*(void (**)(uint32_t, int *, uint32_t, float *, int *, int))(**(uint32_t **)(v6 + 20) + 68))(
         *(uint32_t *)(v6 + 20),
         v25,
-        v16 * v23,
+        COERCE_INT((float)(v16 * v23)),
         v27,
         &v24,
         1);
@@ -17018,7 +17018,7 @@ int glitch::collada::ps::CParticleSystemColorModel::applyDiffuseAnimation(int a1
       result = (*(int (**)(uint32_t, int *, uint32_t, int, int *, int))(**(uint32_t **)(v6 + 20) + 68))(
                  *(uint32_t *)(v6 + 20),
                  v13,
-                 v8 * v11,
+                 COERCE_INT((float)(v8 * v11)),
                  v9 + 40,
                  &v12,
                  1);
@@ -17153,7 +17153,7 @@ int glitch::collada::ps::CParticleSystemColorModel::applyUVAndDiffuseAnimation(
       (*(void (**)(uint32_t, int *, uint32_t, float *, uint32_t *, int))(**(uint32_t **)(v9 + 20) + 68))(
         *(uint32_t *)(v9 + 20),
         v36,
-        v23 * v32,
+        COERCE_INT((float)(v23 * v32)),
         v39,
         v35,
         1);
@@ -17207,7 +17207,7 @@ LABEL_9:
       result = (*(int (**)(uint32_t, int *, uint32_t, float *, uint32_t *, int))(**(uint32_t **)(v37[0] + 20) + 68))(
                  *(uint32_t *)(v37[0] + 20),
                  v37,
-                 v19 * v34,
+                 COERCE_INT((float)(v19 * v34)),
                  v17 + 10,
                  v35,
                  1);
@@ -18692,7 +18692,7 @@ int glitch::collada::ps::CParticleSystemMotionModel::applySpeedScale(int *a1, in
         result = (*(int (**)(uint32_t, int *, uint32_t, int, int *, int))(**(uint32_t **)(v5 + 20) + 68))(
                    *(uint32_t *)(v5 + 20),
                    v13,
-                   v8 * *(float *)(v9 + 84),
+                   COERCE_INT((float)(v8 * *(float *)(v9 + 84))),
                    v9 + 36,
                    &v12,
                    1);
@@ -18946,7 +18946,7 @@ float * glitch::collada::ps::CParticleSystemMotionModel::applyPMotion(float *a1,
             (*(void (**)(uint32_t *, uint32_t ***, uint32_t, float *, uint32_t *, int))(*v63[5] + 68))(
               v63[5],
               &v63,
-              (float)v58 * (*v8)[21],
+              COERCE_INT((float)((float)v58 * (*v8)[21])),
               &v61,
               v60,
               1);
@@ -18972,7 +18972,7 @@ float * glitch::collada::ps::CParticleSystemMotionModel::applyPMotion(float *a1,
                 (*(void (**)(uint32_t *, uint32_t ***, uint32_t, float *, uint32_t *, int))(*v66[5] + 68))(
                   v66[5],
                   &v66,
-                  (float)v56 * v21,
+                  COERCE_INT((float)((float)v56 * v21)),
                   v62,
                   v60,
                   1);
@@ -19026,7 +19026,7 @@ float * glitch::collada::ps::CParticleSystemMotionModel::applyPMotion(float *a1,
             (*(void (**)(uint32_t *, uint32_t ***, uint32_t, float *, uint32_t *, int))(*v69[5] + 68))(
               v69[5],
               &v69,
-              (float)v57 * v20[21],
+              COERCE_INT((float)((float)v57 * v20[21])),
               v62,
               v60,
               1);
@@ -20309,7 +20309,7 @@ int glitch::collada::ps::CParticleSystemSizeModel::applyPSize(float *a1, int a2,
       (*(void (**)(uint32_t, float *, uint32_t, float *, int *, int))(**(uint32_t **)(LODWORD(v21) + 20) + 68))(
         *(uint32_t *)(LODWORD(v21) + 20),
         &v28,
-        (float)v6 * *(float *)((char *)a1 + *(uint32_t *)(LODWORD(v4) - 12) + 96),
+        COERCE_INT((float)((float)v6 * *(float *)((char *)a1 + *(uint32_t *)(LODWORD(v4) - 12) + 96))),
         &v24,
         &v23,
         1);
@@ -20339,7 +20339,7 @@ int glitch::collada::ps::CParticleSystemSizeModel::applyPSize(float *a1, int a2,
       (*(void (**)(uint32_t, int *, uint32_t, float *, int *, int))(**(uint32_t **)(v7 + 20) + 68))(
         *(uint32_t *)(v7 + 20),
         v27,
-        (float)result * *(float *)(*(uint32_t *)a2 + 84),
+        COERCE_INT((float)((float)result * *(float *)(*(uint32_t *)a2 + 84))),
         &v28,
         &v23,
         1);
@@ -20367,7 +20367,7 @@ int glitch::collada::ps::CParticleSystemSizeModel::applyPSize(float *a1, int a2,
         (*(void (**)(uint32_t, int *, uint32_t, float *, int *, int))(**(uint32_t **)(v27[0] + 20) + 68))(
           *(uint32_t *)(v27[0] + 20),
           v27,
-          v22 * *(float *)(*v11 + 84),
+          COERCE_INT((float)(v22 * *(float *)(*v11 + 84))),
           &v28,
           &v23,
           1);

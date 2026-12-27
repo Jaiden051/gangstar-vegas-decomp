@@ -243,8 +243,8 @@ gameswf::button_character_instance::Self * gameswf::button_character_instance::g
     gameswf::Matrix::setInverse((gameswf::Matrix::Self *)v11, (const gameswf::Matrix::Self *)(v7 + 20));
     if ( (*(uint8_t (**)(uint32_t, uint32_t, uint32_t))(**(uint32_t **)(v7 + 12) + 16))(
            *(uint32_t *)(v7 + 12),
-           (float)((float)(v9 * v11[0]) + (float)(v10 * v11[1])) + v11[2],
-           (float)((float)(v9 * v11[3]) + (float)(v10 * v11[4])) + v11[5]) != 0 )
+           COERCE_INT((float)((float)((float)(v9 * v11[0]) + (float)(v10 * v11[1])) + v11[2])),
+           COERCE_INT((float)((float)((float)(v9 * v11[3]) + (float)(v10 * v11[4])) + v11[5]))) != 0 )
       break;
     ++v6;
     v4 = *((uint32_t *)self + 53);

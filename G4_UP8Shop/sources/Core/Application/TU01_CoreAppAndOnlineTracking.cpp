@@ -14734,7 +14734,7 @@ LABEL_7:
     *v8 = v13;
     v8[2] = (uint32_t)(uintptr_t)(v18);
     v18 = v8;
-    *(uint64_t *)v17 = fabs((double)-a4);
+    *(double *)v17 = fabs((double)-a4);
     glotv3::TrackingManager::AddEvent(
       dword_20D18C0,
       51810,
@@ -30830,7 +30830,7 @@ void sub_520070(int a1)
     do
     {
       v3 = *(uint32_t *)(v1 + 8);
-      if ( sub_51FFF0() < (int32_t)(uint64_t)(unsigned int)(v3 << 10) )
+      if ( sub_51FFF0() < (unsigned int)(v3 << 10) )
         *(uint8_t *)(a1 + 20) = 1;
       v1 += 20;
     }
@@ -30859,7 +30859,7 @@ int sub_5200C0(int a1)
   do
   {
     v4 = *(uint32_t *)(v2 + 8);
-    if ( sub_51FFF0() < (int32_t)(uint64_t)(unsigned int)(v4 << 10) )
+    if ( sub_51FFF0() < (unsigned int)(v4 << 10) )
       *(uint8_t *)(a1 + 20) = 1;
     v2 += 20;
   }

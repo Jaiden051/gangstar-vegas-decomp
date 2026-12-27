@@ -529,6 +529,7 @@ int hkpBvCompressedMeshShape::getCollisionFilterInfo(hkpBvCompressedMeshShape::S
   _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 92u);
   _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 96u);
   _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 100u);
+  *(uint32_t *)(_g4_sf + 64u) = 0u;  // the tail of a struct passed by address
 
   result = 0;
   if ( *((uint8_t *)self + 29) != 0 )
@@ -649,6 +650,7 @@ int hkpBvCompressedMeshShape::getPrimitiveUserData(hkpBvCompressedMeshShape::Sel
   _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 92u);
   _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 96u);
   _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 100u);
+  *(uint32_t *)(_g4_sf + 64u) = 0u;  // the tail of a struct passed by address
 
   result = 0;
   if ( *((uint8_t *)self + 30) != 0 )
@@ -859,6 +861,7 @@ int hkpBvCompressedMeshShape::castAabbImpl(hkpBvCompressedMeshShape::Self *self,
   _g4_t_v82 &v82 = *reinterpret_cast<_g4_t_v82 *>(_g4_sf + 272u);
   _g4_t_v83 &v83 = *reinterpret_cast<_g4_t_v83 *>(_g4_sf + 276u);
   _g4_t_v84 &v84 = *reinterpret_cast<_g4_t_v84 *>(_g4_sf + 288u);
+  *(uint32_t *)(_g4_sf + 240u) = (uint32_t)(uintptr_t)((char *)self + 80);  // the tail of a struct passed by address
 
   v5 = *((float *)self + 28) - *((float *)self + 24);
   v6 = *((float *)self + 31) - *((float *)self + 27);
@@ -1035,7 +1038,7 @@ LABEL_12:
   v65 = v39;
   v68 = v39;
   v67 = -2147483584;
-  hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkpBvCompressedMeshShapeTree::Self,hkcdTreeQueriesStacks::Dynamic<64,hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5::Self>::Slot>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::AabbCastWrapper<hkpBvCompressedMeshShape_Internals::AabbCastQuery>>(
+  g4_recovered_call<int, 3>(&g4r_17bb9a0,
     (uint8_t **)self + 20,
     &v65,
     v70);
@@ -1147,6 +1150,7 @@ int hkpBvCompressedMeshShape::queryAabb(hkpBvCompressedMeshShape::Self *self, co
   _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 176u);
   _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 180u);
   _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 192u);
+  *(uint32_t *)(_g4_sf + 144u) = (uint32_t)(uintptr_t)((char *)self + 80);  // the tail of a struct passed by address
 
   v34 = 0;
   v35 = 0;
@@ -1206,7 +1210,7 @@ int hkpBvCompressedMeshShape::queryAabb(hkpBvCompressedMeshShape::Self *self, co
   v24 = v19;
   v27 = v19;
   v26 = -2147483584;
-  hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkpBvCompressedMeshShapeTree::Self,hkcdTreeQueriesStacks::Dynamic<64,hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5::Self>::Slot>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::AabbOverlapsNoEarlyExitWrapper<hkpBvCompressedMeshShape_Internals::AabbOverlaps>>(
+  g4_recovered_call<int, 3>(&g4r_17bd330,
     (float *)self + 20,
     (hkMemoryAllocator::Self *)&v24,
     v29);
@@ -1323,6 +1327,7 @@ int hkpBvCompressedMeshShape::queryAabbImpl(hkpBvCompressedMeshShape::Self *self
   _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 192u);
   _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 196u);
   _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 200u);
+  *(uint32_t *)(_g4_sf + 144u) = (uint32_t)(uintptr_t)((char *)self + 80);  // the tail of a struct passed by address
 
   v4 = *((float *)self + 28);
   v35 = 0;
@@ -1384,7 +1389,7 @@ int hkpBvCompressedMeshShape::queryAabbImpl(hkpBvCompressedMeshShape::Self *self
   v25 = v20;
   v28 = v20;
   v27 = -2147483584;
-  hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkpBvCompressedMeshShapeTree::Self,hkcdTreeQueriesStacks::Dynamic<64,hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5::Self>::Slot>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::AabbOverlapsNoEarlyExitWrapper<hkpBvCompressedMeshShape_Internals::AabbOverlapsWithMaxHits>>(
+  g4_recovered_call<int, 3>(&g4r_17be350,
     (float *)self + 20,
     (hkMemoryAllocator::Self *)&v25,
     v30);
@@ -1624,6 +1629,7 @@ uint8_t * hkpBvCompressedMeshShape::castRay(uint8_t *a1, float *a2, int a3, floa
   _g4_t_v108 &v108 = *reinterpret_cast<_g4_t_v108 *>(_g4_sf + 332u);
   _g4_t_v109 &v109 = *reinterpret_cast<_g4_t_v109 *>(_g4_sf + 336u);
   _g4_t_v110 &v110 = *reinterpret_cast<_g4_t_v110 *>(_g4_sf + 340u);
+  *(uint32_t *)(_g4_sf + 256u) = (uint32_t)(uintptr_t)((char *)a2 + 80);  // the tail of a struct passed by address
 
   v5 = a2[30] - a2[26];
   v6 = a2[31] - a2[27];
@@ -1805,7 +1811,7 @@ g4_m128_raw(v19) = 0;
   v73 = v32;
   v76 = v32;
   v75 = -2147483584;
-  hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkpBvCompressedMeshShapeTree::Self,hkcdTreeQueriesStacks::Dynamic<64,hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5::Self>::Slot>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::RayCastWrapper<hkpBvCompressedMeshShape_Internals::RayCastQuery::Self>>(
+  g4_recovered_call<int, 3>(&g4r_17c1810,
     a2 + 20,
     &v73,
     (int)(uintptr_t)(v82));
@@ -2046,6 +2052,7 @@ int hkpBvCompressedMeshShape::castRayWithCollector(float *a1, int a2, int a3, in
   _g4_t_v76 &v76 = *reinterpret_cast<_g4_t_v76 *>(_g4_sf + 308u);
   _g4_t_v77 &v77 = *reinterpret_cast<_g4_t_v77 *>(_g4_sf + 336u);
   _g4_t_v78 &v78 = *reinterpret_cast<_g4_t_v78 *>(_g4_sf + 340u);
+  *(uint32_t *)(_g4_sf + 256u) = (uint32_t)(uintptr_t)((char *)a1 + 80);  // the tail of a struct passed by address
 
   v5 = a1[31] - a1[27];
   v6 = a1[29] - a1[25];
@@ -2211,7 +2218,7 @@ g4_m128_raw(v15) = 0;
   v52 = v32;
   v55 = v32;
   v54 = -2147483584;
-  hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::unary<hkpBvCompressedMeshShapeTree::Self,hkcdTreeQueriesStacks::Dynamic<64,hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5::Self>::Slot>,hkcdTreeQueries<hkcdTreeQueriesStacks::DynamicTag,64,0>::RayCastWrapper<hkpBvCompressedMeshShape_Internals::RayCastQuery::Self>>(
+  g4_recovered_call<int, 3>(&g4r_17c1810,
     a1 + 20,
     &v52,
     (int)(uintptr_t)(v61));
@@ -2631,6 +2638,7 @@ hkpConvexVerticesShape::Self * hkpBvCompressedMeshShape::getChildShape(int a1, u
   _g4_t_v208 &v208 = *reinterpret_cast<_g4_t_v208 *>(_g4_sf + 340u);
   _g4_t_v209 &v209 = *reinterpret_cast<_g4_t_v209 *>(_g4_sf + 344u);
   _g4_t_v210 &v210 = *reinterpret_cast<_g4_t_v210 *>(_g4_sf + 348u);
+  *(uint32_t *)(_g4_sf + 240u) = (uint32_t)(uintptr_t)((char *)a1 + 80);  // the tail of a struct passed by address
 
   v3 = *(float *)(a1 + 96);
   v4 = *(float *)(a1 + 112) - v3;

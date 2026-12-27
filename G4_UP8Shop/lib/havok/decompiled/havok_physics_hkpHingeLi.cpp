@@ -193,7 +193,7 @@ const hkMatrix3f::Self * hkpHingeLimitsData::setInWorldSpace(hkpHingeLimitsData:
   v4 = *(float *)a4;
   v5 = *((float *)a4 + 1);
   v6 = fabs(*(float *)a4);
-g4_m128_lane<int32_t>(v7, 0) = fabs(v5);
+g4_m128_lane<float>(v7, 0) = fabs(v5);
 g4_m128_raw(v8) = *((unsigned int *)a4 + 2);
   v9 = _mm_and_ps(g4_m128_u32(0x7FFFFFFFu), v8);
   if ( v6 >g4_m128_lane<float>(v7, 0) )

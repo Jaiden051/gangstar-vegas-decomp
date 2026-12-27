@@ -9907,7 +9907,7 @@ LABEL_8:
         v7 = (float)v6 * 0.00001f;
         *(float *)(a1 + 328) = v7;
         v8 = v6;
-        png_set_gAMA(a1, a2, COERCE__INT64(v7));
+        png_set_gAMA(a1, a2, (double)(v7));
         return png_set_gAMA_fixed(a1, a2, v8);
       }
     }
@@ -10123,14 +10123,14 @@ LABEL_9:
       png_set_cHRM(
         a1,
         a2,
-        COERCE__INT64(v15),
-        COERCE__INT64(v9),
-        COERCE__INT64(v10),
-        COERCE__INT64(v11),
-        COERCE__INT64(v12),
-        COERCE__INT64(v13),
-        COERCE__INT64(v14),
-        COERCE__INT64(v24));
+        (double)(v15),
+        (double)(v9),
+        (double)(v10),
+        (double)(v11),
+        (double)(v12),
+        (double)(v13),
+        (double)(v14),
+        (double)(v24));
       return png_set_cHRM_fixed(a1, a2, v17, v23, v22, v21, v20, v19, v18, v16);
     }
   }
@@ -15377,10 +15377,7 @@ void png_write_info_before_PLTE(int a1, int a2)
     v2 = *(uint32_t *)(a2 + 8);
     if ( (v2 & 1) != 0 )
     {
-      png_write_gAMA(
-        a1,
-        COERCE_UNSIGNED_INT64(*(float *)(a2 + 40)),
-        HIDWORD(COERCE_UNSIGNED_INT64(*(float *)(a2 + 40))));
+      png_write_gAMA(a1, (double)*(float *)(a2 + 40));
       v2 = *(uint32_t *)(a2 + 8);
     }
     if ( (v2 & 0x800) != 0 )
@@ -15401,14 +15398,14 @@ void png_write_info_before_PLTE(int a1, int a2)
     if ( (v2 & 4) != 0 )
       png_write_cHRM(
         a1,
-        COERCE__INT64(*(float *)(a2 + 128)),
-        COERCE__INT64(*(float *)(a2 + 132)),
-        COERCE__INT64(*(float *)(a2 + 136)),
-        COERCE__INT64(*(float *)(a2 + 140)),
-        COERCE__INT64(*(float *)(a2 + 144)),
-        COERCE__INT64(*(float *)(a2 + 148)),
-        COERCE__INT64(*(float *)(a2 + 152)),
-        COERCE__INT64(*(float *)(a2 + 156)));
+        (double)(*(float *)(a2 + 128)),
+        (double)(*(float *)(a2 + 132)),
+        (double)(*(float *)(a2 + 136)),
+        (double)(*(float *)(a2 + 140)),
+        (double)(*(float *)(a2 + 144)),
+        (double)(*(float *)(a2 + 148)),
+        (double)(*(float *)(a2 + 152)),
+        (double)(*(float *)(a2 + 156)));
     v3 = *(uint32_t *)(a2 + 192);
     if ( v3 != 0 )
     {

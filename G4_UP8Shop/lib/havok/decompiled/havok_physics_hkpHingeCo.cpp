@@ -307,7 +307,7 @@ const hkTransformf::Self * hkpHingeConstraintData::setInWorldSpace(hkpHingeConst
   v5 = *(float *)a5;
   v6 = *((float *)a5 + 1);
   v7 = fabs(*(float *)a5);
-g4_m128_lane<int32_t>(v8, 0) = fabs(v6);
+g4_m128_lane<float>(v8, 0) = fabs(v6);
 g4_m128_raw(v9) = *((unsigned int *)a5 + 2);
   v10 = _mm_and_ps(g4_m128_u32(0x7FFFFFFFu), v9);
   if ( v7 >g4_m128_lane<float>(v8, 0) )

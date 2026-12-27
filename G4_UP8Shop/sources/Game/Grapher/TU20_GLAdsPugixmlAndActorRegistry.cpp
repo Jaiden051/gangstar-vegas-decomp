@@ -34030,7 +34030,11 @@ int * sub_B980E0(glf::App::Self *a1)
   *((uint32_t *)a1 + 267) = 0;
   *((uint8_t *)a1 + 1072) = 0;
   *((uint32_t *)a1 + 271) = 0;
-  RealTime = glitch::os::Timer::getRealTime(path);
+  {
+    int64_t t64 = glitch::os::Timer::getRealTime(path);
+    RealTime = (int)t64;
+    v2 = (int)(t64 >> 32);
+  }
   *((uint32_t *)a1 + 273) = v2;
   *((uint32_t *)a1 + 272) = RealTime;
   *((uint32_t *)a1 + 274) = 0;
@@ -35431,7 +35435,7 @@ int sub_B9D030(int a1, int a2)
     v2 = 0;
     if ( *(uint8_t *)(a2 + 69) != 1 )
       return v2;
-    LODWORD(v10) = glitch::os::Timer::getRealTime((glitch::os::Timer::Self *)v11);
+    v10 = glitch::os::Timer::getRealTime((glitch::os::Timer::Self *)v11);
     v2 = 0;
     if ( (uint64_t)(v10 - *(uint64_t *)(a1 + 1096)) <= 0x7D0 )
     {
@@ -35453,7 +35457,7 @@ int sub_B9D030(int a1, int a2)
     v2 = 0;
     if ( *(uint8_t *)(a2 + 69) == 1 )
     {
-      LODWORD(v5) = glitch::os::Timer::getRealTime((glitch::os::Timer::Self *)v11);
+      v5 = glitch::os::Timer::getRealTime((glitch::os::Timer::Self *)v11);
       v2 = 0;
       if ( (uint64_t)(v5 - *(uint64_t *)(a1 + 1096)) > 0x7D0 )
       {
@@ -57026,7 +57030,7 @@ int sub_BCFE30(int a1)
 
   Instance = glf::TaskDirector::GetInstance(v9);
   glf::TaskDirector::IsEquivalentHandlerRegistered(Instance, a1);
-  LODWORD(v2) = glf::GetMicroseconds(v10);
+  v2 = glf::GetMicroseconds(v10);
   v14 = *(uint64_t *)(a1 + 16) + v2;
   while ( dword_20D5400 != 0 )
   {
@@ -57042,7 +57046,7 @@ LABEL_4:
       v11 = (glf::Self *)(v5);
       (*(void (**)(uint32_t))(*(uint32_t *)v5 + 4))((uint32_t)(uintptr_t)(v5));
     }
-    LODWORD(v6) = glf::GetMicroseconds(v11);
+    v6 = glf::GetMicroseconds(v11);
     if ( v14 <= v6 )
       return 1;
   }

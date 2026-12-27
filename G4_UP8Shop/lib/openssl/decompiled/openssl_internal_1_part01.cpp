@@ -9693,6 +9693,7 @@ int * sub_19E9AB0(int a1, int a2, int *a3)
       if ( v6 == nullptr )
         break;
       v17 = *(uint32_t *)(v3 + 8);
+      *(uint32_t *)(_g4_sf + 24u) = (uint32_t)(uintptr_t)(v6 + 1);  // the tail of a struct passed by address
       if ( v2i_GENERAL_NAME_ex(v5[1], a1, a2, v15, 0) == 0 )
         goto LABEL_13;
       n = v7 - s;

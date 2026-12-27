@@ -2608,7 +2608,7 @@ void glotv3::TrackingManager::OnResume(glotv3::TrackingManager::Self *self)
       glotv3::DNSClient::TryToResolveDNS(v2);
       glotv3::Porting::EraseIdentifiersCache();
       glotv3::TrackingManager::ResyncWithGaia(v1);
-      if ( (int32_t)(uint64_t)glotv3::Fs::getFreeSpace(v1) < 5 )
+      if ( glotv3::Fs::getFreeSpace(v1) < 5 )
         *((uint8_t *)v1 + 193) = 1;
       *((uint8_t *)v1 + 191) = 0;
       *((uint8_t *)v1 + 192) = 0;

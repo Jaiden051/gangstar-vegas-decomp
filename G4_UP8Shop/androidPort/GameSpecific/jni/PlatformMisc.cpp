@@ -9935,7 +9935,7 @@ int appNativeJoyPadMove(int a1, int a2, int a3, int a4)
   {
     v5 = sub_5BC940();
     if ( v5 != 0 )
-      sub_C1DC10(v5, (float)a1 * 0.003921569f, (float)a2 * 0.003921569f, a3, a4);
+      sub_C1DC10(v5, COERCE_INT((float)((float)a1 * 0.003921569f)), COERCE_INT((float)((float)a2 * 0.003921569f)), a3, a4);
     result = sub_B9EDF0(dword_20DDDC0);
     if ( (uint8_t)result == 0 )
     {

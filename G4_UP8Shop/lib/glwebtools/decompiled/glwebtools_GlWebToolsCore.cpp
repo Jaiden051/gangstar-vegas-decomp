@@ -746,10 +746,14 @@ LABEL_2:
   {
     if ( v10 >= a2 )
       break;
-    Milliseconds = glwebtools::SystemClock::GetMilliseconds(i);
+    {
+      int64_t t64 = glwebtools::SystemClock::GetMilliseconds(i);
+      Milliseconds = (int)t64;
+      v3 = (int)(t64 >> 32);
+    }
     v4 = v3;
     glwebtools::Thread::Sleep((glwebtools::Thread::Self *)&byte_9[1], v9);
-    LODWORD(v5) = glwebtools::SystemClock::GetMilliseconds(v8);
+    v5 = glwebtools::SystemClock::GetMilliseconds(v8);
     v10 += v5 - __PAIR64__(v4, Milliseconds);
     if ( *((uint8_t *)self + 152) != 0 )
       goto LABEL_2;

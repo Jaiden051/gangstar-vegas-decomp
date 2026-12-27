@@ -191,7 +191,7 @@ int sub_18D8F40(int a1)
 
   if ( *(uint8_t *)(a1 + 104) != 0 && *(uint8_t *)(a1 + 140) != 0 )
   {
-    LODWORD(v5) = hkStopwatch::getTickCounter();
+    v5 = hkStopwatch::getTickCounter();
     v6 = *(uint64_t *)(a1 + 116) + v5 - *(uint64_t *)(a1 + 108);
     v7 = *(uint64_t *)(a1 + 132) + v5 - *(uint64_t *)(a1 + 124);
     *(uint8_t *)(a1 + 140) = 0;
@@ -222,7 +222,11 @@ int sub_18D8F40(int a1)
   if ( *(uint8_t *)(a1 + 104) != 0 )
   {
     *(uint8_t *)(a1 + 140) = 1;
-    result = hkStopwatch::getTickCounter();
+    {
+      int64_t t64 = hkStopwatch::getTickCounter();
+      result = (int)t64;
+      v4 = (int)(t64 >> 32);
+    }
     *(uint32_t *)(a1 + 108) = result;
     *(uint32_t *)(a1 + 112) = v4;
     *(uint32_t *)(a1 + 124) = result;

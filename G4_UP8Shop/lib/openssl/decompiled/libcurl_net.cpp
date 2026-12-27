@@ -6244,7 +6244,7 @@ int Curl_setopt(int a1, unsigned int a2, int *a3)
         {
           v31 = (const char *)*a3;
           v32 = *a3 >> 31;
-          if ( *a3 > (int32_t)*(uint64_t *)(a1 + 324) && *(uint32_t *)(a1 + 316) == *(uint32_t *)(a1 + 784) )
+          if ( *a3 > (int64_t)*(uint64_t *)(a1 + 324) && *(uint32_t *)(a1 + 316) == *(uint32_t *)(a1 + 784) )
           {
             sub_1A56CC0((int *)(a1 + 784), 0);
             *(uint32_t *)(a1 + 316) = 0;
@@ -8222,7 +8222,7 @@ uint32_t * Curl_cookie_getlist(int **a1, char *s, char *s2, char a4)
   {
     while ( 1 )
     {
-      if ( *(uint64_t *)(v5 + 5) != 0 && (int32_t)*(uint64_t *)(v5 + 5) <= v4 || *((uint8_t *)v5 + 44) != 0 && a4 == 0 )
+      if ( *(uint64_t *)(v5 + 5) != 0 && (int64_t)*(uint64_t *)(v5 + 5) <= v4 || *((uint8_t *)v5 + 44) != 0 && a4 == 0 )
         goto LABEL_5;
       v6 = v5[4];
       if ( v6 == 0 )
@@ -15154,7 +15154,7 @@ int Curl_speedcheck(int a1, int a2, int a3)
   {
     v6 = Curl_tvlong(*(uint32_t *)(a1 + 1196));
     v3 = *(uint32_t *)(a1 + 448);
-    if ( v6 != 0 && (int32_t)*(uint64_t *)(a1 + 980) < v3 )
+    if ( v6 != 0 && (int64_t)*(uint64_t *)(a1 + 980) < v3 )
     {
       v7 = curlx_tvdiff(a2, a3, *(uint32_t *)(a1 + 1196), *(uint32_t *)(a1 + 1200));
       if ( v7 / 1000 <= (int32_t)*(uint32_t *)(a1 + 452) )

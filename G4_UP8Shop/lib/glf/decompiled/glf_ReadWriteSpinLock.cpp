@@ -81,71 +81,45 @@ bool glf::ReadWriteSpinLock::hasWriteLock(glf::ReadWriteSpinLock::Self *self)
   return *((uint32_t *)self + 16) == glf::Thread::GetSequentialThreadId(v2);
 }
 
+// Elapsed time is compared unsigned, so a timeout of 0xffffffff waits forever.
+static bool g4_lock_timed_out(int64_t &start, unsigned int timeout)
+{
+  if ( start == 0 )
+    start = glf::GetMilliseconds();
+  int64_t elapsed = glf::GetMilliseconds() - start;
+  return elapsed > (int64_t)timeout;
+}
+
 // ----------------------------------------------------------------------------
 // Function: glf::ReadWriteSpinLock::readLockImpl  (binary VA: 0xc7fdf0)
 // Original: glf::ReadWriteSpinLock::readLockImpl
 // ----------------------------------------------------------------------------
 int glf::ReadWriteSpinLock::readLockImpl(glf::ReadWriteSpinLock::Self *self, unsigned int a2)
 {
-  char v2;
-  int64_t v4; // rdi
-  int64_t v5; // rax
-  int64_t v6; // rax
-  int64_t v7; // rax
-  int64_t v8; // rax
-  int v9;
-  int v10;
-  glf::Thread::Self *v11;
-  glf::Thread::Self *v12;
-  glf::Self *v13;
-  int SequentialThreadId;
+  uint8_t *readers = (uint8_t *)self;
+  volatile int32_t *owner = (volatile int32_t *)self + 16;
+  int threadId = glf::Thread::GetSequentialThreadId();
+  int64_t start = 0;
 
-  SequentialThreadId = glf::Thread::GetSequentialThreadId(v11);
-  v2 = *((uint8_t *)self + SequentialThreadId);
-  if ( v2 != 0 || (v4 = 0, *((uint32_t *)self + 16) == SequentialThreadId) )
+  if ( readers[threadId] != 0 || *owner == threadId )
   {
-    *((uint8_t *)self + SequentialThreadId) = v2 + 1;
+    ++readers[threadId];
     return 1;
   }
-  else
+  while ( 1 )
   {
-    while ( 1 )
+    while ( *owner != 0 )
     {
-      while ( *((uint32_t *)self + 16) != 0 )
-      {
-        glf::Thread::Yield(v12);
-        if ( v4 == 0 )
-        {
-          HIDWORD(v4) = glf::GetMilliseconds(v13);
-          LODWORD(v4) = v9;
-        }
-        LODWORD(v5) = glf::GetMilliseconds(v13);
-        v6 = v5 - __PAIR64__(v4, HIDWORD(v4));
-        if ( SHIDWORD(v6) > 0 )
-          return 0;
-        if ( v6 > (int32_t)a2 )
-          return 0;
-      }
-      __sync_add_and_fetch((volatile int8_t *)self + SequentialThreadId, 1u);
-      if ( *((uint32_t *)self + 16) == 0 )
-        break;
-      --*((uint8_t *)self + SequentialThreadId);
-      if ( v4 == 0 )
-      {
-        HIDWORD(v4) = glf::GetMilliseconds(v12);
-        LODWORD(v4) = v10;
-      }
-      LODWORD(v7) = glf::GetMilliseconds(v12);
-      v8 = v7 - __PAIR64__(v4, HIDWORD(v4));
-      if ( v8 >= 0 )
-      {
-        if ( SHIDWORD(v8) > 0 )
-          return 0;
-        if ( (unsigned int)v8 > a2 )
-          return 0;
-      }
+      glf::Thread::Yield();
+      if ( g4_lock_timed_out(start, a2) )
+        return 0;
     }
-    return 1;
+    __sync_add_and_fetch(&readers[threadId], 1u);
+    if ( *owner == 0 )
+      return 1;
+    __sync_sub_and_fetch(&readers[threadId], 1u);
+    if ( g4_lock_timed_out(start, a2) )
+      return 0;
   }
 }
 
@@ -155,11 +129,8 @@ int glf::ReadWriteSpinLock::readLockImpl(glf::ReadWriteSpinLock::Self *self, uns
 // ----------------------------------------------------------------------------
 int glf::ReadWriteSpinLock::readUnlock(glf::ReadWriteSpinLock::Self *self)
 {
-  int SequentialThreadId;
-  glf::Thread::Self *v3;
-
-  SequentialThreadId = glf::Thread::GetSequentialThreadId(v3);
-  --*((uint8_t *)self + SequentialThreadId);
+  uint8_t *reader = (uint8_t *)self + glf::Thread::GetSequentialThreadId();
+  __atomic_store_n(reader, (uint8_t)(*reader - 1), __ATOMIC_RELEASE);
   return 1;
 }
 
@@ -169,14 +140,11 @@ int glf::ReadWriteSpinLock::readUnlock(glf::ReadWriteSpinLock::Self *self)
 // ----------------------------------------------------------------------------
 int glf::ReadWriteSpinLock::writeUnlock(glf::ReadWriteSpinLock::Self *self)
 {
-  int SequentialThreadId;
-  glf::Thread::Self *v4;
-
   if ( (*((uint8_t *)self + 68))-- == 1 )
   {
-    SequentialThreadId = glf::Thread::GetSequentialThreadId(v4);
-    *((uint8_t *)self + SequentialThreadId) = *((uint8_t *)self + SequentialThreadId + 32);
-    *((uint32_t *)self + 16) = 0;
+    int threadId = glf::Thread::GetSequentialThreadId();
+    *((uint8_t *)self + threadId) = *((uint8_t *)self + threadId + 32);
+    __atomic_store_n((int32_t *)self + 16, 0, __ATOMIC_RELEASE);
   }
   return 1;
 }
@@ -187,68 +155,45 @@ int glf::ReadWriteSpinLock::writeUnlock(glf::ReadWriteSpinLock::Self *self)
 // ----------------------------------------------------------------------------
 int glf::ReadWriteSpinLock::writeLockImpl(glf::ReadWriteSpinLock::Self *self, unsigned int a2)
 {
-  int32_t SequentialThreadId;
-  int32_t v3;
-  int64_t v4; // rdi
-  int64_t v5; // rax
-  int v7;
-  int i;
-  int64_t v9; // rax
-  int v10;
-  glf::ReadWriteSpinLock::Self *v11;
-  glf::ReadWriteSpinLock::Self *v12;
-  glf::Self *v13;
-  glf::Self *v14;
+  uint8_t *readers = (uint8_t *)self;
+  volatile int32_t *owner = (volatile int32_t *)self + 16;
+  int threadId = glf::Thread::GetSequentialThreadId();
+  int64_t start = 0;
 
-  SequentialThreadId = glf::Thread::GetSequentialThreadId(v11);
-  v3 = SequentialThreadId;
-  if ( *((uint32_t *)self + 16) == SequentialThreadId )
+  if ( *owner == threadId )
   {
     ++*((uint8_t *)self + 68);
     return 1;
   }
-  else
+  readers[threadId + 32] = readers[threadId];
+  readers[threadId] = 0;
+  while ( __sync_val_compare_and_swap(owner, 0, threadId) != 0 )
   {
-    *((uint8_t *)self + SequentialThreadId + 32) = *((uint8_t *)self + SequentialThreadId);
-    *((uint8_t *)self + SequentialThreadId) = 0;
-    v4 = 0;
-    while ( __sync_val_compare_and_swap((volatile int32_t *)self + 16, 0, v3) != 0 )
+    glf::Thread::Yield();
+    if ( g4_lock_timed_out(start, a2) )
     {
-      glf::Thread::Yield(v12);
-      if ( v4 == 0 )
-      {
-        HIDWORD(v4) = glf::GetMilliseconds(v13);
-        LODWORD(v4) = v7;
-      }
-      LODWORD(v5) = glf::GetMilliseconds(v13);
-      if ( (int64_t)((int64_t)(v5 - __PAIR64__(v4, HIDWORD(v4)))) > (int32_t)a2 )
-      {
-        *((uint8_t *)self + v3) = *((uint8_t *)self + v3 + 32);
-        return 0;
-      }
+      readers[threadId] = readers[threadId + 32];
+      return 0;
     }
-    ++*((uint8_t *)self + 68);
-    for ( i = 0; ; i = 0 )
-    {
-      while ( *(uint32_t *)((char *)self + i) == 0 )
-      {
-        i += 4;
-        if ( i > 31 )
-          return 1;
-      }
-      glf::Thread::Yield(v12);
-      if ( v4 == 0 )
-      {
-        HIDWORD(v4) = glf::GetMilliseconds(v14);
-        LODWORD(v4) = v10;
-      }
-      LODWORD(v9) = glf::GetMilliseconds(v14);
-      if ( (int64_t)((int64_t)(v9 - __PAIR64__(v4, HIDWORD(v4)))) > (int32_t)a2 )
-        break;
-    }
-    glf::ReadWriteSpinLock::writeUnlock(self);
-    return 0;
   }
+  ++*((uint8_t *)self + 68);
+  // Wait for the readers to leave, one word of per-thread counts at a time.
+  for ( int i = 0; i < 8; )
+  {
+    if ( __atomic_load_n((uint32_t *)self + i, __ATOMIC_ACQUIRE) == 0 )
+    {
+      ++i;
+      continue;
+    }
+    glf::Thread::Yield();
+    if ( g4_lock_timed_out(start, a2) )
+    {
+      glf::ReadWriteSpinLock::writeUnlock(self);
+      return 0;
+    }
+    i = 0;
+  }
+  return 1;
 }
 
 // ----------------------------------------------------------------------------

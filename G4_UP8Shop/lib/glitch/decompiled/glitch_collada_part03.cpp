@@ -12149,7 +12149,7 @@ int glitch::collada::CSceneNodeAnimatorSynchronizedBlender::adjustTimeline(glitc
   if ( v6 == 0.0 )
     return (*(int (**)(int *, uint32_t))(v3 + 16))(v2, 0);
   else
-    return (*(int (**)(int *, uint32_t))(v3 + 16))(v2, (float)(AnimationLength * v7) / v6);
+    return (*(int (**)(int *, uint32_t))(v3 + 16))(v2, COERCE_INT((float)((float)(AnimationLength * v7) / v6)));
 }
 
 // ----------------------------------------------------------------------------
