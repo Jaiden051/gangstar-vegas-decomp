@@ -15,14 +15,14 @@
 window.STATUS = {
   title: "Gangstar Vegas Decomp",
   subtitle: "Decompiled libGangstar4.so (v1.8.2f) running natively on Android (armeabi-v7a)",
-  updated: "2026-12-26",
+  updated: "2026-12-27",
   device: "Sony Xperia 1 III (Android 17)",
   repo: "https://github.com/Jaiden051/gangstar-vegas-decomp",
 
   // One-line headline shown in the big Metro tile at the top.
   headline: {
     phase: "Phase 3: On-device bring-up (3D gameplay & audio)",
-    summary: "Mission 1 now boots into live 3D Las Vegas gameplay with Jason Malone, Fremont Street canopy, textured night skyline, neon signs, and full gameplay HUD running 20+ seconds with zero crashes! Next up: fixing Jason's A-pose / animation playback, ground mesh streaming, the 10s HUD/FBO tiling glitch, and the intermittent sub_867A90 CMaterial::Destroy crash."
+    summary: "About 6,900 functions have been regenerated from the x86 binary in bulk and New Game now runs without crashing. The 3D scene is not drawn yet after that rework, so the next step is getting the picture back, then character animation and ground streaming."
   },
 
   // Quick-fact Metro tiles under the headline.
@@ -68,6 +68,8 @@ window.STATUS = {
 
   // Current blockers holding back the next milestone.
   blockers: [
+    "After the bulk regeneration the 3D scene is not drawn after New Game: only the HUD frame and a noise-filled quad show.",
+    "The Glotv3 analytics thread uses a full CPU core retrying a failed log write.",
     "Jason Malone spawns in A-pose and immediate ground mesh under player is missing/flat.",
     "After ~10s of Mission 1 gameplay, left/bottom-right quads show tiled HUD/FBO artifacts.",
     "Intermittent sub_867A90 (pass 4) CMaterial::Destroy crash (fault addr 0x20011) on a corrupted render-queue entry."
@@ -75,6 +77,7 @@ window.STATUS = {
 
   // Newest entries first.
   log: [
+    { date: "2026-12-27", text: "Switched from fixing crashes one by one to batch sweeps. About 6,900 functions are now regenerated from x86 with tools/recover (dispatch, narrowphase, gameplay, glitch, libtheora and more), signed comparisons and shifts that had become unsigned are fixed across the tree, and calls that dropped register arguments are found by a scan and regenerated. New Game runs without crashing; the 3D scene is not drawn yet after this rework." },
     { date: "2026-12-26", text: "Mission 1 enters live 3D Las Vegas gameplay (20s+ zero crashes)! Implemented hkp3AxisSweep::removeObject/removeObjectBatch and CAnimationStreamingManager::release (0xd6b0b0), wired hkpGskBaseAgent::staticGetPenetrations/staticGetClosestPoints, fixed 17 &loc_4/&loc_6 PIC address bugs in Havok, restored dropped/shifted args in hkpWorld, hkGeometryUtils::weldVertices, TU17 (sub_999B20/sub_998200/sub_9F4A70/sub_9B0EC0), and TU03 (sub_60F3A0/sub_5DB890), and fixed CAnimationFilterBase::Construct overload resolution." },
     { date: "2026-12-20", text: "Vox audio & MPC8 SV8 music playback working on hardware! Fixed 15 sret wrappers in VoxEngine, VoxSoundPackXML SFINAE pointer-overload hijack, PriorityBank signed minPriority check, ActionScript setOption (sub_7307B0) & 19 Vox volume getters so preferences persist, plus MPC8 SV8 decoder bugs (COERCE__INT64 replay gain, int16_t __Dc / uint8_t Res_bit strides, and signed int8_t Res=2 tables)." },
     { date: "2026-12-20", text: "First textured, dynamically lit 3D geometry on hardware! Fixed 17 GLES2 enum mis-relocations (VBO/IBO/FBO/GL_TEXTURE_2D), glf::App::HasContext unsigned >= 0 bug, weather/lighting curve getters (sub_81A110..81A290), commitLightParameter no-op template & CMatrix4::transformVect calls, and dropped arguments across the entire Collada .bdae createImage / constructImage texture pipeline." },
