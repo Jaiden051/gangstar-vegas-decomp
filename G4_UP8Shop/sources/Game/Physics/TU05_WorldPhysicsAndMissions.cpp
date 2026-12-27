@@ -4524,7 +4524,7 @@ uint32_t * sub_65DD50(uint32_t *a1)
   do
   {
     ++v6;
-    *v5++ = g4_m128_from<__m128i>(-1LL);
+    *v5++ = _mm_cmpeq_epi32(__m128i{}, __m128i{});
   }
   while ( v24 > v6 );
   i += v23;

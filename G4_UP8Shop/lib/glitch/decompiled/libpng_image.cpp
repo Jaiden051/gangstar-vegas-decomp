@@ -14386,7 +14386,7 @@ LABEL_8:
         do
         {
           ++v8;
-          *(__m128i *)&v6[v7] = _mm_xor_si128(*(__m128i *)&v6[v7], g4_m128_from<__m128i>(-1LL));
+          *(__m128i *)&v6[v7] = _mm_xor_si128(*(__m128i *)&v6[v7], _mm_cmpeq_epi32(__m128i{}, __m128i{}));
           v7 += 16;
         }
         while ( v8 < v14 );
@@ -17706,7 +17706,7 @@ g4_m128_lane<int8_t>(*(v3), 7) = ~g4_m128_lane<int8_t>(*(v3), 7);
           v15 = _mm_unpacklo_epi8(_mm_unpacklo_epi8(v12, v13), v14);
           v16 = _mm_xor_si128(
                   _mm_unpackhi_epi8(_mm_unpacklo_epi8(_mm_unpacklo_epi8(_mm_unpacklo_epi8(*result, v9), v10), v13), v14),
-                  g4_m128_from<__m128i>(-1LL));
+                  _mm_cmpeq_epi32(__m128i{}, __m128i{}));
           ++v8;
           *result = _mm_unpacklo_epi8(v15, v16);
           result[1] = _mm_unpackhi_epi8(v15, v16);

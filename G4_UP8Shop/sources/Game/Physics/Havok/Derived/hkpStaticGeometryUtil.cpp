@@ -285,8 +285,7 @@ unsigned int hkpStaticGeometryUtil::createCompressedMeshShape(int a1, unsigned i
   memset(&v256[6], 0, 16);
   v256[10] = 1065353216;
   memset(&v256[11], 0, 20);
-  v119 = &v227;
-  G4_VCALL<void>(v142, 24, v256, 0);
+  G4_VCALL<void>(v142, 24, v256, 0, &v227);
   v9 = *v176;
   v10 = v223;
   if ( *v176 > v223 )
@@ -457,7 +456,7 @@ LABEL_185:
             do
             {
               ++v90;
-              *v89++ = g4_m128_from<__m128i>(-1LL);
+              *v89++ = _mm_cmpeq_epi32(__m128i{}, __m128i{});
             }
             while ( v188 > v90 );
             v88 += v174;

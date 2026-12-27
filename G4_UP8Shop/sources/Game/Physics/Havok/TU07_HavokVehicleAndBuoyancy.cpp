@@ -6978,7 +6978,7 @@ int sub_6CABA0(__m128 a1, __m128 a2, hkpWorld::Self *a3, float *a4, int a5)
           v9 = v19;
           v5 = v16;
         }
-        ((char *)v18)[v9] = (char)(uintptr_t)(v8);
+        ((uint32_t *)v18)[v9] = (uint32_t)(uintptr_t)(v8); // G4_PTR32
         ++v19;
         v6 = *(uint32_t *)(v5 + 80);
       }

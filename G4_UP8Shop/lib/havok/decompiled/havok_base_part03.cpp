@@ -6258,10 +6258,10 @@ int hkSimdInt_256_cd9042::computeDiv32(hkSimdInt<256> *self, const hkSimdInt<256
   if ( v7 == 128 )
     v7 = v14;
   v66 = 256 - v7;
-  v122 = g4_m128_from<__m128i>(-1LL);
+  v122 = _mm_cmpeq_epi32(__m128i{}, __m128i{});
   v95 = v7;
   v15 = 256 - v7;
-  v121 = g4_m128_from<__m128i>(-1LL);
+  v121 = _mm_cmpeq_epi32(__m128i{}, __m128i{});
   *((uint64_t *)&v127 + 1) = -1;
   *(uint64_t *)&v127 = -1;
   v128 = -1;

@@ -109,11 +109,11 @@ LABEL_6:
   v19[4] = a4;
   v19[6] = 48;
   v19[5] = (uint32_t)(uintptr_t)(a3 + 4);
-  G4_VCALL<void>(a2, 108, v19, a1, 0, v15, v16, v17, address);
-  LODWORD(v10) = (uint32_t)(uintptr_t)(a3);
-  v11 = *a3;
-  v12 = *(uint32_t **)(*a3 + 4);
-  if ( (unsigned int)(uintptr_t)(v12) < *(uint32_t *)(*a3 + 12) )
+  G4_VCALL<void>(a2, 108, v19, a1, 0);
+  LODWORD(v10) = (uint32_t)(uintptr_t)(address);
+  v11 = *address;
+  v12 = *(uint32_t **)(v11 + 4);
+  if ( (unsigned int)(uintptr_t)(v12) < *(uint32_t *)(v11 + 12) )
   {
     *v12 = (uint32_t)(uintptr_t)("Et");
     v10 = __rdtsc();

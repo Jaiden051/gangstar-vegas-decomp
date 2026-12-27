@@ -6686,7 +6686,7 @@ LABEL_102:
       do
       {
         ++v8;
-        *v9++ = g4_m128_from<__m128i>(-1LL);
+        *v9++ = _mm_cmpeq_epi32(__m128i{}, __m128i{});
       }
       while ( v8 < v7 );
       v6 -= v54;

@@ -9930,7 +9930,7 @@ void hb_set_invert(int a1)
     do
     {
       ++v5;
-      *(__m128i *)(v3 + v4) = _mm_xor_si128(*(__m128i *)(v3 + v4), g4_m128_from<__m128i>(-1LL));
+      *(__m128i *)(v3 + v4) = _mm_xor_si128(*(__m128i *)(v3 + v4), _mm_cmpeq_epi32(__m128i{}, __m128i{}));
       v4 += 16;
     }
     while ( v5 < v9 );

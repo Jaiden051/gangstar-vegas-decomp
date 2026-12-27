@@ -14255,7 +14255,7 @@ LABEL_86:
     }
     result = v113;
   }
-  *(__m128i *)(result + 16 * v64) = g4_m128_from<__m128i>(-1LL);
+  *(__m128i *)(result + 16 * v64) = _mm_cmpeq_epi32(__m128i{}, __m128i{});
   if ( v64 <= 5 )
     goto LABEL_63;
   v19 = -1;
@@ -16902,7 +16902,7 @@ LABEL_12:
       }
     }
   }
-  v141 = g4_m128_from<__m128i>(-1LL);
+  v141 = _mm_cmpeq_epi32(__m128i{}, __m128i{});
   v94 = 128 - v32;
   hkSimdInt_128_cf2f01::setShiftLeft((hkSimdInt<128> *)&v141, (const hkSimdInt<128> *)&v141, 128 - v32);
   v144 = v137;
@@ -34644,11 +34644,11 @@ g4_m128_raw(a2) = 0x80000000;
     if ( v40 != 0 && (unsigned int)v326 > 2 )
     {
       v41 = 0;
-g4_m128_raw(a2) = -1;
+g4_m128_raw(a2) = _mm_cmpeq_epi32(__m128i{}, __m128i{});
       do
       {
         v42 = v41++;
-        *(__m128i *)(v359 + 16 * v42) = g4_m128_from<__m128i>(-1LL);
+        *(__m128i *)(v359 + 16 * v42) = _mm_cmpeq_epi32(__m128i{}, __m128i{});
       }
       while ( v41 < (unsigned int)v326 >> 1 );
       if ( v40 != v326 )

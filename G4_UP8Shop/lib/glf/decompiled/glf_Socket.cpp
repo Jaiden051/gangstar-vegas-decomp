@@ -108,7 +108,7 @@ glf::Socket::Self * glf::Socket::Construct(glf::Socket::Self *self)
   do
   {
     ++v7;
-    *v6++ = g4_m128_from<__m128i>(-1LL);
+    *v6++ = _mm_cmpeq_epi32(__m128i{}, __m128i{});
   }
   while ( v7 < v12 );
   v4 += v11;

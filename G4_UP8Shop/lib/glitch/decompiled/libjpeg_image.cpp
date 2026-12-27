@@ -3798,7 +3798,7 @@ int jpeg_gen_optimal_table(int a1, int a2, int a3)
   memset(v34, 0, sizeof(v34));
   v4 = (__m128i *)v36;
   do
-    *v4++ = g4_m128_from<__m128i>(-1LL);
+    *v4++ = _mm_cmpeq_epi32(__m128i{}, __m128i{});
   while ( v4 != (__m128i *)&v36[256] );
   v36[256] = -1;
   *(uint32_t *)(a3 + 1024) = 1;
