@@ -8,7 +8,7 @@
 #include "Core/Utils/DecompTypes.h"
 
 // [0x19c85e0] (44 bytes) PKCS7_free
-// int PKCS7_free(char a1);
+// int PKCS7_free(int a1);
 // [0x19c8610] (52 bytes) i2d_PKCS7_NDEF
 // int i2d_PKCS7_NDEF(int a1, void **a2);
 // [0x19c8650] (44 bytes) PKCS7_dup
@@ -20,7 +20,7 @@
 // [0x19c8700] (36 bytes) PKCS7_SIGNED_new
 // int PKCS7_SIGNED_new();
 // [0x19c8730] (44 bytes) PKCS7_SIGNED_free
-// int PKCS7_SIGNED_free(char a1);
+// int PKCS7_SIGNED_free(int a1);
 // [0x19c8760] (60 bytes) d2i_PKCS7_SIGNER_INFO
 // int d2i_PKCS7_SIGNER_INFO(int *a1, char **a2, int a3);
 // [0x19c87a0] (52 bytes) i2d_PKCS7_SIGNER_INFO
@@ -28,7 +28,7 @@
 // [0x19c87e0] (36 bytes) PKCS7_SIGNER_INFO_new
 // int PKCS7_SIGNER_INFO_new();
 // [0x19c8810] (44 bytes) PKCS7_SIGNER_INFO_free
-// int PKCS7_SIGNER_INFO_free(char a1);
+// int PKCS7_SIGNER_INFO_free(int a1);
 // [0x19c8840] (60 bytes) d2i_PKCS7_ISSUER_AND_SERIAL
 // int d2i_PKCS7_ISSUER_AND_SERIAL(int *a1, char **a2, int a3);
 // [0x19c8880] (52 bytes) i2d_PKCS7_ISSUER_AND_SERIAL
@@ -36,7 +36,7 @@
 // [0x19c88c0] (36 bytes) PKCS7_ISSUER_AND_SERIAL_new
 // int PKCS7_ISSUER_AND_SERIAL_new();
 // [0x19c88f0] (44 bytes) PKCS7_ISSUER_AND_SERIAL_free
-// int PKCS7_ISSUER_AND_SERIAL_free(char a1);
+// int PKCS7_ISSUER_AND_SERIAL_free(int a1);
 // [0x19c8920] (60 bytes) d2i_PKCS7_ENVELOPE
 // int d2i_PKCS7_ENVELOPE(int *a1, char **a2, int a3);
 // [0x19c8960] (52 bytes) i2d_PKCS7_ENVELOPE
@@ -44,7 +44,7 @@
 // [0x19c89a0] (36 bytes) PKCS7_ENVELOPE_new
 // int PKCS7_ENVELOPE_new();
 // [0x19c89d0] (44 bytes) PKCS7_ENVELOPE_free
-// int PKCS7_ENVELOPE_free(char a1);
+// int PKCS7_ENVELOPE_free(int a1);
 // [0x19c8a00] (60 bytes) d2i_PKCS7_RECIP_INFO
 // int d2i_PKCS7_RECIP_INFO(int *a1, char **a2, int a3);
 // [0x19c8a40] (52 bytes) i2d_PKCS7_RECIP_INFO
@@ -52,7 +52,7 @@
 // [0x19c8a80] (36 bytes) PKCS7_RECIP_INFO_new
 // int PKCS7_RECIP_INFO_new();
 // [0x19c8ab0] (44 bytes) PKCS7_RECIP_INFO_free
-// int PKCS7_RECIP_INFO_free(char a1);
+// int PKCS7_RECIP_INFO_free(int a1);
 // [0x19c8ae0] (60 bytes) d2i_PKCS7_ENC_CONTENT
 // int d2i_PKCS7_ENC_CONTENT(int *a1, char **a2, int a3);
 // [0x19c8b20] (52 bytes) i2d_PKCS7_ENC_CONTENT
@@ -60,7 +60,7 @@
 // [0x19c8b60] (36 bytes) PKCS7_ENC_CONTENT_new
 // int PKCS7_ENC_CONTENT_new();
 // [0x19c8b90] (44 bytes) PKCS7_ENC_CONTENT_free
-// int PKCS7_ENC_CONTENT_free(char a1);
+// int PKCS7_ENC_CONTENT_free(int a1);
 // [0x19c8bc0] (60 bytes) d2i_PKCS7_SIGN_ENVELOPE
 // int d2i_PKCS7_SIGN_ENVELOPE(int *a1, char **a2, int a3);
 // [0x19c8c00] (52 bytes) i2d_PKCS7_SIGN_ENVELOPE
@@ -68,7 +68,7 @@
 // [0x19c8c40] (36 bytes) PKCS7_SIGN_ENVELOPE_new
 // int PKCS7_SIGN_ENVELOPE_new();
 // [0x19c8c70] (44 bytes) PKCS7_SIGN_ENVELOPE_free
-// int PKCS7_SIGN_ENVELOPE_free(char a1);
+// int PKCS7_SIGN_ENVELOPE_free(int a1);
 // [0x19c8ca0] (60 bytes) d2i_PKCS7_ENCRYPT
 // int d2i_PKCS7_ENCRYPT(int *a1, char **a2, int a3);
 // [0x19c8ce0] (52 bytes) i2d_PKCS7_ENCRYPT
@@ -76,7 +76,7 @@
 // [0x19c8d20] (36 bytes) PKCS7_ENCRYPT_new
 // int PKCS7_ENCRYPT_new();
 // [0x19c8d50] (44 bytes) PKCS7_ENCRYPT_free
-// int PKCS7_ENCRYPT_free(char a1);
+// int PKCS7_ENCRYPT_free(int a1);
 // [0x19c8d80] (60 bytes) d2i_PKCS7_DIGEST
 // int d2i_PKCS7_DIGEST(int *a1, char **a2, int a3);
 // [0x19c8dc0] (52 bytes) i2d_PKCS7_DIGEST
@@ -84,7 +84,7 @@
 // [0x19c8e00] (36 bytes) PKCS7_DIGEST_new
 // int PKCS7_DIGEST_new();
 // [0x19c8e30] (44 bytes) PKCS7_DIGEST_free
-// int PKCS7_DIGEST_free(char a1);
+// int PKCS7_DIGEST_free(int a1);
 // [0x19c8e60] (68 bytes) PKCS7_print_ctx
 // int PKCS7_print_ctx(int a1, char a2, int a3, int a4);
 // [0x19c9560] (1950 bytes) PKCS7_dataInit
@@ -918,7 +918,7 @@
 // [0x19f3350] (36 bytes) ASN1_TIME_new
 // int ASN1_TIME_new();
 // [0x19f3380] (44 bytes) ASN1_TIME_free
-// int ASN1_TIME_free(char a1);
+// int ASN1_TIME_free(int a1);
 // [0x19f33b0] (220 bytes) ASN1_TIME_adj
 // size_t *ASN1_TIME_adj(size_t *a1, time_t a2, int a3, int a4);
 // [0x19f3490] (58 bytes) ASN1_TIME_set

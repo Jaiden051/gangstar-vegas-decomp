@@ -12,6 +12,9 @@
 
 
 
+
+
+
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1984530(void);
 extern "C" void g4r_1987880(void);
@@ -2800,7 +2803,7 @@ int DISPLAYTEXT_new()
 // Function: DISPLAYTEXT_free  (binary VA: 0x198c3b0)
 // Original: DISPLAYTEXT_free
 // ----------------------------------------------------------------------------
-int DISPLAYTEXT_free(char a1)
+int DISPLAYTEXT_free(int a1)
 {
   return ASN1_item_free(a1, DISPLAYTEXT_it);
 }
@@ -2818,7 +2821,7 @@ int DIRECTORYSTRING_new()
 // Function: DIRECTORYSTRING_free  (binary VA: 0x198c490)
 // Original: DIRECTORYSTRING_free
 // ----------------------------------------------------------------------------
-int DIRECTORYSTRING_free(char a1)
+int DIRECTORYSTRING_free(int a1)
 {
   return ASN1_item_free(a1, DIRECTORYSTRING_it);
 }
@@ -11077,7 +11080,7 @@ int X9_62_PENTANOMIAL_new()
 // Function: X9_62_PENTANOMIAL_free  (binary VA: 0x199e930)
 // Original: X9_62_PENTANOMIAL_free
 // ----------------------------------------------------------------------------
-int X9_62_PENTANOMIAL_free(char a1)
+int X9_62_PENTANOMIAL_free(int a1)
 {
   return ASN1_item_free(a1, X9_62_PENTANOMIAL_it);
 }
@@ -11095,7 +11098,7 @@ int X9_62_CHARACTERISTIC_TWO_new()
 // Function: X9_62_CHARACTERISTIC_TWO_free  (binary VA: 0x199e990)
 // Original: X9_62_CHARACTERISTIC_TWO_free
 // ----------------------------------------------------------------------------
-int X9_62_CHARACTERISTIC_TWO_free(char a1)
+int X9_62_CHARACTERISTIC_TWO_free(int a1)
 {
   return ASN1_item_free(a1, X9_62_CHARACTERISTIC_TWO_it);
 }
@@ -11113,7 +11116,7 @@ int ECPARAMETERS_new()
 // Function: ECPARAMETERS_free  (binary VA: 0x199e9f0)
 // Original: ECPARAMETERS_free
 // ----------------------------------------------------------------------------
-int ECPARAMETERS_free(char a1)
+int ECPARAMETERS_free(int a1)
 {
   return ASN1_item_free(a1, ECPARAMETERS_it);
 }
@@ -11131,7 +11134,7 @@ int ECPKPARAMETERS_new()
 // Function: ECPKPARAMETERS_free  (binary VA: 0x199ead0)
 // Original: ECPKPARAMETERS_free
 // ----------------------------------------------------------------------------
-int ECPKPARAMETERS_free(char a1)
+int ECPKPARAMETERS_free(int a1)
 {
   return ASN1_item_free(a1, ECPKPARAMETERS_it);
 }

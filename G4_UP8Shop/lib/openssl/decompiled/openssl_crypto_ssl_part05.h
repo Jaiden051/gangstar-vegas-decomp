@@ -32,7 +32,7 @@
 // [0x19f8c30] (36 bytes) X509_REVOKED_new
 // int X509_REVOKED_new();
 // [0x19f8c60] (44 bytes) X509_REVOKED_free
-// int X509_REVOKED_free(char a1);
+// int X509_REVOKED_free(int a1);
 // [0x19f8c90] (60 bytes) d2i_X509_CRL_INFO
 // int d2i_X509_CRL_INFO(int *a1, char **a2, int a3);
 // [0x19f8cd0] (52 bytes) i2d_X509_CRL_INFO
@@ -40,7 +40,7 @@
 // [0x19f8d10] (36 bytes) X509_CRL_INFO_new
 // int X509_CRL_INFO_new();
 // [0x19f8d40] (44 bytes) X509_CRL_INFO_free
-// int X509_CRL_INFO_free(char a1);
+// int X509_CRL_INFO_free(int a1);
 // [0x19f8d70] (60 bytes) d2i_X509_CRL
 // int d2i_X509_CRL(int *a1, char **a2, int a3);
 // [0x19f8db0] (52 bytes) i2d_X509_CRL
@@ -48,7 +48,7 @@
 // [0x19f8df0] (36 bytes) X509_CRL_new
 // int X509_CRL_new();
 // [0x19f8e20] (44 bytes) X509_CRL_free
-// int X509_CRL_free(char a1);
+// int X509_CRL_free(int a1);
 // [0x19f8e50] (44 bytes) X509_CRL_dup
 // int X509_CRL_dup(int a1);
 // [0x19f8e80] (173 bytes) X509_CRL_add0_revoked
@@ -76,7 +76,7 @@
 // [0x19f93d0] (36 bytes) X509_PUBKEY_new
 // int X509_PUBKEY_new();
 // [0x19f9400] (44 bytes) X509_PUBKEY_free
-// int X509_PUBKEY_free(char a1);
+// int X509_PUBKEY_free(int a1);
 // [0x19f9430] (296 bytes) X509_PUBKEY_set
 // int X509_PUBKEY_set(int *a1, int a2);
 // [0x19f9560] (467 bytes) X509_PUBKEY_get
@@ -108,7 +108,7 @@
 // [0x19f9e50] (36 bytes) X509_REQ_INFO_new
 // int X509_REQ_INFO_new();
 // [0x19f9e80] (44 bytes) X509_REQ_INFO_free
-// int X509_REQ_INFO_free(char a1);
+// int X509_REQ_INFO_free(int a1);
 // [0x19f9eb0] (60 bytes) d2i_X509_REQ
 // int d2i_X509_REQ(int *a1, char **a2, int a3);
 // [0x19f9ef0] (52 bytes) i2d_X509_REQ
@@ -116,7 +116,7 @@
 // [0x19f9f30] (36 bytes) X509_REQ_new
 // int X509_REQ_new();
 // [0x19f9f60] (44 bytes) X509_REQ_free
-// int X509_REQ_free(char a1);
+// int X509_REQ_free(int a1);
 // [0x19f9f90] (44 bytes) X509_REQ_dup
 // int X509_REQ_dup(int a1);
 // [0x19f9fc0] (60 bytes) d2i_X509_SIG
@@ -126,7 +126,7 @@
 // [0x19fa040] (36 bytes) X509_SIG_new
 // int X509_SIG_new();
 // [0x19fa070] (44 bytes) X509_SIG_free
-// int X509_SIG_free(char a1);
+// int X509_SIG_free(int a1);
 // [0x19fa0a0] (60 bytes) d2i_NETSCAPE_SPKAC
 // int d2i_NETSCAPE_SPKAC(int *a1, char **a2, int a3);
 // [0x19fa0e0] (52 bytes) i2d_NETSCAPE_SPKAC
@@ -142,7 +142,7 @@
 // [0x19fa2e0] (36 bytes) X509_VAL_new
 // int X509_VAL_new();
 // [0x19fa310] (44 bytes) X509_VAL_free
-// int X509_VAL_free(char a1);
+// int X509_VAL_free(int a1);
 // [0x19fbad0] (1109 bytes) BIO_dump_indent_cb
 // int BIO_dump_indent_cb(int (*a1)(char *, size_t, int), int a2, int a3, int a4, int a5);
 // [0x19fbf30] (66 bytes) BIO_dump_cb
@@ -376,7 +376,7 @@
 // [0x1a0e970] (36 bytes) CMS_ContentInfo_new
 // int CMS_ContentInfo_new();
 // [0x1a0e9a0] (44 bytes) CMS_ContentInfo_free
-// int CMS_ContentInfo_free(char a1);
+// int CMS_ContentInfo_free(int a1);
 // [0x1a0e9d0] (68 bytes) CMS_ContentInfo_print_ctx
 // bool CMS_ContentInfo_print_ctx(uint32_t *a1, int *a2, int a3, int *a4);
 // [0x1a0ea20] (11 bytes) CMS_get0_type
@@ -518,7 +518,7 @@
 // [0x1a1bbf0] (36 bytes) ECDSA_SIG_new
 // int ECDSA_SIG_new();
 // [0x1a1bc20] (44 bytes) ECDSA_SIG_free
-// int ECDSA_SIG_free(char a1);
+// int ECDSA_SIG_free(int a1);
 // [0x1a1bc50] (90 bytes) ERR_load_ECDSA_strings
 // int ERR_load_ECDSA_strings();
 // [0x1a1bcb0] (90 bytes) ERR_load_ENGINE_strings

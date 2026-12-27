@@ -12,6 +12,9 @@
 
 
 
+
+
+
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1988660(void);
 extern "C" void g4r_1989cf0(void);
@@ -7155,7 +7158,7 @@ void ssl_sess_cert_free(void **a1)
   if ( a1 != nullptr && (int)CRYPTO_add_lock(a1 + 22, -1, 15, &unk_1B15112, 0) <= 0 )
   {
     if ( *a1 != nullptr )
-      sk_pop_free(*a1, (int)(uintptr_t)((int (*)(char))X509_free));
+      sk_pop_free(*a1, (int)(uintptr_t)((int (*)(int))X509_free));
     if ( a1[3] != nullptr )
       X509_free(a1[3]);
     if ( a1[5] != nullptr )
@@ -10149,7 +10152,7 @@ void SSL_CTX_free(char *a1)
     if ( *((uint32_t *)a1 + 40) != 0 )
       sk_pop_free(*((void **)a1 + 40), (int)(uintptr_t)(X509_NAME_free));
     if ( *((uint32_t *)a1 + 37) != 0 )
-      sk_pop_free(*((void **)a1 + 37), (int)(uintptr_t)((int (*)(char))X509_free));
+      sk_pop_free(*((void **)a1 + 37), (int)(uintptr_t)((int (*)(int))X509_free));
     v1 = *((void **)a1 + 83);
     *((uint32_t *)a1 + 38) = 0;
     if ( v1 != nullptr )
@@ -17162,7 +17165,7 @@ LABEL_10:
 // Function: SSL_use_certificate_ASN1  (binary VA: 0x130bf40)
 // Original: SSL_use_certificate_ASN1
 // ----------------------------------------------------------------------------
-int SSL_use_certificate_ASN1(int a1, char a2, int a3)
+int SSL_use_certificate_ASN1(int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -20895,7 +20898,7 @@ int CRYPTO_mem_leaks_fp(int a1)
 // Function: CRYPTO_mem_leaks_cb  (binary VA: 0x19850b0)
 // Original: CRYPTO_mem_leaks_cb
 // ----------------------------------------------------------------------------
-void CRYPTO_mem_leaks_cb(char a1)
+void CRYPTO_mem_leaks_cb(int a1)
 {
   if ( dword_2140578 != 0 )
   {
@@ -22419,7 +22422,7 @@ int PKCS8_PRIV_KEY_INFO_new()
 // Function: PKCS8_PRIV_KEY_INFO_free  (binary VA: 0x1987430)
 // Original: PKCS8_PRIV_KEY_INFO_free
 // ----------------------------------------------------------------------------
-int PKCS8_PRIV_KEY_INFO_free(char a1)
+int PKCS8_PRIV_KEY_INFO_free(int a1)
 {
   return ASN1_item_free(a1, &PKCS8_PRIV_KEY_INFO_it);
 }
@@ -22737,7 +22740,7 @@ int ASN1_item_ex_free(int a1, uint8_t *a2)
 // Function: ASN1_item_free  (binary VA: 0x198ad70)
 // Original: ASN1_item_free
 // ----------------------------------------------------------------------------
-int ASN1_item_free(char a1, uint8_t *a2)
+int ASN1_item_free(int a1, uint8_t *a2)
 {
   return sub_198AA60((int)(uintptr_t)(&a1), a2, 0);
 }
@@ -22963,7 +22966,7 @@ int ASN1_INTEGER_new()
 // Function: ASN1_INTEGER_free  (binary VA: 0x198b4d0)
 // Original: ASN1_INTEGER_free
 // ----------------------------------------------------------------------------
-int ASN1_INTEGER_free(char a1)
+int ASN1_INTEGER_free(int a1)
 {
   return ASN1_item_free(a1, ASN1_INTEGER_it);
 }
@@ -22999,7 +23002,7 @@ int ASN1_ENUMERATED_new()
 // Function: ASN1_ENUMERATED_free  (binary VA: 0x198b5b0)
 // Original: ASN1_ENUMERATED_free
 // ----------------------------------------------------------------------------
-int ASN1_ENUMERATED_free(char a1)
+int ASN1_ENUMERATED_free(int a1)
 {
   return ASN1_item_free(a1, ASN1_ENUMERATED_it);
 }

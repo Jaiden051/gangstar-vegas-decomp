@@ -25,6 +25,12 @@
 
 // recovered bodies (sources/Recovered)
 
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_19ae670(void);
@@ -34,7 +40,7 @@ void g4r_19ae670(void);
 // Function: ASN1_BIT_STRING_free  (binary VA: 0x198b690)
 // Original: ASN1_BIT_STRING_free
 // ----------------------------------------------------------------------------
-int ASN1_BIT_STRING_free(char a1)
+int ASN1_BIT_STRING_free(int a1)
 {
   return ASN1_item_free(a1, ASN1_BIT_STRING_it);
 }
@@ -70,7 +76,7 @@ int ASN1_OCTET_STRING_new()
 // Function: ASN1_OCTET_STRING_free  (binary VA: 0x198b770)
 // Original: ASN1_OCTET_STRING_free
 // ----------------------------------------------------------------------------
-int ASN1_OCTET_STRING_free(char a1)
+int ASN1_OCTET_STRING_free(int a1)
 {
   return ASN1_item_free(a1, ASN1_OCTET_STRING_it);
 }
@@ -106,7 +112,7 @@ int ASN1_NULL_new()
 // Function: ASN1_NULL_free  (binary VA: 0x198b850)
 // Original: ASN1_NULL_free
 // ----------------------------------------------------------------------------
-int ASN1_NULL_free(char a1)
+int ASN1_NULL_free(int a1)
 {
   return ASN1_item_free(a1, ASN1_NULL_it);
 }
@@ -142,7 +148,7 @@ int ASN1_UTF8STRING_new()
 // Function: ASN1_UTF8STRING_free  (binary VA: 0x198b930)
 // Original: ASN1_UTF8STRING_free
 // ----------------------------------------------------------------------------
-int ASN1_UTF8STRING_free(char a1)
+int ASN1_UTF8STRING_free(int a1)
 {
   return ASN1_item_free(a1, ASN1_UTF8STRING_it);
 }
@@ -178,7 +184,7 @@ int ASN1_PRINTABLESTRING_new()
 // Function: ASN1_PRINTABLESTRING_free  (binary VA: 0x198ba10)
 // Original: ASN1_PRINTABLESTRING_free
 // ----------------------------------------------------------------------------
-int ASN1_PRINTABLESTRING_free(char a1)
+int ASN1_PRINTABLESTRING_free(int a1)
 {
   return ASN1_item_free(a1, ASN1_PRINTABLESTRING_it);
 }
@@ -214,7 +220,7 @@ int ASN1_T61STRING_new()
 // Function: ASN1_T61STRING_free  (binary VA: 0x198baf0)
 // Original: ASN1_T61STRING_free
 // ----------------------------------------------------------------------------
-int ASN1_T61STRING_free(char a1)
+int ASN1_T61STRING_free(int a1)
 {
   return ASN1_item_free(a1, ASN1_T61STRING_it);
 }
@@ -250,7 +256,7 @@ int ASN1_IA5STRING_new()
 // Function: ASN1_IA5STRING_free  (binary VA: 0x198bbd0)
 // Original: ASN1_IA5STRING_free
 // ----------------------------------------------------------------------------
-int ASN1_IA5STRING_free(char a1)
+int ASN1_IA5STRING_free(int a1)
 {
   return ASN1_item_free(a1, ASN1_IA5STRING_it);
 }
@@ -286,7 +292,7 @@ int ASN1_GENERALSTRING_new()
 // Function: ASN1_GENERALSTRING_free  (binary VA: 0x198bcb0)
 // Original: ASN1_GENERALSTRING_free
 // ----------------------------------------------------------------------------
-int ASN1_GENERALSTRING_free(char a1)
+int ASN1_GENERALSTRING_free(int a1)
 {
   return ASN1_item_free(a1, ASN1_GENERALSTRING_it);
 }
@@ -322,7 +328,7 @@ int ASN1_UTCTIME_new()
 // Function: ASN1_UTCTIME_free  (binary VA: 0x198bd90)
 // Original: ASN1_UTCTIME_free
 // ----------------------------------------------------------------------------
-int ASN1_UTCTIME_free(char a1)
+int ASN1_UTCTIME_free(int a1)
 {
   return ASN1_item_free(a1, ASN1_UTCTIME_it);
 }
@@ -358,7 +364,7 @@ int ASN1_GENERALIZEDTIME_new()
 // Function: ASN1_GENERALIZEDTIME_free  (binary VA: 0x198be70)
 // Original: ASN1_GENERALIZEDTIME_free
 // ----------------------------------------------------------------------------
-int ASN1_GENERALIZEDTIME_free(char a1)
+int ASN1_GENERALIZEDTIME_free(int a1)
 {
   return ASN1_item_free(a1, ASN1_GENERALIZEDTIME_it);
 }
@@ -394,7 +400,7 @@ int ASN1_VISIBLESTRING_new()
 // Function: ASN1_VISIBLESTRING_free  (binary VA: 0x198bf50)
 // Original: ASN1_VISIBLESTRING_free
 // ----------------------------------------------------------------------------
-int ASN1_VISIBLESTRING_free(char a1)
+int ASN1_VISIBLESTRING_free(int a1)
 {
   return ASN1_item_free(a1, ASN1_VISIBLESTRING_it);
 }
@@ -430,7 +436,7 @@ int ASN1_UNIVERSALSTRING_new()
 // Function: ASN1_UNIVERSALSTRING_free  (binary VA: 0x198c030)
 // Original: ASN1_UNIVERSALSTRING_free
 // ----------------------------------------------------------------------------
-int ASN1_UNIVERSALSTRING_free(char a1)
+int ASN1_UNIVERSALSTRING_free(int a1)
 {
   return ASN1_item_free(a1, ASN1_UNIVERSALSTRING_it);
 }
@@ -466,7 +472,7 @@ int ASN1_BMPSTRING_new()
 // Function: ASN1_BMPSTRING_free  (binary VA: 0x198c110)
 // Original: ASN1_BMPSTRING_free
 // ----------------------------------------------------------------------------
-int ASN1_BMPSTRING_free(char a1)
+int ASN1_BMPSTRING_free(int a1)
 {
   return ASN1_item_free(a1, ASN1_BMPSTRING_it);
 }
@@ -502,7 +508,7 @@ int ASN1_TYPE_new()
 // Function: ASN1_TYPE_free  (binary VA: 0x198c1f0)
 // Original: ASN1_TYPE_free
 // ----------------------------------------------------------------------------
-int ASN1_TYPE_free(char a1)
+int ASN1_TYPE_free(int a1)
 {
   return ASN1_item_free(a1, ASN1_ANY_it);
 }
@@ -538,7 +544,7 @@ int ASN1_PRINTABLE_new()
 // Function: ASN1_PRINTABLE_free  (binary VA: 0x198c2d0)
 // Original: ASN1_PRINTABLE_free
 // ----------------------------------------------------------------------------
-int ASN1_PRINTABLE_free(char a1)
+int ASN1_PRINTABLE_free(int a1)
 {
   return ASN1_item_free(a1, ASN1_PRINTABLE_it);
 }
@@ -646,7 +652,7 @@ int X509_ALGOR_new()
 // Function: X509_ALGOR_free  (binary VA: 0x198ca60)
 // Original: X509_ALGOR_free
 // ----------------------------------------------------------------------------
-int X509_ALGOR_free(char a1)
+int X509_ALGOR_free(int a1)
 {
   return ASN1_item_free(a1, X509_ALGOR_it);
 }
@@ -779,7 +785,7 @@ int X509_ATTRIBUTE_new()
 // Function: X509_ATTRIBUTE_free  (binary VA: 0x198cd10)
 // Original: X509_ATTRIBUTE_free
 // ----------------------------------------------------------------------------
-int X509_ATTRIBUTE_free(char a1)
+int X509_ATTRIBUTE_free(int a1)
 {
   return ASN1_item_free(a1, X509_ATTRIBUTE_it);
 }
@@ -870,7 +876,7 @@ int X509_EXTENSION_new()
 // Function: X509_EXTENSION_free  (binary VA: 0x198cee0)
 // Original: X509_EXTENSION_free
 // ----------------------------------------------------------------------------
-int X509_EXTENSION_free(char a1)
+int X509_EXTENSION_free(int a1)
 {
   return ASN1_item_free(a1, X509_EXTENSION_it);
 }
@@ -906,7 +912,7 @@ int X509_EXTENSION_dup(int a1)
 // Function: X509_NAME_ENTRY_free  (binary VA: 0x198d280)
 // Original: X509_NAME_ENTRY_free
 // ----------------------------------------------------------------------------
-int X509_NAME_ENTRY_free(char a1)
+int X509_NAME_ENTRY_free(int a1)
 {
   return ASN1_item_free(a1, X509_NAME_ENTRY_it);
 }
@@ -978,7 +984,7 @@ int X509_NAME_new()
 // Function: X509_NAME_free  (binary VA: 0x198dbe0)
 // Original: X509_NAME_free
 // ----------------------------------------------------------------------------
-int X509_NAME_free(char a1)
+int X509_NAME_free(int a1)
 {
   return ASN1_item_free(a1, X509_NAME_it);
 }
@@ -1050,7 +1056,7 @@ int X509_CINF_new()
 // Function: X509_CINF_free  (binary VA: 0x198dee0)
 // Original: X509_CINF_free
 // ----------------------------------------------------------------------------
-int X509_CINF_free(char a1)
+int X509_CINF_free(int a1)
 {
   return ASN1_item_free(a1, X509_CINF_it);
 }
@@ -1086,7 +1092,7 @@ int X509_new()
 // Function: X509_free  (binary VA: 0x198dfc0)
 // Original: X509_free
 // ----------------------------------------------------------------------------
-int X509_free(char a1)
+int X509_free(int a1)
 {
   return ASN1_item_free(a1, X509_it);
 }
@@ -1198,7 +1204,7 @@ int X509_CERT_AUX_new()
 // Function: X509_CERT_AUX_free  (binary VA: 0x198e2e0)
 // Original: X509_CERT_AUX_free
 // ----------------------------------------------------------------------------
-int X509_CERT_AUX_free(char a1)
+int X509_CERT_AUX_free(int a1)
 {
   return ASN1_item_free(a1, X509_CERT_AUX_it);
 }
@@ -1490,7 +1496,7 @@ int X509_CERT_PAIR_new()
 // Function: X509_CERT_PAIR_free  (binary VA: 0x198e770)
 // Original: X509_CERT_PAIR_free
 // ----------------------------------------------------------------------------
-int X509_CERT_PAIR_free(char a1)
+int X509_CERT_PAIR_free(int a1)
 {
   return ASN1_item_free(a1, X509_CERT_PAIR_it);
 }
@@ -4950,7 +4956,7 @@ int DSA_SIG_new()
 // Function: DSA_SIG_free  (binary VA: 0x199a2e0)
 // Original: DSA_SIG_free
 // ----------------------------------------------------------------------------
-int DSA_SIG_free(char a1)
+int DSA_SIG_free(int a1)
 {
   return ASN1_item_free(a1, DSA_SIG_it);
 }
@@ -5524,7 +5530,7 @@ int EC_PRIVATEKEY_new()
 // Function: EC_PRIVATEKEY_free  (binary VA: 0x199f960)
 // Original: EC_PRIVATEKEY_free
 // ----------------------------------------------------------------------------
-int EC_PRIVATEKEY_free(char a1)
+int EC_PRIVATEKEY_free(int a1)
 {
   return ASN1_item_free(a1, EC_PRIVATEKEY_it);
 }
@@ -8776,7 +8782,7 @@ int ECDSA_do_sign(int a1, int a2, int a3)
 // Function: ECDSA_sign_ex  (binary VA: 0x19ad480)
 // Original: ECDSA_sign_ex
 // ----------------------------------------------------------------------------
-int ECDSA_sign_ex(int a1, int a2, int a3, char a4, uint32_t *a5, int a6, int a7, int a8)
+int ECDSA_sign_ex(int a1, int a2, int a3, int a4, uint32_t *a5, int a6, int a7, int a8)
 {
   uint32_t *v8;
   int v9;
@@ -8801,7 +8807,7 @@ int ECDSA_sign_ex(int a1, int a2, int a3, char a4, uint32_t *a5, int a6, int a7,
 // Function: ECDSA_sign  (binary VA: 0x19ad530)
 // Original: ECDSA_sign
 // ----------------------------------------------------------------------------
-int ECDSA_sign(int a1, int a2, int a3, char a4, uint32_t *a5, int a6)
+int ECDSA_sign(int a1, int a2, int a3, int a4, uint32_t *a5, int a6)
 {
   return ECDSA_sign_ex(a1, a2, a3, a4, a5, 0, 0, a6);
 }
@@ -8842,7 +8848,7 @@ int ECDSA_do_verify(int a1, int a2, int a3, int a4)
 // Function: ECDSA_verify  (binary VA: 0x19ad650)
 // Original: ECDSA_verify
 // ----------------------------------------------------------------------------
-int ECDSA_verify(int a1, int a2, int a3, char a4, int a5, int a6)
+int ECDSA_verify(int a1, int a2, int a3, int a4, int a5, int a6)
 {
   int v6;
   int v8[4];

@@ -192,7 +192,7 @@
 // [0x1a30460] (36 bytes) BASIC_CONSTRAINTS_new
 // int BASIC_CONSTRAINTS_new();
 // [0x1a30490] (44 bytes) BASIC_CONSTRAINTS_free
-// int BASIC_CONSTRAINTS_free(char a1);
+// int BASIC_CONSTRAINTS_free(int a1);
 // [0x1a304c0] (396 bytes) sub_1A304C0
 // int sub_1A304C0(int a1, int a2, int *a3);
 // [0x1a30650] (42 bytes) sub_1A30650
@@ -310,17 +310,17 @@
 // [0x1a33040] (36 bytes) PROXY_POLICY_new
 // int PROXY_POLICY_new();
 // [0x1a33070] (44 bytes) PROXY_POLICY_free
-// int PROXY_POLICY_free(char a1);
+// int PROXY_POLICY_free(int a1);
 // [0x1a33120] (36 bytes) PROXY_CERT_INFO_EXTENSION_new
 // int PROXY_CERT_INFO_EXTENSION_new();
 // [0x1a33150] (44 bytes) PROXY_CERT_INFO_EXTENSION_free
-// int PROXY_CERT_INFO_EXTENSION_free(char a1);
+// int PROXY_CERT_INFO_EXTENSION_free(int a1);
 // [0x1a33180] (220 bytes) sub_1A33180
 // int sub_1A33180(int a1, int a2, int a3, int **a4, uint32_t *a5, int a6);
 // [0x1a332e0] (36 bytes) PKEY_USAGE_PERIOD_new
 // int PKEY_USAGE_PERIOD_new();
 // [0x1a33310] (44 bytes) PKEY_USAGE_PERIOD_free
-// int PKEY_USAGE_PERIOD_free(char a1);
+// int PKEY_USAGE_PERIOD_free(int a1);
 // [0x1a33340] (300 bytes) sub_1A33340
 // int sub_1A33340(uint32_t *a1, int **a2, int a3, int a4, int a5);
 // [0x1a33470] (411 bytes) X509V3_EXT_val_prn
@@ -342,11 +342,11 @@
 // [0x1a33eb0] (36 bytes) SXNETID_new
 // int SXNETID_new();
 // [0x1a33ee0] (44 bytes) SXNETID_free
-// int SXNETID_free(char a1);
+// int SXNETID_free(int a1);
 // [0x1a33f90] (36 bytes) SXNET_new
 // int SXNET_new();
 // [0x1a33fc0] (44 bytes) SXNET_free
-// int SXNET_free(char a1);
+// int SXNET_free(int a1);
 // [0x1a33ff0] (116 bytes) SXNET_get_id_INTEGER
 // int SXNET_get_id_INTEGER(int a1, int a2);
 // [0x1a34070] (170 bytes) SXNET_get_id_ulong
@@ -400,15 +400,15 @@
 // [0x1a383c0] (36 bytes) PBEPARAM_new
 // int PBEPARAM_new();
 // [0x1a383f0] (44 bytes) PBEPARAM_free
-// int PBEPARAM_free(char a1);
+// int PBEPARAM_free(int a1);
 // [0x1a38710] (36 bytes) PBE2PARAM_new
 // int PBE2PARAM_new();
 // [0x1a38740] (44 bytes) PBE2PARAM_free
-// int PBE2PARAM_free(char a1);
+// int PBE2PARAM_free(int a1);
 // [0x1a387f0] (36 bytes) PBKDF2PARAM_new
 // int PBKDF2PARAM_new();
 // [0x1a38820] (44 bytes) PBKDF2PARAM_free
-// int PBKDF2PARAM_free(char a1);
+// int PBKDF2PARAM_free(int a1);
 // [0x1a39440] (467 bytes) sub_1A39440
 // int sub_1A39440(int *a1, int *a2, unsigned int a3, unsigned int a4);
 // [0x1a3af80] (212 bytes) sub_1A3AF80
@@ -532,7 +532,7 @@
 // [0x1a45130] (36 bytes) EXTENDED_KEY_USAGE_new
 // int EXTENDED_KEY_USAGE_new();
 // [0x1a45160] (44 bytes) EXTENDED_KEY_USAGE_free
-// int EXTENDED_KEY_USAGE_free(char a1);
+// int EXTENDED_KEY_USAGE_free(int a1);
 // [0x1a45190] (221 bytes) sub_1A45190
 // void **sub_1A45190(int a1, int a2, char *s);
 // [0x1a45270] (186 bytes) sub_1A45270

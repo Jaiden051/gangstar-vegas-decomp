@@ -5444,7 +5444,7 @@ int PKCS12_new()
 // Function: PKCS12_free  (binary VA: 0x1a440f0)
 // Original: PKCS12_free
 // ----------------------------------------------------------------------------
-int PKCS12_free(char a1)
+int PKCS12_free(int a1)
 {
   return ASN1_item_free(a1, PKCS12_it);
 }
@@ -5480,7 +5480,7 @@ int PKCS12_MAC_DATA_new()
 // Function: PKCS12_MAC_DATA_free  (binary VA: 0x1a441d0)
 // Original: PKCS12_MAC_DATA_free
 // ----------------------------------------------------------------------------
-int PKCS12_MAC_DATA_free(char a1)
+int PKCS12_MAC_DATA_free(int a1)
 {
   return ASN1_item_free(a1, PKCS12_MAC_DATA_it);
 }
@@ -5516,7 +5516,7 @@ int PKCS12_BAGS_new()
 // Function: PKCS12_BAGS_free  (binary VA: 0x1a442b0)
 // Original: PKCS12_BAGS_free
 // ----------------------------------------------------------------------------
-int PKCS12_BAGS_free(char a1)
+int PKCS12_BAGS_free(int a1)
 {
   return ASN1_item_free(a1, PKCS12_BAGS_it);
 }
@@ -5552,7 +5552,7 @@ int PKCS12_SAFEBAG_new()
 // Function: PKCS12_SAFEBAG_free  (binary VA: 0x1a44390)
 // Original: PKCS12_SAFEBAG_free
 // ----------------------------------------------------------------------------
-int PKCS12_SAFEBAG_free(char a1)
+int PKCS12_SAFEBAG_free(int a1)
 {
   return ASN1_item_free(a1, PKCS12_SAFEBAG_it);
 }
@@ -6675,7 +6675,7 @@ LABEL_22:
       if ( v11 != 0 )
         X509_free(*a4);
       if ( v15 != nullptr )
-        sk_pop_free(v15, (void (*)(uint32_t))((int (*)(char))X509_free));
+        sk_pop_free(v15, (void (*)(uint32_t))((int (*)(int))X509_free));
       return 0;
     }
   }
@@ -6765,7 +6765,7 @@ LABEL_20:
       X509_free(v11);
     }
   }
-  sk_pop_free(v15, (void (*)(uint32_t))((int (*)(char))X509_free));
+  sk_pop_free(v15, (void (*)(uint32_t))((int (*)(int))X509_free));
   return 1;
 }
 

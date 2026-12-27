@@ -40,7 +40,7 @@
 // [0xcc28f0] (101 bytes) glf::remote::Controller::Update(void)
 // int glf::remote::Controller::Update(glf::remote::Canvas **this);
 // [0xccf200] (110 bytes) glf::remote::Canvas::ConvertPosScreen2Canvas(glf::Point<short>)
-// float *glf::remote::Canvas::ConvertPosScreen2Canvas(float *a1, int a2, int16_t a3);
+// float *glf::remote::Canvas::ConvertPosScreen2Canvas(float *a1, int a2, int a3);
 // [0xccf270] (164 bytes) glf::remote::Canvas::ConvertLength2Size(float)
 // glf::remote::Canvas *glf::remote::Canvas::ConvertLength2Size(glf::remote::Canvas *this, float a2, float a3);
 // [0xccf320] (120 bytes) glf::remote::Canvas::PostDrawShape(glf::remote::Canvas::Shape const&)

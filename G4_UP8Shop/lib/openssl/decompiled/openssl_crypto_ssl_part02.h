@@ -8,7 +8,7 @@
 #include "Core/Utils/DecompTypes.h"
 
 // [0x198b690] (44 bytes) ASN1_BIT_STRING_free
-// int ASN1_BIT_STRING_free(char a1);
+// int ASN1_BIT_STRING_free(int a1);
 // [0x198b6c0] (60 bytes) d2i_ASN1_OCTET_STRING
 // int d2i_ASN1_OCTET_STRING(int *a1, char **a2, int a3);
 // [0x198b700] (52 bytes) i2d_ASN1_OCTET_STRING
@@ -16,7 +16,7 @@
 // [0x198b740] (36 bytes) ASN1_OCTET_STRING_new
 // int ASN1_OCTET_STRING_new();
 // [0x198b770] (44 bytes) ASN1_OCTET_STRING_free
-// int ASN1_OCTET_STRING_free(char a1);
+// int ASN1_OCTET_STRING_free(int a1);
 // [0x198b7a0] (60 bytes) d2i_ASN1_NULL
 // int d2i_ASN1_NULL(int *a1, char **a2, int a3);
 // [0x198b7e0] (52 bytes) i2d_ASN1_NULL
@@ -24,7 +24,7 @@
 // [0x198b820] (36 bytes) ASN1_NULL_new
 // int ASN1_NULL_new();
 // [0x198b850] (44 bytes) ASN1_NULL_free
-// int ASN1_NULL_free(char a1);
+// int ASN1_NULL_free(int a1);
 // [0x198b880] (60 bytes) d2i_ASN1_UTF8STRING
 // int d2i_ASN1_UTF8STRING(int *a1, char **a2, int a3);
 // [0x198b8c0] (52 bytes) i2d_ASN1_UTF8STRING
@@ -32,7 +32,7 @@
 // [0x198b900] (36 bytes) ASN1_UTF8STRING_new
 // int ASN1_UTF8STRING_new();
 // [0x198b930] (44 bytes) ASN1_UTF8STRING_free
-// int ASN1_UTF8STRING_free(char a1);
+// int ASN1_UTF8STRING_free(int a1);
 // [0x198b960] (60 bytes) d2i_ASN1_PRINTABLESTRING
 // int d2i_ASN1_PRINTABLESTRING(int *a1, char **a2, int a3);
 // [0x198b9a0] (52 bytes) i2d_ASN1_PRINTABLESTRING
@@ -40,7 +40,7 @@
 // [0x198b9e0] (36 bytes) ASN1_PRINTABLESTRING_new
 // int ASN1_PRINTABLESTRING_new();
 // [0x198ba10] (44 bytes) ASN1_PRINTABLESTRING_free
-// int ASN1_PRINTABLESTRING_free(char a1);
+// int ASN1_PRINTABLESTRING_free(int a1);
 // [0x198ba40] (60 bytes) d2i_ASN1_T61STRING
 // int d2i_ASN1_T61STRING(int *a1, char **a2, int a3);
 // [0x198ba80] (52 bytes) i2d_ASN1_T61STRING
@@ -48,7 +48,7 @@
 // [0x198bac0] (36 bytes) ASN1_T61STRING_new
 // int ASN1_T61STRING_new();
 // [0x198baf0] (44 bytes) ASN1_T61STRING_free
-// int ASN1_T61STRING_free(char a1);
+// int ASN1_T61STRING_free(int a1);
 // [0x198bb20] (60 bytes) d2i_ASN1_IA5STRING
 // int d2i_ASN1_IA5STRING(int *a1, char **a2, int a3);
 // [0x198bb60] (52 bytes) i2d_ASN1_IA5STRING
@@ -56,7 +56,7 @@
 // [0x198bba0] (36 bytes) ASN1_IA5STRING_new
 // int ASN1_IA5STRING_new();
 // [0x198bbd0] (44 bytes) ASN1_IA5STRING_free
-// int ASN1_IA5STRING_free(char a1);
+// int ASN1_IA5STRING_free(int a1);
 // [0x198bc00] (60 bytes) d2i_ASN1_GENERALSTRING
 // int d2i_ASN1_GENERALSTRING(int *a1, char **a2, int a3);
 // [0x198bc40] (52 bytes) i2d_ASN1_GENERALSTRING
@@ -64,7 +64,7 @@
 // [0x198bc80] (36 bytes) ASN1_GENERALSTRING_new
 // int ASN1_GENERALSTRING_new();
 // [0x198bcb0] (44 bytes) ASN1_GENERALSTRING_free
-// int ASN1_GENERALSTRING_free(char a1);
+// int ASN1_GENERALSTRING_free(int a1);
 // [0x198bce0] (60 bytes) d2i_ASN1_UTCTIME
 // int d2i_ASN1_UTCTIME(int *a1, char **a2, int a3);
 // [0x198bd20] (52 bytes) i2d_ASN1_UTCTIME
@@ -72,7 +72,7 @@
 // [0x198bd60] (36 bytes) ASN1_UTCTIME_new
 // int ASN1_UTCTIME_new();
 // [0x198bd90] (44 bytes) ASN1_UTCTIME_free
-// int ASN1_UTCTIME_free(char a1);
+// int ASN1_UTCTIME_free(int a1);
 // [0x198bdc0] (60 bytes) d2i_ASN1_GENERALIZEDTIME
 // int d2i_ASN1_GENERALIZEDTIME(int *a1, char **a2, int a3);
 // [0x198be00] (52 bytes) i2d_ASN1_GENERALIZEDTIME
@@ -80,7 +80,7 @@
 // [0x198be40] (36 bytes) ASN1_GENERALIZEDTIME_new
 // int ASN1_GENERALIZEDTIME_new();
 // [0x198be70] (44 bytes) ASN1_GENERALIZEDTIME_free
-// int ASN1_GENERALIZEDTIME_free(char a1);
+// int ASN1_GENERALIZEDTIME_free(int a1);
 // [0x198bea0] (60 bytes) d2i_ASN1_VISIBLESTRING
 // int d2i_ASN1_VISIBLESTRING(int *a1, char **a2, int a3);
 // [0x198bee0] (52 bytes) i2d_ASN1_VISIBLESTRING
@@ -88,7 +88,7 @@
 // [0x198bf20] (36 bytes) ASN1_VISIBLESTRING_new
 // int ASN1_VISIBLESTRING_new();
 // [0x198bf50] (44 bytes) ASN1_VISIBLESTRING_free
-// int ASN1_VISIBLESTRING_free(char a1);
+// int ASN1_VISIBLESTRING_free(int a1);
 // [0x198bf80] (60 bytes) d2i_ASN1_UNIVERSALSTRING
 // int d2i_ASN1_UNIVERSALSTRING(int *a1, char **a2, int a3);
 // [0x198bfc0] (52 bytes) i2d_ASN1_UNIVERSALSTRING
@@ -96,7 +96,7 @@
 // [0x198c000] (36 bytes) ASN1_UNIVERSALSTRING_new
 // int ASN1_UNIVERSALSTRING_new();
 // [0x198c030] (44 bytes) ASN1_UNIVERSALSTRING_free
-// int ASN1_UNIVERSALSTRING_free(char a1);
+// int ASN1_UNIVERSALSTRING_free(int a1);
 // [0x198c060] (60 bytes) d2i_ASN1_BMPSTRING
 // int d2i_ASN1_BMPSTRING(int *a1, char **a2, int a3);
 // [0x198c0a0] (52 bytes) i2d_ASN1_BMPSTRING
@@ -104,7 +104,7 @@
 // [0x198c0e0] (36 bytes) ASN1_BMPSTRING_new
 // int ASN1_BMPSTRING_new();
 // [0x198c110] (44 bytes) ASN1_BMPSTRING_free
-// int ASN1_BMPSTRING_free(char a1);
+// int ASN1_BMPSTRING_free(int a1);
 // [0x198c140] (60 bytes) d2i_ASN1_TYPE
 // int d2i_ASN1_TYPE(int *a1, char **a2, int a3);
 // [0x198c180] (52 bytes) i2d_ASN1_TYPE
@@ -112,7 +112,7 @@
 // [0x198c1c0] (36 bytes) ASN1_TYPE_new
 // int ASN1_TYPE_new();
 // [0x198c1f0] (44 bytes) ASN1_TYPE_free
-// int ASN1_TYPE_free(char a1);
+// int ASN1_TYPE_free(int a1);
 // [0x198c220] (60 bytes) d2i_ASN1_PRINTABLE
 // int d2i_ASN1_PRINTABLE(int *a1, char **a2, int a3);
 // [0x198c260] (52 bytes) i2d_ASN1_PRINTABLE
@@ -120,7 +120,7 @@
 // [0x198c2a0] (36 bytes) ASN1_PRINTABLE_new
 // int ASN1_PRINTABLE_new();
 // [0x198c2d0] (44 bytes) ASN1_PRINTABLE_free
-// int ASN1_PRINTABLE_free(char a1);
+// int ASN1_PRINTABLE_free(int a1);
 // [0x198c300] (60 bytes) d2i_DISPLAYTEXT
 // int d2i_DISPLAYTEXT(int *a1, char **a2, int a3);
 // [0x198c340] (52 bytes) i2d_DISPLAYTEXT
@@ -144,7 +144,7 @@
 // [0x198ca30] (36 bytes) X509_ALGOR_new
 // int X509_ALGOR_new();
 // [0x198ca60] (44 bytes) X509_ALGOR_free
-// int X509_ALGOR_free(char a1);
+// int X509_ALGOR_free(int a1);
 // [0x198ca90] (60 bytes) d2i_X509_ALGORS
 // int d2i_X509_ALGORS(int *a1, char **a2, int a3);
 // [0x198cad0] (52 bytes) i2d_X509_ALGORS
@@ -162,7 +162,7 @@
 // [0x198cce0] (36 bytes) X509_ATTRIBUTE_new
 // int X509_ATTRIBUTE_new();
 // [0x198cd10] (44 bytes) X509_ATTRIBUTE_free
-// int X509_ATTRIBUTE_free(char a1);
+// int X509_ATTRIBUTE_free(int a1);
 // [0x198cd40] (44 bytes) X509_ATTRIBUTE_dup
 // int X509_ATTRIBUTE_dup(int a1);
 // [0x198cd70] (186 bytes) X509_ATTRIBUTE_create
@@ -174,7 +174,7 @@
 // [0x198ceb0] (36 bytes) X509_EXTENSION_new
 // int X509_EXTENSION_new();
 // [0x198cee0] (44 bytes) X509_EXTENSION_free
-// int X509_EXTENSION_free(char a1);
+// int X509_EXTENSION_free(int a1);
 // [0x198cf10] (60 bytes) d2i_X509_EXTENSIONS
 // int d2i_X509_EXTENSIONS(int *a1, char **a2, int a3);
 // [0x198cf50] (52 bytes) i2d_X509_EXTENSIONS
@@ -182,7 +182,7 @@
 // [0x198cf90] (44 bytes) X509_EXTENSION_dup
 // int X509_EXTENSION_dup(int a1);
 // [0x198d280] (44 bytes) X509_NAME_ENTRY_free
-// int X509_NAME_ENTRY_free(char a1);
+// int X509_NAME_ENTRY_free(int a1);
 // [0x198d2b0] (60 bytes) d2i_X509_NAME_ENTRY
 // int d2i_X509_NAME_ENTRY(int *a1, char **a2, int a3);
 // [0x198d2f0] (52 bytes) i2d_X509_NAME_ENTRY
@@ -198,7 +198,7 @@
 // [0x198dbb0] (36 bytes) X509_NAME_new
 // int X509_NAME_new();
 // [0x198dbe0] (44 bytes) X509_NAME_free
-// int X509_NAME_free(char a1);
+// int X509_NAME_free(int a1);
 // [0x198dc10] (44 bytes) X509_NAME_dup
 // int X509_NAME_dup(int a1);
 // [0x198dc40] (116 bytes) X509_NAME_set
@@ -210,7 +210,7 @@
 // [0x198deb0] (36 bytes) X509_CINF_new
 // int X509_CINF_new();
 // [0x198dee0] (44 bytes) X509_CINF_free
-// int X509_CINF_free(char a1);
+// int X509_CINF_free(int a1);
 // [0x198df10] (60 bytes) d2i_X509
 // int d2i_X509(int *a1, char **a2, int a3);
 // [0x198df50] (52 bytes) i2d_X509
@@ -218,7 +218,7 @@
 // [0x198df90] (36 bytes) X509_new
 // int X509_new();
 // [0x198dfc0] (44 bytes) X509_free
-// int X509_free(char a1);
+// int X509_free(int a1);
 // [0x198dff0] (44 bytes) X509_dup
 // int X509_dup(int a1);
 // [0x198e020] (74 bytes) X509_get_ex_new_index
@@ -238,7 +238,7 @@
 // [0x198e260] (36 bytes) X509_CERT_AUX_new
 // int X509_CERT_AUX_new();
 // [0x198e2e0] (44 bytes) X509_CERT_AUX_free
-// int X509_CERT_AUX_free(char a1);
+// int X509_CERT_AUX_free(int a1);
 // [0x198e310] (182 bytes) X509_alias_set1
 // int X509_alias_set1(int a1, char *s, size_t a3);
 // [0x198e3d0] (182 bytes) X509_keyid_set1
@@ -262,7 +262,7 @@
 // [0x198e740] (36 bytes) X509_CERT_PAIR_new
 // int X509_CERT_PAIR_new();
 // [0x198e770] (44 bytes) X509_CERT_PAIR_free
-// int X509_CERT_PAIR_free(char a1);
+// int X509_CERT_PAIR_free(int a1);
 // [0x198f910] (232 bytes) BIO_vprintf
 // int BIO_vprintf(int a1, int a2, int a3, char *a4, unsigned int *a5);
 // [0x198fa00] (50 bytes) BIO_printf
@@ -540,7 +540,7 @@
 // [0x199a2b0] (36 bytes) DSA_SIG_new
 // int DSA_SIG_new();
 // [0x199a2e0] (44 bytes) DSA_SIG_free
-// int DSA_SIG_free(char a1);
+// int DSA_SIG_free(int a1);
 // [0x199a310] (60 bytes) d2i_DSAPrivateKey
 // int d2i_DSAPrivateKey(int *a1, char **a2, int a3);
 // [0x199a350] (52 bytes) i2d_DSAPrivateKey
@@ -606,7 +606,7 @@
 // [0x199f930] (36 bytes) EC_PRIVATEKEY_new
 // int EC_PRIVATEKEY_new();
 // [0x199f960] (44 bytes) EC_PRIVATEKEY_free
-// int EC_PRIVATEKEY_free(char a1);
+// int EC_PRIVATEKEY_free(int a1);
 // [0x199f990] (249 bytes) d2i_ECPKParameters
 // uint32_t *d2i_ECPKParameters(void **a1, char **a2, int a3);
 // [0x199fa90] (202 bytes) i2d_ECPKParameters
@@ -850,15 +850,15 @@
 // [0x19ad430] (66 bytes) ECDSA_do_sign
 // int ECDSA_do_sign(int a1, int a2, int a3);
 // [0x19ad480] (162 bytes) ECDSA_sign_ex
-// int ECDSA_sign_ex(int a1, int a2, int a3, char a4, uint32_t *a5, int a6, int a7, int a8);
+// int ECDSA_sign_ex(int a1, int a2, int a3, int a4, uint32_t *a5, int a6, int a7, int a8);
 // [0x19ad530] (90 bytes) ECDSA_sign
-// int ECDSA_sign(int a1, int a2, int a3, char a4, uint32_t *a5, int a6);
+// int ECDSA_sign(int a1, int a2, int a3, int a4, uint32_t *a5, int a6);
 // [0x19ad590] (89 bytes) ECDSA_sign_setup
 // int ECDSA_sign_setup(int a1, int a2, int a3, int a4);
 // [0x19ad5f0] (89 bytes) ECDSA_do_verify
 // int ECDSA_do_verify(int a1, int a2, int a3, int a4);
 // [0x19ad650] (135 bytes) ECDSA_verify
-// int ECDSA_verify(int a1, int a2, int a3, char a4, int a5, int a6);
+// int ECDSA_verify(int a1, int a2, int a3, int a4, int a5, int a6);
 // [0x19ad830] (184 bytes) ENGINE_init
 // int ENGINE_init(uint32_t *a1);
 // [0x19ad8f0] (240 bytes) ENGINE_finish

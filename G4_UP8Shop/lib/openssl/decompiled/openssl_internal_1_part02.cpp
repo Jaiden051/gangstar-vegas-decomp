@@ -3346,7 +3346,7 @@ int BASIC_CONSTRAINTS_new()
 // Function: BASIC_CONSTRAINTS_free  (binary VA: 0x1a30490)
 // Original: BASIC_CONSTRAINTS_free
 // ----------------------------------------------------------------------------
-int BASIC_CONSTRAINTS_free(char a1)
+int BASIC_CONSTRAINTS_free(int a1)
 {
   return ASN1_item_free(a1, BASIC_CONSTRAINTS_it);
 }
@@ -5007,7 +5007,7 @@ int PROXY_POLICY_new()
 // Function: PROXY_POLICY_free  (binary VA: 0x1a33070)
 // Original: PROXY_POLICY_free
 // ----------------------------------------------------------------------------
-int PROXY_POLICY_free(char a1)
+int PROXY_POLICY_free(int a1)
 {
   return ASN1_item_free(a1, PROXY_POLICY_it);
 }
@@ -5025,7 +5025,7 @@ int PROXY_CERT_INFO_EXTENSION_new()
 // Function: PROXY_CERT_INFO_EXTENSION_free  (binary VA: 0x1a33150)
 // Original: PROXY_CERT_INFO_EXTENSION_free
 // ----------------------------------------------------------------------------
-int PROXY_CERT_INFO_EXTENSION_free(char a1)
+int PROXY_CERT_INFO_EXTENSION_free(int a1)
 {
   return ASN1_item_free(a1, PROXY_CERT_INFO_EXTENSION_it);
 }
@@ -5066,7 +5066,7 @@ int PKEY_USAGE_PERIOD_new()
 // Function: PKEY_USAGE_PERIOD_free  (binary VA: 0x1a33310)
 // Original: PKEY_USAGE_PERIOD_free
 // ----------------------------------------------------------------------------
-int PKEY_USAGE_PERIOD_free(char a1)
+int PKEY_USAGE_PERIOD_free(int a1)
 {
   return ASN1_item_free(a1, PKEY_USAGE_PERIOD_it);
 }
@@ -5504,7 +5504,7 @@ int SXNETID_new()
 // Function: SXNETID_free  (binary VA: 0x1a33ee0)
 // Original: SXNETID_free
 // ----------------------------------------------------------------------------
-int SXNETID_free(char a1)
+int SXNETID_free(int a1)
 {
   return ASN1_item_free(a1, SXNETID_it);
 }
@@ -5522,7 +5522,7 @@ int SXNET_new()
 // Function: SXNET_free  (binary VA: 0x1a33fc0)
 // Original: SXNET_free
 // ----------------------------------------------------------------------------
-int SXNET_free(char a1)
+int SXNET_free(int a1)
 {
   return ASN1_item_free(a1, SXNET_it);
 }
@@ -6805,7 +6805,7 @@ int PBEPARAM_new()
 // Function: PBEPARAM_free  (binary VA: 0x1a383f0)
 // Original: PBEPARAM_free
 // ----------------------------------------------------------------------------
-int PBEPARAM_free(char a1)
+int PBEPARAM_free(int a1)
 {
   return ASN1_item_free(a1, PBEPARAM_it);
 }
@@ -6823,7 +6823,7 @@ int PBE2PARAM_new()
 // Function: PBE2PARAM_free  (binary VA: 0x1a38740)
 // Original: PBE2PARAM_free
 // ----------------------------------------------------------------------------
-int PBE2PARAM_free(char a1)
+int PBE2PARAM_free(int a1)
 {
   return ASN1_item_free(a1, PBE2PARAM_it);
 }
@@ -6841,7 +6841,7 @@ int PBKDF2PARAM_new()
 // Function: PBKDF2PARAM_free  (binary VA: 0x1a38820)
 // Original: PBKDF2PARAM_free
 // ----------------------------------------------------------------------------
-int PBKDF2PARAM_free(char a1)
+int PBKDF2PARAM_free(int a1)
 {
   return ASN1_item_free(a1, PBKDF2PARAM_it);
 }
@@ -10587,7 +10587,7 @@ int EXTENDED_KEY_USAGE_new()
 // Function: EXTENDED_KEY_USAGE_free  (binary VA: 0x1a45160)
 // Original: EXTENDED_KEY_USAGE_free
 // ----------------------------------------------------------------------------
-int EXTENDED_KEY_USAGE_free(char a1)
+int EXTENDED_KEY_USAGE_free(int a1)
 {
   return ASN1_item_free(a1, EXTENDED_KEY_USAGE_it);
 }

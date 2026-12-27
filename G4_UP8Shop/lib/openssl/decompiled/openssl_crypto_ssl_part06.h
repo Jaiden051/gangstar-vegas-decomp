@@ -230,7 +230,7 @@
 // [0x1a440c0] (36 bytes) PKCS12_new
 // int PKCS12_new();
 // [0x1a440f0] (44 bytes) PKCS12_free
-// int PKCS12_free(char a1);
+// int PKCS12_free(int a1);
 // [0x1a44120] (60 bytes) d2i_PKCS12_MAC_DATA
 // int d2i_PKCS12_MAC_DATA(int *a1, char **a2, int a3);
 // [0x1a44160] (52 bytes) i2d_PKCS12_MAC_DATA
@@ -238,7 +238,7 @@
 // [0x1a441a0] (36 bytes) PKCS12_MAC_DATA_new
 // int PKCS12_MAC_DATA_new();
 // [0x1a441d0] (44 bytes) PKCS12_MAC_DATA_free
-// int PKCS12_MAC_DATA_free(char a1);
+// int PKCS12_MAC_DATA_free(int a1);
 // [0x1a44200] (60 bytes) d2i_PKCS12_BAGS
 // int d2i_PKCS12_BAGS(int *a1, char **a2, int a3);
 // [0x1a44240] (52 bytes) i2d_PKCS12_BAGS
@@ -246,7 +246,7 @@
 // [0x1a44280] (36 bytes) PKCS12_BAGS_new
 // int PKCS12_BAGS_new();
 // [0x1a442b0] (44 bytes) PKCS12_BAGS_free
-// int PKCS12_BAGS_free(char a1);
+// int PKCS12_BAGS_free(int a1);
 // [0x1a442e0] (60 bytes) d2i_PKCS12_SAFEBAG
 // int d2i_PKCS12_SAFEBAG(int *a1, char **a2, int a3);
 // [0x1a44320] (52 bytes) i2d_PKCS12_SAFEBAG
@@ -254,7 +254,7 @@
 // [0x1a44360] (36 bytes) PKCS12_SAFEBAG_new
 // int PKCS12_SAFEBAG_new();
 // [0x1a44390] (44 bytes) PKCS12_SAFEBAG_free
-// int PKCS12_SAFEBAG_free(char a1);
+// int PKCS12_SAFEBAG_free(int a1);
 // [0x1a443c0] (729 bytes) RAND_query_egd_bytes
 // int RAND_query_egd_bytes(char *s, int a2, int a3);
 // [0x1a446a0] (93 bytes) RAND_egd_bytes

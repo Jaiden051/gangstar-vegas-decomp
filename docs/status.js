@@ -22,7 +22,7 @@ window.STATUS = {
   // One-line headline shown in the big Metro tile at the top.
   headline: {
     phase: "Phase 3: On-device bring-up (3D gameplay & audio)",
-    summary: "About 6,900 functions have been regenerated from the x86 binary in bulk and New Game now runs without crashing. The 3D scene is not drawn yet after that rework, so the next step is getting the picture back, then character animation and ground streaming."
+    summary: "About 6,900 functions have been regenerated from the x86 binary in bulk the main menu is complete again (background, icons and text), and New Game loads without crashing. The 3D scene is not drawn yet after that rework, so the next step is getting the picture back, then character animation and ground streaming."
   },
 
   // Quick-fact Metro tiles under the headline.
@@ -69,6 +69,7 @@ window.STATUS = {
   // Current blockers holding back the next milestone.
   blockers: [
     "After the bulk regeneration the 3D scene is not drawn after New Game: only the HUD frame and a noise-filled quad show.",
+    "The New Game preview video in the main menu is tinted magenta.",
     "The Glotv3 analytics thread uses a full CPU core retrying a failed log write.",
     "Jason Malone spawns in A-pose and immediate ground mesh under player is missing/flat.",
     "After ~10s of Mission 1 gameplay, left/bottom-right quads show tiled HUD/FBO artifacts.",
@@ -77,6 +78,7 @@ window.STATUS = {
 
   // Newest entries first.
   log: [
+    { date: "2026-12-27", text: "The main menu is complete again after the bulk regeneration: background, icons and all labels. The text was missing because FreeType calls between regenerated functions passed a phantom register argument that shifted the real ones; the generator now rewrites every such call. Shims that split a merged 64-bit parameter into two words and lost the last argument are fixed too, which removes a physics crash after New Game and restores arguments to two character animation functions. Still open: the New Game preview video is tinted magenta and the 3D scene is not drawn." },
     { date: "2026-12-27", text: "Switched from fixing crashes one by one to batch sweeps. About 6,900 functions are now regenerated from x86 with tools/recover (dispatch, narrowphase, gameplay, glitch, libtheora and more), signed comparisons and shifts that had become unsigned are fixed across the tree, and calls that dropped register arguments are found by a scan and regenerated. New Game runs without crashing; the 3D scene is not drawn yet after this rework." },
     { date: "2026-12-26", text: "Mission 1 enters live 3D Las Vegas gameplay (20s+ zero crashes)! Implemented hkp3AxisSweep::removeObject/removeObjectBatch and CAnimationStreamingManager::release (0xd6b0b0), wired hkpGskBaseAgent::staticGetPenetrations/staticGetClosestPoints, fixed 17 &loc_4/&loc_6 PIC address bugs in Havok, restored dropped/shifted args in hkpWorld, hkGeometryUtils::weldVertices, TU17 (sub_999B20/sub_998200/sub_9F4A70/sub_9B0EC0), and TU03 (sub_60F3A0/sub_5DB890), and fixed CAnimationFilterBase::Construct overload resolution." },
     { date: "2026-12-20", text: "Vox audio & MPC8 SV8 music playback working on hardware! Fixed 15 sret wrappers in VoxEngine, VoxSoundPackXML SFINAE pointer-overload hijack, PriorityBank signed minPriority check, ActionScript setOption (sub_7307B0) & 19 Vox volume getters so preferences persist, plus MPC8 SV8 decoder bugs (COERCE__INT64 replay gain, int16_t __Dc / uint8_t Res_bit strides, and signed int8_t Res=2 tables)." },

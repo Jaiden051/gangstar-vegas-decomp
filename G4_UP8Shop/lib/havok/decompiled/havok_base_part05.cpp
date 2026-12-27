@@ -3,6 +3,11 @@
 
 
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1881d00(void);
+
+
+
 
 
 
@@ -3349,7 +3354,7 @@ uint32_t * hkSerializeUtil::save(uint32_t *a1, void *a2, const hkClass::Self *a3
 // Function: hkSerializeUtil::load  (binary VA: 0x1881800)
 // Original: hkSerializeUtil::load
 // ----------------------------------------------------------------------------
-int hkSerializeUtil::load(hkDataWorld::Self *a1, hkStringPtr::Self *a2, char a3, unsigned int a4, int a5)
+int hkSerializeUtil::load(hkDataWorld::Self *a1, hkStringPtr::Self *a2, int a3, unsigned int a4, int a5)
 {
   hkDataWorld::Self *v5;
   hkStringPtr::Self *v6;
@@ -3449,8 +3454,9 @@ LABEL_17:
     hkStringPtr::opAssign((hkStringPtr::Self *)((char *)v6 + 4), (hkString::Self *)v9);
     return 0;
   }
-  ClassNameRegistry = (hkClassNameRegistry::Self *)hkSerializeUtil::LoadOptions::getClassNameRegistry((hkSerializeUtil::LoadOptions::Self *)&a3);
-  TypeInfoRegistry = hkSerializeUtil::LoadOptions::getTypeInfoRegistry((hkSerializeUtil::LoadOptions::Self *)&a3);
+  uint32_t options[3] = {(uint32_t)a3, a4, (uint32_t)a5};  // LoadOptions by value: flags, class name registry, type info registry
+  ClassNameRegistry = (hkClassNameRegistry::Self *)hkSerializeUtil::LoadOptions::getClassNameRegistry((hkSerializeUtil::LoadOptions::Self *)options);
+  TypeInfoRegistry = hkSerializeUtil::LoadOptions::getTypeInfoRegistry((hkSerializeUtil::LoadOptions::Self *)options);
   hkStringPtr::Construct((hkStringPtr::Self *)v34);
   v35 = 0;
   v36 = 0;
@@ -3580,31 +3586,16 @@ LABEL_10:
 // Function: hkSerializeUtil::load  (binary VA: 0x1881d00)
 // Original: hkSerializeUtil::load
 // ----------------------------------------------------------------------------
-int hkSerializeUtil::load(char *a1, hkStringPtr::Self *a2, char a3, unsigned int a4, int a5)
+int hkSerializeUtil::load(char *a1, hkStringPtr::Self *a2, int a3, unsigned int a4, int a5)
 {
-  int v5;
-  typedef uint8_t _g4_t_v7[8];
-  typedef hkDataWorld::Self *_g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-
-  hkIstream::Construct((hkIstream::Self *)v7, a1);
-  v5 = hkSerializeUtil::load(v8, a2, a3, a4, a5);
-  hkIstream::Destroy((hkIstream::Self *)v7);
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1881d00)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
 // Function: hkSerializeUtil::load  (binary VA: 0x1881d70)
 // Original: hkSerializeUtil::load
 // ----------------------------------------------------------------------------
-int hkSerializeUtil::load(hkNativePackfileUtils::Self *a1, size_t a2, hkStringPtr::Self *a3, char a4, unsigned int a5, int a6)
+int hkSerializeUtil::load(hkNativePackfileUtils::Self *a1, size_t a2, hkStringPtr::Self *a3, int a4, unsigned int a5, int a6)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1881d70)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
 }

@@ -98,7 +98,7 @@
 // [0x10adca0] (139 bytes) gameswf::MovieDefImpl::addBitmapCharacter(int,gameswf::BitmapCharacterDef *)
 // int gameswf::MovieDefImpl::addBitmapCharacter( gameswf::MovieDefImpl *a1, int a2, gameswf::MovieDefImpl *this, char a4, gameswf::BitmapCharacterDef *a5);
 // [0x10add30] (91 bytes) gameswf::MovieDefImpl::addSoundSample(int,gameswf::SoundSample *)
-// int gameswf::MovieDefImpl::addSoundSample(gameswf::MovieDefImpl *this, char a2, gameswf::SoundSample *a3);
+// int gameswf::MovieDefImpl::addSoundSample(gameswf::MovieDefImpl *this, int a2, gameswf::SoundSample *a3);
 // [0x10ae000] (315 bytes) gameswf::MovieDefImpl::addFrameName(char const*)
 // int gameswf::MovieDefImpl::addFrameName(gameswf::MovieDefImpl *this, char *s);
 // [0x10ae140] (672 bytes) gameswf::MovieDefImpl::exportResource(gameswf::String const&,int,gameswf::CharacterDef *)

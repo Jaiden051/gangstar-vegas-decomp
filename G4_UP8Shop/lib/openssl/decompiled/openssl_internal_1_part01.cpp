@@ -2,6 +2,9 @@
 #include "openssl_internal_1_part01.h"
 
 
+
+
+
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_19d7f00(void);
 
@@ -8157,7 +8160,7 @@ int AUTHORITY_KEYID_new()
 // Function: AUTHORITY_KEYID_free  (binary VA: 0x19e6ab0)
 // Original: AUTHORITY_KEYID_free
 // ----------------------------------------------------------------------------
-int AUTHORITY_KEYID_free(char a1)
+int AUTHORITY_KEYID_free(int a1)
 {
   return ASN1_item_free(a1, AUTHORITY_KEYID_it);
 }
@@ -8264,7 +8267,7 @@ int sub_19E6D80(int a1, int *a2, uint32_t *a3, int a4)
 // Function: POLICYINFO_free  (binary VA: 0x19e6e50)
 // Original: POLICYINFO_free
 // ----------------------------------------------------------------------------
-int POLICYINFO_free(char a1)
+int POLICYINFO_free(int a1)
 {
   return ASN1_item_free(a1, POLICYINFO_it);
 }
@@ -8282,7 +8285,7 @@ int CERTIFICATEPOLICIES_new()
 // Function: CERTIFICATEPOLICIES_free  (binary VA: 0x19e6f30)
 // Original: CERTIFICATEPOLICIES_free
 // ----------------------------------------------------------------------------
-int CERTIFICATEPOLICIES_free(char a1)
+int CERTIFICATEPOLICIES_free(int a1)
 {
   return ASN1_item_free(a1, CERTIFICATEPOLICIES_it);
 }
@@ -8309,7 +8312,7 @@ int POLICYQUALINFO_new()
 // Function: POLICYQUALINFO_free  (binary VA: 0x19e70c0)
 // Original: POLICYQUALINFO_free
 // ----------------------------------------------------------------------------
-int POLICYQUALINFO_free(char a1)
+int POLICYQUALINFO_free(int a1)
 {
   return ASN1_item_free(a1, POLICYQUALINFO_it);
 }
@@ -8327,7 +8330,7 @@ int USERNOTICE_new()
 // Function: USERNOTICE_free  (binary VA: 0x19e71a0)
 // Original: USERNOTICE_free
 // ----------------------------------------------------------------------------
-int USERNOTICE_free(char a1)
+int USERNOTICE_free(int a1)
 {
   return ASN1_item_free(a1, USERNOTICE_it);
 }
@@ -8643,7 +8646,7 @@ LABEL_31:
 // Function: NOTICEREF_free  (binary VA: 0x19e7ca0)
 // Original: NOTICEREF_free
 // ----------------------------------------------------------------------------
-int NOTICEREF_free(char a1)
+int NOTICEREF_free(int a1)
 {
   return ASN1_item_free(a1, NOTICEREF_it);
 }
@@ -8759,7 +8762,7 @@ LABEL_15:
 // Function: DIST_POINT_free  (binary VA: 0x19e8020)
 // Original: DIST_POINT_free
 // ----------------------------------------------------------------------------
-int DIST_POINT_free(char a1)
+int DIST_POINT_free(int a1)
 {
   return ASN1_item_free(a1, DIST_POINT_it);
 }
@@ -9028,7 +9031,7 @@ LABEL_11:
 // Function: DIST_POINT_NAME_free  (binary VA: 0x19e8890)
 // Original: DIST_POINT_NAME_free
 // ----------------------------------------------------------------------------
-int DIST_POINT_NAME_free(char a1)
+int DIST_POINT_NAME_free(int a1)
 {
   return ASN1_item_free(a1, DIST_POINT_NAME_it);
 }
@@ -9191,7 +9194,7 @@ int CRL_DIST_POINTS_new()
 // Function: CRL_DIST_POINTS_free  (binary VA: 0x19e8d20)
 // Original: CRL_DIST_POINTS_free
 // ----------------------------------------------------------------------------
-int CRL_DIST_POINTS_free(char a1)
+int CRL_DIST_POINTS_free(int a1)
 {
   return ASN1_item_free(a1, CRL_DIST_POINTS_it);
 }
@@ -9209,7 +9212,7 @@ int ISSUING_DIST_POINT_new()
 // Function: ISSUING_DIST_POINT_free  (binary VA: 0x19e8e00)
 // Original: ISSUING_DIST_POINT_free
 // ----------------------------------------------------------------------------
-int ISSUING_DIST_POINT_free(char a1)
+int ISSUING_DIST_POINT_free(int a1)
 {
   return ASN1_item_free(a1, ISSUING_DIST_POINT_it);
 }
@@ -9353,7 +9356,7 @@ int OTHERNAME_new()
 // Function: OTHERNAME_free  (binary VA: 0x19e9290)
 // Original: OTHERNAME_free
 // ----------------------------------------------------------------------------
-int OTHERNAME_free(char a1)
+int OTHERNAME_free(int a1)
 {
   return ASN1_item_free(a1, OTHERNAME_it);
 }
@@ -9371,7 +9374,7 @@ int EDIPARTYNAME_new()
 // Function: EDIPARTYNAME_free  (binary VA: 0x19e9370)
 // Original: EDIPARTYNAME_free
 // ----------------------------------------------------------------------------
-int EDIPARTYNAME_free(char a1)
+int EDIPARTYNAME_free(int a1)
 {
   return ASN1_item_free(a1, EDIPARTYNAME_it);
 }
@@ -9389,7 +9392,7 @@ int GENERAL_NAME_new()
 // Function: GENERAL_NAME_free  (binary VA: 0x19e93d0)
 // Original: GENERAL_NAME_free
 // ----------------------------------------------------------------------------
-int GENERAL_NAME_free(char a1)
+int GENERAL_NAME_free(int a1)
 {
   return ASN1_item_free(a1, GENERAL_NAME_it);
 }
@@ -9407,7 +9410,7 @@ int GENERAL_NAMES_new()
 // Function: GENERAL_NAMES_free  (binary VA: 0x19e94b0)
 // Original: GENERAL_NAMES_free
 // ----------------------------------------------------------------------------
-int GENERAL_NAMES_free(char a1)
+int GENERAL_NAMES_free(int a1)
 {
   return ASN1_item_free(a1, GENERAL_NAMES_it);
 }
@@ -9567,7 +9570,7 @@ int GENERAL_NAME_get0_otherName(int a1, uint32_t *a2, uint32_t *a3)
 // Function: ACCESS_DESCRIPTION_free  (binary VA: 0x19e97e0)
 // Original: ACCESS_DESCRIPTION_free
 // ----------------------------------------------------------------------------
-int ACCESS_DESCRIPTION_free(char a1)
+int ACCESS_DESCRIPTION_free(int a1)
 {
   return ASN1_item_free(a1, ACCESS_DESCRIPTION_it);
 }
@@ -9735,7 +9738,7 @@ int AUTHORITY_INFO_ACCESS_new()
 // Function: AUTHORITY_INFO_ACCESS_free  (binary VA: 0x19e9e10)
 // Original: AUTHORITY_INFO_ACCESS_free
 // ----------------------------------------------------------------------------
-int AUTHORITY_INFO_ACCESS_free(char a1)
+int AUTHORITY_INFO_ACCESS_free(int a1)
 {
   return ASN1_item_free(a1, AUTHORITY_INFO_ACCESS_it);
 }
@@ -10012,7 +10015,7 @@ int GENERAL_SUBTREE_new()
 // Function: GENERAL_SUBTREE_free  (binary VA: 0x19ea5c0)
 // Original: GENERAL_SUBTREE_free
 // ----------------------------------------------------------------------------
-int GENERAL_SUBTREE_free(char a1)
+int GENERAL_SUBTREE_free(int a1)
 {
   return ASN1_item_free(a1, GENERAL_SUBTREE_it);
 }
@@ -10030,7 +10033,7 @@ int NAME_CONSTRAINTS_new()
 // Function: NAME_CONSTRAINTS_free  (binary VA: 0x19ea620)
 // Original: NAME_CONSTRAINTS_free
 // ----------------------------------------------------------------------------
-int NAME_CONSTRAINTS_free(char a1)
+int NAME_CONSTRAINTS_free(int a1)
 {
   return ASN1_item_free(a1, NAME_CONSTRAINTS_it);
 }
@@ -10205,7 +10208,7 @@ int POLICY_CONSTRAINTS_new()
 // Function: POLICY_CONSTRAINTS_free  (binary VA: 0x19ea9c0)
 // Original: POLICY_CONSTRAINTS_free
 // ----------------------------------------------------------------------------
-int POLICY_CONSTRAINTS_free(char a1)
+int POLICY_CONSTRAINTS_free(int a1)
 {
   return ASN1_item_free(a1, POLICY_CONSTRAINTS_it);
 }
@@ -10293,7 +10296,7 @@ int sub_19EABD0(int a1, int *a2, int a3)
 // Function: POLICY_MAPPING_free  (binary VA: 0x19eac80)
 // Original: POLICY_MAPPING_free
 // ----------------------------------------------------------------------------
-int POLICY_MAPPING_free(char a1)
+int POLICY_MAPPING_free(int a1)
 {
   return ASN1_item_free(a1, POLICY_MAPPING_it);
 }
@@ -13810,7 +13813,7 @@ int NETSCAPE_CERT_SEQUENCE_new()
 // Function: NETSCAPE_CERT_SEQUENCE_free  (binary VA: 0x19f5be0)
 // Original: NETSCAPE_CERT_SEQUENCE_free
 // ----------------------------------------------------------------------------
-int NETSCAPE_CERT_SEQUENCE_free(char a1)
+int NETSCAPE_CERT_SEQUENCE_free(int a1)
 {
   return ASN1_item_free(a1, NETSCAPE_CERT_SEQUENCE_it);
 }
@@ -14553,7 +14556,7 @@ bool sub_19F8660(int a1, int *a2)
           ISSUING_DIST_POINT_free(*(uint32_t *)(v2 + 24));
         ASN1_INTEGER_free(*(uint32_t *)(v2 + 36));
         ASN1_INTEGER_free(*(uint32_t *)(v2 + 40));
-        sk_pop_free(*(void ***)(v2 + 64), (void (*)(uint32_t))((int (*)(char))GENERAL_NAMES_free));
+        sk_pop_free(*(void ***)(v2 + 64), (void (*)(uint32_t))((int (*)(int))GENERAL_NAMES_free));
         return true;
       }
       return result;
@@ -14925,7 +14928,7 @@ int NETSCAPE_SPKAC_new()
 // Function: NETSCAPE_SPKAC_free  (binary VA: 0x19fa150)
 // Original: NETSCAPE_SPKAC_free
 // ----------------------------------------------------------------------------
-int NETSCAPE_SPKAC_free(char a1)
+int NETSCAPE_SPKAC_free(int a1)
 {
   return ASN1_item_free(a1, NETSCAPE_SPKAC_it);
 }
@@ -14943,7 +14946,7 @@ int NETSCAPE_SPKI_new()
 // Function: NETSCAPE_SPKI_free  (binary VA: 0x19fa230)
 // Original: NETSCAPE_SPKI_free
 // ----------------------------------------------------------------------------
-int NETSCAPE_SPKI_free(char a1)
+int NETSCAPE_SPKI_free(int a1)
 {
   return ASN1_item_free(a1, NETSCAPE_SPKI_it);
 }

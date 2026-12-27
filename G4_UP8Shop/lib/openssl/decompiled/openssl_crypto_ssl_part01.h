@@ -662,7 +662,7 @@
 // [0x130bd60] (479 bytes) SSL_use_certificate_file
 // int SSL_use_certificate_file(int a1, int a2, int a3);
 // [0x130bf40] (162 bytes) SSL_use_certificate_ASN1
-// int SSL_use_certificate_ASN1(int a1, char a2, int a3);
+// int SSL_use_certificate_ASN1(int a1, int a2, int a3);
 // [0x130bff0] (621 bytes) SSL_use_RSAPrivateKey
 // int SSL_use_RSAPrivateKey(int a1, int a2);
 // [0x130c260] (481 bytes) SSL_use_RSAPrivateKey_file
@@ -854,7 +854,7 @@
 // [0x1985020] (137 bytes) CRYPTO_mem_leaks_fp
 // int CRYPTO_mem_leaks_fp(int a1);
 // [0x19850b0] (148 bytes) CRYPTO_mem_leaks_cb
-// void CRYPTO_mem_leaks_cb(char a1);
+// void CRYPTO_mem_leaks_cb(int a1);
 // [0x19852f0] (34 bytes) ASN1_INTEGER_dup
 // int ASN1_INTEGER_dup(int a1);
 // [0x1985320] (114 bytes) ASN1_INTEGER_cmp
@@ -948,7 +948,7 @@
 // [0x1987400] (36 bytes) PKCS8_PRIV_KEY_INFO_new
 // int PKCS8_PRIV_KEY_INFO_new();
 // [0x1987430] (44 bytes) PKCS8_PRIV_KEY_INFO_free
-// int PKCS8_PRIV_KEY_INFO_free(char a1);
+// int PKCS8_PRIV_KEY_INFO_free(int a1);
 // [0x1987460] (212 bytes) PKCS8_pkey_set0
 // int PKCS8_pkey_set0(uint32_t *a1, int a2, int a3, int a4, int a5, int a6, int a7);
 // [0x1987540] (156 bytes) PKCS8_pkey_get0
@@ -976,7 +976,7 @@
 // [0x198ad50] (21 bytes) ASN1_item_ex_free
 // int ASN1_item_ex_free(int a1, uint8_t *a2);
 // [0x198ad70] (29 bytes) ASN1_item_free
-// int ASN1_item_free(char a1, uint8_t *a2);
+// int ASN1_item_free(int a1, uint8_t *a2);
 // [0x198ad90] (280 bytes) ASN1_primitive_new
 // int ASN1_primitive_new(uint32_t *a1, int a2);
 // [0x198b240] (377 bytes) ASN1_template_new
@@ -992,7 +992,7 @@
 // [0x198b4a0] (36 bytes) ASN1_INTEGER_new
 // int ASN1_INTEGER_new();
 // [0x198b4d0] (44 bytes) ASN1_INTEGER_free
-// int ASN1_INTEGER_free(char a1);
+// int ASN1_INTEGER_free(int a1);
 // [0x198b500] (60 bytes) d2i_ASN1_ENUMERATED
 // int d2i_ASN1_ENUMERATED(int *a1, char **a2, int a3);
 // [0x198b540] (52 bytes) i2d_ASN1_ENUMERATED
@@ -1000,7 +1000,7 @@
 // [0x198b580] (36 bytes) ASN1_ENUMERATED_new
 // int ASN1_ENUMERATED_new();
 // [0x198b5b0] (44 bytes) ASN1_ENUMERATED_free
-// int ASN1_ENUMERATED_free(char a1);
+// int ASN1_ENUMERATED_free(int a1);
 // [0x198b5e0] (60 bytes) d2i_ASN1_BIT_STRING
 // int d2i_ASN1_BIT_STRING(int *a1, char **a2, int a3);
 // [0x198b620] (52 bytes) i2d_ASN1_BIT_STRING

@@ -133,7 +133,7 @@ int X509_REVOKED_new()
 // Function: X509_REVOKED_free  (binary VA: 0x19f8c60)
 // Original: X509_REVOKED_free
 // ----------------------------------------------------------------------------
-int X509_REVOKED_free(char a1)
+int X509_REVOKED_free(int a1)
 {
   return ASN1_item_free(a1, X509_REVOKED_it);
 }
@@ -169,7 +169,7 @@ int X509_CRL_INFO_new()
 // Function: X509_CRL_INFO_free  (binary VA: 0x19f8d40)
 // Original: X509_CRL_INFO_free
 // ----------------------------------------------------------------------------
-int X509_CRL_INFO_free(char a1)
+int X509_CRL_INFO_free(int a1)
 {
   return ASN1_item_free(a1, X509_CRL_INFO_it);
 }
@@ -205,7 +205,7 @@ int X509_CRL_new()
 // Function: X509_CRL_free  (binary VA: 0x19f8e20)
 // Original: X509_CRL_free
 // ----------------------------------------------------------------------------
-int X509_CRL_free(char a1)
+int X509_CRL_free(int a1)
 {
   return ASN1_item_free(a1, X509_CRL_it);
 }
@@ -396,7 +396,7 @@ int X509_PUBKEY_new()
 // Function: X509_PUBKEY_free  (binary VA: 0x19f9400)
 // Original: X509_PUBKEY_free
 // ----------------------------------------------------------------------------
-int X509_PUBKEY_free(char a1)
+int X509_PUBKEY_free(int a1)
 {
   return ASN1_item_free(a1, X509_PUBKEY_it);
 }
@@ -845,7 +845,7 @@ int X509_REQ_INFO_new()
 // Function: X509_REQ_INFO_free  (binary VA: 0x19f9e80)
 // Original: X509_REQ_INFO_free
 // ----------------------------------------------------------------------------
-int X509_REQ_INFO_free(char a1)
+int X509_REQ_INFO_free(int a1)
 {
   return ASN1_item_free(a1, X509_REQ_INFO_it);
 }
@@ -881,7 +881,7 @@ int X509_REQ_new()
 // Function: X509_REQ_free  (binary VA: 0x19f9f60)
 // Original: X509_REQ_free
 // ----------------------------------------------------------------------------
-int X509_REQ_free(char a1)
+int X509_REQ_free(int a1)
 {
   return ASN1_item_free(a1, X509_REQ_it);
 }
@@ -926,7 +926,7 @@ int X509_SIG_new()
 // Function: X509_SIG_free  (binary VA: 0x19fa070)
 // Original: X509_SIG_free
 // ----------------------------------------------------------------------------
-int X509_SIG_free(char a1)
+int X509_SIG_free(int a1)
 {
   return ASN1_item_free(a1, X509_SIG_it);
 }
@@ -998,7 +998,7 @@ int X509_VAL_new()
 // Function: X509_VAL_free  (binary VA: 0x19fa310)
 // Original: X509_VAL_free
 // ----------------------------------------------------------------------------
-int X509_VAL_free(char a1)
+int X509_VAL_free(int a1)
 {
   return ASN1_item_free(a1, X509_VAL_it);
 }
@@ -9173,7 +9173,7 @@ int CMS_ContentInfo_new()
 // Function: CMS_ContentInfo_free  (binary VA: 0x1a0e9a0)
 // Original: CMS_ContentInfo_free
 // ----------------------------------------------------------------------------
-int CMS_ContentInfo_free(char a1)
+int CMS_ContentInfo_free(int a1)
 {
   return ASN1_item_free(a1, CMS_ContentInfo_it);
 }
@@ -9680,7 +9680,7 @@ void ** CMS_get1_certs(int *a1)
       }
       if ( sk_push((int *)v5, v3[1]) == 0 )
       {
-        sk_pop_free(v5, (void (*)(uint32_t))((int (*)(char))X509_free));
+        sk_pop_free(v5, (void (*)(uint32_t))((int (*)(int))X509_free));
         return nullptr;
       }
       CRYPTO_add_lock((uint32_t *)(v3[1] + 16), 1, 3, (int)(uintptr_t)(&unk_1B15112), 0);
@@ -14602,7 +14602,7 @@ int ECDSA_SIG_new()
 // Function: ECDSA_SIG_free  (binary VA: 0x1a1bc20)
 // Original: ECDSA_SIG_free
 // ----------------------------------------------------------------------------
-int ECDSA_SIG_free(char a1)
+int ECDSA_SIG_free(int a1)
 {
   return ASN1_item_free(a1, ECDSA_SIG_it);
 }

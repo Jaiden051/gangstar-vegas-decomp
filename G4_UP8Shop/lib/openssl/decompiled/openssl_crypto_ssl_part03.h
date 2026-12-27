@@ -696,7 +696,7 @@
 // [0x19c2f80] (36 bytes) OCSP_SIGNATURE_new
 // int OCSP_SIGNATURE_new();
 // [0x19c2fb0] (44 bytes) OCSP_SIGNATURE_free
-// int OCSP_SIGNATURE_free(char a1);
+// int OCSP_SIGNATURE_free(int a1);
 // [0x19c2fe0] (60 bytes) d2i_OCSP_CERTID
 // int d2i_OCSP_CERTID(int *a1, char **a2, int a3);
 // [0x19c3020] (52 bytes) i2d_OCSP_CERTID
@@ -704,7 +704,7 @@
 // [0x19c3060] (36 bytes) OCSP_CERTID_new
 // int OCSP_CERTID_new();
 // [0x19c3090] (44 bytes) OCSP_CERTID_free
-// int OCSP_CERTID_free(char a1);
+// int OCSP_CERTID_free(int a1);
 // [0x19c30c0] (60 bytes) d2i_OCSP_ONEREQ
 // int d2i_OCSP_ONEREQ(int *a1, char **a2, int a3);
 // [0x19c3100] (52 bytes) i2d_OCSP_ONEREQ
@@ -712,7 +712,7 @@
 // [0x19c3140] (36 bytes) OCSP_ONEREQ_new
 // int OCSP_ONEREQ_new();
 // [0x19c3170] (44 bytes) OCSP_ONEREQ_free
-// int OCSP_ONEREQ_free(char a1);
+// int OCSP_ONEREQ_free(int a1);
 // [0x19c31a0] (60 bytes) d2i_OCSP_REQINFO
 // int d2i_OCSP_REQINFO(int *a1, char **a2, int a3);
 // [0x19c31e0] (52 bytes) i2d_OCSP_REQINFO
@@ -720,7 +720,7 @@
 // [0x19c3220] (36 bytes) OCSP_REQINFO_new
 // int OCSP_REQINFO_new();
 // [0x19c3250] (44 bytes) OCSP_REQINFO_free
-// int OCSP_REQINFO_free(char a1);
+// int OCSP_REQINFO_free(int a1);
 // [0x19c3280] (60 bytes) d2i_OCSP_REQUEST
 // int d2i_OCSP_REQUEST(int *a1, char **a2, int a3);
 // [0x19c32c0] (52 bytes) i2d_OCSP_REQUEST
@@ -728,7 +728,7 @@
 // [0x19c3300] (36 bytes) OCSP_REQUEST_new
 // int OCSP_REQUEST_new();
 // [0x19c3330] (44 bytes) OCSP_REQUEST_free
-// int OCSP_REQUEST_free(char a1);
+// int OCSP_REQUEST_free(int a1);
 // [0x19c3360] (60 bytes) d2i_OCSP_RESPBYTES
 // int d2i_OCSP_RESPBYTES(int *a1, char **a2, int a3);
 // [0x19c33a0] (52 bytes) i2d_OCSP_RESPBYTES
@@ -736,7 +736,7 @@
 // [0x19c33e0] (36 bytes) OCSP_RESPBYTES_new
 // int OCSP_RESPBYTES_new();
 // [0x19c3410] (44 bytes) OCSP_RESPBYTES_free
-// int OCSP_RESPBYTES_free(char a1);
+// int OCSP_RESPBYTES_free(int a1);
 // [0x19c3440] (60 bytes) d2i_OCSP_RESPONSE
 // int d2i_OCSP_RESPONSE(int *a1, char **a2, int a3);
 // [0x19c3480] (52 bytes) i2d_OCSP_RESPONSE
@@ -744,7 +744,7 @@
 // [0x19c34c0] (36 bytes) OCSP_RESPONSE_new
 // int OCSP_RESPONSE_new();
 // [0x19c34f0] (44 bytes) OCSP_RESPONSE_free
-// int OCSP_RESPONSE_free(char a1);
+// int OCSP_RESPONSE_free(int a1);
 // [0x19c3520] (60 bytes) d2i_OCSP_RESPID
 // int d2i_OCSP_RESPID(int *a1, char **a2, int a3);
 // [0x19c3560] (52 bytes) i2d_OCSP_RESPID
@@ -752,7 +752,7 @@
 // [0x19c35a0] (36 bytes) OCSP_RESPID_new
 // int OCSP_RESPID_new();
 // [0x19c35d0] (44 bytes) OCSP_RESPID_free
-// int OCSP_RESPID_free(char a1);
+// int OCSP_RESPID_free(int a1);
 // [0x19c3600] (60 bytes) d2i_OCSP_REVOKEDINFO
 // int d2i_OCSP_REVOKEDINFO(int *a1, char **a2, int a3);
 // [0x19c3640] (52 bytes) i2d_OCSP_REVOKEDINFO
@@ -760,7 +760,7 @@
 // [0x19c3680] (36 bytes) OCSP_REVOKEDINFO_new
 // int OCSP_REVOKEDINFO_new();
 // [0x19c36b0] (44 bytes) OCSP_REVOKEDINFO_free
-// int OCSP_REVOKEDINFO_free(char a1);
+// int OCSP_REVOKEDINFO_free(int a1);
 // [0x19c36e0] (60 bytes) d2i_OCSP_CERTSTATUS
 // int d2i_OCSP_CERTSTATUS(int *a1, char **a2, int a3);
 // [0x19c3720] (52 bytes) i2d_OCSP_CERTSTATUS
@@ -768,7 +768,7 @@
 // [0x19c3760] (36 bytes) OCSP_CERTSTATUS_new
 // int OCSP_CERTSTATUS_new();
 // [0x19c3790] (44 bytes) OCSP_CERTSTATUS_free
-// int OCSP_CERTSTATUS_free(char a1);
+// int OCSP_CERTSTATUS_free(int a1);
 // [0x19c37c0] (60 bytes) d2i_OCSP_SINGLERESP
 // int d2i_OCSP_SINGLERESP(int *a1, char **a2, int a3);
 // [0x19c3800] (52 bytes) i2d_OCSP_SINGLERESP
@@ -776,7 +776,7 @@
 // [0x19c3840] (36 bytes) OCSP_SINGLERESP_new
 // int OCSP_SINGLERESP_new();
 // [0x19c3870] (44 bytes) OCSP_SINGLERESP_free
-// int OCSP_SINGLERESP_free(char a1);
+// int OCSP_SINGLERESP_free(int a1);
 // [0x19c38a0] (60 bytes) d2i_OCSP_RESPDATA
 // int d2i_OCSP_RESPDATA(int *a1, char **a2, int a3);
 // [0x19c38e0] (52 bytes) i2d_OCSP_RESPDATA
@@ -784,7 +784,7 @@
 // [0x19c3920] (36 bytes) OCSP_RESPDATA_new
 // int OCSP_RESPDATA_new();
 // [0x19c3950] (44 bytes) OCSP_RESPDATA_free
-// int OCSP_RESPDATA_free(char a1);
+// int OCSP_RESPDATA_free(int a1);
 // [0x19c3980] (60 bytes) d2i_OCSP_BASICRESP
 // int d2i_OCSP_BASICRESP(int *a1, char **a2, int a3);
 // [0x19c39c0] (52 bytes) i2d_OCSP_BASICRESP
@@ -792,7 +792,7 @@
 // [0x19c3a00] (36 bytes) OCSP_BASICRESP_new
 // int OCSP_BASICRESP_new();
 // [0x19c3a30] (44 bytes) OCSP_BASICRESP_free
-// int OCSP_BASICRESP_free(char a1);
+// int OCSP_BASICRESP_free(int a1);
 // [0x19c3a60] (60 bytes) d2i_OCSP_CRLID
 // int d2i_OCSP_CRLID(int *a1, char **a2, int a3);
 // [0x19c3aa0] (52 bytes) i2d_OCSP_CRLID
@@ -800,7 +800,7 @@
 // [0x19c3ae0] (36 bytes) OCSP_CRLID_new
 // int OCSP_CRLID_new();
 // [0x19c3b10] (44 bytes) OCSP_CRLID_free
-// int OCSP_CRLID_free(char a1);
+// int OCSP_CRLID_free(int a1);
 // [0x19c3b40] (60 bytes) d2i_OCSP_SERVICELOC
 // int d2i_OCSP_SERVICELOC(int *a1, char **a2, int a3);
 // [0x19c3b80] (52 bytes) i2d_OCSP_SERVICELOC
@@ -808,7 +808,7 @@
 // [0x19c3bc0] (36 bytes) OCSP_SERVICELOC_new
 // int OCSP_SERVICELOC_new();
 // [0x19c3bf0] (44 bytes) OCSP_SERVICELOC_free
-// int OCSP_SERVICELOC_free(char a1);
+// int OCSP_SERVICELOC_free(int a1);
 // [0x19c3c20] (90 bytes) ERR_load_OCSP_strings
 // int ERR_load_OCSP_strings();
 // [0x19c3c80] (78 bytes) PEM_read_bio_X509_REQ

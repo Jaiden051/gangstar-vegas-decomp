@@ -262,7 +262,7 @@ int32_t g4r_d5a550(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t * g4p
 uint32_t * g4r_d5d5a0(uint32_t * g4p_a1, void * g4p_a2, int32_t * * g4p_a3);
 int32_t g4r_f8e2d0(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
 int32_t g4r_f91ef0(uint32_t * g4p_a1);
-uint32_t * g4r_1026b50(uint32_t * g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5, int32_t g4p_a6, uint32_t g4p_a7, uint16_t g4p_a8);
+uint32_t * g4r_1026b50(uint32_t * g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5, int32_t g4p_a6, uint32_t g4p_a7, int32_t g4p_a8);
 uint32_t * g4r_1026f10(uint32_t * g4p_this, uint32_t * g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5, uint32_t g4p_a6, uint32_t g4p_a7);
 char g4r_13120a0(int32_t g4p_a1, int32_t g4p_a2);
 uint32_t * g4r_16c1580(uint32_t * g4p_a1, int32_t * g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
@@ -295,7 +295,7 @@ int32_t g4r_18d7810(uint32_t * g4p_this, void * g4p_a2, uint32_t * g4p_a3, char 
 void * * g4r_18d78e0(void * * * g4p_this, void * g4p_a2);
 int32_t g4r_1a4d4d0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t * g4p_a5);
 int32_t g4r_1a4d5d0(int32_t * g4p_a1, int32_t g4p_a2, void * g4p_dest, int32_t g4p_a4, uint32_t * g4p_a5);
-int32_t g4r_1a7da00(uint32_t * g4p_this, uint8_t g4p_a2);
+int32_t g4r_1a7da00(uint32_t * g4p_this, int32_t g4p_a2);
 double g4r_1ad2490(uint32_t * g4p_this, uint32_t * g4p_a2);
 int32_t g4r_d5d2f0(int32_t * * g4p_a1, void * g4p_a2, uint32_t g4p_a3, int32_t g4p_a4);
 
@@ -1693,7 +1693,7 @@ LABEL_110:
 #undef v133
 
 // x86 VA 0x1026b50  _ZN3vox17VoxEngineInternal19LoadDataSourceAsyncEiPviS1_jNS_21VoxSourceLoadingFlagsE  (sp fixes: )
-uint32_t * g4r_1026b50(uint32_t * g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5, int32_t g4p_a6, uint32_t g4p_a7, uint16_t g4p_a8)
+uint32_t * g4r_1026b50(uint32_t * g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5, int32_t g4p_a6, uint32_t g4p_a7, int32_t g4p_a8)
 {
   unsigned char _g4sf[112] __attribute__((aligned(16)));
   __builtin_memset(_g4sf, 0, sizeof(_g4sf));
@@ -1725,7 +1725,7 @@ uint32_t * g4r_1026b50(uint32_t * g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3, int
   a5 = g4p_a5;
   a6 = g4p_a6;
   a7 = g4p_a7;
-  a8 = g4p_a8;
+  *(int32_t *)&a8 = g4p_a8;
   v8 = (unsigned __int8)G4C_1022cc0((void **)a2, a7) == 0;
   v9 = 0;
   if ( !v8 )
@@ -6801,7 +6801,7 @@ int32_t g4r_1a4d5d0(int32_t * g4p_a1, int32_t g4p_a2, void * g4p_dest, int32_t g
 #undef v18
 
 // x86 VA 0x1a7da00  _ZN10hkJobQueue14processAllJobsEb  (sp fixes: )
-int32_t g4r_1a7da00(uint32_t * g4p_this, uint8_t g4p_a2)
+int32_t g4r_1a7da00(uint32_t * g4p_this, int32_t g4p_a2)
 {
   unsigned char _g4sf[192] __attribute__((aligned(16)));
   __builtin_memset(_g4sf, 0, sizeof(_g4sf));
@@ -6823,7 +6823,7 @@ int32_t g4r_1a7da00(uint32_t * g4p_this, uint8_t g4p_a2)
 #define v15 (*(int32_t *)(_g4sf + 28))
 #define v16 (*(int32_t (*)[35])(_g4sf + 32))
   this = g4p_this;
-  a2 = g4p_a2;
+  *(int32_t *)&a2 = g4p_a2;
   JobERNS_13JobQueueEntryENS_10WaitStatusE = G4C_1a7d9c0(
                                                (g4r_blob24 *)this,
                                                (int)v16,

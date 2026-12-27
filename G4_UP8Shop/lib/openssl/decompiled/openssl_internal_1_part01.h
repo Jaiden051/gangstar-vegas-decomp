@@ -256,33 +256,33 @@
 // [0x19e6a80] (36 bytes) AUTHORITY_KEYID_new
 // int AUTHORITY_KEYID_new();
 // [0x19e6ab0] (44 bytes) AUTHORITY_KEYID_free
-// int AUTHORITY_KEYID_free(char a1);
+// int AUTHORITY_KEYID_free(int a1);
 // [0x19e6ae0] (665 bytes) sub_19E6AE0
 // int sub_19E6AE0(uint32_t *a1, int *a2, int a3);
 // [0x19e6d80] (197 bytes) sub_19E6D80
 // int sub_19E6D80(int a1, int *a2, uint32_t *a3, int a4);
 // [0x19e6e50] (44 bytes) POLICYINFO_free
-// int POLICYINFO_free(char a1);
+// int POLICYINFO_free(int a1);
 // [0x19e6f00] (36 bytes) CERTIFICATEPOLICIES_new
 // int CERTIFICATEPOLICIES_new();
 // [0x19e6f30] (44 bytes) CERTIFICATEPOLICIES_free
-// int CERTIFICATEPOLICIES_free(char a1);
+// int CERTIFICATEPOLICIES_free(int a1);
 // [0x19e6fe0] (36 bytes) POLICYINFO_new
 // int POLICYINFO_new();
 // [0x19e7090] (36 bytes) POLICYQUALINFO_new
 // int POLICYQUALINFO_new();
 // [0x19e70c0] (44 bytes) POLICYQUALINFO_free
-// int POLICYQUALINFO_free(char a1);
+// int POLICYQUALINFO_free(int a1);
 // [0x19e7170] (36 bytes) USERNOTICE_new
 // int USERNOTICE_new();
 // [0x19e71a0] (44 bytes) USERNOTICE_free
-// int USERNOTICE_free(char a1);
+// int USERNOTICE_free(int a1);
 // [0x19e7250] (36 bytes) NOTICEREF_new
 // int NOTICEREF_new();
 // [0x19e7280] (2586 bytes) sub_19E7280
 // int *sub_19E7280(int a1, int a2, char *a3);
 // [0x19e7ca0] (44 bytes) NOTICEREF_free
-// int NOTICEREF_free(char a1);
+// int NOTICEREF_free(int a1);
 // [0x19e7de0] (98 bytes) sub_19E7DE0
 // int sub_19E7DE0(int a1, int *a2);
 // [0x19e7e50] (148 bytes) sub_19E7E50
@@ -290,7 +290,7 @@
 // [0x19e7ef0] (304 bytes) sub_19E7EF0
 // int sub_19E7EF0(int *a1, char *a2);
 // [0x19e8020] (44 bytes) DIST_POINT_free
-// int DIST_POINT_free(char a1);
+// int DIST_POINT_free(int a1);
 // [0x19e8050] (223 bytes) sub_19E8050
 // int sub_19E8050(uint32_t *a1, int a2, int a3, int **a4, int a5);
 // [0x19e8130] (240 bytes) sub_19E8130
@@ -306,7 +306,7 @@
 // [0x19e8620] (621 bytes) sub_19E8620
 // int sub_19E8620(int a1, int a2, const char *a3, char **a4);
 // [0x19e8890] (44 bytes) DIST_POINT_NAME_free
-// int DIST_POINT_NAME_free(char a1);
+// int DIST_POINT_NAME_free(int a1);
 // [0x19e8940] (36 bytes) DIST_POINT_new
 // int DIST_POINT_new();
 // [0x19e8970] (756 bytes) sub_19E8970
@@ -314,11 +314,11 @@
 // [0x19e8cf0] (36 bytes) CRL_DIST_POINTS_new
 // int CRL_DIST_POINTS_new();
 // [0x19e8d20] (44 bytes) CRL_DIST_POINTS_free
-// int CRL_DIST_POINTS_free(char a1);
+// int CRL_DIST_POINTS_free(int a1);
 // [0x19e8dd0] (36 bytes) ISSUING_DIST_POINT_new
 // int ISSUING_DIST_POINT_new();
 // [0x19e8e00] (44 bytes) ISSUING_DIST_POINT_free
-// int ISSUING_DIST_POINT_free(char a1);
+// int ISSUING_DIST_POINT_free(int a1);
 // [0x19e8e30] (574 bytes) sub_19E8E30
 // int sub_19E8E30(int a1, int a2, int *a3);
 // [0x19e9070] (233 bytes) DIST_POINT_set_dpname
@@ -326,19 +326,19 @@
 // [0x19e9260] (36 bytes) OTHERNAME_new
 // int OTHERNAME_new();
 // [0x19e9290] (44 bytes) OTHERNAME_free
-// int OTHERNAME_free(char a1);
+// int OTHERNAME_free(int a1);
 // [0x19e9340] (36 bytes) EDIPARTYNAME_new
 // int EDIPARTYNAME_new();
 // [0x19e9370] (44 bytes) EDIPARTYNAME_free
-// int EDIPARTYNAME_free(char a1);
+// int EDIPARTYNAME_free(int a1);
 // [0x19e93a0] (36 bytes) GENERAL_NAME_new
 // int GENERAL_NAME_new();
 // [0x19e93d0] (44 bytes) GENERAL_NAME_free
-// int GENERAL_NAME_free(char a1);
+// int GENERAL_NAME_free(int a1);
 // [0x19e9480] (36 bytes) GENERAL_NAMES_new
 // int GENERAL_NAMES_new();
 // [0x19e94b0] (44 bytes) GENERAL_NAMES_free
-// int GENERAL_NAMES_free(char a1);
+// int GENERAL_NAMES_free(int a1);
 // [0x19e94e0] (54 bytes) GENERAL_NAME_dup
 // int GENERAL_NAME_dup(int a1);
 // [0x19e9520] (111 bytes) OTHERNAME_cmp
@@ -354,7 +354,7 @@
 // [0x19e97a0] (50 bytes) GENERAL_NAME_get0_otherName
 // int GENERAL_NAME_get0_otherName(int a1, uint32_t *a2, uint32_t *a3);
 // [0x19e97e0] (44 bytes) ACCESS_DESCRIPTION_free
-// int ACCESS_DESCRIPTION_free(char a1);
+// int ACCESS_DESCRIPTION_free(int a1);
 // [0x19e9810] (494 bytes) sub_19E9810
 // int *sub_19E9810(int a1, int *a2, int *a3);
 // [0x19e9a80] (36 bytes) ACCESS_DESCRIPTION_new
@@ -364,7 +364,7 @@
 // [0x19e9de0] (36 bytes) AUTHORITY_INFO_ACCESS_new
 // int AUTHORITY_INFO_ACCESS_new();
 // [0x19e9e10] (44 bytes) AUTHORITY_INFO_ACCESS_free
-// int AUTHORITY_INFO_ACCESS_free(char a1);
+// int AUTHORITY_INFO_ACCESS_free(int a1);
 // [0x19e9e40] (49 bytes) i2a_ACCESS_DESCRIPTION
 // int i2a_ACCESS_DESCRIPTION(int a1, uint32_t *a2);
 // [0x19e9e80] (534 bytes) sub_19E9E80
@@ -378,11 +378,11 @@
 // [0x19ea590] (36 bytes) GENERAL_SUBTREE_new
 // int GENERAL_SUBTREE_new();
 // [0x19ea5c0] (44 bytes) GENERAL_SUBTREE_free
-// int GENERAL_SUBTREE_free(char a1);
+// int GENERAL_SUBTREE_free(int a1);
 // [0x19ea5f0] (36 bytes) NAME_CONSTRAINTS_new
 // int NAME_CONSTRAINTS_new();
 // [0x19ea620] (44 bytes) NAME_CONSTRAINTS_free
-// int NAME_CONSTRAINTS_free(char a1);
+// int NAME_CONSTRAINTS_free(int a1);
 // [0x19ea650] (451 bytes) sub_19EA650
 // int sub_19EA650(int a1, int a2, int *a3);
 // [0x19ea820] (256 bytes) NAME_CONSTRAINTS_check
@@ -392,13 +392,13 @@
 // [0x19ea990] (36 bytes) POLICY_CONSTRAINTS_new
 // int POLICY_CONSTRAINTS_new();
 // [0x19ea9c0] (44 bytes) POLICY_CONSTRAINTS_free
-// int POLICY_CONSTRAINTS_free(char a1);
+// int POLICY_CONSTRAINTS_free(int a1);
 // [0x19ea9f0] (468 bytes) sub_19EA9F0
 // uint32_t *sub_19EA9F0(int a1, int a2, int *a3);
 // [0x19eabd0] (168 bytes) sub_19EABD0
 // int sub_19EABD0(int a1, int *a2, int a3);
 // [0x19eac80] (44 bytes) POLICY_MAPPING_free
-// int POLICY_MAPPING_free(char a1);
+// int POLICY_MAPPING_free(int a1);
 // [0x19eacb0] (36 bytes) POLICY_MAPPING_new
 // int POLICY_MAPPING_new();
 // [0x19eace0] (508 bytes) sub_19EACE0
@@ -528,7 +528,7 @@
 // [0x19f5bb0] (36 bytes) NETSCAPE_CERT_SEQUENCE_new
 // int NETSCAPE_CERT_SEQUENCE_new();
 // [0x19f5be0] (44 bytes) NETSCAPE_CERT_SEQUENCE_free
-// int NETSCAPE_CERT_SEQUENCE_free(char a1);
+// int NETSCAPE_CERT_SEQUENCE_free(int a1);
 // [0x19f7450] (342 bytes) sub_19F7450
 // bool sub_19F7450(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5);
 // [0x19f7720] (601 bytes) asn1_template_print_ctx
@@ -570,11 +570,11 @@
 // [0x19fa120] (36 bytes) NETSCAPE_SPKAC_new
 // int NETSCAPE_SPKAC_new();
 // [0x19fa150] (44 bytes) NETSCAPE_SPKAC_free
-// int NETSCAPE_SPKAC_free(char a1);
+// int NETSCAPE_SPKAC_free(int a1);
 // [0x19fa200] (36 bytes) NETSCAPE_SPKI_new
 // int NETSCAPE_SPKI_new();
 // [0x19fa230] (44 bytes) NETSCAPE_SPKI_free
-// int NETSCAPE_SPKI_free(char a1);
+// int NETSCAPE_SPKI_free(int a1);
 // [0x19fa340] (519 bytes) BF_cfb64_encrypt
 // int *BF_cfb64_encrypt(char *a1, uint8_t *a2, int a3, int a4, int a5, int *a6, int a7);
 // [0x19fa550] (22 bytes) BF_options

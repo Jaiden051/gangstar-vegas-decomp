@@ -35,6 +35,9 @@ def split_decl(ct):
     return ct[:i].rstrip(), ct[i:]
 
 
+NARROW = ("char", "signed char", "unsigned char", "int8_t", "uint8_t", "short", "unsigned short", "int16_t", "uint16_t")
+
+
 def proto_str(p, fallback_ret="int32_t"):
     if not p:
         return "%s (*)()" % fallback_ret
@@ -344,6 +347,9 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
                 # other functions in the file may use the result of a callee that
                 # looks void here; reading r0 of a void call is harmless
                 pr = re.sub(r"^void \(\*\)", "int32_t (*)", pr)
+                if "g4rx_" in ptr:  # a recovered body takes narrow arguments as whole words
+                    k = pr.index("(*)") + 3
+                    pr = pr[:k] + re.sub(r"(?<=[(,])(\s*)(?:%s)(?=\s*[,)])" % "|".join(NARROW), r"\1int32_t", pr[k:])
                 if re.search(r"\(\*\)\((g4r_blob\d*|__m128\w*)\s*[,)]", pr):  # already passes the SSE param
                     ptr = ptr.replace("g4pad_", "g4sym_")
                 glob_macros.setdefault(cm, "#define %s ((%s)%s)" % (cm, pr, ptr))
@@ -367,10 +373,24 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
     for cm in set(re.findall(r"(G4C_\w+)\([^;\n]*\)\.m128_", btxt)):
         glob_macros[cm] = glob_macros[cm].replace("((g4r_blob16 (*)", "((__m128 (*)")
 
+    # incoming stack arguments Hex-Rays left as locals: words right above the last parameter, read but never written
+    end = max((lv["stk"] for lv in f["lvars"] if lv["is_arg"] and "stk" in lv), default=None)
+    for lv in sorted((x for x in f["lvars"] if "stk" in x and not x["is_arg"] and x["name"]), key=lambda x: x["stk"]):
+        n = re.escape(lv["name"])
+        if end is None or len(f["sig"]["args"]) != sum(x["is_arg"] for x in f["lvars"]):
+            break
+        if lv["stk"] == end + 4 and lv["width"] == 4 and re.search(r"\b%s\b" % n, btxt) \
+                and not re.search(r"&%s\b|\b%s(\[[^\]]*\])? *([-+*/|&^]|<<|>>)?=(?!=)|(\+\+|--)%s\b|\b%s(\+\+|--)" % (n, n, n, n), btxt):
+            lv["is_arg"] = True
+            f["lvars"].remove(lv)
+            f["lvars"].insert(sum(x["is_arg"] for x in f["lvars"]), lv)
+            f["sig"]["args"].append(lv["ctype"])
+            end += 4
+
     # ---- frame + declarations ----
     stk = [lv for lv in f["lvars"] if "stk" in lv]
     lo = min((lv["stk"] for lv in stk), default=0) & ~15  # keep x86 stack alignment of every local
-    hi = max((lv["stk"] + max(lv["width"], 1) for lv in stk), default=0)
+    hi = max((lv["stk"] + max(lv["width"], 4 if lv["is_arg"] else 1) for lv in stk), default=0)
     fsize = (hi - lo + 15) & ~15
     decl = []
     undef = []
@@ -390,8 +410,10 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
             params += ["uint32_t %s_lo" % pname, "uint32_t %s_hi" % pname]
             pname = "((%s)(((uint64_t)%s_hi << 32) | %s_lo))" % (base, pname, pname)
         else:
-            params.append("%s %s" % (base, pname))
-        if "stk" in lv:
+            params.append("%s %s" % ("int32_t" if base in NARROW else base, pname))
+        if "stk" in lv and base in NARROW and lv["stk"] % 4 == 0:
+            entry.append("  *(int32_t *)&%s = %s;" % (lv["name"], pname))  # x86 pushes a word: a callee given &arg may read it all
+        elif "stk" in lv:
             entry.append("  %s = %s;" % (lv["name"], pname))
         else:
             decl.append("  %s %s = %s;" % (base, lv["name"], pname))

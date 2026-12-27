@@ -923,12 +923,12 @@ int glf::remote::Controller::Update(glf::remote::Canvas::Self **self)
 // Function: glf::remote::Canvas::ConvertPosScreen2Canvas  (binary VA: 0xccf200)
 // Original: glf::remote::Canvas::ConvertPosScreen2Canvas
 // ----------------------------------------------------------------------------
-float * glf::remote::Canvas::ConvertPosScreen2Canvas(float *a1, int a2, int16_t a3)
+float * glf::remote::Canvas::ConvertPosScreen2Canvas(float *a1, int a2, int a3)
 {
   glf::App::Self *Instance;
 
   Instance = (glf::App::Self *)glf::App::GetInstance();
-  glf::App::ConvertPosScreenToNormalizedDevice(a1, Instance, &a3, 1);
+  glf::App::ConvertPosScreenToNormalizedDevice(a1, Instance, (int16_t *)&a3, 1);
   *a1 = (float)(*a1 + *a1) - 1.0;
   a1[1] = 1.0 - (float)(a1[1] + a1[1]);
   return a1;

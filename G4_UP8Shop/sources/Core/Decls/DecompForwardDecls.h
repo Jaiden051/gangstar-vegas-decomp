@@ -22,6 +22,12 @@ inline uint32_t g4_arg_word(double v) { return g4_arg_word((float)v); }
 inline uint32_t g4_arg_word(decltype(nullptr)) { return 0; }
 template <typename T> inline uint32_t g4_arg_word(T *v) { return (uint32_t)(uintptr_t)v; }  // G4_PTR32
 template <typename T> inline uint32_t g4_arg_word(T v) { static_assert(sizeof(T) <= 4, "not a 32-bit argument"); return (uint32_t)v; }
+// Two x86 words (low, high) that Hex-Rays merged into one 64-bit parameter. Callers write the low word of a
+// merged value as the value itself: f(x64, HIDWORD(x64)).
+template <typename T> inline T g4_low_word(T v) { return v; }
+inline uint32_t g4_low_word(int64_t v) { return (uint32_t)v; }
+inline uint32_t g4_low_word(uint64_t v) { return (uint32_t)v; }
+template <typename L, typename H> inline uint64_t g4_pack64(L lo, H hi) { return (uint64_t)g4_arg_word(g4_low_word(hi)) << 32 | g4_arg_word(g4_low_word(lo)); }
 template <typename T> struct g4_word_of { typedef uint32_t type; };
 template <typename R, int N, typename... A> inline R g4_recovered_call(void (*fn)(void), A... a) {
   static_assert(sizeof...(A) == N, "wrong argument count for a recovered function");
@@ -22035,7 +22041,7 @@ namespace gameswf {
     gameswf::RefCounted::Self * addCharacter(gameswf::MovieDefImpl::Self *self, const int a2, gameswf::CharacterDef::Self *a3);
     gameswf::RefCounted::Self * addFont(gameswf::MovieDefImpl::Self *self, const int a2, gameswf::Font::Self *a3);
     int addBitmapCharacter(gameswf::MovieDefImpl::Self *a1, int a2, gameswf::MovieDefImpl::Self *self, char a4, gameswf::BitmapCharacterDef::Self *a5);
-    int addSoundSample(gameswf::MovieDefImpl::Self *self, char a2, gameswf::SoundSample::Self *a3);
+    int addSoundSample(gameswf::MovieDefImpl::Self *self, int a2, gameswf::SoundSample::Self *a3);
     int addFrameName(gameswf::MovieDefImpl::Self *self, char *s);
     gameswf::RefCounted::Self * exportResource(gameswf::MovieDefImpl::Self *self, const gameswf::String::Self *a2, int a3, gameswf::CharacterDef::Self *a4);
     gameswf::RefCounted::Self * addImport(gameswf::MovieDefImpl::Self *self, gameswf::MovieDefImpl::Self *a2, int a3, const gameswf::String::Self *a4);
@@ -25098,7 +25104,7 @@ namespace glf {
   } // namespace io2
   namespace remote {
     namespace Canvas {
-      float * ConvertPosScreen2Canvas(float *a1, int a2, int16_t a3);
+      float * ConvertPosScreen2Canvas(float *a1, int a2, int a3);
       glf::remote::Canvas::Self * ConvertLength2Size(glf::remote::Canvas::Self *self, float a2, float a3);
       int PostDrawShape(int a1, uint32_t *a2);
       int PostSignal(int a1, int a2, char a3);
@@ -37385,9 +37391,9 @@ namespace hkSerializeUtil {
   uint32_t * savePackfile(uint32_t *a1, int a2, int a3, int a4, int a5, int a6, char a7);
   uint32_t * saveTagfile(uint32_t *a1, void *a2, const hkClass::Self *a3, int a4, int a5, char a6);
   uint32_t * save(uint32_t *a1, void *a2, const hkClass::Self *a3, int a4, char a5);
-  int load(hkDataWorld::Self *a1, hkStringPtr::Self *a2, char a3, unsigned int a4, int a5);
-  int load(char *a1, hkStringPtr::Self *a2, char a3, unsigned int a4, int a5);
-  int load(hkNativePackfileUtils::Self *a1, size_t a2, hkStringPtr::Self *a3, char a4, unsigned int a5, int a6);
+  int load(hkDataWorld::Self *a1, hkStringPtr::Self *a2, int a3, unsigned int a4, int a5);
+  int load(char *a1, hkStringPtr::Self *a2, int a3, unsigned int a4, int a5);
+  int load(hkNativePackfileUtils::Self *a1, size_t a2, hkStringPtr::Self *a3, int a4, unsigned int a5, int a6);
   int loadOnHeap(int a1, hkSerializeUtil::LoadOptions::Self *a2, int a3, int a4, unsigned int a5);
   int loadOnHeap(char *a1, hkSerializeUtil::LoadOptions::Self *a2, int a3, int a4, unsigned int a5);
   int loadOnHeap(void *a1, size_t a2, hkSerializeUtil::LoadOptions::Self *a3, int a4, int a5, unsigned int a6);
@@ -71375,7 +71381,7 @@ int ssl3_send_client_certificate(uint32_t *a1);
 int ERR_load_SSL_strings();
 int SSL_use_certificate(int a1, int a2);
 int SSL_use_certificate_file(int a1, int a2, int a3);
-int SSL_use_certificate_ASN1(int a1, char a2, int a3);
+int SSL_use_certificate_ASN1(int a1, int a2, int a3);
 int SSL_use_RSAPrivateKey(int a1, int a2);
 int SSL_use_RSAPrivateKey_file(int a1, int a2, int a3);
 int SSL_use_RSAPrivateKey_ASN1(int a1, int a2, int a3);
@@ -71471,7 +71477,7 @@ int CRYPTO_dbg_free(int a1, int a2, int a3, int a4);
 void CRYPTO_dbg_realloc(int a1, int a2, int a3, void *a4, int a5, int a6, int a7, int a8);
 int CRYPTO_mem_leaks(int a1);
 int CRYPTO_mem_leaks_fp(int a1);
-void CRYPTO_mem_leaks_cb(char a1);
+void CRYPTO_mem_leaks_cb(int a1);
 int ASN1_INTEGER_dup(int a1);
 int ASN1_INTEGER_cmp(int a1, int a2);
 size_t * d2i_ASN1_UINTEGER(size_t **a1, void **a2, int a3);
@@ -71518,7 +71524,7 @@ uint32_t * d2i_AutoPrivateKey(uint32_t **a1, uint32_t *a2, int a3);
 int d2i_PKCS8_PRIV_KEY_INFO(int a1, int a2, int a3);
 int i2d_PKCS8_PRIV_KEY_INFO(int a1, int a2);
 int PKCS8_PRIV_KEY_INFO_new();
-int PKCS8_PRIV_KEY_INFO_free(char a1);
+int PKCS8_PRIV_KEY_INFO_free(int a1);
 int PKCS8_pkey_set0(uint32_t *a1, int a2, int a3, int a4, int a5, int a6, int a7);
 int PKCS8_pkey_get0(uint32_t *a1, uint32_t *a2, uint32_t *a3, uint32_t *a4, int a5);
 int ASN1_tag2bit(unsigned int a1);
@@ -71532,7 +71538,7 @@ int ASN1_item_ndef_i2d(int a1, void **a2, int a3);
 void ** ASN1_primitive_free(void **a1, int a2);
 int ASN1_template_free(void **a1, int a2);
 int ASN1_item_ex_free(int a1, uint8_t *a2);
-int ASN1_item_free(char a1, uint8_t *a2);
+int ASN1_item_free(int a1, uint8_t *a2);
 template <typename P> inline int ASN1_item_free(char a1, P a2) { return ASN1_item_free(a1, reinterpret_cast<uint8_t *>((uintptr_t)a2)); }
 int ASN1_primitive_new(uint32_t *a1, int a2);
 int ASN1_template_new(int *a1, int *a2);
@@ -71541,71 +71547,71 @@ int ASN1_item_new(int a1);
 int d2i_ASN1_INTEGER(int *a1, char **a2, int a3);
 int i2d_ASN1_INTEGER(int a1, void **a2);
 int ASN1_INTEGER_new();
-int ASN1_INTEGER_free(char a1);
+int ASN1_INTEGER_free(int a1);
 int d2i_ASN1_ENUMERATED(int *a1, char **a2, int a3);
 int i2d_ASN1_ENUMERATED(int a1, void **a2);
 int ASN1_ENUMERATED_new();
-int ASN1_ENUMERATED_free(char a1);
+int ASN1_ENUMERATED_free(int a1);
 int d2i_ASN1_BIT_STRING(int *a1, char **a2, int a3);
 int i2d_ASN1_BIT_STRING(int a1, void **a2);
 int ASN1_BIT_STRING_new();
-int ASN1_BIT_STRING_free(char a1);
+int ASN1_BIT_STRING_free(int a1);
 int d2i_ASN1_OCTET_STRING(int *a1, char **a2, int a3);
 int i2d_ASN1_OCTET_STRING(int a1, void **a2);
 int ASN1_OCTET_STRING_new();
-int ASN1_OCTET_STRING_free(char a1);
+int ASN1_OCTET_STRING_free(int a1);
 int d2i_ASN1_NULL(int *a1, char **a2, int a3);
 int i2d_ASN1_NULL(int a1, void **a2);
 int ASN1_NULL_new();
-int ASN1_NULL_free(char a1);
+int ASN1_NULL_free(int a1);
 int d2i_ASN1_UTF8STRING(int *a1, char **a2, int a3);
 int i2d_ASN1_UTF8STRING(int a1, void **a2);
 int ASN1_UTF8STRING_new();
-int ASN1_UTF8STRING_free(char a1);
+int ASN1_UTF8STRING_free(int a1);
 int d2i_ASN1_PRINTABLESTRING(int *a1, char **a2, int a3);
 int i2d_ASN1_PRINTABLESTRING(int a1, void **a2);
 int ASN1_PRINTABLESTRING_new();
-int ASN1_PRINTABLESTRING_free(char a1);
+int ASN1_PRINTABLESTRING_free(int a1);
 int d2i_ASN1_T61STRING(int *a1, char **a2, int a3);
 int i2d_ASN1_T61STRING(int a1, void **a2);
 int ASN1_T61STRING_new();
-int ASN1_T61STRING_free(char a1);
+int ASN1_T61STRING_free(int a1);
 int d2i_ASN1_IA5STRING(int *a1, char **a2, int a3);
 int i2d_ASN1_IA5STRING(int a1, void **a2);
 int ASN1_IA5STRING_new();
-int ASN1_IA5STRING_free(char a1);
+int ASN1_IA5STRING_free(int a1);
 int d2i_ASN1_GENERALSTRING(int *a1, char **a2, int a3);
 int i2d_ASN1_GENERALSTRING(int a1, void **a2);
 int ASN1_GENERALSTRING_new();
-int ASN1_GENERALSTRING_free(char a1);
+int ASN1_GENERALSTRING_free(int a1);
 int d2i_ASN1_UTCTIME(int *a1, char **a2, int a3);
 int i2d_ASN1_UTCTIME(int a1, void **a2);
 int ASN1_UTCTIME_new();
-int ASN1_UTCTIME_free(char a1);
+int ASN1_UTCTIME_free(int a1);
 int d2i_ASN1_GENERALIZEDTIME(int *a1, char **a2, int a3);
 int i2d_ASN1_GENERALIZEDTIME(int a1, void **a2);
 int ASN1_GENERALIZEDTIME_new();
-int ASN1_GENERALIZEDTIME_free(char a1);
+int ASN1_GENERALIZEDTIME_free(int a1);
 int d2i_ASN1_VISIBLESTRING(int *a1, char **a2, int a3);
 int i2d_ASN1_VISIBLESTRING(int a1, void **a2);
 int ASN1_VISIBLESTRING_new();
-int ASN1_VISIBLESTRING_free(char a1);
+int ASN1_VISIBLESTRING_free(int a1);
 int d2i_ASN1_UNIVERSALSTRING(int *a1, char **a2, int a3);
 int i2d_ASN1_UNIVERSALSTRING(int a1, void **a2);
 int ASN1_UNIVERSALSTRING_new();
-int ASN1_UNIVERSALSTRING_free(char a1);
+int ASN1_UNIVERSALSTRING_free(int a1);
 int d2i_ASN1_BMPSTRING(int *a1, char **a2, int a3);
 int i2d_ASN1_BMPSTRING(int a1, void **a2);
 int ASN1_BMPSTRING_new();
-int ASN1_BMPSTRING_free(char a1);
+int ASN1_BMPSTRING_free(int a1);
 int d2i_ASN1_TYPE(int *a1, char **a2, int a3);
 int i2d_ASN1_TYPE(int a1, void **a2);
 int ASN1_TYPE_new();
-int ASN1_TYPE_free(char a1);
+int ASN1_TYPE_free(int a1);
 int d2i_ASN1_PRINTABLE(int *a1, char **a2, int a3);
 int i2d_ASN1_PRINTABLE(int a1, void **a2);
 int ASN1_PRINTABLE_new();
-int ASN1_PRINTABLE_free(char a1);
+int ASN1_PRINTABLE_free(int a1);
 int d2i_DISPLAYTEXT(int *a1, char **a2, int a3);
 int i2d_DISPLAYTEXT(int a1, void **a2);
 int d2i_DIRECTORYSTRING(int *a1, char **a2, int a3);
@@ -71617,7 +71623,7 @@ int i2d_ASN1_SET_ANY(int a1, void **a2);
 int d2i_X509_ALGOR(int *a1, char **a2, int a3);
 int i2d_X509_ALGOR(int a1, void **a2);
 int X509_ALGOR_new();
-int X509_ALGOR_free(char a1);
+int X509_ALGOR_free(int a1);
 int d2i_X509_ALGORS(int *a1, char **a2, int a3);
 int i2d_X509_ALGORS(int a1, void **a2);
 int X509_ALGOR_dup(int a1);
@@ -71626,17 +71632,17 @@ uint32_t * X509_ALGOR_get0(uint32_t *a1, uint32_t *a2, uint32_t *a3, uint32_t *a
 int d2i_X509_ATTRIBUTE(int *a1, char **a2, int a3);
 int i2d_X509_ATTRIBUTE(int a1, void **a2);
 int X509_ATTRIBUTE_new();
-int X509_ATTRIBUTE_free(char a1);
+int X509_ATTRIBUTE_free(int a1);
 int X509_ATTRIBUTE_dup(int a1);
 uint32_t * X509_ATTRIBUTE_create(int a1, int a2, int a3);
 int d2i_X509_EXTENSION(int *a1, char **a2, int a3);
 int i2d_X509_EXTENSION(int a1, void **a2);
 int X509_EXTENSION_new();
-int X509_EXTENSION_free(char a1);
+int X509_EXTENSION_free(int a1);
 int d2i_X509_EXTENSIONS(int *a1, char **a2, int a3);
 int i2d_X509_EXTENSIONS(int a1, void **a2);
 int X509_EXTENSION_dup(int a1);
-int X509_NAME_ENTRY_free(char a1);
+int X509_NAME_ENTRY_free(int a1);
 int d2i_X509_NAME_ENTRY(int *a1, char **a2, int a3);
 int i2d_X509_NAME_ENTRY(int a1, void **a2);
 int X509_NAME_ENTRY_new();
@@ -71644,17 +71650,17 @@ int X509_NAME_ENTRY_dup(int a1);
 int d2i_X509_NAME(int *a1, char **a2, int a3);
 int i2d_X509_NAME(int a1, void **a2);
 int X509_NAME_new();
-int X509_NAME_free(char a1);
+int X509_NAME_free(int a1);
 int X509_NAME_dup(int a1);
 bool X509_NAME_set(int *a1, int a2);
 int d2i_X509_CINF(int *a1, char **a2, int a3);
 int i2d_X509_CINF(int a1, void **a2);
 int X509_CINF_new();
-int X509_CINF_free(char a1);
+int X509_CINF_free(int a1);
 int d2i_X509(int *a1, char **a2, int a3);
 int i2d_X509(int a1, void **a2);
 int X509_new();
-int X509_free(char a1);
+int X509_free(int a1);
 int X509_dup(int a1);
 int X509_get_ex_new_index(int a1, int a2, int a3, int a4, int a5);
 int X509_set_ex_data(int a1, int a2, int a3);
@@ -71664,7 +71670,7 @@ int i2d_X509_AUX(int a1, void **a2);
 int d2i_X509_CERT_AUX(int *a1, char **a2, int a3);
 int i2d_X509_CERT_AUX(int a1, void **a2);
 int X509_CERT_AUX_new();
-int X509_CERT_AUX_free(char a1);
+int X509_CERT_AUX_free(int a1);
 int X509_alias_set1(int a1, char *s, size_t a3);
 int X509_keyid_set1(int a1, char *s, size_t a3);
 int X509_alias_get0(int a1, uint32_t *a2);
@@ -71676,7 +71682,7 @@ uint32_t * X509_reject_clear(int a1);
 int d2i_X509_CERT_PAIR(int *a1, char **a2, int a3);
 int i2d_X509_CERT_PAIR(int a1, void **a2);
 int X509_CERT_PAIR_new();
-int X509_CERT_PAIR_free(char a1);
+int X509_CERT_PAIR_free(int a1);
 int BIO_vprintf(int a1, int a2, int a3, char *a4, unsigned int *a5);
 int BIO_printf(int a1, int a2, int a3, char *a4, ...);
 int BIO_vsnprintf(const void *a1, int a2, char *a3, unsigned int *a4);
@@ -71815,7 +71821,7 @@ int DH_size(int a1);
 int d2i_DSA_SIG(int *a1, char **a2, int a3);
 int i2d_DSA_SIG(int a1, void **a2);
 int DSA_SIG_new();
-int DSA_SIG_free(char a1);
+int DSA_SIG_free(int a1);
 int d2i_DSAPrivateKey(int *a1, char **a2, int a3);
 int i2d_DSAPrivateKey(int a1, void **a2);
 int d2i_DSAparams(int *a1, char **a2, int a3);
@@ -71848,7 +71854,7 @@ int i2d_ECPKPARAMETERS(int a1, void **a2);
 int d2i_EC_PRIVATEKEY(int *a1, char **a2, int a3);
 int i2d_EC_PRIVATEKEY(int a1, void **a2);
 int EC_PRIVATEKEY_new();
-int EC_PRIVATEKEY_free(char a1);
+int EC_PRIVATEKEY_free(int a1);
 uint32_t * d2i_ECPKParameters(void **a1, char **a2, int a3);
 int i2d_ECPKParameters(int a1, void **a2);
 uint32_t * d2i_ECPrivateKey(int *a1, char **a2, int a3);
@@ -71970,11 +71976,11 @@ int ECDSA_get_ex_data(int a1, int a2);
 char ** ECDSA_OpenSSL();
 int ECDSA_do_sign_ex(int a1, int a2, int a3, int a4, int a5);
 int ECDSA_do_sign(int a1, int a2, int a3);
-int ECDSA_sign_ex(int a1, int a2, int a3, char a4, uint32_t *a5, int a6, int a7, int a8);
-int ECDSA_sign(int a1, int a2, int a3, char a4, uint32_t *a5, int a6);
+int ECDSA_sign_ex(int a1, int a2, int a3, int a4, uint32_t *a5, int a6, int a7, int a8);
+int ECDSA_sign(int a1, int a2, int a3, int a4, uint32_t *a5, int a6);
 int ECDSA_sign_setup(int a1, int a2, int a3, int a4);
 int ECDSA_do_verify(int a1, int a2, int a3, int a4);
-int ECDSA_verify(int a1, int a2, int a3, char a4, int a5, int a6);
+int ECDSA_verify(int a1, int a2, int a3, int a4, int a5, int a6);
 int ENGINE_init(uint32_t *a1);
 int ENGINE_finish(uint32_t *a1);
 int ENGINE_new();
@@ -72393,63 +72399,63 @@ int OBJ_sigid_free();
 int d2i_OCSP_SIGNATURE(int *a1, char **a2, int a3);
 int i2d_OCSP_SIGNATURE(int a1, void **a2);
 int OCSP_SIGNATURE_new();
-int OCSP_SIGNATURE_free(char a1);
+int OCSP_SIGNATURE_free(int a1);
 int d2i_OCSP_CERTID(int *a1, char **a2, int a3);
 int i2d_OCSP_CERTID(int a1, void **a2);
 int OCSP_CERTID_new();
-int OCSP_CERTID_free(char a1);
+int OCSP_CERTID_free(int a1);
 int d2i_OCSP_ONEREQ(int *a1, char **a2, int a3);
 int i2d_OCSP_ONEREQ(int a1, void **a2);
 int OCSP_ONEREQ_new();
-int OCSP_ONEREQ_free(char a1);
+int OCSP_ONEREQ_free(int a1);
 int d2i_OCSP_REQINFO(int *a1, char **a2, int a3);
 int i2d_OCSP_REQINFO(int a1, void **a2);
 int OCSP_REQINFO_new();
-int OCSP_REQINFO_free(char a1);
+int OCSP_REQINFO_free(int a1);
 int d2i_OCSP_REQUEST(int *a1, char **a2, int a3);
 int i2d_OCSP_REQUEST(int a1, void **a2);
 int OCSP_REQUEST_new();
-int OCSP_REQUEST_free(char a1);
+int OCSP_REQUEST_free(int a1);
 int d2i_OCSP_RESPBYTES(int *a1, char **a2, int a3);
 int i2d_OCSP_RESPBYTES(int a1, void **a2);
 int OCSP_RESPBYTES_new();
-int OCSP_RESPBYTES_free(char a1);
+int OCSP_RESPBYTES_free(int a1);
 int d2i_OCSP_RESPONSE(int *a1, char **a2, int a3);
 int i2d_OCSP_RESPONSE(int a1, void **a2);
 int OCSP_RESPONSE_new();
-int OCSP_RESPONSE_free(char a1);
+int OCSP_RESPONSE_free(int a1);
 int d2i_OCSP_RESPID(int *a1, char **a2, int a3);
 int i2d_OCSP_RESPID(int a1, void **a2);
 int OCSP_RESPID_new();
-int OCSP_RESPID_free(char a1);
+int OCSP_RESPID_free(int a1);
 int d2i_OCSP_REVOKEDINFO(int *a1, char **a2, int a3);
 int i2d_OCSP_REVOKEDINFO(int a1, void **a2);
 int OCSP_REVOKEDINFO_new();
-int OCSP_REVOKEDINFO_free(char a1);
+int OCSP_REVOKEDINFO_free(int a1);
 int d2i_OCSP_CERTSTATUS(int *a1, char **a2, int a3);
 int i2d_OCSP_CERTSTATUS(int a1, void **a2);
 int OCSP_CERTSTATUS_new();
-int OCSP_CERTSTATUS_free(char a1);
+int OCSP_CERTSTATUS_free(int a1);
 int d2i_OCSP_SINGLERESP(int *a1, char **a2, int a3);
 int i2d_OCSP_SINGLERESP(int a1, void **a2);
 int OCSP_SINGLERESP_new();
-int OCSP_SINGLERESP_free(char a1);
+int OCSP_SINGLERESP_free(int a1);
 int d2i_OCSP_RESPDATA(int *a1, char **a2, int a3);
 int i2d_OCSP_RESPDATA(int a1, void **a2);
 int OCSP_RESPDATA_new();
-int OCSP_RESPDATA_free(char a1);
+int OCSP_RESPDATA_free(int a1);
 int d2i_OCSP_BASICRESP(int *a1, char **a2, int a3);
 int i2d_OCSP_BASICRESP(int a1, void **a2);
 int OCSP_BASICRESP_new();
-int OCSP_BASICRESP_free(char a1);
+int OCSP_BASICRESP_free(int a1);
 int d2i_OCSP_CRLID(int *a1, char **a2, int a3);
 int i2d_OCSP_CRLID(int a1, void **a2);
 int OCSP_CRLID_new();
-int OCSP_CRLID_free(char a1);
+int OCSP_CRLID_free(int a1);
 int d2i_OCSP_SERVICELOC(int *a1, char **a2, int a3);
 int i2d_OCSP_SERVICELOC(int a1, void **a2);
 int OCSP_SERVICELOC_new();
-int OCSP_SERVICELOC_free(char a1);
+int OCSP_SERVICELOC_free(int a1);
 int ERR_load_OCSP_strings();
 int PEM_read_bio_X509_REQ(int a1, int a2, int a3, char *a4);
 int PEM_read_X509_REQ(int a1, int a2, int a3, char *a4);
@@ -72552,45 +72558,45 @@ bool PEM_write_X509_CERT_PAIR(int a1, int a2);
 int d2i_PKCS7(int *a1, char **a2, int a3);
 int i2d_PKCS7(int a1, void **a2);
 int PKCS7_new();
-int PKCS7_free(char a1);
+int PKCS7_free(int a1);
 int i2d_PKCS7_NDEF(int a1, void **a2);
 int PKCS7_dup(int a1);
 int d2i_PKCS7_SIGNED(int *a1, char **a2, int a3);
 int i2d_PKCS7_SIGNED(int a1, void **a2);
 int PKCS7_SIGNED_new();
-int PKCS7_SIGNED_free(char a1);
+int PKCS7_SIGNED_free(int a1);
 int d2i_PKCS7_SIGNER_INFO(int *a1, char **a2, int a3);
 int i2d_PKCS7_SIGNER_INFO(int a1, void **a2);
 int PKCS7_SIGNER_INFO_new();
-int PKCS7_SIGNER_INFO_free(char a1);
+int PKCS7_SIGNER_INFO_free(int a1);
 int d2i_PKCS7_ISSUER_AND_SERIAL(int *a1, char **a2, int a3);
 int i2d_PKCS7_ISSUER_AND_SERIAL(int a1, void **a2);
 int PKCS7_ISSUER_AND_SERIAL_new();
-int PKCS7_ISSUER_AND_SERIAL_free(char a1);
+int PKCS7_ISSUER_AND_SERIAL_free(int a1);
 int d2i_PKCS7_ENVELOPE(int *a1, char **a2, int a3);
 int i2d_PKCS7_ENVELOPE(int a1, void **a2);
 int PKCS7_ENVELOPE_new();
-int PKCS7_ENVELOPE_free(char a1);
+int PKCS7_ENVELOPE_free(int a1);
 int d2i_PKCS7_RECIP_INFO(int *a1, char **a2, int a3);
 int i2d_PKCS7_RECIP_INFO(int a1, void **a2);
 int PKCS7_RECIP_INFO_new();
-int PKCS7_RECIP_INFO_free(char a1);
+int PKCS7_RECIP_INFO_free(int a1);
 int d2i_PKCS7_ENC_CONTENT(int *a1, char **a2, int a3);
 int i2d_PKCS7_ENC_CONTENT(int a1, void **a2);
 int PKCS7_ENC_CONTENT_new();
-int PKCS7_ENC_CONTENT_free(char a1);
+int PKCS7_ENC_CONTENT_free(int a1);
 int d2i_PKCS7_SIGN_ENVELOPE(int *a1, char **a2, int a3);
 int i2d_PKCS7_SIGN_ENVELOPE(int a1, void **a2);
 int PKCS7_SIGN_ENVELOPE_new();
-int PKCS7_SIGN_ENVELOPE_free(char a1);
+int PKCS7_SIGN_ENVELOPE_free(int a1);
 int d2i_PKCS7_ENCRYPT(int *a1, char **a2, int a3);
 int i2d_PKCS7_ENCRYPT(int a1, void **a2);
 int PKCS7_ENCRYPT_new();
-int PKCS7_ENCRYPT_free(char a1);
+int PKCS7_ENCRYPT_free(int a1);
 int d2i_PKCS7_DIGEST(int *a1, char **a2, int a3);
 int i2d_PKCS7_DIGEST(int a1, void **a2);
 int PKCS7_DIGEST_new();
-int PKCS7_DIGEST_free(char a1);
+int PKCS7_DIGEST_free(int a1);
 int PKCS7_print_ctx(int a1, char a2, int a3, int a4);
 uint32_t * PKCS7_dataInit(uint32_t *a1, uint32_t *a2);
 uint32_t * PKCS7_dataDecode(uint32_t *a1, uint32_t *a2, uint32_t *a3, int a4);
@@ -73014,7 +73020,7 @@ void ** ASN1_STRING_TABLE_cleanup();
 int d2i_ASN1_TIME(int *a1, char **a2, int a3);
 int i2d_ASN1_TIME(int a1, void **a2);
 int ASN1_TIME_new();
-int ASN1_TIME_free(char a1);
+int ASN1_TIME_free(int a1);
 size_t * ASN1_TIME_adj(size_t *a1, time_t a2, int a3, int a4);
 size_t * ASN1_TIME_set(size_t *a1, time_t a2);
 int ASN1_TIME_check(int *a1);
@@ -73071,15 +73077,15 @@ bool ASN1_item_print(uint32_t *a1, int *a2, int a3, int a4, int *a5);
 int d2i_X509_REVOKED(int *a1, char **a2, int a3);
 int i2d_X509_REVOKED(int a1, void **a2);
 int X509_REVOKED_new();
-int X509_REVOKED_free(char a1);
+int X509_REVOKED_free(int a1);
 int d2i_X509_CRL_INFO(int *a1, char **a2, int a3);
 int i2d_X509_CRL_INFO(int a1, void **a2);
 int X509_CRL_INFO_new();
-int X509_CRL_INFO_free(char a1);
+int X509_CRL_INFO_free(int a1);
 int d2i_X509_CRL(int *a1, char **a2, int a3);
 int i2d_X509_CRL(int a1, void **a2);
 int X509_CRL_new();
-int X509_CRL_free(char a1);
+int X509_CRL_free(int a1);
 int X509_CRL_dup(int a1);
 int X509_CRL_add0_revoked(int *a1, int a2);
 int X509_CRL_verify(int a1, int a2);
@@ -73093,7 +73099,7 @@ int X509_CRL_get_meth_data(int a1);
 int d2i_X509_PUBKEY(int *a1, char **a2, int a3);
 int i2d_X509_PUBKEY(int a1, void **a2);
 int X509_PUBKEY_new();
-int X509_PUBKEY_free(char a1);
+int X509_PUBKEY_free(int a1);
 int X509_PUBKEY_set(int *a1, int a2);
 char * X509_PUBKEY_get(int a1);
 char * d2i_PUBKEY(void **a1, char **a2, int a3);
@@ -73109,16 +73115,16 @@ int X509_PUBKEY_get0_param(uint32_t *a1, uint32_t *a2, uint32_t *a3, uint32_t *a
 int d2i_X509_REQ_INFO(int *a1, char **a2, int a3);
 int i2d_X509_REQ_INFO(int a1, void **a2);
 int X509_REQ_INFO_new();
-int X509_REQ_INFO_free(char a1);
+int X509_REQ_INFO_free(int a1);
 int d2i_X509_REQ(int *a1, char **a2, int a3);
 int i2d_X509_REQ(int a1, void **a2);
 int X509_REQ_new();
-int X509_REQ_free(char a1);
+int X509_REQ_free(int a1);
 int X509_REQ_dup(int a1);
 int d2i_X509_SIG(int *a1, char **a2, int a3);
 int i2d_X509_SIG(int a1, void **a2);
 int X509_SIG_new();
-int X509_SIG_free(char a1);
+int X509_SIG_free(int a1);
 int d2i_NETSCAPE_SPKAC(int *a1, char **a2, int a3);
 int i2d_NETSCAPE_SPKAC(int a1, void **a2);
 int d2i_NETSCAPE_SPKI(int *a1, char **a2, int a3);
@@ -73126,7 +73132,7 @@ int i2d_NETSCAPE_SPKI(int a1, void **a2);
 int d2i_X509_VAL(int *a1, char **a2, int a3);
 int i2d_X509_VAL(int a1, void **a2);
 int X509_VAL_new();
-int X509_VAL_free(char a1);
+int X509_VAL_free(int a1);
 int BIO_dump_indent_cb(int (*a1)(char *, size_t, int), int a2, int a3, int a4, int a5);
 int BIO_dump_cb(int (*a1)(char *, size_t, int), int a2, int a3, int a4);
 int BIO_dump_fp(int a1, int a2, int a3);
@@ -73243,7 +73249,7 @@ int ERR_load_CMS_strings();
 int d2i_CMS_ContentInfo(int *a1, char **a2, int a3);
 int i2d_CMS_ContentInfo(int a1, void **a2);
 int CMS_ContentInfo_new();
-int CMS_ContentInfo_free(char a1);
+int CMS_ContentInfo_free(int a1);
 bool CMS_ContentInfo_print_ctx(uint32_t *a1, int *a2, int a3, int *a4);
 int CMS_get0_type(int a1);
 int CMS_get0_content(int *a1);
@@ -73314,7 +73320,7 @@ int ERR_load_ECDH_strings();
 int d2i_ECDSA_SIG(int *a1, char **a2, int a3);
 int i2d_ECDSA_SIG(int a1, void **a2);
 int ECDSA_SIG_new();
-int ECDSA_SIG_free(char a1);
+int ECDSA_SIG_free(int a1);
 int ERR_load_ECDSA_strings();
 int ERR_load_ENGINE_strings();
 int ENGINE_get_first();
@@ -73668,19 +73674,19 @@ int PKCS12_unpack_authsafes(int a1);
 int d2i_PKCS12(int *a1, char **a2, int a3);
 int i2d_PKCS12(int a1, void **a2);
 int PKCS12_new();
-int PKCS12_free(char a1);
+int PKCS12_free(int a1);
 int d2i_PKCS12_MAC_DATA(int *a1, char **a2, int a3);
 int i2d_PKCS12_MAC_DATA(int a1, void **a2);
 int PKCS12_MAC_DATA_new();
-int PKCS12_MAC_DATA_free(char a1);
+int PKCS12_MAC_DATA_free(int a1);
 int d2i_PKCS12_BAGS(int *a1, char **a2, int a3);
 int i2d_PKCS12_BAGS(int a1, void **a2);
 int PKCS12_BAGS_new();
-int PKCS12_BAGS_free(char a1);
+int PKCS12_BAGS_free(int a1);
 int d2i_PKCS12_SAFEBAG(int *a1, char **a2, int a3);
 int i2d_PKCS12_SAFEBAG(int a1, void **a2);
 int PKCS12_SAFEBAG_new();
-int PKCS12_SAFEBAG_free(char a1);
+int PKCS12_SAFEBAG_free(int a1);
 int RAND_query_egd_bytes(char *s, int a2, int a3);
 int RAND_egd_bytes(char *a1, int a2);
 int RAND_egd(char *a1);
@@ -73858,9 +73864,9 @@ int sub_198A7E0(int a1, void **a2, int a3, int a4);
 int sub_198AA60(int result, uint8_t *a2, int a3);
 int sub_198AEB0(int *a1, int a2, int a3, int a4);
 int DISPLAYTEXT_new();
-int DISPLAYTEXT_free(char a1);
+int DISPLAYTEXT_free(int a1);
 int DIRECTORYSTRING_new();
-int DIRECTORYSTRING_free(char a1);
+int DIRECTORYSTRING_free(int a1);
 int asn1_get_choice_selector(uint32_t *a1, int a2);
 int asn1_set_choice_selector(uint32_t *a1, int a2, int a3);
 int asn1_do_lock(uint32_t *a1, int a2, int a3);
@@ -74055,13 +74061,13 @@ int sub_199D910(int a1, int a2);
 int sub_199DA80(char *a1, int a2);
 uint32_t * sub_199DBF0(int *a1);
 int X9_62_PENTANOMIAL_new();
-int X9_62_PENTANOMIAL_free(char a1);
+int X9_62_PENTANOMIAL_free(int a1);
 int X9_62_CHARACTERISTIC_TWO_new();
-int X9_62_CHARACTERISTIC_TWO_free(char a1);
+int X9_62_CHARACTERISTIC_TWO_free(int a1);
 int ECPARAMETERS_new();
-int ECPARAMETERS_free(char a1);
+int ECPARAMETERS_free(int a1);
 int ECPKPARAMETERS_new();
-int ECPKPARAMETERS_free(char a1);
+int ECPKPARAMETERS_free(int a1);
 uint32_t * sub_199EB00(int a1, int a2);
 uint32_t * o2i_ECPublicKey(uint32_t *a1, uint32_t *a2, int a3);
 int i2o_ECPublicKey(uint32_t *a1, void **a2);
@@ -74513,24 +74519,24 @@ int policy_cache_set_mapping(int a1, int *a2);
 uint8_t * sub_19E5C80(int *a1);
 int sub_19E5CB0(int a1, int a2, int a3, uint32_t **a4, int a5);
 int AUTHORITY_KEYID_new();
-int AUTHORITY_KEYID_free(char a1);
+int AUTHORITY_KEYID_free(int a1);
 int sub_19E6AE0(uint32_t *a1, int *a2, int a3);
 int sub_19E6D80(int a1, int *a2, uint32_t *a3, int a4);
-int POLICYINFO_free(char a1);
+int POLICYINFO_free(int a1);
 int CERTIFICATEPOLICIES_new();
-int CERTIFICATEPOLICIES_free(char a1);
+int CERTIFICATEPOLICIES_free(int a1);
 int POLICYINFO_new();
 int POLICYQUALINFO_new();
-int POLICYQUALINFO_free(char a1);
+int POLICYQUALINFO_free(int a1);
 int USERNOTICE_new();
-int USERNOTICE_free(char a1);
+int USERNOTICE_free(int a1);
 int NOTICEREF_new();
 int * sub_19E7280(int a1, int a2, char *a3);
-int NOTICEREF_free(char a1);
+int NOTICEREF_free(int a1);
 int sub_19E7DE0(int a1, int *a2);
 int sub_19E7E50(uint32_t *a1, int *a2, int a3);
 int sub_19E7EF0(int *a1, char *a2);
-int DIST_POINT_free(char a1);
+int DIST_POINT_free(int a1);
 int sub_19E8050(uint32_t *a1, int a2, int a3, int **a4, int a5);
 int sub_19E8130(uint32_t *a1, const char *a2, int a3, int a4);
 int sub_19E8220(int a1, int *a2, uint32_t *a3, int a4);
@@ -74538,23 +74544,23 @@ int sub_19E8310(int a1, int a2, int a3, int a4, uint32_t *a5, int a6);
 int sub_19E8480(int a1, char *a2);
 int DIST_POINT_NAME_new();
 int sub_19E8620(int a1, int a2, const char *a3, char **a4);
-int DIST_POINT_NAME_free(char a1);
+int DIST_POINT_NAME_free(int a1);
 int DIST_POINT_new();
 int * sub_19E8970(int a1, int a2, int *a3);
 int CRL_DIST_POINTS_new();
-int CRL_DIST_POINTS_free(char a1);
+int CRL_DIST_POINTS_free(int a1);
 int ISSUING_DIST_POINT_new();
-int ISSUING_DIST_POINT_free(char a1);
+int ISSUING_DIST_POINT_free(int a1);
 int sub_19E8E30(int a1, int a2, int *a3);
 int DIST_POINT_set_dpname(uint32_t *a1, int a2);
 int OTHERNAME_new();
-int OTHERNAME_free(char a1);
+int OTHERNAME_free(int a1);
 int EDIPARTYNAME_new();
-int EDIPARTYNAME_free(char a1);
+int EDIPARTYNAME_free(int a1);
 int GENERAL_NAME_new();
-int GENERAL_NAME_free(char a1);
+int GENERAL_NAME_free(int a1);
 int GENERAL_NAMES_new();
-int GENERAL_NAMES_free(char a1);
+int GENERAL_NAMES_free(int a1);
 int GENERAL_NAME_dup(int a1);
 int OTHERNAME_cmp(int *a1, int *a2);
 int GENERAL_NAME_cmp(int a1, int a2);
@@ -74562,29 +74568,29 @@ int GENERAL_NAME_set0_value(uint32_t *a1, int a2, int a3);
 int GENERAL_NAME_get0_value(uint32_t *a1, uint32_t *a2);
 int GENERAL_NAME_set0_othername(uint32_t *a1, int a2, int a3);
 int GENERAL_NAME_get0_otherName(int a1, uint32_t *a2, uint32_t *a3);
-int ACCESS_DESCRIPTION_free(char a1);
+int ACCESS_DESCRIPTION_free(int a1);
 int * sub_19E9810(int a1, int *a2, int *a3);
 int ACCESS_DESCRIPTION_new();
 int * sub_19E9AB0(int a1, int a2, int *a3);
 int AUTHORITY_INFO_ACCESS_new();
-int AUTHORITY_INFO_ACCESS_free(char a1);
+int AUTHORITY_INFO_ACCESS_free(int a1);
 int i2a_ACCESS_DESCRIPTION(int a1, uint32_t *a2);
 int sub_19E9E80(int *a1, uint32_t *a2, int a3, int a4);
 int sub_19EA0A0(int a1, int **a2, uint32_t *a3, int a4);
 int sub_19EA120(int *a1, int *a2);
 int sub_19EA440(uint32_t *a1, int a2);
 int GENERAL_SUBTREE_new();
-int GENERAL_SUBTREE_free(char a1);
+int GENERAL_SUBTREE_free(int a1);
 int NAME_CONSTRAINTS_new();
-int NAME_CONSTRAINTS_free(char a1);
+int NAME_CONSTRAINTS_free(int a1);
 int sub_19EA650(int a1, int a2, int *a3);
 int NAME_CONSTRAINTS_check(int a1, int a2);
 int sub_19EA920(int a1, uint32_t *a2, int a3);
 int POLICY_CONSTRAINTS_new();
-int POLICY_CONSTRAINTS_free(char a1);
+int POLICY_CONSTRAINTS_free(int a1);
 uint32_t * sub_19EA9F0(int a1, int a2, int *a3);
 int sub_19EABD0(int a1, int *a2, int a3);
-int POLICY_MAPPING_free(char a1);
+int POLICY_MAPPING_free(int a1);
 int POLICY_MAPPING_new();
 void ** sub_19EACE0(int a1, int a2, int *a3);
 int sub_19EAEE0(uint32_t **a1, uint32_t **a2);
@@ -74649,7 +74655,7 @@ int UTF8_putc(uint8_t *a1, int a2, unsigned int a3);
 int sub_19F4920(uint32_t *a1, uint32_t *a2, int a3, int a4, int a5, int a6, int a7);
 int sub_19F5AE0(int a1, char ****a2);
 int NETSCAPE_CERT_SEQUENCE_new();
-int NETSCAPE_CERT_SEQUENCE_free(char a1);
+int NETSCAPE_CERT_SEQUENCE_free(int a1);
 bool sub_19F7450(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5);
 int asn1_template_print_ctx(uint32_t *a1, int **a2, int a3, int *a4, int *a5);
 bool sub_19F7980(uint32_t *a1, int **a2, int a3, int a4, int a5, int a6, int a7, int *a8);
@@ -74670,9 +74676,9 @@ int sub_19F9230(int *a1, char *a2, int a3, int a4, int a5, int a6);
 int sub_19F9300(int a1, int a2);
 bool sub_19F9D70(int a1, int *a2);
 int NETSCAPE_SPKAC_new();
-int NETSCAPE_SPKAC_free(char a1);
+int NETSCAPE_SPKAC_free(int a1);
 int NETSCAPE_SPKI_new();
-int NETSCAPE_SPKI_free(char a1);
+int NETSCAPE_SPKI_free(int a1);
 int * BF_cfb64_encrypt(char *a1, uint8_t *a2, int a3, int a4, int a5, int *a6, int a7);
 const char * BF_options();
 unsigned int BF_ecb_encrypt(unsigned int *a1, uint8_t *a2, int a3, int a4);
@@ -74981,7 +74987,7 @@ int * sub_1A30110(int a1, uint32_t *a2, int *a3);
 void ** v2i_GENERAL_NAMES(int a1, int a2, int *a3);
 int sub_1A30370(int a1, int a2, int a3);
 int BASIC_CONSTRAINTS_new();
-int BASIC_CONSTRAINTS_free(char a1);
+int BASIC_CONSTRAINTS_free(int a1);
 int sub_1A304C0(int a1, int a2, int *a3);
 int sub_1A30650(int a1, int a2);
 int sub_1A30680(int a1, int a2, int a3);
@@ -75040,12 +75046,12 @@ int sub_1A32550(uint32_t *a1, int a2);
 int sub_1A32AA0(uint32_t *a1, char ***a2, int **a3, int a4);
 uint32_t * sub_1A32C90(int a1, int a2, char *a3);
 int PROXY_POLICY_new();
-int PROXY_POLICY_free(char a1);
+int PROXY_POLICY_free(int a1);
 int PROXY_CERT_INFO_EXTENSION_new();
-int PROXY_CERT_INFO_EXTENSION_free(char a1);
+int PROXY_CERT_INFO_EXTENSION_free(int a1);
 int sub_1A33180(int a1, int a2, int a3, int **a4, uint32_t *a5, int a6);
 int PKEY_USAGE_PERIOD_new();
-int PKEY_USAGE_PERIOD_free(char a1);
+int PKEY_USAGE_PERIOD_free(int a1);
 int sub_1A33340(uint32_t *a1, int **a2, int a3, int a4, int a5);
 void X509V3_EXT_val_prn(int a1, int a2, uint32_t *a3, int *a4, int a5, int a6);
 int X509V3_EXT_print(uint32_t *a1, int a2, int a3, int a4);
@@ -75056,9 +75062,9 @@ char * s2i_ASN1_OCTET_STRING(int a1, int a2, char *a3);
 char * sub_1A33B40(int a1, uint32_t *a2, char *a3);
 int sub_1A33D20(int a1, int **a2, uint32_t *a3, int a4);
 int SXNETID_new();
-int SXNETID_free(char a1);
+int SXNETID_free(int a1);
 int SXNET_new();
-int SXNET_free(char a1);
+int SXNET_free(int a1);
 int SXNET_get_id_INTEGER(int a1, int a2);
 int SXNET_get_id_ulong(int a1, int a2);
 int SXNET_get_id_asc(int a1, int *a2);
@@ -75084,11 +75090,11 @@ int a2i_ASN1_INTEGER(uint32_t *a1, uint32_t *a2, uint8_t *a3, int a4);
 int i2a_ASN1_STRING(uint32_t *a1, int *a2);
 int a2i_ASN1_STRING(uint32_t *a1, uint32_t *a2, int a3, int a4);
 int PBEPARAM_new();
-int PBEPARAM_free(char a1);
+int PBEPARAM_free(int a1);
 int PBE2PARAM_new();
-int PBE2PARAM_free(char a1);
+int PBE2PARAM_free(int a1);
 int PBKDF2PARAM_new();
-int PBKDF2PARAM_free(char a1);
+int PBKDF2PARAM_free(int a1);
 int sub_1A39440(int *a1, int *a2, unsigned int a3, unsigned int a4);
 bool sub_1A3AF80(unsigned int **a1, int a2);
 int Camellia_Ekeygen(int a1, uint8_t *a2, int a3);
@@ -75150,7 +75156,7 @@ char * i2s_ASN1_ENUMERATED_TABLE(int a1, int *a2);
 int sub_1A44ED0(int a1, int *a2, int a3);
 void ** sub_1A44F60(int a1, int a2, int *a3);
 int EXTENDED_KEY_USAGE_new();
-int EXTENDED_KEY_USAGE_free(char a1);
+int EXTENDED_KEY_USAGE_free(int a1);
 void ** sub_1A45190(int a1, int a2, char *s);
 uint8_t * sub_1A45270(int a1, int a2);
 int * sub_1A45330(int a1, int a2, int *a3);
@@ -84325,7 +84331,7 @@ namespace glf { namespace io2 { namespace File {
 } } }
 namespace glf { namespace remote { namespace Canvas {
   template <typename A1, typename A2> inline glf::remote::Canvas::Self * ConvertLength2Size(A1 a1, A2 a2) { return glf::remote::Canvas::ConvertLength2Size(g4_arg_cast<glf::remote::Canvas::Self *>(a1), g4_arg_cast<float>(a2), g4_arg_cast<float>(0)); }
-  template <typename A1> inline float * ConvertPosScreen2Canvas(A1 a1) { return glf::remote::Canvas::ConvertPosScreen2Canvas(g4_arg_cast<float *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int16_t>(0)); }
+  template <typename A1> inline float * ConvertPosScreen2Canvas(A1 a1) { return glf::remote::Canvas::ConvertPosScreen2Canvas(g4_arg_cast<float *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 } } }
 namespace hkpMoppModifyVirtualMachine {
   template <typename A1> inline bool * queryModicationPointsRecursive(A1 a1) { return hkpMoppModifyVirtualMachine::queryModicationPointsRecursive(g4_arg_cast<bool *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int *>(0), g4_arg_cast<uint8_t *>(0), g4_arg_cast<int>(0)); }
@@ -86525,7 +86531,7 @@ namespace glwebtools { namespace GlWebToolsCore {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::GlWebToolsCore::Self *>::value)), int>::type = 0> inline int Drop(A1 a1) { return glwebtools::GlWebToolsCore::Drop(g4_arg_cast<glwebtools::GlWebToolsCore::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, void **>::value)), int>::type = 0> inline int GetTaskGroup_ea13da2f0(A1 a1, A2 a2) { return glwebtools::GlWebToolsCore::GetTaskGroup_ea13da2f0(g4_arg_cast<int>(a1), g4_arg_cast<void **>(a2)); }
   template <typename A1, typename A2> inline int Update(A1 a1, A2) { return glwebtools::GlWebToolsCore::Update(g4_arg_cast<glwebtools::GlWebToolsCore::Self *>(a1)); }
-  template <typename A1, typename A2, typename A3> inline int UpdateTaskGroups(A1 a1, A2 a2, A3) { return glwebtools::GlWebToolsCore::UpdateTaskGroups(g4_arg_cast<glwebtools::GlWebToolsCore::Self *>(a1), g4_arg_cast<uint64_t>(a2)); }
+  template <typename A1, typename A2, typename A3> inline int UpdateTaskGroups(A1 a1, A2 a2, A3 a3) { return glwebtools::GlWebToolsCore::UpdateTaskGroups(g4_arg_cast<glwebtools::GlWebToolsCore::Self *>(a1), (uint64_t)g4_pack64(a2, a3)); }
 } }
 namespace glwebtools { namespace IOStream {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int16_t>::value)), int>::type = 0> inline int Open(A1 a1, A2 a2, A3 a3) { return glwebtools::IOStream::Open(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int16_t>(a3)); }
@@ -87291,7 +87297,7 @@ namespace vox { namespace DriverInterface {
 } }
 namespace vox { namespace FileArchive { namespace FileRange {
   template <typename A1> inline int64_t Subset(A1 a1) { return vox::FileArchive::FileRange::Subset(g4_arg_cast<int64_t>(a1), g4_arg_cast<int>(0)); }
-  template <typename A1, typename A2, typename A3> inline int64_t Subset(A1 a1, A2 a2, A3) { return vox::FileArchive::FileRange::Subset(g4_arg_cast<int64_t>(a1), g4_arg_cast<int>(a2)); }
+  template <typename A1, typename A2, typename A3> inline int64_t Subset(A1 a1, A2 a2, A3 a3) { return vox::FileArchive::FileRange::Subset((int64_t)g4_pack64(a1, a2), g4_arg_cast<int>(a3)); }
 } } }
 namespace vox { namespace HandlableContainer {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, vox::HandlableContainer::Self *>::value && g4_can_pass<A2, int64_t>::value)), int>::type = 0> inline int Detach(A1 a1, A2 a2) { return vox::HandlableContainer::Detach(g4_arg_cast<vox::HandlableContainer::Self *>(a1), g4_arg_cast<int64_t>(a2)); }
@@ -87518,7 +87524,7 @@ template <typename A1, typename A2, typename A3, typename A4, typename std::enab
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t **>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline unsigned int hkAgent1nMachine_InvalidateTim(A1 a1, A2 a2) { return ::hkAgent1nMachine_InvalidateTim(g4_arg_cast<uint32_t **>(a1), g4_arg_cast<uint32_t *>(a2)); }
 template <typename A1, typename A2, typename A3, typename A4> inline int * hkAgent1nMachine_Process(A1 a1, A2 a2, A3 a3, A4 a4) { return ::hkAgent1nMachine_Process(g4_arg_cast<int *>(a1), g4_arg_cast<__m128i *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<unsigned int *>(a4), g4_arg_cast<int *>(0)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, const void *>::value)), int>::type = 0> inline int hkAgent1nMachine_UpdateShapeCollectionFilter(A1 a1, A2 a2) { return ::hkAgent1nMachine_UpdateShapeCollectionFilter(g4_arg_cast<int *>(a1), g4_arg_cast<const void *>(a2)); }
-template <typename A1, typename A2, typename A3, typename A4> inline unsigned int hkAgent1nMachine_WarpTime(A1 a1, A2 a2, A3 a3, A4) { return ::hkAgent1nMachine_WarpTime(g4_arg_cast<uint32_t **>(a1), g4_arg_cast<int64_t>(a2), g4_arg_cast<uint32_t *>(a3)); }
+template <typename A1, typename A2, typename A3, typename A4> inline unsigned int hkAgent1nMachine_WarpTime(A1 a1, A2 a2, A3 a3, A4 a4) { return ::hkAgent1nMachine_WarpTime(g4_arg_cast<uint32_t **>(a1), (int64_t)g4_pack64(a2, a3), g4_arg_cast<uint32_t *>(a4)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, const void *>::value)), int>::type = 0> inline int hkAgentNmMachine_UpdateShapeCollectionFilter(A1 a1, A2 a2) { return ::hkAgentNmMachine_UpdateShapeCollectionFilter(g4_arg_cast<int *>(a1), g4_arg_cast<const void *>(a2)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, float *>::value)), int>::type = 0> inline int hkCalcMotorData(A1 a1, A2 a2, A3 a3) { return ::hkCalcMotorData(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<float *>(a3)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename std::enable_if<!((g4_can_pass<A1, float>::value && g4_can_pass<A2, float>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, float>::value && g4_can_pass<A5, float>::value && g4_can_pass<A6, float>::value && g4_can_pass<A7, float>::value && g4_can_pass<A8, float>::value && g4_can_pass<A9, float *>::value)), int>::type = 0> inline int hkCalculatePenetrationDepth(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ::hkCalculatePenetrationDepth(g4_arg_cast<float>(a1), g4_arg_cast<float>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<float>(a4), g4_arg_cast<float>(a5), g4_arg_cast<float>(a6), g4_arg_cast<float>(a7), g4_arg_cast<float>(a8), g4_arg_cast<float *>(a9)); }
@@ -87617,7 +87623,7 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, i
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int sub_14AA000(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_14AA000(g4_arg_cast<int *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, unsigned int *>::value)), int>::type = 0> inline int * sub_14F4FE0(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_14F4FE0(g4_arg_cast<int *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<unsigned int *>(a4)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, glwebtools::Json::Value::Self *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int sub_151CD20(A1 a1, A2 a2, A3 a3) { return ::sub_151CD20(g4_arg_cast<int>(a1), g4_arg_cast<glwebtools::Json::Value::Self *>(a2), g4_arg_cast<int>(a3)); }
-template <typename A1, typename A2> inline int sub_1911E40(A1 a1, A2) { return ::sub_1911E40(g4_arg_cast<int64_t>(a1)); }
+template <typename A1, typename A2> inline int sub_1911E40(A1 a1, A2 a2) { return ::sub_1911E40((int64_t)g4_pack64(a1, a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline bool sub_1912230(A1 a1, A2 a2) { return ::sub_1912230(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline uint32_t * sub_1913BC0(A1 a1, A2 a2, A3 a3) { return ::sub_1913BC0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline int * sub_1914710(A1 a1, A2 a2) { return ::sub_1914710(g4_arg_cast<int *>(a1), g4_arg_cast<uint32_t *>(a2)); }
@@ -87771,7 +87777,7 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, u
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline uint32_t * sub_84BEC0(A1 a1, A2 a2) { return ::sub_84BEC0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline void sub_84DD50(A1 a1) { ::sub_84DD50(g4_arg_cast<uint32_t *>(a1)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int sub_857260(A1 a1, A2 a2, A3 a3) { return ::sub_857260(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-template <typename A1, typename A2, typename A3> inline int64_t sub_86F550(A1 a1, A2 a2, A3) { return ::sub_86F550(g4_arg_cast<int64_t>(a1), g4_arg_cast<char>(a2)); }
+template <typename A1, typename A2, typename A3> inline int64_t sub_86F550(A1 a1, A2 a2, A3 a3) { return ::sub_86F550((int64_t)g4_pack64(a1, a2), g4_arg_cast<char>(a3)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_871670(A1 a1) { return ::sub_871670(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, void **>::value)), int>::type = 0> inline int sub_8719D0(A1 a1, A2 a2, A3 a3) { return ::sub_8719D0(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<void **>(a3)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_8E8FA0(A1 a1) { return ::sub_8E8FA0(g4_arg_cast<int>(a1)); }
@@ -87807,7 +87813,7 @@ template <typename A1, typename A2> inline int sub_977870(A1, A2) { return ::sub
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline bool sub_977C30(A1 a1, A2 a2) { return ::sub_977C30(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint8_t>::value)), int>::type = 0> inline int sub_97E8D0(A1 a1, A2 a2, A3 a3) { return ::sub_97E8D0(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint8_t>(a3)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline bool sub_97FD30(A1 a1) { return ::sub_97FD30(g4_arg_cast<int>(a1)); }
-template <typename A1, typename A2> inline int sub_980500(A1 a1, A2) { return ::sub_980500(g4_arg_cast<int64_t>(a1)); }
+template <typename A1, typename A2> inline int sub_980500(A1 a1, A2 a2) { return ::sub_980500((int64_t)g4_pack64(a1, a2)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_9815B0(A1 a1) { return ::sub_9815B0(g4_arg_cast<int>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_9815E0(A1 a1) { return ::sub_9815E0(g4_arg_cast<int>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_982C00(A1 a1) { return ::sub_982C00(g4_arg_cast<int>(a1)); }
@@ -89723,7 +89729,7 @@ namespace hkpWorld {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value)), int>::type = 0> inline int unlock(A1 a1) { return hkpWorld::unlock(g4_arg_cast<hkpWorld::Self *>(a1)); }
 }
 namespace hkpWorldAgentUtil {
-  template <typename A1, typename A2, typename A3, typename A4> inline int warpTime(A1 a1, A2 a2, A3 a3, A4) { return hkpWorldAgentUtil::warpTime(g4_arg_cast<int>(a1), g4_arg_cast<int64_t>(a2), g4_arg_cast<uint32_t *>(a3)); }
+  template <typename A1, typename A2, typename A3, typename A4> inline int warpTime(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpWorldAgentUtil::warpTime(g4_arg_cast<int>(a1), (int64_t)g4_pack64(a2, a3), g4_arg_cast<uint32_t *>(a4)); }
 }
 namespace hkpWorldCallbackUtil {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int fireConstraintBroken(A1 a1, A2 a2) { return hkpWorldCallbackUtil::fireConstraintBroken(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
@@ -90608,7 +90614,7 @@ template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint8_t **>::v
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline uint32_t * BN_init(A1 a1) { return ::BN_init(g4_arg_cast<uint32_t *>(a1)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, unsigned int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, int *>::value)), int>::type = 0> inline bool BN_mod_mul_montgomery(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::BN_mod_mul_montgomery(g4_arg_cast<unsigned int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<int *>(a5)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int *>::value && g4_can_pass<A5, int *>::value)), int>::type = 0> inline int BN_mod_mul_reciprocal(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::BN_mod_mul_reciprocal(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int *>(a4), g4_arg_cast<int *>(a5)); }
-template <typename A1, typename A2, typename A3, typename A4> inline int BN_nnmod(A1 a1, A2 a2, A3 a3, A4) { return ::BN_nnmod(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int64_t>(a2), g4_arg_cast<int *>(a3)); }
+template <typename A1, typename A2, typename A3, typename A4> inline int BN_nnmod(A1 a1, A2 a2, A3 a3, A4 a4) { return ::BN_nnmod(g4_arg_cast<uint32_t *>(a1), (int64_t)g4_pack64(a2, a3), g4_arg_cast<int *>(a4)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int16_t>::value)), int>::type = 0> inline uint32_t * Curl_he2ai(A1 a1, A2 a2) { return ::Curl_he2ai(g4_arg_cast<int>(a1), g4_arg_cast<int16_t>(a2)); }
 template <typename A1, typename A2, typename A3> inline int Curl_inet_pton(A1 a1, A2 a2, A3 a3) { return ::Curl_inet_pton(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<char *>(0), g4_arg_cast<uint32_t *>(0)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char **>::value && g4_can_pass<A3, const char *>::value && g4_can_pass<A4, int16_t>::value)), int>::type = 0> inline uint32_t * Curl_ip2addr(A1 a1, A2 a2, A3 a3, A4 a4) { return ::Curl_ip2addr(g4_arg_cast<int>(a1), g4_arg_cast<char **>(a2), g4_arg_cast<const char *>(a3), g4_arg_cast<int16_t>(a4)); }
@@ -92116,7 +92122,7 @@ inline const void * sub_6867F0() { return ::sub_6867F0(g4_arg_cast<int>(0), g4_a
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value)), int>::type = 0> inline bool sub_69FC70(A1 a1, A2 a2) { return ::sub_69FC70(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2)); }
 template <typename A1> inline int sub_6BA2B0(A1) { return ::sub_6BA2B0(); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline uint32_t * sub_6C1BF0(A1 a1) { return ::sub_6C1BF0(g4_arg_cast<uint32_t *>(a1)); }
-template <typename A1, typename A2> inline int64_t sub_6C1D80(A1 a1, A2) { return ::sub_6C1D80(g4_arg_cast<int64_t>(a1)); }
+template <typename A1, typename A2> inline int64_t sub_6C1D80(A1 a1, A2 a2) { return ::sub_6C1D80((int64_t)g4_pack64(a1, a2)); }
 template <typename A1, typename A2, typename A3, typename A4> inline char sub_6D9190(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_6D9190(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<float>(a3), g4_arg_cast<int *>(a4), g4_arg_cast<float *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, const char **>::value && g4_can_pass<A4, const char **>::value)), int>::type = 0> inline int sub_7172B0(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_7172B0(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<const char **>(a3), g4_arg_cast<const char **>(a4)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline int sub_718220(A1 a1) { return ::sub_718220(g4_arg_cast<uint32_t *>(a1)); }
@@ -92176,7 +92182,7 @@ template <typename A1, typename A2> inline int sub_E00530(A1 a1, A2 a2) { return
 template <typename A1> inline int sub_E033A0(A1 a1) { return ::sub_E033A0(g4_arg_cast<unsigned int *>(a1), g4_arg_cast<char *>(0), g4_arg_cast<int>(0)); }
 inline uint32_t ** sub_FE5CB0() { return ::sub_FE5CB0(g4_arg_cast<uint32_t **>(0)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int64_t *>::value)), int>::type = 0> inline int th_decode_packetin(A1 a1, A2 a2, A3 a3) { return ::th_decode_packetin(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int64_t *>(a3)); }
-template <typename A1, typename A2, typename A3> inline long double th_granule_time(A1 a1, A2 a2, A3) { return ::th_granule_time(g4_arg_cast<int>(a1), g4_arg_cast<int64_t>(a2)); }
+template <typename A1, typename A2, typename A3> inline long double th_granule_time(A1 a1, A2 a2, A3 a3) { return ::th_granule_time(g4_arg_cast<int>(a1), (int64_t)g4_pack64(a2, a3)); }
 namespace Json { namespace PathArgument {
   Json::PathArgument::Self *Construct(Json::PathArgument::Self *self);
 } }
@@ -94291,7 +94297,7 @@ template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)),
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int **>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint8_t>::value)), int>::type = 0> inline int Curl_done(A1 a1, A2 a2, A3 a3) { return ::Curl_done(g4_arg_cast<int **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint8_t>(a3)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline uint32_t * Curl_pgrsSetDownloadSize(A1 a1, A2 a2, A3 a3) { return ::Curl_pgrsSetDownloadSize(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int Curl_safefree(A1 a1) { return ::Curl_safefree(g4_arg_cast<int>(a1)); }
-template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8> inline int Curl_setup_transfer(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8) { return ::Curl_setup_transfer(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int64_t>(a3), g4_arg_cast<char>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7)); }
+template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8> inline int Curl_setup_transfer(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ::Curl_setup_transfer(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), (int64_t)g4_pack64(a3, a4), g4_arg_cast<char>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(a8)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline void Curl_wildcard_dtor(A1 a1) { ::Curl_wildcard_dtor(g4_arg_cast<uint32_t *>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline bool EC_GROUP_get_cofactor(A1 a1, A2 a2) { return ::EC_GROUP_get_cofactor(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint8_t *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline uint8_t * EC_POINT_bn2point(A1 a1, A2 a2, A3 a3, A4 a4) { return ::EC_POINT_bn2point(g4_arg_cast<int *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint8_t *>(a3), g4_arg_cast<int>(a4)); }
@@ -94331,7 +94337,7 @@ template <typename A1> inline int sub_68BFD0(A1 a1) { return ::sub_68BFD0(0.0L, 
 template <typename A1, typename A2> inline int sub_68C2C0(A1 a1, A2 a2) { return ::sub_68C2C0(g4_arg_cast<int *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<void **>(0), g4_arg_cast<void **>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int (**)(int)>(0)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline uint32_t * sub_6C1750(A1 a1, A2 a2) { return ::sub_6C1750(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline uint32_t * sub_6C1870(A1 a1, A2 a2) { return ::sub_6C1870(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
-template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10> inline int sub_6E0320(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10) { return ::sub_6E0320(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint8_t *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<uint32_t *>(a6), g4_arg_cast<int *>(a7), g4_arg_cast<float *>(a8), g4_arg_cast<int64_t>(a9)); }
+template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10> inline int sub_6E0320(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10) { return ::sub_6E0320(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint8_t *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<uint32_t *>(a6), g4_arg_cast<int *>(a7), g4_arg_cast<float *>(a8), (int64_t)g4_pack64(a9, a10)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_6EEF30(A1 a1) { return ::sub_6EEF30(g4_arg_cast<int>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_6EF220(A1 a1) { return ::sub_6EF220(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline uint32_t * sub_6EF730(A1 a1, A2 a2) { return ::sub_6EF730(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
@@ -94540,7 +94546,7 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, u
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, void ***>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int **>::value && g4_can_pass<A4, int *>::value)), int>::type = 0> inline void ** BN_MONT_CTX_set_locked(A1 a1, A2 a2, A3 a3, A4 a4) { return ::BN_MONT_CTX_set_locked(g4_arg_cast<void ***>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int **>(a3), g4_arg_cast<int *>(a4)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int *>::value)), int>::type = 0> inline int BN_add(A1 a1, A2 a2, A3 a3) { return ::BN_add(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int *>(a3)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, void **>::value)), int>::type = 0> inline void ** BN_bin2bn(A1 a1, A2 a2, A3 a3) { return ::BN_bin2bn(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<void **>(a3)); }
-template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int BN_div(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return ::BN_div(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int64_t>(a3), g4_arg_cast<int *>(a4)); }
+template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int BN_div(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::BN_div(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2), (int64_t)g4_pack64(a3, a4), g4_arg_cast<int *>(a5)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int *>::value)), int>::type = 0> inline bool BN_gcd(A1 a1, A2 a2, A3 a3, A4 a4) { return ::BN_gcd(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int *>(a4)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, unsigned int **>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int *>::value && g4_can_pass<A5, int *>::value && g4_can_pass<A6, uint32_t *>::value)), int>::type = 0> inline int BN_generate_prime_ex(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ::BN_generate_prime_ex(g4_arg_cast<unsigned int **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int *>(a4), g4_arg_cast<int *>(a5), g4_arg_cast<uint32_t *>(a6)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, uint32_t *>::value)), int>::type = 0> inline int BN_is_prime_ex(A1 a1, A2 a2, A3 a3, A4 a4) { return ::BN_is_prime_ex(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<uint32_t *>(a4)); }
@@ -94620,7 +94626,7 @@ template <typename A1, typename A2, typename A3, typename A4, typename A5, typen
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, unsigned int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, uint8_t *>::value && g4_can_pass<A7, int>::value)), int>::type = 0> inline unsigned int DES_cfb_encrypt(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ::DES_cfb_encrypt(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<unsigned int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<uint8_t *>(a6), g4_arg_cast<int>(a7)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, uint8_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, uint32_t *>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline unsigned int DES_ecb3_encrypt(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ::DES_ecb3_encrypt(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<uint8_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<int>(a6)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, uint32_t *>::value && g4_can_pass<A6, uint32_t *>::value && g4_can_pass<A7, uint8_t *>::value && g4_can_pass<A8, int>::value)), int>::type = 0> inline unsigned int DES_ede3_cbc_encrypt(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ::DES_ede3_cbc_encrypt(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<uint32_t *>(a6), g4_arg_cast<uint8_t *>(a7), g4_arg_cast<int>(a8)); }
-template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9> inline uint8_t * DES_ede3_cfb64_encrypt(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9) { return ::DES_ede3_cfb64_encrypt(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<int64_t>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<uint8_t *>(a6), g4_arg_cast<int *>(a7), g4_arg_cast<int>(a8)); }
+template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9> inline uint8_t * DES_ede3_cfb64_encrypt(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ::DES_ede3_cfb64_encrypt(g4_arg_cast<uint8_t *>(a1), (int64_t)g4_pack64(a2, a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<uint8_t *>(a7), g4_arg_cast<int *>(a8), g4_arg_cast<int>(a9)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, unsigned int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, uint8_t *>::value && g4_can_pass<A9, int>::value)), int>::type = 0> inline void DES_ede3_cfb_encrypt(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { ::DES_ede3_cfb_encrypt(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<unsigned int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<uint8_t *>(a8), g4_arg_cast<int>(a9)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, uint8_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, uint32_t *>::value && g4_can_pass<A6, uint32_t *>::value && g4_can_pass<A7, uint8_t *>::value && g4_can_pass<A8, int *>::value)), int>::type = 0> inline unsigned int DES_ede3_ofb64_encrypt(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ::DES_ede3_ofb64_encrypt(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<uint8_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<uint32_t *>(a6), g4_arg_cast<uint8_t *>(a7), g4_arg_cast<int *>(a8)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline uint32_t * DES_encrypt2(A1 a1, A2 a2, A3 a3) { return ::DES_encrypt2(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3)); }
@@ -95880,7 +95886,7 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, u
 template <typename A1> inline int sub_795910(A1) { return ::sub_795910(); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_795930(A1 a1) { return ::sub_795930(g4_arg_cast<int>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_795D70(A1 a1) { return ::sub_795D70(g4_arg_cast<int>(a1)); }
-template <typename A1, typename A2, typename A3> inline int64_t sub_795DD0(A1 a1, A2 a2, A3) { return ::sub_795DD0(g4_arg_cast<int>(a1), g4_arg_cast<int64_t>(a2)); }
+template <typename A1, typename A2, typename A3> inline int64_t sub_795DD0(A1 a1, A2 a2, A3 a3) { return ::sub_795DD0(g4_arg_cast<int>(a1), (int64_t)g4_pack64(a2, a3)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_799550(A1 a1) { return ::sub_799550(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int sub_799620(A1 a1, A2 a2) { return ::sub_799620(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline bool sub_799650(A1 a1, A2 a2) { return ::sub_799650(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2)); }
@@ -96501,7 +96507,7 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, i
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, float>::value)), int>::type = 0> inline int sub_9D6E60(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_9D6E60(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<float>(a5)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint8_t>::value)), int>::type = 0> inline int sub_9D73D0(A1 a1, A2 a2) { return ::sub_9D73D0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint8_t>(a2)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, float>::value && g4_can_pass<A4, float>::value && g4_can_pass<A5, uint8_t>::value)), int>::type = 0> inline int sub_9D78D0(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_9D78D0(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<float>(a3), g4_arg_cast<float>(a4), g4_arg_cast<uint8_t>(a5)); }
-template <typename A1, typename A2, typename A3> inline void sub_9DCD00(A1 a1, A2 a2, A3) { ::sub_9DCD00(g4_arg_cast<int>(a1), g4_arg_cast<int64_t>(a2)); }
+template <typename A1, typename A2, typename A3> inline void sub_9DCD00(A1 a1, A2 a2, A3 a3) { ::sub_9DCD00(g4_arg_cast<int>(a1), (int64_t)g4_pack64(a2, a3)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_9E0890(A1 a1) { return ::sub_9E0890(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int sub_9E1580(A1 a1, A2 a2) { return ::sub_9E1580(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 inline void sub_9E6D90() { ::sub_9E6D90(g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
@@ -96916,7 +96922,7 @@ template <typename A1> inline const void ** sub_C09510(A1 a1) { return ::sub_C09
 template <typename A1> inline int sub_C096F0(A1 a1) { return ::sub_C096F0(g4_arg_cast<int>(a1), g4_arg_cast<int>(0)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7> inline int sub_C09A90(A1 a1, A2 a2, A3 a3, A4, A5, A6, A7) { return ::sub_C09A90(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0> inline size_t sub_C0D440(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_C0D440(g4_arg_cast<int *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
-template <typename A1, typename A2, typename A3> inline int sub_C10F90(A1 a1, A2 a2, A3) { return ::sub_C10F90(g4_arg_cast<int64_t>(a1), g4_arg_cast<char>(a2)); }
+template <typename A1, typename A2, typename A3> inline int sub_C10F90(A1 a1, A2 a2, A3 a3) { return ::sub_C10F90((int64_t)g4_pack64(a1, a2), g4_arg_cast<char>(a3)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value)), int>::type = 0> inline int sub_C10FE0(A1 a1) { return ::sub_C10FE0(g4_arg_cast<uint8_t *>(a1)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char>::value)), int>::type = 0> inline char sub_C114C0(A1 a1, A2 a2, A3 a3) { return ::sub_C114C0(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char>(a3)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline void sub_C11570(A1 a1, A2 a2, A3 a3) { ::sub_C11570(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
@@ -99876,7 +99882,7 @@ namespace hkVariantDataUtil {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, hkVariantDataUtil::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, hkTypeInfoRegistry::Self *>::value && g4_can_pass<A4, hkStringPtr::Self *>::value && g4_can_pass<A5, hkTypeInfo *>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline void deleteArray(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { hkVariantDataUtil::deleteArray(g4_arg_cast<hkVariantDataUtil::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<hkTypeInfoRegistry::Self *>(a3), g4_arg_cast<hkStringPtr::Self *>(a4), g4_arg_cast<hkTypeInfo *>(a5), g4_arg_cast<int>(a6)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint8_t *>::value)), int>::type = 0> inline int64_t getInt(A1 a1, A2 a2, A3 a3) { return hkVariantDataUtil::getInt(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint8_t *>(a3)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, hkVariantDataUtil::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, hkTypeInfoRegistry::Self *>::value && g4_can_pass<A4, hkClass::Self *>::value && g4_can_pass<A5, char *>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline void newArray(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { hkVariantDataUtil::newArray(g4_arg_cast<hkVariantDataUtil::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<hkTypeInfoRegistry::Self *>(a3), g4_arg_cast<hkClass::Self *>(a4), g4_arg_cast<char *>(a5), g4_arg_cast<int>(a6)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline char * setInt(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return hkVariantDataUtil::setInt(g4_arg_cast<char *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<bool *>(a3), g4_arg_cast<int64_t>(a4)); }
+  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline char * setInt(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkVariantDataUtil::setInt(g4_arg_cast<char *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<bool *>(a3), (int64_t)g4_pack64(a4, a5)); }
 }
 namespace hkVdbStreamReportUtil {
   template <typename A1, typename A2, typename A3> inline void generateReport(A1 a1, A2 a2, A3) { hkVdbStreamReportUtil::generateReport(g4_arg_cast<hkVdbStreamReportUtil::Self *>(a1), g4_arg_cast<const hkTrackerScanSnapshot::Self *>(a2)); }
@@ -100198,7 +100204,7 @@ namespace vox { namespace EmitterHandle {
 } }
 namespace vox { namespace EmitterObj {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline void Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { vox::EmitterObj::Construct(g4_arg_cast<vox::EmitterObj::Self *>(a1), g4_arg_cast<int64_t>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<vox::DriverSourceParam::Self *>(a5), g4_arg_cast<vox::DriverSourceInterface::Self *>(a6), g4_arg_cast<vox::DataObj::Self *>(0)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8> inline void Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8) { vox::EmitterObj::Construct(g4_arg_cast<vox::EmitterObj::Self *>(a1), g4_arg_cast<int64_t>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<vox::DriverSourceParam::Self *>(a5), g4_arg_cast<vox::DriverSourceInterface::Self *>(a6), g4_arg_cast<vox::DataObj::Self *>(a7)); }
+  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8> inline void Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { vox::EmitterObj::Construct(g4_arg_cast<vox::EmitterObj::Self *>(a1), (int64_t)g4_pack64(a2, a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<vox::DriverSourceParam::Self *>(a6), g4_arg_cast<vox::DriverSourceInterface::Self *>(a7), g4_arg_cast<vox::DataObj::Self *>(a8)); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, uint32_t *>::value)), int>::type = 0> inline int NeedToSendStateChangedCallback(A1 a1, A2 a2, A3 a3, A4 a4) { return vox::EmitterObj::NeedToSendStateChangedCallback(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<uint32_t *>(a4)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, vox::EmitterObj::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, char *>::value && g4_can_pass<A6, char *>::value)), int>::type = 0> inline int Serialize(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return vox::EmitterObj::Serialize(g4_arg_cast<vox::EmitterObj::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<char *>(a5), g4_arg_cast<char *>(a6)); }
 } }
@@ -100786,8 +100792,8 @@ namespace glitch { namespace collada { namespace CSceneNodeAnimatorBlenderBase {
 } } }
 namespace glitch { namespace collada { namespace CSceneNodeAnimatorSet {
   // [Step 2: glitch::collada::CSceneNodeAnimatorSet::onBindEx wired at end of header]
-  template <typename A1, typename A2, typename A3, typename A4> inline int computeAnimationNoHandlingValuesEx(A1 a1, A2 a2, A3 a3, A4) { return glitch::collada::CSceneNodeAnimatorSet::computeAnimationNoHandlingValuesEx(g4_arg_cast<int **>(a1), g4_arg_cast<int64_t>(a2), g4_arg_cast<uint32_t *>(a3)); }
-  template <typename A1, typename A2, typename A3, typename A4> inline volatile int32_t * computeAnimationValuesEx(A1 a1, A2 a2, A3 a3, A4) { return glitch::collada::CSceneNodeAnimatorSet::computeAnimationValuesEx(g4_arg_cast<int **>(a1), g4_arg_cast<int64_t>(a2), g4_arg_cast<uint32_t *>(a3)); }
+  template <typename A1, typename A2, typename A3, typename A4> inline int computeAnimationNoHandlingValuesEx(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::collada::CSceneNodeAnimatorSet::computeAnimationNoHandlingValuesEx(g4_arg_cast<int **>(a1), (int64_t)g4_pack64(a2, a3), g4_arg_cast<uint32_t *>(a4)); }
+  template <typename A1, typename A2, typename A3, typename A4> inline volatile int32_t * computeAnimationValuesEx(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::collada::CSceneNodeAnimatorSet::computeAnimationValuesEx(g4_arg_cast<int **>(a1), (int64_t)g4_pack64(a2, a3), g4_arg_cast<uint32_t *>(a4)); }
 } } }
 namespace glitch { namespace collada { namespace CSceneNodeAnimatorSnapShot {
   int prepareForCapture(glitch::collada::CSceneNodeAnimatorSnapShot::Self *self);

@@ -25,6 +25,10 @@ KEEP = {
     0x16F6F80: (10, [4, 5, 6, 7, 8]), 0x11B08F0: (5, [1, 2]), 0x134EB60: (5, [3, 4]),
     0x13679F0: (4, [0, 1, 3]), 0x1281C10: (4, [0, 1, 3]),
     0x1908070: (1, [None, None, 0]), 0x1A2F570: (4, [2, 3]),
+    0x1482E30: (11, list(range(1, 11))), 0x1A5CA10: (4, [0, 1, 3]),
+    0x10D1FB0: (3, [2]), 0x12847D0: (6, [2, 3, 4, 5]),
+    0x1AB54D0: (8, [4, 5, 6, 7]), 0x1B08C30: (7, [2, 3, 4, 5, 6]), 0x1B09C00: (7, [2, 3, 4, 5, 6]),
+    0x1AB7C30: (10, [4, 5, 6, 7, 8, 9]), 0x1AB6390: (10, [4, 5, 6, 7, 8, 9]), 0x1244E20: (4, [2, 3]),
 }
 # Global functions (reached by symbol or through a pointer, so plain cdecl) whose definition starts
 # with registers Hex-Rays mistook for parameters: va -> (parameters in the definition, how many to drop).
@@ -137,6 +141,50 @@ def drop_phantoms(t):
     return re.sub(r"(?m)^((?!#|extern|//)\w[^\n;=]*?\bg4r_([0-9a-f]+))\((.*)\)(;|\r?\n\{\r?\n)", fix, t)
 
 
+def call_args(t, i):
+    """(arguments, end) of the call whose "(" is at t[i]."""
+    d, start, out = 0, i + 1, []
+    for j in range(i, len(t)):
+        d += (t[j] in "([{") - (t[j] in ")]}")
+        if d == 0 or (d == 1 and t[j] == ","):
+            out.append(t[start:j].strip())
+            start = j + 1
+        if d == 0:
+            return out, j + 1
+    raise ValueError("unbalanced call")
+
+
+def keep_calls(t):
+    """Drop the register arguments of KEEP callees at calls no thunk covers: a file that calls one
+    function with several argument counts declares it (*)(), and vectors do not fit a word thunk."""
+    macros = {}
+    for m in re.finditer(r"(?m)^#define G4C_([0-9a-f]+) \(\((.*?)\(\*\)\((.*)\)\)(\(\(void \*\)\w+\)|g4r_fn\(0x\w+\))\)\r?$", t):
+        if int(m.group(1), 16) in KEEP and not re.search("g4fix_|g4pad_", m.group(4)):
+            macros[m.group(1)] = m
+    made, out, pos = {}, [], 0
+    for m in re.finditer(r"\bG4C_([0-9a-f]+)(?=\()", t):
+        if m.group(1) not in macros or m.start() < pos:
+            continue
+        argc, keep = KEEP[int(m.group(1), 16)]
+        a, end = call_args(t, m.end())
+        # 0x10D1FB0 is also called with its caller's whole frame appended
+        if len(a) != argc and not (m.group(1) == "10d1fb0" and len(a) > argc):
+            continue
+        d = macros[m.group(1)]
+        p = split(d.group(3))
+        p = ["uint32_t" if k is None else p[k] for k in keep] if len(p) == argc else ["uint32_t"] * len(keep)
+        cast = "" if len(split(d.group(3))) == argc else "(uint32_t)"
+        made[m.group(1)] = "#define G4K_%s ((%s(*)(%s))%s)\n" % (m.group(1), d.group(2), ", ".join(p), d.group(4))
+        out.append(t[pos:m.start()] + "G4K_%s(%s)" % (m.group(1), ", ".join("0" if k is None else cast + "(%s)" % a[k] if cast else a[k] for k in keep)))
+        pos = end
+    t = "".join(out) + t[pos:]
+    for va, line in made.items():
+        d = re.search(r"(?m)^#define G4C_%s .*\n" % va, t)
+        if line not in t:
+            t = t[:d.end()] + line + t[d.end():]
+    return t
+
+
 def main():
     lib, reloc, files = sys.argv[1], sys.argv[2], sys.argv[3:]
     llvm = os.environ["G4_LLVM_BIN"]
@@ -179,6 +227,8 @@ def main():
             call = shape(re.search(r"\(\*\)\((.*)\)$", m.group(4)[:-1]).group(1))
             argc, keep = KEEP.get(va, (0, None))
             args = adapt(call, real, keep if argc == len(call) else None) if real else None
+            if args is not None and keep and any(c not in CTYPE for c in call + real):
+                args = None
             if args is None:
                 return pre + m.group(1) + tgt
             nfix[0] += 1
@@ -188,6 +238,7 @@ def main():
                 ", ".join(CTYPE[c] for c in real), tgt, args)
             return pre + m.group(1) + "((void *)%s)" % th
         t2 = re.sub(r"(?m)^(#define G4[CV]_((?:([0-9a-f]+))(?:_\d+)?) \(?((?:\(.*\(\*\)\(.*\)\))?))(\(\(void \*\)\w+\)|g4r_fn\(0x\w+\))(?=\)?\r?$)", line, t)
+        t2 = keep_calls(t2)
         if t2 != open(f, encoding="utf-8", newline="").read():
             open(f, "w", encoding="utf-8", newline="").write(t2)
         print("%s: %d calls adapted, %d linked to a regenerated body" % (os.path.basename(f), *nfix))
@@ -201,6 +252,9 @@ def selftest():
     assert adapt([W, W], [D]) is None and adapt([W, W, W], [W, W]) is None
     assert adapt(["B16", W, W], [W, W]) == "a1, a2" and adapt(["B16", W], ["V", W]) is None
     assert adapt([W, W], [W, W, W], [None, 0, 1]) == "0, a0, a1"
+    t = "#define G4C_11b08f0 ((int32_t (*)())((void *)g4rx_11b08f0))\nx = G4C_11b08f0((int)&g, f(a, 1), n, v4, v5);\ny = G4C_11b08f0(a, n);\n"
+    r = keep_calls(t)
+    assert "x = G4K_11b08f0((uint32_t)(f(a, 1)), (uint32_t)(n));" in r and "y = G4C_11b08f0(a, n);" in r and keep_calls(r) == r
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@ void g4r_19f3640(void);
 // Function: PKCS7_free  (binary VA: 0x19c85e0)
 // Original: PKCS7_free
 // ----------------------------------------------------------------------------
-int PKCS7_free(char a1)
+int PKCS7_free(int a1)
 {
   return ASN1_item_free(a1, PKCS7_it);
 }
@@ -65,7 +65,7 @@ int PKCS7_SIGNED_new()
 // Function: PKCS7_SIGNED_free  (binary VA: 0x19c8730)
 // Original: PKCS7_SIGNED_free
 // ----------------------------------------------------------------------------
-int PKCS7_SIGNED_free(char a1)
+int PKCS7_SIGNED_free(int a1)
 {
   return ASN1_item_free(a1, PKCS7_SIGNED_it);
 }
@@ -101,7 +101,7 @@ int PKCS7_SIGNER_INFO_new()
 // Function: PKCS7_SIGNER_INFO_free  (binary VA: 0x19c8810)
 // Original: PKCS7_SIGNER_INFO_free
 // ----------------------------------------------------------------------------
-int PKCS7_SIGNER_INFO_free(char a1)
+int PKCS7_SIGNER_INFO_free(int a1)
 {
   return ASN1_item_free(a1, PKCS7_SIGNER_INFO_it);
 }
@@ -137,7 +137,7 @@ int PKCS7_ISSUER_AND_SERIAL_new()
 // Function: PKCS7_ISSUER_AND_SERIAL_free  (binary VA: 0x19c88f0)
 // Original: PKCS7_ISSUER_AND_SERIAL_free
 // ----------------------------------------------------------------------------
-int PKCS7_ISSUER_AND_SERIAL_free(char a1)
+int PKCS7_ISSUER_AND_SERIAL_free(int a1)
 {
   return ASN1_item_free(a1, PKCS7_ISSUER_AND_SERIAL_it);
 }
@@ -173,7 +173,7 @@ int PKCS7_ENVELOPE_new()
 // Function: PKCS7_ENVELOPE_free  (binary VA: 0x19c89d0)
 // Original: PKCS7_ENVELOPE_free
 // ----------------------------------------------------------------------------
-int PKCS7_ENVELOPE_free(char a1)
+int PKCS7_ENVELOPE_free(int a1)
 {
   return ASN1_item_free(a1, PKCS7_ENVELOPE_it);
 }
@@ -209,7 +209,7 @@ int PKCS7_RECIP_INFO_new()
 // Function: PKCS7_RECIP_INFO_free  (binary VA: 0x19c8ab0)
 // Original: PKCS7_RECIP_INFO_free
 // ----------------------------------------------------------------------------
-int PKCS7_RECIP_INFO_free(char a1)
+int PKCS7_RECIP_INFO_free(int a1)
 {
   return ASN1_item_free(a1, PKCS7_RECIP_INFO_it);
 }
@@ -245,7 +245,7 @@ int PKCS7_ENC_CONTENT_new()
 // Function: PKCS7_ENC_CONTENT_free  (binary VA: 0x19c8b90)
 // Original: PKCS7_ENC_CONTENT_free
 // ----------------------------------------------------------------------------
-int PKCS7_ENC_CONTENT_free(char a1)
+int PKCS7_ENC_CONTENT_free(int a1)
 {
   return ASN1_item_free(a1, PKCS7_ENC_CONTENT_it);
 }
@@ -281,7 +281,7 @@ int PKCS7_SIGN_ENVELOPE_new()
 // Function: PKCS7_SIGN_ENVELOPE_free  (binary VA: 0x19c8c70)
 // Original: PKCS7_SIGN_ENVELOPE_free
 // ----------------------------------------------------------------------------
-int PKCS7_SIGN_ENVELOPE_free(char a1)
+int PKCS7_SIGN_ENVELOPE_free(int a1)
 {
   return ASN1_item_free(a1, PKCS7_SIGN_ENVELOPE_it);
 }
@@ -317,7 +317,7 @@ int PKCS7_ENCRYPT_new()
 // Function: PKCS7_ENCRYPT_free  (binary VA: 0x19c8d50)
 // Original: PKCS7_ENCRYPT_free
 // ----------------------------------------------------------------------------
-int PKCS7_ENCRYPT_free(char a1)
+int PKCS7_ENCRYPT_free(int a1)
 {
   return ASN1_item_free(a1, PKCS7_ENCRYPT_it);
 }
@@ -353,7 +353,7 @@ int PKCS7_DIGEST_new()
 // Function: PKCS7_DIGEST_free  (binary VA: 0x19c8e30)
 // Original: PKCS7_DIGEST_free
 // ----------------------------------------------------------------------------
-int PKCS7_DIGEST_free(char a1)
+int PKCS7_DIGEST_free(int a1)
 {
   return ASN1_item_free(a1, PKCS7_DIGEST_it);
 }
@@ -5939,7 +5939,7 @@ LABEL_7:
   }
   CRYPTO_lock(10, 11, (int)(uintptr_t)(&unk_1B15112), 0);
   X509_free(v6);
-  sk_pop_free(v10, (void (*)(uint32_t))((int (*)(char))X509_free));
+  sk_pop_free(v10, (void (*)(uint32_t))((int (*)(int))X509_free));
   return nullptr;
 }
 
@@ -7770,7 +7770,7 @@ int X509_STORE_CTX_cleanup(int a1)
   }
   if ( *(uint32_t *)(a1 + 84) != 0 )
   {
-    sk_pop_free(*(void ***)(a1 + 84), (void (*)(uint32_t))((int (*)(char))X509_free));
+    sk_pop_free(*(void ***)(a1 + 84), (void (*)(uint32_t))((int (*)(int))X509_free));
     *(uint32_t *)(a1 + 84) = 0;
   }
   result = CRYPTO_free_ex_data(5, a1, a1 + 128);
@@ -12919,7 +12919,7 @@ int ASN1_TIME_new()
 // Function: ASN1_TIME_free  (binary VA: 0x19f3380)
 // Original: ASN1_TIME_free
 // ----------------------------------------------------------------------------
-int ASN1_TIME_free(char a1)
+int ASN1_TIME_free(int a1)
 {
   return ASN1_item_free(a1, ASN1_TIME_it);
 }

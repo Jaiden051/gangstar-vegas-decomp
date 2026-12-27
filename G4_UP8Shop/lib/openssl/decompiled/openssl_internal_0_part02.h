@@ -114,11 +114,11 @@
 // [0x198c380] (36 bytes) DISPLAYTEXT_new
 // int DISPLAYTEXT_new();
 // [0x198c3b0] (44 bytes) DISPLAYTEXT_free
-// int DISPLAYTEXT_free(char a1);
+// int DISPLAYTEXT_free(int a1);
 // [0x198c460] (36 bytes) DIRECTORYSTRING_new
 // int DIRECTORYSTRING_new();
 // [0x198c490] (44 bytes) DIRECTORYSTRING_free
-// int DIRECTORYSTRING_free(char a1);
+// int DIRECTORYSTRING_free(int a1);
 // [0x198c5c0] (17 bytes) asn1_get_choice_selector
 // int asn1_get_choice_selector(uint32_t *a1, int a2);
 // [0x198c5e0] (22 bytes) asn1_set_choice_selector
@@ -508,19 +508,19 @@
 // [0x199e900] (36 bytes) X9_62_PENTANOMIAL_new
 // int X9_62_PENTANOMIAL_new();
 // [0x199e930] (44 bytes) X9_62_PENTANOMIAL_free
-// int X9_62_PENTANOMIAL_free(char a1);
+// int X9_62_PENTANOMIAL_free(int a1);
 // [0x199e960] (36 bytes) X9_62_CHARACTERISTIC_TWO_new
 // int X9_62_CHARACTERISTIC_TWO_new();
 // [0x199e990] (44 bytes) X9_62_CHARACTERISTIC_TWO_free
-// int X9_62_CHARACTERISTIC_TWO_free(char a1);
+// int X9_62_CHARACTERISTIC_TWO_free(int a1);
 // [0x199e9c0] (36 bytes) ECPARAMETERS_new
 // int ECPARAMETERS_new();
 // [0x199e9f0] (44 bytes) ECPARAMETERS_free
-// int ECPARAMETERS_free(char a1);
+// int ECPARAMETERS_free(int a1);
 // [0x199eaa0] (36 bytes) ECPKPARAMETERS_new
 // int ECPKPARAMETERS_new();
 // [0x199ead0] (44 bytes) ECPKPARAMETERS_free
-// int ECPKPARAMETERS_free(char a1);
+// int ECPKPARAMETERS_free(int a1);
 // [0x199eb00] (3501 bytes) sub_199EB00
 // uint32_t *sub_199EB00(int a1, int a2);
 // [0x19a0440] (330 bytes) o2i_ECPublicKey

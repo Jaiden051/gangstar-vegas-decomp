@@ -2535,7 +2535,7 @@ int gameswf::MovieDefImpl::addBitmapCharacter(gameswf::MovieDefImpl::Self *a1, i
 // Function: gameswf::MovieDefImpl::addSoundSample  (binary VA: 0x10add30)
 // Original: gameswf::MovieDefImpl::addSoundSample
 // ----------------------------------------------------------------------------
-int gameswf::MovieDefImpl::addSoundSample(gameswf::MovieDefImpl::Self *self, char a2, gameswf::SoundSample::Self *a3)
+int gameswf::MovieDefImpl::addSoundSample(gameswf::MovieDefImpl::Self *self, int a2, gameswf::SoundSample::Self *a3)
 {
   int result;
   int v4[4];

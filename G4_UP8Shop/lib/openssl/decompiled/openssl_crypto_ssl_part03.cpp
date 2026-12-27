@@ -2,6 +2,9 @@
 #include "openssl_crypto_ssl_part03.h"
 
 
+
+
+
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_19c1740(void);
 
@@ -7238,7 +7241,7 @@ int OCSP_SIGNATURE_new()
 // Function: OCSP_SIGNATURE_free  (binary VA: 0x19c2fb0)
 // Original: OCSP_SIGNATURE_free
 // ----------------------------------------------------------------------------
-int OCSP_SIGNATURE_free(char a1)
+int OCSP_SIGNATURE_free(int a1)
 {
   return ASN1_item_free(a1, OCSP_SIGNATURE_it);
 }
@@ -7274,7 +7277,7 @@ int OCSP_CERTID_new()
 // Function: OCSP_CERTID_free  (binary VA: 0x19c3090)
 // Original: OCSP_CERTID_free
 // ----------------------------------------------------------------------------
-int OCSP_CERTID_free(char a1)
+int OCSP_CERTID_free(int a1)
 {
   return ASN1_item_free(a1, OCSP_CERTID_it);
 }
@@ -7310,7 +7313,7 @@ int OCSP_ONEREQ_new()
 // Function: OCSP_ONEREQ_free  (binary VA: 0x19c3170)
 // Original: OCSP_ONEREQ_free
 // ----------------------------------------------------------------------------
-int OCSP_ONEREQ_free(char a1)
+int OCSP_ONEREQ_free(int a1)
 {
   return ASN1_item_free(a1, OCSP_ONEREQ_it);
 }
@@ -7346,7 +7349,7 @@ int OCSP_REQINFO_new()
 // Function: OCSP_REQINFO_free  (binary VA: 0x19c3250)
 // Original: OCSP_REQINFO_free
 // ----------------------------------------------------------------------------
-int OCSP_REQINFO_free(char a1)
+int OCSP_REQINFO_free(int a1)
 {
   return ASN1_item_free(a1, OCSP_REQINFO_it);
 }
@@ -7382,7 +7385,7 @@ int OCSP_REQUEST_new()
 // Function: OCSP_REQUEST_free  (binary VA: 0x19c3330)
 // Original: OCSP_REQUEST_free
 // ----------------------------------------------------------------------------
-int OCSP_REQUEST_free(char a1)
+int OCSP_REQUEST_free(int a1)
 {
   return ASN1_item_free(a1, OCSP_REQUEST_it);
 }
@@ -7418,7 +7421,7 @@ int OCSP_RESPBYTES_new()
 // Function: OCSP_RESPBYTES_free  (binary VA: 0x19c3410)
 // Original: OCSP_RESPBYTES_free
 // ----------------------------------------------------------------------------
-int OCSP_RESPBYTES_free(char a1)
+int OCSP_RESPBYTES_free(int a1)
 {
   return ASN1_item_free(a1, OCSP_RESPBYTES_it);
 }
@@ -7454,7 +7457,7 @@ int OCSP_RESPONSE_new()
 // Function: OCSP_RESPONSE_free  (binary VA: 0x19c34f0)
 // Original: OCSP_RESPONSE_free
 // ----------------------------------------------------------------------------
-int OCSP_RESPONSE_free(char a1)
+int OCSP_RESPONSE_free(int a1)
 {
   return ASN1_item_free(a1, OCSP_RESPONSE_it);
 }
@@ -7490,7 +7493,7 @@ int OCSP_RESPID_new()
 // Function: OCSP_RESPID_free  (binary VA: 0x19c35d0)
 // Original: OCSP_RESPID_free
 // ----------------------------------------------------------------------------
-int OCSP_RESPID_free(char a1)
+int OCSP_RESPID_free(int a1)
 {
   return ASN1_item_free(a1, OCSP_RESPID_it);
 }
@@ -7526,7 +7529,7 @@ int OCSP_REVOKEDINFO_new()
 // Function: OCSP_REVOKEDINFO_free  (binary VA: 0x19c36b0)
 // Original: OCSP_REVOKEDINFO_free
 // ----------------------------------------------------------------------------
-int OCSP_REVOKEDINFO_free(char a1)
+int OCSP_REVOKEDINFO_free(int a1)
 {
   return ASN1_item_free(a1, OCSP_REVOKEDINFO_it);
 }
@@ -7562,7 +7565,7 @@ int OCSP_CERTSTATUS_new()
 // Function: OCSP_CERTSTATUS_free  (binary VA: 0x19c3790)
 // Original: OCSP_CERTSTATUS_free
 // ----------------------------------------------------------------------------
-int OCSP_CERTSTATUS_free(char a1)
+int OCSP_CERTSTATUS_free(int a1)
 {
   return ASN1_item_free(a1, OCSP_CERTSTATUS_it);
 }
@@ -7598,7 +7601,7 @@ int OCSP_SINGLERESP_new()
 // Function: OCSP_SINGLERESP_free  (binary VA: 0x19c3870)
 // Original: OCSP_SINGLERESP_free
 // ----------------------------------------------------------------------------
-int OCSP_SINGLERESP_free(char a1)
+int OCSP_SINGLERESP_free(int a1)
 {
   return ASN1_item_free(a1, OCSP_SINGLERESP_it);
 }
@@ -7634,7 +7637,7 @@ int OCSP_RESPDATA_new()
 // Function: OCSP_RESPDATA_free  (binary VA: 0x19c3950)
 // Original: OCSP_RESPDATA_free
 // ----------------------------------------------------------------------------
-int OCSP_RESPDATA_free(char a1)
+int OCSP_RESPDATA_free(int a1)
 {
   return ASN1_item_free(a1, OCSP_RESPDATA_it);
 }
@@ -7670,7 +7673,7 @@ int OCSP_BASICRESP_new()
 // Function: OCSP_BASICRESP_free  (binary VA: 0x19c3a30)
 // Original: OCSP_BASICRESP_free
 // ----------------------------------------------------------------------------
-int OCSP_BASICRESP_free(char a1)
+int OCSP_BASICRESP_free(int a1)
 {
   return ASN1_item_free(a1, OCSP_BASICRESP_it);
 }
@@ -7706,7 +7709,7 @@ int OCSP_CRLID_new()
 // Function: OCSP_CRLID_free  (binary VA: 0x19c3b10)
 // Original: OCSP_CRLID_free
 // ----------------------------------------------------------------------------
-int OCSP_CRLID_free(char a1)
+int OCSP_CRLID_free(int a1)
 {
   return ASN1_item_free(a1, OCSP_CRLID_it);
 }
@@ -7742,7 +7745,7 @@ int OCSP_SERVICELOC_new()
 // Function: OCSP_SERVICELOC_free  (binary VA: 0x19c3bf0)
 // Original: OCSP_SERVICELOC_free
 // ----------------------------------------------------------------------------
-int OCSP_SERVICELOC_free(char a1)
+int OCSP_SERVICELOC_free(int a1)
 {
   return ASN1_item_free(a1, OCSP_SERVICELOC_it);
 }
