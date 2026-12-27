@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpInertia.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1828180(void);
+extern "C" void g4r_1828540(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpInertiaTensorComputer::setMassProperties  (binary VA: 0x1826760)
 // Original: hkpInertiaTensorComputer::setMassProperties
@@ -109,128 +113,7 @@ int hkpInertiaTensorComputer::clipInertia(hkpInertiaTensorComputer::Self *self, 
 // ----------------------------------------------------------------------------
 int hkpInertiaTensorComputer::computeShapeVolumeMassProperties(hkpInertiaTensorComputer::Self *self, const hkcdShape::Self *a2, int32_t *a3)
 {
-  int result; // xmm0_4
-  int32_t v4; // xmm1_4
-  int32_t v5;
-  typedef float _g4_t_v6;
-  typedef float _g4_t_v7[4];
-  typedef __m128 _g4_t_v8;
-  typedef int32_t _g4_t_v9;
-  typedef int32_t _g4_t_v10;
-  typedef int32_t _g4_t_v11;
-  typedef int32_t _g4_t_v12;
-  typedef int32_t _g4_t_v13;
-  typedef int32_t _g4_t_v14;
-  typedef int32_t _g4_t_v15;
-  typedef int32_t _g4_t_v16;
-  typedef int32_t _g4_t_v17;
-  typedef int32_t _g4_t_v18;
-  typedef int32_t _g4_t_v19;
-  typedef int32_t _g4_t_v20;
-  typedef int32_t _g4_t_v21;
-  typedef int32_t _g4_t_v22;
-  typedef int32_t _g4_t_v23;
-  typedef int32_t _g4_t_v24;
-  typedef float _g4_t_v25[20];
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v7)) > _g4_s1 ? (16u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v8)) > _g4_s2 ? (32u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v9)) > _g4_s3 ? (48u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (52u + sizeof(_g4_t_v10)) > _g4_s4 ? (52u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_v11)) > _g4_s5 ? (56u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (60u + sizeof(_g4_t_v12)) > _g4_s6 ? (60u + sizeof(_g4_t_v12)) : _g4_s6,
-    _g4_s8 = (64u + sizeof(_g4_t_v13)) > _g4_s7 ? (64u + sizeof(_g4_t_v13)) : _g4_s7,
-    _g4_s9 = (68u + sizeof(_g4_t_v14)) > _g4_s8 ? (68u + sizeof(_g4_t_v14)) : _g4_s8,
-    _g4_s10 = (72u + sizeof(_g4_t_v15)) > _g4_s9 ? (72u + sizeof(_g4_t_v15)) : _g4_s9,
-    _g4_s11 = (76u + sizeof(_g4_t_v16)) > _g4_s10 ? (76u + sizeof(_g4_t_v16)) : _g4_s10,
-    _g4_s12 = (80u + sizeof(_g4_t_v17)) > _g4_s11 ? (80u + sizeof(_g4_t_v17)) : _g4_s11,
-    _g4_s13 = (84u + sizeof(_g4_t_v18)) > _g4_s12 ? (84u + sizeof(_g4_t_v18)) : _g4_s12,
-    _g4_s14 = (88u + sizeof(_g4_t_v19)) > _g4_s13 ? (88u + sizeof(_g4_t_v19)) : _g4_s13,
-    _g4_s15 = (92u + sizeof(_g4_t_v20)) > _g4_s14 ? (92u + sizeof(_g4_t_v20)) : _g4_s14,
-    _g4_s16 = (96u + sizeof(_g4_t_v21)) > _g4_s15 ? (96u + sizeof(_g4_t_v21)) : _g4_s15,
-    _g4_s17 = (100u + sizeof(_g4_t_v22)) > _g4_s16 ? (100u + sizeof(_g4_t_v22)) : _g4_s16,
-    _g4_s18 = (104u + sizeof(_g4_t_v23)) > _g4_s17 ? (104u + sizeof(_g4_t_v23)) : _g4_s17,
-    _g4_s19 = (108u + sizeof(_g4_t_v24)) > _g4_s18 ? (108u + sizeof(_g4_t_v24)) : _g4_s18,
-    _g4_s20 = (112u + sizeof(_g4_t_v25)) > _g4_s19 ? (112u + sizeof(_g4_t_v25)) : _g4_s19
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s20];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 48u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 52u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 56u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 60u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 64u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 68u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 72u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 76u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 80u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 84u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 88u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 92u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 96u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 100u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 104u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 108u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 112u);
-
-g4_m128_lane<uint64_t>(v8, 0) = 0;
-  v9 = 0;
-  v10 = 0;
-  v11 = 0;
-  v25[0] = 1.0;
-  v12 = 0;
-  v13 = 0;
-  memset(&v25[1], 0, 16);
-  v14 = 0;
-  v15 = 0;
-  v16 = 0;
-  v17 = 0;
-  v18 = 0;
-  v19 = 0;
-  v20 = 0;
-  v21 = 0;
-  v22 = 0;
-  v23 = 0;
-  v24 = 0;
-  v25[5] = 1.0;
-  memset(&v25[6], 0, 16);
-  v25[10] = 1.0;
-  memset(&v25[11], 0, 20);
-  sub_1826A80((__m128 *)self, v25, 0.0, &v8);
-  result =g4_m128_lane<int32_t>(v8, 0);
-  if (g4_m128_lane<float>(v8, 0) != 0.0
-    || (sub_1826A80((__m128 *)self, v25, 0.01f, &v8), result =g4_m128_lane<int32_t>(v8, 0),g4_m128_lane<float>(v8, 0) != 0.0) )
-  {
-    v7[0] = *(float *)&a2 / *(float *)&result;
-    v6 = (float)(*(float *)&a2 / *(float *)&result) *g4_m128_lane<float>(v8, 1);
-    hkMatrix3f::mul((float *)&v13, v7);
-    v4 =g4_m128_lane<int32_t>(v8, 0);
-    a3[4] = v9;
-    *a3 = v4;
-    v5 = v10;
-    *((float *)a3 + 1) = v6;
-    a3[5] = v5;
-    a3[6] = v11;
-    a3[7] = v12;
-    a3[8] = v13;
-    a3[9] = v14;
-    a3[10] = v15;
-    a3[11] = v16;
-    a3[12] = v17;
-    a3[13] = v18;
-    a3[14] = v19;
-    a3[15] = v20;
-    a3[16] = v21;
-    a3[17] = v22;
-    a3[18] = v23;
-    a3[19] = v24;
-    *(float *)&result = v6;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1828180)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -347,106 +230,7 @@ int hkpInertiaTensorComputer::setShapeVolumeMassProperties(hkpInertiaTensorCompu
 // ----------------------------------------------------------------------------
 int hkpInertiaTensorComputer::optimizeInertiasOfConstraintTree(hkpInertiaTensorComputer::Self *self, int a2, hkpRigidBody::Self *a3, hkpRigidBody::Self *a4)
 {
-  hkLifoAllocator::Self **v4;
-  int v5;
-  hkLifoAllocator::Self *v6;
-  signed int v7;
-  int result;
-  hkLifoAllocator::Self *v9;
-  signed int v10;
-  char *v11;
-  hkpInertiaTensorComputer::Self *v12;
-  int v13;
-  int v14;
-  typedef hkLifoAllocator::Self **_g4_t_address;
-  typedef float _g4_t_v16;
-  typedef float _g4_t_v17[4];
-  typedef char *_g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef signed int _g4_t_v20;
-  typedef char *_g4_t_v21;
-  typedef int _g4_t_v22;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_address)) > _g4_s0 ? (8u + sizeof(_g4_t_address)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v16)) > _g4_s1 ? (12u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v17)) > _g4_s2 ? (16u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v18)) > _g4_s3 ? (32u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v19)) > _g4_s4 ? (36u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v20)) > _g4_s5 ? (40u + sizeof(_g4_t_v20)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v21)) > _g4_s6 ? (44u + sizeof(_g4_t_v21)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v22)) > _g4_s7 ? (48u + sizeof(_g4_t_v22)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_address &address = *reinterpret_cast<_g4_t_address *>(_g4_sf + 8u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 16u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 32u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 36u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 40u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 44u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 48u);
-
-  v18 = nullptr;
-  v19 = 0;
-  v20 = 0x80000000;
-  v22 = a2;
-  if ( a2 != 0 )
-  {
-    address = (hkLifoAllocator::Self **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-    v9 = *address;
-    v10 = (4 * a2 + 127) & 0xFFFFFF80;
-    v11 = *((char **)*address + 3);
-    if ( v10 <= (int32_t)(*((uint32_t *)*address + 2)) && (unsigned int)(uintptr_t)(&v11[v10]) <= *((uint32_t *)v9 + 4) )
-      *((uint32_t *)v9 + 3) = (uint32_t)(uintptr_t)(&v11[v10]);
-    else
-      v11 = (char *)hkLifoAllocator::allocateFromNewSlab(v9, (4 * a2 + 127) & 0xFFFFFF80);
-    v18 = v11;
-    v20 = a2 | 0x80000000;
-    v21 = v11;
-    if ( a2 > 0 )
-    {
-      v12 = self;
-      v13 = v19;
-      while ( 1 )
-      {
-        v14 = *(uint32_t *)v12;
-        v12 = (hkpInertiaTensorComputer::Self *)((char *)v12 + 4);
-        *(uint32_t *)&v11[4 * v13] = v14;
-        v13 = ++v19;
-        if ( v12 == (hkpInertiaTensorComputer::Self *)((char *)self + 4 * a2) )
-          break;
-        v11 = v18;
-      }
-    }
-    v4 = address;
-  }
-  else
-  {
-    v20 = 0x80000000;
-    v21 = nullptr;
-    v4 = (hkLifoAllocator::Self **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-  }
-  LODWORD(v17[0]) = (uint32_t)(uintptr_t)(a4);
-  sub_1826470(&v16, (int *)&v18, a3, v17);
-  v5 = 0;
-  if ( v18 != v21 )
-    v5 = v19;
-  v19 = v5;
-  v6 = *v4;
-  v7 = (4 * v22 + 127) & 0xFFFFFF80;
-  if ( v7 > (int32_t)(*((uint32_t *)*v4 + 2)) || *((char **)v6 + 3) != &v21[v7] || v21 == *((char **)v6 + 5) )
-    hkLifoAllocator::slowBlockFree(v6, v21, (4 * v22 + 127) & 0xFFFFFF80);
-  else
-    *((uint32_t *)v6 + 3) = (uint32_t)(uintptr_t)(v21);
-  result = v20;
-  v19 = 0;
-  if ( v20 >= 0 )
-    return (*(int (**)(uint32_t *, char *, int))(hkContainerHeapAllocator::s_alloc + 20))(
-             (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-             v18,
-             4 * v20);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1828540)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 

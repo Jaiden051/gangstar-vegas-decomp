@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpRotatio.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_171db00(void);
+extern "C" void g4r_171dc80(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpRotationalConstraintData::Atoms::staticClass  (binary VA: 0x1713570)
 // Original: hkpRotationalConstraintData::Atoms::staticClass
@@ -100,37 +104,7 @@ void hkpRotationalConstraintData::Destroy_ea171daa0(hkpRotationalConstraintData:
 // ----------------------------------------------------------------------------
 void hkpRotationalConstraintData::Construct(hkpRotationalConstraintData::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209D528);
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 2) = 0;
-  *((uint16_t *)self + 8) = 4;
-  *((uint16_t *)self + 64) = 13;
-  *((uint32_t *)self + 9) = 0;
-  *((uint32_t *)self + 10) = 0;
-  *((uint32_t *)self + 11) = 0;
-  *((uint32_t *)self + 12) = 0;
-  *((uint32_t *)self + 8) = 1065353216;
-  *((uint32_t *)self + 13) = 1065353216;
-  *((uint32_t *)self + 14) = 0;
-  *((uint32_t *)self + 20) = 1065353216;
-  *((uint32_t *)self + 21) = 0;
-  *((uint32_t *)self + 22) = 0;
-  *((uint32_t *)self + 23) = 0;
-  *((uint32_t *)self + 24) = 0;
-  *((uint32_t *)self + 25) = 1065353216;
-  *((uint32_t *)self + 15) = 0;
-  *((uint32_t *)self + 26) = 0;
-  *((uint32_t *)self + 16) = 0;
-  *((uint32_t *)self + 17) = 0;
-  *((uint32_t *)self + 18) = 1065353216;
-  *((uint32_t *)self + 19) = 0;
-  *((uint32_t *)self + 27) = 0;
-  *((uint32_t *)self + 28) = 0;
-  *((uint32_t *)self + 29) = 0;
-  *((uint32_t *)self + 30) = 1065353216;
-  *((uint32_t *)self + 31) = 0;
-  *((uint8_t *)self + 130) = 0;
-  *((uint8_t *)self + 131) = 3;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_171db00)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -149,19 +123,7 @@ hkRotationf::Self * hkpRotationalConstraintData::setInWorldSpace(hkpRotationalCo
 // ----------------------------------------------------------------------------
 hkRotationf::Self * hkpRotationalConstraintData::setInBodySpace(hkpRotationalConstraintData::Self *self, const hkQuaternionf::Self *a2)
 {
-  *((uint32_t *)self + 8) = 1065353216;
-  *((uint32_t *)self + 9) = 0;
-  *((uint32_t *)self + 10) = 0;
-  *((uint32_t *)self + 11) = 0;
-  *((uint32_t *)self + 12) = 0;
-  *((uint32_t *)self + 13) = 1065353216;
-  *((uint32_t *)self + 14) = 0;
-  *((uint32_t *)self + 15) = 0;
-  *((uint32_t *)self + 16) = 0;
-  *((uint32_t *)self + 17) = 0;
-  *((uint32_t *)self + 18) = 1065353216;
-  *((uint32_t *)self + 19) = 0;
-  return hkRotationf::set((hkpRotationalConstraintData::Self *)((char *)self + 80), a2);
+  return (hkRotationf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_171dc80)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 

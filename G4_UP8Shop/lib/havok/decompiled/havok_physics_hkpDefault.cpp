@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpDefault.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_173f530(void);
+extern "C" void g4r_173f7a0(void);
+extern "C" void g4r_1770640(void);
+extern "C" void g4r_17706e0(void);
+
 
 
 // recovered bodies (sources/Recovered)
@@ -105,85 +111,7 @@ void hkpDefaultWorldMaintenanceMgr::Destroy_ea173f4d0(hkpDefaultWorldMaintenance
 // ----------------------------------------------------------------------------
 int hkpDefaultWorldMaintenanceMgr::performMaintenanceNoSplit(int a1, int a2, int a3)
 {
-  int *address;
-  int v4;
-  uint32_t *v5;
-  uint64_t v6; // rax
-  uint64_t v7; // rax
-  int v8;
-  uint32_t *v9;
-  float v10; // xmm2_4
-  float v11; // xmm1_4
-  float v12; // xmm0_4
-  int v13;
-  float v14; // xmm1_4
-  int v15;
-  float v16; // xmm0_4
-  int i;
-  int v18;
-  int j;
-  int v20;
-  uint32_t *v21;
-  int *v23;
-
-  address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
-  v4 = *address;
-  v23 = address;
-  v5 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v5) < *(uint32_t *)(*address + 12) )
-  {
-    *v5 = (uint32_t)(uintptr_t)("LtMaintenance");
-    v5[3] = (uint32_t)(uintptr_t)("StResetTime");
-    v6 = __rdtsc();
-    v5[1] = v6;
-    *(uint32_t *)(v4 + 4) = (uint32_t)(uintptr_t)(v5 + 4);
-  }
-  if ( *(float *)a3 >= *(float *)(a1 + 12) )
-  {
-    v10 = *(float *)(a3 + 4) - *(float *)a3;
-    v11 = *(float *)(a1 + 8);
-    *(float *)(a2 + 480) = v11;
-    v12 = *(float *)(a1 + 8);
-    v13 = *(uint32_t *)(a2 + 8);
-    *(float *)(a2 + 488) = v10;
-    *(float *)(a2 + 484) = v12 + v10;
-    *(float *)(a2 + 492) = 1.0 / v10;
-    v14 = v11 - *(float *)a3;
-    *(float *)(v13 + 20) = *(float *)(v13 + 20) + v14;
-    *(uint32_t *)(*(uint32_t *)(a2 + 8) + 24) = *(uint32_t *)(a2 + 480);
-    v15 = *(uint32_t *)(a2 + 8);
-    v16 = *(float *)(v15 + 32);
-    if ( v16 != -1.0 )
-      *(float *)(v15 + 32) = v16 + v14;
-    for ( i = 0; i < (int32_t)*(uint32_t *)(a2 + 44); ++i )
-    {
-      v18 = *(uint32_t *)(*(uint32_t *)(a2 + 40) + 4 * i);
-      for ( j = 0; j < (int32_t)*(uint32_t *)(v18 + 80); *(float *)(v20 + 316) = *(float *)(v20 + 316) + v14 )
-        v20 = *(uint32_t *)(*(uint32_t *)(v18 + 76) + 4 * j++);
-      hkpWorldAgentUtil::warpTime(v18, *(uint32_t *)(a3 + 4), *(uint32_t *)(a2 + 484), *(uint32_t *)(a2 + 112));
-    }
-    (*(void (**)(uint32_t, float))(**(uint32_t **)(a2 + 8) + 80))(*(uint32_t *)(a2 + 8), COERCE_FLOAT(LODWORD(v14)));
-    *(uint32_t *)a3 = *(uint32_t *)(a2 + 480);
-    *(uint32_t *)(a3 + 4) = *(uint32_t *)(a2 + 484);
-    *(uint32_t *)(a3 + 8) = *(uint32_t *)(a2 + 488);
-    *(uint32_t *)(a3 + 12) = *(uint32_t *)(a2 + 492);
-    v21 = *(uint32_t **)(a2 + 112);
-    v21[20] = *(uint32_t *)(a2 + 480);
-    v21[21] = *(uint32_t *)(a2 + 484);
-    v21[22] = *(uint32_t *)(a2 + 488);
-    v21[23] = *(uint32_t *)(a2 + 492);
-  }
-  LODWORD(v7) = (uint32_t)(uintptr_t)(v23);
-  v8 = *v23;
-  v9 = *(uint32_t **)(*v23 + 4);
-  if ( (unsigned int)(uintptr_t)(v9) < *(uint32_t *)(*v23 + 12) )
-  {
-    *v9 = (uint32_t)(uintptr_t)("lt");
-    v7 = __rdtsc();
-    v9[1] = v7;
-    *(uint32_t *)(v8 + 4) = (uint32_t)(uintptr_t)(v9 + 3);
-  }
-  return v7;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_173f530)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -192,102 +120,7 @@ int hkpDefaultWorldMaintenanceMgr::performMaintenanceNoSplit(int a1, int a2, int
 // ----------------------------------------------------------------------------
 int hkpDefaultWorldMaintenanceMgr::performMaintenance(int a1, hkpWorldOperationUtil::Self *a2, int a3)
 {
-  int *address;
-  int v4;
-  uint32_t *v5;
-  uint64_t v6; // rax
-  float v7; // xmm1_4
-  int v8;
-  uint32_t *v9;
-  uint64_t v10; // rax
-  float v11; // xmm0_4
-  float v12; // xmm1_4
-  float v13; // xmm2_4
-  int v14;
-  float v15; // xmm1_4
-  int v16;
-  float v17; // xmm0_4
-  int i;
-  int v19;
-  int j;
-  int v21;
-  uint32_t *v22;
-  uint64_t v23; // rax
-  int v24;
-  uint32_t *v25;
-  hkpWorld::Self *v27;
-  int *v28;
-
-  address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
-  v4 = *address;
-  v28 = address;
-  v5 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v5) < *(uint32_t *)(*address + 12) )
-  {
-    *v5 = (uint32_t)(uintptr_t)("LtMaintenance");
-    v5[3] = (uint32_t)(uintptr_t)("StSplit");
-    v6 = __rdtsc();
-    v5[1] = v6;
-    *(uint32_t *)(v4 + 4) = (uint32_t)(uintptr_t)(v5 + 4);
-  }
-  hkpWorldOperationUtil::splitSimulationIslands(a2, v27);
-  if ( *(float *)a3 >= *(float *)(a1 + 12) )
-  {
-    v7 = *(float *)a3;
-    v8 = *v28;
-    v9 = *(uint32_t **)(*v28 + 4);
-    if ( (unsigned int)(uintptr_t)(v9) < *(uint32_t *)(*v28 + 12) )
-    {
-      *v9 = (uint32_t)(uintptr_t)("StResetTime");
-      v10 = __rdtsc();
-      v9[1] = v10;
-      *(uint32_t *)(v8 + 4) = (uint32_t)(uintptr_t)(v9 + 3);
-      v7 = *(float *)a3;
-    }
-    v11 = *(float *)(a3 + 4) - v7;
-    v12 = *(float *)(a1 + 8);
-    *((float *)a2 + 120) = v12;
-    v13 = *(float *)(a1 + 8);
-    v14 = *((uint32_t *)a2 + 2);
-    *((float *)a2 + 122) = v11;
-    *((float *)a2 + 121) = v13 + v11;
-    *((float *)a2 + 123) = 1.0 / v11;
-    v15 = v12 - *(float *)a3;
-    *(float *)(v14 + 20) = *(float *)(v14 + 20) + v15;
-    *(uint32_t *)(*((uint32_t *)a2 + 2) + 24) = *((uint32_t *)a2 + 120);
-    v16 = *((uint32_t *)a2 + 2);
-    v17 = *(float *)(v16 + 32);
-    if ( __builtin_isnan(v17) || v17 != -1.0 )
-      *(float *)(v16 + 32) = v17 + v15;
-    for ( i = 0; i < (int32_t)(*((uint32_t *)a2 + 11)); ++i )
-    {
-      v19 = *(uint32_t *)(*((uint32_t *)a2 + 10) + 4 * i);
-      for ( j = 0; j < (int32_t)*(uint32_t *)(v19 + 80); *(float *)(v21 + 316) = *(float *)(v21 + 316) + v15 )
-        v21 = *(uint32_t *)(*(uint32_t *)(v19 + 76) + 4 * j++);
-      hkpWorldAgentUtil::warpTime(v19, *(uint32_t *)(a3 + 4), *((uint32_t *)a2 + 121), *((uint32_t *)a2 + 28));
-    }
-    (*(void (**)(uint32_t, float))(**((uint32_t **)a2 + 2) + 80))(*((uint32_t *)a2 + 2), COERCE_FLOAT(LODWORD(v15)));
-    *(uint32_t *)a3 = *((uint32_t *)a2 + 120);
-    *(uint32_t *)(a3 + 4) = *((uint32_t *)a2 + 121);
-    *(uint32_t *)(a3 + 8) = *((uint32_t *)a2 + 122);
-    *(uint32_t *)(a3 + 12) = *((uint32_t *)a2 + 123);
-    v22 = *((uint32_t **)a2 + 28);
-    v22[20] = *((uint32_t *)a2 + 120);
-    v22[21] = *((uint32_t *)a2 + 121);
-    v22[22] = *((uint32_t *)a2 + 122);
-    v22[23] = *((uint32_t *)a2 + 123);
-  }
-  LODWORD(v23) = (uint32_t)(uintptr_t)(v28);
-  v24 = *v28;
-  v25 = *(uint32_t **)(*v28 + 4);
-  if ( (unsigned int)(uintptr_t)(v25) < *(uint32_t *)(*v28 + 12) )
-  {
-    *v25 = (uint32_t)(uintptr_t)("lt");
-    v23 = __rdtsc();
-    v25[1] = v23;
-    *(uint32_t *)(v24 + 4) = (uint32_t)(uintptr_t)(v25 + 3);
-  }
-  return v23;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_173f7a0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -368,55 +201,7 @@ void hkpDefaultWorldMemoryWatchDog::Construct(hkpDefaultWorldMemoryWatchDog::Sel
 // ----------------------------------------------------------------------------
 int hkpDefaultWorldMemoryWatchDog::removeObjectsFromIsland(hkpDefaultWorldMemoryWatchDog::Self *self, hkpSimulationIsland::Self *a2, int a3, int *a4)
 {
-  hkpDefaultWorldMemoryWatchDog::Self *v4;
-  int result;
-  int v6;
-  int Instance;
-  typedef hkpDefaultWorldMemoryWatchDog::Self *_g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef uint8_t _g4_t_v10[25];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v8)) > _g4_s0 ? (4u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v9)) > _g4_s1 ? (8u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (15u + sizeof(_g4_t_v10)) > _g4_s2 ? (15u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 15u);
-
-  v4 = self;
-  v9 = *((uint32_t *)self + 20) - 1;
-  result = v9;
-  v6 = 4 * v9;
-  if ( v9 >= 0 )
-  {
-    do
-    {
-      result = *(char *)(*(uint32_t *)(*((uint32_t *)v4 + 19) + v6) + 204);
-      if ( result < (int)(uintptr_t)(a2) )
-      {
-        if ( *a4 >= result )
-          result = *a4;
-        *a4 = result;
-      }
-      else
-      {
-        v8 = v4;
-        hkpWorld::removeEntity((hkpWorld::Self *)v10, *((hkpEntity::Self **)v4 + 6), *(hkpWorld::Self **)(*((uint32_t *)v4 + 19) + v6));
-        Instance = hkMemorySystem::getInstance();
-        result = G4_VCALL<int>(Instance, 36, a3);
-        v4 = v8;
-        if ( (uint8_t)result == 0 )
-          return result;
-      }
-      --v9;
-      v6 -= 4;
-    }
-    while ( v9 != -1 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1770640)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -425,72 +210,7 @@ int hkpDefaultWorldMemoryWatchDog::removeObjectsFromIsland(hkpDefaultWorldMemory
 // ----------------------------------------------------------------------------
 int hkpDefaultWorldMemoryWatchDog::freeHeapMemoryTillRequestedAmountIsAvailable(hkpDefaultWorldMemoryWatchDog::Self *self, hkpWorld::Self *a2)
 {
-  hkpWorld::Self *v2;
-  int v3;
-  int v4;
-  int v5;
-  int result;
-  int v7;
-  hkpDefaultWorldMemoryWatchDog::Self *v8;
-  int Instance;
-  typedef hkpSimulationIsland::Self *_g4_t_v10;
-  typedef hkpWorld::Self *_g4_t_v11;
-  typedef hkpSimulationIsland::Self *_g4_t_v12;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v10)) > _g4_s0 ? (8u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v12)) > _g4_s2 ? (16u + sizeof(_g4_t_v12)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 16u);
-
-  v2 = a2;
-  v10 = (hkpSimulationIsland::Self *)(off_7C + 3);
-  v3 = *((uint32_t *)self + 2);
-  v4 = *((uint32_t *)a2 + 14);
-LABEL_2:
-  v5 = *((uint32_t *)v2 + 11);
-  result = -v4;
-  v12 = nullptr;
-  v7 = v5 - 1;
-  if ( result <= v5 - 1 )
-  {
-    while ( 1 )
-    {
-      if ( v5 <= v7 )
-      {
-        v7 = v5 - 1;
-        if ( v5 - 1 < result )
-          break;
-      }
-      v8 = v7 >= 0
-         ? *(hkpDefaultWorldMemoryWatchDog::Self **)(*((uint32_t *)v2 + 10) + 4 * v7)
-         : *(hkpDefaultWorldMemoryWatchDog::Self **)(*((uint32_t *)v2 + 13) + 4 * ~v7);
-      v11 = v2;
-      hkpDefaultWorldMemoryWatchDog::removeObjectsFromIsland(v8, v10, v3, (int *)&v12);
-      Instance = hkMemorySystem::getInstance();
-      result = G4_VCALL<int>(Instance, 36, v3);
-      if ( (uint8_t)result != 0 )
-        break;
-      v2 = v11;
-      --v7;
-      result = -*((uint32_t *)v11 + 14);
-      if ( result > v7 )
-      {
-        result = (int)(uintptr_t)(v12);
-        v10 = v12;
-        if ( (int)(uintptr_t)(v12) <= 0 )
-          return result;
-        v4 = *((uint32_t *)v11 + 14);
-        goto LABEL_2;
-      }
-      v5 = *((uint32_t *)v11 + 11);
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_17706e0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

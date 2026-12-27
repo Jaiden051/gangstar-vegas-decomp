@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpWheelFr.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1723000(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpWheelFrictionConstraintData::Runtime::staticClass  (binary VA: 0x1713250)
 // Original: hkpWheelFrictionConstraintData::Runtime::staticClass
@@ -136,32 +139,7 @@ hkpWheelFrictionConstraintData::Self * hkpWheelFrictionConstraintData::init(hkpW
 // ----------------------------------------------------------------------------
 const hkTransformf::Self * hkpWheelFrictionConstraintData::setInWorldSpace(hkpWheelFrictionConstraintData::Self *self, const hkTransformf::Self *a2, const hkTransformf::Self *a3, const hkVector4f::Self *a4, const hkVector4f::Self *a5, const hkVector4f::Self *a6)
 {
-  float v6; // xmm5_4
-  float v7; // xmm6_4
-  float v8; // xmm0_4
-  float v9; // xmm1_4
-  float v10; // xmm3_4
-  float v11; // xmm2_4
-  float v13[7];
-
-  v6 = *((float *)a6 + 1);
-  v7 = *((float *)a6 + 2);
-  v8 = *(float *)a5;
-  v9 = *((float *)a5 + 2) * *(float *)a6;
-  v10 = *(float *)a6 * *((float *)a5 + 1);
-  v11 = (float)(*((float *)a5 + 1) * v7) - (float)(*((float *)a5 + 2) * v6);
-  v13[3] = 0.0;
-  v13[0] = v11;
-  v13[1] = v9 - (float)(v7 * v8);
-  v13[2] = (float)(v8 * v6) - v10;
-  hkVector4f::setRotatedInverseDir((hkpWheelFrictionConstraintData::Self *)((char *)self + 32), a2, (const hkVector4f::Self *)v13);
-  hkVector4f::setRotatedInverseDir((hkpWheelFrictionConstraintData::Self *)((char *)self + 48), a2, a5);
-  hkVector4f::setRotatedInverseDir((hkpWheelFrictionConstraintData::Self *)((char *)self + 64), a2, a6);
-  hkVector4f::setTransformedInversePos((hkpWheelFrictionConstraintData::Self *)((char *)self + 80), a2, a4);
-  hkVector4f::setRotatedInverseDir((hkpWheelFrictionConstraintData::Self *)((char *)self + 96), a3, (const hkVector4f::Self *)v13);
-  hkVector4f::setRotatedInverseDir((hkpWheelFrictionConstraintData::Self *)((char *)self + 112), a3, a5);
-  hkVector4f::setRotatedInverseDir((hkpWheelFrictionConstraintData::Self *)((char *)self + 128), a3, a6);
-  return hkVector4f::setTransformedInversePos((hkpWheelFrictionConstraintData::Self *)((char *)self + 144), a3, a4);
+  return (const hkTransformf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1723000)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------

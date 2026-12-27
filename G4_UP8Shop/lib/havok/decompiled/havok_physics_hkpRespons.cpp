@@ -1,6 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpRespons.h"
 
+// recovered bodies (sources/Recovered)
+
 // ----------------------------------------------------------------------------
 // Function: hkpResponseModifier::setInvMassScalingForContact  (binary VA: 0x1784710)
 // Original: hkpResponseModifier::setInvMassScalingForContact

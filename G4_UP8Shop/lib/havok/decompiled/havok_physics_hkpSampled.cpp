@@ -2,6 +2,16 @@
 #include "havok_physics_hkpSampled.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1ae6b60(void);
+extern "C" void g4r_1ae6c40(void);
+extern "C" void g4r_1ae6cd0(void);
+extern "C" void g4r_1ae6d40(void);
+extern "C" void g4r_1ae6f10(void);
+extern "C" void g4r_1ae78b0(void);
+extern "C" void g4r_1ae7930(void);
+extern "C" void g4r_1ae79b0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1ae71d0(void);
 
 // ----------------------------------------------------------------------------
@@ -186,33 +196,7 @@ int hkpSampledHeightFieldShape::getAabb(hkpSampledHeightFieldShape::Self *self, 
 // ----------------------------------------------------------------------------
 uint32_t * hkpSampledHeightFieldShape::getCoarseMinMax(hkpSampledHeightFieldShape::Self *self, int a2, int a3, int a4, hkVector4f::Self *a5, hkVector4f::Self *a6)
 {
-  uint32_t *result;
-  int v7;
-  int v8;
-  uint32_t *v9;
-  uint32_t *v10;
-
-  result = (uint32_t *)(*((uint32_t *)self + 4) + 20 * (a2 - *((uint32_t *)self + 7)));
-  if ( (int32_t)result[3] > a3 )
-  {
-    v7 = result[4];
-    if ( v7 > a4 )
-    {
-      v8 = a4 + v7 * a3;
-      v9 = (uint32_t *)(*result + 32 * v8);
-      *(uint32_t *)a5 = *v9;
-      *((uint32_t *)a5 + 1) = v9[1];
-      *((uint32_t *)a5 + 2) = v9[2];
-      *((uint32_t *)a5 + 3) = v9[3];
-      v10 = (uint32_t *)(*result + 16 * (2 * v8 + 1));
-      *(uint32_t *)a6 = *v10;
-      *((uint32_t *)a6 + 1) = v10[1];
-      *((uint32_t *)a6 + 2) = v10[2];
-      result = (uint32_t *)v10[3];
-      *((uint32_t *)a6 + 3) = (uint32_t)(uintptr_t)(result);
-    }
-  }
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1ae6b60)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -221,23 +205,7 @@ uint32_t * hkpSampledHeightFieldShape::getCoarseMinMax(hkpSampledHeightFieldShap
 // ----------------------------------------------------------------------------
 uint8_t * hkpSampledHeightFieldShape::castRay(uint8_t *a1, int a2, int a3, int a4)
 {
-  int v4; // xmm0_4
-  void (*v5)(int, int, uint32_t, uint32_t *);
-  uint32_t v7[6];
-
-  v7[0] = (uint32_t)(uintptr_t)(&off_2047358);
-  v4 = *(uint32_t *)(a4 + 16);
-  v7[3] = a4;
-  v7[1] = v4;
-  LOBYTE(v7[2]) = 0;
-  v5 = (void (*)(int, int, uint32_t, uint32_t *))hkpSampledHeightFieldShape::s_rayCastFunc[0];
-  if ( (uintptr_t)hkpSampledHeightFieldShape::s_rayCastFunc[0] < 0x10000u && (hkpSampledHeightFieldShape::s_rayCastFunc[0] & 1) != 0 )
-    v5 = *(void (**)(int, int, uint32_t, uint32_t *))(*(uint32_t *)(hkpSampledHeightFieldShape::s_rayCastFunc[1] + a2)
-                                                          + hkpSampledHeightFieldShape::s_rayCastFunc[0]
-                                                          - 1);
-  v5(hkpSampledHeightFieldShape::s_rayCastFunc[1] + a2, a3, 0, v7);
-  *a1 = a3;
-  return a1;
+  return (uint8_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1ae6c40)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -246,20 +214,7 @@ uint8_t * hkpSampledHeightFieldShape::castRay(uint8_t *a1, int a2, int a3, int a
 // ----------------------------------------------------------------------------
 int hkpSampledHeightFieldShape::castRayWithCollector(int a1, int a2, int a3, int a4)
 {
-  int v4; // xmm0_4
-  int (*v5)(int, int, int, uint32_t *);
-  uint32_t v7[4];
-
-  v7[0] = (uint32_t)(uintptr_t)(&off_2047370);
-  v4 = *(uint32_t *)(a4 + 4);
-  v7[2] = a4;
-  v7[1] = v4;
-  v5 = (int (*)(int, int, int, uint32_t *))hkpSampledHeightFieldShape::s_rayCastFunc[0];
-  if ( (uintptr_t)hkpSampledHeightFieldShape::s_rayCastFunc[0] < 0x10000u && (hkpSampledHeightFieldShape::s_rayCastFunc[0] & 1) != 0 )
-    v5 = *(int (**)(int, int, int, uint32_t *))(*(uint32_t *)(hkpSampledHeightFieldShape::s_rayCastFunc[1] + a1)
-                                                      + hkpSampledHeightFieldShape::s_rayCastFunc[0]
-                                                      - 1);
-  return v5(hkpSampledHeightFieldShape::s_rayCastFunc[1] + a1, a2, a3, v7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1ae6cd0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -268,61 +223,7 @@ int hkpSampledHeightFieldShape::castRayWithCollector(int a1, int a2, int a3, int
 // ----------------------------------------------------------------------------
 int hkpSampledHeightFieldShape::castSphere(int a1, int a2, int a3, int a4)
 {
-  float v4; // xmm1_4
-  float v5; // xmm0_4
-  float v6; // xmm2_4
-  int v7;
-  float v8; // xmm2_4
-  float v9; // xmm1_4
-  float v10; // xmm2_4
-  uint32_t *v11;
-  float v12; // xmm1_4
-  float v13; // xmm2_4
-  float v14; // xmm2_4
-  float v15; // xmm0_4
-  int (*v16)(uint32_t *, uint32_t *, int, int);
-  uint32_t v18[16];
-
-  v4 = *(float *)(a2 + 48);
-  if ( *(int *)(a1 + 68) < 0 )
-  {
-    v5 = -0.0;
-  }
-  else
-  {
-    v4 = -v4;
-    v5 = 0.0;
-  }
-  v6 = *(float *)a2 + v5;
-  v18[8] = *(uint32_t *)(a2 + 32);
-  v18[9] = *(uint32_t *)(a2 + 36);
-  v18[10] = *(uint32_t *)(a2 + 40);
-  v18[11] = *(uint32_t *)(a2 + 44);
-  v7 = *(uint32_t *)(a2 + 48);
-  *(float *)v18 = v6;
-  v18[12] = v7;
-  v8 = *(float *)(a2 + 4) + v4;
-  v18[13] = *(uint32_t *)(a2 + 52);
-  v9 = v4 + *(float *)(a2 + 20);
-  v18[14] = *(uint32_t *)(a2 + 56);
-  v18[15] = *(uint32_t *)(a2 + 60);
-  *(float *)&v18[1] = v8;
-  v10 = *(float *)(a2 + 8) + v5;
-  *(float *)&v18[5] = v9;
-  v11 = (uint32_t *)(hkpSampledHeightFieldShape::s_sphereCastFunc[1] + a1);
-  v12 = *(float *)(a2 + 24) + v5;
-  *(float *)&v18[2] = v10;
-  v13 = *(float *)(a2 + 12) + v5;
-  *(float *)&v18[6] = v12;
-  *(float *)&v18[3] = v13;
-  v14 = *(float *)(a2 + 16) + v5;
-  v15 = v5 + *(float *)(a2 + 28);
-  v16 = (int (*)(uint32_t *, uint32_t *, int, int))hkpSampledHeightFieldShape::s_sphereCastFunc[0];
-  *(float *)&v18[4] = v14;
-  *(float *)&v18[7] = v15;
-  if ( (uintptr_t)hkpSampledHeightFieldShape::s_sphereCastFunc[0] < 0x10000u && (hkpSampledHeightFieldShape::s_sphereCastFunc[0] & 1) != 0 )
-    v16 = *(int (**)(uint32_t *, uint32_t *, int, int))(*v11 + hkpSampledHeightFieldShape::s_sphereCastFunc[0] - 1);
-  return v16(v11, v18, a3, a4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1ae6d40)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -331,44 +232,7 @@ int hkpSampledHeightFieldShape::castSphere(int a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 void hkpSampledHeightFieldShape::Destroy(hkpSampledHeightFieldShape::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20B1C28);
-  v1 = *((uint32_t *)self + 5);
-  v2 = v1 - 1;
-  if ( v1 - 1 >= 0 )
-  {
-    v3 = *((uint32_t *)self + 4) + 20 * v1;
-    do
-    {
-      v4 = *(uint32_t *)(v3 - 12);
-      *(uint32_t *)(v3 - 16) = 0;
-      if ( v4 >= 0 )
-        (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-          (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-          *(uint32_t *)(v3 - 20),
-          16 * v4);
-      --v2;
-      *(uint32_t *)(v3 - 20) = 0;
-      *(uint32_t *)(v3 - 12) = 0x80000000;
-      v3 -= 20;
-    }
-    while ( v2 != -1 );
-  }
-  *((uint32_t *)self + 5) = 0;
-  v5 = *((uint32_t *)self + 6);
-  if ( v5 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 4),
-      20 * v5);
-  *((uint32_t *)self + 4) = 0;
-  *((uint32_t *)self + 6) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1ae6f10)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -553,29 +417,7 @@ g4_m128_raw(v9) = a2[2];
 // ----------------------------------------------------------------------------
 void hkpSampledHeightFieldShape::collideSpheres()
 {
-  typedef int _g4_t_v0;
-  typedef int _g4_t_v1[3];
-  typedef int _g4_t_v2[131];
-  enum : size_t {
-    _g4_s0 = 608u,
-    _g4_s1 = (0u + sizeof(_g4_t_v0)) > _g4_s0 ? (0u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v1)) > _g4_s1 ? (4u + sizeof(_g4_t_v1)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v2)) > _g4_s2 ? (16u + sizeof(_g4_t_v2)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 0u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 4u);
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 16u);
-
-  hkErrStream::Construct((hkErrStream::Self *)v1, (hkString::Self *)v2, 512);
-  hkOstream::opShl((int)(uintptr_t)(v1), (hkString::Self *)"You must implement collideSpheres!");
-  hkError::messageWarning(
-    (hkError::Self *)0x4B50036A,
-    (int)(uintptr_t)(v2),
-    "Shape/HeightField/SampledHeightField/hkpSampledHeightFieldShape.cpp",
-    (const char *)&dword_60,
-    v0);
-  hkErrStream::Destroy((hkErrStream::Self *)v1);
+  reinterpret_cast<void (*)()>(&g4r_1ae78b0)();
 }
 
 // ----------------------------------------------------------------------------
@@ -584,30 +426,7 @@ void hkpSampledHeightFieldShape::collideSpheres()
 // ----------------------------------------------------------------------------
 long double hkpSampledHeightFieldShape::getHeightAtImpl()
 {
-  typedef int _g4_t_v1;
-  typedef int _g4_t_v2[3];
-  typedef int _g4_t_v3[131];
-  enum : size_t {
-    _g4_s0 = 608u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v2)) > _g4_s1 ? (4u + sizeof(_g4_t_v2)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v3)) > _g4_s2 ? (16u + sizeof(_g4_t_v3)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 4u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 16u);
-
-  hkErrStream::Construct((hkErrStream::Self *)v2, (hkString::Self *)v3, 512);
-  hkOstream::opShl((int)(uintptr_t)(v2), (hkString::Self *)"You must implement getHeightAtImpl!");
-  hkError::messageWarning(
-    (hkError::Self *)0x4B50036B,
-    (int)(uintptr_t)(v3),
-    "Shape/HeightField/SampledHeightField/hkpSampledHeightFieldShape.cpp",
-    (const char *)&dword_64 + 1,
-    v1);
-  hkErrStream::Destroy((hkErrStream::Self *)v2);
-  return 0.0;
+  return reinterpret_cast<double (*)()>(&g4r_1ae7930)();
 }
 
 // ----------------------------------------------------------------------------
@@ -616,27 +435,7 @@ long double hkpSampledHeightFieldShape::getHeightAtImpl()
 // ----------------------------------------------------------------------------
 hkpSampledHeightFieldShape::Self * hkpSampledHeightFieldShape::getTriangleFlipImpl(hkpSampledHeightFieldShape::Self *self)
 {
-  typedef int _g4_t_v2[3];
-  typedef int _g4_t_v3[135];
-  enum : size_t {
-    _g4_s0 = 624u,
-    _g4_s1 = (4u + sizeof(_g4_t_v2)) > _g4_s0 ? (4u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v3)) > _g4_s1 ? (16u + sizeof(_g4_t_v3)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 4u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 16u);
-
-  hkErrStream::Construct((hkErrStream::Self *)v2, (hkString::Self *)v3, 512);
-  hkOstream::opShl((int)(uintptr_t)(v2), (hkString::Self *)"You must implement getTriangleFlipImpl!");
-  hkError::messageWarning(
-    (hkError::Self *)0x4B50036C,
-    (int)(uintptr_t)(v3),
-    "Shape/HeightField/SampledHeightField/hkpSampledHeightFieldShape.cpp",
-    (const char *)&dword_68 + 3);
-  hkErrStream::Destroy((hkErrStream::Self *)v2);
-  *(uint8_t *)self = 0;
-  return self;
+  return (hkpSampledHeightFieldShape::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1ae79b0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

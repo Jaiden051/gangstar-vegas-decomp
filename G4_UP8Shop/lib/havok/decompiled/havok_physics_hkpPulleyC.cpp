@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpPulleyC.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_171b750(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpPulleyConstraintData::Atoms::staticClass  (binary VA: 0x1712fa0)
 // Original: hkpPulleyConstraintData::Atoms::staticClass
@@ -105,29 +108,7 @@ void hkpPulleyConstraintData::Destroy_ea171b6f0(hkpPulleyConstraintData::Self *s
 // ----------------------------------------------------------------------------
 void hkpPulleyConstraintData::Construct(hkpPulleyConstraintData::Self *self)
 {
-  *((uint32_t *)self + 8) = 0;
-  *((uint32_t *)self + 9) = 0;
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 2) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209D228);
-  *((uint16_t *)self + 8) = 3;
-  *((uint16_t *)self + 32) = 20;
-  *((uint32_t *)self + 29) = 1065353216;
-  *((uint32_t *)self + 10) = 0;
-  *((uint32_t *)self + 11) = 0;
-  *((uint32_t *)self + 12) = 0;
-  *((uint32_t *)self + 13) = 0;
-  *((uint32_t *)self + 14) = 0;
-  *((uint32_t *)self + 15) = 0;
-  *((uint32_t *)self + 20) = 0;
-  *((uint32_t *)self + 21) = 0;
-  *((uint32_t *)self + 22) = 0;
-  *((uint32_t *)self + 23) = 0;
-  *((uint32_t *)self + 24) = 0;
-  *((uint32_t *)self + 25) = 0;
-  *((uint32_t *)self + 26) = 0;
-  *((uint32_t *)self + 27) = 0;
-  *((uint32_t *)self + 28) = 0;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_171b750)((uint32_t)(uintptr_t)self);
 }
 
 

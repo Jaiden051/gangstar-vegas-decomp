@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_internal_3.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_173cd50(void);
+
 
 
 
@@ -1501,41 +1504,7 @@ int sub_1735010(hkpWorld::Self *a1, hkpPhysicsSystem::Self *a2)
 // ----------------------------------------------------------------------------
 void hkpWorldExtension::requireExtension_hkpCollisionCallbackUtil_5553e9(hkpWorldExtension::Self *self)
 {
-  int WorldExtension;
-  int address;
-  int v3;
-  int32_t v4; // kr00_4
-  int32_t v5;
-  int32_t v6; // ett
-
-  WorldExtension = hkpWorld::findWorldExtension(self, 1001);
-  if ( WorldExtension == 0 )
-  {
-    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    WorldExtension = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                       *(uint32_t *)(*(uint32_t *)address + 44),
-                       80);
-    hkpWorldExtension::Construct((hkpWorldExtension::Self *)WorldExtension, 1001);
-    *(uint32_t *)(WorldExtension + 20) = ((uint32_t)(uintptr_t)&off_20A09F4);
-    *(uint32_t *)WorldExtension = ((uint32_t)(uintptr_t)&off_20A09C8);
-    hkpEndOfStepCallbackUtil::Construct((hkpEndOfStepCallbackUtil::Self *)(WorldExtension + 24));
-    hkpWorld::addWorldExtension(self, (hkpWorldExtension::Self *)WorldExtension);
-    if ( *(uint16_t *)(WorldExtension + 6) != 0 )
-    {
-      do
-      {
-        v4 = *(uint32_t *)(WorldExtension + 4);
-        HIWORD(v3) = HIWORD(v4);
-        LOWORD(v3) = 0;
-        v5 = v3 | (uint16_t)(v4 - 1);
-        v6 = v4;
-      }
-      while ( v6 != __sync_val_compare_and_swap((volatile int32_t *)(WorldExtension + 4), v6, v5) );
-      if ( (uint16_t)v5 == 0 )
-        G4_VCALL<void>(WorldExtension, 16);
-    }
-  }
-  ++*(uint16_t *)(WorldExtension + 16);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_173cd50)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

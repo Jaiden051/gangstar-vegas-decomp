@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpMalleab.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1773b50(void);
+extern "C" void g4r_1773c90(void);
+extern "C" void g4r_1773d40(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_1773aa0(void);
@@ -52,30 +57,7 @@ int hkpMalleableConstraintData::buildJacobian(int a1, const void *a2, int a3, in
 // ----------------------------------------------------------------------------
 void hkpMalleableConstraintData::Destroy(hkpMalleableConstraintData::Self *self)
 {
-  int v1;
-  int v2;
-  int32_t v3; // kr00_4
-  int32_t v4;
-  int32_t v5; // ett
-
-  v1 = *((uint32_t *)self + 3);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20B1F88);
-  if ( v1 != 0 && *(uint16_t *)(v1 + 6) != 0 )
-  {
-    do
-    {
-      v3 = *(uint32_t *)(v1 + 4);
-      HIWORD(v2) = HIWORD(v3);
-      LOWORD(v2) = 0;
-      v4 = v2 | (uint16_t)(v3 - 1);
-      v5 = v3;
-    }
-    while ( v5 != __sync_val_compare_and_swap((volatile int32_t *)(v1 + 4), v5, v4) );
-    if ( (uint16_t)v4 == 0 )
-      G4_VCALL<void>(v1, 16);
-  }
-  *((uint32_t *)self + 3) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1773b50)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -114,17 +96,7 @@ void hkpMalleableConstraintData::Construct(hkpMalleableConstraintData::Self *sel
 // ----------------------------------------------------------------------------
 hkpBridgeConstraintAtom::Self * hkpMalleableConstraintData::Construct(hkpConstraintData::Self **a1, int a2)
 {
-  hkpBridgeConstraintAtom::Self *result;
-
-  hkpWrappedConstraintData::Construct((uint32_t *)a1);
-  result = (hkpBridgeConstraintAtom::Self *)((uint32_t)(uintptr_t)&off_20A0528);
-  *a1 = (hkpConstraintData::Self *)((uint32_t)(uintptr_t)&off_20A0528);
-  if ( a2 != 0 )
-  {
-    hkpBridgeConstraintAtom::init((hkpBridgeConstraintAtom::Self *)(a1 + 4), a1[6]);
-    return hkpBridgeConstraintAtom::init((hkpBridgeConstraintAtom::Self *)(a1 + 4), (hkpConstraintData::Self *)a1);
-  }
-  return result;
+  return (hkpBridgeConstraintAtom::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1773c90)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -152,41 +124,7 @@ long double hkpMalleableConstraintData::getStrength(hkpMalleableConstraintData::
 // ----------------------------------------------------------------------------
 hkpMalleableConstraintData::Self * hkpMalleableConstraintData::deepClone(hkpMalleableConstraintData::Self *self)
 {
-  hkpConstraintDataUtils::Self *v1;
-  int v2;
-  int address;
-  hkpMalleableConstraintData::Self *v4;
-  int v5;
-  int32_t v6; // kr00_4
-  int32_t v7;
-  int32_t v8; // ett
-  hkpConstraintData::Self *v10;
-  float Strength;
-
-  v1 = (hkpConstraintDataUtils::Self *)G4_VCALL<int>(self, 100);
-  v2 = hkpConstraintDataUtils::deepClone(v1, v10);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v4 = (hkpMalleableConstraintData::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                                       *(uint32_t *)(*(uint32_t *)address + 44),
-                                       48);
-  hkpMalleableConstraintData::Construct(v4, (hkpConstraintData::Self *)v2);
-  if ( *(uint16_t *)(v2 + 6) != 0 )
-  {
-    do
-    {
-      v6 = *(uint32_t *)(v2 + 4);
-      HIWORD(v5) = HIWORD(v6);
-      LOWORD(v5) = 0;
-      v7 = v5 | (uint16_t)(v6 - 1);
-      v8 = v6;
-    }
-    while ( v8 != __sync_val_compare_and_swap((volatile int32_t *)(v2 + 4), v8, v7) );
-    if ( (uint16_t)v7 == 0 )
-      G4_VCALL<void>(v2, 16);
-  }
-  Strength = hkpMalleableConstraintData::getStrength(self);
-  hkpMalleableConstraintData::setStrength(v4, Strength);
-  return v4;
+  return (hkpMalleableConstraintData::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1773d40)((uint32_t)(uintptr_t)self);
 }
 
 

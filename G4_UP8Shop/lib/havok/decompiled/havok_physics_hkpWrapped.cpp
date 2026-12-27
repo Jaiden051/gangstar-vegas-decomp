@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpWrapped.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1af40d0(void);
+extern "C" void g4r_1af4190(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpWrappedConstraintData::staticClass  (binary VA: 0x17163d0)
 // Original: hkpWrappedConstraintData::staticClass
@@ -71,37 +75,7 @@ int hkpWrappedConstraintData::accessWrappedConstraintData(hkpWrappedConstraintDa
 // ----------------------------------------------------------------------------
 void hkpWrappedConstraintData::Destroy(hkpWrappedConstraintData::Self *self)
 {
-  int v1;
-  int v2;
-  int32_t v3; // kr00_4
-  int32_t v4;
-  int32_t v5; // ett
-  int v6;
-  int v7;
-
-  v1 = *((uint32_t *)self + 3);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20B1F88);
-  if ( v1 != 0 && *(uint16_t *)(v1 + 6) != 0 )
-  {
-    do
-    {
-      v3 = *(uint32_t *)(v1 + 4);
-      HIWORD(v2) = HIWORD(v3);
-      LOWORD(v2) = 0;
-      v4 = v2 | (uint16_t)(v3 - 1);
-      v5 = v3;
-    }
-    while ( v5 != __sync_val_compare_and_swap((volatile int32_t *)(v1 + 4), v5, v4) );
-    if ( (uint16_t)v4 == 0 )
-      G4_VCALL<void>(v1, 16);
-  }
-  *((uint32_t *)self + 3) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v6 = *(uint32_t *)(*_emutls_get_address(g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v7 = 16;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v7 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v6, 12, self, v7);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1af40d0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -110,30 +84,7 @@ void hkpWrappedConstraintData::Destroy(hkpWrappedConstraintData::Self *self)
 // ----------------------------------------------------------------------------
 void hkpWrappedConstraintData::Destroy_ea1af4190(hkpWrappedConstraintData::Self *self)
 {
-  int v1;
-  int v2;
-  int32_t v3; // kr00_4
-  int32_t v4;
-  int32_t v5; // ett
-
-  v1 = *((uint32_t *)self + 3);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20B1F88);
-  if ( v1 != 0 && *(uint16_t *)(v1 + 6) != 0 )
-  {
-    do
-    {
-      v3 = *(uint32_t *)(v1 + 4);
-      HIWORD(v2) = HIWORD(v3);
-      LOWORD(v2) = 0;
-      v4 = v2 | (uint16_t)(v3 - 1);
-      v5 = v3;
-    }
-    while ( v5 != __sync_val_compare_and_swap((volatile int32_t *)(v1 + 4), v5, v4) );
-    if ( (uint16_t)v4 == 0 )
-      G4_VCALL<void>(v1, 16);
-  }
-  *((uint32_t *)self + 3) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1af4190)((uint32_t)(uintptr_t)self);
 }
 
 

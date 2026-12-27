@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpCallbac.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_17244d0(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpCallbackConstraintMotor::staticClass  (binary VA: 0x1714540)
 // Original: hkpCallbackConstraintMotor::staticClass
@@ -42,28 +45,7 @@ void hkpCallbackConstraintMotor::Destroy_ea1724470(hkpCallbackConstraintMotor::S
 // ----------------------------------------------------------------------------
 int hkpCallbackConstraintMotor::clone(hkpCallbackConstraintMotor::Self *self)
 {
-  int address;
-  int result;
-  int v3; // xmm0_4
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  result = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-             *(uint32_t *)(*(uint32_t *)address + 44),
-             40);
-  *(uint32_t *)(result + 4) = -65535;
-  *(uint32_t *)result = ((uint32_t)(uintptr_t)&off_209C2C8);
-  *(uint8_t *)(result + 8) = *((uint8_t *)self + 8);
-  *(uint32_t *)result = ((uint32_t)(uintptr_t)&off_209C2E8);
-  *(uint32_t *)(result + 12) = *((uint32_t *)self + 3);
-  v3 = *((uint32_t *)self + 4);
-  *(uint32_t *)result = ((uint32_t)(uintptr_t)&off_209D9C8);
-  *(uint32_t *)(result + 16) = v3;
-  *(uint32_t *)(result + 20) = *((uint32_t *)self + 5);
-  *(uint32_t *)(result + 24) = *((uint32_t *)self + 6);
-  *(uint32_t *)(result + 28) = *((uint32_t *)self + 7);
-  *(uint32_t *)(result + 32) = *((uint32_t *)self + 8);
-  *(uint32_t *)(result + 36) = *((uint32_t *)self + 9);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_17244d0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

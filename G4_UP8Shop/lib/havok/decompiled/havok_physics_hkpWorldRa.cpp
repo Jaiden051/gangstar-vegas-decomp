@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpWorldRa.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_169a530(void);
+
 
 
 // recovered bodies (sources/Recovered)
@@ -37,88 +40,7 @@ void hkpWorldRayCaster::Destroy_ea169a4e0(hkpWorldRayCaster::Self *self)
 // ----------------------------------------------------------------------------
 long double hkpWorldRayCaster::addBroadPhaseHandle(hkpWorldRayCaster::Self *self, const hkpBroadPhaseHandle *a2, int a3)
 {
-  int v3;
-  int v4;
-  float *v6;
-  float *v7;
-  float v8; // xmm0_4
-  float v9; // xmm4_4
-  float v10; // xmm3_4
-  float v11; // xmm2_4
-  float v12; // xmm1_4
-  float v13; // xmm0_4
-  float v14; // xmm2_4
-  float v15; // xmm0_4
-  float v16; // xmm4_4
-  float v17; // xmm3_4
-  float v18; // xmm2_4
-  float v19; // xmm1_4
-  float v20; // xmm5_4
-  float v21; // xmm0_4
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int *_g4_t_v24;
-  typedef uint8_t _g4_t_v25[9];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v22)) > _g4_s0 ? (0u + sizeof(_g4_t_v22)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v23)) > _g4_s1 ? (4u + sizeof(_g4_t_v23)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v24)) > _g4_s2 ? (8u + sizeof(_g4_t_v24)) : _g4_s2,
-    _g4_s4 = (15u + sizeof(_g4_t_v25)) > _g4_s3 ? (15u + sizeof(_g4_t_v25)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 0u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 4u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 8u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 15u);
-
-  v3 = *((uint32_t *)self + 3) + a3 * *((uint32_t *)self + 4);
-  v24 = (int *)((char *)a2 + *((char *)a2 + 5));
-  v23 = *v24;
-  if ( *v24 != 0 )
-  {
-    v22 = *((uint32_t *)self + 3) + a3 * *((uint32_t *)self + 4);
-    v4 = *((uint32_t *)self + 1) + 48 * a3;
-    (*(void (**)(uint8_t *, uint32_t, uint32_t, int *))(**((uint32_t **)self + 2) + 8))(
-      v25,
-      *((uint32_t *)self + 2),
-      v4,
-      v24);
-    v3 = v22;
-    if ( v25[0] != 0 )
-    {
-      v6 = *((float **)self + 1);
-      v7 = (float *)v24[2];
-      v8 = *v6 - v7[12];
-      v9 = v6[1] - v7[13];
-      v10 = v6[2] - v7[14];
-      v11 = (float)(*v7 * v8) + (float)(v7[1] * v9);
-      v12 = v7[4] * v8;
-      v13 = (float)((float)(v8 * v7[8]) + (float)(v9 * v7[9])) + (float)(v7[10] * v10);
-      v14 = v11 + (float)(v10 * v7[2]);
-      *((float *)self + 9) = (float)(v12 + (float)(v7[5] * v9)) + (float)(v7[6] * v10);
-      *((float *)self + 10) = v13;
-      *((float *)self + 8) = v14;
-      *((float *)self + 11) = v13;
-      v15 = *(float *)(v4 + 16) - v7[12];
-      v16 = *(float *)(v4 + 20) - v7[13];
-      v17 = *(float *)(v4 + 24) - v7[14];
-      v18 = (float)(*v7 * v15) + (float)(v7[1] * v16);
-      v19 = (float)(v7[4] * v15) + (float)(v7[5] * v16);
-      v20 = v7[6] * v17;
-      v21 = (float)((float)(v15 * v7[8]) + (float)(v16 * v7[9])) + (float)(v7[10] * v17);
-      *((float *)self + 12) = v18 + (float)(v17 * v7[2]);
-      *((float *)self + 13) = v19 + v20;
-      *((float *)self + 14) = v21;
-      *((float *)self + 15) = v21;
-      *((uint32_t *)self + 16) = *(uint32_t *)(v4 + 36);
-      *((uint32_t *)self + 18) = (uint32_t)(uintptr_t)(v24);
-      *((uint32_t *)self + 19) = *(uint32_t *)(v4 + 40);
-      G4_VCALL<void>(v23, 32, (char *)self + 32, v24, v22);
-      v3 = v22;
-    }
-  }
-  return *(float *)(v3 + 4);
+  return reinterpret_cast<double (*)(uint32_t, uint32_t, uint32_t)>(&g4r_169a530)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpBallSoc.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1770870(void);
+extern "C" void g4r_17709d0(void);
+extern "C" void g4r_1770a50(void);
+extern "C" void g4r_1770ac0(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpBallSocketConstraintAtom::staticClass  (binary VA: 0x1719930)
 // Original: hkpBallSocketConstraintAtom::staticClass
@@ -88,19 +94,7 @@ uint32_t * hkpBallSocketChainData::getConstraintInfo(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 void hkpBallSocketChainData::Destroy(hkpBallSocketChainData::Self *self)
 {
-  int v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A0388);
-  v1 = *((uint32_t *)self + 10);
-  *((uint32_t *)self + 9) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 8),
-      32 * v1);
-  *((uint32_t *)self + 8) = 0;
-  *((uint32_t *)self + 10) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1770870)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -147,19 +141,7 @@ void hkpBallSocketChainData::Destroy_ea1770910(hkpBallSocketChainData::Self *sel
 // ----------------------------------------------------------------------------
 void hkpBallSocketChainData::Construct(hkpBallSocketChainData::Self *self)
 {
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 2) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A0388);
-  *((uint16_t *)self + 8) = 1;
-  *((uint32_t *)self + 8) = 0;
-  *((uint32_t *)self + 9) = 0;
-  *((uint32_t *)self + 10) = 0x80000000;
-  *((uint32_t *)self + 11) = 1058642330;
-  *((uint32_t *)self + 12) = 1065353216;
-  *((uint32_t *)self + 13) = 843893965;
-  *((uint32_t *)self + 14) = 1036831949;
-  *((uint8_t *)self + 60) = 0;
-  hkpBridgeConstraintAtom::init((hkpBallSocketChainData::Self *)((char *)self + 16), self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_17709d0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -168,17 +150,7 @@ void hkpBallSocketChainData::Construct(hkpBallSocketChainData::Self *self)
 // ----------------------------------------------------------------------------
 hkpBridgeConstraintAtom::Self * hkpBallSocketChainData::Construct(hkpConstraintData::Self **a1, int a2)
 {
-  hkpBridgeConstraintAtom::Self *result;
-
-  hkpConstraintData::Construct(a1);
-  result = (hkpBridgeConstraintAtom::Self *)((uint32_t)(uintptr_t)&off_20A0388);
-  *a1 = (hkpConstraintData::Self *)((uint32_t)(uintptr_t)&off_20A0388);
-  if ( a2 != 0 )
-  {
-    hkpBridgeConstraintAtom::init((hkpBridgeConstraintAtom::Self *)(a1 + 4), a1[6]);
-    return hkpBridgeConstraintAtom::init((hkpBridgeConstraintAtom::Self *)(a1 + 4), (hkpConstraintData::Self *)a1);
-  }
-  return result;
+  return (hkpBridgeConstraintAtom::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1770a50)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -187,31 +159,7 @@ hkpBridgeConstraintAtom::Self * hkpBallSocketChainData::Construct(hkpConstraintD
 // ----------------------------------------------------------------------------
 uint32_t * hkpBallSocketChainData::addConstraintInfoInBodySpace(hkpBallSocketChainData::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3)
 {
-  int v3;
-  uint32_t *result;
-  int v5;
-
-  v3 = *((uint32_t *)self + 9);
-  if ( v3 == (*((uint32_t *)self + 10) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore(
-      (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
-      (hkpBallSocketChainData::Self *)((char *)self + 32),
-      32,
-      v5);
-    v3 = *((uint32_t *)self + 9);
-  }
-  result = (uint32_t *)(32 * v3 + *((uint32_t *)self + 8));
-  *((uint32_t *)self + 9) = v3 + 1;
-  *result = *(uint32_t *)a2;
-  result[1] = *((uint32_t *)a2 + 1);
-  result[2] = *((uint32_t *)a2 + 2);
-  result[3] = *((uint32_t *)a2 + 3);
-  result[4] = *(uint32_t *)a3;
-  result[5] = *((uint32_t *)a3 + 1);
-  result[6] = *((uint32_t *)a3 + 2);
-  result[7] = *((uint32_t *)a3 + 3);
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1770ac0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

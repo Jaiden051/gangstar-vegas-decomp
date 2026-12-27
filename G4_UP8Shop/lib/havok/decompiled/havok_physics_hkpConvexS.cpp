@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpConvexS.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_169fd10(void);
+extern "C" void g4r_16a0180(void);
+
 
 
 // recovered bodies (sources/Recovered)
@@ -60,21 +64,7 @@ int hkpConvexShape::weldContactPoint()
 // ----------------------------------------------------------------------------
 int hkpConvexShape::getCentre(hkpConvexShape::Self *self, hkVector4f::Self *a2)
 {
-  int result;
-  float v3; // xmm1_4
-  float v4; // xmm0_4
-  float v5; // xmm3_4
-  float v6[11];
-
-  result = G4_VCALL<int>(self, 24, &unk_1D12FD0, 0, v6);
-  v3 = (float)(v6[6] + v6[2]) * 0.5;
-  v4 = (float)(v6[7] + v6[3]) * 0.5;
-  v5 = (float)(v6[4] + v6[0]) * 0.5;
-  *((float *)a2 + 1) = (float)(v6[5] + v6[1]) * 0.5;
-  *((float *)a2 + 2) = v3;
-  *((float *)a2 + 3) = v4;
-  *(float *)a2 = v5;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_169fd10)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -124,31 +114,7 @@ void (**hkpConvexShape::hkpConvexShape(int a1, int a2))(hkpConvexShape::Self * s
 // ----------------------------------------------------------------------------
 int hkpConvexShape::getSize()
 {
-  typedef int _g4_t_v1;
-  typedef int _g4_t_v2[3];
-  typedef int _g4_t_v3[131];
-  enum : size_t {
-    _g4_s0 = 608u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v2)) > _g4_s1 ? (4u + sizeof(_g4_t_v2)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v3)) > _g4_s2 ? (16u + sizeof(_g4_t_v3)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 4u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 16u);
-
-  hkErrStream::Construct((hkErrStream::Self *)v2, (hkString::Self *)v3, 512);
-  hkOstream::opShl((int)(uintptr_t)(v2), (hkString::Self *)"Not implemented");
-  if ( hkError::messageError(
-         (hkError::Self *)0x97EF335C,
-         (int)(uintptr_t)(v3),
-         "../../Physics2012/Collide/Shape/Convex/hkpConvexShape.h",
-         (const char *)&dword_50 + 3,
-         v1) != 0 )
-    __builtin_debugtrap();
-  hkErrStream::Destroy((hkErrStream::Self *)v2);
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_16a0180)();
 }
 
 

@@ -2,6 +2,30 @@
 #include "havok_physics_hkpSimpleC.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1765550(void);
+extern "C" void g4r_17656c0(void);
+extern "C" void g4r_17657e0(void);
+extern "C" void g4r_1765a00(void);
+extern "C" void g4r_1765ab0(void);
+extern "C" void g4r_1765bb0(void);
+extern "C" void g4r_1765e50(void);
+extern "C" void g4r_1776280(void);
+extern "C" void g4r_1776410(void);
+extern "C" void g4r_1776550(void);
+extern "C" void g4r_1776830(void);
+extern "C" void g4r_1777340(void);
+extern "C" void g4r_1777470(void);
+extern "C" void g4r_17774f0(void);
+extern "C" void g4r_17778e0(void);
+extern "C" void g4r_1777ac0(void);
+extern "C" void g4r_177b460(void);
+extern "C" void g4r_177b540(void);
+extern "C" void g4r_177b810(void);
+extern "C" void g4r_177b900(void);
+extern "C" void g4r_1781a10(void);
+extern "C" void g4r_17ce580(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_17768d0(void);
 extern "C" void g4r_1776f90(void);
 
@@ -107,58 +131,7 @@ uint8_t * hkpSimpleContactConstraintAtom::Construct(uint8_t *a1, int a2)
 // ----------------------------------------------------------------------------
 __m128i * hkpSimpleContactConstraintData::getConstraintInfo(int a1, __m128i *a2)
 {
-  __m128i *result;
-  int32_t v3;
-  unsigned int v4;
-  int v5;
-  unsigned int v6;
-  unsigned int v7;
-  unsigned int v8;
-  unsigned int v9;
-  __m128i v10;
-  int v11;
-  unsigned int v12;
-
-  result = a2;
-g4_m128_lane<int32_t>(a2[1], 0) = *(uint32_t *)(a1 + 40);
-  v3 = *(uint16_t *)(*(uint32_t *)(a1 + 40) + 2);
-g4_m128_lane<int32_t>(*(a2), 0) = 0;
-g4_m128_lane<int32_t>(*(a2), 1) = 0;
-g4_m128_lane<int32_t>(*(a2), 2) = 0;
-g4_m128_lane<int32_t>(*(a2), 3) = 0;
-g4_m128_lane<int32_t>(a2[1], 1) = v3;
-  v11 = *(uint32_t *)(a1 + 40);
-  LOWORD(v3) = *(uint16_t *)(v11 + 4);
-  v4 = (uint16_t)v3;
-  v5 = 48 * (v3 & 1) + 112 * ((int)(uint16_t)v3 >> 1);
-  v6 = (uint16_t)v3 + 3;
-  v7 = v5 + 16;
-g4_m128_lane<int32_t>(*(a2), 3) = v6;
-g4_m128_lane<int32_t>(*(a2), 1) = v7 + 112;
-  v12 = v7 + 144;
-g4_m128_lane<int32_t>(*(a2), 0) = v7 + 144;
-  v8 = v4 + 2;
-g4_m128_lane<int32_t>(*(a2), 2) = v4 + 2;
-  if ( v4 <= 1 )
-  {
-    v9 = v6;
-    v6 = v8;
-    v12 = v7 + 112;
-  }
-  else
-  {
-    v9 = v4 + 4;
-g4_m128_lane<int32_t>(*(a2), 1) = v12;
-g4_m128_lane<int32_t>(*(a2), 2) = v6;
-g4_m128_lane<int32_t>(*(a2), 3) = v9;
-  }
-  if ( COERCE_FLOAT(*(int16_t *)(v11 + 20) << 16) != 0.0 )
-  {
-g4_m128_lane<int64_t>(v10, 0) =g4_m128_lane<uint64_t>(_mm_unpacklo_epi32(_mm_cvtsi32_si128(v7), _mm_cvtsi32_si128(v12)), 0);
-g4_m128_lane<int64_t>(v10, 1) =g4_m128_lane<uint64_t>(_mm_unpacklo_epi32(_mm_cvtsi32_si128(v6), _mm_cvtsi32_si128(v9)), 0);
-    *a2 = _mm_add_epi32(v10, G4_BITCAST<__m128i>(xmmword_1C7CCB0));
-  }
-  return result;
+  return (__m128i *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1765550)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -206,41 +179,7 @@ int hkpSimpleContactConstraintData::getType()
 // ----------------------------------------------------------------------------
 int hkpSimpleContactConstraintData::collisionResponseBeginCallback(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-  int result;
-  uint16_t *v7;
-
-  result = *(uint32_t *)(a1 + 36);
-  v7 = *(uint16_t **)(result + 16);
-  if ( v7 != nullptr )
-  {
-    while ( 1 )
-    {
-      result = *v7;
-      if ( (uint16_t)result <= 0x1Du )
-        break;
-      if ( (uint16_t)result == 31 )
-      {
-        hkpMassChangerModifierConstraintAtom::collisionResponseBeginCallback(v7, a2, a3, a4, a5);
-      }
-      else if ( (uint16_t)result > 0x1Fu )
-      {
-        if ( (uint16_t)result == 33 )
-        {
-          hkpMovingSurfaceModifierConstraintAtom::collisionResponseBeginCallback(v7, a2, a3, a4, a5, a6);
-        }
-        else if ( (uint16_t)result == 35 )
-        {
-          hkpCenterOfMassChangerModifierConstraintAtom::collisionResponseBeginCallback(v7, a2, a3, a4, a5, a6);
-        }
-      }
-      else if ( (uint16_t)result == 30 )
-      {
-        hkpSoftContactModifierConstraintAtom::collisionResponseBeginCallback(v7, a2, a3, a4, a5, a6);
-      }
-      v7 = *((uint16_t **)v7 + 5);
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_17656c0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -249,112 +188,7 @@ int hkpSimpleContactConstraintData::collisionResponseBeginCallback(int a1, int a
 // ----------------------------------------------------------------------------
 int hkpSimpleContactConstraintData::collisionResponseEndCallback(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
-  int result;
-  uint16_t *v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  uint16_t v14;
-  typedef int _g4_t_v15;
-  typedef int *_g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v15)) > _g4_s0 ? (12u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_v16)) > _g4_s1 ? (32u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v17)) > _g4_s2 ? (36u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v18)) > _g4_s3 ? (40u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v19)) > _g4_s4 ? (44u + sizeof(_g4_t_v19)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 32u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 36u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 40u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 44u);
-
-  result = *(uint32_t *)(a1 + 36);
-  v8 = *(uint16_t **)(result + 16);
-  if ( v8 != nullptr )
-  {
-    v17 = 0;
-    v16 = &v19;
-    v18 = -2147483632;
-    if ( *v8 > 0x1Du )
-    {
-      v9 = -2147483632;
-      v10 = 0;
-      while ( 1 )
-      {
-        if ( (v9 & 0x3FFFFFFF) == v10 )
-        {
-          hkArrayUtil::reserveMore(
-            (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
-            (hkMemoryAllocator::Self *)&v16,
-            4,
-            v15);
-          v10 = v17;
-        }
-        v16[v10] = (int)(uintptr_t)(v8);
-        v8 = *((uint16_t **)v8 + 5);
-        v11 = v17;
-        v10 = ++v17;
-        if ( *v8 <= 0x1Du )
-          break;
-        v9 = v18;
-      }
-      v12 = v11;
-      if ( v11 >= 0 )
-      {
-        v13 = v11;
-        do
-        {
-          v14 = *(uint16_t *)v16[v13];
-          if ( v14 == 31 )
-          {
-            hkpMassChangerModifierConstraintAtom::collisionResponseEndCallback(v16[v13], a2, a3, a4, a5, a6, a7);
-          }
-          else if ( v14 > 0x1Fu )
-          {
-            if ( v14 == 33 )
-            {
-              hkpMovingSurfaceModifierConstraintAtom::collisionResponseEndCallback(v16[v13], a2, a3, a4, a5, a6, a7);
-            }
-            else if ( v14 == 35 )
-            {
-              hkpCenterOfMassChangerModifierConstraintAtom::collisionResponseEndCallback(
-                v16[v13],
-                a2,
-                a3,
-                a4,
-                a5,
-                a6,
-                a7);
-            }
-          }
-          else if ( v14 == 30 )
-          {
-            hkpSoftContactModifierConstraintAtom::collisionResponseEndCallback(v16[v13], a2, a3, a4, a5, a6, a7);
-          }
-          --v12;
-          --v13;
-        }
-        while ( v12 != -1 );
-      }
-    }
-    result = v18;
-    v17 = 0;
-    if ( v18 >= 0 )
-      return (*(int (**)(uint32_t *, int *, int))(hkContainerHeapAllocator::s_alloc + 20))(
-               (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-               v16,
-               4 * v18);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_17657e0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7);
 }
 
 // ----------------------------------------------------------------------------
@@ -363,32 +197,7 @@ int hkpSimpleContactConstraintData::collisionResponseEndCallback(int a1, int a2,
 // ----------------------------------------------------------------------------
 void hkpSimpleContactConstraintData::Destroy(hkpSimpleContactConstraintData::Self *self)
 {
-  int v1;
-  int v2;
-  int address;
-  int v4;
-
-  v1 = *((uint32_t *)self + 10);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209FFE8);
-  if ( v1 != 0 )
-  {
-    v2 = atomSizeRoundUp(*(uint16_t *)(v1 + 2));
-    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    (*(void (**)(uint32_t, int, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-      *(uint32_t *)(*(uint32_t *)address + 44),
-      v1,
-      v2);
-  }
-  v4 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v4 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 3),
-      v4 & 0x3FFFFFFF);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1765a00)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -397,46 +206,7 @@ void hkpSimpleContactConstraintData::Destroy(hkpSimpleContactConstraintData::Sel
 // ----------------------------------------------------------------------------
 void hkpSimpleContactConstraintData::Destroy_ea1765ab0(hkpSimpleContactConstraintData::Self *self)
 {
-  int v1;
-  int address;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-
-  v1 = *((uint32_t *)self + 10);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209FFE8);
-  if ( v1 != 0 )
-  {
-    v6 = atomSizeRoundUp(*(uint16_t *)(v1 + 2));
-    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    (*(void (**)(uint32_t, int, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-      *(uint32_t *)(*(uint32_t *)address + 44),
-      v1,
-      v6);
-  }
-  else
-  {
-    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  }
-  v3 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v3 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 3),
-      v3 & 0x3FFFFFFF);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  v4 = *((uint16_t *)self + 3);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v5 = 48;
-  if ( v4 != 0xFFFF )
-    v5 = v4;
-  (*(void (**)(uint32_t, hkpSimpleContactConstraintData::Self *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-    *(uint32_t *)(*(uint32_t *)address + 44),
-    self,
-    v5);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1765ab0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -445,143 +215,7 @@ void hkpSimpleContactConstraintData::Destroy_ea1765ab0(hkpSimpleContactConstrain
 // ----------------------------------------------------------------------------
 int hkpSimpleContactConstraintData::allocateContactPoint(int a1, uint32_t *a2, uint32_t *a3, int *a4)
 {
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  uint16_t *v11;
-  int16_t v12;
-  int v13;
-  int v14;
-  int result;
-  int v16;
-  uint8_t *v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef hkpSimpleContactConstraintAtom::Self *_g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef uint16_t _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24[7];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v18)) > _g4_s0 ? (12u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v19)) > _g4_s1 ? (28u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v20)) > _g4_s2 ? (32u + sizeof(_g4_t_v20)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v21)) > _g4_s3 ? (36u + sizeof(_g4_t_v21)) : _g4_s3,
-    _g4_s5 = (42u + sizeof(_g4_t_v22)) > _g4_s4 ? (42u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v23)) > _g4_s5 ? (44u + sizeof(_g4_t_v23)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v24)) > _g4_s6 ? (48u + sizeof(_g4_t_v24)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 28u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 32u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 36u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 42u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 44u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 48u);
-
-  LOBYTE(v24[0]) = 0;
-  v4 = *(uint32_t *)(a1 + 40);
-  *(uint16_t *)(v4 + 16) |= 4u;
-  v22 = *(uint16_t *)(v4 + 4);
-  v20 = *(hkpSimpleContactConstraintAtom::Self **)(a1 + 40);
-  v19 = (int)(uintptr_t)(hkpSimpleContactConstraintAtomUtil::expandOne(v20, (int)(uintptr_t)(v24)));
-  *(uint32_t *)(a1 + 40) = v19;
-  v5 = *(uint8_t *)(v19 + 10);
-  v6 = v19 + 48 + 32 * *(uint16_t *)(v19 + 6) + v5 * v22;
-  *(uint32_t *)v6 = 0;
-  *(uint32_t *)(v6 + 4) = 0;
-  *(uint8_t *)(v6 + 15) = 1;
-  if ( v22 != 0 )
-  {
-    if ( (*(uint8_t *)(v6 - v5 + 15) & 2) == 0 && *(uint8_t *)(v6 - v5 + 14) == 0 )
-      *(uint8_t *)(v6 + 15) = 3;
-    *a3 = v19 + 48 + 32 * v22;
-    *a4 = v6;
-    v7 = 96;
-    v21 = 48 * (((uint8_t)v22 + 1) & 1) + 112 * ((v22 + 1) >> 1) + 160;
-    v8 = 64;
-    if ( v22 == 1 )
-      v8 = 96;
-    LOBYTE(v7) = 48;
-    if ( v22 == 1 )
-      v7 = 80;
-    v9 = (v22 == 1) + 1;
-    if ( (((uint8_t)v22 + 1) & 1) != 0 )
-      v8 = v7;
-  }
-  else
-  {
-    v9 = 1;
-    v21 = 208;
-    *a3 = v19 + 48;
-    *a4 = v6;
-    v8 = 48;
-  }
-  v23 = *(uint32_t *)(a1 + 36);
-  if ( *(uint32_t *)(v23 + 48) != 0 )
-  {
-    v10 = a2[2];
-    if ( v21 >= v10 )
-      v10 = v21;
-    if ( v10 < v8 )
-      v10 = v8;
-    a2[3] += v8;
-    a2[2] = v10;
-    a2[4] += v9;
-    a2[5] += v9;
-    v11 = *(uint16_t **)(v23 + 48);
-    v12 = v11[12];
-    v11[11] += v9;
-    v11[10] += v8;
-    v11[12] = v9 + v12;
-    v13 = a2[2];
-    if ( *(uint16_t *)(*(uint32_t *)(v23 + 48) + 20) >= v13 )
-      v13 = *(uint16_t *)(*(uint32_t *)(v23 + 48) + 20);
-    a2[2] = v13;
-  }
-  if ( LOBYTE(v24[0]) != 0 )
-  {
-    hkpWorldConstraintUtil::updateFatherOfMovedAtom(
-      *(hkpWorldConstraintUtil::Self **)(a1 + 36),
-      v20,
-      *(const hkpConstraintAtom::Self **)(a1 + 40),
-      (const hkpConstraintAtom::Self *)*(uint16_t *)(v19 + 2));
-    *(uint32_t *)(a1 + 44) = *(uint16_t *)(v19 + 2);
-  }
-  v14 = *(uint32_t *)(a1 + 16);
-  result = v14 - 1;
-  if ( v14 - 1 >= 0 )
-  {
-    v16 = *(uint32_t *)(a1 + 12);
-    v17 = (uint8_t *)(v16 + result);
-    if ( *(uint8_t *)(v16 + result) == 0xFF )
-    {
-LABEL_29:
-      *v17 = v22;
-      return result;
-    }
-    while ( --result != -1 )
-    {
-      v17 = (uint8_t *)(result + v16);
-      if ( *(uint8_t *)(v16 + result) == 0xFF )
-        goto LABEL_29;
-    }
-  }
-  if ( v14 == (*(uint32_t *)(a1 + 20) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, (hkMemoryAllocator::Self *)(a1 + 12), 1, v18);
-    v14 = *(uint32_t *)(a1 + 16);
-  }
-  *(uint8_t *)(*(uint32_t *)(a1 + 12) + v14) = v22;
-  result = *(uint32_t *)(a1 + 16);
-  *(uint32_t *)(a1 + 16) = result + 1;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1765bb0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -590,35 +224,7 @@ LABEL_29:
 // ----------------------------------------------------------------------------
 void hkpSimpleContactConstraintData::Construct(hkpSimpleContactConstraintData::Self *self, hkpConstraintInstance::Self *a2, hkpRigidBody::Self *a3, hkpRigidBody::Self *a4)
 {
-  int Atom;
-  int v5;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209FFE8);
-  *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)((char *)self + 24);
-  *((uint32_t *)self + 9) = (uint32_t)(uintptr_t)(a2);
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 4) = 0;
-  *((uint32_t *)self + 5) = -2147483640;
-  Atom = hkpSimpleContactConstraintAtomUtil::allocateAtom(
-           (hkpSimpleContactConstraintAtomUtil::Self *)((char *)&dword_0 + 1),
-           *((uint8_t *)a3 + 205),
-           *((uint8_t *)a4 + 205),
-           13312 / (4 * (*((uint8_t *)a4 + 205) + *((uint8_t *)a3 + 205)) + 52),
-           v5);
-  *((uint32_t *)self + 10) = Atom;
-  *(uint16_t *)(Atom + 16) = 0;
-  *(uint16_t *)(Atom + 18) = 3;
-  *(uint32_t *)(Atom + 28) = 0;
-  *(uint16_t *)(Atom + 22) = 0;
-  *(uint16_t *)(Atom + 24) = 0;
-  *(uint16_t *)(Atom + 26) = 0;
-  *(uint32_t *)(Atom + 32) = 0;
-  *(uint16_t *)(Atom + 20) = 0;
-  *(uint32_t *)(Atom + 36) = 0;
-  *(uint32_t *)(Atom + 40) = 0;
-  *(uint32_t *)(Atom + 44) = 0;
-  *((uint32_t *)self + 11) = *(uint16_t *)(*((uint32_t *)self + 10) + 2);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1765e50)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -750,44 +356,7 @@ void hkpSimpleConstraintContactMgr::Factory::Destroy(hkpSimpleConstraintContactM
 // ----------------------------------------------------------------------------
 uint8_t * hkpSimpleConstraintContactMgr::fireCallbacksForEarliestToi(uint8_t *a1, int a2, int a3, int a4)
 {
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  uint16_t *v8;
-  char v9;
-  uint32_t v11[19];
-
-  v11[4] = 0;
-  v11[3] = a2;
-  LOWORD(v11[7]) = 0;
-  BYTE2(v11[7]) = 0;
-  v4 = *(uint32_t *)(a3 + 12);
-  v11[2] = *(uint32_t *)(a3 + 16);
-  v11[5] = a3 + 80;
-  v11[6] = a3 + 24;
-  v11[8] = a3 + 4;
-  v11[9] = a4;
-  v11[1] = v4;
-  v11[11] = 0;
-  v11[10] = a3 + 44;
-  v11[12] = 0;
-  v5 = *(uint32_t *)(v4 + 8);
-  v11[0] = 2;
-  hkpWorldCallbackUtil::fireContactPointCallback(v5, (int)(uintptr_t)(v11));
-  v6 = *(uint32_t *)(a3 + 12);
-  v11[0] = 0;
-  if ( *(uint16_t *)(v6 + 516) != 0 )
-    hkpEntityCallbackUtil::fireContactPointCallbackInternal(v6, v11);
-  v7 = *(uint32_t *)(a3 + 16);
-  v11[0] = 1;
-  if ( *(uint16_t *)(v7 + 516) != 0 )
-    hkpEntityCallbackUtil::fireContactPointCallbackInternal(v7, v11);
-  v8 = *(uint16_t **)(a2 + 84);
-  if ( v8 == nullptr || (v9 = 0, *v8 != 34) )
-    v9 = ((*(uint8_t *)(a3 + 39) >> 3) ^ 1) & 1;
-  *a1 = v9;
-  return a1;
+  return (uint8_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1776280)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -816,40 +385,7 @@ int hkpSimpleConstraintContactMgr::confirmToi(int a1, int a2, int64_t a3)
 // ----------------------------------------------------------------------------
 int hkpSimpleConstraintContactMgr::getAllContactPointIds(hkpSimpleConstraintContactMgr::Self *self, hkArray<unsigned short, hkContainerHeapAllocator::Self> *a2)
 {
-  int v2;
-  int v3;
-  int result;
-  int v5;
-  int16_t v6;
-  int16_t v7;
-
-  v2 = 0;
-  v3 = *((uint32_t *)self + 9);
-  if ( v3 > 0 )
-  {
-    do
-    {
-      result = *((uint32_t *)self + 8);
-      if ( *(uint8_t *)(result + v2) != 0xFF )
-      {
-        v5 = *((uint32_t *)a2 + 1);
-        v6 = v2;
-        if ( v5 == (*((uint32_t *)a2 + 2) & 0x3FFFFFFF) )
-        {
-          hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, a2, 2, v2);
-          v5 = *((uint32_t *)a2 + 1);
-          v6 = v7;
-        }
-        result = *(uint32_t *)a2;
-        *(uint16_t *)(*(uint32_t *)a2 + 2 * v5) = v6;
-        ++*((uint32_t *)a2 + 1);
-        v3 = *((uint32_t *)self + 9);
-      }
-      ++v2;
-    }
-    while ( v2 < v3 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1776410)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -876,133 +412,7 @@ int hkpSimpleConstraintContactMgr::toiCollisionResponseEndCallback(int a1, int a
 // ----------------------------------------------------------------------------
 int * hkpSimpleConstraintContactMgr::processContactImpl(int a1, int a2, int a3, int a4, int a5)
 {
-  int v5;
-  int *result;
-  uint32_t *v7;
-  int v8;
-  int v9; // xmm0_4
-  uint32_t *v10;
-  int v11;
-  int v12;
-  uint16_t v13;
-  uint16_t v14; // si
-  uint32_t *v15;
-  unsigned int v16;
-  int v17;
-  int v18;
-  int v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef uint16_t _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef unsigned int _g4_t_v24;
-  typedef unsigned int _g4_t_v25;
-  typedef uint32_t _g4_t_v26[4];
-  typedef uint32_t _g4_t_v27[263];
-  enum : size_t {
-    _g4_s0 = 1168u,
-    _g4_s1 = (8u + sizeof(_g4_t_v20)) > _g4_s0 ? (8u + sizeof(_g4_t_v20)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v21)) > _g4_s1 ? (12u + sizeof(_g4_t_v21)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v22)) > _g4_s2 ? (20u + sizeof(_g4_t_v22)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v23)) > _g4_s3 ? (24u + sizeof(_g4_t_v23)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v24)) > _g4_s4 ? (28u + sizeof(_g4_t_v24)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v25)) > _g4_s5 ? (28u + sizeof(_g4_t_v25)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v26)) > _g4_s6 ? (32u + sizeof(_g4_t_v26)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v27)) > _g4_s7 ? (48u + sizeof(_g4_t_v27)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 8u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 20u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 24u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 28u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 28u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 32u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 48u);
-
-  v5 = a1;
-  if ( *(uint16_t *)(a1 + 18) != 0 )
-  {
-    v22 = *(uint16_t *)(a1 + 18) - 1;
-    result = (int *)(a5 + 16);
-    goto LABEL_3;
-  }
-  v11 = *(char *)(a2 + 16) + a2;
-  v26[1] = a3;
-  v12 = *(char *)(a3 + 16);
-  v20 = v11;
-  v26[0] = a2;
-  v27[256] = a1;
-  v21 = a3 + v12;
-  v13 = *(uint16_t *)(a3 + v12 + 166);
-  v14 = *(uint16_t *)(v11 + 166);
-  if ( v14 <= v13 )
-    v13 = v14;
-  v26[3] = a5;
-  v22 = v13;
-  v25 = *(uint32_t *)a5;
-  if ( (unsigned int)(a5 + 16) < *(uint32_t *)a5 )
-  {
-    v15 = v27;
-    v23 = *(uint32_t *)(a1 + 32);
-    v16 = a5 + 16;
-    do
-    {
-      ++v15;
-      v17 = 0;
-      v18 = *(uint8_t *)(v23 + *(uint32_t *)(v16 + 32));
-      if ( v18 != 255 )
-        v17 = *(uint8_t *)(*(uint32_t *)(a1 + 60) + 10) * v18
-            + *(uint32_t *)(a1 + 60)
-            + 32 * *(uint16_t *)(*(uint32_t *)(a1 + 60) + 6)
-            + 48;
-      v16 += 48;
-      *(v15 - 1) = v17;
-    }
-    while ( v16 < v25 );
-    v5 = a1;
-  }
-  hkpWorldCallbackUtil::fireContactProcess(*(uint32_t *)(v5 + 12), (int)(uintptr_t)(v26));
-  if ( *(uint16_t *)(v20 + 516) != 0 )
-  {
-    hkpEntityCallbackUtil::fireContactProcessInternal(v20, v26);
-    v19 = v21;
-    if ( *(uint16_t *)(v21 + 516) == 0 )
-      goto LABEL_17;
-    goto LABEL_18;
-  }
-  v19 = v21;
-  if ( *(uint16_t *)(v21 + 516) != 0 )
-LABEL_18:
-    hkpEntityCallbackUtil::fireContactProcessInternal(v19, v26);
-LABEL_17:
-  (*(void (**)(uint32_t, uint32_t, int))(**(uint32_t **)(a5 + 4) + 28))(*(uint32_t *)(a5 + 4), *(uint32_t *)(v5 + 56), 8);
-  result = (int *)(a5 + 16);
-LABEL_3:
-  *(uint16_t *)(v5 + 18) = v22;
-  v7 = (uint32_t *)(result + 4);
-  if ( *(uint32_t *)a5 > (unsigned int)(uintptr_t)(result) )
-  {
-    v24 = *(uint32_t *)a5;
-    do
-    {
-      v8 = result[8];
-      v9 = *result;
-      v7 += 12;
-      result += 12;
-      v10 = (uint32_t *)(*(uint32_t *)(v5 + 60) + 32 * *(uint8_t *)(*(uint32_t *)(v5 + 32) + v8) + 48);
-      *v10 = v9;
-      v10[1] = *(result - 11);
-      v10[2] = *(result - 10);
-      v10[3] = *(result - 9);
-      v10[4] = *(v7 - 12);
-      v10[5] = *(v7 - 11);
-      v10[6] = *(v7 - 10);
-      v10[7] = *(v7 - 9);
-    }
-    while ( (unsigned int)(uintptr_t)(result) < v24 );
-  }
-  return result;
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1776550)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1028,35 +438,7 @@ void hkpSimpleConstraintContactMgr::Factory::Destroy_ea1776770(hkpSimpleConstrai
 // ----------------------------------------------------------------------------
 int hkpSimpleConstraintContactMgr::removeToiImpl(uint32_t *a1, int a2, int a3)
 {
-  int v3;
-  int v4;
-  int result;
-  typedef int _g4_t_v6;
-  typedef uint32_t _g4_t_v7[11];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v7)) > _g4_s1 ? (16u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
-
-  v7[5] = (uint32_t)(uintptr_t)(a1);
-  v7[1] = a3;
-  v7[6] = a2;
-  v3 = a1[22];
-  v4 = a1[23];
-  v6 = a1[3];
-  LOWORD(v7[0]) = -1;
-  v7[2] = v3;
-  v7[3] = v4;
-  result = hkpWorldCallbackUtil::fireContactPointRemoved(v6, (int)(uintptr_t)(v7));
-  if ( *(uint16_t *)(v3 + 516) != 0 )
-    result = hkpEntityCallbackUtil::fireContactPointRemovedInternal(v3, v7);
-  if ( *(uint16_t *)(v4 + 516) != 0 )
-    return hkpEntityCallbackUtil::fireContactPointRemovedInternal(v4, v7);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1776830)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1083,39 +465,7 @@ int hkpSimpleConstraintContactMgr::addToiImpl(__m128i a1, uint32_t *a2, float a3
 // ----------------------------------------------------------------------------
 void hkpSimpleConstraintContactMgr::Construct(hkpSimpleConstraintContactMgr::Self *self, hkpWorld::Self *a2, hkpRigidBody::Self *a3, hkpRigidBody::Self *a4)
 {
-  int32_t v4; // ett
-  int32_t v5; // ett
-  __m128i v6;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A0828);
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 2) = 0;
-  hkpSimpleContactConstraintData::Construct(
-    (hkpSimpleContactConstraintData::Self *)((hkpSimpleConstraintContactMgr::Self *)((char *)self + 20)),
-    (hkpConstraintInstance::Self *)((hkpSimpleConstraintContactMgr::Self *)((char *)self + 68)),
-    a3,
-    a4);
-  hkpConstraintInstance::Construct((int)(uintptr_t)(self) + 68, 1);
-  *((uint32_t *)self + 22) = (uint32_t)(uintptr_t)(a3);
-  *((uint32_t *)self + 20) = (uint32_t)(uintptr_t)((char *)self + 20);
-  *((uint32_t *)self + 23) = (uint32_t)(uintptr_t)(a4);
-  *((uint32_t *)self + 30) = -1;
-  *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)(a2);
-  *((uint16_t *)self + 9) = 0;
-  *((uint16_t *)self + 8) = 0;
-  do
-    v4 = *((uint32_t *)self + 6);
-  while ( v4 != __sync_val_compare_and_swap((volatile int32_t *)self + 6, v4, (uint16_t)v4) );
-  do
-    v5 = *((uint32_t *)self + 18);
-  while ( v5 != __sync_val_compare_and_swap((volatile int32_t *)self + 18, v5, (uint16_t)v5) );
-  hkpConstraintInstance::setPriority(
-    (int)(uintptr_t)(self) + 68,
-    *(uint16_t *)(*((uint32_t *)a2 + 30)
-             + (*(char *)(*((char *)a4 + 42) + *((uint32_t *)a2 + 30) + 10 * *((char *)a3 + 42) + 7776) << 6)
-             + 7948));
-  v6 = _mm_cvtsi32_si128(*((int16_t *)a3 + 69) << 16);
-  *(float *)g4_m128_ptr<int32_t>(v6) = fmaxf(*(float *)g4_m128_ptr<int32_t>(v6), COERCE_FLOAT(*((int16_t *)a4 + 69) << 16)) * 1.0039062f;
-  *(uint16_t *)(*((uint32_t *)self + 15) + 20) = (unsigned int)_mm_cvtsi128_si32(v6) >> 16;
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1777340)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1124,19 +474,7 @@ void hkpSimpleConstraintContactMgr::Construct(hkpSimpleConstraintContactMgr::Sel
 // ----------------------------------------------------------------------------
 hkpSimpleConstraintContactMgr::Self * hkpSimpleConstraintContactMgr::Factory::createContactMgr(int a1, int a2, int a3)
 {
-  hkpRigidBody::Self *v3;
-  hkpRigidBody::Self *v4;
-  int address;
-  hkpSimpleConstraintContactMgr::Self *v6;
-
-  v3 = (hkpRigidBody::Self *)(a3 + *(char *)(a3 + 16));
-  v4 = (hkpRigidBody::Self *)(a2 + *(char *)(a2 + 16));
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v6 = (hkpSimpleConstraintContactMgr::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                                          *(uint32_t *)(*(uint32_t *)address + 44),
-                                          128);
-  hkpSimpleConstraintContactMgr::Construct(v6, *(hkpWorld::Self **)(a1 + 8), v4, v3);
-  return v6;
+  return (hkpSimpleConstraintContactMgr::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1777470)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1145,247 +483,7 @@ hkpSimpleConstraintContactMgr::Self * hkpSimpleConstraintContactMgr::Factory::cr
 // ----------------------------------------------------------------------------
 int hkpSimpleContactConstraintData::freeContactPoint(hkpSimpleContactConstraintData::Self *self, hkpConstraintOwner::Self *a2, uint16_t a3)
 {
-  int v3;
-  uint8_t *v4;
-  int v5;
-  uint16_t v6; // si
-  int v7;
-  int v8;
-  int v9;
-  bool v10;
-  int v11;
-  int v12;
-  int v13;
-  uint32_t *v14;
-  int v15;
-  int v16;
-  unsigned int v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  char *v20;
-  int i;
-  int v22;
-  int v23;
-  uint8_t *v24;
-  uint8_t v25;
-  int v26;
-  uint16_t *v27;
-  int16_t v28;
-  int16_t v29;
-  typedef hkpConstraintInstance::Self *_g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef unsigned int _g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef int _g4_t_v44;
-  typedef uint32_t *_g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef uint32_t *_g4_t_v47;
-  typedef int _g4_t_v48;
-  typedef uint32_t *_g4_t_v49;
-  typedef int _g4_t_v50[7];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (4u + sizeof(_g4_t_v31)) > _g4_s0 ? (4u + sizeof(_g4_t_v31)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v32)) > _g4_s1 ? (8u + sizeof(_g4_t_v32)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v33)) > _g4_s2 ? (12u + sizeof(_g4_t_v33)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v34)) > _g4_s3 ? (16u + sizeof(_g4_t_v34)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v35)) > _g4_s4 ? (28u + sizeof(_g4_t_v35)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v36)) > _g4_s5 ? (28u + sizeof(_g4_t_v36)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v37)) > _g4_s6 ? (32u + sizeof(_g4_t_v37)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v38)) > _g4_s7 ? (40u + sizeof(_g4_t_v38)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v39)) > _g4_s8 ? (44u + sizeof(_g4_t_v39)) : _g4_s8,
-    _g4_s10 = (52u + sizeof(_g4_t_v40)) > _g4_s9 ? (52u + sizeof(_g4_t_v40)) : _g4_s9,
-    _g4_s11 = (60u + sizeof(_g4_t_v41)) > _g4_s10 ? (60u + sizeof(_g4_t_v41)) : _g4_s10,
-    _g4_s12 = (64u + sizeof(_g4_t_v42)) > _g4_s11 ? (64u + sizeof(_g4_t_v42)) : _g4_s11,
-    _g4_s13 = (68u + sizeof(_g4_t_v43)) > _g4_s12 ? (68u + sizeof(_g4_t_v43)) : _g4_s12,
-    _g4_s14 = (72u + sizeof(_g4_t_v44)) > _g4_s13 ? (72u + sizeof(_g4_t_v44)) : _g4_s13,
-    _g4_s15 = (76u + sizeof(_g4_t_v45)) > _g4_s14 ? (76u + sizeof(_g4_t_v45)) : _g4_s14,
-    _g4_s16 = (80u + sizeof(_g4_t_v46)) > _g4_s15 ? (80u + sizeof(_g4_t_v46)) : _g4_s15,
-    _g4_s17 = (84u + sizeof(_g4_t_v47)) > _g4_s16 ? (84u + sizeof(_g4_t_v47)) : _g4_s16,
-    _g4_s18 = (88u + sizeof(_g4_t_v48)) > _g4_s17 ? (88u + sizeof(_g4_t_v48)) : _g4_s17,
-    _g4_s19 = (92u + sizeof(_g4_t_v49)) > _g4_s18 ? (92u + sizeof(_g4_t_v49)) : _g4_s18,
-    _g4_s20 = (96u + sizeof(_g4_t_v50)) > _g4_s19 ? (96u + sizeof(_g4_t_v50)) : _g4_s19
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s20];
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 4u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 8u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 12u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 16u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 28u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 28u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 32u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 40u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 44u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 52u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 60u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 64u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 68u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 72u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 76u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 80u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 84u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 88u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 92u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 96u);
-
-  v3 = 64;
-  v4 = (uint8_t *)(*((uint32_t *)self + 3) + a3);
-  v33 = *((uint32_t *)self + 10);
-  v5 = (uint8_t)*v4;
-  *v4 = -1;
-  v6 = *(uint16_t *)(v33 + 4);
-  v7 = 96;
-  v38 = v5;
-  LOBYTE(v50[0]) = 0;
-  v31 = *((hkpConstraintInstance::Self **)self + 10);
-  v8 = v6;
-  if ( v6 == 2 )
-    v3 = 96;
-  LOBYTE(v7) = 48;
-  v35 = v3;
-  v9 = 80;
-  if ( v6 != 2 )
-    v9 = v7;
-  v32 = (v6 == 2) + 1;
-  v10 = (v6 & 1) == 0;
-  v11 = v9;
-  if ( v10 )
-    v11 = v35;
-  v36 = v11;
-  v34 = v8 - 1;
-  *(uint16_t *)(v33 + 4) = v8 - 1;
-  v43 = v33 + 48 + 32 * v5;
-  v12 = *(uint8_t *)(v33 + 10);
-  v13 = v12 * v5 + v33 + 48 + 32 * *(uint16_t *)(v33 + 6);
-  if ( v5 < v8 - 1 )
-  {
-    v41 = v34 - v5;
-    v14 = (uint32_t *)(v13 + v12);
-    v48 = v12 >> 2;
-    v47 = (uint32_t *)(v33 + 48 + 32 * v5);
-    v46 = 0;
-    v39 = (unsigned int)(v12 >> 2) >> 2;
-    v44 = 4 * v39;
-    v40 = v43 + 16;
-    v37 = 4 * v39;
-    v49 = (uint32_t *)(v12 * v5 + v33 + 48 + 32 * *(uint16_t *)(v33 + 6));
-    v15 = v43 + 48;
-    while ( 1 )
-    {
-      *v47 = v47[8];
-      v47[1] = v47[9];
-      v47[2] = v47[10];
-      v20 = (char *)v47 - v43;
-      v47[3] = v47[11];
-      *(uint32_t *)&v20[v40] = *(uint32_t *)&v20[v15];
-      *(uint32_t *)&v20[v40 + 4] = *(uint32_t *)&v20[v15 + 4];
-      *(uint32_t *)&v20[v40 + 8] = *(uint32_t *)&v20[v15 + 8];
-      *(uint32_t *)&v20[v40 + 12] = *(uint32_t *)&v20[v15 + 12];
-      if ( v48 != 0 )
-      {
-        if ( (v14 >= v49 + 4 || v49 >= v14 + 4) && (unsigned int)v48 > 0xB )
-        {
-          if ( v44 == 0 )
-          {
-            v19 = v14 + 1;
-            v42 = 1;
-            v45 = v49 + 1;
-            *v49 = *v14;
-LABEL_13:
-            *v45 = *v19;
-            if ( v42 + 1 < v48 )
-              v45[1] = v19[1];
-            goto LABEL_15;
-          }
-          v16 = 0;
-          v17 = 0;
-          do
-          {
-            ++v17;
-            *(__m128i *)&v49[v16] = *(__m128i *)&v14[v16];
-            v16 += 4;
-          }
-          while ( v39 > v17 );
-          v18 = &v14[v37];
-          if ( v48 != v44 )
-          {
-            v45 = &v49[v37 + 1];
-            v19 = v18 + 1;
-            v49[v37] = *v18;
-            v42 = 4 * v39 + 1;
-            if ( v42 < v48 )
-              goto LABEL_13;
-          }
-        }
-        else
-        {
-          for ( i = 0; i != v48; ++i )
-            v49[i] = v14[i];
-        }
-      }
-LABEL_15:
-      v47 += 8;
-      v49 = (uint32_t *)((char *)v49 + v12);
-      v14 = (uint32_t *)((char *)v14 + v12);
-      if ( ++v46 == v41 )
-      {
-        v13 = v38 * *(uint8_t *)(v33 + 10) + v33 + 48 + 32 * *(uint16_t *)(v33 + 6);
-        break;
-      }
-    }
-  }
-  *(uint8_t *)(v13 + 15) &= ~2u;
-  v22 = (int)(uintptr_t)(hkpSimpleContactConstraintAtomUtil::optimizeCapacity(
-          *((hkpSimpleContactConstraintAtom::Self **)self + 10),
-          1,
-          (int)(uintptr_t)(v50)));
-  *((uint32_t *)self + 10) = v22;
-  v23 = *((uint32_t *)self + 4) - 1;
-  if ( v23 >= 0 )
-  {
-    do
-    {
-      v24 = (uint8_t *)(*((uint32_t *)self + 3) + v23);
-      v25 = *v24;
-      if ( *v24 != 0xFF && v38 < v25 )
-        *v24 = v25 - 1;
-      --v23;
-    }
-    while ( v23 != -1 );
-  }
-  v26 = *((uint32_t *)self + 9);
-  if ( *(uint32_t *)(v26 + 48) != 0 )
-  {
-    *((uint32_t *)a2 + 3) -= v36;
-    *((uint32_t *)a2 + 4) -= v32;
-    *((uint32_t *)a2 + 5) -= v32;
-    v27 = *(uint16_t **)(v26 + 48);
-    v28 = v27[12];
-    v27[11] -= v32;
-    v29 = v27[10] - v36;
-    v27[12] = v28 - v32;
-    v27[10] = v29;
-  }
-  if ( LOBYTE(v50[0]) != 0 )
-  {
-    hkpWorldConstraintUtil::updateFatherOfMovedAtom(
-      *((hkpWorldConstraintUtil::Self **)self + 9),
-      v31,
-      *((const hkpConstraintAtom::Self **)self + 10),
-      (const hkpConstraintAtom::Self *)*(uint16_t *)(*((uint32_t *)self + 10) + 2));
-    *((uint32_t *)self + 11) = *(uint16_t *)(*((uint32_t *)self + 10) + 2);
-  }
-  *(uint16_t *)(v22 + 16) |= 5u;
-  return v34;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17774f0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1394,54 +492,7 @@ LABEL_15:
 // ----------------------------------------------------------------------------
 int hkpSimpleConstraintContactMgr::removeContactPointImpl(hkpSimpleConstraintContactMgr::Self *self, uint16_t a2, hkpConstraintOwner::Self *a3)
 {
-  int v3;
-  int v4;
-  int result;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef uint32_t _g4_t_v9[11];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v7)) > _g4_s1 ? (24u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v8)) > _g4_s2 ? (28u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v9)) > _g4_s3 ? (32u + sizeof(_g4_t_v9)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 24u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 32u);
-
-  v7 = *((uint32_t *)self + 22);
-  v8 = *((uint32_t *)self + 23);
-  v3 = *(uint8_t *)(*((uint32_t *)self + 8) + a2);
-  v4 = 0;
-  if ( v3 != 255 )
-    v4 = *(uint8_t *)(*((uint32_t *)self + 15) + 10) * v3
-       + *((uint32_t *)self + 15)
-       + 32 * *(uint16_t *)(*((uint32_t *)self + 15) + 6)
-       + 48;
-  LOWORD(v9[0]) = a2;
-  v9[1] = v4;
-  v9[3] = v8;
-  v9[6] = (uint32_t)(uintptr_t)(a3);
-  v6 = *((uint32_t *)self + 3);
-  v9[2] = v7;
-  v9[5] = (uint32_t)(uintptr_t)(self);
-  hkpWorldCallbackUtil::fireContactPointRemoved(v6, (int)(uintptr_t)(v9));
-  if ( *(uint16_t *)(v7 + 516) != 0 )
-    hkpEntityCallbackUtil::fireContactPointRemovedInternal(v7, v9);
-  if ( *(uint16_t *)(v8 + 516) != 0 )
-    hkpEntityCallbackUtil::fireContactPointRemovedInternal(v8, v9);
-  result = hkpSimpleContactConstraintData::freeContactPoint(
-             (hkpSimpleContactConstraintData::Self *)((hkpSimpleConstraintContactMgr::Self *)((char *)self + 20)),
-             a3,
-             a2);
-  if ( result == 0 )
-    return G4_VCALL<int>(a3, 24, (char *)self + 68);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17778e0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1462,40 +513,7 @@ hkpSimpleConstraintContactMgr::Factory::Self * hkpSimpleConstraintContactMgr::Fa
 // ----------------------------------------------------------------------------
 void hkpSimpleConstraintContactMgr::Destroy(hkpWorldCallbackUtil::Self **self)
 {
-  int v1;
-  int v2;
-  int address;
-  int v4;
-
-  *self = (hkpWorldCallbackUtil::Self *)((uint32_t)(uintptr_t)&off_20A0828);
-  if ( *((uint16_t *)*(self + 15) + 2) != 0 )
-    hkpWorldOperationUtil::removeConstraintImmediately(*(self + 3), (hkpWorldConstraintUtil::Self *)(self + 17), 1);
-  *(self + 22) = nullptr;
-  *(self + 23) = nullptr;
-  *(self + 20) = nullptr;
-  hkpConstraintInstance::Destroy((hkpConstraintInstance::Self *)(self + 17));
-  v1 = (int)(uintptr_t)(*(self + 15));
-  *(self + 5) = (hkpWorldCallbackUtil::Self *)((uint32_t)(uintptr_t)&off_209FFE8);
-  if ( v1 != 0 )
-  {
-    v2 = atomSizeRoundUp(*(uint16_t *)(v1 + 2));
-    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    (*(void (**)(uint32_t, int, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-      *(uint32_t *)(*(uint32_t *)address + 44),
-      v1,
-      v2);
-  }
-  v4 = (int)(uintptr_t)(*(self + 10));
-  *(self + 9) = nullptr;
-  if ( v4 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      (uint32_t)(uintptr_t)(*(self + 8)),
-      v4 & 0x3FFFFFFF);
-  *(self + 8) = nullptr;
-  *(self + 10) = (hkpWorldCallbackUtil::Self *)0x80000000;
-  *(self + 5) = (hkpWorldCallbackUtil::Self *)((uint32_t)(uintptr_t)&off_2054CB8);
-  *self = (hkpWorldCallbackUtil::Self *)((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1777ac0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1521,37 +539,7 @@ void hkpSimpleConstraintContactMgr::Destroy_ea1777bc0(hkpWorldCallbackUtil::Self
 // ----------------------------------------------------------------------------
 int hkpSimpleContactConstraintAtomUtil::allocateAtom(hkpSimpleContactConstraintAtomUtil::Self *self, int a2, int a3, int16_t a4)
 {
-  int v4;
-  int v5;
-  int address;
-  int result;
-
-  v4 = atomSizeRoundUp(((uint32_t)(uintptr_t)(self) * (4 * (a3 + a2) + 52) + 63) & 0xFFFFFFF0);
-  v5 = v4;
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  result = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-             *(uint32_t *)(*(uint32_t *)address + 44),
-             v5);
-  *(uint8_t *)(result + 8) = a2;
-  *(uint16_t *)(result + 2) = ((uint16_t)(uintptr_t)(self) * (4 * (a3 + a2) + 52) + 63) & 0xFFF0;
-  *(uint8_t *)(result + 9) = a3;
-  *(uint16_t *)(result + 6) = (uint16_t)(uintptr_t)(self);
-  *(uint16_t *)(result + 12) = a4;
-  *(uint8_t *)(result + 10) = 4 * (a3 + a2) + 20;
-  *(uint16_t *)(result + 16) = 0;
-  *(uint16_t *)(result + 18) = 3;
-  *(uint32_t *)(result + 28) = 0;
-  *(uint16_t *)(result + 22) = 0;
-  *(uint16_t *)(result + 24) = 0;
-  *(uint16_t *)(result + 26) = 0;
-  *(uint16_t *)(result + 20) = 0;
-  *(uint16_t *)result = 29;
-  *(uint32_t *)(result + 32) = 0;
-  *(uint16_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 36) = 0;
-  *(uint32_t *)(result + 40) = 0;
-  *(uint32_t *)(result + 44) = 0;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_177b460)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1560,121 +548,7 @@ int hkpSimpleContactConstraintAtomUtil::allocateAtom(hkpSimpleContactConstraintA
 // ----------------------------------------------------------------------------
 hkpSimpleContactConstraintAtom::Self * hkpSimpleContactConstraintAtomUtil::copyContents(hkpSimpleContactConstraintAtomUtil::Self *self, hkpSimpleContactConstraintAtom::Self *a2)
 {
-  int v2;
-  uint32_t *v3;
-  hkpSimpleContactConstraintAtom::Self *result;
-  int v5;
-  unsigned int v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  int v9;
-  int v10;
-  int v11;
-  int i;
-  int v13;
-  unsigned int v14;
-  char *v15;
-  hkpSimpleContactConstraintAtom::Self *v16;
-  int v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  int v20;
-  char *v21;
-  int v22;
-  uint32_t *v23;
-  char *v24;
-
-  *((uint16_t *)self + 8) = *((uint16_t *)a2 + 8);
-  *((uint16_t *)self + 9) = *((uint16_t *)a2 + 9);
-  *((uint16_t *)self + 10) = *((uint16_t *)a2 + 10);
-  *((uint16_t *)self + 11) = *((uint16_t *)a2 + 11);
-  *((uint16_t *)self + 12) = *((uint16_t *)a2 + 12);
-  *((uint16_t *)self + 13) = *((uint16_t *)a2 + 13);
-  *((uint32_t *)self + 7) = *((uint32_t *)a2 + 7);
-  *((uint32_t *)self + 8) = *((uint32_t *)a2 + 8);
-  *((uint32_t *)self + 9) = *((uint32_t *)a2 + 9);
-  *((uint32_t *)self + 10) = *((uint32_t *)a2 + 10);
-  *((uint32_t *)self + 11) = *((uint32_t *)a2 + 11);
-  *((uint16_t *)self + 2) = *((uint16_t *)a2 + 2);
-  v2 = *((uint8_t *)a2 + 10);
-  v23 = (uint32_t *)((char *)self + 32 * *((uint16_t *)self + 3) + 48);
-  v16 = (hkpSimpleContactConstraintAtom::Self *)((char *)a2 + 48);
-  v3 = (uint32_t *)((char *)a2 + 32 * *((uint16_t *)a2 + 3) + 48);
-  result = a2;
-  if ( *((uint16_t *)a2 + 2) != 0 )
-  {
-    v21 = (char *)self + 48;
-    v22 = v2 >> 2;
-    v20 = 0;
-    v14 = (unsigned int)(v2 >> 2) >> 2;
-    v17 = 4 * v14;
-    v13 = 4 * v14;
-    v15 = (char *)self + 64;
-    result = (hkpSimpleContactConstraintAtom::Self *)((char *)a2 + 48);
-    v24 = (char *)a2 + 64;
-    do
-    {
-      v21 += 32;
-      v10 = *(uint32_t *)result;
-      result = (hkpSimpleContactConstraintAtom::Self *)((char *)result + 32);
-      *((uint32_t *)v21 - 8) = v10;
-      *((uint32_t *)v21 - 7) = *((uint32_t *)result - 7);
-      *((uint32_t *)v21 - 6) = *((uint32_t *)result - 6);
-      *((uint32_t *)v21 - 5) = *((uint32_t *)result - 5);
-      v11 = v21 - ((char *)self + 48);
-      *(uint32_t *)&v15[v11 - 32] = *(uint32_t *)&v24[result - v16 - 32];
-      *(uint32_t *)&v15[v11 - 28] = *(uint32_t *)&v24[result - v16 - 28];
-      *(uint32_t *)&v15[v11 - 24] = *(uint32_t *)&v24[result - v16 - 24];
-      *(uint32_t *)&v15[v11 - 20] = *(uint32_t *)&v24[result - v16 - 20];
-      if ( v22 != 0 )
-      {
-        if ( v3 < v23 + 4 && v23 < v3 + 4 || (unsigned int)v22 <= 0xB )
-        {
-          for ( i = 0; i != v22; ++i )
-            v23[i] = v3[i];
-          goto LABEL_9;
-        }
-        if ( v17 != 0 )
-        {
-          v5 = 0;
-          v6 = 0;
-          do
-          {
-            ++v6;
-            *(__m128i *)&v23[v5] = *(__m128i *)&v3[v5];
-            v5 += 4;
-          }
-          while ( v14 > v6 );
-          v7 = &v23[v13];
-          v8 = &v3[v13];
-          if ( v17 == v22 )
-            goto LABEL_9;
-          v19 = v7 + 1;
-          v18 = v8 + 1;
-          *v7 = *v8;
-          v9 = 4 * v14 + 1;
-          if ( v9 >= v22 )
-            goto LABEL_9;
-        }
-        else
-        {
-          v18 = v3 + 1;
-          v19 = v23 + 1;
-          *v23 = *v3;
-          v9 = 1;
-        }
-        *v19 = *v18;
-        if ( v22 > v9 + 1 )
-          v19[1] = v18[1];
-      }
-LABEL_9:
-      v23 = (uint32_t *)((char *)v23 + v2);
-      v3 = (uint32_t *)((char *)v3 + v2);
-      ++v20;
-    }
-    while ( *((uint16_t *)a2 + 2) > v20 );
-  }
-  return result;
+  return (hkpSimpleContactConstraintAtom::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_177b540)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1683,54 +557,7 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 hkpSimpleContactConstraintAtom::Self * hkpSimpleContactConstraintAtomUtil::expandOne(hkpSimpleContactConstraintAtom::Self *a1, uint8_t *a2)
 {
-  hkpSimpleContactConstraintAtom::Self *v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  uint16_t *Atom;
-  int v8;
-  int address;
-  int v10;
-  char *s;
-  int v12;
-  int v14;
-
-  v2 = a1;
-  v3 = *((int16_t *)a1 + 2);
-  v4 = *((uint16_t *)a1 + 3);
-  if ( (uint16_t)v4 <= (uint16_t)v3 )
-  {
-    v5 = 2;
-    if ( (uint16_t)v3 >= 2u )
-      v5 = (uint16_t)v3;
-    v6 = 2 * v5;
-    if ( v6 > *((uint16_t *)a1 + 6) )
-      v6 = *((uint16_t *)a1 + 6);
-    Atom = (uint16_t *)hkpSimpleContactConstraintAtomUtil::allocateAtom(
-                                 (hkpSimpleContactConstraintAtomUtil::Self *)v6,
-                                 *((uint8_t *)a1 + 8),
-                                 *((uint8_t *)a1 + 9),
-                                 *((uint16_t *)a1 + 6));
-    hkpSimpleContactConstraintAtomUtil::copyContents((hkpSimpleContactConstraintAtomUtil::Self *)Atom, a1);
-    v8 = atomSizeRoundUp(*((uint16_t *)a1 + 1));
-    v14 = v8;
-    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    (*(void (**)(uint32_t, hkpSimpleContactConstraintAtom::Self *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-      *(uint32_t *)(*(uint32_t *)address + 44),
-      a1,
-      v14);
-    v2 = (hkpSimpleContactConstraintAtom::Self *)Atom;
-    *a2 = 1;
-    v4 = Atom[3];
-  }
-  *((uint16_t *)v2 + 2) = v3 + 1;
-  v10 = *((uint8_t *)v2 + 10);
-  s = (char *)v2 + 32 * v4 + v10 * v3 + 48;
-  v12 = v10 >> 2;
-  if ( v12 != 0 )
-    memset(s, 0, 4 * v12);
-  return v2;
+  return (hkpSimpleContactConstraintAtom::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_177b810)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1739,34 +566,7 @@ hkpSimpleContactConstraintAtom::Self * hkpSimpleContactConstraintAtomUtil::expan
 // ----------------------------------------------------------------------------
 hkpSimpleContactConstraintAtom::Self * hkpSimpleContactConstraintAtomUtil::optimizeCapacity(hkpSimpleContactConstraintAtom::Self *a1, int a2, uint8_t *a3)
 {
-  hkpSimpleContactConstraintAtom::Self *v3;
-  int v4;
-  hkpSimpleContactConstraintAtomUtil::Self *Atom;
-  int v6;
-  int v7;
-  int address;
-
-  v3 = a1;
-  v4 = *((uint16_t *)a1 + 3);
-  if ( 2 * (a2 + *((uint16_t *)a1 + 2)) <= v4 )
-  {
-    Atom = (hkpSimpleContactConstraintAtomUtil::Self *)hkpSimpleContactConstraintAtomUtil::allocateAtom(
-                                                   (hkpSimpleContactConstraintAtomUtil::Self *)(v4 >> 1),
-                                                   *((uint8_t *)a1 + 8),
-                                                   *((uint8_t *)a1 + 9),
-                                                   *((uint16_t *)a1 + 6));
-    hkpSimpleContactConstraintAtomUtil::copyContents(Atom, a1);
-    v6 = atomSizeRoundUp(*((uint16_t *)a1 + 1));
-    v7 = v6;
-    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    (*(void (**)(uint32_t, hkpSimpleContactConstraintAtom::Self *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-      *(uint32_t *)(*(uint32_t *)address + 44),
-      a1,
-      v7);
-    v3 = (hkpSimpleContactConstraintAtom::Self *)(Atom);
-    *a3 = 1;
-  }
-  return v3;
+  return (hkpSimpleContactConstraintAtom::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_177b900)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1795,41 +595,7 @@ int hkpSimpleCollisionResponse::solveSingleContact2(int *a1, int a2, int a3, int
 // ----------------------------------------------------------------------------
 hkpSimpleContactConstraintUtil::Self * hkpSimpleContactConstraintUtil::calculateSeparatingVelocity(hkpSimpleContactConstraintUtil::Self *self, const hkpRigidBody::Self *a2, const hkpRigidBody::Self *a3, const hkVector4f::Self *a4, const hkVector4f::Self *a5, const hkContactPoint::Self *a6)
 {
-  float v6; // xmm4_4
-  float v7; // xmm6_4
-  float v9; // xmm3_4
-  float v10; // xmm5_4
-  float v11; // xmm7_4
-  float v12;
-
-  v6 = *((float *)a6 + 1) - *((float *)a4 + 1);
-  v7 = *((float *)a6 + 2) - *((float *)a4 + 2);
-  v9 = *((float *)a6 + 1) - *((float *)a5 + 1);
-  v10 = *((float *)a6 + 2) - *((float *)a5 + 2);
-  v12 = *(float *)a6 - *(float *)a5;
-  v11 = *(float *)a6 - *(float *)a4;
-  *(float *)self = (float)((float)((float)((float)((float)((float)(*((float *)a2 + 113) * v7)
-                                                         - (float)(*((float *)a2 + 114) * v6))
-                                                 + *((float *)a2 + 108))
-                                         - (float)((float)((float)(*((float *)a3 + 113) * v10)
-                                                         - (float)(*((float *)a3 + 114) * v9))
-                                                 + *((float *)a3 + 108)))
-                                 * *((float *)a6 + 4))
-                         + (float)((float)((float)((float)((float)(*((float *)a2 + 114) * v11)
-                                                         - (float)(v7 * *((float *)a2 + 112)))
-                                                 + *((float *)a2 + 109))
-                                         - (float)((float)((float)(*((float *)a3 + 114) * v12)
-                                                         - (float)(v10 * *((float *)a3 + 112)))
-                                                 + *((float *)a3 + 109)))
-                                 * *((float *)a6 + 5)))
-                 + (float)((float)((float)((float)((float)(v6 * *((float *)a2 + 112))
-                                                 - (float)(v11 * *((float *)a2 + 113)))
-                                         + *((float *)a2 + 110))
-                                 - (float)((float)((float)(v9 * *((float *)a3 + 112))
-                                                 - (float)(v12 * *((float *)a3 + 113)))
-                                         + *((float *)a3 + 110)))
-                         * *((float *)a6 + 6));
-  return self;
+  return (hkpSimpleContactConstraintUtil::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1781a10)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -1847,113 +613,7 @@ void * hkpSimpleContactConstraintDataInfo::staticClass()
 // ----------------------------------------------------------------------------
 long double hkpSimpleConstraintInfo::BodyInfo::getEnergy(unsigned int *a1, float *a2)
 {
-  float v2; // xmm0_4
-  float v3; // xmm2_4
-  __m128i v4;
-  float *v5;
-  float v6; // xmm7_4
-  float v7; // xmm1_4
-  float v8; // xmm3_4
-  __m128i v9;
-  float v10; // xmm2_4
-  __m128i v11;
-  float v12; // xmm7_4
-  __m128i v13;
-  int v14;
-  int v15;
-  float v16;
-  int v17;
-  int v18;
-  int v19;
-  float v20; // xmm6_4
-  int v21;
-  int v22;
-  int v23;
-  float v24; // xmm6_4
-  float v25; // xmm1_4
-  float v27;
-  float v28;
-  float v29;
-  float v30;
-
-  v2 = a2[4];
-  v3 = a2[5];
-g4_m128_raw(v4) = a1[25];
-  v5 = (float *)a1[29];
-  v6 = (float)(*v5 * v2) + (float)(v5[1] * v3);
-  v7 = a2[6];
-  v8 = (float)(v5[5] * v3) + (float)(v5[4] * v2);
-g4_m128_raw(v9) = a1[24];
-  v10 = (float)(v3 * v5[9]) + (float)(v2 * v5[8]);
-  v11 = _mm_cvtsi32_si128(a1[27]);
-  v12 = (float)(v6 + (float)(v5[2] * v7)) * (float)(v6 + (float)(v5[2] * v7));
-  *(float *)g4_m128_ptr<int32_t>(v9) = fmaxf(*(float *)g4_m128_ptr<int32_t>(v9), 0.00000011920929f);
-  *(float *)g4_m128_ptr<int32_t>(v4) = fmaxf(*(float *)g4_m128_ptr<int32_t>(v4), 0.00000011920929f);
-  *(float *)g4_m128_ptr<int32_t>(v11) = fmaxf(*(float *)g4_m128_ptr<int32_t>(v11), 0.00000011920929f);
-  v30 = (float)(v5[6] * v7) + v8;
-g4_m128_raw(v13) = a1[26];
-  v14 = _mm_cvtsi128_si32(v9);
-  *(float *)g4_m128_ptr<int32_t>(v13) = fmaxf(*(float *)g4_m128_ptr<int32_t>(v13), 0.00000011920929f);
-  v15 = 2130706432 - v14;
-  v16 = COERCE_FLOAT(_mm_cvtsi128_si32(v11));
-  v27 = (float)(v7 * v5[10]) + v10;
-  v17 = (v14 ^ (v14 + 2139095040)) >> 31;
-  v18 = _mm_cvtsi128_si32(v4);
-  v19 = v15 & v17;
-  v20 = *(float *)&v19 * *(float *)g4_m128_ptr<int32_t>(v9);
-g4_m128_lane<int32_t>(v11, 0) = v19;
-  v21 = 2130706432 - v18;
-  v22 = v18 ^ (v18 + 2139095040);
-  v23 = _mm_cvtsi128_si32(v13);
-  v24 = (float)((float)(2.0 - v20) * *(float *)g4_m128_ptr<int32_t>(v11))
-      * (float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v9) * (float)((float)(2.0 - v20) * *(float *)g4_m128_ptr<int32_t>(v11))));
-  *(float *)g4_m128_ptr<int32_t>(v11) = 2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v9) * v24);
-  *(float *)g4_m128_ptr<int32_t>(v9) = (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v4) * COERCE_FLOAT(v21 & (v22 >> 31))))
-                                 * COERCE_FLOAT(v21 & (v22 >> 31)))
-                         * (float)(2.0
-                                 - (float)(*(float *)g4_m128_ptr<int32_t>(v4)
-                                         * (float)((float)(2.0
-                                                         - (float)(*(float *)g4_m128_ptr<int32_t>(v4)
-                                                                 * COERCE_FLOAT(v21 & (v22 >> 31))))
-                                                 * COERCE_FLOAT(v21 & (v22 >> 31)))));
-  *(float *)g4_m128_ptr<int32_t>(v4) = *(float *)g4_m128_ptr<int32_t>(v4) * *(float *)g4_m128_ptr<int32_t>(v9);
-  v28 = *(float *)g4_m128_ptr<int32_t>(v9);
-g4_m128_lane<int32_t>(v9, 0) = (2130706432 - v23) & ((v23 ^ (v23 + 2139095040)) >> 31);
-  v29 = 2.0 - *(float *)g4_m128_ptr<int32_t>(v4);
-  *(float *)g4_m128_ptr<int32_t>(v4) = (float)(2.0
-                                 - (float)(v16
-                                         * COERCE_FLOAT(
-                                             (2130706432 - LODWORD(v16))
-                                           & (((int32_t)(LODWORD(v16) ^ (LODWORD(v16) + 2139095040))) >> 31))))
-                         * COERCE_FLOAT((2130706432 - LODWORD(v16)) & ((LODWORD(v16) ^ (LODWORD(v16) + 2139095040)) >> 31));
-  v25 = (float)(2.0
-              - (float)(v16 * (float)((float)(2.0 - (float)(v16 * *(float *)g4_m128_ptr<int32_t>(v4))) * *(float *)g4_m128_ptr<int32_t>(v4))))
-      * (float)((float)(2.0 - (float)(v16 * *(float *)g4_m128_ptr<int32_t>(v4))) * *(float *)g4_m128_ptr<int32_t>(v4));
-  return (float)((float)((float)((float)(v12 * (float)(v24 * *(float *)g4_m128_ptr<int32_t>(v11)))
-                               + (float)((float)(*a2 * *a2) * v25))
-                       + (float)((float)((float)(a2[1] * a2[1]) * v25) + (float)((float)(v30 * v30) * (float)(v28 * v29))))
-               + (float)((float)((float)(a2[2] * a2[2]) * v25)
-                       + (float)((float)((float)((float)(2.0
-                                                       - (float)(*(float *)g4_m128_ptr<int32_t>(v13)
-                                                               * (float)((float)(2.0
-                                                                               - (float)(*(float *)g4_m128_ptr<int32_t>(v13)
-                                                                                       * *(float *)g4_m128_ptr<int32_t>(v9)))
-                                                                       * *(float *)g4_m128_ptr<int32_t>(v9))))
-                                               * (float)((float)(2.0
-                                                               - (float)(*(float *)g4_m128_ptr<int32_t>(v13) * *(float *)g4_m128_ptr<int32_t>(v9)))
-                                                       * *(float *)g4_m128_ptr<int32_t>(v9)))
-                                       * (float)(2.0
-                                               - (float)(*(float *)g4_m128_ptr<int32_t>(v13)
-                                                       * (float)((float)(2.0
-                                                                       - (float)(*(float *)g4_m128_ptr<int32_t>(v13)
-                                                                               * (float)((float)(2.0
-                                                                                               - (float)(*(float *)g4_m128_ptr<int32_t>(v13) * *(float *)g4_m128_ptr<int32_t>(v9)))
-                                                                                       * *(float *)g4_m128_ptr<int32_t>(v9))))
-                                                               * (float)((float)(2.0
-                                                                               - (float)(*(float *)g4_m128_ptr<int32_t>(v13)
-                                                                                       * *(float *)g4_m128_ptr<int32_t>(v9)))
-                                                                       * *(float *)g4_m128_ptr<int32_t>(v9))))))
-                               * (float)(v27 * v27))));
+  return reinterpret_cast<double (*)(uint32_t, uint32_t)>(&g4r_17ce580)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 

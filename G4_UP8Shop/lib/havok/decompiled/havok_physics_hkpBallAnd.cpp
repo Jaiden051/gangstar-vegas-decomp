@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpBallAnd.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1726140(void);
+extern "C" void g4r_1726210(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpBallAndSocketConstraintData::Atoms::staticClass  (binary VA: 0x17158b0)
 // Original: hkpBallAndSocketConstraintData::Atoms::staticClass
@@ -220,33 +224,7 @@ void hkpBallAndSocketConstraintData::Destroy_ea17260e0(hkpBallAndSocketConstrain
 // ----------------------------------------------------------------------------
 void hkpBallAndSocketConstraintData::Construct(hkpBallAndSocketConstraintData::Self *self)
 {
-  float v1[4];
-
-  v1[0] = 1.0;
-  *((uint32_t *)self + 17) = 2139095022;
-  *((uint32_t *)self + 18) = 2139095022;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209DB08);
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 2) = 0;
-  *((uint16_t *)self + 8) = 3;
-  *((uint16_t *)self + 32) = 23;
-  *((uint8_t *)self + 66) = 0;
-  *((uint32_t *)self + 19) = 1602224112;
-  *((uint16_t *)self + 40) = 5;
-  *((uint8_t *)self + 82) = 1;
-  *((uint8_t *)self + 83) = 0;
-  hkUFloat8::opAssign((hkpBallAndSocketConstraintData::Self *)((char *)self + 84), v1);
-  *((uint8_t *)self + 85) = 0;
-  *((uint32_t *)self + 22) = 2139095022;
-  *((uint32_t *)self + 23) = 0;
-  *((uint32_t *)self + 8) = 0;
-  *((uint32_t *)self + 9) = 0;
-  *((uint32_t *)self + 10) = 0;
-  *((uint32_t *)self + 11) = 0;
-  *((uint32_t *)self + 12) = 0;
-  *((uint32_t *)self + 13) = 0;
-  *((uint32_t *)self + 14) = 0;
-  *((uint32_t *)self + 15) = 0;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1726140)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -255,47 +233,7 @@ void hkpBallAndSocketConstraintData::Construct(hkpBallAndSocketConstraintData::S
 // ----------------------------------------------------------------------------
 const hkTransformf::Self * hkpBallAndSocketConstraintData::setInWorldSpace(hkpBallAndSocketConstraintData::Self *self, const hkTransformf::Self *a2, const hkTransformf::Self *a3, const hkVector4f::Self *a4)
 {
-  const hkTransformf::Self *result;
-  float v5; // xmm0_4
-  float v6; // xmm4_4
-  float v7; // xmm3_4
-  float v8; // xmm2_4
-  float v9; // xmm1_4
-  float v10; // xmm0_4
-  float v11; // xmm2_4
-  float v12; // xmm0_4
-  float v13; // xmm4_4
-  float v14; // xmm3_4
-  float v15; // xmm2_4
-  float v16; // xmm1_4
-  float v17; // xmm5_4
-  float v18; // xmm0_4
-
-  result = a3;
-  v5 = *(float *)a4 - *((float *)a2 + 12);
-  v6 = *((float *)a4 + 1) - *((float *)a2 + 13);
-  v7 = *((float *)a4 + 2) - *((float *)a2 + 14);
-  v8 = (float)(*(float *)a2 * v5) + (float)(*((float *)a2 + 1) * v6);
-  v9 = *((float *)a2 + 4) * v5;
-  v10 = (float)((float)(v5 * *((float *)a2 + 8)) + (float)(v6 * *((float *)a2 + 9))) + (float)(*((float *)a2 + 10) * v7);
-  v11 = v8 + (float)(v7 * *((float *)a2 + 2));
-  *((float *)self + 9) = (float)(v9 + (float)(*((float *)a2 + 5) * v6)) + (float)(*((float *)a2 + 6) * v7);
-  *((float *)self + 10) = v10;
-  *((float *)self + 8) = v11;
-  *((float *)self + 11) = v10;
-  v12 = *(float *)a4 - *((float *)a3 + 12);
-  v13 = *((float *)a4 + 1) - *((float *)a3 + 13);
-  v14 = *((float *)a4 + 2) - *((float *)a3 + 14);
-  v15 = (float)(*(float *)a3 * v12) + (float)(*((float *)a3 + 1) * v13);
-  v16 = (float)(*((float *)a3 + 4) * v12) + (float)(*((float *)a3 + 5) * v13);
-  v17 = *((float *)a3 + 6) * v14;
-  v18 = (float)((float)(v12 * *((float *)result + 8)) + (float)(v13 * *((float *)result + 9)))
-      + (float)(*((float *)a3 + 10) * v14);
-  *((float *)self + 12) = v15 + (float)(v14 * *((float *)a3 + 2));
-  *((float *)self + 13) = v16 + v17;
-  *((float *)self + 14) = v18;
-  *((float *)self + 15) = v18;
-  return result;
+  return (const hkTransformf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1726210)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------

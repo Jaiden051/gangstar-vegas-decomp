@@ -1,6 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_internal_4.h"
 
+// recovered bodies (sources/Recovered)
+
 // ----------------------------------------------------------------------------
 // Function: sub_1747FE0  (binary VA: 0x1747fe0)
 // Original: sub_1747FE0

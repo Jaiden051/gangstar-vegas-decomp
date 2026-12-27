@@ -52,9 +52,6 @@ ida_ida.inf_set_short_demnames(0) if hasattr(ida_ida, "inf_set_short_demnames") 
 TEXT_START = 0x4bc6ac  # first byte after the ELF headers and dynamic tables
 
 
-LOST_WRITES = json.load(open(os.environ["G4_LOST_WRITES"])) if os.environ.get("G4_LOST_WRITES") else {}
-
-
 def scalar(size, signed):
     m = {1: "int8_t", 2: "int16_t", 4: "int32_t", 8: "int64_t"}
     t = m.get(size)
@@ -175,12 +172,71 @@ def retype_lvars(ea, cfunc):
     return changed
 
 
+def lost_writes(ea, cfunc):
+    """[offset of the store, offset of the local] for the stores Hex-Rays dropped as dead although
+    they lie behind a local whose address is passed on: the callee reads them as struct fields."""
+    f = ida_funcs.get_func(ea)
+    shared = set()
+
+    class V(ida_hexrays.ctree_visitor_t):
+        def visit_expr(self, e):
+            if e.op == ida_hexrays.cot_ref and e.x.op == ida_hexrays.cot_var:
+                shared.add(e.x.v.idx)
+            elif e.op == ida_hexrays.cot_var and cfunc.lvars[e.v.idx].type().is_array():
+                shared.add(e.v.idx)
+            return 0
+    V(ida_hexrays.CV_FAST).apply_to(cfunc.body, None)
+    known, starts, top = set(), [], 1 << 30
+    for i, lv in enumerate(cfunc.lvars):
+        if not lv.is_stk_var():
+            continue
+        o = lv.location.stkoff()
+        if lv.is_arg_var:
+            top = min(top, o)
+        elif lv.name:
+            known.update(range(o, o + max(lv.width, 1)))
+            if i in shared:
+                starts.append(o)
+    if not starts:
+        return []
+    stores, skip, written = {}, set(), set()
+    for h in idautils.FuncItems(ea):
+        mnem = idc.print_insn_mnem(h)
+        for n in (0, 1):
+            op = idc.print_operand(h, n)
+            if idc.get_operand_type(h, n) != idc.o_displ and idc.get_operand_type(h, n) != idc.o_phrase:
+                continue
+            m = re.search(r"\[(e[sb]p)", op)
+            if not m or "*" in op or re.search(r"\+e[a-ds][xi]\b", op):
+                continue
+            if m[1] == "ebp" and not f.flags & ida_funcs.FUNC_FRAME:
+                continue
+            d = idc.get_operand_value(h, n) & 0xFFFFFFFF
+            d -= (d >> 31) << 32
+            d += idc.get_spd(h) + f.frsize + f.frregs if m[1] == "esp" else f.frsize - f.fpd
+            o = cfunc.mba.stkoff_ida2vd(d)
+            src = idc.print_operand(h, 1)
+            if n == 0 and mnem.startswith(("mov", "fst")):
+                if src in ("ebx", "esi", "edi", "ebp") and src not in written:
+                    skip.add(o)  # saved register
+                elif not (idc.get_operand_type(h, 1) == idc.o_imm and idc.get_operand_value(h, 1) == 0):
+                    stores.setdefault(o, h)  # a zero is already there: the emitted frame starts cleared
+            else:
+                skip.add(o)
+        if idc.get_operand_type(h, 0) == idc.o_reg and mnem not in ("push", "cmp", "test"):
+            written.add(idc.print_operand(h, 0))
+    out = []
+    for o in sorted(set(stores) - skip - known):
+        below = [b for b in starts if b < o]
+        if below and o < top and o - max(below) <= 0x400:
+            out.append((o, max(below)))
+    return out
+
+
 def cover_lost_writes(ea, cfunc):
-    """Hex-Rays drops a store to a struct on the stack when only a callee reads the field. Type the
-    local that is passed by address as an array long enough to hold it. G4_LOST_WRITES names a json
-    file: {function: [[offset of the store, offset of the local], ...]}"""
+    """Type a local as an array long enough to hold the dropped stores behind it (lost_writes)."""
     end = {}
-    for o, b in LOST_WRITES.get("%x" % ea, []):
+    for o, b in lost_writes(ea, cfunc):
         end[b] = max(end.get(b, 0), o + 4)
     merged = []
     for b in sorted(end):

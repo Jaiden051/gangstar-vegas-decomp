@@ -100,6 +100,7 @@ typedef unsigned long ulong;
 #define SHIDWORD(x) (*((int32_t *)&(x) + sizeof(x) / 4 - 1))
 #define SBYTE1(x) (*((int8_t *)&(x) + 1))
 #define SBYTE2(x) (*((int8_t *)&(x) + 2))
+#define SBYTE4(x) (*((int8_t *)&(x) + 4))
 #define __PAIR16__(high, low) ((uint16_t)(((uint16_t)(high) << 8) | (uint8_t)(low)))
 #define __PAIR32__(high, low) ((uint32_t)(((uint32_t)(high) << 16) | (uint16_t)(low)))
 #define __PAIR64__(high, low) ((uint64_t)(((uint64_t)(high) << 32) | (uint32_t)(low)))

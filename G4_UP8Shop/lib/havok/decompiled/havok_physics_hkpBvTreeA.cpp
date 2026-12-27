@@ -1,6 +1,14 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpBvTreeA.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_170c2c0(void);
+extern "C" void g4r_170c410(void);
+extern "C" void g4r_170c620(void);
+extern "C" void g4r_170c740(void);
+extern "C" void g4r_170c840(void);
+extern "C" void g4r_170ca20(void);
+
 
 
 
@@ -363,19 +371,7 @@ void hkpBvTreeAgent::LinearCastAabbCastCollector::Destroy_ea170c270(hkpBvTreeAge
 // ----------------------------------------------------------------------------
 void hkpBvTreeAgent::Destroy(hkpBvTreeAgent::Self *self)
 {
-  int v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209C148);
-  v1 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 3),
-      12 * v1);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_170c2c0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -384,26 +380,7 @@ void hkpBvTreeAgent::Destroy(hkpBvTreeAgent::Self *self)
 // ----------------------------------------------------------------------------
 void hkpBvTreeAgent::Destroy_ea170c410(hkpBvTreeAgent::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209C148);
-  v1 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 3),
-      12 * v1);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v2 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v3 = 64;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v3 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v2, 12, self, v3);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_170c410)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -412,18 +389,7 @@ void hkpBvTreeAgent::Destroy_ea170c410(hkpBvTreeAgent::Self *self)
 // ----------------------------------------------------------------------------
 void hkpBvTreeAgent::Construct(hkpBvTreeAgent::Self *self, hkpContactMgr::Self *a2)
 {
-  *((uint32_t *)self + 2) = (uint32_t)(uintptr_t)(a2);
-  *((uint32_t *)self + 1) = -65535;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209C148);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 4) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *((uint32_t *)self + 12) = 2139095022;
-  *((uint32_t *)self + 13) = 2139095022;
-  *((uint32_t *)self + 14) = 2139095022;
-  *((uint32_t *)self + 8) = 2139095022;
-  *((uint32_t *)self + 9) = 2139095022;
-  *((uint32_t *)self + 10) = 2139095022;
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_170c620)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -467,28 +433,7 @@ hkpBvTreeAgent::Self * hkpBvTreeAgent::createBvTreeShapeAgent(int a1, int a2, in
 // ----------------------------------------------------------------------------
 hkpBvTreeAgent::Self * hkpBvTreeAgent::createBvBvAgent(int a1, int a2, int a3, hkpContactMgr::Self *a4)
 {
-  int v4;
-  hkpBvTreeAgent::Self *v5;
-  int address;
-
-  if ( *(float *)(*(uint32_t *)(a2 + 8) + 160) > *(float *)(*(uint32_t *)(a1 + 8) + 160) )
-  {
-    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    v5 = (hkpBvTreeAgent::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                             *(uint32_t *)(*(uint32_t *)address + 44),
-                             64);
-    hkpBvTreeAgent::Construct(v5, a4);
-  }
-  else
-  {
-    v4 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    v5 = (hkpBvTreeAgent::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v4 + 44) + 8))(
-                             *(uint32_t *)(*(uint32_t *)v4 + 44),
-                             64);
-    hkpBvTreeAgent::Construct(v5, a4);
-    *(uint32_t *)v5 = ((uint32_t)(uintptr_t)&off_209C0E8);
-  }
-  return v5;
+  return (hkpBvTreeAgent::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_170c740)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -517,29 +462,7 @@ int hkpBvTreeAgent::setUseAabbCaching(uint8_t a1)
 // ----------------------------------------------------------------------------
 int hkpBvTreeAgent::registerAgent(hkpBvTreeAgent::Self *self)
 {
-  uint32_t v2[11];
-
-  v2[0] = (uint32_t)(uintptr_t)(hkpBvTreeAgent::createBvTreeShapeAgent);
-  v2[1] = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpBvTreeAgent_1bd3bf::staticGetPenetrations);
-  v2[2] = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpBvTreeAgent_1bd3bf::staticGetClosestPoints);
-  v2[3] = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpBvTreeAgent_1bd3bf::staticLinearCast);
-  LOWORD(v2[4]) = 257;
-  hkpCollisionDispatcher::registerCollisionAgent((int *)self, (int)(uintptr_t)(v2), 22, -1);
-  hkpCollisionDispatcher::registerCollisionAgent((int *)self, (int)(uintptr_t)(v2), 7, -1);
-  v2[0] = (uint32_t)(uintptr_t)(hkpBvTreeAgent::createShapeBvAgent);
-  v2[1] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int))hkpBvTreeAgent::staticGetPenetrations));
-  v2[2] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int))hkpBvTreeAgent::staticGetClosestPoints));
-  v2[3] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int, int))hkpBvTreeAgent::staticLinearCast));
-  LOWORD(v2[4]) = 256;
-  hkpCollisionDispatcher::registerCollisionAgent((int *)self, (int)(uintptr_t)(v2), -1, 22);
-  hkpCollisionDispatcher::registerCollisionAgent((int *)self, (int)(uintptr_t)(v2), -1, 7);
-  v2[0] = (uint32_t)(uintptr_t)(hkpBvTreeAgent::createBvBvAgent);
-  v2[1] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int))hkpBvTreeAgent::staticGetPenetrations));
-  v2[2] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int))hkpBvTreeAgent::staticGetClosestPoints));
-  v2[3] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int, int))hkpBvTreeAgent::staticLinearCast));
-  LOWORD(v2[4]) = 256;
-  hkpCollisionDispatcher::registerCollisionAgent((int *)self, (int)(uintptr_t)(v2), 22, 22);
-  return hkpCollisionDispatcher::registerCollisionAgent((int *)self, (int)(uintptr_t)(v2), 7, 7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_170c840)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -557,83 +480,7 @@ int hkpBvTreeAgent::defaultAgentCreate(int a1, int a2, uint32_t *a3, int a4)
 // ----------------------------------------------------------------------------
 unsigned int hkpBvTreeAgent::calcAabbLinearCast(const hkTransformf::Self **a1, int a2, int a3, __m128 *a4)
 {
-  float v4; // xmm4_4
-  float *v5;
-  float v6; // xmm0_4
-  __m128 v7;
-  __m128 v8;
-  __m128 v9;
-  unsigned int result;
-  __m128 v11;
-  unsigned int v12;
-  __m128 v13;
-  __m128 v14;
-  __m128 v15;
-  __m128 v16;
-  __m128 v17;
-  __m128 v18;
-  __m128 v19;
-  __m128 v20;
-  __m128 v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef uint32_t _g4_t_v24[19];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v22)) > _g4_s0 ? (0u + sizeof(_g4_t_v22)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v23)) > _g4_s1 ? (4u + sizeof(_g4_t_v23)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v24)) > _g4_s2 ? (16u + sizeof(_g4_t_v24)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 0u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 4u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 16u);
-
-  hkTransformf::setMulInverseMul((hkTransformf::Self *)v24, *(const hkTransformf::Self **)(a2 + 8), a1[2]);
-  G4_VCALL<void>(*a1, 24, v24, *(uint32_t *)(a3 + 12), a4, v22, v23, a1, v24, v24[0], v24[1], v24[2], v24[3], v24[4], v24[5], v24[6], v24[7], v24[8], v24[9], v24[10], v24[11], v24[12], v24[13], v24[14], v24[15]);
-g4_m128_raw(v9) = *(unsigned int *)(a3 + 80);
-  v4 = *(float *)(a3 + 84);
-  v5 = *(float **)(a2 + 8);
-g4_m128_raw(v7) = *(unsigned int *)v5;
-  v6 = *(float *)(a3 + 88);
-g4_m128_lane<float>(v7, 0) = (float)((float)(g4_m128_lane<float>(v7, 0) *g4_m128_lane<float>(v9, 0)) + (float)(v5[1] * v4)) + (float)(v5[2] * v6);
-g4_m128_raw(v8) = *((unsigned int *)v5 + 4);
-g4_m128_lane<float>(v8, 0) = (float)((float)(g4_m128_lane<float>(v8, 0) *g4_m128_lane<float>(v9, 0)) + (float)(v5[5] * v4)) + (float)(v5[6] * v6);
-g4_m128_lane<float>(v9, 0) = (float)((float)(g4_m128_lane<float>(v9, 0) * v5[8]) + (float)(v4 * v5[9])) + (float)(v6 * v5[10]);
-  result = _mm_cvtsi128_si32(g4_m128_from<__m128i>(0LL));
-  v11 = _mm_andnot_ps(_mm_cmplt_ss(g4_m128_from<__m128>(0LL), v7), v7);
-  v12 = result;
-  v13 = _mm_andnot_ps(_mm_cmplt_ss(g4_m128_from<__m128>(0LL), v8), v8);
-  if (g4_m128_lane<float>(v9, 0) <= 0.0 )
-  {
-    result = _mm_cvtsi128_si32(g4_m128_raw(G4_BITCAST<__m128i>(v9)));
-    v12 = result;
-  }
-  v14 = _mm_cmplt_ss(v7, g4_m128_from<__m128>(0LL));
-  v15 = _mm_and_ps(g4_m128_from<__m128>(0LL), v14);
-  v16 = _mm_andnot_ps(v14, v7);
-  v17 = _mm_andnot_ps(_mm_cmplt_ss(v8, g4_m128_from<__m128>(0LL)), v8);
-  if (g4_m128_lane<float>(v9, 0) < 0.0 )
-  {
-    v9 = v15;
-    v18 = v15;
-  }
-  else if (g4_m128_lane<float>(v15, 0) >g4_m128_lane<float>(v9, 0) )
-  {
-    v18 = v15;
-  }
-  else
-  {
-    v18 = v9;
-  }
-g4_m128_lane<uint64_t>(v19, 0) =g4_m128_lane<uint64_t>(_mm_unpacklo_ps(v16, v17), 0);
-g4_m128_lane<uint64_t>(v19, 1) =g4_m128_lane<uint64_t>(_mm_unpacklo_ps(v9, v18), 0);
-g4_m128_lane<uint64_t>(v20, 0) =g4_m128_lane<uint64_t>(_mm_unpacklo_ps(v11, v13), 0);
-g4_m128_lane<uint64_t>(v20, 1) =g4_m128_lane<uint64_t>(_mm_unpacklo_ps(g4_m128_from<__m128>(_mm_cvtsi32_si128(result)), g4_m128_from<__m128>(_mm_cvtsi32_si128(v12))), 0);
-  v21 = _mm_add_ps(v20, *a4);
-  a4[1] = _mm_add_ps(v19, a4[1]);
-  *a4 = v21;
-  return result;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_170ca20)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------

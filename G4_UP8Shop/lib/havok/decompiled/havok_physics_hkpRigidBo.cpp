@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpRigidBo.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_175bba0(void);
+extern "C" void g4r_175bf80(void);
+extern "C" void g4r_175c1b0(void);
+extern "C" void g4r_175c2d0(void);
+extern "C" void g4r_175d6e0(void);
+
 
 
 // recovered bodies (sources/Recovered)
@@ -192,143 +199,7 @@ int hkpRigidBody::updateCachedShapeInfo(hkpRigidBody::Self *self, const hkpShape
 // ----------------------------------------------------------------------------
 int hkpRigidBody::setShape(hkpRigidBody::Self *self, const hkpShape::Self *a2)
 {
-  hkpRigidBody::Self *v2;
-  int v3;
-  float v4;
-  int v5;
-  int32_t v6; // kr00_4
-  int32_t v7;
-  int32_t v8; // ett
-  float v9; // xmm0_4
-  hkpWorldCallbackUtil::Self *v10;
-  hkpWorldOperationUtil::Self *v11;
-  int v12;
-  int v15;
-  int32_t v16; // kr04_4
-  typedef int _g4_t_v17;
-  typedef hkpEntity::Self *_g4_t_v18;
-  typedef hkpEntity::Self *_g4_t_v19;
-  typedef float _g4_t_v20;
-  typedef float _g4_t_v21;
-  typedef float _g4_t_v22;
-  typedef float _g4_t_v23;
-  typedef float _g4_t_v24;
-  typedef hkpRigidBody::Self *_g4_t_v25;
-  typedef const hkpShape::Self *_g4_t_v26;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v17)) > _g4_s0 ? (0u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v18)) > _g4_s1 ? (4u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v19)) > _g4_s2 ? (8u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v20)) > _g4_s3 ? (12u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v21)) > _g4_s4 ? (16u + sizeof(_g4_t_v21)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v22)) > _g4_s5 ? (20u + sizeof(_g4_t_v22)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v23)) > _g4_s6 ? (24u + sizeof(_g4_t_v23)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v24)) > _g4_s7 ? (32u + sizeof(_g4_t_v24)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v25)) > _g4_s8 ? (36u + sizeof(_g4_t_v25)) : _g4_s8,
-    _g4_s10 = (40u + sizeof(_g4_t_v26)) > _g4_s9 ? (40u + sizeof(_g4_t_v26)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 0u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 4u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 8u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 12u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 16u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 20u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 24u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 32u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 36u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 40u);
-
-  v2 = self;
-  v3 = *((uint32_t *)self + 2);
-  if ( v3 != 0 )
-  {
-    if ( *(uint32_t *)(v3 + 140) != 0 )
-    {
-      v17 = *((uint32_t *)self + 2);
-      v25 = self;
-      v26 = a2;
-      LOBYTE(v24) = 5;
-      hkpWorld::queueOperation(v17, (int)(uintptr_t)(&v24));
-      return 0;
-    }
-    *(uint32_t *)(v3 + 140) = 1;
-    hkpWorldOperationUtil::removeEntityBP(*((hkpWorldOperationUtil::Self **)self + 2), self);
-  }
-  v4 = *((float *)self + 4);
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(a2);
-  if ( *((uint16_t *)a2 + 3) != 0 )
-  {
-    v23 = v4;
-    do
-    {
-      v16 = *((uint32_t *)a2 + 1);
-      HIWORD(v15) = HIWORD(v16);
-      LOWORD(v15) = 0;
-    }
-    while ( v16 != __sync_val_compare_and_swap(
-                     (volatile int32_t *)a2 + 1,
-                     v16,
-                     v15 | (uint16_t)(v16 + 1)) );
-    v4 = v23;
-  }
-  if ( v4 != 0.0 )
-  {
-    if ( *(uint16_t *)(LODWORD(v4) + 6) != 0 )
-    {
-      do
-      {
-        v6 = *(uint32_t *)(LODWORD(v4) + 4);
-        HIWORD(v5) = HIWORD(v6);
-        LOWORD(v5) = 0;
-        v7 = v5 | (uint16_t)(v6 - 1);
-        v8 = v6;
-      }
-      while ( v8 != __sync_val_compare_and_swap((volatile int32_t *)(LODWORD(v4) + 4), v8, v7) );
-      v2 = self;
-      if ( (uint16_t)v7 == 0 )
-        (*(void (**)(float))(*(uint32_t *)LODWORD(v4) + 16))(COERCE_FLOAT(LODWORD(v4)));
-    }
-    hkpRigidBody::updateCachedShapeInfo(v2, a2, (hkVector4f::Self *)&v24, v20, v21, v22, v23);
-    if ( *((float *)v2 + 23) == 3.40282e38f )
-      goto LABEL_14;
-    *((uint32_t *)v2 + 23) = -1082130432;
-    goto LABEL_12;
-  }
-  hkpRigidBody::updateCachedShapeInfo(self, a2, (hkVector4f::Self *)&v24, v20, v21, v22, v23);
-  if ( *((float *)self + 23) <= 0.0 )
-  {
-LABEL_12:
-    v9 = fminf(fminf(v24, *(float *)&v25), *(float *)&v26);
-    if ( v9 >= 0.5 )
-      *((uint32_t *)v2 + 23) = 1036831949;
-    else
-      *((float *)v2 + 23) = v9 * 0.2f;
-  }
-LABEL_14:
-  if ( *((uint32_t *)v2 + 2) != 0 )
-  {
-    hkpEntity::setCachedShapeData(v2, *((const hkpWorld::Self **)v2 + 2), a2);
-    v10 = *((hkpWorldCallbackUtil::Self **)v2 + 2);
-    if ( v10 != nullptr )
-      hkpWorldCallbackUtil::fireEntityShapeSet(v10, v2, v19);
-  }
-  hkpEntityCallbackUtil::fireEntityShapeSet(v2, v18);
-  v11 = *((hkpWorldOperationUtil::Self **)v2 + 2);
-  if ( v11 != nullptr )
-  {
-    hkpWorldOperationUtil::addEntityBP(v11, v2);
-    v12 = *((uint32_t *)v2 + 2);
-    if ( (*(uint32_t *)(v12 + 140))-- == 1 && *(uint8_t *)(v12 + 148) == 0 )
-    {
-      if ( *(uint32_t *)(v12 + 132) != 0 )
-        hkpWorld::internal_executePendingOperations((hkpWorld::Self *)v12);
-      if ( *(uint32_t *)(v12 + 156) == 1 && *(uint32_t *)(v12 + 136) != 0 )
-        hkpWorld::internal_executePendingBodyOperations((hkpWorld::Self *)v12);
-    }
-  }
-  return 1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_175bba0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -431,54 +302,7 @@ LABEL_10:
 // ----------------------------------------------------------------------------
 hkUFloat8::Self * hkpRigidBody::createDynamicRigidMotion(int a1, hkVector4f::Self *a2, hkQuaternionf::Self *a3, int a4, float *a5, int a6, int a7, int a8, hkpMotion::Self *a9)
 {
-  hkUFloat8::Self *result;
-  float v10[7];
-
-  switch ( a1 )
-  {
-    case 1:
-      if ( fminf(fminf(*a5, a5[5]), a5[10]) > (float)(fmaxf(fmaxf(*a5, a5[5]), a5[10]) * 0.8f) )
-        goto LABEL_7;
-      goto LABEL_3;
-    case 2:
-LABEL_7:
-      hkpMotion::Construct(a9, a2, a3, false);
-      *((uint8_t *)a9 + 8) = 2;
-      *(uint32_t *)a9 = ((uint32_t)(uintptr_t)&off_20A0408);
-      break;
-    case 3:
-LABEL_3:
-      hkpBoxMotion::Construct(a9, a2, a3);
-      break;
-    case 4:
-      hkpKeyframedRigidMotion::Construct(a9, a2, a3);
-      a8 = 1232348160;
-      a7 = 1232348160;
-      break;
-    case 6:
-      hkpThinBoxMotion::Construct(a9, a2, a3);
-      break;
-    case 7:
-      hkpMotion::Construct(a9, a2, a3, false);
-      *((uint8_t *)a9 + 8) = 7;
-      *(uint32_t *)a9 = ((uint32_t)(uintptr_t)&off_209F728);
-      break;
-    default:
-      hkpFixedRigidMotion::Construct(a9, a2, a3);
-      break;
-  }
-  if ( a1 != 4 )
-  {
-    G4_VCALL<void>(a9, 44, a5);
-    G4_VCALL<void>(a9, 60, a6);
-    G4_VCALL<void>(a9, 20, a4);
-  }
-  LODWORD(v10[0]) = a7;
-  hkUFloat8::opAssign((hkpMotion::Self *)((char *)a9 + 186), v10);
-  LODWORD(v10[0]) = a8;
-  result = hkUFloat8::opAssign((hkpMotion::Self *)((char *)a9 + 187), v10);
-  *((uint16_t *)a9 + 142) = 0;
-  return result;
+  return (hkUFloat8::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_175bf80)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)a6, (uint32_t)a7, (uint32_t)a8, (uint32_t)(uintptr_t)a9);
 }
 
 
@@ -501,40 +325,7 @@ void (**hkpRigidBody::Construct(uint32_t *a1, int a2))(hkpRigidBody::Self * self
 // ----------------------------------------------------------------------------
 int hkpRigidBody::setMotionType(hkpWorld::Self *a1, int a2, hkpEntity::Self *a3, int a4)
 {
-  int v4;
-  hkpWorldCallbackUtil::Self *v6;
-  typedef hkpEntity::Self *_g4_t_v7;
-  typedef hkpEntity::Self *_g4_t_v8;
-  typedef uint32_t _g4_t_v9[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v8)) > _g4_s1 ? (8u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v9)) > _g4_s2 ? (16u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-
-  v4 = *((uint32_t *)a1 + 2);
-  if ( v4 != 0 && *(uint32_t *)(v4 + 140) != 0 )
-  {
-    BYTE2(v9[2]) = a4;
-    v9[1] = (uint32_t)(uintptr_t)(a1);
-    LOBYTE(v9[0]) = 4;
-    LOBYTE(v9[2]) = a2;
-    BYTE1(v9[2]) = (uint8_t)(uintptr_t)(a3);
-    return hkpWorld::queueOperation(v4, (int)(uintptr_t)(v9));
-  }
-  else
-  {
-    hkpWorldOperationUtil::setRigidBodyMotionType((hkpWorldCallbackUtil::Self **)a1, a2, (int)(uintptr_t)(a3), a4);
-    v6 = *((hkpWorldCallbackUtil::Self **)a1 + 2);
-    if ( v6 != nullptr )
-      hkpWorldCallbackUtil::fireEntitySetMotionType(v6, a1, v8);
-    return hkpEntityCallbackUtil::fireEntitySetMotionType(a1, v7);
-  }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_175c1b0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -580,59 +371,7 @@ bool hkpRigidBody::isDeactivationEnabled(hkpRigidBody::Self *self)
 // ----------------------------------------------------------------------------
 void hkpRigidBody::enableDeactivation(hkpRigidBody::Self *self, bool a2)
 {
-  uint8_t *v2;
-  uint8_t v3;
-  uint8_t v4;
-  int16_t v5; // di
-  int16_t v6; // bp
-  uint8_t v7;
-  int16_t v8;
-  int16_t v9;
-  int16_t v10;
-  int v11;
-  char v12;
-  int16_t v13;
-
-  if ( a2 )
-  {
-    if ( !hkpRigidBody::isDeactivationEnabled(self) )
-    {
-      v2 = *((uint8_t **)self + 2);
-      if ( v2 != nullptr )
-      {
-        v3 = v2[815];
-        v13 = v2[813];
-        v4 = *((uint8_t *)self + 208) & 3;
-        v5 = v2[814];
-        v6 = v13 << 14;
-        v7 = *((uint8_t *)self + 208) & 0xF;
-        *((uint8_t *)self + 233) = v7;
-        if ( v4 > (uint8_t)(v3 & 3) )
-          v6 = ~v13 << 14;
-        v8 = v5 << 14;
-        if ( v3 < (int)v7 )
-          v8 = ~v5 << 14;
-        v9 = *((uint16_t *)self + 118);
-        *((uint16_t *)self + 117) = v6 | *((uint16_t *)self + 117) & 0x3FFF;
-        *((uint16_t *)self + 118) = v8 | v9 & 0x3FFF;
-      }
-      else
-      {
-        v10 = *((uint16_t *)self + 117);
-        v11 = *((uint32_t *)self + 52) & 3;
-        v12 = *((uint32_t *)self + 52) & 0xF;
-        *((uint8_t *)self + 233) = v12;
-        *((uint16_t *)self + 117) = v10 & 0x3FFF | ((uint8_t)v11 != 0 ? 0xC000 : 0);
-        *((uint16_t *)self + 118) = *((uint16_t *)self + 118) & 0x3FFF | (v12 != 0 ? 0xC000 : 0);
-      }
-    }
-  }
-  else
-  {
-    *((uint8_t *)self + 233) = -1;
-    *((uint16_t *)self + 117) = 0;
-    *((uint16_t *)self + 118) = 0;
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_175c2d0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1108,74 +847,7 @@ int hkpRigidBody::applyAngularImpulseAsCriticalOperation(hkpRigidBody::Self *sel
 // ----------------------------------------------------------------------------
 hkpRigidBody::Self * hkpRigidBody::checkPerformance(hkpRigidBody::Self *self, int a2)
 {
-  int v2;
-  uint8_t *v3;
-  char v4;
-  int v5;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  char v12;
-  char v13;
-  char v14;
-
-  v2 = a2;
-  v3 = *(uint8_t **)(a2 + 16);
-  if ( v3 != nullptr )
-  {
-    v4 = 1;
-    v5 = v3[8];
-    if ( (uint8_t)(*(uint8_t *)(a2 + 232) - 4) > 1u )
-    {
-      if ( (unsigned int)(v5 - 7) > 0xF
-        || ((1 << (((v5 - 7)) & 31)) & 0x8605) == 0
-        || (v9 = G4_VCALL<int>(v3, 64),
-            v10 = G4_VCALL<int>(v9, 8),
-            v4 = 0,
-            v2 = a2,
-            v10 <= 100) )
-      {
-        v4 = 1;
-      }
-    }
-    switch ( v5 )
-    {
-      case 27:
-        v14 = v4;
-        v11 = G4_VCALL<int>(*(uint32_t *)(v2 + 16) + 16, 8);
-        v4 = v14;
-        if ( v11 >= 101 )
-          v4 = 0;
-        goto LABEL_11;
-      case 6:
-      case 18:
-        v12 = v4;
-        v7 = G4_VCALL<int>(*(uint32_t *)(v2 + 16) + 16, 8);
-        v4 = v12;
-        if ( v7 >= 101 )
-          v4 = 0;
-        break;
-      case 14:
-        v4 = 0;
-LABEL_11:
-        *(uint8_t *)self = v4;
-        return self;
-      case 8:
-        v13 = v4;
-        v8 = G4_VCALL<int>(v3, 96);
-        v4 = v13;
-        if ( v8 >= 101 )
-          v4 = 0;
-        break;
-      default:
-        break;
-    }
-    goto LABEL_11;
-  }
-  *(uint8_t *)self = 0;
-  return self;
+  return (hkpRigidBody::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_175d6e0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

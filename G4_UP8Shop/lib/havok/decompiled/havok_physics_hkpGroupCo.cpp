@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpGroupCo.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1830230(void);
+extern "C" void g4r_1830300(void);
+
 
 
 
@@ -35,19 +39,7 @@ void hkpGroupCollisionFilter::Destroy(hkpGroupCollisionFilter::Self *self)
 // ----------------------------------------------------------------------------
 void hkpGroupCollisionFilter::Destroy_ea1830230(hkpGroupCollisionFilter::Self *self)
 {
-  int v1;
-  int v2;
-
-  *((uint32_t *)self + 5) = (uint32_t)(uintptr_t)(&off_2054D80);
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(&off_2054D98);
-  *((uint32_t *)self + 3) = ((uint32_t)(uintptr_t)&off_2054DB0);
-  *((uint32_t *)self + 2) = (uint32_t)(uintptr_t)(&off_2054DD0);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 180;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1830230)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -56,44 +48,7 @@ void hkpGroupCollisionFilter::Destroy_ea1830230(hkpGroupCollisionFilter::Self *s
 // ----------------------------------------------------------------------------
 void hkpGroupCollisionFilter::Construct(hkpGroupCollisionFilter::Self *self)
 {
-  char *v1;
-  unsigned int v2;
-  char *v3;
-
-  hkpCollisionFilter::Construct(self);
-  v1 = (char *)self + 52;
-  *((uint8_t *)self + 48) = 1;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A1F48);
-  *((uint32_t *)self + 2) = ((uint32_t)(uintptr_t)&off_20A1F80);
-  *((uint32_t *)self + 3) = ((uint32_t)(uintptr_t)&off_20A1F94);
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(&off_20A1FB0);
-  *((uint32_t *)self + 5) = ((uint32_t)(uintptr_t)&off_20A1FC4);
-  v2 = 128;
-  if ( (((unsigned int)(uintptr_t)(self) + 52) & 1) != 0 )
-  {
-    v1 = (char *)self + 53;
-    *((uint8_t *)self + 52) = 0;
-    LOBYTE(v2) = 127;
-    if ( (((unsigned int)(uintptr_t)(self) + 53) & 2) == 0 )
-      goto LABEL_3;
-  }
-  else if ( ((uint8_t)(uintptr_t)v1 & 2) == 0 )
-  {
-    goto LABEL_3;
-  }
-  *(uint16_t *)v1 = 0;
-  v2 -= 2;
-  v1 += 2;
-LABEL_3:
-  memset(v1, 0, 4 * (v2 >> 2));
-  v3 = &v1[4 * (v2 >> 2)];
-  if ( (v2 & 2) != 0 )
-  {
-    *(uint16_t *)v3 = 0;
-    v3 += 2;
-  }
-  if ( (v2 & 1) != 0 )
-    *v3 = 0;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1830300)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

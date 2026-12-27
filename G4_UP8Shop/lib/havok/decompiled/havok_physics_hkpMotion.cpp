@@ -1,6 +1,15 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpMotion.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_173fd20(void);
+extern "C" void g4r_173fd90(void);
+extern "C" void g4r_173ffa0(void);
+extern "C" void g4r_17401b0(void);
+extern "C" void g4r_1740320(void);
+extern "C" void g4r_1740430(void);
+extern "C" void g4r_1740540(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpMotion::staticClass  (binary VA: 0x172f2c0)
 // Original: hkpMotion::staticClass
@@ -85,14 +94,7 @@ hkpMotion::Self * hkpMotion::setAngularVelocity(hkpMotion::Self *self, const hkV
 // ----------------------------------------------------------------------------
 hkpMotion::Self * hkpMotion::applyLinearImpulse(hkpMotion::Self *self, const hkVector4f::Self *a2)
 {
-  float v3; // xmm0_4
-
-  v3 = *((float *)self + 51);
-  *((float *)self + 52) = (float)(*(float *)a2 * v3) + *((float *)self + 52);
-  *((float *)self + 53) = (float)(*((float *)a2 + 1) * v3) + *((float *)self + 53);
-  *((float *)self + 54) = (float)(*((float *)a2 + 2) * v3) + *((float *)self + 54);
-  *((float *)self + 55) = (float)(v3 * *((float *)a2 + 3)) + *((float *)self + 55);
-  return self;
+  return (hkpMotion::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_173fd20)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -101,63 +103,7 @@ hkpMotion::Self * hkpMotion::applyLinearImpulse(hkpMotion::Self *self, const hkV
 // ----------------------------------------------------------------------------
 hkpMotion::Self * hkpMotion::getMotionStateAndVelocitiesAndDeactivationType(hkpMotion::Self *self, hkpMotion::Self *a2)
 {
-  *((uint32_t *)a2 + 4) = *((uint32_t *)self + 4);
-  *((uint32_t *)a2 + 5) = *((uint32_t *)self + 5);
-  *((uint32_t *)a2 + 6) = *((uint32_t *)self + 6);
-  *((uint32_t *)a2 + 7) = *((uint32_t *)self + 7);
-  *((uint32_t *)a2 + 8) = *((uint32_t *)self + 8);
-  *((uint32_t *)a2 + 9) = *((uint32_t *)self + 9);
-  *((uint32_t *)a2 + 10) = *((uint32_t *)self + 10);
-  *((uint32_t *)a2 + 11) = *((uint32_t *)self + 11);
-  *((uint32_t *)a2 + 12) = *((uint32_t *)self + 12);
-  *((uint32_t *)a2 + 13) = *((uint32_t *)self + 13);
-  *((uint32_t *)a2 + 14) = *((uint32_t *)self + 14);
-  *((uint32_t *)a2 + 15) = *((uint32_t *)self + 15);
-  *((uint32_t *)a2 + 16) = *((uint32_t *)self + 16);
-  *((uint32_t *)a2 + 17) = *((uint32_t *)self + 17);
-  *((uint32_t *)a2 + 18) = *((uint32_t *)self + 18);
-  *((uint32_t *)a2 + 19) = *((uint32_t *)self + 19);
-  *((uint32_t *)a2 + 20) = *((uint32_t *)self + 20);
-  *((uint32_t *)a2 + 21) = *((uint32_t *)self + 21);
-  *((uint32_t *)a2 + 22) = *((uint32_t *)self + 22);
-  *((uint32_t *)a2 + 23) = *((uint32_t *)self + 23);
-  *((uint32_t *)a2 + 24) = *((uint32_t *)self + 24);
-  *((uint32_t *)a2 + 25) = *((uint32_t *)self + 25);
-  *((uint32_t *)a2 + 26) = *((uint32_t *)self + 26);
-  *((uint32_t *)a2 + 27) = *((uint32_t *)self + 27);
-  *((uint32_t *)a2 + 28) = *((uint32_t *)self + 28);
-  *((uint32_t *)a2 + 29) = *((uint32_t *)self + 29);
-  *((uint32_t *)a2 + 30) = *((uint32_t *)self + 30);
-  *((uint32_t *)a2 + 31) = *((uint32_t *)self + 31);
-  *((uint32_t *)a2 + 32) = *((uint32_t *)self + 32);
-  *((uint32_t *)a2 + 33) = *((uint32_t *)self + 33);
-  *((uint32_t *)a2 + 34) = *((uint32_t *)self + 34);
-  *((uint32_t *)a2 + 35) = *((uint32_t *)self + 35);
-  *((uint32_t *)a2 + 36) = *((uint32_t *)self + 36);
-  *((uint32_t *)a2 + 37) = *((uint32_t *)self + 37);
-  *((uint32_t *)a2 + 38) = *((uint32_t *)self + 38);
-  *((uint32_t *)a2 + 39) = *((uint32_t *)self + 39);
-  *((uint32_t *)a2 + 40) = *((uint32_t *)self + 40);
-  *((uint32_t *)a2 + 41) = *((uint32_t *)self + 41);
-  *((uint32_t *)a2 + 42) = *((uint32_t *)self + 42);
-  *((uint32_t *)a2 + 43) = *((uint32_t *)self + 43);
-  *((uint32_t *)a2 + 44) = *((uint32_t *)self + 44);
-  *((uint16_t *)a2 + 90) = *((uint16_t *)self + 90);
-  *((uint16_t *)a2 + 91) = *((uint16_t *)self + 91);
-  *((uint16_t *)a2 + 92) = *((uint16_t *)self + 92);
-  *((uint8_t *)a2 + 186) = *((uint8_t *)self + 186);
-  *((uint8_t *)a2 + 187) = *((uint8_t *)self + 187);
-  *((uint8_t *)a2 + 188) = *((uint8_t *)self + 188);
-  *((uint32_t *)a2 + 52) = *((uint32_t *)self + 52);
-  *((uint32_t *)a2 + 53) = *((uint32_t *)self + 53);
-  *((uint32_t *)a2 + 54) = *((uint32_t *)self + 54);
-  *((uint32_t *)a2 + 55) = *((uint32_t *)self + 55);
-  *((uint32_t *)a2 + 56) = *((uint32_t *)self + 56);
-  *((uint32_t *)a2 + 57) = *((uint32_t *)self + 57);
-  *((uint32_t *)a2 + 58) = *((uint32_t *)self + 58);
-  *((uint32_t *)a2 + 59) = *((uint32_t *)self + 59);
-  *((uint8_t *)a2 + 9) = *((uint8_t *)self + 9);
-  return a2;
+  return (hkpMotion::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_173fd90)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -166,34 +112,7 @@ hkpMotion::Self * hkpMotion::getMotionStateAndVelocitiesAndDeactivationType(hkpM
 // ----------------------------------------------------------------------------
 int hkpMotion::setMass(int *a1, unsigned int *a2)
 {
-  float v2; // xmm1_4
-  __m128i v3;
-  int v4;
-  int v6;
-  int v7;
-  float v8[7];
-
-  v2 = 0.0;
-g4_m128_raw(v3) = *a2;
-  if ( *(float *)g4_m128_ptr<int32_t>(v3) != 0.0 )
-  {
-    v6 = _mm_cvtsi128_si32(v3);
-    v7 = (2130706432 - v6) & ((v6 ^ (v6 + 2139095040)) >> 31);
-    v2 = (float)(2.0
-               - (float)(*(float *)g4_m128_ptr<int32_t>(v3)
-                       * (float)((float)(2.0
-                                       - (float)(*(float *)g4_m128_ptr<int32_t>(v3)
-                                               * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v3) * *(float *)&v7))
-                                                       * *(float *)&v7)))
-                               * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v3) * *(float *)&v7)) * *(float *)&v7))))
-       * (float)((float)(2.0
-                       - (float)(*(float *)g4_m128_ptr<int32_t>(v3)
-                               * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v3) * *(float *)&v7)) * *(float *)&v7)))
-               * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v3) * *(float *)&v7)) * *(float *)&v7));
-  }
-  v4 = *a1;
-  v8[0] = v2;
-  return (*(int (**)(int *, float *))(v4 + 32))(a1, v8);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_173ffa0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -274,48 +193,7 @@ void hkpMotion::Destroy_ea1740150(hkpMotion::Self *self)
 // ----------------------------------------------------------------------------
 void hkpMotion::Construct(hkpMotion::Self *self)
 {
-  typedef uint32_t _g4_t_v1[4];
-  typedef uint32_t _g4_t_v2[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v2)) > _g4_s1 ? (16u + sizeof(_g4_t_v2)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 16u);
-
-  *((uint32_t *)self + 52) = 0;
-  *((uint32_t *)self + 53) = 0;
-  *((uint32_t *)self + 54) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209F268);
-  *((uint32_t *)self + 55) = 0;
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 56) = 0;
-  *((uint32_t *)self + 57) = 0;
-  *((uint32_t *)self + 58) = 0;
-  *((uint32_t *)self + 59) = 0;
-  memset(v2, 0, 12);
-  memset(v1, 0, sizeof(v1));
-  v2[3] = 1065353216;
-  hkMotionState::initMotionState((hkpMotion::Self *)((char *)self + 16), (const hkVector4f::Self *)v1, (const hkQuaternionf::Self *)v2);
-  *((uint16_t *)self + 90) = 0;
-  *((uint16_t *)self + 91) = 0;
-  *((uint8_t *)self + 8) = 0;
-  *((uint8_t *)self + 9) = -1;
-  *((uint16_t *)self + 5) = 0;
-  *((uint16_t *)self + 6) = 0;
-  *((uint32_t *)self + 68) = 0;
-  *((uint32_t *)self + 60) = 0;
-  *((uint32_t *)self + 69) = 0;
-  *((uint32_t *)self + 61) = 0;
-  *((uint16_t *)self + 143) = 16256;
-  *((uint32_t *)self + 62) = 0;
-  *((uint32_t *)self + 63) = 0;
-  *((uint32_t *)self + 64) = 0;
-  *((uint32_t *)self + 65) = 0;
-  *((uint32_t *)self + 66) = 0;
-  *((uint32_t *)self + 67) = 0;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_17401b0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -324,33 +202,7 @@ void hkpMotion::Construct(hkpMotion::Self *self)
 // ----------------------------------------------------------------------------
 void hkpMotion::Construct(hkpMotion::Self *self, const hkVector4f::Self *a2, const hkQuaternionf::Self *a3, bool a4)
 {
-  int v4;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209F268);
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 52) = 0;
-  *((uint32_t *)self + 53) = 0;
-  *((uint32_t *)self + 54) = 0;
-  *((uint32_t *)self + 55) = 0;
-  *((uint32_t *)self + 56) = 0;
-  *((uint32_t *)self + 57) = 0;
-  *((uint32_t *)self + 58) = 0;
-  *((uint32_t *)self + 59) = 0;
-  hkMotionState::initMotionState((hkpMotion::Self *)((char *)self + 16), a2, a3);
-  *((uint16_t *)self + 90) = 0;
-  *((uint16_t *)self + 91) = 0;
-  *((uint8_t *)self + 8) = 0;
-  LOBYTE(v4) = -1;
-  if ( a4 )
-    v4 = (int)*(float *)a2 & 0xF;
-  *((uint8_t *)self + 9) = v4;
-  *((uint16_t *)self + 5) = 0;
-  *((uint16_t *)self + 6) = 0;
-  *((g4_int128_t *)self + 15) = 0;
-  *((uint32_t *)self + 68) = 0;
-  *((g4_int128_t *)self + 16) = 0;
-  *((uint32_t *)self + 69) = 0;
-  *((uint16_t *)self + 143) = 16256;
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1740320)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -359,21 +211,7 @@ void hkpMotion::Construct(hkpMotion::Self *self, const hkVector4f::Self *a2, con
 // ----------------------------------------------------------------------------
 long double hkpMotion::getMass(hkpMotion::Self *self)
 {
-  __m128i v1;
-  int v3;
-  int v4;
-  float v5; // xmm2_4
-
-g4_m128_raw(v1) = *((unsigned int *)self + 51);
-  if ( *(float *)g4_m128_ptr<int32_t>(v1) == 0.0 )
-    return 0.0;
-  v3 = _mm_cvtsi128_si32(v1);
-  v4 = (2130706432 - v3) & ((v3 ^ (v3 + 2139095040)) >> 31);
-  v5 = (float)(2.0
-             - (float)(*(float *)g4_m128_ptr<int32_t>(v1)
-                     * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v1) * *(float *)&v4)) * *(float *)&v4)))
-     * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v1) * *(float *)&v4)) * *(float *)&v4);
-  return (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v1) * v5)) * v5);
+  return reinterpret_cast<double (*)(uint32_t)>(&g4r_1740430)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -401,30 +239,7 @@ int hkpMotion::setDeactivationClass(hkpMotion::Self *self, int a2)
 // ----------------------------------------------------------------------------
 int hkpMotion::requestDeactivation(hkpMotion::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int result;
-
-  *((uint32_t *)self + 63) = 2139095022;
-  v1 = *((uint32_t *)self + 18);
-  v2 = *((uint32_t *)self + 16);
-  v3 = *((uint32_t *)self + 17);
-  *((uint32_t *)self + 62) = v1;
-  *((uint32_t *)self + 66) = v1;
-  *((uint32_t *)self + 67) = *((uint32_t *)self + 63);
-  *((uint32_t *)self + 60) = v2;
-  *((uint32_t *)self + 61) = v3;
-  *((uint32_t *)self + 64) = v2;
-  *((uint32_t *)self + 65) = v3;
-  v4 = hkVector4UtilImpl_float_id_0c2ad1::packQuaternionIntoInt32((hkpMotion::Self *)((char *)self + 128));
-  *((uint32_t *)self + 68) = v4;
-  *((uint32_t *)self + 69) = v4;
-  *((uint16_t *)self + 5) = *((uint16_t *)self + 5) & 0xFF80 | 6;
-  result = *((uint16_t *)self + 6) & 0xFF80 | 6;
-  *((uint16_t *)self + 6) = result;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1740540)((uint32_t)(uintptr_t)self);
 }
 
 

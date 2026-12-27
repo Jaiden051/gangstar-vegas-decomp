@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpStiffSp.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_17160e0(void);
+extern "C" void g4r_1773ed0(void);
+extern "C" void g4r_1774660(void);
+extern "C" void g4r_17746d0(void);
+
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1aed5d0(void);
@@ -105,26 +111,7 @@ void hkpStiffSpringConstraintData::Destroy_ea1716080(hkpStiffSpringConstraintDat
 // ----------------------------------------------------------------------------
 void hkpStiffSpringConstraintData::Construct(hkpStiffSpringConstraintData::Self *self)
 {
-  *((uint32_t *)self + 17) = 2139095022;
-  *((uint32_t *)self + 18) = 2139095022;
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 2) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209CAC8);
-  *((uint16_t *)self + 8) = 3;
-  *((uint16_t *)self + 32) = 23;
-  *((uint32_t *)self + 19) = 1602224112;
-  *((uint16_t *)self + 40) = 6;
-  *((uint32_t *)self + 8) = 0;
-  *((uint8_t *)self + 66) = 1;
-  *((uint32_t *)self + 9) = 0;
-  *((uint32_t *)self + 10) = 0;
-  *((uint32_t *)self + 11) = 0;
-  *((uint32_t *)self + 12) = 0;
-  *((uint32_t *)self + 13) = 0;
-  *((uint32_t *)self + 14) = 0;
-  *((uint32_t *)self + 15) = 0;
-  *((uint32_t *)self + 21) = 0;
-  *((uint32_t *)self + 22) = 0;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_17160e0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -230,19 +217,7 @@ int hkpStiffSpringChainData::getRuntimeInfo(int a1, char a2, int *a3)
 // ----------------------------------------------------------------------------
 void hkpStiffSpringChainData::Destroy(hkpStiffSpringChainData::Self *self)
 {
-  int v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A05C8);
-  v1 = *((uint32_t *)self + 10);
-  *((uint32_t *)self + 9) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 8),
-      48 * v1);
-  *((uint32_t *)self + 8) = 0;
-  *((uint32_t *)self + 10) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1773ed0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -287,17 +262,7 @@ void hkpStiffSpringChainData::Construct(hkpStiffSpringChainData::Self *self)
 // ----------------------------------------------------------------------------
 hkpBridgeConstraintAtom::Self * hkpStiffSpringChainData::Construct(hkpConstraintData::Self **a1, int a2)
 {
-  hkpBridgeConstraintAtom::Self *result;
-
-  hkpConstraintData::Construct(a1);
-  result = (hkpBridgeConstraintAtom::Self *)((uint32_t)(uintptr_t)&off_20A05C8);
-  *a1 = (hkpConstraintData::Self *)((uint32_t)(uintptr_t)&off_20A05C8);
-  if ( a2 != 0 )
-  {
-    hkpBridgeConstraintAtom::init((hkpBridgeConstraintAtom::Self *)(a1 + 4), a1[6]);
-    return hkpBridgeConstraintAtom::init((hkpBridgeConstraintAtom::Self *)(a1 + 4), (hkpConstraintData::Self *)a1);
-  }
-  return result;
+  return (hkpBridgeConstraintAtom::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1774660)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -306,36 +271,7 @@ hkpBridgeConstraintAtom::Self * hkpStiffSpringChainData::Construct(hkpConstraint
 // ----------------------------------------------------------------------------
 int hkpStiffSpringChainData::addConstraintInfoInBodySpace(hkpStiffSpringChainData::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, float a4)
 {
-  int v4;
-  int v5;
-  int result;
-  int v7;
-  int v8;
-
-  v4 = *((uint32_t *)self + 9);
-  if ( v4 == (*((uint32_t *)self + 10) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore(
-      (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
-      (hkpStiffSpringChainData::Self *)((char *)self + 32),
-      48,
-      v8);
-    v4 = *((uint32_t *)self + 9);
-  }
-  v5 = *((uint32_t *)self + 8);
-  *((uint32_t *)self + 9) = v4 + 1;
-  result = v5 + 48 * v4;
-  *(uint32_t *)result = *(uint32_t *)a2;
-  *(uint32_t *)(result + 4) = *((uint32_t *)a2 + 1);
-  *(uint32_t *)(result + 8) = *((uint32_t *)a2 + 2);
-  *(uint32_t *)(result + 12) = *((uint32_t *)a2 + 3);
-  *(uint32_t *)(result + 16) = *(uint32_t *)a3;
-  *(uint32_t *)(result + 20) = *((uint32_t *)a3 + 1);
-  *(uint32_t *)(result + 24) = *((uint32_t *)a3 + 2);
-  v7 = *((uint32_t *)a3 + 3);
-  *(float *)(result + 32) = a4;
-  *(uint32_t *)(result + 28) = v7;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_17746d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, COERCE_UNSIGNED_INT(a4));
 }
 
 // ----------------------------------------------------------------------------

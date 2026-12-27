@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpDisable.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1822560(void);
+extern "C" void g4r_1822930(void);
+extern "C" void g4r_18229a0(void);
+extern "C" void g4r_1822ae0(void);
+
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1822680(void);
@@ -23,35 +29,7 @@ void * hkpDisableEntityCollisionFilter::staticClass()
 // ----------------------------------------------------------------------------
 hkpDisableEntityCollisionFilter::Self * hkpDisableEntityCollisionFilter::isCollisionEnabled(hkpDisableEntityCollisionFilter::Self *self, const hkpCollidable::Self *a2, const hkpCollidable::Self *a3, const hkpCollidable::Self *a4)
 {
-  int v4;
-  uint32_t *v5;
-  const hkpCollidable::Self *v6;
-  int v7;
-  const hkpCollidable::Self *v8;
-
-  v4 = *((uint32_t *)a2 + 14);
-  if ( v4 <= 0 )
-  {
-LABEL_8:
-    *(uint8_t *)self = 1;
-    return self;
-  }
-  v5 = *((uint32_t **)a2 + 13);
-  v6 = (const hkpCollidable::Self *)(*v5 + 16);
-  if ( v6 != a3 && v6 != a4 )
-  {
-    v7 = 0;
-    while ( ++v7 != v4 )
-    {
-      v8 = (const hkpCollidable::Self *)(v5[v7] + 16);
-      if ( v8 == a3 || v8 == a4 )
-        goto LABEL_9;
-    }
-    goto LABEL_8;
-  }
-LABEL_9:
-  *(uint8_t *)self = 0;
-  return self;
+  return (hkpDisableEntityCollisionFilter::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1822560)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -135,16 +113,7 @@ void hkpDisableEntityCollisionFilter::Destroy_ea1822880(hkpDisableEntityCollisio
 // ----------------------------------------------------------------------------
 void hkpDisableEntityCollisionFilter::Construct(hkpDisableEntityCollisionFilter::Self *self)
 {
-  hkpCollisionFilter::Construct(self);
-  *((uint32_t *)self + 13) = 0;
-  *((uint32_t *)self + 14) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A14A8);
-  *((uint32_t *)self + 15) = 0x80000000;
-  *((uint32_t *)self + 2) = ((uint32_t)(uintptr_t)&off_20A14E8);
-  *((uint32_t *)self + 3) = ((uint32_t)(uintptr_t)&off_20A14FC);
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(&off_20A1518);
-  *((uint32_t *)self + 5) = ((uint32_t)(uintptr_t)&off_20A152C);
-  *((uint32_t *)self + 12) = ((uint32_t)(uintptr_t)&off_20A1540);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1822930)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -153,88 +122,7 @@ void hkpDisableEntityCollisionFilter::Construct(hkpDisableEntityCollisionFilter:
 // ----------------------------------------------------------------------------
 hkpDisableEntityCollisionFilter::Self * hkpDisableEntityCollisionFilter::addEntityToFilter(hkpDisableEntityCollisionFilter::Self *self, hkpEntity::Self *a2, int a3)
 {
-  int v3;
-  uint32_t *v4;
-  int v5;
-  int v6;
-  int v7;
-  char *v8;
-  char **v9;
-  int v10;
-  int v11;
-  int address;
-  int v14;
-  int v15;
-
-  if ( a3 == 0 )
-    goto LABEL_18;
-  v3 = *((uint32_t *)a2 + 14);
-  if ( v3 <= 0 )
-  {
-LABEL_7:
-    if ( (*((uint32_t *)a2 + 15) & 0x3FFFFFFF) == v3 )
-    {
-      hkArrayUtil::reserveMore(
-        (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
-        (hkpEntity::Self *)((char *)a2 + 52),
-        4,
-        v15);
-      v3 = *((uint32_t *)a2 + 14);
-    }
-    *(uint32_t *)(*((uint32_t *)a2 + 13) + 4 * v3) = a3;
-    ++*((uint32_t *)a2 + 14);
-    v6 = *(uint32_t *)(a3 + 532);
-    if ( v6 == 0 )
-    {
-      address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-      v14 = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-              *(uint32_t *)(*(uint32_t *)address + 44),
-              16);
-      *(uint32_t *)v14 = 0;
-      *(uint16_t *)(v14 + 4) = 0;
-      *(uint16_t *)(v14 + 6) = 0x8000;
-      *(uint32_t *)(v14 + 8) = 0;
-      *(uint16_t *)(v14 + 12) = 0;
-      *(uint16_t *)(v14 + 14) = 0x8000;
-      v6 = v14;
-      *(uint32_t *)(a3 + 532) = v14;
-    }
-    v7 = *(uint16_t *)(v6 + 12);
-    v8 = (char *)a2 + 48;
-    v9 = *(char ***)(v6 + 8);
-    if ( (uint16_t)v7 != 0 )
-    {
-      if ( *v9 == v8 )
-      {
-LABEL_17:
-        *(uint8_t *)self = 1;
-        return self;
-      }
-      v10 = v7 - 1;
-      v11 = 0;
-      while ( v11 != v10 )
-      {
-        if ( v9[++v11] == v8 )
-          goto LABEL_17;
-      }
-    }
-    hkpEntity::addEntityListener(a3, (int)(uintptr_t)(v8));
-    goto LABEL_17;
-  }
-  v4 = *((uint32_t **)a2 + 13);
-  v5 = 0;
-  if ( *v4 != a3 )
-  {
-    while ( ++v5 != v3 )
-    {
-      if ( v4[v5] == a3 )
-        goto LABEL_18;
-    }
-    goto LABEL_7;
-  }
-LABEL_18:
-  *(uint8_t *)self = 0;
-  return self;
+  return (hkpDisableEntityCollisionFilter::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18229a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -243,41 +131,7 @@ LABEL_18:
 // ----------------------------------------------------------------------------
 hkpDisableEntityCollisionFilter::Self * hkpDisableEntityCollisionFilter::removeEntityFromFilter(hkpDisableEntityCollisionFilter::Self *self, hkpEntity::Self *a2, int a3)
 {
-  int v3;
-  uint32_t *v4;
-  int v5;
-  uint32_t *v6;
-  uint32_t *v8;
-  int v9;
-
-  if ( a3 == 0 || (v3 = *((uint32_t *)a2 + 14)) <= 0 )
-  {
-LABEL_7:
-    *(uint8_t *)self = 0;
-    return self;
-  }
-  v4 = *((uint32_t **)a2 + 13);
-  v5 = 0;
-  v6 = v4 + 1;
-  if ( *v4 != a3 )
-  {
-    while ( ++v5 != v3 )
-    {
-      v8 = v6++;
-      if ( *(v6 - 1) == a3 )
-        goto LABEL_8;
-    }
-    goto LABEL_7;
-  }
-  v8 = *((uint32_t **)a2 + 13);
-  v5 = 0;
-LABEL_8:
-  v9 = v3 - 1;
-  *((uint32_t *)a2 + 14) = v9;
-  if ( v5 != v9 )
-    *v8 = v4[v9];
-  *(uint8_t *)self = 1;
-  return self;
+  return (hkpDisableEntityCollisionFilter::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1822ae0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

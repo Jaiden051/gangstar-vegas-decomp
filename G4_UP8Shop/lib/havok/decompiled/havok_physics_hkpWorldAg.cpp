@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpWorldAg.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_175b540(void);
+extern "C" void g4r_175b670(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpWorldAgentUtil::getIslandFromAgentEntry  (binary VA: 0x175b240)
 // Original: hkpWorldAgentUtil::getIslandFromAgentEntry
@@ -68,44 +72,7 @@ LABEL_13:
 // ----------------------------------------------------------------------------
 int hkpWorldAgentUtil::removeAgent(unsigned int a1)
 {
-  int v1;
-  int v2;
-  int IslandFromAgentEntry;
-  int v4;
-  uint16_t *v5;
-  uint16_t *v6;
-  int v7;
-  int v9;
-
-  v1 = *(uint32_t *)(a1 + 16) + *(char *)(*(uint32_t *)(a1 + 16) + 16);
-  v2 = *(char *)(*(uint32_t *)(a1 + 20) + 16) + *(uint32_t *)(a1 + 20);
-  IslandFromAgentEntry = *(uint32_t *)(v2 + 200);
-  if ( *(uint32_t *)(v1 + 200) == IslandFromAgentEntry )
-  {
-    *(uint8_t *)(IslandFromAgentEntry + 37) = *(uint8_t *)(IslandFromAgentEntry + 37) & 0xFC | 1;
-  }
-  else if ( *(uint8_t *)(v1 + 232) != 5 )
-  {
-    if ( *(uint8_t *)(v2 + 232) == 5 )
-    {
-      IslandFromAgentEntry = *(uint32_t *)(v1 + 200);
-    }
-    else
-    {
-      IslandFromAgentEntry = hkpWorldAgentUtil::getIslandFromAgentEntry(a1, *(uint32_t *)(v1 + 200), IslandFromAgentEntry);
-      *(uint8_t *)(*(uint32_t *)(v1 + 200) + 37) = *(uint8_t *)(*(uint32_t *)(v1 + 200) + 37) & 0xFC | 1;
-      *(uint8_t *)(*(uint32_t *)(v2 + 200) + 37) = *(uint8_t *)(*(uint32_t *)(v2 + 200) + 37) & 0xFC | 1;
-    }
-  }
-  v4 = *(uint32_t *)(a1 + 8);
-  v5 = (uint16_t *)(IslandFromAgentEntry + 92);
-  v6 = (uint16_t *)(IslandFromAgentEntry + 112);
-  v9 = IslandFromAgentEntry;
-  v7 = *(uint32_t *)(IslandFromAgentEntry + 24);
-  if ( *(uint8_t *)(a1 + 14) != 2 )
-    v6 = v5;
-  hkAgentNnMachine_DestroyAgent(v6, a1, *(uint32_t *)(v7 + 120), v9);
-  return G4_VCALL<int>(v4, 44);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_175b540)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -131,81 +98,7 @@ int hkpWorldAgentUtil::removeAgentAndItsToiEvents(unsigned int a1)
 // ----------------------------------------------------------------------------
 int hkpWorldAgentUtil::updateEntityShapeCollectionFilter(int a1, uint32_t *a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int result;
-  typedef int *_g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v9)) > _g4_s0 ? (8u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (36u + sizeof(_g4_t_v10)) > _g4_s1 ? (36u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v11)) > _g4_s2 ? (44u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v12)) > _g4_s3 ? (48u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (52u + sizeof(_g4_t_v13)) > _g4_s4 ? (52u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_v14)) > _g4_s5 ? (56u + sizeof(_g4_t_v14)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 36u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 44u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 48u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 52u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 56u);
-
-  v2 = 0;
-  v12 = 0;
-  v13 = 0;
-  v14 = 0x80000000;
-  hkpLinkedCollidable::getCollisionEntriesSorted(a1 + 16, (int)(uintptr_t)(&v12), v9);
-  v3 = v13;
-  if ( v13 > 0 )
-  {
-    do
-    {
-      v5 = *(uint32_t *)(v12 + 8 * v2);
-      if ( *(uint32_t *)(*a2 + (*(uint8_t *)(v5 + 1) << 6) + 6648) != 0 )
-      {
-        v6 = *(uint32_t *)(v5 + 16);
-        v11 = *(uint32_t *)(v5 + 20);
-        v7 = v6 + *(char *)(v6 + 16);
-        if ( *(uint8_t *)(v7 + 232) == 5 )
-          v10 = *(uint32_t *)(v11 + *(char *)(v11 + 16) + 200);
-        else
-          v10 = *(uint32_t *)(v7 + 200);
-        v4 = v5 + 48;
-        if ( *(uint8_t *)v5 != 4 )
-          v4 = v5 + 32;
-        (*(void (**)(int, int, int, int, uint32_t *, uint32_t, int))(*a2 + (*(uint8_t *)(v5 + 1) << 6) + 6648))(
-          v5,
-          v4,
-          v6,
-          v11,
-          a2,
-          *(uint32_t *)(v5 + 8),
-          v10);
-        v3 = v13;
-      }
-      ++v2;
-    }
-    while ( v2 < v3 );
-  }
-  result = v14;
-  v13 = 0;
-  if ( v14 >= 0 )
-    return (*(int (**)(uint32_t *, int, int))(hkContainerHeapAllocator::s_alloc + 20))(
-             (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-             v12,
-             8 * v14);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_175b670)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

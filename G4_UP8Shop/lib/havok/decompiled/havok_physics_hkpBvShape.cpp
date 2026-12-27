@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpBvShape.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16f4960(void);
+extern "C" void g4r_16f4a90(void);
+
 
 
 // recovered bodies (sources/Recovered)
@@ -68,51 +72,7 @@ uint8_t * hkpBvShape::castRay(uint8_t *a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 void hkpBvShape::Destroy(hkpBvShape::Self *self)
 {
-  int v1;
-  int v2;
-  int32_t v3; // kr00_4
-  int32_t v4;
-  int32_t v5; // ett
-  int v6;
-  int v7;
-  int32_t v8; // kr04_4
-  int32_t v9;
-  int32_t v10; // ett
-
-  v1 = *((uint32_t *)self + 4);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209BBA8);
-  if ( *(uint16_t *)(v1 + 6) != 0 )
-  {
-    do
-    {
-      v3 = *(uint32_t *)(v1 + 4);
-      HIWORD(v2) = HIWORD(v3);
-      LOWORD(v2) = 0;
-      v4 = v2 | (uint16_t)(v3 - 1);
-      v5 = v3;
-    }
-    while ( v5 != __sync_val_compare_and_swap((volatile int32_t *)(v1 + 4), v5, v4) );
-    if ( (uint16_t)v4 == 0 )
-      G4_VCALL<void>(v1, 16);
-  }
-  v6 = *((uint32_t *)self + 6);
-  *((uint32_t *)self + 5) = ((uint32_t)(uintptr_t)&off_20994E8);
-  if ( v6 != 0 && *(uint16_t *)(v6 + 6) != 0 )
-  {
-    do
-    {
-      v8 = *(uint32_t *)(v6 + 4);
-      HIWORD(v7) = HIWORD(v8);
-      LOWORD(v7) = 0;
-      v9 = v7 | (uint16_t)(v8 - 1);
-      v10 = v8;
-    }
-    while ( v10 != __sync_val_compare_and_swap((volatile int32_t *)(v6 + 4), v10, v9) );
-    if ( (uint16_t)v9 == 0 )
-      G4_VCALL<void>(v6, 16);
-  }
-  *((uint32_t *)self + 5) = ((uint32_t)(uintptr_t)&off_20994A8);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16f4960)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -138,44 +98,7 @@ void hkpBvShape::Destroy_ea16f4a30(hkpBvShape::Self *self)
 // ----------------------------------------------------------------------------
 void hkpBvShape::Construct(hkpBvShape::Self *self, const hkpShape::Self *a2, const hkpShape::Self *a3)
 {
-  const hkpShape::Self *v3;
-  int v4;
-  int32_t v5; // kr00_4
-  int v6;
-  int32_t v7; // kr04_4
-
-  v3 = a2;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209BBA8);
-  *((uint32_t *)self + 1) = -65535;
-  *((uint8_t *)self + 8) = 30;
-  *((uint8_t *)self + 9) = 4;
-  *((uint8_t *)self + 10) = 0;
-  *((uint8_t *)self + 11) = 0;
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(a2);
-  *((uint32_t *)self + 5) = ((uint32_t)(uintptr_t)&off_20994E8);
-  *((uint32_t *)self + 6) = (uint32_t)(uintptr_t)(a3);
-  if ( *((uint16_t *)a3 + 3) != 0 )
-  {
-    do
-    {
-      v7 = *((uint32_t *)a3 + 1);
-      HIWORD(v6) = HIWORD(v7);
-      LOWORD(v6) = 0;
-    }
-    while ( v7 != __sync_val_compare_and_swap((volatile int32_t *)a3 + 1, v7, v6 | (uint16_t)(v7 + 1)) );
-    v3 = *((const hkpShape::Self **)self + 4);
-  }
-  if ( *((uint16_t *)v3 + 3) != 0 )
-  {
-    do
-    {
-      v5 = *((uint32_t *)v3 + 1);
-      HIWORD(v4) = HIWORD(v5);
-      LOWORD(v4) = 0;
-    }
-    while ( v5 != __sync_val_compare_and_swap((volatile int32_t *)v3 + 1, v5, v4 | (uint16_t)(v5 + 1)) );
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16f4a90)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

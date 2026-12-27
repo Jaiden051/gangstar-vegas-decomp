@@ -1,6 +1,48 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_base_part02.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1566a30(void);
+extern "C" void g4r_1566ad0(void);
+extern "C" void g4r_1566b80(void);
+extern "C" void g4r_1566c20(void);
+extern "C" void g4r_1566cc0(void);
+extern "C" void g4r_1566df0(void);
+extern "C" void g4r_1567190(void);
+extern "C" void g4r_1567520(void);
+extern "C" void g4r_1567940(void);
+extern "C" void g4r_1567c20(void);
+extern "C" void g4r_1567fc0(void);
+extern "C" void g4r_1568090(void);
+extern "C" void g4r_1568250(void);
+extern "C" void g4r_1568330(void);
+extern "C" void g4r_15683c0(void);
+extern "C" void g4r_1568490(void);
+extern "C" void g4r_1568530(void);
+extern "C" void g4r_15686f0(void);
+extern "C" void g4r_1568a60(void);
+extern "C" void g4r_1568c00(void);
+extern "C" void g4r_1568d90(void);
+extern "C" void g4r_1568f10(void);
+extern "C" void g4r_156a530(void);
+extern "C" void g4r_156bf60(void);
+extern "C" void g4r_15719a0(void);
+extern "C" void g4r_1575bd0(void);
+extern "C" void g4r_1575d60(void);
+extern "C" void g4r_1575de0(void);
+extern "C" void g4r_1575ee0(void);
+extern "C" void g4r_1575fe0(void);
+extern "C" void g4r_1576080(void);
+extern "C" void g4r_1576210(void);
+extern "C" void g4r_1576410(void);
+extern "C" void g4r_15765b0(void);
+extern "C" void g4r_1576660(void);
+extern "C" void g4r_1576710(void);
+extern "C" void g4r_15767c0(void);
+extern "C" void g4r_1576870(void);
+extern "C" void g4r_1576920(void);
+extern "C" void g4r_15769d0(void);
+
 
 
 
@@ -3059,42 +3101,7 @@ void * hkStringObject::staticClass()
 // ----------------------------------------------------------------------------
 float * hkTransformf::get4x4ColumnMajor(hkTransformf::Self *self, float *a2)
 {
-  int v3; // xmm2_4
-  int v4; // xmm1_4
-  int v5; // xmm1_4
-  int v6; // xmm3_4
-  int v7; // xmm1_4
-  int v8; // xmm2_4
-  int v9; // xmm2_4
-  int v10; // xmm1_4
-  int v11; // xmm0_4
-
-  v3 = *((uint32_t *)self + 1);
-  v4 = *((uint32_t *)self + 2);
-  *a2 = *(float *)self;
-  *((uint32_t *)a2 + 1) = v3;
-  *((uint32_t *)a2 + 2) = v4;
-  a2[3] = 0.0;
-  v5 = *((uint32_t *)self + 4);
-  v6 = *((uint32_t *)self + 5);
-  a2[6] = *((float *)self + 6);
-  *((uint32_t *)a2 + 4) = v5;
-  *((uint32_t *)a2 + 5) = v6;
-  a2[7] = 0.0;
-  v7 = *((uint32_t *)self + 8);
-  v8 = *((uint32_t *)self + 10);
-  a2[9] = *((float *)self + 9);
-  *((uint32_t *)a2 + 8) = v7;
-  *((uint32_t *)a2 + 10) = v8;
-  a2[11] = 0.0;
-  v9 = *((uint32_t *)self + 12);
-  v10 = *((uint32_t *)self + 13);
-  v11 = *((uint32_t *)self + 14);
-  a2[15] = 1.0;
-  *((uint32_t *)a2 + 12) = v9;
-  *((uint32_t *)a2 + 13) = v10;
-  *((uint32_t *)a2 + 14) = v11;
-  return a2;
+  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1566a30)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3103,40 +3110,7 @@ float * hkTransformf::get4x4ColumnMajor(hkTransformf::Self *self, float *a2)
 // ----------------------------------------------------------------------------
 double * hkTransformf::get4x4ColumnMajor(hkTransformf::Self *self, double *a2)
 {
-  double v3; // xmm1_8
-  double v4; // xmm3_8
-  double v5; // xmm1_8
-  double v6; // xmm4_8
-  double v7; // xmm1_8
-  double v8; // xmm2_8
-  double v9; // xmm1_8
-  double v10; // xmm6_8
-
-  v3 = *((float *)self + 1);
-  v4 = *(float *)self;
-  a2[2] = *((float *)self + 2);
-  *a2 = v4;
-  a2[1] = v3;
-  a2[3] = 0.0;
-  v5 = *((float *)self + 6);
-  v6 = *((float *)self + 4);
-  a2[5] = *((float *)self + 5);
-  a2[4] = v6;
-  a2[6] = v5;
-  a2[7] = 0.0;
-  v7 = *((float *)self + 10);
-  v8 = *((float *)self + 9);
-  a2[8] = *((float *)self + 8);
-  a2[9] = v8;
-  a2[10] = v7;
-  a2[11] = 0.0;
-  v9 = *((float *)self + 13);
-  v10 = *((float *)self + 12);
-  a2[14] = *((float *)self + 14);
-  a2[12] = v10;
-  a2[13] = v9;
-  a2[15] = 1.0;
-  return a2;
+  return (double *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1566ad0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3145,42 +3119,7 @@ double * hkTransformf::get4x4ColumnMajor(hkTransformf::Self *self, double *a2)
 // ----------------------------------------------------------------------------
 hkTransformf::Self * hkTransformf::set4x4ColumnMajor(hkTransformf::Self *self, const float *a2)
 {
-  int v3; // xmm2_4
-  int v4; // xmm1_4
-  int v5; // xmm1_4
-  int v6; // xmm3_4
-  int v7; // xmm1_4
-  int v8; // xmm2_4
-  int v9; // xmm2_4
-  int v10; // xmm1_4
-  int v11; // xmm0_4
-
-  v3 = *((uint32_t *)a2 + 1);
-  v4 = *((uint32_t *)a2 + 2);
-  *(float *)self = *a2;
-  *((uint32_t *)self + 1) = v3;
-  *((uint32_t *)self + 2) = v4;
-  *((uint32_t *)self + 3) = 0;
-  v5 = *((uint32_t *)a2 + 4);
-  v6 = *((uint32_t *)a2 + 5);
-  *((float *)self + 6) = a2[6];
-  *((uint32_t *)self + 4) = v5;
-  *((uint32_t *)self + 5) = v6;
-  *((uint32_t *)self + 7) = 0;
-  v7 = *((uint32_t *)a2 + 8);
-  v8 = *((uint32_t *)a2 + 10);
-  *((float *)self + 9) = a2[9];
-  *((uint32_t *)self + 8) = v7;
-  *((uint32_t *)self + 10) = v8;
-  *((uint32_t *)self + 11) = 0;
-  v9 = *((uint32_t *)a2 + 12);
-  v10 = *((uint32_t *)a2 + 13);
-  v11 = *((uint32_t *)a2 + 14);
-  *((uint32_t *)self + 15) = 1065353216;
-  *((uint32_t *)self + 12) = v9;
-  *((uint32_t *)self + 13) = v10;
-  *((uint32_t *)self + 14) = v11;
-  return self;
+  return (hkTransformf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1566b80)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3189,48 +3128,7 @@ hkTransformf::Self * hkTransformf::set4x4ColumnMajor(hkTransformf::Self *self, c
 // ----------------------------------------------------------------------------
 hkTransformf::Self * hkTransformf::set4x4ColumnMajor(hkTransformf::Self *self, const double *a2)
 {
-  float v3; // xmm0_4
-  float v4; // xmm1_4
-  float v5; // xmm3_4
-  float v6; // xmm2_4
-  float v7; // xmm1_4
-  float v8; // xmm4_4
-  float v9; // xmm1_4
-  float v10; // xmm2_4
-  float v11; // xmm5_4
-  float v12; // xmm1_4
-  float v13; // xmm0_4
-  float v14; // xmm6_4
-
-  v3 = a2[2];
-  v4 = a2[1];
-  v5 = *a2;
-  *((float *)self + 2) = v3;
-  *(float *)self = v5;
-  *((float *)self + 1) = v4;
-  *((uint32_t *)self + 3) = 0;
-  v6 = a2[5];
-  v7 = a2[6];
-  v8 = a2[4];
-  *((float *)self + 5) = v6;
-  *((float *)self + 4) = v8;
-  *((float *)self + 6) = v7;
-  *((uint32_t *)self + 7) = 0;
-  v9 = a2[10];
-  v10 = a2[9];
-  v11 = a2[8];
-  *((float *)self + 9) = v10;
-  *((float *)self + 8) = v11;
-  *((float *)self + 10) = v9;
-  *((uint32_t *)self + 11) = 0;
-  v12 = a2[13];
-  v13 = a2[14];
-  v14 = a2[12];
-  *((float *)self + 13) = v12;
-  *((uint32_t *)self + 15) = 1065353216;
-  *((float *)self + 12) = v14;
-  *((float *)self + 14) = v13;
-  return self;
+  return (hkTransformf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1566c20)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3239,62 +3137,7 @@ hkTransformf::Self * hkTransformf::set4x4ColumnMajor(hkTransformf::Self *self, c
 // ----------------------------------------------------------------------------
 hkTransformf::Self * hkTransformf::setInverse(hkTransformf::Self *self, const hkTransformf::Self *a2)
 {
-  float v3; // xmm0_4
-  float v4; // xmm1_4
-  float v5; // xmm3_4
-  float v6;
-  float v7; // xmm4_4
-  float v8; // xmm2_4
-  float v9; // xmm6_4
-  float v10; // xmm7_4
-  float v11; // xmm5_4
-  float v12; // xmm2_4
-  float v13; // xmm1_4
-  float v14; // xmm0_4
-  float v15; // xmm7_4
-  float v16; // xmm0_4
-  float v17; // xmm3_4
-  float v18; // xmm2_4
-  float v19;
-  float v20;
-  float v21;
-
-  v3 = *((float *)a2 + 1);
-  v4 = *((float *)a2 + 2);
-  v5 = *((float *)a2 + 10);
-  v6 = *((float *)a2 + 5);
-  v7 = *(float *)a2;
-  v8 = *((float *)a2 + 4);
-  v9 = *((float *)a2 + 8);
-  v10 = *((float *)a2 + 6);
-  v11 = *((float *)a2 + 9);
-  *((float *)self + 5) = v6;
-  *(float *)self = v7;
-  *((float *)self + 9) = v10;
-  *((float *)self + 10) = v5;
-  *((float *)self + 11) = v5;
-  *((float *)self + 1) = v8;
-  *((float *)self + 2) = v9;
-  *((float *)self + 3) = v9;
-  *((float *)self + 4) = v3;
-  *((float *)self + 6) = v11;
-  *((float *)self + 7) = v11;
-  *((float *)self + 8) = v4;
-  v21 = v3;
-  v20 = v4;
-  v19 = v8;
-  v12 = -*((float *)a2 + 12);
-  v13 = -*((float *)a2 + 13);
-  v14 = -*((float *)a2 + 14);
-  v15 = v10 * v14;
-  *((float *)self + 12) = (float)((float)(v7 * v12) + (float)(v21 * v13)) + (float)(v20 * v14);
-  v16 = v14 * v5;
-  v17 = (float)((float)(v19 * v12) + (float)(v6 * v13)) + v15;
-  v18 = (float)((float)(v12 * v9) + (float)(v13 * v11)) + v16;
-  *((float *)self + 13) = v17;
-  *((float *)self + 14) = v18;
-  *((float *)self + 15) = v18;
-  return self;
+  return (hkTransformf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1566cc0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3303,94 +3146,7 @@ hkTransformf::Self * hkTransformf::setInverse(hkTransformf::Self *self, const hk
 // ----------------------------------------------------------------------------
 hkTransformf::Self * hkTransformf::setMul(hkTransformf::Self *self, const hkTransformf::Self *a2, const hkTransformf::Self *a3)
 {
-  float v4; // xmm5_4
-  float v5; // xmm3_4
-  float v6; // xmm2_4
-  float v7; // xmm4_4
-  float v8; // xmm7_4
-  float v9; // xmm0_4
-  float v10; // xmm1_4
-  float v11; // xmm7_4
-  float v12; // xmm6_4
-  float v13; // xmm4_4
-  float v14; // xmm6_4
-  float v15; // xmm5_4
-  float v16; // xmm4_4
-  float v17; // xmm6_4
-  float v18; // xmm5_4
-  float v19; // xmm4_4
-  float v20; // xmm5_4
-  float v21; // xmm4_4
-  float v22; // xmm0_4
-  float v23; // xmm3_4
-  float v24; // xmm1_4
-  float v25;
-  float v26;
-  float v27;
-  float v28;
-  float v29;
-  float v30;
-  float v31;
-  float v32;
-  float v33;
-  float v34;
-  float v35;
-  float v36;
-
-  v29 = *((float *)a2 + 7);
-  v30 = *((float *)a2 + 9);
-  v4 = *((float *)a3 + 12);
-  v5 = *(float *)a2;
-  v26 = *((float *)a2 + 2);
-  v28 = *((float *)a2 + 6);
-  v6 = *((float *)a2 + 4);
-  v32 = *((float *)a2 + 11);
-  v7 = *((float *)a3 + 13);
-  v8 = *((float *)a2 + 1);
-  v34 = *((float *)a2 + 3);
-  v31 = *((float *)a2 + 10);
-  v9 = *((float *)a3 + 14);
-  v27 = *((float *)a2 + 5);
-  v10 = *((float *)a2 + 8);
-  v25 = (float)((float)(v6 * v7) + (float)(v4 * *(float *)a2)) + (float)(v9 * v10);
-  *((float *)self + 12) = v25;
-  v33 = v8;
-  v11 = (float)((float)(v27 * v7) + (float)(v8 * v4)) + (float)(v30 * v9);
-  *((float *)self + 13) = v11;
-  v12 = (float)((float)(v28 * v7) + (float)(v26 * v4)) + (float)(v31 * v9);
-  v13 = (float)((float)(v7 * v29) + (float)(v4 * v34)) + (float)(v9 * v32);
-  *((float *)self + 14) = v12;
-  *((float *)self + 15) = v13;
-  v35 = v12;
-  v14 = *((float *)a3 + 8);
-  v15 = *((float *)a3 + 9);
-  v36 = v13;
-  v16 = *((float *)a3 + 10);
-  *((float *)self + 8) = (float)((float)(v14 * v5) + (float)(v6 * v15)) + (float)(v16 * v10);
-  *((float *)self + 9) = (float)((float)(v33 * v14) + (float)(v27 * v15)) + (float)(v30 * v16);
-  *((float *)self + 10) = (float)((float)(v26 * v14) + (float)(v28 * v15)) + (float)(v31 * v16);
-  *((float *)self + 11) = (float)((float)(v14 * v34) + (float)(v15 * v29)) + (float)(v16 * v32);
-  v17 = *((float *)a3 + 4);
-  v18 = *((float *)a3 + 5);
-  v19 = *((float *)a3 + 6);
-  *((float *)self + 4) = (float)((float)(v17 * v5) + (float)(v6 * v18)) + (float)(v19 * v10);
-  *((float *)self + 5) = (float)((float)(v33 * v17) + (float)(v27 * v18)) + (float)(v30 * v19);
-  *((float *)self + 6) = (float)((float)(v26 * v17) + (float)(v28 * v18)) + (float)(v31 * v19);
-  *((float *)self + 7) = (float)((float)(v17 * v34) + (float)(v18 * v29)) + (float)(v19 * v32);
-  v20 = *(float *)a3;
-  v21 = *((float *)a3 + 1);
-  v22 = *((float *)a3 + 2);
-  v23 = (float)((float)(v5 * *(float *)a3) + (float)(v6 * v21)) + (float)(v10 * v22);
-  v24 = v33 * *(float *)a3;
-  *(float *)self = v23;
-  *((float *)self + 1) = (float)(v24 + (float)(v27 * v21)) + (float)(v30 * v22);
-  *((float *)self + 2) = (float)((float)(v26 * v20) + (float)(v28 * v21)) + (float)(v31 * v22);
-  *((float *)self + 3) = (float)((float)(v20 * v34) + (float)(v21 * v29)) + (float)(v22 * v32);
-  *((float *)self + 12) = v25 + *((float *)a2 + 12);
-  *((float *)self + 13) = v11 + *((float *)a2 + 13);
-  *((float *)self + 14) = v35 + *((float *)a2 + 14);
-  *((float *)self + 15) = v36 + *((float *)a2 + 15);
-  return self;
+  return (hkTransformf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1566df0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3399,94 +3155,7 @@ hkTransformf::Self * hkTransformf::setMul(hkTransformf::Self *self, const hkTran
 // ----------------------------------------------------------------------------
 hkTransformf::Self * hkTransformf::setMulEq(hkTransformf::Self *self, const hkTransformf::Self *a2)
 {
-  float v3; // xmm2_4
-  float v4; // xmm1_4
-  float v5; // xmm0_4
-  float v6; // xmm3_4
-  float v7; // xmm6_4
-  float v8; // xmm5_4
-  float v9; // xmm4_4
-  float v10; // xmm3_4
-  float v11; // xmm2_4
-  float v12; // xmm1_4
-  float v13; // xmm3_4
-  float v14; // xmm2_4
-  float v15; // xmm1_4
-  float v16; // xmm3_4
-  float v17; // xmm2_4
-  float v18; // xmm1_4
-  float v19;
-  float v20;
-  float v21;
-  float v22;
-  float v23;
-  float v24;
-  float v25;
-  float v26;
-  float v27;
-  float v28;
-  float v29;
-  float v30;
-  float v31;
-  float v32;
-  float v33;
-  float v34;
-  float v35;
-
-  v22 = *((float *)self + 12);
-  v21 = *((float *)self + 13);
-  v24 = *(float *)self;
-  v25 = *((float *)self + 1);
-  v26 = *((float *)self + 2);
-  v27 = *((float *)self + 3);
-  v28 = *((float *)self + 4);
-  v29 = *((float *)self + 5);
-  v30 = *((float *)self + 6);
-  v31 = *((float *)self + 7);
-  v32 = *((float *)self + 8);
-  v33 = *((float *)self + 9);
-  v34 = *((float *)self + 10);
-  v35 = *((float *)self + 11);
-  v20 = *((float *)self + 14);
-  v3 = *((float *)a2 + 12);
-  v19 = *((float *)self + 15);
-  v4 = *((float *)a2 + 13);
-  v5 = *((float *)a2 + 14);
-  v6 = (float)((float)(v28 * v4) + (float)(*(float *)self * v3)) + (float)(v32 * v5);
-  *((float *)self + 12) = v6;
-  v23 = v6;
-  v7 = (float)((float)(v25 * v3) + (float)(v29 * v4)) + (float)(v33 * v5);
-  *((float *)self + 13) = v7;
-  v8 = (float)((float)(v26 * v3) + (float)(v30 * v4)) + (float)(v34 * v5);
-  *((float *)self + 14) = v8;
-  v9 = (float)((float)(v27 * v3) + (float)(v4 * v31)) + (float)(v5 * v35);
-  *((float *)self + 15) = v9;
-  v10 = *((float *)a2 + 8);
-  v11 = *((float *)a2 + 9);
-  v12 = *((float *)a2 + 10);
-  *((float *)self + 8) = (float)((float)(v24 * v10) + (float)(v28 * v11)) + (float)(v32 * v12);
-  *((float *)self + 9) = (float)((float)(v25 * v10) + (float)(v29 * v11)) + (float)(v33 * v12);
-  *((float *)self + 10) = (float)((float)(v26 * v10) + (float)(v30 * v11)) + (float)(v34 * v12);
-  *((float *)self + 11) = (float)((float)(v10 * v27) + (float)(v11 * v31)) + (float)(v12 * v35);
-  v13 = *((float *)a2 + 4);
-  v14 = *((float *)a2 + 5);
-  v15 = *((float *)a2 + 6);
-  *((float *)self + 4) = (float)((float)(v24 * v13) + (float)(v28 * v14)) + (float)(v32 * v15);
-  *((float *)self + 5) = (float)((float)(v25 * v13) + (float)(v29 * v14)) + (float)(v33 * v15);
-  *((float *)self + 6) = (float)((float)(v26 * v13) + (float)(v30 * v14)) + (float)(v34 * v15);
-  *((float *)self + 7) = (float)((float)(v13 * v27) + (float)(v14 * v31)) + (float)(v15 * v35);
-  v16 = *(float *)a2;
-  v17 = *((float *)a2 + 1);
-  v18 = *((float *)a2 + 2);
-  *(float *)self = (float)((float)(v24 * *(float *)a2) + (float)(v28 * v17)) + (float)(v32 * v18);
-  *((float *)self + 1) = (float)((float)(v25 * v16) + (float)(v29 * v17)) + (float)(v33 * v18);
-  *((float *)self + 13) = v7 + v21;
-  *((float *)self + 14) = v8 + v20;
-  *((float *)self + 15) = v9 + v19;
-  *((float *)self + 2) = (float)((float)(v26 * v16) + (float)(v30 * v17)) + (float)(v34 * v18);
-  *((float *)self + 3) = (float)((float)(v16 * v27) + (float)(v17 * v31)) + (float)(v18 * v35);
-  *((float *)self + 12) = v23 + v22;
-  return self;
+  return (hkTransformf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1567190)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3495,149 +3164,7 @@ hkTransformf::Self * hkTransformf::setMulEq(hkTransformf::Self *self, const hkTr
 // ----------------------------------------------------------------------------
 const hkQsTransformf::Self * hkTransformf::setMul(hkTransformf::Self *self, const hkQsTransformf::Self *a2, const hkTransformf::Self *a3)
 {
-  float v3; // xmm3_4
-  float v4; // xmm2_4
-  float v5; // xmm1_4
-  float v6; // xmm7_4
-  float v7; // xmm5_4
-  float v8; // xmm4_4
-  float v9; // xmm0_4
-  float v10; // xmm4_4
-  float v11; // xmm2_4
-  float v12; // xmm0_4
-  float v13; // xmm4_4
-  float v14; // xmm3_4
-  float v15; // xmm0_4
-  float v16; // xmm3_4
-  float v17; // xmm2_4
-  float v18; // xmm1_4
-  float v19; // xmm0_4
-  float v20; // xmm5_4
-  float v21; // xmm0_4
-  float v22; // xmm5_4
-  float v23; // xmm2_4
-  float v24; // xmm0_4
-  float v25; // xmm3_4
-  float v26; // xmm3_4
-  float v27; // xmm2_4
-  float v28; // xmm1_4
-  float v29; // xmm5_4
-  float v30; // xmm0_4
-  float v31; // xmm5_4
-  float v32; // xmm2_4
-  float v33; // xmm0_4
-  float v34; // xmm3_4
-  float v35; // xmm5_4
-  float v36; // xmm2_4
-  float v37; // xmm3_4
-  float v38; // xmm1_4
-  float v39; // xmm6_4
-  float v40; // xmm5_4
-  float v41; // xmm3_4
-  float v42; // xmm2_4
-  float v43; // xmm1_4
-  float v44; // xmm0_4
-  float v45; // xmm6_4
-  float v46; // xmm1_4
-  float v47; // xmm7_4
-  float v48; // xmm5_4
-  float v49; // xmm0_4
-  float v50; // xmm7_4
-  float v51; // xmm0_4
-  float v52; // xmm6_4
-  typedef uint8_t _g4_t_v54[48];
-  typedef uint32_t _g4_t_v55[12];
-  typedef float _g4_t_v56[15];
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (0u + sizeof(_g4_t_v54)) > _g4_s0 ? (0u + sizeof(_g4_t_v54)) : _g4_s0,
-    _g4_s2 = (48u + sizeof(_g4_t_v55)) > _g4_s1 ? (48u + sizeof(_g4_t_v55)) : _g4_s1,
-    _g4_s3 = (96u + sizeof(_g4_t_v56)) > _g4_s2 ? (96u + sizeof(_g4_t_v56)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 0u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 48u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 96u);
-
-  hkRotationf::set((hkRotationf::Self *)v54, (const hkQsTransformf::Self *)((char *)a2 + 16));
-  memset(&v55[1], 0, 16);
-  memset(&v55[6], 0, 16);
-  v55[11] = 0;
-  v55[0] = *((uint32_t *)a2 + 8);
-  v55[5] = *((uint32_t *)a2 + 9);
-  v55[10] = *((uint32_t *)a2 + 10);
-  hkMatrix3f::setMul((hkMatrix3f::Self *)v56, (const hkMatrix3f::Self *)v54, (const hkMatrix3f::Self *)v55);
-  v3 = *(float *)a3;
-  v4 = *((float *)a3 + 1);
-  v5 = *((float *)a3 + 2);
-  v6 = v56[9];
-  v7 = v56[4];
-  v8 = v56[5] * v4;
-  *(float *)self = (float)((float)(v56[0] * *(float *)a3) + (float)(v56[4] * v4)) + (float)(v56[8] * v5);
-  v9 = (float)((float)(v56[1] * v3) + v8) + (float)(v5 * v6);
-  v10 = v56[6] * v4;
-  v11 = v4 * v56[7];
-  *((float *)self + 1) = v9;
-  v12 = (float)((float)(v56[2] * v3) + v10) + (float)(v56[10] * v5);
-  v13 = v56[11];
-  v14 = (float)((float)(v3 * v56[3]) + v11) + (float)(v5 * v56[11]);
-  *((float *)self + 2) = v12;
-  v15 = v56[0];
-  *((float *)self + 3) = v14;
-  v16 = *((float *)a3 + 4);
-  v17 = *((float *)a3 + 5);
-  v18 = *((float *)a3 + 6);
-  v19 = (float)((float)(v15 * v16) + (float)(v7 * v17)) + (float)(v56[8] * v18);
-  v20 = v56[5] * v17;
-  *((float *)self + 4) = v19;
-  v21 = (float)((float)(v56[1] * v16) + v20) + (float)(v6 * v18);
-  v22 = v56[6] * v17;
-  v23 = v17 * v56[7];
-  *((float *)self + 5) = v21;
-  v24 = v56[2] * v16;
-  v25 = (float)((float)(v16 * v56[3]) + v23) + (float)(v18 * v13);
-  *((float *)self + 6) = (float)(v24 + v22) + (float)(v56[10] * v18);
-  *((float *)self + 7) = v25;
-  v26 = *((float *)a3 + 8);
-  v27 = *((float *)a3 + 9);
-  v28 = *((float *)a3 + 10);
-  v29 = v56[5] * v27;
-  *((float *)self + 8) = (float)((float)(v56[0] * v26) + (float)(v56[4] * v27)) + (float)(v56[8] * v28);
-  v30 = (float)((float)(v56[1] * v26) + v29) + (float)(v6 * v28);
-  v31 = v56[6] * v27;
-  v32 = v27 * v56[7];
-  *((float *)self + 9) = v30;
-  v33 = (float)(v56[2] * v26) + v31;
-  v34 = (float)(v26 * v56[3]) + v32;
-  v35 = v56[10] * v28;
-  v36 = v56[0];
-  v37 = v34 + (float)(v28 * v13);
-  v38 = v56[1];
-  *((float *)self + 10) = v33 + v35;
-  *((float *)self + 11) = v37;
-  v39 = *((float *)a3 + 12);
-  v40 = *((float *)a3 + 13);
-  v41 = *((float *)a3 + 14);
-  v42 = (float)((float)(v36 * v39) + (float)(v56[4] * v40)) + (float)(v56[8] * v41);
-  v43 = (float)(v38 * v39) + (float)(v56[5] * v40);
-  v44 = v56[2] * v39;
-  v45 = v39 * v56[3];
-  *((float *)self + 12) = v42;
-  v46 = v43 + (float)(v6 * v41);
-  v47 = v56[6] * v40;
-  v48 = v40 * v56[7];
-  v49 = v44 + v47;
-  v50 = v56[10] * v41;
-  *((float *)self + 13) = v46;
-  v51 = v49 + v50;
-  v52 = (float)(v45 + v48) + (float)(v41 * v13);
-  *((float *)self + 14) = v51;
-  *((float *)self + 15) = v52;
-  *((float *)self + 12) = v42 + *(float *)a2;
-  *((float *)self + 13) = v46 + *((float *)a2 + 1);
-  *((float *)self + 14) = v51 + *((float *)a2 + 2);
-  *((float *)self + 15) = v52 + *((float *)a2 + 3);
-  return a2;
+  return (const hkQsTransformf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1567520)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3646,93 +3173,7 @@ const hkQsTransformf::Self * hkTransformf::setMul(hkTransformf::Self *self, cons
 // ----------------------------------------------------------------------------
 const hkTransformf::Self * hkTransformf::setMulInverseMul(hkTransformf::Self *self, const hkTransformf::Self *a2, const hkTransformf::Self *a3)
 {
-  const hkTransformf::Self *result;
-  float v4; // xmm3_4
-  float v5; // xmm2_4
-  float v6; // xmm6_4
-  float v7; // xmm5_4
-  float v8; // xmm1_4
-  float v9; // xmm4_4
-  float v10; // xmm0_4
-  float v11; // xmm6_4
-  float v12; // xmm6_4
-  float v13; // xmm5_4
-  float v14; // xmm0_4
-  float v15; // xmm1_4
-  float v16; // xmm4_4
-  float v17; // xmm6_4
-  float v18; // xmm1_4
-  float v19; // xmm3_4
-  float v20; // xmm2_4
-  float v21; // xmm4_4
-  float v22; // xmm0_4
-  float v23; // xmm0_4
-  float v24; // xmm4_4
-  float v25; // xmm3_4
-  float v26; // xmm2_4
-  float v27; // xmm1_4
-  float v28; // xmm5_4
-  float v29; // xmm0_4
-  float v30;
-  float v31;
-  float v32;
-  float v33;
-  float v34;
-  float v35;
-  float v36;
-
-  result = a2;
-  v4 = *(float *)a2;
-  v36 = *((float *)a2 + 2);
-  v5 = *((float *)a2 + 1);
-  v31 = *((float *)a2 + 5);
-  v32 = *((float *)a2 + 6);
-  v6 = *((float *)a3 + 8);
-  v7 = *((float *)a3 + 9);
-  v30 = *((float *)a2 + 9);
-  v33 = *((float *)a2 + 8);
-  v34 = *((float *)a2 + 10);
-  v35 = *((float *)a2 + 4);
-  v8 = (float)(*(float *)a2 * v6) + (float)(v5 * v7);
-  v9 = *((float *)a3 + 10);
-  v10 = (float)(v35 * v6) + (float)(v31 * v7);
-  v11 = (float)((float)(v6 * v33) + (float)(v7 * v30)) + (float)(v34 * v9);
-  *((float *)self + 10) = v11;
-  *((float *)self + 11) = v11;
-  *((float *)self + 8) = v8 + (float)(v36 * v9);
-  *((float *)self + 9) = v10 + (float)(v9 * v32);
-  v12 = *((float *)a3 + 4);
-  v13 = *((float *)a3 + 5);
-  v14 = (float)(v35 * v12) + (float)(v31 * v13);
-  v15 = (float)(v4 * v12) + (float)(v5 * v13);
-  v16 = *((float *)a3 + 6);
-  v17 = (float)((float)(v12 * v33) + (float)(v13 * v30)) + (float)(v34 * v16);
-  *((float *)self + 4) = v15 + (float)(v36 * v16);
-  *((float *)self + 6) = v17;
-  *((float *)self + 7) = v17;
-  *((float *)self + 5) = v14 + (float)(v16 * v32);
-  v18 = *((float *)a3 + 1);
-  v19 = (float)(v4 * *(float *)a3) + (float)(v5 * v18);
-  v20 = *((float *)a3 + 2);
-  v21 = (float)(v35 * *(float *)a3) + (float)(v31 * v18);
-  v22 = (float)((float)(*(float *)a3 * v33) + (float)(v18 * v30)) + (float)(v34 * v20);
-  *((float *)self + 2) = v22;
-  *((float *)self + 3) = v22;
-  *(float *)self = v19 + (float)(v36 * v20);
-  *((float *)self + 1) = v21 + (float)(v20 * v32);
-  v23 = *((float *)a3 + 12) - *((float *)a2 + 12);
-  v24 = *((float *)a3 + 13) - *((float *)a2 + 13);
-  v25 = *((float *)a3 + 14) - *((float *)a2 + 14);
-  v26 = (float)(*(float *)a2 * v23) + (float)(*((float *)a2 + 1) * v24);
-  v27 = (float)(*((float *)a2 + 4) * v23) + (float)(*((float *)a2 + 5) * v24);
-  v28 = *((float *)a2 + 6) * v25;
-  v29 = (float)((float)(v23 * *((float *)result + 8)) + (float)(v24 * *((float *)result + 9)))
-      + (float)(*((float *)a2 + 10) * v25);
-  *((float *)self + 12) = v26 + (float)(v25 * *((float *)a2 + 2));
-  *((float *)self + 13) = v27 + v28;
-  *((float *)self + 14) = v29;
-  *((float *)self + 15) = v29;
-  return result;
+  return (const hkTransformf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1567940)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3759,100 +3200,7 @@ int hkTransformf::isOk(hkTransformf::Self *self)
 // ----------------------------------------------------------------------------
 hkTransformf::Self * hkTransformf::setMulMulInverse(hkTransformf::Self *self, const hkTransformf::Self *a2, const hkTransformf::Self *a3)
 {
-  float v4; // xmm5_4
-  float v5; // xmm4_4
-  float v6; // xmm3_4
-  float v7; // xmm6_4
-  float v8; // xmm2_4
-  float v9; // xmm1_4
-  float v10; // xmm0_4
-  float v11; // xmm7_4
-  float v12; // xmm4_4
-  float v13; // xmm2_4
-  float v14; // xmm6_4
-  float v15; // xmm5_4
-  float v16; // xmm0_4
-  float v17; // xmm1_4
-  float v18; // xmm3_4
-  float v19; // xmm2_4
-  float v20; // xmm1_4
-  float v21; // xmm3_4
-  float v22; // xmm6_4
-  float v23; // xmm1_4
-  float v24; // xmm5_4
-  float v25; // xmm4_4
-  float v26; // xmm3_4
-  float v27; // xmm2_4
-  float v28;
-  float v29;
-  float v30;
-  float v31;
-  float v32;
-  float v33;
-  float v34;
-  float v35;
-  float v36;
-  float v37;
-  float v38;
-
-  v4 = *((float *)a3 + 2);
-  v5 = *((float *)a3 + 6);
-  v6 = *((float *)a3 + 10);
-  v7 = *((float *)a2 + 8);
-  v8 = *((float *)a3 + 1);
-  v9 = *((float *)a3 + 5);
-  v10 = *((float *)a3 + 9);
-  v38 = (float)((float)(*((float *)a2 + 4) * v5) + (float)(*(float *)a2 * v4)) + (float)(v6 * v7);
-  v37 = (float)((float)(*((float *)a2 + 5) * v5) + (float)(*((float *)a2 + 1) * v4)) + (float)(*((float *)a2 + 9) * v6);
-  v36 = (float)((float)(*((float *)a2 + 6) * v5) + (float)(*((float *)a2 + 2) * v4)) + (float)(*((float *)a2 + 10) * v6);
-  v11 = (float)((float)(v4 * *((float *)a2 + 3)) + (float)(v5 * *((float *)a2 + 7))) + (float)(v6 * *((float *)a2 + 11));
-  v12 = (float)((float)(*((float *)a2 + 4) * v9) + (float)(*(float *)a2 * v8)) + (float)(v10 * v7);
-  v33 = (float)((float)(*((float *)a2 + 5) * v9) + (float)(*((float *)a2 + 1) * v8)) + (float)(*((float *)a2 + 9) * v10);
-  v32 = (float)((float)(v9 * *((float *)a2 + 7)) + (float)(v8 * *((float *)a2 + 3)))
-      + (float)(v10 * *((float *)a2 + 11));
-  v35 = (float)((float)(*((float *)a2 + 6) * v9) + (float)(*((float *)a2 + 2) * v8))
-      + (float)(*((float *)a2 + 10) * v10);
-  v13 = (float)((float)(*((float *)a3 + 4) * *((float *)a2 + 4)) + (float)(*(float *)a3 * *(float *)a2))
-      + (float)(v7 * *((float *)a3 + 8));
-  v31 = (float)((float)(*((float *)a3 + 4) * *((float *)a2 + 6)) + (float)(*(float *)a3 * *((float *)a2 + 2)))
-      + (float)(*((float *)a3 + 8) * *((float *)a2 + 10));
-  v14 = *((float *)a3 + 13);
-  v29 = v13;
-  v30 = v12;
-  v28 = (float)((float)(*((float *)a3 + 4) * *((float *)a2 + 5)) + (float)(*(float *)a3 * *((float *)a2 + 1)))
-      + (float)(*((float *)a3 + 8) * *((float *)a2 + 9));
-  v15 = *((float *)a3 + 14);
-  v16 = (float)((float)(*(float *)a3 * *((float *)a2 + 3)) + (float)(*((float *)a3 + 4) * *((float *)a2 + 7)))
-      + (float)(*((float *)a3 + 8) * *((float *)a2 + 11));
-  v17 = *((float *)a3 + 12);
-  v18 = v28 * v17;
-  v34 = (float)(v12 * v14) + (float)(v13 * v17);
-  v19 = (float)(v31 * v17) + (float)(v35 * v14);
-  v20 = (float)(v17 * v16) + (float)(v14 * v32);
-  v21 = (float)(v18 + (float)(v33 * v14)) + (float)(v37 * v15);
-  v22 = v36 * v15;
-  v23 = v20 + (float)(v15 * v11);
-  v24 = *((float *)a2 + 12) - (float)((float)(v38 * v15) + v34);
-  v25 = *((float *)a2 + 13) - v21;
-  v26 = *((float *)a2 + 14) - (float)(v19 + v22);
-  v27 = *((float *)a2 + 15) - v23;
-  *(float *)self = v29;
-  *((float *)self + 1) = v28;
-  *((float *)self + 2) = v31;
-  *((float *)self + 3) = v16;
-  *((float *)self + 8) = v38;
-  *((float *)self + 4) = v30;
-  *((float *)self + 5) = v33;
-  *((float *)self + 9) = v37;
-  *((float *)self + 6) = v35;
-  *((float *)self + 7) = v32;
-  *((float *)self + 10) = v36;
-  *((float *)self + 11) = v11;
-  *((float *)self + 12) = v24;
-  *((float *)self + 13) = v25;
-  *((float *)self + 14) = v26;
-  *((float *)self + 15) = v27;
-  return self;
+  return (hkTransformf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1567c20)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3861,31 +3209,7 @@ hkTransformf::Self * hkTransformf::setMulMulInverse(hkTransformf::Self *self, co
 // ----------------------------------------------------------------------------
 int hkTransformf::isApproximatelyEqual(hkTransformf::Self *self, const hkTransformf::Self *a2, float a3)
 {
-  char isApproximatelyEqualSimd;
-  int v4;
-  float v5; // xmm0_4
-  typedef float _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-
-  v7 = a3;
-  isApproximatelyEqualSimd = hkMatrix3f::isApproximatelyEqualSimd(self, a2, &v7);
-  v4 = 0;
-  if ( isApproximatelyEqualSimd != 0 )
-  {
-    v5 = fabs(*((float *)self + 14) - *((float *)a2 + 14));
-    v4 = v7 >= v5 ? 4 : 0;
-    if ( v7 >= fabs(*((float *)self + 15) - *((float *)a2 + 15)) )
-      v4 = v7 < v5 ? 8 : 12;
-    LOBYTE(v4) = (v4 & 7
-                | (v7 >= fabs(*((float *)self + 12) - *((float *)a2 + 12)))
-                | (v7 >= fabs(*((float *)self + 13) - *((float *)a2 + 13)) ? 2 : 0)) == 7;
-  }
-  return v4;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1567fc0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -3894,23 +3218,7 @@ int hkTransformf::isApproximatelyEqual(hkTransformf::Self *self, const hkTransfo
 // ----------------------------------------------------------------------------
 bool hkTransformf::isApproximatelyEqualSimd(float *a1, float *a2, float *a3)
 {
-  float v3; // xmm1_4
-  float v4; // xmm0_4
-  uint8_t v5;
-  int v6;
-
-  v3 = fmaxf(fmaxf(fabs(a2[2] - a1[2]), fabs(a2[6] - a1[6])), fmaxf(fabs(a2[10] - a1[10]), fabs(a2[14] - a1[14])));
-  v4 = *a3;
-  v5 = (v4 >= fmaxf(fmaxf(fabs(*a2 - *a1), fabs(a2[4] - a1[4])), fmaxf(fabs(a2[8] - a1[8]), fabs(a2[12] - a1[12]))))
-     | (v4 >= fmaxf(fmaxf(fabs(a2[1] - a1[1]), fabs(a2[5] - a1[5])), fmaxf(fabs(a2[9] - a1[9]), fabs(a2[13] - a1[13])))
-      ? 2
-      : 0);
-  LOBYTE(v6) = *a3 >= v3 ? 4 : 0;
-  if ( *a3 >= fmaxf(
-                fmaxf(fabs(a2[3] - a1[3]), fabs(a2[7] - a1[7])),
-                fmaxf(fabs(a2[11] - a1[11]), fabs(a2[15] - a1[15]))) )
-    v6 = v4 < v3 ? 8 : 12;
-  return (((uint8_t)v6 | v5) & 7) == 7;
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1568090)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3919,42 +3227,7 @@ bool hkTransformf::isApproximatelyEqualSimd(float *a1, float *a2, float *a3)
 // ----------------------------------------------------------------------------
 hkVector4f::Self * hkVector4f::setRotatedDir(hkVector4f::Self *self, const hkMatrix3f::Self *a2, const hkVector4f::Self *a3)
 {
-  float v3; // xmm1_4
-  float v5; // xmm2_4
-  float v6; // xmm0_4
-  float v7; // xmm4_4
-  float v8; // xmm7_4
-  float v9; // xmm6_4
-  float v10; // xmm5_4
-  float v11; // xmm3_4
-  float v12; // xmm2_4
-  float v13; // xmm1_4
-  float v14; // xmm0_4
-
-  v3 = *(float *)a3;
-  v5 = *(float *)a2 * *(float *)a3;
-  v6 = *((float *)a3 + 1);
-  v7 = *((float *)a3 + 2);
-  *(float *)self = v5;
-  v8 = *((float *)a2 + 1) * v3;
-  *((float *)self + 1) = v8;
-  v9 = *((float *)a2 + 2) * v3;
-  *((float *)self + 2) = v9;
-  v10 = *((float *)a2 + 3) * v3;
-  *((float *)self + 3) = v10;
-  v11 = (float)(*((float *)a2 + 4) * v6) + v5;
-  *(float *)self = v11;
-  v12 = (float)(*((float *)a2 + 5) * v6) + v8;
-  *((float *)self + 1) = v12;
-  v13 = (float)(*((float *)a2 + 6) * v6) + v9;
-  *((float *)self + 2) = v13;
-  v14 = (float)(v6 * *((float *)a2 + 7)) + v10;
-  *((float *)self + 3) = v14;
-  *(float *)self = (float)(*((float *)a2 + 8) * v7) + v11;
-  *((float *)self + 1) = (float)(*((float *)a2 + 9) * v7) + v12;
-  *((float *)self + 2) = (float)(*((float *)a2 + 10) * v7) + v13;
-  *((float *)self + 3) = (float)(v7 * *((float *)a2 + 11)) + v14;
-  return self;
+  return (hkVector4f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1568250)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3963,23 +3236,7 @@ hkVector4f::Self * hkVector4f::setRotatedDir(hkVector4f::Self *self, const hkMat
 // ----------------------------------------------------------------------------
 const hkMatrix3f::Self * hkVector4f::setRotatedInverseDir(hkVector4f::Self *self, const hkMatrix3f::Self *a2, const hkVector4f::Self *a3)
 {
-  float v4; // xmm4_4
-  float v5; // xmm3_4
-  float v6; // xmm0_4
-  float v7; // xmm2_4
-
-  v4 = *((float *)a3 + 1);
-  v5 = *((float *)a3 + 2);
-  v6 = (float)((float)(*(float *)a3 * *((float *)a2 + 8)) + (float)(v4 * *((float *)a2 + 9)))
-     + (float)(*((float *)a2 + 10) * v5);
-  v7 = (float)((float)(*(float *)a2 * *(float *)a3) + (float)(*((float *)a2 + 1) * v4))
-     + (float)(v5 * *((float *)a2 + 2));
-  *((float *)self + 1) = (float)((float)(*((float *)a2 + 4) * *(float *)a3) + (float)(*((float *)a2 + 5) * v4))
-                       + (float)(*((float *)a2 + 6) * v5);
-  *((float *)self + 2) = v6;
-  *(float *)self = v7;
-  *((float *)self + 3) = v6;
-  return a2;
+  return (const hkMatrix3f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1568330)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3988,28 +3245,7 @@ const hkMatrix3f::Self * hkVector4f::setRotatedInverseDir(hkVector4f::Self *self
 // ----------------------------------------------------------------------------
 const hkTransformf::Self * hkVector4f::setTransformedPos(hkVector4f::Self *self, const hkTransformf::Self *a2, const hkVector4f::Self *a3)
 {
-  float v4; // xmm5_4
-  float v5; // xmm4_4
-  float v6; // xmm2_4
-  float v7; // xmm1_4
-  float v8; // xmm0_4
-  float v9; // xmm6_4
-
-  v4 = *((float *)a3 + 1);
-  v5 = *((float *)a3 + 2);
-  v6 = (float)((float)(*((float *)a2 + 1) * *(float *)a3) + (float)(*((float *)a2 + 5) * v4))
-     + (float)(*((float *)a2 + 9) * v5);
-  v7 = (float)((float)(*((float *)a2 + 2) * *(float *)a3) + (float)(*((float *)a2 + 6) * v4))
-     + (float)(*((float *)a2 + 10) * v5);
-  v8 = (float)(*((float *)a2 + 3) * *(float *)a3) + (float)(*((float *)a2 + 7) * v4);
-  v9 = *((float *)a2 + 11) * v5;
-  *(float *)self = (float)((float)((float)(*(float *)a3 * *(float *)a2) + (float)(v4 * *((float *)a2 + 4)))
-                         + (float)(v5 * *((float *)a2 + 8)))
-                 + *((float *)a2 + 12);
-  *((float *)self + 1) = v6 + *((float *)a2 + 13);
-  *((float *)self + 2) = v7 + *((float *)a2 + 14);
-  *((float *)self + 3) = (float)(v8 + v9) + *((float *)a2 + 15);
-  return a2;
+  return (const hkTransformf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_15683c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -4018,26 +3254,7 @@ const hkTransformf::Self * hkVector4f::setTransformedPos(hkVector4f::Self *self,
 // ----------------------------------------------------------------------------
 const hkTransformf::Self * hkVector4f::setTransformedInversePos(hkVector4f::Self *self, const hkTransformf::Self *a2, const hkVector4f::Self *a3)
 {
-  float v4; // xmm0_4
-  float v5; // xmm4_4
-  float v6; // xmm3_4
-  float v7; // xmm2_4
-  float v8; // xmm1_4
-  float v9; // xmm0_4
-  float v10; // xmm2_4
-
-  v4 = *(float *)a3 - *((float *)a2 + 12);
-  v5 = *((float *)a3 + 1) - *((float *)a2 + 13);
-  v6 = *((float *)a3 + 2) - *((float *)a2 + 14);
-  v7 = (float)(*(float *)a2 * v4) + (float)(*((float *)a2 + 1) * v5);
-  v8 = (float)(*((float *)a2 + 4) * v4) + (float)(*((float *)a2 + 5) * v5);
-  v9 = (float)((float)(v4 * *((float *)a2 + 8)) + (float)(v5 * *((float *)a2 + 9))) + (float)(*((float *)a2 + 10) * v6);
-  v10 = v7 + (float)(v6 * *((float *)a2 + 2));
-  *((float *)self + 1) = v8 + (float)(*((float *)a2 + 6) * v6);
-  *((float *)self + 2) = v9;
-  *(float *)self = v10;
-  *((float *)self + 3) = v9;
-  return a2;
+  return (const hkTransformf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1568490)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -4046,43 +3263,7 @@ const hkTransformf::Self * hkVector4f::setTransformedInversePos(hkVector4f::Self
 // ----------------------------------------------------------------------------
 const hkQsTransformf::Self * hkVector4f::setTransformedPos(hkVector4f::Self *self, const hkQsTransformf::Self *a2, const hkVector4f::Self *a3)
 {
-  float v4; // xmm2_4
-  float v5; // xmm6_4
-  float v6; // xmm3_4
-  float v7; // xmm5_4
-  float v8; // xmm4_4
-  float v9; // xmm1_4
-  float v10; // xmm0_4
-  float v11;
-  float v12;
-  float v13;
-  float v14;
-
-  v4 = *((float *)a2 + 7);
-  v5 = *((float *)a2 + 8) * *(float *)a3;
-  v12 = *((float *)a2 + 9) * *((float *)a3 + 1);
-  v6 = *((float *)a2 + 4);
-  v7 = *((float *)a2 + 10) * *((float *)a3 + 2);
-  v13 = *((float *)a2 + 5);
-  v8 = (float)(v4 * v4) - 0.5;
-  v14 = *((float *)a2 + 6);
-  v9 = (float)((float)(v5 * v6) + (float)(v12 * v13)) + (float)(v14 * v7);
-  v11 = (float)(v4 * v9) + (float)((float)(*((float *)a2 + 11) * *((float *)a3 + 3)) * v8);
-  v10 = (float)((float)(v5 * v8) + (float)(v6 * v9)) + (float)((float)((float)(v13 * v7) - (float)(v14 * v12)) * v4);
-  *(float *)self = (float)(v10 + v10) + *(float *)a2;
-  *((float *)self + 1) = (float)((float)((float)((float)(v12 * v8) + (float)(v13 * v9))
-                                       + (float)((float)((float)(v5 * v14) - (float)(v6 * v7)) * v4))
-                               + (float)((float)((float)(v12 * v8) + (float)(v13 * v9))
-                                       + (float)((float)((float)(v5 * v14) - (float)(v6 * v7)) * v4)))
-                       + *((float *)a2 + 1);
-  *((float *)self + 2) = (float)((float)((float)((float)(v8 * v7) + (float)(v9 * v14))
-                                       + (float)((float)((float)(v12 * v6) - (float)(v5 * v13)) * v4))
-                               + (float)((float)((float)(v8 * v7) + (float)(v9 * v14))
-                                       + (float)((float)((float)(v12 * v6) - (float)(v5 * v13)) * v4)))
-                       + *((float *)a2 + 2);
-  *((float *)self + 3) = (float)((float)((float)(0.0 * v4) + v11) + (float)((float)(0.0 * v4) + v11))
-                       + *((float *)a2 + 3);
-  return a2;
+  return (const hkQsTransformf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1568530)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -4091,91 +3272,7 @@ const hkQsTransformf::Self * hkVector4f::setTransformedPos(hkVector4f::Self *sel
 // ----------------------------------------------------------------------------
 int hkVector4f::setTransformedInversePos(hkVector4f::Self *self, const hkQsTransformf::Self *a2, const hkVector4f::Self *a3)
 {
-  float v3; // xmm2_4
-  float v4; // xmm1_4
-  float v5; // xmm6_4
-  __m128i v6;
-  int v7;
-  int v8; // xmm4_4
-  float v9; // xmm3_4
-  float v10; // xmm4_4
-  __m128i v11;
-  int v12;
-  int v13; // xmm4_4
-  float v14; // xmm4_4
-  __m128i v15;
-  int v16;
-  int v17; // xmm4_4
-  int v18;
-  int result;
-  float v20; // xmm4_4
-  float v21; // xmm6_4
-  float v22;
-  float v23;
-  float v24;
-  float v25;
-  float v26;
-  float v27;
-  float v28;
-  float v29;
-  float v30;
-  float v31;
-  float v32;
-  float v33;
-  float v34;
-
-  v23 = *((float *)a2 + 4);
-  v24 = *((float *)a2 + 5);
-  v26 = *(float *)a3 - *(float *)a2;
-  v27 = *((float *)a3 + 1) - *((float *)a2 + 1);
-  v3 = *((float *)a2 + 7);
-  v28 = *((float *)a3 + 2) - *((float *)a2 + 2);
-  v4 = (float)((float)(v26 * v23) + (float)(v27 * v24)) + (float)(v28 * *((float *)a2 + 6));
-  v25 = *((float *)a2 + 6);
-  v5 = (float)(*((float *)a3 + 3) - *((float *)a2 + 3)) * (float)((float)(v3 * v3) - 0.5);
-  v22 = (float)(v3 * v3) - 0.5;
-g4_m128_raw(v6) = *((unsigned int *)a2 + 8);
-  v7 = _mm_cvtsi128_si32(v6);
-  v8 = (2130706432 - v7) & ((v7 ^ (v7 + 2139095040)) >> 31);
-  v9 = (float)(2.0 - (float)(*((float *)a2 + 8) * *(float *)&v8)) * *(float *)&v8;
-  v29 = v9 * (float)(2.0 - (float)(*((float *)a2 + 8) * v9));
-  v10 = 2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v6) * v29);
-g4_m128_raw(v11) = *((unsigned int *)a2 + 9);
-  v12 = _mm_cvtsi128_si32(v11);
-  v32 = v10;
-  v13 = (2130706432 - v12) & ((v12 ^ (v12 + 2139095040)) >> 31);
-  v30 = (float)((float)(2.0 - (float)(*((float *)a2 + 9) * *(float *)&v13)) * *(float *)&v13)
-      * (float)(2.0
-              - (float)(*(float *)g4_m128_ptr<int32_t>(v11)
-                      * (float)((float)(2.0 - (float)(*((float *)a2 + 9) * *(float *)&v13)) * *(float *)&v13)));
-  v14 = 2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v11) * v30);
-g4_m128_raw(v15) = *((unsigned int *)a2 + 10);
-  v16 = _mm_cvtsi128_si32(v15);
-  v33 = v14;
-  v17 = (2130706432 - v16) & ((v16 ^ (v16 + 2139095040)) >> 31);
-  v31 = (float)((float)(2.0 - (float)(*((float *)a2 + 10) * *(float *)&v17)) * *(float *)&v17)
-      * (float)(2.0
-              - (float)(*(float *)g4_m128_ptr<int32_t>(v15)
-                      * (float)((float)(2.0 - (float)(*((float *)a2 + 10) * *(float *)&v17)) * *(float *)&v17)));
-  v34 = 2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v15) * v31);
-  v18 = _mm_cvtsi128_si32(g4_to_m128i(*((unsigned int *)a2 + 11)));
-  result = (2130706432 - v18) & ((v18 ^ (v18 + 2139095040)) >> 31);
-  *(float *)g4_m128_ptr<int32_t>(v15) = (float)(2.0 - (float)(*((float *)a2 + 11) * *(float *)&result)) * *(float *)&result;
-  v20 = (float)(2.0 - (float)(*((float *)a2 + 11) * *(float *)g4_m128_ptr<int32_t>(v15))) * *(float *)g4_m128_ptr<int32_t>(v15);
-  v21 = (float)((float)((float)(v5 + (float)(v3 * v4)) + (float)(0.0 * v3))
-              + (float)((float)(v5 + (float)(v3 * v4)) + (float)(0.0 * v3)))
-      * (float)((float)(2.0 - (float)(*((float *)a2 + 11) * v20)) * v20);
-  *(float *)g4_m128_ptr<int32_t>(v15) = (float)((float)(v26 * v22) + (float)(v23 * v4))
-                          + (float)((float)((float)(v27 * v25) - (float)(v28 * v24)) * v3);
-  *(float *)self = (float)(*(float *)g4_m128_ptr<int32_t>(v15) + *(float *)g4_m128_ptr<int32_t>(v15)) * (float)(v29 * v32);
-  *(float *)g4_m128_ptr<int32_t>(v15) = (float)((float)(v27 * v22) + (float)(v24 * v4))
-                          + (float)((float)((float)(v28 * v23) - (float)(v26 * v25)) * v3);
-  *((float *)self + 1) = (float)(*(float *)g4_m128_ptr<int32_t>(v15) + *(float *)g4_m128_ptr<int32_t>(v15)) * (float)(v30 * v33);
-  *(float *)g4_m128_ptr<int32_t>(v15) = (float)((float)(v28 * v22) + (float)(v4 * v25))
-                          + (float)((float)((float)(v26 * v24) - (float)(v27 * v23)) * v3);
-  *((float *)self + 2) = (float)(*(float *)g4_m128_ptr<int32_t>(v15) + *(float *)g4_m128_ptr<int32_t>(v15)) * (float)(v31 * v34);
-  *((float *)self + 3) = v21;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_15686f0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -4184,44 +3281,7 @@ g4_m128_raw(v15) = *((unsigned int *)a2 + 10);
 // ----------------------------------------------------------------------------
 const hkQTransformf::Self * hkVector4f::setTransformedPos(hkVector4f::Self *self, const hkQTransformf::Self *a2, const hkVector4f::Self *a3)
 {
-  float v4; // xmm5_4
-  float v5; // xmm2_4
-  float v6; // xmm6_4
-  float v7; // xmm3_4
-  float v8; // xmm1_4
-  float v9; // xmm0_4
-  float v10;
-  float v11;
-  float v12;
-  float v13;
-  float v14;
-
-  v4 = *(float *)a2;
-  v13 = *((float *)a3 + 1);
-  v5 = *((float *)a2 + 3);
-  v11 = *((float *)a2 + 1);
-  v6 = *((float *)a3 + 2);
-  v14 = *(float *)a3;
-  v7 = (float)(v5 * v5) - 0.5;
-  v12 = *((float *)a2 + 2);
-  v8 = (float)((float)(*(float *)a2 * *(float *)a3) + (float)(v11 * v13)) + (float)(v12 * v6);
-  v10 = (float)(v5 * v8) + (float)(*((float *)a3 + 3) * v7);
-  v9 = (float)((float)(*(float *)a3 * v7) + (float)(*(float *)a2 * v8))
-     + (float)((float)((float)(v11 * v6) - (float)(v13 * v12)) * v5);
-  *(float *)self = (float)(v9 + v9) + *((float *)a2 + 4);
-  *((float *)self + 1) = (float)((float)((float)((float)(v13 * v7) + (float)(v11 * v8))
-                                       + (float)((float)((float)(v14 * v12) - (float)(v4 * v6)) * v5))
-                               + (float)((float)((float)(v13 * v7) + (float)(v11 * v8))
-                                       + (float)((float)((float)(v14 * v12) - (float)(v4 * v6)) * v5)))
-                       + *((float *)a2 + 5);
-  *((float *)self + 2) = (float)((float)((float)((float)(v7 * v6) + (float)(v8 * v12))
-                                       + (float)((float)((float)(v4 * v13) - (float)(v11 * v14)) * v5))
-                               + (float)((float)((float)(v7 * v6) + (float)(v8 * v12))
-                                       + (float)((float)((float)(v4 * v13) - (float)(v11 * v14)) * v5)))
-                       + *((float *)a2 + 6);
-  *((float *)self + 3) = (float)((float)((float)(0.0 * v5) + v10) + (float)((float)(0.0 * v5) + v10))
-                       + *((float *)a2 + 7);
-  return a2;
+  return (const hkQTransformf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1568a60)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -4230,43 +3290,7 @@ const hkQTransformf::Self * hkVector4f::setTransformedPos(hkVector4f::Self *self
 // ----------------------------------------------------------------------------
 const hkQTransformf::Self * hkVector4f::setTransformedInversePos(hkVector4f::Self *self, const hkQTransformf::Self *a2, const hkVector4f::Self *a3)
 {
-  float v4; // xmm2_4
-  float v5; // xmm3_4
-  float v6; // xmm5_4
-  float v7; // xmm0_4
-  float v8; // xmm7_4
-  float v9; // xmm1_4
-  float v10; // xmm6_4
-  float v11;
-  float v12;
-  float v13;
-  float v14;
-  float v15;
-
-  v4 = *((float *)a2 + 3);
-  v5 = *(float *)a3 - *((float *)a2 + 4);
-  v6 = *((float *)a3 + 2) - *((float *)a2 + 6);
-  v12 = *((float *)a3 + 1) - *((float *)a2 + 5);
-  v11 = (float)(v4 * v4) - 0.5;
-  v13 = *((float *)a2 + 2);
-  v14 = *(float *)a2;
-  v15 = *((float *)a2 + 1);
-  v7 = (float)((float)(*(float *)a2 * v5) + (float)(v12 * v15)) + (float)(v13 * v6);
-  v8 = (float)((float)((float)(*((float *)a3 + 3) - *((float *)a2 + 7)) * v11) + (float)(v4 * v7)) + (float)(0.0 * v4);
-  v9 = (float)((float)(v11 * v5) + (float)(*(float *)a2 * v7))
-     + (float)((float)((float)(v12 * v13) - (float)(v15 * v6)) * v4);
-  v10 = *(float *)a2;
-  *(float *)self = v9 + v9;
-  *((float *)self + 1) = (float)((float)((float)(v12 * v11) + (float)(v15 * v7))
-                               + (float)((float)((float)(v10 * v6) - (float)(v13 * v5)) * v4))
-                       + (float)((float)((float)(v12 * v11) + (float)(v15 * v7))
-                               + (float)((float)((float)(v10 * v6) - (float)(v13 * v5)) * v4));
-  *((float *)self + 3) = v8 + v8;
-  *((float *)self + 2) = (float)((float)((float)(v11 * v6) + (float)(v7 * v13))
-                               + (float)((float)((float)(v5 * v15) - (float)(v12 * v14)) * v4))
-                       + (float)((float)((float)(v11 * v6) + (float)(v7 * v13))
-                               + (float)((float)((float)(v5 * v15) - (float)(v12 * v14)) * v4));
-  return a2;
+  return (const hkQTransformf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1568c00)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -4275,46 +3299,7 @@ const hkQTransformf::Self * hkVector4f::setTransformedInversePos(hkVector4f::Sel
 // ----------------------------------------------------------------------------
 hkVector4f::Self * hkVector4f::setRotatedDir(hkVector4f::Self *self, const hkQuaternionf::Self *a2, const hkVector4f::Self *a3)
 {
-  float v4; // xmm2_4
-  float v5; // xmm5_4
-  float v6; // xmm3_4
-  float v7; // xmm0_4
-  float v8; // xmm7_4
-  float v9; // xmm6_4
-  float v10; // xmm1_4
-  float v11; // xmm4_4
-  float v12; // xmm3_4
-  float v13; // xmm0_4
-  float v14;
-  float v15;
-  float v16;
-  float v17;
-  float v18;
-
-  v4 = *((float *)a2 + 3);
-  v14 = *((float *)a3 + 2);
-  v16 = *((float *)a2 + 1);
-  v5 = *((float *)a2 + 2);
-  v6 = (float)(v4 * v4) - 0.5;
-  v15 = *(float *)a2;
-  v17 = *(float *)a3;
-  v18 = *((float *)a3 + 1);
-  v7 = (float)((float)(*(float *)a3 * *(float *)a2) + (float)(v18 * v16)) + (float)(v14 * v5);
-  v8 = (float)((float)((float)(*((float *)a3 + 3) * v6) + (float)(v4 * v7)) + (float)(0.0 * v4))
-     + (float)((float)((float)(*((float *)a3 + 3) * v6) + (float)(v4 * v7)) + (float)(0.0 * v4));
-  v9 = v18 * v6;
-  v10 = (float)((float)(*(float *)a3 * v6) + (float)(*(float *)a2 * v7))
-      + (float)((float)((float)(v16 * v14) - (float)(v18 * v5)) * v4);
-  v11 = v16 * v7;
-  v12 = (float)(v6 * v14) + (float)(v7 * v5);
-  v13 = v18 * *(float *)a2;
-  *(float *)self = v10 + v10;
-  *((float *)self + 1) = (float)((float)(v9 + v11) + (float)((float)((float)(v17 * v5) - (float)(v15 * v14)) * v4))
-                       + (float)((float)(v9 + v11) + (float)((float)((float)(v17 * v5) - (float)(v15 * v14)) * v4));
-  *((float *)self + 2) = (float)(v12 + (float)((float)(v13 - (float)(v17 * v16)) * v4))
-                       + (float)(v12 + (float)((float)(v13 - (float)(v17 * v16)) * v4));
-  *((float *)self + 3) = v8;
-  return self;
+  return (hkVector4f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1568d90)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -4323,43 +3308,7 @@ hkVector4f::Self * hkVector4f::setRotatedDir(hkVector4f::Self *self, const hkQua
 // ----------------------------------------------------------------------------
 hkVector4f::Self * hkVector4f::setRotatedInverseDir(hkVector4f::Self *self, const hkQuaternionf::Self *a2, const hkVector4f::Self *a3)
 {
-  float v4; // xmm2_4
-  float v5; // xmm6_4
-  float v6; // xmm5_4
-  float v7; // xmm3_4
-  float v8; // xmm0_4
-  float v9; // xmm1_4
-  float v10; // xmm4_4
-  float v11;
-  float v12;
-  float v13;
-  float v14;
-  float v15;
-
-  v12 = *((float *)a3 + 2);
-  v4 = *((float *)a2 + 3);
-  v5 = *(float *)a3;
-  v13 = *((float *)a3 + 1);
-  v6 = *((float *)a2 + 2);
-  v7 = (float)(v4 * v4) - 0.5;
-  v14 = *(float *)a2;
-  v15 = *((float *)a2 + 1);
-  v8 = (float)((float)(*(float *)a3 * *(float *)a2) + (float)(v13 * v15)) + (float)(v12 * v6);
-  v11 = (float)((float)(v4 * v8) + (float)(*((float *)a3 + 3) * v7)) + (float)(0.0 * v4);
-  v9 = (float)((float)(*(float *)a3 * v7) + (float)(*(float *)a2 * v8))
-     + (float)((float)((float)(v13 * v6) - (float)(v15 * v12)) * v4);
-  v10 = *(float *)a2 * v12;
-  *(float *)self = v9 + v9;
-  *((float *)self + 1) = (float)((float)((float)(v13 * v7) + (float)(v15 * v8))
-                               + (float)((float)(v10 - (float)(v5 * v6)) * v4))
-                       + (float)((float)((float)(v13 * v7) + (float)(v15 * v8))
-                               + (float)((float)(v10 - (float)(v5 * v6)) * v4));
-  *((float *)self + 3) = v11 + v11;
-  *((float *)self + 2) = (float)((float)((float)(v7 * v12) + (float)(v8 * v6))
-                               + (float)((float)((float)(v15 * v5) - (float)(v13 * v14)) * v4))
-                       + (float)((float)((float)(v7 * v12) + (float)(v8 * v6))
-                               + (float)((float)((float)(v15 * v5) - (float)(v13 * v14)) * v4));
-  return self;
+  return (hkVector4f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1568f10)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -5062,16 +4011,7 @@ float * hkQsTransformf::get4x4ColumnMajor(hkQsTransformf::Self *self, float *a2)
 // ----------------------------------------------------------------------------
 int hkQsTransformf::setFromTransformNoScale(hkQsTransformf::Self *self, const hkTransformf::Self *a2)
 {
-  hkQuaternionf::set((hkQsTransformf::Self *)((char *)self + 16), a2);
-  *(uint32_t *)self = *((uint32_t *)a2 + 12);
-  *((uint32_t *)self + 1) = *((uint32_t *)a2 + 13);
-  *((uint32_t *)self + 2) = *((uint32_t *)a2 + 14);
-  *((uint32_t *)self + 3) = *((uint32_t *)a2 + 15);
-  *((uint32_t *)self + 8) = 1065353216;
-  *((uint32_t *)self + 9) = 1065353216;
-  *((uint32_t *)self + 10) = 1065353216;
-  *((uint32_t *)self + 11) = 1065353216;
-  return 1065353216;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_156a530)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -5261,13 +4201,7 @@ bool hkQsTransformf::setFromTransform(hkQsTransformf::Self *self, const hkTransf
 // ----------------------------------------------------------------------------
 bool hkQsTransformf::set(hkQsTransformf::Self *self, const hkMatrix4f::Self *a2)
 {
-  bool v2;
-  int v4[62];
-
-  hkMatrixDecompositionImpl_float_id_8c470d::decomposeMatrix((int)(uintptr_t)(a2), v4);
-  v2 = BYTE1(v4[56]) == 0;
-  std::memcpy(self, v4, 48);
-  return v2;
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_156bf60)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 
@@ -7012,49 +5946,7 @@ int hkStringBuf::endsWithCase(hkStringBuf::Self *self, hkString::Self *a2)
 // ----------------------------------------------------------------------------
 int hkStringBuf::split(hkStringBuf::Self *a1, char a2, hkMemoryAllocator::Self *a3)
 {
-  int v3;
-  int v4;
-  int v5;
-  char v6;
-  int v7;
-  int v8;
-  int v9;
-  int v11;
-  int v12;
-  int v13;
-
-  v3 = *((uint32_t *)a3 + 1);
-  v4 = *(uint32_t *)a1;
-  if ( v3 == (*((uint32_t *)a3 + 2) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore((hkArrayUtil::Self *)hkContainerTempAllocator::s_alloc, a3, 4, v11);
-    v3 = *((uint32_t *)a3 + 1);
-  }
-  *(uint32_t *)(*(uint32_t *)a3 + 4 * v3) = v4;
-  v5 = 0;
-  v6 = a2;
-  ++*((uint32_t *)a3 + 1);
-  while ( 1 )
-  {
-    v7 = hkStringBuf::indexOf(a1, v6, v5, 0x7FFFFFFF);
-    if ( v7 < 0 )
-      break;
-    v5 = v7 + 1;
-    *(uint8_t *)(*(uint32_t *)a1 + v7) = 0;
-    v8 = *((uint32_t *)a3 + 1);
-    v9 = v7 + 1 + *(uint32_t *)a1;
-    if ( v8 == (*((uint32_t *)a3 + 2) & 0x3FFFFFFF) )
-    {
-      v13 = v9;
-      hkArrayUtil::reserveMore((hkArrayUtil::Self *)hkContainerTempAllocator::s_alloc, a3, 4, v12);
-      v8 = *((uint32_t *)a3 + 1);
-      v9 = v13;
-    }
-    *(uint32_t *)(*(uint32_t *)a3 + 4 * v8) = v9;
-    v6 = a2;
-    ++*((uint32_t *)a3 + 1);
-  }
-  return *((uint32_t *)a3 + 1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_15719a0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -10362,22 +9254,7 @@ void * hkAabb16::staticClass()
 // ----------------------------------------------------------------------------
 bool hkMatrix4f::isOk(hkMatrix4f::Self *self)
 {
-  return (*(uint32_t *)self & 0x7F800000) != 0x7F800000
-      && (*((uint32_t *)self + 1) & 0x7F800000) != 0x7F800000
-      && (*((uint32_t *)self + 2) & 0x7F800000) != 0x7F800000
-      && (*((uint32_t *)self + 3) & 0x7F800000) != 0x7F800000
-      && (*((uint32_t *)self + 4) & 0x7F800000) != 0x7F800000
-      && (*((uint32_t *)self + 5) & 0x7F800000) != 0x7F800000
-      && (*((uint32_t *)self + 6) & 0x7F800000) != 0x7F800000
-      && (*((uint32_t *)self + 7) & 0x7F800000) != 0x7F800000
-      && (*((uint32_t *)self + 8) & 0x7F800000) != 0x7F800000
-      && (*((uint32_t *)self + 9) & 0x7F800000) != 0x7F800000
-      && (*((uint32_t *)self + 10) & 0x7F800000) != 0x7F800000
-      && (*((uint32_t *)self + 11) & 0x7F800000) != 0x7F800000
-      && (*((uint32_t *)self + 12) & 0x7F800000) != 0x7F800000
-      && (*((uint32_t *)self + 13) & 0x7F800000) != 0x7F800000
-      && (*((uint32_t *)self + 14) & 0x7F800000) != 0x7F800000
-      && (*((uint32_t *)self + 15) & 0x7F800000) != 2139095040;
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1575bd0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -10396,32 +9273,7 @@ int hkMatrix4f::setInverse(int a1)
 // ----------------------------------------------------------------------------
 hkMatrix4f::Self * hkMatrix4f::transpose(hkMatrix4f::Self *self)
 {
-  int v2; // xmm1_4
-  int v3; // xmm0_4
-  int v4; // xmm1_4
-  int v5; // xmm0_4
-  int v6; // xmm1_4
-  int v7; // xmm0_4
-
-  v2 = *((uint32_t *)self + 1);
-  *((uint32_t *)self + 1) = *((uint32_t *)self + 4);
-  *((uint32_t *)self + 4) = v2;
-  v3 = *((uint32_t *)self + 8);
-  *((uint32_t *)self + 8) = *((uint32_t *)self + 2);
-  *((uint32_t *)self + 2) = v3;
-  v4 = *((uint32_t *)self + 3);
-  *((uint32_t *)self + 3) = *((uint32_t *)self + 12);
-  *((uint32_t *)self + 12) = v4;
-  v5 = *((uint32_t *)self + 9);
-  *((uint32_t *)self + 9) = *((uint32_t *)self + 6);
-  *((uint32_t *)self + 6) = v5;
-  v6 = *((uint32_t *)self + 7);
-  *((uint32_t *)self + 7) = *((uint32_t *)self + 13);
-  *((uint32_t *)self + 13) = v6;
-  v7 = *((uint32_t *)self + 14);
-  *((uint32_t *)self + 14) = *((uint32_t *)self + 11);
-  *((uint32_t *)self + 11) = v7;
-  return self;
+  return (hkMatrix4f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1575d60)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -10430,23 +9282,7 @@ hkMatrix4f::Self * hkMatrix4f::transpose(hkMatrix4f::Self *self)
 // ----------------------------------------------------------------------------
 hkMatrix4f::Self * hkMatrix4f::add(hkMatrix4f::Self *self, const hkMatrix4f::Self *a2)
 {
-  *(float *)self = *(float *)self + *(float *)a2;
-  *((float *)self + 1) = *((float *)self + 1) + *((float *)a2 + 1);
-  *((float *)self + 2) = *((float *)self + 2) + *((float *)a2 + 2);
-  *((float *)self + 3) = *((float *)self + 3) + *((float *)a2 + 3);
-  *((float *)self + 4) = *((float *)self + 4) + *((float *)a2 + 4);
-  *((float *)self + 5) = *((float *)self + 5) + *((float *)a2 + 5);
-  *((float *)self + 6) = *((float *)self + 6) + *((float *)a2 + 6);
-  *((float *)self + 7) = *((float *)self + 7) + *((float *)a2 + 7);
-  *((float *)self + 8) = *((float *)self + 8) + *((float *)a2 + 8);
-  *((float *)self + 9) = *((float *)self + 9) + *((float *)a2 + 9);
-  *((float *)self + 10) = *((float *)self + 10) + *((float *)a2 + 10);
-  *((float *)self + 11) = *((float *)self + 11) + *((float *)a2 + 11);
-  *((float *)self + 12) = *((float *)self + 12) + *((float *)a2 + 12);
-  *((float *)self + 13) = *((float *)self + 13) + *((float *)a2 + 13);
-  *((float *)self + 14) = *((float *)self + 14) + *((float *)a2 + 14);
-  *((float *)self + 15) = *((float *)self + 15) + *((float *)a2 + 15);
-  return self;
+  return (hkMatrix4f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1575de0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -10455,23 +9291,7 @@ hkMatrix4f::Self * hkMatrix4f::add(hkMatrix4f::Self *self, const hkMatrix4f::Sel
 // ----------------------------------------------------------------------------
 hkMatrix4f::Self * hkMatrix4f::sub(hkMatrix4f::Self *self, const hkMatrix4f::Self *a2)
 {
-  *(float *)self = *(float *)self - *(float *)a2;
-  *((float *)self + 1) = *((float *)self + 1) - *((float *)a2 + 1);
-  *((float *)self + 2) = *((float *)self + 2) - *((float *)a2 + 2);
-  *((float *)self + 3) = *((float *)self + 3) - *((float *)a2 + 3);
-  *((float *)self + 4) = *((float *)self + 4) - *((float *)a2 + 4);
-  *((float *)self + 5) = *((float *)self + 5) - *((float *)a2 + 5);
-  *((float *)self + 6) = *((float *)self + 6) - *((float *)a2 + 6);
-  *((float *)self + 7) = *((float *)self + 7) - *((float *)a2 + 7);
-  *((float *)self + 8) = *((float *)self + 8) - *((float *)a2 + 8);
-  *((float *)self + 9) = *((float *)self + 9) - *((float *)a2 + 9);
-  *((float *)self + 10) = *((float *)self + 10) - *((float *)a2 + 10);
-  *((float *)self + 11) = *((float *)self + 11) - *((float *)a2 + 11);
-  *((float *)self + 12) = *((float *)self + 12) - *((float *)a2 + 12);
-  *((float *)self + 13) = *((float *)self + 13) - *((float *)a2 + 13);
-  *((float *)self + 14) = *((float *)self + 14) - *((float *)a2 + 14);
-  *((float *)self + 15) = *((float *)self + 15) - *((float *)a2 + 15);
-  return self;
+  return (hkMatrix4f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1575ee0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -10480,45 +9300,7 @@ hkMatrix4f::Self * hkMatrix4f::sub(hkMatrix4f::Self *self, const hkMatrix4f::Sel
 // ----------------------------------------------------------------------------
 bool hkMatrix4f::isAffineTransformation(hkMatrix4f::Self *self)
 {
-  float v1; // xmm0_4
-  bool v2;
-  bool v3; // pf
-  float v4; // xmm0_4
-  float v5; // xmm1_4
-  bool v6;
-  char v7; // si
-  uint8_t v8;
-  char v9; // si
-  char v10;
-  char v11;
-
-  v1 = *((float *)self + 3);
-  v3 = __builtin_isnan(v1);
-  v2 = v1 == 0.0;
-  v4 = *((float *)self + 7);
-  v5 = *((float *)self + 15);
-  v6 = false;
-  if ( v2 )
-    v6 = !v3;
-  if ( __builtin_isnan(v4) || (v7 = 2, v4 != 0.0) )
-    v7 = 0;
-  v8 = v7 | v6;
-  if ( *((float *)self + 11) == 0.0 )
-  {
-    v9 = 12;
-    v10 = 4;
-  }
-  else
-  {
-    v9 = 8;
-    v10 = 0;
-  }
-  v11 = v10;
-  if ( v5 != 1.0 )
-    v9 = v10;
-  if ( !__builtin_isnan(v5) )
-    v11 = v9;
-  return ((v8 | (uint8_t)v11) & 7) == 7;
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1575fe0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -10527,89 +9309,7 @@ bool hkMatrix4f::isAffineTransformation(hkMatrix4f::Self *self)
 // ----------------------------------------------------------------------------
 double * hkMatrix4f::get4x4RowMajor(hkMatrix4f::Self *self, double *a2)
 {
-  double *result;
-  __m128 v3;
-  __m128 v4;
-  __m128 v5;
-  __m128 v6;
-  __m128 v7;
-  __m128 v8;
-  __m128 v9;
-  __m128 v10;
-  __m128 v11;
-  __m128 v12;
-  __m128 v13;
-  int v14; // xmm0_4
-  int v15; // xmm3_4
-  int v16; // xmm2_4
-  int v17; // xmm0_4
-  int v18; // xmm3_4
-  int v19; // xmm2_4
-  int v20; // xmm0_4
-  int v21; // xmm3_4
-  int v22; // xmm2_4
-  int v23; // xmm3_4
-  int v24; // xmm2_4
-  int v25; // xmm1_4
-
-  result = a2;
-  if ( (self >= (hkMatrix4f::Self *)(a2 + 2) || a2 >= (double *)self + 8)
-    && (self >= (hkMatrix4f::Self *)(a2 + 4) || a2 + 2 >= (double *)self + 8)
-    && (self >= (hkMatrix4f::Self *)(a2 + 6) || (char *)self + 64 <= (char *)(a2 + 4))
-    && (self >= (hkMatrix4f::Self *)(a2 + 8) || (char *)self + 64 <= (char *)(a2 + 6)) )
-  {
-    v3 = *((__m128 *)self + 1);
-    v4 = _mm_shuffle_ps(*(__m128 *)self, v3, 136);
-    v5 = *((__m128 *)self + 3);
-    v6 = _mm_shuffle_ps(*(__m128 *)self, v3, 221);
-    v7 = *((__m128 *)self + 2);
-    v8 = _mm_shuffle_ps(v7, v5, 221);
-    v9 = _mm_shuffle_ps(v7, v5, 136);
-    v10 = _mm_shuffle_ps(v4, v9, 136);
-    v11 = _mm_shuffle_ps(v4, v9, 221);
-    _mm_storel_ps(a2, v10);
-    _mm_storeh_ps(a2 + 1, v10);
-    v12 = _mm_shuffle_ps(v6, v8, 136);
-    v13 = _mm_shuffle_ps(v6, v8, 221);
-    _mm_storel_ps(a2 + 2, v12);
-    _mm_storeh_ps(a2 + 3, v12);
-    _mm_storel_ps(a2 + 4, v11);
-    _mm_storeh_ps(a2 + 5, v11);
-    _mm_storel_ps(a2 + 6, v13);
-    _mm_storeh_ps(a2 + 7, v13);
-  }
-  else
-  {
-    v14 = *(uint32_t *)self;
-    v15 = *((uint32_t *)self + 1);
-    v16 = *((uint32_t *)self + 2);
-    *((uint32_t *)a2 + 12) = *((uint32_t *)self + 3);
-    *(uint32_t *)a2 = v14;
-    *((uint32_t *)a2 + 4) = v15;
-    *((uint32_t *)a2 + 8) = v16;
-    v17 = *((uint32_t *)self + 4);
-    v18 = *((uint32_t *)self + 5);
-    v19 = *((uint32_t *)self + 6);
-    *((uint32_t *)a2 + 13) = *((uint32_t *)self + 7);
-    *((uint32_t *)a2 + 1) = v17;
-    *((uint32_t *)a2 + 5) = v18;
-    *((uint32_t *)a2 + 9) = v19;
-    v20 = *((uint32_t *)self + 8);
-    v21 = *((uint32_t *)self + 9);
-    v22 = *((uint32_t *)self + 10);
-    *((uint32_t *)a2 + 14) = *((uint32_t *)self + 11);
-    *((uint32_t *)a2 + 2) = v20;
-    *((uint32_t *)a2 + 6) = v21;
-    *((uint32_t *)a2 + 10) = v22;
-    v23 = *((uint32_t *)self + 12);
-    v24 = *((uint32_t *)self + 13);
-    v25 = *((uint32_t *)self + 14);
-    *((uint32_t *)a2 + 15) = *((uint32_t *)self + 15);
-    *((uint32_t *)a2 + 3) = v23;
-    *((uint32_t *)a2 + 7) = v24;
-    *((uint32_t *)a2 + 11) = v25;
-  }
-  return result;
+  return (double *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1576080)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -10618,103 +9318,7 @@ double * hkMatrix4f::get4x4RowMajor(hkMatrix4f::Self *self, double *a2)
 // ----------------------------------------------------------------------------
 __m128d * hkMatrix4f::get4x4RowMajor(hkMatrix4f::Self *self, __m128d *a2)
 {
-  __m128d *result;
-  __m128 v3;
-  __m128 v4;
-  __m128 v5;
-  __m128 v6;
-  __m128 v7;
-  __m128 v8;
-  __m128 v9;
-  __m128 v10;
-  __m128 v11;
-  __m128 v12;
-  __m128 v13;
-  __m128 v14;
-  __m128 v15;
-  __m128 v16;
-  __m128 v17;
-  __m128 v18;
-  double v19; // xmm1_8
-  double v20; // xmm0_8
-  double v21; // xmm5_8
-  double v22; // xmm1_8
-  double v23; // xmm0_8
-  double v24; // xmm6_8
-  double v25; // xmm1_8
-  double v26; // xmm0_8
-  double v27; // xmm7_8
-  double v28; // xmm1_8
-  double v29; // xmm0_8
-  double v30; // xmm5_8
-
-  result = a2;
-  if ( (self >= (hkMatrix4f::Self *)&a2[2] || a2 >= (__m128d *)self + 4)
-    && (self >= (hkMatrix4f::Self *)&a2[4] || &a2[2] >= (__m128d *)self + 4)
-    && (self >= (hkMatrix4f::Self *)&a2[6] || (char *)self + 64 <= (char *)&a2[4])
-    && (self >= (hkMatrix4f::Self *)&a2[8] || (char *)self + 64 <= (char *)&a2[6]) )
-  {
-    v3 = *((__m128 *)self + 1);
-    v4 = _mm_shuffle_ps(*(__m128 *)self, v3, 136);
-    v5 = *((__m128 *)self + 3);
-    v6 = _mm_shuffle_ps(*(__m128 *)self, v3, 221);
-    v7 = *((__m128 *)self + 2);
-    v8 = _mm_shuffle_ps(v7, v5, 221);
-    v9 = _mm_shuffle_ps(v7, v5, 136);
-    v10 = _mm_shuffle_ps(v4, v9, 136);
-    v11 = _mm_shuffle_ps(v4, v9, 221);
-    v12 = v6;
-    v13 = _mm_shuffle_ps(v6, v8, 221);
-    v14 = _mm_shuffle_ps(v12, v8, 136);
-    *a2 = _mm_cvtps_pd(v10);
-g4_m128_raw(v15) = 0;
-g4_m128_lane<uint64_t>(v15, 0) =g4_m128_lane<uint64_t>(v10, 1);
-    a2[1] = _mm_cvtps_pd(v15);
-    a2[2] = _mm_cvtps_pd(v14);
-g4_m128_raw(v16) = 0;
-g4_m128_lane<uint64_t>(v16, 0) =g4_m128_lane<uint64_t>(v14, 1);
-    a2[3] = _mm_cvtps_pd(v16);
-    a2[4] = _mm_cvtps_pd(v11);
-g4_m128_raw(v17) = 0;
-g4_m128_lane<uint64_t>(v17, 0) =g4_m128_lane<uint64_t>(v11, 1);
-    a2[5] = _mm_cvtps_pd(v17);
-    a2[6] = _mm_cvtps_pd(v13);
-g4_m128_raw(v18) = 0;
-g4_m128_lane<uint64_t>(v18, 0) =g4_m128_lane<uint64_t>(v13, 1);
-    a2[7] = _mm_cvtps_pd(v18);
-  }
-  else
-  {
-    v19 = *((float *)self + 2);
-    v20 = *((float *)self + 3);
-    v21 = *(float *)self;
-    g4_m128d_ref(a2[2], 0) = *((float *)self + 1);
-    g4_m128d_ref(a2[0], 0) = v21;
-    g4_m128d_ref(a2[4], 0) = v19;
-    g4_m128d_ref(a2[6], 0) = v20;
-    v22 = *((float *)self + 6);
-    v23 = *((float *)self + 7);
-    v24 = *((float *)self + 4);
-    g4_m128d_ref(a2[2], 1) = *((float *)self + 5);
-    g4_m128d_ref(a2[0], 1) = v24;
-    g4_m128d_ref(a2[4], 1) = v22;
-    g4_m128d_ref(a2[6], 1) = v23;
-    v25 = *((float *)self + 10);
-    v26 = *((float *)self + 11);
-    v27 = *((float *)self + 8);
-    g4_m128d_ref(a2[3], 0) = *((float *)self + 9);
-    g4_m128d_ref(a2[1], 0) = v27;
-    g4_m128d_ref(a2[5], 0) = v25;
-    g4_m128d_ref(a2[7], 0) = v26;
-    v28 = *((float *)self + 14);
-    v29 = *((float *)self + 15);
-    v30 = *((float *)self + 12);
-    g4_m128d_ref(a2[3], 1) = *((float *)self + 13);
-    g4_m128d_ref(a2[1], 1) = v30;
-    g4_m128d_ref(a2[5], 1) = v28;
-    g4_m128d_ref(a2[7], 1) = v29;
-  }
-  return result;
+  return (__m128d *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1576210)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -10723,80 +9327,7 @@ g4_m128_lane<uint64_t>(v18, 0) =g4_m128_lane<uint64_t>(v13, 1);
 // ----------------------------------------------------------------------------
 hkMatrix4f::Self * hkMatrix4f::set4x4RowMajor(hkMatrix4f::Self *self, const double *a2)
 {
-  hkMatrix4f::Self *result;
-  __m128 v3;
-  __m128 v4;
-  __m128 v5;
-  __m128 v6;
-  __m128 v7;
-  __m128 v8;
-  __m128 v9;
-  __m128 v10;
-  int v11; // xmm0_4
-  int v12; // xmm3_4
-  int v13; // xmm2_4
-  int v14; // xmm0_4
-  int v15; // xmm3_4
-  int v16; // xmm2_4
-  int v17; // xmm0_4
-  int v18; // xmm3_4
-  int v19; // xmm2_4
-  int v20; // xmm3_4
-  int v21; // xmm2_4
-  int v22; // xmm1_4
-
-  result = (hkMatrix4f::Self *)a2;
-  if ( (self >= (hkMatrix4f::Self *)(a2 + 2) || a2 >= (const double *)self + 8)
-    && (self >= (hkMatrix4f::Self *)(a2 + 4) || a2 + 2 >= (const double *)self + 8)
-    && (self >= (hkMatrix4f::Self *)(a2 + 6) || (char *)self + 64 <= (char *)(a2 + 4))
-    && (self >= (hkMatrix4f::Self *)(a2 + 8) || (char *)self + 64 <= (char *)(a2 + 6)) )
-  {
-    v3 = _mm_loadh_ps(a2 + 1);
-    v4 = _mm_loadh_ps(a2 + 5);
-    v5 = _mm_loadh_ps(a2 + 7);
-    v6 = _mm_unpacklo_ps(v3, v4);
-    v7 = _mm_unpackhi_ps(v3, v4);
-    v8 = _mm_loadh_ps(a2 + 3);
-    v9 = _mm_unpackhi_ps(v8, v5);
-    v10 = _mm_unpacklo_ps(v8, v5);
-    *(__m128 *)self = _mm_unpacklo_ps(v6, v10);
-    *((__m128 *)self + 1) = _mm_unpackhi_ps(v6, v10);
-    *((__m128 *)self + 2) = _mm_unpacklo_ps(v7, v9);
-    *((__m128 *)self + 3) = _mm_unpackhi_ps(v7, v9);
-    return self;
-  }
-  else
-  {
-    v11 = *(uint32_t *)a2;
-    v12 = *((uint32_t *)a2 + 4);
-    v13 = *((uint32_t *)a2 + 8);
-    *((uint32_t *)self + 3) = *((uint32_t *)a2 + 12);
-    *(uint32_t *)self = v11;
-    *((uint32_t *)self + 1) = v12;
-    *((uint32_t *)self + 2) = v13;
-    v14 = *((uint32_t *)a2 + 1);
-    v15 = *((uint32_t *)a2 + 5);
-    v16 = *((uint32_t *)a2 + 9);
-    *((uint32_t *)self + 7) = *((uint32_t *)a2 + 13);
-    *((uint32_t *)self + 4) = v14;
-    *((uint32_t *)self + 5) = v15;
-    *((uint32_t *)self + 6) = v16;
-    v17 = *((uint32_t *)a2 + 2);
-    v18 = *((uint32_t *)a2 + 6);
-    v19 = *((uint32_t *)a2 + 10);
-    *((uint32_t *)self + 11) = *((uint32_t *)a2 + 14);
-    *((uint32_t *)self + 8) = v17;
-    *((uint32_t *)self + 9) = v18;
-    *((uint32_t *)self + 10) = v19;
-    v20 = *((uint32_t *)a2 + 3);
-    v21 = *((uint32_t *)a2 + 7);
-    v22 = *((uint32_t *)a2 + 11);
-    *((uint32_t *)self + 15) = *((uint32_t *)a2 + 15);
-    *((uint32_t *)self + 12) = v20;
-    *((uint32_t *)self + 13) = v21;
-    *((uint32_t *)self + 14) = v22;
-  }
-  return result;
+  return (hkMatrix4f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1576410)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -10805,56 +9336,7 @@ hkMatrix4f::Self * hkMatrix4f::set4x4RowMajor(hkMatrix4f::Self *self, const doub
 // ----------------------------------------------------------------------------
 hkMatrix4f::Self * hkMatrix4f::set4x4RowMajor_ea15765b0(hkMatrix4f::Self *self, const double *a2)
 {
-  float v3; // xmm2_4
-  float v4; // xmm1_4
-  float v5; // xmm0_4
-  float v6; // xmm3_4
-  float v7; // xmm2_4
-  float v8; // xmm1_4
-  float v9; // xmm0_4
-  float v10; // xmm4_4
-  float v11; // xmm2_4
-  float v12; // xmm1_4
-  float v13; // xmm0_4
-  float v14; // xmm5_4
-  float v15; // xmm2_4
-  float v16; // xmm1_4
-  float v17; // xmm0_4
-  float v18; // xmm6_4
-
-  v3 = a2[4];
-  v4 = a2[8];
-  v5 = a2[12];
-  v6 = *a2;
-  *((float *)self + 1) = v3;
-  *(float *)self = v6;
-  *((float *)self + 2) = v4;
-  *((float *)self + 3) = v5;
-  v7 = a2[5];
-  v8 = a2[9];
-  v9 = a2[13];
-  v10 = a2[1];
-  *((float *)self + 5) = v7;
-  *((float *)self + 4) = v10;
-  *((float *)self + 6) = v8;
-  *((float *)self + 7) = v9;
-  v11 = a2[6];
-  v12 = a2[10];
-  v13 = a2[14];
-  v14 = a2[2];
-  *((float *)self + 9) = v11;
-  *((float *)self + 8) = v14;
-  *((float *)self + 10) = v12;
-  *((float *)self + 11) = v13;
-  v15 = a2[7];
-  v16 = a2[11];
-  v17 = a2[15];
-  v18 = a2[3];
-  *((float *)self + 13) = v15;
-  *((float *)self + 12) = v18;
-  *((float *)self + 14) = v16;
-  *((float *)self + 15) = v17;
-  return self;
+  return (hkMatrix4f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_15765b0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -10863,23 +9345,7 @@ hkMatrix4f::Self * hkMatrix4f::set4x4RowMajor_ea15765b0(hkMatrix4f::Self *self, 
 // ----------------------------------------------------------------------------
 float * hkMatrix4f::get4x4ColumnMajor(hkMatrix4f::Self *self, float *a2)
 {
-  *a2 = *(float *)self;
-  a2[1] = *((float *)self + 1);
-  a2[2] = *((float *)self + 2);
-  a2[3] = *((float *)self + 3);
-  a2[4] = *((float *)self + 4);
-  a2[5] = *((float *)self + 5);
-  a2[6] = *((float *)self + 6);
-  a2[7] = *((float *)self + 7);
-  a2[8] = *((float *)self + 8);
-  a2[9] = *((float *)self + 9);
-  a2[10] = *((float *)self + 10);
-  a2[11] = *((float *)self + 11);
-  a2[12] = *((float *)self + 12);
-  a2[13] = *((float *)self + 13);
-  a2[14] = *((float *)self + 14);
-  a2[15] = *((float *)self + 15);
-  return a2;
+  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1576660)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -10888,23 +9354,7 @@ float * hkMatrix4f::get4x4ColumnMajor(hkMatrix4f::Self *self, float *a2)
 // ----------------------------------------------------------------------------
 hkMatrix4f::Self * hkMatrix4f::set4x4ColumnMajor(hkMatrix4f::Self *self, const float *a2)
 {
-  *(float *)self = *a2;
-  *((float *)self + 1) = a2[1];
-  *((float *)self + 2) = a2[2];
-  *((float *)self + 3) = a2[3];
-  *((float *)self + 4) = a2[4];
-  *((float *)self + 5) = a2[5];
-  *((float *)self + 6) = a2[6];
-  *((float *)self + 7) = a2[7];
-  *((float *)self + 8) = a2[8];
-  *((float *)self + 9) = a2[9];
-  *((float *)self + 10) = a2[10];
-  *((float *)self + 11) = a2[11];
-  *((float *)self + 12) = a2[12];
-  *((float *)self + 13) = a2[13];
-  *((float *)self + 14) = a2[14];
-  *((float *)self + 15) = a2[15];
-  return self;
+  return (hkMatrix4f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1576710)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -10913,23 +9363,7 @@ hkMatrix4f::Self * hkMatrix4f::set4x4ColumnMajor(hkMatrix4f::Self *self, const f
 // ----------------------------------------------------------------------------
 double * hkMatrix4f::get4x4ColumnMajor(hkMatrix4f::Self *self, double *a2)
 {
-  *a2 = *(float *)self;
-  a2[1] = *((float *)self + 1);
-  a2[2] = *((float *)self + 2);
-  a2[3] = *((float *)self + 3);
-  a2[4] = *((float *)self + 4);
-  a2[5] = *((float *)self + 5);
-  a2[6] = *((float *)self + 6);
-  a2[7] = *((float *)self + 7);
-  a2[8] = *((float *)self + 8);
-  a2[9] = *((float *)self + 9);
-  a2[10] = *((float *)self + 10);
-  a2[11] = *((float *)self + 11);
-  a2[12] = *((float *)self + 12);
-  a2[13] = *((float *)self + 13);
-  a2[14] = *((float *)self + 14);
-  a2[15] = *((float *)self + 15);
-  return a2;
+  return (double *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_15767c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -10938,56 +9372,7 @@ double * hkMatrix4f::get4x4ColumnMajor(hkMatrix4f::Self *self, double *a2)
 // ----------------------------------------------------------------------------
 hkMatrix4f::Self * hkMatrix4f::set4x4ColumnMajor(hkMatrix4f::Self *self, const double *a2)
 {
-  float v3; // xmm0_4
-  float v4; // xmm1_4
-  float v5; // xmm2_4
-  float v6; // xmm3_4
-  float v7; // xmm4_4
-  float v8; // xmm5_4
-  float v9; // xmm6_4
-  float v10; // xmm7_4
-  float v11; // xmm0_4
-  float v12; // xmm1_4
-  float v13; // xmm2_4
-  float v14; // xmm3_4
-  float v15; // xmm4_4
-  float v16; // xmm5_4
-  float v17; // xmm6_4
-  float v18; // xmm7_4
-
-  v3 = *a2;
-  *(float *)self = v3;
-  v4 = a2[1];
-  *((float *)self + 1) = v4;
-  v5 = a2[2];
-  *((float *)self + 2) = v5;
-  v6 = a2[3];
-  *((float *)self + 3) = v6;
-  v7 = a2[4];
-  *((float *)self + 4) = v7;
-  v8 = a2[5];
-  *((float *)self + 5) = v8;
-  v9 = a2[6];
-  *((float *)self + 6) = v9;
-  v10 = a2[7];
-  *((float *)self + 7) = v10;
-  v11 = a2[8];
-  *((float *)self + 8) = v11;
-  v12 = a2[9];
-  *((float *)self + 9) = v12;
-  v13 = a2[10];
-  *((float *)self + 10) = v13;
-  v14 = a2[11];
-  *((float *)self + 11) = v14;
-  v15 = a2[12];
-  *((float *)self + 12) = v15;
-  v16 = a2[13];
-  *((float *)self + 13) = v16;
-  v17 = a2[14];
-  *((float *)self + 14) = v17;
-  v18 = a2[15];
-  *((float *)self + 15) = v18;
-  return self;
+  return (hkMatrix4f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1576870)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -10996,36 +9381,7 @@ hkMatrix4f::Self * hkMatrix4f::set4x4ColumnMajor(hkMatrix4f::Self *self, const d
 // ----------------------------------------------------------------------------
 void * hkMatrix4f::set(hkMatrix4f::Self *self, const hkQTransformf::Self *a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  int v6;
-  int v7;
-  uint32_t v8[19];
-
-  hkRotationf::set((hkRotationf::Self *)v8, a2);
-  v2 = *((uint32_t *)a2 + 4);
-  v3 = *((uint32_t *)a2 + 5);
-  v4 = v8[0];
-  *((uint32_t *)self + 14) = *((uint32_t *)a2 + 6);
-  *(uint32_t *)self = v4;
-  *((uint32_t *)self + 1) = v8[1];
-  *((uint32_t *)self + 2) = v8[2];
-  *((uint32_t *)self + 4) = v8[4];
-  *((uint32_t *)self + 5) = v8[5];
-  *((uint32_t *)self + 6) = v8[6];
-  *((uint32_t *)self + 8) = v8[8];
-  v6 = v8[9];
-  *((uint32_t *)self + 12) = v2;
-  *((uint32_t *)self + 9) = v6;
-  v7 = v8[10];
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 10) = v7;
-  *((uint32_t *)self + 7) = 0;
-  *((uint32_t *)self + 13) = v3;
-  *((uint32_t *)self + 11) = 0;
-  *((uint32_t *)self + 15) = 1065353216;
-  return &g_vectorfConstants;
+  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1576920)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -11034,52 +9390,7 @@ void * hkMatrix4f::set(hkMatrix4f::Self *self, const hkQTransformf::Self *a2)
 // ----------------------------------------------------------------------------
 void * hkMatrix4f::set(hkMatrix4f::Self *self, const hkQsTransformf::Self *a2)
 {
-  float v2; // xmm0_4
-  __m128i v3;
-  float v4; // xmm1_4
-  float v5; // xmm7_4
-  float v6; // xmm6_4
-  float v7; // xmm0_4
-  float v8; // xmm5_4
-  float v9; // xmm4_4
-  float v10; // xmm3_4
-  float v11; // xmm1_4
-  float v13; // xmm3_4
-  float v14; // xmm1_4
-  float v15[15];
-
-  hkRotationf::set((hkRotationf::Self *)v15, (const hkQsTransformf::Self *)((char *)a2 + 16));
-  v2 = *((float *)a2 + 8);
-g4_m128_raw(v3) = LODWORD(v15[1]);
-  *(float *)g4_m128_ptr<int32_t>(v3) = v15[1] * v2;
-  v4 = *((float *)a2 + 9);
-  v5 = v15[2] * v2;
-  v6 = v15[4] * v4;
-  v7 = v2 * v15[0];
-  v8 = v15[5] * v4;
-  v9 = v15[6] * v4;
-  v10 = v15[8];
-  v11 = *((float *)a2 + 10);
-  *((uint32_t *)self + 1) = _mm_cvtsi128_si32(v3);
-  v13 = v10 * v11;
-  *(float *)g4_m128_ptr<int32_t>(v3) = v15[9] * v11;
-  v14 = v11 * v15[10];
-  *(float *)self = v7;
-  *((float *)self + 2) = v5;
-  *((float *)self + 10) = v14;
-  *((uint32_t *)self + 3) = 0;
-  *((float *)self + 4) = v6;
-  *((float *)self + 5) = v8;
-  *((float *)self + 6) = v9;
-  *((uint32_t *)self + 7) = 0;
-  *((float *)self + 8) = v13;
-  *((uint32_t *)self + 9) =g4_m128_lane<int32_t>(v3, 0);
-  *((uint32_t *)self + 11) = 0;
-  *((uint32_t *)self + 12) = *(uint32_t *)a2;
-  *((uint32_t *)self + 13) = *((uint32_t *)a2 + 1);
-  *((uint32_t *)self + 14) = *((uint32_t *)a2 + 2);
-  *((uint32_t *)self + 15) = 1065353216;
-  return &g_vectorfConstants;
+  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_15769d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

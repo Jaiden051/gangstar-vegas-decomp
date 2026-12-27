@@ -1,6 +1,14 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpProject.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_184ddb0(void);
+extern "C" void g4r_184e640(void);
+extern "C" void g4r_184e6b0(void);
+extern "C" void g4r_184e770(void);
+extern "C" void g4r_184e8a0(void);
+extern "C" void g4r_184ebf0(void);
+
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_184eaf0(void);
@@ -32,12 +40,7 @@ void hkpProjectileGun::onGunFired()
 // ----------------------------------------------------------------------------
 int hkpProjectileGun::stepGun(hkpProjectileGun::Self *self, float a2, hkpWorld::Self *a3, const hkpRigidBody::Self *a4, const hkTransformf::Self *a5, bool a6, bool a7)
 {
-  float v7; // xmm1_4
-
-  v7 = *((float *)self + 10);
-  if ( v7 > 0.0 )
-    *((float *)self + 10) = v7 - a2;
-  return G4_VCALL<int>(self, 48, LODWORD(a2), a3, a4, a5, a6, a7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_184ddb0)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2), (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)a6, (uint32_t)a7);
 }
 
 // ----------------------------------------------------------------------------
@@ -63,17 +66,7 @@ hkpProjectileGun::Self * hkpProjectileGun::fireGun(hkpProjectileGun::Self *self,
 // ----------------------------------------------------------------------------
 int hkpProjectileGun::Construct(hkpFirstPersonGun::Self *a1, int a2, int a3)
 {
-  hkpFirstPersonGun::Construct(a1);
-  *((uint32_t *)a1 + 8) = 5;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20A4208);
-  *((uint32_t *)a1 + 14) = a2;
-  *((uint32_t *)a1 + 9) = 1050253722;
-  *((uint32_t *)a1 + 10) = 0;
-  *((uint32_t *)a1 + 11) = 0;
-  *((uint32_t *)a1 + 12) = 0;
-  *((uint32_t *)a1 + 13) = 0x80000000;
-  *((uint32_t *)a1 + 15) = a3;
-  return a3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_184e640)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -82,45 +75,7 @@ int hkpProjectileGun::Construct(hkpFirstPersonGun::Self *a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int hkpProjectileGun::clearProjectiles(hkpProjectileGun::Self *self)
 {
-  int v1;
-  int result;
-  int v3;
-  int v4;
-  int32_t v5; // kr00_4
-  int32_t v6;
-  int32_t v7; // ett
-  int v8;
-
-  v1 = 0;
-  result = *((uint32_t *)self + 12);
-  v8 = result;
-  if ( result > 0 )
-  {
-    do
-    {
-      v3 = *(uint32_t *)(*((uint32_t *)self + 11) + 4 * v1);
-      result = hkpGunProjectile::destroy((hkpGunProjectile::Self *)v3);
-      if ( *(uint16_t *)(v3 + 6) != 0 )
-      {
-        do
-        {
-          v5 = *(uint32_t *)(v3 + 4);
-          HIWORD(v4) = HIWORD(v5);
-          LOWORD(v4) = 0;
-          v6 = v4 | (uint16_t)(v5 - 1);
-          v7 = v5;
-          result = __sync_val_compare_and_swap((volatile int32_t *)(v3 + 4), v7, v6);
-        }
-        while ( v7 != result );
-        if ( (uint16_t)v6 == 0 )
-          result = G4_VCALL<int>(v3, 16);
-      }
-      ++v1;
-    }
-    while ( v1 != v8 );
-  }
-  *((uint32_t *)self + 12) = 0;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_184e6b0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -138,62 +93,7 @@ int hkpProjectileGun::reset(hkpProjectileGun::Self *self)
 // ----------------------------------------------------------------------------
 void hkpProjectileGun::Destroy(hkpProjectileGun::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int32_t v6; // kr00_4
-  int32_t v7;
-  int32_t v8; // ett
-  int v9;
-  int v10;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A4208);
-  hkpProjectileGun::clearProjectiles(self);
-  v1 = *((uint32_t *)self + 13);
-  *((uint32_t *)self + 12) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 11),
-      4 * v1);
-  v2 = *((uint32_t *)self + 6);
-  v3 = 0;
-  *((uint32_t *)self + 11) = 0;
-  *((uint32_t *)self + 13) = 0x80000000;
-  for ( *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A35C8); v3 < v2; ++v3 )
-  {
-    v4 = *(uint32_t *)(*((uint32_t *)self + 5) + 4 * v3);
-    if ( *(uint16_t *)(v4 + 6) != 0 )
-    {
-      v10 = v3;
-      do
-      {
-        v6 = *(uint32_t *)(v4 + 4);
-        HIWORD(v5) = HIWORD(v6);
-        LOWORD(v5) = 0;
-        v7 = v5 | (uint16_t)(v6 - 1);
-        v8 = v6;
-      }
-      while ( v8 != __sync_val_compare_and_swap((volatile int32_t *)(v4 + 4), v8, v7) );
-      v3 = v10;
-      if ( (uint16_t)v7 == 0 )
-        G4_VCALL<void>(v4, 16);
-      v2 = *((uint32_t *)self + 6);
-    }
-  }
-  v9 = *((uint32_t *)self + 7);
-  *((uint32_t *)self + 6) = 0;
-  if ( v9 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 5),
-      4 * v9);
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 7) = 0x80000000;
-  hkStringPtr::Destroy((hkpProjectileGun::Self *)((char *)self + 12));
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_184e770)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -202,69 +102,7 @@ void hkpProjectileGun::Destroy(hkpProjectileGun::Self *self)
 // ----------------------------------------------------------------------------
 void hkpProjectileGun::Destroy_ea184e8a0(hkpProjectileGun::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int32_t v6; // kr00_4
-  int32_t v7;
-  int32_t v8; // ett
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A4208);
-  hkpProjectileGun::clearProjectiles(self);
-  v1 = *((uint32_t *)self + 13);
-  *((uint32_t *)self + 12) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 11),
-      4 * v1);
-  v2 = *((uint32_t *)self + 6);
-  v3 = 0;
-  *((uint32_t *)self + 11) = 0;
-  *((uint32_t *)self + 13) = 0x80000000;
-  for ( *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A35C8); v3 < v2; ++v3 )
-  {
-    v4 = *(uint32_t *)(*((uint32_t *)self + 5) + 4 * v3);
-    if ( *(uint16_t *)(v4 + 6) != 0 )
-    {
-      v12 = v3;
-      do
-      {
-        v6 = *(uint32_t *)(v4 + 4);
-        HIWORD(v5) = HIWORD(v6);
-        LOWORD(v5) = 0;
-        v7 = v5 | (uint16_t)(v6 - 1);
-        v8 = v6;
-      }
-      while ( v8 != __sync_val_compare_and_swap((volatile int32_t *)(v4 + 4), v8, v7) );
-      v3 = v12;
-      if ( (uint16_t)v7 == 0 )
-        G4_VCALL<void>(v4, 16);
-      v2 = *((uint32_t *)self + 6);
-    }
-  }
-  v9 = *((uint32_t *)self + 7);
-  *((uint32_t *)self + 6) = 0;
-  if ( v9 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 5),
-      4 * v9);
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 7) = 0x80000000;
-  hkStringPtr::Destroy((hkpProjectileGun::Self *)((char *)self + 12));
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v10 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v11 = 64;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v11 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v10, 12, self, v11);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_184e8a0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -375,41 +213,7 @@ void hkpProjectileGun::onUpdate(hkpProjectileGun::Self *self, float a2)
 // ----------------------------------------------------------------------------
 hkpEntity::Self * hkpProjectileGun::addProjectile(hkpProjectileGun::Self *self, hkpGunProjectile::Self *a2)
 {
-  int v2;
-  hkpWorld::Self *v3;
-  int v5;
-  int32_t v6; // kr00_4
-  int v7;
-
-  if ( *((uint16_t *)a2 + 3) == 0 )
-  {
-    v2 = *((uint32_t *)self + 12);
-    if ( v2 != (*((uint32_t *)self + 13) & 0x3FFFFFFF) )
-      goto LABEL_3;
-LABEL_6:
-    hkArrayUtil::reserveMore(
-      (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
-      (hkpProjectileGun::Self *)((char *)self + 44),
-      4,
-      v7);
-    v2 = *((uint32_t *)self + 12);
-    goto LABEL_3;
-  }
-  do
-  {
-    v6 = *((uint32_t *)a2 + 1);
-    HIWORD(v5) = HIWORD(v6);
-    LOWORD(v5) = 0;
-  }
-  while ( v6 != __sync_val_compare_and_swap((volatile int32_t *)a2 + 1, v6, v5 | (uint16_t)(v6 + 1)) );
-  v2 = *((uint32_t *)self + 12);
-  if ( v2 == (*((uint32_t *)self + 13) & 0x3FFFFFFF) )
-    goto LABEL_6;
-LABEL_3:
-  *(uint32_t *)(*((uint32_t *)self + 11) + 4 * v2) = (uint32_t)(uintptr_t)(a2);
-  v3 = *((hkpWorld::Self **)self + 14);
-  ++*((uint32_t *)self + 12);
-  return hkpGunProjectile::addToWorld(a2, v3);
+  return (hkpEntity::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_184ebf0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpRackAnd.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1724610(void);
+extern "C" void g4r_1724750(void);
+extern "C" void g4r_1725180(void);
+
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_17248d0(void);
@@ -70,17 +75,7 @@ void hkpRackAndPinionConstraintData::Destroy(hkpRackAndPinionConstraintData::Sel
 // ----------------------------------------------------------------------------
 hkpRackAndPinionConstraintData::Self * hkpRackAndPinionConstraintData::isValid(hkpRackAndPinionConstraintData::Self *self, float *a2)
 {
-  if ( hkRotationf::isOrthonormal((hkRotationf::Self *)(a2 + 8), 0.00001f)
-    && hkRotationf::isOrthonormal((hkRotationf::Self *)(a2 + 24), 0.00001f) )
-  {
-    *(uint8_t *)self = fabs(0.0 - a2[41]) > 0.00000011920929f;
-    return self;
-  }
-  else
-  {
-    *(uint8_t *)self = 0;
-    return self;
-  }
+  return (hkpRackAndPinionConstraintData::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1724610)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -115,48 +110,7 @@ void hkpRackAndPinionConstraintData::Destroy_ea17246f0(hkpRackAndPinionConstrain
 // ----------------------------------------------------------------------------
 void hkpRackAndPinionConstraintData::Construct(hkpRackAndPinionConstraintData::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209DA08);
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 2) = 0;
-  *((uint16_t *)self + 8) = 2;
-  *((uint16_t *)self + 80) = 21;
-  *((uint32_t *)self + 9) = 0;
-  *((uint32_t *)self + 10) = 0;
-  *((uint32_t *)self + 11) = 0;
-  *((uint32_t *)self + 12) = 0;
-  *((uint32_t *)self + 8) = 1065353216;
-  *((uint32_t *)self + 13) = 1065353216;
-  *((uint32_t *)self + 14) = 0;
-  *((uint32_t *)self + 24) = 1065353216;
-  *((uint32_t *)self + 25) = 0;
-  *((uint32_t *)self + 26) = 0;
-  *((uint32_t *)self + 27) = 0;
-  *((uint32_t *)self + 28) = 0;
-  *((uint32_t *)self + 29) = 1065353216;
-  *((uint32_t *)self + 15) = 0;
-  *((uint32_t *)self + 30) = 0;
-  *((uint32_t *)self + 16) = 0;
-  *((uint32_t *)self + 17) = 0;
-  *((uint32_t *)self + 31) = 0;
-  *((uint32_t *)self + 32) = 0;
-  *((uint32_t *)self + 33) = 0;
-  *((uint32_t *)self + 18) = 1065353216;
-  *((uint32_t *)self + 19) = 0;
-  *((uint32_t *)self + 20) = 0;
-  *((uint32_t *)self + 34) = 1065353216;
-  *((uint32_t *)self + 21) = 0;
-  *((uint32_t *)self + 35) = 0;
-  *((uint32_t *)self + 22) = 0;
-  *((uint32_t *)self + 23) = 0;
-  *((uint32_t *)self + 36) = 0;
-  *((uint32_t *)self + 37) = 0;
-  *((uint32_t *)self + 41) = 1065353216;
-  *((uint32_t *)self + 38) = 0;
-  *((uint8_t *)self + 168) = 0;
-  *((uint32_t *)self + 39) = 0;
-  *((uint8_t *)self + 169) = 8;
-  *((uint8_t *)self + 170) = 12;
-  *((uint8_t *)self + 171) = 16;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1724750)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -174,197 +128,7 @@ const hkTransformf::Self * hkpRackAndPinionConstraintData::setInWorldSpace(int a
 // ----------------------------------------------------------------------------
 int hkpRackAndPinionConstraintData::setInBodySpace(int a1, uint32_t *a2, uint32_t *a3, uint32_t *a4, uint32_t *a5, int a6, int a7)
 {
-  int result;
-  float v8; // xmm4_4
-  float v9; // xmm5_4
-  float v10; // xmm2_4
-  float v11; // xmm1_4
-  float v12; // xmm3_4
-  int v13;
-  int v14;
-  int v15;
-  float v16; // xmm2_4
-  int v17;
-  float v18; // xmm3_4
-  float v19; // xmm2_4
-  float v20; // xmm0_4
-  int v21;
-  int v22;
-  bool v23; // cc
-  int v24;
-  float v25; // xmm0_4
-  int v26;
-  __m128i v27;
-  float v28; // xmm3_4
-  __m128i v29;
-  float v30; // xmm5_4
-  int v31;
-  float v32; // xmm2_4
-  float v33; // xmm1_4
-  float v34; // xmm6_4
-  __m128i v35;
-  float v36; // xmm4_4
-  float v37; // xmm3_4
-  float v38; // xmm7_4
-  float v39; // xmm6_4
-  __m128i v40;
-  float v41; // xmm6_4
-  int v42;
-  float v43; // xmm2_4
-  float v44; // xmm1_4
-  float v45; // xmm5_4
-  float v46; // xmm4_4
-  float v47; // xmm3_4
-  int v48;
-  float v49;
-  float v50;
-  float v51;
-  float v52;
-  float v53;
-  float v54;
-  float v55;
-  float v56;
-  float v57;
-
-  result = a1;
-  *(uint32_t *)(a1 + 32) = *a4;
-  v8 = *(float *)(a1 + 32);
-  *(uint32_t *)(a1 + 36) = a4[1];
-  v9 = *(float *)(a1 + 36);
-  v10 = fabs(v8);
-  v11 = fabs(v9);
-  v55 = v8;
-  *(uint32_t *)(a1 + 40) = a4[2];
-  v53 = *(float *)(a1 + 40);
-  *(uint32_t *)(a1 + 44) = a4[3];
-  v12 = fabs(v53);
-  v54 = v9;
-  *(uint32_t *)(a1 + 96) = *a5;
-  *(uint32_t *)(a1 + 100) = a5[1];
-  *(uint32_t *)(a1 + 104) = a5[2];
-  *(uint32_t *)(a1 + 108) = a5[3];
-  if ( v10 > v11 )
-  {
-    v13 = 0;
-    v14 = 1;
-  }
-  else
-  {
-    v11 = v10;
-    v13 = 1;
-    v14 = 0;
-  }
-  *(uint32_t *)(a1 + 48) = 0;
-  if ( v11 <= v12 )
-    v14 = 2;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  v15 = a1 + 4 * v13;
-  v16 = *(float *)(v15 + 32);
-  v17 = a1 + 4 * v14;
-  *(uint32_t *)(v15 + 48) = *(uint32_t *)(v17 + 32);
-  *(float *)(v17 + 48) = -v16;
-  v18 = fabs(*(float *)(a1 + 96));
-  v19 = fabs(*(float *)(a1 + 100));
-  v52 = *(float *)(a1 + 96);
-  v20 = fabs(*(float *)(a1 + 104));
-  v51 = *(float *)(a1 + 100);
-  v50 = *(float *)(a1 + 104);
-  if ( v18 > v19 )
-  {
-    v21 = 0;
-    v22 = 1;
-  }
-  else
-  {
-    v19 = v18;
-    v21 = 1;
-    v22 = 0;
-  }
-  v23 = v19 <= v20;
-  v24 = a1 + 4 * v21;
-  v25 = 0.0;
-  if ( v23 )
-    v22 = 2;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  v26 = a1 + 4 * v22;
-  *(uint32_t *)(v24 + 112) = *(uint32_t *)(v26 + 96);
-  *(float *)(v26 + 112) = -*(float *)(v24 + 96);
-g4_m128_raw(v27) = *(unsigned int *)(a1 + 48);
-  v29 = v27;
-  v28 = *(float *)(a1 + 56);
-  v56 = *(float *)(a1 + 52);
-  *(float *)g4_m128_ptr<int32_t>(v29) = (float)((float)(*(float *)g4_m128_ptr<int32_t>(v27) * *(float *)g4_m128_ptr<int32_t>(v27)) + (float)(v56 * v56))
-                          + (float)(v28 * v28);
-  if ( *(float *)g4_m128_ptr<int32_t>(v29) <= 0.0 )
-  {
-    v34 = 0.0;
-  }
-  else
-  {
-    v30 = 0.5 * *(float *)g4_m128_ptr<int32_t>(v29);
-    v31 = ((_mm_cvtsi128_si32(v29) + 2139095040) >> 31) & (1597463174 - (_mm_cvtsi128_si32(v29) >> 1));
-    v32 = (float)(*(float *)&v31 * 1.5)
-        - (float)((float)((float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v29)) * *(float *)&v31)
-                * (float)(*(float *)&v31 * *(float *)&v31));
-    v33 = (float)(v32 * 1.5) - (float)((float)((float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v29)) * v32) * (float)(v32 * v32));
-    v34 = (float)(1.5 * v33) - (float)((float)(v30 * v33) * (float)(v33 * v33));
-  }
-g4_m128_raw(v35) = *(unsigned int *)(a1 + 112);
-  v40 = v35;
-  v57 = *(float *)g4_m128_ptr<int32_t>(v27) * v34;
-  *(float *)(a1 + 48) = *(float *)g4_m128_ptr<int32_t>(v27) * v34;
-  v36 = *(float *)(a1 + 116);
-  v49 = v28 * v34;
-  *(float *)(a1 + 56) = v28 * v34;
-  v37 = *(float *)(a1 + 120);
-  v38 = v56 * v34;
-  v39 = v34 * *(float *)(a1 + 60);
-  *(float *)g4_m128_ptr<int32_t>(v40) = (float)((float)(*(float *)g4_m128_ptr<int32_t>(v35) * *(float *)g4_m128_ptr<int32_t>(v35)) + (float)(v36 * v36))
-                          + (float)(v37 * v37);
-  *(float *)(a1 + 52) = v38;
-  *(float *)(a1 + 60) = v39;
-  if ( *(float *)g4_m128_ptr<int32_t>(v40) > 0.0 )
-  {
-    v41 = 0.5 * *(float *)g4_m128_ptr<int32_t>(v40);
-    v42 = ((_mm_cvtsi128_si32(v40) + 2139095040) >> 31) & (1597463174 - (_mm_cvtsi128_si32(v40) >> 1));
-    v43 = (float)(*(float *)&v42 * 1.5)
-        - (float)((float)((float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v40)) * *(float *)&v42)
-                * (float)(*(float *)&v42 * *(float *)&v42));
-    v44 = (float)(v43 * 1.5) - (float)((float)((float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v40)) * v43) * (float)(v43 * v43));
-    v25 = (float)(1.5 * v44) - (float)((float)(v41 * v44) * (float)(v44 * v44));
-  }
-  v45 = *(float *)g4_m128_ptr<int32_t>(v35) * v25;
-  *(uint32_t *)(a1 + 76) = 0;
-  v46 = v36 * v25;
-  *(uint32_t *)(a1 + 140) = 0;
-  v47 = v37 * v25;
-  *(float *)(a1 + 124) = v25 * *(float *)(a1 + 124);
-  *(float *)(a1 + 112) = v45;
-  *(float *)(a1 + 116) = v46;
-  *(float *)(a1 + 120) = v47;
-  *(float *)(a1 + 64) = (float)(v54 * v49) - (float)(v38 * v53);
-  *(float *)(a1 + 68) = (float)(v57 * v53) - (float)(v49 * v55);
-  *(float *)(a1 + 72) = (float)(v38 * v55) - (float)(v57 * v54);
-  *(float *)(a1 + 128) = (float)(v51 * v47) - (float)(v50 * v46);
-  *(float *)(a1 + 132) = (float)(v50 * v45) - (float)(v47 * v52);
-  *(float *)(a1 + 136) = (float)(v46 * v52) - (float)(v45 * v51);
-  *(uint32_t *)(a1 + 80) = *a2;
-  *(uint32_t *)(a1 + 84) = a2[1];
-  *(uint32_t *)(a1 + 88) = a2[2];
-  *(uint32_t *)(a1 + 92) = a2[3];
-  *(uint32_t *)(a1 + 144) = *a3;
-  *(uint32_t *)(a1 + 148) = a3[1];
-  *(uint32_t *)(a1 + 152) = a3[2];
-  v48 = a3[3];
-  *(uint32_t *)(a1 + 164) = a6;
-  *(uint32_t *)(a1 + 156) = v48;
-  *(uint8_t *)(a1 + 168) = a7 == 1;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1725180)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)a6, (uint32_t)a7);
 }
 
 // ----------------------------------------------------------------------------

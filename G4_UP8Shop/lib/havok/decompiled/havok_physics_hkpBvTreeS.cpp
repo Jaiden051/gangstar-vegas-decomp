@@ -2,6 +2,19 @@
 #include "havok_physics_hkpBvTreeS.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_169c4d0(void);
+extern "C" void g4r_169c900(void);
+extern "C" void g4r_169cb30(void);
+extern "C" void g4r_169cf10(void);
+extern "C" void g4r_169cfa0(void);
+extern "C" void g4r_169d010(void);
+extern "C" void g4r_169d170(void);
+extern "C" void g4r_169d1f0(void);
+extern "C" void g4r_169d350(void);
+extern "C" void g4r_169d450(void);
+extern "C" void g4r_169d550(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_169d650(void);
 
 // recovered from x86 (sources/Recovered)
@@ -119,23 +132,7 @@ int hkpBvTreeStreamAgent::cleanup(hkpBvTreeStreamAgent::Self *self, hkpConstrain
 // ----------------------------------------------------------------------------
 int hkpBvTreeStreamAgent::updateShapeCollectionFilter(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5)
 {
-  uint32_t v6[11];
-
-  a1[4] = 0;
-  a1[5] = 0;
-  a1[6] = 0;
-  a1[7] = 0;
-  a1[8] = 0;
-  a1[9] = 0;
-  a1[10] = 0;
-  a1[11] = 0;
-  v6[3] = G4_VCALL<int>(*a3, 64);
-  v6[0] = a2;
-  v6[4] = a4;
-  v6[5] = a1[2];
-  v6[1] = (uint32_t)(uintptr_t)(a3);
-  v6[6] = a5;
-  return hkAgent1nMachine_UpdateShapeCollectionFilter(a1 + 12, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_169c4d0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -162,19 +159,7 @@ int hkpBvTreeStreamAgent::warpTime(int a1, int64_t a2, int a3)
 // ----------------------------------------------------------------------------
 void hkpBvTreeStreamAgent::Destroy(hkpBvTreeStreamAgent::Self *self)
 {
-  int v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2099CE8);
-  v1 = *((uint32_t *)self + 14);
-  *((uint32_t *)self + 13) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 12),
-      4 * v1);
-  *((uint32_t *)self + 12) = 0;
-  *((uint32_t *)self + 14) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_169c900)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -183,26 +168,7 @@ void hkpBvTreeStreamAgent::Destroy(hkpBvTreeStreamAgent::Self *self)
 // ----------------------------------------------------------------------------
 void hkpBvTreeStreamAgent::Destroy_ea169cb30(hkpBvTreeStreamAgent::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2099CE8);
-  v1 = *((uint32_t *)self + 14);
-  *((uint32_t *)self + 13) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 12),
-      4 * v1);
-  *((uint32_t *)self + 12) = 0;
-  *((uint32_t *)self + 14) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v2 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v3 = 64;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v3 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v2, 12, self, v3);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_169cb30)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -211,25 +177,7 @@ void hkpBvTreeStreamAgent::Destroy_ea169cb30(hkpBvTreeStreamAgent::Self *self)
 // ----------------------------------------------------------------------------
 int hkpBvTreeStreamAgent::Construct(uint32_t *a1, int a2, int a3, int *a4, int a5)
 {
-  int v5;
-
-  a1[2] = a5;
-  a1[1] = -65535;
-  *a1 = ((uint32_t)(uintptr_t)&off_2099CE8);
-  a1[12] = 0;
-  a1[13] = 0;
-  a1[14] = 0x80000000;
-  v5 = *a4;
-  a1[4] = 0;
-  a1[3] = v5;
-  a1[5] = 0;
-  a1[6] = 0;
-  a1[7] = 0;
-  a1[8] = 0;
-  a1[9] = 0;
-  a1[10] = 0;
-  a1[11] = 0;
-  return hkAgent1nMachine_Create(a1 + 12);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_169cf10)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -238,15 +186,7 @@ int hkpBvTreeStreamAgent::Construct(uint32_t *a1, int a2, int a3, int *a4, int a
 // ----------------------------------------------------------------------------
 uint32_t * hkpBvTreeStreamAgent::createShapeBvAgent(int a1, int a2, int *a3, int a4)
 {
-  int address;
-  uint32_t *v5;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v5 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                   *(uint32_t *)(*(uint32_t *)address + 44),
-                   64);
-  hkpBvTreeStreamAgent::Construct(v5, a1, a2, a3, a4);
-  return v5;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_169cfa0)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -255,50 +195,7 @@ uint32_t * hkpBvTreeStreamAgent::createShapeBvAgent(int a1, int a2, int *a3, int
 // ----------------------------------------------------------------------------
 uint32_t * hkpBvTreeStreamAgent::dispatchConvexListBvTree(int a1, int a2, int a3, int a4)
 {
-  int v4;
-  int v6;
-  int address;
-  int v8;
-  uint32_t *v9;
-  int v10;
-  uint32_t *v11;
-
-  if ( a4 != 0 )
-  {
-    v4 = (*(int (**)(uint32_t, int, int, int))(**(uint32_t **)(a3 + 20) + 20))(*(uint32_t *)(a3 + 20), a1, a2, a3);
-    if ( v4 == 1 )
-    {
-      address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-      v10 = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-              *(uint32_t *)(*(uint32_t *)address + 44),
-              56);
-      hkpShapeCollectionAgent::Construct(v10, a1, a2, a3, a4);
-      return (uint32_t *)v10;
-    }
-    else if ( v4 == 2 || v4 == 0 )
-    {
-      v6 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-      v9 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v6 + 44) + 8))(
-                       *(uint32_t *)(*(uint32_t *)v6 + 44),
-                       64);
-      hkpBvTreeStreamAgent::Construct(v9, a1, a2, (int *)a3, a4);
-      return v9;
-    }
-    else
-    {
-      return nullptr;
-    }
-  }
-  else
-  {
-    v8 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    v11 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v8 + 44) + 8))(
-                      *(uint32_t *)(*(uint32_t *)v8 + 44),
-                      64);
-    hkpBvTreeStreamAgent::Construct(v11, a2, a1, (int *)a3, 0);
-    *v11 = ((uint32_t)(uintptr_t)&off_2099BC8);
-    return v11;
-  }
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_169d010)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -307,16 +204,7 @@ uint32_t * hkpBvTreeStreamAgent::dispatchConvexListBvTree(int a1, int a2, int a3
 // ----------------------------------------------------------------------------
 uint32_t * hkpBvTreeStreamAgent::createBvTreeShapeAgent(int a1, int a2, int *a3, int a4)
 {
-  int address;
-  uint32_t *v5;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v5 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                   *(uint32_t *)(*(uint32_t *)address + 44),
-                   64);
-  hkpBvTreeStreamAgent::Construct(v5, a2, a1, a3, a4);
-  *v5 = ((uint32_t)(uintptr_t)&off_2099BC8);
-  return v5;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_169d170)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -325,56 +213,7 @@ uint32_t * hkpBvTreeStreamAgent::createBvTreeShapeAgent(int a1, int a2, int *a3,
 // ----------------------------------------------------------------------------
 uint32_t * hkpBvTreeStreamAgent::dispatchBvTreeConvexList(int a1, int a2, int a3, int a4)
 {
-  int v4;
-  int v6;
-  uint32_t *v7;
-  int v8;
-  int address;
-  int v10;
-  int v11;
-  int *v12;
-  int v13;
-  uint32_t *v14;
-  uint32_t *v15;
-
-  if ( a4 == 0 )
-  {
-    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    v7 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                     *(uint32_t *)(*(uint32_t *)address + 44),
-                     64);
-    v13 = 0;
-    v12 = (int *)a3;
-    v11 = a1;
-    v10 = a2;
-LABEL_7:
-    v14 = v7;
-    hkpBvTreeStreamAgent::Construct(v7, v10, v11, v12, v13);
-    *v14 = ((uint32_t)(uintptr_t)&off_2099BC8);
-    return v14;
-  }
-  v4 = (*(int (**)(uint32_t, int, int, int))(**(uint32_t **)(a3 + 20) + 20))(*(uint32_t *)(a3 + 20), a2, a1, a3);
-  if ( v4 != 1 )
-  {
-    if ( v4 != 2 && v4 != 0 )
-      return nullptr;
-    v6 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    v7 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v6 + 44) + 8))(
-                     *(uint32_t *)(*(uint32_t *)v6 + 44),
-                     64);
-    v13 = a4;
-    v12 = (int *)a3;
-    v11 = a1;
-    v10 = a2;
-    goto LABEL_7;
-  }
-  v8 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v15 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v8 + 44) + 8))(
-                    *(uint32_t *)(*(uint32_t *)v8 + 44),
-                    56);
-  hkpShapeCollectionAgent::Construct(v15, a2, a1, a3, a4);
-  *v15 = ((uint32_t)(uintptr_t)&off_2099C88);
-  return v15;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_169d1f0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -383,22 +222,7 @@ LABEL_7:
 // ----------------------------------------------------------------------------
 int hkpBvTreeStreamAgent::registerAgent(hkpBvTreeStreamAgent::Self *self)
 {
-  uint32_t v2[11];
-
-  v2[0] = (uint32_t)(uintptr_t)(hkpBvTreeStreamAgent::createBvTreeShapeAgent);
-  v2[1] = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpBvTreeAgent_1bd3bf::staticGetPenetrations);
-  v2[2] = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpBvTreeAgent_1bd3bf::staticGetClosestPoints);
-  v2[3] = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpBvTreeAgent_1bd3bf::staticLinearCast);
-  LOWORD(v2[4]) = 257;
-  hkpCollisionDispatcher::registerCollisionAgent(self, v2, 22, 23);
-  hkpCollisionDispatcher::registerCollisionAgent(self, v2, 7, 23);
-  v2[0] = (uint32_t)(uintptr_t)(hkpBvTreeStreamAgent::createShapeBvAgent);
-  v2[1] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int))hkpBvTreeAgent::staticGetPenetrations));
-  v2[2] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int))hkpBvTreeAgent::staticGetClosestPoints));
-  v2[3] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int, int))hkpBvTreeAgent::staticLinearCast));
-  LOWORD(v2[4]) = 256;
-  hkpCollisionDispatcher::registerCollisionAgent(self, v2, 23, 22);
-  return hkpCollisionDispatcher::registerCollisionAgent(self, v2, 23, 7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_169d350)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -407,22 +231,7 @@ int hkpBvTreeStreamAgent::registerAgent(hkpBvTreeStreamAgent::Self *self)
 // ----------------------------------------------------------------------------
 int hkpBvTreeStreamAgent::registerConvexListAgent(hkpBvTreeStreamAgent::Self *self)
 {
-  uint32_t v2[11];
-
-  v2[0] = (uint32_t)(uintptr_t)(hkpBvTreeStreamAgent::dispatchBvTreeConvexList);
-  v2[1] = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpBvTreeAgent_1bd3bf::staticGetPenetrations);
-  v2[2] = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpBvTreeAgent_1bd3bf::staticGetClosestPoints);
-  v2[3] = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpBvTreeAgent_1bd3bf::staticLinearCast);
-  LOWORD(v2[4]) = 257;
-  hkpCollisionDispatcher::registerCollisionAgent(self, v2, 22, 26);
-  hkpCollisionDispatcher::registerCollisionAgent(self, v2, 7, 26);
-  v2[0] = (uint32_t)(uintptr_t)(hkpBvTreeStreamAgent::dispatchConvexListBvTree);
-  v2[1] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int))hkpBvTreeAgent::staticGetPenetrations));
-  v2[2] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int))hkpBvTreeAgent::staticGetClosestPoints));
-  v2[3] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int, int))hkpBvTreeAgent::staticLinearCast));
-  LOWORD(v2[4]) = 256;
-  hkpCollisionDispatcher::registerCollisionAgent(self, v2, 26, 22);
-  return hkpCollisionDispatcher::registerCollisionAgent(self, v2, 26, 7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_169d450)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -431,22 +240,7 @@ int hkpBvTreeStreamAgent::registerConvexListAgent(hkpBvTreeStreamAgent::Self *se
 // ----------------------------------------------------------------------------
 int hkpBvTreeStreamAgent::registerMultiRayAgent(hkpBvTreeStreamAgent::Self *self)
 {
-  uint32_t v2[11];
-
-  v2[0] = (uint32_t)(uintptr_t)(hkpBvTreeStreamAgent::createBvTreeShapeAgent);
-  v2[1] = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpBvTreeAgent_1bd3bf::staticGetPenetrations);
-  v2[2] = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpBvTreeAgent_1bd3bf::staticGetClosestPoints);
-  v2[3] = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpBvTreeAgent_1bd3bf::staticLinearCast);
-  LOWORD(v2[4]) = 257;
-  hkpCollisionDispatcher::registerCollisionAgent(self, v2, 22, 33);
-  hkpCollisionDispatcher::registerCollisionAgent(self, v2, 7, 33);
-  v2[0] = (uint32_t)(uintptr_t)(hkpBvTreeStreamAgent::createShapeBvAgent);
-  v2[1] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int))hkpBvTreeAgent::staticGetPenetrations));
-  v2[2] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int))hkpBvTreeAgent::staticGetClosestPoints));
-  v2[3] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int, int))hkpBvTreeAgent::staticLinearCast));
-  LOWORD(v2[4]) = 256;
-  hkpCollisionDispatcher::registerCollisionAgent(self, v2, 33, 22);
-  return hkpCollisionDispatcher::registerCollisionAgent(self, v2, 33, 7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_169d550)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

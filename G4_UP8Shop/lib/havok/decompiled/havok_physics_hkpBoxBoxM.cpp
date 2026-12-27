@@ -1,6 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpBoxBoxM.h"
 
+// recovered bodies (sources/Recovered)
+
 // ----------------------------------------------------------------------------
 // Function: hkpBoxBoxManifold::Construct  (binary VA: 0x16ca2f0)
 // Original: hkpBoxBoxManifold::hkpBoxBoxManifold

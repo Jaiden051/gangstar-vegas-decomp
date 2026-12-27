@@ -2,6 +2,13 @@
 #include "havok_physics_hkpMoppCod.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_17957e0(void);
+extern "C" void g4r_1795890(void);
+extern "C" void g4r_1b0fd60(void);
+extern "C" void g4r_1b0fe60(void);
+extern "C" void g4r_1b0fee0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1b0ff90(void);
 
 // ----------------------------------------------------------------------------
@@ -10,26 +17,7 @@ extern "C" void g4r_1b0ff90(void);
 // ----------------------------------------------------------------------------
 void hkpMoppCode::Destroy(hkpMoppCode::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A0BF0);
-  v1 = *((uint32_t *)self + 10);
-  *((uint32_t *)self + 9) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 8),
-      v1 & 0x3FFFFFFF);
-  *((uint32_t *)self + 8) = 0;
-  *((uint32_t *)self + 10) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v2 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v3 = 48;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v3 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v2, 12, self, v3);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_17957e0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -38,19 +26,7 @@ void hkpMoppCode::Destroy(hkpMoppCode::Self *self)
 // ----------------------------------------------------------------------------
 void hkpMoppCode::Destroy_ea1795890(hkpMoppCode::Self *self)
 {
-  int v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A0BF0);
-  v1 = *((uint32_t *)self + 10);
-  *((uint32_t *)self + 9) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 8),
-      v1 & 0x3FFFFFFF);
-  *((uint32_t *)self + 8) = 0;
-  *((uint32_t *)self + 10) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1795890)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -86,30 +62,7 @@ void * hkpMoppCodeReindexedTerminal::staticClass()
 // ----------------------------------------------------------------------------
 void hkpMoppCodeGenerator::Destroy(hkpMoppCodeGenerator::Self *self)
 {
-  int v1;
-  uint32_t *address;
-  int v3;
-
-  v1 = *((uint32_t *)self + 4);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20B24E0);
-  if ( v1 != 0 )
-  {
-    address = _emutls_get_address(g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-    (*(void (**)(uint32_t, int, uint32_t))(**(uint32_t **)(*address + 40) + 12))(
-      *(uint32_t *)(*address + 40),
-      v1,
-      *((uint32_t *)self + 2));
-  }
-  v3 = *((uint32_t *)self + 7);
-  *((uint32_t *)self + 6) = 0;
-  if ( v3 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 5),
-      8 * v3);
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 7) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1b0fd60)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -135,19 +88,7 @@ void hkpMoppCodeGenerator::Destroy_ea1b0fe00(hkpMoppCodeGenerator::Self *self)
 // ----------------------------------------------------------------------------
 void hkpMoppCodeGenerator::Construct(hkpMoppCodeGenerator::Self *self, int a2)
 {
-  uint32_t *address;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20B24E0);
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 6) = 0;
-  *((uint32_t *)self + 7) = 0x80000000;
-  address = _emutls_get_address(g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-  *((uint32_t *)self + 4) = (*(int (**)(uint32_t, int))(**(uint32_t **)(*address + 40) + 8))(
-                            *(uint32_t *)(*address + 40),
-                            a2);
-  *((uint32_t *)self + 2) = a2;
-  *((uint32_t *)self + 3) = 0;
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_1b0fe60)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -156,23 +97,7 @@ void hkpMoppCodeGenerator::Construct(hkpMoppCodeGenerator::Self *self, int a2)
 // ----------------------------------------------------------------------------
 int hkpMoppCodeGenerator::resize(hkpMoppCodeGenerator::Self *self)
 {
-  uint32_t *address;
-  hkString::Self *v3;
-  int result;
-
-  address = _emutls_get_address(g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-  v3 = (hkString::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*address + 40) + 8))(
-                     *(uint32_t *)(*address + 40),
-                     2 * *((uint32_t *)self + 2));
-  hkString::memSet(v3, (char *)&dword_CC + 1, *((uint32_t *)self + 2));
-  hkString::memCpy((hkString::Self *)((char *)v3 + *((uint32_t *)self + 2)), *((void **)self + 4), *((uint32_t *)self + 2));
-  result = (*(int (**)(uint32_t, uint32_t, uint32_t))(**(uint32_t **)(*address + 40) + 12))(
-             *(uint32_t *)(*address + 40),
-             *((uint32_t *)self + 4),
-             *((uint32_t *)self + 2));
-  *((uint32_t *)self + 2) *= 2;
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(v3);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1b0fee0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

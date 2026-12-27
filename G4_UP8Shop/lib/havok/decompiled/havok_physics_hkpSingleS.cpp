@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpSingleS.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1697100(void);
+extern "C" void g4r_1697180(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpSingleShapeContainer::getNumChildShapes  (binary VA: 0x1697020)
 // Original: hkpSingleShapeContainer::getNumChildShapes
@@ -43,29 +47,7 @@ int hkpSingleShapeContainer::getChildShape(int a1)
 // ----------------------------------------------------------------------------
 void hkpSingleShapeContainer::Destroy(hkpSingleShapeContainer::Self *self)
 {
-  int v1;
-  int v2;
-  int32_t v3; // kr00_4
-  int32_t v4;
-  int32_t v5; // ett
-
-  v1 = *((uint32_t *)self + 1);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20994E8);
-  if ( v1 != 0 && *(uint16_t *)(v1 + 6) != 0 )
-  {
-    do
-    {
-      v3 = *(uint32_t *)(v1 + 4);
-      HIWORD(v2) = HIWORD(v3);
-      LOWORD(v2) = 0;
-      v4 = v2 | (uint16_t)(v3 - 1);
-      v5 = v3;
-    }
-    while ( v5 != __sync_val_compare_and_swap((volatile int32_t *)(v1 + 4), v5, v4) );
-    if ( (uint16_t)v4 == 0 )
-      G4_VCALL<void>(v1, 16);
-  }
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20994A8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1697100)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -74,35 +56,7 @@ void hkpSingleShapeContainer::Destroy(hkpSingleShapeContainer::Self *self)
 // ----------------------------------------------------------------------------
 void hkpSingleShapeContainer::Destroy_ea1697180(hkpSingleShapeContainer::Self *self)
 {
-  int v1;
-  int v2;
-  int32_t v3; // kr00_4
-  int32_t v4;
-  int32_t v5; // ett
-  int address;
-
-  v1 = *((uint32_t *)self + 1);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20994E8);
-  if ( v1 != 0 && *(uint16_t *)(v1 + 6) != 0 )
-  {
-    do
-    {
-      v3 = *(uint32_t *)(v1 + 4);
-      HIWORD(v2) = HIWORD(v3);
-      LOWORD(v2) = 0;
-      v4 = v2 | (uint16_t)(v3 - 1);
-      v5 = v3;
-    }
-    while ( v5 != __sync_val_compare_and_swap((volatile int32_t *)(v1 + 4), v5, v4) );
-    if ( (uint16_t)v4 == 0 )
-      G4_VCALL<void>(v1, 16);
-  }
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20994A8);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  (*(void (**)(uint32_t, hkpSingleShapeContainer::Self *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-    *(uint32_t *)(*(uint32_t *)address + 44),
-    self,
-    8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1697180)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

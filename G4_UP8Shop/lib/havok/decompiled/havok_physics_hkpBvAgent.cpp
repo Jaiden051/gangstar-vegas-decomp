@@ -2,6 +2,12 @@
 #include "havok_physics_hkpBvAgent.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1705570(void);
+extern "C" void g4r_1706a50(void);
+extern "C" void g4r_1706ac0(void);
+extern "C" void g4r_1706b40(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1705dd0(void);
 extern "C" void g4r_1706190(void);
 extern "C" void g4r_1706590(void);
@@ -126,31 +132,7 @@ int hkpBvAgent::createZombie(hkpBvAgent::Self *self, uint16_t a2)
 // ----------------------------------------------------------------------------
 int hkpBvAgent::updateShapeCollectionFilter(int a1, int *a2, int a3, int a4, int a5)
 {
-  int v5;
-  int result;
-  int v7;
-  uint32_t v8[6];
-
-  v8[3] = (uint32_t)(uintptr_t)(a2);
-  v8[1] = -1;
-  v5 = *a2;
-  v8[2] = a2[2];
-  v8[0] = *(uint32_t *)(v5 + 16);
-  (*(void (**)(uint32_t, uint32_t *, int, int, int))(**(uint32_t **)(a1 + 12) + 40))(
-    *(uint32_t *)(a1 + 12),
-    v8,
-    a3,
-    a4,
-    a5);
-  result = *(uint32_t *)(a1 + 16);
-  if ( result != 0 )
-  {
-    v7 = *(uint32_t *)(v5 + 24);
-    v8[1] = 0;
-    v8[0] = v7;
-    return G4_VCALL<int>(result, 40, v8, a3, a4, a5);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1705570)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -254,15 +236,7 @@ int hkpBvAgent::Construct(uint32_t *a1, int *a2, int a3, int *a4, int a5)
 // ----------------------------------------------------------------------------
 uint32_t * hkpBvAgent::createBvShapeAgent(int *a1, int a2, int *a3, int a4)
 {
-  int address;
-  uint32_t *v5;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v5 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                   *(uint32_t *)(*(uint32_t *)address + 44),
-                   20);
-  hkpBvAgent::Construct(v5, a1, a2, a3, a4);
-  return v5;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1706a50)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -271,16 +245,7 @@ uint32_t * hkpBvAgent::createBvShapeAgent(int *a1, int a2, int *a3, int a4)
 // ----------------------------------------------------------------------------
 uint32_t * hkpBvAgent::createShapeBvAgent(int a1, int *a2, int *a3, int a4)
 {
-  int address;
-  uint32_t *v5;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v5 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                   *(uint32_t *)(*(uint32_t *)address + 44),
-                   20);
-  hkpBvAgent::Construct(v5, a2, a1, a3, a4);
-  *v5 = ((uint32_t)(uintptr_t)&off_209BDC8);
-  return v5;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1706ac0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -289,20 +254,7 @@ uint32_t * hkpBvAgent::createShapeBvAgent(int a1, int *a2, int *a3, int a4)
 // ----------------------------------------------------------------------------
 int hkpBvAgent::registerAgent(hkpBvAgent::Self *self)
 {
-  uint32_t v2[11];
-
-  v2[0] = (uint32_t)(uintptr_t)(hkpBvAgent::createShapeBvAgent);
-  v2[1] = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpBvAgent_f657f2::staticGetPenetrations);
-  v2[2] = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpBvAgent_f657f2::staticGetClosestPoints);
-  v2[3] = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpBvAgent_f657f2::staticLinearCast);
-  LOWORD(v2[4]) = 257;
-  hkpCollisionDispatcher::registerCollisionAgent((int *)self, (int)(uintptr_t)(v2), -1, 30);
-  v2[0] = (uint32_t)(uintptr_t)(hkpBvAgent::createBvShapeAgent);
-  v2[1] = (uint32_t)(uintptr_t)(hkpBvAgent::staticGetPenetrations);
-  v2[2] = (uint32_t)(uintptr_t)(hkpBvAgent::staticGetClosestPoints);
-  LOWORD(v2[4]) = 256;
-  v2[3] = (uint32_t)(uintptr_t)(hkpBvAgent::staticLinearCast);
-  return hkpCollisionDispatcher::registerCollisionAgent((int *)self, (int)(uintptr_t)(v2), 30, -1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1706b40)((uint32_t)(uintptr_t)self);
 }
 
 

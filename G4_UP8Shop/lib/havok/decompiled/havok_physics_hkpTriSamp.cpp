@@ -2,6 +2,12 @@
 #include "havok_physics_hkpTriSamp.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1ad4060(void);
+extern "C" void g4r_1ad4150(void);
+extern "C" void g4r_1ad43b0(void);
+extern "C" void g4r_1ad4780(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1ad44f0(void);
 
 
@@ -35,21 +41,7 @@ int hkpTriSampledHeightFieldCollection::getFirstKey()
 // ----------------------------------------------------------------------------
 int hkpTriSampledHeightFieldCollection::calcSizeForSpu(int a1, int a2, int a3)
 {
-  int v3;
-
-  v3 = (*(int (**)(uint32_t, int, int))(**(uint32_t **)(a1 + 24) + 72))(*(uint32_t *)(a1 + 24), a2, a3 - 64);
-  if ( v3 > a3 - 64 || v3 < 0 )
-    return -1;
-  if ( *(uint32_t *)(a1 + 24) == a1 + 64 )
-  {
-    *(uint32_t *)(a1 + 28) = 0;
-    return v3 + 64;
-  }
-  else
-  {
-    *(uint32_t *)(a1 + 28) = v3;
-    return 64;
-  }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1ad4060)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -99,41 +91,7 @@ unsigned int hkpTriSampledHeightFieldCollection::getNextKey(hkpTriSampledHeightF
 // ----------------------------------------------------------------------------
 void hkpTriSampledHeightFieldCollection::Destroy(hkpTriSampledHeightFieldCollection::Self *self)
 {
-  int v1;
-  int v2;
-  int32_t v3; // kr00_4
-  int32_t v4;
-  int32_t v5; // ett
-  int v6;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20B1A68);
-  v1 = *((uint32_t *)self + 6);
-  *((uint32_t *)self + 4) = ((uint32_t)(uintptr_t)&off_20B1AD8);
-  if ( *(uint16_t *)(v1 + 6) != 0 )
-  {
-    do
-    {
-      v3 = *(uint32_t *)(v1 + 4);
-      HIWORD(v2) = HIWORD(v3);
-      LOWORD(v2) = 0;
-      v4 = v2 | (uint16_t)(v3 - 1);
-      v5 = v3;
-    }
-    while ( v5 != __sync_val_compare_and_swap((volatile int32_t *)(v1 + 4), v5, v4) );
-    if ( (uint16_t)v4 == 0 )
-      G4_VCALL<void>(v1, 16);
-  }
-  v6 = *((uint32_t *)self + 11);
-  *((uint32_t *)self + 10) = 0;
-  if ( v6 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 9),
-      2 * (v6 & 0x3FFFFFFF));
-  *((uint32_t *)self + 9) = 0;
-  *((uint32_t *)self + 11) = 0x80000000;
-  *((uint32_t *)self + 4) = ((uint32_t)(uintptr_t)&off_20994A8);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1ad4150)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -202,65 +160,7 @@ int hkpTriSampledHeightFieldCollection::getHeightFieldShape(hkpTriSampledHeightF
 // ----------------------------------------------------------------------------
 int hkpTriSampledHeightFieldCollection::getAabb(hkpTriSampledHeightFieldCollection::Self *self, const hkTransformf::Self *a2, float a3, hkAabb::Self *a4)
 {
-  int HeightFieldShape;
-  int result;
-  float v6; // xmm2_4
-  float v7; // xmm5_4
-  float v8; // xmm4_4
-  float v9; // xmm3_4
-  float v10; // xmm0_4
-  float v11; // xmm7_4
-  float v12; // xmm6_4
-  float v13; // xmm1_4
-  float v14; // xmm5_4
-  float v15; // xmm4_4
-  float v16; // xmm3_4
-  float v17; // xmm2_4
-  float v18; // xmm1_4
-  float v19; // xmm6_4
-  float v20; // xmm0_4
-  typedef float _g4_t_v21;
-  typedef float _g4_t_v22;
-  typedef float _g4_t_v23[11];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v21)) > _g4_s0 ? (12u + sizeof(_g4_t_v21)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v22)) > _g4_s1 ? (12u + sizeof(_g4_t_v22)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v23)) > _g4_s2 ? (16u + sizeof(_g4_t_v23)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 12u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 16u);
-
-  v21 = a3 + *((float *)self + 8);
-  HeightFieldShape = hkpTriSampledHeightFieldCollection::getHeightFieldShape(self);
-  result = G4_VCALL<int>(HeightFieldShape, 24, a2, LODWORD(v21), v23);
-  v6 = *((float *)self + 15);
-  v7 = *((float *)self + 12);
-  v8 = *((float *)self + 13);
-  v9 = *((float *)self + 14);
-  v22 = v23[3] + v6;
-  v10 = fminf(v23[0], v23[0] + v7);
-  v11 = fminf(v23[1], v23[1] + v8);
-  v12 = fminf(v23[2], v23[2] + v9);
-  v13 = fmaxf(v23[4], v7 + v23[4]);
-  v14 = v23[5];
-  v15 = v8 + v23[5];
-  v16 = v9 + v23[6];
-  v17 = v6 + v23[7];
-  *(float *)a4 = v10;
-  *((float *)a4 + 2) = v12;
-  *((float *)a4 + 4) = v13;
-  v18 = fmaxf(v23[6], v16);
-  v19 = fminf(v23[3], v22);
-  v20 = fmaxf(v23[7], v17);
-  *((float *)a4 + 1) = v11;
-  *((float *)a4 + 5) = fmaxf(v14, v15);
-  *((float *)a4 + 6) = v18;
-  *((float *)a4 + 3) = v19;
-  *((float *)a4 + 7) = v20;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1ad43b0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3), (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -278,51 +178,7 @@ uint32_t * hkpTriSampledHeightFieldCollection::getChildShape(hkpTriSampledHeight
 // ----------------------------------------------------------------------------
 int hkpTriSampledHeightFieldCollection::initWeldingInfo(hkpTriSampledHeightFieldCollection::Self *a1, int a2)
 {
-  int *v2;
-  int HeightFieldShape;
-  int v4;
-  int result;
-  int v6;
-  int v7;
-  uint32_t v8[7];
-
-  v8[3] = (uint32_t)(uintptr_t)(&a1);
-  v2 = (int *)a1;
-  if ( a2 == 6 )
-  {
-    result = *((uint32_t *)a1 + 11);
-    *((uint32_t *)a1 + 10) = 0;
-    if ( result >= 0 )
-      result = (*(int (**)(uint32_t *, int, int))(hkContainerHeapAllocator::s_alloc + 20))(
-                 (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-                 v2[9],
-                 2 * (result & 0x3FFFFFFF));
-    v2[9] = 0;
-    v2[11] = 0x80000000;
-  }
-  else
-  {
-    HeightFieldShape = hkpTriSampledHeightFieldCollection::getHeightFieldShape(a1);
-    v4 = (*(uint32_t *)(HeightFieldShape + 44) - 1)
-       * (*(uint32_t *)(HeightFieldShape + 40) + *(uint32_t *)(HeightFieldShape + 40) - 2);
-    if ( v4 > (v2[11] & 0x3FFFFFFF) )
-    {
-      hkArrayUtil::reserve((hkArrayUtil::Self *)v8, (hkMemoryAllocator::Self *)&hkContainerHeapAllocator::s_alloc, v2 + 9, v4, 2);
-      v6 = v2[11] & 0x3FFFFFFF;
-      if ( v4 > v6 )
-      {
-        v7 = 2 * v6;
-        if ( v7 < v4 )
-          v7 = v4;
-        hkArrayUtil::reserve((hkArrayUtil::Self *)v8, (hkMemoryAllocator::Self *)&hkContainerHeapAllocator::s_alloc, v2 + 9, v7, 2);
-      }
-    }
-    result = v2[10];
-    if ( v4 - result > 0 )
-      result = (int)(uintptr_t)(memset((void *)(v2[9] + 2 * result), 0, 2 * (v4 - result)));
-    v2[10] = v4;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1ad4780)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

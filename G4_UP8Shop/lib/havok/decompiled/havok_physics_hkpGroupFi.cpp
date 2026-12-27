@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpGroupFi.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16b3af0(void);
+extern "C" void g4r_16b3bb0(void);
+extern "C" void g4r_182c720(void);
+
 
 
 // recovered bodies (sources/Recovered)
@@ -61,45 +66,7 @@ void hkpGroupFilter::Destroy_ea16b3a50(hkpGroupFilter::Self *self)
 // ----------------------------------------------------------------------------
 void hkpGroupFilter::Construct(hkpGroupFilter::Self *self)
 {
-  char *v1;
-  unsigned int v2;
-  char *v3;
-
-  hkpCollisionFilter::Construct(self);
-  v1 = (char *)self + 52;
-  *((uint32_t *)self + 8) = 2;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209A1A8);
-  *((uint32_t *)self + 2) = ((uint32_t)(uintptr_t)&off_209A1E4);
-  *((uint32_t *)self + 3) = ((uint32_t)(uintptr_t)&off_209A1F8);
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(&off_209A214);
-  *((uint32_t *)self + 5) = ((uint32_t)(uintptr_t)&off_209A228);
-  v2 = 128;
-  if ( (((unsigned int)(uintptr_t)(self) + 52) & 1) != 0 )
-  {
-    v1 = (char *)self + 53;
-    *((uint8_t *)self + 52) = -1;
-    LOBYTE(v2) = 127;
-    if ( (((unsigned int)(uintptr_t)(self) + 53) & 2) == 0 )
-      goto LABEL_3;
-  }
-  else if ( ((uint8_t)(uintptr_t)v1 & 2) == 0 )
-  {
-    goto LABEL_3;
-  }
-  *(uint16_t *)v1 = -1;
-  v2 -= 2;
-  v1 += 2;
-LABEL_3:
-  memset(v1, 0xFFu, 4 * (v2 >> 2));
-  v3 = &v1[4 * (v2 >> 2)];
-  if ( (v2 & 2) != 0 )
-  {
-    *(uint16_t *)v3 = -1;
-    v3 += 2;
-  }
-  if ( (v2 & 1) != 0 )
-    *v3 = -1;
-  *((uint32_t *)self + 12) = 0;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16b3af0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -108,14 +75,7 @@ LABEL_3:
 // ----------------------------------------------------------------------------
 hkpGroupFilter::Self * hkpGroupFilter::isCollisionEnabled(hkpGroupFilter::Self *self, unsigned int a2, unsigned int a3, unsigned int a4)
 {
-  hkpGroupFilter::Self *result;
-
-  result = self;
-  if ( ((a4 ^ a3) & 0xFFFF0000) != 0 || (a3 & 0xFFFF0000) == 0 )
-    *(uint8_t *)self = ((1 << ((a4) & 31)) & *(uint32_t *)(a2 + 4 * (a3 & 0x1F) + 52)) != 0;
-  else
-    *(uint8_t *)self = ((a3 >> 5) & 0x1F) != ((a4 >> 10) & 0x1F) && ((a4 >> 5) & 0x1F) != ((a3 >> 10) & 0x1F);
-  return result;
+  return (hkpGroupFilter::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16b3bb0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -243,54 +203,7 @@ hkpGroupFilter::Self * hkpGroupFilter::disableCollisionsUsingBitfield(hkpGroupFi
 // ----------------------------------------------------------------------------
 const hkpConstraintInstance::Self *const * hkpGroupFilterUtil::disableCollisionsBetweenConstraintBodies(hkpGroupFilterUtil::Self *self, const hkpConstraintInstance::Self *const *a2, int a3)
 {
-  const hkpConstraintInstance::Self *const *result;
-  hkpGroupFilterUtil::Self *v4;
-  int v5;
-  unsigned int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  unsigned int v11;
-  int v12;
-  int v13;
-
-  result = a2;
-  if ( (int)(uintptr_t)(a2) > 0 )
-  {
-    v4 = self;
-    v13 = 0;
-    v12 = a3 << 16;
-    do
-    {
-      result = *(const hkpConstraintInstance::Self *const **)(*(uint32_t *)v4 + 20);
-      v5 = *(uint32_t *)(*(uint32_t *)v4 + 24);
-      if ( result != nullptr && *((uint32_t *)result + 4) != 0 && v5 != 0 && *(uint32_t *)(v5 + 16) != 0 )
-      {
-        v6 = *((uint32_t *)result + 11);
-        v11 = *(uint32_t *)(v5 + 44);
-        v10 = (v11 >> 5) & 0x1F;
-        v7 = (v6 >> 10) & 0x1F;
-        v8 = (v6 >> 5) & 0x1F;
-        if ( v8 == 0 )
-          v8 = v13++;
-        if ( v10 == 0 )
-          v10 = v13++;
-        v9 = v8;
-        if ( v7 == 0 )
-        {
-          v7 = v10;
-          v9 = (v11 >> 10) & 0x1F;
-        }
-        *((uint32_t *)result + 11) = v12 | (int)(uintptr_t)(result[11]) & 0x1F | (32 * v8) | (v7 << 10);
-        result = (const hkpConstraintInstance::Self *const *)(32 * v10);
-        *(uint32_t *)(v5 + 44) = v12 | v11 & 0x1F | (32 * v10) | (v9 << 10);
-      }
-      v4 = (hkpGroupFilterUtil::Self *)((char *)v4 + 4);
-    }
-    while ( v4 != (hkpGroupFilterUtil::Self *)((char *)self + 4 * (uint32_t)(uintptr_t)(a2)) );
-  }
-  return result;
+  return (const hkpConstraintInstance::Self *const *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_182c720)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 

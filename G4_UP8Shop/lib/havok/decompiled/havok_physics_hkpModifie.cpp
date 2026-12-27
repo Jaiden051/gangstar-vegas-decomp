@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpModifie.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_17752b0(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpModifierConstraintAtom::staticClass  (binary VA: 0x174af10)
 // Original: hkpModifierConstraintAtom::staticClass
@@ -16,41 +19,7 @@ void * hkpModifierConstraintAtom::staticClass()
 // ----------------------------------------------------------------------------
 int hkpModifierConstraintAtom::addModifierDataToConstraintInfo(uint16_t *a1, uint32_t *a2, uint8_t *a3)
 {
-  int result;
-
-  switch ( *a1 )
-  {
-    case 0x1Eu:
-      *a3 |= 8u;
-      result = 0;
-      break;
-    case 0x1Fu:
-      a2[1] += 80;
-      *a3 |= 1u;
-      result = 0;
-      break;
-    case 0x20u:
-      *a3 |= 0x10u;
-      result = 0;
-      break;
-    case 0x21u:
-      a2[1] += 80;
-      *a3 |= 4u;
-      result = 0;
-      break;
-    case 0x22u:
-      result = hkpIgnoreModifierConstraintAtom::getConstraintInfo(a1, a2);
-      break;
-    case 0x23u:
-      a2[1] += 208;
-      *a3 |= 2u;
-      result = 0;
-      break;
-    default:
-      result = 0;
-      break;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17752b0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

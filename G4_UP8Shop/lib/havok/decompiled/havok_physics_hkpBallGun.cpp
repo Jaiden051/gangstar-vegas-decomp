@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpBallGun.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_183ae00(void);
+
 
 
 // recovered bodies (sources/Recovered)
@@ -22,101 +25,7 @@ void * hkpBallGun::staticClass()
 // ----------------------------------------------------------------------------
 uint32_t * hkpBallGun::reset(hkpBallGun::Self *self, hkpWorld::Self *a2)
 {
-  uint32_t *result;
-  int v4;
-  int v5;
-  int v6;
-  bool v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int32_t v13; // kr00_4
-  int32_t v14;
-  int32_t v15; // ett
-  typedef int _g4_t_v16;
-  typedef hkpBallGun::Self *_g4_t_v17;
-  typedef hkpBallGun::Self *_g4_t_v18;
-  typedef hkpBallGun::Self *_g4_t_v19;
-  typedef uint8_t _g4_t_v20[25];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v16)) > _g4_s0 ? (4u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v17)) > _g4_s1 ? (8u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v18)) > _g4_s2 ? (8u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v19)) > _g4_s3 ? (8u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (15u + sizeof(_g4_t_v20)) > _g4_s4 ? (15u + sizeof(_g4_t_v20)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 4u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 8u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 8u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 15u);
-
-  while ( 1 )
-  {
-    result = *((uint32_t **)self + 20);
-    v4 = result[4];
-    if ( v4 == 0 )
-      break;
-    while ( 1 )
-    {
-      v5 = result[2];
-      v6 = *(uint32_t *)(*result + 4 * v5++);
-      v7 = v5 == result[1];
-      v16 = v6;
-      result[2] = v5;
-      if ( v7 )
-        result[2] = 0;
-      result[4] = v4 - 1;
-      v8 = *((uint32_t *)self + 6) - 1;
-      v9 = 4 * v8;
-      if ( v8 >= 0 )
-      {
-        do
-        {
-          v17 = self;
-          --v8;
-          v10 = *(uint32_t *)(*((uint32_t *)self + 5) + v9);
-          v9 -= 4;
-          G4_VCALL<void>(v10, 24, v16);
-          self = v17;
-        }
-        while ( v8 != -1 );
-      }
-      v11 = v16;
-      if ( *(hkpWorld::Self **)(v16 + 8) == a2 )
-      {
-        v19 = self;
-        hkpWorld::removeEntity((hkpWorld::Self *)v20, a2, (hkpWorld::Self *)v16);
-        self = v19;
-        v11 = v16;
-      }
-      if ( *(uint16_t *)(v11 + 6) == 0 )
-        break;
-      do
-      {
-        v13 = *(uint32_t *)(v16 + 4);
-        HIWORD(v12) = HIWORD(v13);
-        LOWORD(v12) = 0;
-        v14 = v12 | (uint16_t)(v13 - 1);
-        v15 = v13;
-      }
-      while ( v15 != __sync_val_compare_and_swap((volatile int32_t *)(v11 + 4), v15, v14) );
-      if ( (uint16_t)v14 != 0 )
-        break;
-      v18 = self;
-      G4_VCALL<void>(v16, 16);
-      self = v18;
-      result = *((uint32_t **)v18 + 20);
-      v4 = result[4];
-      if ( v4 == 0 )
-        return result;
-    }
-  }
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_183ae00)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

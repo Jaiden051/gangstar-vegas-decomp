@@ -1,57 +1,18 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpCollida.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1696c60(void);
+extern "C" void g4r_1696d70(void);
+extern "C" void g4r_1696e10(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpCollidable::checkPerformance  (binary VA: 0x1696c60)
 // Original: hkpCollidable::checkPerformance
 // ----------------------------------------------------------------------------
 hkpCollidable::Self * hkpCollidable::checkPerformance(hkpCollidable::Self *self, uint32_t *a2)
 {
-  int v2;
-  char v3;
-  char v4; // bp
-  int v6;
-  int v7;
-  int v8;
-
-  v2 = *a2;
-  if ( *a2 != 0 )
-  {
-    v3 = *(uint8_t *)(v2 + 8);
-    if ( v3 != 8
-      || (v7 = (*(int (**)(uint32_t))(*(uint32_t *)v2 + 96))(*a2),
-          v2 = *a2,
-          v4 = 0,
-          v3 = *(uint8_t *)(*a2 + 8),
-          v7 <= 100) )
-    {
-      v4 = 1;
-    }
-    if ( v3 == 27 )
-    {
-      v8 = G4_VCALL<int>(v2 + 16, 8);
-      v2 = *a2;
-      v3 = *(uint8_t *)(*a2 + 8);
-      if ( v8 > 100 )
-        v4 = 0;
-    }
-    if ( v3 == 18 || v3 == 6 )
-    {
-      v6 = G4_VCALL<int>(v2 + 16, 8);
-      v3 = *(uint8_t *)(*a2 + 8);
-      if ( v6 > 100 )
-        v4 = 0;
-    }
-    if ( v3 == 14 )
-      v4 = 0;
-    *(uint8_t *)self = v4;
-    return self;
-  }
-  else
-  {
-    *(uint8_t *)self = 0;
-    return self;
-  }
+  return (hkpCollidable::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1696c60)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 
@@ -78,23 +39,7 @@ struct hkpCollidable::BoundingVolumeData::Self *hkpCollidable::BoundingVolumeDat
 // ----------------------------------------------------------------------------
 int hkpCollidable::BoundingVolumeData::deallocate(hkpCollidable::BoundingVolumeData::Self *self)
 {
-  int address;
-  int result;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  (*(void (**)(uint32_t, uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-    *(uint32_t *)(*(uint32_t *)address + 44),
-    *((uint32_t *)self + 9),
-    32 * *((uint16_t *)self + 17));
-  result = (*(int (**)(uint32_t, uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-             *(uint32_t *)(*(uint32_t *)address + 44),
-             *((uint32_t *)self + 10),
-             (4 * *((uint16_t *)self + 17) + 12) & 0x7FFF0);
-  *((uint32_t *)self + 9) = 0;
-  *((uint32_t *)self + 10) = 0;
-  *((uint16_t *)self + 16) = 0;
-  *((uint16_t *)self + 17) = 0;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1696d70)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -103,20 +48,7 @@ int hkpCollidable::BoundingVolumeData::deallocate(hkpCollidable::BoundingVolumeD
 // ----------------------------------------------------------------------------
 void hkpCollidable::BoundingVolumeData::allocate(hkpCollidable::BoundingVolumeData::Self *self, int a2)
 {
-  int address;
-
-  *((uint16_t *)self + 16) = a2;
-  *((uint16_t *)self + 17) = a2;
-  if ( a2 != 0 )
-  {
-    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    *((uint32_t *)self + 9) = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                              *(uint32_t *)(*(uint32_t *)address + 44),
-                              32 * (uint16_t)a2);
-    *((uint32_t *)self + 10) = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                               *(uint32_t *)(*(uint32_t *)address + 44),
-                               (4 * *((uint16_t *)self + 17) + 12) & 0x7FFF0);
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_1696e10)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

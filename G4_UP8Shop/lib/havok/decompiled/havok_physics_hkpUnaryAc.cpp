@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpUnaryAc.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1747d50(void);
+extern "C" void g4r_1747e50(void);
+
 
 
 // recovered bodies (sources/Recovered)
@@ -61,35 +65,7 @@ int hkpUnaryAction::getEntities(int a1, hkMemoryAllocator::Self *a2)
 // ----------------------------------------------------------------------------
 void hkpUnaryAction::Destroy(hkpUnaryAction::Self *self)
 {
-  int v1;
-  int v2;
-  int32_t v3; // kr00_4
-  int32_t v4;
-  int32_t v5; // ett
-
-  v1 = *((uint32_t *)self + 6);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209F388);
-  if ( v1 != 0 )
-  {
-    if ( *(uint16_t *)(v1 + 6) != 0 )
-    {
-      do
-      {
-        v3 = *(uint32_t *)(v1 + 4);
-        HIWORD(v2) = HIWORD(v3);
-        LOWORD(v2) = 0;
-        v4 = v2 | (uint16_t)(v3 - 1);
-        v5 = v3;
-      }
-      while ( v5 != __sync_val_compare_and_swap((volatile int32_t *)(v1 + 4), v5, v4) );
-      if ( (uint16_t)v4 == 0 )
-        G4_VCALL<void>(v1, 16);
-    }
-    *((uint32_t *)self + 6) = 0;
-  }
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20553A8);
-  hkStringPtr::Destroy((hkpUnaryAction::Self *)((char *)self + 20));
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1747d50)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -115,27 +91,7 @@ void hkpUnaryAction::Destroy_ea1747df0(hkpUnaryAction::Self *self)
 // ----------------------------------------------------------------------------
 void hkpUnaryAction::Construct(hkpUnaryAction::Self *self, hkpEntity::Self *a2, unsigned int a3)
 {
-  int v3;
-  int32_t v4; // kr00_4
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20553A8);
-  *((uint32_t *)self + 4) = a3;
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 3) = 0;
-  hkStringPtr::Construct((hkpUnaryAction::Self *)((char *)self + 20));
-  *((uint32_t *)self + 6) = (uint32_t)(uintptr_t)(a2);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209F388);
-  if ( a2 != nullptr && *((uint16_t *)a2 + 3) != 0 )
-  {
-    do
-    {
-      v4 = *((uint32_t *)a2 + 1);
-      HIWORD(v3) = HIWORD(v4);
-      LOWORD(v3) = 0;
-    }
-    while ( v4 != __sync_val_compare_and_swap((volatile int32_t *)a2 + 1, v4, v3 | (uint16_t)(v4 + 1)) );
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1747e50)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

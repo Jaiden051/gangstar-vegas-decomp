@@ -1,6 +1,15 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpSphereM.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1771980(void);
+extern "C" void g4r_1771ad0(void);
+extern "C" void g4r_1771be0(void);
+extern "C" void g4r_1771cd0(void);
+extern "C" void g4r_1771dc0(void);
+extern "C" void g4r_1771ef0(void);
+extern "C" void g4r_1771f70(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpSphereMotion::staticClass  (binary VA: 0x1767280)
 // Original: hkpSphereMotion::staticClass
@@ -88,40 +97,7 @@ hkMatrix3f::Self * hkpSphereMotion::getInertiaInvWorld(hkpSphereMotion::Self *se
 // ----------------------------------------------------------------------------
 float * hkpSphereMotion::applyPointImpulse(hkpSphereMotion::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3)
 {
-  float *result;
-  float v4; // xmm2_4
-  float v5; // xmm3_4
-  float v6; // xmm1_4
-  float v7; // xmm6_4
-  float v8; // xmm5_4
-  float v9; // xmm0_4
-  float v10; // xmm7_4
-  float v11; // xmm3_4
-  float v12; // xmm7_4
-  float v13; // xmm1_4
-  float v14; // xmm0_4
-
-  result = (float *)self;
-  v4 = *((float *)self + 51);
-  *((float *)self + 52) = (float)(*(float *)a2 * v4) + *((float *)self + 52);
-  *((float *)self + 53) = (float)(*((float *)a2 + 1) * v4) + *((float *)self + 53);
-  *((float *)self + 54) = (float)(*((float *)a2 + 2) * v4) + *((float *)self + 54);
-  *((float *)self + 55) = (float)(*((float *)a2 + 3) * v4) + *((float *)self + 55);
-  v5 = *((float *)a3 + 1) - *((float *)self + 25);
-  v6 = *((float *)a3 + 2) - *((float *)self + 26);
-  v7 = *((float *)a2 + 2);
-  v8 = *((float *)a2 + 1);
-  v9 = *(float *)a3 - *((float *)self + 24);
-  v10 = v5 * v7;
-  v11 = v5 * *(float *)a2;
-  v12 = (float)((float)(v10 - (float)(v6 * v8)) * result[48]) + result[56];
-  v13 = (float)((float)((float)(v6 * *(float *)a2) - (float)(v7 * v9)) * result[49]) + result[57];
-  *((float *)self + 56) = v12;
-  *((float *)self + 57) = v13;
-  v14 = (float)((float)((float)(v9 * v8) - v11) * result[50]) + result[58];
-  *((float *)self + 59) = (float)(v4 * 0.0) + *((float *)self + 59);
-  *((float *)self + 58) = v14;
-  return result;
+  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1771980)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -130,20 +106,7 @@ float * hkpSphereMotion::applyPointImpulse(hkpSphereMotion::Self *self, const hk
 // ----------------------------------------------------------------------------
 hkpSphereMotion::Self * hkpSphereMotion::applyForce(hkpSphereMotion::Self *self, float a2, const hkVector4f::Self *a3)
 {
-  float v4; // xmm4_4
-  float v5; // xmm1_4
-  float v6; // xmm3_4
-  float v7; // xmm0_4
-
-  v4 = *((float *)self + 51);
-  v5 = (float)((float)(*((float *)a3 + 2) * a2) * v4) + *((float *)self + 54);
-  v6 = (float)((float)(a2 * *(float *)a3) * v4) + *((float *)self + 52);
-  v7 = (float)((float)(*((float *)a3 + 3) * a2) * v4) + *((float *)self + 55);
-  *((float *)self + 53) = (float)((float)(*((float *)a3 + 1) * a2) * v4) + *((float *)self + 53);
-  *((float *)self + 54) = v5;
-  *((float *)self + 52) = v6;
-  *((float *)self + 55) = v7;
-  return self;
+  return (hkpSphereMotion::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1771ad0)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2), (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -192,30 +155,7 @@ int hkpSphereMotion::applyTorque(hkpSphereMotion::Self *self, unsigned int a2, _
 // ----------------------------------------------------------------------------
 float * hkpSphereMotion::getProjectedPointVelocity(hkpSphereMotion::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, float *a4, float *a5)
 {
-  float v5; // xmm2_4
-  float v6; // xmm7_4
-  float v7; // xmm6_4
-  float v8; // xmm5_4
-  float v9; // xmm4_4
-  float v10; // xmm0_4
-  float v11; // xmm3_4
-  float v12; // xmm2_4
-
-  v5 = *((float *)a2 + 1) - *((float *)self + 25);
-  v6 = *((float *)a2 + 2) - *((float *)self + 26);
-  v7 = *((float *)a3 + 1);
-  v8 = *((float *)a3 + 2);
-  v9 = *(float *)a2 - *((float *)self + 24);
-  v10 = (float)(v6 * v7) - (float)(v5 * v8);
-  v11 = (float)(v9 * v8) - (float)(v6 * *(float *)a3);
-  v12 = (float)(v5 * *(float *)a3) - (float)(v9 * v7);
-  *a4 = (float)((float)((float)(*((float *)self + 56) * v10) + (float)(*((float *)self + 57) * v11))
-              + (float)(*((float *)self + 58) * v12))
-      + (float)((float)((float)(*(float *)a3 * *((float *)self + 52)) + (float)(v7 * *((float *)self + 53)))
-              + (float)(v8 * *((float *)self + 54)));
-  *a5 = (float)((float)((float)((float)(v10 * v10) + (float)(v11 * v11)) + (float)(v12 * v12)) * *((float *)self + 48))
-      + *((float *)self + 51);
-  return a5;
+  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1771be0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -224,27 +164,7 @@ float * hkpSphereMotion::getProjectedPointVelocity(hkpSphereMotion::Self *self, 
 // ----------------------------------------------------------------------------
 float * hkpSphereMotion::getProjectedPointVelocitySimd(float *a1, float *a2, float *a3, float *a4, float *a5)
 {
-  float v5; // xmm2_4
-  float v6; // xmm7_4
-  float v7; // xmm6_4
-  float v8; // xmm5_4
-  float v9; // xmm4_4
-  float v10; // xmm0_4
-  float v11; // xmm3_4
-  float v12; // xmm2_4
-
-  v5 = a2[1] - a1[25];
-  v6 = a2[2] - a1[26];
-  v7 = a3[1];
-  v8 = a3[2];
-  v9 = *a2 - a1[24];
-  v10 = (float)(v6 * v7) - (float)(v5 * v8);
-  v11 = (float)(v9 * v8) - (float)(v6 * *a3);
-  v12 = (float)(v5 * *a3) - (float)(v9 * v7);
-  *a4 = (float)((float)((float)(a1[56] * v10) + (float)(a1[57] * v11)) + (float)(a1[58] * v12))
-      + (float)((float)((float)(*a3 * a1[52]) + (float)(v7 * a1[53])) + (float)(v8 * a1[54]));
-  *a5 = (float)((float)((float)((float)(v10 * v10) + (float)(v11 * v11)) + (float)(v12 * v12)) * a1[48]) + a1[51];
-  return a5;
+  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1771cd0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -253,31 +173,7 @@ float * hkpSphereMotion::getProjectedPointVelocitySimd(float *a1, float *a2, flo
 // ----------------------------------------------------------------------------
 hkpSphereMotion::Self * hkpSphereMotion::setInertiaLocal(hkpSphereMotion::Self *self, const hkMatrix3f::Self *a2)
 {
-  float v2; // xmm1_4
-  hkpSphereMotion::Self *result;
-  __m128i v4;
-  int v5;
-  int v6;
-  float v7; // xmm2_4
-
-  v2 = 0.0;
-  result = self;
-g4_m128_raw(v4) = *(unsigned int *)a2;
-  *(float *)g4_m128_ptr<int32_t>(v4) = fmaxf(fmaxf(*(float *)g4_m128_ptr<int32_t>(v4), *((float *)a2 + 5)), *((float *)a2 + 10));
-  if ( *(float *)g4_m128_ptr<int32_t>(v4) != 0.0 )
-  {
-    v5 = _mm_cvtsi128_si32(v4);
-    v6 = (2130706432 - v5) & ((v5 ^ (v5 + 2139095040)) >> 31);
-    v7 = (float)(2.0
-               - (float)(*(float *)g4_m128_ptr<int32_t>(v4)
-                       * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v4) * *(float *)&v6)) * *(float *)&v6)))
-       * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v4) * *(float *)&v6)) * *(float *)&v6);
-    v2 = (float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v4) * v7)) * v7;
-  }
-  *((float *)self + 48) = v2;
-  *((float *)self + 49) = v2;
-  *((float *)self + 50) = v2;
-  return result;
+  return (hkpSphereMotion::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1771dc0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -312,11 +208,7 @@ void hkpSphereMotion::Destroy_ea1771e90(hkpSphereMotion::Self *self)
 // ----------------------------------------------------------------------------
 hkpSphereMotion::Self * hkpSphereMotion::applyAngularImpulse(hkpSphereMotion::Self *self, const hkVector4f::Self *a2)
 {
-  *((float *)self + 56) = (float)(*((float *)self + 48) * *(float *)a2) + *((float *)self + 56);
-  *((float *)self + 57) = (float)(*((float *)self + 49) * *((float *)a2 + 1)) + *((float *)self + 57);
-  *((float *)self + 58) = (float)(*((float *)self + 50) * *((float *)a2 + 2)) + *((float *)self + 58);
-  *((float *)self + 59) = (float)(*((float *)self + 51) * *((float *)a2 + 3)) + *((float *)self + 59);
-  return self;
+  return (hkpSphereMotion::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1771ef0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -325,34 +217,7 @@ hkpSphereMotion::Self * hkpSphereMotion::applyAngularImpulse(hkpSphereMotion::Se
 // ----------------------------------------------------------------------------
 hkMatrix3f::Self * hkpSphereMotion::getInertiaLocal(hkpSphereMotion::Self *self, hkMatrix3f::Self *a2)
 {
-  __m128i v3;
-  int v4;
-  int v5;
-  float v6; // xmm1_4
-  float v7; // xmm3_4
-
-g4_m128_raw(v3) = 0x34000000u;
-  *(float *)g4_m128_ptr<int32_t>(v3) = fmaxf(0.00000011920929f, *((float *)self + 48));
-  *((uint32_t *)a2 + 1) = 0;
-  *((uint32_t *)a2 + 2) = 0;
-  *((uint32_t *)a2 + 3) = 0;
-  *((uint32_t *)a2 + 4) = 0;
-  *((uint32_t *)a2 + 6) = 0;
-  *((uint32_t *)a2 + 7) = 0;
-  *((uint32_t *)a2 + 8) = 0;
-  *((uint32_t *)a2 + 9) = 0;
-  v4 = _mm_cvtsi128_si32(v3);
-  *((uint32_t *)a2 + 11) = 0;
-  v5 = (2130706432 - v4) & ((v4 ^ (v4 + 2139095040)) >> 31);
-  v6 = (float)(2.0
-             - (float)(*(float *)g4_m128_ptr<int32_t>(v3)
-                     * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v3) * *(float *)&v5)) * *(float *)&v5)))
-     * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v3) * *(float *)&v5)) * *(float *)&v5);
-  v7 = 2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v3) * v6);
-  *(float *)a2 = v7 * v6;
-  *((float *)a2 + 5) = v7 * v6;
-  *((float *)a2 + 10) = v7 * v6;
-  return a2;
+  return (hkMatrix3f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1771f70)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 

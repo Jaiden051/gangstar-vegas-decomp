@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpMoppAge.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16c8cb0(void);
+extern "C" void g4r_16c8e00(void);
+extern "C" void g4r_16c8fa0(void);
+extern "C" void g4r_16c9050(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_16c88f0(void);
@@ -22,19 +28,7 @@ int hkpMoppAgent::staticLinearCast(const hkTransformf::Self **a1, const hkTransf
 // ----------------------------------------------------------------------------
 void hkpMoppAgent::Destroy(hkpMoppAgent::Self *self)
 {
-  int v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209C148);
-  v1 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 3),
-      12 * v1);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16c8cb0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -43,26 +37,7 @@ void hkpMoppAgent::Destroy(hkpMoppAgent::Self *self)
 // ----------------------------------------------------------------------------
 void hkpMoppAgent::Destroy_ea16c8e00(hkpMoppAgent::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209C148);
-  v1 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 3),
-      12 * v1);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v2 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v3 = 64;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v3 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v2, 12, self, v3);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16c8e00)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -81,28 +56,7 @@ void hkpMoppAgent::Construct(hkpMoppAgent::Self *self, hkpContactMgr::Self *a2)
 // ----------------------------------------------------------------------------
 hkpMoppAgent::Self * hkpMoppAgent::createBvBvAgent(int a1, int a2, int a3, hkpContactMgr::Self *a4)
 {
-  int v4;
-  hkpMoppAgent::Self *v5;
-  int address;
-
-  if ( *(uint32_t *)(*(uint32_t *)(*(uint32_t *)a1 + 20) + 36) < *(uint32_t *)(*(uint32_t *)(*(uint32_t *)a2 + 20) + 36) )
-  {
-    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    v5 = (hkpMoppAgent::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                           *(uint32_t *)(*(uint32_t *)address + 44),
-                           64);
-    hkpMoppAgent::Construct(v5, a4);
-  }
-  else
-  {
-    v4 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    v5 = (hkpMoppAgent::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v4 + 44) + 8))(
-                           *(uint32_t *)(*(uint32_t *)v4 + 44),
-                           64);
-    hkpMoppAgent::Construct(v5, a4);
-    *(uint32_t *)v5 = ((uint32_t)(uintptr_t)&off_209AA88);
-  }
-  return v5;
+  return (hkpMoppAgent::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16c8fa0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -111,26 +65,7 @@ hkpMoppAgent::Self * hkpMoppAgent::createBvBvAgent(int a1, int a2, int a3, hkpCo
 // ----------------------------------------------------------------------------
 int hkpMoppAgent::registerAgent(hkpMoppAgent::Self *self)
 {
-  uint32_t v2[11];
-
-  v2[0] = (uint32_t)(uintptr_t)(hkpBvTreeAgent::createBvTreeShapeAgent);
-  v2[1] = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpMoppAgent_39c288::staticGetPenetrations);
-  v2[2] = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpMoppAgent_39c288::staticGetClosestPoints);
-  v2[3] = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpMoppAgent_39c288::staticLinearCast);
-  LOWORD(v2[4]) = 1;
-  hkpCollisionDispatcher::registerCollisionAgent((int *)self, (int)(uintptr_t)(v2), 9, -1);
-  v2[1] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int))hkpBvTreeAgent::staticGetPenetrations));
-  v2[2] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int))hkpBvTreeAgent::staticGetClosestPoints));
-  v2[0] = (uint32_t)(uintptr_t)(hkpBvTreeAgent::createShapeBvAgent);
-  v2[3] = (uint32_t)(uintptr_t)(hkpMoppAgent::staticLinearCast);
-  LOWORD(v2[4]) = 0;
-  hkpCollisionDispatcher::registerCollisionAgent((int *)self, (int)(uintptr_t)(v2), -1, 9);
-  v2[1] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int))hkpBvTreeAgent::staticGetPenetrations));
-  v2[2] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int))hkpBvTreeAgent::staticGetClosestPoints));
-  LOWORD(v2[4]) = 256;
-  v2[0] = (uint32_t)(uintptr_t)(hkpMoppAgent::createBvBvAgent);
-  v2[3] = (uint32_t)(uintptr_t)(hkpMoppAgent::staticLinearCast);
-  return hkpCollisionDispatcher::registerCollisionAgent((int *)self, (int)(uintptr_t)(v2), 9, 9);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_16c9050)((uint32_t)(uintptr_t)self);
 }
 
 

@@ -1,6 +1,15 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_geomproc.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1625fd0(void);
+extern "C" void g4r_16261d0(void);
+extern "C" void g4r_1626270(void);
+extern "C" void g4r_1626470(void);
+extern "C" void g4r_1626f70(void);
+extern "C" void g4r_16270c0(void);
+extern "C" void g4r_16271d0(void);
+
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1650630(void);
@@ -897,15 +906,7 @@ int32_t * hkgpConvexHull::resetUidGenerator()
 // ----------------------------------------------------------------------------
 int hkgpConvexHull::build(hkgpConvexHull::Self *self, const hkVector4f::Self *a2, int a3, const hkgpConvexHull::BuildConfig::Self *a4)
 {
-  int v4;
-
-  v4 = *((uint32_t *)self + 2);
-  *(uint32_t *)v4 = *(uint32_t *)a4;
-  *(uint32_t *)(v4 + 4) = *((uint32_t *)a4 + 1);
-  *(uint32_t *)(v4 + 8) = *((uint32_t *)a4 + 2);
-  *(uint16_t *)(v4 + 12) = *((uint16_t *)a4 + 6);
-  *(uint8_t *)(v4 + 14) = *((uint8_t *)a4 + 14);
-  return hkgpConvexHullImpl::build(*((hkgpConvexHullImpl::Self **)self + 2), a2, a3, false, nullptr);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1625fd0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1026,21 +1027,7 @@ LABEL_6:
 // ----------------------------------------------------------------------------
 int hkgpConvexHull::buildPlanar(hkgpConvexHull::Self *self, const hkVector4f::Self *a2, int a3, const hkVector4f::Self *a4, const hkgpConvexHull::BuildConfig::Self *a5)
 {
-  int v5;
-  uint32_t *v6;
-
-  v5 = *((uint32_t *)self + 2);
-  *(uint32_t *)v5 = *(uint32_t *)a5;
-  *(uint32_t *)(v5 + 4) = *((uint32_t *)a5 + 1);
-  *(uint32_t *)(v5 + 8) = *((uint32_t *)a5 + 2);
-  *(uint16_t *)(v5 + 12) = *((uint16_t *)a5 + 6);
-  *(uint8_t *)(v5 + 14) = *((uint8_t *)a5 + 14);
-  v6 = *((uint32_t **)self + 2);
-  v6[52] = *(uint32_t *)a4;
-  v6[53] = *((uint32_t *)a4 + 1);
-  v6[54] = *((uint32_t *)a4 + 2);
-  v6[55] = *((uint32_t *)a4 + 3);
-  return hkgpConvexHullImpl::build(*((hkgpConvexHullImpl::Self **)self + 2), a2, a3, true, nullptr);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16261d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1049,114 +1036,7 @@ int hkgpConvexHull::buildPlanar(hkgpConvexHull::Self *self, const hkVector4f::Se
 // ----------------------------------------------------------------------------
 int hkgpConvexHull::buildPlanar(hkgpConvexHull::Self *a1, int a2, const hkVector4f::Self *a3, const hkgpConvexHull::BuildConfig::Self *a4)
 {
-  int v4;
-  int v5;
-  const hkVector4f::Self *v6;
-  const hkVector4f::Self *v7;
-  int result;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  uint32_t *v13;
-  typedef int _g4_t_v14;
-  typedef hkgpConvexHull::BuildConfig::Self *_g4_t_v15;
-  typedef hkVector4f::Self *_g4_t_v16;
-  typedef hkgpConvexHull::Self *_g4_t_v17;
-  typedef hkgpConvexHull::Self *_g4_t_v18;
-  typedef uint8_t _g4_t_v19[4];
-  typedef const hkVector4f::Self *_g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef hkgpConvexHull::Self **_g4_t_v23;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v14)) > _g4_s0 ? (0u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v15)) > _g4_s1 ? (4u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v16)) > _g4_s2 ? (8u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v17)) > _g4_s3 ? (12u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v18)) > _g4_s4 ? (12u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (16u + sizeof(_g4_t_v19)) > _g4_s5 ? (16u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (20u + sizeof(_g4_t_v20)) > _g4_s6 ? (20u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (24u + sizeof(_g4_t_v21)) > _g4_s7 ? (24u + sizeof(_g4_t_v21)) : _g4_s7,
-    _g4_s9 = (28u + sizeof(_g4_t_v22)) > _g4_s8 ? (28u + sizeof(_g4_t_v22)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v23)) > _g4_s9 ? (44u + sizeof(_g4_t_v23)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 4u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 12u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 20u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 24u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 28u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 44u);
-
-  v23 = &a1;
-  v4 = a2;
-  v17 = a1;
-  v16 = (hkVector4f::Self *)(a3);
-  v15 = (hkgpConvexHull::BuildConfig::Self *)(a4);
-  if ( *(uint32_t *)(a2 + 8) == 16 )
-    return hkgpConvexHull::buildPlanar(a1, *(const hkVector4f::Self **)a2, *(uint32_t *)(a2 + 4), a3, a4);
-  v5 = *(uint32_t *)(a2 + 4);
-  v6 = *(const hkVector4f::Self **)a2;
-  v20 = nullptr;
-  v21 = 0;
-  v22 = 0x80000000;
-  if ( v5 <= 0 )
-  {
-    v21 = v5;
-    goto LABEL_4;
-  }
-  v14 = v5;
-  hkArrayUtil::reserve(
-    (hkArrayUtil::Self *)v19,
-    (hkMemoryAllocator::Self *)&hkContainerHeapAllocator::s_alloc,
-    (int *)&v20,
-    v5,
-    16);
-  v9 = *(uint32_t *)(v4 + 4);
-  v5 = v14;
-  v21 = v14;
-  if ( v9 > 0 )
-  {
-    v10 = (int)(uintptr_t)(v20);
-    v11 = 0;
-    do
-    {
-      v12 = 16 * v11++;
-      v13 = (uint32_t *)(v12 + v10);
-      *v13 = *(uint32_t *)v6;
-      v13[1] = *((uint32_t *)v6 + 1);
-      v13[2] = *((uint32_t *)v6 + 2);
-      v10 = (int)(uintptr_t)(v20);
-      *(uint32_t *)((char *)v20 + v12 + 12) = 0;
-      v6 = (const hkVector4f::Self *)((char *)v6 + *(uint32_t *)(v4 + 8));
-    }
-    while ( (int32_t)*(uint32_t *)(v4 + 4) > v11 );
-    v5 = v21;
-LABEL_4:
-    v7 = nullptr;
-    if ( v5 == 0 )
-      goto LABEL_6;
-  }
-  v7 = v20;
-LABEL_6:
-  result = hkgpConvexHull::buildPlanar(v17, v7, v5, v16, v15);
-  v21 = 0;
-  if ( v22 >= 0 )
-  {
-    v18 = (hkgpConvexHull::Self *)result;
-    (*(void (**)(uint32_t *, const hkVector4f::Self *, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      v20,
-      16 * v22);
-    return (int)(uintptr_t)(v18);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1626270)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1202,52 +1082,7 @@ int hkgpConvexHull::hasValidMassProperties(hkgpConvexHull::Self *self, int a2)
 // ----------------------------------------------------------------------------
 hkgpConvexHull::Self * hkgpConvexHull::isVertexUsed(hkgpConvexHull::Self *self, const hkVector4f::Self **a2, bool *a3)
 {
-  const hkVector4f::Self **v3;
-  hkgpConvexHull::Self *v4;
-  uint32_t *v5;
-  typedef uint8_t _g4_t_v7[16];
-  typedef uint8_t _g4_t_v8[32];
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef hkgpConvexHull::Self **_g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v8)) > _g4_s1 ? (20u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (52u + sizeof(_g4_t_v9)) > _g4_s2 ? (52u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (56u + sizeof(_g4_t_v10)) > _g4_s3 ? (56u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (92u + sizeof(_g4_t_v11)) > _g4_s4 ? (92u + sizeof(_g4_t_v11)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 20u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 52u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 56u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 92u);
-
-  v11 = &self;
-  v3 = a2;
-  v4 = self;
-  v7[0] = 0;
-  hkgpConvexHullImpl::transformChecked((hkgpConvexHullImpl::Self *)v8, a2[2], a3, v7);
-  v5 = *((uint32_t **)v3[2] + 8);
-  if ( v5 != nullptr )
-  {
-    while ( v9 != v5[8] || v10 != v5[9] )
-    {
-      v5 = (uint32_t *)*v5;
-      if ( v5 == nullptr )
-        goto LABEL_7;
-    }
-    *(uint8_t *)v4 = 1;
-    return v4;
-  }
-  else
-  {
-LABEL_7:
-    *(uint8_t *)v4 = 0;
-    return v4;
-  }
+  return (hkgpConvexHull::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1626470)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1716,89 +1551,7 @@ unsigned int hkgpConvexHull::getNeighbour(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int hkgpConvexHull::getSupportingVertex(hkgpConvexHull::Self *self, const hkVector4f::Self *a2, hkVector4f::Self *a3)
 {
-  hkVector4f::Self *v3;
-  uint32_t *v4;
-  int v5;
-  uint32_t *v6;
-  int v8;
-  int v9;
-  uint32_t *i;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef const hkVector4f::Self *_g4_t_v13;
-  typedef uint8_t _g4_t_v14[4];
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef hkgpConvexHull::Self **_g4_t_v18;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v11)) > _g4_s0 ? (0u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v12)) > _g4_s1 ? (4u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v13)) > _g4_s2 ? (12u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v14)) > _g4_s3 ? (16u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v15)) > _g4_s4 ? (20u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v16)) > _g4_s5 ? (24u + sizeof(_g4_t_v16)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v17)) > _g4_s6 ? (28u + sizeof(_g4_t_v17)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v18)) > _g4_s7 ? (44u + sizeof(_g4_t_v18)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 0u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 4u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 16u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 20u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 28u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 44u);
-
-  v18 = &self;
-  v13 = a2;
-  v3 = a3;
-  v4 = *((uint32_t **)self + 2);
-  v5 = v4[22];
-  if ( v5 != 0 )
-  {
-    v6 = v4 + 21;
-  }
-  else
-  {
-    v8 = v4[9];
-    v15 = 0;
-    v16 = 0;
-    v17 = 0x80000000;
-    if ( v8 > 0 )
-    {
-      v11 = v8;
-      hkArrayUtil::reserve((hkArrayUtil::Self *)v14, (hkMemoryAllocator::Self *)&hkContainerHeapAllocator::s_alloc, &v15, v8, 16);
-      v5 = v16;
-      v12 = v15;
-      v8 = v11;
-    }
-    else
-    {
-      v12 = 0;
-    }
-    v9 = v12;
-    v16 = v8 + v5;
-    for ( i = (uint32_t *)v4[8]; i != nullptr; i = (uint32_t *)*i )
-    {
-      v9 += 16;
-      *(uint32_t *)(v9 - 16) = i[4];
-      *(uint32_t *)(v9 - 12) = i[5];
-      *(uint32_t *)(v9 - 8) = i[6];
-      *(uint32_t *)(v9 - 4) = i[7];
-    }
-    v6 = v4 + 21;
-    hkGeometryProcessing::buildTransposedArray(&v15, v6);
-    v16 = 0;
-    if ( v17 >= 0 )
-      (*(void (**)(uint32_t *, int, int))(hkContainerHeapAllocator::s_alloc + 20))(
-        (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-        v15,
-        16 * v17);
-  }
-  return hkGeometryProcessing::getSupportingVertex(v6, v13, v3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1626f70)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1807,25 +1560,7 @@ int hkgpConvexHull::getSupportingVertex(hkgpConvexHull::Self *self, const hkVect
 // ----------------------------------------------------------------------------
 hkgpConvexHull::Self * hkgpConvexHull::getMinimumDistanceFromPlane(hkgpConvexHull::Self *self, const hkVector4f::Self *a2, __m128 *a3)
 {
-  typedef g4_int128_t _g4_t_v4;
-  typedef __m128 _g4_t_v5[2];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v5)) > _g4_s1 ? (16u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 16u);
-
-  v4 = 0;
-  v5[0] = _mm_xor_ps(*a3, G4_BITCAST<__m128>(xmmword_1C7C2A0));
-  hkgpConvexHull::getSupportingVertex((hkgpConvexHull::Self *)(a2), (const hkVector4f::Self *)v5, (hkVector4f::Self *)&v4);
-  *(float *)self = (float)((float)((float)(g4_m128_lane<float>(*(a3), 0) * *(float *)&v4)
-                                 + (float)(g4_m128_lane<float>(*(a3), 1) * *((float *)&v4 + 1)))
-                         + (float)(g4_m128_lane<float>(*(a3), 2) * *((float *)&v4 + 2)))
-                 +g4_m128_lane<float>(*(a3), 3);
-  return self;
+  return (hkgpConvexHull::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16270c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1843,41 +1578,7 @@ hkgpConvexHull::Self * hkgpConvexHull::getMaximumDistanceFromPlane(hkgpConvexHul
 // ----------------------------------------------------------------------------
 float * hkgpConvexHull::getWidth(hkgpConvexHull::Self *self, const hkVector4f::Self *a2, int32_t *a3)
 {
-  float *v3;
-  int32_t v4;
-  typedef hkVector4f::Self *_g4_t_v6;
-  typedef float _g4_t_v7;
-  typedef float _g4_t_v8;
-  typedef __m128 _g4_t_v9;
-  typedef hkgpConvexHull::Self **_g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v6)) > _g4_s0 ? (4u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v7)) > _g4_s1 ? (8u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v8)) > _g4_s2 ? (12u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v9)) > _g4_s3 ? (16u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v10)) > _g4_s4 ? (40u + sizeof(_g4_t_v10)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 40u);
-
-  v10 = &self;
-  v3 = (float *)self;
-  v6 = (hkVector4f::Self *)(a2);
-g4_m128_lane<int32_t>(v9, 3) = 0;
-g4_m128_lane<int32_t>(v9, 0) = *a3;
-  v4 = a3[1];
-g4_m128_lane<int32_t>(v9, 2) = a3[2];
-g4_m128_lane<int32_t>(v9, 1) = v4;
-  hkgpConvexHull::getMinimumDistanceFromPlane((hkgpConvexHull::Self *)&v8, a2, &v9);
-  v7 = v8;
-  hkgpConvexHull::getMaximumDistanceFromPlane((hkgpConvexHull::Self *)&v8, v6,g4_m128_ptr<float>(v9));
-  *v3 = v8 - v7;
-  return v3;
+  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16271d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

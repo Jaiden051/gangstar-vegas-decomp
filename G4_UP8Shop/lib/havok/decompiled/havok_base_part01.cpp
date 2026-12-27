@@ -1,6 +1,31 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_base_part01.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1545f50(void);
+extern "C" void g4r_15478d0(void);
+extern "C" void g4r_1547bc0(void);
+extern "C" void g4r_1547cc0(void);
+extern "C" void g4r_1547dd0(void);
+extern "C" void g4r_1547f30(void);
+extern "C" void g4r_1548110(void);
+extern "C" void g4r_1548640(void);
+extern "C" void g4r_1548c70(void);
+extern "C" void g4r_1549220(void);
+extern "C" void g4r_15493d0(void);
+extern "C" void g4r_1550360(void);
+extern "C" void g4r_1550430(void);
+extern "C" void g4r_1554cc0(void);
+extern "C" void g4r_1554e90(void);
+extern "C" void g4r_1555060(void);
+extern "C" void g4r_1555560(void);
+extern "C" void g4r_1555610(void);
+extern "C" void g4r_15556d0(void);
+extern "C" void g4r_1555f50(void);
+extern "C" void g4r_1556190(void);
+extern "C" void g4r_1556310(void);
+extern "C" void g4r_15565e0(void);
+
 
 
 
@@ -206,67 +231,7 @@ void * hkMonitorStreamStringMap::staticClass()
 // ----------------------------------------------------------------------------
 hkArrayUtil::Self * hkArrayUtil::reserve(hkArrayUtil::Self *self, hkMemoryAllocator::Self *a2, int *a3, int a4, int a5)
 {
-  int v6;
-  int v7;
-  int v8;
-  void *v10;
-  int v18;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef uint32_t _g4_t_v17[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v11)) > _g4_s0 ? (8u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v12)) > _g4_s1 ? (12u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v13)) > _g4_s2 ? (16u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v14)) > _g4_s3 ? (20u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v15)) > _g4_s4 ? (24u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v16)) > _g4_s5 ? (28u + sizeof(_g4_t_v16)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v17)) > _g4_s6 ? (32u + sizeof(_g4_t_v17)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 20u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 24u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 28u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 32u);
-
-  v17[0] = a5 * a4;
-  v6 = a3[2];
-  if ( v6 < 0 )
-  {
-    v10 = (void *)G4_VCALL<int>(a2, 16, v17, v11, v12, v13, v14, v15, v16);
-    if ( v10 == nullptr )
-    {
-      *a3 = 0;
-      v8 = 1;
-      v7 = 0;
-      goto LABEL_4;
-    }
-    v18 = (int)(uintptr_t)(v10);
-    memcpy(v10, (const void *)*a3, a3[1] * a5);
-    *a3 = v18;
-    goto LABEL_3;
-  }
-  v7 = G4_VCALL<int>(a2, 24, *a3, a5 * (v6 & 0x3FFFFFFF), v17, v13, v14, v15, v16);
-  *a3 = v7;
-  v8 = 1;
-  if ( v7 != 0 )
-  {
-LABEL_3:
-    v7 = (int)v17[0] / a5;
-    v8 = 0;
-  }
-LABEL_4:
-  a3[2] = v7;
-  *(uint32_t *)self = v8;
-  return self;
+  return (hkArrayUtil::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1545f50)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -812,84 +777,7 @@ void hkMemoryAllocator::ExtendedInterface::Destroy_ea15478a0(hkMemoryAllocator::
 // ----------------------------------------------------------------------------
 int hkFreeListAllocator::garbageCollect(hkFreeListAllocator::Self *self)
 {
-  pthread_mutex_t *mutex;
-  int v2;
-  int v3;
-  hkFreeListAllocator::Self *v4;
-  int v5;
-  char i; // bp
-  hkFreeList::Self *v7;
-  bool v8;
-  char v9;
-  int v10;
-  int result;
-  char v12;
-  int v13;
-  hkFreeListAllocator::Self *v14;
-
-  mutex = (pthread_mutex_t *)((char *)self + 8);
-  v2 = *((uint32_t *)self + 3);
-  if ( v2 != 0 )
-  {
-    while ( pthread_mutex_trylock((pthread_mutex_t *)((char *)self + 8)) != 0 )
-    {
-      if ( --v2 == 0 )
-      {
-        mutex = (pthread_mutex_t *)((char *)self + 8);
-        goto LABEL_21;
-      }
-    }
-  }
-  else
-  {
-LABEL_21:
-    if ( pthread_mutex_lock(mutex) != 0 )
-    {
-      printf("%s:%d:%s\n", "../../Common/Base/Thread/Thread/Posix/hkPthreadUtil.h", 59, "lockMutexWithSpinCount");
-      perror("pthread_mutex_lock(&mutex)");
-      __builtin_debugtrap();
-    }
-  }
-  v3 = *((uint32_t *)self + 105);
-  v4 = self;
-  v12 = 0;
-  v5 = 0;
-  for ( i = 0; ; i = 0 )
-  {
-    while ( v5 < v3 )
-    {
-      v7 = *((hkFreeList::Self **)v4 + v5 + 64);
-      v14 = v4;
-      v13 = *((uint32_t *)v7 + 13);
-      v8 = (int)hkFreeList::findGarbage(v7) < 0;
-      v9 = v12;
-      if ( v8 )
-        v9 = 1;
-      v12 = v9;
-      if ( *((uint32_t *)v7 + 4) != 0 )
-        i = 1;
-      ++v5;
-      hkFreeList::freeAllFreeBlocks(v7);
-      v4 = v14;
-      *((uint32_t *)v14 + 4) += *((uint32_t *)v7 + 1) * (*((uint32_t *)v7 + 13) - v13);
-      v3 = *((uint32_t *)v14 + 105);
-    }
-    if ( i == 0 || v12 == 0 )
-      break;
-    v12 = 1;
-    v5 = 0;
-  }
-  v10 = *((uint32_t *)v4 + 7);
-  if ( v10 != 0 )
-    G4_VCALL<void>(v10, 8);
-  result = pthread_mutex_unlock((pthread_mutex_t *)((char *)self + 8));
-  if ( result != 0 )
-  {
-    printf("%s:%d:%s\n", "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl", 38, "leave");
-    perror("pthread_mutex_unlock(&m_mutex)");
-    __builtin_debugtrap();
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_15478d0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -946,39 +834,7 @@ bool hkFreeListAllocator::canAllocTotal(hkFreeListAllocator::Self *self, int a2)
 // ----------------------------------------------------------------------------
 int hkFreeListAllocator::setScrubValues(hkFreeListAllocator::Self *self, unsigned int a2)
 {
-  pthread_mutex_t *mutex;
-  int v3;
-  int result;
-
-  mutex = (pthread_mutex_t *)((char *)self + 8);
-  v3 = *((uint32_t *)self + 3);
-  if ( v3 != 0 )
-  {
-    while ( pthread_mutex_trylock(mutex) != 0 )
-    {
-      if ( --v3 == 0 )
-        goto LABEL_8;
-    }
-  }
-  else
-  {
-LABEL_8:
-    if ( pthread_mutex_lock(mutex) != 0 )
-    {
-      printf("%s:%d:%s\n", "../../Common/Base/Thread/Thread/Posix/hkPthreadUtil.h", 59, "lockMutexWithSpinCount");
-      perror("pthread_mutex_lock(&mutex)");
-      __builtin_debugtrap();
-    }
-  }
-  hkFreeListAllocator::s_fillReturnedToUser = a2;
-  result = pthread_mutex_unlock(mutex);
-  if ( result != 0 )
-  {
-    printf("%s:%d:%s\n", "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl", 38, "leave");
-    perror("pthread_mutex_unlock(&m_mutex)");
-    __builtin_debugtrap();
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1547bc0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -987,38 +843,7 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 hkFreeListAllocator::Self * hkFreeListAllocator::setMemorySoftLimit(hkFreeListAllocator::Self *self, unsigned int a2, int a3)
 {
-  pthread_mutex_t *mutex;
-  int v4;
-
-  mutex = (pthread_mutex_t *)(a2 + 8);
-  v4 = *(uint32_t *)(a2 + 12);
-  if ( v4 != 0 )
-  {
-    while ( pthread_mutex_trylock(mutex) != 0 )
-    {
-      if ( --v4 == 0 )
-        goto LABEL_8;
-    }
-  }
-  else
-  {
-LABEL_8:
-    if ( pthread_mutex_lock(mutex) != 0 )
-    {
-      printf("%s:%d:%s\n", "../../Common/Base/Thread/Thread/Posix/hkPthreadUtil.h", 59, "lockMutexWithSpinCount");
-      perror("pthread_mutex_lock(&mutex)");
-      __builtin_debugtrap();
-    }
-  }
-  *(uint32_t *)(a2 + 2728) = a3;
-  *(uint32_t *)self = 0;
-  if ( pthread_mutex_unlock(mutex) != 0 )
-  {
-    printf("%s:%d:%s\n", "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl", 38, "leave");
-    perror("pthread_mutex_unlock(&m_mutex)");
-    __builtin_debugtrap();
-  }
-  return self;
+  return (hkFreeListAllocator::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1547cc0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1027,53 +852,7 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 void hkFreeListAllocator::blockFree(hkFreeListAllocator::Self *self, uint32_t *a2, int a3)
 {
-  int v3;
-  uint32_t *v4;
-  int v5;
-  int v6;
-
-  if ( a2 != nullptr )
-  {
-    v3 = *((uint32_t *)self + 3);
-    if ( v3 != 0 )
-    {
-      while ( pthread_mutex_trylock((pthread_mutex_t *)((char *)self + 8)) != 0 )
-      {
-        if ( --v3 == 0 )
-          goto LABEL_11;
-      }
-    }
-    else
-    {
-LABEL_11:
-      if ( pthread_mutex_lock((pthread_mutex_t *)((char *)self + 8)) != 0 )
-      {
-        printf("%s:%d:%s\n", "../../Common/Base/Thread/Thread/Posix/hkPthreadUtil.h", 59, "lockMutexWithSpinCount");
-        perror("pthread_mutex_lock(&mutex)");
-        __builtin_debugtrap();
-      }
-    }
-    if ( a3 > 640 )
-    {
-      (*(void (**)(uint32_t, uint32_t *, int))(**((uint32_t **)self + 6) + 12))(*((uint32_t *)self + 6), a2, a3);
-    }
-    else
-    {
-      v4 = *((uint32_t **)self + ((a3 + 15) >> 4) + 23);
-      v5 = v4[13];
-      v4[13] = v5 + 1;
-      *a2 = *v4;
-      v6 = v4[13] - v5;
-      *v4 = (uint32_t)(uintptr_t)(a2);
-      *((uint32_t *)self + 4) += v4[1] * v6;
-    }
-    if ( pthread_mutex_unlock((pthread_mutex_t *)((char *)self + 8)) != 0 )
-    {
-      printf("%s:%d:%s\n", "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl", 38, "leave");
-      perror("pthread_mutex_unlock(&m_mutex)");
-      __builtin_debugtrap();
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1547dd0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1082,103 +861,7 @@ LABEL_11:
 // ----------------------------------------------------------------------------
 uint32_t * hkFreeListAllocator::bufAlloc(hkFreeListAllocator::Self *self, int *a2)
 {
-  pthread_mutex_t *mutex;
-  int v3;
-  hkFreeList::Self *v4;
-  uint32_t *v5;
-  int v6;
-  int v7;
-  int v8;
-  int v10;
-  unsigned int v11;
-  unsigned int v12;
-  bool v13;
-  uint32_t *v14;
-  int v15;
-  hkFreeList::Self *v16;
-
-  mutex = (pthread_mutex_t *)((char *)self + 8);
-  v3 = *((uint32_t *)self + 3);
-  if ( v3 != 0 )
-  {
-    while ( pthread_mutex_trylock(mutex) != 0 )
-    {
-      if ( --v3 == 0 )
-        goto LABEL_12;
-    }
-  }
-  else
-  {
-LABEL_12:
-    if ( pthread_mutex_lock(mutex) != 0 )
-    {
-      printf("%s:%d:%s\n", "../../Common/Base/Thread/Thread/Posix/hkPthreadUtil.h", 59, "lockMutexWithSpinCount");
-      perror("pthread_mutex_lock(&mutex)");
-      __builtin_debugtrap();
-    }
-  }
-  if ( *a2 > 640 )
-  {
-    v5 = (uint32_t *)(*(int (**)(uint32_t, uint32_t))(**((uint32_t **)self + 6) + 8))(*((uint32_t *)self + 6), *a2);
-    v8 = *((uint32_t *)self + 7);
-    if ( v8 == 0 )
-      goto LABEL_9;
-  }
-  else
-  {
-    v4 = *((hkFreeList::Self **)self + ((*a2 + 15) >> 4) + 23);
-    v5 = *(uint32_t **)v4;
-    v15 = *((uint32_t *)v4 + 13);
-    if ( *(uint32_t *)v4 != 0 )
-    {
-      v6 = *((uint32_t *)v4 + 13) - 1;
-      *((uint32_t *)v4 + 13) = v6;
-      *(uint32_t *)v4 = *v5;
-      v7 = *((uint32_t *)v4 + 1);
-    }
-    else
-    {
-      v5 = *((uint32_t **)v4 + 8);
-      if ( (unsigned int)(uintptr_t)(v5) >= *((uint32_t *)v4 + 9) )
-      {
-        v16 = *((hkFreeList::Self **)self + ((*a2 + 15) >> 4) + 23);
-        v14 = (uint32_t *)hkFreeList::addSpace(v4);
-        v4 = v16;
-        v5 = v14;
-        v7 = *((uint32_t *)v16 + 1);
-        v6 = *((uint32_t *)v16 + 13);
-      }
-      else
-      {
-        v6 = v15 - 1;
-        *((uint32_t *)v4 + 8) = (uint32_t)(uintptr_t)((char *)v5 + *((uint32_t *)v4 + 1));
-        *((uint32_t *)v4 + 13) = v15 - 1;
-        v7 = *((uint32_t *)v4 + 1);
-      }
-    }
-    *((uint32_t *)self + 4) += v7 * (v6 - v15);
-    *a2 = *((uint32_t *)v4 + 1);
-    v8 = *((uint32_t *)self + 7);
-    if ( v8 == 0 )
-      goto LABEL_9;
-  }
-  v10 = G4_VCALL<int>(v8, 32);
-  v11 = *((uint32_t *)self + 5);
-  v12 = v10 - *((uint32_t *)self + 4);
-  if ( v12 >= v11 )
-    v11 = v12;
-  v13 = v12 < *((uint32_t *)self + 682);
-  *((uint32_t *)self + 5) = v11;
-  if ( !v13 )
-    hkSetOutOfMemoryState(1);
-LABEL_9:
-  if ( pthread_mutex_unlock(mutex) != 0 )
-  {
-    printf("%s:%d:%s\n", "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl", 38, "leave");
-    perror("pthread_mutex_unlock(&m_mutex)");
-    __builtin_debugtrap();
-  }
-  return v5;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1547f30)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1187,87 +870,7 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 int hkFreeListAllocator::blockFreeBatch(hkFreeListAllocator::Self *self, void **a2, int a3, int a4)
 {
-  void **v4;
-  pthread_mutex_t *mutex;
-  int v6;
-  int v7;
-  void *v8;
-  int result;
-  uint32_t *v10;
-  int v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  bool v14;
-  int v15;
-
-  v4 = a2;
-  mutex = (pthread_mutex_t *)((char *)self + 8);
-  v6 = *((uint32_t *)self + 3);
-  if ( v6 != 0 )
-  {
-    while ( pthread_mutex_trylock(mutex) != 0 )
-    {
-      if ( --v6 == 0 )
-        goto LABEL_13;
-    }
-  }
-  else
-  {
-LABEL_13:
-    if ( pthread_mutex_lock(mutex) != 0 )
-    {
-      printf("%s:%d:%s\n", "../../Common/Base/Thread/Thread/Posix/hkPthreadUtil.h", 59, "lockMutexWithSpinCount");
-      perror("pthread_mutex_lock(&mutex)");
-      __builtin_debugtrap();
-    }
-  }
-  if ( a4 <= 640 )
-  {
-    v10 = *((uint32_t **)self + ((a4 + 15) >> 4) + 23);
-    v11 = v10[13];
-    v12 = (uint32_t *)*v10;
-    for ( v10[13] = v11 + a3; --a3 >= 0; --v10[13] )
-    {
-      while ( 1 )
-      {
-        v13 = (uint32_t *)(*v4++);
-        if ( v13 == nullptr )
-          break;
-        v14 = --a3 < 0;
-        *v13 = (uint32_t)(uintptr_t)(v12);
-        v12 = v13;
-        if ( v14 )
-          goto LABEL_19;
-      }
-    }
-LABEL_19:
-    v15 = v10[13];
-    *v10 = (uint32_t)(uintptr_t)(v12);
-    *((uint32_t *)self + 4) += v10[1] * (v15 - v11);
-  }
-  else
-  {
-    v7 = 0;
-    if ( a3 > 0 )
-    {
-      do
-      {
-        v8 = a2[v7];
-        if ( v8 != nullptr )
-          (*(void (**)(uint32_t, void *, int))(**((uint32_t **)self + 6) + 12))(*((uint32_t *)self + 6), v8, a4);
-        ++v7;
-      }
-      while ( v7 != a3 );
-    }
-  }
-  result = pthread_mutex_unlock(mutex);
-  if ( result != 0 )
-  {
-    printf("%s:%d:%s\n", "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl", 38, "leave");
-    perror("pthread_mutex_unlock(&m_mutex)");
-    __builtin_debugtrap();
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1548110)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1294,165 +897,7 @@ int hkFreeListAllocator::getMemoryStatistics(int a1, pthread_mutex_t *a2, int a3
 // ----------------------------------------------------------------------------
 int hkFreeListAllocator::blockAllocBatch(hkFreeListAllocator::Self *self, void **a2, int a3, int a4)
 {
-  hkFreeListAllocator::Self *v4;
-  pthread_mutex_t *v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  unsigned int v10;
-  unsigned int v11;
-  bool v12;
-  int result;
-  hkFreeList::Self *v14;
-  void **v15;
-  uint32_t *v16;
-  void **v17;
-  int v18;
-  int v19;
-  void **v20;
-  unsigned int v21;
-  void **v22;
-  int v23;
-  int v24;
-  int v25;
-  void **v26;
-  pthread_mutex_t *mutex;
-  int v28;
-  int v29;
-  hkFreeListAllocator::Self *thisa;
-
-  v4 = self;
-  v5 = (pthread_mutex_t *)((char *)self + 8);
-  mutex = (pthread_mutex_t *)((char *)self + 8);
-  v6 = *((uint32_t *)self + 3);
-  if ( v6 != 0 )
-  {
-    do
-    {
-      if ( pthread_mutex_trylock(mutex) == 0 )
-      {
-        v4 = self;
-        goto LABEL_6;
-      }
-      --v6;
-    }
-    while ( v6 != 0 );
-    v4 = self;
-    v5 = (pthread_mutex_t *)((char *)self + 8);
-  }
-  if ( pthread_mutex_lock(v5) != 0 )
-  {
-    printf("%s:%d:%s\n", "../../Common/Base/Thread/Thread/Posix/hkPthreadUtil.h", 59, "lockMutexWithSpinCount");
-    perror("pthread_mutex_lock(&mutex)");
-    __builtin_debugtrap();
-  }
-LABEL_6:
-  if ( a4 <= 640 )
-  {
-    v14 = *((hkFreeList::Self **)v4 + ((a4 + 15) >> 4) + 23);
-    v29 = *((uint32_t *)v14 + 13);
-    v15 = &a2[a3];
-    v16 = *(uint32_t **)v14;
-    if ( a2 < v15 && v16 != nullptr )
-    {
-      v17 = a2;
-      do
-      {
-        *v17++ = v16;
-        v16 = (uint32_t *)*v16;
-      }
-      while ( v15 > v17 && v16 != nullptr );
-      v28 = *((uint32_t *)v14 + 13);
-      v18 = -(v17 - a2);
-    }
-    else
-    {
-      v17 = a2;
-      v28 = *((uint32_t *)v14 + 13);
-      v18 = 0;
-    }
-    v19 = v28 + v18;
-    *(uint32_t *)v14 = (uint32_t)(uintptr_t)(v16);
-    *((uint32_t *)v14 + 13) = v19;
-    if ( v17 >= v15 )
-    {
-      v25 = v19;
-    }
-    else
-    {
-      thisa = v4;
-      v20 = &a2[a3];
-      do
-      {
-        v21 = *((uint32_t *)v14 + 8);
-        if ( v21 >= *((uint32_t *)v14 + 9) )
-        {
-          v26 = v17 + 1;
-          *v17 = (void *)hkFreeList::addSpace(v14);
-          v17 = v26;
-        }
-        else
-        {
-          if ( v20 <= v17 )
-          {
-            v24 = 0;
-          }
-          else
-          {
-            v22 = v17;
-            do
-            {
-              *v22++ = (void *)v21;
-              v21 = *((uint32_t *)v14 + 1) + *((uint32_t *)v14 + 8);
-              v12 = v21 < *((uint32_t *)v14 + 9);
-              *((uint32_t *)v14 + 8) = v21;
-            }
-            while ( v12 && v20 > v22 );
-            v23 = (char *)v22 - (char *)v17;
-            v17 = v22;
-            v24 = -(v23 >> 2);
-          }
-          *((uint32_t *)v14 + 13) += v24;
-        }
-      }
-      while ( v20 > v17 );
-      v4 = thisa;
-      v25 = *((uint32_t *)v14 + 13);
-    }
-    *((uint32_t *)v4 + 4) += *((uint32_t *)v14 + 1) * (v25 - v29);
-  }
-  else
-  {
-    v7 = 0;
-    if ( a3 > 0 )
-    {
-      do
-        a2[v7++] = (void *)(*(int (**)(uint32_t, int))(**((uint32_t **)v4 + 6) + 8))(*((uint32_t *)v4 + 6), a4);
-      while ( v7 != a3 );
-    }
-  }
-  v8 = *((uint32_t *)v4 + 7);
-  if ( v8 != 0 )
-  {
-    v9 = (*(int (**)(uint32_t))(*(uint32_t *)v8 + 32))(*((uint32_t *)v4 + 7));
-    v10 = *((uint32_t *)v4 + 5);
-    v11 = v9 - *((uint32_t *)v4 + 4);
-    if ( v11 >= v10 )
-      v10 = v11;
-    v12 = v11 < *((uint32_t *)v4 + 682);
-    *((uint32_t *)v4 + 5) = v10;
-    if ( !v12 )
-      hkSetOutOfMemoryState(1);
-  }
-  result = pthread_mutex_unlock(mutex);
-  if ( result != 0 )
-  {
-    printf("%s:%d:%s\n", "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl", 38, "leave");
-    perror("pthread_mutex_unlock(&m_mutex)");
-    __builtin_debugtrap();
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1548640)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1536,74 +981,7 @@ LABEL_14:
 // ----------------------------------------------------------------------------
 void hkFreeListAllocator::Construct(hkFreeListAllocator::Self *self)
 {
-  hkFreeListAllocator::Self *v1;
-  typedef pthread_mutexattr_t *_g4_t_attr;
-  typedef pthread_mutexattr_t _g4_t_mutexattr;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_attr)) > _g4_s0 ? (0u + sizeof(_g4_t_attr)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_mutexattr)) > _g4_s1 ? (28u + sizeof(_g4_t_mutexattr)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_attr &attr = *reinterpret_cast<_g4_t_attr *>(_g4_sf + 0u);
-  _g4_t_mutexattr &mutexattr = *reinterpret_cast<_g4_t_mutexattr *>(_g4_sf + 28u);
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2096B28);
-  *((uint32_t *)self + 1) = ((uint32_t)(uintptr_t)&off_2096B8C);
-  *((uint32_t *)self + 3) = 4000;
-  if ( pthread_mutexattr_init(&mutexattr) != 0 )
-  {
-    printf(
-      "%s:%d:%s\n",
-      "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl",
-      16,
-      "hkCriticalSection");
-    perror("pthread_mutexattr_init(&attr)");
-    __builtin_debugtrap();
-  }
-  if ( pthread_mutexattr_settype(&mutexattr, 1) != 0 )
-  {
-    printf(
-      "%s:%d:%s\n",
-      "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl",
-      17,
-      "hkCriticalSection");
-    perror("pthread_mutexattr_settype(&attr, PTHREAD_MUTEX_RECURSIVE)");
-    __builtin_debugtrap();
-  }
-  if ( pthread_mutex_init((pthread_mutex_t *)((char *)self + 8), &mutexattr) != 0 )
-  {
-    printf(
-      "%s:%d:%s\n",
-      "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl",
-      18,
-      "hkCriticalSection");
-    perror("pthread_mutex_init(&m_mutex, &attr)");
-    __builtin_debugtrap();
-  }
-  if ( pthread_mutexattr_destroy(&mutexattr) != 0 )
-  {
-    printf(
-      "%s:%d:%s\n",
-      "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl",
-      19,
-      "hkCriticalSection");
-    perror("pthread_mutexattr_destroy(&attr)");
-    __builtin_debugtrap();
-  }
-  *((uint32_t *)self + 6) = 0;
-  *((uint32_t *)self + 7) = 0;
-  *((uint32_t *)self + 8) = ((uint32_t)(uintptr_t)&off_20976A8);
-  v1 = (hkFreeListAllocator::Self *)((char *)self + 432);
-  hkFreeList::Construct((hkFreeListAllocator::Self *)((char *)self + 36));
-  *((uint32_t *)self + 105) = 0;
-  do
-  {
-    attr = (pthread_mutexattr_t *)v1;
-    v1 = (hkFreeListAllocator::Self *)((char *)v1 + 56);
-    hkFreeList::Construct((hkFreeList::Self *)attr);
-  }
-  while ( v1 != (hkFreeListAllocator::Self *)((char *)self + 2728) );
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1548c70)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1820,76 +1198,7 @@ char * hkFreeListAllocator::deleteFreeList(hkFreeListAllocator::Self *self, hkFr
 // ----------------------------------------------------------------------------
 void hkFreeListAllocator::Destroy(hkFreeListAllocator::Self *self)
 {
-  int v1;
-  int v2;
-  hkFreeList::Self *v3;
-  int v4;
-  int v5;
-  hkFreeList::Self *v6;
-
-  v1 = 1;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2096B28);
-  v2 = *((uint32_t *)self + 105);
-  *((uint32_t *)self + 1) = ((uint32_t)(uintptr_t)&off_2096B8C);
-  if ( v2 > 0 )
-  {
-    while ( 1 )
-    {
-      v3 = *((hkFreeList::Self **)self + v1 + 63);
-      if ( v3 != nullptr )
-        break;
-LABEL_9:
-      v5 = v1++;
-      if ( v5 >= v2 )
-        goto LABEL_10;
-    }
-    while ( 1 )
-    {
-      hkFreeListAllocator::deleteFreeList(self, v3);
-      v2 = *((uint32_t *)self + 105);
-      v4 = v1;
-      if ( v1 >= v2 )
-        break;
-      do
-      {
-        while ( *((hkFreeList::Self **)self + v4 + 64) != v3 )
-        {
-          if ( ++v4 == v2 )
-            goto LABEL_8;
-        }
-        *((uint32_t *)self + v4++ + 64) = 0;
-      }
-      while ( v4 != v2 );
-LABEL_8:
-      v3 = *((hkFreeList::Self **)self + ++v1 + 63);
-      if ( v3 == nullptr )
-        goto LABEL_9;
-    }
-  }
-LABEL_10:
-  hkFreeList::freeAllMemory((hkFreeListAllocator::Self *)((char *)self + 36));
-  v6 = (hkFreeList::Self *)((hkFreeListAllocator::Self *)((char *)self + 2728));
-  do
-  {
-    v6 = (hkFreeList::Self *)((char *)v6 - 56);
-    hkFreeList::freeAllMemory(v6);
-  }
-  while ( (hkFreeListAllocator::Self *)((char *)self + 432) != (hkFreeListAllocator::Self *)(uintptr_t)(v6) );
-  *((uint32_t *)self + 8) = ((uint32_t)(uintptr_t)&off_20976A8);
-  hkFreeList::freeAllMemory((hkFreeListAllocator::Self *)((char *)self + 36));
-  hkMemoryAllocator::Destroy((hkFreeListAllocator::Self *)((char *)self + 32));
-  if ( pthread_mutex_destroy((pthread_mutex_t *)((char *)self + 8)) != 0 )
-  {
-    printf(
-      "%s:%d:%s\n",
-      "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl",
-      28,
-      "~hkCriticalSection");
-    perror("pthread_mutex_destroy(&m_mutex)");
-    __builtin_debugtrap();
-  }
-  *((uint32_t *)self + 1) = ((uint32_t)(uintptr_t)&off_2096AE8);
-  hkMemoryAllocator::Destroy(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1549220)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1907,43 +1216,7 @@ void hkFreeListAllocator::Destroy_ea1549390(hkFreeListAllocator::Self *self)
 // ----------------------------------------------------------------------------
 hkFreeList::Self * hkFreeListAllocator::newFreeList(hkFreeListAllocator::Self *self, unsigned int a2, unsigned int a3, unsigned int a4)
 {
-  hkFreeList::Self *v4;
-  int v5;
-  hkFreeList::Self *result;
-  int v7;
-  int v8;
-  hkFreeList::Self *v9;
-
-  v4 = *((hkFreeList::Self **)self + 106);
-  if ( (unsigned int)(uintptr_t)(v4) >= *((uint32_t *)self + 107) )
-    __builtin_debugtrap();
-  v9 = v4;
-  *((uint32_t *)self + 106) = (uint32_t)(uintptr_t)((char *)v4 + 56);
-  hkFreeList::Construct(v4, a2, a3, a4, *((hkMemoryAllocator::Self **)self + 6), (hkFreeListAllocator::Self *)((char *)self + 32));
-  v5 = *((uint32_t *)self + 105);
-  result = v9;
-  if ( v5 <= 0 )
-  {
-LABEL_8:
-    *((uint32_t *)self + 105) = v5 + 1;
-    *((uint32_t *)self + v5 + 64) = (uint32_t)(uintptr_t)(v9);
-    return result;
-  }
-  v7 = *((uint32_t *)v9 + 1);
-  v8 = 0;
-  if ( *(uint32_t *)(*((uint32_t *)self + 64) + 4) != v7 )
-  {
-    while ( ++v8 != v5 )
-    {
-      if ( *(uint32_t *)(*((uint32_t *)self + v8 + 64) + 4) == v7 )
-        goto LABEL_9;
-    }
-    goto LABEL_8;
-  }
-  v8 = 0;
-LABEL_9:
-  hkFreeListAllocator::deleteFreeList(self, v9);
-  return *((hkFreeList::Self **)self + v8 + 64);
+  return (hkFreeList::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_15493d0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -7036,23 +6309,7 @@ hkOstream::Self * hkOstream::opShl_ea1550300(hkOstream::Self *a1, double *a2)
 // ----------------------------------------------------------------------------
 hkOstream::Self * hkOstream::opShl(hkOstream::Self *a1, int a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  double v6;
-
-  v2 = 0;
-  v3 = a2;
-  do
-  {
-    v4 = v3 - a2;
-    ++v2;
-    v6 = *(float *)(v3 + 32);
-    v3 += 4;
-    hkOstream::printf(a1, "|%f,%f,%f|\n", *(float *)(v3 - 4), *(float *)(v4 + a2 + 16), v6);
-  }
-  while ( v2 != 3 );
-  return a1;
+  return (hkOstream::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1550360)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -7073,28 +6330,7 @@ hkOstream::Self * hkOstream::opShl_ea15503f0(hkOstream::Self *a1, int a2)
 // ----------------------------------------------------------------------------
 hkOstream::Self * hkOstream::opShl_ea1550430(hkOstream::Self *a1, int a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  int64_t v6;
-  int64_t v7;
-  int v8;
-
-  v2 = 0;
-  v3 = a2;
-  v4 = a2 + 64;
-  do
-  {
-    ++v2;
-    v7 = *(uint64_t *)(v3 - a2 + v4);
-    v8 = v4;
-    v6 = *(uint64_t *)(v3 + 32);
-    v3 += 8;
-    hkOstream::printf(a1, "|%f,%f,%f|\n", *(uint32_t *)(v3 - 8), *(uint32_t *)(v3 - 4), v6, v7);
-    v4 = v8;
-  }
-  while ( v2 != 3 );
-  return a1;
+  return (hkOstream::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1550430)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -10246,46 +9482,7 @@ int hkMemoryRouter::resetPeakMemoryStatistics(hkMemoryRouter::Self *self)
 // ----------------------------------------------------------------------------
 hkRotationf::Self * hkRotationf::set(hkRotationf::Self *self, const hkQuaternionf::Self *a2)
 {
-  float v3; // xmm7_4
-  float v4; // xmm4_4
-  float v5; // xmm1_4
-  float v6; // xmm0_4
-  float v7; // xmm3_4
-  float v8; // xmm2_4
-  float v9; // xmm4_4
-  float v10; // xmm5_4
-  float v11; // xmm6_4
-  float v12; // xmm1_4
-  float v13; // xmm3_4
-  float v14;
-  float v15;
-
-  v3 = *(float *)a2 + *(float *)a2;
-  v4 = *((float *)a2 + 2);
-  v5 = *((float *)a2 + 1);
-  v6 = v4 + v4;
-  v7 = v5 + v5;
-  v8 = *((float *)a2 + 3);
-  v9 = v4 * (float)(v4 + v4);
-  v15 = *(float *)a2 * v3;
-  v10 = *(float *)a2 * (float)(v5 + v5);
-  v14 = *(float *)a2 * v6;
-  v11 = v5 * (float)(v5 + v5);
-  v12 = v5 * v6;
-  v13 = v7 * v8;
-  *(float *)self = 1.0 - (float)(v11 + v9);
-  *((float *)self + 1) = (float)(v6 * v8) + v10;
-  *((float *)self + 4) = v10 - (float)(v6 * v8);
-  *((float *)self + 2) = v14 - v13;
-  *((uint32_t *)self + 3) = 0;
-  *((float *)self + 5) = 1.0 - (float)(v9 + v15);
-  *((uint32_t *)self + 7) = 0;
-  *((float *)self + 8) = v13 + v14;
-  *((float *)self + 10) = 1.0 - (float)(v15 + v11);
-  *((uint32_t *)self + 11) = 0;
-  *((float *)self + 6) = (float)(v3 * v8) + v12;
-  *((float *)self + 9) = v12 - (float)(v3 * v8);
-  return self;
+  return (hkRotationf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1554cc0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -10318,46 +9515,7 @@ hkRotationf::Self * hkRotationf::setAxisAngle(hkRotationf::Self *a1, int a2, int
 // ----------------------------------------------------------------------------
 bool hkRotationf::isOrthonormal(hkRotationf::Self *self, float a2)
 {
-  float v2; // xmm0_4
-  float v3; // xmm2_4
-  bool result;
-  float v5; // xmm1_4
-  float v6; // xmm5_4
-  float v7; // xmm6_4
-  float v8; // xmm7_4
-  int v9;
-  float v10;
-  float v11;
-  float v12;
-  float v13;
-
-  v2 = *(float *)self;
-  v3 = *((float *)self + 1);
-  result = false;
-  v5 = *((float *)self + 2);
-  if ( (float)((float)((float)((float)(v2 * v2) + (float)(v3 * v3)) + (float)(v5 * v5)) - 1.0) <= a2 )
-  {
-    v6 = *((float *)self + 5);
-    v13 = *((float *)self + 4);
-    v12 = *((float *)self + 6);
-    if ( (float)((float)((float)((float)(v13 * v13) + (float)(v6 * v6)) + (float)(v12 * v12)) - 1.0) <= a2 )
-    {
-      v11 = *((float *)self + 8);
-      v10 = *((float *)self + 9);
-      v7 = *((float *)self + 10);
-      if ( (float)((float)((float)((float)(v11 * v11) + (float)(v10 * v10)) + (float)(v7 * v7)) - 1.0) <= a2 )
-      {
-        v8 = fabs((float)((float)(v2 * v6) - (float)(v13 * v3)) - v7);
-        LOBYTE(v9) = a2 >= v8 ? 4 : 0;
-        if ( a2 >= fabs(0.0 - *((float *)self + 11)) )
-          v9 = a2 < v8 ? 8 : 12;
-        return (v9 & 7
-              | (a2 >= fabs((float)((float)(v3 * v12) - (float)(v6 * v5)) - v11))
-              | (a2 >= fabs((float)((float)(v5 * v13) - (float)(v2 * v12)) - v10) ? 2 : 0)) == 7;
-      }
-    }
-  }
-  return result;
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1554e90)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -10382,166 +9540,7 @@ int hkRotationf::isOk(hkRotationf::Self *self)
 // ----------------------------------------------------------------------------
 hkRotationf::Self * hkRotationf::renormalize(hkRotationf::Self *self)
 {
-  float v1; // xmm2_4
-  float v2; // xmm3_4
-  float v3; // xmm1_4
-  float v4; // xmm0_4
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  float v9; // xmm0_4
-  float v10; // xmm1_4
-  float v11; // xmm0_4
-  __m128i v12;
-  float v13; // xmm3_4
-  float v14; // xmm2_4
-  float v15; // xmm6_4
-  __m128i v16;
-  float v17; // xmm5_4
-  float v18; // xmm1_4
-  float v20; // xmm0_4
-  float v21; // xmm6_4
-  float v22; // xmm0_4
-  typedef int _g4_t_v23;
-  typedef float _g4_t_v24;
-  typedef char *_g4_t_v25;
-  typedef char *_g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef char *_g4_t_v29;
-  typedef float _g4_t_v30;
-  typedef uint32_t _g4_t_v31[4];
-  typedef unsigned int _g4_t_v32;
-  typedef float _g4_t_v33;
-  typedef float _g4_t_v34;
-  typedef float _g4_t_v35;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v23)) > _g4_s0 ? (4u + sizeof(_g4_t_v23)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v24)) > _g4_s1 ? (8u + sizeof(_g4_t_v24)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v25)) > _g4_s2 ? (12u + sizeof(_g4_t_v25)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v26)) > _g4_s3 ? (16u + sizeof(_g4_t_v26)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v27)) > _g4_s4 ? (20u + sizeof(_g4_t_v27)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v28)) > _g4_s5 ? (24u + sizeof(_g4_t_v28)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v29)) > _g4_s6 ? (28u + sizeof(_g4_t_v29)) : _g4_s6,
-    _g4_s8 = (28u + sizeof(_g4_t_v30)) > _g4_s7 ? (28u + sizeof(_g4_t_v30)) : _g4_s7,
-    _g4_s9 = (32u + sizeof(_g4_t_v31)) > _g4_s8 ? (32u + sizeof(_g4_t_v31)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v32)) > _g4_s9 ? (48u + sizeof(_g4_t_v32)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v33)) > _g4_s10 ? (52u + sizeof(_g4_t_v33)) : _g4_s10,
-    _g4_s12 = (56u + sizeof(_g4_t_v34)) > _g4_s11 ? (56u + sizeof(_g4_t_v34)) : _g4_s11,
-    _g4_s13 = (60u + sizeof(_g4_t_v35)) > _g4_s12 ? (60u + sizeof(_g4_t_v35)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 4u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 8u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 12u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 16u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 20u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 24u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 28u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 28u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 32u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 48u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 52u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 56u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 60u);
-
-  v1 = *(float *)self;
-  v2 = *((float *)self + 5);
-  v3 = *((float *)self + 10);
-  v4 = (float)(*(float *)self + v2) + v3;
-  if ( v4 > 0.0 )
-  {
-    v20 = v4 + 1.0;
-    v21 = fsqrt(v20);
-    if ( __builtin_isnan(v21) )
-    {
-      v30 = sqrtf(v20);
-      v21 = v30;
-    }
-g4_m128_raw(v12) = *((unsigned int *)self + 6);
-    v22 = 0.5 / v21;
-    v15 = v21 * 0.5;
-    v14 = (float)(*((float *)self + 1) - *((float *)self + 4)) * v22;
-    v13 = (float)(*((float *)self + 8) - *((float *)self + 2)) * v22;
-    *(float *)g4_m128_ptr<int32_t>(v12) = (float)(*(float *)g4_m128_ptr<int32_t>(v12) - *((float *)self + 9)) * v22;
-  }
-  else
-  {
-    v31[0] = 1;
-    v5 = v2 > v1;
-    v31[1] = 2;
-    v31[2] = 0;
-    v6 = 16 * v5;
-    if ( v3 > *((float *)self + 4 * v5 + v5) )
-    {
-      v7 = 16;
-      v8 = 0;
-      v6 = 32;
-      v27 = 1;
-      v28 = 0;
-      v5 = 2;
-    }
-    else
-    {
-      v28 = v31[v5];
-      v27 = v31[v28];
-      v7 = 16 * v27;
-      v8 = 16 * v28;
-    }
-    v29 = (char *)self + v6;
-    v26 = (char *)self + v8;
-    v25 = (char *)self + v7;
-    v9 = (float)(*(float *)((char *)self + 4 * v5 + v6)
-               - (float)(*(float *)((char *)self + 4 * v28 + v8) + *(float *)((char *)self + 4 * v27 + v7)))
-       + 1.0;
-    v10 = fsqrt(v9);
-    if ( __builtin_isnan(v10) )
-    {
-      v23 = v5;
-      v24 = sqrtf(v9);
-      v5 = v23;
-      v10 = v24;
-    }
-    v11 = *(float *)&v26[4 * v27] - *(float *)&v25[4 * v28];
-    *((float *)&v32 + v5) = v10 * 0.5;
-    v35 = v11 * (float)(0.5 / v10);
-    *((float *)&v32 + v28) = (float)(*(float *)&v29[4 * v28] + *(float *)&v26[4 * v5]) * (float)(0.5 / v10);
-    *((float *)&v32 + v27) = (float)(*(float *)&v29[4 * v27] + *(float *)&v25[4 * v5]) * (float)(0.5 / v10);
-g4_m128_raw(v12) = v32;
-    v13 = v33;
-    v14 = v34;
-    v15 = v35;
-  }
-  v16 = v12;
-  *(float *)g4_m128_ptr<int32_t>(v16) = (float)((float)((float)(*(float *)g4_m128_ptr<int32_t>(v12) * *(float *)g4_m128_ptr<int32_t>(v12))
-                                          + (float)(v13 * v13))
-                                  + (float)(v14 * v14))
-                          + (float)(v15 * v15);
-  v17 = 0.5 * *(float *)g4_m128_ptr<int32_t>(v16);
-g4_m128_lane<int32_t>(v16, 0) = ((_mm_cvtsi128_si32(v16) + 2139095040) >> 31) & (1597463174 - (_mm_cvtsi128_si32(v16) >> 1));
-  *(float *)g4_m128_ptr<int32_t>(v16) = (float)(1.5
-                                  * (float)((float)(1.5 * *(float *)g4_m128_ptr<int32_t>(v16))
-                                          - (float)((float)(v17 * *(float *)g4_m128_ptr<int32_t>(v16))
-                                                  * (float)(*(float *)g4_m128_ptr<int32_t>(v16) * *(float *)g4_m128_ptr<int32_t>(v16)))))
-                          - (float)((float)(v17
-                                          * (float)((float)(1.5 * *(float *)g4_m128_ptr<int32_t>(v16))
-                                                  - (float)((float)(v17 * *(float *)g4_m128_ptr<int32_t>(v16))
-                                                          * (float)(*(float *)g4_m128_ptr<int32_t>(v16) * *(float *)g4_m128_ptr<int32_t>(v16)))))
-                                  * (float)((float)((float)(1.5 * *(float *)g4_m128_ptr<int32_t>(v16))
-                                                  - (float)((float)(v17 * *(float *)g4_m128_ptr<int32_t>(v16))
-                                                          * (float)(*(float *)g4_m128_ptr<int32_t>(v16) * *(float *)g4_m128_ptr<int32_t>(v16))))
-                                          * (float)((float)(1.5 * *(float *)g4_m128_ptr<int32_t>(v16))
-                                                  - (float)((float)(v17 * *(float *)g4_m128_ptr<int32_t>(v16))
-                                                          * (float)(*(float *)g4_m128_ptr<int32_t>(v16) * *(float *)g4_m128_ptr<int32_t>(v16))))));
-  v18 = (float)(1.5 * *(float *)g4_m128_ptr<int32_t>(v16))
-      - (float)((float)(v17 * *(float *)g4_m128_ptr<int32_t>(v16)) * (float)(*(float *)g4_m128_ptr<int32_t>(v16) * *(float *)g4_m128_ptr<int32_t>(v16)));
-  *(float *)&v32 = *(float *)g4_m128_ptr<int32_t>(v12) * v18;
-  v33 = v13 * v18;
-  v34 = v14 * v18;
-  v35 = v15 * v18;
-  return hkRotationf::set(self, (const hkQuaternionf::Self *)&v32);
+  return (hkRotationf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1555060)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -10651,23 +9650,7 @@ int hkFreeListMemorySystem::setHeapScrubValues(hkFreeListMemorySystem::Self *sel
 // ----------------------------------------------------------------------------
 int hkFreeListMemorySystem::mainInit(int a1, int *a2, int a3)
 {
-  int v3;
-  void *v5;
-  int v6;
-
-  v3 = a1 + 64;
-  *(uint32_t *)(a1 + 8) = *a2;
-  if ( (a3 & 1) != 0 )
-  {
-    G4_VCALL<void>(a1, 16, v3, "main", a3);
-    v3 = a1 + 64;
-  }
-  if ( (a3 & 2) == 0 || *a2 == 0 )
-    return v3;
-  v6 = v3;
-  v5 = (void *)(*(int (**)(uint32_t, int))(**(uint32_t **)(a1 + 4) + 8))(*(uint32_t *)(a1 + 4), *a2);
-  hkSolverAllocator::setBuffer((hkSolverAllocator::Self *)(a1 + 128), v5, *a2);
-  return v6;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1555560)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -10676,28 +9659,7 @@ int hkFreeListMemorySystem::mainInit(int a1, int *a2, int a3)
 // ----------------------------------------------------------------------------
 uint32_t * hkFreeListMemorySystem::mainQuit(uint32_t *a1, int a2, int a3)
 {
-  int v3;
-  int v4;
-  int v6;
-
-  if ( (a3 & 2) != 0 )
-  {
-    v3 = *(uint32_t *)(a2 + 136);
-    v4 = *(uint32_t *)(a2 + 132);
-    if ( v3 != v4 )
-      (*(void (**)(uint32_t, int, int))(**(uint32_t **)(a2 + 4) + 12))(*(uint32_t *)(a2 + 4), v4, v3 - v4);
-  }
-  if ( (a3 & 1) != 0 )
-  {
-    G4_VCALL<void>(a2, 20, a2 + 64, a3);
-    hkSolverAllocator::setBuffer((hkSolverAllocator::Self *)(a2 + 128), nullptr, 0);
-    v6 = *(uint32_t *)(a2 + 16);
-    if ( v6 != 0 )
-      (*(void (**)(uint32_t))(*(uint32_t *)v6 + 8))(*(uint32_t *)(a2 + 16));
-  }
-  *(uint32_t *)(a2 + 4) = 0;
-  *a1 = 0;
-  return a1;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1555610)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -10706,26 +9668,7 @@ uint32_t * hkFreeListMemorySystem::mainQuit(uint32_t *a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 char * hkFreeListMemorySystem::threadQuit(int a1, hkMemUtil::Self *a2, char a3)
 {
-  char *result;
-  hkThreadMemory::Self *v4;
-
-  result = (char *)(a1 + 304 * *((uint32_t *)a2 + 14));
-  v4 = (hkThreadMemory::Self *)(result + 684);
-  if ( (a3 & 2) != 0 )
-  {
-    hkLifoAllocator::quit(a2, nullptr);
-    result = (char *)hkThreadMemory::releaseCachedMemory(v4);
-    *((uint32_t *)a2 + 10) = 0;
-    *((uint32_t *)a2 + 13) = 0;
-  }
-  if ( (a3 & 1) != 0 )
-  {
-    hkThreadMemory::releaseCachedMemory(v4);
-    *((uint32_t *)v4 + 74) = 0;
-    *((uint8_t *)v4 + 300) = 0;
-    return (char *)hkMemUtil::memSet(a2, nullptr, 0x40u);
-  }
-  return result;
+  return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_15556d0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -11092,81 +10035,7 @@ hkFreeListMemorySystem::Self * hkFreeListMemorySystem::getMemorySnapshot(hkFreeL
 // ----------------------------------------------------------------------------
 int hkFreeListMemorySystem::Construct(uint32_t *a1, hkMemoryAllocator::Self *a2, int a3, int a4, int a5)
 {
-  hkThreadMemory::Self *v5;
-  int v6;
-  typedef pthread_mutex_t *_g4_t_v8;
-  typedef pthread_mutexattr_t _g4_t_attr;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_attr)) > _g4_s1 ? (16u + sizeof(_g4_t_attr)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_attr &attr = *reinterpret_cast<_g4_t_attr *>(_g4_sf + 16u);
-
-  *a1 = ((uint32_t)(uintptr_t)&off_2097228);
-  a1[1] = (uint32_t)(uintptr_t)(a2);
-  hkMemorySystem::FrameInfo::Construct((hkMemorySystem::FrameInfo::Self *)(a1 + 2), 0);
-  a1[3] = a3;
-  a1[4] = a4;
-  hkRecallAllocator::Construct((hkRecallAllocator::Self *)(a1 + 5), a2);
-  hkMemoryRouter::Construct((hkMemoryRouter::Self *)(a1 + 16));
-  hkSolverAllocator::Construct((hkSolverAllocator::Self *)(a1 + 32));
-  v5 = (hkThreadMemory::Self *)(a1 + 171);
-  v8 = (pthread_mutex_t *)(a1 + 5035);
-  do
-  {
-    hkThreadMemory::Construct(v5);
-    v6 = ((char *)v5 - (char *)(hkThreadMemory::Self *)(a1 + 171));
-    *((uint32_t *)v5 + 74) = 0;
-    v5 = (hkThreadMemory::Self *)((char *)v5 + 304);
-    *((uint8_t *)a1 + v6 + 984) = 0;
-  }
-  while ( v5 != (hkThreadMemory::Self *)v8 );
-  a1[5036] = 0;
-  if ( pthread_mutexattr_init(&attr) != 0 )
-  {
-    printf(
-      "%s:%d:%s\n",
-      "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl",
-      16,
-      "hkCriticalSection");
-    perror("pthread_mutexattr_init(&attr)");
-    __builtin_debugtrap();
-  }
-  if ( pthread_mutexattr_settype(&attr, 1) != 0 )
-  {
-    printf(
-      "%s:%d:%s\n",
-      "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl",
-      17,
-      "hkCriticalSection");
-    perror("pthread_mutexattr_settype(&attr, PTHREAD_MUTEX_RECURSIVE)");
-    __builtin_debugtrap();
-  }
-  if ( pthread_mutex_init(v8, &attr) != 0 )
-  {
-    printf(
-      "%s:%d:%s\n",
-      "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl",
-      18,
-      "hkCriticalSection");
-    perror("pthread_mutex_init(&m_mutex, &attr)");
-    __builtin_debugtrap();
-  }
-  if ( pthread_mutexattr_destroy(&attr) != 0 )
-  {
-    printf(
-      "%s:%d:%s\n",
-      "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl",
-      19,
-      "hkCriticalSection");
-    perror("pthread_mutexattr_destroy(&attr)");
-    __builtin_debugtrap();
-  }
-  a1[5037] = a5;
-  return a5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1555f50)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -11175,44 +10044,7 @@ int hkFreeListMemorySystem::Construct(uint32_t *a1, hkMemoryAllocator::Self *a2,
 // ----------------------------------------------------------------------------
 void hkFreeListMemorySystem::Destroy(hkFreeListMemorySystem::Self *self)
 {
-  hkThreadMemory::Self *v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2097228);
-  if ( pthread_mutex_destroy((pthread_mutex_t *)((char *)self + 20140)) != 0 )
-  {
-    printf(
-      "%s:%d:%s\n",
-      "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl",
-      28,
-      "~hkCriticalSection");
-    perror("pthread_mutex_destroy(&m_mutex)");
-    __builtin_debugtrap();
-  }
-  v1 = (hkThreadMemory::Self *)((hkFreeListMemorySystem::Self *)((char *)self + 20140));
-  do
-  {
-    v1 = (hkThreadMemory::Self *)((char *)v1 - 304);
-    *(uint32_t *)v1 = ((uint32_t)(uintptr_t)&off_20975E8);
-    hkThreadMemory::releaseCachedMemory(v1);
-    hkMemoryAllocator::Destroy(v1);
-  }
-  while ( (hkFreeListMemorySystem::Self *)((char *)self + 684) != (hkFreeListMemorySystem::Self *)(uintptr_t)(v1) );
-  hkSolverAllocator::Destroy((hkFreeListMemorySystem::Self *)((char *)self + 128));
-  *((uint32_t *)self + 16) = ((uint32_t)(uintptr_t)&off_2097368);
-  hkMemoryAllocator::Destroy((hkFreeListMemorySystem::Self *)((char *)self + 64));
-  *((uint32_t *)self + 5) = ((uint32_t)(uintptr_t)&off_2097988);
-  if ( pthread_mutex_destroy(reinterpret_cast<pthread_mutex_t *>((uintptr_t)(self) + (24 * (1)))) != 0 )
-  {
-    printf(
-      "%s:%d:%s\n",
-      "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl",
-      28,
-      "~hkCriticalSection");
-    perror("pthread_mutex_destroy(&m_mutex)");
-    __builtin_debugtrap();
-  }
-  hkMemoryAllocator::Destroy((hkFreeListMemorySystem::Self *)((char *)self + 20));
-  hkMemorySystem::Destroy((hkMemorySystem::Self *)(self));
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1556190)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -11230,130 +10062,7 @@ void hkFreeListMemorySystem::Destroy_ea15562e0(hkFreeListMemorySystem::Self *sel
 // ----------------------------------------------------------------------------
 void hkFreeListMemorySystem::threadInit(int a1, hkLifoAllocator::Self *a2, int a3, char a4)
 {
-  hkMemoryAllocator::Self *v4;
-  int v5;
-  int v6;
-  hkMemoryAllocator::Self *v7;
-  int v8;
-  int v9;
-  uint8_t *v10;
-  hkThreadMemory::Self *v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16[3];
-  typedef uint8_t _g4_t_v17[540];
-  enum : size_t {
-    _g4_s0 = 640u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v13)) > _g4_s1 ? (4u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v14)) > _g4_s2 ? (8u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v15)) > _g4_s3 ? (12u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v16)) > _g4_s4 ? (20u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v17)) > _g4_s5 ? (32u + sizeof(_g4_t_v17)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 20u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 32u);
-
-  if ( (a4 & 1) != 0 )
-  {
-    v8 = *(uint32_t *)(a1 + 20144);
-    if ( v8 != 0 )
-    {
-      while ( pthread_mutex_trylock((pthread_mutex_t *)(a1 + 20140)) != 0 )
-      {
-        if ( --v8 == 0 )
-          goto LABEL_26;
-      }
-    }
-    else
-    {
-LABEL_26:
-      if ( pthread_mutex_lock((pthread_mutex_t *)(a1 + 20140)) != 0 )
-      {
-        printf("%s:%d:%s\n", "../../Common/Base/Thread/Thread/Posix/hkPthreadUtil.h", 59, "lockMutexWithSpinCount");
-        perror("pthread_mutex_lock(&mutex)");
-        __builtin_debugtrap();
-      }
-    }
-    v9 = 0;
-    v10 = (uint8_t *)(a1 + 984);
-    do
-    {
-      if ( *v10 == 0 )
-      {
-        *v10 = 1;
-        v14 = v9;
-        v13 = a1 + 304 * v9 + 684;
-        v11 = (hkThreadMemory::Self *)v13;
-        goto LABEL_20;
-      }
-      ++v9;
-      v10 += 304;
-    }
-    while ( v9 != 64 );
-    v11 = (hkThreadMemory::Self *)(a1 + 20140);
-    v13 = a1 + 20140;
-    v14 = 64;
-LABEL_20:
-    v15 = v9;
-    if ( pthread_mutex_unlock((pthread_mutex_t *)(a1 + 20140)) != 0 )
-    {
-      printf("%s:%d:%s\n", "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl", 38, "leave");
-      perror("pthread_mutex_unlock(&m_mutex)");
-      __builtin_debugtrap();
-    }
-    if ( v15 == 64 )
-    {
-      hkErrStream::Construct((hkErrStream::Self *)v16, (hkString::Self *)v17, 512);
-      hkOstream::opShl((int)(uintptr_t)(v16), (hkString::Self *)"Too many threads");
-      if ( hkError::messageError(
-             (hkError::Self *)0xF03454FE,
-             (int)(uintptr_t)(v17),
-             "Memory/System/FreeList/hkFreeListMemorySystem.cpp",
-             (const char *)&dword_64,
-             v12) != 0 )
-        __builtin_debugtrap();
-      hkErrStream::Destroy((hkErrStream::Self *)v16);
-    }
-    *(uint32_t *)(v13 + 296) = a3;
-    hkThreadMemory::setMemory(v11, *(hkMemoryAllocator::Self **)(a1 + 12), 8);
-    *((uint32_t *)a2 + 10) = 0;
-    if ( (*(uint8_t *)(a1 + 20148) & 4) == 0 )
-      v11 = *(hkThreadMemory::Self **)(a1 + 12);
-    *((uint32_t *)a2 + 11) = (uint32_t)(uintptr_t)(v11);
-    *((uint32_t *)a2 + 12) = a1 + 20;
-    *((uint32_t *)a2 + 13) = 0;
-    *((uint32_t *)a2 + 14) = v14;
-  }
-  if ( (a4 & 2) != 0 )
-  {
-    v4 = *(hkMemoryAllocator::Self **)(a1 + 12);
-    v5 = *(uint32_t *)(a1 + 20148);
-    if ( (v5 & 4) != 0 )
-      v4 = (hkMemoryAllocator::Self *)(304 * *((uint32_t *)a2 + 14) + a1 + 684);
-    if ( (v5 & 2) != 0 )
-    {
-      v7 = (hkMemoryAllocator::Self *)(a1 + 128);
-      v6 = a1 + 128;
-    }
-    else
-    {
-      v6 = a1 + 128;
-      v7 = v4;
-    }
-    hkLifoAllocator::init(a2, v7, v4, v4);
-    if ( (*(uint8_t *)(a1 + 20148) & 1) != 0 )
-      v4 = (hkMemoryAllocator::Self *)(a2);
-    *((uint32_t *)a2 + 10) = (uint32_t)(uintptr_t)(v4);
-    *((uint32_t *)a2 + 13) = v6;
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1556310)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -11362,120 +10071,7 @@ LABEL_20:
 // ----------------------------------------------------------------------------
 int hkFreeListMemorySystem::getMemoryStatistics(int a1, hkMemoryAllocator::Self *a2)
 {
-  int v2;
-  hkStringPtr::Self *v3;
-  bool v4;
-  int v5;
-  hkStringPtr::Self *v6;
-  int v7;
-  hkStringPtr::Self *v8;
-  int v9;
-  hkStringPtr::Self *v10;
-  int v11;
-  hkStringPtr::Self *v12;
-  int v13;
-  hkStringPtr::Self *v14;
-  int v15;
-  hkStringPtr::Self *v16;
-  int v17;
-  hkStringPtr::Self *v18;
-  int v19;
-  hkStringPtr::Self *v20;
-  int v22;
-
-  v2 = *((uint32_t *)a2 + 1) - 1;
-  if ( v2 >= 0 )
-  {
-    v3 = (hkStringPtr::Self *)(28 * v2 + *(uint32_t *)a2);
-    do
-    {
-      --v2;
-      hkStringPtr::Destroy(v3);
-      v3 = (hkStringPtr::Self *)((char *)v3 - 28);
-    }
-    while ( v2 != -1 );
-  }
-  v4 = (*((uint32_t *)a2 + 2) & 0x3FFFFFFF) == 0;
-  *((uint32_t *)a2 + 1) = 0;
-  if ( v4 )
-  {
-    hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, a2, 28, v22);
-    v5 = 28 * *((uint32_t *)a2 + 1);
-  }
-  else
-  {
-    v5 = 0;
-  }
-  v6 = (hkStringPtr::Self *)(*(uint32_t *)a2 + v5);
-  hkStringPtr::Construct(v6);
-  *((uint32_t *)v6 + 1) = -1;
-  *((uint32_t *)v6 + 2) = -1;
-  *((uint32_t *)v6 + 3) = -1;
-  *((uint32_t *)v6 + 4) = -1;
-  *((uint32_t *)v6 + 5) = -1;
-  *((uint32_t *)v6 + 6) = -1;
-  v7 = *((uint32_t *)a2 + 1);
-  v8 = (hkStringPtr::Self *)(*(uint32_t *)a2 + 28 * v7);
-  *((uint32_t *)a2 + 1) = v7 + 1;
-  hkStringPtr::opAssign(v8, (hkString::Self *)"System");
-  (*(void (**)(uint32_t, int))(**(uint32_t **)(a1 + 4) + 36))(*(uint32_t *)(a1 + 4), (int)(uintptr_t)(v8) + 4);
-  v9 = *((uint32_t *)a2 + 1);
-  if ( v9 == (*((uint32_t *)a2 + 2) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, a2, 28, v22);
-    v9 = *((uint32_t *)a2 + 1);
-  }
-  v10 = (hkStringPtr::Self *)(*(uint32_t *)a2 + 28 * v9);
-  hkStringPtr::Construct(v10);
-  *((uint32_t *)v10 + 1) = -1;
-  *((uint32_t *)v10 + 2) = -1;
-  *((uint32_t *)v10 + 3) = -1;
-  *((uint32_t *)v10 + 4) = -1;
-  *((uint32_t *)v10 + 5) = -1;
-  *((uint32_t *)v10 + 6) = -1;
-  v11 = *((uint32_t *)a2 + 1);
-  v12 = (hkStringPtr::Self *)(*(uint32_t *)a2 + 28 * v11);
-  *((uint32_t *)a2 + 1) = v11 + 1;
-  hkStringPtr::opAssign(v12, (hkString::Self *)"Heap");
-  (*(void (**)(uint32_t, int))(**(uint32_t **)(a1 + 12) + 36))(*(uint32_t *)(a1 + 12), (int)(uintptr_t)(v12) + 4);
-  v13 = *((uint32_t *)a2 + 1);
-  if ( v13 == (*((uint32_t *)a2 + 2) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, a2, 28, v22);
-    v13 = *((uint32_t *)a2 + 1);
-  }
-  v14 = (hkStringPtr::Self *)(*(uint32_t *)a2 + 28 * v13);
-  hkStringPtr::Construct(v14);
-  *((uint32_t *)v14 + 1) = -1;
-  *((uint32_t *)v14 + 2) = -1;
-  *((uint32_t *)v14 + 3) = -1;
-  *((uint32_t *)v14 + 4) = -1;
-  *((uint32_t *)v14 + 5) = -1;
-  *((uint32_t *)v14 + 6) = -1;
-  v15 = *((uint32_t *)a2 + 1);
-  v16 = (hkStringPtr::Self *)(*(uint32_t *)a2 + 28 * v15);
-  *((uint32_t *)a2 + 1) = v15 + 1;
-  hkStringPtr::opAssign(v16, (hkString::Self *)"Debug");
-  hkRecallAllocator::getMemoryStatistics(a1 + 20, (char *)v16 + 4);
-  v17 = *((uint32_t *)a2 + 1);
-  if ( v17 == (*((uint32_t *)a2 + 2) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, a2, 28, v22);
-    v17 = *((uint32_t *)a2 + 1);
-  }
-  v18 = (hkStringPtr::Self *)(*(uint32_t *)a2 + 28 * v17);
-  hkStringPtr::Construct(v18);
-  *((uint32_t *)v18 + 1) = -1;
-  *((uint32_t *)v18 + 2) = -1;
-  *((uint32_t *)v18 + 3) = -1;
-  *((uint32_t *)v18 + 4) = -1;
-  *((uint32_t *)v18 + 5) = -1;
-  *((uint32_t *)v18 + 6) = -1;
-  v19 = *((uint32_t *)a2 + 1);
-  v20 = (hkStringPtr::Self *)(28 * v19 + *(uint32_t *)a2);
-  *((uint32_t *)a2 + 1) = v19 + 1;
-  hkStringPtr::opAssign(v20, (hkString::Self *)"Solver");
-  return hkSolverAllocator::getMemoryStatistics(a1 + 128, (char *)v20 + 4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_15565e0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
