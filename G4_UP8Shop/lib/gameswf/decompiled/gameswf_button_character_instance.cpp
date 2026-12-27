@@ -117,7 +117,7 @@ uint32_t * gameswf::button_character_instance::executeFrameTags(gameswf::button_
 }
 
 // ----------------------------------------------------------------------------
-// Function: gameswf::button_character_instance::display  (binary VA: 0x11841f0)
+// Function: gameswf::button_character_instance::display  (binary VA: 0x1184380)
 // Original: gameswf::button_character_instance::display
 // ----------------------------------------------------------------------------
 void gameswf::button_character_instance::display(gameswf::button_character_instance::Self *self)
@@ -312,7 +312,7 @@ void gameswf::button_character_instance::Destroy(gameswf::button_character_insta
 }
 
 // ----------------------------------------------------------------------------
-// Function: gameswf::button_character_instance::getMouseState  (binary VA: 0x1184740)
+// Function: gameswf::button_character_instance::getMouseState  (binary VA: 0x1184a40)
 // Original: gameswf::button_character_instance::getMouseState
 // ----------------------------------------------------------------------------
 int gameswf::button_character_instance::getMouseState(gameswf::button_character_instance::Self *self, int *a2, int *a3, int *a4)

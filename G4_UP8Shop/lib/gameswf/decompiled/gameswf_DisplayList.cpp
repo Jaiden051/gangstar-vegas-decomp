@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_DisplayList.h"
+extern "C" void g4r_108e920(void);
 
 
 
@@ -231,106 +232,7 @@ int gameswf::DisplayList::addDisplayObject(gameswf::DisplayList::Self *self, gam
 // ----------------------------------------------------------------------------
 int gameswf::DisplayList::moveDisplayObject(gameswf::DisplayList::Self *self, char *a2, const gameswf::CxForm::Self *a3, const gameswf::Matrix::Self *a4, const gameswf::Effect::Self *a5, float a6)
 {
-  int v6;
-  int result;
-  int v8;
-  gameswf::Character::Self *v9;
-  gameswf::Self *v10;
-  gameswf::Character::Self *v11;
-  gameswf::Self *v12;
-  gameswf::Character::Self *v13;
-  gameswf::Self *v14;
-  bool v15;
-  char *v16;
-
-  v6 = *((uint32_t *)self + 1);
-  if ( v6 <= 0 )
-    return gameswf::logError((gameswf::Self *)"error: moveDisplayObject() -- no objects on display list\n", v16);
-  result = gameswf::DisplayList::find_display_index(self, (int)(uintptr_t)(a2));
-  if ( v6 > result && result >= 0 )
-  {
-    v8 = *(uint32_t *)(*(uint32_t *)self + 4 * result);
-    if ( a2 == (char *)*(uint16_t *)(v8 + 140) )
-    {
-      result = G4_VCALL<int>(v8, 332);
-      if ( (uint8_t)result != 0 )
-      {
-        if ( a3 != nullptr && a3 != *(const gameswf::CxForm::Self **)(v8 + 64) )
-        {
-          v9 = *(gameswf::Character::Self **)(v8 + 56);
-          *(uint32_t *)(v8 + 64) = (uint32_t)(uintptr_t)(a3);
-          *(uint8_t *)(v8 + 146) = 1;
-          if ( v9 != nullptr )
-          {
-            v10 = *(gameswf::Self **)(v8 + 52);
-            if ( *((uint8_t *)v10 + 2) != 0 )
-            {
-              gameswf::Character::invalidateBitmapCache(v9);
-            }
-            else
-            {
-              v15 = (*(uint16_t *)v10)-- == 1;
-              if ( v15 )
-                gameswf::free_internal(v10);
-              *(uint32_t *)(v8 + 52) = 0;
-              *(uint32_t *)(v8 + 56) = 0;
-            }
-          }
-        }
-        if ( a4 != nullptr && a4 != *(const gameswf::Matrix::Self **)(v8 + 68) )
-        {
-          v11 = *(gameswf::Character::Self **)(v8 + 56);
-          *(uint32_t *)(v8 + 68) = (uint32_t)(uintptr_t)(a4);
-          *(uint8_t *)(v8 + 145) = 1;
-          *(uint8_t *)(v8 + 147) = 1;
-          if ( v11 != nullptr )
-          {
-            v12 = *(gameswf::Self **)(v8 + 52);
-            if ( *((uint8_t *)v12 + 2) != 0 )
-            {
-              gameswf::Character::invalidateBitmapCache(v11);
-            }
-            else
-            {
-              v15 = (*(uint16_t *)v12)-- == 1;
-              if ( v15 )
-                gameswf::free_internal(v12);
-              *(uint32_t *)(v8 + 52) = 0;
-              *(uint32_t *)(v8 + 56) = 0;
-            }
-          }
-        }
-        if ( a5 != nullptr && a5 != *(const gameswf::Effect::Self **)(v8 + 72) )
-        {
-          v13 = *(gameswf::Character::Self **)(v8 + 56);
-          *(uint32_t *)(v8 + 72) = (uint32_t)(uintptr_t)(a5);
-          if ( v13 != nullptr )
-          {
-            v14 = *(gameswf::Self **)(v8 + 52);
-            if ( *((uint8_t *)v14 + 2) != 0 )
-            {
-              gameswf::Character::invalidateBitmapCache(v13);
-            }
-            else
-            {
-              v15 = (*(uint16_t *)v14)-- == 1;
-              if ( v15 )
-                gameswf::free_internal(v14);
-              *(uint32_t *)(v8 + 52) = 0;
-              *(uint32_t *)(v8 + 56) = 0;
-            }
-          }
-        }
-        *(float *)(v8 + 136) = a6;
-        return LODWORD(a6);
-      }
-    }
-    else
-    {
-      return gameswf::logError((gameswf::Self *)"error: moveDisplayObject() -- no object at depth %d\n", a2);
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_108e920)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, COERCE_UNSIGNED_INT(a6));
 }
 
 // ----------------------------------------------------------------------------
@@ -1125,7 +1027,7 @@ LABEL_15:
 }
 
 // ----------------------------------------------------------------------------
-// Function: gameswf::DisplayList::construct  (binary VA: 0x108f7c0)
+// Function: gameswf::DisplayList::construct  (binary VA: 0x108f940)
 // Original: gameswf::DisplayList::construct
 // ----------------------------------------------------------------------------
 void gameswf::DisplayList::construct(gameswf::DisplayList::Self *self)

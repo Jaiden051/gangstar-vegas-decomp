@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU23_MenuControllerPart3.h"
+extern "C" void g4r_be18b0(void);
+extern "C" void g4r_be29e0(void);
+extern "C" void g4r_be7a00(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_be2ed0(void);
@@ -1194,65 +1197,7 @@ int sub_BE1840(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_BE18B0(int a1, int a2, int a3)
 {
-  int result;
-  uint32_t *v4;
-  float v5; // xmm0_4
-  float v6; // xmm0_4
-  glf::InputManager::Self *InputMgr;
-  int Gamepad;
-  float v9; // xmm0_4
-  glf::InputManager::Self *v10;
-  int v11;
-  glf::InputManager::Self *v12;
-  int v13;
-  uint32_t *v14;
-  float v15; // xmm0_4
-  float v16; // xmm0_4
-  glf::InputManager::Self *v17;
-  int v18;
-  glf::Self *v19;
-  glf::Self *v20;
-  glf::Self *v21;
-  float v22;
-  float v23;
-  float v24;
-  float v25;
-
-  result = a3;
-  if ( a3 == 1 )
-  {
-    v4 = **(uint32_t ***)(*(uint32_t *)(*(uint32_t *)(dword_20DDDC0 + 832) + 8) + 300);
-    v5 = (double)((int32_t)(v4[7] - v4[5])) * 0.5;
-    v22 = v5;
-    v6 = (double)((int32_t)(v4[8] - v4[6])) * 0.5;
-    v25 = (float)(int)v6;
-    InputMgr = (glf::InputManager::Self *)glf::GetInputMgr(v19);
-    Gamepad = glf::InputManager::GetGamepad(InputMgr, 0);
-    glf::Gamepad::RaiseTouchEvent(Gamepad, 0, 216, 4, (float)(int)v22, COERCE_FLOAT(LODWORD(v25)), 1);
-    v9 = v22 - 80.0;
-LABEL_5:
-    v23 = (float)(int)v9;
-    v10 = (glf::InputManager::Self *)glf::GetInputMgr(v20);
-    v11 = glf::InputManager::GetGamepad(v10, 0);
-    glf::Gamepad::RaiseTouchEvent(v11, 0, 217, 4, COERCE_FLOAT(LODWORD(v23)), COERCE_FLOAT(LODWORD(v25)), 1);
-    v12 = (glf::InputManager::Self *)glf::GetInputMgr(v21);
-    v13 = glf::InputManager::GetGamepad(v12, 0);
-    return glf::Gamepad::RaiseTouchEvent(v13, 0, 218, 4, COERCE_FLOAT(LODWORD(v23)), COERCE_FLOAT(LODWORD(v25)), 1);
-  }
-  if ( a3 == 3 )
-  {
-    v14 = **(uint32_t ***)(*(uint32_t *)(*(uint32_t *)(dword_20DDDC0 + 832) + 8) + 300);
-    v15 = (double)((int32_t)(v14[7] - v14[5])) * 0.5;
-    v24 = v15;
-    v16 = (double)((int32_t)(v14[8] - v14[6])) * 0.5;
-    v25 = (float)(int)v16;
-    v17 = (glf::InputManager::Self *)glf::GetInputMgr(v19);
-    v18 = glf::InputManager::GetGamepad(v17, 0);
-    glf::Gamepad::RaiseTouchEvent(v18, 0, 216, 4, (float)(int)v24, COERCE_FLOAT(LODWORD(v25)), 1);
-    v9 = v24 + 80.0;
-    goto LABEL_5;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_be18b0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1279,101 +1224,7 @@ void sub_BE2300(int a1, char a2, int a3)
 // ----------------------------------------------------------------------------
 int sub_BE29E0(int a1, int a2, int a3)
 {
-  int result;
-  uint32_t *v4;
-  glf::InputManager::Self *InputMgr;
-  int Gamepad;
-  glf::InputManager::Self *v7;
-  int v8;
-  glf::InputManager::Self *v9;
-  int v10;
-  glf::InputManager::Self *v11;
-  int v12;
-  glf::InputManager::Self *v13;
-  int v14;
-  glf::InputManager::Self *v15;
-  int v16;
-  uint32_t *v17;
-  glf::InputManager::Self *v18;
-  int v19;
-  glf::InputManager::Self *v20;
-  int v21;
-  glf::InputManager::Self *v22;
-  int v23;
-  glf::InputManager::Self *v24;
-  int v25;
-  glf::InputManager::Self *v26;
-  int v27;
-  glf::Self *v28;
-  glf::Self *v29;
-  glf::Self *v30;
-  glf::Self *v31;
-  glf::Self *v32;
-  glf::Self *v33;
-  glf::Self *v34;
-  glf::Self *v35;
-  glf::Self *v36;
-  glf::Self *v37;
-  float v38;
-  float v39;
-  float v40;
-  float v41;
-  float v42;
-  float v43;
-
-  result = a3;
-  if ( a3 == 1 )
-  {
-    v4 = **(uint32_t ***)(*(uint32_t *)(*(uint32_t *)(dword_20DDDC0 + 832) + 8) + 300);
-    v38 = (float)((int32_t)(v4[7] - v4[5]) / 2);
-    v41 = (float)(int)(float)((int32_t)(v4[8] - v4[6]) / 2);
-    InputMgr = (glf::InputManager::Self *)glf::GetInputMgr(v28);
-    Gamepad = glf::InputManager::GetGamepad(InputMgr, 0);
-    glf::Gamepad::RaiseTouchEvent(Gamepad, 0, 216, 4, (float)(int)(float)(v38 + 5.0), COERCE_FLOAT(LODWORD(v41)), 1);
-    v7 = (glf::InputManager::Self *)glf::GetInputMgr(v29);
-    v8 = glf::InputManager::GetGamepad(v7, 0);
-    glf::Gamepad::RaiseTouchEvent(v8, 0, 216, 5, (float)(int)(float)(v38 - 5.0), COERCE_FLOAT(LODWORD(v41)), 1);
-    v39 = (float)(int)v38;
-    v9 = (glf::InputManager::Self *)glf::GetInputMgr(v30);
-    v10 = glf::InputManager::GetGamepad(v9, 0);
-    glf::Gamepad::RaiseTouchEvent(v10, 0, 217, 4, COERCE_FLOAT(LODWORD(v39)), COERCE_FLOAT(LODWORD(v41)), 1);
-    v11 = (glf::InputManager::Self *)glf::GetInputMgr(v31);
-    v12 = glf::InputManager::GetGamepad(v11, 0);
-    glf::Gamepad::RaiseTouchEvent(v12, 0, 217, 5, COERCE_FLOAT(LODWORD(v39)), COERCE_FLOAT(LODWORD(v41)), 1);
-    v13 = (glf::InputManager::Self *)glf::GetInputMgr(v32);
-    v14 = glf::InputManager::GetGamepad(v13, 0);
-    glf::Gamepad::RaiseTouchEvent(v14, 0, 218, 4, COERCE_FLOAT(LODWORD(v39)), COERCE_FLOAT(LODWORD(v41)), 1);
-LABEL_5:
-    v15 = (glf::InputManager::Self *)glf::GetInputMgr(v33);
-    v16 = glf::InputManager::GetGamepad(v15, 0);
-    return glf::Gamepad::RaiseTouchEvent(v16, 0, 218, 5, COERCE_FLOAT(LODWORD(v39)), COERCE_FLOAT(LODWORD(v41)), 1);
-  }
-  if ( a3 == 3 )
-  {
-    v17 = **(uint32_t ***)(*(uint32_t *)(*(uint32_t *)(dword_20DDDC0 + 832) + 8) + 300);
-    v40 = (float)((int32_t)(v17[7] - v17[5]) / 2);
-    v41 = (float)(int)(float)((int32_t)(v17[8] - v17[6]) / 2);
-    v42 = (float)(int)v40;
-    v18 = (glf::InputManager::Self *)glf::GetInputMgr(v28);
-    v19 = glf::InputManager::GetGamepad(v18, 0);
-    glf::Gamepad::RaiseTouchEvent(v19, 0, 216, 4, COERCE_FLOAT(LODWORD(v42)), COERCE_FLOAT(LODWORD(v41)), 1);
-    v20 = (glf::InputManager::Self *)glf::GetInputMgr(v34);
-    v21 = glf::InputManager::GetGamepad(v20, 0);
-    glf::Gamepad::RaiseTouchEvent(v21, 0, 216, 5, COERCE_FLOAT(LODWORD(v42)), COERCE_FLOAT(LODWORD(v41)), 1);
-    v43 = (float)(int)(float)(v40 + 5.0);
-    v22 = (glf::InputManager::Self *)glf::GetInputMgr(v35);
-    v23 = glf::InputManager::GetGamepad(v22, 0);
-    glf::Gamepad::RaiseTouchEvent(v23, 0, 217, 4, COERCE_FLOAT(LODWORD(v43)), COERCE_FLOAT(LODWORD(v41)), 1);
-    v39 = (float)(int)(float)(v40 - 5.0);
-    v24 = (glf::InputManager::Self *)glf::GetInputMgr(v36);
-    v25 = glf::InputManager::GetGamepad(v24, 0);
-    glf::Gamepad::RaiseTouchEvent(v25, 0, 217, 5, COERCE_FLOAT(LODWORD(v39)), COERCE_FLOAT(LODWORD(v41)), 1);
-    v26 = (glf::InputManager::Self *)glf::GetInputMgr(v37);
-    v27 = glf::InputManager::GetGamepad(v26, 0);
-    glf::Gamepad::RaiseTouchEvent(v27, 0, 218, 4, COERCE_FLOAT(LODWORD(v43)), COERCE_FLOAT(LODWORD(v41)), 1);
-    goto LABEL_5;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_be29e0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1777,65 +1628,7 @@ void sub_BE7650(int a1, const char **a2, unsigned int a3, char a4)
 // ----------------------------------------------------------------------------
 int sub_BE7A00(int a1, int a2, int a3)
 {
-  int result;
-  uint32_t *v4;
-  float v5; // xmm0_4
-  float v6; // xmm0_4
-  glf::InputManager::Self *InputMgr;
-  int Gamepad;
-  float v9; // xmm0_4
-  glf::InputManager::Self *v10;
-  int v11;
-  glf::InputManager::Self *v12;
-  int v13;
-  uint32_t *v14;
-  float v15; // xmm0_4
-  float v16; // xmm0_4
-  glf::InputManager::Self *v17;
-  int v18;
-  glf::Self *v19;
-  glf::Self *v20;
-  glf::Self *v21;
-  float v22;
-  float v23;
-  float v24;
-  float v25;
-
-  result = a3;
-  if ( a3 == 2 )
-  {
-    v4 = **(uint32_t ***)(*(uint32_t *)(*(uint32_t *)(dword_20DDDC0 + 832) + 8) + 300);
-    v5 = (double)((int32_t)(v4[8] - v4[6])) * 0.5;
-    v22 = v5;
-    v6 = (double)((int32_t)(v4[7] - v4[5])) * 0.5;
-    v25 = (float)(int)v6;
-    InputMgr = (glf::InputManager::Self *)glf::GetInputMgr(v19);
-    Gamepad = glf::InputManager::GetGamepad(InputMgr, 0);
-    glf::Gamepad::RaiseTouchEvent(Gamepad, 0, 216, 4, COERCE_FLOAT(LODWORD(v25)), (float)(int)v22, 1);
-    v9 = v22 - 50.0;
-LABEL_5:
-    v23 = (float)(int)v9;
-    v10 = (glf::InputManager::Self *)glf::GetInputMgr(v20);
-    v11 = glf::InputManager::GetGamepad(v10, 0);
-    glf::Gamepad::RaiseTouchEvent(v11, 0, 217, 4, COERCE_FLOAT(LODWORD(v25)), COERCE_FLOAT(LODWORD(v23)), 1);
-    v12 = (glf::InputManager::Self *)glf::GetInputMgr(v21);
-    v13 = glf::InputManager::GetGamepad(v12, 0);
-    return glf::Gamepad::RaiseTouchEvent(v13, 0, 218, 4, COERCE_FLOAT(LODWORD(v25)), COERCE_FLOAT(LODWORD(v23)), 1);
-  }
-  if ( a3 == 4 )
-  {
-    v14 = **(uint32_t ***)(*(uint32_t *)(*(uint32_t *)(dword_20DDDC0 + 832) + 8) + 300);
-    v15 = (double)((int32_t)(v14[8] - v14[6])) * 0.5;
-    v24 = v15;
-    v16 = (double)((int32_t)(v14[7] - v14[5])) * 0.5;
-    v25 = (float)(int)v16;
-    v17 = (glf::InputManager::Self *)glf::GetInputMgr(v19);
-    v18 = glf::InputManager::GetGamepad(v17, 0);
-    glf::Gamepad::RaiseTouchEvent(v18, 0, 216, 4, COERCE_FLOAT(LODWORD(v25)), (float)(int)v24, 1);
-    v9 = v24 + 50.0;
-    goto LABEL_5;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_be7a00)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

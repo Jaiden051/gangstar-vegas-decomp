@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCinematicStart.h"
+extern "C" void g4r_83a080(void);
 extern "C" void g4r_847700(void);
 
 // ----------------------------------------------------------------------------
@@ -159,42 +160,7 @@ int sub_843990(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2)
 // ----------------------------------------------------------------------------
 int sub_83A080(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  bool v7;
-  int *v8;
-  int v9;
-  int result;
-
-  G4_VCALL<void>(a1, 28, a3);
-  if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
-  }
-  grapher::ActorManager::AddIntoUpdateList((grapher::ActorManager::Self *)&unk_20D5B60, a1, a3);
-  v4 = sub_8F0680(v3);
-  G4_VCALL<void>(v4, 120, 136, 1);
-  v6 = sub_8F0680(v5);
-  v7 = byte_20D4AB0 == 0;
-  *(uint8_t *)(v6 + 2896) = 1;
-  if ( v7 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
-  {
-    sub_ADB4E0(&dword_20D4AC0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-    __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-  }
-  v8 = nullptr;
-  if ( byte_20D4AC4 == 0 )
-    v8 = (int *)(&dword_20D4AC0);
-  sub_AB55E0((int)(uintptr_t)(v8), 0);
-  result = sub_8F0680(v9);
-  *(uint8_t *)(result + 190) = 1;
-  *((uint8_t *)a1 + 52) = 0;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_83a080)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

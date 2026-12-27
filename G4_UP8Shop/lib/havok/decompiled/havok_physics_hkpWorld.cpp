@@ -919,7 +919,7 @@ void hkpWorld::addPhysicsSystem(hkpWorld::Self *self, const hkpPhysicsSystem::Se
 }
 
 // ----------------------------------------------------------------------------
-// Function: hkpWorld::removeAction  (binary VA: 0x173b9b0)
+// Function: hkpWorld::removeAction  (binary VA: 0x173bb40)
 // Original: hkpWorld::removeAction
 // ----------------------------------------------------------------------------
 hkpWorld::Self * hkpWorld::removeAction(hkpWorld::Self *self, hkpAction::Self *a2)

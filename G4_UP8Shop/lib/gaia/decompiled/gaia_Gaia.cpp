@@ -1,5 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_Gaia.h"
+extern "C" void g4r_1445580(void);
+extern "C" void g4r_1443900(void);
+extern "C" void g4r_1445190(void);
+extern "C" void g4r_1447330(void);
+extern "C" void g4r_1451800(void);
+extern "C" void g4r_1452b70(void);
 
 
 // recovered bodies (sources/Recovered)
@@ -57,195 +63,7 @@ int gaia::Gaia::callbackRequestCompleted(int a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 gaia::Gaia::Self * gaia::Gaia::Construct(gaia::Gaia::Self *self)
 {
-  gaia::Gaia::Self *v1;
-  gaia::Gaia::Self *v2;
-  int i;
-  gid::GlobalDeviceIDManager::Self *v4;
-  glwebtools::Mutex::Self *v5;
-  glwebtools::Mutex::Self *v6;
-  gaia::DataCenterManager::Self *v7;
-  glwebtools::Mutex::Self *v8;
-  glwebtools::Mutex::Self *v9;
-  glwebtools::Mutex::Self *v10;
-  glwebtools::Mutex::Self *v11;
-  glwebtools::Mutex::Self *v12;
-  gaia::Gaia_Hestia::Self *v13;
-  gaia::Gaia_GlobalDeviceID::Self *v14;
-  gaia::Gaia_GlobalDeviceID::Self *v15;
-  gaia::Gaia_Eve::Self *v16;
-  gaia::Gaia_Eve::Self *v17;
-  gaia::Gaia::Self *result;
-  glwebtools::Mutex::Self *v19;
-  gaia::ThreadManager::Self *v20;
-  void *v21;
-
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_2095A90);
-  v1 = (gaia::Gaia::Self *)((char *)self + 148);
-  do
-  {
-    *(uint32_t *)v1 = (uint32_t)(uintptr_t)(&dword_213B814);
-    v1 = (gaia::Gaia::Self *)((char *)v1 + 4);
-  }
-  while ( v1 != (gaia::Gaia::Self *)((char *)self + 220) );
-  glwebtools::Mutex::Construct(v1);
-  glwebtools::Mutex::Construct((gaia::Gaia::Self *)((char *)self + 228));
-  *((uint32_t *)self + 60) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 66) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 67) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 69) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 70) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 59) = 0;
-  *((uint32_t *)self + 61) = 2;
-  g4_std_compat::string_assign((int)(uintptr_t)(self) + 268, &unk_1B15112, 0);
-  g4_std_compat::string_assign((int)(uintptr_t)(self) + 264, &unk_1B15112, 0);
-  g4_std_compat::string_assign((int)(uintptr_t)(self) + 276, &unk_1B15112, 0);
-  *((uint32_t *)self + 76) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 77) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 79) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 80) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 62) = 0;
-  *((uint32_t *)self + 63) = 0;
-  *((uint32_t *)self + 64) = 0;
-  *((uint32_t *)self + 65) = 0;
-  *((uint32_t *)self + 68) = 0;
-  *((uint32_t *)self + 71) = 2;
-  g4_std_compat::string_assign((int)(uintptr_t)(self) + 308, &unk_1B15112, 0);
-  g4_std_compat::string_assign((int)(uintptr_t)(self) + 304, &unk_1B15112, 0);
-  g4_std_compat::string_assign((int)(uintptr_t)(self) + 316, &unk_1B15112, 0);
-  *((uint32_t *)self + 81) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 82) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 83) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 84) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 85) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 86) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 88) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 89) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 96) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 93) = (uint32_t)(uintptr_t)((char *)self + 364);
-  *((uint32_t *)self + 94) = (uint32_t)(uintptr_t)((char *)self + 364);
-  *((uint32_t *)self + 72) = 0;
-  *((uint32_t *)self + 73) = 0;
-  *((uint32_t *)self + 74) = 0;
-  *((uint32_t *)self + 75) = 0;
-  *((uint32_t *)self + 78) = 0;
-  *((uint32_t *)self + 91) = 0;
-  *((uint32_t *)self + 92) = 0;
-  *((uint32_t *)self + 95) = 0;
-  v2 = (gaia::Gaia::Self *)((char *)self + 400);
-  glwebtools::Mutex::Construct((gaia::Gaia::Self *)((char *)self + 392));
-  do
-  {
-    v19 = (glwebtools::Mutex::Self *)(v2);
-    v2 = (gaia::Gaia::Self *)((char *)v2 + 8);
-    glwebtools::Mutex::Construct(v19);
-  }
-  while ( v2 != (gaia::Gaia::Self *)((char *)self + 544) );
-  *((uint32_t *)self + 137) = 0;
-  *((uint32_t *)self + 141) = 0;
-  *((uint32_t *)self + 148) = 0;
-  gaia::Console::SetLogLevel(nullptr, (unsigned int)(uintptr_t)(v21));
-  gaia::ThreadManager::GetInstance(v20);
-  for ( i = 0; i != 18; ++i )
-    *((uint32_t *)self + i + 1) = 0;
-  *((uint32_t *)self + 29) = (uint32_t)(uintptr_t)("auth");
-  *((uint32_t *)self + 20) = (uint32_t)(uintptr_t)("storage");
-  *((uint32_t *)self + 21) = (uint32_t)(uintptr_t)("message");
-  *((uint32_t *)self + 22) = (uint32_t)(uintptr_t)("feeds");
-  *((uint32_t *)self + 23) = (uint32_t)(uintptr_t)("leaderboard");
-  *((uint32_t *)self + 24) = (uint32_t)(uintptr_t)("social");
-  *((uint32_t *)self + 25) = (uint32_t)(uintptr_t)("asset");
-  *((uint32_t *)self + 26) = (uint32_t)(uintptr_t)("matchmaker");
-  *((uint32_t *)self + 27) = (uint32_t)(uintptr_t)("lottery");
-  *((uint32_t *)self + 28) = (uint32_t)(uintptr_t)("voice");
-  *((uint32_t *)self + 30) = (uint32_t)(uintptr_t)("pandora");
-  *((uint32_t *)self + 31) = (uint32_t)(uintptr_t)("config");
-  *((uint32_t *)self + 32) = (uint32_t)(uintptr_t)("alert");
-  *((uint32_t *)self + 33) = (uint32_t)(uintptr_t)("schedule");
-  *((uint32_t *)self + 34) = (uint32_t)(uintptr_t)("globalidservice");
-  *((uint32_t *)self + 35) = (uint32_t)(uintptr_t)("transaction");
-  v4 = (gid::GlobalDeviceIDManager::Self *)opNew(0xA0u);
-  gid::GlobalDeviceIDManager::Construct(v4);
-  ISingleton<gid::GlobalDeviceIDManager::Self>::s_instance = v4;
-  v5 = (glwebtools::Mutex::Self *)opNew(8u);
-  *(uint32_t *)v5 = 0;
-  *((uint32_t *)v5 + 1) = 0;
-  glwebtools::Mutex::Construct(v5);
-  *((uint32_t *)self + 140) = (uint32_t)(uintptr_t)(v5);
-  v6 = (glwebtools::Mutex::Self *)opNew(8u);
-  *(uint32_t *)v6 = 0;
-  *((uint32_t *)v6 + 1) = 0;
-  glwebtools::Mutex::Construct(v6);
-  *((uint32_t *)self + 139) = (uint32_t)(uintptr_t)(v6);
-  v7 = (gaia::DataCenterManager::Self *)opNew(0x18u);
-  gaia::DataCenterManager::Construct(v7);
-  ISingleton<gaia::DataCenterManager::Self>::s_instance = v7;
-  v8 = (glwebtools::Mutex::Self *)opNew(8u);
-  *(uint32_t *)v8 = 0;
-  *((uint32_t *)v8 + 1) = 0;
-  glwebtools::Mutex::Construct(v8);
-  *((uint32_t *)self + 142) = (uint32_t)(uintptr_t)(v8);
-  v9 = (glwebtools::Mutex::Self *)opNew(8u);
-  *(uint32_t *)v9 = 0;
-  *((uint32_t *)v9 + 1) = 0;
-  glwebtools::Mutex::Construct(v9);
-  *((uint32_t *)self + 143) = (uint32_t)(uintptr_t)(v9);
-  v10 = (glwebtools::Mutex::Self *)opNew(8u);
-  *(uint32_t *)v10 = 0;
-  *((uint32_t *)v10 + 1) = 0;
-  glwebtools::Mutex::Construct(v10);
-  *((uint32_t *)self + 144) = (uint32_t)(uintptr_t)(v10);
-  v11 = (glwebtools::Mutex::Self *)opNew(8u);
-  *(uint32_t *)v11 = 0;
-  *((uint32_t *)v11 + 1) = 0;
-  glwebtools::Mutex::Construct(v11);
-  *((uint32_t *)self + 145) = (uint32_t)(uintptr_t)(v11);
-  v12 = (glwebtools::Mutex::Self *)opNew(8u);
-  *(uint32_t *)v12 = 0;
-  *((uint32_t *)v12 + 1) = 0;
-  glwebtools::Mutex::Construct(v12);
-  *((uint32_t *)self + 146) = (uint32_t)(uintptr_t)(v12);
-  v13 = (gaia::Gaia_Hestia::Self *)opNew(0xA4u);
-  gaia::Gaia_Hestia::Construct(v13);
-  *((uint32_t *)self + 147) = (uint32_t)(uintptr_t)(v13);
-  v14 = (gaia::Gaia_GlobalDeviceID::Self *)opNew(0x14u);
-  gaia::Gaia_GlobalDeviceID::Construct(v14);
-  v15 = *((gaia::Gaia_GlobalDeviceID::Self **)self + 148);
-  if ( v14 != v15 )
-  {
-    if ( v15 != nullptr )
-    {
-      gaia::Gaia_GlobalDeviceID::Destroy(*((gaia::Gaia_GlobalDeviceID::Self **)self + 148));
-      opDelete(v15);
-    }
-    *((uint32_t *)self + 148) = (uint32_t)(uintptr_t)(v14);
-  }
-  v16 = (gaia::Gaia_Eve::Self *)opNew(4u);
-  gaia::Gaia_Eve::Construct(v16);
-  v17 = *((gaia::Gaia_Eve::Self **)self + 141);
-  if ( v16 != v17 )
-  {
-    if ( v17 != nullptr )
-    {
-      gaia::Gaia_Eve::Destroy(*((gaia::Gaia_Eve::Self **)self + 141));
-      opDelete(v17);
-    }
-    *((uint32_t *)self + 141) = (uint32_t)(uintptr_t)(v16);
-  }
-  *((uint8_t *)self + 553) = 1;
-  *((uint8_t *)self + 552) = 0;
-  *((uint32_t *)self + 136) = 1;
-  gaia::Gaia::m_threadedUpdatePeriod = 100;
-  gaia::Gaia::s_glwtInstance = 0;
-  result = (gaia::Gaia::Self *)opNew(0x20u);
-  *((uint32_t *)result + 4) = (uint32_t)(uintptr_t)((char *)result + 8);
-  *((uint32_t *)result + 5) = (uint32_t)(uintptr_t)((char *)result + 8);
-  *((uint32_t *)result + 2) = 0;
-  *((uint32_t *)result + 3) = 0;
-  *((uint32_t *)result + 6) = 0;
-  *((uint32_t *)result + 7) = ((uint32_t)(uintptr_t)&off_2095B1C);
-  *(uint32_t *)result = ((uint32_t)(uintptr_t)&off_2095B08);
-  ISingleton<gaia::GaiaActionsManager::Self>::s_instance = (gaia::GaiaActionsManager::Self *)(result);
-  return result;
+  return (gaia::Gaia::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1443900)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -773,14 +591,7 @@ int gaia::Gaia::GetInstance()
 // ----------------------------------------------------------------------------
 int gaia::Gaia::StartWorkerThread(const gaia::GaiaRequest::Self *a1)
 {
-  gaia::GaiaRequest::Self *v1;
-  gaia::ThreadManager::Self *Instance;
-  gaia::ThreadManager::Self *v4;
-
-  v1 = (gaia::GaiaRequest::Self *)opNew(0x44u);
-  gaia::GaiaRequest::Construct(v1, a1);
-  Instance = (gaia::ThreadManager::Self *)gaia::ThreadManager::GetInstance(v4);
-  return gaia::ThreadManager::pushTask(Instance, v1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1445190)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -844,37 +655,7 @@ char * gaia::Gaia::GetServiceMutex(gaia::Gaia::Self *self, int a2)
 // ----------------------------------------------------------------------------
 int gaia::Gaia::CancelRunningRequestForUserProfile(gaia::Gaia::Self *self)
 {
-  char *ServiceMutex;
-  int v2;
-  int v3;
-  char *v5;
-  int Instance;
-  int v7;
-
-  ServiceMutex = gaia::Gaia::GetServiceMutex(self, 1);
-  glwebtools::Mutex::Lock((glwebtools::Mutex::Self *)ServiceMutex);
-  v2 = *((uint32_t *)self + 2);
-  if ( v2 != 0 )
-  {
-    v3 = 1020;
-    while ( 1 )
-    {
-      v7 = v3++;
-      gaia::BaseServiceManager::CancelRequest(v2, v7);
-      if ( v3 == 1027 )
-        break;
-      v2 = *((uint32_t *)self + 2);
-    }
-  }
-  else
-  {
-    v5 = gaia::Gaia::GetServiceMutex(self, 11);
-    glwebtools::Mutex::Lock((glwebtools::Mutex::Self *)v5);
-    Instance = gaia::Gaia::GetInstance();
-    gaia::BaseServiceManager::CancelRequest(*(uint32_t *)(Instance + 48), 3007);
-    glwebtools::Mutex::Unlock((glwebtools::Mutex::Self *)v5);
-  }
-  return glwebtools::Mutex::Unlock((glwebtools::Mutex::Self *)ServiceMutex);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1445580)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -996,11 +777,7 @@ int gaia::Gaia::ResetUserToPerformActionsFor()
 // ----------------------------------------------------------------------------
 int gaia::Gaia::GetNumberOfRequest()
 {
-  gaia::ThreadManager::Self *Instance;
-  gaia::ThreadManager::Self *v2;
-
-  Instance = (gaia::ThreadManager::Self *)gaia::ThreadManager::GetInstance(v2);
-  return gaia::ThreadManager::GetNumerOfRequest(Instance);
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_1447330)();
 }
 
 // ----------------------------------------------------------------------------
@@ -1343,56 +1120,7 @@ int gaia::Gaia::GetJanusStatus(gaia::Gaia_Janus::Self **self)
 // ----------------------------------------------------------------------------
 int gaia::Gaia::Update(gaia::Gaia::Self *self)
 {
-  int v1;
-  gaia::ThreadManager::Self *Instance;
-  int v3;
-  gaia::BaseServiceManager::Self **v4;
-  char *ServiceMutex;
-  glwebtools::Mutex::Self *v7;
-
-  v1 = 0;
-  Instance = (gaia::ThreadManager::Self *)gaia::ThreadManager::GetInstance(v7);
-  gaia::ThreadManager::Update(Instance);
-  gid::GlobalDeviceIDManager::Update(ISingleton<gid::GlobalDeviceIDManager::Self>::s_instance);
-  v3 = gaia::Gaia::GetInstance();
-  gaia::Gaia_GlobalDeviceID::Update(*(gaia::Gaia_GlobalDeviceID::Self **)(v3 + 592));
-  v4 = (gaia::BaseServiceManager::Self **)((char *)self + 4);
-  do
-  {
-    ServiceMutex = gaia::Gaia::GetServiceMutex(self, v1);
-    glwebtools::Mutex::Lock((glwebtools::Mutex::Self *)ServiceMutex);
-    if ( *v4 != nullptr )
-    {
-      if ( G4_VCALL<uint8_t>(*v4, 24) != 0 )
-      {
-        gaia::BaseServiceManager::ResetUsageCount(*v4);
-        if ( *((uint8_t *)*v4 + 4) != 0 )
-          gaia::Gaia_Pandora::GetServiceUrl(
-            *((uint32_t *)self + 139),
-            *((uint32_t *)*v4 + 2),
-            v4[18],
-            (int)(uintptr_t)(self) + 4 * v1 + 148,
-            1,
-            (int)(uintptr_t)((int (*)(int, int, int, int))gaia::Gaia::callbackRequestCompleted),
-            (int)(uintptr_t)(self));
-        else
-          gaia::Gaia_Pandora::GetServiceUrl(
-            *((uint32_t *)self + 139),
-            v4[18],
-            (int)(uintptr_t)(self) + 4 * v1 + 148,
-            1,
-            (int)(uintptr_t)((int (*)(int, int, int, int))gaia::Gaia::callbackRequestCompleted),
-            (int)(uintptr_t)(self));
-      }
-      if ( *v4 != nullptr )
-        G4_VCALL<void>(*v4, 20);
-    }
-    ++v1;
-    ++v4;
-    glwebtools::Mutex::Unlock((glwebtools::Mutex::Self *)ServiceMutex);
-  }
-  while ( v1 != 18 );
-  return gaia::Gaia::TriggerAllCallbacks();
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1451800)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1475,32 +1203,7 @@ void gaia::Gaia::Destroy(gaia::Gaia::Self *self)
 // ----------------------------------------------------------------------------
 int gaia::Gaia::DestroyInstance()
 {
-  int v0;
-  gaia::ThreadManager::Self *Instance;
-  gaia::Gaia::Self *v3;
-  gaia::ThreadManager::Self *v4;
-
-  v0 = 0;
-  if ( gaia::Gaia::s_instance != 0
-    && (**(uint8_t (***)(gaia::Gaia::Self *))gaia::Gaia::s_instance)((gaia::Gaia::Self *)(uintptr_t)(gaia::Gaia::s_instance)) != 0 )
-  {
-    gaia::Gaia::DeleteThread((gaia::Gaia::Self *)(uintptr_t)(gaia::Gaia::s_instance));
-    gaia::Gaia::CancelAllRequests((gaia::Gaia::Self *)(uintptr_t)(gaia::Gaia::s_instance));
-    Instance = (gaia::ThreadManager::Self *)gaia::ThreadManager::GetInstance(v4);
-    gaia::ThreadManager::ForceCloseAllThreads(Instance);
-    gaia::Gaia::Shutdown((gaia::Gaia_GlobalDeviceID::Self **)gaia::Gaia::s_instance);
-    v3 = (gaia::Gaia::Self *)(uintptr_t)(gaia::Gaia::s_instance);
-    if ( gaia::Gaia::s_instance != 0 )
-    {
-      gaia::Gaia::Destroy((gaia::Gaia::Self *)(uintptr_t)(gaia::Gaia::s_instance));
-      opDelete(v3);
-    }
-    gaia::Gaia::s_instance = (uintptr_t)(uintptr_t)(nullptr);
-    v0 = 1;
-    gaia::Gaia::s_hasCachedInstance = 0;
-    gaia::Gaia::TriggerAllCallbacks();
-  }
-  return v0;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_1452b70)();
 }
 
 // ----------------------------------------------------------------------------

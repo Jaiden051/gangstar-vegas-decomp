@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_collada_part03.h"
+extern "C" void g4r_d4f5d0(void);
 
 
 
@@ -137,12 +138,7 @@ int glitch::collada::CModularSkinnedMeshSceneNode::getCategoryId(glitch::collada
 // ----------------------------------------------------------------------------
 glitch::collada::CModularSkinnedMeshSceneNode::Self * glitch::collada::CModularSkinnedMeshSceneNode::getCategoryMaterial(glitch::collada::CModularSkinnedMeshSceneNode::Self *self, const char *a2, char *a3)
 {
-  void (*v3)(glitch::collada::CModularSkinnedMeshSceneNode::Self *);
-
-  v3 = *(void (**)(glitch::collada::CModularSkinnedMeshSceneNode::Self *))(**((uint32_t **)a2 + 66) + 148);
-  glitch::collada::CModularSkinnedMesh::getCategoryId(*((glitch::collada::CModularSkinnedMesh::Self **)a2 + 66), a3);
-  v3(self);
-  return self;
+  return (glitch::collada::CModularSkinnedMeshSceneNode::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_d4f5d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1098,7 +1094,7 @@ glitch::video::CMaterial::Self **glitch::collada::CRootSceneNode::getMaterial(
   glitch::collada::CRootSceneNode::hasMaterial((glitch::collada::CRootSceneNode::Self *)self, a2, (char *)a3);
   if ( *v4 == nullptr && v13 != 0 )
   {
-    glitch::collada::CRootSceneNode::addMaterial((volatile int32_t **)v14, (uint32_t *)v5, (int)(uintptr_t)v11, (int)(uintptr_t)v13);
+    glitch::collada::CRootSceneNode::addMaterial((volatile int32_t **)v14, v5, v11, v13);
     v7 = v14[0];
     if ( v14[0] != nullptr )
     {
@@ -11083,7 +11079,7 @@ int glitch::collada::CSceneNodeAnimatorSnapShot::prepareForCapture(glitch::colla
 }
 
 // ----------------------------------------------------------------------------
-// Function: glitch::collada::CSceneNodeAnimatorSnapShot::onBindEx  (binary VA: 0xd5f440)
+// Function: glitch::collada::CSceneNodeAnimatorSnapShot::onBindEx  (binary VA: 0xd5f500)
 // Original: glitch::collada::CSceneNodeAnimatorSnapShot::onBindEx
 // ----------------------------------------------------------------------------
 int glitch::collada::CSceneNodeAnimatorSnapShot::onBindEx(glitch::collada::CSceneNodeAnimatorSnapShot::Self *a1, int a2, int *a3)

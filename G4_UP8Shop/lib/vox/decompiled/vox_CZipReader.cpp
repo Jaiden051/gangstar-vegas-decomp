@@ -643,7 +643,7 @@ LABEL_83:
 }
 
 // ----------------------------------------------------------------------------
-// Function: vox::CZipReader::deletePathFromFilename  (binary VA: 0x10137e0)
+// Function: vox::CZipReader::deletePathFromFilename  (binary VA: 0x10144c0)
 // Original: vox::CZipReader::deletePathFromFilename
 // ----------------------------------------------------------------------------
 uint8_t * vox::CZipReader::deletePathFromFilename(vox::CZipReader::Self *self, uint8_t **a2)

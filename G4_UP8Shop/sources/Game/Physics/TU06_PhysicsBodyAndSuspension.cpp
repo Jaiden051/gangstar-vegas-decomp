@@ -1,5 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU06_PhysicsBodyAndSuspension.h"
+extern "C" void g4r_693b50(void);
+extern "C" void g4r_69b3c0(void);
+extern "C" void g4r_6a92e0(void);
+extern "C" void g4r_6b3b30(void);
 extern "C" void g4r_69ff70(void);
 extern "C" void g4r_6aa960(void);
 
@@ -11740,29 +11744,7 @@ int sub_693A80(int a1, float *a2)
 // ----------------------------------------------------------------------------
 int sub_693B50(long double a1, int a2, char a3, int a4)
 {
-  int result;
-  float v5;
-  int v6;
-
-  if ( (a3 & 4) != 0 )
-  {
-    v6 = *(uint32_t *)(*(uint32_t *)(a2 + 24) + 44);
-    *(float *)(v6 + 16) = hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio(
-      COERCE_UNSIGNED_INT(0.62150407f * *(float *)(a4 + 1076)),
-      *(float *)(a4 + 1080),
-      *(float *)(a4 + 1084),
-      *(float *)(a4 + 4 * *(uint32_t *)(a4 + 944) + 960),
-      v5);
-    result = v6;
-  }
-  if ( (a3 & 2) != 0 )
-  {
-    result = *(uint32_t *)(*(uint32_t *)(a2 + 24) + 40);
-    *(uint32_t *)(result + 20) = *(uint32_t *)(a4 + 904);
-  }
-  if ( (a3 & 8) != 0 )
-    return sub_689E50(a2, a4);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_693b50)((uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -16143,56 +16125,7 @@ int sub_69B360()
 // ----------------------------------------------------------------------------
 int sub_69B3C0(uint32_t *a1)
 {
-  int address;
-  hkpPhysicsContext::Self *v2;
-  hkpPhysicsContext::Self *v4;
-
-  sub_67C120(a1);
-  *a1 = ((uint32_t)(uintptr_t)&off_2052248);
-  a1[43] = ((uint32_t)(uintptr_t)&off_2052328);
-  a1[44] = 0;
-  a1[45] = 0;
-  a1[46] = 0;
-  a1[49] = 0;
-  a1[50] = 0;
-  a1[53] = 0;
-  a1[55] = 0;
-  a1[51] = (uint32_t)(uintptr_t)(a1 + 49);
-  a1[52] = (uint32_t)(uintptr_t)(a1 + 49);
-  a1[56] = 0;
-  a1[59] = 0;
-  a1[57] = (uint32_t)(uintptr_t)(a1 + 55);
-  a1[58] = (uint32_t)(uintptr_t)(a1 + 55);
-  a1[60] = (uint32_t)(uintptr_t)(a1 + 60);
-  a1[61] = (uint32_t)(uintptr_t)(a1 + 60);
-  hkCachedHashMap_hkStringMapOperations_hk_b9db0c::Construct(a1 + 62);
-  hkCachedHashMap_hkStringMapOperations_hk_b9db0c::Construct(a1 + 66);
-  hkCachedHashMap_hkStringMapOperations_hk_b9db0c::Construct(a1 + 70);
-  a1[74] = 0;
-  a1[76] = 0;
-  a1[77] = 0;
-  a1[78] = 0x80000000;
-  a1[79] = 0;
-  a1[80] = 0;
-  a1[81] = 0x80000000;
-  a1[82] = 0;
-  a1[83] = 0;
-  a1[84] = 0x80000000;
-  a1[85] = 0;
-  a1[86] = 0;
-  a1[87] = 0;
-  a1[88] = 0;
-  a1[89] = 0;
-  a1[90] = 0;
-  a1[91] = 0x80000000;
-  glf::Mutex::Construct(a1 + 92, 0);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v2 = (hkpPhysicsContext::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                              *(uint32_t *)(*(uint32_t *)address + 44),
-                              144);
-  hkpPhysicsContext::Construct(v2);
-  a1[75] = (uint32_t)(uintptr_t)(v2);
-  return hkpPhysicsContext::registerAllPhysicsProcesses(v4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_69b3c0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -21016,118 +20949,7 @@ LABEL_12:
 // ----------------------------------------------------------------------------
 void sub_6A92E0(int a1, void **a2)
 {
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  unsigned int v6;
-  unsigned int v7;
-  int v8;
-  uint32_t *v9;
-  int v10;
-  size_t v11;
-  size_t v12;
-  size_t v13;
-  int v14;
-  int v15;
-  size_t v16;
-  size_t v17;
-  int v18;
-  int v19;
-  char *v20;
-  uint32_t *s1;
-  size_t n;
-  uint32_t *v23;
-  void *s2;
-  int v25;
-  int v26;
-
-  v2 = (uint32_t *)g4_std::map_string_vector_Gangstar_H_5c11dd::opIndex(a1 + 192, a2);
-  v3 = (uint32_t *)v2[1];
-  v4 = (uint32_t *)*v2;
-  v23 = v2;
-  v5 = (uint32_t *)*v2;
-  if ( ((unsigned int)(uintptr_t)(v3) - *v2) >> 2 != 0 )
-  {
-    v6 = 0;
-    v7 = 0;
-    while ( 1 )
-    {
-      v8 = v4[v6];
-      if ( v8 != 0 )
-      {
-        G4_VCALL<void>(v8, 4);
-        v5 = (uint32_t *)*v23;
-        v3 = (uint32_t *)v23[1];
-      }
-      v6 = ++v7;
-      if ( v7 >= v3 - v5 )
-        break;
-      v4 = v5;
-    }
-  }
-  if ( v5 != v3 )
-  {
-    v9 = v5;
-    do
-    {
-      s1 = v9++;
-      sub_67E990(s1, 0);
-    }
-    while ( v9 != v3 );
-  }
-  v23[1] = (uint32_t)(uintptr_t)(v5);
-  v10 = *(uint32_t *)(a1 + 224);
-  if ( v10 != 0 )
-  {
-    v26 = a1 + 220;
-    s2 = *a2;
-    v11 = *((uint32_t *)*a2 - 3);
-    v25 = a1 + 220;
-    do
-    {
-      while ( 1 )
-      {
-        v12 = *(uint32_t *)(*(uint32_t *)(v10 + 16) - 12);
-        v13 = v12;
-        if ( v11 <= v12 )
-          v13 = v11;
-        v14 = v12 - v11;
-        v15 = memcmp(*(const void **)(v10 + 16), s2, v13);
-        if ( v15 != 0 )
-          v14 = v15;
-        if ( v14 < 0 )
-          break;
-        v25 = v10;
-        v10 = *(uint32_t *)(v10 + 8);
-        if ( v10 == 0 )
-          goto LABEL_19;
-      }
-      v10 = *(uint32_t *)(v10 + 12);
-    }
-    while ( v10 != 0 );
-LABEL_19:
-    if ( v25 != v26 )
-    {
-      v16 = *(uint32_t *)(*(uint32_t *)(v25 + 16) - 12);
-      v17 = v16;
-      if ( v11 <= v16 )
-        v17 = v11;
-      v18 = v11 - v16;
-      v19 = memcmp(s2, *(const void **)(v25 + 16), v17);
-      if ( v19 == 0 )
-        v19 = v18;
-      if ( v19 >= 0 )
-      {
-        hkNativePackfileUtils::unloadInPlace(*(hkNativePackfileUtils::Self **)(v25 + 24), *(void **)(v25 + 28), n);
-        opDelete(*(void **)(v25 + 20));
-        v20 = (char *)sub_1904AE0(v25, v26);
-        g4_std::string::Destroy(v20 + 16);
-        opDelete(v20);
-        --*(uint32_t *)(a1 + 236);
-      }
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_6a92e0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -26488,35 +26310,7 @@ LABEL_28:
 // ----------------------------------------------------------------------------
 int sub_6B3B30(long double a1, int a2, char a3, int a4)
 {
-  int result;
-  int v5;
-  float v6;
-  int v7;
-
-  result = a2;
-  v5 = *(uint32_t *)(a2 + 148);
-  if ( v5 != 0 )
-  {
-    if ( (a3 & 4) != 0 )
-    {
-      v7 = *(uint32_t *)(*(uint32_t *)(v5 + 24) + 44);
-      *(float *)(v7 + 16) = hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio(
-        COERCE_UNSIGNED_INT(0.62150407f * *(float *)(a4 + 1076)),
-        *(float *)(a4 + 1080),
-        *(float *)(a4 + 1084),
-        *(float *)(a4 + 4 * *(uint32_t *)(a4 + 944) + 960),
-        v6);
-      result = v7;
-    }
-    if ( (a3 & 2) != 0 )
-    {
-      result = *(uint32_t *)(*(uint32_t *)(v5 + 24) + 40);
-      *(uint32_t *)(result + 20) = *(uint32_t *)(a4 + 904);
-    }
-    if ( (a3 & 8) != 0 )
-      return sub_689E50(v5, a4);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_6b3b30)((uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

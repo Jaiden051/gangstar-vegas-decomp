@@ -1,5 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "chatv2_Connectivity.h"
+extern "C" void g4r_1282a10(void);
+extern "C" void g4r_1282c80(void);
+extern "C" void g4r_1283200(void);
+extern "C" void g4r_1283930(void);
 
 
 
@@ -3757,7 +3761,7 @@ int (*chatv2::Connectivity::HTTPClient::DoRead(
   return reinterpret_cast<decltype(chatv2::Connectivity::HTTPClient::DoRead(self, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22, a23, a24, a25, a26, a27, a28, a29, a30, a31, a32, a33))>(reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1274100)((uint32_t)(uintptr_t)self));
 }
 // ----------------------------------------------------------------------------
-// Function: chatv2::Connectivity::HTTPClient::OnReadEnded  (binary VA: 0x1274b00)
+// Function: chatv2::Connectivity::HTTPClient::OnReadEnded  (binary VA: 0x1274bf0)
 // Original: chatv2::Connectivity::HTTPClient::OnReadEnded
 // ----------------------------------------------------------------------------
 void chatv2::Connectivity::HTTPClient::OnReadEnded(int a1, int *a2)
@@ -4610,7 +4614,7 @@ void chatv2::Connectivity::HTTPClient::ReadContent(uint32_t *a1, int a2, int a3,
 }
 
 // ----------------------------------------------------------------------------
-// Function: chatv2::Connectivity::HTTPClient::ReadStatusLine  (binary VA: 0x1275d30)
+// Function: chatv2::Connectivity::HTTPClient::ReadStatusLine  (binary VA: 0x12771d0)
 // Original: chatv2::Connectivity::HTTPClient::ReadStatusLine
 // ----------------------------------------------------------------------------
 void chatv2::Connectivity::HTTPClient::ReadStatusLine(int a1, int a2, int a3, chatv2::Connectivity::HTTPClient::Self *self, const boost::system::error_code::Self *a5)
@@ -6379,45 +6383,7 @@ int chatv2::Connectivity::SSLSocket::VerifyCertificate(int a1, int a2, uint32_t 
 // ----------------------------------------------------------------------------
 int chatv2::Connectivity::SSLSocket::Construct(uint32_t *a1, int a2, int a3)
 {
-  int v3;
-  int v4;
-  int verify_callback;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  uint32_t *v10;
-  int v11;
-  int verify_mode;
-  int v13;
-  int v14;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2092B88);
-  g4_asio_ssl_stream_construct(
-    (void *)(a1 + 1),
-    (void *)(uintptr_t)a2,
-    (void *)(uintptr_t)a3);
-  a1[39] = (uint32_t)(uintptr_t)(a1 + 1);
-  sub_18F81E0(v4, v3);
-  verify_callback = SSL_get_verify_callback(a1[6]);
-  SSL_set_verify(a1[6], 0, verify_callback);
-  sub_18F81E0(v7, v6);
-  sub_18F81E0(v9, v8);
-  v10 = (uint32_t *)opNew(0x10u);
-  *v10 = ((uint32_t)(uintptr_t)&off_2092BD0);
-  v10[1] = 33;
-  v10[2] = 0;
-  v10[3] = (uint32_t)(uintptr_t)(a1);
-  if ( SSL_get_ex_data(a1[6], 0) != 0 )
-  {
-    v11 = SSL_get_ex_data(a1[6], 0);
-    if ( v11 != 0 )
-      G4_VCALL<void>(v11, 4);
-  }
-  SSL_set_ex_data(a1[6], 0, v10);
-  verify_mode = SSL_get_verify_mode(a1[6]);
-  SSL_set_verify(a1[6], verify_mode, boost::asio::ssl::detail::engine::verify_callback_function);
-  return (int)(uintptr_t)(sub_18F81E0(v14, v13));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1282a10)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -6497,124 +6463,7 @@ int chatv2::Connectivity::SSLSocket::AsyncConnect(int a1, int a2, uint32_t *a3)
 // ----------------------------------------------------------------------------
 int chatv2::Connectivity::SSLSocket::VerifyConnection(int a1, uint32_t *a2)
 {
-  int v2;
-  uint32_t *v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  void (*v8)(int *, int *, int);
-  void (*v10)(uint32_t *, uint32_t *, int);
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef uint32_t _g4_t_v18[8];
-  typedef int _g4_t_v19;
-  typedef uint32_t _g4_t_v20[6];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (14u + sizeof(_g4_t_v11)) > _g4_s0 ? (14u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v12)) > _g4_s1 ? (16u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v13)) > _g4_s2 ? (20u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v14)) > _g4_s3 ? (24u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v15)) > _g4_s4 ? (28u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v16)) > _g4_s5 ? (32u + sizeof(_g4_t_v16)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v17)) > _g4_s6 ? (36u + sizeof(_g4_t_v17)) : _g4_s6,
-    _g4_s8 = (56u + sizeof(_g4_t_v18)) > _g4_s7 ? (56u + sizeof(_g4_t_v18)) : _g4_s7,
-    _g4_s9 = (88u + sizeof(_g4_t_v19)) > _g4_s8 ? (88u + sizeof(_g4_t_v19)) : _g4_s8,
-    _g4_s10 = (92u + sizeof(_g4_t_v20)) > _g4_s9 ? (92u + sizeof(_g4_t_v20)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 14u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 16u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 20u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 24u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 28u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 32u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 36u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 56u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 88u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 92u);
-
-  v3 = a2;
-  v14 = 0;
-  v4 = *a2;
-  if ( *a2 != 0 )
-  {
-    v14 = *a2;
-    if ( (v4 & 1) != 0 )
-    {
-      v15 = a2[1];
-      v16 = a2[2];
-      v17 = a2[3];
-    }
-    else
-    {
-      (*(void (**)(uint32_t *, int *, uint32_t))(v4 & 0xFFFFFFFE))(a2 + 1, &v15, 0);
-    }
-  }
-  v5 = (int)(uintptr_t)(sub_18F81E0(v2, v3));
-  v18[0] = a1 + 4;
-  v18[1] = a1 + 24;
-  memset(&v18[2], 0, 16);
-  v18[6] = (uint32_t)(uintptr_t)(sub_18F81E0(v7, v6));
-  v18[7] = 0;
-  v19 = 0;
-  if ( v14 != 0 )
-  {
-    v19 = v14;
-    if ( (v14 & 1) != 0 )
-    {
-      v20[0] = v15;
-      v20[1] = v16;
-      v20[2] = v17;
-    }
-    else
-    {
-      (*(void (**)(int *, uint32_t *, uint32_t))(v14 & 0xFFFFFFFE))(&v15, v20, 0);
-    }
-  }
-  boost::asio::ssl::detail::io_op<boost::asio::basic_stream_socket<boost::asio::ip::tcp,boost::asio::stream_socket_service<boost::asio::ip::tcp>>,boost::asio::ssl::detail::handshake_op,boost::function<void(boost::system::error_code::Self const&)>>::opCall(
-    v18,
-    0,
-    v5,
-    0,
-    1);
-  if ( v19 != 0 )
-  {
-    if ( (v19 & 1) == 0 )
-    {
-      v10 = *(void (**)(uint32_t *, uint32_t *, int))(v19 & 0xFFFFFFFE);
-      if ( v10 != nullptr )
-        v10(v20, v20, 2);
-    }
-    v19 = 0;
-  }
-  if ( v14 != 0 )
-  {
-    if ( (v14 & 1) == 0 )
-    {
-      v8 = *(void (**)(int *, int *, int))(v14 & 0xFFFFFFFE);
-      if ( v8 != nullptr )
-        v8(&v15, &v15, 2);
-    }
-    v14 = 0;
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), " SSLSocket VerifyConnection \n", (int)(uintptr_t)(&v11) + 1);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "ChatLib", (int)(uintptr_t)(&v11));
-  chatv2::Utils::Log(
-    3u,
-    0,
-    (int)(uintptr_t)(&v13),
-    "F:/G4/G4_UP8Shop/lib/ChatLibv2/source/ChatLibv2/Connectivity/SSLSocket.cpp",
-    34,
-    (int)(uintptr_t)(&v12));
-  g4_std::string::Destroy(&v13);
-  return ((g4_std::string::Destroy(&v12)), (int)0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1282c80)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 
@@ -6827,55 +6676,7 @@ LABEL_13:
 // ----------------------------------------------------------------------------
 void chatv2::Connectivity::SSLSocket::AsyncReadUntil(int a1, int a2, int a3, const boost::function<void(boost::system::error_code::Self const&, unsigned int)> *a4)
 {
-  int v4;
-  int v5;
-  typedef uint32_t _g4_t_v6[2];
-  typedef uint8_t _g4_t_v7[20];
-  typedef uint32_t _g4_t_v8[2];
-  typedef uint8_t _g4_t_v9[4];
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef uint8_t _g4_t_v12[28];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v7)) > _g4_s1 ? (8u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v8)) > _g4_s2 ? (28u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v9)) > _g4_s3 ? (36u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v10)) > _g4_s4 ? (40u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v11)) > _g4_s5 ? (44u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v12)) > _g4_s6 ? (48u + sizeof(_g4_t_v12)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 36u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 40u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 44u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 48u);
-
-  boost::function_void_system_error_code_c_982356::Construct(
-    (boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)v7,
-    a4);
-  v6[0] = 0;
-  v6[1] = (uint32_t)(uintptr_t)(sub_18F81E0(v5, v4));
-  v8[0] = a1 + 4;
-  v8[1] = a2;
-  g4_std::string::construct_copy(v9, a3);
-  v10 = 0;
-  v11 = 0;
-  boost::function_void_system_error_code_c_982356::Construct(
-    (boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)v12,
-    (const boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)v7);
-  boost::asio::detail::read_until_delim_string_op<boost::asio::ssl::stream<boost::asio::basic_stream_socket<boost::asio::ip::tcp,boost::asio::stream_socket_service<boost::asio::ip::tcp>>>,std::allocator<char>,boost::function<void(boost::system::error_code::Self const&,unsigned int)>>::opCall(
-    v8,
-    v6,
-    0,
-    1);
-  g4_noop_dtor((boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)v12);
-  g4_std::string::Destroy(v9);
-  g4_noop_dtor((boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)v7);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1283200)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)&a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -6884,49 +6685,7 @@ void chatv2::Connectivity::SSLSocket::AsyncReadUntil(int a1, int a2, int a3, con
 // ----------------------------------------------------------------------------
 void chatv2::Connectivity::SSLSocket::AsyncWrite(int a1, int *a2, boost::function<void(boost::system::error_code::Self const&, unsigned int)> *a3)
 {
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  typedef uint32_t _g4_t_v8[2];
-  typedef uint8_t _g4_t_v9[20];
-  typedef int _g4_t_v10[5];
-  typedef uint8_t _g4_t_v11[28];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v9)) > _g4_s1 ? (8u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v10)) > _g4_s2 ? (28u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v11)) > _g4_s3 ? (48u + sizeof(_g4_t_v11)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 48u);
-
-  v3 = *a2;
-  v4 = a2[1];
-  v5 = v4 - *a2;
-  if ( *a2 == v4 )
-    v3 = 0;
-  boost::function_void_system_error_code_c_982356::Construct(
-    (boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)v9,
-    a3);
-  v8[0] = 0;
-  v8[1] = (uint32_t)(uintptr_t)(sub_18F81E0(v7, v6));
-  v10[1] = v3;
-  v10[0] = a1 + 4;
-  v10[2] = v5;
-  v10[3] = 0;
-  v10[4] = 0;
-  boost::function_void_system_error_code_c_982356::Construct(
-    (boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)v11,
-    (const boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)v9);
-  sub_1283760(v10, v8, 0, 1);
-  g4_noop_dtor((boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)v11);
-  g4_noop_dtor((boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)v9);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1283930)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)&a3);
 }
 
 // ----------------------------------------------------------------------------

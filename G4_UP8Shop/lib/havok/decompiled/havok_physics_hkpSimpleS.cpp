@@ -92,7 +92,7 @@ int * hkpSimpleShapePhantom::setPositionAndLinearCast(hkpPhantom::Self *a1, floa
 }
 
 // ----------------------------------------------------------------------------
-// Function: hkpSimpleShapePhantom::deallocateInternalArrays  (binary VA: 0x1772640)
+// Function: hkpSimpleShapePhantom::deallocateInternalArrays  (binary VA: 0x1772700)
 // Original: hkpSimpleShapePhantom::deallocateInternalArrays
 // ----------------------------------------------------------------------------
 int hkpSimpleShapePhantom::deallocateInternalArrays(hkpSimpleShapePhantom::Self *self)

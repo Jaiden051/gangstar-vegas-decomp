@@ -279,7 +279,7 @@ LABEL_17:
 }
 
 // ----------------------------------------------------------------------------
-// Function: glitch::io::CBinaryAttributesReader::readGroup  (binary VA: 0xef4440)
+// Function: glitch::io::CBinaryAttributesReader::readGroup  (binary VA: 0xef5730)
 // Original: glitch::io::CBinaryAttributesReader::readGroup
 // ----------------------------------------------------------------------------
 void glitch::io::CBinaryAttributesReader::readGroup(glitch::io::CBinaryAttributesReader::Self *self, glitch::io::IAttributes::Self *a2, int a3, int a4, int a5, int a6, int a7, unsigned int a8, int a9, int a10, int a11, unsigned int a12)

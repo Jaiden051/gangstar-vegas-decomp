@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpPhysics.h"
+extern "C" void g4r_182ce00(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1764600(void);
@@ -409,94 +410,7 @@ void hkpPhysicsContext::Construct(hkpPhysicsContext::Self *self)
 // ----------------------------------------------------------------------------
 void hkpPhysicsContext::addForInspection(hkpPhysicsContext::Self *self, hkpWorld::Self *a2)
 {
-  int v2;
-  int v3;
-  uint32_t *v4;
-  void *v5;
-  hkVisualDebugger::Self *v6;
-  int v7;
-  hkpPhysicsSystem::Self *WorldAsOneSystem;
-  int i;
-  int j;
-  int k;
-  int v12;
-  int32_t v13; // kr00_4
-  int32_t v14;
-  int32_t v15; // ett
-  hkpConstraintListener::Self *v16;
-  hkpConstraintListener::Self *v17;
-  hkpConstraintListener::Self *v18;
-  hkpConstraintListener::Self *v19;
-  char *v20;
-
-  if ( *((uint32_t *)self + 3) != 0 && a2 != nullptr )
-  {
-    hkpWorld::lock(a2);
-    hkpWorld::addEntityListener(a2, (int)(uintptr_t)(self) + 92);
-    hkpWorld::addPhantomListener(a2, (hkpPhysicsContext::Self *)((char *)self + 96));
-    hkpWorld::addActionListener(a2, (hkpPhysicsContext::Self *)((char *)self + 104));
-    hkpWorld::addConstraintListener(a2, (hkpPhysicsContext::Self *)((char *)self + 100));
-    v2 = *((uint32_t *)self + 31);
-    if ( v2 == (*((uint32_t *)self + 32) & 0x3FFFFFFF) )
-    {
-      hkArrayUtil::reserveMore(
-        (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
-        (hkpPhysicsContext::Self *)((char *)self + 120),
-        240,
-        (int)(uintptr_t)(v20));
-      v2 = *((uint32_t *)self + 31);
-    }
-    hkpWorldCinfo::Construct((hkpWorldCinfo::Self *)(*((uint32_t *)self + 30) + 240 * v2));
-    v3 = *((uint32_t *)self + 31);
-    v4 = (uint32_t *)(*((uint32_t *)self + 30) + 240 * v3);
-    *((uint32_t *)self + 31) = v3 + 1;
-    v5 = v4;
-    hkpWorld::getCinfo(a2, v4);
-    v6 = *((hkVisualDebugger::Self **)self + 3);
-    if ( v6 != nullptr )
-      hkVisualDebugger::addTrackedObject(v6, v5, (const hkClass::Self *)&hkpWorldCinfoClass, "hkpWorldCinfo", 0);
-    v7 = 0;
-    WorldAsOneSystem = hkpWorld::getWorldAsOneSystem(a2);
-    if ( *((int *)WorldAsOneSystem + 3) > 0 )
-    {
-      do
-      {
-        v16 = *(hkpConstraintListener::Self **)(*((uint32_t *)WorldAsOneSystem + 2) + 4 * v7++);
-        G4_VCALL<void>(self, 32, v16);
-      }
-      while ( (int32_t)(*((uint32_t *)WorldAsOneSystem + 3)) > v7 );
-    }
-    for ( i = 0; (int32_t)(*((uint32_t *)WorldAsOneSystem + 12)) > i; ++i )
-    {
-      v17 = *(hkpConstraintListener::Self **)(*((uint32_t *)WorldAsOneSystem + 11) + 4 * i);
-      G4_VCALL<void>(self, 40, v17);
-    }
-    for ( j = 0; (int32_t)(*((uint32_t *)WorldAsOneSystem + 9)) > j; ++j )
-    {
-      v18 = *(hkpConstraintListener::Self **)(*((uint32_t *)WorldAsOneSystem + 8) + 4 * j);
-      G4_VCALL<void>(self, 56, v18);
-    }
-    for ( k = 0; (int32_t)(*((uint32_t *)WorldAsOneSystem + 6)) > k; ++k )
-    {
-      v19 = *(hkpConstraintListener::Self **)(*((uint32_t *)WorldAsOneSystem + 5) + 4 * k);
-      G4_VCALL<void>(self, 48, v19);
-    }
-    if ( *((uint16_t *)WorldAsOneSystem + 3) != 0 )
-    {
-      do
-      {
-        v13 = *((uint32_t *)WorldAsOneSystem + 1);
-        HIWORD(v12) = HIWORD(v13);
-        LOWORD(v12) = 0;
-        v14 = v12 | (uint16_t)(v13 - 1);
-        v15 = v13;
-      }
-      while ( v15 != __sync_val_compare_and_swap((volatile int32_t *)WorldAsOneSystem + 1, v15, v14) );
-      if ( (uint16_t)v14 == 0 )
-        G4_VCALL<void>(WorldAsOneSystem, 16);
-    }
-    hkpWorld::unlock(a2);
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_182ce00)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

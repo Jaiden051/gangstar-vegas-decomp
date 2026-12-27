@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_ASNumber.h"
+extern "C" void g4r_113bae0(void);
 
 // ----------------------------------------------------------------------------
 // Function: gameswf::ASNumber::parseFloat  (binary VA: 0x113b9b0)
@@ -70,73 +71,7 @@ LABEL_2:
 // ----------------------------------------------------------------------------
 int gameswf::ASNumber::parseInt(int a1)
 {
-  int v1;
-  int v2;
-  char *v3;
-  char *v4;
-  gameswf::ASValue::Self *v5;
-  long double nan_val; // fst7
-  int v8;
-  typedef const char *_g4_t_lpdso_handle;
-  typedef const char *_g4_t_lpdso_handle_4;
-  typedef int _g4_t_v11[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_lpdso_handle)) > _g4_s0 ? (4u + sizeof(_g4_t_lpdso_handle)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_lpdso_handle_4)) > _g4_s1 ? (8u + sizeof(_g4_t_lpdso_handle_4)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v11)) > _g4_s2 ? (28u + sizeof(_g4_t_v11)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_lpdso_handle &lpdso_handle = *reinterpret_cast<_g4_t_lpdso_handle *>(_g4_sf + 4u);
-  _g4_t_lpdso_handle_4 &lpdso_handle_4 = *reinterpret_cast<_g4_t_lpdso_handle_4 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
-
-  v1 = *(uint32_t *)(a1 + 16);
-  if ( v1 == 2 )
-  {
-    gameswf::logError((gameswf::Self *)"parseInt: radix is not yet supported\n", lpdso_handle);
-    v1 = *(uint32_t *)(a1 + 16);
-  }
-  if ( v1 <= 1 )
-    goto LABEL_10;
-  v2 = **(uint32_t **)(a1 + 12) + 12 * *(uint32_t *)(a1 + 20);
-  if ( *(uint8_t *)v2 == 3 || *(uint8_t *)v2 == 4 )
-  {
-    v3 = *(char **)(v2 + 4);
-    if ( *v3 != -1 )
-    {
-LABEL_8:
-      v4 = v3 + 1;
-      goto LABEL_9;
-    }
-  }
-  else
-  {
-    v3 = (char *)(&byte_20D6378);
-    if ( byte_20D6370 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6370) != 0 )
-    {
-      byte_20D6378 = 1;
-      v8 = dword_20D6388 | 0x7FFFFF;
-      byte_20D6379 = 0;
-      dword_20D6388 = v8;
-      BYTE2(dword_20D6388) = BYTE2(v8) & 0x7F;
-      HIBYTE(dword_20D6388) = HIBYTE(v8) | 1;
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D6370);
-      __cxa_atexit((void (*)(void *))((int (*)(int))sub_59CE50), &byte_20D6378, &unk_20D1280);
-    }
-    if ( byte_20D6378 != -1 )
-      goto LABEL_8;
-  }
-  v4 = *((char **)v3 + 3);
-LABEL_9:
-  if ( (uint8_t)gameswf::ASString::toNumber((gameswf::ASString::Self *)v11, v4, lpdso_handle_4) == 0 )
-  {
-LABEL_10:
-    v5 = *(gameswf::ASValue::Self **)a1;
-    nan_val = gameswf::getNAN();
-    return gameswf::ASValue::setDouble(v5, nan_val);
-  }
-  return gameswf::ASValue::setDouble(*(gameswf::ASValue::Self **)a1, (double)v11[0]);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_113bae0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

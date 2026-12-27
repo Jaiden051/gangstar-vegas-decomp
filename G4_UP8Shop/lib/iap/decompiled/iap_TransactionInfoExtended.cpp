@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "iap_TransactionInfoExtended.h"
+extern "C" void g4r_15053d0(void);
 
 // ----------------------------------------------------------------------------
 // Function: iap::TransactionInfoExtended::ToString  (binary VA: 0x1502340)
@@ -89,12 +90,7 @@ int iap::TransactionInfoExtended::read(iap::TransactionInfoExtended::Self *self,
 // ----------------------------------------------------------------------------
 int iap::TransactionInfoExtended::write(iap::TransactionInfoExtended::Self *self, glwebtools::JsonWriter::Self *a2)
 {
-  int v2;
-
-  v2 = iap::TransactionInfo::write(self, a2);
-  if ( v2 == 0 )
-    glwebtools::JsonWriter::write(a2, (iap::TransactionInfoExtended::Self *)((char *)self + 64));
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_15053d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 

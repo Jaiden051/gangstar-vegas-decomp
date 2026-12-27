@@ -116,7 +116,7 @@ void hkpGskBaseAgent::Construct(hkpGskBaseAgent::Self *self, const hkTransformf:
 }
 
 // ----------------------------------------------------------------------------
-// Function: hkpGskBaseAgent::calcSeparatingNormal  (binary VA: 0x16bef90)
+// Function: hkpGskBaseAgent::calcSeparatingNormal  (binary VA: 0x16bf370)
 // Original: hkpGskBaseAgent::calcSeparatingNormal
 // ----------------------------------------------------------------------------
 float * hkpGskBaseAgent::calcSeparatingNormal(const hkTransformf::Self **self, const hkTransformf::Self **a2, const hkpCdBody::Self *a3, hkpGsk::Self *a4, hkpGsk::Self *a5)
@@ -175,7 +175,7 @@ float * hkpGskBaseAgent::calcSeparatingNormal(const hkTransformf::Self **self, c
 }
 
 // ----------------------------------------------------------------------------
-// Function: hkpGskBaseAgent::getClosestPoint  (binary VA: 0x16bf4e0)
+// Function: hkpGskBaseAgent::getClosestPoint  (binary VA: 0x16bff40)
 // Original: hkpGskBaseAgent::getClosestPoint
 // ----------------------------------------------------------------------------
 int hkpGskBaseAgent::getClosestPoint(int a1)

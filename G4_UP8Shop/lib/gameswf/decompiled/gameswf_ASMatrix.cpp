@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_ASMatrix.h"
+extern "C" void g4r_1131fd0(void);
 
 // ----------------------------------------------------------------------------
 // Function: gameswf::ASMatrix::invert  (binary VA: 0x1131a30)
@@ -240,63 +241,7 @@ g4_m128_lane<float>(a1, 0) = gameswf::ASValue::toNumber(a4);
 // ----------------------------------------------------------------------------
 void gameswf::ASMatrix::transformPoint(int a1)
 {
-  float *v1;
-  int v2;
-  float *v3;
-  gameswf::RefCounted::Self *v4;
-  gameswf::Self *v5;
-  gameswf::Self *v6;
-  float *Point;
-  float v9;
-  gameswf::RefCounted::Self *v10;
-  gameswf::RefCounted::Self *v11;
-  gameswf::RefCounted::Self *v12;
-
-  if ( *(int *)(a1 + 16) > 0 )
-  {
-    v1 = *(float **)(a1 + 4);
-    if ( v1 != nullptr && G4_VCALL<uint8_t>(v1, 8, 30) != 0 )
-    {
-      v2 = **(uint32_t **)(a1 + 12) + 12 * *(uint32_t *)(a1 + 20);
-      if ( *(uint8_t *)v2 == 5 )
-      {
-        v3 = *(float **)(v2 + 4);
-        if ( v3 != nullptr && G4_VCALL<uint8_t>(v3, 8, 29) != 0 )
-        {
-          v4 = *(gameswf::RefCounted::Self **)(a1 + 12);
-          v5 = *((gameswf::Self **)v4 + 53);
-          if ( v5 != nullptr )
-          {
-            v6 = *((gameswf::Self **)v4 + 52);
-            if ( *((uint8_t *)v6 + 2) == 0 )
-            {
-              if ( (*(uint16_t *)v6)-- == 1 )
-              {
-                v12 = v4;
-                gameswf::free_internal(v6);
-                v4 = v12;
-              }
-              *((uint32_t *)v4 + 52) = 0;
-              *((uint32_t *)v4 + 53) = 0;
-              v5 = nullptr;
-            }
-          }
-          Point = (float *)gameswf::createPoint(v5, nullptr, 0.0, v9);
-          if ( Point != nullptr )
-          {
-            v10 = (gameswf::RefCounted::Self *)Point;
-            gameswf::RefCounted::addRef((gameswf::RefCounted::Self *)Point);
-            Point = (float *)v10;
-          }
-          Point[10] = (float)((float)(v3[10] * v1[10]) + (float)(v3[11] * v1[11])) + v1[12];
-          Point[11] = (float)((float)(v3[10] * v1[13]) + (float)(v3[11] * v1[14])) + v1[15];
-          v11 = (gameswf::RefCounted::Self *)Point;
-          gameswf::ASValue::setObject(*(gameswf::ASValue::Self **)a1, (gameswf::ASObject::Self *)Point);
-          gameswf::RefCounted::dropRef(v11);
-        }
-      }
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1131fd0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

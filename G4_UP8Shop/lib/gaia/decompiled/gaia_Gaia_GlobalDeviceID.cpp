@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_Gaia_GlobalDeviceID.h"
+extern "C" void g4r_1442cd0(void);
 
 
 
@@ -97,39 +98,7 @@ void gaia::Gaia_GlobalDeviceID::Destroy(gaia::Gaia_GlobalDeviceID::Self *self)
 // ----------------------------------------------------------------------------
 int gaia::Gaia_GlobalDeviceID::CancelRequest(glwebtools::Mutex::Self *a1, int a2)
 {
-  int v2;
-  int v3;
-  int Instance;
-  glwebtools::Mutex::Self *v6;
-
-  v2 = -303;
-  glwebtools::Mutex::Lock(a1);
-  if ( *((uint8_t *)a1 + 16) != 0 )
-  {
-    v3 = *((uint32_t *)a1 + 2);
-    if ( v3 != 0 )
-    {
-      if ( a2 == 1 )
-      {
-        Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v6));
-        gaia::ThreadManager::CancelRequest(Instance, 8000);
-        v3 = *((uint32_t *)a1 + 2);
-        if ( v3 == 0 )
-        {
-          __assert2(
-            "../../../../../lib/glitch/include/boost/smart_ptr/scoped_ptr.hpp",
-            99,
-            "T* boost::scoped_ptr<T>::operator->() const [with T = gaia::GlobalDeviceID]",
-            "px != 0");
-          v3 = *((uint32_t *)a1 + 2);
-        }
-      }
-      v2 = 0;
-      gaia::BaseServiceManager::CancelRequest(v3, a2);
-    }
-  }
-  glwebtools::Mutex::Unlock(a1);
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1442cd0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,5 +1,142 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_internal_6_part02.h"
+extern "C" void g4r_18a6e30(void);
+extern "C" void g4r_18a6ef0(void);
+extern "C" void g4r_18a6f00(void);
+extern "C" void g4r_18a6f10(void);
+extern "C" void g4r_18a6f20(void);
+extern "C" void g4r_18a6f30(void);
+extern "C" void g4r_18a6f40(void);
+extern "C" void g4r_18a6f50(void);
+extern "C" void g4r_18a6fe0(void);
+extern "C" void g4r_18a7020(void);
+extern "C" void g4r_18a7050(void);
+extern "C" void g4r_18a7070(void);
+extern "C" void g4r_18a7080(void);
+extern "C" void g4r_18a70a0(void);
+extern "C" void g4r_18a70c0(void);
+extern "C" void g4r_18a7310(void);
+extern "C" void g4r_18a7350(void);
+extern "C" void g4r_18a7360(void);
+extern "C" void g4r_18a7370(void);
+extern "C" void g4r_18a7380(void);
+extern "C" void g4r_18a73d0(void);
+extern "C" void g4r_18a7420(void);
+extern "C" void g4r_18a7470(void);
+extern "C" void g4r_18a7500(void);
+extern "C" void g4r_18a7570(void);
+extern "C" void g4r_18a75e0(void);
+extern "C" void g4r_18a7650(void);
+extern "C" void g4r_18a76c0(void);
+extern "C" void g4r_18a7730(void);
+extern "C" void g4r_18a7750(void);
+extern "C" void g4r_18a7770(void);
+extern "C" void g4r_18a7790(void);
+extern "C" void g4r_18a77b0(void);
+extern "C" void g4r_18a77c0(void);
+extern "C" void g4r_18a77e0(void);
+extern "C" void g4r_18a77f0(void);
+extern "C" void g4r_18a7800(void);
+extern "C" void g4r_18a7810(void);
+extern "C" void g4r_18a7820(void);
+extern "C" void g4r_18a7840(void);
+extern "C" void g4r_18a7850(void);
+extern "C" void g4r_18a7860(void);
+extern "C" void g4r_18a7870(void);
+extern "C" void g4r_18a7890(void);
+extern "C" void g4r_18a78a0(void);
+extern "C" void g4r_18a78b0(void);
+extern "C" void g4r_18a78c0(void);
+extern "C" void g4r_18a78e0(void);
+extern "C" void g4r_18a78f0(void);
+extern "C" void g4r_18a7900(void);
+extern "C" void g4r_18a7910(void);
+extern "C" void g4r_18a7930(void);
+extern "C" void g4r_18a7990(void);
+extern "C" void g4r_18a79e0(void);
+extern "C" void g4r_18a7a10(void);
+extern "C" void g4r_18a7a50(void);
+extern "C" void g4r_18a7ab0(void);
+extern "C" void g4r_18a7af0(void);
+extern "C" void g4r_18a7b70(void);
+extern "C" void g4r_18a7bd0(void);
+extern "C" void g4r_18a7c60(void);
+extern "C" void g4r_18a7da0(void);
+extern "C" void g4r_18a7e40(void);
+extern "C" void g4r_18a7ee0(void);
+extern "C" void g4r_18a7f80(void);
+extern "C" void g4r_18a8350(void);
+extern "C" void g4r_18a84b0(void);
+extern "C" void g4r_18a8570(void);
+extern "C" void g4r_18a85d0(void);
+extern "C" void g4r_18a8630(void);
+extern "C" void g4r_18a86c0(void);
+extern "C" void g4r_18a8730(void);
+extern "C" void g4r_18a87b0(void);
+extern "C" void g4r_18a8820(void);
+extern "C" void g4r_18a8890(void);
+extern "C" void g4r_18a8900(void);
+extern "C" void g4r_18a8970(void);
+extern "C" void g4r_18a8d50(void);
+extern "C" void g4r_18a8dc0(void);
+extern "C" void g4r_18a8e70(void);
+extern "C" void g4r_18a8ef0(void);
+extern "C" void g4r_18a8f90(void);
+extern "C" void g4r_18a9030(void);
+extern "C" void g4r_18a90d0(void);
+extern "C" void g4r_18a9180(void);
+extern "C" void g4r_18a9250(void);
+extern "C" void g4r_18a9300(void);
+extern "C" void g4r_18a9370(void);
+extern "C" void g4r_18a93e0(void);
+extern "C" void g4r_18a9490(void);
+extern "C" void g4r_18a9540(void);
+extern "C" void g4r_18a95f0(void);
+extern "C" void g4r_18a96a0(void);
+extern "C" void g4r_18a97b0(void);
+extern "C" void g4r_18a9860(void);
+extern "C" void g4r_18a9910(void);
+extern "C" void g4r_18a99c0(void);
+extern "C" void g4r_18a9a20(void);
+extern "C" void g4r_18a9a80(void);
+extern "C" void g4r_18a9ae0(void);
+extern "C" void g4r_18a9bc0(void);
+extern "C" void g4r_18a9c30(void);
+extern "C" void g4r_18a9d70(void);
+extern "C" void g4r_18a9e30(void);
+extern "C" void g4r_18a9f30(void);
+extern "C" void g4r_18aa070(void);
+extern "C" void g4r_18aa160(void);
+extern "C" void g4r_18aa240(void);
+extern "C" void g4r_18aa310(void);
+extern "C" void g4r_18aa3d0(void);
+extern "C" void g4r_18aa930(void);
+extern "C" void g4r_18aaa20(void);
+extern "C" void g4r_18aabb0(void);
+extern "C" void g4r_18ab210(void);
+extern "C" void g4r_18ade40(void);
+extern "C" void g4r_18ae740(void);
+extern "C" void g4r_18ae7b0(void);
+extern "C" void g4r_18ae800(void);
+extern "C" void g4r_18ae850(void);
+extern "C" void g4r_18ae8a0(void);
+extern "C" void g4r_18ae8f0(void);
+extern "C" void g4r_18ae940(void);
+extern "C" void g4r_18ae9a0(void);
+extern "C" void g4r_18ae9f0(void);
+extern "C" void g4r_18aea40(void);
+extern "C" void g4r_18aea90(void);
+extern "C" void g4r_18aeae0(void);
+extern "C" void g4r_18aeb30(void);
+extern "C" void g4r_18aeb90(void);
+extern "C" void g4r_18aebf0(void);
+extern "C" void g4r_18aec40(void);
+extern "C" void g4r_18aeca0(void);
+extern "C" void g4r_18aed00(void);
+extern "C" void g4r_18aed50(void);
+extern "C" void g4r_18af800(void);
+extern "C" void g4r_18b1700(void);
+extern "C" void g4r_18b6580(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_18a7c20(void);
@@ -72,8 +209,7 @@ int VecArrayImplementation::getClass()
 // ----------------------------------------------------------------------------
 VecArrayImplementation::Self * VecArrayImplementation::clear(VecArrayImplementation::Self *self)
 {
-  *((uint32_t *)self + 4) = 0;
-  return self;
+  return (VecArrayImplementation::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a6e30)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -181,7 +317,7 @@ void VecArrayImplementation::setAll_ea18a6ee0()
 // ----------------------------------------------------------------------------
 int PointerArrayImplementation::asObject(PointerArrayImplementation::Self *self, int a2)
 {
-  return *(uint32_t *)(*((uint32_t *)self + 3) + 4 * a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a6ef0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -190,8 +326,7 @@ int PointerArrayImplementation::asObject(PointerArrayImplementation::Self *self,
 // ----------------------------------------------------------------------------
 uint32_t * PointerArrayImplementation::asStridedBasicArray(uint32_t *a1)
 {
-  *a1 = 1;
-  return a1;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a6f00)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -200,7 +335,7 @@ uint32_t * PointerArrayImplementation::asStridedBasicArray(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int CstringArrayImplementation::asString(CstringArrayImplementation::Self *self, int a2)
 {
-  return *(uint32_t *)(*((uint32_t *)self + 3) + 4 * a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a6f10)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -209,8 +344,7 @@ int CstringArrayImplementation::asString(CstringArrayImplementation::Self *self,
 // ----------------------------------------------------------------------------
 uint32_t * CstringArrayImplementation::asStridedBasicArray(uint32_t *a1)
 {
-  *a1 = 1;
-  return a1;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a6f20)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -219,8 +353,7 @@ uint32_t * CstringArrayImplementation::asStridedBasicArray(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * ArrayArrayImplementation::asStridedBasicArray(uint32_t *a1)
 {
-  *a1 = 1;
-  return a1;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a6f30)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -229,8 +362,7 @@ uint32_t * ArrayArrayImplementation::asStridedBasicArray(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * StructArrayImplementation::asStridedBasicArray(uint32_t *a1)
 {
-  *a1 = 1;
-  return a1;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a6f40)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -239,7 +371,7 @@ uint32_t * StructArrayImplementation::asStridedBasicArray(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::getClass(StructArrayImplementation::Object::Self *self)
 {
-  return (*(int (**)(uint32_t))(**((uint32_t **)self + 3) + 28))(*((uint32_t *)self + 3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a6f50)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -285,27 +417,7 @@ int StructArrayImplementation::Object::hasMember(StructArrayImplementation::Obje
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::isSet(int a1, uint32_t *a2)
 {
-  int v2;
-  int v3;
-  uint32_t *v4;
-  int v5;
-
-  v2 = *(uint32_t *)(a1 + 12);
-  v3 = *(uint32_t *)(v2 + 16);
-  if ( v3 <= 0 )
-    return 0;
-  v4 = *(uint32_t **)(v2 + 12);
-  if ( *a2 != *v4 )
-  {
-    v5 = 0;
-    while ( ++v5 != v3 )
-    {
-      if ( v4[2 * v5] == *a2 )
-        return 1;
-    }
-    return 0;
-  }
-  return 1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a6fe0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -314,9 +426,7 @@ int StructArrayImplementation::Object::isSet(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 StructArrayImplementation::Object::Self * StructArrayImplementation::Object::getHandle(StructArrayImplementation::Object::Self *self, int a2)
 {
-  *(uint32_t *)self = a2;
-  *((uint32_t *)self + 1) = 0;
-  return self;
+  return (StructArrayImplementation::Object::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a7020)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -334,7 +444,7 @@ int StructArrayImplementation::Object::getMemberIterator()
 // ----------------------------------------------------------------------------
 bool StructArrayImplementation::Object::isValid(StructArrayImplementation::Object::Self *self, int a2)
 {
-  return (int32_t)(*(uint32_t *)(*((uint32_t *)self + 3) + 16)) > a2;
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a7050)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -343,7 +453,7 @@ bool StructArrayImplementation::Object::isValid(StructArrayImplementation::Objec
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::getNextMember(StructArrayImplementation::Object::Self *self, int a2)
 {
-  return a2 + 1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a7070)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -352,7 +462,7 @@ int StructArrayImplementation::Object::getNextMember(StructArrayImplementation::
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::getMemberName(StructArrayImplementation::Object::Self *self, int a2)
 {
-  return *(uint32_t *)(*(uint32_t *)(*((uint32_t *)self + 3) + 12) + 8 * a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a7080)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -361,12 +471,7 @@ int StructArrayImplementation::Object::getMemberName(StructArrayImplementation::
 // ----------------------------------------------------------------------------
 StructArrayImplementation::Object::Self * StructArrayImplementation::Object::getMemberValue(StructArrayImplementation::Object::Self *self, int a2, int a3)
 {
-  int v4;
-
-  v4 = *(uint32_t *)(a2 + 12);
-  *(uint32_t *)self = a2;
-  *((uint32_t *)self + 1) = *(uint32_t *)(*(uint32_t *)(v4 + 12) + 8 * a3);
-  return self;
+  return (StructArrayImplementation::Object::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18a70a0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -375,151 +480,7 @@ StructArrayImplementation::Object::Self * StructArrayImplementation::Object::get
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::getAllMemberHandles(int a1, int *a2)
 {
-  int result;
-  int v3;
-  int v4;
-  unsigned int v5;
-  unsigned int v6;
-  unsigned int v7;
-  __m128i *v8;
-  __m128i v9;
-  unsigned int v10;
-  __m128i v11;
-  unsigned int v12;
-  int v13;
-  unsigned int v14;
-  unsigned int v15;
-  int v16;
-  int v17;
-
-  v16 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 24);
-  result = *a2;
-  v3 = *a2 + 4 * a2[1];
-  if ( v16 != 0 )
-  {
-    result = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 24);
-    do
-    {
-      v4 = *(uint32_t *)(result + 44);
-      v5 = *(uint32_t *)(result + 40);
-      v3 -= 4 * v4;
-      if ( v4 > 0 )
-      {
-        v6 = v4;
-        v7 = -((uint8_t)(v3 & 0xF) >> 2) & 3;
-        if ( v4 <= v7 )
-          v7 = v4;
-        if ( (unsigned int)v4 > 7 )
-        {
-          if ( v7 == 0 )
-          {
-            v6 = 0;
-            v17 = 0;
-LABEL_15:
-            v14 = v4 - v6;
-            v15 = (v4 - v6) >> 2;
-            v13 = 4 * v15;
-            if ( 4 * v15 == 0 )
-              goto LABEL_20;
-g4_m128_lane<int64_t>(v9, 0) =g4_m128_lane<uint64_t>(_mm_unpacklo_epi32(_mm_cvtsi32_si128(v5), _mm_cvtsi32_si128(v5 + 20)), 0);
-            v8 = (__m128i *)(v3 + 4 * v6);
-g4_m128_lane<int64_t>(v9, 1) =g4_m128_lane<uint64_t>(_mm_unpacklo_epi32(_mm_cvtsi32_si128(v5 + 40), _mm_cvtsi32_si128(v5 + 60)), 0);
-            v10 = 0;
-            while ( 1 )
-            {
-              *v8 = v9;
-              ++v10;
-              ++v8;
-              v11 = _mm_add_epi32(v9, G4_BITCAST<__m128i>(xmmword_1C7CE80));
-              if ( v15 <= v10 )
-                break;
-              v9 = v11;
-            }
-            v17 += v13;
-            v5 += 80 * v15;
-            if ( v14 != v13 )
-            {
-LABEL_20:
-              *(uint32_t *)(v3 + 4 * v17) = v5;
-              if ( v4 > v17 + 1 )
-              {
-                *(uint32_t *)(v3 + 4 * (v17 + 1)) = v5 + 20;
-                v12 = v5 + 40;
-                if ( v4 > v17 + 2 )
-                  *(uint32_t *)(v3 + 4 * (v17 + 2)) = v12;
-              }
-            }
-            goto LABEL_23;
-          }
-          v6 = v7;
-        }
-        *(uint32_t *)v3 = v5;
-        if ( v6 == 1 )
-        {
-          v5 += 20;
-          v17 = 1;
-        }
-        else
-        {
-          *(uint32_t *)(v3 + 4) = v5 + 20;
-          if ( v6 == 2 )
-          {
-            v5 += 40;
-            v17 = 2;
-          }
-          else
-          {
-            *(uint32_t *)(v3 + 8) = v5 + 40;
-            if ( v6 == 3 )
-            {
-              v5 += 60;
-              v17 = 3;
-            }
-            else
-            {
-              *(uint32_t *)(v3 + 12) = v5 + 60;
-              if ( v6 == 4 )
-              {
-                v5 += 80;
-                v17 = 4;
-              }
-              else
-              {
-                *(uint32_t *)(v3 + 16) = v5 + 80;
-                if ( v6 == 5 )
-                {
-                  v5 += 100;
-                  v17 = 5;
-                }
-                else
-                {
-                  *(uint32_t *)(v3 + 20) = v5 + 100;
-                  if ( v6 == 7 )
-                  {
-                    *(uint32_t *)(v3 + 24) = v5 + 120;
-                    v5 += 140;
-                    v17 = 7;
-                  }
-                  else
-                  {
-                    v5 += 120;
-                    v17 = 6;
-                  }
-                }
-              }
-            }
-          }
-        }
-        if ( v4 != v6 )
-          goto LABEL_15;
-      }
-LABEL_23:
-      v16 = *(uint32_t *)(v16 + 24);
-      result = v16;
-    }
-    while ( v16 != 0 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a70c0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -546,14 +507,7 @@ void StructArrayImplementation::Object::destroy()
 // ----------------------------------------------------------------------------
 uint32_t * StructArrayImplementation::Object::getMemberInfo(int a1, int *a2, uint32_t *a3)
 {
-  int v4;
-
-  v4 = *a2;
-  a3[1] = 0;
-  *a3 = v4;
-  a3[2] = a2[3];
-  a3[3] = a2[4];
-  return a3;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18a7310)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -580,7 +534,7 @@ void StructArrayImplementation::Object::destroyMember()
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::getClass(StructArrayImplementation::Self *self)
 {
-  return *((uint32_t *)self + 6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a7350)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -589,7 +543,7 @@ int StructArrayImplementation::getClass(StructArrayImplementation::Self *self)
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::getType(StructArrayImplementation::Self *self)
 {
-  return *((uint32_t *)self + 7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a7360)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -598,7 +552,7 @@ int StructArrayImplementation::getType(StructArrayImplementation::Self *self)
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::getWorld(StructArrayImplementation::Self *self)
 {
-  return *((uint32_t *)self + 9);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a7370)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -607,14 +561,7 @@ int StructArrayImplementation::getWorld(StructArrayImplementation::Self *self)
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::clear(StructArrayImplementation::Self *self)
 {
-  int i;
-  int v2;
-  int result;
-
-  for ( i = 0; (int32_t)(*((uint32_t *)self + 4)) > i; result = G4_VCALL<int>(v2, 12) )
-    v2 = *(uint32_t *)(*((uint32_t *)self + 3) + 8 * i++ + 4);
-  *((uint32_t *)self + 8) = 0;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a7380)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -623,22 +570,7 @@ int StructArrayImplementation::clear(StructArrayImplementation::Self *self)
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::reserve(StructArrayImplementation::Self *self, int a2)
 {
-  int v2;
-  int result;
-  int v4;
-
-  v2 = 0;
-  result = *((uint32_t *)self + 4);
-  if ( result > 0 )
-  {
-    do
-    {
-      v4 = *(uint32_t *)(*((uint32_t *)self + 3) + 8 * v2++ + 4);
-      result = G4_VCALL<int>(v4, 16, a2);
-    }
-    while ( (int32_t)(*((uint32_t *)self + 4)) > v2 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a73d0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -647,23 +579,7 @@ int StructArrayImplementation::reserve(StructArrayImplementation::Self *self, in
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::setSize(StructArrayImplementation::Self *self, int a2)
 {
-  int v2;
-  int result;
-  int v4;
-
-  v2 = 0;
-  result = *((uint32_t *)self + 4);
-  *((uint32_t *)self + 8) = a2;
-  if ( result > 0 )
-  {
-    do
-    {
-      v4 = *(uint32_t *)(*((uint32_t *)self + 3) + 8 * v2++ + 4);
-      result = G4_VCALL<int>(v4, 20, a2);
-    }
-    while ( (int32_t)(*((uint32_t *)self + 4)) > v2 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a7420)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -672,7 +588,7 @@ int StructArrayImplementation::setSize(StructArrayImplementation::Self *self, in
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::getSize(StructArrayImplementation::Self *self)
 {
-  return *((uint32_t *)self + 8);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a7470)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -681,18 +597,7 @@ int StructArrayImplementation::getSize(StructArrayImplementation::Self *self)
 // ----------------------------------------------------------------------------
 void BasicArrayImplementation_unsigned_char_cf37ee::Destroy(BasicArrayImplementation<unsigned char> *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A71E8);
-  v1 = *(uint32_t *)(*((uint32_t *)self + 6) + 12);
-  v2 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v2 >= 0 )
-    G4_VCALL<void>(v1, 20, *((uint32_t *)self + 3), v2 & 0x3FFFFFFF);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a7500)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -701,18 +606,7 @@ void BasicArrayImplementation_unsigned_char_cf37ee::Destroy(BasicArrayImplementa
 // ----------------------------------------------------------------------------
 void BasicArrayImplementation_float_id_a635ab::Destroy(BasicArrayImplementation<float> *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A74E8);
-  v1 = *(uint32_t *)(*((uint32_t *)self + 6) + 12);
-  v2 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v2 >= 0 )
-    G4_VCALL<void>(v1, 20, *((uint32_t *)self + 3), 4 * v2);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a7570)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -721,18 +615,7 @@ void BasicArrayImplementation_float_id_a635ab::Destroy(BasicArrayImplementation<
 // ----------------------------------------------------------------------------
 void BasicArrayImplementation_hkDataObjectImpl_144f64::Destroy(BasicArrayImplementation<hkDataObjectImpl::Self *> *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A77E8);
-  v1 = *(uint32_t *)(*((uint32_t *)self + 6) + 12);
-  v2 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v2 >= 0 )
-    G4_VCALL<void>(v1, 20, *((uint32_t *)self + 3), 4 * v2);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a75e0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -741,18 +624,7 @@ void BasicArrayImplementation_hkDataObjectImpl_144f64::Destroy(BasicArrayImpleme
 // ----------------------------------------------------------------------------
 void BasicArrayImplementation_char_id_1c265f::Destroy(BasicArrayImplementation<char *> *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A7968);
-  v1 = *(uint32_t *)(*((uint32_t *)self + 6) + 12);
-  v2 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v2 >= 0 )
-    G4_VCALL<void>(v1, 20, *((uint32_t *)self + 3), 4 * v2);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a7650)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -761,18 +633,7 @@ void BasicArrayImplementation_char_id_1c265f::Destroy(BasicArrayImplementation<c
 // ----------------------------------------------------------------------------
 void BasicArrayImplementation_hkDataArrayImpl_e308bd::Destroy(BasicArrayImplementation<hkDataArrayImpl::Self *> *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A7AE8);
-  v1 = *(uint32_t *)(*((uint32_t *)self + 6) + 12);
-  v2 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v2 >= 0 )
-    G4_VCALL<void>(v1, 20, *((uint32_t *)self + 3), 4 * v2);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a76c0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -781,7 +642,7 @@ void BasicArrayImplementation_hkDataArrayImpl_e308bd::Destroy(BasicArrayImplemen
 // ----------------------------------------------------------------------------
 void StructArrayImplementation::Object::Destroy(StructArrayImplementation::Object::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a7730)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -790,7 +651,7 @@ void StructArrayImplementation::Object::Destroy(StructArrayImplementation::Objec
 // ----------------------------------------------------------------------------
 void RealArrayView::Destroy(RealArrayView::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a7750)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -799,7 +660,7 @@ void RealArrayView::Destroy(RealArrayView::Self *self)
 // ----------------------------------------------------------------------------
 void ArrayOfTuplesImplementation::View::Destroy(ArrayOfTuplesImplementation::View::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a7770)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -808,8 +669,7 @@ void ArrayOfTuplesImplementation::View::Destroy(ArrayOfTuplesImplementation::Vie
 // ----------------------------------------------------------------------------
 uint32_t * sub_18A7790(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  return a1;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a7790)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -818,7 +678,7 @@ uint32_t * sub_18A7790(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int BasicArrayImplementation_hkDataArrayImpl_e308bd::getType(BasicArrayImplementation<hkDataArrayImpl::Self *> *self)
 {
-  return *((uint32_t *)self + 7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a77b0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -827,7 +687,7 @@ int BasicArrayImplementation_hkDataArrayImpl_e308bd::getType(BasicArrayImplement
 // ----------------------------------------------------------------------------
 int BasicArrayImplementation_hkDataArrayImpl_e308bd::getSize(BasicArrayImplementation<hkDataArrayImpl::Self *> *self)
 {
-  return *((uint32_t *)self + 4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a77c0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -845,7 +705,7 @@ int BasicArrayImplementation_hkDataArrayImpl_e308bd::getClass()
 // ----------------------------------------------------------------------------
 int BasicArrayImplementation_hkDataArrayImpl_e308bd::getWorld(BasicArrayImplementation<hkDataArrayImpl::Self *> *self)
 {
-  return *((uint32_t *)self + 6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a77e0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -854,8 +714,7 @@ int BasicArrayImplementation_hkDataArrayImpl_e308bd::getWorld(BasicArrayImplemen
 // ----------------------------------------------------------------------------
 BasicArrayImplementation<hkDataArrayImpl::Self *> * BasicArrayImplementation_hkDataArrayImpl_e308bd::clear(BasicArrayImplementation<hkDataArrayImpl::Self *> *self)
 {
-  *((uint32_t *)self + 4) = 0;
-  return self;
+  return (BasicArrayImplementation<hkDataArrayImpl::Self *> *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a77f0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -864,7 +723,7 @@ BasicArrayImplementation<hkDataArrayImpl::Self *> * BasicArrayImplementation_hkD
 // ----------------------------------------------------------------------------
 int BasicArrayImplementation_char_id_1c265f::getType(BasicArrayImplementation<char *> *self)
 {
-  return *((uint32_t *)self + 7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a7800)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -873,8 +732,7 @@ int BasicArrayImplementation_char_id_1c265f::getType(BasicArrayImplementation<ch
 // ----------------------------------------------------------------------------
 BasicArrayImplementation<char *> * BasicArrayImplementation_char_id_1c265f::clear(BasicArrayImplementation<char *> *self)
 {
-  *((uint32_t *)self + 4) = 0;
-  return self;
+  return (BasicArrayImplementation<char *> *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a7810)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -883,7 +741,7 @@ BasicArrayImplementation<char *> * BasicArrayImplementation_char_id_1c265f::clea
 // ----------------------------------------------------------------------------
 int BasicArrayImplementation_char_id_1c265f::getSize(BasicArrayImplementation<char *> *self)
 {
-  return *((uint32_t *)self + 4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a7820)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -901,7 +759,7 @@ int BasicArrayImplementation_char_id_1c265f::getClass()
 // ----------------------------------------------------------------------------
 int BasicArrayImplementation_char_id_1c265f::getWorld(BasicArrayImplementation<char *> *self)
 {
-  return *((uint32_t *)self + 6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a7840)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -910,7 +768,7 @@ int BasicArrayImplementation_char_id_1c265f::getWorld(BasicArrayImplementation<c
 // ----------------------------------------------------------------------------
 int BasicArrayImplementation_hkDataObjectImpl_144f64::getType(BasicArrayImplementation<hkDataObjectImpl::Self *> *self)
 {
-  return *((uint32_t *)self + 7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a7850)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -919,8 +777,7 @@ int BasicArrayImplementation_hkDataObjectImpl_144f64::getType(BasicArrayImplemen
 // ----------------------------------------------------------------------------
 BasicArrayImplementation<hkDataObjectImpl::Self *> * BasicArrayImplementation_hkDataObjectImpl_144f64::clear(BasicArrayImplementation<hkDataObjectImpl::Self *> *self)
 {
-  *((uint32_t *)self + 4) = 0;
-  return self;
+  return (BasicArrayImplementation<hkDataObjectImpl::Self *> *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a7860)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -929,7 +786,7 @@ BasicArrayImplementation<hkDataObjectImpl::Self *> * BasicArrayImplementation_hk
 // ----------------------------------------------------------------------------
 int BasicArrayImplementation_hkDataObjectImpl_144f64::getSize(BasicArrayImplementation<hkDataObjectImpl::Self *> *self)
 {
-  return *((uint32_t *)self + 4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a7870)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -947,7 +804,7 @@ int BasicArrayImplementation_hkDataObjectImpl_144f64::getClass()
 // ----------------------------------------------------------------------------
 int BasicArrayImplementation_hkDataObjectImpl_144f64::getWorld(BasicArrayImplementation<hkDataObjectImpl::Self *> *self)
 {
-  return *((uint32_t *)self + 6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a7890)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -956,7 +813,7 @@ int BasicArrayImplementation_hkDataObjectImpl_144f64::getWorld(BasicArrayImpleme
 // ----------------------------------------------------------------------------
 int BasicArrayImplementation_float_id_a635ab::getType(BasicArrayImplementation<float> *self)
 {
-  return *((uint32_t *)self + 7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a78a0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -965,8 +822,7 @@ int BasicArrayImplementation_float_id_a635ab::getType(BasicArrayImplementation<f
 // ----------------------------------------------------------------------------
 BasicArrayImplementation<float> * BasicArrayImplementation_float_id_a635ab::clear(BasicArrayImplementation<float> *self)
 {
-  *((uint32_t *)self + 4) = 0;
-  return self;
+  return (BasicArrayImplementation<float> *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a78b0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -975,7 +831,7 @@ BasicArrayImplementation<float> * BasicArrayImplementation_float_id_a635ab::clea
 // ----------------------------------------------------------------------------
 int BasicArrayImplementation_float_id_a635ab::getSize(BasicArrayImplementation<float> *self)
 {
-  return *((uint32_t *)self + 4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a78c0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -993,7 +849,7 @@ int BasicArrayImplementation_float_id_a635ab::getClass()
 // ----------------------------------------------------------------------------
 int BasicArrayImplementation_float_id_a635ab::getWorld(BasicArrayImplementation<float> *self)
 {
-  return *((uint32_t *)self + 6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a78e0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1002,7 +858,7 @@ int BasicArrayImplementation_float_id_a635ab::getWorld(BasicArrayImplementation<
 // ----------------------------------------------------------------------------
 int BasicArrayImplementation_unsigned_char_cf37ee::getType(BasicArrayImplementation<unsigned char> *self)
 {
-  return *((uint32_t *)self + 7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a78f0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1011,8 +867,7 @@ int BasicArrayImplementation_unsigned_char_cf37ee::getType(BasicArrayImplementat
 // ----------------------------------------------------------------------------
 BasicArrayImplementation<unsigned char> * BasicArrayImplementation_unsigned_char_cf37ee::clear(BasicArrayImplementation<unsigned char> *self)
 {
-  *((uint32_t *)self + 4) = 0;
-  return self;
+  return (BasicArrayImplementation<unsigned char> *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a7900)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1021,7 +876,7 @@ BasicArrayImplementation<unsigned char> * BasicArrayImplementation_unsigned_char
 // ----------------------------------------------------------------------------
 int BasicArrayImplementation_unsigned_char_cf37ee::getSize(BasicArrayImplementation<unsigned char> *self)
 {
-  return *((uint32_t *)self + 4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a7910)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1039,7 +894,7 @@ int BasicArrayImplementation_unsigned_char_cf37ee::getClass()
 // ----------------------------------------------------------------------------
 int BasicArrayImplementation_unsigned_char_cf37ee::getWorld(BasicArrayImplementation<unsigned char> *self)
 {
-  return *((uint32_t *)self + 6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a7930)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1048,16 +903,7 @@ int BasicArrayImplementation_unsigned_char_cf37ee::getWorld(BasicArrayImplementa
 // ----------------------------------------------------------------------------
 hkString::Self * CstringArrayImplementation::setString(CstringArrayImplementation::Self *self, int a2, hkString::Self *a3)
 {
-  hkString::Self **v3;
-  hkString::Self *result;
-
-  hkString::strFree(*(hkString::Self **)(*((uint32_t *)self + 3) + 4 * a2));
-  v3 = (hkString::Self **)(*((uint32_t *)self + 3) + 4 * a2);
-  result = nullptr;
-  if ( a3 != nullptr )
-    result = hkString::strDup(a3);
-  *v3 = result;
-  return result;
+  return (hkString::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18a7990)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1066,10 +912,7 @@ hkString::Self * CstringArrayImplementation::setString(CstringArrayImplementatio
 // ----------------------------------------------------------------------------
 int ArrayOfTuplesImplementation::View::getSize(ArrayOfTuplesImplementation::View::Self *self)
 {
-  hkTypeManager::Type::Self *v1;
-
-  v1 = (hkTypeManager::Type::Self *)(*(int (**)(uint32_t))(**((uint32_t **)self + 3) + 8))(*((uint32_t *)self + 3));
-  return hkTypeManager::Type::getTupleSize(v1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a79e0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1078,7 +921,7 @@ int ArrayOfTuplesImplementation::View::getSize(ArrayOfTuplesImplementation::View
 // ----------------------------------------------------------------------------
 int VecArrayImplementation::asVec(VecArrayImplementation::Self *self, int a2)
 {
-  return *((uint32_t *)self + 3) + 4 * a2 * hkTypeManager::Type::getTupleSize(*((hkTypeManager::Type::Self **)self + 7));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a7a10)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1087,26 +930,7 @@ int VecArrayImplementation::asVec(VecArrayImplementation::Self *self, int a2)
 // ----------------------------------------------------------------------------
 int VecArrayImplementation::setVec(hkTypeManager::Type::Self **self, int a2, const float *a3)
 {
-  int result;
-  unsigned int v4;
-  int v5;
-  const float *v6;
-
-  result = hkTypeManager::Type::getTupleSize(*(self + 7));
-  if ( result > 0 )
-  {
-    v4 = 4 * result * a2;
-    v5 = 4 * (result + result * a2);
-    v6 = &a3[v4 / 0xFFFFFFFC];
-    do
-    {
-      result = (int)(uintptr_t)(*(self + 3));
-      *(float *)(result + v4) = v6[v4 / 4];
-      v4 += 4;
-    }
-    while ( v4 != v5 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18a7a50)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1115,10 +939,7 @@ int VecArrayImplementation::setVec(hkTypeManager::Type::Self **self, int a2, con
 // ----------------------------------------------------------------------------
 int VecArrayImplementation::getSize(VecArrayImplementation::Self *self)
 {
-  int v1;
-
-  v1 = *((uint32_t *)self + 4);
-  return v1 / hkTypeManager::Type::getTupleSize(*((hkTypeManager::Type::Self **)self + 7));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a7ab0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1127,18 +948,7 @@ int VecArrayImplementation::getSize(VecArrayImplementation::Self *self)
 // ----------------------------------------------------------------------------
 uint32_t * VecArrayImplementation::asStridedBasicArray(uint32_t *a1, int a2, uint32_t *a3)
 {
-  int v3;
-  int TupleSize;
-
-  a3[2] = *(uint32_t *)(a2 + 12);
-  v3 = *(uint32_t *)(a2 + 16);
-  a3[3] = v3 / hkTypeManager::Type::getTupleSize(*(hkTypeManager::Type::Self **)(a2 + 28));
-  TupleSize = hkTypeManager::Type::getTupleSize(*(hkTypeManager::Type::Self **)(a2 + 28));
-  *a3 = 11;
-  a3[4] = 4 * TupleSize;
-  a3[1] = hkTypeManager::Type::getTupleSize(*(hkTypeManager::Type::Self **)(a2 + 28));
-  *a1 = 0;
-  return a1;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18a7af0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1147,20 +957,7 @@ uint32_t * VecArrayImplementation::asStridedBasicArray(uint32_t *a1, int a2, uin
 // ----------------------------------------------------------------------------
 int ArrayOfTuplesImplementation::View::getClass(ArrayOfTuplesImplementation::View::Self *self)
 {
-  hkTypeManager::Type::Self *v1;
-  int result;
-  int (*v3)(uint32_t, int);
-  int TypeName;
-
-  v1 = (hkTypeManager::Type::Self *)G4_VCALL<int>(self, 8);
-  result = 0;
-  if ( *(uint32_t *)v1 == 6 )
-  {
-    v3 = *(int (**)(uint32_t, int))(**(uint32_t **)(*((uint32_t *)self + 3) + 12) + 44);
-    TypeName = hkTypeManager::Type::getTypeName(v1);
-    return v3(*(uint32_t *)(*((uint32_t *)self + 3) + 12), TypeName);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a7b70)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1169,20 +966,7 @@ int ArrayOfTuplesImplementation::View::getClass(ArrayOfTuplesImplementation::Vie
 // ----------------------------------------------------------------------------
 int ArrayOfTuplesImplementation::getClass(ArrayOfTuplesImplementation::Self *self)
 {
-  hkTypeManager::Type::Self *v1;
-  int result;
-  int (*v3)(uint32_t, int);
-  int TypeName;
-
-  v1 = (hkTypeManager::Type::Self *)G4_VCALL<int>(self, 8);
-  result = 0;
-  if ( *(uint32_t *)v1 == 6 )
-  {
-    v3 = *(int (**)(uint32_t, int))(**((uint32_t **)self + 3) + 44);
-    TypeName = hkTypeManager::Type::getTypeName(v1);
-    return v3(*((uint32_t *)self + 3), TypeName);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a7bd0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1200,85 +984,7 @@ void * RealArrayView::setAll(hkString::Self **self, float *a2, int a3)
 // ----------------------------------------------------------------------------
 int VariableIntArrayImplementation::setAll(VariableIntArrayImplementation::Self *self, const uint16_t *a2, int a3)
 {
-  VariableIntArrayImplementation::Self *v3;
-  int v4;
-  hkMemoryAllocator::Self *v5;
-  int v6;
-  int v7;
-  int v8;
-  int result;
-  int v10;
-  int v11;
-  int v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef const uint16_t *_g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef uint32_t _g4_t_v17[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v13)) > _g4_s0 ? (0u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v14)) > _g4_s1 ? (4u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v15)) > _g4_s2 ? (16u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v16)) > _g4_s3 ? (20u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v17)) > _g4_s4 ? (24u + sizeof(_g4_t_v17)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 4u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 20u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
-
-  v17[3] = (uint32_t)(uintptr_t)(&self);
-  v3 = self;
-  v15 = a2;
-  v16 = a3;
-  if ( *((uint32_t *)self + 4) != 0 )
-  {
-    v4 = *((uint32_t *)self + 3);
-    v11 = *((uint32_t *)self + 10);
-    *((uint32_t *)self + 4) = 0;
-    v12 = *(uint32_t *)(v4 + 12);
-    *((uint32_t *)v3 + 9) = 0;
-    if ( v11 >= 0 )
-    {
-      G4_VCALL<void>(v12, 20, *((uint32_t *)v3 + 8), 8 * v11);
-      v4 = *((uint32_t *)v3 + 3);
-    }
-    *((uint32_t *)v3 + 8) = 0;
-    *((uint32_t *)v3 + 10) = 0x80000000;
-  }
-  else
-  {
-    v4 = *((uint32_t *)self + 3);
-  }
-  v5 = *(hkMemoryAllocator::Self **)(v4 + 12);
-  v6 = *((uint32_t *)v3 + 7) & 0x3FFFFFFF;
-  if ( v16 > v6 )
-  {
-    v7 = 2 * v6;
-    if ( v7 < v16 )
-      v7 = v16;
-    hkArrayUtil::reserve((hkArrayUtil::Self *)v17, v5, (int *)v3 + 5, v7, 4);
-  }
-  v8 = *((uint32_t *)v3 + 6);
-  if ( v16 - v8 > 0 )
-    memset((void *)(*((uint32_t *)v3 + 5) + 4 * v8), 0, 4 * (v16 - v8));
-  result = v16;
-  v10 = 0;
-  *((uint32_t *)v3 + 6) = v16;
-  if ( v16 > 0 )
-  {
-    do
-    {
-      v13 = v10;
-      v14 = v15[v10++];
-      result = G4_VCALL<int>(v3, 76, v13, v14);
-    }
-    while ( v10 != v16 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18a7c60)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1287,36 +993,7 @@ int VariableIntArrayImplementation::setAll(VariableIntArrayImplementation::Self 
 // ----------------------------------------------------------------------------
 void * BasicArrayImplementation_unsigned_char_cf37ee::setSize(BasicArrayImplementation<unsigned char> *self, int a2)
 {
-  BasicArrayImplementation<unsigned char> *v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  void *result;
-  uint32_t v8[7];
-
-  v8[3] = (uint32_t)(uintptr_t)(&self);
-  v2 = self;
-  v3 = a2;
-  v4 = *((uint32_t *)self + 5) & 0x3FFFFFFF;
-  if ( a2 > v4 )
-  {
-    v5 = 2 * v4;
-    if ( v5 < a2 )
-      v5 = a2;
-    hkArrayUtil::reserve(
-      (hkArrayUtil::Self *)v8,
-      *(hkMemoryAllocator::Self **)(*((uint32_t *)self + 6) + 12),
-      (int *)self + 3,
-      v5,
-      1);
-  }
-  v6 = *((uint32_t *)v2 + 4);
-  result = (void *)(v3 - v6);
-  if ( v3 - v6 > 0 )
-    result = memset((void *)(*((uint32_t *)v2 + 3) + v6), 0, (size_t)result);
-  *((uint32_t *)v2 + 4) = v3;
-  return result;
+  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a7da0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1325,34 +1002,7 @@ void * BasicArrayImplementation_unsigned_char_cf37ee::setSize(BasicArrayImplemen
 // ----------------------------------------------------------------------------
 void * BasicArrayImplementation_char_id_1c265f::setSize(BasicArrayImplementation<char *> *self, int a2)
 {
-  BasicArrayImplementation<char *> *v2;
-  int v3;
-  int v4;
-  int v5;
-  void *result;
-  uint32_t v7[7];
-
-  v7[3] = (uint32_t)(uintptr_t)(&self);
-  v2 = self;
-  v3 = a2;
-  v4 = *((uint32_t *)self + 5) & 0x3FFFFFFF;
-  if ( a2 > v4 )
-  {
-    v5 = 2 * v4;
-    if ( v5 < a2 )
-      v5 = a2;
-    hkArrayUtil::reserve(
-      (hkArrayUtil::Self *)v7,
-      *(hkMemoryAllocator::Self **)(*((uint32_t *)self + 6) + 12),
-      (int *)self + 3,
-      v5,
-      4);
-  }
-  result = *((void **)v2 + 4);
-  if ( v3 - (int)(uintptr_t)(result) > 0 )
-    result = memset((void *)(*((uint32_t *)v2 + 3) + 4 * (uint32_t)(uintptr_t)(result)), 0, 4 * (v3 - (uint32_t)(uintptr_t)(result)));
-  *((uint32_t *)v2 + 4) = v3;
-  return result;
+  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a7e40)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1361,34 +1011,7 @@ void * BasicArrayImplementation_char_id_1c265f::setSize(BasicArrayImplementation
 // ----------------------------------------------------------------------------
 void * BasicArrayImplementation_hkDataObjectImpl_144f64::setSize(BasicArrayImplementation<hkDataObjectImpl::Self *> *self, int a2)
 {
-  BasicArrayImplementation<hkDataObjectImpl::Self *> *v2;
-  int v3;
-  int v4;
-  int v5;
-  void *result;
-  uint32_t v7[7];
-
-  v7[3] = (uint32_t)(uintptr_t)(&self);
-  v2 = self;
-  v3 = a2;
-  v4 = *((uint32_t *)self + 5) & 0x3FFFFFFF;
-  if ( a2 > v4 )
-  {
-    v5 = 2 * v4;
-    if ( v5 < a2 )
-      v5 = a2;
-    hkArrayUtil::reserve(
-      (hkArrayUtil::Self *)v7,
-      *(hkMemoryAllocator::Self **)(*((uint32_t *)self + 6) + 12),
-      (int *)self + 3,
-      v5,
-      4);
-  }
-  result = *((void **)v2 + 4);
-  if ( v3 - (int)(uintptr_t)(result) > 0 )
-    result = memset((void *)(*((uint32_t *)v2 + 3) + 4 * (uint32_t)(uintptr_t)(result)), 0, 4 * (v3 - (uint32_t)(uintptr_t)(result)));
-  *((uint32_t *)v2 + 4) = v3;
-  return result;
+  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a7ee0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1397,14 +1020,7 @@ void * BasicArrayImplementation_hkDataObjectImpl_144f64::setSize(BasicArrayImple
 // ----------------------------------------------------------------------------
 uint32_t * ArrayOfTuplesImplementation::getType(ArrayOfTuplesImplementation::Self *self)
 {
-  hkTypeManager::Type::Self *v1;
-  int v2;
-  hkTypeManager::Self *v3;
-
-  v1 = (hkTypeManager::Type::Self *)(*(int (**)(uint32_t))(**((uint32_t **)self + 4) + 8))(*((uint32_t *)self + 4));
-  v2 = *((uint32_t *)self + 5);
-  v3 = (hkTypeManager::Self *)(*(int (**)(uint32_t))(**((uint32_t **)self + 3) + 52))(*((uint32_t *)self + 3));
-  return hkTypeManager::makeTuple(v3, v1, v2);
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a7f80)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1413,14 +1029,7 @@ uint32_t * ArrayOfTuplesImplementation::getType(ArrayOfTuplesImplementation::Sel
 // ----------------------------------------------------------------------------
 int VariableIntArrayImplementation::asInt(VariableIntArrayImplementation::Self *self, int a2)
 {
-  int v2;
-
-  v2 = *((uint32_t *)self + 4);
-  if ( v2 == 0 )
-    return *(uint32_t *)(*((uint32_t *)self + 5) + 4 * a2);
-  if ( v2 == 1 )
-    return *(uint32_t *)(*((uint32_t *)self + 8) + 8 * a2);
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a8350)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1463,15 +1072,7 @@ int sub_18A8450(int a1)
 // ----------------------------------------------------------------------------
 void ArrayOfTuplesImplementation::View::Destroy_ea18a84b0(ArrayOfTuplesImplementation::View::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 20;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a84b0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1489,15 +1090,7 @@ void RealArrayView::Destroy_ea18a8510(RealArrayView::Self *self)
 // ----------------------------------------------------------------------------
 void StructArrayImplementation::Object::Destroy_ea18a8570(StructArrayImplementation::Object::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 20;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a8570)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1506,19 +1099,7 @@ void StructArrayImplementation::Object::Destroy_ea18a8570(StructArrayImplementat
 // ----------------------------------------------------------------------------
 uint32_t * StructArrayImplementation::asObject(StructArrayImplementation::Self *self, int a2)
 {
-  int address;
-  uint32_t *result;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  result = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                       *(uint32_t *)(*(uint32_t *)address + 44),
-                       20);
-  result[1] = -65536;
-  result[2] = 0;
-  *result = ((uint32_t)(uintptr_t)&off_20A7C68);
-  result[3] = (uint32_t)(uintptr_t)(self);
-  result[4] = a2;
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a85d0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1527,26 +1108,7 @@ uint32_t * StructArrayImplementation::asObject(StructArrayImplementation::Self *
 // ----------------------------------------------------------------------------
 uint32_t * VecArrayImplementation::asArray(hkTypeManager::Type::Self **self, int a2)
 {
-  int TupleSize;
-  int v3;
-  int address;
-  uint32_t *result;
-  int v6;
-
-  TupleSize = hkTypeManager::Type::getTupleSize(*(self + 7));
-  v3 = (int)(uintptr_t)(*(self + 3)) + 4 * TupleSize * a2;
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  result = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                       *(uint32_t *)(*(uint32_t *)address + 44),
-                       24);
-  v6 = (int)(uintptr_t)(*(self + 6));
-  result[1] = -65536;
-  result[2] = 0;
-  *result = ((uint32_t)(uintptr_t)&off_20A7668);
-  result[3] = v6;
-  result[4] = v3;
-  result[5] = TupleSize;
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a8630)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1555,21 +1117,7 @@ uint32_t * VecArrayImplementation::asArray(hkTypeManager::Type::Self **self, int
 // ----------------------------------------------------------------------------
 uint32_t * ArrayOfTuplesImplementation::asArray(ArrayOfTuplesImplementation::Self *self, int a2)
 {
-  int address;
-  uint32_t *result;
-  int v4;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  result = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                       *(uint32_t *)(*(uint32_t *)address + 44),
-                       20);
-  v4 = *((uint32_t *)self + 5) * a2;
-  result[1] = -65536;
-  result[2] = 0;
-  *result = ((uint32_t)(uintptr_t)&off_20A7368);
-  result[3] = (uint32_t)(uintptr_t)(self);
-  result[4] = v4;
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a86c0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1578,23 +1126,7 @@ uint32_t * ArrayOfTuplesImplementation::asArray(ArrayOfTuplesImplementation::Sel
 // ----------------------------------------------------------------------------
 uint32_t * ArrayOfTuplesImplementation::View::swizzleObjectMember(ArrayOfTuplesImplementation::View::Self *self, const char *a2)
 {
-  int v2;
-  int address;
-  uint32_t *result;
-  int v5;
-
-  v2 = (*(int (**)(uint32_t, const char *))(**((uint32_t **)self + 3) + 44))(*((uint32_t *)self + 3), a2);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  result = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                       *(uint32_t *)(*(uint32_t *)address + 44),
-                       20);
-  v5 = *((uint32_t *)self + 4);
-  result[1] = -65536;
-  result[2] = 0;
-  *result = ((uint32_t)(uintptr_t)&off_20A7368);
-  result[3] = v2;
-  result[4] = v5;
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a8730)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1603,25 +1135,7 @@ uint32_t * ArrayOfTuplesImplementation::View::swizzleObjectMember(ArrayOfTuplesI
 // ----------------------------------------------------------------------------
 int BasicArrayImplementation_hkDataObjectImpl_144f64::reserve(BasicArrayImplementation<hkDataObjectImpl::Self *> *self, int a2)
 {
-  int result;
-  int v3;
-  uint32_t v4[7];
-
-  v4[3] = (uint32_t)(uintptr_t)(&self);
-  result = *((uint32_t *)self + 5) & 0x3FFFFFFF;
-  if ( a2 > result )
-  {
-    v3 = 2 * result;
-    if ( v3 < a2 )
-      v3 = a2;
-    return (int)(uintptr_t)hkArrayUtil::reserve(
-                  (hkArrayUtil::Self *)v4,
-                  *(hkMemoryAllocator::Self **)(*((uint32_t *)self + 6) + 12),
-                  (int *)self + 3,
-                  v3,
-                  4);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a87b0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1630,25 +1144,7 @@ int BasicArrayImplementation_hkDataObjectImpl_144f64::reserve(BasicArrayImplemen
 // ----------------------------------------------------------------------------
 int BasicArrayImplementation_char_id_1c265f::reserve(BasicArrayImplementation<char *> *self, int a2)
 {
-  int result;
-  int v3;
-  uint32_t v4[7];
-
-  v4[3] = (uint32_t)(uintptr_t)(&self);
-  result = *((uint32_t *)self + 5) & 0x3FFFFFFF;
-  if ( a2 > result )
-  {
-    v3 = 2 * result;
-    if ( v3 < a2 )
-      v3 = a2;
-    return (int)(uintptr_t)hkArrayUtil::reserve(
-                  (hkArrayUtil::Self *)v4,
-                  *(hkMemoryAllocator::Self **)(*((uint32_t *)self + 6) + 12),
-                  (int *)self + 3,
-                  v3,
-                  4);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a8820)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1657,25 +1153,7 @@ int BasicArrayImplementation_char_id_1c265f::reserve(BasicArrayImplementation<ch
 // ----------------------------------------------------------------------------
 int BasicArrayImplementation_unsigned_char_cf37ee::reserve(BasicArrayImplementation<unsigned char> *self, int a2)
 {
-  int result;
-  int v3;
-  uint32_t v4[7];
-
-  v4[3] = (uint32_t)(uintptr_t)(&self);
-  result = *((uint32_t *)self + 5) & 0x3FFFFFFF;
-  if ( a2 > result )
-  {
-    v3 = 2 * result;
-    if ( v3 < a2 )
-      v3 = a2;
-    return (int)(uintptr_t)hkArrayUtil::reserve(
-                  (hkArrayUtil::Self *)v4,
-                  *(hkMemoryAllocator::Self **)(*((uint32_t *)self + 6) + 12),
-                  (int *)self + 3,
-                  v3,
-                  1);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a8890)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1684,25 +1162,7 @@ int BasicArrayImplementation_unsigned_char_cf37ee::reserve(BasicArrayImplementat
 // ----------------------------------------------------------------------------
 int BasicArrayImplementation_hkDataArrayImpl_e308bd::reserve(BasicArrayImplementation<hkDataArrayImpl::Self *> *self, int a2)
 {
-  int result;
-  int v3;
-  uint32_t v4[7];
-
-  v4[3] = (uint32_t)(uintptr_t)(&self);
-  result = *((uint32_t *)self + 5) & 0x3FFFFFFF;
-  if ( a2 > result )
-  {
-    v3 = 2 * result;
-    if ( v3 < a2 )
-      v3 = a2;
-    return (int)(uintptr_t)hkArrayUtil::reserve(
-                  (hkArrayUtil::Self *)v4,
-                  *(hkMemoryAllocator::Self **)(*((uint32_t *)self + 6) + 12),
-                  (int *)self + 3,
-                  v3,
-                  4);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a8900)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1711,43 +1171,7 @@ int BasicArrayImplementation_hkDataArrayImpl_e308bd::reserve(BasicArrayImplement
 // ----------------------------------------------------------------------------
 void * ByteArrayImplementation::setAll(ByteArrayImplementation::Self *self, uint8_t *a2, int a3)
 {
-  ByteArrayImplementation::Self *v3;
-  size_t v4;
-  uint8_t *v5;
-  int v6;
-  int v7;
-  typedef const uint8_t *_g4_t_v9;
-  typedef uint32_t _g4_t_v10[7];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v9)) > _g4_s0 ? (0u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v10)) > _g4_s1 ? (4u + sizeof(_g4_t_v10)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 0u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
-
-  v10[3] = (uint32_t)(uintptr_t)(&self);
-  v3 = self;
-  v4 = a3;
-  v5 = a2;
-  v6 = *((uint32_t *)self + 5) & 0x3FFFFFFF;
-  if ( a3 > v6 )
-  {
-    v7 = 2 * v6;
-    v9 = a2;
-    if ( v7 < a3 )
-      v7 = a3;
-    hkArrayUtil::reserve(
-      (hkArrayUtil::Self *)v10,
-      *(hkMemoryAllocator::Self **)(*((uint32_t *)self + 6) + 12),
-      (int *)self + 3,
-      v7,
-      1);
-    v5 = (uint8_t *)v9;
-  }
-  *((uint32_t *)v3 + 4) = v4;
-  return hkString::memCpy(*((hkString::Self **)v3 + 3), v5, v4);
+  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18a8970)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1756,25 +1180,7 @@ void * ByteArrayImplementation::setAll(ByteArrayImplementation::Self *self, uint
 // ----------------------------------------------------------------------------
 int BasicArrayImplementation_float_id_a635ab::reserve(BasicArrayImplementation<float> *self, int a2)
 {
-  int result;
-  int v3;
-  uint32_t v4[7];
-
-  v4[3] = (uint32_t)(uintptr_t)(&self);
-  result = *((uint32_t *)self + 5) & 0x3FFFFFFF;
-  if ( a2 > result )
-  {
-    v3 = 2 * result;
-    if ( v3 < a2 )
-      v3 = a2;
-    return (int)(uintptr_t)hkArrayUtil::reserve(
-                  (hkArrayUtil::Self *)v4,
-                  *(hkMemoryAllocator::Self **)(*((uint32_t *)self + 6) + 12),
-                  (int *)self + 3,
-                  v3,
-                  4);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a8d50)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1783,53 +1189,7 @@ int BasicArrayImplementation_float_id_a635ab::reserve(BasicArrayImplementation<f
 // ----------------------------------------------------------------------------
 VariableIntArrayImplementation::Self * VariableIntArrayImplementation::reserve(VariableIntArrayImplementation::Self *self, int a2)
 {
-  VariableIntArrayImplementation::Self *result;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  uint32_t v8[7];
-
-  v8[3] = (uint32_t)(uintptr_t)(&self);
-  result = self;
-  v3 = *((uint32_t *)self + 4);
-  if ( v3 != 0 )
-  {
-    if ( v3 == 1 )
-    {
-      v4 = *((uint32_t *)self + 10) & 0x3FFFFFFF;
-      if ( a2 > v4 )
-      {
-        v5 = 2 * v4;
-        if ( v5 < a2 )
-          v5 = a2;
-        return (VariableIntArrayImplementation::Self *)(hkArrayUtil::reserve(
-                 (hkArrayUtil::Self *)v8,
-                 *(hkMemoryAllocator::Self **)(*((uint32_t *)self + 3) + 12),
-                 (int *)self + 8,
-                 v5,
-                 8));
-      }
-    }
-  }
-  else
-  {
-    v6 = *((uint32_t *)self + 7) & 0x3FFFFFFF;
-    if ( a2 > v6 )
-    {
-      v7 = 2 * v6;
-      if ( v7 < a2 )
-        v7 = a2;
-      return (VariableIntArrayImplementation::Self *)(hkArrayUtil::reserve(
-               (hkArrayUtil::Self *)v8,
-               *(hkMemoryAllocator::Self **)(*((uint32_t *)self + 3) + 12),
-               (int *)self + 5,
-               v7,
-               4));
-    }
-  }
-  return result;
+  return (VariableIntArrayImplementation::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a8dc0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1838,26 +1198,7 @@ VariableIntArrayImplementation::Self * VariableIntArrayImplementation::reserve(V
 // ----------------------------------------------------------------------------
 int VecArrayImplementation::reserve(hkTypeManager::Type::Self **self, int a2)
 {
-  int *v2;
-  int v3;
-  int result;
-  int v5;
-  int v6;
-  uint32_t v7[7];
-
-  v7[3] = (uint32_t)(uintptr_t)(&self);
-  v2 = (int *)self;
-  v3 = a2;
-  result = v3 * hkTypeManager::Type::getTupleSize(*(self + 7));
-  v5 = v2[5] & 0x3FFFFFFF;
-  if ( result > v5 )
-  {
-    v6 = 2 * v5;
-    if ( result >= v6 )
-      v6 = result;
-    return (int)(uintptr_t)(hkArrayUtil::reserve((hkArrayUtil::Self *)v7, *(hkMemoryAllocator::Self **)(v2[6] + 12), v2 + 3, v6, 4));
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a8e70)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1866,43 +1207,7 @@ int VecArrayImplementation::reserve(hkTypeManager::Type::Self **self, int a2)
 // ----------------------------------------------------------------------------
 void * RealArrayImplementation::setAll(RealArrayImplementation::Self *self, float *a2, int a3)
 {
-  RealArrayImplementation::Self *v3;
-  int v4;
-  float *v5;
-  int v6;
-  int v7;
-  typedef const float *_g4_t_v9;
-  typedef uint32_t _g4_t_v10[7];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v9)) > _g4_s0 ? (0u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v10)) > _g4_s1 ? (4u + sizeof(_g4_t_v10)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 0u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
-
-  v10[3] = (uint32_t)(uintptr_t)(&self);
-  v3 = self;
-  v4 = a3;
-  v5 = a2;
-  v6 = *((uint32_t *)self + 5) & 0x3FFFFFFF;
-  if ( a3 > v6 )
-  {
-    v7 = 2 * v6;
-    v9 = a2;
-    if ( v7 < a3 )
-      v7 = a3;
-    hkArrayUtil::reserve(
-      (hkArrayUtil::Self *)v10,
-      *(hkMemoryAllocator::Self **)(*((uint32_t *)self + 6) + 12),
-      (int *)self + 3,
-      v7,
-      4);
-    v5 = (float *)v9;
-  }
-  *((uint32_t *)v3 + 4) = v4;
-  return hkString::memCpy(*((hkString::Self **)v3 + 3), v5, 4 * v4);
+  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18a8ef0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1911,34 +1216,7 @@ void * RealArrayImplementation::setAll(RealArrayImplementation::Self *self, floa
 // ----------------------------------------------------------------------------
 void * BasicArrayImplementation_hkDataArrayImpl_e308bd::setSize(BasicArrayImplementation<hkDataArrayImpl::Self *> *self, int a2)
 {
-  BasicArrayImplementation<hkDataArrayImpl::Self *> *v2;
-  int v3;
-  int v4;
-  int v5;
-  void *result;
-  uint32_t v7[7];
-
-  v7[3] = (uint32_t)(uintptr_t)(&self);
-  v2 = self;
-  v3 = a2;
-  v4 = *((uint32_t *)self + 5) & 0x3FFFFFFF;
-  if ( a2 > v4 )
-  {
-    v5 = 2 * v4;
-    if ( v5 < a2 )
-      v5 = a2;
-    hkArrayUtil::reserve(
-      (hkArrayUtil::Self *)v7,
-      *(hkMemoryAllocator::Self **)(*((uint32_t *)self + 6) + 12),
-      (int *)self + 3,
-      v5,
-      4);
-  }
-  result = *((void **)v2 + 4);
-  if ( v3 - (int)(uintptr_t)(result) > 0 )
-    result = memset((void *)(*((uint32_t *)v2 + 3) + 4 * (uint32_t)(uintptr_t)(result)), 0, 4 * (v3 - (uint32_t)(uintptr_t)(result)));
-  *((uint32_t *)v2 + 4) = v3;
-  return result;
+  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a8f90)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1947,34 +1225,7 @@ void * BasicArrayImplementation_hkDataArrayImpl_e308bd::setSize(BasicArrayImplem
 // ----------------------------------------------------------------------------
 void * BasicArrayImplementation_float_id_a635ab::setSize(BasicArrayImplementation<float> *self, int a2)
 {
-  BasicArrayImplementation<float> *v2;
-  int v3;
-  int v4;
-  int v5;
-  void *result;
-  uint32_t v7[7];
-
-  v7[3] = (uint32_t)(uintptr_t)(&self);
-  v2 = self;
-  v3 = a2;
-  v4 = *((uint32_t *)self + 5) & 0x3FFFFFFF;
-  if ( a2 > v4 )
-  {
-    v5 = 2 * v4;
-    if ( v5 < a2 )
-      v5 = a2;
-    hkArrayUtil::reserve(
-      (hkArrayUtil::Self *)v7,
-      *(hkMemoryAllocator::Self **)(*((uint32_t *)self + 6) + 12),
-      (int *)self + 3,
-      v5,
-      4);
-  }
-  result = *((void **)v2 + 4);
-  if ( v3 - (int)(uintptr_t)(result) > 0 )
-    result = memset((void *)(*((uint32_t *)v2 + 3) + 4 * (uint32_t)(uintptr_t)(result)), 0, 4 * (v3 - (uint32_t)(uintptr_t)(result)));
-  *((uint32_t *)v2 + 4) = v3;
-  return result;
+  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a9030)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1983,31 +1234,7 @@ void * BasicArrayImplementation_float_id_a635ab::setSize(BasicArrayImplementatio
 // ----------------------------------------------------------------------------
 int VecArrayImplementation::setSize(hkTypeManager::Type::Self **self, int a2)
 {
-  int *v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int result;
-  uint32_t v8[7];
-
-  v8[3] = (uint32_t)(uintptr_t)(&self);
-  v2 = (int *)self;
-  v3 = a2;
-  v4 = hkTypeManager::Type::getTupleSize(*(self + 7)) * v3;
-  v5 = v2[5] & 0x3FFFFFFF;
-  if ( v4 > v5 )
-  {
-    v6 = 2 * v5;
-    if ( v4 >= v6 )
-      v6 = v4;
-    hkArrayUtil::reserve((hkArrayUtil::Self *)v8, *(hkMemoryAllocator::Self **)(v2[6] + 12), v2 + 3, v6, 4);
-  }
-  result = v2[4];
-  if ( v4 - result > 0 )
-    result = (int)(uintptr_t)(memset((void *)(v2[3] + 4 * result), 0, 4 * (v4 - result)));
-  v2[4] = v4;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a90d0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2016,46 +1243,7 @@ int VecArrayImplementation::setSize(hkTypeManager::Type::Self **self, int a2)
 // ----------------------------------------------------------------------------
 void * VecArrayImplementation::setAll(hkTypeManager::Type::Self **self, float *a2, int a3)
 {
-  int *v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  hkString::Self *v9;
-  typedef float *_g4_t_v11;
-  typedef uint32_t _g4_t_v12[7];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v11)) > _g4_s0 ? (0u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v12)) > _g4_s1 ? (4u + sizeof(_g4_t_v12)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 0u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 4u);
-
-  v12[3] = (uint32_t)(uintptr_t)(&self);
-  v3 = (int *)self;
-  v4 = a3;
-  v11 = a2;
-  v5 = hkTypeManager::Type::getTupleSize(*(self + 7)) * v4;
-  v6 = v3[5] & 0x3FFFFFFF;
-  if ( v5 > v6 )
-  {
-    v7 = 2 * v6;
-    if ( v5 >= v7 )
-      v7 = v5;
-    hkArrayUtil::reserve((hkArrayUtil::Self *)v12, *(hkMemoryAllocator::Self **)(v3[6] + 12), v3 + 3, v7, 4);
-  }
-  v8 = v3[4];
-  v9 = (hkString::Self *)v3[3];
-  if ( v5 - v8 > 0 )
-  {
-    memset((char *)v9 + 4 * v8, 0, 4 * (v5 - v8));
-    v9 = (hkString::Self *)v3[3];
-  }
-  v3[4] = v5;
-  return hkString::memCpy(v9, v11, 4 * v5);
+  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18a9180)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -2064,25 +1252,7 @@ void * VecArrayImplementation::setAll(hkTypeManager::Type::Self **self, float *a
 // ----------------------------------------------------------------------------
 void VecArrayImplementation::Destroy_ea18a9250(VecArrayImplementation::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A7728);
-  v1 = *(uint32_t *)(*((uint32_t *)self + 6) + 12);
-  v2 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v2 >= 0 )
-    G4_VCALL<void>(v1, 20, *((uint32_t *)self + 3), 4 * v2);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
-  v3 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v4 = 32;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v4 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v3, 12, self, v4);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a9250)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2091,18 +1261,7 @@ void VecArrayImplementation::Destroy_ea18a9250(VecArrayImplementation::Self *sel
 // ----------------------------------------------------------------------------
 void ByteArrayImplementation::Destroy(ByteArrayImplementation::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A71E8);
-  v1 = *(uint32_t *)(*((uint32_t *)self + 6) + 12);
-  v2 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v2 >= 0 )
-    G4_VCALL<void>(v1, 20, *((uint32_t *)self + 3), v2 & 0x3FFFFFFF);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a9300)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2111,18 +1270,7 @@ void ByteArrayImplementation::Destroy(ByteArrayImplementation::Self *self)
 // ----------------------------------------------------------------------------
 void RealArrayImplementation::Destroy(RealArrayImplementation::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A74E8);
-  v1 = *(uint32_t *)(*((uint32_t *)self + 6) + 12);
-  v2 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v2 >= 0 )
-    G4_VCALL<void>(v1, 20, *((uint32_t *)self + 3), 4 * v2);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a9370)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2131,25 +1279,7 @@ void RealArrayImplementation::Destroy(RealArrayImplementation::Self *self)
 // ----------------------------------------------------------------------------
 void BasicArrayImplementation_hkDataObjectImpl_144f64::Destroy_ea18a93e0(BasicArrayImplementation<hkDataObjectImpl::Self *> *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A77E8);
-  v1 = *(uint32_t *)(*((uint32_t *)self + 6) + 12);
-  v2 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v2 >= 0 )
-    G4_VCALL<void>(v1, 20, *((uint32_t *)self + 3), 4 * v2);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
-  v3 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v4 = 32;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v4 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v3, 12, self, v4);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a93e0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2158,25 +1288,7 @@ void BasicArrayImplementation_hkDataObjectImpl_144f64::Destroy_ea18a93e0(BasicAr
 // ----------------------------------------------------------------------------
 void BasicArrayImplementation_char_id_1c265f::Destroy_ea18a9490(BasicArrayImplementation<char *> *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A7968);
-  v1 = *(uint32_t *)(*((uint32_t *)self + 6) + 12);
-  v2 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v2 >= 0 )
-    G4_VCALL<void>(v1, 20, *((uint32_t *)self + 3), 4 * v2);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
-  v3 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v4 = 32;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v4 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v3, 12, self, v4);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a9490)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2185,25 +1297,7 @@ void BasicArrayImplementation_char_id_1c265f::Destroy_ea18a9490(BasicArrayImplem
 // ----------------------------------------------------------------------------
 void BasicArrayImplementation_unsigned_char_cf37ee::Destroy_ea18a9540(BasicArrayImplementation<unsigned char> *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A71E8);
-  v1 = *(uint32_t *)(*((uint32_t *)self + 6) + 12);
-  v2 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v2 >= 0 )
-    G4_VCALL<void>(v1, 20, *((uint32_t *)self + 3), v2 & 0x3FFFFFFF);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
-  v3 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v4 = 32;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v4 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v3, 12, self, v4);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a9540)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2212,25 +1306,7 @@ void BasicArrayImplementation_unsigned_char_cf37ee::Destroy_ea18a9540(BasicArray
 // ----------------------------------------------------------------------------
 void ByteArrayImplementation::Destroy_ea18a95f0(ByteArrayImplementation::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A71E8);
-  v1 = *(uint32_t *)(*((uint32_t *)self + 6) + 12);
-  v2 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v2 >= 0 )
-    G4_VCALL<void>(v1, 20, *((uint32_t *)self + 3), v2 & 0x3FFFFFFF);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
-  v3 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v4 = 32;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v4 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v3, 12, self, v4);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a95f0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2239,68 +1315,7 @@ void ByteArrayImplementation::Destroy_ea18a95f0(ByteArrayImplementation::Self *s
 // ----------------------------------------------------------------------------
 void * VariableIntArrayImplementation::setAll(VariableIntArrayImplementation::Self *self, int *a2, int a3)
 {
-  VariableIntArrayImplementation::Self *v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  hkMemoryAllocator::Self *v8;
-  int v9;
-  int v10;
-  int v11;
-  hkString::Self *v12;
-  typedef int *_g4_t_v14;
-  typedef uint32_t _g4_t_v15[7];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v14)) > _g4_s0 ? (0u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v15)) > _g4_s1 ? (4u + sizeof(_g4_t_v15)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 4u);
-
-  v15[3] = (uint32_t)(uintptr_t)(&self);
-  v3 = self;
-  v4 = a3;
-  v14 = a2;
-  if ( *((uint32_t *)self + 4) != 0 )
-  {
-    v5 = *((uint32_t *)self + 3);
-    v6 = *((uint32_t *)self + 10);
-    *((uint32_t *)self + 4) = 0;
-    v7 = *(uint32_t *)(v5 + 12);
-    *((uint32_t *)v3 + 9) = 0;
-    if ( v6 >= 0 )
-    {
-      G4_VCALL<void>(v7, 20, *((uint32_t *)v3 + 8), 8 * v6);
-      v5 = *((uint32_t *)v3 + 3);
-    }
-    *((uint32_t *)v3 + 8) = 0;
-    *((uint32_t *)v3 + 10) = 0x80000000;
-  }
-  else
-  {
-    v5 = *((uint32_t *)self + 3);
-  }
-  v8 = *(hkMemoryAllocator::Self **)(v5 + 12);
-  v9 = *((uint32_t *)v3 + 7) & 0x3FFFFFFF;
-  if ( v4 > v9 )
-  {
-    v10 = 2 * v9;
-    if ( v10 < v4 )
-      v10 = v4;
-    hkArrayUtil::reserve((hkArrayUtil::Self *)v15, v8, (int *)v3 + 5, v10, 4);
-  }
-  v11 = *((uint32_t *)v3 + 6);
-  v12 = *((hkString::Self **)v3 + 5);
-  if ( v4 - v11 > 0 )
-  {
-    memset((char *)v12 + 4 * v11, 0, 4 * (v4 - v11));
-    v12 = *((hkString::Self **)v3 + 5);
-  }
-  *((uint32_t *)v3 + 6) = v4;
-  return hkString::memCpy(v12, v14, 4 * v4);
+  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18a96a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -2309,25 +1324,7 @@ void * VariableIntArrayImplementation::setAll(VariableIntArrayImplementation::Se
 // ----------------------------------------------------------------------------
 void BasicArrayImplementation_float_id_a635ab::Destroy_ea18a97b0(BasicArrayImplementation<float> *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A74E8);
-  v1 = *(uint32_t *)(*((uint32_t *)self + 6) + 12);
-  v2 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v2 >= 0 )
-    G4_VCALL<void>(v1, 20, *((uint32_t *)self + 3), 4 * v2);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
-  v3 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v4 = 32;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v4 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v3, 12, self, v4);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a97b0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2336,25 +1333,7 @@ void BasicArrayImplementation_float_id_a635ab::Destroy_ea18a97b0(BasicArrayImple
 // ----------------------------------------------------------------------------
 void BasicArrayImplementation_hkDataArrayImpl_e308bd::Destroy_ea18a9860(BasicArrayImplementation<hkDataArrayImpl::Self *> *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A7AE8);
-  v1 = *(uint32_t *)(*((uint32_t *)self + 6) + 12);
-  v2 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v2 >= 0 )
-    G4_VCALL<void>(v1, 20, *((uint32_t *)self + 3), 4 * v2);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
-  v3 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v4 = 32;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v4 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v3, 12, self, v4);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a9860)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2363,25 +1342,7 @@ void BasicArrayImplementation_hkDataArrayImpl_e308bd::Destroy_ea18a9860(BasicArr
 // ----------------------------------------------------------------------------
 void RealArrayImplementation::Destroy_ea18a9910(RealArrayImplementation::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A74E8);
-  v1 = *(uint32_t *)(*((uint32_t *)self + 6) + 12);
-  v2 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v2 >= 0 )
-    G4_VCALL<void>(v1, 20, *((uint32_t *)self + 3), 4 * v2);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
-  v3 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v4 = 32;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v4 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v3, 12, self, v4);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a9910)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2390,27 +1351,7 @@ void RealArrayImplementation::Destroy_ea18a9910(RealArrayImplementation::Self *s
 // ----------------------------------------------------------------------------
 void ArrayArrayImplementation::clear(ArrayArrayImplementation::Self *self)
 {
-  int v1;
-  int v2;
-  uint32_t *v3;
-
-  v1 = 0;
-  v2 = *((uint32_t *)self + 4);
-  if ( v2 > 0 )
-  {
-    do
-    {
-      v3 = *(uint32_t **)(*((uint32_t *)self + 3) + 4 * v1);
-      if ( v3 != nullptr )
-      {
-        if ( v3[2]-- == 1 )
-          G4_VCALL<void>(v3, 4);
-        v2 = *((uint32_t *)self + 4);
-      }
-      ++v1;
-    }
-    while ( v1 < v2 );
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a99c0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2419,21 +1360,7 @@ void ArrayArrayImplementation::clear(ArrayArrayImplementation::Self *self)
 // ----------------------------------------------------------------------------
 uint32_t * PointerArrayImplementation::setObject(PointerArrayImplementation::Self *self, int a2, hkDataObjectImpl::Self *a3)
 {
-  uint32_t **v3;
-  uint32_t *result;
-
-  if ( a3 != nullptr )
-    ++*((uint32_t *)a3 + 2);
-  v3 = (uint32_t **)(*((uint32_t *)self + 3) + 4 * a2);
-  result = *v3;
-  if ( *v3 != nullptr )
-  {
-    if ( result[2]-- == 1 )
-      result = (uint32_t *)G4_VCALL<int>(result, 4);
-    v3 = (uint32_t **)(*((uint32_t *)self + 3) + 4 * a2);
-  }
-  *v3 = (uint32_t *)(a3);
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18a9a20)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -2442,21 +1369,7 @@ uint32_t * PointerArrayImplementation::setObject(PointerArrayImplementation::Sel
 // ----------------------------------------------------------------------------
 uint32_t * ArrayArrayImplementation::setArray(ArrayArrayImplementation::Self *self, int a2, hkDataArrayImpl::Self *a3)
 {
-  uint32_t **v3;
-  uint32_t *result;
-
-  if ( a3 != nullptr )
-    ++*((uint32_t *)a3 + 2);
-  v3 = (uint32_t **)(*((uint32_t *)self + 3) + 4 * a2);
-  result = *v3;
-  if ( *v3 != nullptr )
-  {
-    if ( result[2]-- == 1 )
-      result = (uint32_t *)G4_VCALL<int>(result, 4);
-    v3 = (uint32_t **)(*((uint32_t *)self + 3) + 4 * a2);
-  }
-  *v3 = (uint32_t *)(a3);
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18a9a80)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -2465,39 +1378,7 @@ uint32_t * ArrayArrayImplementation::setArray(ArrayArrayImplementation::Self *se
 // ----------------------------------------------------------------------------
 void VariableIntArrayImplementation::Destroy(VariableIntArrayImplementation::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A7128);
-  v1 = *((uint32_t *)self + 3);
-  v2 = *((uint32_t *)self + 7);
-  v3 = *(uint32_t *)(v1 + 12);
-  *((uint32_t *)self + 6) = 0;
-  if ( v2 >= 0 )
-  {
-    G4_VCALL<void>(v3, 20, *((uint32_t *)self + 5), 4 * v2);
-    v1 = *((uint32_t *)self + 3);
-  }
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 7) = 0x80000000;
-  v4 = *(uint32_t *)(v1 + 12);
-  v5 = *((uint32_t *)self + 10);
-  *((uint32_t *)self + 9) = 0;
-  if ( v5 >= 0 )
-    G4_VCALL<void>(v4, 20, *((uint32_t *)self + 8), 8 * v5);
-  *((uint32_t *)self + 8) = 0;
-  *((uint32_t *)self + 10) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
-  v6 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v7 = 48;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v7 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v6, 12, self, v7);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a9ae0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2506,26 +1387,7 @@ void VariableIntArrayImplementation::Destroy(VariableIntArrayImplementation::Sel
 // ----------------------------------------------------------------------------
 void ArrayOfTuplesImplementation::Destroy(ArrayOfTuplesImplementation::Self *self)
 {
-  uint32_t *v1;
-  bool v2;
-  uint32_t *v3;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A7428);
-  v1 = *((uint32_t **)self + 4);
-  if ( v1 != nullptr )
-  {
-    v2 = v1[2]-- == 1;
-    if ( v2 )
-      G4_VCALL<void>(v1, 4);
-  }
-  v3 = *((uint32_t **)self + 6);
-  if ( v3 != nullptr )
-  {
-    v2 = v3[2]-- == 1;
-    if ( v2 )
-      G4_VCALL<void>(v3, 4);
-  }
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a9bc0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2534,65 +1396,7 @@ void ArrayOfTuplesImplementation::Destroy(ArrayOfTuplesImplementation::Self *sel
 // ----------------------------------------------------------------------------
 void * VariableIntArrayImplementation::setSize(VariableIntArrayImplementation::Self *self, int a2)
 {
-  VariableIntArrayImplementation::Self *v2;
-  int v3;
-  void *result;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  uint32_t v9[7];
-
-  v9[3] = (uint32_t)(uintptr_t)(&self);
-  v2 = self;
-  v3 = a2;
-  result = *((void **)self + 4);
-  if ( result != nullptr )
-  {
-    if ( result == (char *)&dword_0 + 1 )
-    {
-      v5 = *((uint32_t *)self + 10) & 0x3FFFFFFF;
-      if ( a2 > v5 )
-      {
-        v8 = 2 * v5;
-        if ( v8 < a2 )
-          v8 = a2;
-        hkArrayUtil::reserve(
-          (hkArrayUtil::Self *)v9,
-          *(hkMemoryAllocator::Self **)(*((uint32_t *)self + 3) + 12),
-          (int *)self + 8,
-          v8,
-          8);
-      }
-      result = *((void **)v2 + 9);
-      if ( v3 - (int)(uintptr_t)(result) > 0 )
-        result = memset((void *)(*((uint32_t *)v2 + 8) + 8 * (uint32_t)(uintptr_t)(result)), 0, 8 * (v3 - (uint32_t)(uintptr_t)(result)));
-      *((uint32_t *)v2 + 9) = v3;
-    }
-  }
-  else
-  {
-    v6 = *((uint32_t *)self + 7) & 0x3FFFFFFF;
-    if ( a2 > v6 )
-    {
-      v7 = 2 * v6;
-      if ( v7 < a2 )
-        v7 = a2;
-      hkArrayUtil::reserve(
-        (hkArrayUtil::Self *)v9,
-        *(hkMemoryAllocator::Self **)(*((uint32_t *)self + 3) + 12),
-        (int *)self + 5,
-        v7,
-        4);
-    }
-    result = *((void **)v2 + 6);
-    if ( v3 - (int)(uintptr_t)(result) > 0 )
-      result = memset((void *)(*((uint32_t *)v2 + 5) + 4 * (uint32_t)(uintptr_t)(result)), 0, 4 * (v3 - (uint32_t)(uintptr_t)(result)));
-    *((uint32_t *)v2 + 6) = v3;
-  }
-  if ( v3 == 0 )
-    *((uint8_t *)v2 + 44) = 0;
-  return result;
+  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a9c30)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2601,39 +1405,7 @@ void * VariableIntArrayImplementation::setSize(VariableIntArrayImplementation::S
 // ----------------------------------------------------------------------------
 void PointerArrayImplementation::Destroy(PointerArrayImplementation::Self *self)
 {
-  int v1;
-  int v2;
-  uint32_t *v3;
-  int v5;
-  int v6;
-
-  v1 = 0;
-  v2 = *((uint32_t *)self + 4);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A78A8);
-  if ( v2 > 0 )
-  {
-    do
-    {
-      v3 = *(uint32_t **)(*((uint32_t *)self + 3) + 4 * v1);
-      if ( v3 != nullptr )
-      {
-        if ( v3[2]-- == 1 )
-          G4_VCALL<void>(v3, 4);
-        v2 = *((uint32_t *)self + 4);
-      }
-      ++v1;
-    }
-    while ( v1 < v2 );
-  }
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A77E8);
-  v5 = *(uint32_t *)(*((uint32_t *)self + 6) + 12);
-  v6 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v6 >= 0 )
-    G4_VCALL<void>(v5, 20, *((uint32_t *)self + 3), 4 * v6);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a9d70)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2642,78 +1414,7 @@ void PointerArrayImplementation::Destroy(PointerArrayImplementation::Self *self)
 // ----------------------------------------------------------------------------
 int ArrayArrayImplementation::setSize(ArrayArrayImplementation::Self *self, int a2)
 {
-  int *v2;
-  int v3;
-  int v4;
-  int v5;
-  uint32_t *v6;
-  int v8;
-  int v9;
-  typedef int *_g4_t_v11;
-  typedef int *_g4_t_v12;
-  typedef int *_g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef uint32_t _g4_t_v15[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v11)) > _g4_s0 ? (0u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v12)) > _g4_s1 ? (0u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v13)) > _g4_s2 ? (0u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v14)) > _g4_s3 ? (4u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (8u + sizeof(_g4_t_v15)) > _g4_s4 ? (8u + sizeof(_g4_t_v15)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 0u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 4u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-
-  v15[3] = (uint32_t)(uintptr_t)(&self);
-  v2 = (int *)self;
-  v14 = a2;
-  v3 = *((uint32_t *)self + 4);
-  if ( v3 > a2 )
-  {
-    v4 = 4 * a2;
-    v5 = a2;
-    do
-    {
-      v6 = *(uint32_t **)(v2[3] + v4);
-      if ( v6 != nullptr )
-      {
-        if ( v6[2]-- == 1 )
-        {
-          v11 = v2;
-          G4_VCALL<void>(v6, 4);
-          v2 = v11;
-        }
-        v3 = v2[4];
-      }
-      ++v5;
-      v4 += 4;
-    }
-    while ( v5 < v3 );
-  }
-  v8 = v2[5] & 0x3FFFFFFF;
-  if ( v14 > v8 )
-  {
-    v9 = 2 * v8;
-    if ( v9 < v14 )
-      v9 = v14;
-    v12 = v2;
-    hkArrayUtil::reserve((hkArrayUtil::Self *)v15, *(hkMemoryAllocator::Self **)(v2[6] + 12), v2 + 3, v9, 4);
-    v2 = v12;
-    v3 = v12[4];
-  }
-  if ( v14 - v3 > 0 )
-  {
-    v13 = v2;
-    memset((void *)(v2[3] + 4 * v3), 0, 4 * (v14 - v3));
-    v2 = v13;
-  }
-  v2[4] = v14;
-  return v14;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a9e30)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2722,27 +1423,7 @@ int ArrayArrayImplementation::setSize(ArrayArrayImplementation::Self *self, int 
 // ----------------------------------------------------------------------------
 void CstringArrayImplementation::Destroy(CstringArrayImplementation::Self *self)
 {
-  int v1;
-  hkString::Self *v2;
-  int v3;
-  int v4;
-
-  v1 = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A7A28);
-  while ( (int32_t)(*((uint32_t *)self + 4)) > v1 )
-  {
-    v2 = *(hkString::Self **)(*((uint32_t *)self + 3) + 4 * v1++);
-    hkString::strFree(v2);
-  }
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A7968);
-  v3 = *(uint32_t *)(*((uint32_t *)self + 6) + 12);
-  v4 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v4 >= 0 )
-    G4_VCALL<void>(v3, 20, *((uint32_t *)self + 3), 4 * v4);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18a9f30)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2760,46 +1441,7 @@ int * sub_18A9FD0(int *a1, int a2, hkString::Self *a3)
 // ----------------------------------------------------------------------------
 void PointerArrayImplementation::Destroy_ea18aa070(PointerArrayImplementation::Self *self)
 {
-  int v1;
-  int v2;
-  uint32_t *v3;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-
-  v1 = 0;
-  v2 = *((uint32_t *)self + 4);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A78A8);
-  if ( v2 > 0 )
-  {
-    do
-    {
-      v3 = *(uint32_t **)(*((uint32_t *)self + 3) + 4 * v1);
-      if ( v3 != nullptr )
-      {
-        if ( v3[2]-- == 1 )
-          G4_VCALL<void>(v3, 4);
-        v2 = *((uint32_t *)self + 4);
-      }
-      ++v1;
-    }
-    while ( v1 < v2 );
-  }
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A77E8);
-  v5 = *(uint32_t *)(*((uint32_t *)self + 6) + 12);
-  v6 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v6 >= 0 )
-    G4_VCALL<void>(v5, 20, *((uint32_t *)self + 3), 4 * v6);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
-  v7 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v8 = 32;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v8 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v7, 12, self, v8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18aa070)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2808,40 +1450,7 @@ void PointerArrayImplementation::Destroy_ea18aa070(PointerArrayImplementation::S
 // ----------------------------------------------------------------------------
 void CstringArrayImplementation::Destroy_ea18aa160(CstringArrayImplementation::Self *self)
 {
-  int v1;
-  int v2;
-  hkString::Self *v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-
-  v1 = 0;
-  v2 = *((uint32_t *)self + 4);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A7A28);
-  if ( v2 > 0 )
-  {
-    do
-    {
-      v3 = *(hkString::Self **)(*((uint32_t *)self + 3) + 4 * v1++);
-      hkString::strFree(v3);
-    }
-    while ( v1 < (int32_t)(*((uint32_t *)self + 4)) );
-  }
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A7968);
-  v4 = *(uint32_t *)(*((uint32_t *)self + 6) + 12);
-  v5 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v5 >= 0 )
-    G4_VCALL<void>(v4, 20, *((uint32_t *)self + 3), 4 * v5);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
-  v6 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v7 = 32;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v7 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v6, 12, self, v7);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18aa160)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2850,46 +1459,7 @@ void CstringArrayImplementation::Destroy_ea18aa160(CstringArrayImplementation::S
 // ----------------------------------------------------------------------------
 int ArrayOfTuplesImplementation::swizzleObjectMember(ArrayOfTuplesImplementation::Self *self, const char *a2)
 {
-  int v2;
-  int v3;
-  uint32_t *v4;
-  int address;
-  uint32_t *v8;
-  int v9;
-  int v10;
-  int v11;
-
-  if ( *((uint32_t *)self + 6) == 0 )
-  {
-    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    v8 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                     *(uint32_t *)(*(uint32_t *)address + 44),
-                     28);
-    v9 = *((uint32_t *)self + 5);
-    v10 = *((uint32_t *)self + 3);
-    v8[2] = 0;
-    v8[1] = -65536;
-    *v8 = ((uint32_t)(uintptr_t)&off_20A7428);
-    v8[3] = v10;
-    v8[4] = 0;
-    v8[5] = v9;
-    v8[6] = 0;
-    *((uint32_t *)self + 6) = (uint32_t)(uintptr_t)(v8);
-    ++v8[2];
-  }
-  v2 = (*(int (**)(uint32_t, const char *))(**((uint32_t **)self + 4) + 44))(*((uint32_t *)self + 4), a2);
-  v3 = *((uint32_t *)self + 6);
-  if ( v2 != 0 )
-    ++*(uint32_t *)(v2 + 8);
-  v4 = *(uint32_t **)(v3 + 16);
-  if ( v4 != nullptr && v4[2]-- == 1 )
-  {
-    v11 = v2;
-    G4_VCALL<void>(v4, 4);
-    v2 = v11;
-  }
-  *(uint32_t *)(v3 + 16) = v2;
-  return *((uint32_t *)self + 6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18aa240)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2898,39 +1468,7 @@ int ArrayOfTuplesImplementation::swizzleObjectMember(ArrayOfTuplesImplementation
 // ----------------------------------------------------------------------------
 void ArrayArrayImplementation::Destroy(ArrayArrayImplementation::Self *self)
 {
-  int v1;
-  int v2;
-  uint32_t *v3;
-  int v5;
-  int v6;
-
-  v1 = 0;
-  v2 = *((uint32_t *)self + 4);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A7BA8);
-  if ( v2 > 0 )
-  {
-    do
-    {
-      v3 = *(uint32_t **)(*((uint32_t *)self + 3) + 4 * v1);
-      if ( v3 != nullptr )
-      {
-        if ( v3[2]-- == 1 )
-          G4_VCALL<void>(v3, 4);
-        v2 = *((uint32_t *)self + 4);
-      }
-      ++v1;
-    }
-    while ( v1 < v2 );
-  }
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A7AE8);
-  v5 = *(uint32_t *)(*((uint32_t *)self + 6) + 12);
-  v6 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v6 >= 0 )
-    G4_VCALL<void>(v5, 20, *((uint32_t *)self + 3), 4 * v6);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18aa310)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2939,85 +1477,7 @@ void ArrayArrayImplementation::Destroy(ArrayArrayImplementation::Self *self)
 // ----------------------------------------------------------------------------
 int VariableIntArrayImplementation::setAll(VariableIntArrayImplementation::Self *self, const int16_t *a2, int a3)
 {
-  VariableIntArrayImplementation::Self *v3;
-  int v4;
-  hkMemoryAllocator::Self *v5;
-  int v6;
-  int v7;
-  int v8;
-  int result;
-  int v10;
-  int v11;
-  int v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef const int16_t *_g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef uint32_t _g4_t_v17[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v13)) > _g4_s0 ? (0u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v14)) > _g4_s1 ? (4u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v15)) > _g4_s2 ? (16u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v16)) > _g4_s3 ? (20u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v17)) > _g4_s4 ? (24u + sizeof(_g4_t_v17)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 4u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 20u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
-
-  v17[3] = (uint32_t)(uintptr_t)(&self);
-  v3 = self;
-  v15 = a2;
-  v16 = a3;
-  if ( *((uint32_t *)self + 4) != 0 )
-  {
-    v4 = *((uint32_t *)self + 3);
-    v11 = *((uint32_t *)self + 10);
-    *((uint32_t *)self + 4) = 0;
-    v12 = *(uint32_t *)(v4 + 12);
-    *((uint32_t *)v3 + 9) = 0;
-    if ( v11 >= 0 )
-    {
-      G4_VCALL<void>(v12, 20, *((uint32_t *)v3 + 8), 8 * v11);
-      v4 = *((uint32_t *)v3 + 3);
-    }
-    *((uint32_t *)v3 + 8) = 0;
-    *((uint32_t *)v3 + 10) = 0x80000000;
-  }
-  else
-  {
-    v4 = *((uint32_t *)self + 3);
-  }
-  v5 = *(hkMemoryAllocator::Self **)(v4 + 12);
-  v6 = *((uint32_t *)v3 + 7) & 0x3FFFFFFF;
-  if ( v16 > v6 )
-  {
-    v7 = 2 * v6;
-    if ( v7 < v16 )
-      v7 = v16;
-    hkArrayUtil::reserve((hkArrayUtil::Self *)v17, v5, (int *)v3 + 5, v7, 4);
-  }
-  v8 = *((uint32_t *)v3 + 6);
-  if ( v16 - v8 > 0 )
-    memset((void *)(*((uint32_t *)v3 + 5) + 4 * v8), 0, 4 * (v16 - v8));
-  result = v16;
-  v10 = 0;
-  *((uint32_t *)v3 + 6) = v16;
-  if ( v16 > 0 )
-  {
-    do
-    {
-      v13 = v10;
-      v14 = v15[v10++];
-      result = G4_VCALL<int>(v3, 76, v13, v14);
-    }
-    while ( v10 != v16 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18aa3d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3035,46 +1495,7 @@ uint32_t * sub_18AA510(uint32_t *result, hkString::Self *a2, hkMemoryAllocator::
 // ----------------------------------------------------------------------------
 void ArrayArrayImplementation::Destroy_ea18aa930(ArrayArrayImplementation::Self *self)
 {
-  int v1;
-  int v2;
-  uint32_t *v3;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-
-  v1 = 0;
-  v2 = *((uint32_t *)self + 4);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A7BA8);
-  if ( v2 > 0 )
-  {
-    do
-    {
-      v3 = *(uint32_t **)(*((uint32_t *)self + 3) + 4 * v1);
-      if ( v3 != nullptr )
-      {
-        if ( v3[2]-- == 1 )
-          G4_VCALL<void>(v3, 4);
-        v2 = *((uint32_t *)self + 4);
-      }
-      ++v1;
-    }
-    while ( v1 < v2 );
-  }
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A7AE8);
-  v5 = *(uint32_t *)(*((uint32_t *)self + 6) + 12);
-  v6 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v6 >= 0 )
-    G4_VCALL<void>(v5, 20, *((uint32_t *)self + 3), 4 * v6);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
-  v7 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v8 = 32;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v8 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v7, 12, self, v8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18aa930)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3083,33 +1504,7 @@ void ArrayArrayImplementation::Destroy_ea18aa930(ArrayArrayImplementation::Self 
 // ----------------------------------------------------------------------------
 void ArrayOfTuplesImplementation::Destroy_ea18aaa20(ArrayOfTuplesImplementation::Self *self)
 {
-  uint32_t *v1;
-  bool v2;
-  uint32_t *v3;
-  int v4;
-  int v5;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A7428);
-  v1 = *((uint32_t **)self + 4);
-  if ( v1 != nullptr )
-  {
-    v2 = v1[2]-- == 1;
-    if ( v2 )
-      G4_VCALL<void>(v1, 4);
-  }
-  v3 = *((uint32_t **)self + 6);
-  if ( v3 != nullptr )
-  {
-    v2 = v3[2]-- == 1;
-    if ( v2 )
-      G4_VCALL<void>(v3, 4);
-  }
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
-  v4 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v5 = 28;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v5 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v4, 12, self, v5);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18aaa20)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3118,54 +1513,7 @@ void ArrayOfTuplesImplementation::Destroy_ea18aaa20(ArrayOfTuplesImplementation:
 // ----------------------------------------------------------------------------
 void StructArrayImplementation::Destroy(StructArrayImplementation::Self *self)
 {
-  int v1;
-  uint32_t *v2;
-  bool v3;
-  hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *v4;
-  int v5;
-  int v6;
-  uint32_t *v7;
-  int v8;
-  int v9;
-  uint32_t v10[7];
-
-  v1 = 0;
-  for ( *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A7D08); v1 < (int32_t)(*((uint32_t *)self + 4)); ++v1 )
-  {
-    v2 = *(uint32_t **)(*((uint32_t *)self + 3) + 8 * v1 + 4);
-    v3 = v2[2]-- == 1;
-    if ( v3 )
-      G4_VCALL<void>(v2, 4);
-  }
-  v4 = (hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *)hkMapBase_unsigned_long_unsigned_l_393416::getWithDefault(
-                                                                                    (hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *)(*(uint32_t *)(*((uint32_t *)self + 9) + 8) + 112),
-                                                                                    *((uint32_t *)self + 6),
-                                                                                    0);
-  hkMapBase_unsigned_long_unsigned_l_393416::remove(
-    (hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *)v10,
-    v4,
-    (unsigned int)(uintptr_t)(self));
-  v5 = *(uint32_t *)(*((uint32_t *)self + 9) + 12);
-  v6 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v6 >= 0 )
-    G4_VCALL<void>(v5, 20, *((uint32_t *)self + 3), 8 * v6);
-  v7 = *((uint32_t **)self + 6);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  if ( v7 != nullptr )
-  {
-    v3 = v7[2]-- == 1;
-    if ( v3 )
-      G4_VCALL<void>(v7, 4);
-  }
-  *((uint32_t *)self + 6) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
-  v8 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v9 = 40;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v9 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v8, 12, self, v9, v10[0], v10[1], v10[2], v10[3]);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18aabb0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3192,55 +1540,7 @@ int StructArrayImplementation::swizzleObjectMember(StructArrayImplementation::Se
 // ----------------------------------------------------------------------------
 void StructArrayImplementation::Destroy_ea18ab210(StructArrayImplementation::Self *self)
 {
-  int v1;
-  int v2;
-  uint32_t *v3;
-  bool v4;
-  hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *v5;
-  int v6;
-  int v7;
-  uint32_t *v8;
-  uint8_t v9[28];
-
-  v1 = 0;
-  v2 = *((uint32_t *)self + 4);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A7D08);
-  if ( v2 > 0 )
-  {
-    do
-    {
-      v3 = *(uint32_t **)(*((uint32_t *)self + 3) + 8 * v1 + 4);
-      v4 = v3[2]-- == 1;
-      if ( v4 )
-        G4_VCALL<void>(v3, 4);
-      ++v1;
-    }
-    while ( (int32_t)(*((uint32_t *)self + 4)) > v1 );
-  }
-  v5 = (hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *)hkMapBase_unsigned_long_unsigned_l_393416::getWithDefault(
-                                                                                    (hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *)(*(uint32_t *)(*((uint32_t *)self + 9) + 8) + 112),
-                                                                                    *((uint32_t *)self + 6),
-                                                                                    0);
-  hkMapBase_unsigned_long_unsigned_l_393416::remove(
-    (hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *)v9,
-    v5,
-    (unsigned int)(uintptr_t)(self));
-  v6 = *(uint32_t *)(*((uint32_t *)self + 9) + 12);
-  v7 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v7 >= 0 )
-    G4_VCALL<void>(v6, 20, *((uint32_t *)self + 3), 8 * v7);
-  v8 = *((uint32_t **)self + 6);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  if ( v8 != nullptr )
-  {
-    v4 = v8[2]-- == 1;
-    if ( v4 )
-      G4_VCALL<void>(v8, 4);
-  }
-  *((uint32_t *)self + 6) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A6B40);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18ab210)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3267,83 +1567,7 @@ StructArrayImplementation::Object::Self * StructArrayImplementation::Object::acc
 // ----------------------------------------------------------------------------
 void StructArrayImplementation::Construct(StructArrayImplementation::Self *self, hkDataWorldDict::Self *a2, hkTypeManager::Type::Self *a3, const hkDataClassDict::Self *a4, int a5)
 {
-  int i;
-  uint32_t *v6;
-  int v7;
-  uint32_t *v8;
-  int v9;
-  hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *v10;
-  unsigned int v11;
-  hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *v12;
-  int address;
-  hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *v14;
-  int v15;
-  hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *v16;
-
-  *((uint32_t *)self + 1) = -65536;
-  *((uint32_t *)self + 2) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A7D08);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 4) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  if ( a4 != nullptr )
-    ++*((uint32_t *)a4 + 2);
-  *((uint32_t *)self + 6) = (uint32_t)(uintptr_t)(a4);
-  *((uint32_t *)self + 7) = (uint32_t)(uintptr_t)(a3);
-  *((uint32_t *)self + 8) = a5;
-  *((uint32_t *)self + 9) = (uint32_t)(uintptr_t)(a2);
-  for ( i = 0; i < (*(int (**)(uint32_t))(**((uint32_t **)self + 6) + 40))(*((uint32_t *)self + 6)); ++i )
-  {
-    v6 = *((uint32_t **)self + 6);
-    v15 = *((uint32_t *)self + 8);
-    v7 = i - G4_VCALL<int>(v6, 40);
-    v8 = v6;
-    while ( 1 )
-    {
-      v7 += v8[11];
-      if ( v7 >= 0 )
-        break;
-      v8 = (uint32_t *)v8[6];
-      if ( v8 == nullptr )
-      {
-        v9 = v6[10] - 20;
-        goto LABEL_8;
-      }
-    }
-    v9 = v8[10] + 20 * v7;
-LABEL_8:
-    StructArrayImplementation::addMember(self, v9, v15);
-  }
-  v10 = (hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *)(*(uint32_t *)(*((uint32_t *)self + 9) + 8)
-                                                                                  + 112);
-  v11 = G4_VCALL<int>(self, 28);
-  v12 = (hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *)hkMapBase_unsigned_long_unsigned_l_393416::getWithDefault(
-                                                                                     v10,
-                                                                                     v11,
-                                                                                     0);
-  if ( v12 == nullptr )
-  {
-    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    v14 = (hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                                                                                       *(uint32_t *)(*(uint32_t *)address
-                                                                                                 + 44),
-                                                                                       12);
-    *(uint32_t *)v14 = 0;
-    *((uint32_t *)v14 + 1) = 0;
-    *((uint32_t *)v14 + 2) = -1;
-    v16 = v14;
-    hkMapBase_unsigned_long_unsigned_l_393416::insert(
-      v10,
-      (hkMemoryAllocator::Self *)&hkContainerHeapAllocator::s_alloc,
-      v11,
-      (unsigned int)(uintptr_t)(v14));
-    v12 = v16;
-  }
-  hkMapBase_unsigned_long_unsigned_l_393416::insert(
-    v12,
-    (hkMemoryAllocator::Self *)&hkContainerHeapAllocator::s_alloc,
-    (unsigned int)(uintptr_t)(self),
-    0);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_18ade40)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -3370,34 +1594,7 @@ int StructArrayImplementation::addMember(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::findOrAdd(uint32_t *a1, uint32_t *a2)
 {
-  int v2;
-  uint32_t *v3;
-  int result;
-  int v5;
-
-  v2 = a1[4];
-  if ( v2 <= 0 )
-  {
-LABEL_6:
-    v5 = G4_VCALL<int>(a1, 24);
-    return StructArrayImplementation::addMember((int)(uintptr_t)(a1), (int)(uintptr_t)(a2), v5);
-  }
-  v3 = (uint32_t *)a1[3];
-  result = 0;
-  if ( *v3 != *a2 )
-  {
-    while ( ++result != v2 )
-    {
-      if ( v3[2 * result] == *a2 )
-      {
-        if ( result == -1 )
-          goto LABEL_6;
-        return result;
-      }
-    }
-    goto LABEL_6;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18ae740)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3406,12 +1603,7 @@ LABEL_6:
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::asVec(int a1, uint32_t *a2)
 {
-  int v3;
-
-  v3 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 12) + 12)
-                 + 8 * StructArrayImplementation::findOrAdd(*(uint32_t **)(a1 + 12), a2)
-                 + 4);
-  return G4_VCALL<int>(v3, 48, *(uint32_t *)(a1 + 16));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18ae7b0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3420,12 +1612,7 @@ int StructArrayImplementation::Object::asVec(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::asString(int a1, uint32_t *a2)
 {
-  int v3;
-
-  v3 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 12) + 12)
-                 + 8 * StructArrayImplementation::findOrAdd(*(uint32_t **)(a1 + 12), a2)
-                 + 4);
-  return G4_VCALL<int>(v3, 56, *(uint32_t *)(a1 + 16));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18ae800)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3434,12 +1621,7 @@ int StructArrayImplementation::Object::asString(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::asArray(int a1, uint32_t *a2)
 {
-  int v3;
-
-  v3 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 12) + 12)
-                 + 8 * StructArrayImplementation::findOrAdd(*(uint32_t **)(a1 + 12), a2)
-                 + 4);
-  return G4_VCALL<int>(v3, 96, *(uint32_t *)(a1 + 16));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18ae850)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3448,12 +1630,7 @@ int StructArrayImplementation::Object::asArray(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::asInt(int a1, uint32_t *a2)
 {
-  int v3;
-
-  v3 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 12) + 12)
-                 + 8 * StructArrayImplementation::findOrAdd(*(uint32_t **)(a1 + 12), a2)
-                 + 4);
-  return G4_VCALL<int>(v3, 80, *(uint32_t *)(a1 + 16));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18ae8a0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3462,12 +1639,7 @@ int StructArrayImplementation::Object::asInt(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::asReal(int a1, uint32_t *a2)
 {
-  int v3;
-
-  v3 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 12) + 12)
-                 + 8 * StructArrayImplementation::findOrAdd(*(uint32_t **)(a1 + 12), a2)
-                 + 4);
-  return G4_VCALL<int>(v3, 64, *(uint32_t *)(a1 + 16));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18ae8f0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3476,13 +1648,7 @@ int StructArrayImplementation::Object::asReal(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::asHalf(int a1, int a2, uint32_t *a3)
 {
-  int v3;
-
-  v3 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a2 + 12) + 12)
-                 + 8 * StructArrayImplementation::findOrAdd(*(uint32_t **)(a2 + 12), a3)
-                 + 4);
-  (*(void (**)(int, int, uint32_t))(*(uint32_t *)v3 + 104))(a1, v3, *(uint32_t *)(a2 + 16));
-  return a1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18ae940)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3491,12 +1657,7 @@ int StructArrayImplementation::Object::asHalf(int a1, int a2, uint32_t *a3)
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::asObject(int a1, uint32_t *a2)
 {
-  int v3;
-
-  v3 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 12) + 12)
-                 + 8 * StructArrayImplementation::findOrAdd(*(uint32_t **)(a1 + 12), a2)
-                 + 4);
-  return G4_VCALL<int>(v3, 88, *(uint32_t *)(a1 + 16));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18ae9a0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3505,13 +1666,7 @@ int StructArrayImplementation::Object::asObject(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::assign(int a1, uint32_t *a2, hkDataObject_Value::Self *a3)
 {
-  int v3;
-
-  v3 = StructArrayImplementation::findOrAdd(*(uint32_t **)(a1 + 12), a2);
-  return (int)(uintptr_t)(hkDataArrayImpl::set(
-           *(hkDataArrayImpl::Self **)(*(uint32_t *)(*(uint32_t *)(a1 + 12) + 12) + 8 * v3 + 4),
-           *(uint32_t *)(a1 + 16),
-           a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18ae9f0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3520,12 +1675,7 @@ int StructArrayImplementation::Object::assign(int a1, uint32_t *a2, hkDataObject
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::assign(int a1, uint32_t *a2, int a3)
 {
-  int v4;
-
-  v4 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 12) + 12)
-                 + 8 * StructArrayImplementation::findOrAdd(*(uint32_t **)(a1 + 12), a2)
-                 + 4);
-  return G4_VCALL<int>(v4, 92, *(uint32_t *)(a1 + 16), a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18aea40)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3534,12 +1684,7 @@ int StructArrayImplementation::Object::assign(int a1, uint32_t *a2, int a3)
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::assign_ea18aea90(int a1, uint32_t *a2, int a3)
 {
-  int v4;
-
-  v4 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 12) + 12)
-                 + 8 * StructArrayImplementation::findOrAdd(*(uint32_t **)(a1 + 12), a2)
-                 + 4);
-  return G4_VCALL<int>(v4, 100, *(uint32_t *)(a1 + 16), a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18aea90)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3548,12 +1693,7 @@ int StructArrayImplementation::Object::assign_ea18aea90(int a1, uint32_t *a2, in
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::assign_ea18aeae0(int a1, uint32_t *a2, int a3)
 {
-  int v4;
-
-  v4 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 12) + 12)
-                 + 8 * StructArrayImplementation::findOrAdd(*(uint32_t **)(a1 + 12), a2)
-                 + 4);
-  return G4_VCALL<int>(v4, 60, *(uint32_t *)(a1 + 16), a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18aeae0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3562,12 +1702,7 @@ int StructArrayImplementation::Object::assign_ea18aeae0(int a1, uint32_t *a2, in
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::assign_ea18aeb30(int a1, uint32_t *a2, int a3)
 {
-  int v4;
-
-  v4 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 12) + 12)
-                 + 8 * StructArrayImplementation::findOrAdd(*(uint32_t **)(a1 + 12), a2)
-                 + 4);
-  return G4_VCALL<int>(v4, 68, *(uint32_t *)(a1 + 16), a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18aeb30)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3576,12 +1711,7 @@ int StructArrayImplementation::Object::assign_ea18aeb30(int a1, uint32_t *a2, in
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::assign(int a1, uint32_t *a2, int16_t a3)
 {
-  int v4;
-
-  v4 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 12) + 12)
-                 + 8 * StructArrayImplementation::findOrAdd(*(uint32_t **)(a1 + 12), a2)
-                 + 4);
-  return G4_VCALL<int>(v4, 108, *(uint32_t *)(a1 + 16), a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18aeb90)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3590,12 +1720,7 @@ int StructArrayImplementation::Object::assign(int a1, uint32_t *a2, int16_t a3)
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::assign_ea18aebf0(int a1, uint32_t *a2, int a3)
 {
-  int v4;
-
-  v4 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 12) + 12)
-                 + 8 * StructArrayImplementation::findOrAdd(*(uint32_t **)(a1 + 12), a2)
-                 + 4);
-  return G4_VCALL<int>(v4, 52, *(uint32_t *)(a1 + 16), a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18aebf0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3604,12 +1729,7 @@ int StructArrayImplementation::Object::assign_ea18aebf0(int a1, uint32_t *a2, in
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::assign(int a1, uint32_t *a2, char a3)
 {
-  int v4;
-
-  v4 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 12) + 12)
-                 + 8 * StructArrayImplementation::findOrAdd(*(uint32_t **)(a1 + 12), a2)
-                 + 4);
-  return G4_VCALL<int>(v4, 76, *(uint32_t *)(a1 + 16), a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18aec40)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3618,12 +1738,7 @@ int StructArrayImplementation::Object::assign(int a1, uint32_t *a2, char a3)
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::assign_ea18aeca0(int a1, uint32_t *a2, int16_t a3)
 {
-  int v4;
-
-  v4 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 12) + 12)
-                 + 8 * StructArrayImplementation::findOrAdd(*(uint32_t **)(a1 + 12), a2)
-                 + 4);
-  return G4_VCALL<int>(v4, 76, *(uint32_t *)(a1 + 16), a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18aeca0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3632,12 +1747,7 @@ int StructArrayImplementation::Object::assign_ea18aeca0(int a1, uint32_t *a2, in
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::assign_ea18aed00(int a1, uint32_t *a2, int a3)
 {
-  int v4;
-
-  v4 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 12) + 12)
-                 + 8 * StructArrayImplementation::findOrAdd(*(uint32_t **)(a1 + 12), a2)
-                 + 4);
-  return G4_VCALL<int>(v4, 76, *(uint32_t *)(a1 + 16), a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18aed00)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3646,12 +1756,7 @@ int StructArrayImplementation::Object::assign_ea18aed00(int a1, uint32_t *a2, in
 // ----------------------------------------------------------------------------
 int StructArrayImplementation::Object::assign(int a1, uint32_t *a2, int a3, int a4)
 {
-  int v5;
-
-  v5 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 12) + 12)
-                 + 8 * StructArrayImplementation::findOrAdd(*(uint32_t **)(a1 + 12), a2)
-                 + 4);
-  return G4_VCALL<int>(v5, 84, *(uint32_t *)(a1 + 16), a3, a4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_18aed50)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -3660,16 +1765,7 @@ int StructArrayImplementation::Object::assign(int a1, uint32_t *a2, int a3, int 
 // ----------------------------------------------------------------------------
 int ArrayArrayImplementation::asArray(ArrayArrayImplementation::Self *self, int a2)
 {
-  int result;
-
-  result = *(uint32_t *)(*((uint32_t *)self + 3) + 4 * a2);
-  if ( result == 0 )
-  {
-    result = sub_18ADFE0(*((hkDataWorldDict::Self **)self + 6), *(hkTypeManager::Type::Self **)(*((uint32_t *)self + 7) + 4));
-    ++*(uint32_t *)(result + 8);
-    *(uint32_t *)(*((uint32_t *)self + 3) + 4 * a2) = result;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18af800)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3704,78 +1800,7 @@ int sub_18B1680()
 // ----------------------------------------------------------------------------
 int VariableIntArrayImplementation::reallocateArray(VariableIntArrayImplementation::Self *self)
 {
-  VariableIntArrayImplementation::Self *v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int result;
-  typedef int _g4_t_v9;
-  typedef uint8_t _g4_t_v10[8];
-  typedef int _g4_t_v11[3];
-  typedef uint32_t _g4_t_v12[134];
-  enum : size_t {
-    _g4_s0 = 640u,
-    _g4_s1 = (8u + sizeof(_g4_t_v9)) > _g4_s0 ? (8u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v10)) > _g4_s1 ? (20u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v11)) > _g4_s2 ? (28u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v12)) > _g4_s3 ? (40u + sizeof(_g4_t_v12)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 40u);
-
-  v12[130] = (uint32_t)(uintptr_t)(&self);
-  v1 = self;
-  if ( *((uint8_t *)self + 44) != 0 )
-  {
-    hkErrStream::Construct((hkErrStream::Self *)v11, (hkString::Self *)v12, 512);
-    hkOstream::opShl(
-      (int)(uintptr_t)(v11),
-      (hkString::Self *)"Converting DataObjectArray from 32-bit to 64-bit. If this is intended, always use 64-bit values");
-    hkError::messageWarning(
-      (hkError::Self *)0x3599E1ED,
-      (int)(uintptr_t)(v12),
-      "Data/Dict/hkDataObjectDict.cpp",
-      (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_5E4)->st_name + 3,
-      v9);
-    hkErrStream::Destroy((hkErrStream::Self *)v11);
-  }
-  v2 = *((uint32_t *)v1 + 6);
-  v3 = v2;
-  v4 = *((uint32_t *)v1 + 10) & 0x3FFFFFFF;
-  if ( v2 > v4 )
-  {
-    v5 = 2 * v4;
-    if ( v5 < v2 )
-      v5 = *((uint32_t *)v1 + 6);
-    hkArrayUtil::reserve((hkArrayUtil::Self *)v10, *(hkMemoryAllocator::Self **)(*((uint32_t *)v1 + 3) + 12), (char *)v1 + 32, v5, 8);
-    v3 = *((uint32_t *)v1 + 6);
-  }
-  v6 = 0;
-  *((uint32_t *)v1 + 9) = v2;
-  if ( v3 > 0 )
-  {
-    do
-    {
-      *(uint64_t *)(*((uint32_t *)v1 + 8) + 8 * v6) = *(int *)(*((uint32_t *)v1 + 5) + 4 * v6);
-      ++v6;
-    }
-    while ( (int32_t)(*((uint32_t *)v1 + 6)) > v6 );
-  }
-  v7 = *(uint32_t *)(*((uint32_t *)v1 + 3) + 12);
-  result = *((uint32_t *)v1 + 7);
-  *((uint32_t *)v1 + 6) = 0;
-  if ( result >= 0 )
-    result = G4_VCALL<int>(v7, 20, *((uint32_t *)v1 + 5), 4 * result);
-  *((uint32_t *)v1 + 5) = 0;
-  *((uint32_t *)v1 + 7) = 0x80000000;
-  *((uint32_t *)v1 + 4) = 1;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18b1700)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3800,85 +1825,7 @@ int VariableIntArrayImplementation::setInt64(VariableIntArrayImplementation::Sel
 // ----------------------------------------------------------------------------
 int sub_18B6580(unsigned int a1, uint32_t *a2, int *a3, int a4, hkMemoryAllocator::Self *a5, int a6)
 {
-  uint32_t *v7;
-  int v9;
-  unsigned int v10;
-  unsigned int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v22;
-
-  v7 = (uint32_t *)(*a2 + 4 * a1);
-  if ( *v7 != -1 )
-    return a4;
-  *v7 = -2;
-  v9 = *((uint32_t *)a5 + 1);
-  if ( v9 == (*((uint32_t *)a5 + 2) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, a5, 4, v19);
-    v9 = *((uint32_t *)a5 + 1);
-  }
-  *(uint32_t *)(*(uint32_t *)a5 + 4 * v9) = a1;
-  ++*((uint32_t *)a5 + 1);
-  v10 = hkMapBase_unsigned_long_unsigned_l_393416::getWithDefault(
-          (hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *)(a3 + 3),
-          a1,
-          0xFFFFFFFF);
-  if ( v10 == -1 )
-  {
-    v18 = a4;
-  }
-  else
-  {
-    v20 = a4;
-    v11 = v10;
-    v12 = *a3;
-    do
-    {
-      while ( 1 )
-      {
-        v14 = 8 * v11;
-        v13 = v12 + v14;
-        v15 = *(uint32_t *)(v12 + v14);
-        v16 = *(uint32_t *)(*a2 + 4 * v15);
-        if ( v16 != -2 )
-          break;
-        v17 = *((uint32_t *)a5 + 1);
-        if ( v17 == (*((uint32_t *)a5 + 2) & 0x3FFFFFFF) )
-        {
-          v22 = *(uint32_t *)(v12 + v14);
-          hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, a5, 4, v19);
-          v17 = *((uint32_t *)a5 + 1);
-          v15 = v22;
-        }
-        *(uint32_t *)(*(uint32_t *)a5 + 4 * v17) = v15;
-        v12 = *a3;
-        v11 = *(uint32_t *)(*a3 + v14 + 4);
-        if ( v11 == -1 )
-          goto LABEL_14;
-      }
-      if ( v16 == -1 )
-      {
-        v20 = sub_18B6580(a3, v20, a5, a6);
-        v12 = *a3;
-        v13 = *a3 + v14;
-      }
-      v11 = *(uint32_t *)(v13 + 4);
-    }
-    while ( v11 != -1 );
-LABEL_14:
-    v18 = v20;
-  }
-  --*((uint32_t *)a5 + 1);
-  *(uint32_t *)(*a2 + 4 * a1) = v18;
-  return v18 + 1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_18b6580)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------

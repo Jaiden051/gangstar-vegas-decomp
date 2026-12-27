@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glwebtools_internal.h"
+extern "C" void g4r_13e2c00(void);
+extern "C" void g4r_13e83c0(void);
+extern "C" void g4r_1413b10(void);
 extern "C" int g4_noop_ret0();
 
 // ----------------------------------------------------------------------------
@@ -2421,49 +2424,7 @@ int sub_13DF8D0()
 // ----------------------------------------------------------------------------
 int * g4_std::Rb_tree_glwebtools_CustomAttribu_b8c94c::M_insert(int *a1, int a2, int a3, int a4, glwebtools::CustomAttribute::Self *a5)
 {
-  unsigned int v5;
-  int v6;
-  const void **v8;
-  size_t v9;
-  size_t n;
-  int v11;
-  unsigned int v12;
-  int v13;
-  int v14;
-  const void **v15;
-  size_t v16;
-
-  LOBYTE(v5) = 1;
-  if ( a3 == 0 && a4 != a2 + 4 )
-  {
-    v15 = (const void **)glwebtools::CustomAttribute::key((glwebtools::CustomAttribute::Self *)(a4 + 16));
-    v8 = (const void **)glwebtools::CustomAttribute::key(a5);
-    v9 = *((uint32_t *)*v8 - 3);
-    n = *((uint32_t *)*v15 - 3);
-    v16 = n;
-    if ( n > v9 )
-      n = *((uint32_t *)*v8 - 3);
-    v11 = memcmp(*v8, *v15, n);
-    v12 = v9 - v16;
-    if ( v11 != 0 )
-      v12 = v11;
-    v5 = v12 >> 31;
-  }
-  v6 = sub_4EBE70(0x1Cu, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-  if ( v6 != -16 )
-  {
-    v13 = v6;
-    g4_std::string::construct_copy(v6 + 16, a5);
-    glwebtools::CustomArgument::Construct(
-      (glwebtools::CustomArgument::Self *)(v13 + 20),
-      (glwebtools::CustomAttribute::Self *)((char *)a5 + 4));
-    v6 = v13;
-  }
-  v14 = v6;
-  sub_1904970(v5, v6, a4, a2 + 4);
-  ++*(uint32_t *)(a2 + 20);
-  *a1 = v14;
-  return a1;
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_13e2c00)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -2914,55 +2875,7 @@ int sub_13E8370()
 // ----------------------------------------------------------------------------
 int glwebtools::internal::SHA256_Init(int a1)
 {
-  uint16_t *v1;
-  unsigned int v2;
-  int result;
-  uint16_t *v4;
-
-  if ( a1 != 0 )
-  {
-    v1 = (uint16_t *)(a1 + 40);
-    *(uint32_t *)a1 = 1779033703;
-    *(uint32_t *)(a1 + 4) = -1150833019;
-    *(uint32_t *)(a1 + 8) = 1013904242;
-    *(uint32_t *)(a1 + 12) = -1521486534;
-    *(uint32_t *)(a1 + 16) = 1359893119;
-    *(uint32_t *)(a1 + 20) = -1694144372;
-    *(uint32_t *)(a1 + 24) = 528734635;
-    v2 = 64;
-    *(uint32_t *)(a1 + 28) = 1541459225;
-    if ( ((a1 + 40) & 1) != 0 )
-    {
-      *(uint8_t *)(a1 + 40) = 0;
-      v1 = (uint16_t *)(a1 + 41);
-      LOWORD(v2) = 63;
-    }
-    if ( ((uint8_t)(uintptr_t)(v1) & 2) != 0 )
-    {
-      *v1 = 0;
-      v2 -= 2;
-      ++v1;
-    }
-    result = 0;
-    memset(v1, 0, 4 * (v2 >> 2));
-    v4 = &v1[2 * (v2 >> 2)];
-    if ( (v2 & 2) != 0 )
-    {
-      *v4++ = 0;
-      if ( (v2 & 1) == 0 )
-        goto LABEL_8;
-    }
-    else if ( (v2 & 1) == 0 )
-    {
-LABEL_8:
-      *(uint32_t *)(a1 + 32) = 0;
-      *(uint32_t *)(a1 + 36) = 0;
-      return result;
-    }
-    *(uint8_t *)v4 = 0;
-    goto LABEL_8;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_13e83c0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -7257,54 +7170,7 @@ int g4_std::vector_sociallib_SNSLeaderboard_8ac9a4::Construct(std::vector<social
 // ----------------------------------------------------------------------------
 int g4_std::vector_sociallib_SNSLikeData_4d2cfa::Construct(std::vector<sociallib::SNSLikeData::Self> *self, const std::vector<sociallib::SNSLikeData::Self> *a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  unsigned int v5;
-  int v6;
-  int i;
-  int v9;
-
-  v3 = 0;
-  v9 = 0;
-  v4 = ((int32_t)(*((uint32_t *)a2 + 1) - *(uint32_t *)a2)) >> 2;
-  *(uint32_t *)self = 0;
-  v5 = -991146299 * v4;
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 2) = 0;
-  if ( -991146299 * v4 != 0 )
-  {
-    if ( v5 > 0x4EC4EC4 )
-      sub_18FFEE0(v2, v5);
-    v3 = 4 * v4;
-    v9 = opNew(4 * v4);
-  }
-  *(uint32_t *)self = v9;
-  *((uint32_t *)self + 1) = v9;
-  *((uint32_t *)self + 2) = v9 + v3;
-  v6 = *((uint32_t *)a2 + 1);
-  for ( i = *(uint32_t *)a2; v6 != i; v9 += 52 )
-  {
-    if ( v9 != 0 )
-    {
-      g4_std::string::construct_copy(v9, i);
-      g4_std::string::construct_copy(v9 + 4, i + 4);
-      g4_std::string::construct_copy(v9 + 8, i + 8);
-      g4_std::string::construct_copy(v9 + 12, i + 12);
-      g4_std::string::construct_copy(v9 + 16, i + 16);
-      *(uint8_t *)(v9 + 20) = *(uint8_t *)(i + 20);
-      g4_std::string::construct_copy(v9 + 24, i + 24);
-      g4_std::string::construct_copy(v9 + 28, i + 28);
-      g4_std::string::construct_copy(v9 + 32, i + 32);
-      g4_std::string::construct_copy(v9 + 36, i + 36);
-      *(uint32_t *)(v9 + 40) = *(uint32_t *)(i + 40);
-      *(uint32_t *)(v9 + 44) = *(uint32_t *)(i + 44);
-      *(uint32_t *)(v9 + 48) = *(uint32_t *)(i + 48);
-    }
-    i += 52;
-  }
-  *((uint32_t *)self + 1) = v9;
-  return v9;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1413b10)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

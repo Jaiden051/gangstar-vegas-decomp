@@ -1,5 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "libpng_image.h"
+extern "C" void g4r_f9ce20(void);
+extern "C" void g4r_fa0050(void);
+extern "C" void g4r_faec70(void);
+extern "C" void g4r_fb49d0(void);
+extern "C" void g4r_fb4a40(void);
 
 
 // recovered bodies (sources/Recovered)
@@ -552,20 +557,7 @@ void png_info_destroy(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int png_destroy_info_struct(int a1, uint32_t **a2)
 {
-  void *v2;
-  int result;
-
-  if ( a1 != 0 && a2 != nullptr )
-  {
-    v2 = *a2;
-    if ( *a2 != nullptr )
-    {
-      png_info_destroy(a1, *a2);
-      png_destroy_struct_2(v2, *(uint32_t *)(a1 + 560), *(uint32_t *)(a1 + 552));
-      *a2 = nullptr;
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_f9ce20)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2772,17 +2764,7 @@ void png_read_info(int a1, int a2)
 // ----------------------------------------------------------------------------
 int png_read_update_info(int a1, int a2)
 {
-  int result;
-
-  if ( a1 != 0 )
-  {
-    if ( (*(uint8_t *)(a1 + 88) & 0x40) != 0 )
-      png_warning(a1, "Ignoring extra png_read_update_info() call; row buffer not reallocated");
-    else
-      png_read_start_row(a1);
-    return png_read_transform_info(a1, a2);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fa0050)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -13445,27 +13427,7 @@ int png_set_sRGB(int a1, int a2, char a3)
 // ----------------------------------------------------------------------------
 int png_set_sRGB_gAMA_and_cHRM(int a1, float *a2, char a3)
 {
-  int result;
-
-  if ( a2 != nullptr && a1 != 0 )
-  {
-    png_set_sRGB(a1, (int)(uintptr_t)(a2), a3);
-    png_set_gAMA(a1, a2, 0.45454999804496765);
-    png_set_gAMA_fixed(a1, a2, 45455);
-    png_set_cHRM_fixed(a1, (int)(uintptr_t)(a2), 31270, 32900, 64000, 33000, 30000, 60000, 15000, 6000);
-    return png_set_cHRM(
-             a1,
-             (int)(uintptr_t)(a2),
-             0.3127000033855438,
-             0.32899999618530273,
-             0.6399999856948853,
-             0.33000001311302185,
-             0.30000001192092896,
-             0.6000000238418579,
-             0.15000000596046448,
-             0.05999999865889549);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_faec70)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -18073,16 +18035,7 @@ void png_write_chunk_data(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int png_write_chunk_end(int a1)
 {
-  int result;
-  uint8_t v2[4];
-
-  if ( a1 != 0 )
-  {
-    *(uint32_t *)(a1 + 628) = 130;
-    png_save_uint_32(v2, *(uint32_t *)(a1 + 252));
-    return png_write_data(a1, (int)(uintptr_t)(v2), 4);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fb49d0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -18091,15 +18044,7 @@ int png_write_chunk_end(int a1)
 // ----------------------------------------------------------------------------
 int png_write_chunk(int a1, int *a2, int a3, int a4)
 {
-  int result;
-
-  if ( a1 != 0 )
-  {
-    png_write_chunk_start(a1, a2, a4);
-    png_write_chunk_data(a1, a3, a4);
-    return png_write_chunk_end(a1);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fb4a40)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

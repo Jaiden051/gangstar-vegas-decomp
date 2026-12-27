@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "oi_core.h"
+extern "C" void g4r_153eda0(void);
 
 
 
@@ -2211,121 +2212,7 @@ int oi::StoreOfflineItem::GetBillingMethod(oi::StoreOfflineItem::Self *self, cha
 // ----------------------------------------------------------------------------
 unsigned int oi::StoreOfflineItem::Print(oi::StoreOfflineItem::Self *self)
 {
-  oi::StoreOfflineItem::Self *v1;
-  void *v2;
-  void *v3;
-  void *v4;
-  void *v5;
-  char *v6;
-  char *v7;
-  char *v8;
-  unsigned int v9;
-  unsigned int v10;
-  oi::BillingMethodArray::Self *v11;
-  oi::BillingMethod::Self *v12;
-  unsigned int result;
-  typedef uint32_t _g4_t_v14[4];
-  typedef uint32_t _g4_t_v15[4];
-  typedef uint32_t _g4_t_v16[4];
-  typedef char *_g4_t_v17;
-  typedef char *_g4_t_v18;
-  typedef char *_g4_t_v19;
-  typedef uint32_t _g4_t_v20[7];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v14)) > _g4_s0 ? (4u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v15)) > _g4_s1 ? (20u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v16)) > _g4_s2 ? (36u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (52u + sizeof(_g4_t_v17)) > _g4_s3 ? (52u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (56u + sizeof(_g4_t_v18)) > _g4_s4 ? (56u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (60u + sizeof(_g4_t_v19)) > _g4_s5 ? (60u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (64u + sizeof(_g4_t_v20)) > _g4_s6 ? (64u + sizeof(_g4_t_v20)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 4u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 20u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 36u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 52u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 56u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 60u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 64u);
-
-  v20[3] = (uint32_t)(uintptr_t)(&self);
-  v1 = self;
-  glwebtools::Console::Print();
-  if ( *((uint8_t *)v1 + 10) != 0 && *(uint32_t *)(*((uint32_t *)v1 + 1) - 12) != 0 )
-  {
-    g4_std::string::construct_copy(v16, (char *)v1 + 4);
-    g4_std::string::construct_copy(v15, v16);
-    g4_std::string::construct_copy(v14, v15);
-    g4_std::string::construct_copy(v20, v14);
-    g4_std::string::construct_copy(&v17, v20);
-    v2 = (void *)(v20[0] - 12);
-    if ( (uint32_t *)(v20[0] - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v20[0] - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v2);
-    }
-    v3 = (void *)(v14[0] - 12);
-    if ( (uint32_t *)(v14[0] - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v14[0] - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v3);
-    }
-    v4 = (void *)(v15[0] - 12);
-    if ( (uint32_t *)(v15[0] - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v15[0] - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v4);
-    }
-    v5 = (void *)(v16[0] - 12);
-    if ( (uint32_t *)(v16[0] - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v16[0] - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v5);
-    }
-    glwebtools::Console::Print();
-    v6 = v17 - 12;
-    if ( v17 - 12 != (char *)dword_213B808 && __sync_fetch_and_add((volatile int32_t *)v17 - 1, 0xFFFFFFFF) <= 0 )
-      g4_std::string::Rep::M_destroy(v6);
-  }
-  if ( *((uint8_t *)v1 + 18) != 0 && *((int *)v1 + 3) > 0 )
-  {
-    glwebtools::AttributeFormatter::ToString((glwebtools::AttributeFormatter::Self *)&v18, *((uint32_t *)v1 + 3));
-    glwebtools::Console::Print();
-    v7 = v18 - 12;
-    if ( v18 - 12 != (char *)dword_213B808 && __sync_fetch_and_add((volatile int32_t *)v18 - 1, 0xFFFFFFFF) <= 0 )
-      g4_std::string::Rep::M_destroy(v7);
-  }
-  if ( *((uint8_t *)v1 + 26) == 0 || *((int *)v1 + 5) > 0 )
-  {
-    glwebtools::AttributeFormatter::ToString((glwebtools::AttributeFormatter::Self *)&v19, *((uint32_t *)v1 + 5));
-    glwebtools::Console::Print();
-    v8 = v19 - 12;
-    if ( v19 - 12 != (char *)dword_213B808 && __sync_fetch_and_add((volatile int32_t *)v19 - 1, 0xFFFFFFFF) <= 0 )
-      g4_std::string::Rep::M_destroy(v8);
-  }
-  if ( *((uint32_t *)v1 + 7) != 0 )
-  {
-    v9 = 0;
-    do
-    {
-      ++v9;
-      glwebtools::Console::Print();
-    }
-    while ( *((uint32_t *)v1 + 7) > v9 );
-  }
-  v10 = 0;
-  v11 = (oi::BillingMethodArray::Self *)((oi::StoreOfflineItem::Self *)((char *)v1 + 44));
-  while ( 1 )
-  {
-    result = oi::BillingMethodArray::Size(v11);
-    if ( v10 >= result )
-      break;
-    v12 = (oi::BillingMethod::Self *)oi::BillingMethodArray::opIndex(v11, v10++);
-    oi::BillingMethod::Print(v12);
-  }
-  return result;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_153eda0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

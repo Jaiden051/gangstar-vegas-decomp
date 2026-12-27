@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_ActorProperty.h"
+extern "C" void g4r_13cc6f0(void);
+extern "C" void g4r_13cca80(void);
 
 // ============================================================================
 // G4_UP8Shop/lib/grapher/decompiled/grapher_ActorProperty.cpp
@@ -56,47 +58,7 @@ struct grapher::ActorProperty::Self *grapher::ActorProperty::Construct(grapher::
 // ----------------------------------------------------------------------------
 uint8_t * grapher::ActorProperty::Construct(int a1, char a2, char a3, int a4, int a5)
 {
-  char v5; // di
-  uint8_t *result;
-  uint8_t *v7;
-  void *obj;
-  uint8_t *v9;
-
-  v5 = a3;
-  *(uint32_t *)a1 = 0;
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint8_t *)(a1 + 16) = 1;
-  *(uint32_t *)(a1 + 20) = 0;
-  if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)&dword_20, (int)(uintptr_t)(obj)) != 0 )
-  {
-    v7 = (uint8_t *)gll_operator_new(0xCu, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorProperty.cpp"), 34);
-    *v7 = a3;
-    v7[1] = a2;
-    v9 = v7;
-    g4_std::string::construct_copy(v7 + 4, a4);
-    *((uint32_t *)v9 + 2) = a5;
-    *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(v9);
-  }
-  if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
-  }
-  result = (uint8_t *)(dword_20D5BE0 & 5);
-  if ( result != (uint8_t *)&loc_4 + 1 )
-  {
-    result = *(uint8_t **)(a1 + 20);
-    if ( result != nullptr )
-    {
-      if ( result[1] == 0 )
-        v5 = 0;
-      *result = v5;
-    }
-  }
-  return result;
+  return (uint8_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_13cc6f0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -211,24 +173,7 @@ grapher::ActorProperty::Self * grapher::ActorProperty::opAssign(grapher::ActorPr
 // ----------------------------------------------------------------------------
 grapher::ActorProperty::Self * grapher::ActorProperty::Construct(grapher::ActorProperty::Self *self, const grapher::ActorProperty::Self *a2)
 {
-  int v2;
-  grapher::ActorProperty::Self *v4;
-
-  *(uint32_t *)self = 0;
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0;
-  if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)&dword_20, (int)(uintptr_t)(v4)) != 0 )
-  {
-    v2 = gll_operator_new(0xCu, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorProperty.cpp"), 49);
-    *(uint8_t *)v2 = 0;
-    *(uint8_t *)(v2 + 1) = 0;
-    *(uint32_t *)(v2 + 4) = (uint32_t)(uintptr_t)(&dword_213B814);
-    *(uint32_t *)(v2 + 8) = 3;
-    *((uint32_t *)self + 5) = v2;
-  }
-  return grapher::ActorProperty::opAssign(self, a2);
+  return (grapher::ActorProperty::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_13cca80)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_internal_6_part01.h"
+extern "C" void g4r_18a6e00(void);
+extern "C" void g4r_18a6e10(void);
 
 // ----------------------------------------------------------------------------
 // Function: VecArrayImplementation::Destroy  (binary VA: 0x1846000)
@@ -27,7 +29,7 @@ void VecArrayImplementation::Destroy(VecArrayImplementation::Self *self)
 // ----------------------------------------------------------------------------
 int VecArrayImplementation::getType(VecArrayImplementation::Self *self)
 {
-  return *((uint32_t *)self + 7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a6e00)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -36,7 +38,7 @@ int VecArrayImplementation::getType(VecArrayImplementation::Self *self)
 // ----------------------------------------------------------------------------
 int VecArrayImplementation::getWorld(VecArrayImplementation::Self *self)
 {
-  return *((uint32_t *)self + 6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18a6e10)((uint32_t)(uintptr_t)self);
 }
 
 

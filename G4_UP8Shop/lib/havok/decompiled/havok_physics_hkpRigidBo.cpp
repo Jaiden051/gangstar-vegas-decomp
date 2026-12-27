@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpRigidBo.h"
+extern "C" void g4r_1841ba0(void);
+extern "C" void g4r_184d2b0(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_172f450(void);
@@ -958,24 +960,7 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 int hkpRigidBodyInertiaViewer::entityAddedCallback(hkpRigidBodyInertiaViewer::Self *self, hkpEntity::Self *a2)
 {
-  int v2;
-  int result;
-  int v4;
-
-  v2 = *((uint32_t *)self + 13);
-  if ( v2 == (*((uint32_t *)self + 14) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore(
-      (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
-      (hkpRigidBodyInertiaViewer::Self *)((char *)self + 48),
-      4,
-      v4);
-    v2 = *((uint32_t *)self + 13);
-  }
-  result = *((uint32_t *)self + 12);
-  *(uint32_t *)(result + 4 * v2) = (uint32_t)(uintptr_t)(a2);
-  ++*((uint32_t *)self + 13);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1841ba0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1413,24 +1398,7 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 int hkpRigidBodyCentreOfMassViewer::entityAddedCallback(hkpRigidBodyCentreOfMassViewer::Self *self, hkpEntity::Self *a2)
 {
-  int v2;
-  int result;
-  int v4;
-
-  v2 = *((uint32_t *)self + 13);
-  if ( v2 == (*((uint32_t *)self + 14) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore(
-      (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
-      (hkpRigidBodyCentreOfMassViewer::Self *)((char *)self + 48),
-      4,
-      v4);
-    v2 = *((uint32_t *)self + 13);
-  }
-  result = *((uint32_t *)self + 12);
-  *(uint32_t *)(result + 4 * v2) = (uint32_t)(uintptr_t)(a2);
-  ++*((uint32_t *)self + 13);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_184d2b0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

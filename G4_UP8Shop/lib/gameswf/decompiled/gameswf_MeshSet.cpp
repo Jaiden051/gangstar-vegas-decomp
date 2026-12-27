@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_MeshSet.h"
+extern "C" void g4r_10dbde0(void);
 
 // ============================================================================
 // G4_UP8Shop/lib/gameswf/decompiled/gameswf_MeshSet.cpp
@@ -29,14 +30,7 @@ struct gameswf::MeshSet::Self *gameswf::MeshSet::Construct(gameswf::MeshSet::Sel
 // ----------------------------------------------------------------------------
 gameswf::MeshSet::Self * gameswf::MeshSet::Construct(gameswf::MeshSet::Self *self, const gameswf::ShapeCharacterDef::Self *a2, const gameswf::ShapeCharacterDef::Self *a3)
 {
-  float v4;
-
-  *(float *)self = *(float *)&a3;
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 4) = 0;
-  return (gameswf::executeTesselate(self, a2, a3, v4), (gameswf::MeshSet::Self *)0);
+  return (gameswf::MeshSet::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_10dbde0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

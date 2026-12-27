@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "iap_AndroidBilling.h"
+extern "C" void g4r_1515b90(void);
+extern "C" void g4r_1515e10(void);
+extern "C" void g4r_1518130(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1517070(void);
@@ -426,19 +429,7 @@ int iap::AndroidBilling::PopEvent(iap::AndroidBilling::Self *self, iap::EventDat
 // ----------------------------------------------------------------------------
 void iap::AndroidBilling::RequestRestorePurchase::Update(iap::AndroidBilling::RequestRestorePurchase::Self *self)
 {
-  iap::TransactionManager::Self *Instance;
-  glwebtools::Self *v2;
-
-  if ( *((uint8_t *)self + 92) == 0 )
-  {
-    if ( glwebtools::IsOperationSuccess(nullptr) )
-    {
-      Instance = (iap::TransactionManager::Self *)iap::TransactionManager::GetInstance(v2);
-      iap::TransactionManager::RestoreTransactions(Instance);
-    }
-    *((uint32_t *)self + 5) = 0;
-    *((uint8_t *)self + 92) = 1;
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1515b90)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -530,13 +521,7 @@ int iap::AndroidBilling::CreationSettings::Update(iap::AndroidBilling::CreationS
 // ----------------------------------------------------------------------------
 int iap::AndroidBilling::UpdateSettings(iap::AndroidBilling::Self *self, const glwebtools::CustomAttribute::Self *a2)
 {
-  iap::TransactionManager::Self *Instance;
-  iap::TransactionManager::Self *v4;
-
-  iap::AndroidBilling::CreationSettings::Update((iap::AndroidBilling::CreationSettings::Self *)((iap::AndroidBilling::Self *)((char *)self + 12)), a2);
-  Instance = (iap::TransactionManager::Self *)iap::TransactionManager::GetInstance(v4);
-  iap::TransactionManager::UpdateSettings(Instance, a2);
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1515e10)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1551,11 +1536,7 @@ int iap::AndroidBilling::IsRunning(iap::AndroidBilling::Self *self, unsigned int
 // ----------------------------------------------------------------------------
 int iap::AndroidBilling::RequestConfirmProductV1::StartRequest()
 {
-  iap::ItemManager::Self *Instance;
-  iap::ItemManager::Self *v2;
-
-  Instance = (iap::ItemManager::Self *)iap::ItemManager::getInstance(v2);
-  return iap::ItemManager::requestItemList(Instance, (const char *)&unk_1B15112);
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_1518130)();
 }
 
 // ----------------------------------------------------------------------------

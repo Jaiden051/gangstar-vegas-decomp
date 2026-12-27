@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_base_part04.h"
+extern "C" void g4r_165fc20(void);
+extern "C" void g4r_1666b60(void);
 extern "C" void g4r_16e2000(void);
 
 // recovered bodies (sources/Recovered)
@@ -2825,42 +2827,7 @@ float * hkSimdFloat32_AdvancedInterface::unroll_setReciprocal_hkMathAccuracyMode
 // ----------------------------------------------------------------------------
 int hkGeometryProcessing::HashTable_hkgpMesh_SingleEdge_hkCo_c5ad91::insert(int *a1, unsigned int a2, uint32_t *a3)
 {
-  int v3;
-  int v4;
-  hkMemoryAllocator::Self *v5;
-  int v6;
-  uint32_t *v7;
-  int v8;
-  int v9;
-  uint32_t *v10;
-  int v12;
-
-  v3 = a2 % a1[1];
-  v4 = *a1;
-  ++a1[3];
-  v5 = (hkMemoryAllocator::Self *)(v4 + 12 * v3);
-  v6 = *((uint32_t *)v5 + 1);
-  if ( v6 == (*((uint32_t *)v5 + 2) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, v5, 20, v12);
-    v6 = *((uint32_t *)v5 + 1);
-  }
-  v7 = (uint32_t *)(*(uint32_t *)v5 + 20 * v6);
-  *v7 = 0;
-  v7[1] = 0;
-  v7[2] = 0;
-  v7[3] = 0;
-  v7[4] = 0;
-  v8 = *((uint32_t *)v5 + 1);
-  v9 = *(uint32_t *)v5;
-  *((uint32_t *)v5 + 1) = v8 + 1;
-  v10 = (uint32_t *)(v9 + 20 * v8);
-  *v10 = *a3;
-  v10[1] = a3[1];
-  v10[2] = a3[2];
-  v10[3] = a3[3];
-  v10[4] = a3[4];
-  return *(uint32_t *)v5 + 4 * (5 * *((uint32_t *)v5 + 1) - 5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_165fc20)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -2947,20 +2914,7 @@ uint32_t * hkArrayBase_hkVector4f_891383::pushBack(hkArrayBase<hkVector4f::Self>
 // ----------------------------------------------------------------------------
 const hkgpMeshInternals::Segment * hkArrayBase_hkgpMeshInternals_Segmen_41a0f2::pushBack(hkArrayBase<hkgpMeshInternals::Segment> *self, hkMemoryAllocator::Self *a2, const hkgpMeshInternals::Segment *a3)
 {
-  int v3;
-  const hkgpMeshInternals::Segment *result;
-  int v5;
-
-  v3 = *((uint32_t *)self + 1);
-  if ( v3 == (*((uint32_t *)self + 2) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore(a2, self, 112, v5);
-    v3 = *((uint32_t *)self + 1);
-  }
-  result = (const hkgpMeshInternals::Segment *)(*(uint32_t *)self + 112 * v3);
-  std::memcpy(result, a3, 112);
-  ++*((uint32_t *)self + 1);
-  return result;
+  return (const hkgpMeshInternals::Segment *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1666b60)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

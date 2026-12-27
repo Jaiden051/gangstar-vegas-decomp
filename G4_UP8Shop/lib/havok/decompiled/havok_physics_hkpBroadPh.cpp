@@ -109,7 +109,7 @@ void hkpBroadphaseViewer::Destroy_ea182dda0(hkpBroadphaseViewer::Self *self)
 }
 
 // ----------------------------------------------------------------------------
-// Function: hkpBroadphaseViewer::registerViewer  (binary VA: 0x182de30)
+// Function: hkpBroadphaseViewer::registerViewer  (binary VA: 0x182e180)
 // Original: hkpBroadphaseViewer::registerViewer
 // ----------------------------------------------------------------------------
 int hkpBroadphaseViewer::registerViewer()

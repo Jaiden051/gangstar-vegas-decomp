@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "iap_BillingMethodAndroid.h"
+extern "C" void g4r_151eb40(void);
 
 // recovered bodies (sources/Recovered)
 
@@ -46,112 +47,7 @@ void g4r_153a1d0(void);
 // ----------------------------------------------------------------------------
 iap::BillingMethodAndroid::Self * iap::BillingMethodAndroid::Construct(iap::BillingMethodAndroid::Self *self, const iap::BillingMethodAndroid::Self *a2)
 {
-  char v2;
-  char v3;
-  char v4;
-  char v5;
-  char v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  uint32_t *i;
-  char v10;
-  int v11;
-  int v12;
-  iap::BillingMethodAndroid::Self *result;
-  unsigned int v14;
-  int v15;
-  int j;
-  iap::BillingMethodAndroid::Self *v17;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2096048);
-  *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)(&dword_213B814);
-  g4_std::string::assign_str((char *)self + 4, (char *)a2 + 4);
-  v2 = *((uint8_t *)a2 + 10);
-  *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)self + 10) = v2;
-  g4_std::string::assign_str((char *)self + 12, (char *)a2 + 12);
-  v3 = *((uint8_t *)a2 + 18);
-  *((uint32_t *)self + 5) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)self + 18) = v3;
-  g4_std::string::assign_str((char *)self + 20, (char *)a2 + 20);
-  v4 = *((uint8_t *)a2 + 26);
-  *((uint32_t *)self + 7) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)self + 26) = v4;
-  g4_std::string::assign_str((char *)self + 28, (char *)a2 + 28);
-  *((uint8_t *)self + 34) = *((uint8_t *)a2 + 34);
-  *(uint64_t *)((char *)self + 36) = *(uint64_t *)((char *)a2 + 36);
-  v5 = *((uint8_t *)a2 + 46);
-  *((uint32_t *)self + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)self + 46) = v5;
-  g4_std::string::assign_str((char *)self + 48, (char *)a2 + 48);
-  *((uint8_t *)self + 54) = *((uint8_t *)a2 + 54);
-  *((uint64_t *)self + 7) = *((uint64_t *)a2 + 7);
-  v6 = *((uint8_t *)a2 + 66);
-  *((uint32_t *)self + 17) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)self + 66) = v6;
-  g4_std::string::assign_str((char *)self + 68, (char *)a2 + 68);
-  *((uint8_t *)self + 74) = *((uint8_t *)a2 + 74);
-  g4_std::string::construct_copy((char *)self + 76, (char *)a2 + 76);
-  g4_std::string::construct_copy((char *)self + 80, (char *)a2 + 80);
-  *((uint32_t *)self + 22) = 0;
-  *((uint32_t *)self + 23) = 0;
-  *((uint32_t *)self + 26) = 0;
-  *((uint32_t *)self + 24) = (uint32_t)(uintptr_t)((char *)self + 88);
-  *((uint32_t *)self + 25) = (uint32_t)(uintptr_t)((char *)self + 88);
-  v7 = *((uint32_t **)a2 + 23);
-  if ( v7 != nullptr )
-  {
-    v8 = g4_std::Rb_tree_glwebtools_CustomAttribu_b8c94c::M_copy(
-           (int)(uintptr_t)(self) + 84,
-           v7,
-           (int)(uintptr_t)(self) + 88);
-    *((uint32_t *)self + 23) = (uint32_t)(uintptr_t)(v8);
-    for ( i = v8; i[2] != 0; i = (uint32_t *)i[2] )
-      ;
-    *((uint32_t *)self + 24) = (uint32_t)(uintptr_t)(i);
-    while ( v8[3] != 0 )
-      v8 = (uint32_t *)v8[3];
-    *((uint32_t *)self + 25) = (uint32_t)(uintptr_t)(v8);
-    *((uint32_t *)self + 26) = *((uint32_t *)a2 + 26);
-  }
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20966C8);
-  *((uint32_t *)self + 27) = (uint32_t)(uintptr_t)(&dword_213B814);
-  g4_std::string::assign_str((char *)self + 108, (char *)a2 + 108);
-  v10 = *((uint8_t *)a2 + 114);
-  *((uint32_t *)self + 29) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)self + 114) = v10;
-  v11 = 0;
-  g4_std::string::assign_str((char *)self + 116, (char *)a2 + 116);
-  *((uint8_t *)self + 122) = *((uint8_t *)a2 + 122);
-  result = nullptr;
-  v14 = ((int32_t)(*((uint32_t *)a2 + 32) - *((uint32_t *)a2 + 31))) >> 3;
-  *((uint32_t *)self + 31) = 0;
-  *((uint32_t *)self + 32) = 0;
-  *((uint32_t *)self + 33) = 0;
-  if ( v14 != 0 )
-  {
-    if ( v14 > 0x1FFFFFFF )
-      sub_18FFEE0(v12, v14);
-    v11 = 8 * v14;
-    result = (iap::BillingMethodAndroid::Self *)opNew(8 * v14);
-  }
-  *((uint32_t *)self + 31) = (uint32_t)(uintptr_t)(result);
-  *((uint32_t *)self + 32) = (uint32_t)(uintptr_t)(result);
-  *((uint32_t *)self + 33) = (uint32_t)(uintptr_t)((char *)result + v11);
-  v15 = *((uint32_t *)a2 + 32);
-  for ( j = *((uint32_t *)a2 + 31); v15 != j; result = (iap::BillingMethodAndroid::Self *)((char *)result + 8) )
-  {
-    if ( result != nullptr )
-    {
-      v17 = result;
-      g4_std::string::construct_copy(result, j);
-      g4_std::string::construct_copy((char *)v17 + 4, j + 4);
-      result = v17;
-    }
-    j += 8;
-  }
-  *((uint32_t *)self + 32) = (uint32_t)(uintptr_t)(result);
-  return result;
+  return (iap::BillingMethodAndroid::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_151eb40)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

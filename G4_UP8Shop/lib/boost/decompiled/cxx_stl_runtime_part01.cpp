@@ -1,5 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "cxx_stl_runtime_part01.h"
+extern "C" void g4r_1907dc0(void);
+extern "C" void g4r_1907e40(void);
+extern "C" void g4r_1908000(void);
+extern "C" void g4r_1908080(void);
+extern "C" void g4r_190ac60(void);
+extern "C" void g4r_190e330(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_190a910(void);
@@ -11826,27 +11832,7 @@ const char *sub_1907D30(char a1)
 // ============================================================================
 size_t sub_1907DC0(int a1, char *a2, size_t a3)
 {
-  size_t n;
-  ssize_t v6;
-  int v7;
-  int v8;
-
-  n = a3;
-  do
-  {
-    while ( 1 )
-    {
-      v6 = write(a1, a2, n);
-      if ( v6 == -1 )
-        break;
-      n -= v6;
-      if ( n == 0 )
-        return a3 - n;
-      a2 += v6;
-    }
-  }
-  while ( *(uint32_t *)__errno(v8, v7) == 4 );
-  return a3 - n;
+  return (size_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1907dc0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 
@@ -11870,28 +11856,7 @@ int sub_1907E20(int a1)
 // ============================================================================
 int sub_1907E40(int a1, int a2)
 {
-  int v2;
-  int result;
-  int v4;
-  int v5;
-
-  result = 0;
-  if ( *(uint32_t *)a1 == 0 && a2 != 0 )
-  {
-    *(uint32_t *)__errno(v2, 0) = 0;
-    do
-    {
-      if ( fflush(*(FILE **)a1) == 0 )
-      {
-        *(uint32_t *)a1 = a2;
-        *(uint8_t *)(a1 + 4) = 0;
-        return a1;
-      }
-    }
-    while ( *(uint32_t *)__errno(v5, v4) == 4 );
-    return 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1907e40)((uint32_t)a1, (uint32_t)a2);
 }
 
 
@@ -11991,27 +11956,7 @@ int sub_1907FF0(int a1)
 // ============================================================================
 int sub_1908000(int a1, int a2, int a3)
 {
-  int v3;
-  int v5;
-  int v6;
-
-  v3 = a3;
-  if ( *(uint32_t *)a3 == 0 )
-    return 0;
-  if ( *(uint8_t *)(a3 + 4) != 0 )
-  {
-    *(uint32_t *)__errno(a1, a2) = 0;
-    while ( fclose(*(FILE **)a3) != 0 )
-    {
-      if ( *(uint32_t *)__errno(v6, v5) != 4 )
-      {
-        *(uint32_t *)a3 = 0;
-        return 0;
-      }
-    }
-  }
-  *(uint32_t *)a3 = 0;
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1908000)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 
@@ -12022,19 +11967,7 @@ int sub_1908000(int a1, int a2, int a3)
 // ============================================================================
 ssize_t sub_1908080(int a1, void *buf, size_t nbytes)
 {
-  ssize_t result;
-  int v4;
-  int v5;
-
-  while ( 1 )
-  {
-    result = read(*(int16_t *)(*(uint32_t *)a1 + 14), buf, nbytes);
-    if ( result != -1 )
-      break;
-    if ( *(uint32_t *)__errno(v5, v4) != 4 )
-      return -1;
-  }
-  return result;
+  return (ssize_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1908080)((uint32_t)a1, (uint32_t)(uintptr_t)buf, (uint32_t)nbytes);
 }
 
 
@@ -14204,37 +14137,7 @@ bool sub_190AB00(int a1)
 // ============================================================================
 int sub_190AC60(int a1)
 {
-  bool v1; // bp
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-
-  if ( !sub_1907FD0((uint32_t *)(a1 + 36)) )
-    return 0;
-  v1 = !sub_190AB00(a1);
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint8_t *)(a1 + 80) = 0;
-  sub_190A890(a1);
-  v2 = *(uint32_t *)(a1 + 60);
-  *(uint8_t *)(a1 + 69) = 0;
-  *(uint32_t *)(a1 + 4) = v2;
-  *(uint32_t *)(a1 + 8) = v2;
-  *(uint32_t *)(a1 + 12) = v2;
-  v3 = *(uint32_t *)(a1 + 48);
-  *(uint8_t *)(a1 + 70) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 52) = v3;
-  *(uint32_t *)(a1 + 56) = v3;
-  v6 = sub_1908000(v5, v4, a1 + 36);
-  v7 = 0;
-  if ( v6 != 0 && !v1 )
-    return a1;
-  return v7;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_190ac60)((uint32_t)a1);
 }
 
 
@@ -15918,37 +15821,7 @@ bool sub_190E1D0(int a1)
 // ============================================================================
 int sub_190E330(int a1)
 {
-  bool v1; // bp
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-
-  if ( !sub_1907FD0((uint32_t *)(a1 + 36)) )
-    return 0;
-  v1 = !sub_190E1D0(a1);
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint8_t *)(a1 + 84) = 0;
-  sub_190DF40(a1);
-  v2 = *(uint32_t *)(a1 + 60);
-  *(uint8_t *)(a1 + 69) = 0;
-  *(uint32_t *)(a1 + 4) = v2;
-  *(uint32_t *)(a1 + 8) = v2;
-  *(uint32_t *)(a1 + 12) = v2;
-  v3 = *(uint32_t *)(a1 + 48);
-  *(uint8_t *)(a1 + 70) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 52) = v3;
-  *(uint32_t *)(a1 + 56) = v3;
-  v6 = sub_1908000(v5, v4, a1 + 36);
-  v7 = 0;
-  if ( v6 != 0 && !v1 )
-    return a1;
-  return v7;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_190e330)((uint32_t)a1);
 }
 
 

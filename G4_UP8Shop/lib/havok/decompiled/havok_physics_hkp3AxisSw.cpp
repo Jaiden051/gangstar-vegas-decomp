@@ -332,7 +332,7 @@ void hkp3AxisSweep::collide1Axis(int a1, int a2, int a3, hkMemoryAllocator::Self
 }
 
 // ----------------------------------------------------------------------------
-// Function: hkp3AxisSweep::updateNodesAfterBatchTailInsert  (binary VA: 0x16ae280)
+// Function: hkp3AxisSweep::updateNodesAfterBatchTailInsert  (binary VA: 0x16af030)
 // Original: hkp3AxisSweep::updateNodesAfterBatchTailInsert
 // ----------------------------------------------------------------------------
 unsigned int hkp3AxisSweep::updateNodesAfterBatchTailInsert(int a1, unsigned int a2, int a3, int16_t a4, uint16_t *a5)

@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glwebtools_JsonReader.h"
+extern "C" void g4r_13e0fa0(void);
 
 
 // recovered bodies (sources/Recovered)
@@ -977,11 +978,7 @@ glwebtools::JsonReader::Self * glwebtools::JsonReader::Construct(glwebtools::Jso
 // ----------------------------------------------------------------------------
 glwebtools::JsonReader::Iterator::Self * glwebtools::JsonReader::Iterator::opMul(glwebtools::JsonReader::Iterator::Self *self, glwebtools::Json::ValueIteratorBase::Self *a2)
 {
-  const glwebtools::Json::Value::Self *v2;
-
-  v2 = (const glwebtools::Json::Value::Self *)glwebtools::Json::ValueIteratorBase::deref(a2);
-  glwebtools::JsonReader::Construct(self, v2);
-  return self;
+  return (glwebtools::JsonReader::Iterator::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_13e0fa0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

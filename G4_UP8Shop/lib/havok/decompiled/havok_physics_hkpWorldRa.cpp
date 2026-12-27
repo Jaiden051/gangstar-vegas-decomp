@@ -49,7 +49,7 @@ int hkpWorldRayCaster::castRay(uint32_t *a1, int a2, int *a3, int a4, int a5, in
 }
 
 // ----------------------------------------------------------------------------
-// Function: hkpWorldRayCaster::castRaysFromSinglePoint  (binary VA: 0x169a850)
+// Function: hkpWorldRayCaster::castRaysFromSinglePoint  (binary VA: 0x169ab20)
 // Original: hkpWorldRayCaster::castRaysFromSinglePoint
 // ----------------------------------------------------------------------------
 int hkpWorldRayCaster::castRaysFromSinglePoint(uint32_t *a1, int a2, int *a3, int a4, int a5, int a6, int a7, int a8)

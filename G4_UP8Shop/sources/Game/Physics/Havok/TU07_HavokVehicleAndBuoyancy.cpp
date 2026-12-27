@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU07_HavokVehicleAndBuoyancy.h"
+extern "C" void g4r_6baf00(void);
 extern "C" void g4r_6bea80(void);
 
 
@@ -1052,17 +1053,7 @@ void sub_6BAED0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_6BAF00(hkpAction::Self *a1)
 {
-  hkpWorld::Self *v1;
-  int result;
-
-  if ( *((uint32_t *)a1 + 2) != 0 )
-  {
-    v1 = *(hkpWorld::Self **)(*((uint32_t *)a1 + 6) + 8);
-    hkpWorld::lock(v1);
-    hkpWorld::removeAction(v1, a1);
-    return hkpWorld::unlock(v1);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_6baf00)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------

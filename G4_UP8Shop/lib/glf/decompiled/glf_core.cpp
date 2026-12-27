@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_core.h"
 #include <android/log.h>
+extern "C" void g4r_c6c5b0(void);
+extern "C" void g4r_c6c600(void);
+extern "C" void g4r_c6c650(void);
+extern "C" void g4r_c6c670(void);
+extern "C" void g4r_c6c8e0(void);
+extern "C" void g4r_c6dd10(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_c85800(void);
@@ -76,23 +82,7 @@ void (**glf::SetAllocationFunctions(glf::Self *self, void *(*a2)(unsigned int)))
 // ----------------------------------------------------------------------------
 int glf::BeginProfilerEvent(glf::Self *self)
 {
-  int result;
-  int Globals;
-  glf::Self *v3;
-  glf::Self *v4;
-  glf::Self *v5;
-
-  result = glf::GetGlobals(v3);
-  if ( result != 0 )
-  {
-    result = *(uint32_t *)(glf::GetGlobals(v4) + 572);
-    if ( result != 0 )
-    {
-      Globals = glf::GetGlobals(v5);
-      return (*(int (**)(uint32_t, glf::Self *))(**(uint32_t **)(Globals + 572) + 48))(*(uint32_t *)(Globals + 572), self);
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c6c5b0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -101,23 +91,7 @@ int glf::BeginProfilerEvent(glf::Self *self)
 // ----------------------------------------------------------------------------
 int glf::EndProfilerEvent()
 {
-  int result;
-  int Globals;
-  glf::Self *v2;
-  glf::Self *v3;
-  glf::Self *v4;
-
-  result = glf::GetGlobals(v2);
-  if ( result != 0 )
-  {
-    result = glf::GetGlobals(v3);
-    if ( *(uint32_t *)(result + 572) != 0 )
-    {
-      Globals = glf::GetGlobals(v4);
-      return (*(int (**)(uint32_t))(**(uint32_t **)(Globals + 572) + 52))(*(uint32_t *)(Globals + 572));
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_c6c600)();
 }
 
 // ----------------------------------------------------------------------------
@@ -126,9 +100,7 @@ int glf::EndProfilerEvent()
 // ----------------------------------------------------------------------------
 int glf::GetInputMgr()
 {
-  glf::Self *v1;
-
-  return glf::GetGlobals(v1) + 384;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_c6c650)();
 }
 
 // ----------------------------------------------------------------------------
@@ -137,9 +109,7 @@ int glf::GetInputMgr()
 // ----------------------------------------------------------------------------
 int glf::GetEventMgr()
 {
-  glf::Self *v1;
-
-  return glf::GetGlobals(v1) + 424;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_c6c670)();
 }
 
 // ----------------------------------------------------------------------------
@@ -148,13 +118,7 @@ int glf::GetEventMgr()
 // ----------------------------------------------------------------------------
 int glf::AndroidOnExitThread()
 {
-  int result;
-  glf::Thread::Self *v1;
-
-  result = glf::Thread::sIsMain(v1);
-  if ( (uint8_t)result == 0 )
-    return G4_VCALL<int>(dword_20DEC20, 20);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_c6c8e0)();
 }
 
 // ----------------------------------------------------------------------------
@@ -333,29 +297,7 @@ int glf::AndroidStateChanged(glf::Self *self)
 // ----------------------------------------------------------------------------
 int glf::AndroidResizeScreen(glf::Self *self, int a2)
 {
-  int v2;
-  int result;
-  glf::Thread::Self *v4;
-
-  if ( byte_20DEC9C == 0 )
-  {
-    v2 = glf::gAppImpl;
-    if ( glf::gAppImpl != 0 )
-    {
-      *(uint32_t *)(*(uint32_t *)(glf::gAppImpl + 4) + 116) = (uint32_t)(uintptr_t)(self);
-      *(uint32_t *)(*(uint32_t *)(v2 + 4) + 120) = a2;
-    }
-    byte_20DEC9C = 1;
-    (&dword_20DEC60)[glf::Thread::GetSequentialThreadId(v4)] = 0;
-  }
-  result = glf::gAppImpl;
-  if ( glf::gAppImpl != 0 )
-  {
-    *(uint32_t *)(*(uint32_t *)(glf::gAppImpl + 4) + 44) = (uint32_t)(uintptr_t)(self);
-    result = *(uint32_t *)(result + 4);
-    *(uint32_t *)(result + 48) = a2;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c6dd10)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

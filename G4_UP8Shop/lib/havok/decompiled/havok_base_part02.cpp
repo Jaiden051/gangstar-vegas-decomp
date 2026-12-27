@@ -1,5 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_base_part02.h"
+extern "C" void g4r_1563d00(void);
+extern "C" void g4r_1563ec0(void);
+extern "C" void g4r_1563fb0(void);
+extern "C" void g4r_1564020(void);
+extern "C" void g4r_1564130(void);
+extern "C" void g4r_156ff30(void);
+extern "C" void g4r_1570560(void);
+extern "C" void g4r_1570660(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1562270(void);
@@ -972,36 +980,7 @@ hkMemorySnapshot::Self * hkMemorySnapshot::setAllocator(hkMemorySnapshot::Self *
 // ----------------------------------------------------------------------------
 int hkMemorySnapshot::swap(hkMemorySnapshot::Self *self, hkMemorySnapshot::Self *a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v9;
-
-  *(uint32_t *)self = *(uint32_t *)a2;
-  v2 = *((uint32_t *)a2 + 3);
-  v3 = *((uint32_t *)a2 + 2);
-  v4 = *((uint32_t *)a2 + 1);
-  *(uint32_t *)a2 = 0;
-  *((uint32_t *)self + 1) = v4;
-  *((uint32_t *)self + 2) = v3;
-  *((uint32_t *)self + 3) = v2;
-  v5 = *((uint32_t *)a2 + 6);
-  v6 = *((uint32_t *)a2 + 5);
-  v7 = *((uint32_t *)a2 + 4);
-  *((uint32_t *)a2 + 1) = 0;
-  *((uint32_t *)a2 + 2) = 0;
-  *((uint32_t *)a2 + 3) = 0x80000000;
-  *((uint32_t *)self + 4) = v7;
-  *((uint32_t *)self + 5) = v6;
-  *((uint32_t *)self + 6) = v5;
-  *((uint32_t *)a2 + 4) = 0;
-  *((uint32_t *)a2 + 5) = 0;
-  *((uint32_t *)a2 + 6) = 0x80000000;
-  hkStackTracer::CallTree::swap((hkMemorySnapshot::Self *)((char *)self + 48), (hkMemorySnapshot::Self *)((char *)a2 + 48));
-  return (int)(uintptr_t)(hkString::memCpy((hkMemorySnapshot::Self *)((char *)self + 28), (char *)a2 + 28, 0x14u, v9));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1563d00)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1071,43 +1050,7 @@ void hkMemorySnapshot::Destroy(hkMemorySnapshot::Self *self)
 // ----------------------------------------------------------------------------
 int hkMemorySnapshot::addProvider(hkMemorySnapshot::Self *self, char *a2, int a3)
 {
-  int v3;
-  int v4;
-  uint32_t *v5;
-  int v6;
-  int v7;
-  int v8;
-  int v10;
-  int v11;
-
-  v3 = *((uint32_t *)self + 5);
-  v4 = v3;
-  if ( v3 == (*((uint32_t *)self + 6) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore(*(hkArrayUtil::Self **)self, (hkMemorySnapshot::Self *)((char *)self + 16), 44, v10);
-    v4 = *((uint32_t *)self + 5);
-  }
-  v5 = (uint32_t *)(*((uint32_t *)self + 4) + 44 * v4);
-  v5[8] = 0;
-  v5[9] = 0;
-  v5[10] = 0x80000000;
-  v6 = *((uint32_t *)self + 5);
-  v7 = *((uint32_t *)self + 4) + 44 * v6;
-  *((uint32_t *)self + 5) = v6 + 1;
-  hkString::strNcpy((hkString::Self *)v7, a2, 0x1Fu, v10);
-  *(uint8_t *)(v7 + 31) = 0;
-  if ( a3 != -1 )
-  {
-    v8 = *(uint32_t *)(v7 + 36);
-    if ( v8 == (*(uint32_t *)(v7 + 40) & 0x3FFFFFFF) )
-    {
-      hkArrayUtil::reserveMore(*(hkArrayUtil::Self **)self, (hkMemoryAllocator::Self *)(v7 + 32), 4, v11);
-      v8 = *(uint32_t *)(v7 + 36);
-    }
-    *(uint32_t *)(*(uint32_t *)(v7 + 32) + 4 * v8) = a3;
-    ++*(uint32_t *)(v7 + 36);
-  }
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1563ec0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1116,22 +1059,7 @@ int hkMemorySnapshot::addProvider(hkMemorySnapshot::Self *self, char *a2, int a3
 // ----------------------------------------------------------------------------
 int hkMemorySnapshot::addParentProvider(hkMemorySnapshot::Self *self, int a2, int a3)
 {
-  uint32_t *v3;
-  int v4;
-  int result;
-  int v6;
-
-  v3 = (uint32_t *)(*((uint32_t *)self + 4) + 44 * a2);
-  v4 = v3[9];
-  if ( v4 == (v3[10] & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore(*(hkArrayUtil::Self **)self, (hkMemoryAllocator::Self *)(v3 + 8), 4, v6);
-    v4 = v3[9];
-  }
-  result = v3[8];
-  *(uint32_t *)(result + 4 * v4) = a3;
-  ++v3[9];
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1563fb0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1140,29 +1068,7 @@ int hkMemorySnapshot::addParentProvider(hkMemorySnapshot::Self *self, int a2, in
 // ----------------------------------------------------------------------------
 int hkMemorySnapshot::addItem(int a1, int a2, char a3, int a4, int a5)
 {
-  int result;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-
-  result = *(uint32_t *)(a1 + 8);
-  v6 = result;
-  if ( result == (*(uint32_t *)(a1 + 12) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore(*(hkArrayUtil::Self **)a1, (hkMemoryAllocator::Self *)(a1 + 4), 20, result);
-    v6 = *(uint32_t *)(a1 + 8);
-    result = v9;
-  }
-  v7 = *(uint32_t *)(a1 + 4);
-  *(uint32_t *)(a1 + 8) = v6 + 1;
-  v8 = v7 + 20 * v6;
-  *(uint32_t *)v8 = a4;
-  *(uint32_t *)(v8 + 4) = a5;
-  *(uint32_t *)(v8 + 8) = a2;
-  *(uint32_t *)(v8 + 12) = -1;
-  *(uint8_t *)(v8 + 16) = a3;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1564020)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1200,191 +1106,7 @@ hkMemorySnapshot::Self * hkMemorySnapshot::setRouterWiring(hkMemorySnapshot::Sel
 // ----------------------------------------------------------------------------
 int hkMemorySnapshot::allocationDiff(int a1, int a2, int a3, hkMemoryAllocator::Self *a4)
 {
-  int result;
-  hkMemoryAllocator::Self *v5;
-  uint32_t *v6;
-  unsigned int v7;
-  int v8;
-  uint32_t *v9;
-  int v10;
-  hkMemoryAllocator::Self *v11;
-  uint32_t *v12;
-  int v13;
-  uint32_t *v14;
-  int v15;
-  uint32_t *v16;
-  int v17;
-  uint32_t *v18;
-  unsigned int v19;
-  uint32_t *v20;
-  int v21;
-  unsigned int v22;
-  unsigned int v23;
-  uint32_t *v24;
-  unsigned int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-
-  result = a3;
-  v5 = a4;
-  *(uint32_t *)(a3 + 4) = 0;
-  *((uint32_t *)a4 + 1) = 0;
-  v6 = *(uint32_t **)(a1 + 4);
-  v24 = &v6[5 * *(uint32_t *)(a1 + 8)];
-  v7 = *(uint32_t *)(a2 + 4);
-  v22 = v7 + 20 * *(uint32_t *)(a2 + 8);
-LABEL_2:
-  if ( v7 < v22 )
-  {
-    while ( v6 < v24 )
-    {
-      if ( *v6 == *(uint32_t *)v7 )
-      {
-        if ( v6[1] == *(uint32_t *)(v7 + 4) && v6[2] == *(uint32_t *)(v7 + 8) && *(uint8_t *)(v7 + 16) == *((uint8_t *)v6 + 16) )
-        {
-          v6 += 5;
-          v7 += 20;
-        }
-        else
-        {
-          v15 = *(uint32_t *)(result + 4);
-          if ( v15 == (*(uint32_t *)(result + 8) & 0x3FFFFFFF) )
-          {
-            v28 = result;
-            hkArrayUtil::reserveMore(
-              (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
-              (hkMemoryAllocator::Self *)result,
-              20,
-              v21);
-            result = v28;
-            v15 = *(uint32_t *)(v28 + 4);
-          }
-          v16 = (uint32_t *)(*(uint32_t *)result + 20 * v15);
-          *v16 = *v6;
-          v16[1] = v6[1];
-          v16[2] = v6[2];
-          v16[3] = v6[3];
-          v16[4] = v6[4];
-          ++*(uint32_t *)(result + 4);
-          v17 = *((uint32_t *)a4 + 1);
-          if ( v17 == (*((uint32_t *)a4 + 2) & 0x3FFFFFFF) )
-          {
-            v29 = result;
-            hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, a4, 20, v21);
-            v17 = *((uint32_t *)a4 + 1);
-            result = v29;
-          }
-          v6 += 5;
-          v7 += 20;
-          v18 = (uint32_t *)(*(uint32_t *)a4 + 20 * v17);
-          *v18 = *(uint32_t *)(v7 - 20);
-          v18[1] = *(uint32_t *)(v7 - 16);
-          v18[2] = *(uint32_t *)(v7 - 12);
-          v18[3] = *(uint32_t *)(v7 - 8);
-          v18[4] = *(uint32_t *)(v7 - 4);
-          ++*((uint32_t *)a4 + 1);
-        }
-        goto LABEL_2;
-      }
-      if ( *v6 >= *(uint32_t *)v7 )
-      {
-        v13 = *((uint32_t *)a4 + 1);
-        if ( v13 == (*((uint32_t *)a4 + 2) & 0x3FFFFFFF) )
-        {
-          v26 = result;
-          hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, a4, 20, v21);
-          v13 = *((uint32_t *)a4 + 1);
-          result = v26;
-        }
-        v7 += 20;
-        v14 = (uint32_t *)(*(uint32_t *)a4 + 20 * v13);
-        *v14 = *(uint32_t *)(v7 - 20);
-        v14[1] = *(uint32_t *)(v7 - 16);
-        v14[2] = *(uint32_t *)(v7 - 12);
-        v14[3] = *(uint32_t *)(v7 - 8);
-        v14[4] = *(uint32_t *)(v7 - 4);
-        ++*((uint32_t *)a4 + 1);
-        goto LABEL_2;
-      }
-      v8 = *(uint32_t *)(result + 4);
-      if ( v8 == (*(uint32_t *)(result + 8) & 0x3FFFFFFF) )
-      {
-        v27 = result;
-        hkArrayUtil::reserveMore(
-          (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
-          (hkMemoryAllocator::Self *)result,
-          20,
-          v21);
-        result = v27;
-        v8 = *(uint32_t *)(v27 + 4);
-      }
-      v6 += 5;
-      v9 = (uint32_t *)(*(uint32_t *)result + 20 * v8);
-      *v9 = *(v6 - 5);
-      v9[1] = *(v6 - 4);
-      v9[2] = *(v6 - 3);
-      v9[3] = *(v6 - 2);
-      v9[4] = *(v6 - 1);
-      ++*(uint32_t *)(result + 4);
-      if ( v7 >= v22 )
-        break;
-    }
-  }
-  if ( v24 > v6 )
-  {
-    v25 = v7;
-    v10 = *(uint32_t *)(result + 4);
-    v11 = (hkMemoryAllocator::Self *)result;
-    do
-    {
-      if ( (*((uint32_t *)v11 + 2) & 0x3FFFFFFF) == v10 )
-      {
-        hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, v11, 20, v21);
-        v10 = *((uint32_t *)v11 + 1);
-      }
-      v6 += 5;
-      v12 = (uint32_t *)(*(uint32_t *)v11 + 20 * v10);
-      *v12 = *(v6 - 5);
-      v12[1] = *(v6 - 4);
-      v12[2] = *(v6 - 3);
-      v12[3] = *(v6 - 2);
-      v12[4] = *(v6 - 1);
-      result = *((uint32_t *)v11 + 1);
-      v10 = result + 1;
-      *((uint32_t *)v11 + 1) = result + 1;
-    }
-    while ( v6 < v24 );
-    v7 = v25;
-    v5 = a4;
-  }
-  if ( v22 > v7 )
-  {
-    result = *((uint32_t *)v5 + 1);
-    v19 = v22;
-    do
-    {
-      if ( result == (*((uint32_t *)v5 + 2) & 0x3FFFFFFF) )
-      {
-        v23 = v19;
-        hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, v5, 20, v21);
-        result = *((uint32_t *)v5 + 1);
-        v19 = v23;
-      }
-      v7 += 20;
-      v20 = (uint32_t *)(*(uint32_t *)v5 + 20 * result);
-      *v20 = *(uint32_t *)(v7 - 20);
-      v20[1] = *(uint32_t *)(v7 - 16);
-      v20[2] = *(uint32_t *)(v7 - 12);
-      v20[3] = *(uint32_t *)(v7 - 8);
-      v20[4] = *(uint32_t *)(v7 - 4);
-      result = *((uint32_t *)v5 + 1) + 1;
-      *((uint32_t *)v5 + 1) = result;
-    }
-    while ( v7 < v19 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1564130)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -2733,18 +2455,7 @@ void hkCachedHashMap_hkStringMapOperations_ex_c7ef5f::opDeleteArray()
 // ----------------------------------------------------------------------------
 int hkCachedHashMap_hkStringMapOperations_ex_c7ef5f::Construct(hkString::Self **a1)
 {
-  int Instance;
-  hkString::Self *v2;
-  int result;
-  int v4;
-
-  Instance = extAllocator::getInstance();
-  v2 = (hkString::Self *)G4_VCALL<int>(Instance, 8, 192);
-  *a1 = v2;
-  result = (int)(uintptr_t)(hkString::memSet(v2, (char *)off_FC + 3, 0xC0u, v4));
-  a1[1] = nullptr;
-  a1[2] = (hkString::Self *)(byte_9 + 6);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_156ff30)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -3145,22 +2856,7 @@ LABEL_11:
 // ----------------------------------------------------------------------------
 hkCachedHashMap<hkStringMapOperations, extContainerAllocator> * hkCachedHashMap_hkStringMapOperations_ex_c7ef5f::opAssign(hkCachedHashMap<hkStringMapOperations, extContainerAllocator> *self, const hkCachedHashMap<hkStringMapOperations, extContainerAllocator> *a2)
 {
-  int Instance;
-  int v3;
-  hkString::Self *v4;
-  int v5;
-  int v7;
-
-  Instance = extAllocator::getInstance();
-  G4_VCALL<void>(Instance, 12, *(uint32_t *)self, 4 * (3 * *((uint32_t *)self + 2) + 3));
-  v3 = *((uint32_t *)a2 + 2);
-  *((uint32_t *)self + 2) = v3;
-  *((uint32_t *)self + 1) = *((uint32_t *)a2 + 1);
-  v4 = (hkString::Self *)G4_VCALL<int>(Instance, 8, 4 * (3 * v3 + 3));
-  v5 = *((uint32_t *)self + 2);
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(v4);
-  hkString::memCpy(v4, *(void **)a2, 4 * (3 * v5 + 3), v7);
-  return self;
+  return (hkCachedHashMap<hkStringMapOperations, extContainerAllocator> *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1570560)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3217,39 +2913,7 @@ int hkCachedHashMap_hkStringMapOperations_ex_c7ef5f::getCapacity(hkCachedHashMap
 // ----------------------------------------------------------------------------
 int hkCachedHashMap_hkStringMapOperations_ex_c7ef5f::resizeTable(hkCachedHashMap<hkStringMapOperations, extContainerAllocator> *self, int a2)
 {
-  int v2;
-  hkString::Self *v3;
-  int v4;
-  int v5;
-  int v7;
-  int v8;
-  int Instance;
-
-  v2 = *((uint32_t *)self + 2) + 1;
-  v8 = *(uint32_t *)self;
-  Instance = extAllocator::getInstance();
-  v3 = (hkString::Self *)G4_VCALL<int>(Instance, 8, 12 * a2);
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(v3);
-  hkString::memSet(v3, (char *)off_FC + 3, 12 * a2, v7);
-  v4 = 0;
-  v5 = v8;
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 2) = a2 - 1;
-  if ( v2 > 0 )
-  {
-    do
-    {
-      if ( *(uint32_t *)v5 != -1 )
-        hkCachedHashMap_hkStringMapOperations_ex_c7ef5f::insert(
-          self,
-          *(hkString::Self **)(v5 + 4),
-          *(uint32_t *)(v5 + 8));
-      ++v4;
-      v5 += 12;
-    }
-    while ( v2 != v4 );
-  }
-  return G4_VCALL<int>(Instance, 12, v8, 12 * v2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1570660)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

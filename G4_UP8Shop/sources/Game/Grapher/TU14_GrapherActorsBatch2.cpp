@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU14_GrapherActorsBatch2.h"
+extern "C" void g4r_85aa00(void);
 
 
 
@@ -5482,68 +5483,7 @@ int (**sub_85A8D0(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 int sub_85AA00(uint32_t *a1, int a2)
 {
-  int v2;
-  bool v4; // bp
-  int v5;
-  int v6;
-  char *v7;
-  char *v8;
-  char *v9;
-  int v10;
-  int v11;
-  typedef const char *_g4_t_lpdso_handle;
-  typedef int _g4_t_v13;
-  typedef char *_g4_t_v14;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_lpdso_handle)) > _g4_s0 ? (8u + sizeof(_g4_t_lpdso_handle)) : _g4_s0,
-    _g4_s2 = (36u + sizeof(_g4_t_v13)) > _g4_s1 ? (36u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v14)) > _g4_s2 ? (44u + sizeof(_g4_t_v14)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_lpdso_handle &lpdso_handle = *reinterpret_cast<_g4_t_lpdso_handle *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 36u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 44u);
-
-  if ( a1[1] != 0 && a2 != 0 && *(uint32_t *)(*(uint32_t *)(a2 + 408) - 12) != 0 )
-  {
-    v2 = *(uint32_t *)(a2 + 404);
-    if ( v2 != 0 && ((*(int (**)(uint32_t))(*(uint32_t *)v2 + 32))(*(uint32_t *)(a2 + 404)) & 2) != 0 )
-    {
-      sub_AB7AC0((int)(uintptr_t)(&v13), (glf::Self *)"Player");
-      v4 = glf::Stricmp(*(glf::Self **)(a2 + 408), v14, lpdso_handle) != 0;
-      g4_std::string::Destroy(&v14);
-      if ( v4 )
-      {
-        v6 = sub_8F0680(v5);
-        if ( byte_20D5DE0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5DE0) != 0 )
-        {
-          sub_787620((int)(uintptr_t)(&unk_20D5E00));
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5DE0);
-          __cxa_atexit((void (*)(void *))sub_7BEFE0, &unk_20D5E00, &unk_20D1280);
-        }
-        v7 = nullptr;
-        if ( byte_20D5E04 == 0 )
-          v7 = (char *)&unk_20D5E00;
-        v8 = (char *)a1[1];
-        v9 = &v7[a1[2]];
-        if ( G4_PMF_IS_VIRTUAL(v8) )
-          v8 = *(char **)&v8[*(uint32_t *)v9 - 1];
-        if ( ((uint8_t (*)(char *, uint32_t, uint32_t))v8)(
-               v9,
-               *(uint32_t *)(v6 + 1892),
-               *(uint32_t *)(a2 + 1892)) != 0 )
-        {
-          v10 = a1[3];
-          v11 = opNew(0xCu);
-          if ( v11 != -8 )
-            *(uint32_t *)(v11 + 8) = a2;
-          sub_1901920(v11, v10);
-        }
-      }
-    }
-  }
-  return 1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_85aa00)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

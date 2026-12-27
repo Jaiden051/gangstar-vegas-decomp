@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_IDevice.h"
+extern "C" void g4r_cd4a60(void);
 
 // ----------------------------------------------------------------------------
 // Function: glitch::IDevice::setScreenCapture  (binary VA: 0xcd0250)
@@ -37,13 +38,7 @@ int glitch::IDevice::isFullscreen()
 // ----------------------------------------------------------------------------
 int glitch::IDevice::run(glitch::IDevice::Self *self)
 {
-  glitch::os::Timer::Self *v2;
-
-  ++*((uint32_t *)self + 32);
-  glitch::os::Timer::tick(v2);
-  sub_BCFE30((int)(uintptr_t)(self) + 80);
-  glf::TaskHandler_SCENE_NODE_TASK_1597f6::Consume((glitch::IDevice::Self *)((char *)self + 104));
-  return G4_VCALL<int>(self, 60);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_cd4a60)((uint32_t)(uintptr_t)self);
 }
 
 

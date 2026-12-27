@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_scene_part02.h"
+extern "C" void g4r_f0e810(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_f496a0(void);
@@ -1662,59 +1663,7 @@ LABEL_24:
 // ----------------------------------------------------------------------------
 int glitch::scene::SAtlasArray::Construct(glitch::scene::SAtlasArray::Self *self, const glitch::scene::SAtlasArray::Self *a2)
 {
-  int v2;
-  int v3;
-  size_t v4;
-  int *v5;
-  int *v6;
-  int *i;
-  int v8;
-  bool v9;
-  int v10;
-  int result;
-
-  v3 = ((int32_t)(*((uint32_t *)a2 + 1) - *(uint32_t *)a2)) >> 2;
-  *(uint32_t *)self = 0;
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 2) = 0;
-  if ( -1431655765 * v3 != 0 )
-  {
-    if ( (unsigned int)(-1431655765 * v3) > 0x15555555 )
-      sub_18FFEE0(v2, self);
-    v4 = v3;
-    v5 = (int *)opNew(v4 * 4);
-  }
-  else
-  {
-    v4 = 0;
-    v5 = nullptr;
-  }
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(v5);
-  *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)(v5);
-  *((uint32_t *)self + 2) = (uint32_t)(uintptr_t)(&v5[v4]);
-  v6 = *((int **)a2 + 1);
-  for ( i = *(int **)a2; v6 != i; v5 += 3 )
-  {
-    if ( v5 != nullptr )
-    {
-      v8 = *i;
-      v9 = *i == 0;
-      *v5 = *i;
-      if ( !v9 )
-        sub_8B1B00((volatile int32_t *)(v8 + 4));
-      v10 = i[1];
-      v5[2] = i[2];
-      v5[1] = v10;
-    }
-    i += 3;
-  }
-  *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)(v5);
-  *((uint32_t *)self + 3) = *((uint32_t *)a2 + 3);
-  result = *((uint32_t *)a2 + 4);
-  *((uint32_t *)self + 4) = result;
-  if ( result != 0 )
-    ++*(uint32_t *)(result + 4);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_f0e810)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

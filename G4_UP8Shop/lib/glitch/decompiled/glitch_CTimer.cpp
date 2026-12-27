@@ -1,5 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_CTimer.h"
+extern "C" void g4r_cef480(void);
+extern "C" void g4r_cef4a0(void);
+extern "C" void g4r_cef4e0(void);
+extern "C" void g4r_cef510(void);
+extern "C" void g4r_cef530(void);
+extern "C" void g4r_cef580(void);
 
 // ----------------------------------------------------------------------------
 // Function: glitch::CTimer::Destroy  (binary VA: 0xcef210)
@@ -26,9 +32,7 @@ void glitch::CTimer::Destroy_eacef270(glitch::CTimer::Self *self)
 // ----------------------------------------------------------------------------
 int glitch::CTimer::tick()
 {
-  glitch::os::Timer::Self *v1;
-
-  return (int)(uintptr_t)(glitch::os::Timer::tick(v1));
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_cef480)();
 }
 
 // ----------------------------------------------------------------------------
@@ -37,9 +41,7 @@ int glitch::CTimer::tick()
 // ----------------------------------------------------------------------------
 int glitch::CTimer::isStopped()
 {
-  glitch::os::Timer::Self *v1;
-
-  return glitch::os::Timer::isStopped(v1);
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_cef4a0)();
 }
 
 // ----------------------------------------------------------------------------
@@ -59,9 +61,7 @@ long double glitch::CTimer::getSpeed()
 // ----------------------------------------------------------------------------
 int glitch::CTimer::setSpeed(glitch::CTimer::Self *self, glitch::os::Timer::Self *a2)
 {
-  float v3;
-
-  return (int)(uintptr_t)(glitch::os::Timer::setSpeed(a2, v3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_cef4e0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -70,9 +70,7 @@ int glitch::CTimer::setSpeed(glitch::CTimer::Self *self, glitch::os::Timer::Self
 // ----------------------------------------------------------------------------
 int glitch::CTimer::start()
 {
-  glitch::os::Timer::Self *v1;
-
-  return glitch::os::Timer::startTimer(v1);
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_cef510)();
 }
 
 // ----------------------------------------------------------------------------
@@ -81,9 +79,7 @@ int glitch::CTimer::start()
 // ----------------------------------------------------------------------------
 int glitch::CTimer::stop()
 {
-  glitch::os::Timer::Self *v1;
-
-  return (int)(uintptr_t)(glitch::os::Timer::stopTimer(v1));
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_cef530)();
 }
 
 // ----------------------------------------------------------------------------
@@ -103,9 +99,7 @@ int glitch::CTimer::setTime(glitch::CTimer::Self *self, glitch::os::Timer::Self 
 // ----------------------------------------------------------------------------
 int glitch::CTimer::getTime()
 {
-  glitch::os::Timer::Self *v1;
-
-  return glitch::os::Timer::getTime(v1);
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_cef580)();
 }
 
 // ----------------------------------------------------------------------------

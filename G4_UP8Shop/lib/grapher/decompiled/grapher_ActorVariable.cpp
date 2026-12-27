@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_ActorVariable.h"
+extern "C" void g4r_13cd3d0(void);
 
 
 
@@ -96,59 +97,7 @@ LABEL_6:
 // ----------------------------------------------------------------------------
 grapher::ActorVariable::Self * grapher::ActorVariable::Construct(grapher::ActorVariable::Self *self)
 {
-  bool v1;
-  grapher::ActorVariable::Self *result;
-  uint32_t *v3;
-  grapher::Self *v4;
-
-  v1 = byte_20D5B50 == 0;
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 3) = 0;
-  if ( v1 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
-    if ( (dword_20D5BE0 & 0x20) != 0 )
-    {
-LABEL_11:
-      v3 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorVariable.cpp"), 181);
-      *v3 = (uint32_t)(uintptr_t)(&dword_213B814);
-      v1 = byte_20D5B50 == 0;
-      v3[1] = (uint32_t)(uintptr_t)(&dword_213B814);
-      v3[2] = (uint32_t)(uintptr_t)(&dword_213B814);
-      v3[3] = (uint32_t)(uintptr_t)(&dword_213B814);
-      v3[4] = (uint32_t)(uintptr_t)(&dword_213B814);
-      *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)(v3);
-      if ( !v1 )
-        goto LABEL_4;
-      goto LABEL_12;
-    }
-  }
-  else if ( (dword_20D5BE0 & 0x20) != 0 )
-  {
-    goto LABEL_11;
-  }
-  if ( byte_20D5B50 == 0 )
-  {
-LABEL_12:
-    if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-    {
-      grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-      __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
-    }
-  }
-LABEL_4:
-  if ( (dword_20D5BE0 & 5) != 5 )
-  {
-    *((uint32_t *)self + 2) = -1;
-    *(uint32_t *)self = grapher::NewVariableUniqueId(v4);
-  }
-  result = *((grapher::ActorVariable::Self **)self + 3);
-  if ( result != nullptr )
-    *((uint8_t *)result + 20) = 1;
-  return result;
+  return (grapher::ActorVariable::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_13cd3d0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

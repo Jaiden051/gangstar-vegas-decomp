@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_ImageAlpha.h"
+extern "C" void g4r_1173cd0(void);
+extern "C" void g4r_1173da0(void);
 
 // ----------------------------------------------------------------------------
 // Function: gameswf::ImageAlpha::Destroy  (binary VA: 0x1173770)
@@ -55,42 +57,7 @@ int gameswf::ImageAlpha::set_pixel(gameswf::ImageAlpha::Self *self, int a2, game
 // ----------------------------------------------------------------------------
 int gameswf::ImageAlpha::opEq(gameswf::ImageAlpha::Self *self, const gameswf::ImageAlpha::Self *a2)
 {
-  int result;
-  size_t n;
-  int v4;
-  const gameswf::ImageBase::Self *v5;
-  const void *s2;
-  const void *s1;
-  const gameswf::ImageBase::Self *v8;
-
-  result = 0;
-  n = *((uint32_t *)self + 3);
-  if ( n == *((uint32_t *)a2 + 3) )
-  {
-    v4 = *((uint32_t *)self + 4);
-    v8 = (const gameswf::ImageBase::Self *)v4;
-    if ( v4 == *((uint32_t *)a2 + 4) )
-    {
-      result = 1;
-      if ( v4 > 0 )
-      {
-        v5 = nullptr;
-        while ( 1 )
-        {
-          s2 = (const void *)gameswf::scanline(a2, v5);
-          s1 = (const void *)gameswf::scanline(self, v5);
-          if ( memcmp(s1, s2, n) != 0 )
-            return 0;
-          v5 = (const gameswf::ImageBase::Self *)((char *)v5 + 1);
-          if ( v5 == v8 )
-            break;
-          n = *((uint32_t *)self + 3);
-        }
-        return 1;
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1173cd0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -99,48 +66,7 @@ int gameswf::ImageAlpha::opEq(gameswf::ImageAlpha::Self *self, const gameswf::Im
 // ----------------------------------------------------------------------------
 int gameswf::ImageAlpha::compute_hash(gameswf::ImageAlpha::Self *self)
 {
-  gameswf::ImageAlpha::Self *v1;
-  int v2;
-  const gameswf::ImageBase::Self *i;
-  int v4;
-  int v5;
-  gameswf::ImageAlpha::Self *v7;
-  int v8;
-
-  v1 = self;
-  v2 = *((uint8_t *)self + 16)
-     ^ (33
-      * (*((uint8_t *)self + 17)
-       ^ (33
-        * (*((uint8_t *)self + 18)
-         ^ (33
-          * (*((uint8_t *)self + 19)
-           ^ (33
-            * (*((uint8_t *)self + 12)
-             ^ (33
-              * (*((uint8_t *)self + 13)
-               ^ (33 * (*((uint8_t *)self + 14) ^ (33 * (*((uint8_t *)self + 15) ^ 0x2B5A5))))))))))))));
-  v8 = *((uint32_t *)self + 4);
-  if ( v8 > 0 )
-  {
-    for ( i = nullptr; i != (const gameswf::ImageBase::Self *)v8; i = (const gameswf::ImageBase::Self *)((char *)i + 1) )
-    {
-      v4 = *((uint32_t *)v1 + 3);
-      v7 = v1;
-      v5 = gameswf::scanline(v1, i);
-      v1 = v7;
-      if ( v4 > 0 )
-      {
-        do
-        {
-          --v4;
-          v2 = (33 * v2) ^ *(uint8_t *)(v5 + v4);
-        }
-        while ( v4 != 0 );
-      }
-    }
-  }
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1173da0)((uint32_t)(uintptr_t)self);
 }
 
 

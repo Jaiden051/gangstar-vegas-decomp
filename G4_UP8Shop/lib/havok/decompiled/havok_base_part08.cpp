@@ -1,5 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_base_part08.h"
+extern "C" void g4r_1a912b0(void);
+extern "C" void g4r_1a91620(void);
+extern "C" void g4r_1a9bc60(void);
+extern "C" void g4r_1a84c70(void);
+extern "C" void g4r_1a96180(void);
+extern "C" void g4r_1a97960(void);
 
 // recovered bodies (sources/Recovered)
 
@@ -755,55 +761,7 @@ void hkTrackerScanSnapshot::Destroy_ea1a84c10(hkTrackerScanSnapshot::Self *self)
 // ----------------------------------------------------------------------------
 uint32_t * hkTrackerScanSnapshot::addBlock(hkTrackerScanSnapshot::Self *self, const hkTrackerTypeTreeNode::Self *a2, const void *a3, unsigned int a4)
 {
-  uint32_t *v4;
-  int v5;
-  int v7;
-  unsigned int v8;
-
-  v4 = *((uint32_t **)self + 29);
-  if ( v4 != nullptr )
-  {
-    --*((uint32_t *)self + 42);
-    *((uint32_t *)self + 29) = *v4;
-  }
-  else
-  {
-    v4 = *((uint32_t **)self + 37);
-    if ( (unsigned int)(uintptr_t)(v4) >= *((uint32_t *)self + 38) )
-    {
-      v4 = (uint32_t *)hkFreeList::addSpace((hkTrackerScanSnapshot::Self *)((char *)self + 116));
-    }
-    else
-    {
-      v7 = *((uint32_t *)self + 30);
-      --*((uint32_t *)self + 42);
-      *((uint32_t *)self + 37) = (uint32_t)(uintptr_t)((char *)v4 + v7);
-    }
-  }
-  v4[1] = (uint32_t)(uintptr_t)(a3);
-  *v4 = (uint32_t)(uintptr_t)(a2);
-  v4[2] = a4;
-  v4[3] = -1;
-  v4[4] = 0;
-  v4[5] = 0;
-  v5 = *((uint32_t *)self + 3);
-  if ( v5 == (*((uint32_t *)self + 4) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore(
-      (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
-      (hkTrackerScanSnapshot::Self *)((char *)self + 8),
-      4,
-      v8);
-    v5 = *((uint32_t *)self + 3);
-  }
-  *(uint32_t *)(*((uint32_t *)self + 2) + 4 * v5) = (uint32_t)(uintptr_t)(v4);
-  ++*((uint32_t *)self + 3);
-  hkMapBase_unsigned_long_unsigned_l_393416::insert(
-    (hkTrackerScanSnapshot::Self *)((char *)self + 20),
-    (hkMemoryAllocator::Self *)&hkContainerHeapAllocator::s_alloc,
-    (unsigned int)(uintptr_t)(a3),
-    (unsigned int)(uintptr_t)(v4));
-  return v4;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a84c70)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -4189,20 +4147,7 @@ void hkVdbCommandWriter::Construct(hkVdbCommandWriter::Self *self, hkStreamWrite
 // ----------------------------------------------------------------------------
 int hkVdbCommandWriter::writeCommand(int a1, char a2)
 {
-  int result;
-  uint8_t v3[28];
-
-  hkOArchive::Construct((int)(uintptr_t)(v3), *(uint32_t *)(a1 + 20), 0);
-  hkOArchive::write32u((hkOArchive::Self *)v3, *(uint32_t *)(a1 + 24) + 2);
-  hkOArchive::write8u((hkOArchive::Self *)v3, *(uint8_t *)(a1 + 28));
-  hkOArchive::write8u((hkOArchive::Self *)v3, a2 != 0);
-  hkOArchive::Destroy((hkOArchive::Self *)v3);
-  result = (*(int (**)(uint32_t, uint32_t, uint32_t))(**(uint32_t **)(a1 + 20) + 24))(
-             *(uint32_t *)(a1 + 20),
-             *(uint32_t *)(a1 + 8),
-             *(uint32_t *)(a1 + 24));
-  *(uint32_t *)(a1 + 24) = 0;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1a912b0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -4351,64 +4296,7 @@ void hkTrackerSnapshot::Construct(hkTrackerSnapshot::Self *self, hkMemoryAllocat
 // ----------------------------------------------------------------------------
 void hkTrackerSnapshot::Construct(hkTrackerSnapshot::Self *self, const hkTrackerSnapshot::Self *a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef uint8_t _g4_t_v10[28];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v9)) > _g4_s1 ? (4u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v10)) > _g4_s2 ? (8u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-
-  *(uint32_t *)self = *(uint32_t *)a2;
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 3) = 0x80000000;
-  hkMemorySnapshot::Construct(
-    (hkTrackerSnapshot::Self *)((char *)self + 16),
-    (const hkTrackerSnapshot::Self *)((char *)a2 + 16));
-  *((uint32_t *)self + 22) = 0;
-  *((uint32_t *)self + 23) = 0;
-  *((uint32_t *)self + 24) = 0x80000000;
-  v2 = *((uint32_t *)self + 2);
-  v8 = *((uint32_t *)a2 + 2);
-  v9 = v2 + v8;
-  v3 = *((uint32_t *)self + 3) & 0x3FFFFFFF;
-  v4 = *((uint32_t *)a2 + 1);
-  if ( v2 + v8 > v3 )
-  {
-    v7 = 2 * v3;
-    if ( v7 < v9 )
-      v7 = v2 + v8;
-    hkArrayUtil::reserve((hkArrayUtil::Self *)v10, *(hkMemoryAllocator::Self **)self, (int *)self + 1, v7, 16);
-    v2 = *((uint32_t *)self + 2);
-  }
-  v5 = 0;
-  v6 = *((uint32_t *)self + 1) + 16 * v2;
-  if ( v8 > 0 )
-  {
-    do
-    {
-      *(uint32_t *)(v6 + v5) = *(uint32_t *)(v4 + v5);
-      *(uint32_t *)(v6 + v5 + 4) = *(uint32_t *)(v4 + v5 + 4);
-      *(uint32_t *)(v6 + v5 + 8) = *(uint32_t *)(v4 + v5 + 8);
-      *(uint32_t *)(v6 + v5 + 12) = *(uint32_t *)(v4 + v5 + 12);
-      v5 += 16;
-    }
-    while ( v5 != 16 * v8 );
-  }
-  *((uint32_t *)self + 2) = v9;
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_1a91620)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -6344,14 +6232,7 @@ hkTrackerScanSnapshot::Self * hkTrackerScanCalculator::createSnapshot(hkTrackerS
 // ----------------------------------------------------------------------------
 hkTrackerScanSnapshot::Self * hkTrackerScanCalculator::createSnapshot_ea1a96180(hkTrackerScanCalculator::Self *self, const hkTrackerSnapshot::Self *a2, hkTrackerLayoutCalculator::Self *a3)
 {
-  hkTrackerScanSnapshot::Self *Snapshot;
-  hkTrackerSnapshot::Self *v5;
-
-  hkTrackerTypeInit::registerTypes((hkTrackerTypeInit::Self *)hkMemoryTracker::s_singleton[0], v5);
-  Snapshot = hkTrackerScanCalculator::createSnapshot(self, a2, a3);
-  if ( hkMemoryTracker::s_singleton[0] != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)hkMemoryTracker::s_singleton[0] + 28))((uint32_t)hkMemoryTracker::s_singleton[0]);
-  return Snapshot;
+  return (hkTrackerScanSnapshot::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1a96180)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -7332,29 +7213,7 @@ int hkTrackerLayoutCalculator::createClassLayout(hkTrackerLayoutCalculator::Self
 // ----------------------------------------------------------------------------
 unsigned int hkTrackerLayoutCalculator::getLayout(hkTrackerLayoutCalculator::Self *self, const hkTrackerTypeTreeNode::Self *a2)
 {
-  unsigned int v2;
-  unsigned int ClassLayout;
-  unsigned int v5;
-  unsigned int v6;
-  int v7;
-  int v8;
-
-  v2 = hkMapBase_unsigned_long_unsigned_l_393416::getWithDefault(
-         (hkTrackerLayoutCalculator::Self *)((char *)self + 8),
-         (unsigned int)(uintptr_t)(a2),
-         0);
-  if ( v2 == 0 )
-  {
-    ClassLayout = hkTrackerLayoutCalculator::createClassLayout(self, a2, v5, v6, v7, v8);
-    v2 = ClassLayout;
-    if ( ClassLayout != 0 )
-      hkMapBase_unsigned_long_unsigned_l_393416::insert(
-        (hkTrackerLayoutCalculator::Self *)((char *)self + 8),
-        (hkMemoryAllocator::Self *)&hkContainerHeapAllocator::s_alloc,
-        (unsigned int)(uintptr_t)(a2),
-        ClassLayout);
-  }
-  return v2;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1a97960)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -9093,302 +8952,7 @@ LABEL_6:
 // ----------------------------------------------------------------------------
 uint32_t * hkTrackerTypeTreeParser::parseTerminalType(unsigned int *a1, hkTrackerTypeTreeCache::Self *a2, const hkStringBuf::Self *a3)
 {
-  unsigned int v3;
-  unsigned int v4;
-  int v5;
-  uint32_t *result;
-  int v7;
-  int v8;
-  hkString::Self *v9;
-  uint32_t *v10;
-  int **v11;
-  unsigned int v12;
-  int *v13;
-  int *v14;
-  int v15;
-  int v16;
-  int j;
-  uint32_t *v18;
-  int v19;
-  int i;
-  uint32_t *v21;
-  unsigned int Int;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int *_g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef uint32_t *_g4_t_v27;
-  typedef uint32_t *_g4_t_v28;
-  typedef hkString::Self *_g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef hkString::Self *_g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef int _g4_t_v37;
-  enum : size_t {
-    _g4_s0 = 288u,
-    _g4_s1 = (12u + sizeof(_g4_t_v23)) > _g4_s0 ? (12u + sizeof(_g4_t_v23)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v24)) > _g4_s1 ? (20u + sizeof(_g4_t_v24)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v25)) > _g4_s2 ? (20u + sizeof(_g4_t_v25)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v26)) > _g4_s3 ? (24u + sizeof(_g4_t_v26)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v27)) > _g4_s4 ? (24u + sizeof(_g4_t_v27)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v28)) > _g4_s5 ? (28u + sizeof(_g4_t_v28)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v29)) > _g4_s6 ? (32u + sizeof(_g4_t_v29)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v30)) > _g4_s7 ? (36u + sizeof(_g4_t_v30)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v31)) > _g4_s8 ? (40u + sizeof(_g4_t_v31)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v32)) > _g4_s9 ? (48u + sizeof(_g4_t_v32)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v33)) > _g4_s10 ? (52u + sizeof(_g4_t_v33)) : _g4_s10,
-    _g4_s12 = (56u + sizeof(_g4_t_v34)) > _g4_s11 ? (56u + sizeof(_g4_t_v34)) : _g4_s11,
-    _g4_s13 = (64u + sizeof(_g4_t_v35)) > _g4_s12 ? (64u + sizeof(_g4_t_v35)) : _g4_s12,
-    _g4_s14 = (68u + sizeof(_g4_t_v36)) > _g4_s13 ? (68u + sizeof(_g4_t_v36)) : _g4_s13,
-    _g4_s15 = (72u + sizeof(_g4_t_v37)) > _g4_s14 ? (72u + sizeof(_g4_t_v37)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 12u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 20u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 20u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 24u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 24u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 28u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 32u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 36u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 40u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 48u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 52u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 56u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 64u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 68u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 72u);
-
-  v3 = *a1;
-  v4 = a1[1];
-  if ( *a1 == v4 )
-    return nullptr;
-  v5 = *(uint32_t *)v3;
-  switch ( *(uint32_t *)v3 )
-  {
-    case 2:
-    case 3:
-      if ( v5 == 2 )
-      {
-        LOBYTE(v5) = 16;
-      }
-      else
-      {
-        v3 += 16;
-        v5 = 18;
-      }
-      if ( v3 >= v4 || *(uint32_t *)v3 != 2 )
-        return nullptr;
-      if ( v4 > v3 + 16 && *(uint32_t *)(v3 + 16) == 8 )
-      {
-        v27 = hkTrackerTypeTreeCache::newNode((uint32_t *)(a2), 3);
-        hkStringBuf::Construct((hkStringBuf::Self *)&v35, a3);
-        hkStringBuf::append((hkStringBuf::Self *)&v35, *(hkString::Self **)(v3 + 8), *(uint32_t *)(v3 + 12) - *(uint32_t *)(v3 + 8));
-        v9 = (hkString::Self *)hkTrackerTypeTreeCache::newText(a2, v35);
-        hkSubString::opAssign((hkSubString::Self *)(v27 + 1), v9);
-        v10 = (uint32_t *)(v3 + 32);
-        v32 = 0;
-        v11 = (int **)(v27 + 4);
-        v33 = 0;
-        v34 = 0x80000000;
-        *a1 = (unsigned int)(uintptr_t)(v10);
-        v12 = a1[1];
-        do
-        {
-          while ( 1 )
-          {
-            if ( v12 > (unsigned int)(uintptr_t)(v10) && *v10 == 14 )
-            {
-              v25 = (int *)(hkTrackerTypeTreeCache::newNode((uint32_t *)(a2), 20));
-              Int = hkSubString::getInt((char **)(*a1 + 8));
-              v13 = v25;
-              v25[3] = Int;
-              *a1 += 16;
-            }
-            else
-            {
-              v13 = (int *)hkTrackerTypeTreeParser::parseType((int)(uintptr_t)(a1), a2);
-              if ( v13 == nullptr )
-              {
-                v19 = v33;
-LABEL_55:
-                for ( i = 0; i < v19; ++i )
-                {
-                  v21 = *(uint32_t **)(v32 + 4 * i);
-                  if ( *v21 == 16 )
-                  {
-                    *v21 = 0;
-                    v19 = v33;
-                  }
-                }
-                v33 = 0;
-                if ( v34 >= 0 )
-                  (*(void (**)(uint32_t *, int, int))(hkContainerTempAllocator::s_alloc[0] + 20))(
-                    (uint32_t *)(hkContainerTempAllocator::s_alloc),
-                    v32,
-                    4 * v34);
-                v32 = 0;
-                v34 = 0x80000000;
-                v36 = 0;
-                if ( v37 >= 0 )
-                  (*(void (**)(uint32_t *, hkString::Self *, int))(hkContainerTempAllocator::s_alloc[0] + 20))(
-                    (uint32_t *)(hkContainerTempAllocator::s_alloc),
-                    v35,
-                    v37 & 0x3FFFFFFF);
-                return nullptr;
-              }
-            }
-            if ( v13 == *((int **)a2 + *v13 + 2) )
-              v13 = (int *)(hkTrackerTypeTreeCache::newNode((uint32_t *)(a2), *v13));
-            *v11 = v13;
-            v13[5] = 16;
-            v14 = v13;
-            v15 = v33;
-            v11 = (int **)(v14 + 5);
-            if ( v33 == (v34 & 0x3FFFFFFF) )
-            {
-              hkArrayUtil::reserveMore(
-                (hkArrayUtil::Self *)hkContainerTempAllocator::s_alloc,
-                (hkMemoryAllocator::Self *)&v32,
-                4,
-                v23);
-              v15 = v33;
-            }
-            *(uint32_t *)(v32 + 4 * v15) = (uint32_t)(uintptr_t)(v11);
-            v12 = a1[1];
-            v24 = ++v33;
-            v10 = (uint32_t *)*a1;
-            if ( *a1 >= v12 )
-            {
-LABEL_61:
-              v19 = v24;
-              goto LABEL_55;
-            }
-            if ( *v10 != 10 )
-              break;
-            v10 += 4;
-            *a1 = (unsigned int)(uintptr_t)(v10);
-            if ( v12 <= (unsigned int)(uintptr_t)(v10) )
-              goto LABEL_61;
-          }
-        }
-        while ( *v10 != 9 );
-        v16 = v24;
-        *a1 = (unsigned int)(uintptr_t)(v10 + 4);
-        for ( j = 0; j < v16; ++j )
-        {
-          v18 = *(uint32_t **)(v32 + 4 * j);
-          if ( *v18 == 16 )
-          {
-            *v18 = 0;
-            v16 = v33;
-          }
-        }
-        v33 = 0;
-        if ( v34 >= 0 )
-          (*(void (**)(uint32_t *, int, int))(hkContainerTempAllocator::s_alloc[0] + 20))(
-            (uint32_t *)(hkContainerTempAllocator::s_alloc),
-            v32,
-            4 * v34);
-        v32 = 0;
-        v34 = 0x80000000;
-        v36 = 0;
-        if ( v37 >= 0 )
-          (*(void (**)(uint32_t *, hkString::Self *, int))(hkContainerTempAllocator::s_alloc[0] + 20))(
-            (uint32_t *)(hkContainerTempAllocator::s_alloc),
-            v35,
-            v37 & 0x3FFFFFFF);
-      }
-      else
-      {
-        v26 = v5;
-        *a1 = v3 + 16;
-        hkStringBuf::Construct((hkStringBuf::Self *)&v35, a3);
-        hkStringBuf::append((hkStringBuf::Self *)&v35, *(hkString::Self **)(v3 + 8), *(uint32_t *)(v3 + 12) - *(uint32_t *)(v3 + 8));
-        v27 = hkTrackerTypeTreeCache::newNamedNode(a2, v26, v35, 1);
-        v36 = 0;
-        if ( v37 >= 0 )
-          (*(void (**)(uint32_t *, hkString::Self *, int))(hkContainerTempAllocator::s_alloc[0] + 20))(
-            (uint32_t *)(hkContainerTempAllocator::s_alloc),
-            v35,
-            v37 & 0x3FFFFFFF);
-      }
-      result = v27;
-      if ( *a1 < a1[1] && (unsigned int)(*(uint32_t *)*a1 - 2) <= 1 )
-      {
-        hkStringBuf::Construct((hkStringBuf::Self *)&v35, a3);
-        v29 = nullptr;
-        v30 = 0;
-        v31 = 0x80000000;
-        hkOstream::Construct(&v32, &v29);
-        hkTrackerTypeTreeNode::dumpType((hkTrackerTypeTreeNode::Self *)v27, (hkOstream::Self *)&v32);
-        hkStringBuf::append((hkStringBuf::Self *)&v35, v29, v30);
-        hkStringBuf::append((hkStringBuf::Self *)&v35, (hkString::Self *)"::", -1);
-        hkOstream::Destroy((hkOstream::Self *)&v32);
-        v30 = 0;
-        if ( v31 >= 0 )
-          (*(void (**)(uint32_t *, hkString::Self *, int))(hkContainerHeapAllocator::s_alloc + 20))(
-            (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-            v29,
-            v31 & 0x3FFFFFFF);
-        result = (uint32_t *)hkTrackerTypeTreeParser::parseTerminalType((unsigned int *)(uintptr_t)((int)(uintptr_t)(a1)), a2, (int)(uintptr_t)(&v35));
-        v8 = v37;
-        v36 = 0;
-        if ( v37 >= 0 )
-        {
-LABEL_32:
-          v28 = result;
-          (*(void (**)(uint32_t *, hkString::Self *, int))(hkContainerTempAllocator::s_alloc[0] + 20))(
-            (uint32_t *)(hkContainerTempAllocator::s_alloc),
-            v35,
-            v8 & 0x3FFFFFFF);
-          result = v28;
-        }
-      }
-      break;
-    case 4:
-      result = nullptr;
-      if ( v4 >= v3 + 32 && *(uint32_t *)(v3 + 16) == 2 )
-      {
-        *a1 = v3 + 32;
-        hkStringBuf::Construct((hkStringBuf::Self *)&v35, a3);
-        hkStringBuf::append((hkStringBuf::Self *)&v35, *(hkString::Self **)(v3 + 24), *(uint32_t *)(v3 + 28) - *(uint32_t *)(v3 + 24));
-        result = hkTrackerTypeTreeCache::newNamedNode(a2, 17, v35, 1);
-        v8 = v37;
-        v36 = 0;
-        if ( v37 >= 0 )
-          goto LABEL_32;
-      }
-      return result;
-    case 5:
-      *a1 = v3 + 16;
-      v7 = *(uint32_t *)(v3 + 4);
-      return *((uint32_t **)a2 + v7 + 2);
-    case 6:
-    case 7:
-      *a1 = v3 + 16;
-      if ( v4 <= v3 + 16 || *(uint32_t *)(v3 + 16) != 5 )
-        return nullptr;
-      v7 = *(uint32_t *)(v3 + 20);
-      *a1 = v3 + 32;
-      if ( *(uint32_t *)v3 == 6 )
-      {
-        if ( (unsigned int)(v7 - 4) <= 3 )
-          v7 += 4;
-      }
-      else if ( (unsigned int)(v7 - 8) <= 3 )
-      {
-        v7 -= 4;
-      }
-      return *((uint32_t **)a2 + v7 + 2);
-    default:
-      return nullptr;
-  }
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1a9bc60)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

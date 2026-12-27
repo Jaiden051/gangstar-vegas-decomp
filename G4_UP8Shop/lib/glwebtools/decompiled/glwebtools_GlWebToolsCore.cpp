@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glwebtools_GlWebToolsCore.h"
+extern "C" void g4r_13da880(void);
+extern "C" void g4r_13da8d0(void);
+extern "C" void g4r_13dab70(void);
 
 
 // recovered bodies (sources/Recovered)
@@ -711,18 +714,7 @@ LABEL_57:
 // ----------------------------------------------------------------------------
 int glwebtools::GlWebToolsCore::UpdateStatic(glwebtools::Thread::Self **self)
 {
-  int result;
-  unsigned int v2;
-
-  if ( self != nullptr )
-  {
-    while ( *((uint8_t *)self + 224) != 0 )
-    {
-      glwebtools::GlWebToolsCore::Update((glwebtools::GlWebToolsCore::Self *)self);
-      result = glwebtools::Thread::Sleep(*(self + 39), v2);
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_13da880)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -731,35 +723,7 @@ int glwebtools::GlWebToolsCore::UpdateStatic(glwebtools::Thread::Self **self)
 // ----------------------------------------------------------------------------
 int glwebtools::GlWebToolsCore::WaitForCanDelete(glwebtools::GlWebToolsCore::Self *self, unsigned int a2)
 {
-  unsigned int Milliseconds;
-  unsigned int v3;
-  unsigned int v4;
-  int64_t v5; // rax
-  glwebtools::Thread::Self *i;
-  glwebtools::SystemClock::Self *v8;
-  unsigned int v9;
-  uint64_t v10;
-
-  v10 = 0;
-LABEL_2:
-  for ( i = (glwebtools::Thread::Self *)(self); (*(uint8_t (**)(uint32_t))(*(uint32_t *)self + 8))((uint32_t)(uintptr_t)(self)) == 0; i = (glwebtools::Thread::Self *)(self) )
-  {
-    if ( v10 >= a2 )
-      break;
-    {
-      int64_t t64 = glwebtools::SystemClock::GetMilliseconds(i);
-      Milliseconds = (int)t64;
-      v3 = (int)(t64 >> 32);
-    }
-    v4 = v3;
-    glwebtools::Thread::Sleep((glwebtools::Thread::Self *)&byte_9[1], v9);
-    v5 = glwebtools::SystemClock::GetMilliseconds(v8);
-    v10 += v5 - __PAIR64__(v4, Milliseconds);
-    if ( *((uint8_t *)self + 152) != 0 )
-      goto LABEL_2;
-    glwebtools::GlWebToolsCore::Update(self);
-  }
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_13da8d0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -802,110 +766,7 @@ int glwebtools::GlWebToolsCore::ClearTaskGroups(glwebtools::GlWebToolsCore::Self
 // ----------------------------------------------------------------------------
 int glwebtools::GlWebToolsCore::Terminate(glwebtools::GlWebToolsCore::Self *self)
 {
-  glwebtools::GlWebToolsCore::Self *v1;
-  glwebtools::Thread::Self *v3;
-  glwebtools::HandleManager::Self *Instance;
-  glwebtools::UrlConnectionCore::Self **v5;
-  unsigned int Token;
-  glwebtools::UrlConnectionCore::Self *v7;
-  glwebtools::UrlRequestCore::Self **v8;
-  glwebtools::UrlRequestCore::Self **v9;
-  unsigned int v10;
-  glwebtools::UrlRequestCore::Self *v11;
-  glwebtools::GlWebToolsCore::Self *v12;
-  char *v13;
-  char *v14;
-  glwebtools::GlWebToolsCore::Self *v15;
-
-  v1 = self;
-  glwebtools::Mutex::Lock((glwebtools::GlWebToolsCore::Self *)((char *)self + 212));
-  if ( (uint8_t)glwebtools::GlWebToolsCore::IsInitialized(self) != 0 )
-  {
-    *((uint8_t *)self + 225) = 0;
-    glwebtools::GlWebToolsCore::ClearTaskGroups(self);
-    v3 = *((glwebtools::Thread::Self **)self + 55);
-    if ( v3 != nullptr )
-    {
-      *((uint8_t *)self + 224) = 0;
-      glwebtools::Thread::Join(v3);
-      if ( *((uint32_t *)self + 55) != 0 )
-      {
-        glwebtools::Thread::Destroy(*((glwebtools::Thread::Self **)self + 55));
-        sub_4EBEE0(*((uint32_t *)self + 55));
-      }
-      *((uint32_t *)self + 55) = 0;
-    }
-    Instance = (glwebtools::HandleManager::Self *)glwebtools::HandleManager::GetInstance(v12);
-    v5 = *((glwebtools::UrlConnectionCore::Self ***)self + 26);
-    v13 = (char *)self + 96;
-    if ( v5 != (glwebtools::UrlConnectionCore::Self **)((char *)self + 96) )
-    {
-      do
-      {
-        if ( Instance != nullptr )
-        {
-          Token = glwebtools::UrlConnectionCore::GetToken(v5[5]);
-          glwebtools::HandleManager::UnregisterNode(Instance, Token);
-        }
-        if ( G4_VCALL<uint8_t>(v5[5], 8) != 0 )
-        {
-          v7 = v5[5];
-          if ( v7 != nullptr )
-          {
-            (**(void (***)(glwebtools::UrlConnectionCore::Self *))v7)(v5[5]);
-            sub_4EBEE0((int)(uintptr_t)(v5[5]));
-          }
-        }
-        v5 = (glwebtools::UrlConnectionCore::Self **)sub_1904890(v5);
-      }
-      while ( (glwebtools::UrlConnectionCore::Self **)((char *)self + 96) != v5 );
-      v1 = self;
-    }
-    g4_std::Rb_tree_unsigned_int_pair_unsign_2afaa6::M_erase(
-      (char *)v1 + 92,
-      *((uint32_t *)v1 + 25));
-    v8 = *((glwebtools::UrlRequestCore::Self ***)v1 + 32);
-    *((uint32_t *)v1 + 26) = (uint32_t)(uintptr_t)(v13);
-    *((uint32_t *)v1 + 27) = (uint32_t)(uintptr_t)(v13);
-    *((uint32_t *)v1 + 25) = 0;
-    *((uint32_t *)v1 + 28) = 0;
-    v14 = (char *)v1 + 120;
-    if ( v8 != (glwebtools::UrlRequestCore::Self **)((char *)v1 + 120) )
-    {
-      v15 = v1;
-      v9 = (glwebtools::UrlRequestCore::Self **)((char *)v1 + 120);
-      do
-      {
-        if ( Instance != nullptr )
-        {
-          v10 = glwebtools::UrlRequestCore::GetToken(v8[5]);
-          glwebtools::HandleManager::UnregisterNode(Instance, v10);
-        }
-        if ( G4_VCALL<uint8_t>(v8[5], 8) != 0 )
-        {
-          v11 = v8[5];
-          if ( v11 != nullptr )
-          {
-            (**(void (***)(glwebtools::UrlRequestCore::Self *))v11)(v8[5]);
-            sub_4EBEE0((int)(uintptr_t)(v8[5]));
-          }
-        }
-        v8 = (glwebtools::UrlRequestCore::Self **)sub_1904890(v8);
-      }
-      while ( v9 != v8 );
-      v1 = v15;
-    }
-    g4_std::Rb_tree_unsigned_int_pair_unsign_da1790::M_erase(
-      (char *)v1 + 116,
-      *((uint32_t *)v1 + 31));
-    *((uint32_t *)v1 + 31) = 0;
-    *((uint32_t *)v1 + 32) = (uint32_t)(uintptr_t)(v14);
-    *((uint32_t *)v1 + 33) = (uint32_t)(uintptr_t)(v14);
-    *((uint32_t *)v1 + 34) = 0;
-    *((uint8_t *)v1 + 228) = 0;
-  }
-  glwebtools::Mutex::Unlock((glwebtools::GlWebToolsCore::Self *)((char *)self + 212));
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_13dab70)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

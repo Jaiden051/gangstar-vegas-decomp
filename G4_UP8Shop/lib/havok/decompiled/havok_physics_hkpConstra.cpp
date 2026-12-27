@@ -2280,7 +2280,7 @@ uint32_t * hkpConstraintViewer::create(int a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: hkpConstraintViewer::postSimulationCallback  (binary VA: 0x1836cb0)
+// Function: hkpConstraintViewer::postSimulationCallback  (binary VA: 0x1836e90)
 // Original: hkpConstraintViewer::postSimulationCallback
 // ----------------------------------------------------------------------------
 int hkpConstraintViewer::postSimulationCallback(const hkpEntity::Self **self, hkpWorld::Self *a2)
@@ -2451,7 +2451,7 @@ void hkpConstraintUtils::collectConstraints(uint32_t *a1, hkMemoryAllocator::Sel
 }
 
 // ----------------------------------------------------------------------------
-// Function: hkpConstraintUtils::convertToPowered  (binary VA: 0x18587f0)
+// Function: hkpConstraintUtils::convertToPowered  (binary VA: 0x1859830)
 // Original: hkpConstraintUtils::convertToPowered
 // ----------------------------------------------------------------------------
 int hkpConstraintUtils::convertToPowered(int a1, hkpConstraintMotor::Self *a2, char a3)
@@ -2789,7 +2789,7 @@ hkpConstraintChainUtil::Self * hkpConstraintChainUtil::addConstraintToChain(hkpC
 }
 
 // ----------------------------------------------------------------------------
-// Function: hkpConstraintChainUtil::buildBallSocketChain  (binary VA: 0x185b160)
+// Function: hkpConstraintChainUtil::buildBallSocketChain  (binary VA: 0x185bae0)
 // Original: hkpConstraintChainUtil::buildBallSocketChain
 // ----------------------------------------------------------------------------
 int hkpConstraintChainUtil::buildBallSocketChain(int *a1)

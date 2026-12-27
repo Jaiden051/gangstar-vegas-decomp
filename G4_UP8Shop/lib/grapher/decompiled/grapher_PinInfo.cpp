@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_PinInfo.h"
+extern "C" void g4r_13b51a0(void);
 
 // ----------------------------------------------------------------------------
 // Function: grapher::PinInfo::GetName  (binary VA: 0x13b50e0)
@@ -56,25 +57,7 @@ grapher::PinInfo::Self * grapher::PinInfo::Construct(grapher::PinInfo::Self *sel
 // ----------------------------------------------------------------------------
 int grapher::PinInfo::Construct(uint32_t *a1, int a2, int a3, char a4, int a5)
 {
-  int result;
-  int v6;
-  int v7;
-
-  *a1 = a3;
-  a1[1] = 0;
-  result = grapher::IsGrapherModeOn((grapher::Self *)&dword_20, v7);
-  if ( (uint8_t)result != 0 )
-  {
-    v6 = gll_operator_new(0x14u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorBase.cpp"), 55);
-    g4_std::string::construct_copy(v6, a2);
-    *(uint8_t *)(v6 + 4) = a4;
-    *(uint32_t *)(v6 + 8) = a5;
-    *(uint32_t *)(v6 + 12) = 0;
-    *(uint8_t *)(v6 + 16) = 0;
-    a1[1] = v6;
-    return a5;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_13b51a0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------

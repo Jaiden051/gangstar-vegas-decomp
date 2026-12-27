@@ -406,7 +406,7 @@ int vox::DecoderMPC8Cursor::Construct(int a1, int a2, int a3)
 }
 
 // ----------------------------------------------------------------------------
-// Function: vox::DecoderMPC8Cursor::ConvertFloatToShort  (binary VA: 0xfe07d0)
+// Function: vox::DecoderMPC8Cursor::ConvertFloatToShort  (binary VA: 0xfe0890)
 // Original: vox::DecoderMPC8Cursor::ConvertFloatToShort
 // ----------------------------------------------------------------------------
 void vox::DecoderMPC8Cursor::ConvertFloatToShort(vox::DecoderMPC8Cursor::Self *self, int16_t *a2, float *a3, int a4)

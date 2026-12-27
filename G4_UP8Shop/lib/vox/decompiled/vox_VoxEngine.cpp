@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_VoxEngine.h"
+extern "C" void g4r_fd5180(void);
+extern "C" void g4r_fd5c70(void);
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngine::Construct  (binary VA: 0xfd3da0)
@@ -655,13 +657,7 @@ vox::VoxEngine::Self * vox::VoxEngine::GetUserData(vox::VoxEngine::Self *self, v
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetPriorityBankId(vox::VoxEngine::Self *self, vox::DataHandle::Self *a2, unsigned int a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::SetPriorityBankId((vox::HandlableContainer::Self *)vox::VoxEngine::m_internal[0], (int)(uintptr_t)(a2), a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd5180)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -995,13 +991,7 @@ vox::VoxEngine::Self * vox::VoxEngine::CreateEmitterAsync(vox::VoxEngine::Self *
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetUserData_eafd5c70(int a1, int a2, int a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*(uint32_t *)(a2 + 8) & *(uint32_t *)(a2 + 4)) != -1 )
-    vox::VoxEngineInternal::SetUserData(vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd5c70)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

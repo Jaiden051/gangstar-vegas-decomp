@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_thread.h"
+extern "C" void g4r_cd0be0(void);
 
 // ----------------------------------------------------------------------------
 // Function: glitch::thread::this_thread::uninit  (binary VA: 0xcd0b80)
@@ -30,29 +31,7 @@ void glitch::thread::this_thread::uninit()
 // ----------------------------------------------------------------------------
 glitch::core::CProcessBufferHeap::Self ** glitch::thread::this_thread::init()
 {
-  glitch::core::CProcessBufferHeap::Self **result;
-  glitch::core::CProcessBufferHeap::Self **v1;
-  glitch::core::CProcessBufferHeap::Self *v2;
-  uint64_t v3; // rax
-  glitch::core::CProcessBufferHeap::Self *v4;
-  glitch::os::Timer::Self *v5;
-
-  result = (glitch::core::CProcessBufferHeap::Self **)glf::TlsNode::GetValue(
-                                                  (glf::TlsNode::Self *)&glitch::thread::this_thread::Tls,
-                                                  true);
-  v1 = result;
-  if ( *result == nullptr )
-  {
-    v2 = (glitch::core::CProcessBufferHeap::Self *)opNew(0x14u);
-    glitch::core::CProcessBufferHeap::Construct(v2, 0);
-    *v1 = v2;
-    v3 = (uint64_t)(unsigned int)glitch::os::Timer::getMicroSeconds(v5) << 16;
-    v4 = (glitch::core::CProcessBufferHeap::Self *)(v3 | 0x330E);
-    v1[1] = v4;
-    v1[2] = (glitch::core::CProcessBufferHeap::Self *)WORD2(v3);
-    return (glitch::core::CProcessBufferHeap::Self **)WORD2(v3);
-  }
-  return result;
+  return (glitch::core::CProcessBufferHeap::Self **)(uintptr_t)reinterpret_cast<uint32_t (*)()>(&g4r_cd0be0)();
 }
 
 // ----------------------------------------------------------------------------

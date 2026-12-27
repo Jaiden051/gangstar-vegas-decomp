@@ -249,6 +249,9 @@ def main():
         def line(m):
             va, tgt = int(m.group(3), 16), m.group(5)
             pre = ""
+            if "g4pad_" in tgt and re.search(r"\(\*\)\((?:double|long double),", m.group(0)):
+                # the caller passes the phantom first param itself: do not pad it again
+                return m.group(0).replace("g4pad_", "g4sym_")
             if "g4fix_" in tgt or "g4pad_" in tgt:
                 return m.group(0)
             if va in rec and re.fullmatch(r"\(\(void \*\)g4sym_\w+\)|g4r_fn\(0x\w+\)", tgt):

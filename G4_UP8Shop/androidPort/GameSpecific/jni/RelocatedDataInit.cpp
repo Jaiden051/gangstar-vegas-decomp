@@ -486,6 +486,9 @@ extern "C" {
   void g4_relfn_20994(void) __asm__("_Z10sub_655370iiiii");
   void g4_relva_1550170(void) __asm__("_ZN9hkOstream6printfEPNS_4SelfEPcz");
   void g4_relva_157eec0(void) __asm__("_ZN8hkString8snprintfEPNS_4SelfEjPcz");
+  void g4_relva_157ef00(void) __asm__("_ZN8hkString7sprintfEPNS_4SelfEPcz");
+  void g4_relva_14cf2e0(void) __asm__("_ZN4gaia7Console5PrintEPNS0_4SelfEPcz");
+  void g4_relva_10a6920(void) __asm__("_ZN7gameswf8logErrorEPNS_4SelfEz");
   void g4_relva_d1f810(void) __asm__("_ZN6glitch2os7Printer4logfEiiz");
   void g4_relva_c88120(void) __asm__("_ZN3glf7Console5PrintEPNS0_4SelfEz");
   void g4_relva_c88010(void) __asm__("_ZN3glf7Console7PrintlnEPNS0_4SelfEz");
@@ -43508,6 +43511,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x10a4ca0u, reinterpret_cast<const void *>(&g4_relfn_18880) },
   { 0x10a6720u, reinterpret_cast<const void *>(&g4_relfn_7664) },
   { 0x10a6840u, reinterpret_cast<const void *>(&g4_relva_10a6840) },
+  { 0x10a6920u, reinterpret_cast<const void *>(&g4_relva_10a6920) },
   { 0x10a69a0u, reinterpret_cast<const void *>(&g4_relfn_19011) },
   { 0x10a6a30u, reinterpret_cast<const void *>(&g4_relfn_19010) },
   { 0x10a6a70u, reinterpret_cast<const void *>(&g4_relfn_19012) },
@@ -46334,6 +46338,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x14ca410u, reinterpret_cast<const void *>(&g4_relfn_9746) },
   { 0x14ca4f0u, reinterpret_cast<const void *>(&g4_relfn_8228) },
   { 0x14ca790u, reinterpret_cast<const void *>(&g4_relfn_8229) },
+  { 0x14cf2e0u, reinterpret_cast<const void *>(&g4_relva_14cf2e0) },
   { 0x14cf870u, reinterpret_cast<const void *>(&g4_relfn_13630) },
   { 0x14d3b20u, reinterpret_cast<const void *>(&g4_relfn_14896) },
   { 0x14d4450u, reinterpret_cast<const void *>(&g4_relfn_14918) },
@@ -46895,6 +46900,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x157d460u, reinterpret_cast<const void *>(&g4_relfn_8276) },
   { 0x157ed70u, reinterpret_cast<const void *>(&g4_relfn_8277) },
   { 0x157eec0u, reinterpret_cast<const void *>(&g4_relva_157eec0) },
+  { 0x157ef00u, reinterpret_cast<const void *>(&g4_relva_157ef00) },
   { 0x157fb30u, reinterpret_cast<const void *>(&g4_relfn_10003_f157fb30) },
   { 0x1581100u, reinterpret_cast<const void *>(&g4_relfn_12054) },
   { 0x1581150u, reinterpret_cast<const void *>(&g4_relfn_12053) },

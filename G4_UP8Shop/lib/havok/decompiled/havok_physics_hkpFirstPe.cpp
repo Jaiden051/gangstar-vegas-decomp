@@ -105,7 +105,7 @@ void hkpFirstPersonGun::Construct(hkpFirstPersonGun::Self *self)
 }
 
 // ----------------------------------------------------------------------------
-// Function: hkpFirstPersonGun::calcVelocityToTarget  (binary VA: 0x1840280)
+// Function: hkpFirstPersonGun::calcVelocityToTarget  (binary VA: 0x1840610)
 // Original: hkpFirstPersonGun::calcVelocityToTarget
 // ----------------------------------------------------------------------------
 float * hkpFirstPersonGun::calcVelocityToTarget(hkpFirstPersonGun::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, float a4, float *a5)

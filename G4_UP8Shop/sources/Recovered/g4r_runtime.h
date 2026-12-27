@@ -94,6 +94,7 @@ typedef unsigned long ulong;
 #define SDWORD3(x) (*((int32_t *)&(x) + 3))
 #define SLOBYTE(x) (*((int8_t *)&(x)))
 #define SLOWORD(x) (*((int16_t *)&(x)))
+#define abs16(x) ((int16_t)((int16_t)(x) < 0 ? -(int16_t)(x) : (int16_t)(x)))
 #define SLODWORD(x) (*((int32_t *)&(x)))
 #define SHIBYTE(x) (*((int8_t *)&(x) + sizeof(x) - 1))
 #define SHIWORD(x) (*((int16_t *)&(x) + sizeof(x) / 2 - 1))
@@ -121,6 +122,8 @@ static inline uint64_t __ROR8__(uint64_t v, int n) { n &= 63; return n ? (v >> n
 #define __OFSUB__(x, y) ({ __typeof__((x) - (y)) _o; __builtin_sub_overflow((x), (y), &_o); })
 #define __SETS__(x) ((x) < 0)
 #define __SETP__(x, y) (__builtin_parity((uint8_t)((x) - (y))) == 0)
+#define G4R_PMF_IS_VIRTUAL(p) (((uint32_t)(p) & 1u) != 0 && (uint32_t)(p) < 0x10000u)
+#define __FPREM__(x, y) __builtin_fmod(x, y)
 #define abs32(x) ((int32_t)(x) < 0 ? -(int32_t)(x) : (int32_t)(x))
 static inline float g4r_fsqrt(float x) { return __builtin_sqrtf(x); }
 #define fsqrt(x) g4r_fsqrt(x)

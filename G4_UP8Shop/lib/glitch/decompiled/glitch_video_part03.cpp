@@ -1,5 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_video_part03.h"
+extern "C" void g4r_e4b900(void);
+extern "C" void g4r_e4c230(void);
+extern "C" void g4r_e54a60(void);
+extern "C" void g4r_e55f80(void);
+extern "C" void g4r_e8bb10(void);
 
 
 
@@ -2615,97 +2620,7 @@ int glitch::video::CGlobalMaterialParameterManager::remove(glitch::video::CGloba
 // ----------------------------------------------------------------------------
 void glitch::video::CMaterialRenderer::Destroy(glitch::core::detail::SSharedStringHeapEntry::SData::Self ***self)
 {
-  char v1;
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self **v2;
-  char v3;
-  int v4;
-  uint16_t v5; // di
-  int v6;
-  int v7;
-  uint16_t v8;
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self **i;
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v10;
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self **v11;
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self **j;
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v13;
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v14;
-  uint16_t v15;
-  glitch::video::SRenderPass::Self *v16;
-  int v17;
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self **v18;
-  int v19;
-  unsigned int v20;
-  int v21;
-
-  glitch::video::detail::IMaterialParameters_video_CMaterialRenderer_1615ef::dropParameters((glitch::video::detail::IMaterialParameters<glitch::video::CMaterialRenderer::Self, glitch::ISharedMemoryBlockHeader<glitch::video::CMaterialRenderer::Self>> *)self);
-  v1 = *((uint8_t *)self + 16);
-  if ( v1 != 0 )
-  {
-    v2 = *(self + 6);
-    v20 = 0;
-    v21 = 4 * (3 * (uint8_t)(v1 - 1) + 3);
-    do
-    {
-      v18 = &v2[v20 / 4];
-      v3 = (char)(uintptr_t)(v2)[v20 / 4 + 2];
-      if ( v3 != 0 )
-      {
-        v17 = 0;
-        v19 = 56 * ((uint8_t)(v3 - 1) + 1);
-        do
-        {
-          v16 = (glitch::video::SRenderPass::Self *)((glitch::core::detail::SSharedStringHeapEntry::SData::Self *)((char *)v18[1] + v17));
-          v4 = (int)(uintptr_t)(*(self + 1));
-          if ( v4 != 0 )
-          {
-            v5 = *((uint16_t *)v16 + 24);
-            v15 = *((uint16_t *)v16 + 25);
-            v6 = *((uint32_t *)v16 + 10) + 4 * (v5 + v15);
-            v7 = v6
-               + 4
-               * (uint16_t)(*(uint16_t *)(*((uint32_t *)v16 + 8) + 26)
-                                  + *(uint16_t *)(*((uint32_t *)v16 + 8) + 34)
-                                  - v5
-                                  - v15
-                                  - *((uint16_t *)v16 + 26));
-            if ( v6 != v7 )
-            {
-              while ( 1 )
-              {
-                v8 = *(uint16_t *)(v6 + 2);
-                v6 += 4;
-                glitch::video::CGlobalMaterialParameterManager::dropInternal(
-                  *(volatile int32_t ***)(v4 + 464),
-                  v8);
-                if ( v7 == v6 )
-                  break;
-                v4 = (int)(uintptr_t)(*(self + 1));
-              }
-            }
-          }
-          glitch::video::SRenderPass::Destroy((volatile int32_t **)v16);
-          v17 += 56;
-        }
-        while ( v17 != v19 );
-        v2 = *(self + 6);
-      }
-      v20 += 12;
-    }
-    while ( v20 != v21 );
-    for ( i = &v2[3 * *((uint8_t *)self + 16)]; i != v2; v2 += 3 )
-    {
-      v10 = *v2;
-      if ( *v2 != nullptr && __sync_fetch_and_add((volatile int32_t *)v10, 0xFFFFFFFF) == 1 )
-        glitch::core::detail::SSharedStringHeapEntry::SData::release(v10, v14);
-    }
-  }
-  v11 = *(self + 8);
-  for ( j = &v11[4 * *((uint16_t *)self + 7)]; j != v11; v11 += 4 )
-  {
-    v13 = *v11;
-    if ( *v11 != nullptr && __sync_fetch_and_add((volatile int32_t *)v13, 0xFFFFFFFF) == 1 )
-      glitch::core::detail::SSharedStringHeapEntry::SData::release(v13, v14);
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_e4b900)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2997,24 +2912,7 @@ void * glitch::video::CMaterial::Construct(int a1, volatile int32_t **a2, glitch
 // ----------------------------------------------------------------------------
 void glitch::video::CMaterial::Destroy(glitch::video::CMaterial::Self *self)
 {
-  int v1;
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v2;
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self ***v3;
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v4;
-
-  glitch::video::detail::IMaterialParameters_video_CMaterial_ISharedM_2c2257::dropParameters(self);
-  v1 = *((uint32_t *)self + 10);
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 12))(*((uint32_t *)self + 10));
-  v2 = *((glitch::core::detail::SSharedStringHeapEntry::SData::Self **)self + 9);
-  if ( v2 != nullptr && __sync_fetch_and_add((volatile int32_t *)v2, 0xFFFFFFFF) == 1 )
-    glitch::core::detail::SSharedStringHeapEntry::SData::release(v2, v4);
-  v3 = *((glitch::core::detail::SSharedStringHeapEntry::SData::Self ****)self + 1);
-  if ( v3 != nullptr && __sync_fetch_and_add((volatile int32_t *)v3, 0xFFFFFFFF) == 1 )
-  {
-    glitch::video::CMaterialRenderer::Destroy(v3);
-    gll_operator_delete_arr((int)(uintptr_t)(v3));
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_e4c230)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -6316,12 +6214,7 @@ void glitch::video::CLinearLookupTableGenerator::Destroy(glitch::video::CLinearL
 // ----------------------------------------------------------------------------
 void glitch::video::SShaderParameterDef::Destroy(glitch::core::detail::SSharedStringHeapEntry::SData::Self **self)
 {
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v1;
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v2;
-
-  v1 = *self;
-  if ( *self != nullptr && __sync_fetch_and_add((volatile int32_t *)v1, 0xFFFFFFFF) == 1 )
-    glitch::core::detail::SSharedStringHeapEntry::SData::release(v1, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_e54a60)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -6905,67 +6798,7 @@ uint32_t glitch::video::CImageLoaderKTX::CDataReader::readImageSize(int a1, int 
 // ----------------------------------------------------------------------------
 int glitch::video::CImageLoaderKTX::CDataReader::readNextImageImpl(int a1, uint32_t *a2, uint32_t *a3, uint8_t *a4)
 {
-  int v4;
-  uint8_t v5;
-  uint8_t v6;
-  int v7;
-  int v8;
-  char v10;
-  char v11;
-  int32_t ImageSize;
-  int v13;
-  int v14;
-  uint8_t v15;
-  uint8_t v16;
-
-  v4 = 0;
-  v5 = *(uint8_t *)(a1 + 36);
-  v15 = v5;
-  if ( v5 != *(uint8_t *)(a1 + 21) )
-  {
-    v16 = *(uint8_t *)(a1 + 37);
-    v14 = *(uint32_t *)(a1 + 32);
-    v13 = *(uint32_t *)(a1 + 4);
-    *a3 = v16;
-    v6 = v5 - *(uint8_t *)(a1 + 20);
-    *a4 = v6;
-    v7 = G4_VCALL<int>(a2, 8, *a3, v6);
-    a2[1] = v7;
-    v8 = G4_VCALL<int>(v13, 12, v7, v14);
-    v4 = 0;
-    if ( v8 == v14 )
-    {
-      if ( ((unsigned int)((v8 + 3) >> 31) >> 30) - ((((unsigned int)((v8 + 3) >> 31) >> 30) + (uint8_t)v8 + 3) & 3) == -3
-        || (v11 = G4_VCALL<int>(v13, 24, ((unsigned int)((v8 + 3) >> 31) >> 30)
-                  - ((((unsigned int)((v8 + 3) >> 31) >> 30) + (uint8_t)v8 + 3) & 3)
-                  + 3, 1),
-            v4 = 0,
-            v11 != 0) )
-      {
-        *a3 = v16;
-        *a4 = v15 - *(uint8_t *)(a1 + 20);
-        v10 = v16 + 1;
-        if ( (uint8_t)(v16 + 1) == *(uint32_t *)(*(uint32_t *)(a1 + 28) + 52) )
-        {
-          ++v15;
-          v10 = 0;
-          if ( v15 < *(uint8_t *)(a1 + 21) )
-          {
-            ImageSize = glitch::video::CImageLoaderKTX::CDataReader::readImageSize(a1, v13);
-            v4 = 0;
-            v10 = 0;
-            if ( ImageSize < 0 )
-              return v4;
-            *(uint32_t *)(a1 + 32) = ImageSize;
-          }
-        }
-        *(uint8_t *)(a1 + 37) = v10;
-        *(uint8_t *)(a1 + 36) = v15;
-        return 1;
-      }
-    }
-  }
-  return v4;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_e55f80)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -16467,56 +16300,7 @@ LABEL_5:
 // ----------------------------------------------------------------------------
 int glitch::video::guessShaderVertexAttribute(glitch::video::Self *self)
 {
-  size_t v1;
-  glitch::video::Self *v2;
-  char *v3;
-  char *v4;
-  glitch::video::Self *v5;
-  unsigned int v6;
-  int v7;
-  int *v8;
-  glitch::core::Self *s;
-  bool v11;
-  int v12;
-  void *v13;
-  char *v14;
-  uint8_t isProcessBufferHeapExcessEnabled;
-
-  v1 = strlen((const char *)self);
-  isProcessBufferHeapExcessEnabled = glitch::core::isProcessBufferHeapExcessEnabled(s);
-  glitch::core::setProcessBufferHeapExcessEnabled((glitch::core::Self *)((char *)&dword_0 + 1), v11);
-  v14 = nullptr;
-  if ( v1 != -1 )
-    v14 = (char *)glitch::core::allocProcessBuffer(v1 + 1, v12);
-  v2 = (glitch::video::Self *)((char *)self + v1);
-  v3 = v14;
-  if ( self != v2 )
-  {
-    v4 = v14;
-    v5 = self;
-    do
-    {
-      v6 = *(char *)v5;
-      if ( v6 <= 0xFF )
-        LOWORD(v6) = *(uint16_t *)(tolower_tab_ + 2 * v6 + 2);
-      v5 = (glitch::video::Self *)((char *)v5 + 1);
-      *v4++ = v6;
-    }
-    while ( v5 != v2 );
-    v3 = &v14[(char *)v5 - (char *)self];
-  }
-  *v3 = 0;
-  v7 = 255;
-  v8 = (int *)glitch::video::quick_binary_search(
-                (const char **)glitch::video::VertexAttributeDictionnary,
-                (unsigned int)glitch::video::VertexAttributeDictionnaryEnd,
-                v14);
-  if ( v8 != (int *)(intptr_t)glitch::video::VertexAttributeDictionnaryEnd )
-    v7 = v8[1];
-  if ( v14 != nullptr )
-    glitch::core::releaseProcessBuffer((glitch::core::Self *)v14, v13);
-  glitch::core::setProcessBufferHeapExcessEnabled((glitch::core::Self *)isProcessBufferHeapExcessEnabled, (bool)v13);
-  return v7;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_e8bb10)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

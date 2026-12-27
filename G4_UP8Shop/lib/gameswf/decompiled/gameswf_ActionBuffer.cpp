@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_ActionBuffer.h"
+extern "C" void g4r_106cc00(void);
 
 // ----------------------------------------------------------------------------
 // Function: gameswf::ActionBuffer::Construct  (binary VA: 0x106cb70)
@@ -30,139 +31,7 @@ gameswf::ActionBuffer::Self * gameswf::ActionBuffer::Construct(gameswf::ActionBu
 // ----------------------------------------------------------------------------
 gameswf::MemBuf::Self * gameswf::ActionBuffer::read(gameswf::MemBuf::Self ***self, gameswf::Stream::Self *a2)
 {
-  gameswf::MemBuf::Self **v2;
-  int TagEndPosition;
-  int Position;
-  int v5;
-  uint8_t U8;
-  gameswf::MemBuf::Self *v7;
-  uint8_t v8;
-  int v9;
-  gameswf::MemBuf::Self *v10;
-  gameswf::MemBuf::Self *result;
-  uint16_t U16;
-  gameswf::MemBuf::Self *v13;
-  unsigned int v14;
-  char v15;
-  gameswf::MemBuf::Self *v16;
-  gameswf::MemBuf::Self *v17;
-  gameswf::MemBuf::Self *v18;
-  unsigned int v19;
-  gameswf::MemBuf::Self *v20;
-  gameswf::MemBuf::Self *v21;
-  int v22;
-  char v23;
-  gameswf::MemBuf::Self *v24;
-  char v25;
-  gameswf::MemBuf::Self *v26;
-  gameswf::MemBuf::Self *v27;
-  size_t v28;
-  size_t v29;
-  size_t v30;
-  size_t v31;
-  size_t v32;
-  gameswf::MemBuf::Self *v33;
-  int v34;
-  gameswf::MemBuf::Self *v35;
-  gameswf::MemBuf::Self *v36;
-  char v37;
-  uint8_t v38;
-  char v39;
-  unsigned int v40;
-
-  v2 = *self;
-  TagEndPosition = gameswf::Stream::getTagEndPosition(a2);
-  Position = gameswf::Stream::getPosition(a2);
-  gameswf::MemBuf::reserve((gameswf::MemBuf::Self *)v2, (size_t)*v2 + TagEndPosition - Position);
-  if ( *(uint8_t *)a2 != 0 )
-    v5 = gameswf::Stream::getPosition(a2) + 8;
-  else
-    v5 = gameswf::Stream::getPosition(a2);
-  *(self + 2) = (gameswf::MemBuf::Self **)v5;
-  do
-  {
-    while ( 1 )
-    {
-      U8 = gameswf::Stream::readU8(a2);
-      v7 = *v2;
-      v8 = U8;
-      v9 = U8;
-      v10 = (gameswf::MemBuf::Self *)((char *)*v2 + 1);
-      if ( (int)(uintptr_t)(v10) > (int)(uintptr_t)(v2[1]) )
-      {
-        v34 = U8;
-        v38 = U8;
-        v29 = gameswf::MemBuf::capacity(v10, v32);
-        gameswf::MemBuf::reserve((gameswf::MemBuf::Self *)v2, v29);
-        v8 = v38;
-        v9 = v34;
-      }
-      result = v2[2];
-      *v2 = v10;
-      *((uint8_t *)v7 + (uint32_t)(uintptr_t)(result)) = v8;
-      if ( (v9 & 0x80u) == 0 )
-        break;
-      U16 = gameswf::Stream::readU16(a2);
-      v13 = *v2;
-      v14 = U16;
-      v15 = U16;
-      v16 = (gameswf::MemBuf::Self *)((char *)*v2 + 1);
-      if ( (int)(uintptr_t)(v16) > (int)(uintptr_t)(v2[1]) )
-      {
-        v35 = *v2;
-        v39 = U16;
-        v30 = gameswf::MemBuf::capacity(v16, v32);
-        gameswf::MemBuf::reserve((gameswf::MemBuf::Self *)v2, v30);
-        v15 = v39;
-        v13 = v35;
-      }
-      v17 = v2[2];
-      *v2 = v16;
-      *((uint8_t *)v13 + (uint32_t)(uintptr_t)(v17)) = v15;
-      v18 = *v2;
-      v19 = v14 >> 8;
-      v20 = (gameswf::MemBuf::Self *)((char *)*v2 + 1);
-      if ( (int)(uintptr_t)(v20) > (int)(uintptr_t)(v2[1]) )
-      {
-        v36 = *v2;
-        v31 = gameswf::MemBuf::capacity(v20, v32);
-        gameswf::MemBuf::reserve((gameswf::MemBuf::Self *)v2, v31);
-        LOBYTE(v19) = BYTE1(v14);
-        v18 = v36;
-      }
-      v21 = v2[2];
-      *v2 = v20;
-      *((uint8_t *)v18 + (uint32_t)(uintptr_t)(v21)) = v19;
-      if ( v14 != 0 )
-      {
-        v40 = v14 + 1;
-        v22 = 1;
-        do
-        {
-          v23 = gameswf::Stream::readU8(a2);
-          v24 = *v2;
-          v25 = v23;
-          v26 = (gameswf::MemBuf::Self *)((char *)*v2 + 1);
-          if ( (int)(uintptr_t)(v26) > (int)(uintptr_t)(v2[1]) )
-          {
-            v33 = *v2;
-            v37 = v23;
-            v28 = gameswf::MemBuf::capacity(v26, v32);
-            gameswf::MemBuf::reserve((gameswf::MemBuf::Self *)v2, v28);
-            v25 = v37;
-            v24 = v33;
-          }
-          v27 = v2[2];
-          ++v22;
-          *v2 = v26;
-          *((uint8_t *)v24 + (uint32_t)(uintptr_t)(v27)) = v25;
-        }
-        while ( v22 != v40 );
-      }
-    }
-  }
-  while ( v9 != 0 );
-  return result;
+  return (gameswf::MemBuf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_106cc00)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

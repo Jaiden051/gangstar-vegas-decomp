@@ -1,5 +1,19 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_runtime.h"
+extern "C" void g4r_1066740(void);
+extern "C" void g4r_1066a90(void);
+extern "C" void g4r_1066ae0(void);
+extern "C" void g4r_109cd90(void);
+extern "C" void g4r_109ee90(void);
+extern "C" void g4r_109f130(void);
+extern "C" void g4r_109f3c0(void);
+extern "C" void g4r_109fdb0(void);
+extern "C" void g4r_10a0410(void);
+extern "C" void g4r_1111ab0(void);
+extern "C" void g4r_112f200(void);
+extern "C" void g4r_116efe0(void);
+extern "C" void g4r_1173e70(void);
+extern "C" void g4r_1174020(void);
 extern "C" void g4r_1174220(void);
 
 // recovered bodies (sources/Recovered)
@@ -140,19 +154,7 @@ int gameswf::createContext(int a1)
 // ----------------------------------------------------------------------------
 void gameswf::initialize(int a1)
 {
-  gameswf::Self *v1;
-  gameswf::Self *v2;
-
-  if ( dword_20E2D00 == 0 )
-  {
-    dword_20E2CF0 = *(uint32_t *)(a1 + 36);
-    gameswf::s_render_handler = (uint32_t *)gameswf::createRenderHandler(a1);
-    v1 = (gameswf::Self *)gameswf::s_render_handler;
-    (*(void (**)(uint32_t *))(*gameswf::s_render_handler + 148))(gameswf::s_render_handler);
-    gameswf::standardMethodMapInit(v1);
-    gameswf::standardPropertyMapInit(v2);
-    dword_20E2D00 = gameswf::createContext(a1);
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1066740)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -369,15 +371,7 @@ void gameswf::clearFonts(gameswf::Self *self)
 // ----------------------------------------------------------------------------
 int gameswf::destroyContext(gameswf::Self *self)
 {
-  int result;
-  unsigned int v2;
-
-  if ( self != nullptr )
-  {
-    (**(void (***)(gameswf::Self *))self)(self);
-    return gameswf::free_internal(self, nullptr, v2);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1066a90)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -386,28 +380,7 @@ int gameswf::destroyContext(gameswf::Self *self)
 // ----------------------------------------------------------------------------
 int gameswf::finalize()
 {
-  gameswf::Self *v0;
-  gameswf::Self *v2;
-  gameswf::Self *v3;
-  gameswf::Self *v4;
-  gameswf::Self *v5;
-  gameswf::Self *v6;
-  unsigned int v7;
-
-  gameswf::destroyContext((gameswf::Self *)dword_20E2D00);
-  dword_20E2D00 = 0;
-  v0 = (gameswf::Self *)gameswf::s_render_handler;
-  if ( gameswf::s_render_handler != nullptr )
-  {
-    (*(void (**)(uint32_t *))*gameswf::s_render_handler)((uint32_t *)(gameswf::s_render_handler));
-    gameswf::free_internal(v0, nullptr, v7);
-    gameswf::s_render_handler = nullptr;
-  }
-  gameswf::clearsTagLoaders(v2);
-  gameswf::clearStandardFNames(v3);
-  gameswf::clearStandardMethodMap(v4);
-  gameswf::clearStandardPropertyMap(v5);
-  return (int)(uintptr_t)(gameswf::clearDisasm(v6));
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_1066ae0)();
 }
 
 // ----------------------------------------------------------------------------
@@ -4090,41 +4063,7 @@ int gameswf::define_font_info_loader(gameswf::Self *self, gameswf::Stream::Self 
 // ----------------------------------------------------------------------------
 void gameswf::sound_stream_block_loader(gameswf::Self *self, gameswf::Stream::Self *a2, int *a3)
 {
-  int TagEndPosition;
-  signed int v4;
-  int i;
-  int SoundHandler;
-  gameswf::Self *v7;
-  gameswf::Self *v8;
-
-  if ( a3[7] < 0 )
-    return;
-  if ( a3[9] == -1 )
-  {
-    a3[9] = a3[14];
-    if ( a3[8] != 2 )
-      goto LABEL_4;
-  }
-  else if ( a3[8] != 2 )
-  {
-    goto LABEL_4;
-  }
-  gameswf::Stream::readU16(self);
-  gameswf::Stream::readS16(self);
-LABEL_4:
-  TagEndPosition = gameswf::Stream::getTagEndPosition(self);
-  v4 = TagEndPosition - gameswf::Stream::getPosition(self);
-  if ( v4 > 0 )
-  {
-    v8 = (gameswf::Self *)opNewArray(v4);
-    for ( i = 0; i != v4; ++i )
-      *((uint8_t *)v8 + i) = gameswf::Stream::readU8(self);
-    SoundHandler = gameswf::getSoundHandler(v7);
-    if ( SoundHandler != 0 )
-      G4_VCALL<void>(SoundHandler, 8, a3[7], v8, i);
-    if ( v8 != nullptr )
-      gameswf::free_internal(v8);
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_109cd90)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -5001,120 +4940,7 @@ LABEL_15:
 // ----------------------------------------------------------------------------
 int gameswf::define_bits_jpeg3_loader(gameswf::Self *self, gameswf::Stream::Self *a2, uint32_t *a3)
 {
-  gameswf::Stream::Self *BitmapInfoEmpty;
-  gameswf::Self *v4;
-  int v5;
-  gameswf::Self *WeakProxy;
-  gameswf::Self *v7;
-  gameswf::RefCounted::Self *v8;
-  bool v9;
-  int v10;
-  float v11; // xmm1_4
-  float v12; // xmm0_4
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  const char *v21;
-  int v22;
-  gameswf::Self *retaddr;
-  gameswf::Stream::Self *thisa;
-  gameswf::Stream::Self *thisc;
-  gameswf::Stream::Self *thisb;
-  gameswf::RefCounted::Self *v27;
-
-  v20 = gameswf::Stream::readU16(self);
-  gameswf::Stream::readU32(self);
-  gameswf::Stream::getPosition(self);
-  if ( G4_VCALL<int>(a3, 184, v14, v15, v16, v17, v18, v19, v20) == 0 )
-    gameswf::logError((gameswf::Self *)"gameswf is not linked to jpeglib/zlib -- can't load jpeg/zipped image data!\n", v21);
-  BitmapInfoEmpty = (gameswf::Stream::Self *)gameswf::render::createBitmapInfoEmpty(
-                                         (gameswf::render::Self *)((char *)&dword_0 + 1),
-                                         1,
-                                         v22);
-  if ( a3[6] == 0 )
-    goto LABEL_17;
-  v4 = (gameswf::Self *)a3[5];
-  if ( *((uint8_t *)v4 + 2) == 0 )
-  {
-    v9 = (*(uint16_t *)v4)-- == 1;
-    if ( v9 )
-    {
-      thisb = BitmapInfoEmpty;
-      gameswf::free_internal(v4);
-      BitmapInfoEmpty = thisb;
-    }
-    a3[5] = 0;
-    a3[6] = 0;
-LABEL_17:
-    thisc = BitmapInfoEmpty;
-    v5 = opNew(0x50u);
-    gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)v5);
-    *(uint32_t *)v5 = ((uint32_t)(uintptr_t)&off_208E728);
-    *(uint32_t *)(v5 + 12) = 0;
-    *(uint32_t *)(v5 + 16) = 0;
-    *(uint32_t *)(v5 + 20) = 0;
-    *(uint32_t *)(v5 + 24) = 0;
-    sub_7E5ED0((gameswf::Self **)(v5 + 20), nullptr);
-    v8 = (gameswf::RefCounted::Self *)(thisc);
-    goto LABEL_11;
-  }
-  thisa = BitmapInfoEmpty;
-  v27 = (gameswf::RefCounted::Self *)a3[6];
-  v5 = opNew(0x50u);
-  gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)v5);
-  *(uint32_t *)v5 = ((uint32_t)(uintptr_t)&off_208E728);
-  *(uint32_t *)(v5 + 12) = 0;
-  *(uint32_t *)(v5 + 16) = 0;
-  *(uint32_t *)(v5 + 20) = 0;
-  *(uint32_t *)(v5 + 24) = (uint32_t)(uintptr_t)(v27);
-  WeakProxy = (gameswf::Self *)gameswf::RefCounted::getWeakProxy(v27);
-  v7 = *(gameswf::Self **)(v5 + 20);
-  retaddr = WeakProxy;
-  v8 = (gameswf::RefCounted::Self *)(thisa);
-  if ( WeakProxy != v7 )
-  {
-    if ( v7 != nullptr )
-    {
-      v9 = (*(uint16_t *)v7)-- == 1;
-      if ( v9 )
-      {
-        gameswf::free_internal(v7);
-        v8 = (gameswf::RefCounted::Self *)(thisa);
-      }
-    }
-    *(uint32_t *)(v5 + 20) = (uint32_t)(uintptr_t)(retaddr);
-    if ( retaddr != nullptr )
-      ++*(uint16_t *)retaddr;
-  }
-LABEL_11:
-  *(uint32_t *)(v5 + 28) = (uint32_t)(uintptr_t)(v8);
-  *(uint32_t *)v5 = ((uint32_t)(uintptr_t)&off_208E568);
-  if ( v8 != nullptr )
-    gameswf::RefCounted::addRef(v8);
-  *(uint32_t *)(v5 + 40) = 0;
-  _mm_storel_ps((double *)(v5 + 48), g4_m128_from<__m128>(0LL));
-  *(uint32_t *)(v5 + 32) = 0;
-  _mm_storel_ps((double *)(v5 + 56), g4_m128_from<__m128>(0LL));
-  v10 = *(uint32_t *)(v5 + 28);
-  _mm_storel_ps((double *)(v5 + 64), g4_m128_from<__m128>(0LL));
-  _mm_storel_ps((double *)(v5 + 72), g4_m128_from<__m128>(0LL));
-  v11 = (float)*(int *)(v10 + 16);
-  *(float *)(v5 + 36) = v11;
-  v12 = (float)*(int *)(v10 + 20);
-  *(uint32_t *)(v5 + 48) = 0;
-  *(float *)(v5 + 44) = v12;
-  *(uint32_t *)(v5 + 52) = 0;
-  *(float *)(v5 + 56) = v11;
-  *(uint32_t *)(v5 + 60) = 0;
-  *(uint32_t *)(v5 + 64) = 0;
-  *(float *)(v5 + 68) = v12;
-  *(float *)(v5 + 72) = v11;
-  *(float *)(v5 + 76) = v12;
-  return G4_VCALL<int>(a3, 156, (uint16_t)v20, v5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_109ee90)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -5123,118 +4949,7 @@ LABEL_11:
 // ----------------------------------------------------------------------------
 int gameswf::define_bits_jpeg_loader(gameswf::Self *self, gameswf::Stream::Self *a2, uint32_t *a3)
 {
-  gameswf::Stream::Self *BitmapInfoEmpty;
-  gameswf::Self *v4;
-  int v5;
-  gameswf::Self *WeakProxy;
-  gameswf::Self *v7;
-  gameswf::RefCounted::Self *v8;
-  bool v9;
-  int v10;
-  float v11; // xmm1_4
-  float v12; // xmm0_4
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  const char *v21;
-  int v22;
-  gameswf::Self *retaddr;
-  gameswf::Stream::Self *thisa;
-  gameswf::Stream::Self *thisc;
-  gameswf::Stream::Self *thisb;
-  gameswf::RefCounted::Self *v27;
-
-  v20 = gameswf::Stream::readU16(self);
-  if ( G4_VCALL<int>(a3, 184, v14, v15, v16, v17, v18, v19, v20) == 0 )
-    gameswf::logError((gameswf::Self *)"gameswf is not linked to jpeglib -- can't load jpeg image data!\n", v21);
-  BitmapInfoEmpty = (gameswf::Stream::Self *)gameswf::render::createBitmapInfoEmpty(
-                                         (gameswf::render::Self *)((char *)&dword_0 + 1),
-                                         1,
-                                         v22);
-  if ( a3[6] == 0 )
-    goto LABEL_17;
-  v4 = (gameswf::Self *)a3[5];
-  if ( *((uint8_t *)v4 + 2) == 0 )
-  {
-    v9 = (*(uint16_t *)v4)-- == 1;
-    if ( v9 )
-    {
-      thisb = BitmapInfoEmpty;
-      gameswf::free_internal(v4);
-      BitmapInfoEmpty = thisb;
-    }
-    a3[5] = 0;
-    a3[6] = 0;
-LABEL_17:
-    thisc = BitmapInfoEmpty;
-    v5 = opNew(0x50u);
-    gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)v5);
-    *(uint32_t *)v5 = ((uint32_t)(uintptr_t)&off_208E728);
-    *(uint32_t *)(v5 + 12) = 0;
-    *(uint32_t *)(v5 + 16) = 0;
-    *(uint32_t *)(v5 + 20) = 0;
-    *(uint32_t *)(v5 + 24) = 0;
-    sub_7E5ED0((gameswf::Self **)(v5 + 20), nullptr);
-    v8 = (gameswf::RefCounted::Self *)(thisc);
-    goto LABEL_11;
-  }
-  thisa = BitmapInfoEmpty;
-  v27 = (gameswf::RefCounted::Self *)a3[6];
-  v5 = opNew(0x50u);
-  gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)v5);
-  *(uint32_t *)v5 = ((uint32_t)(uintptr_t)&off_208E728);
-  *(uint32_t *)(v5 + 12) = 0;
-  *(uint32_t *)(v5 + 16) = 0;
-  *(uint32_t *)(v5 + 20) = 0;
-  *(uint32_t *)(v5 + 24) = (uint32_t)(uintptr_t)(v27);
-  WeakProxy = (gameswf::Self *)gameswf::RefCounted::getWeakProxy(v27);
-  v7 = *(gameswf::Self **)(v5 + 20);
-  retaddr = WeakProxy;
-  v8 = (gameswf::RefCounted::Self *)(thisa);
-  if ( WeakProxy != v7 )
-  {
-    if ( v7 != nullptr )
-    {
-      v9 = (*(uint16_t *)v7)-- == 1;
-      if ( v9 )
-      {
-        gameswf::free_internal(v7);
-        v8 = (gameswf::RefCounted::Self *)(thisa);
-      }
-    }
-    *(uint32_t *)(v5 + 20) = (uint32_t)(uintptr_t)(retaddr);
-    if ( retaddr != nullptr )
-      ++*(uint16_t *)retaddr;
-  }
-LABEL_11:
-  *(uint32_t *)(v5 + 28) = (uint32_t)(uintptr_t)(v8);
-  *(uint32_t *)v5 = ((uint32_t)(uintptr_t)&off_208E568);
-  if ( v8 != nullptr )
-    gameswf::RefCounted::addRef(v8);
-  *(uint32_t *)(v5 + 40) = 0;
-  _mm_storel_ps((double *)(v5 + 48), g4_m128_from<__m128>(0LL));
-  *(uint32_t *)(v5 + 32) = 0;
-  _mm_storel_ps((double *)(v5 + 56), g4_m128_from<__m128>(0LL));
-  v10 = *(uint32_t *)(v5 + 28);
-  _mm_storel_ps((double *)(v5 + 64), g4_m128_from<__m128>(0LL));
-  _mm_storel_ps((double *)(v5 + 72), g4_m128_from<__m128>(0LL));
-  v11 = (float)*(int *)(v10 + 16);
-  *(float *)(v5 + 36) = v11;
-  v12 = (float)*(int *)(v10 + 20);
-  *(uint32_t *)(v5 + 48) = 0;
-  *(float *)(v5 + 44) = v12;
-  *(uint32_t *)(v5 + 52) = 0;
-  *(float *)(v5 + 56) = v11;
-  *(uint32_t *)(v5 + 60) = 0;
-  *(uint32_t *)(v5 + 64) = 0;
-  *(float *)(v5 + 68) = v12;
-  *(float *)(v5 + 72) = v11;
-  *(float *)(v5 + 76) = v12;
-  return G4_VCALL<int>(a3, 156, (uint16_t)v20, v5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_109f130)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -5243,118 +4958,7 @@ LABEL_11:
 // ----------------------------------------------------------------------------
 int gameswf::define_bits_jpeg2_loader(gameswf::Self *self, gameswf::Stream::Self *a2, uint32_t *a3)
 {
-  gameswf::Stream::Self *BitmapInfoEmpty;
-  gameswf::Self *v4;
-  int v5;
-  gameswf::Self *WeakProxy;
-  gameswf::Self *v7;
-  gameswf::RefCounted::Self *v8;
-  bool v9;
-  int v10;
-  float v11; // xmm1_4
-  float v12; // xmm0_4
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  const char *v21;
-  int v22;
-  gameswf::Self *retaddr;
-  gameswf::Stream::Self *thisa;
-  gameswf::Stream::Self *thisc;
-  gameswf::Stream::Self *thisb;
-  gameswf::RefCounted::Self *v27;
-
-  v20 = gameswf::Stream::readU16(self);
-  if ( G4_VCALL<int>(a3, 184, v14, v15, v16, v17, v18, v19, v20) == 0 )
-    gameswf::logError((gameswf::Self *)"gameswf is not linked to jpeglib -- can't load jpeg image data!\n", v21);
-  BitmapInfoEmpty = (gameswf::Stream::Self *)gameswf::render::createBitmapInfoEmpty(
-                                         (gameswf::render::Self *)((char *)&dword_0 + 1),
-                                         1,
-                                         v22);
-  if ( a3[6] == 0 )
-    goto LABEL_17;
-  v4 = (gameswf::Self *)a3[5];
-  if ( *((uint8_t *)v4 + 2) == 0 )
-  {
-    v9 = (*(uint16_t *)v4)-- == 1;
-    if ( v9 )
-    {
-      thisb = BitmapInfoEmpty;
-      gameswf::free_internal(v4);
-      BitmapInfoEmpty = thisb;
-    }
-    a3[5] = 0;
-    a3[6] = 0;
-LABEL_17:
-    thisc = BitmapInfoEmpty;
-    v5 = opNew(0x50u);
-    gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)v5);
-    *(uint32_t *)v5 = ((uint32_t)(uintptr_t)&off_208E728);
-    *(uint32_t *)(v5 + 12) = 0;
-    *(uint32_t *)(v5 + 16) = 0;
-    *(uint32_t *)(v5 + 20) = 0;
-    *(uint32_t *)(v5 + 24) = 0;
-    sub_7E5ED0((gameswf::Self **)(v5 + 20), nullptr);
-    v8 = (gameswf::RefCounted::Self *)(thisc);
-    goto LABEL_11;
-  }
-  thisa = BitmapInfoEmpty;
-  v27 = (gameswf::RefCounted::Self *)a3[6];
-  v5 = opNew(0x50u);
-  gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)v5);
-  *(uint32_t *)v5 = ((uint32_t)(uintptr_t)&off_208E728);
-  *(uint32_t *)(v5 + 12) = 0;
-  *(uint32_t *)(v5 + 16) = 0;
-  *(uint32_t *)(v5 + 20) = 0;
-  *(uint32_t *)(v5 + 24) = (uint32_t)(uintptr_t)(v27);
-  WeakProxy = (gameswf::Self *)gameswf::RefCounted::getWeakProxy(v27);
-  v7 = *(gameswf::Self **)(v5 + 20);
-  retaddr = WeakProxy;
-  v8 = (gameswf::RefCounted::Self *)(thisa);
-  if ( WeakProxy != v7 )
-  {
-    if ( v7 != nullptr )
-    {
-      v9 = (*(uint16_t *)v7)-- == 1;
-      if ( v9 )
-      {
-        gameswf::free_internal(v7);
-        v8 = (gameswf::RefCounted::Self *)(thisa);
-      }
-    }
-    *(uint32_t *)(v5 + 20) = (uint32_t)(uintptr_t)(retaddr);
-    if ( retaddr != nullptr )
-      ++*(uint16_t *)retaddr;
-  }
-LABEL_11:
-  *(uint32_t *)(v5 + 28) = (uint32_t)(uintptr_t)(v8);
-  *(uint32_t *)v5 = ((uint32_t)(uintptr_t)&off_208E568);
-  if ( v8 != nullptr )
-    gameswf::RefCounted::addRef(v8);
-  *(uint32_t *)(v5 + 40) = 0;
-  _mm_storel_ps((double *)(v5 + 48), g4_m128_from<__m128>(0LL));
-  *(uint32_t *)(v5 + 32) = 0;
-  _mm_storel_ps((double *)(v5 + 56), g4_m128_from<__m128>(0LL));
-  v10 = *(uint32_t *)(v5 + 28);
-  _mm_storel_ps((double *)(v5 + 64), g4_m128_from<__m128>(0LL));
-  _mm_storel_ps((double *)(v5 + 72), g4_m128_from<__m128>(0LL));
-  v11 = (float)*(int *)(v10 + 16);
-  *(float *)(v5 + 36) = v11;
-  v12 = (float)*(int *)(v10 + 20);
-  *(uint32_t *)(v5 + 48) = 0;
-  *(float *)(v5 + 44) = v12;
-  *(uint32_t *)(v5 + 52) = 0;
-  *(float *)(v5 + 56) = v11;
-  *(uint32_t *)(v5 + 60) = 0;
-  *(uint32_t *)(v5 + 64) = 0;
-  *(float *)(v5 + 68) = v12;
-  *(float *)(v5 + 72) = v11;
-  *(float *)(v5 + 76) = v12;
-  return G4_VCALL<int>(a3, 156, (uint16_t)v20, v5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_109f3c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -5452,309 +5056,7 @@ gameswf::Self * gameswf::executeActions(gameswf::ASEnvironment::Self *a1, int a2
 // ----------------------------------------------------------------------------
 int gameswf::ensureLoadersRegistered()
 {
-  int result;
-  gameswf::Self *v1;
-  void (*v2)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v3)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v4)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v5)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v6)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v7)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v8)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v9)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v10)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v11)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v12)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v13)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v14)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v15)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v16)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v17)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v18)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v19)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v20)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v21)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v22)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v23)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v24)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v25)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v26)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v27)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v28)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v29)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v30)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v31)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v32)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v33)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v34)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v35)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v36)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v37)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v38)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v39)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v40)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v41)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v42)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v43)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v44)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v45)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v46)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v47)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v48)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v49)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v50)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v51)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v52)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v53)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v54)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v55)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v56)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v57)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v58)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v59)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-  void (*v60)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *);
-
-  result = gameswf::isTagLoadersInitialized(v1);
-  if ( (uint8_t)result == 0 )
-  {
-    gameswf::register_tag_loader(
-      (gameswf::Self *)0,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::end_loader,
-      v2);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)2,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_shape_loader,
-      v3);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)4,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::place_object_2_loader,
-      v4);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)5,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::remove_object_2_loader,
-      v5);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)6,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_bits_jpeg_loader,
-      v6);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)7,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::button_character_loader,
-      v7);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)8,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::jpeg_tables_loader,
-      v8);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)9,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::set_background_color_loader,
-      v9);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)10,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_font_loader,
-      v10);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)11,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_text_loader,
-      v11);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)12,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::do_action_loader,
-      v12);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)13,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_font_info_loader,
-      v13);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)14,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_sound_loader,
-      v14);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)15,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))((int (*)(gameswf::Self *, gameswf::Stream::Self *, uint32_t *))gameswf::start_sound_loader),
-      v15);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)17,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::button_sound_loader,
-      v16);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)18,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::sound_stream_head_loader,
-      v17);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)19,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::sound_stream_block_loader,
-      v18);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)20,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_bits_lossless_2_loader,
-      v19);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)21,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_bits_jpeg2_loader,
-      v20);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)22,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_shape_loader,
-      v21);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)24,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::null_loader,
-      v22);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)26,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::place_object_2_loader,
-      v23);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)28,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::remove_object_2_loader,
-      v24);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)32,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_shape_loader,
-      v25);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)33,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_text_loader,
-      v26);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)37,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_edit_text_loader,
-      v27);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)34,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::button_character_loader,
-      v28);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)35,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_bits_jpeg3_loader,
-      v29);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)36,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_bits_lossless_2_loader,
-      v30);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)39,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::sprite_loader,
-      v31);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)43,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::frame_label_loader,
-      v32);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)45,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::sound_stream_head_loader,
-      v33);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)46,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_shape_morph_loader,
-      v34);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)48,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_font_loader,
-      v35);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)56,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::export_loader,
-      v36);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)57,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::import_loader,
-      v37);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)58,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_enable_debugger_loader,
-      v38);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)59,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::do_init_action_loader,
-      v39);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)60,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_video_loader,
-      v40);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)61,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::video_loader,
-      v41);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)62,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_font_info_loader,
-      v42);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)63,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_debug_id_loader,
-      v43);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)64,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_enable_debugger_loader,
-      v44);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)66,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_tabindex_loader,
-      v45);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)69,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_file_attribute_loader,
-      v46);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)70,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::place_object_2_loader,
-      v47);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)71,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::import_loader,
-      v48);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)73,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_font_alignzones,
-      v49);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)74,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_csm_textsetting_loader,
-      v50);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)75,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_font_loader,
-      v51);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)76,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::symbol_class_loader,
-      v52);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)77,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_metadata_loader,
-      v53);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)82,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_abc_loader,
-      v54);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)83,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_shape_loader,
-      v55);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)84,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_shape_morph_loader,
-      v56);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)86,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_scene_loader,
-      v57);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)88,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_font_name,
-      v58);
-    gameswf::register_tag_loader(
-      (gameswf::Self *)200,
-      (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_native_image_loader,
-      v59);
-    return gameswf::register_tag_loader(
-      (gameswf::Self *)300,
-             (void (*)(gameswf::Stream::Self *, int, gameswf::MovieDefinitionSub::Self *))gameswf::define_abc_loader_optimized,
-             v60);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_109fdb0)();
 }
 
 // ----------------------------------------------------------------------------
@@ -5773,125 +5075,7 @@ const char * gameswf::inflate_wrapper(gameswf::Self *self, gameswf::File::Self *
 // ----------------------------------------------------------------------------
 int gameswf::define_native_image_loader(gameswf::Self **self, gameswf::Stream::Self *a2, uint32_t *a3)
 {
-  int v3;
-  gameswf::MemBuf::Self *v4;
-  gameswf::RefCounted::Self *BitmapInfoNative;
-  gameswf::Self *v6;
-  int v7;
-  gameswf::Self *WeakProxy;
-  gameswf::Self *v9;
-  bool v10;
-  int v11;
-  float v12; // xmm1_4
-  float v13; // xmm0_4
-  size_t v15;
-  int v16;
-  const char *v17;
-  int v18;
-  gameswf::MemBuf::Self *U32;
-  int v20;
-  int v21;
-
-  HIWORD(v21) = gameswf::Stream::readU16((gameswf::Stream::Self *)self);
-  v21 = gameswf::Stream::readU16((gameswf::Stream::Self *)self);
-  HIWORD(v20) = gameswf::Stream::readU16((gameswf::Stream::Self *)self);
-  BYTE1(v20) = gameswf::Stream::readU8((gameswf::Stream::Self *)self);
-  U32 = (gameswf::MemBuf::Self *)gameswf::Stream::readU32((gameswf::Stream::Self *)self);
-  v3 = opNew(0x10u);
-  gameswf::MemBuf::Construct((gameswf::MemBuf::Self *)v3);
-  v4 = U32;
-  if ( U32 != *(gameswf::MemBuf::Self **)v3 )
-  {
-    if ( (int)(uintptr_t)(U32) > (int32_t)*(uint32_t *)(v3 + 4) )
-    {
-      v15 = gameswf::MemBuf::capacity(U32, 0);
-      gameswf::MemBuf::reserve((gameswf::MemBuf::Self *)v3, v15);
-      v4 = U32;
-    }
-    *(uint32_t *)v3 = (uint32_t)(uintptr_t)(v4);
-  }
-  if ( BYTE1(v20) != 0 )
-    gameswf::inflate_wrapper(*(self + 1), *(gameswf::File::Self **)(v3 + 8), v4);
-  else
-    gameswf::File::readFully(*(self + 1), (gameswf::MemBuf::Self *)v3, -1);
-  BitmapInfoNative = (gameswf::RefCounted::Self *)gameswf::render::createBitmapInfoNative(
-                                              (gameswf::render::Self *)(uint16_t)v21,
-                                              HIWORD(v20),
-                                              v3,
-                                              (const gameswf::MemBuf::Self *)"Native",
-                                              v17);
-  if ( a3[6] == 0 )
-    goto LABEL_22;
-  v6 = (gameswf::Self *)a3[5];
-  if ( *((uint8_t *)v6 + 2) == 0 )
-  {
-    v10 = (*(uint16_t *)v6)-- == 1;
-    if ( v10 )
-      gameswf::free_internal(v6);
-    a3[5] = 0;
-    a3[6] = 0;
-LABEL_22:
-    v7 = opNew(0x50u);
-    gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)v7);
-    *(uint32_t *)v7 = ((uint32_t)(uintptr_t)&off_208E728);
-    *(uint32_t *)(v7 + 12) = 0;
-    *(uint32_t *)(v7 + 16) = 0;
-    *(uint32_t *)(v7 + 20) = 0;
-    *(uint32_t *)(v7 + 24) = 0;
-    sub_7E5ED0((gameswf::Self **)(v7 + 20), nullptr);
-    goto LABEL_15;
-  }
-  U32 = (gameswf::MemBuf::Self *)a3[6];
-  v7 = opNew(0x50u);
-  gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)v7);
-  *(uint32_t *)v7 = ((uint32_t)(uintptr_t)&off_208E728);
-  *(uint32_t *)(v7 + 12) = 0;
-  *(uint32_t *)(v7 + 16) = 0;
-  *(uint32_t *)(v7 + 20) = 0;
-  *(uint32_t *)(v7 + 24) = (uint32_t)(uintptr_t)(U32);
-  WeakProxy = (gameswf::Self *)gameswf::RefCounted::getWeakProxy(U32);
-  v9 = *(gameswf::Self **)(v7 + 20);
-  if ( WeakProxy != v9 )
-  {
-    if ( v9 != nullptr )
-    {
-      v10 = (*(uint16_t *)v9)-- == 1;
-      if ( v10 )
-      {
-        U32 = (gameswf::MemBuf::Self *)(WeakProxy);
-        gameswf::free_internal(v9);
-        WeakProxy = (gameswf::Self *)(U32);
-      }
-    }
-    *(uint32_t *)(v7 + 20) = (uint32_t)(uintptr_t)(WeakProxy);
-    if ( WeakProxy != nullptr )
-      ++*(uint16_t *)WeakProxy;
-  }
-LABEL_15:
-  *(uint32_t *)(v7 + 28) = (uint32_t)(uintptr_t)(BitmapInfoNative);
-  *(uint32_t *)v7 = ((uint32_t)(uintptr_t)&off_208E568);
-  if ( BitmapInfoNative != nullptr )
-    gameswf::RefCounted::addRef(BitmapInfoNative);
-  *(uint32_t *)(v7 + 40) = 0;
-  _mm_storel_ps((double *)(v7 + 48), g4_m128_from<__m128>(0LL));
-  *(uint32_t *)(v7 + 32) = 0;
-  _mm_storel_ps((double *)(v7 + 56), g4_m128_from<__m128>(0LL));
-  v11 = *(uint32_t *)(v7 + 28);
-  _mm_storel_ps((double *)(v7 + 64), g4_m128_from<__m128>(0LL));
-  _mm_storel_ps((double *)(v7 + 72), g4_m128_from<__m128>(0LL));
-  v12 = (float)*(int *)(v11 + 16);
-  *(float *)(v7 + 36) = v12;
-  v13 = (float)*(int *)(v11 + 20);
-  *(uint32_t *)(v7 + 48) = 0;
-  *(uint32_t *)(v7 + 52) = 0;
-  *(float *)(v7 + 44) = v13;
-  *(uint32_t *)(v7 + 60) = 0;
-  *(float *)(v7 + 56) = v12;
-  *(uint32_t *)(v7 + 64) = 0;
-  *(float *)(v7 + 68) = v13;
-  *(float *)(v7 + 72) = v12;
-  *(float *)(v7 + 76) = v13;
-  return G4_VCALL<int>(a3, 156, HIWORD(v21), v7, v16, v18, U32, v20, v21);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_10a0410)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -14259,34 +13443,7 @@ int gameswf::define_text_loader(gameswf::Self *self, gameswf::Stream::Self *a3, 
 // ----------------------------------------------------------------------------
 gameswf::RefCounted::Self * gameswf::attachVideo(int a1)
 {
-  gameswf::RefCounted::Self **v1;
-  gameswf::RefCounted::Self *v2;
-  int v3;
-  gameswf::RefCounted::Self *result;
-  char *v5;
-
-  v1 = *(gameswf::RefCounted::Self ***)(a1 + 4);
-  if ( v1 != nullptr
-    && (*((uint8_t (**)(uint32_t, int16_t *))*v1 + 2))(*(uint32_t *)(a1 + 4), (int16_t *)(&word_12)) == 0 )
-  {
-    v1 = nullptr;
-  }
-  if ( *(uint32_t *)(a1 + 16) != 1 )
-    return (gameswf::RefCounted::Self *)gameswf::logError((gameswf::Self *)"attachVideo needs 1 arg\n", v5);
-  v2 = nullptr;
-  v3 = **(uint32_t **)(a1 + 12) + 12 * *(uint32_t *)(a1 + 20);
-  if ( *(uint8_t *)v3 == 5 )
-    v2 = *(gameswf::RefCounted::Self **)(v3 + 4);
-  result = v1[55];
-  if ( v2 != result )
-  {
-    if ( result != nullptr )
-      result = (gameswf::RefCounted::Self *)gameswf::RefCounted::dropRef(v1[55]);
-    v1[55] = v2;
-    if ( v2 != nullptr )
-      return gameswf::RefCounted::addRef(v2);
-  }
-  return result;
+  return (gameswf::RefCounted::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1111ab0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -16935,11 +16092,7 @@ int gameswf::math_fabs(int a1)
 // ----------------------------------------------------------------------------
 int gameswf::math_random(gameswf::ASValue::Self **a1)
 {
-  double v1; // xmm0_8
-  gameswf::ASValue::Self *v3;
-
-  v1 = (double)(unsigned int)gameswf::random::nextRandom(v3) * 2.3283064370807974e-10;
-  return gameswf::ASValue::setDouble(*a1, v1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_112f200)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -20269,18 +19422,7 @@ int gameswf::geomInitPackage(gameswf::Self *self)
 // ----------------------------------------------------------------------------
 int gameswf::getTimer(gameswf::ASValue::Self **a1)
 {
-  double v1; // xmm0_8
-  int v3;
-  g4_cxa_guard_t *v4;
-
-  if ( byte_2115890 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_2115890) != 0 )
-  {
-    dword_2115898 = gameswf::timer::getMilliseconds((gameswf::timer::Self *)v4);
-    dword_211589C = v3;
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_2115890);
-  }
-  v1 = (double)((int32_t)(gameswf::timer::getMilliseconds((gameswf::timer::Self *)v4) - dword_2115898));
-  return gameswf::ASValue::setDouble(*a1, v1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_116efe0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -21079,40 +20221,7 @@ gameswf::ImageAlpha::Self * gameswf::createAlpha(gameswf::Self *self, int a2)
 // ----------------------------------------------------------------------------
 gameswf::ImageRGB::Self * gameswf::readJpeg(gameswf::Self *self)
 {
-  gameswf::Self *v1;
-  gameswf::Self *v2;
-  int v3;
-  gameswf::Self *v4;
-  gameswf::ImageBase::Self *i;
-  void (*v6)(gameswf::Self *, int);
-  int v7;
-  bool v8; // cc
-  int v9;
-  gameswf::File::Self *v11;
-  gameswf::ImageRGB::Self *RGB;
-
-  v1 = (gameswf::Self *)gameswf::jpeg::input::create(self, v11);
-  v2 = v1;
-  RGB = nullptr;
-  if ( v1 != nullptr )
-  {
-    v3 = G4_VCALL<int>(v1, 20);
-    v4 = (gameswf::Self *)G4_VCALL<int>(v2, 24);
-    RGB = gameswf::createRGB(v4, v3);
-    for ( i = nullptr; ; i = (gameswf::ImageBase::Self *)((char *)i + 1) )
-    {
-      v8 = (int)(uintptr_t)(i) < G4_VCALL<int>(v2, 20);
-      v9 = *(uint32_t *)v2;
-      if ( !v8 )
-        break;
-      v6 = *(void (**)(gameswf::Self *, int))(v9 + 28);
-      v7 = gameswf::scanline(RGB, i);
-      v6(v2, v7);
-    }
-    (*(void (**)(gameswf::Self *))v9)(v2);
-    gameswf::free_internal(v2);
-  }
-  return RGB;
+  return (gameswf::ImageRGB::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1173e70)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -21180,21 +20289,7 @@ gameswf::ImageRGB::Self * gameswf::readSwfJpeg2WithTables(gameswf::Self *self)
 // ----------------------------------------------------------------------------
 gameswf::ImageRGB::Self * gameswf::readSwfJpeg2(gameswf::Self *self)
 {
-  gameswf::ImageRGB::Self *SwfJpeg2WithTables;
-  gameswf::Self *swf_jpeg2_header_only;
-  gameswf::Self *v3;
-  gameswf::File::Self *v5;
-
-  SwfJpeg2WithTables = nullptr;
-  swf_jpeg2_header_only = (gameswf::Self *)gameswf::jpeg::input::create_swf_jpeg2_header_only(self, v5);
-  v3 = swf_jpeg2_header_only;
-  if ( swf_jpeg2_header_only != nullptr )
-  {
-    SwfJpeg2WithTables = gameswf::readSwfJpeg2WithTables(swf_jpeg2_header_only);
-    (**(void (***)(gameswf::Self *))v3)(v3);
-    gameswf::free_internal(v3);
-  }
-  return SwfJpeg2WithTables;
+  return (gameswf::ImageRGB::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1174020)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

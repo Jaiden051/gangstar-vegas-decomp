@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_FileStreamImpl.h"
+extern "C" void g4r_cb7d80(void);
 
 
 
@@ -509,47 +510,7 @@ glf::FileStreamImpl::Self * glf::FileStreamImpl::Construct(glf::FileStreamImpl::
 // ----------------------------------------------------------------------------
 int glf::FileStreamImpl::CheckCrc(glf::FileStreamImpl::Self *self, glf::CrcChecker::Self *a2)
 {
-  int v2;
-  signed int v4;
-  void *s;
-  int v6;
-  const char *c;
-  int v8;
-  int v9;
-  const void *n;
-
-  v2 = 1;
-  if ( (*((uint8_t *)self + 38) & 8) != 0 && (uint8_t)glf::CrcChecker::HasFileEntry(a2, c) != 0 )
-  {
-    v4 = G4_VCALL<int>(self, 52);
-    n = (const void *)v4;
-    if ( v4 <= 0 )
-    {
-      glf::Console::Println((glf::Console::Self *)"Empty file. No crc check to do : %s", (const char *)a2);
-      return v2;
-    }
-    s = (void *)opNew(v4);
-    memset(s, 0, (size_t)n);
-    v9 = G4_VCALL<int>(self, 64);
-    G4_VCALL<void>(self, 60, 0, 0);
-    G4_VCALL<void>(self, 12, s, n);
-    G4_VCALL<void>(self, 60, v9, 0);
-    if ( (uint8_t)glf::CrcChecker::DoCrcCheck(a2, (glf::CrcChecker::Self *)s, n, v8) == 0 )
-    {
-      glf::Console::Println((glf::Console::Self *)"Corrupted file : %s", (const char *)a2);
-      v6 = *(uint32_t *)self;
-      *((uint32_t *)self + 1) = 1;
-      v2 = 0;
-      (*(void (**)(glf::FileStreamImpl::Self *))(v6 + 8))(self);
-      if ( s == nullptr )
-        return v2;
-      goto LABEL_7;
-    }
-    if ( s != nullptr )
-LABEL_7:
-      opDelete(s);
-  }
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_cb7d80)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,5 +1,21 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_fs2.h"
+extern "C" void g4r_ca06d0(void);
+extern "C" void g4r_cca7e0(void);
+extern "C" void g4r_c98400(void);
+extern "C" void g4r_c98660(void);
+extern "C" void g4r_c98780(void);
+extern "C" void g4r_c99490(void);
+extern "C" void g4r_c99780(void);
+extern "C" void g4r_c99ae0(void);
+extern "C" void g4r_c99b20(void);
+extern "C" void g4r_c99b60(void);
+extern "C" void g4r_c99ba0(void);
+extern "C" void g4r_c99be0(void);
+extern "C" void g4r_c99c20(void);
+extern "C" void g4r_c99cd0(void);
+extern "C" void g4r_c9cae0(void);
+extern "C" void g4r_ca4c40(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_ca3890(void);
@@ -581,24 +597,7 @@ glf::fs2::MountPoint::Self * glf::fs2::MountPoint::Construct(glf::fs2::MountPoin
 // ----------------------------------------------------------------------------
 glf::fs2::MountPoint::Self * glf::fs2::MountPoint::opAssign(glf::Self **self, glf::Self **a2)
 {
-  volatile int32_t *v2;
-  glf::Self *v3;
-  glf::RefCounted::Self *v5;
-
-  if ( self != a2 )
-  {
-    glf::fs2::Path::opAssign((glf::fs2::Path::Self *)self, (const glf::fs2::Path::Self *)a2);
-    v2 = (volatile int32_t *)a2[2];
-    if ( v2 != nullptr )
-      __sync_add_and_fetch(v2 + 1, 1u);
-    v3 = *(self + 2);
-    *(self + 2) = (glf::Self *)v2;
-    if ( v3 != nullptr )
-      glf::intrusive_ptr_release(v3, v5);
-    glf::fs2::Path::opAssign((glf::fs2::Path::Self *)(self + 3), (const glf::fs2::Path::Self *)(a2 + 3));
-    *(self + 5) = a2[5];
-  }
-  return (glf::fs2::MountPoint::Self *)self;
+  return (glf::fs2::MountPoint::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c98400)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -704,50 +703,7 @@ int * glf::fs2::GetNativeFs()
 // ----------------------------------------------------------------------------
 int glf::fs2::FileSystem::UnlinkSelf(glf::fs2::FileSystem::Self *self)
 {
-  glf::Self **v1;
-  glf::Self **v2;
-  glf::Self **v4;
-  int v5;
-  glf::Self **v6;
-  glf::RefCounted::Self *v7;
-
-  glf::Mutex::Lock((pthread_mutex_t **)self + 18);
-  v1 = *((glf::Self ***)self + 15);
-  v2 = *((glf::Self ***)self + 16);
-  while ( v2 != v1 )
-  {
-    if ( self == (glf::fs2::FileSystem::Self *)(uintptr_t)(v1[2]) )
-    {
-      if ( v2 != v1 + 6 )
-      {
-        v4 = v1;
-        v5 = -1431655765 * (((char *)v2 - (char *)(v1 + 6)) >> 3);
-        if ( v5 > 0 )
-        {
-          while ( 1 )
-          {
-            v6 = v4 + 6;
-            glf::fs2::MountPoint::opAssign(v4, v4 + 6);
-            if ( --v5 == 0 )
-              break;
-            v4 = v6;
-          }
-          v2 = *((glf::Self ***)self + 16);
-        }
-      }
-      *((uint32_t *)self + 16) = (uint32_t)(uintptr_t)(v2 - 6);
-      glf::fs2::Path::Destroy((glf::fs2::Path::Self *)(v2 - 3));
-      if ( *(v2 - 4) != nullptr )
-        glf::intrusive_ptr_release(*(v2 - 4), v7);
-      glf::fs2::Path::Destroy((glf::fs2::Path::Self *)(v2 - 6));
-      v2 = *((glf::Self ***)self + 16);
-    }
-    else
-    {
-      v1 += 6;
-    }
-  }
-  return glf::Mutex::Unlock((pthread_mutex_t **)self + 18);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c98660)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -774,25 +730,7 @@ bool glf::fs2::IsInit()
 // ----------------------------------------------------------------------------
 glf::fs2::FileSystem::Self * glf::fs2::FileSystem::Get(glf::fs2::FileSystem::Self *self)
 {
-  int v1;
-  glf::Console::Self *v3;
-  glf::Console::Self *v4;
-
-  v1 = *(uint32_t *)glf::fs2::GetNativeFs(v3);
-  *(uint32_t *)self = v1;
-  if ( v1 != 0 )
-    __sync_add_and_fetch((volatile int32_t *)(v1 + 4), 1u);
-  if ( (uint8_t)glf::fs2::IsInit(v4) == 0 && byte_20DF45C == 0 )
-  {
-    glf::Console::Println(
-      (glf::Console::Self *)"%s(%d): %s - %s",
-      "F:/G4/G4_UP8Shop/lib/glf/source/fs2/fileSystem.cpp",
-      321,
-      &off_1CA62F0,
-      "glf::fs2::Init() must be called before FileSystem::Get() is valid.");
-    byte_20DF45C = 1;
-  }
-  return self;
+  return (glf::fs2::FileSystem::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c98780)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1253,60 +1191,7 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 int glf::fs2::FileSystem::Unmount(pthread_mutex_t **self, const glf::fs2::Path::Self *a2)
 {
-  glf::Self **v2;
-  char v3;
-  glf::Self **v4;
-  int v5;
-  glf::Self **v6;
-  glf::fs2::Path::Self *v7;
-  glf::RefCounted::Self *v9;
-  glf::Self **v10;
-  uint8_t v11;
-
-  glf::Mutex::Lock(self + 18);
-  v2 = (glf::Self **)*(self + 15);
-  v3 = 0;
-  if ( v2 != (glf::Self **)*(self + 16) )
-  {
-    while ( glf::fs2::Path::Compare((glf::fs2::Path::Self *)(v2 + 3), a2) != 0 )
-    {
-      v2 += 6;
-      if ( v2 == (glf::Self **)*(self + 16) )
-      {
-        v3 = 0;
-        goto LABEL_12;
-      }
-    }
-    v4 = (glf::Self **)*(self + 16);
-    if ( v4 != v2 + 6 )
-    {
-      v5 = -1431655765 * (((char *)v4 - (char *)(v2 + 6)) >> 3);
-      if ( v5 > 0 )
-      {
-        do
-        {
-          v6 = v2;
-          v2 += 6;
-          glf::fs2::MountPoint::opAssign(v6, v2);
-          --v5;
-        }
-        while ( v5 != 0 );
-        v4 = (glf::Self **)*(self + 16);
-      }
-    }
-    v7 = (glf::fs2::Path::Self *)(v4 - 6);
-    *(self + 16) = (pthread_mutex_t *)(v4 - 6);
-    v10 = v4;
-    glf::fs2::Path::Destroy((glf::fs2::Path::Self *)(v4 - 3));
-    if ( *(v10 - 4) != nullptr )
-      glf::intrusive_ptr_release(*(v10 - 4), v9);
-    glf::fs2::Path::Destroy(v7);
-    v3 = 1;
-  }
-LABEL_12:
-  v11 = v3;
-  glf::Mutex::Unlock(self + 18);
-  return v11;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c99490)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1466,107 +1351,7 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 unsigned int glf::fs2::SortChildren(glf::fs2::Self *self)
 {
-  char *v1;
-  size_t *v2;
-  unsigned int v3;
-  char *v4;
-  int i;
-  size_t v6;
-  size_t n;
-  size_t v8;
-  int v9;
-  int v10;
-  unsigned int result;
-  char *v12;
-  unsigned int v13;
-  char *j;
-  glf::fs2::Self *v15;
-  glf::fs2::PathInfo::Self *s2;
-  int v17;
-  char *v18;
-  char *v19;
-  int v20;
-  char *v21;
-  char *v22;
-
-  v22 = *((char **)self + 4);
-  v1 = v22;
-  v2 = *((size_t **)self + 3);
-  if ( v22 != (char *)v2 )
-  {
-    _BitScanReverse(&v3, (v22 - (char *)v2) >> 2);
-    sub_C97480(v2, v22, 2 * (31 - (v3 ^ 0x1F)));
-    if ( v22 - (char *)v2 <= 67 )
-    {
-      sub_C97330((int)(uintptr_t)(v2), v22);
-    }
-    else
-    {
-      sub_C97330((int)(uintptr_t)(v2), v2 + 16);
-      v21 = (char *)(v2 + 16);
-      if ( v22 != (char *)(v2 + 16) )
-      {
-        do
-        {
-          v18 = v21;
-          v4 = v21 - 4;
-          v20 = *(uint32_t *)v21;
-          for ( i = *(uint32_t *)v21; ; i = v20 )
-          {
-            v17 = *(uint32_t *)v4;
-            v19 = v4;
-            v6 = *(uint32_t *)(*(uint32_t *)(i + 8) - 12);
-            n = v6;
-            v8 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)v4 + 8) - 12);
-            if ( v8 <= v6 )
-              n = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)v4 + 8) - 12);
-            v9 = v6 - v8;
-            v10 = memcmp(*(const void **)(i + 8), *(const void **)(*(uint32_t *)v4 + 8), n);
-            if ( v10 != 0 )
-              v9 = v10;
-            v4 -= 4;
-            if ( v9 >= 0 )
-              break;
-            *(uint32_t *)v18 = v17;
-            v18 = v19;
-          }
-          v21 += 4;
-          *(uint32_t *)v18 = v20;
-        }
-        while ( v22 != v21 );
-      }
-    }
-    v22 = *((char **)self + 3);
-    v1 = *((char **)self + 4);
-  }
-  result = (unsigned int)(v1 - v22) >> 2;
-  if ( result != 0 )
-  {
-    v12 = v22;
-    v13 = 0;
-    for ( j = v22; ; j = v12 )
-    {
-      v15 = *(glf::fs2::Self **)&j[4 * v13];
-      if ( *(uint32_t *)v15 == 3 )
-      {
-        ++v13;
-        glf::fs2::SortChildren(v15, s2);
-        v1 = *((char **)self + 4);
-        v12 = *((char **)self + 3);
-        result = (v1 - v12) >> 2;
-        if ( v13 >= result )
-          return result;
-      }
-      else
-      {
-        ++v13;
-        result = (v1 - v12) >> 2;
-        if ( v13 >= result )
-          return result;
-      }
-    }
-  }
-  return result;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c99780)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1680,12 +1465,7 @@ uint32_t * glf::fs2::FileSystem::SetError(glf::fs2::FileSystem::Self *self, int 
 // ----------------------------------------------------------------------------
 int glf::fs2::FileSystem::Copy(glf::fs2::FileSystem::Self *self)
 {
-  const glf::ErrorCategory::Self *SystemCategory;
-  glf::Self *v3;
-
-  SystemCategory = (const glf::ErrorCategory::Self *)glf::GetSystemCategory(v3);
-  glf::fs2::FileSystem::SetError(self, 2, SystemCategory, "Copy");
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c99ae0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1694,12 +1474,7 @@ int glf::fs2::FileSystem::Copy(glf::fs2::FileSystem::Self *self)
 // ----------------------------------------------------------------------------
 int glf::fs2::FileSystem::Remove(glf::fs2::FileSystem::Self *self)
 {
-  const glf::ErrorCategory::Self *SystemCategory;
-  glf::Self *v3;
-
-  SystemCategory = (const glf::ErrorCategory::Self *)glf::GetSystemCategory(v3);
-  glf::fs2::FileSystem::SetError(self, 2, SystemCategory, "Remove");
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c99b20)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1708,12 +1483,7 @@ int glf::fs2::FileSystem::Remove(glf::fs2::FileSystem::Self *self)
 // ----------------------------------------------------------------------------
 int glf::fs2::FileSystem::Move(glf::fs2::FileSystem::Self *self)
 {
-  const glf::ErrorCategory::Self *SystemCategory;
-  glf::Self *v3;
-
-  SystemCategory = (const glf::ErrorCategory::Self *)glf::GetSystemCategory(v3);
-  glf::fs2::FileSystem::SetError(self, 2, SystemCategory, "Move");
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c99b60)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1722,12 +1492,7 @@ int glf::fs2::FileSystem::Move(glf::fs2::FileSystem::Self *self)
 // ----------------------------------------------------------------------------
 int glf::fs2::FileSystem::Mkdir(glf::fs2::FileSystem::Self *self)
 {
-  const glf::ErrorCategory::Self *SystemCategory;
-  glf::Self *v3;
-
-  SystemCategory = (const glf::ErrorCategory::Self *)glf::GetSystemCategory(v3);
-  glf::fs2::FileSystem::SetError(self, 2, SystemCategory, "Mkdir");
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c99ba0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1736,12 +1501,7 @@ int glf::fs2::FileSystem::Mkdir(glf::fs2::FileSystem::Self *self)
 // ----------------------------------------------------------------------------
 int glf::fs2::FileSystem::OpenV(glf::fs2::FileSystem::Self *a1)
 {
-  const glf::ErrorCategory::Self *SystemCategory;
-  glf::Self *v3;
-
-  SystemCategory = (const glf::ErrorCategory::Self *)glf::GetSystemCategory(v3);
-  glf::fs2::FileSystem::SetError(a1, 2, SystemCategory, "OpenV");
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c99be0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -1750,26 +1510,7 @@ int glf::fs2::FileSystem::OpenV(glf::fs2::FileSystem::Self *a1)
 // ----------------------------------------------------------------------------
 glf::fs2::FileSystem::Self * glf::fs2::FileSystem::GetStatusV(glf::fs2::FileSystem::Self *self, const glf::fs2::Path::Self *a2)
 {
-  const glf::ErrorCategory::Self *SystemCategory;
-  glf::Self *v4;
-
-  SystemCategory = (const glf::ErrorCategory::Self *)glf::GetSystemCategory(v4);
-  glf::fs2::FileSystem::SetError((glf::fs2::FileSystem::Self *)(a2), 2, SystemCategory, "GetStatusV");
-  *(uint32_t *)self = 0;
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 2) = 0xFFFF;
-  *((uint32_t *)self + 3) = -1;
-  *((uint32_t *)self + 4) = -1;
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 6) = -1;
-  *((uint32_t *)self + 7) = -1;
-  *((uint32_t *)self + 8) = -1;
-  *((uint32_t *)self + 9) = -1;
-  *((uint32_t *)self + 10) = -1;
-  *((uint32_t *)self + 11) = -1;
-  *((uint32_t *)self + 12) = -1;
-  glf::fs2::Path::Construct((glf::fs2::FileSystem::Self *)((char *)self + 52));
-  return self;
+  return (glf::fs2::FileSystem::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c99c20)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1778,13 +1519,7 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::GetStatusV(glf::fs2::FileSyst
 // ----------------------------------------------------------------------------
 uint32_t * glf::fs2::FileSystem::OpenDirV(uint32_t *a1, glf::fs2::FileSystem::Self *a2)
 {
-  const glf::ErrorCategory::Self *SystemCategory;
-  glf::Self *v4;
-
-  SystemCategory = (const glf::ErrorCategory::Self *)glf::GetSystemCategory(v4);
-  glf::fs2::FileSystem::SetError(a2, 2, SystemCategory, "OpenDirV");
-  *a1 = 0;
-  return a1;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c99cd0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2997,26 +2732,7 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::Exists(glf::fs2::FileSystem::
 // ----------------------------------------------------------------------------
 glf::fs2::FileSystem::Self * glf::fs2::MountPoint::Construct(glf::fs2::Path::Self *a1, glf::RefCounted::Self *a2, glf::fs2::FileSystem::Self **a3, glf::fs2::Path::Self *a4)
 {
-  glf::fs2::FileSystem::Self *result;
-  glf::Self *v5;
-  glf::RefCounted::Self *v6;
-
-  glf::fs2::Path::Construct(a1, a2);
-  *((uint32_t *)a1 + 2) = 0;
-  glf::fs2::Path::Construct((glf::fs2::Path::Self *)((char *)a1 + 12), a4);
-  *((uint32_t *)a1 + 5) = glf::fs2::MountPoint::NextId();
-  result = glf::fs2::FileSystem::Exists(*a3, (const glf::fs2::Path::Self *)(a2));
-  if ( (uint8_t)(uintptr_t)(result) != 0 )
-  {
-    result = *a3;
-    if ( *a3 != nullptr )
-      __sync_add_and_fetch((volatile int32_t *)result + 1, 1u);
-    v5 = *((glf::Self **)a1 + 2);
-    *((uint32_t *)a1 + 2) = (uint32_t)(uintptr_t)(result);
-    if ( v5 != nullptr )
-      return (glf::fs2::FileSystem::Self *)glf::intrusive_ptr_release(v5, v6);
-  }
-  return result;
+  return (glf::fs2::FileSystem::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_c9cae0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -3788,86 +3504,7 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::Normalized(glf::fs2::FileSyst
 // ----------------------------------------------------------------------------
 int glf::fs2::FileSystem::Mount(int a1, glf::fs2::Path::Self *a2, int *a3, glf::RefCounted::Self *a4)
 {
-  int v4;
-  int v6;
-  glf::RefCounted::Self *v7;
-  int v8;
-  int v9;
-  int v10;
-  typedef const glf::RefCounted::Self *_g4_t_v11;
-  typedef pthread_mutex_t **_g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef glf::Self *_g4_t_v14[3];
-  typedef uint8_t _g4_t_v15[24];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v11)) > _g4_s0 ? (4u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v12)) > _g4_s1 ? (28u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v13)) > _g4_s2 ? (32u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v14)) > _g4_s3 ? (40u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (52u + sizeof(_g4_t_v15)) > _g4_s4 ? (52u + sizeof(_g4_t_v15)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 32u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 40u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 52u);
-
-  v12 = (pthread_mutex_t **)(a1 + 72);
-  glf::Mutex::Lock((pthread_mutex_t **)(a1 + 72));
-  v4 = *(uint32_t *)(a1 + 60);
-  if ( v4 == *(uint32_t *)(a1 + 64) )
-  {
-LABEL_6:
-    glf::Mutex::Unlock(v12);
-    v6 = *a3;
-    v13 = *a3;
-    if ( v13 != 0 )
-      __sync_add_and_fetch((volatile int32_t *)(v6 + 4), 1u);
-    glf::fs2::MountPoint::Construct((glf::fs2::Path::Self *)v14, a4, (glf::fs2::FileSystem::Self **)&v13, a2);
-    if ( v13 != 0 )
-      glf::intrusive_ptr_release((glf::Self *)v13, v11);
-    if ( glf::fs2::MountPoint::IsValid((glf::fs2::MountPoint::Self *)v14) )
-    {
-      v7 = *(glf::RefCounted::Self **)(a1 + 64);
-      if ( v7 == *(glf::RefCounted::Self **)(a1 + 68) )
-      {
-        g4_std_compat::vector_insert_aux(
-          a1 + 60,
-          v7,
-          (glf::fs2::MountPoint::Self *)v14);
-      }
-      else
-      {
-        v8 = 0;
-        if ( v7 != nullptr )
-        {
-          glf::fs2::MountPoint::Construct(v7, (const glf::fs2::MountPoint::Self *)v14);
-          v8 = *(uint32_t *)(a1 + 64);
-        }
-        *(uint32_t *)(a1 + 64) = v8 + 24;
-      }
-    }
-    v9 = glf::fs2::MountPoint::IsValid((glf::fs2::MountPoint::Self *)v14);
-    v10 = v9;
-    glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v15);
-    if ( v14[2] != nullptr )
-      glf::intrusive_ptr_release(v14[2], v11);
-    glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v14);
-    return v10;
-  }
-  else
-  {
-    while ( glf::fs2::Path::Compare((glf::fs2::Path::Self *)(v4 + 12), a2) != 0 )
-    {
-      v4 += 24;
-      if ( v4 == *(uint32_t *)(a1 + 64) )
-        goto LABEL_6;
-    }
-    glf::Mutex::Unlock(v12);
-    return 0;
-  }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_ca06d0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -4922,7 +4559,7 @@ glf::fs2::FileSystemPosix::Self * glf::fs2::FileSystemPosix::GetStatusV(glf::fs2
   ++*((uint32_t *)v6 + 1);
   *((uint32_t *)self + 3) = buf.st_size;
   v7 = (buf.st_mode & 0xF000) == 0x4000;
-  *((uint32_t *)self + 4) = buf.st_blksize;
+  *((uint32_t *)self + 4) = (int32_t)(buf.st_size >> 32);
   *(uint32_t *)self = v7 + 2;
   if ( a2 != nullptr )
   {
@@ -5002,10 +4639,10 @@ glf::fs2::FileSystemPosix::Self * glf::fs2::FileSystemPosix::GetStatusV(glf::fs2
   if ( (st_mode & 1) == 0 )
     v29 = 0;
   *((uint32_t *)self + 8) = 0;
-  v30 =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_mtim.tv_sec), 0);
+  v30 =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_atim.tv_sec), 0);
   *((uint32_t *)self + 2) = v29 | v28;
   *(uint64_t *)((char *)self + 44) = v30;
-  v31 =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_ctim.tv_sec), 0);
+  v31 =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_mtim.tv_sec), 0);
   *((uint32_t *)self + 7) = (uint32_t)buf.st_ino;
   *(uint64_t *)((char *)self + 36) = v31;
   return self;
@@ -5305,9 +4942,7 @@ glf::fs2::SystemErrorCategoryPosix::Self * glf::fs2::SystemErrorCategoryPosix::G
 // ----------------------------------------------------------------------------
 int glf::fs2::SystemErrorCategoryPosix::GetSystemError(glf::fs2::SystemErrorCategoryPosix::Self *self, glf::Self *a2)
 {
-  int v3;
-
-  return glf::SystemFromPosix(a2, v3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_ca4c40)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -5386,15 +5021,15 @@ void glf::fs2::DirectoryPosix::FillData(glf::fs2::DirectoryPosix::Self *self)
     if ( v23 == nullptr )
     {
       strcpy((char *)self + 28, (const char *)(*((uint32_t *)self + 279) + 19));
-      st_blksize = buf.st_blksize;
+      st_blksize = (int32_t)(buf.st_size >> 32);
       v4 = *(uint8_t *)(*((uint32_t *)self + 279) + 18);
       *((uint32_t *)self + 266) = buf.st_size;
       *((uint32_t *)self + 267) = st_blksize;
       *((uint32_t *)self + 269) = 1;
-      *((uint64_t *)self + 137) =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_mtim.tv_sec), 0);
+      *((uint64_t *)self + 137) =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_atim.tv_sec), 0);
       *((uint32_t *)self + 263) = 3 - ((v4 & 4) == 0);
       v5 = 7;
-      *((uint64_t *)self + 136) =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_ctim.tv_sec), 0);
+      *((uint64_t *)self + 136) =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_mtim.tv_sec), 0);
       *((uint32_t *)self + 270) = *((uint32_t *)self + 272);
       v6 = buf.st_mode & 0x1C0;
       *((uint32_t *)self + 271) = *((uint32_t *)self + 273);
@@ -13218,13 +12853,7 @@ void glf::fs2::FileEntry::Construct(glf::fs2::FileEntry::Self *self)
 // ----------------------------------------------------------------------------
 void glf::fs2::Dir::Construct(uint32_t *a1, int a2, glf::fs2::Path::Self *a3, int a4, int a5)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_206E728);
-  a1[2] = a2;
-  a1[1] = 0;
-  glf::fs2::Path::Construct((glf::fs2::Path::Self *)(a1 + 3), a3);
-  a1[5] = a4;
-  a1[6] = a5;
-  glf::fs2::FileEntry::Construct((glf::fs2::FileEntry::Self *)(a1 + 7));
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_cca7e0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------

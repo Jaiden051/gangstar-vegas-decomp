@@ -4,6 +4,8 @@
 #include <errno.h>
 #include <sys/syscall.h>
 #include <android/log.h>
+extern "C" void g4r_c81870(void);
+extern "C" void g4r_c81950(void);
 
 // ----------------------------------------------------------------------------
 // Function: glf::ThreadMgr::GetPtrRef  (binary VA: 0xc809b0)
@@ -330,48 +332,7 @@ glf::ThreadMgr::Self ** glf::ThreadMgr::Destroy()
 // ----------------------------------------------------------------------------
 int glf::ThreadMgr::OnExitThread(glf::ThreadMgr::Self *self)
 {
-  int i;
-  void (*v2)(uint32_t);
-  glf::App::Self *Instance;
-  glf::Thread::Self **Value;
-  int v5;
-  glf::Thread::Self *v6;
-  int v7;
-  glf::App::Self *v9;
-  glf::TlsNode::Self *v10;
-
-  for ( i = 31; i != -1; --i )
-  {
-    v2 = *((void (**)(uint32_t))self + 3 * i + 81);
-    if ( v2 != nullptr )
-      v2(*((uint32_t *)self + 3 * i + 82));
-  }
-  if ( glf::App::GetInstance() != 0 )
-  {
-    Instance = (glf::App::Self *)glf::App::GetInstance();
-    glf::App::ReleaseContext(Instance);
-  }
-  glf::Thread::ReleaseSequentialThreadId();
-  Value = (glf::Thread::Self **)glf::TlsNode::GetValue((glf::TlsNode::Self *)&glf::gThisGlfThread, true);
-  v5 = *((uint32_t *)self + 78);
-  v6 = *Value;
-  if ( v5 == 0 )
-    return (int)(uintptr_t)(glf::TlsNode::DeallocNodes(v9));
-  v7 = 0;
-  if ( *((glf::Thread::Self **)self + 46) != v6 )
-  {
-    while ( ++v7 != v5 )
-    {
-      if ( *((glf::Thread::Self **)self + v7 + 46) == v6 )
-        goto LABEL_13;
-    }
-    return (int)(uintptr_t)(glf::TlsNode::DeallocNodes(v9));
-  }
-LABEL_13:
-  *((uint32_t *)self + 78) = v5 - 1;
-  *((uint32_t *)self + v7 + 46) = *((uint32_t *)self + v5 + 45);
-  glf::ThreadMgr::Remove(self, v6);
-  return (int)(uintptr_t)(glf::TlsNode::DeallocNodes(v10));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c81870)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -380,13 +341,7 @@ LABEL_13:
 // ----------------------------------------------------------------------------
 int glf::ThreadMgr::DeInit(glf::ThreadMgr::Self *self)
 {
-  int result;
-  glf::TlsNode::Self *v2;
-
-  glf::ThreadMgr::OnExitThread(self);
-  result = glf::TlsNode::DenitNodes(v2);
-  *((uint32_t *)self + 4) = 0;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c81950)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

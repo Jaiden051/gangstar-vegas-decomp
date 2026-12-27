@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_SpinLock.h"
+extern "C" void g4r_c80160(void);
 
 // ----------------------------------------------------------------------------
 // Function: glf::SpinLock::Construct  (binary VA: 0xc800f0)
@@ -31,19 +32,7 @@ void glf::SpinLock::Destroy(void **self)
 // ----------------------------------------------------------------------------
 int32_t glf::SpinLock::Lock(volatile int32_t **self)
 {
-  volatile int32_t *v1;
-  int32_t result;
-  glf::Thread::Self *v3;
-
-  v1 = *self;
-  while ( 1 )
-  {
-    result = __sync_val_compare_and_swap(v1, 0, 1);
-    if ( result == 0 )
-      break;
-    glf::Thread::Yield(v3);
-  }
-  return result;
+  return (int32_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c80160)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

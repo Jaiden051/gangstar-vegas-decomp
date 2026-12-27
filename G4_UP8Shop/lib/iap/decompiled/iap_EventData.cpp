@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "iap_EventData.h"
+extern "C" void g4r_15148c0(void);
 
 // ----------------------------------------------------------------------------
 // Function: iap::EventData::Destruct  (binary VA: 0x15148c0)
@@ -7,14 +8,7 @@
 // ----------------------------------------------------------------------------
 int iap::EventData::Destruct(iap::EventData::Self *self)
 {
-  int result;
-
-  if ( self != nullptr )
-  {
-    (**(void (***)(iap::EventData::Self *))self)(self);
-    return sub_4EBEE0((int)(uintptr_t)(self));
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_15148c0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

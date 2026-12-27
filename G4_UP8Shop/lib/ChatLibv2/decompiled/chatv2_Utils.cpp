@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "chatv2_Utils.h"
+extern "C" void g4r_1238430(void);
 
 // ----------------------------------------------------------------------------
 // Function: chatv2::Utils::Helper::GetHost  (binary VA: 0x12378b0)
@@ -239,54 +240,7 @@ chatv2::Utils::Self * chatv2::Utils::SetLogVerbosity(chatv2::Utils::Self *self)
 // ----------------------------------------------------------------------------
 char * chatv2::Utils::Log(unsigned int a1, int a2, int a3, char *a4, int a5, int a6)
 {
-  char *result;
-  int v7;
-  unsigned int v8;
-  void *v9;
-  char *v10;
-  typedef int _g4_t_v11;
-  typedef char *_g4_t_v12[3];
-  typedef int _g4_t_v13;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (1u + sizeof(_g4_t_v11)) > _g4_s0 ? (1u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v12)) > _g4_s1 ? (4u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v13)) > _g4_s2 ? (16u + sizeof(_g4_t_v13)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 1u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 4u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-
-  result = (char *)a1;
-  if ( dword_2115E20 >= a1 )
-  {
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(v12), a4, (int)(uintptr_t)(&v11));
-    v7 = sub_1938190((int)(uintptr_t)(v12), "/\\", -1, 2u);
-    if ( v7 > 0 )
-    {
-      v8 = v7 + 1;
-      if ( v8 > *((uint32_t *)v12[0] - 3) )
-        sub_1900210("basic_string::substr");
-      sub_193A6F0(&v13, v12, v8, -1);
-      g4_std::string::assign_str(v12, &v13);
-      v9 = (void *)(v13 - 12);
-      if ( (uint32_t *)(v13 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v13 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v9);
-      }
-    }
-    jcore::log::Log(a2, a3, v12[0], a5, a6);
-    result = v12[0];
-    v10 = v12[0] - 12;
-    if ( (uint32_t *)v12[0] - 3 != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)v12[0] - 1, 0xFFFFFFFF) <= 0 )
-    {
-      return (g4_std::string::Rep::M_destroy(v10), (char *)0);
-    }
-  }
-  return result;
+  return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1238430)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------

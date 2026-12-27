@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_MovieDefinitionSub.h"
+extern "C" void g4r_109da00(void);
 
 // ----------------------------------------------------------------------------
 // Function: gameswf::MovieDefinitionSub::Destroy  (binary VA: 0x109da00)
@@ -7,90 +8,7 @@
 // ----------------------------------------------------------------------------
 void gameswf::MovieDefinitionSub::Destroy(gameswf::MovieDefinitionSub::Self *self)
 {
-  int SoundHandler;
-  gameswf::Self *v2;
-  int v3;
-  int v4;
-  int i;
-  uint32_t *v6;
-  gameswf::Self *v7;
-  int v8;
-  int v9;
-  int j;
-  uint32_t *v11;
-  gameswf::Self *v12;
-  bool v13;
-  gameswf::Self *v14;
-  glf::Mutex::Self *v15;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208E7A8);
-  *((uint8_t *)self + 68) = 1;
-  SoundHandler = gameswf::getSoundHandler(v15);
-  if ( SoundHandler != 0 )
-    G4_VCALL<void>(SoundHandler, 28, *((uint32_t *)self + 7));
-  glf::Condition::Destroy((gameswf::MovieDefinitionSub::Self *)((char *)self + 64));
-  glf::Mutex::Destroy((pthread_mutex_t **)self + 15);
-  v2 = *((gameswf::Self **)self + 12);
-  if ( v2 != nullptr )
-  {
-    v3 = *((uint32_t *)v2 + 1);
-    if ( v3 >= 0 )
-    {
-      v4 = 8;
-      for ( i = 0; i <= v3; ++i )
-      {
-        v6 = (uint32_t *)((char *)v2 + v4);
-        if ( *(uint32_t *)((char *)v2 + v4) != -2 )
-        {
-          *v6 = -2;
-          v6[1] = 0;
-          v2 = *((gameswf::Self **)self + 12);
-        }
-        v4 += 16;
-      }
-    }
-    gameswf::free_internal(v2);
-    *((uint32_t *)self + 12) = 0;
-  }
-  v7 = *((gameswf::Self **)self + 11);
-  if ( v7 != nullptr )
-  {
-    v8 = *((uint32_t *)v7 + 1);
-    if ( v8 >= 0 )
-    {
-      v9 = 8;
-      for ( j = 0; j <= v8; ++j )
-      {
-        v11 = (uint32_t *)((char *)v7 + v9);
-        if ( *(uint32_t *)((char *)v7 + v9) != -2 )
-        {
-          *v11 = -2;
-          v11[1] = 0;
-          v7 = *((gameswf::Self **)self + 11);
-        }
-        v9 += 16;
-      }
-    }
-    gameswf::free_internal(v7);
-    *((uint32_t *)self + 11) = 0;
-  }
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208E728);
-  v12 = *((gameswf::Self **)self + 5);
-  if ( v12 != nullptr )
-  {
-    v13 = (*(uint16_t *)v12)-- == 1;
-    if ( v13 )
-      gameswf::free_internal(v12);
-  }
-  v14 = *((gameswf::Self **)self + 3);
-  if ( v14 != nullptr )
-  {
-    v13 = (*(uint16_t *)v14)-- == 1;
-    if ( v13 )
-      gameswf::free_internal(v14);
-  }
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208E508);
-  gameswf::RefCounted::Destroy(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_109da00)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

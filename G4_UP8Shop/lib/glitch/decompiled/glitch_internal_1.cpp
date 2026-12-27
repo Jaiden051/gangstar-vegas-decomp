@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_internal_1.h"
+extern "C" void g4r_d8ae10(void);
+extern "C" void g4r_d8b1f0(void);
+extern "C" void g4r_d8c7a0(void);
 
 
 // recovered bodies (sources/Recovered)
@@ -1790,9 +1793,7 @@ int sub_D8ADE0(int a1)
 // ----------------------------------------------------------------------------
 int sub_D8AE10(int a1, size_t a2)
 {
-  int v3;
-
-  return glitch::core::allocProcessBuffer(a2, v3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_d8ae10)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1810,26 +1811,7 @@ int sub_D8AE80(int a1)
 // ----------------------------------------------------------------------------
 int sub_D8B1F0(uint32_t *a1, int a2, int a3, int a4, uint8_t a5)
 {
-  int v5;
-  int v6;
-  void *v8;
-  void *v9;
-
-  v5 = glitch::core::allocProcessBuffer(0x18u, (int)(uintptr_t)(v8));
-  if ( v5 != -8 )
-  {
-    *(uint32_t *)(v5 + 16) = 0;
-    *(uint32_t *)(v5 + 8) = a2;
-    *(uint32_t *)(v5 + 12) = a3;
-    *(uint8_t *)(v5 + 20) = 0;
-  }
-  sub_1901920(v5, a1);
-  v6 = a1[1];
-  if ( *(uint32_t *)(v6 + 16) != 0 && *(uint8_t *)(v6 + 20) != 0 )
-    glitch::core::releaseProcessBuffer(*(glitch::core::Self **)(v6 + 16), v9);
-  *(uint32_t *)(v6 + 16) = a4;
-  *(uint8_t *)(v6 + 20) = a5;
-  return a5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_d8b1f0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -2012,57 +1994,7 @@ int sub_D8C370(int a1, int *a2, int a3, int *a4)
 // ----------------------------------------------------------------------------
 uint32_t * sub_D8C7A0(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5)
 {
-  int v5;
-  int v6;
-  uint32_t *v7;
-  int v8;
-  char *dest;
-  unsigned int v10;
-  const void *src;
-  int v12;
-  int v13;
-  int v15;
-  char v18;
-
-  v18 = 1;
-  if ( a3 == 0 && a4 != a2 + 4 )
-    v18 = *a5 < *(uint32_t *)(a4 + 16);
-  v5 = opNew(0x20u);
-  v7 = (uint32_t *)v5;
-  if ( v5 != -16 )
-  {
-    v8 = 0;
-    *(uint32_t *)(v5 + 16) = *a5;
-    dest = nullptr;
-    v10 = ((int32_t)(a5[2] - a5[1])) >> 2;
-    v7[5] = 0;
-    v7[6] = 0;
-    v7[7] = 0;
-    if ( v10 != 0 )
-    {
-      if ( v10 > 0x3FFFFFFF )
-        sub_18FFEE0(v6, 0);
-      v15 = 4 * v10;
-      dest = (char *)opNew(4 * v10);
-      v8 = v15;
-    }
-    v7[5] = (uint32_t)(uintptr_t)(dest);
-    v7[6] = (uint32_t)(uintptr_t)(dest);
-    v7[7] = (uint32_t)(uintptr_t)(&dest[v8]);
-    src = (const void *)a5[1];
-    v12 = 0;
-    v13 = ((int32_t)(a5[2] - (int)(uintptr_t)(src))) >> 2;
-    if ( v13 != 0 )
-    {
-      v12 = 4 * v13;
-      memmove(dest, src, 4 * v13);
-    }
-    v7[6] = (uint32_t)(uintptr_t)(&dest[v12]);
-  }
-  sub_1904970(v18, v7, a4, a2 + 4);
-  ++*(uint32_t *)(a2 + 20);
-  *a1 = (uint32_t)(uintptr_t)(v7);
-  return a1;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_d8c7a0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------

@@ -1445,7 +1445,33 @@ def ensure_func(ea):
         ida_funcs.remove_func_tail(f, ea)
     if not f or f.start_ea != ea:
         make_func(ea)
+    split_tail_callees(ea)
     take_chunks(ea)
+
+
+def split_tail_callees(ea):
+    """A function reached only by tail jumps ends up as chunks of its callers, which then lose
+    their args. Its stack-realigning entry (lea ecx, [esp+4]; and esp, -16) gives it away."""
+    entry = lambda a: idc.print_operand(a, 0) == "ecx" and re.match(r"and +esp", idc.GetDisasm(idc.next_head(a)))
+    for lo in sorted((a for a, _ in idautils.Chunks(ea) if a != ea or ida_funcs.get_func(a).tailqty), reverse=True):
+        if not entry(lo):
+            continue
+        end = ida_funcs.get_next_func(lo)
+        end = end.start_ea if end else ida_idaapi.BADADDR
+        hi = lo
+        # one body without gaps: IDA tracks the stack separately in every chunk
+        chunks = [ida_funcs.get_fchunk(a) for a in idautils.Heads(lo, end)]
+        for a, b in sorted({(c.start_ea, c.end_ea) for c in chunks if c and lo <= c.start_ea < end}):
+            if a != lo and entry(a):
+                break
+            hi = max(hi, b)
+            if ida_funcs.get_func(a) and ida_funcs.get_func(a).start_ea != a:
+                while ida_funcs.get_func(a) and ida_funcs.remove_func_tail(ida_funcs.get_func(a), a):
+                    pass
+        if ida_funcs.get_func(lo):
+            ida_funcs.del_func(lo)
+        ida_funcs.add_func(lo, hi)
+        ida_auto.auto_wait()
 
 
 def take_chunks(ea):

@@ -370,7 +370,7 @@ int gameswf::SceneNode::initCorners(gameswf::SceneNode::Self *self)
 }
 
 // ----------------------------------------------------------------------------
-// Function: gameswf::SceneNode::buildDlist  (binary VA: 0x10d6400)
+// Function: gameswf::SceneNode::buildDlist  (binary VA: 0x10d7870)
 // Original: gameswf::SceneNode::buildDlist
 // ----------------------------------------------------------------------------
 void gameswf::SceneNode::buildDlist(gameswf::SceneNode::Self *self, gameswf::Character::Self *a2)
@@ -428,7 +428,7 @@ int gameswf::SceneNode::getCollisionUV(int a1, float *a2, float *a3, int a4, int
 }
 
 // ----------------------------------------------------------------------------
-// Function: gameswf::SceneNode::getLocalMouse  (binary VA: 0x10d9390)
+// Function: gameswf::SceneNode::getLocalMouse  (binary VA: 0x10d9650)
 // Original: gameswf::SceneNode::getLocalMouse
 // ----------------------------------------------------------------------------
 float * gameswf::SceneNode::getLocalMouse(gameswf::SceneNode::Self *self, gameswf::Character::Self *a2, float *a3, float *a4)

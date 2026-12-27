@@ -759,7 +759,7 @@ int sub_15DEA40(double *a1, double *a2, double *a3, double *a4, double *a5, doub
 // ----------------------------------------------------------------------------
 uint64_t hkInt128Vector4::setMul_3_7b7700(int a1, hkSimdInt<128> *a2, int *a3)
 {
-  return (uint64_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_15dff10)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
+  return (uint64_t)reinterpret_cast<uint64_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_15dff10)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -768,7 +768,7 @@ uint64_t hkInt128Vector4::setMul_3_7b7700(int a1, hkSimdInt<128> *a2, int *a3)
 // ----------------------------------------------------------------------------
 uint64_t hkInt128Vector4::subMul_3_971188(int a1, hkSimdInt<128> *a2, int64_t *a3)
 {
-  return (uint64_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_15e4120)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
+  return (uint64_t)reinterpret_cast<uint64_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_15e4120)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

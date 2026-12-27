@@ -102,10 +102,10 @@ int glf::fs::DirHandle::Filter(glf::Self **self)
     v7 = strlen(v3);
     g4_std_compat::string_assign((int)(uintptr_t)(v1), v3, v7);
     st_size = buf.st_size;
-    *(uint64_t *)((char *)v1 + 20) =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_ctim.tv_sec), 0);
+    *(uint64_t *)((char *)v1 + 20) =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_mtim.tv_sec), 0);
     *((uint32_t *)v1 + 10) = st_size;
     v9 = *(glf::Self **)v1;
-    *(uint64_t *)((char *)v1 + 28) =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_mtim.tv_sec), 0);
+    *(uint64_t *)((char *)v1 + 28) =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_atim.tv_sec), 0);
     if ( (uint8_t)glf::IsValidDir(v9) != 0 )
     {
 LABEL_7:
@@ -206,9 +206,9 @@ int glf::fs::DirHandle::FindNext(glf::fs::DirHandle::Self *self)
     v7 = strlen(v3);
     g4_std_compat::string_assign((int)(uintptr_t)(v1), v3, v7);
     st_size = buf.st_size;
-    *(uint64_t *)((char *)v1 + 20) =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_ctim.tv_sec), 0);
+    *(uint64_t *)((char *)v1 + 20) =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_mtim.tv_sec), 0);
     *((uint32_t *)v1 + 10) = st_size;
-    *(uint64_t *)((char *)v1 + 28) =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_mtim.tv_sec), 0);
+    *(uint64_t *)((char *)v1 + 28) =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_atim.tv_sec), 0);
     if ( (uint8_t)glf::fs::DirHandle::Filter((glf::Self **)v1) != 0 )
       return 1;
   }
@@ -478,9 +478,9 @@ int glf::fs::DirHandle::FindFirst(int a1, char *a2, char *a3)
       v13 = strlen(v22);
       g4_std_compat::string_assign(v3, v22, v13);
       st_size = buf.st_size;
-      *(uint64_t *)(v3 + 20) =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_ctim.tv_sec), 0);
+      *(uint64_t *)(v3 + 20) =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_mtim.tv_sec), 0);
       *(uint32_t *)(v3 + 40) = st_size;
-      *(uint64_t *)(v3 + 28) =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_mtim.tv_sec), 0);
+      *(uint64_t *)(v3 + 28) =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_atim.tv_sec), 0);
       v9 = glf::fs::DirHandle::Filter((glf::Self **)v3);
     }
   }
@@ -672,9 +672,9 @@ int glf::fs::DirHandle::FindFirst(int a1, int a2, char *a3, char *a4)
       v16 = strlen(v23);
       g4_std_compat::string_assign(v4, v23, v16);
       st_size = buf.st_size;
-      *(uint64_t *)(v4 + 20) =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_ctim.tv_sec), 0);
+      *(uint64_t *)(v4 + 20) =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_mtim.tv_sec), 0);
       *(uint32_t *)(v4 + 40) = st_size;
-      *(uint64_t *)(v4 + 28) =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_mtim.tv_sec), 0);
+      *(uint64_t *)(v4 + 28) =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(buf.st_atim.tv_sec), 0);
       result = glf::fs::DirHandle::Filter((glf::Self **)v4);
     }
   }

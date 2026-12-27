@@ -22,7 +22,7 @@ window.STATUS = {
   // One-line headline shown in the big Metro tile at the top.
   headline: {
     phase: "Phase 3: On-device bring-up (3D gameplay & audio)",
-    summary: "About 11,800 functions have been regenerated from the x86 binary in bulk, including nearly all of Havok. The main menu is complete and the 3D scene is drawn after New Game. The Mission 1 intro plays inside the car and now continues into the next shot, about two minutes in. The physics crash is fixed; the next crashes come from virtual calls that lost an argument in older regenerated code."
+    summary: "About 13,750 functions have been regenerated from the x86 binary in bulk, including Havok physics, serialization and zlib. The main menu is complete and the Mission 1 intro now runs past three minutes without physics crashes; the next crash is a Glotv3 background tracking thread abort."
   },
 
   // Quick-fact Metro tiles under the headline.
@@ -68,10 +68,9 @@ window.STATUS = {
 
   // Current blockers holding back the next milestone.
   blockers: [
-    "The level crashes about two minutes after New Game, in calls that lost an argument when they were regenerated.",
-    "A noise-filled quad covers the top right corner of the level.",
+    "After ~3 minutes of the Mission 1 intro, the Glotv3 background thread aborts in EventOfError::s_OfType (and uses a full CPU core retrying failed log writes).",
+    "A noise-filled quad covers the top right corner of the car scene, and cutscene transitions flash full-screen noise.",
     "The New Game preview video in the main menu is blocky and has wrong colours in places.",
-    "The Glotv3 analytics thread uses a full CPU core retrying a failed log write.",
     "Jason Malone spawns in A-pose and immediate ground mesh under player is missing/flat.",
     "After ~10s of Mission 1 gameplay, left/bottom-right quads show tiled HUD/FBO artifacts.",
     "Intermittent sub_867A90 (pass 4) CMaterial::Destroy crash (fault addr 0x20011) on a corrupted render-queue entry."
@@ -79,6 +78,7 @@ window.STATUS = {
 
   // Newest entries first.
   log: [
+    { date: "2026-12-27", text: "Mission 1 intro now runs over three minutes on device with zero Havok physics crashes. Regenerated Havok serialization and zlib (batch HZ, ~750 functions), fixed hkVariantDataUtil::setInt motion-type truncation, fixed 16 truncated 64-bit return forwarders and 125 wrong-overload calls, fixed hkpContinuousSimulation::removeToiEventsOfEntities, guarded tools/recover against emitting broken variadic (...) functions (fixing hkString::snprintf, hkString::sprintf, gaia::Console::Print, and gameswf::logError), and fixed 64-bit uint64_t UID returns in hkVersionPatchManager::UidFromClassVersion::get and getUid across all 11 callers." },
     { date: "2026-12-27", text: "The physics crash in the Mission 1 intro is fixed, and the intro now continues past the car interior into the next shot. A Havok size function was typed as returning one byte, so a 512-byte contact block was allocated as 64 bytes and overwrote its neighbours; 71 functions had the same fault. Around 4,200 Havok functions are now regenerated. Calls that silently lost arguments were also scanned for and fixed: virtual calls through a saved pointer, calls to templated Havok helpers, and floats widened to double." },
     { date: "2026-12-27", text: "The Mission 1 intro now shows the driver posed at the wheel, the car interior and the Strip. Two differences between x86 and ARM were behind the memory corruption and hangs: x86 takes shift counts modulo 32 while ARM gives 0 for larger ones, so allocator bitmaps lost every slot after the 31st; and call results stored only in the low byte of a variable that was then read whole. Both are fixed across the whole tree (about 5,600 shifts and 800 calls) and in the generator. 84 scene batching functions were regenerated too." },
     { date: "2026-12-27", text: "The 3D scene is drawn again after New Game: the car with its headlights, traffic and pedestrians. The camera had a field of view of zero, because virtual calls that return a float were typed as returning nothing and their result was lost. The generator now types these calls correctly, and 254 functions with the same fault were regenerated (camera, vehicles, HUD, animation, Havok). The level now crashes a few seconds in, on corrupted memory in scene batching." },

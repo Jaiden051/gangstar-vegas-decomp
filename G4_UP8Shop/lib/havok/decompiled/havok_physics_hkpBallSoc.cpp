@@ -173,7 +173,7 @@ int hkpBallSocketChainData::useStabilizedCode(hkpBallSocketChainData::Self *self
 }
 
 // ----------------------------------------------------------------------------
-// Function: hkpBallSocketChainData::buildJacobian  (binary VA: 0x1770b70)
+// Function: hkpBallSocketChainData::buildJacobian  (binary VA: 0x1771840)
 // Original: hkpBallSocketChainData::buildJacobian
 // ----------------------------------------------------------------------------
 int hkpBallSocketChainData::buildJacobian(int a1, int a2, int a3)

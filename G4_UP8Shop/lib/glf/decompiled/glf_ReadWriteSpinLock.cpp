@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_ReadWriteSpinLock.h"
+extern "C" void g4r_c7fd70(void);
+extern "C" void g4r_c7fdc0(void);
 
 // ============================================================================
 // G4_UP8Shop/lib/glf/decompiled/glf_ReadWriteSpinLock.cpp
@@ -56,18 +58,7 @@ LABEL_3:
 // ----------------------------------------------------------------------------
 int glf::ReadWriteSpinLock::hasReadLock(glf::ReadWriteSpinLock::Self *self)
 {
-  int SequentialThreadId;
-  int v2;
-  glf::Thread::Self *v4;
-
-  SequentialThreadId = glf::Thread::GetSequentialThreadId(v4);
-  v2 = 1;
-  if ( *((uint8_t *)self + SequentialThreadId) == 0 )
-  {
-    v2 = *((uint32_t *)self + 16);
-    LOBYTE(v2) = v2 == SequentialThreadId;
-  }
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c7fd70)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -76,9 +67,7 @@ int glf::ReadWriteSpinLock::hasReadLock(glf::ReadWriteSpinLock::Self *self)
 // ----------------------------------------------------------------------------
 bool glf::ReadWriteSpinLock::hasWriteLock(glf::ReadWriteSpinLock::Self *self)
 {
-  glf::Thread::Self *v2;
-
-  return *((uint32_t *)self + 16) == glf::Thread::GetSequentialThreadId(v2);
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c7fdc0)((uint32_t)(uintptr_t)self);
 }
 
 // Elapsed time is compared unsigned, so a timeout of 0xffffffff waits forever.

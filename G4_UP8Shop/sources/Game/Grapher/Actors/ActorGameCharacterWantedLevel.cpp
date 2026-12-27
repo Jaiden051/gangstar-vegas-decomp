@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterWantedLevel.h"
+extern "C" void g4r_846140(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterWantedLevel::CreateInstance  (binary VA: 0x0)
@@ -117,122 +118,7 @@ int sub_83AE90(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_846140(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
 {
-  grapher::ActorContext::Self *a1 = nullptr;
-  grapher::ActorVariable::Self *v4;
-  grapher::ActorContext::Self *v5;
-  int *v6;
-  int *v8;
-  int v9;
-  grapher::ActorVariable::Self *v10;
-  int *v11;
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorContext::Self *v13;
-  grapher::ActorContext::Self *v14;
-  int v15;
-  grapher::ActorContext::Self *obj;
-  int v17;
-  int v18;
-  int *v19;
-  grapher::ActorContext::Self *v20;
-  g4_cxa_guard_t *v21;
-  g4_cxa_guard_t *v22;
-  g4_cxa_guard_t *v23;
-  g4_cxa_guard_t *v24;
-  g4_cxa_guard_t *v25;
-  int v26;
-  int v27;
-  int v28;
-
-  switch ( a3 )
-  {
-    case 1:
-      if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
-      {
-        v19 = (int *)(&dword_20D3BC0);
-        sub_971D40(&dword_20D3BC0);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-        __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
-      }
-      v11 = nullptr;
-      if ( byte_20D3BC4 == 0 )
-        v11 = (int *)(&dword_20D3BC0);
-      v23 = (g4_cxa_guard_t *)sub_971F30(v11);
-      Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a2, 0);
-      v13 = sub_837200((int)(uintptr_t)(a2), Variable, a4, v17, v18, (int)(uintptr_t)(v19), (int)(uintptr_t)(v23), (int)(uintptr_t)(v25), v26, v27, v28, a1);
-      v14 = (grapher::ActorContext::Self *)((char *)v24 + (uint32_t)(uintptr_t)(v13));
-      if ( byte_20D3BA0 == 0 )
-      {
-        v20 = (grapher::ActorContext::Self *)((char *)v24 + (uint32_t)(uintptr_t)(v13));
-        v15 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0);
-        v14 = v20;
-        if ( v15 != 0 )
-        {
-          sub_971D40(&dword_20D3BC0);
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-          __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
-          v14 = v20;
-        }
-      }
-      v6 = nullptr;
-      obj = v14;
-      if ( byte_20D3BC4 == 0 )
-        v6 = (int *)(&dword_20D3BC0);
-      goto LABEL_7;
-    case 2:
-      if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
-      {
-        v19 = (int *)(&dword_20D3BC0);
-        sub_971D40(&dword_20D3BC0);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-        __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
-      }
-      v8 = nullptr;
-      if ( byte_20D3BC4 == 0 )
-        v8 = (int *)(&dword_20D3BC0);
-      v9 = sub_971F30(v8);
-      v10 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a2, 0);
-      v5 = (grapher::ActorContext::Self *)(v9
-                                   - (uint32_t)(uintptr_t)sub_837200(
-                                               (int)(uintptr_t)(a2),
-                                               v10,
-                                               a4,
-                                               v17,
-                                               v18,
-                                               (int)(uintptr_t)(v19),
-                                               (int)(uintptr_t)(&dword_20D3BC0),
-                                               (int)(uintptr_t)(v25),
-                                               v26,
-                                               v27,
-                                               v28,
-                                               a1));
-      if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
-      {
-        sub_971D40(v22);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-        __cxa_atexit((void (*)(void *))sub_964D30, v22, &unk_20D1280);
-      }
-      goto LABEL_5;
-    case 0:
-      v4 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a2, 0);
-      v5 = sub_837200((int)(uintptr_t)(a2), v4, a4, v17, v18, (int)(uintptr_t)(v19), (int)(uintptr_t)(v21), (int)(uintptr_t)(v25), v26, v27, v28, a1);
-      if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
-      {
-        sub_971D40(&dword_20D3BC0);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-        __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
-      }
-LABEL_5:
-      v6 = nullptr;
-      obj = v5;
-      if ( byte_20D3BC4 == 0 )
-        v6 = (int *)(&dword_20D3BC0);
-LABEL_7:
-      sub_972630(v6, obj);
-      break;
-    default:
-      break;
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a2, 3, a4));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_846140)((uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 

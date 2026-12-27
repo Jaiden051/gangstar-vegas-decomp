@@ -240,6 +240,12 @@ def clean_code(t, types, enums, protect):
     t = re.sub(cp + r" \+ " + cp + " - " + cp, r"\1 + (\2 - \3)", t)
     # *(_OWORD *)p = 0;  (_OWORD is a struct in C)
     t = re.sub(r"(?m)^(\s*)(\*\(\(?(?:_OWORD|__m128[di]?) \*\)[^;=\n]+?) = 0;", r"\1__builtin_memset(&(\2), 0, 16);", t)
+    # fprem loops on an FPU flag Hex-Rays leaves undefined; fmod needs one pass
+    t = re.sub(r"(?m)^(.*\b__FPREM__\(.*;\n\s*while) \( \w+ != 0 \);", r"\1 ( 0 );", t)
+    # x86 marks a virtual pointer to member by bit 0, which Thumb code addresses have too
+    t = re.sub(r"\bif \( \([^\n]* & 1\) != 0 \)(\n\s*(v\d+) = \*\([^;]*- 1\);)", r"if ( G4R_PMF_IS_VIRTUAL(\2) )\1", t)
+    # a float passed as a wrongly typed pointer
+    t = re.sub(r"\bCOERCE_HKP\w+_\(", "(int32_t *)COERCE_INT(", t)
     t = re.sub(r"\bfor \( (\*\(_OWORD \*\)\w+) = 0;", r"for ( __builtin_memset(&(\1), 0, 16);", t)
     return t
 
@@ -609,6 +615,13 @@ def main():
     if len(sys.argv) > 5:  # file with VAs whose output does not compile
         skip = {int(x, 16) for x in open(sys.argv[5]).read().split()}
         d["funcs"] = [f for f in d["funcs"] if f["ea"] not in skip]
+    # Never emit variadic functions that take &varargs / va_start: fixed-arity
+    # recovered C cannot emulate x86 stack varargs on ARM32.
+    def _is_broken_vararg(f):
+        decl = f.get("sig", {}).get("decl", "")
+        text = "\n".join(f.get("text", [])) if isinstance(f.get("text"), list) else str(f.get("text", ""))
+        return "..." in decl and ("&__varargs" in text or "va_start" in text or (f.get("name", "").startswith("_Z") and f.get("name", "").endswith("z")))
+    d["funcs"] = [f for f in d["funcs"] if not _is_broken_vararg(f)]
     types = d.get("types", {})
     UDT_SIZES.update(d.get("udt_sizes", {}))
     enums = d.get("enums", {})

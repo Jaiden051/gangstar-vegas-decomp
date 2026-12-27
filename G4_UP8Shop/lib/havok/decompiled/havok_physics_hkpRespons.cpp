@@ -365,7 +365,7 @@ int hkpResponseModifier::setImpulseScalingForContact(__m128i a1, hkpResponseModi
 }
 
 // ----------------------------------------------------------------------------
-// Function: hkpResponseModifier::clearSurfaceVelocity  (binary VA: 0x1784d30)
+// Function: hkpResponseModifier::clearSurfaceVelocity  (binary VA: 0x1784f00)
 // Original: hkpResponseModifier::clearSurfaceVelocity
 // ----------------------------------------------------------------------------
 int hkpResponseModifier::clearSurfaceVelocity(__m128i a1, hkpResponseModifier::Self *self, hkpDynamicsContactMgr::Self *a3)

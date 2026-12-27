@@ -1,5 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_io2.h"
+extern "C" void g4r_cbf900(void);
+extern "C" void g4r_cc0b70(void);
+extern "C" void g4r_ccda90(void);
+extern "C" void g4r_ccdac0(void);
+extern "C" void g4r_ccdaf0(void);
 
 // recovered bodies (sources/Recovered)
 
@@ -315,22 +320,7 @@ void glf::io2::FileDevice::Destroy_eacbf8c0(void **self)
 // ----------------------------------------------------------------------------
 glf::io2::FileDevice::Self * glf::io2::FileDevice::Construct(glf::io2::FileDevice::Self *self)
 {
-  glf::Self *v2;
-
-  *((uint32_t *)self + 1) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_206D388);
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)(glf::GetSystemCategory(v2));
-  *((uint32_t *)self + 4) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_206E4E8);
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 6) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)self + 28) = 0;
-  *((uint32_t *)self + 8) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 9) = 0;
-  *((uint32_t *)self + 10) = 0;
-  *((uint32_t *)self + 11) = 0;
-  return (glf::io2::FileDevice::Self *)&dword_213B814;
+  return (glf::io2::FileDevice::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_cbf900)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1141,30 +1131,7 @@ void glf::io2::FilePosix::ReopenClosedTemporarily(glf::io2::FilePosix::Self *sel
 // ----------------------------------------------------------------------------
 int glf::io2::FilePosix::Open(glf::io2::File::Self *a1, char *s, int a3)
 {
-  int v3;
-  int v5;
-  int v6;
-  size_t v7;
-
-  v3 = 0;
-  if ( G4_VCALL<uint8_t>(a1, 84) == 0 )
-  {
-    glf::io2::File::RegisterFile(a1);
-    v6 = glf::io2::FilePosix::OpenFileDesc(v5, s, a3);
-    *((uint32_t *)a1 + 16) = v6;
-    if ( v6 == -1 )
-    {
-      glf::io2::File::UnregisterFile(a1);
-    }
-    else
-    {
-      v3 = 1;
-      *((uint32_t *)a1 + 2) = a3;
-      v7 = strlen(s);
-      g4_std_compat::string_assign((int)(uintptr_t)(a1) + 24, s, v7);
-    }
-  }
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_cc0b70)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)s, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1267,11 +1234,7 @@ int glf::io2::File::Construct(glf::io2::FileDevice::Self *a1, int *a2)
 // ----------------------------------------------------------------------------
 int glf::io2::File::RegisterFile(glf::io2::File::Self *self)
 {
-  glf::io2::FileMgr::Self *v1;
-  glf::io2::FileMgr::Self *v3;
-
-  v1 = (glf::io2::FileMgr::Self *)glf::io2::FileMgr::Get(v3);
-  return glf::io2::FileMgr::RegisterFile(v1, self);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_ccda90)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1280,11 +1243,7 @@ int glf::io2::File::RegisterFile(glf::io2::File::Self *self)
 // ----------------------------------------------------------------------------
 int glf::io2::File::UnregisterFile(glf::io2::File::Self *self)
 {
-  glf::io2::FileMgr::Self *v1;
-  glf::io2::FileMgr::Self *v3;
-
-  v1 = (glf::io2::FileMgr::Self *)glf::io2::FileMgr::Get(v3);
-  return glf::io2::FileMgr::UnregisterFile(v1, self);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_ccdac0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1293,11 +1252,7 @@ int glf::io2::File::UnregisterFile(glf::io2::File::Self *self)
 // ----------------------------------------------------------------------------
 int glf::io2::File::Awaken(glf::io2::File::Self *self)
 {
-  glf::io2::FileMgr::Self *v1;
-  glf::io2::FileMgr::Self *v3;
-
-  v1 = (glf::io2::FileMgr::Self *)glf::io2::FileMgr::Get(v3);
-  return glf::io2::FileMgr::Awaken(v1, self);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_ccdaf0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

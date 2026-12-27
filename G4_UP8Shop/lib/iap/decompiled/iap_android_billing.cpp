@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "iap_android_billing.h"
+extern "C" void g4r_152d520(void);
 
 // ----------------------------------------------------------------------------
 // Function: iap::android_billing::TransactionInfo::Destroy  (binary VA: 0x152ba50)
@@ -472,13 +473,7 @@ int iap::android_billing::TransactionInfo::read(int a1, iap::android_billing::Tr
 // ----------------------------------------------------------------------------
 int iap::android_billing::TransactionInfo::write(iap::android_billing::TransactionInfo::Self *self, glwebtools::JsonWriter::Self *a2)
 {
-  int v2;
-  iap::TransactionInfo::Self *v4;
-
-  v2 = iap::TransactionInfo::write(self, a2);
-  if ( v2 == 0 )
-    sub_152C7B0((int)(uintptr_t)(self), a2, (int)(uintptr_t)(v4));
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_152d520)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 

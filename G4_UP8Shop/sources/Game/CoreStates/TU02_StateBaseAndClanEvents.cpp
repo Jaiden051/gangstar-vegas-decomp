@@ -1,5 +1,56 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU02_StateBaseAndClanEvents.h"
+extern "C" void g4r_56bd80(void);
+extern "C" void g4r_57ada0(void);
+extern "C" void g4r_57b0a0(void);
+extern "C" void g4r_580bc0(void);
+extern "C" void g4r_580eb0(void);
+extern "C" void g4r_5a4cd0(void);
+extern "C" void g4r_554690(void);
+extern "C" void g4r_5549b0(void);
+extern "C" void g4r_558ed0(void);
+extern "C" void g4r_55bc10(void);
+extern "C" void g4r_55bf80(void);
+extern "C" void g4r_55d250(void);
+extern "C" void g4r_55e4e0(void);
+extern "C" void g4r_55ec50(void);
+extern "C" void g4r_55eca0(void);
+extern "C" void g4r_55ee20(void);
+extern "C" void g4r_55ee50(void);
+extern "C" void g4r_55ee80(void);
+extern "C" void g4r_55ef20(void);
+extern "C" void g4r_55f220(void);
+extern "C" void g4r_55fb80(void);
+extern "C" void g4r_5619e0(void);
+extern "C" void g4r_564900(void);
+extern "C" void g4r_569bd0(void);
+extern "C" void g4r_56b800(void);
+extern "C" void g4r_574b60(void);
+extern "C" void g4r_57abc0(void);
+extern "C" void g4r_57aca0(void);
+extern "C" void g4r_580470(void);
+extern "C" void g4r_580730(void);
+extern "C" void g4r_580830(void);
+extern "C" void g4r_580920(void);
+extern "C" void g4r_580a10(void);
+extern "C" void g4r_580ad0(void);
+extern "C" void g4r_5810d0(void);
+extern "C" void g4r_581430(void);
+extern "C" void g4r_5816d0(void);
+extern "C" void g4r_581950(void);
+extern "C" void g4r_581a90(void);
+extern "C" void g4r_5822c0(void);
+extern "C" void g4r_583140(void);
+extern "C" void g4r_583500(void);
+extern "C" void g4r_583ea0(void);
+extern "C" void g4r_5840f0(void);
+extern "C" void g4r_584e10(void);
+extern "C" void g4r_58b4c0(void);
+extern "C" void g4r_591f60(void);
+extern "C" void g4r_59ce50(void);
+extern "C" void g4r_5a18e0(void);
+extern "C" void g4r_5a4140(void);
+extern "C" void g4r_5a5890(void);
 extern "C" void g4r_571130(void);
 
 // recovered bodies (sources/Recovered)
@@ -4687,24 +4738,7 @@ int sub_554660(int a1)
 // ----------------------------------------------------------------------------
 int sub_554690(int a1)
 {
-  oi::OfflineStore::Self *Instance;
-  int result;
-  char *v3;
-  oi::OfflineStore::Self *v4;
-  char *EndDate;
-  oi::OfflineStore::Self *v6;
-  oi::OfflineStore::Self *v7;
-
-  Instance = (oi::OfflineStore::Self *)oi::OfflineStore::GetInstance(v6);
-  result = oi::OfflineStore::IsInitialized(Instance);
-  if ( (uint8_t)result != 0 )
-  {
-    v3 = *(char **)(a1 + 332);
-    v4 = (oi::OfflineStore::Self *)oi::OfflineStore::GetInstance(v7);
-    EndDate = (char *)oi::OfflineStore::GetEndDate(v4);
-    return sub_A45F50(a1 + 256, EndDate, v3);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_554690)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -4828,93 +4862,7 @@ int sub_554940(int a1)
 // ----------------------------------------------------------------------------
 int sub_5549B0(int a1, int a2)
 {
-  Json::Value::Self *v3;
-  const Json::Value::Self *v4;
-  unsigned int v5;
-  const Json::Value::Self *v6;
-  Json::Value::Self *v7;
-  int v8;
-  int *v9;
-  typedef char *_g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef uint8_t _g4_t_v12[4];
-  typedef uint8_t _g4_t_v13[16];
-  typedef uint8_t _g4_t_v14[16];
-  typedef uint8_t _g4_t_v15[16];
-  typedef uint8_t _g4_t_v16[140];
-  enum : size_t {
-    _g4_s0 = 288u,
-    _g4_s1 = (4u + sizeof(_g4_t_v10)) > _g4_s0 ? (4u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v12)) > _g4_s2 ? (28u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v13)) > _g4_s3 ? (32u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v14)) > _g4_s4 ? (48u + sizeof(_g4_t_v14)) : _g4_s4,
-    _g4_s6 = (64u + sizeof(_g4_t_v15)) > _g4_s5 ? (64u + sizeof(_g4_t_v15)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v16)) > _g4_s6 ? (80u + sizeof(_g4_t_v16)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 32u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 48u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 64u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 80u);
-
-  Json::Reader::Construct((Json::Reader::Self *)v16);
-  Json::Value::Construct(v13, 0);
-  v11 = -1;
-  if ( (uint8_t)Json::Reader::parse((Json::Reader::Self *)v16, a2, (Json::Value::Self *)v13, 0) != 0 )
-  {
-    if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v13, "items") != 0
-      && (v3 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v13, (char *)("items")),
-          (uint8_t)Json::Value::isArray(v3) != 0) )
-    {
-      v4 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v13, (char *)("items"));
-      v5 = 0;
-      Json::Value::Construct((Json::Value::Self *)v14, v4);
-      v11 = 0;
-      while ( v5 < Json::Value::size((Json::Value::Self *)v14) )
-      {
-        v6 = (const Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v14, v5);
-        Json::Value::Construct((Json::Value::Self *)v15, v6);
-        if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v15, "type") != 0
-          && (uint8_t)Json::Value::isMember((Json::Value::Self *)v15, "amount") != 0 )
-        {
-
-          Json::Value::asString((Json::Value::Self *)v12, (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v15, (char *)("type"))));
-          v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v15, (char *)("amount"));
-          v10 = (char *)Json::Value::asInt(v7);
-          if ( g4_std_compat::string_find(v12, dword_20D4064, 0, *(uint32_t *)(dword_20D4064 - 12)) != -1 && sub_8F0680(v8) != 0 )
-          {
-            if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
-            {
-              sub_5B54D0(&dword_20D34C0);
-              _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
-              __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
-            }
-            v9 = nullptr;
-            if ( byte_20D34C4 == 0 )
-              v9 = (int *)(&dword_20D34C0);
-            sub_5B80A0(v9, 2, v10);
-            ++v11;
-          }
-          g4_std::string::Destroy(v12);
-        }
-        ++v5;
-        Json::Value::Destroy((Json::Value::Self *)v15);
-      }
-      Json::Value::Destroy((Json::Value::Self *)v14);
-    }
-    else
-    {
-      v11 = -1;
-    }
-  }
-  *(uint8_t *)(a1 + 20) = 0;
-  Json::Value::Destroy((Json::Value::Self *)v13);
-  sub_545800((int)(uintptr_t)(v16));
-  return v11;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_5549b0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -8029,15 +7977,7 @@ char sub_558D50(int a1, unsigned int a2)
 // ----------------------------------------------------------------------------
 void sub_558ED0(int a1)
 {
-  int Instance;
-  gaia::Gaia::Self *v2;
-
-  if ( *(uint8_t *)(a1 + 228) == 0 )
-  {
-    Instance = gaia::Gaia::GetInstance(v2);
-    if ( Instance != 0 )
-      gaia::Gaia::GetServiceUrl(Instance, "game_portal", a1 + 224, 1, (int)(uintptr_t)(sub_565410), a1);
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_558ed0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -9816,22 +9756,7 @@ int sub_55BB10(int a1, char *a2)
 // ----------------------------------------------------------------------------
 int sub_55BC10(int a1)
 {
-  gaia::CrmManager::Self *Instance;
-  Json::Value::Self *GameSpecificValues;
-  char isNull;
-  int v4;
-  Json::Value::Self *v6;
-
-  Instance = (gaia::CrmManager::Self *)gaia::CrmManager::GetInstance(v6);
-  GameSpecificValues = (Json::Value::Self *)gaia::CrmManager::GetGameSpecificValues(Instance);
-  isNull = Json::Value::isNull(GameSpecificValues);
-  v4 = 1;
-  if ( isNull != 0 )
-  {
-    v4 = 0;
-    *(uint8_t *)(a1 + 202) = 1;
-  }
-  return v4;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_55bc10)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -10016,102 +9941,7 @@ LABEL_4:
 // ----------------------------------------------------------------------------
 void sub_55BF80(uint32_t *a1, int a2)
 {
-  int *v2;
-  int *v3;
-  char *v4;
-  int *v5;
-  int v6;
-  int *v7;
-  int *v8;
-  int v9;
-  int *v10;
-  int v11;
-  typedef void *_g4_t_v12;
-  typedef char *_g4_t_v13;
-  typedef g4_cxa_guard_t *_g4_t_v14;
-  typedef uint8_t _g4_t_v15[24];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v12)) > _g4_s0 ? (4u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v13)) > _g4_s1 ? (4u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v14)) > _g4_s2 ? (8u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v15)) > _g4_s3 ? (20u + sizeof(_g4_t_v15)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 4u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 20u);
-
-  if ( a2 == 1 )
-  {
-    if ( byte_20D4250 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4250) != 0 )
-    {
-      sub_787570(&dword_20D4260);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4250);
-      __cxa_atexit((void (*)(void *))sub_77D570, &dword_20D4260, &unk_20D1280);
-    }
-    v2 = nullptr;
-    if ( byte_20D4264 == 0 )
-      v2 = (int *)(&dword_20D4260);
-    v14 = (g4_cxa_guard_t *)sub_7A5EA0(v2);
-    if ( byte_20D4250 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4250) != 0 )
-    {
-      sub_787570(&dword_20D4260);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4250);
-      __cxa_atexit((void (*)(void *))sub_77D570, &dword_20D4260, &unk_20D1280);
-    }
-    v3 = nullptr;
-    if ( byte_20D4264 == 0 )
-      v3 = (int *)(&dword_20D4260);
-    v4 = (char *)v14 - sub_786E60(v3);
-    if ( byte_20D4250 == 0 )
-    {
-      v13 = v4;
-      v11 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4250);
-      v4 = v13;
-      if ( v11 != 0 )
-      {
-        sub_787570(&dword_20D4260);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4250);
-        __cxa_atexit((void (*)(void *))sub_77D570, &dword_20D4260, &unk_20D1280);
-        v4 = v13;
-      }
-    }
-    v5 = nullptr;
-    if ( byte_20D4264 == 0 )
-      v5 = (int *)(&dword_20D4260);
-    sub_7A5E40(v5, v4);
-    v7 = (int *)a1[3];
-    v8 = (int *)a1[4];
-    if ( v7 != v8 )
-    {
-      while ( 1 )
-      {
-        v9 = *v7;
-        if ( *(uint8_t *)(*v7 + 217) != 0 )
-          break;
-        if ( v8 == ++v7 )
-          goto LABEL_20;
-      }
-      if ( byte_20D4250 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4250) != 0 )
-      {
-        sub_787570(&dword_20D4260);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4250);
-        __cxa_atexit((void (*)(void *))sub_77D570, &dword_20D4260, &unk_20D1280);
-      }
-      v10 = nullptr;
-      if ( byte_20D4264 == 0 )
-        v10 = (int *)(&dword_20D4260);
-      *(uint32_t *)(v9 + 220) += sub_786E60(v10);
-    }
-LABEL_20:
-    v12 = (void *)sub_6E54F0(v6, v8);
-    sub_6E54B0(v15);
-    sub_6F5DF0(v15, v12);
-    sub_6D4B90(v15);
-  }
-  a1[22] = a2;
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_55bf80)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -10633,38 +10463,7 @@ int sub_55D180(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_55D250(int a1)
 {
-  int result;
-  gaia::CrmManager::Self *Instance;
-  Json::Value::Self *GameSpecificValues;
-  int *v4;
-  int *v5;
-  int v6;
-  Json::Value::Self *v7;
-
-  result = a1;
-  if ( *(uint8_t *)(a1 + 202) != 0 )
-  {
-    Instance = (gaia::CrmManager::Self *)gaia::CrmManager::GetInstance(v7);
-    GameSpecificValues = (Json::Value::Self *)gaia::CrmManager::GetGameSpecificValues(Instance);
-    result = Json::Value::isNull(GameSpecificValues);
-    if ( (uint8_t)result == 0 )
-    {
-      result = a1;
-      v4 = *(int **)(a1 + 12);
-      v5 = *(int **)(a1 + 16);
-      for ( *(uint8_t *)(a1 + 202) = 0; v5 != v4; ++v4 )
-      {
-        v6 = *v4;
-        if ( *(uint8_t *)(*v4 + 63) == 0 )
-        {
-          result = sub_55C690(a1, v6 + 48);
-          if ( (uint8_t)result != 0 )
-            *(uint8_t *)(v6 + 63) = 1;
-        }
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_55d250)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -11408,16 +11207,7 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 void sub_55E4E0(int a1, int a2)
 {
-  int v2;
-  int Instance;
-  gaia::Gaia::Self *v4;
-
-  if ( *(uint8_t *)(a1 + 5) != 0 )
-  {
-    v2 = *(uint32_t *)(a1 + 28);
-    Instance = gaia::Gaia::GetInstance(v4);
-    gaia::Gaia_Hermes::DeleteMessage(*(gaia::Gaia::Self **)(Instance + 572), v2, 3, a2, 1, (int)(uintptr_t)(g4_x87_sub_583500), a1);
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_55e4e0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -11812,13 +11602,7 @@ void nullsub_32()
 // ----------------------------------------------------------------------------
 uint32_t * sub_55EC50(uint32_t *a1)
 {
-  int Instance;
-  gaia::Gaia::Self *v3;
-
-  *a1 = (uint32_t)(uintptr_t)(&unk_213B814);
-  Instance = gaia::Gaia::GetInstance(v3);
-  gaia::Gaia_Hestia::GetCurrentExpiryDate(*(gaia::Gaia_Hestia::Self **)(Instance + 588), (int)(uintptr_t)(a1));
-  return a1;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_55ec50)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -11827,11 +11611,7 @@ uint32_t * sub_55EC50(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_55ECA0(int a1, int a2, Json::Value::Self *a3)
 {
-  int Instance;
-  gaia::CrmManager::Self *v5;
-
-  Instance = (int)(uintptr_t)(gaia::CrmManager::GetInstance(v5));
-  return gaia::CrmManager::IsPointcutAvailable(Instance, a2, a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_55eca0)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -11910,11 +11690,7 @@ int sub_55ECE0(int a1, int a2, Json::Value::Self *a3)
 // ----------------------------------------------------------------------------
 int sub_55EE20()
 {
-  gaia::CrmManager::Self *Instance;
-  gaia::CrmManager::Self *v2;
-
-  Instance = (gaia::CrmManager::Self *)gaia::CrmManager::GetInstance(v2);
-  return gaia::CrmManager::OnResume(Instance);
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_55ee20)();
 }
 
 // ----------------------------------------------------------------------------
@@ -11923,11 +11699,7 @@ int sub_55EE20()
 // ----------------------------------------------------------------------------
 int sub_55EE50()
 {
-  gaia::CrmManager::Self *Instance;
-  gaia::CrmManager::Self *v2;
-
-  Instance = (gaia::CrmManager::Self *)gaia::CrmManager::GetInstance(v2);
-  return gaia::CrmManager::OnPause(Instance);
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_55ee50)();
 }
 
 // ----------------------------------------------------------------------------
@@ -11936,38 +11708,7 @@ int sub_55EE50()
 // ----------------------------------------------------------------------------
 unsigned int sub_55EE80(int a1, int *a2)
 {
-  int Instance;
-  int v3;
-  unsigned int result;
-  unsigned int v5;
-  gaia::Gaia::Self *v6;
-  int v7;
-  int v8;
-
-  Instance = gaia::Gaia::GetInstance(v6);
-  v3 = *a2;
-  result = (unsigned int)(a2[1] - *a2) >> 2;
-  if ( result != 0 )
-  {
-    v5 = 0;
-    do
-    {
-      v7 = v3 + 4 * v5++;
-      v8 = Instance;
-      gaia::Gaia_Osiris::RejectRequest(
-        *(gaia::Gaia::Self **)(Instance + 580),
-        *(uint32_t *)(a1 + 28),
-        v7,
-        1,
-        (int)(uintptr_t)(g4_x87_sub_583500),
-        a1);
-      v3 = *a2;
-      Instance = v8;
-      result = (a2[1] - *a2) >> 2;
-    }
-    while ( v5 < result );
-  }
-  return result;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_55ee80)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -11976,38 +11717,7 @@ unsigned int sub_55EE80(int a1, int *a2)
 // ----------------------------------------------------------------------------
 unsigned int sub_55EF20(int a1, int *a2)
 {
-  int Instance;
-  int v3;
-  unsigned int result;
-  unsigned int v5;
-  gaia::Gaia::Self *v6;
-  int v7;
-  int v8;
-
-  Instance = gaia::Gaia::GetInstance(v6);
-  v3 = *a2;
-  result = (unsigned int)(a2[1] - *a2) >> 2;
-  if ( result != 0 )
-  {
-    v5 = 0;
-    do
-    {
-      v7 = v3 + 4 * v5++;
-      v8 = Instance;
-      gaia::Gaia_Osiris::IgnoreRequest(
-        *(gaia::Gaia::Self **)(Instance + 580),
-        *(uint32_t *)(a1 + 28),
-        v7,
-        1,
-        (int)(uintptr_t)(g4_x87_sub_583500),
-        a1);
-      v3 = *a2;
-      Instance = v8;
-      result = (a2[1] - *a2) >> 2;
-    }
-    while ( v5 < result );
-  }
-  return result;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_55ef20)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -12149,36 +11859,7 @@ int sub_55F1C0(int a1, char a2)
 // ----------------------------------------------------------------------------
 int sub_55F220()
 {
-  int v0;
-  int v1;
-  int *v3;
-  int v4;
-  int v5;
-  g4_cxa_guard_t *v6;
-  g4_cxa_guard_t *v7;
-
-  v0 = 0;
-  gaia::CrmManager::GetInstance((gaia::CrmManager::Self *)v6);
-  if ( (uint8_t)gaia::CrmManager::IsInitialized((gaia::CrmManager::Self *)v7) != 0 )
-  {
-    if ( byte_20D2800 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2800) != 0 )
-    {
-      sub_AABC00((int)(uintptr_t)(&dword_20D2820));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2800);
-      __cxa_atexit((void (*)(void *))sub_542BE0, &dword_20D2820, &unk_20D1280);
-    }
-    v3 = nullptr;
-    if ( byte_20D2824 == 0 )
-      v3 = (int *)(&dword_20D2820);
-    v0 = 0;
-    if ( v3[124] == 0 && sub_8F0680(v1) != 0 )
-    {
-      v5 = sub_8F0680(v4);
-      LOBYTE(v5) = *(uint32_t *)(v5 + 5756) != 0;
-      return v5;
-    }
-  }
-  return v0;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_55f220)();
 }
 
 // ----------------------------------------------------------------------------
@@ -12488,25 +12169,7 @@ int sub_55F8E0(int a1)
 // ----------------------------------------------------------------------------
 int sub_55FB80(int a1, int a2, int a3, int a4)
 {
-  int v4;
-  int result;
-  int v6;
-  int v7;
-  int v8;
-
-  result = *(uint32_t *)(*(uint32_t *)(a1 + 56) - 12);
-  if ( result == 0 )
-  {
-    if ( sub_8F0680(v4) != 0 && *(uint32_t *)(*(uint32_t *)(sub_8F0680(v6) + 5432) - 12) == 0 )
-    {
-      v8 = sub_8F0680(v7);
-      g4_std::string::assign_str(v8 + 5432, a2);
-    }
-    g4_std::string::assign_str(a1 + 56, a2);
-    g4_std::string::assign_str(a1 + 60, a3);
-    return (int)(uintptr_t)(g4_std::string::assign_str(a1 + 64, a4));
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_55fb80)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -13664,18 +13327,7 @@ int sub_561950(int a1)
 // ----------------------------------------------------------------------------
 int sub_5619E0(int a1, int a2, int a3)
 {
-  int result;
-  uint8_t v4[4];
-
-  if ( *(uint8_t *)(a1 + 28) == 0 )
-  {
-    g4_std::string::construct_copy(v4, a2);
-    g4_std::string::append_str(v4, a3);
-    g4_std::string::assign_str(a1 + 32, v4);
-    g4_std::string::Destroy(v4);
-    *(uint8_t *)(a1 + 28) = 1;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_5619e0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -15913,153 +15565,7 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 int sub_564900(int a1, int a2)
 {
-  int result;
-  int v3;
-  char *v4;
-  int *v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  const Json::Value::Self *v10;
-  char *v11;
-  Json::Value::Self *v12;
-  int *v13;
-  Json::Value::Self *v14;
-  typedef char *_g4_t_v15;
-  typedef uint8_t *_g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef const char *_g4_t_v18;
-  typedef int *_g4_t_v19;
-  typedef uint32_t *_g4_t_v20;
-  typedef uint8_t _g4_t_v21[7];
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef uint8_t _g4_t_v26[12];
-  typedef uint8_t _g4_t_v27[16];
-  typedef uint8_t _g4_t_v28[16];
-  typedef uint32_t _g4_t_v29[28];
-  enum : size_t {
-    _g4_s0 = 320u,
-    _g4_s1 = (8u + sizeof(_g4_t_v15)) > _g4_s0 ? (8u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v16)) > _g4_s1 ? (12u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v17)) > _g4_s2 ? (16u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v18)) > _g4_s3 ? (44u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v19)) > _g4_s4 ? (44u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v20)) > _g4_s5 ? (48u + sizeof(_g4_t_v20)) : _g4_s5,
-    _g4_s7 = (65u + sizeof(_g4_t_v21)) > _g4_s6 ? (65u + sizeof(_g4_t_v21)) : _g4_s6,
-    _g4_s8 = (72u + sizeof(_g4_t_v22)) > _g4_s7 ? (72u + sizeof(_g4_t_v22)) : _g4_s7,
-    _g4_s9 = (76u + sizeof(_g4_t_v23)) > _g4_s8 ? (76u + sizeof(_g4_t_v23)) : _g4_s8,
-    _g4_s10 = (80u + sizeof(_g4_t_v24)) > _g4_s9 ? (80u + sizeof(_g4_t_v24)) : _g4_s9,
-    _g4_s11 = (84u + sizeof(_g4_t_v25)) > _g4_s10 ? (84u + sizeof(_g4_t_v25)) : _g4_s10,
-    _g4_s12 = (88u + sizeof(_g4_t_v26)) > _g4_s11 ? (88u + sizeof(_g4_t_v26)) : _g4_s11,
-    _g4_s13 = (100u + sizeof(_g4_t_v27)) > _g4_s12 ? (100u + sizeof(_g4_t_v27)) : _g4_s12,
-    _g4_s14 = (116u + sizeof(_g4_t_v28)) > _g4_s13 ? (116u + sizeof(_g4_t_v28)) : _g4_s13,
-    _g4_s15 = (132u + sizeof(_g4_t_v29)) > _g4_s14 ? (132u + sizeof(_g4_t_v29)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 16u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 44u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 44u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 48u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 65u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 72u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 76u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 80u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 84u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 88u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 100u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 116u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 132u);
-
-  result = a1;
-  if ( a1 == 0 || *(uint32_t *)(a1 + 28) != 4 )
-    return result;
-  v3 = *(uint32_t *)(a2 + 12);
-  *(uint32_t *)&v21[3] = (uint32_t)(uintptr_t)(&unk_213B814);
-  v20 = *(uint32_t **)(dword_20DDDC0 + 864);
-  v4 = (char *)&unk_213B814;
-  if ( v3 != 0 && *(uint32_t *)(v3 + 28) == 4 )
-  {
-    Json::Reader::Construct((Json::Reader::Self *)v29);
-    Json::Value::Construct(v27, 0);
-    v18 = (const char *)sub_A43AD0(*(uint32_t *)(a2 + 12));
-    v9 = sub_A43AE0(*(uint32_t *)(a2 + 12));
-    if ( (uint8_t)Json::Reader::parse((Json::Reader::Self *)v29, v18, &v18[v9], (Json::Value::Self *)v27, false) == 0
-      || (uint8_t)Json::Value::isMember((Json::Value::Self *)v27, *(const char **)a2) == 0 )
-    {
-      goto LABEL_15;
-    }
-    v10 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v27, *(const char **)a2);
-    Json::Value::Construct((Json::Value::Self *)v28, v10);
-    v11 = (char *)sub_AB5960((int)(uintptr_t)(v20));
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), v11, (int)(uintptr_t)(v21));
-    if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v28, (const char *)v23) != 0 )
-    {
-      v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v28, (char *)((const char *)v23));
-      v15 = (char *)Json::Value::asCString(v12);
-      v16 = &v21[1];
-      v13 = &v24;
-    }
-    else
-    {
-      if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v28, (char *)(uintptr_t)off_20BACE4[0]) == 0 )
-        goto LABEL_20;
-      v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v28, (const char *)(uintptr_t)off_20BACE4[0]);
-      v15 = (char *)Json::Value::asCString(v14);
-      v16 = &v21[2];
-      v13 = &v25;
-    }
-    v19 = v13;
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(v13), v15, (int)(uintptr_t)(v16));
-    g4_std::string::assign_str(&v21[3], v19);
-    g4_std::string::Destroy(v19);
-LABEL_20:
-    g4_std::string::Destroy(&v23);
-    Json::Value::Destroy((Json::Value::Self *)v28);
-LABEL_15:
-    Json::Value::Destroy((Json::Value::Self *)v27);
-    sub_545800((int)(uintptr_t)(v29));
-    v4 = *(char **)&v21[3];
-  }
-  if ( *((uint32_t *)v4 - 3) != 0 )
-  {
-    v29[0] = (uint32_t)(uintptr_t)(&unk_213B814);
-    sub_AF1D00(v20, (int)(uintptr_t)(v29), v4, v17);
-    g4_std::string::assign_str(&v21[3], v29);
-    g4_std::string::Destroy(v29);
-  }
-  g4_std::string::construct_copy(&v22, &v21[3]);
-  if ( byte_20D3290 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3290) != 0 )
-  {
-    dword_20D32A0 = (int)(uintptr_t)(&off_2049390);
-    byte_20D32A4 = 0;
-    sub_BDECE0(dword_20D32A8, 0);
-    dword_20D32B4 = 0;
-    dword_20D32B8 = 0;
-    dword_20D32C4 = 0;
-    dword_20D32CC = 0;
-    dword_20D32BC = (int)(uintptr_t)(&dword_20D32B4);
-    dword_20D32C0 = (int)(uintptr_t)(&dword_20D32B4);
-    dword_20D32C8 = (int)(uintptr_t)(&unk_213B814);
-    sub_564040(&dword_20D32A8[-2]);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3290);
-    __cxa_atexit((void (*)(void *))sub_574C60, &dword_20D32A8[-2], &unk_20D1280);
-  }
-  v5 = nullptr;
-  if ( byte_20D32A4 == 0 )
-    v5 = (int *)(&dword_20D32A0);
-  g4_std::string::assign_str(v5 + 10, &v22);
-  g4_std::string::Destroy(&v22);
-  sub_6E54B0(v26);
-  v8 = (int)(uintptr_t)(sub_6E54F0(v7, v6));
-  sub_6F5DF0(v26, v8);
-  sub_6D4B90(v26);
-  return ((g4_std::string::Destroy(&v21[3])), (int)0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_564900)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -18111,204 +17617,7 @@ void sub_569850(void *a1)
 // ----------------------------------------------------------------------------
 int sub_569BD0(int a1, int a2)
 {
-  int v2;
-  int LeaderboardAroundCurrentUser;
-  int v4;
-  void *v5;
-  unsigned int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v11;
-  void *v12;
-  int v13;
-  void *v14;
-  int v15;
-  void *v16;
-  int v17;
-  void *v18;
-  int v19;
-  void *v20;
-  int Instance;
-  unsigned int v22;
-  int v23;
-  unsigned int v24;
-  int v25;
-  unsigned int v26;
-  int v27;
-  g4_cxa_guard_t *v28;
-  g4_cxa_guard_t *v29;
-  g4_cxa_guard_t *v30;
-  g4_cxa_guard_t *v31;
-  int v32;
-  int v33;
-  int v34;
-  char v35;
-  int v36;
-  char v37;
-  int v38;
-  int v39;
-  char v40;
-  int v41;
-  char v42;
-
-  LeaderboardAroundCurrentUser = -1;
-  switch ( *(uint32_t *)(a2 + 56) )
-  {
-    case 0:
-    case 2:
-      v19 = 19;
-      v38 = *(uint32_t *)(a2 + 60);
-      v41 = *(uint32_t *)(a2 + 64);
-      v42 = *(uint8_t *)(a2 + 68);
-      v20 = sub_54A7C0();
-      if ( (uint8_t)sub_4FAFA0((int)(uintptr_t)(v20)) != 0 )
-      {
-        v26 = sub_4FC880((int)(uintptr_t)(v20));
-        v27 = sub_4FBA00((int)(uintptr_t)(v20), v26);
-        v19 = v27;
-      }
-      Instance = gaia::Gaia::GetInstance((gaia::Gaia::Self *)v31);
-      LeaderboardAroundCurrentUser = gaia::Gaia_Olympus::RetriveTopOfLeaderboard(
-                                       *(gaia::Gaia::Self **)(Instance + 576),
-                                       v19,
-                                       a2 + 52,
-                                       a2 + 4,
-                                       v42,
-                                       v41,
-                                       v38,
-                                       a2 + 104,
-                                       1,
-                                       (int)(uintptr_t)(sub_589080),
-                                       a2);
-      if ( *(uint8_t *)(a2 + 69) == 0 )
-        goto LABEL_20;
-      goto LABEL_13;
-    case 1:
-    case 3:
-      v15 = 19;
-      v34 = *(uint32_t *)(a2 + 60);
-      v37 = *(uint8_t *)(a2 + 68);
-      v16 = sub_54A7C0();
-      if ( (uint8_t)sub_4FAFA0((int)(uintptr_t)(v16)) != 0 )
-      {
-        v24 = sub_4FC880((int)(uintptr_t)(v16));
-        v25 = sub_4FBA00((int)(uintptr_t)(v16), v24);
-        v15 = v25;
-      }
-      v17 = gaia::Gaia::GetInstance((gaia::Gaia::Self *)v30);
-      LeaderboardAroundCurrentUser = gaia::Gaia_Olympus::RetrieveLeaderboardAroundCurrentUser(
-                                       *(gaia::Gaia::Self **)(v17 + 576),
-                                       v15,
-                                       a2 + 52,
-                                       a2 + 4,
-                                       v37,
-                                       v34,
-                                       1,
-                                       (int)(uintptr_t)(sub_589080),
-                                       a2);
-      if ( *(uint8_t *)(a2 + 69) == 0 )
-        goto LABEL_20;
-      goto LABEL_13;
-    case 4:
-      v11 = 19;
-      v33 = *(uint32_t *)(a2 + 64);
-      v36 = *(uint32_t *)(a2 + 60);
-      v40 = *(uint8_t *)(a2 + 68);
-      v12 = sub_54A7C0();
-      if ( (uint8_t)sub_4FAFA0((int)(uintptr_t)(v12)) != 0 )
-      {
-        v22 = sub_4FC880((int)(uintptr_t)(v12));
-        v23 = sub_4FBA00((int)(uintptr_t)(v12), v22);
-        v11 = v23;
-      }
-      v13 = gaia::Gaia::GetInstance((gaia::Gaia::Self *)v29);
-      LeaderboardAroundCurrentUser = gaia::Gaia_Olympus::RetrieveFriendLeaderboard(
-                                       *(gaia::Gaia::Self **)(v13 + 576),
-                                       v11,
-                                       a2 + 52,
-                                       a2 + 4,
-                                       v40,
-                                       v36,
-                                       v33,
-                                       1,
-                                       (int)(uintptr_t)(sub_589080),
-                                       a2);
-      if ( *(uint8_t *)(a2 + 69) != 0 )
-      {
-LABEL_13:
-        if ( byte_20D2790 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2790) != 0 )
-        {
-          sub_527C00((int)(uintptr_t)(&unk_20D27A0));
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2790);
-          __cxa_atexit((void (*)(void *))sub_4F4720, &unk_20D27A0, &unk_20D1280);
-        }
-        v14 = nullptr;
-        if ( byte_20D27A4 == 0 )
-          v14 = &unk_20D27A0;
-        sub_53B100((int)(uintptr_t)(v14), 14, 0);
-      }
-      else
-      {
-LABEL_20:
-        if ( byte_20D2790 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2790) != 0 )
-        {
-          sub_527C00((int)(uintptr_t)(&unk_20D27A0));
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2790);
-          __cxa_atexit((void (*)(void *))sub_4F4720, &unk_20D27A0, &unk_20D1280);
-        }
-        v18 = nullptr;
-        if ( byte_20D27A4 == 0 )
-          v18 = &unk_20D27A0;
-        sub_53B100((int)(uintptr_t)(v18), 10, 0);
-      }
-      goto LABEL_5;
-    case 5:
-      v4 = 19;
-      v32 = *(uint32_t *)(a2 + 60);
-      v35 = *(uint8_t *)(a2 + 68);
-      v39 = sub_8F0680(v2) + 5432;
-      v5 = sub_54A7C0();
-      if ( (uint8_t)sub_4FAFA0((int)(uintptr_t)(v5)) != 0 )
-      {
-        v6 = sub_4FC880((int)(uintptr_t)(v5));
-        v7 = sub_4FBA00((int)(uintptr_t)(v5), v6);
-        v4 = v7;
-      }
-      v8 = gaia::Gaia::GetInstance((gaia::Gaia::Self *)v28);
-      LeaderboardAroundCurrentUser = gaia::Gaia_Olympus::RetrieveLeaderboardAroundArbitraryEntry(
-                                       *(gaia::Gaia::Self **)(v8 + 576),
-                                       v4,
-                                       a2 + 52,
-                                       a2 + 4,
-                                       v39,
-                                       v35,
-                                       v32,
-                                       1,
-                                       (int)(uintptr_t)(sub_589080),
-                                       a2);
-LABEL_5:
-      if ( LeaderboardAroundCurrentUser != 0 )
-        goto LABEL_6;
-      return LeaderboardAroundCurrentUser;
-    default:
-LABEL_6:
-      v9 = *(uint32_t *)(a2 + 84);
-      if ( v9 <= 2 )
-      {
-        *(uint8_t *)(a2 + 76) = 1;
-        *(uint32_t *)(a2 + 80) = 0;
-        *(uint32_t *)(a2 + 84) = v9 + 1;
-      }
-      else
-      {
-        *(uint8_t *)(a2 + 89) = 0;
-        *(uint8_t *)(a2 + 88) = 1;
-        *(uint8_t *)(a2 + 76) = 0;
-        *(uint32_t *)(a2 + 84) = 0;
-      }
-      return LeaderboardAroundCurrentUser;
-  }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_569bd0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -19151,233 +18460,7 @@ unsigned int sub_56B640(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_56B800(uint32_t *a1, unsigned int a2)
 {
-  uint32_t *v2;
-  int *v3;
-  char v4;
-  gaia::CrmManager::Self *v5;
-  int v7;
-  int *v8;
-  int v9;
-  int v10;
-  int Instance;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int *v18;
-  char v19; // bp
-  glitch::os::Timer::Self *v20;
-  int *v21;
-  int v22;
-  typedef g4_cxa_guard_t *_g4_t_timer;
-  typedef g4_cxa_guard_t *_g4_t_timera;
-  typedef g4_cxa_guard_t *_g4_t_timerc;
-  typedef g4_cxa_guard_t *_g4_t_timerd;
-  typedef g4_cxa_guard_t *_g4_t_timerb;
-  typedef glf::Mutex::Self *_g4_t_v28;
-  typedef glf::Mutex::Self *_g4_t_v29;
-  typedef bool _g4_t_v30;
-  typedef g4_cxa_guard_t *_g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef char _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef uint8_t _g4_t_v36[16];
-  typedef uint8_t _g4_t_v37[16];
-  typedef uint8_t _g4_t_v38[4];
-  typedef uint8_t _g4_t_v39[16];
-  typedef uint8_t _g4_t_v40[4];
-  typedef uint8_t _g4_t_v41[16];
-  typedef glf::Mutex::Self *_g4_t_v42;
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (0u + sizeof(_g4_t_timer)) > _g4_s0 ? (0u + sizeof(_g4_t_timer)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_timera)) > _g4_s1 ? (0u + sizeof(_g4_t_timera)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_timerc)) > _g4_s2 ? (0u + sizeof(_g4_t_timerc)) : _g4_s2,
-    _g4_s4 = (0u + sizeof(_g4_t_timerd)) > _g4_s3 ? (0u + sizeof(_g4_t_timerd)) : _g4_s3,
-    _g4_s5 = (0u + sizeof(_g4_t_timerb)) > _g4_s4 ? (0u + sizeof(_g4_t_timerb)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v28)) > _g4_s5 ? (28u + sizeof(_g4_t_v28)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v29)) > _g4_s6 ? (28u + sizeof(_g4_t_v29)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v30)) > _g4_s7 ? (32u + sizeof(_g4_t_v30)) : _g4_s7,
-    _g4_s9 = (32u + sizeof(_g4_t_v31)) > _g4_s8 ? (32u + sizeof(_g4_t_v31)) : _g4_s8,
-    _g4_s10 = (36u + sizeof(_g4_t_v32)) > _g4_s9 ? (36u + sizeof(_g4_t_v32)) : _g4_s9,
-    _g4_s11 = (40u + sizeof(_g4_t_v33)) > _g4_s10 ? (40u + sizeof(_g4_t_v33)) : _g4_s10,
-    _g4_s12 = (47u + sizeof(_g4_t_v34)) > _g4_s11 ? (47u + sizeof(_g4_t_v34)) : _g4_s11,
-    _g4_s13 = (63u + sizeof(_g4_t_v35)) > _g4_s12 ? (63u + sizeof(_g4_t_v35)) : _g4_s12,
-    _g4_s14 = (68u + sizeof(_g4_t_v36)) > _g4_s13 ? (68u + sizeof(_g4_t_v36)) : _g4_s13,
-    _g4_s15 = (84u + sizeof(_g4_t_v37)) > _g4_s14 ? (84u + sizeof(_g4_t_v37)) : _g4_s14,
-    _g4_s16 = (100u + sizeof(_g4_t_v38)) > _g4_s15 ? (100u + sizeof(_g4_t_v38)) : _g4_s15,
-    _g4_s17 = (104u + sizeof(_g4_t_v39)) > _g4_s16 ? (104u + sizeof(_g4_t_v39)) : _g4_s16,
-    _g4_s18 = (120u + sizeof(_g4_t_v40)) > _g4_s17 ? (120u + sizeof(_g4_t_v40)) : _g4_s17,
-    _g4_s19 = (124u + sizeof(_g4_t_v41)) > _g4_s18 ? (124u + sizeof(_g4_t_v41)) : _g4_s18,
-    _g4_s20 = (140u + sizeof(_g4_t_v42)) > _g4_s19 ? (140u + sizeof(_g4_t_v42)) : _g4_s19
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s20];
-  _g4_t_timer &timer = *reinterpret_cast<_g4_t_timer *>(_g4_sf + 0u);
-  _g4_t_timera &timera = *reinterpret_cast<_g4_t_timera *>(_g4_sf + 0u);
-  _g4_t_timerc &timerc = *reinterpret_cast<_g4_t_timerc *>(_g4_sf + 0u);
-  _g4_t_timerd &timerd = *reinterpret_cast<_g4_t_timerd *>(_g4_sf + 0u);
-  _g4_t_timerb &timerb = *reinterpret_cast<_g4_t_timerb *>(_g4_sf + 0u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 28u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 28u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 32u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 32u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 36u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 40u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 47u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 63u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 68u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 84u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 100u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 104u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 120u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 124u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 140u);
-
-  v2 = a1;
-  if ( -858993459 * (((int32_t)(a1[98] - a1[97])) >> 2) != 0 )
-  {
-    gaia::CrmManager::GetInstance((gaia::CrmManager::Self *)timer);
-    if ( (uint8_t)gaia::CrmManager::IsInitialized((gaia::CrmManager::Self *)timerc) != 0 )
-    {
-      if ( byte_20D2800 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2800) != 0 )
-      {
-        sub_AABC00((int)(uintptr_t)(&dword_20D2820));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2800);
-        __cxa_atexit((void (*)(void *))sub_542BE0, &dword_20D2820, &unk_20D1280);
-      }
-      v8 = nullptr;
-      if ( byte_20D2824 == 0 )
-        v8 = (int *)(&dword_20D2820);
-      if ( v8[124] == 0 && sub_8F0680(v7) != 0 && *(uint32_t *)(sub_8F0680(v9) + 5756) != 0 )
-      {
-        v10 = a1[97];
-        Json::Value::Construct((Json::Value::Self *)v36, (const Json::Value::Self *)(v10 + 4));
-        Instance = (int)(uintptr_t)(gaia::CrmManager::GetInstance((gaia::CrmManager::Self *)timerd));
-        if ( gaia::CrmManager::TriggerPointCut(Instance, v10, (Json::Value::Self *)v36) == 0 )
-        {
-          v28 = (glf::Mutex::Self *)time(nullptr);
-          g4_std::string::construct_copy(v38, v10);
-          Json::Value::Construct((Json::Value::Self *)v39, (const Json::Value::Self *)v36);
-          g4_std::string::construct_copy(v40, v38);
-          Json::Value::Construct((Json::Value::Self *)v41, (const Json::Value::Self *)v39);
-          v31 = (g4_cxa_guard_t *)a1[123];
-          v42 = v28;
-          v12 = opNew(0x20u);
-          if ( v12 != -8 )
-          {
-            v29 = (glf::Mutex::Self *)v12;
-            g4_std::string::construct_copy(v12 + 8, v40);
-            Json::Value::Construct((glf::Mutex::Self *)((char *)v29 + 12), (const Json::Value::Self *)v41);
-            v12 = (int)(uintptr_t)(v29);
-            *((uint32_t *)v29 + 7) = (uint32_t)(uintptr_t)(v42);
-          }
-          sub_1901920(v12, v31);
-          Json::Value::Destroy((Json::Value::Self *)v41);
-          g4_std::string::Destroy(v40);
-          Json::Value::Destroy((Json::Value::Self *)v39);
-          g4_std::string::Destroy(v38);
-        }
-        Json::Value::Destroy((Json::Value::Self *)v36);
-        v13 = a1[97];
-        v14 = a1[98];
-        v15 = v13 + 20;
-        if ( v14 != v13 + 20 && -858993459 * ((v14 - v15) >> 2) > 0 )
-        {
-          v16 = -858993459 * ((v14 - v15) >> 2);
-          while ( 1 )
-          {
-            g4_std::string::assign_str(v13, v15);
-            Json::Value::opAssign((Json::Value::Self *)(v13 + 4), (const Json::Value::Self *)(v13 + 24));
-            --v16;
-            v13 = v15;
-            if ( v16 == 0 )
-              break;
-            v15 += 20;
-          }
-          v2 = a1;
-          v14 = a1[98];
-        }
-        v17 = v14 - 20;
-        v2[98] = v14 - 20;
-        Json::Value::Destroy((Json::Value::Self *)(v14 - 16));
-        g4_std::string::Destroy(v17);
-      }
-    }
-  }
-  v32 = v2[106];
-  v33 = v2[102];
-  v30 = false;
-  if ( (uint8_t)sub_BAB110(dword_20DDDC0, 1) != 0 )
-    v30 = (uint8_t)sub_B9E900(dword_20DDDC0) == 0;
-  v34 = *((uint8_t *)sub_548620() + 85);
-  if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
-  {
-    sub_630BF0(&dword_20D3C40);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3C30);
-    __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
-  }
-  v3 = nullptr;
-  if ( byte_20D3C44 == 0 )
-    v3 = (int *)(&dword_20D3C40);
-  timera = (g4_cxa_guard_t *)(v3);
-  v4 = sub_652F40();
-  if ( *((uint8_t *)v2 + 7) != 0 )
-  {
-    if ( v2[2] < glitch::os::Timer::getRealTime((glitch::os::Timer::Self *)timera) )
-      *((uint8_t *)v2 + 7) = 0;
-  }
-  else if ( v32 != v33 && v30 && v34 == 0 && v4 != 0 )
-  {
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v35) + 1, "c1m03", (int)(uintptr_t)(&v35));
-    if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
-    {
-      sub_630BF0(&dword_20D3C40);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3C30);
-      __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
-    }
-    v18 = nullptr;
-    if ( byte_20D3C44 == 0 )
-      v18 = (int *)(&dword_20D3C40);
-    v19 = sub_64F550(v18, (char *)&v35 + 1);
-    g4_std::string::Destroy((char *)&v35 + 1);
-    if ( v19 != 0 )
-    {
-      Json::Value::Construct((Json::Value::Self *)v37, (const Json::Value::Self *)v2[102]);
-      timerb = (g4_cxa_guard_t *)v2[102];
-      if ( timerb == (g4_cxa_guard_t *)(v2[104] - 16) )
-      {
-        Json::Value::Destroy((Json::Value::Self *)timerb);
-        opDelete((void *)v2[103]);
-        v21 = (int *)(v2[105] + 4);
-        v2[105] = (uint32_t)(uintptr_t)(v21);
-        v22 = *v21;
-        v2[103] = *v21;
-        v2[102] = v22;
-        v2[104] = v22 + 512;
-      }
-      else
-      {
-        Json::Value::Destroy((Json::Value::Self *)timerb);
-        v2[102] += 16;
-      }
-      glf::Mutex::Lock((glf::Mutex::Self *)(v2 + 6));
-      v20 = (glitch::os::Timer::Self *)dword_20DDDC0;
-      sub_B9EC20(dword_20DDDC0);
-      sub_B9EBE0(v20);
-      sub_B9EAA0(v20, (Json::Value::Self *)v37);
-      sub_B9EBF0(v20);
-      sub_B9EC10();
-      *((uint8_t *)v2 + 7) = 1;
-      v2[2] = glitch::os::Timer::getRealTime(v20) + 1000;
-      glf::Mutex::Unlock((glf::Mutex::Self *)(v2 + 6));
-      Json::Value::Destroy((Json::Value::Self *)v37);
-    }
-  }
-  v5 = (gaia::CrmManager::Self *)gaia::CrmManager::GetInstance((gaia::CrmManager::Self *)timera);
-  return (int)(uintptr_t)(gaia::CrmManager::Update(v5, a2));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_56b800)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -19386,268 +18469,7 @@ int sub_56B800(uint32_t *a1, unsigned int a2)
 // ----------------------------------------------------------------------------
 int sub_56BD80(int a1, int a2, Json::Value::Self *a3)
 {
-  int v3;
-  Json::Value::Self *v4;
-  int v5;
-  int *v7;
-  gaia::CrmManager::Self *v8;
-  int *v9;
-  gaia::CrmManager::Self *v10;
-  gaia::CrmManager::Self *Instance;
-  Json::Value::Self *v12;
-  int *v13;
-  Json::Value::Self *v14;
-  int v15;
-  Json::Value::Self *v16;
-  int *v17;
-  int v18;
-  int v19;
-  bool v20; // cc
-  int v21;
-  uint32_t v22;
-  int v23;
-  unsigned int v24;
-  int v25;
-  int v26;
-  int v27;
-  typedef gaia::CrmManager::Self *_g4_t_v28;
-  typedef gaia::CrmManager::Self *_g4_t_v29;
-  typedef gaia::CrmManager::Self *_g4_t_v30;
-  typedef char *_g4_t_v31;
-  typedef void *_g4_t_obja;
-  typedef void *_g4_t_obj;
-  typedef int _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef uint8_t *_g4_t_src;
-  typedef void *_g4_t_srca;
-  typedef int _g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef g4_cxa_guard_t *_g4_t_v40;
-  typedef g4_cxa_guard_t *_g4_t_v41;
-  typedef glf::Mutex::Self *_g4_t_v42;
-  typedef glf::Mutex::Self *_g4_t_v43;
-  typedef uint32_t _g4_t_v44[3];
-  typedef int _g4_t_v45;
-  typedef uint8_t _g4_t_v46[4];
-  typedef uint8_t _g4_t_v47[4];
-  typedef uint8_t _g4_t_v48[4];
-  typedef uint8_t _g4_t_v49[4];
-  typedef uint8_t _g4_t_v50[24];
-  typedef int *_g4_t_v51;
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (0u + sizeof(_g4_t_v28)) > _g4_s0 ? (0u + sizeof(_g4_t_v28)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v29)) > _g4_s1 ? (0u + sizeof(_g4_t_v29)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v30)) > _g4_s2 ? (0u + sizeof(_g4_t_v30)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v31)) > _g4_s3 ? (44u + sizeof(_g4_t_v31)) : _g4_s3,
-    _g4_s5 = (52u + sizeof(_g4_t_obja)) > _g4_s4 ? (52u + sizeof(_g4_t_obja)) : _g4_s4,
-    _g4_s6 = (52u + sizeof(_g4_t_obj)) > _g4_s5 ? (52u + sizeof(_g4_t_obj)) : _g4_s5,
-    _g4_s7 = (56u + sizeof(_g4_t_v34)) > _g4_s6 ? (56u + sizeof(_g4_t_v34)) : _g4_s6,
-    _g4_s8 = (60u + sizeof(_g4_t_v35)) > _g4_s7 ? (60u + sizeof(_g4_t_v35)) : _g4_s7,
-    _g4_s9 = (64u + sizeof(_g4_t_src)) > _g4_s8 ? (64u + sizeof(_g4_t_src)) : _g4_s8,
-    _g4_s10 = (64u + sizeof(_g4_t_srca)) > _g4_s9 ? (64u + sizeof(_g4_t_srca)) : _g4_s9,
-    _g4_s11 = (68u + sizeof(_g4_t_v38)) > _g4_s10 ? (68u + sizeof(_g4_t_v38)) : _g4_s10,
-    _g4_s12 = (68u + sizeof(_g4_t_v39)) > _g4_s11 ? (68u + sizeof(_g4_t_v39)) : _g4_s11,
-    _g4_s13 = (72u + sizeof(_g4_t_v40)) > _g4_s12 ? (72u + sizeof(_g4_t_v40)) : _g4_s12,
-    _g4_s14 = (72u + sizeof(_g4_t_v41)) > _g4_s13 ? (72u + sizeof(_g4_t_v41)) : _g4_s13,
-    _g4_s15 = (76u + sizeof(_g4_t_v42)) > _g4_s14 ? (76u + sizeof(_g4_t_v42)) : _g4_s14,
-    _g4_s16 = (76u + sizeof(_g4_t_v43)) > _g4_s15 ? (76u + sizeof(_g4_t_v43)) : _g4_s15,
-    _g4_s17 = (80u + sizeof(_g4_t_v44)) > _g4_s16 ? (80u + sizeof(_g4_t_v44)) : _g4_s16,
-    _g4_s18 = (92u + sizeof(_g4_t_v45)) > _g4_s17 ? (92u + sizeof(_g4_t_v45)) : _g4_s17,
-    _g4_s19 = (96u + sizeof(_g4_t_v46)) > _g4_s18 ? (96u + sizeof(_g4_t_v46)) : _g4_s18,
-    _g4_s20 = (100u + sizeof(_g4_t_v47)) > _g4_s19 ? (100u + sizeof(_g4_t_v47)) : _g4_s19,
-    _g4_s21 = (104u + sizeof(_g4_t_v48)) > _g4_s20 ? (104u + sizeof(_g4_t_v48)) : _g4_s20,
-    _g4_s22 = (108u + sizeof(_g4_t_v49)) > _g4_s21 ? (108u + sizeof(_g4_t_v49)) : _g4_s21,
-    _g4_s23 = (112u + sizeof(_g4_t_v50)) > _g4_s22 ? (112u + sizeof(_g4_t_v50)) : _g4_s22,
-    _g4_s24 = (136u + sizeof(_g4_t_v51)) > _g4_s23 ? (136u + sizeof(_g4_t_v51)) : _g4_s23
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s24];
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 0u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 0u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 0u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 44u);
-  _g4_t_obja &obja = *reinterpret_cast<_g4_t_obja *>(_g4_sf + 52u);
-  _g4_t_obj &obj = *reinterpret_cast<_g4_t_obj *>(_g4_sf + 52u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 56u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 60u);
-  _g4_t_src &src = *reinterpret_cast<_g4_t_src *>(_g4_sf + 64u);
-  _g4_t_srca &srca = *reinterpret_cast<_g4_t_srca *>(_g4_sf + 64u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 68u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 68u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 72u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 72u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 76u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 76u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 80u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 92u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 96u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 100u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 104u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 108u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 112u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 136u);
-
-  v51 = &a1;
-  v3 = a1;
-  v42 = (glf::Mutex::Self *)(a3);
-  if ( a1 == 0 )
-    return 0;
-  v4 = (Json::Value::Self *)Json::Value::opIndex(a3, (char *)("crm_action_type"));
-  v5 = Json::Value::asInt(v4) - 6;
-  v45 = (int)(uintptr_t)(&unk_213B814);
-  v44[0] = (uint32_t)(uintptr_t)(&unk_213B814);
-  switch ( v5 )
-  {
-    case 0:
-
-      Json::Value::asString((Json::Value::Self *)v46, (int)(uintptr_t)(Json::Value::opIndex(v42, (const char *)(uintptr_t)off_20BAC84[0])));
-      g4_std::string::assign_str(&v45, v46);
-      g4_std::string::Destroy(v46);
-
-      Json::Value::asString((Json::Value::Self *)v47, (int)(uintptr_t)(Json::Value::opIndex(v42, (const char *)(uintptr_t)off_20BAC80[0])));
-      g4_std::string::assign_str(v44, v47);
-      g4_std::string::Destroy(v47);
-      Json::Value::Construct((Json::Value::Self *)v50, v42);
-      glf::Mutex::Lock((glf::Mutex::Self *)(v3 + 24));
-      v14 = *(Json::Value::Self **)(v3 + 424);
-      if ( v14 == (Json::Value::Self *)(*(uint32_t *)(v3 + 432) - 16) )
-      {
-        v40 = *(g4_cxa_guard_t **)(v3 + 404);
-        v31 = *(char **)(v3 + 436);
-        v38 = *(uint32_t *)(v3 + 400);
-        if ( (unsigned int)(uintptr_t)(v40) - ((int)(uintptr_t)(&v31[-v38]) >> 2) <= 1 )
-        {
-          src = *(uint8_t **)(v3 + 420);
-          v19 = (v31 - (char *)(src)) >> 2;
-          v34 = v19 + 1;
-          v35 = v19 + 2;
-          if ( (unsigned int)(uintptr_t)(v40) <= 2 * (v19 + 2) )
-          {
-            v39 = 3;
-            if ( v40 != nullptr )
-            {
-              v24 = 2 * (uint32_t)(uintptr_t)(v40) + 2;
-              v39 = v24;
-              if ( v24 > 0x3FFFFFFF )
-                sub_18FFEE0(v24, v44);
-            }
-            v25 = opNew(4 * v39);
-            v41 = (g4_cxa_guard_t *)(v25 + 4 * ((unsigned int)(v39 - v35) >> 1));
-            srca = *(void **)(v3 + 420);
-            v26 = ((int32_t)(*(uint32_t *)(v3 + 436) + 4 - (int)(uintptr_t)(srca))) >> 2;
-            if ( v26 != 0 )
-            {
-              obj = (void *)v25;
-              memmove(v41, srca, 4 * v26);
-              v25 = (int)(uintptr_t)(obj);
-            }
-            obja = (void *)v25;
-            opDelete(*(void **)(v3 + 400));
-            *(uint32_t *)(v3 + 400) = (uint32_t)(uintptr_t)(obja);
-            *(uint32_t *)(v3 + 404) = v39;
-          }
-          else
-          {
-            v20 = (unsigned int)(uintptr_t)(src) <= v38 + 4 * (((unsigned int)(uintptr_t)(v40) - v35) >> 1);
-            v41 = (g4_cxa_guard_t *)(v38 + 4 * (((unsigned int)(uintptr_t)(v40) - v35) >> 1));
-            if ( v20 )
-            {
-              v27 = (v31 + 4 - (char *)(src)) >> 2;
-              if ( v27 != 0 )
-                memmove(&v41[v34 - v27], src, 4 * v27);
-            }
-            else
-            {
-              v21 = (v31 + 4 - (char *)(src)) >> 2;
-              if ( v21 != 0 )
-                memmove(v41, src, 4 * v21);
-            }
-          }
-          *(uint32_t *)(v3 + 420) = (uint32_t)(uintptr_t)(v41);
-          v22 = *v41;
-          *(uint32_t *)(v3 + 412) = *v41;
-          *(uint32_t *)(v3 + 416) = v22 + 512;
-          v31 = (char *)&v41[v34 - 1];
-          *(uint32_t *)(v3 + 436) = (uint32_t)(uintptr_t)(v31);
-          v23 = *(uint32_t *)v31;
-          *(uint32_t *)(v3 + 428) = *(uint32_t *)v31;
-          *(uint32_t *)(v3 + 432) = v23 + 512;
-        }
-        *((uint32_t *)v31 + 1) = opNew(0x200u);
-        v16 = *(Json::Value::Self **)(v3 + 424);
-        if ( v16 != nullptr )
-          Json::Value::Construct(v16, (const Json::Value::Self *)v50);
-        v17 = (int *)(*(uint32_t *)(v3 + 436) + 4);
-        *(uint32_t *)(v3 + 436) = (uint32_t)(uintptr_t)(v17);
-        v18 = *v17;
-        *(uint32_t *)(v3 + 428) = *v17;
-        *(uint32_t *)(v3 + 424) = v18;
-        *(uint32_t *)(v3 + 432) = v18 + 512;
-      }
-      else
-      {
-        v15 = 0;
-        if ( v14 != nullptr )
-        {
-          Json::Value::Construct(v14, (const Json::Value::Self *)v50);
-          v15 = *(uint32_t *)(v3 + 424);
-        }
-        *(uint32_t *)(v3 + 424) = v15 + 16;
-      }
-      glf::Mutex::Unlock((glf::Mutex::Self *)(v3 + 24));
-      Json::Value::Destroy((Json::Value::Self *)v50);
-      break;
-    case 3:
-
-      Json::Value::asString((Json::Value::Self *)v48, (int)(uintptr_t)(Json::Value::opIndex(v42, (char *)("item"))));
-      g4_std::string::assign_str(&v45, v48);
-      g4_std::string::Destroy(v48);
-      v12 = (Json::Value::Self *)Json::Value::opIndex(v42, (char *)("quantity"));
-      v43 = (glf::Mutex::Self *)Json::Value::asInt(v12);
-      g4_std::string::construct_copy(v49, &v45);
-      if ( byte_20D2C40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2C40) != 0 )
-      {
-        sub_7A0040(&dword_20D2C60);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2C40);
-        __cxa_atexit((void (*)(void *))sub_7AE4A0, &dword_20D2C60, &unk_20D1280);
-      }
-      v13 = nullptr;
-      if ( byte_20D2C64 == 0 )
-        v13 = (int *)(&dword_20D2C60);
-      sub_7BA370(v13, v49, v43);
-      g4_std::string::Destroy(v49);
-      break;
-    case 4:
-      g4_std_compat::string_assign((int)(uintptr_t)(&v45), "NOT_SUPPORTED__LaunchUrl", 0x18u);
-      break;
-    case 5:
-      g4_std_compat::string_assign((int)(uintptr_t)(&v45), "NOT_SUPPORTED__LaunchStoreItem", 0x1Eu);
-      break;
-    case 7:
-      if ( *((uint8_t *)sub_548620() + 86) != 0 )
-      {
-        Instance = (gaia::CrmManager::Self *)gaia::CrmManager::GetInstance(v28);
-        gaia::CrmManager::LaunchGLAdsBanner(Instance, v42, 0, 0, 5);
-      }
-      break;
-    case 8:
-      v9 = sub_548620();
-      sub_5BD6C0(v9);
-      v10 = (gaia::CrmManager::Self *)gaia::CrmManager::GetInstance(v30);
-      gaia::CrmManager::LaunchGLAdsInterstitial(v10, v42);
-      break;
-    case 9:
-      v7 = sub_548620();
-      sub_5BD6C0(v7);
-      v8 = (gaia::CrmManager::Self *)gaia::CrmManager::GetInstance(v29);
-      gaia::CrmManager::LaunchGLAdsIncentivizedVideo(v8, v42);
-      break;
-    default:
-      break;
-  }
-  g4_std::string::Destroy(v44);
-  g4_std::string::Destroy(&v45);
-  return 1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_56bd80)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -22227,55 +21049,7 @@ int sub_574790(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int sub_574B60(int a1, Json::Value::Self *a2)
 {
-  int result;
-  uint32_t *v3;
-  uint32_t *v4;
-  int v5;
-  int v6;
-  typedef uint32_t *_g4_t_v7;
-  typedef uint8_t _g4_t_v8[32];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v8)) > _g4_s1 ? (28u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-
-  result = Json::Value::isMember(a2, "id");
-  if ( (uint8_t)result != 0 )
-  {
-
-    Json::Value::asString((Json::Value::Self *)v8, (int)(uintptr_t)(Json::Value::opIndex(a2, (char *)("id"))));
-    v3 = *(uint32_t **)(a1 + 20);
-    v7 = *(uint32_t **)(a1 + 24);
-    if ( v3 == v7 )
-    {
-      return ((g4_std::string::Destroy(v8)), (int)0);
-    }
-    else
-    {
-      while ( 1 )
-      {
-        v4 = (uint32_t *)*v3;
-        if ( (uint8_t)g4_std::opEq_35f83b(*v3, v8) != 0 )
-          break;
-        if ( v7 == ++v3 )
-          return ((g4_std::string::Destroy(v8)), (int)0);
-      }
-      g4_std::string::Destroy(v8);
-      if ( v4 != nullptr )
-      {
-        sub_573E90(a1, a2, (int)(uintptr_t)(v4));
-        v6 = sub_8F0680(v5);
-        result = g4_std::opEq_35f83b(v4, v6 + 5432);
-        if ( (uint8_t)result != 0 )
-          return sub_574790(a1, v4);
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_574b60)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 
@@ -25461,29 +24235,7 @@ int sub_57AAF0(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_57ABC0(gaia::Gaia::Self *a1)
 {
-  int result;
-  int Instance;
-  gaia::Gaia::Self *v3;
-
-  result = sub_564840(a1, 38);
-  if ( (uint8_t)result == 0 )
-  {
-    sub_57AAF0(a1, 38);
-    result = -19;
-    if ( *((uint8_t *)a1 + 5) == 0 )
-      return sub_55E410(a1, 38, 0, result);
-    Instance = gaia::Gaia::GetInstance(v3);
-    result = gaia::Gaia_Iris::GetAssetETag(
-               *(gaia::Gaia::Self **)(Instance + 584),
-               (int)(uintptr_t)(&unk_20D40BC),
-               (int)(uintptr_t)(a1) + 516,
-               1,
-               (int)(uintptr_t)(g4_x87_sub_583500),
-               (int)(uintptr_t)(a1));
-    if ( result != 0 )
-      return sub_55E410(a1, 38, 0, result);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_57abc0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -25492,33 +24244,7 @@ int sub_57ABC0(gaia::Gaia::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_57ACA0(gaia::Gaia::Self *a1, int a2)
 {
-  int result;
-  int Instance;
-  gaia::Gaia::Self *v4;
-
-  result = sub_564840(a1, 37);
-  if ( (uint8_t)result == 0 )
-  {
-    sub_57AAF0(a1, 37);
-    result = -19;
-    if ( *((uint8_t *)a1 + 5) == 0 )
-      return sub_55E410(a1, 37, 0, result);
-    Instance = gaia::Gaia::GetInstance(v4);
-    result = gaia::Gaia_Iris::GetAssetCheckEtag(
-               *(gaia::Gaia_Iris::Self **)(Instance + 584),
-               (int)(uintptr_t)(&unk_20D40BC),
-               a2,
-               (void **)a1 + 130,
-               (int *)a1 + 131,
-               -1,
-               -1,
-               1,
-               (int)(uintptr_t)(g4_x87_sub_583500),
-               (int)(uintptr_t)(a1));
-    if ( result != 0 )
-      return sub_55E410(a1, 37, 0, result);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_57aca0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -25527,113 +24253,7 @@ int sub_57ACA0(gaia::Gaia::Self *a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_57ADA0(gaia::Gaia::Self *a1)
 {
-  int v1;
-  void *v2;
-  char v3;
-  int v4;
-  Json::Value::Self *v5;
-  Json::Value::Self *v6;
-  Json::Value::Self *v7;
-  Json::Value::Self *v8;
-  glwebtools::Mutex::Self *v9;
-  unsigned int v10;
-  int v11;
-  typedef Json::Value::Self *_g4_t_v12;
-  typedef int _g4_t_Instance;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef uint8_t _g4_t_v19[16];
-  typedef uint8_t _g4_t_v20[16];
-  typedef uint8_t _g4_t_v21[16];
-  typedef uint8_t _g4_t_v22[16];
-  typedef uint32_t _g4_t_v23[2];
-  typedef glwebtools::Mutex::Self *_g4_t_v24;
-  enum : size_t {
-    _g4_s0 = 288u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_Instance)) > _g4_s1 ? (28u + sizeof(_g4_t_Instance)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v14)) > _g4_s2 ? (40u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v15)) > _g4_s3 ? (44u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v16)) > _g4_s4 ? (48u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (52u + sizeof(_g4_t_v17)) > _g4_s5 ? (52u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (56u + sizeof(_g4_t_v18)) > _g4_s6 ? (56u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (60u + sizeof(_g4_t_v19)) > _g4_s7 ? (60u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (76u + sizeof(_g4_t_v20)) > _g4_s8 ? (76u + sizeof(_g4_t_v20)) : _g4_s8,
-    _g4_s10 = (92u + sizeof(_g4_t_v21)) > _g4_s9 ? (92u + sizeof(_g4_t_v21)) : _g4_s9,
-    _g4_s11 = (108u + sizeof(_g4_t_v22)) > _g4_s10 ? (108u + sizeof(_g4_t_v22)) : _g4_s10,
-    _g4_s12 = (124u + sizeof(_g4_t_v23)) > _g4_s11 ? (124u + sizeof(_g4_t_v23)) : _g4_s11,
-    _g4_s13 = (132u + sizeof(_g4_t_v24)) > _g4_s12 ? (132u + sizeof(_g4_t_v24)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_Instance &Instance = *reinterpret_cast<_g4_t_Instance *>(_g4_sf + 28u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 40u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 44u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 48u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 52u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 56u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 60u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 76u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 92u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 108u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 124u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 132u);
-
-  if ( (uint8_t)sub_564840(a1, 17) == 0 )
-  {
-    sub_57AAF0(a1, 17);
-    v1 = -19;
-    if ( *((uint8_t *)a1 + 5) == 0 )
-      goto LABEL_4;
-    Instance = gaia::Gaia::GetInstance(v12);
-    gaia::GaiaRequest::Construct((gaia::GaiaRequest::Self *)v23);
-    v2 = sub_54A7C0();
-    v3 = sub_4FAFA0((int)(uintptr_t)(v2));
-    v4 = 19;
-    if ( v3 != 0 )
-    {
-      v10 = sub_4FC880((int)(uintptr_t)(v2));
-      v11 = sub_4FBA00((int)(uintptr_t)(v2), v10);
-      v4 = v11;
-    }
-    Json::Value::Construct((Json::Value::Self *)v19, v4);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "accountType", (int)(uintptr_t)(&v14));
-    v5 = (Json::Value::Self *)gaia::GaiaRequest::opIndex(v23, &v15);
-    Json::Value::opAssign(v5, (const Json::Value::Self *)v19);
-    g4_std::string::Destroy(&v15);
-    Json::Value::Destroy((Json::Value::Self *)v19);
-    Json::Value::Construct((Json::Value::Self *)v20, 1);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "request_type", (int)(uintptr_t)(&v14) + 1);
-    v6 = (Json::Value::Self *)gaia::GaiaRequest::opIndex(v23, &v16);
-    Json::Value::opAssign(v6, (const Json::Value::Self *)v20);
-    g4_std::string::Destroy(&v16);
-    Json::Value::Destroy((Json::Value::Self *)v20);
-    Json::Value::Construct((Json::Value::Self *)v21, 0);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "limit", (int)(uintptr_t)(&v14) + 2);
-    v7 = (Json::Value::Self *)gaia::GaiaRequest::opIndex(v23, &v17);
-    Json::Value::opAssign(v7, (const Json::Value::Self *)v21);
-    g4_std::string::Destroy(&v17);
-    Json::Value::Destroy((Json::Value::Self *)v21);
-    Json::Value::Construct((Json::Value::Self *)v22, 0);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), "offset", (int)(uintptr_t)(&v14) + 3);
-    v8 = (Json::Value::Self *)gaia::GaiaRequest::opIndex(v23, &v18);
-    Json::Value::opAssign(v8, (const Json::Value::Self *)v22);
-    g4_std::string::Destroy(&v18);
-    Json::Value::Destroy((Json::Value::Self *)v22);
-    gaia::GaiaRequest::SetRunAsynchronous((gaia::GaiaRequest::Self *)v23, (void (__high *)(gaia::GaiaRequest::Self))sub_56F1F0, a1);
-    v9 = v24;
-    glwebtools::Mutex::Lock(v24);
-    *(uint8_t *)(v23[0] + 4) = 1;
-    glwebtools::Mutex::Unlock(v9);
-    v1 = gaia::Gaia_Osiris::ListSentRequests(*(gaia::Gaia_Osiris::Self **)(Instance + 580), (gaia::GaiaRequest::Self *)v23);
-    gaia::GaiaRequest::Destroy((gaia::GaiaRequest::Self *)v23);
-    if ( v1 != 0 )
-LABEL_4:
-      sub_55E410(a1, 17, 0, v1);
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_57ada0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -25642,135 +24262,7 @@ LABEL_4:
 // ----------------------------------------------------------------------------
 void sub_57B0A0(uint32_t *a1)
 {
-  int v1;
-  Json::Value::Self *v2;
-  Json::Value::Self *v3;
-  void *v4;
-  char v5;
-  int v6;
-  Json::Value::Self *v7;
-  Json::Value::Self *v8;
-  Json::Value::Self *v9;
-  Json::Value::Self *v10;
-  glwebtools::Mutex::Self *v11;
-  unsigned int v12;
-  int v13;
-  typedef Json::Value::Self *_g4_t_v14;
-  typedef Json::Value::Self *_g4_t_v15;
-  typedef Json::Value::Self *_g4_t_v16;
-  typedef int _g4_t_Instance;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef uint8_t _g4_t_v23[16];
-  typedef uint8_t _g4_t_v24[16];
-  typedef uint8_t _g4_t_v25[16];
-  typedef uint8_t _g4_t_v26[16];
-  typedef uint32_t _g4_t_v27[2];
-  typedef glwebtools::Mutex::Self *_g4_t_v28;
-  enum : size_t {
-    _g4_s0 = 288u,
-    _g4_s1 = (0u + sizeof(_g4_t_v14)) > _g4_s0 ? (0u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v15)) > _g4_s1 ? (0u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v16)) > _g4_s2 ? (28u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_Instance)) > _g4_s3 ? (28u + sizeof(_g4_t_Instance)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v18)) > _g4_s4 ? (40u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v19)) > _g4_s5 ? (44u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v20)) > _g4_s6 ? (48u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (52u + sizeof(_g4_t_v21)) > _g4_s7 ? (52u + sizeof(_g4_t_v21)) : _g4_s7,
-    _g4_s9 = (56u + sizeof(_g4_t_v22)) > _g4_s8 ? (56u + sizeof(_g4_t_v22)) : _g4_s8,
-    _g4_s10 = (60u + sizeof(_g4_t_v23)) > _g4_s9 ? (60u + sizeof(_g4_t_v23)) : _g4_s9,
-    _g4_s11 = (76u + sizeof(_g4_t_v24)) > _g4_s10 ? (76u + sizeof(_g4_t_v24)) : _g4_s10,
-    _g4_s12 = (92u + sizeof(_g4_t_v25)) > _g4_s11 ? (92u + sizeof(_g4_t_v25)) : _g4_s11,
-    _g4_s13 = (108u + sizeof(_g4_t_v26)) > _g4_s12 ? (108u + sizeof(_g4_t_v26)) : _g4_s12,
-    _g4_s14 = (124u + sizeof(_g4_t_v27)) > _g4_s13 ? (124u + sizeof(_g4_t_v27)) : _g4_s13,
-    _g4_s15 = (132u + sizeof(_g4_t_v28)) > _g4_s14 ? (132u + sizeof(_g4_t_v28)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 28u);
-  _g4_t_Instance &Instance = *reinterpret_cast<_g4_t_Instance *>(_g4_sf + 28u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 40u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 44u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 48u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 52u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 56u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 60u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 76u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 92u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 108u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 124u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 132u);
-
-  if ( (uint8_t)sub_564840(a1, 16) == 0 )
-  {
-    sub_57AAF0(a1, 16);
-    v1 = -19;
-    if ( *((uint8_t *)a1 + 5) == 0 )
-      goto LABEL_4;
-    v2 = (Json::Value::Self *)a1[44];
-    v16 = (Json::Value::Self *)a1[43];
-    if ( v16 != v2 )
-    {
-      v3 = (Json::Value::Self *)a1[43];
-      do
-      {
-        v15 = v3;
-        v3 = (Json::Value::Self *)((char *)v3 + 20);
-        gaia::BaseJSONServiceResponse::Destroy(v15);
-      }
-      while ( v2 != v3 );
-    }
-    a1[44] = (uint32_t)(uintptr_t)(v16);
-    Instance = gaia::Gaia::GetInstance(v14);
-    gaia::GaiaRequest::Construct((gaia::GaiaRequest::Self *)v27);
-    v4 = sub_54A7C0();
-    v5 = sub_4FAFA0((int)(uintptr_t)(v4));
-    v6 = 19;
-    if ( v5 != 0 )
-    {
-      v12 = sub_4FC880((int)(uintptr_t)(v4));
-      v13 = sub_4FBA00((int)(uintptr_t)(v4), v12);
-      v6 = v13;
-    }
-    Json::Value::Construct((Json::Value::Self *)v23, v6);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), "accountType", (int)(uintptr_t)(&v18));
-    v7 = (Json::Value::Self *)gaia::GaiaRequest::opIndex(v27, &v19);
-    Json::Value::opAssign(v7, (const Json::Value::Self *)v23);
-    g4_std::string::Destroy(&v19);
-    Json::Value::Destroy((Json::Value::Self *)v23);
-    Json::Value::Construct((Json::Value::Self *)v24, 1);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20), "request_type", (int)(uintptr_t)(&v18) + 1);
-    v8 = (Json::Value::Self *)gaia::GaiaRequest::opIndex(v27, &v20);
-    Json::Value::opAssign(v8, (const Json::Value::Self *)v24);
-    g4_std::string::Destroy(&v20);
-    Json::Value::Destroy((Json::Value::Self *)v24);
-    Json::Value::Construct((Json::Value::Self *)v25, 0);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "limit", (int)(uintptr_t)(&v18) + 2);
-    v9 = (Json::Value::Self *)gaia::GaiaRequest::opIndex(v27, &v21);
-    Json::Value::opAssign(v9, (const Json::Value::Self *)v25);
-    g4_std::string::Destroy(&v21);
-    Json::Value::Destroy((Json::Value::Self *)v25);
-    Json::Value::Construct((Json::Value::Self *)v26, 0);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "offset", (int)(uintptr_t)(&v18) + 3);
-    v10 = (Json::Value::Self *)gaia::GaiaRequest::opIndex(v27, &v22);
-    Json::Value::opAssign(v10, (const Json::Value::Self *)v26);
-    g4_std::string::Destroy(&v22);
-    Json::Value::Destroy((Json::Value::Self *)v26);
-    gaia::GaiaRequest::SetRunAsynchronous((gaia::GaiaRequest::Self *)v27, (void (__high *)(gaia::GaiaRequest::Self))sub_56F1F0, a1);
-    v11 = v28;
-    glwebtools::Mutex::Lock(v28);
-    *(uint8_t *)(v27[0] + 4) = 1;
-    glwebtools::Mutex::Unlock(v11);
-    v1 = gaia::Gaia_Osiris::ListRequests(*(gaia::Gaia_Osiris::Self **)(Instance + 580), (gaia::GaiaRequest::Self *)v27);
-    gaia::GaiaRequest::Destroy((gaia::GaiaRequest::Self *)v27);
-    if ( v1 != 0 )
-LABEL_4:
-      sub_55E410(a1, 16, 0, v1);
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_57b0a0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -27036,38 +25528,7 @@ void sub_580250(gaia::Gaia::Self *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_580470(gaia::Gaia::Self *a1)
 {
-  int result;
-  gaia::Gaia::Self *v2;
-  gaia::Gaia::Self *v3;
-  int Instance;
-  gaia::Gaia::Self *v5;
-  gaia::Gaia::Self *v6;
-  gaia::Gaia::Self *v7;
-
-  result = sub_564840(a1, 3);
-  if ( (uint8_t)result == 0 )
-  {
-    v2 = *((gaia::Gaia::Self **)a1 + 50);
-    v7 = *((gaia::Gaia::Self **)a1 + 49);
-    if ( v7 != v2 )
-    {
-      v3 = *((gaia::Gaia::Self **)a1 + 49);
-      do
-      {
-        v5 = v3;
-        v3 = (gaia::Gaia::Self *)((char *)v3 + 20);
-        gaia::BaseJSONServiceResponse::Destroy(v5);
-      }
-      while ( v2 != v3 );
-    }
-    *((uint32_t *)a1 + 50) = (uint32_t)(uintptr_t)(v7);
-    sub_57AAF0(a1, 3);
-    Instance = gaia::Gaia::GetInstance(v6);
-    result = gaia::Gaia::GetCredentialListForAccount(Instance, *((uint32_t *)a1 + 7), (char *)a1 + 196, 1, sub_583500, a1);
-    if ( result != 0 )
-      return sub_55E410(a1, 3, 0, result);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_580470)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -27172,44 +25633,7 @@ int sub_580560(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_580730(uint32_t *a1)
 {
-  int result;
-  gaia::Gaia::Self *v2;
-  gaia::Gaia::Self *v3;
-  int Instance;
-  gaia::Gaia::Self *v5;
-  gaia::Gaia::Self *v6;
-  gaia::Gaia::Self *v7;
-
-  result = sub_564840(a1, 35);
-  if ( (uint8_t)result == 0 )
-  {
-    sub_57AAF0(a1, 35);
-    v2 = (gaia::Gaia::Self *)a1[92];
-    v7 = (gaia::Gaia::Self *)a1[91];
-    if ( v7 != v2 )
-    {
-      v3 = (gaia::Gaia::Self *)a1[91];
-      do
-      {
-        v6 = v3;
-        v3 = (gaia::Gaia::Self *)((char *)v3 + 20);
-        gaia::BaseJSONServiceResponse::Destroy(v6);
-      }
-      while ( v2 != v3 );
-    }
-    a1[92] = (uint32_t)(uintptr_t)(v7);
-    Instance = gaia::Gaia::GetInstance(v5);
-    result = gaia::Gaia_Hestia::GetClusters(
-               *(gaia::Gaia::Self **)(Instance + 588),
-               a1[7],
-               (int)(uintptr_t)(a1 + 91),
-               1,
-               (int)(uintptr_t)(g4_x87_sub_583500),
-               (int)(uintptr_t)(a1));
-    if ( result != 0 )
-      return sub_55E410(a1, 35, 0, result);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_580730)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -27218,31 +25642,7 @@ int sub_580730(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_580830(int a1)
 {
-  int result;
-  int Instance;
-  gaia::Gaia::Self *v3;
-
-  result = sub_564840((uint32_t *)a1, 34);
-  if ( (uint8_t)result == 0 )
-  {
-    sub_57AAF0((uint32_t *)a1, 34);
-    *(uint32_t *)(a1 + 60) = (uint32_t)(uintptr_t)(sub_56EE20);
-    g4_std_compat::string_assign(a1 + 52, &unk_1B15112, 0);
-    *(uint8_t *)(a1 + 56) = 0;
-    *(uint8_t *)(a1 + 57) = 0;
-    *(uint8_t *)(a1 + 58) = 0;
-    *(uint8_t *)(a1 + 59) = 0;
-    Instance = gaia::Gaia::GetInstance(v3);
-    result = gaia::Gaia_Hestia::DispatchDefaultConfig(
-               *(uint32_t *)(Instance + 588),
-               *(uint32_t *)(a1 + 60),
-               1,
-               sub_583500,
-               a1);
-    if ( result != 0 )
-      return sub_55E410((uint32_t *)a1, 34, 0, result);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_580830)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -27251,31 +25651,7 @@ int sub_580830(int a1)
 // ----------------------------------------------------------------------------
 int sub_580920(int a1)
 {
-  int result;
-  int Instance;
-  gaia::Gaia::Self *v3;
-
-  result = sub_564840((uint32_t *)a1, 33);
-  if ( (uint8_t)result == 0 )
-  {
-    sub_57AAF0((uint32_t *)a1, 33);
-    *(uint32_t *)(a1 + 60) = (uint32_t)(uintptr_t)(sub_56EE20);
-    g4_std_compat::string_assign(a1 + 52, &unk_1B15112, 0);
-    *(uint8_t *)(a1 + 56) = 0;
-    *(uint8_t *)(a1 + 57) = 0;
-    *(uint8_t *)(a1 + 58) = 0;
-    *(uint8_t *)(a1 + 59) = 0;
-    Instance = gaia::Gaia::GetInstance(v3);
-    result = gaia::Gaia_Hestia::DispatchCurrentConfig(
-               *(gaia::Gaia_Hestia::Self **)(Instance + 588),
-               *(uint32_t *)(a1 + 60),
-               1,
-               (int)(uintptr_t)(g4_x87_sub_583500),
-               a1);
-    if ( result != -44 && result != 0 )
-      return sub_55E410((uint32_t *)a1, 33, 0, result);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_580920)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -27284,26 +25660,7 @@ int sub_580920(int a1)
 // ----------------------------------------------------------------------------
 int sub_580A10(gaia::Gaia::Self *a1, int a2)
 {
-  int result;
-  int Instance;
-  gaia::Gaia::Self *v4;
-
-  result = sub_564840(a1, 32);
-  if ( (uint8_t)result == 0 )
-  {
-    sub_57AAF0(a1, 32);
-    Instance = gaia::Gaia::GetInstance(v4);
-    result = gaia::Gaia_Hestia::RefreshConfigs(
-               *(gaia::Gaia_Hestia::Self **)(Instance + 588),
-               a2,
-               (int)(uintptr_t)(sub_5667C0),
-               1,
-               (int)(uintptr_t)(g4_x87_sub_583500),
-               (int)(uintptr_t)(a1));
-    if ( result != 0 )
-      return sub_55E410(a1, 32, 0, result);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_580a10)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -27312,34 +25669,7 @@ int sub_580A10(gaia::Gaia::Self *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_580AD0(int a1, int a2)
 {
-  int result;
-  int Instance;
-  gaia::Gaia::Self *v4;
-
-  result = sub_564840((uint32_t *)a1, 31);
-  if ( (uint8_t)result == 0 )
-  {
-    sub_57AAF0((uint32_t *)a1, 31);
-    *(uint32_t *)(a1 + 48) = (uint32_t)(uintptr_t)(sub_56EEA0);
-    g4_std_compat::string_assign(a1 + 36, &unk_1B15112, 0);
-    *(uint8_t *)(a1 + 40) = 0;
-    *(uint8_t *)(a1 + 45) = 0;
-    *(uint8_t *)(a1 + 41) = 0;
-    *(uint8_t *)(a1 + 42) = 0;
-    *(uint8_t *)(a1 + 43) = 0;
-    *(uint8_t *)(a1 + 44) = 0;
-    Instance = gaia::Gaia::GetInstance(v4);
-    result = gaia::Gaia_Hestia::InitializeCRM(
-               *(gaia::Gaia::Self **)(Instance + 588),
-               a2,
-               *(uint32_t *)(a1 + 48),
-               1,
-               (int)(uintptr_t)(g4_x87_sub_583500),
-               a1);
-    if ( result != 0 )
-      return sub_55E410((uint32_t *)a1, 31, 0, result);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_580ad0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -27348,109 +25678,7 @@ int sub_580AD0(int a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_580BC0(gaia::Gaia::Self *a1)
 {
-  void *v1;
-  char v2;
-  int v3;
-  Json::Value::Self *v4;
-  Json::Value::Self *v5;
-  Json::Value::Self *v6;
-  Json::Value::Self *v7;
-  glwebtools::Mutex::Self *v8;
-  int v9;
-  unsigned int v10;
-  int v11;
-  typedef gaia::Gaia::Self *_g4_t_v12;
-  typedef int _g4_t_Instance;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef uint8_t _g4_t_v19[16];
-  typedef uint8_t _g4_t_v20[16];
-  typedef uint8_t _g4_t_v21[16];
-  typedef uint8_t _g4_t_v22[16];
-  typedef uint32_t _g4_t_v23[2];
-  typedef glwebtools::Mutex::Self *_g4_t_v24;
-  enum : size_t {
-    _g4_s0 = 288u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_Instance)) > _g4_s1 ? (28u + sizeof(_g4_t_Instance)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v14)) > _g4_s2 ? (40u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v15)) > _g4_s3 ? (44u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v16)) > _g4_s4 ? (48u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (52u + sizeof(_g4_t_v17)) > _g4_s5 ? (52u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (56u + sizeof(_g4_t_v18)) > _g4_s6 ? (56u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (60u + sizeof(_g4_t_v19)) > _g4_s7 ? (60u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (76u + sizeof(_g4_t_v20)) > _g4_s8 ? (76u + sizeof(_g4_t_v20)) : _g4_s8,
-    _g4_s10 = (92u + sizeof(_g4_t_v21)) > _g4_s9 ? (92u + sizeof(_g4_t_v21)) : _g4_s9,
-    _g4_s11 = (108u + sizeof(_g4_t_v22)) > _g4_s10 ? (108u + sizeof(_g4_t_v22)) : _g4_s10,
-    _g4_s12 = (124u + sizeof(_g4_t_v23)) > _g4_s11 ? (124u + sizeof(_g4_t_v23)) : _g4_s11,
-    _g4_s13 = (132u + sizeof(_g4_t_v24)) > _g4_s12 ? (132u + sizeof(_g4_t_v24)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_Instance &Instance = *reinterpret_cast<_g4_t_Instance *>(_g4_sf + 28u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 40u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 44u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 48u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 52u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 56u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 60u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 76u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 92u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 108u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 124u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 132u);
-
-  if ( (uint8_t)sub_564840(a1, 15) == 0 )
-  {
-    sub_57AAF0(a1, 15);
-    Instance = gaia::Gaia::GetInstance(v12);
-    gaia::GaiaRequest::Construct((gaia::GaiaRequest::Self *)v23);
-    v1 = sub_54A7C0();
-    v2 = sub_4FAFA0((int)(uintptr_t)(v1));
-    v3 = 19;
-    if ( v2 != 0 )
-    {
-      v10 = sub_4FC880((int)(uintptr_t)(v1));
-      v11 = sub_4FBA00((int)(uintptr_t)(v1), v10);
-      v3 = v11;
-    }
-    Json::Value::Construct((Json::Value::Self *)v19, v3);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "accountType", (int)(uintptr_t)(&v14));
-    v4 = (Json::Value::Self *)gaia::GaiaRequest::opIndex(v23, &v15);
-    Json::Value::opAssign(v4, (const Json::Value::Self *)v19);
-    g4_std::string::Destroy(&v15);
-    Json::Value::Destroy((Json::Value::Self *)v19);
-    Json::Value::Construct((Json::Value::Self *)v20, 0);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "request_type", (int)(uintptr_t)(&v14) + 1);
-    v5 = (Json::Value::Self *)gaia::GaiaRequest::opIndex(v23, &v16);
-    Json::Value::opAssign(v5, (const Json::Value::Self *)v20);
-    g4_std::string::Destroy(&v16);
-    Json::Value::Destroy((Json::Value::Self *)v20);
-    Json::Value::Construct((Json::Value::Self *)v21, 0);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "limit", (int)(uintptr_t)(&v14) + 2);
-    v6 = (Json::Value::Self *)gaia::GaiaRequest::opIndex(v23, &v17);
-    Json::Value::opAssign(v6, (const Json::Value::Self *)v21);
-    g4_std::string::Destroy(&v17);
-    Json::Value::Destroy((Json::Value::Self *)v21);
-    Json::Value::Construct((Json::Value::Self *)v22, 0);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), "offset", (int)(uintptr_t)(&v14) + 3);
-    v7 = (Json::Value::Self *)gaia::GaiaRequest::opIndex(v23, &v18);
-    Json::Value::opAssign(v7, (const Json::Value::Self *)v22);
-    g4_std::string::Destroy(&v18);
-    Json::Value::Destroy((Json::Value::Self *)v22);
-    gaia::GaiaRequest::SetRunAsynchronous((gaia::GaiaRequest::Self *)v23, (void (__high *)(gaia::GaiaRequest::Self))sub_56F1F0, a1);
-    v8 = v24;
-    glwebtools::Mutex::Lock(v24);
-    *(uint8_t *)(v23[0] + 4) = 1;
-    glwebtools::Mutex::Unlock(v8);
-    v9 = gaia::Gaia_Osiris::ListSentRequests(*(gaia::Gaia_Osiris::Self **)(Instance + 580), (gaia::GaiaRequest::Self *)v23);
-    if ( v9 != 0 )
-      sub_55E410(a1, 15, 0, v9);
-    gaia::GaiaRequest::Destroy((gaia::GaiaRequest::Self *)v23);
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_580bc0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -27459,105 +25687,7 @@ void sub_580BC0(gaia::Gaia::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_580EB0(uint32_t *a1)
 {
-  Json::Value::Self *v1;
-  Json::Value::Self *v2;
-  void *v3;
-  char v4;
-  int v5;
-  Json::Value::Self *v6;
-  Json::Value::Self *v7;
-  glwebtools::Mutex::Self *v8;
-  int v9;
-  unsigned int v10;
-  int v11;
-  typedef Json::Value::Self *_g4_t_v12;
-  typedef Json::Value::Self *_g4_t_v13;
-  typedef Json::Value::Self *_g4_t_v14;
-  typedef int _g4_t_Instance;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef uint8_t _g4_t_v19[16];
-  typedef uint8_t _g4_t_v20[16];
-  typedef uint32_t _g4_t_v21[2];
-  typedef glwebtools::Mutex::Self *_g4_t_v22;
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v13)) > _g4_s1 ? (0u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v14)) > _g4_s2 ? (28u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_Instance)) > _g4_s3 ? (28u + sizeof(_g4_t_Instance)) : _g4_s3,
-    _g4_s5 = (34u + sizeof(_g4_t_v16)) > _g4_s4 ? (34u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v17)) > _g4_s5 ? (36u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_v18)) > _g4_s6 ? (40u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v19)) > _g4_s7 ? (44u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (60u + sizeof(_g4_t_v20)) > _g4_s8 ? (60u + sizeof(_g4_t_v20)) : _g4_s8,
-    _g4_s10 = (76u + sizeof(_g4_t_v21)) > _g4_s9 ? (76u + sizeof(_g4_t_v21)) : _g4_s9,
-    _g4_s11 = (84u + sizeof(_g4_t_v22)) > _g4_s10 ? (84u + sizeof(_g4_t_v22)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-  _g4_t_Instance &Instance = *reinterpret_cast<_g4_t_Instance *>(_g4_sf + 28u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 34u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 36u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 40u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 44u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 60u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 76u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 84u);
-
-  if ( (uint8_t)sub_564840(a1, 14) == 0 )
-  {
-    sub_57AAF0(a1, 14);
-    v1 = (Json::Value::Self *)a1[38];
-    v14 = (Json::Value::Self *)a1[37];
-    if ( v14 != v1 )
-    {
-      v2 = (Json::Value::Self *)a1[37];
-      do
-      {
-        v13 = v2;
-        v2 = (Json::Value::Self *)((char *)v2 + 20);
-        gaia::BaseJSONServiceResponse::Destroy(v13);
-      }
-      while ( v1 != v2 );
-    }
-    a1[38] = (uint32_t)(uintptr_t)(v14);
-    Instance = gaia::Gaia::GetInstance(v12);
-    gaia::GaiaRequest::Construct((gaia::GaiaRequest::Self *)v21);
-    v3 = sub_54A7C0();
-    v4 = sub_4FAFA0((int)(uintptr_t)(v3));
-    v5 = 19;
-    if ( v4 != 0 )
-    {
-      v10 = sub_4FC880((int)(uintptr_t)(v3));
-      v11 = sub_4FBA00((int)(uintptr_t)(v3), v10);
-      v5 = v11;
-    }
-    Json::Value::Construct((Json::Value::Self *)v19, v5);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "accountType", (int)(uintptr_t)(&v16));
-    v6 = (Json::Value::Self *)gaia::GaiaRequest::opIndex(v21, &v17);
-    Json::Value::opAssign(v6, (const Json::Value::Self *)v19);
-    g4_std::string::Destroy(&v17);
-    Json::Value::Destroy((Json::Value::Self *)v19);
-    Json::Value::Construct((Json::Value::Self *)v20, 0);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), "request_type", (int)(uintptr_t)(&v16) + 1);
-    v7 = (Json::Value::Self *)gaia::GaiaRequest::opIndex(v21, &v18);
-    Json::Value::opAssign(v7, (const Json::Value::Self *)v20);
-    g4_std::string::Destroy(&v18);
-    Json::Value::Destroy((Json::Value::Self *)v20);
-    gaia::GaiaRequest::SetRunAsynchronous((gaia::GaiaRequest::Self *)v21, (void (__high *)(gaia::GaiaRequest::Self))sub_56F1F0, a1);
-    v8 = v22;
-    glwebtools::Mutex::Lock(v22);
-    *(uint8_t *)(v21[0] + 4) = 1;
-    glwebtools::Mutex::Unlock(v8);
-    v9 = gaia::Gaia_Osiris::ListRequests(*(gaia::Gaia_Osiris::Self **)(Instance + 580), (gaia::GaiaRequest::Self *)v21);
-    if ( v9 != 0 )
-      sub_55E410(a1, 14, 0, v9);
-    gaia::GaiaRequest::Destroy((gaia::GaiaRequest::Self *)v21);
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_580eb0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -27566,30 +25696,7 @@ void sub_580EB0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_5810D0(gaia::Gaia::Self *a1, int a2, int a3, int a4)
 {
-  int result;
-  int Instance;
-  gaia::Gaia::Self *v6;
-
-  result = sub_564840(a1, 13);
-  if ( (uint8_t)result == 0 )
-  {
-    sub_57AAF0(a1, 13);
-    Instance = gaia::Gaia::GetInstance(v6);
-    result = gaia::Gaia_Osiris::ImportFriends(
-               *(gaia::Gaia::Self **)(Instance + 580),
-               a2,
-               (int)(uintptr_t)(a1) + 100,
-               0,
-               a3,
-               a4,
-               a4 + 4,
-               1,
-               (int)(uintptr_t)(g4_x87_sub_583500),
-               (int)(uintptr_t)(a1));
-    if ( result != 0 )
-      return sub_55E410(a1, 13, 0, result);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_5810d0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -27712,45 +25819,7 @@ int sub_581310(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_581430(int a1, int a2, int a3, int a4)
 {
-  gaia::Gaia::Self *v6;
-  int result;
-  int Instance;
-  gaia::Gaia::Self *v9;
-  gaia::Gaia::Self *v10;
-  gaia::BaseJSONServiceResponse::Self *v11;
-  gaia::BaseJSONServiceResponse::Self *v12;
-
-  v12 = *(gaia::BaseJSONServiceResponse::Self **)(a1 + 124);
-  v11 = *(gaia::BaseJSONServiceResponse::Self **)(a1 + 128);
-  if ( v12 != v11 )
-  {
-    v6 = *(gaia::Gaia::Self **)(a1 + 124);
-    do
-    {
-      v9 = v6;
-      v6 = (gaia::Gaia::Self *)((char *)v6 + 20);
-      gaia::BaseJSONServiceResponse::Destroy(v9);
-    }
-    while ( v11 != (gaia::BaseJSONServiceResponse::Self *)(uintptr_t)(v6) );
-  }
-  *(uint32_t *)(a1 + 128) = (uint32_t)(uintptr_t)(v12);
-  sub_57AAF0((uint32_t *)a1, 9);
-  result = -19;
-  if ( *(uint8_t *)(a1 + 5) == 0 )
-    return sub_55E410((uint32_t *)a1, 9, 0, result);
-  Instance = gaia::Gaia::GetInstance(v10);
-  result = gaia::Gaia_Seshat::GetBatchProfiles(
-             *(gaia::Gaia::Self **)(Instance + 568),
-             a2,
-             a1 + 124,
-             a3,
-             a4,
-             1,
-             (int)(uintptr_t)(g4_x87_sub_583500),
-             a1);
-  if ( result != 0 )
-    return sub_55E410((uint32_t *)a1, 9, 0, result);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_581430)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -27768,35 +25837,7 @@ int sub_581520(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_5816D0(gaia::Gaia::Self *a1, int a2, int a3, int a4)
 {
-  int v4;
-  int result;
-  int Instance;
-  gaia::Gaia::Self *v7;
-
-  v4 = a3;
-  result = sub_564840(a1, 8);
-  if ( (uint8_t)result == 0 )
-  {
-    sub_57AAF0(a1, 8);
-    result = -19;
-    if ( *((uint8_t *)a1 + 5) == 0 )
-      return sub_55E410(a1, 8, 0, result);
-    if ( a3 == 20 )
-      v4 = a2;
-    Instance = gaia::Gaia::GetInstance(v7);
-    result = gaia::Gaia_Osiris::GetProfile(
-               *(gaia::Gaia::Self **)(Instance + 580),
-               a2,
-               (int)(uintptr_t)(a1) + 112,
-               v4,
-               a4,
-               1,
-               (int)(uintptr_t)(g4_x87_sub_583500),
-               (int)(uintptr_t)(a1));
-    if ( result != 0 )
-      return sub_55E410(a1, 8, 0, result);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_5816d0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -27890,51 +25931,7 @@ int sub_5817D0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_581950(int a1, char a2)
 {
-  int result;
-  gaia::Gaia::Self *v3;
-  int v4;
-  int Instance;
-  gaia::Gaia::Self *v6;
-  gaia::Gaia::Self *v7;
-  gaia::Gaia::Self *v8;
-  gaia::Gaia::Self *v9;
-
-  result = sub_564840((uint32_t *)a1, 6);
-  if ( (uint8_t)result == 0 )
-  {
-    sub_57AAF0((uint32_t *)a1, 6);
-    result = -19;
-    if ( *(uint8_t *)(a1 + 5) == 0 )
-      return sub_55E410((uint32_t *)a1, 6, 0, result);
-    v9 = *(gaia::Gaia::Self **)(a1 + 340);
-    v8 = *(gaia::Gaia::Self **)(a1 + 344);
-    if ( v9 != v8 )
-    {
-      v3 = *(gaia::Gaia::Self **)(a1 + 340);
-      do
-      {
-        v7 = v3;
-        v3 = (gaia::Gaia::Self *)((char *)v3 + 20);
-        gaia::BaseJSONServiceResponse::Destroy(v7);
-      }
-      while ( v8 != v3 );
-    }
-    v4 = *(uint32_t *)(a1 + 28);
-    *(uint32_t *)(a1 + 344) = (uint32_t)(uintptr_t)(v9);
-    Instance = gaia::Gaia::GetInstance(v6);
-    result = gaia::Gaia_Hermes::RetrieveMessages(
-               *(gaia::Gaia::Self **)(Instance + 572),
-               v4,
-               3,
-               a1 + 340,
-               a2,
-               1,
-               (int)(uintptr_t)(sub_56ECE0),
-               a1 + 504);
-    if ( result != 0 )
-      return sub_55E410((uint32_t *)a1, 6, 0, result);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_581950)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -27943,51 +25940,7 @@ int sub_581950(int a1, char a2)
 // ----------------------------------------------------------------------------
 int sub_581A90(int a1, char a2)
 {
-  int result;
-  gaia::Gaia::Self *v3;
-  int v4;
-  int Instance;
-  gaia::Gaia::Self *v6;
-  gaia::Gaia::Self *v7;
-  gaia::Gaia::Self *v8;
-  gaia::Gaia::Self *v9;
-
-  result = sub_564840((uint32_t *)a1, 5);
-  if ( (uint8_t)result == 0 )
-  {
-    sub_57AAF0((uint32_t *)a1, 5);
-    result = -19;
-    if ( *(uint8_t *)(a1 + 5) == 0 )
-      return sub_55E410((uint32_t *)a1, 5, 0, result);
-    v9 = *(gaia::Gaia::Self **)(a1 + 328);
-    v8 = *(gaia::Gaia::Self **)(a1 + 332);
-    if ( v9 != v8 )
-    {
-      v3 = *(gaia::Gaia::Self **)(a1 + 328);
-      do
-      {
-        v7 = v3;
-        v3 = (gaia::Gaia::Self *)((char *)v3 + 20);
-        gaia::BaseJSONServiceResponse::Destroy(v7);
-      }
-      while ( v8 != v3 );
-    }
-    v4 = *(uint32_t *)(a1 + 28);
-    *(uint32_t *)(a1 + 332) = (uint32_t)(uintptr_t)(v9);
-    Instance = gaia::Gaia::GetInstance(v6);
-    result = gaia::Gaia_Hermes::RetrieveMessages(
-               *(gaia::Gaia::Self **)(Instance + 572),
-               v4,
-               2,
-               a1 + 328,
-               a2,
-               1,
-               (int)(uintptr_t)(sub_56ECE0),
-               a1 + 500);
-    if ( result != 0 )
-      return sub_55E410((uint32_t *)a1, 5, 0, result);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_581a90)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -28188,26 +26141,7 @@ int sub_582170(gaia::Gaia::Self *a1, char a2)
 // ----------------------------------------------------------------------------
 int sub_5822C0(uint32_t *a1)
 {
-  int result;
-  int Instance;
-  gaia::Gaia::Self *v4;
-
-  result = sub_564840(a1, 32);
-  if ( (uint8_t)result == 0 )
-  {
-    sub_57AAF0(a1, 32);
-    Instance = gaia::Gaia::GetInstance(v4);
-    result = gaia::Gaia_Hestia::RefreshConfigs(
-               *(gaia::Gaia_Hestia::Self **)(Instance + 588),
-               5,
-               (int)(uintptr_t)(sub_5667C0),
-               1,
-               (int)(uintptr_t)(g4_x87_sub_583500),
-               (int)(uintptr_t)(a1));
-    if ( result != 0 )
-      return sub_55E410(a1, 32, 0, result);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_5822c0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -28243,69 +26177,7 @@ int sub_582D50(int a1, unsigned int a2, int a3, unsigned int a4)
 // ----------------------------------------------------------------------------
 int sub_583140(uint32_t *a1)
 {
-  char *v1;
-  void *v2;
-  unsigned int v3;
-  int v4;
-  void *v5;
-  size_t v6;
-  uint32_t *v7;
-  int v8;
-  int Instance;
-  int v11;
-  gaia::Gaia::Self *s;
-  int v13;
-
-  v1 = (char *)sub_AB5960(*(uint32_t *)(dword_20DDDC0 + 864));
-  v2 = sub_54A7C0();
-  v3 = sub_4FC880((int)(uintptr_t)(v2));
-  v4 = 19;
-  if ( v3 != 0x80000000 )
-  {
-    v13 = v3;
-    v5 = sub_54A7C0();
-    v4 = sub_4FBA00((int)(uintptr_t)(v5), v13);
-  }
-  a1[48] = v4;
-  a1[50] = a1[54];
-  a1[51] = a1[55];
-  if ( v1 != nullptr )
-  {
-    v6 = strlen(v1);
-  }
-  else
-  {
-    v6 = 2;
-    v1 = "en";
-  }
-  g4_std_compat::string_assign((int)(uintptr_t)(a1 + 49), v1, v6);
-  a1[52] = (uint32_t)(uintptr_t)(sub_56BD80);
-  a1[53] = (uint32_t)(uintptr_t)(sub_548590());
-  v7 = (uint32_t *)(sub_548590());
-  if ( (uint8_t)sub_564840(v7, 31) == 0 )
-  {
-    sub_57AAF0(v7, 31);
-    v7[12] = (uint32_t)(uintptr_t)(sub_56EEA0);
-    g4_std_compat::string_assign((int)(uintptr_t)(v7 + 9), &unk_1B15112, 0);
-    *((uint8_t *)v7 + 40) = 0;
-    *((uint8_t *)v7 + 45) = 0;
-    *((uint8_t *)v7 + 41) = 0;
-    *((uint8_t *)v7 + 42) = 0;
-    *((uint8_t *)v7 + 43) = 0;
-    *((uint8_t *)v7 + 44) = 0;
-    Instance = gaia::Gaia::GetInstance(s);
-    v11 = gaia::Gaia_Hestia::InitializeCRM(
-            *(gaia::Gaia::Self **)(Instance + 588),
-            (int)(uintptr_t)(a1 + 48),
-            v7[12],
-            1,
-            (int)(uintptr_t)(g4_x87_sub_583500),
-            (int)(uintptr_t)(v7));
-    if ( v11 != 0 )
-      sub_55E410(v7, 31, 0, v11);
-  }
-  v8 = sub_AB59D0(*(uint32_t *)(dword_20DDDC0 + 864));
-  return nativeLanguageWelcomeScr(v8);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_583140)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -28393,349 +26265,7 @@ void sub_583310(gaia::Gaia::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_583500(long double a1, int a2, int a3, int a4, int a5)
 {
-  char v5; // di
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  int *v9;
-  gaia::Gaia::Self *v10;
-  gaia::Gaia::Self *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  int v20;
-  void *v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  uint32_t *v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  uint32_t *v29;
-  uint32_t *v30;
-  uint32_t *v31;
-  bool v32;
-  uint8_t *v33;
-  uint32_t *v34;
-  uint32_t *v35;
-  uint32_t *v36;
-  uint32_t *v37;
-  void *v38;
-  uint32_t *v39;
-  bool v40;
-  uint8_t *v41;
-  typedef char _g4_t_v42;
-  typedef char *_g4_t_v43;
-  typedef char *_g4_t_v44;
-  typedef int *_g4_t_v45;
-  typedef uint8_t _g4_t_v46[15];
-  typedef int _g4_t_v47;
-  typedef int _g4_t_v48;
-  typedef int _g4_t_v49;
-  typedef int _g4_t_v50;
-  typedef int _g4_t_v51;
-  typedef int _g4_t_v52[5];
-  typedef uint8_t _g4_t_v53[12];
-  typedef uint16_t _g4_t_v54[9];
-  typedef char _g4_t_v55;
-  typedef char _g4_t_v56;
-  typedef uint8_t _g4_t_v57[12];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (8u + sizeof(_g4_t_v42)) > _g4_s0 ? (8u + sizeof(_g4_t_v42)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v43)) > _g4_s1 ? (8u + sizeof(_g4_t_v43)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v44)) > _g4_s2 ? (12u + sizeof(_g4_t_v44)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v45)) > _g4_s3 ? (16u + sizeof(_g4_t_v45)) : _g4_s3,
-    _g4_s5 = (33u + sizeof(_g4_t_v46)) > _g4_s4 ? (33u + sizeof(_g4_t_v46)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v47)) > _g4_s5 ? (48u + sizeof(_g4_t_v47)) : _g4_s5,
-    _g4_s7 = (52u + sizeof(_g4_t_v48)) > _g4_s6 ? (52u + sizeof(_g4_t_v48)) : _g4_s6,
-    _g4_s8 = (56u + sizeof(_g4_t_v49)) > _g4_s7 ? (56u + sizeof(_g4_t_v49)) : _g4_s7,
-    _g4_s9 = (60u + sizeof(_g4_t_v50)) > _g4_s8 ? (60u + sizeof(_g4_t_v50)) : _g4_s8,
-    _g4_s10 = (64u + sizeof(_g4_t_v51)) > _g4_s9 ? (64u + sizeof(_g4_t_v51)) : _g4_s9,
-    _g4_s11 = (68u + sizeof(_g4_t_v52)) > _g4_s10 ? (68u + sizeof(_g4_t_v52)) : _g4_s10,
-    _g4_s12 = (88u + sizeof(_g4_t_v53)) > _g4_s11 ? (88u + sizeof(_g4_t_v53)) : _g4_s11,
-    _g4_s13 = (100u + sizeof(_g4_t_v54)) > _g4_s12 ? (100u + sizeof(_g4_t_v54)) : _g4_s12,
-    _g4_s14 = (118u + sizeof(_g4_t_v55)) > _g4_s13 ? (118u + sizeof(_g4_t_v55)) : _g4_s13,
-    _g4_s15 = (119u + sizeof(_g4_t_v56)) > _g4_s14 ? (119u + sizeof(_g4_t_v56)) : _g4_s14,
-    _g4_s16 = (120u + sizeof(_g4_t_v57)) > _g4_s15 ? (120u + sizeof(_g4_t_v57)) : _g4_s15
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s16];
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 8u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 8u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 12u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 16u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 33u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 48u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 52u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 56u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 60u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 64u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 68u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 88u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 100u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 118u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 119u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 120u);
-
-  if ( a5 != 0 )
-  {
-    v5 = a4 == 0;
-    if ( a2 == 4016 )
-    {
-      v24 = (uint32_t *)(sub_548590());
-      sub_55E410(v24, 19, v5, a4);
-      return;
-    }
-    if ( a2 <= 4016 )
-    {
-      if ( a2 == 4001 )
-      {
-        memset(v52, 0, 12);
-        v54[8] = -1;
-        v55 = 127;
-        v56 |= 1u;
-        v54[0] = 1;
-        v57[0] = 0;
-        v57[1] = 0;
-        sub_59CE90((gameswf::String::Self *)v54, (gameswf::Self *)"hasSucceeded");
-        v53[0] = 1;
-        v53[4] = a4 == 0;
-        v53[1] = 0;
-        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)v57, (const gameswf::ASValue::Self *)v53);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v53);
-        *(uint32_t *)&v46[3] = (uint32_t)(uintptr_t)(v54);
-        sub_54F2F0(v52, &v46[3]);
-        v44 = (char *)(uintptr_t)(off_20BB838[0]);
-        v25 = (int)(uintptr_t)(sub_59D9B0());
-        sub_7B8B70(v25, v44, v52, 1);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v57);
-        sub_59CE50(v54);
-        if ( v52[0] != 0 )
-          sub_4EB870(v52[0]);
-      }
-      else if ( a2 <= 4001 )
-      {
-        if ( a2 == 2507 )
-        {
-          v18 = (uint32_t *)(sub_548590());
-          sub_55E410(v18, 3, v5, a4);
-        }
-        else if ( a2 > 2507 )
-        {
-          if ( a2 == 2513 || a2 == 2514 )
-          {
-            v15 = (uint32_t *)(sub_548590());
-            sub_55E410(v15, 11, v5, a4);
-          }
-        }
-        else if ( a2 == 1018 )
-        {
-          v35 = (uint32_t *)(sub_548590());
-          sub_55E410(v35, 9, v5, a4);
-        }
-        else if ( a2 == 2501 )
-        {
-          if ( a4 != 0 )
-          {
-            v43 = (char *)sub_548590();
-            glf::Mutex::Lock((glf::Mutex::Self *)(v43 + 12));
-            v43[6] = 1;
-            glf::Mutex::Unlock((glf::Mutex::Self *)(v43 + 12));
-            g4_std::string::construct_from_cstr((int)(uintptr_t)(&v47), (char *)&unk_1B15112, (int)(uintptr_t)(v46));
-            v38 = sub_5492B0();
-            sub_53AA10((int)(uintptr_t)(v38), 7, a4, -1, (int)(uintptr_t)(&v47), 1);
-            g4_std::string::Destroy(&v47);
-          }
-          else
-          {
-            v11 = (gaia::Gaia::Self *)sub_548590();
-            sub_582170(v11, 1);
-          }
-          v12 = (uint32_t *)(sub_548590());
-          sub_55E410(v12, 1, v5, a4);
-        }
-      }
-      else if ( a2 == 4006 )
-      {
-        v29 = (uint32_t *)(sub_548590());
-        sub_55E410(v29, 4, v5, a4);
-        v30 = (uint32_t *)(sub_548500());
-        if ( sub_557AC0(1) && v30[42] != 0 )
-        {
-          if ( a4 != 0 )
-          {
-            v39 = (uint32_t *)(sub_548500());
-            v40 = sub_557AC0(1);
-            v41 = nullptr;
-            if ( v40 )
-              v41 = (uint8_t *)v39[42];
-            sub_5130E0(a1, v41, 0xAu, 0);
-          }
-          else
-          {
-            v31 = (uint32_t *)(sub_548500());
-            v32 = sub_557AC0(1);
-            v33 = nullptr;
-            if ( v32 )
-              v33 = (uint8_t *)v31[42];
-            sub_5130E0(a1, v33, 9u, 0);
-          }
-        }
-      }
-      else if ( a2 <= 4006 )
-      {
-        if ( a2 == 4004 )
-        {
-          v34 = (uint32_t *)(sub_548590());
-          sub_55E410(v34, 13, v5, a4);
-        }
-        else if ( a2 == 4005 )
-        {
-          v13 = (uint32_t *)(sub_548590());
-          sub_55E410(v13, 10, v5, a4);
-        }
-      }
-      else
-      {
-        if ( a2 == 4013 )
-        {
-          v5 = a4 == 0;
-        }
-        else
-        {
-          if ( a2 != 4014 )
-            return;
-          v7 = (uint32_t *)(sub_548590());
-          sub_55E410(v7, 8, v5, a4);
-        }
-        v8 = (uint32_t *)(sub_548590());
-        sub_55E410(v8, 12, v5, a4);
-        if ( a4 == 403 )
-        {
-          g4_std::string::construct_from_cstr((int)(uintptr_t)(&v49), "permission_removal_text", (int)(uintptr_t)(&v46[2]));
-          g4_std::string::construct_from_cstr((int)(uintptr_t)(&v48), "ban_tool_custom_messages", (int)(uintptr_t)(&v46[1]));
-          v45 = sub_548AF0();
-          g4_std::string::construct_copy(&v50, &v49);
-          g4_std::string::construct_copy(&v51, &v48);
-          v42 = sub_563B30(v45, 5, 1, 20, (int)(uintptr_t)(&v51), (int)(uintptr_t)(&v50));
-          g4_std::string::Destroy(&v51);
-          g4_std::string::Destroy(&v50);
-          if ( v42 != 0 )
-            sub_553D70((int)(uintptr_t)(v45));
-          g4_std::string::Destroy(&v48);
-          g4_std::string::Destroy(&v49);
-        }
-        else
-        {
-          if ( byte_20D3290 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3290) != 0 )
-          {
-            dword_20D32A0 = (int)(uintptr_t)(&off_2049390);
-            byte_20D32A4 = 0;
-            sub_BDECE0(dword_20D32A8, 0);
-            dword_20D32BC = (int)(uintptr_t)(&dword_20D32B4);
-            dword_20D32C0 = (int)(uintptr_t)(&dword_20D32B4);
-            dword_20D32C8 = (int)(uintptr_t)(&unk_213B814);
-            dword_20D32B4 = 0;
-            dword_20D32B8 = 0;
-            dword_20D32C4 = 0;
-            dword_20D32CC = 0;
-            sub_564040(&dword_20D32A8[-2]);
-            _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3290);
-            __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_574C60), &dword_20D32A8[-2], &unk_20D1280);
-          }
-          v9 = nullptr;
-          if ( byte_20D32A4 == 0 )
-            v9 = (int *)(&dword_20D32A0);
-          sub_566090(v9, 5, 20);
-        }
-      }
-    }
-    else if ( a2 == 4509 )
-    {
-      if ( a4 == 0 )
-      {
-        sub_6E54B0(v54);
-        v28 = (int)(uintptr_t)(sub_6E54F0(v27, v26));
-        sub_6F5DF0(v54, v28);
-        sub_6D4B90(v54);
-      }
-    }
-    else if ( a2 <= 4509 )
-    {
-      if ( a2 == 4033 )
-      {
-        v23 = (uint32_t *)(sub_548590());
-        sub_55E410(v23, 7, v5, a4);
-      }
-      else if ( a2 <= 4033 )
-      {
-        if ( a2 == 4017 )
-        {
-          v17 = (uint32_t *)(sub_548590());
-          sub_55E410(v17, 20, v5, a4);
-        }
-        else if ( a2 == 4019 )
-        {
-          v16 = (uint32_t *)(sub_548590());
-          sub_55E410(v16, 21, v5, a4);
-        }
-      }
-      else if ( (unsigned int)(a2 - 4501) <= 1 && a4 == 0 )
-      {
-        v10 = (gaia::Gaia::Self *)sub_548590();
-        sub_583310(v10);
-      }
-    }
-    else if ( a2 == 6504 )
-    {
-      v19 = (uint32_t *)(sub_548590());
-      sub_55E410(v19, 33, v5, a4);
-      if ( a4 == 0 )
-      {
-        v20 = dword_20DDDC0;
-        *(uint8_t *)(dword_20DDDC0 + 892) = 1;
-        *(uint8_t *)(v20 + 893) = 1;
-        v21 = sub_54A7C0();
-        sub_5000E0((int)(uintptr_t)(v21));
-      }
-    }
-    else if ( a2 <= 6504 )
-    {
-      if ( a2 == 6502 )
-      {
-        v22 = (uint32_t *)(sub_548590());
-        sub_55E410(v22, 32, v5, a4);
-      }
-      else if ( a2 == 6503 )
-      {
-        v14 = (uint32_t *)(sub_548590());
-        sub_55E410(v14, 31, v5, a4);
-        if ( a4 == 0 )
-          *(uint8_t *)(dword_20DDDC0 + 892) = 1;
-      }
-    }
-    else if ( a2 == 6506 )
-    {
-      v37 = (uint32_t *)(sub_548590());
-      sub_55E410(v37, 35, v5, a4);
-    }
-    else if ( a2 < 6506 )
-    {
-      v36 = (uint32_t *)(sub_548590());
-      sub_55E410(v36, 34, v5, a4);
-    }
-    else if ( a2 == 6507 )
-    {
-      v6 = (uint32_t *)(sub_548590());
-      sub_55E410(v6, 36, v5, a4);
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_583500)((uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -28744,168 +26274,7 @@ void sub_583500(long double a1, int a2, int a3, int a4, int a5)
 // ----------------------------------------------------------------------------
 int sub_583EA0(int a1)
 {
-  int Instance;
-  int v2;
-  glf::Mutex::Self *v3;
-  glf::Mutex::Self *v4;
-  glf::Mutex::Self *v5;
-  glf::Mutex::Self *v6;
-  glf::Mutex::Self *v7;
-  glf::Mutex::Self *v8;
-  glf::Mutex::Self *v9;
-  glf::Mutex::Self *v10;
-  gaia::Gaia::Self *v12;
-  glf::Mutex::Self *v13;
-  glf::Mutex::Self *v14;
-  glf::Mutex::Self *v15;
-  glf::Mutex::Self *v16;
-  glf::Mutex::Self *v17;
-  glf::Mutex::Self *v18;
-  glf::Mutex::Self *v19;
-  glf::Mutex::Self *v20;
-  gaia::BaseJSONServiceResponse::Self *v21;
-  gaia::BaseJSONServiceResponse::Self *v22;
-  gaia::BaseJSONServiceResponse::Self *v23;
-  gaia::BaseJSONServiceResponse::Self *v24;
-  gaia::BaseJSONServiceResponse::Self *v25;
-  gaia::BaseJSONServiceResponse::Self *v26;
-  gaia::BaseJSONServiceResponse::Self *v27;
-  gaia::BaseJSONServiceResponse::Self *v28;
-  gaia::BaseJSONServiceResponse::Self *v29;
-  gaia::BaseJSONServiceResponse::Self *v30;
-  gaia::BaseJSONServiceResponse::Self *v31;
-  gaia::BaseJSONServiceResponse::Self *v32;
-  gaia::BaseJSONServiceResponse::Self *v33;
-  gaia::BaseJSONServiceResponse::Self *v34;
-  gaia::BaseJSONServiceResponse::Self *v35;
-  gaia::BaseJSONServiceResponse::Self *v36;
-
-  glf::Mutex::Lock((glf::Mutex::Self *)(a1 + 12));
-  glf::Mutex::Lock((glf::Mutex::Self *)(a1 + 12));
-  *(uint8_t *)(a1 + 6) = 0;
-  glf::Mutex::Unlock((glf::Mutex::Self *)(a1 + 12));
-  glf::Mutex::Lock((glf::Mutex::Self *)(a1 + 12));
-  *(uint8_t *)(a1 + 5) = 0;
-  glf::Mutex::Unlock((glf::Mutex::Self *)(a1 + 12));
-  Instance = gaia::Gaia::GetInstance(v12);
-  v2 = *(uint32_t *)(a1 + 28);
-  if ( v2 == 13 )
-    v2 = 19;
-  gaia::Gaia::Logout(Instance, v2);
-  *(uint32_t *)(a1 + 68) = *(uint32_t *)(a1 + 64);
-  v29 = *(gaia::BaseJSONServiceResponse::Self **)(a1 + 88);
-  v21 = *(gaia::BaseJSONServiceResponse::Self **)(a1 + 92);
-  if ( v29 != v21 )
-  {
-    v3 = *(glf::Mutex::Self **)(a1 + 88);
-    do
-    {
-      v13 = v3;
-      v3 = (glf::Mutex::Self *)((char *)v3 + 20);
-      gaia::BaseJSONServiceResponse::Destroy(v13);
-    }
-    while ( v21 != (gaia::BaseJSONServiceResponse::Self *)(uintptr_t)(v3) );
-  }
-  *(uint32_t *)(a1 + 92) = (uint32_t)(uintptr_t)(v29);
-  v30 = *(gaia::BaseJSONServiceResponse::Self **)(a1 + 100);
-  v22 = *(gaia::BaseJSONServiceResponse::Self **)(a1 + 104);
-  if ( v30 != v22 )
-  {
-    v4 = *(glf::Mutex::Self **)(a1 + 100);
-    do
-    {
-      v14 = v4;
-      v4 = (glf::Mutex::Self *)((char *)v4 + 20);
-      gaia::BaseJSONServiceResponse::Destroy(v14);
-    }
-    while ( v22 != (gaia::BaseJSONServiceResponse::Self *)(uintptr_t)(v4) );
-  }
-  *(uint32_t *)(a1 + 104) = (uint32_t)(uintptr_t)(v30);
-  v31 = *(gaia::BaseJSONServiceResponse::Self **)(a1 + 112);
-  v23 = *(gaia::BaseJSONServiceResponse::Self **)(a1 + 116);
-  if ( v31 != v23 )
-  {
-    v5 = *(glf::Mutex::Self **)(a1 + 112);
-    do
-    {
-      v15 = v5;
-      v5 = (glf::Mutex::Self *)((char *)v5 + 20);
-      gaia::BaseJSONServiceResponse::Destroy(v15);
-    }
-    while ( v23 != (gaia::BaseJSONServiceResponse::Self *)(uintptr_t)(v5) );
-  }
-  *(uint32_t *)(a1 + 116) = (uint32_t)(uintptr_t)(v31);
-  v32 = *(gaia::BaseJSONServiceResponse::Self **)(a1 + 136);
-  v24 = *(gaia::BaseJSONServiceResponse::Self **)(a1 + 140);
-  if ( v32 != v24 )
-  {
-    v6 = *(glf::Mutex::Self **)(a1 + 136);
-    do
-    {
-      v16 = v6;
-      v6 = (glf::Mutex::Self *)((char *)v6 + 20);
-      gaia::BaseJSONServiceResponse::Destroy(v16);
-    }
-    while ( v24 != (gaia::BaseJSONServiceResponse::Self *)(uintptr_t)(v6) );
-  }
-  *(uint32_t *)(a1 + 140) = (uint32_t)(uintptr_t)(v32);
-  v33 = *(gaia::BaseJSONServiceResponse::Self **)(a1 + 148);
-  v25 = *(gaia::BaseJSONServiceResponse::Self **)(a1 + 152);
-  if ( v33 != v25 )
-  {
-    v7 = *(glf::Mutex::Self **)(a1 + 148);
-    do
-    {
-      v17 = v7;
-      v7 = (glf::Mutex::Self *)((char *)v7 + 20);
-      gaia::BaseJSONServiceResponse::Destroy(v17);
-    }
-    while ( v25 != (gaia::BaseJSONServiceResponse::Self *)(uintptr_t)(v7) );
-  }
-  *(uint32_t *)(a1 + 152) = (uint32_t)(uintptr_t)(v33);
-  v34 = *(gaia::BaseJSONServiceResponse::Self **)(a1 + 328);
-  v26 = *(gaia::BaseJSONServiceResponse::Self **)(a1 + 332);
-  if ( v34 != v26 )
-  {
-    v8 = *(glf::Mutex::Self **)(a1 + 328);
-    do
-    {
-      v18 = v8;
-      v8 = (glf::Mutex::Self *)((char *)v8 + 20);
-      gaia::BaseJSONServiceResponse::Destroy(v18);
-    }
-    while ( v26 != (gaia::BaseJSONServiceResponse::Self *)(uintptr_t)(v8) );
-  }
-  *(uint32_t *)(a1 + 332) = (uint32_t)(uintptr_t)(v34);
-  v35 = *(gaia::BaseJSONServiceResponse::Self **)(a1 + 340);
-  v27 = *(gaia::BaseJSONServiceResponse::Self **)(a1 + 344);
-  if ( v35 != v27 )
-  {
-    v9 = *(glf::Mutex::Self **)(a1 + 340);
-    do
-    {
-      v19 = v9;
-      v9 = (glf::Mutex::Self *)((char *)v9 + 20);
-      gaia::BaseJSONServiceResponse::Destroy(v19);
-    }
-    while ( v27 != (gaia::BaseJSONServiceResponse::Self *)(uintptr_t)(v9) );
-  }
-  *(uint32_t *)(a1 + 344) = (uint32_t)(uintptr_t)(v35);
-  v36 = *(gaia::BaseJSONServiceResponse::Self **)(a1 + 352);
-  v28 = *(gaia::BaseJSONServiceResponse::Self **)(a1 + 356);
-  if ( v36 != v28 )
-  {
-    v10 = *(glf::Mutex::Self **)(a1 + 352);
-    do
-    {
-      v20 = v10;
-      v10 = (glf::Mutex::Self *)((char *)v10 + 20);
-      gaia::BaseJSONServiceResponse::Destroy(v20);
-    }
-    while ( v28 != (gaia::BaseJSONServiceResponse::Self *)(uintptr_t)(v10) );
-  }
-  *(uint32_t *)(a1 + 356) = (uint32_t)(uintptr_t)(v36);
-  return glf::Mutex::Unlock((glf::Mutex::Self *)(a1 + 12));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_583ea0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -28914,58 +26283,7 @@ int sub_583EA0(int a1)
 // ----------------------------------------------------------------------------
 int sub_5840F0(gaia::Gaia::Self **a1, int a2, int a3, int a4)
 {
-  gaia::Gaia::Self *v4;
-  int v5;
-  int v6;
-  int result;
-  gaia::Gaia::Self *v8;
-  gaia::Gaia::Self *v9;
-  int Instance;
-  gaia::Gaia::Self *v11;
-  gaia::Gaia::Self *v12;
-  gaia::Gaia::Self *v13;
-
-  v4 = (gaia::Gaia::Self *)a1;
-  v5 = a3;
-  v6 = a4;
-  result = sub_564840(a1, 9);
-  if ( (uint8_t)result == 0 )
-  {
-    v13 = a1[31];
-    if ( v13 != a1[32] )
-    {
-      v8 = a1[32];
-      v9 = a1[31];
-      do
-      {
-        v11 = v9;
-        v9 = (gaia::Gaia::Self *)((char *)v9 + 20);
-        gaia::BaseJSONServiceResponse::Destroy(v11);
-      }
-      while ( v8 != v9 );
-      v4 = (gaia::Gaia::Self *)a1;
-      v5 = a3;
-      v6 = a4;
-    }
-    *((uint32_t *)v4 + 32) = (uint32_t)(uintptr_t)(v13);
-    sub_57AAF0(v4, 9);
-    result = -19;
-    if ( *((uint8_t *)v4 + 5) == 0 )
-      return sub_55E410(v4, 9, 0, result);
-    Instance = gaia::Gaia::GetInstance(v12);
-    result = gaia::Gaia_Seshat::GetBatchProfiles(
-               *(gaia::Gaia::Self **)(Instance + 568),
-               a2,
-               (int)(uintptr_t)(v4) + 124,
-               v5,
-               v6,
-               1,
-               (int)(uintptr_t)(g4_x87_sub_583500),
-               (int)(uintptr_t)(v4));
-    if ( result != 0 )
-      return sub_55E410(v4, 9, 0, result);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_5840f0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -29331,34 +26649,7 @@ void sub_584DD0(long double a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_584E10(long double a1, int a2)
 {
-  void *v2;
-  int Instance;
-  g4_cxa_guard_t *v5;
-
-  if ( sub_557AC0((char)(uintptr_t)(&dword_0) + 1) && *(uint32_t *)(a2 + 168) == 0 )
-    sub_584B90(a2, a1);
-  if ( *(uint8_t *)(a2 + 228) != 0 || (Instance = gaia::Gaia::GetInstance((gaia::Gaia::Self *)v5)) == 0 )
-  {
-    if ( byte_20D2BE0 != 0 )
-      goto LABEL_6;
-  }
-  else
-  {
-    gaia::Gaia::GetServiceUrl(Instance, "game_portal", a2 + 224, 1, (int)(uintptr_t)(sub_565410), a2);
-    if ( byte_20D2BE0 != 0 )
-      goto LABEL_6;
-  }
-  if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2BE0) != 0 )
-  {
-    sub_A47850(&unk_20D2C00);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2BE0);
-    __cxa_atexit((void (*)(void *))sub_A70B50, &unk_20D2C00, &unk_20D1280);
-  }
-LABEL_6:
-  v2 = nullptr;
-  if ( byte_20D2C04 == 0 )
-    v2 = &unk_20D2C00;
-  return sub_A47DB0(v2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_584e10)((uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -31672,86 +28963,7 @@ bool sub_58B380(int a1, unsigned int a2, int a3, char a4, char a5, int a6, int a
 // ----------------------------------------------------------------------------
 int sub_58B4C0(uint8_t *a1, int a2, int a3, int a4, int a5, int a6)
 {
-  int v6;
-  uint8_t v7;
-  uint8_t v8;
-  int v10;
-  uint8_t v11;
-  typedef uint8_t _g4_t_v12;
-  typedef uint8_t _g4_t_v13;
-  typedef uint8_t _g4_t_v14;
-  typedef bool _g4_t_v15;
-  typedef bool _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef uint8_t _g4_t_v18[7];
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22[4];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v12)) > _g4_s0 ? (8u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v13)) > _g4_s1 ? (8u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v14)) > _g4_s2 ? (8u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v15)) > _g4_s3 ? (12u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v16)) > _g4_s4 ? (12u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (23u + sizeof(_g4_t_v17)) > _g4_s5 ? (23u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v18)) > _g4_s6 ? (24u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v19)) > _g4_s7 ? (32u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v20)) > _g4_s8 ? (36u + sizeof(_g4_t_v20)) : _g4_s8,
-    _g4_s10 = (40u + sizeof(_g4_t_v21)) > _g4_s9 ? (40u + sizeof(_g4_t_v21)) : _g4_s9,
-    _g4_s11 = (44u + sizeof(_g4_t_v22)) > _g4_s10 ? (44u + sizeof(_g4_t_v22)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 8u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 23u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 24u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 32u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 36u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 40u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 44u);
-
-  glf::Mutex::Lock((glf::Mutex::Self *)(a1 + 1108));
-  if ( a2 == 3 )
-  {
-    v10 = sub_8F0680(v6);
-    v16 = false;
-    if ( a1[93] == 0 )
-      v16 = sub_58A5E0((int)(uintptr_t)(a1), 0, a3, 1, 0, a4, a5, 1, a6, v10 + 5432);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), (char *)&unk_1B15112, (int)(uintptr_t)(v18));
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18[4]), (char *)&unk_1B15112, (int)(uintptr_t)(&v17));
-    v11 = 0;
-    if ( a1[693] == 0 )
-      v11 = v16 & sub_58A5E0((int)(uintptr_t)(a1), 5, a3, 1, 0, 1, a5, 0, (int)(uintptr_t)(&v18[4]), (int)(uintptr_t)(&v19));
-    v14 = v11;
-    g4_std::string::Destroy(&v18[4]);
-    g4_std::string::Destroy(&v19);
-    v8 = v14;
-  }
-  else
-  {
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20), (char *)&unk_1B15112, (int)(uintptr_t)(&v18[1]));
-    v15 = false;
-    if ( a1[93] == 0 )
-      v15 = sub_58A5E0((int)(uintptr_t)(a1), 0, a3, 1, 0, a4, a5, 1, a6, (int)(uintptr_t)(&v20));
-    g4_std::string::Destroy(&v20);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(v22), (char *)&unk_1B15112, (int)(uintptr_t)(&v18[3]));
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), (char *)&unk_1B15112, (int)(uintptr_t)(&v18[2]));
-    v7 = 0;
-    if ( a1[213] == 0 )
-      v7 = v15 & sub_58A5E0((int)(uintptr_t)(a1), 1, a3, 1, 0, 1, 0, 0, (int)(uintptr_t)(&v21), (int)(uintptr_t)(v22));
-    v12 = v7;
-    g4_std::string::Destroy(&v21);
-    g4_std::string::Destroy(v22);
-    v8 = v12;
-  }
-  v13 = v8;
-  glf::Mutex::Unlock((glf::Mutex::Self *)(a1 + 1108));
-  return v13;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_58b4c0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -33544,38 +30756,7 @@ void sub_591CB0(long double a1, int a2, oi::OfflineStore::Self *a3)
 // ----------------------------------------------------------------------------
 int sub_591F60(long double a1, int a2, int a3)
 {
-  oi::OfflineStore::Self *Instance;
-  oi::OfflineStore::Self *v5;
-  oi::OfflineStore::Self *OfflineItemList;
-  bool v7;
-  int *v8;
-  time_t *timer;
-  time_t *timera;
-
-  Instance = (oi::OfflineStore::Self *)oi::OfflineStore::GetInstance((oi::OfflineStore::Self *)timer);
-  if ( (uint8_t)oi::OfflineStore::IsInitialized(Instance) != 0 && *(uint8_t *)(a2 + 248) != 0 )
-  {
-    *(uint8_t *)(a2 + 248) = 0;
-    v5 = (oi::OfflineStore::Self *)oi::OfflineStore::GetInstance((oi::OfflineStore::Self *)timera);
-    OfflineItemList = (oi::OfflineStore::Self *)oi::OfflineStore::GetOfflineItemList(v5);
-    sub_591CB0(a1, a2, OfflineItemList);
-    v7 = byte_20D34B0 == 0;
-    *(uint32_t *)(a2 + 244) = (uint32_t)(uintptr_t)(OfflineItemList);
-    if ( v7 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
-    {
-      sub_5B54D0(&dword_20D34C0);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
-      __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
-    }
-    v8 = nullptr;
-    if ( byte_20D34C4 == 0 )
-      v8 = (int *)(&dword_20D34C0);
-    sub_5D44D0(v8);
-    *(uint32_t *)(a2 + 252) = time(nullptr);
-  }
-  if ( (uint8_t)sub_A45620(a2 + 256) != 0 && *(uint8_t *)(a2 + 249) == 0 )
-    *(uint8_t *)(a2 + 249) = 1;
-  return sub_A85F80(a2 + 256, a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_591f60)((uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -34810,13 +31991,7 @@ void sub_59CDB0(void **a1)
 // ----------------------------------------------------------------------------
 int sub_59CE50(int a1)
 {
-  int result;
-  unsigned int v2;
-
-  result = a1;
-  if ( *(uint8_t *)a1 == 0xFF && (*(uint8_t *)(a1 + 19) & 1) != 0 )
-    return gameswf::free_internal(*(gameswf::Self **)(a1 + 12), *(void **)(a1 + 8), v2);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_59ce50)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -39388,52 +36563,7 @@ void g4_std::Rb_tree_unsigned_int_pair_unsign_a51397::M_erase(int a1, uint32_t *
 // ----------------------------------------------------------------------------
 int sub_5A18E0(int a1, int a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  size_t v5;
-  int result;
-  int v7;
-  int i;
-  int v9;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049410);
-  *(uint8_t *)(a1 + 4) = *(uint8_t *)(a2 + 4);
-  g4_std::string::construct_copy(a1 + 8, a2 + 8);
-  g4_std::string::construct_copy(a1 + 12, a2 + 12);
-  v4 = ((int32_t)(*(uint32_t *)(a2 + 20) - *(uint32_t *)(a2 + 16))) >> 2;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  if ( 678152731 * v4 != 0 )
-  {
-    if ( (unsigned int)(678152731 * v4) > 0x35E50D7 )
-      sub_18FFEE0(v3, v2);
-    v5 = 4 * v4;
-    result = opNew(v5);
-  }
-  else
-  {
-    v5 = 0;
-    result = 0;
-  }
-  *(uint32_t *)(a1 + 16) = result;
-  *(uint32_t *)(a1 + 20) = result;
-  *(uint32_t *)(a1 + 24) = result + v5;
-  v7 = *(uint32_t *)(a2 + 20);
-  for ( i = *(uint32_t *)(a2 + 16); v7 != i; result += 76 )
-  {
-    if ( result != 0 )
-    {
-      v9 = result;
-      g4_std::string::construct_copy(result, i);
-      sub_59D040(v9 + 4, i + 4);
-      result = v9;
-    }
-    i += 76;
-  }
-  *(uint32_t *)(a1 + 20) = result;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_5a18e0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -41938,78 +39068,7 @@ LABEL_18:
 // ----------------------------------------------------------------------------
 int * g4_std::Rb_tree_string_pair_string_const_55ac83::M_insert(int *a1, int a2, int a3, int a4, int a5)
 {
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v15;
-  char v16;
-  int v17;
-
-  v5 = a2;
-  v16 = 1;
-  if ( a3 == 0 && a4 != a2 + 4 )
-    v16 = (int)g4_std::string::compare_str(a5, a4 + 16) < 0;
-  v6 = opNew(0x30u);
-  if ( v6 != -16 )
-  {
-    g4_std::string::construct_copy(v6 + 16, a5);
-    *(uint32_t *)(v6 + 20) = (uint32_t)(uintptr_t)(&off_2049410);
-    *(uint8_t *)(v6 + 24) = *(uint8_t *)(a5 + 8);
-    g4_std::string::construct_copy(v6 + 28, a5 + 12);
-    g4_std::string::construct_copy(v6 + 32, a5 + 16);
-    v8 = ((int32_t)(*(uint32_t *)(a5 + 24) - *(uint32_t *)(a5 + 20))) >> 2;
-    *(uint32_t *)(v6 + 36) = 0;
-    *(uint32_t *)(v6 + 40) = 0;
-    *(uint32_t *)(v6 + 44) = 0;
-    if ( 678152731 * v8 != 0 )
-    {
-      if ( (unsigned int)(678152731 * v8) > 0x35E50D7 )
-        sub_18FFEE0(v7, v8);
-      v15 = 4 * v8;
-      v9 = opNew(4 * v8);
-      v10 = v15;
-    }
-    else
-    {
-      v10 = 0;
-      v9 = 0;
-    }
-    *(uint32_t *)(v6 + 36) = v9;
-    *(uint32_t *)(v6 + 40) = v9;
-    *(uint32_t *)(v6 + 44) = v9 + v10;
-    v11 = *(uint32_t *)(a5 + 20);
-    if ( *(uint32_t *)(a5 + 24) != v11 )
-    {
-      v17 = v6;
-      v12 = v9;
-      v13 = *(uint32_t *)(a5 + 24);
-      do
-      {
-        if ( v12 != 0 )
-        {
-          g4_std::string::construct_copy(v12, v11);
-          sub_59D040(v12 + 4, v11 + 4);
-        }
-        v11 += 76;
-        v12 += 76;
-      }
-      while ( v13 != v11 );
-      v9 = v12;
-      v5 = a2;
-      v6 = v17;
-    }
-    *(uint32_t *)(v6 + 40) = v9;
-  }
-  sub_1904970(v16, v6, a4, v5 + 4);
-  ++*(uint32_t *)(v5 + 20);
-  *a1 = v6;
-  return a1;
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_5a4140)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -42604,275 +39663,7 @@ gaia::BaseJSONServiceResponse::Self * g4_std::copy_move_a_false_gaia_BaseJSONSer
 // ----------------------------------------------------------------------------
 void g4_std::vector_gaia_BaseJSONServiceResp_48cd2f::insert_gnu_cxx_normal_iterator_2b0ebc(int a1, gaia::BaseJSONServiceResponse::Self *a2, gaia::BaseJSONServiceResponse::Self *a3, gaia::BaseJSONServiceResponse::Self *a4)
 {
-  gaia::BaseJSONServiceResponse::Self *v4;
-  int v5;
-  gaia::BaseJSONServiceResponse::Self *v6;
-  int v7;
-  gaia::BaseJSONServiceResponse::Self *v8;
-  int v9;
-  int v10;
-  const Json::Value::Self *v11;
-  bool v12;
-  gaia::BaseJSONServiceResponse::Self *v13;
-  Json::Value::Self *v14;
-  const Json::Value::Self *v15;
-  Json::Value::Self *v16;
-  gaia::BaseJSONServiceResponse::Self *v17;
-  int v18;
-  gaia::BaseJSONServiceResponse::Self *v19;
-  gaia::BaseJSONServiceResponse::Self *v20;
-  unsigned int v21;
-  int v22;
-  bool v23;
-  unsigned int v24;
-  int v25;
-  gaia::BaseJSONServiceResponse::Self *v26;
-  gaia::BaseJSONServiceResponse::Self *v27;
-  Json::Value::Self *v28;
-  gaia::BaseJSONServiceResponse::Self *v29;
-  gaia::BaseJSONServiceResponse::Self *v30;
-  Json::Value::Self *v31;
-  void **v32;
-  Json::Value::Self *v33;
-  gaia::BaseJSONServiceResponse::Self *v34;
-  gaia::BaseJSONServiceResponse::Self *v35;
-  gaia::BaseJSONServiceResponse::Self *v36;
-  Json::Value::Self *v37;
-  gaia::BaseJSONServiceResponse::Self *v38;
-  Json::Value::Self *v39;
-  int v40;
-  Json::Value::Self *v41;
-  const Json::Value::Self *v42;
-  gaia::BaseJSONServiceResponse::Self *v43;
-  Json::Value::Self *v44;
-  gaia::BaseJSONServiceResponse::Self *v45;
-  void **v46;
-  gaia::BaseJSONServiceResponse::Self *v47;
-  gaia::BaseJSONServiceResponse::Self *v48;
-  size_t v49;
-  size_t v50;
-  gaia::BaseJSONServiceResponse::Self *v51;
-  int v52;
-  char *v53;
-  int v54;
-  int v55;
-  int v56;
-
-  v4 = a4;
-  v5 = a1;
-  v6 = a2;
-  if ( a4 == a3 )
-    return;
-  v7 = (((char *)a4 - (char *)a3)) >> 2;
-  v8 = *(gaia::BaseJSONServiceResponse::Self **)(a1 + 4);
-  v47 = v8;
-  v49 = -858993459 * v7;
-  if ( -858993459 * v7 <= (unsigned int)(-858993459 * (((int32_t)(*(uint32_t *)(a1 + 8) - (int)(uintptr_t)(v8))) >> 2)) )
-  {
-    v9 = (((char *)v8 - (char *)a2)) >> 2;
-    v55 = -858993459 * v9;
-    if ( v49 < -858993459 * v9 )
-    {
-      v54 = 4 * v7;
-      v51 = (gaia::BaseJSONServiceResponse::Self *)((char *)v8 - 4 * v7);
-      v40 = *(uint32_t *)(a1 + 4);
-      if ( v8 != v51 )
-      {
-        v41 = *(Json::Value::Self **)(a1 + 4);
-        v42 = (const Json::Value::Self *)(v51);
-        do
-        {
-          if ( v41 != nullptr )
-          {
-            Json::Value::Construct(v41, v42);
-            *((uint32_t *)v41 + 4) = *((uint32_t *)v42 + 4);
-          }
-          v42 = (const Json::Value::Self *)((char *)v42 + 20);
-          v41 = (Json::Value::Self *)((char *)v41 + 20);
-        }
-        while ( v47 != (gaia::BaseJSONServiceResponse::Self *)(uintptr_t)(v42) );
-        v5 = a1;
-        v4 = a4;
-        v40 = *(uint32_t *)(a1 + 4);
-      }
-      *(uint32_t *)(v5 + 4) = v54 + v40;
-      g4_std::copy_backward_gaia_BaseJSONServiceResp_1736c2(a2, v51, v47);
-      g4_std::copy_move_a_false_gaia_BaseJSONServi_b2fff6(a3, v4, a2);
-    }
-    else
-    {
-      v10 = 4 * v9;
-      v11 = (const Json::Value::Self *)((gaia::BaseJSONServiceResponse::Self *)((char *)a3 + v10));
-      v56 = v10;
-      v12 = (gaia::BaseJSONServiceResponse::Self *)((char *)a3 + v10) == a4;
-      v53 = (char *)a3 + v10;
-      v13 = v47;
-      if ( !v12 )
-      {
-        v14 = (Json::Value::Self *)(v47);
-        v15 = v11;
-        do
-        {
-          if ( v14 != nullptr )
-          {
-            Json::Value::Construct(v14, v15);
-            *((uint32_t *)v14 + 4) = *((uint32_t *)v15 + 4);
-          }
-          v15 = (const Json::Value::Self *)((char *)v15 + 20);
-          v14 = (Json::Value::Self *)((char *)v14 + 20);
-        }
-        while ( v15 != (const Json::Value::Self *)(uintptr_t)(a4) );
-        v5 = a1;
-        v6 = a2;
-        v13 = *(gaia::BaseJSONServiceResponse::Self **)(a1 + 4);
-      }
-      v16 = (Json::Value::Self *)((gaia::BaseJSONServiceResponse::Self *)((char *)v13 + 20 * (v49 - v55)));
-      *(uint32_t *)(v5 + 4) = (uint32_t)(uintptr_t)(v16);
-      if ( v47 != a2 )
-      {
-        v45 = v6;
-        v17 = a2;
-        do
-        {
-          if ( v16 != nullptr )
-          {
-            Json::Value::Construct(v16, v17);
-            *((uint32_t *)v16 + 4) = *((uint32_t *)v17 + 4);
-          }
-          v17 = (gaia::BaseJSONServiceResponse::Self *)((char *)v17 + 20);
-          v16 = (Json::Value::Self *)((char *)v16 + 20);
-        }
-        while ( v47 != v17 );
-        v6 = v45;
-        v16 = *(Json::Value::Self **)(v5 + 4);
-      }
-      *(uint32_t *)(v5 + 4) = (uint32_t)(uintptr_t)((char *)v16 + v56);
-      v18 = -858993459 * ((v53 - (char *)a3) >> 2);
-      if ( v18 > 0 )
-      {
-        v19 = a3;
-        do
-        {
-          Json::Value::opAssign(v6, v19);
-          --v18;
-          *((uint32_t *)v6 + 4) = *((uint32_t *)v19 + 4);
-          v19 = (gaia::BaseJSONServiceResponse::Self *)((char *)v19 + 20);
-          v6 = (gaia::BaseJSONServiceResponse::Self *)((char *)v6 + 20);
-        }
-        while ( v18 != 0 );
-      }
-    }
-    return;
-  }
-  v20 = *(gaia::BaseJSONServiceResponse::Self **)a1;
-  v21 = -858993459 * (((int32_t)((int)(uintptr_t)(v8) - *(uint32_t *)a1)) >> 2);
-  if ( v49 > 214748364 - v21 )
-    sub_1900180("vector::_M_range_insert");
-  v22 = -858993459 * v7;
-  if ( v21 >= v49 )
-    v22 = -858993459 * (((int32_t)((int)(uintptr_t)(v8) - *(uint32_t *)a1)) >> 2);
-  v50 = 0xFFFFFFF0;
-  v23 = __CFADD__(v22, v21);
-  v24 = v22 - 858993459 * (((int32_t)((int)(uintptr_t)(v8) - *(uint32_t *)a1)) >> 2);
-  if ( v23 || v24 > 0xCCCCCCC )
-  {
-    v25 = opNew(0xFFFFFFF0);
-  }
-  else
-  {
-    v50 = 0;
-    v48 = nullptr;
-    if ( v24 == 0 )
-      goto LABEL_26;
-    v50 = 20 * v24;
-    v25 = opNew(20 * v24);
-  }
-  v48 = (gaia::BaseJSONServiceResponse::Self *)v25;
-  v20 = *(gaia::BaseJSONServiceResponse::Self **)a1;
-LABEL_26:
-  v26 = v48;
-  if ( a2 != v20 )
-  {
-    v27 = v20;
-    v28 = (Json::Value::Self *)(v48);
-    do
-    {
-      if ( v28 != nullptr )
-      {
-        Json::Value::Construct(v28, v27);
-        *((uint32_t *)v28 + 4) = *((uint32_t *)v27 + 4);
-      }
-      v27 = (gaia::BaseJSONServiceResponse::Self *)((char *)v27 + 20);
-      v28 = (Json::Value::Self *)((char *)v28 + 20);
-    }
-    while ( a2 != v27 );
-    v26 = (gaia::BaseJSONServiceResponse::Self *)(v28);
-    v5 = a1;
-    v4 = a4;
-  }
-  v52 = v5;
-  v29 = a3;
-  v30 = v4;
-  v31 = (Json::Value::Self *)(v26);
-  do
-  {
-    if ( v31 != nullptr )
-    {
-      Json::Value::Construct(v31, v29);
-      *((uint32_t *)v31 + 4) = *((uint32_t *)v29 + 4);
-    }
-    v29 = (gaia::BaseJSONServiceResponse::Self *)((char *)v29 + 20);
-    v31 = (Json::Value::Self *)((char *)v31 + 20);
-  }
-  while ( v30 != v29 );
-  v32 = (void **)v52;
-  v33 = v31;
-  v34 = *(gaia::BaseJSONServiceResponse::Self **)(v52 + 4);
-  if ( v34 != a2 )
-  {
-    v35 = a2;
-    v36 = *(gaia::BaseJSONServiceResponse::Self **)(v52 + 4);
-    v37 = v33;
-    do
-    {
-      if ( v37 != nullptr )
-      {
-        Json::Value::Construct(v37, v35);
-        *((uint32_t *)v37 + 4) = *((uint32_t *)v35 + 4);
-      }
-      v35 = (gaia::BaseJSONServiceResponse::Self *)((char *)v35 + 20);
-      v37 = (Json::Value::Self *)((char *)v37 + 20);
-    }
-    while ( v36 != v35 );
-    v32 = (void **)v52;
-    v33 = v37;
-    v34 = *(gaia::BaseJSONServiceResponse::Self **)(v52 + 4);
-  }
-  v38 = (gaia::BaseJSONServiceResponse::Self *)*v32;
-  if ( v34 != *v32 )
-  {
-    v46 = v32;
-    v39 = v33;
-    do
-    {
-      v43 = v38;
-      v38 = (gaia::BaseJSONServiceResponse::Self *)((char *)v38 + 20);
-      gaia::BaseJSONServiceResponse::Destroy(v43);
-    }
-    while ( v34 != v38 );
-    v33 = v39;
-    v32 = v46;
-    v38 = (gaia::BaseJSONServiceResponse::Self *)*v46;
-  }
-  if ( v38 != nullptr )
-  {
-    v44 = v33;
-    opDelete(v38);
-    v33 = v44;
-  }
-  v32[1] = v33;
-  *v32 = v48;
-  v32[2] = (char *)v48 + v50;
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_5a4cd0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -43418,201 +40209,7 @@ uint32_t * g4_std::Rb_tree_unsigned_int_pair_unsign_cdf969::M_copy(int a1, int *
 // ----------------------------------------------------------------------------
 int sub_5A5890(char *s, unsigned int a2)
 {
-  char *v2;
-  int *v3;
-  int *v4;
-  int *v5;
-  uint32_t *v6;
-  int v7;
-  size_t v8;
-  unsigned int v9;
-  int v10;
-  int *v11;
-  int result;
-  int *v13;
-  int *v14;
-  typedef int *_g4_t_v15;
-  typedef int *_g4_t_v16;
-  typedef uint32_t _g4_t_v17[2];
-  typedef int _g4_t_v18;
-  typedef uint32_t *_g4_t_v19;
-  typedef int *_g4_t_v20;
-  typedef int *_g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23[2];
-  typedef int _g4_t_v24;
-  typedef uint32_t *_g4_t_v25;
-  typedef int *_g4_t_v26;
-  typedef int *_g4_t_v27;
-  typedef int _g4_t_v28;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v15)) > _g4_s0 ? (12u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v16)) > _g4_s1 ? (16u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v17)) > _g4_s2 ? (28u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v18)) > _g4_s3 ? (36u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v19)) > _g4_s4 ? (40u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v20)) > _g4_s5 ? (44u + sizeof(_g4_t_v20)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v21)) > _g4_s6 ? (48u + sizeof(_g4_t_v21)) : _g4_s6,
-    _g4_s8 = (52u + sizeof(_g4_t_v22)) > _g4_s7 ? (52u + sizeof(_g4_t_v22)) : _g4_s7,
-    _g4_s9 = (64u + sizeof(_g4_t_v23)) > _g4_s8 ? (64u + sizeof(_g4_t_v23)) : _g4_s8,
-    _g4_s10 = (72u + sizeof(_g4_t_v24)) > _g4_s9 ? (72u + sizeof(_g4_t_v24)) : _g4_s9,
-    _g4_s11 = (76u + sizeof(_g4_t_v25)) > _g4_s10 ? (76u + sizeof(_g4_t_v25)) : _g4_s10,
-    _g4_s12 = (80u + sizeof(_g4_t_v26)) > _g4_s11 ? (80u + sizeof(_g4_t_v26)) : _g4_s11,
-    _g4_s13 = (84u + sizeof(_g4_t_v27)) > _g4_s12 ? (84u + sizeof(_g4_t_v27)) : _g4_s12,
-    _g4_s14 = (88u + sizeof(_g4_t_v28)) > _g4_s13 ? (88u + sizeof(_g4_t_v28)) : _g4_s13
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s14];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 16u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 28u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 36u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 40u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 44u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 48u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 52u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 64u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 72u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 76u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 80u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 84u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 88u);
-
-  v2 = s;
-  v3 = (int *)dword_20D7CE0;
-  if ( dword_20D7CE0 != 0 )
-  {
-    v4 = (int *)(&dword_20D7CDC);
-    v15 = (int *)(&dword_20D7CDC);
-    do
-    {
-      while ( a2 <= v3[4] )
-      {
-        v15 = v3;
-        v3 = (int *)v3[2];
-        if ( v3 == nullptr )
-          goto LABEL_6;
-      }
-      v3 = (int *)v3[3];
-    }
-    while ( v3 != nullptr );
-LABEL_6:
-    if ( v15 != (int *)(uintptr_t)(&dword_20D7CDC) )
-    {
-      if ( a2 >= v15[4] )
-        goto LABEL_18;
-      v21 = &v18;
-      v20 = &v18;
-      v26 = &v24;
-      v27 = &v24;
-      v22 = 0;
-      v28 = 0;
-      v18 = 0;
-      v19 = nullptr;
-      v23[0] = a2;
-      v24 = 0;
-      v25 = nullptr;
-      if ( a2 >= v15[4] )
-      {
-        v6 = nullptr;
-        if ( a2 <= v15[4] )
-          goto LABEL_17;
-        if ( v15 != (int *)dword_20D7CE8 )
-        {
-          v14 = (int *)sub_19048E0(v15);
-          if ( a2 >= v14[4] )
-            goto LABEL_16;
-          if ( v15[3] != 0 )
-          {
-            sub_590530(v17, (int)(uintptr_t)(v14), v14, v23);
-            goto LABEL_13;
-          }
-        }
-        sub_590530(v17, 0, v15, v23);
-        goto LABEL_13;
-      }
-      if ( v15 == (int *)dword_20D7CE4 )
-      {
-        sub_590530(v17, (int)(uintptr_t)(v15), v15, v23);
-        goto LABEL_13;
-      }
-      v5 = (int *)sub_1904940(v15);
-      if ( a2 <= v5[4] )
-      {
-LABEL_16:
-        sub_590650((int)(uintptr_t)(&v16), v23);
-        v15 = v16;
-        v6 = v25;
-        goto LABEL_17;
-      }
-      if ( v5[3] == 0 )
-      {
-LABEL_29:
-        sub_590530(v17, 0, v5, v23);
-        goto LABEL_13;
-      }
-      sub_590530(v17, (int)(uintptr_t)(v15), v15, v23);
-LABEL_13:
-      v15 = (int *)v17[0];
-      v6 = v25;
-LABEL_17:
-      sub_550580((int)(uintptr_t)(v4), v6);
-      sub_550580(v7, v19);
-LABEL_18:
-      v8 = strlen(s);
-      v9 = 0;
-      if ( s != &s[v8] )
-      {
-        do
-        {
-          v10 = *v2++;
-          v9 ^= (v9 << 6) + ((unsigned int)(v9) >> 2) - 1640531527 + v10;
-        }
-        while ( v2 != &s[v8] );
-      }
-      v11 = (int *)v15[7];
-      result = -1;
-      if ( v11 != nullptr )
-      {
-        v13 = v15 + 6;
-        do
-        {
-          while ( v11[4] >= v9 )
-          {
-            v13 = v11;
-            v11 = (int *)v11[2];
-            if ( v11 == nullptr )
-              goto LABEL_25;
-          }
-          v11 = (int *)v11[3];
-        }
-        while ( v11 != nullptr );
-LABEL_25:
-        result = -1;
-        if ( v15 + 6 != v13 && v13[4] <= v9 )
-          return v13[5];
-      }
-      return result;
-    }
-  }
-  v20 = &v18;
-  v21 = &v18;
-  v18 = 0;
-  v19 = nullptr;
-  v22 = 0;
-  v23[0] = a2;
-  v24 = 0;
-  v25 = nullptr;
-  v28 = 0;
-  v26 = &v24;
-  v27 = &v24;
-  if ( dword_20D7CEC != 0 )
-  {
-    v5 = (int *)dword_20D7CE8;
-    if ( a2 > *(uint32_t *)(dword_20D7CE8 + 16) )
-      goto LABEL_29;
-  }
-  goto LABEL_16;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_5a5890)((uint32_t)(uintptr_t)s, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

@@ -2548,7 +2548,7 @@ int (*sub_1A61010(int *a1, uint8_t *a2))(char *, int, size_t, uint32_t)
           return v12;
         }
         st_size = v54.st_size;
-        *(uint32_t *)(v14 + 34244) = v54.st_blksize;
+        *(uint32_t *)(v14 + 34244) = (int32_t)(v54.st_size >> 32);
         *(uint32_t *)(v14 + 34240) = st_size;
       }
       v37 = 0;
@@ -2619,10 +2619,10 @@ LABEL_89:
   else
   {
     ptr = *(uint64_t *)&buf.st_size;
-    tv_sec = buf.st_ctim.tv_sec;
+    tv_sec = buf.st_mtim.tv_sec;
     v47 = 1;
     v5 = *(uint32_t *)(v34 + 34236);
-    *(uint32_t *)(v34 + 34312) = buf.st_ctim.tv_sec;
+    *(uint32_t *)(v34 + 34312) = buf.st_mtim.tv_sec;
     if ( v5 == 0 && *(uint32_t *)(v34 + 524) != 0 && (uint8_t)Curl_meets_timecondition(v34, tv_sec) == 0 )
     {
       *a2 = 1;
@@ -2639,7 +2639,7 @@ LABEL_89:
       v12 = Curl_client_write((int)(uintptr_t)(a1), 3, "Accept-ranges: bytes\r\n", 0);
       if ( v12 == nullptr )
       {
-        v12 = (int (*)(char *, int, size_t, uint32_t))Curl_gmtime(buf.st_ctim.tv_sec, (int)(uintptr_t)(&tm_v54));
+        v12 = (int (*)(char *, int, size_t, uint32_t))Curl_gmtime(buf.st_mtim.tv_sec, (int)(uintptr_t)(&tm_v54));
         if ( v12 == nullptr )
         {
           v27 = 6;

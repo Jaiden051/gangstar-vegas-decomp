@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_io_part01.h"
 #include <algorithm>
+extern "C" void g4r_e862e0(void);
+extern "C" void g4r_e863f0(void);
+extern "C" void g4r_e87ae0(void);
+extern "C" void g4r_e87c60(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_e944b0(void);
@@ -122,41 +126,7 @@ int glitch::io::CXMLWriter::writeXMLHeader(glitch::io::CXMLWriter::Self *self)
 // ----------------------------------------------------------------------------
 int glitch::io::CXMLWriter::writeClosingTag(glitch::io::CXMLWriter::Self *self, wchar_t *s)
 {
-  int result;
-  int v3;
-  bool v4;
-  int v5;
-  int v6;
-  size_t v7;
-  void (*v8)(int, wchar_t *, size_t);
-
-  result = *((uint32_t *)self + 2);
-  if ( result != 0 && s != nullptr )
-  {
-    v3 = *((uint32_t *)self + 3) - 1;
-    v4 = *((uint32_t *)self + 3) == 1;
-    *((uint32_t *)self + 3) = v3;
-    if ( v3 >= 0 && !v4 && *((uint8_t *)self + 16) == 0 )
-    {
-      v5 = 0;
-      do
-      {
-        ++v5;
-        G4_VCALL<void>(result, 12, "\t", 4);
-        result = *((uint32_t *)self + 2);
-      }
-      while ( v5 < (int32_t)(*((uint32_t *)self + 3)) );
-    }
-    G4_VCALL<void>(result, 12, "<", 8);
-    v6 = *((uint32_t *)self + 2);
-    v8 = *(void (**)(int, wchar_t *, size_t))(*(uint32_t *)v6 + 12);
-    v7 = wcslen(s);
-    v8(v6, s, 4 * v7);
-    (*(void (**)(uint32_t, const char *, int))(**((uint32_t **)self + 2) + 12))(*((uint32_t *)self + 2), ">", 4);
-    result = (*(int (**)(uint32_t))(**((uint32_t **)self + 2) + 16))(*((uint32_t *)self + 2));
-    *((uint8_t *)self + 16) = 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_e862e0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)s);
 }
 
 // ----------------------------------------------------------------------------
@@ -165,19 +135,7 @@ int glitch::io::CXMLWriter::writeClosingTag(glitch::io::CXMLWriter::Self *self, 
 // ----------------------------------------------------------------------------
 int glitch::io::CXMLWriter::writeComment(glitch::io::CXMLWriter::Self *self, const wchar_t *a2)
 {
-  int result;
-
-  result = *((uint32_t *)self + 2);
-  if ( result != 0 && a2 != nullptr )
-  {
-    G4_VCALL<void>(result, 12, "<", 16);
-    G4_VCALL<void>(self, 32, a2);
-    return (*(int (**)(uint32_t, const char *, int))(**((uint32_t **)self + 2) + 12))(
-             *((uint32_t *)self + 2),
-             "-",
-             12);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_e863f0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -444,46 +402,7 @@ void glitch::io::CXMLWriter::writeAttribute(glitch::io::CXMLWriter::Self *self, 
 // ----------------------------------------------------------------------------
 int glitch::io::CXMLWriter::writeElement(glitch::io::CXMLWriter::Self *self, wchar_t *s, bool a3, wchar_t *a4, wchar_t *a5, wchar_t *a6, wchar_t *a7, wchar_t *a8, wchar_t *a9, wchar_t *a10, wchar_t *a11, wchar_t *a12, wchar_t *a13)
 {
-  int result;
-  int i;
-  int v15;
-  void (*v16)(int, wchar_t *, size_t);
-  size_t v17;
-  int *v18;
-  int v19;
-
-  result = *((uint32_t *)self + 2);
-  if ( result != 0 && s != nullptr )
-  {
-    for ( i = 0; i < (int32_t)(*((uint32_t *)self + 3)); result = *((uint32_t *)self + 2) )
-    {
-      ++i;
-      G4_VCALL<void>(result, 12, "\t", 4);
-    }
-    G4_VCALL<void>(result, 12, "<", 4);
-    v15 = *((uint32_t *)self + 2);
-    v16 = *(void (**)(int, wchar_t *, size_t))(*(uint32_t *)v15 + 12);
-    v17 = wcslen(s);
-    v16(v15, s, 4 * v17);
-    glitch::io::CXMLWriter::writeAttribute(self, a4, a5);
-    glitch::io::CXMLWriter::writeAttribute(self, a6, a7);
-    glitch::io::CXMLWriter::writeAttribute(self, a8, a9);
-    glitch::io::CXMLWriter::writeAttribute(self, a10, a11);
-    glitch::io::CXMLWriter::writeAttribute(self, a12, a13);
-    v18 = *((int **)self + 2);
-    v19 = *v18;
-    if ( a3 )
-    {
-      result = (*(int (**)(int *, const char *, int))(v19 + 12))(v18, " ", 12);
-    }
-    else
-    {
-      result = (*(int (**)(int *, const char *, int))(v19 + 12))(v18, ">", 4);
-      ++*((uint32_t *)self + 3);
-    }
-    *((uint8_t *)self + 16) = 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_e87ae0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)s, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6, (uint32_t)(uintptr_t)a7, (uint32_t)(uintptr_t)a8, (uint32_t)(uintptr_t)a9, (uint32_t)(uintptr_t)a10, (uint32_t)(uintptr_t)a11, (uint32_t)(uintptr_t)a12, (uint32_t)(uintptr_t)a13);
 }
 
 // ----------------------------------------------------------------------------
@@ -492,80 +411,7 @@ int glitch::io::CXMLWriter::writeElement(glitch::io::CXMLWriter::Self *self, wch
 // ----------------------------------------------------------------------------
 int glitch::io::CXMLWriter::writeElement(glitch::io::CXMLWriter::Self *a1, wchar_t *s, char a3, int *a4, int *a5)
 {
-  int *v5;
-  int result;
-  int v7;
-  int v8;
-  size_t v9;
-  int v10;
-  int v11;
-  unsigned int v12;
-  void (*v13)(int, wchar_t *, size_t);
-
-  v5 = a5;
-  result = *((uint32_t *)a1 + 2);
-  if ( result != 0 && s != nullptr )
-  {
-    v7 = 0;
-    if ( *((int *)a1 + 3) > 0 )
-    {
-      while ( 1 )
-      {
-        ++v7;
-        G4_VCALL<void>(result, 12, "\t", 4);
-        if ( v7 >= (int32_t)(*((uint32_t *)a1 + 3)) )
-          break;
-        result = *((uint32_t *)a1 + 2);
-      }
-      v5 = a5;
-      result = *((uint32_t *)a1 + 2);
-    }
-    G4_VCALL<void>(result, 12, "<", 4);
-    v8 = *((uint32_t *)a1 + 2);
-    v13 = *(void (**)(int, wchar_t *, size_t))(*(uint32_t *)v8 + 12);
-    v9 = wcslen(s);
-    v13(v8, s, 4 * v9);
-    v10 = *a4;
-    if ( (unsigned int)(a4[1] - *a4) >> 2 != 0 )
-    {
-      v11 = *v5;
-      v12 = 0;
-      if ( (unsigned int)(v5[1] - *v5) >> 2 != 0 )
-      {
-        while ( 1 )
-        {
-          glitch::io::CXMLWriter::writeAttribute(a1, *(wchar_t **)(v10 + 4 * v12), *(const wchar_t **)(v11 + 4 * v12));
-          ++v12;
-          v10 = *a4;
-          if ( v12 >= (a4[1] - *a4) >> 2 )
-            break;
-          v11 = *v5;
-          if ( v12 >= (v5[1] - *v5) >> 2 )
-          {
-            if ( a3 != 0 )
-              goto LABEL_10;
-            goto LABEL_17;
-          }
-        }
-      }
-    }
-    if ( a3 != 0 )
-    {
-LABEL_10:
-      result = (*(int (**)(uint32_t, const char *, int))(**((uint32_t **)a1 + 2) + 12))(
-                 *((uint32_t *)a1 + 2),
-                 " ",
-                 12);
-    }
-    else
-    {
-LABEL_17:
-      result = (*(int (**)(uint32_t, const char *, int))(**((uint32_t **)a1 + 2) + 12))(*((uint32_t *)a1 + 2), ">", 4);
-      ++*((uint32_t *)a1 + 3);
-    }
-    *((uint8_t *)a1 + 16) = 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_e87c60)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)s, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -23671,7 +23517,7 @@ int glitch::io::CMemoryWriteFile::seek(glitch::io::CMemoryWriteFile::Self *self,
 }
 
 // ----------------------------------------------------------------------------
-// Function: glitch::io::CGlfFileSystem::addPakFileArchive  (binary VA: 0xeef0c0)
+// Function: glitch::io::CGlfFileSystem::addPakFileArchive  (binary VA: 0xeef330)
 // Original: glitch::io::CGlfFileSystem::addPakFileArchive
 // ----------------------------------------------------------------------------
 int glitch::io::CGlfFileSystem::addPakFileArchive(glitch::io::CGlfFileSystem::Self *self, const char *a2, bool a3, bool a4)

@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_Gaia_Seshat.h"
+extern "C" void g4r_1452260(void);
+extern "C" void g4r_1452280(void);
+extern "C" void g4r_14522a0(void);
 
 
 // recovered bodies (sources/Recovered)
@@ -155,9 +158,7 @@ Json::Value::Self * gaia::Gaia_Seshat::GetData(gaia::Gaia_Seshat::Self *a1, uint
 // ----------------------------------------------------------------------------
 int gaia::Gaia_Seshat::GetStandardUserProfile()
 {
-  gaia::UserProfile::Self *v1;
-
-  return (int)(uintptr_t)(gaia::UserProfile::GetInstance(v1));
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_1452260)();
 }
 
 // ----------------------------------------------------------------------------
@@ -166,10 +167,7 @@ int gaia::Gaia_Seshat::GetStandardUserProfile()
 // ----------------------------------------------------------------------------
 int gaia::Gaia_Seshat::ReleaseStandardUserProfile()
 {
-  gaia::UserProfile::Self *v1;
-
-  gaia::UserProfile::Release(v1);
-  return 1;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_1452280)();
 }
 
 // ----------------------------------------------------------------------------
@@ -178,36 +176,7 @@ int gaia::Gaia_Seshat::ReleaseStandardUserProfile()
 // ----------------------------------------------------------------------------
 int gaia::Gaia_Seshat::CancelRequest(glwebtools::Mutex::Self *a1, int a2)
 {
-  int v2;
-  int v3;
-  int Instance;
-  int v6;
-  glwebtools::Mutex::Self *v7;
-
-  v2 = -21;
-  if ( (uint8_t)gaia::Gaia::IsInitialized() != 0 )
-  {
-    glwebtools::Mutex::Lock(a1);
-    if ( *(uint32_t *)(gaia::Gaia::GetInstance() + 8) != 0 )
-    {
-      if ( a2 == 1 )
-      {
-        Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v7));
-        gaia::ThreadManager::CancelRequest(Instance, 1000);
-      }
-      v3 = gaia::Gaia::GetInstance();
-      v2 = gaia::BaseServiceManager::CancelRequest(*(uint32_t *)(v3 + 8), a2);
-      glwebtools::Mutex::Unlock(a1);
-    }
-    else
-    {
-      v6 = gaia::Gaia::GetInstance();
-      v2 = 0;
-      gaia::BaseServiceManager::CancelRequest(*(uint32_t *)(v6 + 48), 3007);
-      glwebtools::Mutex::Unlock(a1);
-    }
-  }
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_14522a0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_Type_glf.h"
+extern "C" void g4r_ca1380(void);
 
 // ----------------------------------------------------------------------------
 // Function: glf::Type_glf_Error_7e835b::Destruct  (binary VA: 0xca12c0)
@@ -16,14 +17,7 @@ void glf::Type_glf_Error_7e835b::Destruct()
 // ----------------------------------------------------------------------------
 void glf::Type_glf_Error_7e835b::Construct(glf::Type<glf::Error> *self)
 {
-  glf::Self *v1;
-
-  if ( self != nullptr )
-  {
-    *(uint32_t *)self = (uint32_t)(uintptr_t)(glf::GetSystemCategory(v1));
-    *((uint32_t *)self + 1) = 0;
-    *((uint32_t *)self + 2) = 0;
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_ca1380)((uint32_t)(uintptr_t)self);
 }
 
 

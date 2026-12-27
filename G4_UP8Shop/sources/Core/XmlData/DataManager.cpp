@@ -1,6 +1,7 @@
 #include "Core/XmlData/DataManager.h"
 #include <cstdarg>
 #include <cstdio>
+extern "C" void g4r_aa6830(void);
 extern "C" void g4r_a9fdc0(void);
 extern "C" void g4r_aa0af0(void);
 extern "C" void g4r_abf070(void);
@@ -1488,46 +1489,7 @@ int sub_AA67A0(glf::debugger::Tweakable::Self *a1, char *s)
 // ----------------------------------------------------------------------------
 int sub_AA6830(glf::debugger::Tweakable::Self *a1)
 {
-  char *s;
-  size_t v2;
-  const char *v3;
-  char DoesFileExist;
-  char v5;
-  typedef char *_g4_t_v7;
-  typedef uint8_t _g4_t_v8;
-  typedef glf::fs::Self *_g4_t_v9;
-  typedef glf::fs::Self *_g4_t_v10[4];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v8)) > _g4_s1 ? (28u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (43u + sizeof(_g4_t_v9)) > _g4_s2 ? (43u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v10)) > _g4_s3 ? (44u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 43u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 44u);
-
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v10), off_20C17BC[0], (int)(uintptr_t)(&v9));
-  s = *((char **)a1 + 16);
-  v2 = strlen(s);
-  g4_std::string::append((int)(uintptr_t)(v10), s, v2);
-  g4_std::string::append((int)(uintptr_t)(v10), ".xml", 4u);
-  v3 = (const char *)v10[0];
-  DoesFileExist = glf::fs::DoesFileExist(v10[0], v7);
-  v5 = 0;
-  if ( DoesFileExist != 0 )
-  {
-    *((uint8_t *)a1 + 85) = 1;
-    glf::debugger::Tweakable::LoadXML(a1, v3, true);
-    *((uint8_t *)a1 + 85) = 0;
-    v5 = 1;
-  }
-  v8 = v5;
-  g4_std::string::Destroy(v10);
-  return v8;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_aa6830)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------

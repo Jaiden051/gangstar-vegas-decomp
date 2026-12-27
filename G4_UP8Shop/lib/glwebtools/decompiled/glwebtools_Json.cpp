@@ -1,5 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glwebtools_Json.h"
+extern "C" void g4r_13f64c0(void);
+extern "C" void g4r_13f8880(void);
+extern "C" void g4r_13fa410(void);
+extern "C" void g4r_13f99a0(void);
 
 
 
@@ -845,42 +849,7 @@ int glwebtools::Json::Value::Construct_ea13f64a0(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 glwebtools::Json::ValueIteratorBase::Self * glwebtools::Json::ValueIteratorBase::key(glwebtools::Json::ValueIteratorBase::Self *self, int a2)
 {
-  const char *v2;
-  int v4;
-  typedef int _g4_t_v5;
-  typedef uint8_t _g4_t_v6[8];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v5)) > _g4_s0 ? (4u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v6)) > _g4_s1 ? (8u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-
-  glwebtools::Json::Value::CZString::Construct(
-    (glwebtools::Json::Value::CZString::Self *)v6,
-    (const glwebtools::Json::Value::CZString::Self *)(*(uint32_t *)a2 + 16));
-  if ( glwebtools::Json::Value::CZString::c_str((glwebtools::Json::Value::CZString::Self *)v6) != 0 )
-  {
-    if ( glwebtools::Json::Value::CZString::isStaticString((glwebtools::Json::Value::CZString::Self *)v6) )
-    {
-      v5 = glwebtools::Json::Value::CZString::c_str((glwebtools::Json::Value::CZString::Self *)v6);
-      glwebtools::Json::Value::Construct_ea13f64a0((int)(uintptr_t)(self), (uint32_t *)&v5);  // Value(StaticString)
-    }
-    else
-    {
-      v2 = (const char *)glwebtools::Json::Value::CZString::c_str((glwebtools::Json::Value::CZString::Self *)v6);
-      glwebtools::Json::Value::Construct(self, v2);
-    }
-  }
-  else
-  {
-    v4 = glwebtools::Json::Value::CZString::index((glwebtools::Json::Value::CZString::Self *)v6);
-    glwebtools::Json::Value::Construct(self, v4);
-  }
-  glwebtools::Json::Value::CZString::Destroy((glwebtools::Json::Value::CZString::Self *)v6);
-  return self;
+  return (glwebtools::Json::ValueIteratorBase::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_13f64c0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2864,72 +2833,7 @@ char glwebtools::Json::StyledStreamWriter::writeCommentBeforeValue(glwebtools::J
 // ----------------------------------------------------------------------------
 int glwebtools::Json::Reader::addComment(int a1, void *a2, int a3, int a4)
 {
-  int v4;
-  int result;
-  void *v6;
-  void *v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v8)) > _g4_s0 ? (4u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v9)) > _g4_s1 ? (8u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v10)) > _g4_s2 ? (12u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-
-  if ( *(uint8_t *)(a1 + 110) != 0 )
-  {
-    if ( a4 != 1 )
-    {
-LABEL_3:
-      v4 = a1 + 104;
-      if ( *(uint32_t *)(*(uint32_t *)(a1 + 104) - 12) != 0 )
-        g4_std::string::append(v4, &a0[1], 1u);
-      sub_119F570((int)(uintptr_t)(v10), a2, a3, (int)(uintptr_t)(&v8) + 1);
-      g4_std::string::append_str(v4, v10);
-      result = v10[0];
-      v6 = (void *)(v10[0] - 12);
-      if ( (uint32_t *)(v10[0] - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v10[0] - 4), 0xFFFFFFFF) <= 0 )
-      {
-        return ((g4_std::string::Rep::M_destroy(v6)), (int)0);
-      }
-      return result;
-    }
-  }
-  else
-  {
-    __assert2(
-      "F:/G4/G4_UP8Shop/lib/glwebtools/source/glwebtools/jsoncpp/../../../source/glwebtools/jsoncpp/glwebtools_json_reader.cpp",
-      420,
-      "void glwebtools::Json::Reader::addComment(glwebtools::Json::Reader::Location, glwebtools::Json::Reader::Location, "
-      "glwebtools::Json::CommentPlacement)",
-      "collectComments_");
-    if ( a4 != 1 )
-      goto LABEL_3;
-  }
-  if ( *(uint32_t *)(a1 + 100) == 0 )
-    __assert2(
-      "F:/G4/G4_UP8Shop/lib/glwebtools/source/glwebtools/jsoncpp/../../../source/glwebtools/jsoncpp/glwebtools_json_reader.cpp",
-      423,
-      "void glwebtools::Json::Reader::addComment(glwebtools::Json::Reader::Location, glwebtools::Json::Reader::Location, "
-      "glwebtools::Json::CommentPlacement)",
-      "lastValue_ != 0");
-  sub_119F570((int)(uintptr_t)(&v9), a2, a3, (int)(uintptr_t)(&v8));
-  glwebtools::Json::Value::setComment(*(uint32_t *)(a1 + 100), &v9, 1);
-  result = v9;
-  v7 = (void *)(v9 - 12);
-  if ( (uint32_t *)(v9 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v9 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    return ((g4_std::string::Rep::M_destroy(v7)), (int)0);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_13f8880)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -3615,142 +3519,7 @@ int glwebtools::Json::StyledStreamWriter::pushValue(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 glwebtools::Json::Value::Self * glwebtools::Json::Value::getMemberNames(glwebtools::Json::Value::Self *self, uint8_t *a2)
 {
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  char *v7;
-  char *v8;
-  void *v9;
-  char *v10;
-  char *v11;
-  unsigned int v12;
-  size_t v13;
-  int v14;
-  int v15;
-  char *v16;
-  bool v17;
-  uint32_t *v18;
-  typedef int _g4_t_i;
-  typedef uint8_t _g4_t_v20[7];
-  typedef void *_g4_t_v21;
-  typedef char *_g4_t_v22;
-  typedef char *_g4_t_v23;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_i)) > _g4_s0 ? (12u + sizeof(_g4_t_i)) : _g4_s0,
-    _g4_s2 = (29u + sizeof(_g4_t_v20)) > _g4_s1 ? (29u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v21)) > _g4_s2 ? (36u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v22)) > _g4_s3 ? (40u + sizeof(_g4_t_v22)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v23)) > _g4_s4 ? (44u + sizeof(_g4_t_v23)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 12u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 29u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 36u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 40u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 44u);
-
-  if ( a2[8] == 0 )
-  {
-    *(uint32_t *)self = 0;
-    *((uint32_t *)self + 1) = 0;
-    *((uint32_t *)self + 2) = 0;
-    return self;
-  }
-  v3 = *(uint32_t *)a2;
-  v21 = nullptr;
-  v22 = nullptr;
-  v23 = nullptr;
-  g4_std::vector_string_86c307::reserve((std::vector<std::string> *)&v21, *(uint32_t *)(v3 + 20));
-  v6 = *(uint32_t *)(*(uint32_t *)a2 + 12);
-  for ( i = *(uint32_t *)a2 + 4; i != v6; v6 = sub_19048E0(v6) )
-  {
-    v7 = (char *)glwebtools::Json::Value::CZString::c_str((glwebtools::Json::Value::CZString::Self *)(v6 + 16));
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20[3]), v7, (int)(uintptr_t)(v20));
-    if ( v22 == v23 )
-    {
-      g4_std::vector_string_86c307::M_insert_aux((int *)&v21, v22, (int)(uintptr_t)(&v20[3]));
-    }
-    else
-    {
-      v8 = nullptr;
-      if ( v22 != nullptr )
-      {
-        g4_std::string::construct_copy(v22, &v20[3]);
-        v8 = v22;
-      }
-      v22 = v8 + 4;
-    }
-    v9 = (void *)(*(uint32_t *)&v20[3] - 12);
-    if ( (uint32_t *)(*(uint32_t *)&v20[3] - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(*(uint32_t *)&v20[3] - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v9);
-    }
-  }
-  v10 = v22;
-  v11 = (char *)v21;
-  v12 = (v22 - (char *)((uint8_t *)v21)) >> 2;
-  *(uint32_t *)self = 0;
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 2) = 0;
-  if ( v12 != 0 )
-  {
-    if ( v12 > 0x3FFFFFFF )
-      sub_18FFEE0(v5, v4);
-    v13 = 4 * v12;
-    v14 = opNew(v13);
-    v10 = v22;
-    v11 = (char *)v21;
-  }
-  else
-  {
-    v13 = 0;
-    v14 = 0;
-  }
-  *(uint32_t *)self = v14;
-  *((uint32_t *)self + 1) = v14;
-  *((uint32_t *)self + 2) = v14 + v13;
-  if ( v10 == v11 )
-  {
-    *((uint32_t *)self + 1) = v14;
-  }
-  else
-  {
-    v15 = v14;
-    do
-    {
-      if ( v15 != 0 )
-        g4_std::string::construct_copy(v15, v11);
-      v11 += 4;
-      v15 += 4;
-    }
-    while ( v10 != v11 );
-    v16 = v22;
-    v11 = (char *)v21;
-    v17 = v22 == v21;
-    *((uint32_t *)self + 1) = v15;
-    if ( !v17 )
-    {
-      do
-      {
-        v18 = (uint32_t *)(*(uint32_t *)v11 - 12);
-        if ( v18 != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(*(uint32_t *)v11 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v18);
-        }
-        v11 += 4;
-      }
-      while ( v11 != v16 );
-      v11 = (char *)v21;
-    }
-  }
-  if ( v11 == nullptr )
-    return self;
-  opDelete(v11);
-  return self;
+  return (glwebtools::Json::Value::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_13f99a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -4220,47 +3989,7 @@ glwebtools::Json::Value::Self * glwebtools::Json::Value::Construct(glwebtools::J
 // ----------------------------------------------------------------------------
 glwebtools::Json::Path::Self * glwebtools::Json::Path::resolve(glwebtools::Json::Path::Self *self, const glwebtools::Json::Value::Self *a2, const glwebtools::Json::Value::Self *a3, glwebtools::Json::Value::Self *a4)
 {
-  int v5;
-  int v6;
-
-  v5 = *(uint32_t *)a2;
-  if ( *(uint32_t *)a2 != *((uint32_t *)a2 + 1) )
-  {
-    while ( 1 )
-    {
-      v6 = *(uint32_t *)(v5 + 8);
-      if ( v6 == 1 )
-      {
-        if ( (uint8_t)glwebtools::Json::Value::isArray(a3) == 0
-          || glwebtools::Json::Value::isValidIndex(a3, *(uint32_t *)(v5 + 4)) )
-        {
-          goto LABEL_7;
-        }
-        a3 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(a3, *(uint32_t *)(v5 + 4));
-LABEL_4:
-        v5 += 12;
-        if ( *((uint32_t *)a2 + 1) == v5 )
-          break;
-      }
-      else
-      {
-        if ( v6 != 2 )
-          goto LABEL_4;
-        if ( (uint8_t)glwebtools::Json::Value::isObject(a3) == 0
-          || (a3 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(a3, (const char **)v5)) == (const glwebtools::Json::Value::Self *)&glwebtools::Json::Value::null_value )
-        {
-LABEL_7:
-          glwebtools::Json::Value::Construct(self, a4);
-          return self;
-        }
-        v5 += 12;
-        if ( *((uint32_t *)a2 + 1) == v5 )
-          break;
-      }
-    }
-  }
-  glwebtools::Json::Value::Construct(self, a3);
-  return self;
+  return (glwebtools::Json::Path::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_13fa410)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------

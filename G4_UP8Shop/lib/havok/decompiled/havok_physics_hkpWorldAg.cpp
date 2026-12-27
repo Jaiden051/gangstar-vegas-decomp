@@ -10,7 +10,7 @@ extern "C" void g4r_175b540(void);
 extern "C" void g4r_175b670(void);
 
 // ----------------------------------------------------------------------------
-// Function: hkpWorldAgentUtil::getIslandFromAgentEntry  (binary VA: 0x175b240)
+// Function: hkpWorldAgentUtil::getIslandFromAgentEntry  (binary VA: 0x175b4b0)
 // Original: hkpWorldAgentUtil::getIslandFromAgentEntry
 // ----------------------------------------------------------------------------
 int hkpWorldAgentUtil::getIslandFromAgentEntry(unsigned int a1, int a2, int a3)

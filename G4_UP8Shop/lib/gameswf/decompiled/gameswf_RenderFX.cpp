@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_RenderFX.h"
+extern "C" void g4r_1119510(void);
 
 
 
@@ -1656,16 +1657,7 @@ int gameswf::RenderFX::setViewport(int a1, int a2, unsigned int a3, char *a4, in
 // ----------------------------------------------------------------------------
 int gameswf::RenderFX::setBounds(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-  gameswf::RefCounted::Self *Root;
-  gameswf::RefCounted::Self *v8;
-
-  Root = (gameswf::RefCounted::Self *)gameswf::Player::getRoot(*(gameswf::Player::Self **)(a1 + 36));
-  if ( Root == nullptr )
-    return gameswf::Root::setDisplayBounds(nullptr, a2, a3, a4, a5, a6);
-  v8 = Root;
-  gameswf::RefCounted::addRef(Root);
-  gameswf::Root::setDisplayBounds(v8, a2, a3, a4, a5, a6);
-  return gameswf::RefCounted::dropRef(v8);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1119510)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------

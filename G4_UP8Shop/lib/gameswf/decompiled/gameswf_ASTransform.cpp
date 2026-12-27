@@ -516,7 +516,7 @@ int gameswf::ASTransform::init(gameswf::ASTransform::Self *self, int a2, int a3,
 }
 
 // ----------------------------------------------------------------------------
-// Function: gameswf::ASTransform::ctor  (binary VA: 0x114d0d0)
+// Function: gameswf::ASTransform::ctor  (binary VA: 0x114d190)
 // Original: gameswf::ASTransform::ctor
 // ----------------------------------------------------------------------------
 void gameswf::ASTransform::ctor(int a1)

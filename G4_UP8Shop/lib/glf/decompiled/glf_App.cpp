@@ -1,5 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_App.h"
+extern "C" void g4r_c6c7c0(void);
+extern "C" void g4r_c6d110(void);
+extern "C" void g4r_c6e010(void);
+extern "C" void g4r_c6e0e0(void);
+extern "C" void g4r_c6e160(void);
+extern "C" void g4r_c6e330(void);
+extern "C" void g4r_c6e3a0(void);
+extern "C" void g4r_c6e4b0(void);
 
 // ----------------------------------------------------------------------------
 // Function: glf::App::OnEvent  (binary VA: 0xc6c690)
@@ -112,16 +120,7 @@ int glf::App::QueryInfo()
 // ----------------------------------------------------------------------------
 int glf::App::Deinit(glf::App::Self *self)
 {
-  int v1;
-  glf::ThreadMgr::Self *v2;
-  glf::ThreadMgr::Self *v4;
-  int v5;
-
-  v1 = *((uint32_t *)self + 195);
-  glf::Thread::RemoveStartExitHandlers(*(glf::Thread::Self **)(v1 + 120), v5);
-  *(uint32_t *)(v1 + 120) = -1;
-  v2 = (glf::ThreadMgr::Self *)glf::ThreadMgr::Get(v4);
-  return glf::ThreadMgr::DeInit(v2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c6c7c0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -165,29 +164,7 @@ void glf::App::Destroy_eac6c8a0(glf::EventManager::Self **self)
 // ----------------------------------------------------------------------------
 int glf::App::Update(glf::App::Self *self)
 {
-  uint32_t *v1;
-  glf::FpsTracker::Self *Instance;
-  glf::EventManager::Self *EventMgr;
-  glf::FpsTracker::Self *v5;
-  glf::FileStreamImpl::Self *v6;
-
-  glf::AppEventReceiver::Update((glf::AppEventReceiver::Self *)(*((uint32_t *)self + 195) + 8));
-  v1 = *(uint32_t **)(*((uint32_t *)self + 195) + 52);
-  if ( v1 != nullptr && (int32_t)v1[60] >= (int32_t)v1[61] && v1[65] == 0 )
-  {
-    (*(void (**)(uint32_t))(*v1 + 4))(*(uint32_t *)(*((uint32_t *)self + 195) + 52));
-    *(uint32_t *)(*((uint32_t *)self + 195) + 52) = 0;
-  }
-  if ( glf::DebugDisplay::sDebugDisplay[0] != 0 )
-    glf::DebugDisplay::reset((glf::DebugDisplay::Self *)glf::DebugDisplay::sDebugDisplay[0]);
-  if ( *((uint32_t *)self + 193) != 0 )
-    glf::remote::Controller::Update(*((glf::remote::Controller::Self **)self + 193));
-  Instance = (glf::FpsTracker::Self *)glf::FpsTracker::GetInstance(v5);
-  glf::FpsTracker::Update(Instance);
-  glf::InputManager::UpdateFrame(*((glf::InputManager::Self **)self + 3));
-  glf::FileStreamImpl::DispatchDoneReads(v6);
-  EventMgr = (glf::EventManager::Self *)glf::GetEventMgr();
-  return glf::EventManager::DispatchEvents(EventMgr);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c6d110)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -205,37 +182,7 @@ int glf::App::IsRunnable()
 // ----------------------------------------------------------------------------
 pthread_t glf::App::SetAsMainThread(glf::App::Self *self)
 {
-  int v1;
-  int v2;
-  const char *v3;
-  int v4;
-  pthread_t result;
-  glf::Self *v6;
-  glf::Thread::Self *v7;
-
-  v1 = -1;
-  v2 = *((uint32_t *)self + 195);
-  v3 = (const char *)(*(uint32_t *)(*(uint32_t *)(v2 + 4) + 168) + 1);
-  glf::Console::Println((glf::Console::Self *)"trying to set context %d", v3);
-  if ( v3 != nullptr )
-  {
-    v1 = 0;
-    if ( v3 != (const char *)(*(uint32_t *)(*(uint32_t *)(v2 + 4) + 168) + 1) )
-      v1 = (int)(uintptr_t)(v3);
-  }
-  if ( glf::AndroidSetCurrentContext((glf::Self *)v1) )
-  {
-    glf::Console::Println((glf::Console::Self *)"success setting context %d (actual: %d)", v3, v1);
-    (&dword_20DEC60)[glf::Thread::GetSequentialThreadId(v7)] = v1;
-  }
-  else
-  {
-    glf::Console::Println((glf::Console::Self *)"failed setting context %d (actual: %d)", v3, v1);
-  }
-  v4 = (int)(uintptr_t)(glf::ThreadMgr::Get(v6));
-  result = pthread_self();
-  *(uint32_t *)(v4 + 16) = result;
-  return result;
+  return (pthread_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c6e010)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -244,23 +191,7 @@ pthread_t glf::App::SetAsMainThread(glf::App::Self *self)
 // ----------------------------------------------------------------------------
 int glf::App::MyInit(glf::App::Self *self)
 {
-  char v1;
-  int v2;
-  glf::ThreadMgr::Self *v4;
-  unsigned int v5;
-
-  glf::PropertyMap::LoadLastPersistant(glf::PropertyMap::sThis);
-  glf::Memset((glf::App::Self *)((char *)self + 96), nullptr, 4u, v5);
-  glf::ThreadMgr::Get(v4);
-  glf::App::SetAsMainThread(self);
-  v1 = (*(int (**)(glf::App::Self *, char *))(*(uint32_t *)self + 20))(self, (char *)self + 108);
-  v2 = 0;
-  if ( v1 != 0 )
-  {
-    glf::Thread::OnStart(self);
-    return 1;
-  }
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c6e0e0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -269,23 +200,7 @@ int glf::App::MyInit(glf::App::Self *self)
 // ----------------------------------------------------------------------------
 int glf::App::UnsetAsMainThread()
 {
-  int result;
-  glf::Self *v1;
-  glf::Thread::Self *v2;
-
-  glf::Console::Println((glf::Console::Self *)"trying to set context %d", nullptr);
-  if ( glf::AndroidSetCurrentContext((glf::Self *)0xFFFFFFFF) )
-  {
-    glf::Console::Println((glf::Console::Self *)"success setting context %d (actual: %d)", nullptr, -1);
-    (&dword_20DEC60)[glf::Thread::GetSequentialThreadId(v2)] = -1;
-  }
-  else
-  {
-    glf::Console::Println((glf::Console::Self *)"failed setting context %d (actual: %d)", nullptr, -1);
-  }
-  result = (int)(uintptr_t)(glf::ThreadMgr::Get(v1));
-  *(uint32_t *)(result + 16) = 0;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_c6e160)();
 }
 
 // ----------------------------------------------------------------------------
@@ -424,28 +339,7 @@ char * glf::App::GetCreationSettings(glf::App::Self *self)
 // ----------------------------------------------------------------------------
 int glf::App::HasContext(glf::App::Self *self)
 {
-  int v1;
-  int SequentialThreadId;
-  int v3;
-  int v5;
-  glf::Thread::Self *v6;
-  glf::Thread::Self *v7;
-
-  v1 = *((uint32_t *)self + 195);
-  SequentialThreadId = glf::Thread::GetSequentialThreadId(v6);
-  v3 = 0;
-  if ( (int32_t)(&dword_20DEC60)[SequentialThreadId] >= 0 )
-  {
-    v3 = 1;
-    if ( (&dword_20DEC60)[SequentialThreadId] == 0 )
-    {
-      v5 = glf::Thread::GetSequentialThreadId(v7);
-      v3 = 0;
-      if ( v5 == 1 )
-        LOBYTE(v3) = *(uint32_t *)(*(uint32_t *)(v1 + 4) + 168) != -1;
-    }
-  }
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c6e330)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -454,51 +348,7 @@ int glf::App::HasContext(glf::App::Self *self)
 // ----------------------------------------------------------------------------
 int glf::App::ReserveContext(glf::App::Self *self)
 {
-  int v1;
-  int HasContext;
-  int v3;
-  int v4;
-  glf::Thread::Self *v6;
-  int v7;
-  char *v8;
-  int v9;
-
-  v1 = 0;
-  glf::SpinLock::Lock((glf::App::Self *)((char *)self + 104));
-  HasContext = glf::App::HasContext(self);
-  if ( (uint8_t)HasContext == 0 )
-  {
-    v3 = *((uint32_t *)self + 25);
-    v1 = HasContext;
-    if ( v3 < (int32_t)(*((uint32_t *)self + 42)) )
-    {
-      v9 = *((uint32_t *)self + 195);
-      v8 = *((char **)self + v3 + 24);
-      v4 = -1;
-      glf::Console::Println((glf::Console::Self *)"trying to set context %d", v8);
-      if ( v8 != nullptr )
-      {
-        v4 = 0;
-        if ( v8 != (char *)(*(uint32_t *)(*(uint32_t *)(v9 + 4) + 168) + 1) )
-          v4 = (int)(uintptr_t)(v8);
-      }
-      v7 = v4;
-      if ( glf::AndroidSetCurrentContext((glf::Self *)v4) )
-      {
-        glf::Console::Println((glf::Console::Self *)"success setting context %d (actual: %d)", v8, v4);
-        (&dword_20DEC60)[glf::Thread::GetSequentialThreadId(v6)] = v4;
-        v1 = 1;
-        ++*((uint32_t *)self + 25);
-      }
-      else
-      {
-        v1 = 0;
-        glf::Console::Println((glf::Console::Self *)"failed setting context %d (actual: %d)", v8, v7);
-      }
-    }
-  }
-  glf::SpinLock::Unlock((glf::App::Self *)((char *)self + 104));
-  return v1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c6e3a0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -507,76 +357,7 @@ int glf::App::ReserveContext(glf::App::Self *self)
 // ----------------------------------------------------------------------------
 int glf::App::ReleaseContext(glf::App::Self *self)
 {
-  int v1;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  glf::Thread::Self *v7;
-  glf::Self *v8;
-  glf::Thread::Self *v9;
-  int v10;
-  uint8_t v11;
-
-  glf::SpinLock::Lock((glf::App::Self *)((char *)self + 104));
-  v10 = *((uint32_t *)self + 195);
-  v1 = (&dword_20DEC60)[glf::Thread::GetSequentialThreadId(v7)];
-  if ( v1 < 0 )
-    goto LABEL_9;
-  if ( v1 == 0 )
-  {
-    if ( glf::Thread::GetSequentialThreadId(v8) != 1 )
-      goto LABEL_9;
-    v1 = *(uint32_t *)(*(uint32_t *)(v10 + 4) + 168) + 1;
-  }
-  if ( v1 == 0 )
-  {
-LABEL_9:
-    v11 = 0;
-    goto LABEL_7;
-  }
-  v11 = 0;
-  if ( v1 != *(uint32_t *)(*(uint32_t *)(*((uint32_t *)self + 195) + 4) + 168) + 1 )
-  {
-    glf::Console::Println((glf::Console::Self *)"trying to set context %d", nullptr);
-    if ( glf::AndroidSetCurrentContext((glf::Self *)0xFFFFFFFF) )
-    {
-      glf::Console::Println((glf::Console::Self *)"success setting context %d (actual: %d)", nullptr, -1);
-      (&dword_20DEC60)[glf::Thread::GetSequentialThreadId(v9)] = -1;
-      v3 = *((uint32_t *)self + 25);
-      v11 = 1;
-      if ( v3 > 0 )
-      {
-        v4 = 0;
-        if ( *((uint32_t *)self + 24) == v1 )
-        {
-LABEL_17:
-          v5 = v3 - 1;
-          v6 = v3 + 19;
-          *((uint32_t *)self + 25) = v5;
-          *((uint32_t *)self + v4 + 24) = *((uint32_t *)self + v6 + 4);
-          v11 = 1;
-          *((uint32_t *)self + v6 + 4) = v1;
-        }
-        else
-        {
-          while ( ++v4 != v3 )
-          {
-            if ( *((uint32_t *)self + v4 + 24) == v1 )
-              goto LABEL_17;
-          }
-          v11 = 1;
-        }
-      }
-    }
-    else
-    {
-      glf::Console::Println((glf::Console::Self *)"failed setting context %d (actual: %d)", nullptr, -1);
-    }
-  }
-LABEL_7:
-  glf::SpinLock::Unlock((glf::App::Self *)((char *)self + 104));
-  return v11;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c6e4b0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

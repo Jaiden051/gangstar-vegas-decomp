@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameEventsHudOnTouch.h"
+extern "C" void g4r_c52bd0(void);
 extern "C" void g4r_c52d50(void);
 
 // ----------------------------------------------------------------------------
@@ -194,77 +195,7 @@ int sub_C3F730(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_C52BD0(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
 {
-  grapher::ActorContext::Self *a1 = nullptr;
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorContext::Self *v5;
-  int *v6;
-  int result;
-  char v8; // di
-  grapher::ActorVariable::Self *v9;
-  char v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  void *v17;
-  int *v18;
-  char v19;
-  char v20;
-  g4_cxa_guard_t *v21;
-  g4_cxa_guard_t *v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a2, 0);
-  v5 = sub_837200((int)(uintptr_t)(a2), Variable, a4, v11, v13, v15, (int)(uintptr_t)(v17), (int)(uintptr_t)(v21), v23, v25, v27, a1);
-  if ( byte_20D4980 == 0 )
-  {
-    v22 = (g4_cxa_guard_t *)&byte_20D4980;
-    if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-    {
-      v18 = (int *)(&dword_20D49A0);
-      sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-      __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-    }
-  }
-  v6 = nullptr;
-  if ( byte_20D49A8 == 0 )
-    v6 = (int *)(&dword_20D49A0);
-  result = sub_82A4E0((int)(uintptr_t)(v6), (unsigned int)(uintptr_t)(v5));
-  v8 = result;
-  if ( *((uint8_t *)a2 + 56) != (uint8_t)result )
-  {
-    v9 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a2, 2);
-    v10 = sub_837730((int)(uintptr_t)(a2), v9, nullptr, v12, v14, v16, (int)(uintptr_t)(v18), (int)(uintptr_t)(v22), v24, v26);
-    if ( v8 != 0 )
-    {
-      v19 = v10;
-      grapher::ActorBase::FireEvent(a2, 2, a4);
-      result = *((uint32_t *)a2 + 13);
-      if ( v19 != 0 )
-        goto LABEL_7;
-    }
-    else
-    {
-      v20 = v10;
-      grapher::ActorBase::FireEvent(a2, 3, a4);
-      result = *((uint32_t *)a2 + 13);
-      if ( v20 == 0 )
-        goto LABEL_7;
-    }
-    *((uint32_t *)a2 + 13) = --result;
-LABEL_7:
-    *((uint8_t *)a2 + 56) = v8;
-    if ( result == 0 )
-      return G4_VCALL<int>(a2, 28, a4);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c52bd0)((uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------

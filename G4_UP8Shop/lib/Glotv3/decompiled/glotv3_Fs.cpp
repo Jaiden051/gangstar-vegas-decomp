@@ -145,8 +145,8 @@ bool glotv3::Fs::ExistsPathAndIsNotEmpty(const char **a1)
   v13 = false;
   if ( stat(*a1, &buf) == 0 )
   {
-    HIDWORD(v5) = buf.st_blksize >> 31;
-    LODWORD(v5) = buf.st_blksize >> 31;
+    HIDWORD(v5) = (int32_t)(buf.st_size >> 32) >> 31;
+    LODWORD(v5) = (int32_t)(buf.st_size >> 32) >> 31;
     v13 = (((uint64_t)(v5 - *(uint64_t *)&buf.st_size) >> 32) & 0x80000000) != 0LL;
   }
   do
@@ -493,7 +493,7 @@ bool glotv3::Fs::ExistsPathAndIsEmpty(const char **a1)
   }
   v12 = false;
   if ( stat(*a1, &buf) == 0 )
-    v12 = buf.st_size == 0 && buf.st_blksize == 0;
+    v12 = buf.st_size == 0;
   do
   {
     v5 = pthread_mutex_unlock((pthread_mutex_t *)&glotv3::Fs::s_PathMutex);
@@ -1468,16 +1468,16 @@ uint64_t glotv3::Fs::getFreeSpace(const char **a1)
   _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 121u);
 
   if ( statfs(*a1, &buf) == 0 )
-    return (*(uint64_t *)&buf.f_ffree * (uint64_t)(unsigned int)buf.f_bsize) >> 20;
+    return (buf.f_bavail * (uint64_t)(unsigned int)buf.f_bsize) >> 20;
   if ( statfs(*a1, &buf) == 0 )
-    return (*(uint64_t *)&buf.f_ffree * (uint64_t)(unsigned int)buf.f_bsize) >> 20;
+    return (buf.f_bavail * (uint64_t)(unsigned int)buf.f_bsize) >> 20;
   if ( statfs(*a1, &buf) == 0 )
-    return (*(uint64_t *)&buf.f_ffree * (uint64_t)(unsigned int)buf.f_bsize) >> 20;
+    return (buf.f_bavail * (uint64_t)(unsigned int)buf.f_bsize) >> 20;
   if ( statfs(*a1, &buf) == 0 )
-    return (*(uint64_t *)&buf.f_ffree * (uint64_t)(unsigned int)buf.f_bsize) >> 20;
+    return (buf.f_bavail * (uint64_t)(unsigned int)buf.f_bsize) >> 20;
   v17 = (int)(uintptr_t)(statfs(*a1, &buf));
   if ( v17 == 0 )
-    return (*(uint64_t *)&buf.f_ffree * (uint64_t)(unsigned int)buf.f_bsize) >> 20;
+    return (buf.f_bavail * (uint64_t)(unsigned int)buf.f_bsize) >> 20;
   do
     v1 = pthread_mutex_lock((pthread_mutex_t *)&glotv3::Utils::s_ToStringMutex);
   while ( v1 == 4 );

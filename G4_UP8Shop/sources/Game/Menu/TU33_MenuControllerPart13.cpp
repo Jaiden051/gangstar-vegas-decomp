@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU33_MenuControllerPart13.h"
+extern "C" void g4r_c1c960(void);
 
 
 
@@ -182,110 +183,7 @@ int sub_C1C8E0(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int sub_C1C960(int a1)
 {
-  glf::InputManager::Self *InputMgr;
-  int result;
-  bool v3;
-  glf::App::Self *Instance;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int *v11;
-  int v12;
-  void *v13;
-  g4_cxa_guard_t *v14;
-  void *lpdso_handle;
-  int v16;
-
-  InputMgr = (glf::InputManager::Self *)glf::App::GetInputMgr((glf::App::Self *)dword_20DDDC0);
-  result = glf::InputManager::GetGamepad(InputMgr, 1u);
-  v3 = *(uint8_t *)(a1 + 32) == 0;
-  *(uint32_t *)(a1 + 8) = result;
-  if ( v3 )
-  {
-    result = sub_629790();
-    if ( (uint8_t)result != 0 )
-      *(uint8_t *)(a1 + 32) = 1;
-  }
-  if ( *(uint8_t *)(a1 + 4) != 0 && *(uint32_t *)(a1 + 12) != 0 && *(uint8_t *)(a1 + 32) != 0 )
-  {
-    Instance = (glf::App::Self *)glf::App::GetInstance((glf::App::Self *)v14);
-    v5 = glf::App::GetInputMgr(Instance);
-    glf::InputManager::EmulateGamepadWin32(v5, 9);
-    v7 = *(uint32_t *)(a1 + 12);
-    if ( v7 != 0 )
-    {
-      if ( *(uint8_t *)(a1 + 128) != 0 )
-      {
-        v16 = a1 + 68;
-        lpdso_handle = (void *)(a1 + 44);
-        sub_5C6B50((int)(uintptr_t)(v7), (glf::Gamepad::Self *)(uintptr_t)(*(uint32_t *)(a1 + 132)), (std::map<int,bool> *)(uintptr_t)(((int)(uintptr_t)a1) + 44), (std::map<int,AnalogStickMov> *)(uintptr_t)(((int)(uintptr_t)a1) + 68));
-      }
-      v8 = *(uint32_t *)(a1 + 92);
-      if ( v8 != -1 )
-        (*(void (**)(uint32_t, uint32_t, void *, int))(**(uint32_t **)(a1 + 4 * v8 + 96) + 8))(
-          *(uint32_t *)(a1 + 4 * v8 + 96),
-          *(uint32_t *)(a1 + 132),
-          lpdso_handle,
-          v16);
-      if ( sub_8F0680(v6) != 0 )
-      {
-        v10 = *(uint32_t *)(sub_8F0680(v9) + 1872);
-        if ( (v10 & 0x2000) != 0 && (v10 & 0x1000) == 0 )
-        {
-          if ( byte_20D54E0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D54E0) != 0 )
-          {
-            sub_51DC30(&unk_20D5500);
-            _cxa_guard_release((g4_cxa_guard_t *)&byte_20D54E0);
-            __cxa_atexit((void (*)(void *))sub_4EEA60, &unk_20D5500, &unk_20D1280);
-          }
-          if ( byte_20D1866 != 0 )
-          {
-            if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
-            {
-              sub_630BF0(&dword_20D3C40);
-              _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3C30);
-              __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
-            }
-            v11 = nullptr;
-            if ( byte_20D3C44 == 0 )
-              v11 = (int *)(&dword_20D3C40);
-            if ( (uint8_t)sub_631070(v11) == 0 )
-            {
-              v12 = *(uint32_t *)(a1 + 56);
-              *(uint32_t *)(a1 + 152) = v12;
-              if ( a1 + 48 != v12 )
-              {
-                while ( *(uint8_t *)(v12 + 20) == 0 )
-                {
-                  v12 = sub_19048E0(v12);
-                  *(uint32_t *)(a1 + 152) = v12;
-                  if ( a1 + 48 == v12 )
-                    goto LABEL_13;
-                }
-                if ( byte_20D54E0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D54E0) != 0 )
-                {
-                  sub_51DC30(&unk_20D5500);
-                  _cxa_guard_release((g4_cxa_guard_t *)&byte_20D54E0);
-                  __cxa_atexit((void (*)(void *))sub_4EEA60, &unk_20D5500, &unk_20D1280);
-                }
-                v13 = nullptr;
-                if ( byte_20D5514 == 0 )
-                  v13 = &unk_20D5500;
-                sub_51DED0(v13);
-              }
-            }
-          }
-        }
-      }
-    }
-LABEL_13:
-    glf::InputManager::EmulateGamepadWin32(v5, 5);
-    *(uint8_t *)(a1 + 128) = 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c1c960)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,5 +1,130 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU20_GLAdsPugixmlAndActorRegistry.h"
+extern "C" void g4r_b67450(void);
+extern "C" void g4r_b67640(void);
+extern "C" void g4r_b67690(void);
+extern "C" void g4r_b67720(void);
+extern "C" void g4r_b677c0(void);
+extern "C" void g4r_b67840(void);
+extern "C" void g4r_b678d0(void);
+extern "C" void g4r_b67970(void);
+extern "C" void g4r_b679f0(void);
+extern "C" void g4r_b6c6e0(void);
+extern "C" void g4r_b6c740(void);
+extern "C" void g4r_b6f9d0(void);
+extern "C" void g4r_b6fbe0(void);
+extern "C" void g4r_b720c0(void);
+extern "C" void g4r_b72320(void);
+extern "C" void g4r_b72410(void);
+extern "C" void g4r_b72500(void);
+extern "C" void g4r_b725f0(void);
+extern "C" void g4r_b82230(void);
+extern "C" void g4r_b82460(void);
+extern "C" void g4r_b82640(void);
+extern "C" void g4r_b82790(void);
+extern "C" void g4r_b829e0(void);
+extern "C" void g4r_b83440(void);
+extern "C" void g4r_b83680(void);
+extern "C" void g4r_b83910(void);
+extern "C" void g4r_b83d30(void);
+extern "C" void g4r_b83dc0(void);
+extern "C" void g4r_b85380(void);
+extern "C" void g4r_b856c0(void);
+extern "C" void g4r_b86ac0(void);
+extern "C" void g4r_b87230(void);
+extern "C" void g4r_b873d0(void);
+extern "C" void g4r_b87460(void);
+extern "C" void g4r_b87500(void);
+extern "C" void g4r_b87570(void);
+extern "C" void g4r_b87830(void);
+extern "C" void g4r_b87d20(void);
+extern "C" void g4r_b87da0(void);
+extern "C" void g4r_b87e40(void);
+extern "C" void g4r_b87ee0(void);
+extern "C" void g4r_b87f70(void);
+extern "C" void g4r_b88b10(void);
+extern "C" void g4r_b88bf0(void);
+extern "C" void g4r_b88cb0(void);
+extern "C" void g4r_b88d30(void);
+extern "C" void g4r_b88e00(void);
+extern "C" void g4r_b89560(void);
+extern "C" void g4r_b895b0(void);
+extern "C" void g4r_b89600(void);
+extern "C" void g4r_b89640(void);
+extern "C" void g4r_b89680(void);
+extern "C" void g4r_b896c0(void);
+extern "C" void g4r_b89700(void);
+extern "C" void g4r_b89740(void);
+extern "C" void g4r_b89780(void);
+extern "C" void g4r_b897c0(void);
+extern "C" void g4r_b89880(void);
+extern "C" void g4r_b89900(void);
+extern "C" void g4r_b89980(void);
+extern "C" void g4r_b89a00(void);
+extern "C" void g4r_b89a90(void);
+extern "C" void g4r_b89b30(void);
+extern "C" void g4r_b8a050(void);
+extern "C" void g4r_b8a210(void);
+extern "C" void g4r_b8a3f0(void);
+extern "C" void g4r_b8b430(void);
+extern "C" void g4r_b8e420(void);
+extern "C" void g4r_b8e510(void);
+extern "C" void g4r_b8e5e0(void);
+extern "C" void g4r_b8e660(void);
+extern "C" void g4r_b8e6e0(void);
+extern "C" void g4r_b8e760(void);
+extern "C" void g4r_b8e800(void);
+extern "C" void g4r_b8e980(void);
+extern "C" void g4r_b8e9f0(void);
+extern "C" void g4r_b8ee40(void);
+extern "C" void g4r_b8f5d0(void);
+extern "C" void g4r_b8f730(void);
+extern "C" void g4r_b8fd30(void);
+extern "C" void g4r_b8fe90(void);
+extern "C" void g4r_b90230(void);
+extern "C" void g4r_b902c0(void);
+extern "C" void g4r_b90460(void);
+extern "C" void g4r_b90600(void);
+extern "C" void g4r_b90cf0(void);
+extern "C" void g4r_b91010(void);
+extern "C" void g4r_b91140(void);
+extern "C" void g4r_b911e0(void);
+extern "C" void g4r_b91550(void);
+extern "C" void g4r_b91680(void);
+extern "C" void g4r_b91810(void);
+extern "C" void g4r_b91860(void);
+extern "C" void g4r_b91970(void);
+extern "C" void g4r_b91a80(void);
+extern "C" void g4r_b91b50(void);
+extern "C" void g4r_b924a0(void);
+extern "C" void g4r_b980e0(void);
+extern "C" void g4r_b9c790(void);
+extern "C" void g4r_b9eaa0(void);
+extern "C" void g4r_ba66e0(void);
+extern "C" void g4r_ba7dd0(void);
+extern "C" void g4r_baf2d0(void);
+extern "C" void g4r_bb1600(void);
+extern "C" void g4r_bb16d0(void);
+extern "C" void g4r_bb1be0(void);
+extern "C" void g4r_bb21c0(void);
+extern "C" void g4r_bcfe30(void);
+extern "C" void g4r_bd0120(void);
+extern "C" void g4r_bd01c0(void);
+extern "C" void g4r_bd02f0(void);
+extern "C" void g4r_bd0570(void);
+extern "C" void g4r_bd0810(void);
+extern "C" void g4r_bd0960(void);
+extern "C" void g4r_bd0a30(void);
+extern "C" void g4r_bd0b10(void);
+extern "C" void g4r_bd0bb0(void);
+extern "C" void g4r_bd0ce0(void);
+extern "C" void g4r_bd0e10(void);
+extern "C" void g4r_bd1620(void);
+extern "C" void g4r_bd1770(void);
+extern "C" void g4r_bd1810(void);
+extern "C" void g4r_bd1940(void);
+extern "C" void g4r_bd2080(void);
+extern "C" void g4r_bd21d0(void);
 extern "C" void g4r_bcfa00(void);
 extern "C" void g4r_bcfaa0(void);
 
@@ -1642,73 +1767,7 @@ void sub_B67420(void *ptr)
 // ----------------------------------------------------------------------------
 int sub_B67450(int a1)
 {
-  int v1;
-  int v2;
-  int result;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  if ( *(int *)(a1 + 240) > 0 )
-  {
-    v1 = 0;
-    v2 = 0;
-    do
-    {
-      *(uint32_t *)(*(uint32_t *)(a1 + 228) + v1 + 12) = 0;
-      *(uint32_t *)(*(uint32_t *)(a1 + 228) + v1 + 16) = 0;
-      if ( *(uint32_t *)(a1 + 84) != 2 )
-      {
-        *(uint32_t *)(*(uint32_t *)(a1 + 228) + v1 + 4) = 0;
-        *(uint8_t *)(*(uint32_t *)(a1 + 228) + v1 + 20) = 1;
-      }
-      ++v2;
-      v1 += 24;
-    }
-    while ( (int32_t)*(uint32_t *)(a1 + 240) > v2 );
-  }
-  result = *(uint32_t *)(a1 + 52);
-  *(uint32_t *)(a1 + 244) = 0;
-  *(uint32_t *)(a1 + 248) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  if ( result != 0 )
-    result = G4_VCALL<int>(result, 32);
-  *(uint8_t *)(a1 + 93) = 0;
-  *(uint32_t *)(a1 + 96) = 0;
-  *(uint32_t *)(a1 + 100) = -1;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 136) = -1;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)(a1 + 144) = 0;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint32_t *)(a1 + 168) = 0;
-  *(uint32_t *)(a1 + 204) = -1;
-  *(uint32_t *)(a1 + 172) = -1;
-  *(uint32_t *)(a1 + 176) = 0;
-  *(uint32_t *)(a1 + 180) = 0;
-  *(uint32_t *)(a1 + 184) = 0;
-  *(uint32_t *)(a1 + 188) = 0;
-  *(uint32_t *)(a1 + 192) = 0;
-  *(uint32_t *)(a1 + 196) = 0;
-  *(uint32_t *)(a1 + 200) = 0;
-  *(uint32_t *)(a1 + 208) = 0;
-  *(uint32_t *)(a1 + 212) = 0;
-  *(uint32_t *)(a1 + 216) = 0x4000;
-  *(uint32_t *)(a1 + 220) = 0;
-  *(uint8_t *)(a1 + 224) = 1;
-  *(uint8_t *)(a1 + 226) = 0;
-  *(uint32_t *)(a1 + 252) = -1;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b67450)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -1717,26 +1776,7 @@ int sub_B67450(int a1)
 // ----------------------------------------------------------------------------
 int sub_B67640(int a1)
 {
-  int result;
-  int *v2;
-  int *v3;
-  int v4;
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  result = *(uint32_t *)(a1 + 56);
-  v2 = *(int **)(a1 + 60);
-  if ( (int *)result != v2 )
-  {
-    v3 = *(int **)(a1 + 56);
-    do
-    {
-      v4 = *v3++;
-      result = G4_VCALL<int>(v4, 8);
-    }
-    while ( v2 != v3 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b67640)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -1745,20 +1785,7 @@ int sub_B67640(int a1)
 // ----------------------------------------------------------------------------
 int sub_B67690(uint32_t *a1, uint32_t *a2)
 {
-  vox::Mutex::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 374));
-  a1[20] = *a2;
-  a1[21] = a2[1];
-  a1[22] = a2[2];
-  a1[23] = a2[3];
-  a1[24] = a2[4];
-  a1[25] = a2[5];
-  a1[26] = a2[6];
-  a1[27] = a2[7];
-  a1[28] = a2[8];
-  return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 374)));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b67690)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1767,23 +1794,7 @@ int sub_B67690(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int sub_B67720(uint32_t *a1, uint32_t *a2)
 {
-  vox::Mutex::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 374));
-  a1[8] = *a2;
-  a1[9] = a2[1];
-  a1[10] = a2[2];
-  a1[11] = a2[3];
-  a1[12] = a2[4];
-  a1[13] = a2[5];
-  a1[14] = a2[6];
-  a1[15] = a2[7];
-  a1[16] = a2[8];
-  a1[17] = a2[9];
-  a1[18] = a2[10];
-  a1[19] = a2[11];
-  return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 374)));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b67720)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1792,18 +1803,7 @@ int sub_B67720(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int sub_B677C0(uint32_t *a1, uint32_t *a2)
 {
-  vox::Mutex::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 374));
-  a1[1] = *a2;
-  a1[2] = a2[1];
-  a1[3] = a2[2];
-  a1[4] = a2[3];
-  a1[5] = a2[4];
-  a1[6] = a2[5];
-  a1[7] = a2[6];
-  return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 374)));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b677c0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1812,20 +1812,7 @@ int sub_B677C0(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int sub_B67840(uint32_t *a1, uint32_t *a2)
 {
-  vox::Mutex::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 374));
-  *a2 = a1[20];
-  a2[1] = a1[21];
-  a2[2] = a1[22];
-  a2[3] = a1[23];
-  a2[4] = a1[24];
-  a2[5] = a1[25];
-  a2[6] = a1[26];
-  a2[7] = a1[27];
-  a2[8] = a1[28];
-  return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 374)));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b67840)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1834,23 +1821,7 @@ int sub_B67840(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int sub_B678D0(uint32_t *a1, uint32_t *a2)
 {
-  vox::Mutex::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 374));
-  *a2 = a1[8];
-  a2[1] = a1[9];
-  a2[2] = a1[10];
-  a2[3] = a1[11];
-  a2[4] = a1[12];
-  a2[5] = a1[13];
-  a2[6] = a1[14];
-  a2[7] = a1[15];
-  a2[8] = a1[16];
-  a2[9] = a1[17];
-  a2[10] = a1[18];
-  a2[11] = a1[19];
-  return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 374)));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b678d0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1859,18 +1830,7 @@ int sub_B678D0(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int sub_B67970(uint32_t *a1, uint32_t *a2)
 {
-  vox::Mutex::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 374));
-  *a2 = a1[1];
-  a2[1] = a1[2];
-  a2[2] = a1[3];
-  a2[3] = a1[4];
-  a2[4] = a1[5];
-  a2[5] = a1[6];
-  a2[6] = a1[7];
-  return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 374)));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b67970)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1879,45 +1839,7 @@ int sub_B67970(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int sub_B679F0(int a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int result;
-  vox::Mutex::Self *v5;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A898);
-  vox::VoxThread::GetCurThreadId(v5);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 260));
-  v1 = *(uint32_t *)(a1 + 48);
-  if ( v1 != 0 )
-  {
-    v2 = *(uint32_t *)(a1 + 52);
-    if ( v2 == 0
-      || ((*(void (**)(uint32_t, int))(*(uint32_t *)v1 + 20))(*(uint32_t *)(a1 + 48), v2),
-          v1 = *(uint32_t *)(a1 + 48),
-          *(uint32_t *)(a1 + 52) = 0,
-          v1 != 0) )
-    {
-      (**(void (***)(int))v1)(v1);
-      VoxFreeInternal(*(void **)(a1 + 48));
-    }
-    *(uint32_t *)(a1 + 48) = 0;
-  }
-  v3 = *(uint32_t *)(a1 + 40);
-  if ( v3 != 0 && *(uint32_t *)(a1 + 44) != 0 )
-  {
-    G4_VCALL<void>(v3, 24, *(uint32_t *)(a1 + 44));
-    *(uint32_t *)(a1 + 44) = 0;
-  }
-  VoxFreeInternal(**(void ***)(a1 + 228));
-  *(uint32_t *)(a1 + 232) = *(uint32_t *)(a1 + 228);
-  vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 260));
-  vox::Mutex::Destroy((vox::Mutex::Self *)(a1 + 260));
-  vox::Mutex::Destroy((vox::Mutex::Self *)(a1 + 256));
-  result = *(uint32_t *)(a1 + 228);
-  if ( result != 0 )
-    return VoxFreeInternal(*(void **)(a1 + 228));
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b679f0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -5451,21 +5373,7 @@ LABEL_19:
 // ----------------------------------------------------------------------------
 int sub_B6C6E0(uint32_t *a1)
 {
-  int result;
-  int *v2;
-  int *i;
-  int v4;
-  vox::VoxThread::Self *v5;
-
-  result = vox::VoxThread::GetCurThreadId(v5);
-  v2 = (int *)a1[14];
-  for ( i = (int *)a1[15]; i != v2; result = G4_VCALL<int>(v4, 8) )
-    v4 = *v2++;
-  a1[20] = 0;
-  a1[21] = 1056964608;
-  a1[22] = 0;
-  a1[19] = 0;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b6c6e0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -5474,47 +5382,7 @@ int sub_B6C6E0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_B6C740(uint32_t *a1)
 {
-  int *v1;
-  int *v2;
-  int v3;
-  int result;
-  int v5;
-  unsigned int v6;
-  int v7;
-  int v8;
-  vox::VoxThread::Self *v9;
-
-  vox::VoxThread::GetCurThreadId(v9);
-  v1 = (int *)a1[14];
-  v2 = (int *)a1[15];
-  while ( v2 != v1 )
-  {
-    v3 = *v1++;
-    G4_VCALL<void>(v3, 8);
-  }
-  a1[19] = a1[18];
-  result = a1[25];
-  if ( result != 0 )
-  {
-    v5 = a1[23];
-    v6 = a1[26];
-    v7 = 4 * v5;
-    do
-    {
-      ++v5;
-      *(uint32_t *)(a1[22] + v7) = *(uint32_t *)(a1[24] + 4 * v6);
-      v6 = (unsigned int)(a1[26] + 1) % a1[20];
-      v8 = a1[25];
-      a1[23] = v5;
-      result = v8 - 1;
-      v7 += 4;
-      a1[25] = result;
-      a1[26] = v6;
-    }
-    while ( result != 0 );
-  }
-  a1[30] = 0;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b6c740)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -7767,77 +7635,7 @@ int sub_B6F930()
 // ----------------------------------------------------------------------------
 int sub_B6F9D0(int a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  vox::Mutex::Self *v5;
-  vox::VoxThread::Self *v6;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 260));
-  *(uint8_t *)(a1 + 92) = 0;
-  vox::VoxThread::GetCurThreadId(v6);
-  if ( *(int *)(a1 + 240) > 0 )
-  {
-    v1 = 0;
-    v2 = 0;
-    do
-    {
-      *(uint32_t *)(*(uint32_t *)(a1 + 228) + v1 + 12) = 0;
-      *(uint32_t *)(*(uint32_t *)(a1 + 228) + v1 + 16) = 0;
-      if ( *(uint32_t *)(a1 + 84) != 2 )
-      {
-        *(uint32_t *)(*(uint32_t *)(a1 + 228) + v1 + 4) = 0;
-        *(uint8_t *)(*(uint32_t *)(a1 + 228) + v1 + 20) = 1;
-      }
-      ++v2;
-      v1 += 24;
-    }
-    while ( v2 < (int32_t)*(uint32_t *)(a1 + 240) );
-  }
-  v3 = *(uint32_t *)(a1 + 52);
-  *(uint32_t *)(a1 + 244) = 0;
-  *(uint32_t *)(a1 + 248) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  if ( v3 != 0 )
-    G4_VCALL<void>(v3, 32);
-  *(uint8_t *)(a1 + 93) = 0;
-  *(uint32_t *)(a1 + 96) = 0;
-  *(uint32_t *)(a1 + 100) = -1;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 136) = -1;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)(a1 + 144) = 0;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint32_t *)(a1 + 168) = 0;
-  *(uint32_t *)(a1 + 204) = -1;
-  *(uint32_t *)(a1 + 172) = -1;
-  *(uint32_t *)(a1 + 176) = 0;
-  *(uint32_t *)(a1 + 180) = 0;
-  *(uint32_t *)(a1 + 184) = 0;
-  *(uint32_t *)(a1 + 188) = 0;
-  *(uint32_t *)(a1 + 192) = 0;
-  *(uint32_t *)(a1 + 196) = 0;
-  *(uint32_t *)(a1 + 200) = 0;
-  *(uint32_t *)(a1 + 208) = 0;
-  *(uint32_t *)(a1 + 212) = 0;
-  *(uint32_t *)(a1 + 216) = 0x4000;
-  *(uint32_t *)(a1 + 220) = 0;
-  *(uint8_t *)(a1 + 224) = 1;
-  *(uint8_t *)(a1 + 226) = 0;
-  *(uint32_t *)(a1 + 252) = -1;
-  return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 260)));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b6f9d0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -7846,76 +7644,7 @@ int sub_B6F9D0(int a1)
 // ----------------------------------------------------------------------------
 int sub_B6FBE0(int a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  vox::Mutex::Self *v5;
-  vox::VoxThread::Self *v6;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 260));
-  vox::VoxThread::GetCurThreadId(v6);
-  if ( *(int *)(a1 + 240) > 0 )
-  {
-    v1 = 0;
-    v2 = 0;
-    do
-    {
-      *(uint32_t *)(*(uint32_t *)(a1 + 228) + v1 + 12) = 0;
-      *(uint32_t *)(*(uint32_t *)(a1 + 228) + v1 + 16) = 0;
-      if ( *(uint32_t *)(a1 + 84) != 2 )
-      {
-        *(uint32_t *)(*(uint32_t *)(a1 + 228) + v1 + 4) = 0;
-        *(uint8_t *)(*(uint32_t *)(a1 + 228) + v1 + 20) = 1;
-      }
-      ++v2;
-      v1 += 24;
-    }
-    while ( v2 < (int32_t)*(uint32_t *)(a1 + 240) );
-  }
-  v3 = *(uint32_t *)(a1 + 52);
-  *(uint32_t *)(a1 + 244) = 0;
-  *(uint32_t *)(a1 + 248) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  if ( v3 != 0 )
-    G4_VCALL<void>(v3, 32);
-  *(uint8_t *)(a1 + 93) = 0;
-  *(uint32_t *)(a1 + 96) = 0;
-  *(uint32_t *)(a1 + 100) = -1;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 136) = -1;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)(a1 + 144) = 0;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint32_t *)(a1 + 168) = 0;
-  *(uint32_t *)(a1 + 204) = -1;
-  *(uint32_t *)(a1 + 172) = -1;
-  *(uint32_t *)(a1 + 176) = 0;
-  *(uint32_t *)(a1 + 180) = 0;
-  *(uint32_t *)(a1 + 184) = 0;
-  *(uint32_t *)(a1 + 188) = 0;
-  *(uint32_t *)(a1 + 192) = 0;
-  *(uint32_t *)(a1 + 196) = 0;
-  *(uint32_t *)(a1 + 200) = 0;
-  *(uint32_t *)(a1 + 208) = 0;
-  *(uint32_t *)(a1 + 212) = 0;
-  *(uint32_t *)(a1 + 216) = 0x4000;
-  *(uint32_t *)(a1 + 220) = 0;
-  *(uint8_t *)(a1 + 224) = 1;
-  *(uint8_t *)(a1 + 226) = 0;
-  *(uint32_t *)(a1 + 252) = -1;
-  return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 260)));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b6fbe0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -9413,43 +9142,7 @@ unsigned int sub_B72010()
 // ----------------------------------------------------------------------------
 void sub_B720C0(char *a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  vox::Mutex::Self *v4;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A898);
-  vox::VoxThread::GetCurThreadId(v4);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 260));
-  v1 = *((uint32_t *)a1 + 12);
-  if ( v1 != 0 )
-  {
-    v2 = *((uint32_t *)a1 + 13);
-    if ( v2 == 0
-      || ((*(void (**)(uint32_t, int))(*(uint32_t *)v1 + 20))(*((uint32_t *)a1 + 12), v2),
-          v1 = *((uint32_t *)a1 + 12),
-          *((uint32_t *)a1 + 13) = 0,
-          v1 != 0) )
-    {
-      (**(void (***)(int))v1)(v1);
-      VoxFreeInternal(*((void **)a1 + 12));
-    }
-    *((uint32_t *)a1 + 12) = 0;
-  }
-  v3 = *((uint32_t *)a1 + 10);
-  if ( v3 != 0 && *((uint32_t *)a1 + 11) != 0 )
-  {
-    G4_VCALL<void>(v3, 24, *((uint32_t *)a1 + 11));
-    *((uint32_t *)a1 + 11) = 0;
-  }
-  VoxFreeInternal(**((void ***)a1 + 57));
-  *((uint32_t *)a1 + 58) = *((uint32_t *)a1 + 57);
-  vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 260));
-  vox::Mutex::Destroy((vox::Mutex::Self *)(a1 + 260));
-  vox::Mutex::Destroy((vox::Mutex::Self *)(a1 + 256));
-  if ( *((uint32_t *)a1 + 57) != 0 )
-    VoxFreeInternal(*((void **)a1 + 57));
-  opDelete(a1);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_b720c0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -9552,43 +9245,7 @@ int sub_B72270(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_B72320(char *a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  vox::Mutex::Self *v4;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A898);
-  vox::VoxThread::GetCurThreadId(v4);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 260));
-  v1 = *((uint32_t *)a1 + 12);
-  if ( v1 != 0 )
-  {
-    v2 = *((uint32_t *)a1 + 13);
-    if ( v2 == 0
-      || ((*(void (**)(uint32_t, int))(*(uint32_t *)v1 + 20))(*((uint32_t *)a1 + 12), v2),
-          v1 = *((uint32_t *)a1 + 12),
-          *((uint32_t *)a1 + 13) = 0,
-          v1 != 0) )
-    {
-      (**(void (***)(int))v1)(v1);
-      VoxFreeInternal(*((void **)a1 + 12));
-    }
-    *((uint32_t *)a1 + 12) = 0;
-  }
-  v3 = *((uint32_t *)a1 + 10);
-  if ( v3 != 0 && *((uint32_t *)a1 + 11) != 0 )
-  {
-    G4_VCALL<void>(v3, 24, *((uint32_t *)a1 + 11));
-    *((uint32_t *)a1 + 11) = 0;
-  }
-  VoxFreeInternal(**((void ***)a1 + 57));
-  *((uint32_t *)a1 + 58) = *((uint32_t *)a1 + 57);
-  vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 260));
-  vox::Mutex::Destroy((vox::Mutex::Self *)(a1 + 260));
-  vox::Mutex::Destroy((vox::Mutex::Self *)(a1 + 256));
-  if ( *((uint32_t *)a1 + 57) != 0 )
-    VoxFreeInternal(*((void **)a1 + 57));
-  opDelete(a1);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_b72320)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -9597,45 +9254,7 @@ void sub_B72320(char *a1)
 // ----------------------------------------------------------------------------
 int sub_B72410(int a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int result;
-  vox::Mutex::Self *v5;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A898);
-  vox::VoxThread::GetCurThreadId(v5);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 260));
-  v1 = *(uint32_t *)(a1 + 48);
-  if ( v1 != 0 )
-  {
-    v2 = *(uint32_t *)(a1 + 52);
-    if ( v2 == 0
-      || ((*(void (**)(uint32_t, int))(*(uint32_t *)v1 + 20))(*(uint32_t *)(a1 + 48), v2),
-          v1 = *(uint32_t *)(a1 + 48),
-          *(uint32_t *)(a1 + 52) = 0,
-          v1 != 0) )
-    {
-      (**(void (***)(int))v1)(v1);
-      VoxFreeInternal(*(void **)(a1 + 48));
-    }
-    *(uint32_t *)(a1 + 48) = 0;
-  }
-  v3 = *(uint32_t *)(a1 + 40);
-  if ( v3 != 0 && *(uint32_t *)(a1 + 44) != 0 )
-  {
-    G4_VCALL<void>(v3, 24, *(uint32_t *)(a1 + 44));
-    *(uint32_t *)(a1 + 44) = 0;
-  }
-  VoxFreeInternal(**(void ***)(a1 + 228));
-  *(uint32_t *)(a1 + 232) = *(uint32_t *)(a1 + 228);
-  vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 260));
-  vox::Mutex::Destroy((vox::Mutex::Self *)(a1 + 260));
-  vox::Mutex::Destroy((vox::Mutex::Self *)(a1 + 256));
-  result = *(uint32_t *)(a1 + 228);
-  if ( result != 0 )
-    return VoxFreeInternal(*(void **)(a1 + 228));
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b72410)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -9644,45 +9263,7 @@ int sub_B72410(int a1)
 // ----------------------------------------------------------------------------
 int sub_B72500(int a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int result;
-  vox::Mutex::Self *v5;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A898);
-  vox::VoxThread::GetCurThreadId(v5);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 260));
-  v1 = *(uint32_t *)(a1 + 48);
-  if ( v1 != 0 )
-  {
-    v2 = *(uint32_t *)(a1 + 52);
-    if ( v2 == 0
-      || ((*(void (**)(uint32_t, int))(*(uint32_t *)v1 + 20))(*(uint32_t *)(a1 + 48), v2),
-          v1 = *(uint32_t *)(a1 + 48),
-          *(uint32_t *)(a1 + 52) = 0,
-          v1 != 0) )
-    {
-      (**(void (***)(int))v1)(v1);
-      VoxFreeInternal(*(void **)(a1 + 48));
-    }
-    *(uint32_t *)(a1 + 48) = 0;
-  }
-  v3 = *(uint32_t *)(a1 + 40);
-  if ( v3 != 0 && *(uint32_t *)(a1 + 44) != 0 )
-  {
-    G4_VCALL<void>(v3, 24, *(uint32_t *)(a1 + 44));
-    *(uint32_t *)(a1 + 44) = 0;
-  }
-  VoxFreeInternal(**(void ***)(a1 + 228));
-  *(uint32_t *)(a1 + 232) = *(uint32_t *)(a1 + 228);
-  vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 260));
-  vox::Mutex::Destroy((vox::Mutex::Self *)(a1 + 260));
-  vox::Mutex::Destroy((vox::Mutex::Self *)(a1 + 256));
-  result = *(uint32_t *)(a1 + 228);
-  if ( result != 0 )
-    return VoxFreeInternal(*(void **)(a1 + 228));
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b72500)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -9691,43 +9272,7 @@ int sub_B72500(int a1)
 // ----------------------------------------------------------------------------
 void sub_B725F0(char *a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  vox::Mutex::Self *v4;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A898);
-  vox::VoxThread::GetCurThreadId(v4);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 260));
-  v1 = *((uint32_t *)a1 + 12);
-  if ( v1 != 0 )
-  {
-    v2 = *((uint32_t *)a1 + 13);
-    if ( v2 == 0
-      || ((*(void (**)(uint32_t, int))(*(uint32_t *)v1 + 20))(*((uint32_t *)a1 + 12), v2),
-          v1 = *((uint32_t *)a1 + 12),
-          *((uint32_t *)a1 + 13) = 0,
-          v1 != 0) )
-    {
-      (**(void (***)(int))v1)(v1);
-      VoxFreeInternal(*((void **)a1 + 12));
-    }
-    *((uint32_t *)a1 + 12) = 0;
-  }
-  v3 = *((uint32_t *)a1 + 10);
-  if ( v3 != 0 && *((uint32_t *)a1 + 11) != 0 )
-  {
-    G4_VCALL<void>(v3, 24, *((uint32_t *)a1 + 11));
-    *((uint32_t *)a1 + 11) = 0;
-  }
-  VoxFreeInternal(**((void ***)a1 + 57));
-  *((uint32_t *)a1 + 58) = *((uint32_t *)a1 + 57);
-  vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 260));
-  vox::Mutex::Destroy((vox::Mutex::Self *)(a1 + 260));
-  vox::Mutex::Destroy((vox::Mutex::Self *)(a1 + 256));
-  if ( *((uint32_t *)a1 + 57) != 0 )
-    VoxFreeInternal(*((void **)a1 + 57));
-  opDelete(a1);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_b725f0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -19920,77 +19465,7 @@ struct vox::VoxFilter::Self *sub_B82180(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_B82230(int a1)
 {
-  float v1; // xmm0_4
-  float v3; // xmm5_4
-  float v4; // xmm6_4
-  float v5; // xmm4_4
-  float v6; // xmm2_4
-  float v7; // xmm3_4
-  float v8; // xmm2_4
-  float v9; // xmm2_4
-  float v10; // xmm0_4
-  float v11; // xmm1_4
-  vox::VoxThread::Self *v12;
-  float v13;
-  float v14;
-
-  vox::VoxThread::GetCurThreadId(v12);
-  v1 = *(float *)(a1 + 20);
-  if ( v1 >= 360.0 )
-    return 0x4000;
-  v3 = *(float *)(a1 + 104);
-  v4 = *(float *)(a1 + 108);
-  if ( v3 == 0.0 )
-  {
-    if ( v4 == 0.0 )
-    {
-      v14 = *(float *)(a1 + 112);
-      if ( v14 == 0.0 )
-        return 0x4000;
-    }
-    else
-    {
-      v14 = *(float *)(a1 + 112);
-    }
-    if ( *(uint32_t *)(a1 + 4) != 0 )
-      goto LABEL_7;
-  }
-  else
-  {
-    v14 = *(float *)(a1 + 112);
-    if ( *(uint32_t *)(a1 + 4) != 0 )
-    {
-LABEL_7:
-      v5 = -*(float *)(a1 + 80);
-      v6 = -*(float *)(a1 + 84);
-      v7 = -*(float *)(a1 + 88);
-      goto LABEL_8;
-    }
-  }
-  v5 = *(float *)(a1 + 32) - *(float *)(a1 + 80);
-  v6 = *(float *)(a1 + 36) - *(float *)(a1 + 84);
-  v7 = *(float *)(a1 + 40) - *(float *)(a1 + 88);
-LABEL_8:
-  v13 = (float)((float)(v6 * v4) + (float)(v5 * v3)) + (float)(v14 * v7);
-  v8 = acos(sqrt((float)((float)(v13 * v13)
-                       / (float)((float)((float)((float)(v6 * v6) + (float)(v5 * v5)) + (float)(v7 * v7))
-                               * (float)((float)((float)(v4 * v4) + (float)(v14 * v14)) + (float)(v3 * v3))))));
-  v9 = v8 * 57.295776f;
-  if ( v13 < 0.0 )
-    v9 = 180.0 - v9;
-  v10 = v1 * 0.5;
-  if ( v9 <= v10 )
-    return 0x4000;
-  v11 = 0.5 * *(float *)(a1 + 24);
-  if ( v11 > v9 )
-  {
-    if ( (float)(v11 - v10) > 0.0 )
-      return (int)(float)((float)((float)((float)(v11 - v9) + (float)((float)(v9 - v10) * *(float *)(a1 + 28)))
-                                / (float)(v11 - v10))
-                        * 16384.0);
-    return 0x4000;
-  }
-  return (int)(float)(16384.0 * *(float *)(a1 + 28));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b82230)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -19999,85 +19474,7 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 int sub_B82460(int a1)
 {
-  float v1; // xmm2_4
-  float v2; // xmm0_4
-  float v3; // xmm1_4
-  float v4; // xmm0_4
-  int result;
-  float v6; // xmm1_4
-  float v7; // xmm0_4
-  float v8; // xmm1_4
-  float v9; // xmm3_4
-  float v10; // xmm0_4
-  float v11; // xmm3_4
-  float v12; // xmm2_4
-  float v13; // xmm3_4
-  float v14; // xmm1_4
-  float v15; // xmm0_4
-  vox::VoxThread::Self *v16;
-
-  vox::VoxThread::GetCurThreadId(v16);
-  v1 = *(float *)(a1 + 80);
-  if ( *(uint32_t *)(a1 + 4) != 0 )
-  {
-    v2 = *(float *)(a1 + 84);
-    v3 = *(float *)(a1 + 88);
-  }
-  else
-  {
-    v1 = v1 - *(float *)(a1 + 32);
-    v2 = *(float *)(a1 + 84) - *(float *)(a1 + 36);
-    v3 = *(float *)(a1 + 88) - *(float *)(a1 + 40);
-  }
-  v4 = sqrt((float)((float)((float)(v2 * v2) + (float)(v1 * v1)) + (float)(v3 * v3)));
-  if ( dword_20DDE80 == 1 )
-  {
-    v6 = *(float *)(a1 + 12);
-    if ( v6 > v4 )
-    {
-      v7 = v6 + 0.0;
-      if ( (float)(v6 + 0.0) > 0.0 )
-        return (int)(float)((float)(v6 / v7) * 16384.0);
-    }
-    else
-    {
-      v7 = (float)((float)(fminf(v4, *(float *)(a1 + 8)) - v6) * *(float *)(a1 + 16)) + v6;
-      if ( v7 > 0.0 )
-        return (int)(float)((float)(v6 / v7) * 16384.0);
-    }
-    return 0x4000;
-  }
-  if ( dword_20DDE80 == 2 )
-  {
-    v8 = *(float *)(a1 + 12);
-    v9 = *(float *)(a1 + 8);
-    if ( v8 > v4 )
-      v10 = *(float *)(a1 + 12);
-    else
-      v10 = fminf(v4, v9);
-    v11 = v9 - v8;
-    if ( v11 > 0.0 )
-      return (int)(float)(fmaxf(1.0 - (float)((float)((float)(v10 - v8) * *(float *)(a1 + 16)) / v11), 0.0) * 16384.0);
-    return 0x4000;
-  }
-  result = 0x4000;
-  if ( dword_20DDE80 == 3 )
-  {
-    v12 = *(float *)(a1 + 16);
-    if ( v12 > 0.0 )
-    {
-      v13 = *(float *)(a1 + 12);
-      if ( v13 > 0.0 )
-      {
-        v14 = *(float *)(a1 + 12);
-        if ( v13 <= v4 )
-          v14 = fminf(*(float *)(a1 + 8), v4);
-        v15 = pow((float)(v14 / v13), (float)-v12);
-        return (int)(float)(v15 * 16384.0);
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b82460)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -20086,44 +19483,7 @@ int sub_B82460(int a1)
 // ----------------------------------------------------------------------------
 int sub_B82640(int a1)
 {
-  float v1; // xmm2_4
-  float v2; // xmm0_4
-  float v3; // xmm1_4
-  float v4; // xmm6_4
-  float v5; // xmm3_4
-  float v6; // xmm0_4
-  float v7; // xmm3_4
-  float v8; // xmm3_4
-  vox::VoxThread::Self *v10;
-
-  vox::VoxThread::GetCurThreadId(v10);
-  if ( *(float *)&dword_20DDE84 <= 0.0 )
-    return 0x4000;
-  if ( *(uint32_t *)(a1 + 4) != 0 )
-  {
-    v1 = -*(float *)(a1 + 80);
-    v2 = -*(float *)(a1 + 84);
-    v3 = -*(float *)(a1 + 88);
-    v4 = 0.0;
-  }
-  else
-  {
-    v1 = *(float *)(a1 + 32) - *(float *)(a1 + 80);
-    v2 = *(float *)(a1 + 36) - *(float *)(a1 + 84);
-    v3 = *(float *)(a1 + 40) - *(float *)(a1 + 88);
-    v4 = (float)((float)(*(float *)(a1 + 48) * v2) + (float)(*(float *)(a1 + 44) * v1))
-       + (float)(*(float *)(a1 + 52) * v3);
-  }
-  v5 = (float)(v2 * v2) + (float)(v1 * v1);
-  v6 = (float)((float)(v2 * *(float *)(a1 + 96)) + (float)(v1 * *(float *)(a1 + 92)))
-     + (float)(v3 * *(float *)(a1 + 100));
-  v7 = sqrt((float)(v5 + (float)(v3 * v3)));
-  v8 = v7 * (float)(*(float *)&dword_20DDE88 / *(float *)&dword_20DDE84);
-  if ( (float)(v8 - v6) <= 0.0 )
-    return 0x4000;
-  else
-    return (int)(float)(fminf(fmaxf((float)((float)(v6 - fminf(v4, v8)) / (float)(v8 - v6)) + 1.0, 0.001f), 2.9f)
-                      * 16384.0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b82640)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -20132,83 +19492,7 @@ int sub_B82640(int a1)
 // ----------------------------------------------------------------------------
 int * sub_B82790(int a1, int *a2, int *a3)
 {
-  float v3; // xmm2_4
-  float v4; // xmm0_4
-  float v5; // xmm0_4
-  float v6; // xmm1_4
-  int v7;
-  int v8;
-  float v9; // xmm1_4
-  float v10; // xmm3_4
-  float v11; // xmm0_4
-  float v12; // xmm7_4
-  float v13; // xmm4_4
-  float v14; // xmm2_4
-  float v15; // xmm2_4
-  float v16; // xmm6_4
-  float v17; // xmm4_4
-  float v18; // xmm5_4
-  float v19; // xmm6_4
-  float v20; // xmm3_4
-  float v21; // xmm0_4
-  vox::VoxThread::Self *v23;
-  double v24;
-  float v25;
-  float v26;
-  float v27;
-
-  vox::VoxThread::GetCurThreadId(v23);
-  if ( *(uint32_t *)(a1 + 4) == 0 )
-  {
-    v9 = *(float *)(a1 + 80) - *(float *)(a1 + 32);
-    v10 = *(float *)(a1 + 84) - *(float *)(a1 + 36);
-    v11 = *(float *)(a1 + 88) - *(float *)(a1 + 40);
-    v12 = *(float *)(a1 + 76);
-    v13 = *(float *)(a1 + 64);
-    v14 = sqrt((float)((float)((float)(v10 * v10) + (float)(v9 * v9)) + (float)(v11 * v11)));
-    v27 = v14;
-    v25 = *(float *)(a1 + 60);
-    v15 = (float)(v25 * v12) - (float)(*(float *)(a1 + 72) * v13);
-    v26 = *(float *)(a1 + 68);
-    v16 = *(float *)(a1 + 56);
-    v17 = (float)(v13 * v26) - (float)(v12 * v16);
-    v18 = (float)(*(float *)(a1 + 72) * v16) - (float)(v26 * v25);
-    v24 = sqrt((float)((float)((float)(v17 * v17) + (float)(v15 * v15)) + (float)(v18 * v18)));
-    if ( v27 > 0.0 )
-    {
-      v19 = v24;
-      if ( v19 > 0.0 )
-      {
-        v20 = sqrt((float)((float)((float)((float)((float)((float)((float)(v10 * v17) + (float)(v9 * v15))
-                                                         + (float)(v18 * v11))
-                                                 / v19)
-                                         / v27)
-                                 + 1.0)
-                         * 0.5));
-        v21 = sqrt((float)(1.0 - (float)(v20 * v20)));
-        v7 = (int)(float)(v20 * 16384.0);
-        v8 = (int)(float)(v21 * 16384.0);
-        goto LABEL_7;
-      }
-    }
-LABEL_8:
-    v7 = 11585;
-    v8 = 11585;
-    goto LABEL_7;
-  }
-  v3 = *(float *)(a1 + 80);
-  v4 = sqrt((float)((float)((float)(*(float *)(a1 + 84) * *(float *)(a1 + 84)) + (float)(v3 * v3))
-                  + (float)(*(float *)(a1 + 88) * *(float *)(a1 + 88))));
-  if ( v4 <= 0.0 )
-    goto LABEL_8;
-  v5 = sqrt((float)((float)((float)(v3 / v4) + 1.0) * 0.5));
-  v6 = sqrt((float)(1.0 - (float)(v5 * v5)));
-  v7 = (int)(float)(v5 * 16384.0);
-  v8 = (int)(float)(v6 * 16384.0);
-LABEL_7:
-  *a2 = v8;
-  *a3 = v7;
-  return a3;
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_b82790)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -20217,103 +19501,7 @@ LABEL_7:
 // ----------------------------------------------------------------------------
 float * sub_B829E0(int a1, float *a2, float *a3, float *a4)
 {
-  float v4; // xmm2_4
-  float v5; // xmm1_4
-  float v6; // xmm0_4
-  float *result;
-  float v8; // xmm5_4
-  float v9; // xmm3_4
-  float v10; // xmm6_4
-  float v11; // xmm7_4
-  float v12; // xmm4_4
-  float v13; // xmm0_4
-  float v14; // xmm1_4
-  float v15; // xmm2_4
-  float v16; // xmm0_4
-  double v17; // xmm5_8
-  double v18; // xmm4_8
-  double v19; // xmm6_8
-  float v20; // xmm5_4
-  float v21; // xmm6_4
-  float v22; // xmm4_4
-  float v23; // xmm7_4
-  float v24; // xmm4_4
-  float v25; // xmm3_4
-  vox::VoxThread::Self *v26;
-  float v27;
-  float v28;
-  float v29;
-  float v30;
-  float v31;
-  float v32;
-  float v33;
-  float v34;
-
-  vox::VoxThread::GetCurThreadId(v26);
-  if ( *(uint32_t *)(a1 + 4) != 0 )
-  {
-    v4 = *(float *)(a1 + 80);
-    v5 = 0.0;
-    v6 = sqrt((float)((float)((float)(*(float *)(a1 + 84) * *(float *)(a1 + 84)) + (float)(v4 * v4))
-                    + (float)(*(float *)(a1 + 88) * *(float *)(a1 + 88))));
-    result = a2;
-    if ( v6 <= 0.0 )
-    {
-      *a2 = 0.0;
-      *a3 = 0.0;
-    }
-    else
-    {
-      *a2 = v4 * (float)(1.0 / v6);
-      *a3 = *(float *)(a1 + 84) * (float)(1.0 / v6);
-      v5 = (float)(1.0 / v6) * *(float *)(a1 + 88);
-    }
-    *a4 = v5;
-  }
-  else
-  {
-    v27 = *(float *)(a1 + 80) - *(float *)(a1 + 32);
-    v29 = *(float *)(a1 + 88) - *(float *)(a1 + 40);
-    v8 = *(float *)(a1 + 60);
-    v9 = *(float *)(a1 + 64);
-    v10 = *(float *)(a1 + 76);
-    v11 = *(float *)(a1 + 68);
-    v28 = *(float *)(a1 + 84) - *(float *)(a1 + 36);
-    v12 = *(float *)(a1 + 56);
-    v13 = sqrt((float)((float)((float)(v28 * v28) + (float)(v27 * v27)) + (float)(v29 * v29)));
-    v33 = v13;
-    v14 = (float)(v10 * v8) - (float)(*(float *)(a1 + 72) * v9);
-    v15 = (float)(v11 * v9) - (float)(v10 * v12);
-    v16 = (float)(*(float *)(a1 + 72) * v12) - (float)(v11 * v8);
-    v30 = (float)(v15 * v9) - (float)(v16 * v8);
-    v31 = (float)(v16 * v12) - (float)(v14 * v9);
-    v32 = (float)(v14 * v8) - (float)(v15 * v12);
-    v17 = sqrt((float)((float)((float)(v8 * v8) + (float)(v12 * v12)) + (float)(v9 * v9)));
-    v18 = sqrt((float)((float)((float)(v15 * v15) + (float)(v14 * v14)) + (float)(v16 * v16)));
-    v19 = sqrt((float)((float)((float)(v31 * v31) + (float)(v30 * v30)) + (float)(v32 * v32)));
-    if ( v33 <= 0.0 || (v20 = v17) <= 0.0 || (v21 = v19) <= 0.0 || (v22 = v18, v34 = v22, v22 <= 0.0) )
-    {
-      *a2 = 0.0;
-      *a3 = 0.0;
-      *a4 = 0.0;
-      return a2;
-    }
-    else
-    {
-      v23 = v27 * (float)(1.0 / v33);
-      v24 = v28 * (float)(1.0 / v33);
-      v25 = (float)(1.0 / v33) * v29;
-      *a2 = (float)((float)(v15 * v24) + (float)(v14 * v23)) + (float)(v16 * v25);
-      *a3 = (float)((float)(v31 * v24) + (float)(v30 * v23)) + (float)(v32 * v25);
-      *a4 = (float)((float)(v24 * *(float *)(a1 + 60)) + (float)(v23 * *(float *)(a1 + 56)))
-          + (float)(v25 * *(float *)(a1 + 64));
-      *a2 = *a2 / v34;
-      *a3 = *a3 / v21;
-      *a4 = *a4 / v20;
-      return a2;
-    }
-  }
-  return result;
+  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_b829e0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -20530,73 +19718,7 @@ unsigned int sub_B833C0(int a1, char *s1, char *s2)
 // ----------------------------------------------------------------------------
 int sub_B83440(int a1, char *src)
 {
-  int result;
-  vox::VoxThread::Self *dest;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A898);
-  *(uint32_t *)(a1 + 36) = *((uint32_t *)src + 18);
-  *(uint32_t *)(a1 + 40) = *((uint32_t *)src + 17);
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = *((uint32_t *)src + 9);
-  *(uint32_t *)(a1 + 64) = *((uint32_t *)src + 10);
-  *(uint32_t *)(a1 + 68) = *((uint32_t *)src + 11);
-  *(uint32_t *)(a1 + 72) = *((uint32_t *)src + 12);
-  *(uint32_t *)(a1 + 76) = *((uint32_t *)src + 13);
-  *(uint32_t *)(a1 + 80) = *((uint32_t *)src + 14);
-  *(uint32_t *)(a1 + 84) = *((uint32_t *)src + 15);
-  *(uint32_t *)(a1 + 88) = *((uint32_t *)src + 16);
-  *(uint8_t *)(a1 + 92) = 0;
-  *(uint8_t *)(a1 + 93) = 0;
-  *(uint32_t *)(a1 + 96) = 0;
-  *(uint32_t *)(a1 + 100) = -1;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 136) = -1;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)(a1 + 144) = 0;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint32_t *)(a1 + 168) = 0;
-  *(uint32_t *)(a1 + 172) = -1;
-  *(uint32_t *)(a1 + 176) = 0;
-  *(uint32_t *)(a1 + 180) = 0;
-  *(uint32_t *)(a1 + 184) = 0;
-  *(uint32_t *)(a1 + 188) = 0;
-  *(uint32_t *)(a1 + 192) = 0;
-  *(uint32_t *)(a1 + 196) = 0;
-  *(uint32_t *)(a1 + 200) = 0;
-  *(uint32_t *)(a1 + 204) = -1;
-  *(uint32_t *)(a1 + 208) = 0;
-  *(uint32_t *)(a1 + 212) = 0;
-  *(uint32_t *)(a1 + 220) = 0;
-  *(uint8_t *)(a1 + 224) = 1;
-  *(uint8_t *)(a1 + 226) = 0;
-  *(uint32_t *)(a1 + 228) = 0;
-  *(uint32_t *)(a1 + 232) = 0;
-  *(uint32_t *)(a1 + 236) = 0;
-  *(uint32_t *)(a1 + 240) = 0;
-  *(uint32_t *)(a1 + 244) = 0;
-  *(uint32_t *)(a1 + 248) = 0;
-  *(uint32_t *)(a1 + 252) = -1;
-  vox::Mutex::Construct((vox::Mutex::Self *)(a1 + 256));
-  vox::Mutex::Construct((vox::Mutex::Self *)(a1 + 260));
-  vox::VoxThread::GetCurThreadId(dest);
-  strcpy((char *)(a1 + 4), src);
-  result = *((uint32_t *)src + 8);
-  *(uint8_t *)(a1 + 225) = result != 0;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b83440)((uint32_t)a1, (uint32_t)(uintptr_t)src);
 }
 
 // ----------------------------------------------------------------------------
@@ -20605,52 +19727,7 @@ int sub_B83440(int a1, char *src)
 // ----------------------------------------------------------------------------
 signed int sub_B83680(int a1, uint32_t *a2)
 {
-  signed int v2;
-  void *v3;
-  int v4;
-  int v6;
-  vox::VoxThread::Self *v7;
-  int v8;
-
-  vox::VoxThread::GetCurThreadId(v7);
-  v2 = (*(int *)(*(uint32_t *)(a1 + 52) + 12) >> 3)
-     * *(uint32_t *)(*(uint32_t *)(a1 + 52) + 16)
-     * *(uint32_t *)(*(uint32_t *)(a1 + 52) + 4);
-  if ( v2 > 0
-    && (v3 = (void *)VoxAllocInternal(
-                       v2,
-                       0,
-                       (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\..\\lib\\v"
-                            "ox\\Plugins\\VehicleSounds\\vehicle_sounds.cpp"),
-                       (int)(uintptr_t)("DecodeSegment"),
-                       330)) != nullptr )
-  {
-    v8 = (*(int (**)(uint32_t, void *, signed int))(**(uint32_t **)(a1 + 52) + 16))(*(uint32_t *)(a1 + 52), v3, v2);
-    (*(void (**)(uint32_t, uint32_t))(**(uint32_t **)(a1 + 48) + 20))(*(uint32_t *)(a1 + 48), *(uint32_t *)(a1 + 52));
-    v4 = *(uint32_t *)(a1 + 40);
-    *(uint32_t *)(a1 + 52) = 0;
-    G4_VCALL<void>(v4, 24, *(uint32_t *)(a1 + 44));
-    *(uint32_t *)(a1 + 44) = 0;
-    if ( v8 <= 0 )
-    {
-      v2 = 0;
-      VoxFreeInternal(v3);
-    }
-    else
-    {
-      *a2 = (uint32_t)(uintptr_t)(v3);
-    }
-  }
-  else
-  {
-    (*(void (**)(uint32_t, uint32_t))(**(uint32_t **)(a1 + 48) + 20))(*(uint32_t *)(a1 + 48), *(uint32_t *)(a1 + 52));
-    v6 = *(uint32_t *)(a1 + 40);
-    *(uint32_t *)(a1 + 52) = 0;
-    v2 = 0;
-    G4_VCALL<void>(v6, 24, *(uint32_t *)(a1 + 44));
-    *(uint32_t *)(a1 + 44) = 0;
-  }
-  return v2;
+  return (signed int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b83680)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -20721,85 +19798,7 @@ uint32_t ** sub_B837D0(int a1, uint32_t **a2, int a3, int a4, int *a5, int *a6, 
 // ----------------------------------------------------------------------------
 int sub_B83910(int a1)
 {
-  int v1;
-  int v2;
-  uint32_t *v3;
-  int v4;
-  int v5;
-  int v6;
-  bool v7;
-  int v8;
-  int v10;
-  int v11;
-  int v12;
-  vox::Mutex::Self *v13;
-  uint8_t v14;
-  int v15;
-  int v16;
-
-  v1 = 0;
-  vox::VoxThread::GetCurThreadId(v13);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 260));
-  if ( *(uint32_t *)(a1 + 48) != 0 )
-  {
-    vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 256));
-    v14 = *(uint8_t *)(*(uint32_t *)(a1 + 228) + 24 * *(uint32_t *)(a1 + 248) + 20);
-    vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 256));
-    v2 = v14;
-    if ( v14 != 0 )
-    {
-      v3 = (uint32_t *)(*(uint32_t *)(a1 + 228) + 24 * *(uint32_t *)(a1 + 248));
-      v4 = v3[2];
-      if ( *(uint8_t *)(a1 + 225) == 0 )
-      {
-        v15 = v3[2];
-        v10 = (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 48) + 24))(*(uint32_t *)(a1 + 48));
-        v4 = v15;
-        if ( v10 == 4 || (v11 = *(uint32_t *)(a1 + 80), (v16 = *(uint32_t *)(a1 + 56)) + v15 / 2 < v11) )
-        {
-          v3 = (uint32_t *)(*(uint32_t *)(a1 + 228) + 24 * *(uint32_t *)(a1 + 248));
-        }
-        else
-        {
-          v12 = *(uint32_t *)(a1 + 248);
-          *(uint32_t *)(a1 + 252) = v12;
-          v4 = 2 * (v11 - v16);
-          v3 = (uint32_t *)(*(uint32_t *)(a1 + 228) + 24 * v12);
-        }
-      }
-      v3[1] = (*(int (**)(uint32_t, uint32_t, int))(**(uint32_t **)(a1 + 52) + 16))(*(uint32_t *)(a1 + 52), *v3, v4);
-      v5 = *(uint32_t *)(a1 + 228) + 24 * *(uint32_t *)(a1 + 248);
-      v6 = *(uint32_t *)(a1 + 56) + (int32_t)*(uint32_t *)(v5 + 4) / 2;
-      v7 = v6 == *(uint32_t *)(a1 + 80);
-      *(uint32_t *)(a1 + 56) = v6;
-      if ( v7 )
-        *(uint32_t *)(a1 + 56) = 0;
-      *(uint32_t *)(v5 + 12) = 0;
-      *(uint32_t *)(*(uint32_t *)(a1 + 228) + 24 * *(uint32_t *)(a1 + 248) + 16) = 0;
-      vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 256));
-      *(uint8_t *)(*(uint32_t *)(a1 + 228) + 24 * *(uint32_t *)(a1 + 248) + 20) = 0;
-      v8 = ((int32_t)(*(uint32_t *)(a1 + 248) + 1)) % (int32_t)*(uint32_t *)(a1 + 240);
-      v7 = *(uint32_t *)(a1 + 220) == 1;
-      *(uint32_t *)(a1 + 248) = v8;
-      if ( v7 || *(uint8_t *)(*(uint32_t *)(a1 + 228) + 24 * v8 + 20) != 0 )
-      {
-        v1 = 1;
-        vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 256));
-      }
-      else
-      {
-        v1 = 0;
-        vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 256));
-      }
-    }
-    else
-    {
-      LOBYTE(v2) = *(uint32_t *)(a1 + 220) == 1;
-      v1 = v2;
-    }
-  }
-  vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 260));
-  return v1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b83910)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -20912,29 +19911,7 @@ vox::DecoderMSWav::Self * sub_B83B50(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_B83D30(int a1)
 {
-  int result;
-  int v2;
-  vox::VoxThread::Self *v3;
-
-  result = vox::VoxThread::GetCurThreadId(v3);
-  if ( (int32_t)dword_20DDE70 < a1 )
-  {
-    if ( dword_20DDE74 != 0 )
-      VoxFreeInternal((void *)dword_20DDE74);
-    result = VoxAllocInternal(
-               a1,
-               0,
-               (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\..\\lib\\vox\\Plug"
-                    "ins\\VehicleSounds\\vehicle_sounds.cpp"),
-               (int)(uintptr_t)("GetWorkBuffer"),
-               958);
-    v2 = 0;
-    dword_20DDE74 = result;
-    if ( result != 0 )
-      v2 = a1;
-    dword_20DDE70 = v2;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b83d30)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -20943,162 +19920,7 @@ int sub_B83D30(int a1)
 // ----------------------------------------------------------------------------
 int sub_B83DC0(int a1, int a2, signed int a3, int a4)
 {
-  char v5; // di
-  signed int v6;
-  uint32_t *v7;
-  signed int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v13;
-  int v14;
-  int v15;
-  uint32_t *v16;
-  unsigned int v17;
-  size_t v18;
-  signed int v19;
-  size_t v20;
-  int v21;
-  int v22;
-  int v23;
-  vox::VoxThread::Self *dest;
-  size_t na;
-  size_t n;
-  int v27;
-  size_t v28;
-  int v29;
-  size_t v30;
-  char v31;
-  char v32;
-  void *v33;
-  int v34;
-  vox::Mutex::Self *v35;
-
-  vox::VoxThread::GetCurThreadId(dest);
-  v35 = (vox::Mutex::Self *)(a1 + 256);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 256));
-  v5 = *(uint8_t *)(*(uint32_t *)(a1 + 228) + 24 * *(uint32_t *)(a1 + 244) + 20);
-  vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 256));
-  if ( v5 != 0 || a3 <= 0 )
-    return 0;
-  v6 = a3;
-  while ( 1 )
-  {
-    v7 = (uint32_t *)(*(uint32_t *)(a1 + 228) + 24 * *(uint32_t *)(a1 + 244));
-    v8 = v7[1] - 2 * v7[4];
-    v27 = 2 * v7[4];
-    v34 = a3 - v6;
-    if ( v8 > v6 )
-    {
-      memcpy((void *)(v34 + a2), (const void *)(*v7 + v27), v6);
-      v9 = *(uint32_t *)(a1 + 228) + 24 * *(uint32_t *)(a1 + 244);
-      *(uint32_t *)(v9 + 12) += a4;
-      v10 = *(uint32_t *)(a1 + 228) + 24 * *(uint32_t *)(a1 + 244);
-      *(uint32_t *)(v10 + 16) += *(int *)(v10 + 12) >> 14;
-      v11 = *(uint32_t *)(a1 + 228) + 24 * *(uint32_t *)(a1 + 244);
-      *(uint32_t *)(v11 + 12) &= 0x3FFFu;
-      return a3;
-    }
-    v28 = v7[1] - 2 * v7[4];
-    memcpy((void *)(v34 + a2), (const void *)(*v7 + v27), v8);
-    v6 -= v28;
-    v13 = *(uint32_t *)(a1 + 228) + 24 * *(uint32_t *)(a1 + 244);
-    *(uint32_t *)(v13 + 12) += a4;
-    v14 = *(uint32_t *)(a1 + 228) + 24 * *(uint32_t *)(a1 + 244);
-    *(uint32_t *)(v14 + 16) += *(int *)(v14 + 12) >> 14;
-    v15 = *(uint32_t *)(a1 + 228) + 24 * *(uint32_t *)(a1 + 244);
-    *(uint32_t *)(v15 + 12) &= 0x3FFFu;
-    v33 = *(void **)(a1 + 244);
-    v16 = (uint32_t *)(*(uint32_t *)(a1 + 228) + 24 * (uint32_t)(uintptr_t)(v33));
-    v17 = (int32_t)v16[1] / 2;
-    a4 = v16[3] + ((v16[4] - v17) << 14);
-    if ( v16[4] < v17 )
-    {
-      v19 = v6;
-      v20 = v28;
-      v29 = v19;
-      v21 = ((int)(uintptr_t)(v33) + 1) % (int32_t)*(uint32_t *)(a1 + 240);
-      vox::Mutex::Lock(v35);
-      v22 = 24 * v21;
-      v32 = *(uint8_t *)(*(uint32_t *)(a1 + 228) + v22 + 20);
-      vox::Mutex::Unlock(v35);
-      v18 = v29;
-      if ( v32 != 0 )
-      {
-        v23 = *(uint32_t *)(a1 + 244);
-        if ( *(uint32_t *)(a1 + 84) != 2 )
-        {
-          if ( *(uint32_t *)(a1 + 252) == v23 )
-          {
-            *(uint8_t *)(a1 + 224) = 1;
-            memset((void *)(a2 + v20 + v34), 0, v29);
-            *(uint32_t *)(a1 + 252) = -1;
-            v18 = 0;
-          }
-          v30 = v18;
-          vox::Mutex::Lock(v35);
-          *(uint8_t *)(*(uint32_t *)(a1 + 228) + 24 * *(uint32_t *)(a1 + 244) + 20) = 1;
-          vox::Mutex::Unlock(v35);
-          *(uint32_t *)(a1 + 244) = ((int32_t)(*(uint32_t *)(a1 + 244) + 1)) % (int32_t)*(uint32_t *)(a1 + 240);
-          a3 -= v30;
-          return a3;
-        }
-        *(uint32_t *)(*(uint32_t *)(a1 + 228) + 24 * v23 + 12) = 0;
-        *(uint32_t *)(*(uint32_t *)(a1 + 228) + 24 * *(uint32_t *)(a1 + 244) + 16) = 0;
-        if ( *(uint8_t *)(a1 + 225) == 0 )
-        {
-          *(uint8_t *)(a1 + 224) = 1;
-          memset((void *)(a2 + v20 + v34), 0, v29);
-          return a3;
-        }
-      }
-      else if ( v29 > 0 )
-      {
-        memcpy((void *)(a2 + v20 + v34), *(const void **)(*(uint32_t *)(a1 + 228) + v22), v29);
-        return a3;
-      }
-      goto LABEL_16;
-    }
-    if ( *(uint32_t *)(a1 + 84) == 2 )
-    {
-      v16[3] = 0;
-      *(uint32_t *)(*(uint32_t *)(a1 + 228) + 24 * *(uint32_t *)(a1 + 244) + 16) = 0;
-      if ( *(uint8_t *)(a1 + 225) == 0 )
-      {
-        *(uint8_t *)(a1 + 224) = 1;
-        na = v6;
-        v6 = 0;
-        memset((void *)(a2 + v34 + v28), 0, na);
-      }
-    }
-    else
-    {
-      if ( v33 == *(void **)(a1 + 252) )
-      {
-        *(uint8_t *)(a1 + 224) = 1;
-        n = v6;
-        v6 = 0;
-        memset((void *)(a2 + v34 + v28), 0, n);
-        *(uint32_t *)(a1 + 252) = -1;
-      }
-      vox::Mutex::Lock(v35);
-      *(uint8_t *)(*(uint32_t *)(a1 + 228) + 24 * *(uint32_t *)(a1 + 244) + 20) = 1;
-      vox::Mutex::Unlock(v35);
-      *(uint32_t *)(a1 + 244) = ((int32_t)(*(uint32_t *)(a1 + 244) + 1)) % (int32_t)*(uint32_t *)(a1 + 240);
-    }
-    vox::Mutex::Lock(v35);
-    v31 = *(uint8_t *)(*(uint32_t *)(a1 + 228) + 24 * *(uint32_t *)(a1 + 244) + 20);
-    vox::Mutex::Unlock(v35);
-    if ( v31 != 0 )
-      return a3 - v6;
-    if ( v6 <= 0 )
-    {
-      v18 = v6;
-LABEL_16:
-      a3 -= v18;
-      return a3;
-    }
-  }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_b83dc0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -21554,22 +20376,7 @@ int sub_B85330()
 // ----------------------------------------------------------------------------
 int sub_B85380(int a1, int a2)
 {
-  int result;
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  result = dword_20C1A80;
-  if ( (int32_t)dword_20C1A80 < 0 )
-  {
-    result = a1;
-    dword_20C1A80 = a1;
-  }
-  if ( (int32_t)dword_20C1A70 < 0 )
-  {
-    dword_20C1A70 = a2;
-    return a2;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b85380)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -21674,10 +20481,7 @@ int sub_B853E0(int a1, char *src)
 // ----------------------------------------------------------------------------
 bool sub_B856C0(int a1, int a2)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  return a2 != 0;
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b856c0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -22429,19 +21233,7 @@ LABEL_21:
 // ----------------------------------------------------------------------------
 char * sub_B86AC0(int a1, int a2)
 {
-  char *dest;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A8F8);
-  *(uint32_t *)(a1 + 4) = *(uint32_t *)(a2 + 4);
-  *(uint32_t *)(a1 + 8) = *(uint32_t *)a2;
-  *(uint32_t *)(a1 + 44) = *(uint32_t *)(a2 + 40);
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint8_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  vox::VoxThread::GetCurThreadId((vox::VoxThread::Self *)dest);
-  return strcpy((char *)(a1 + 12), (const char *)(a2 + 8));
+  return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b86ac0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -22906,73 +21698,7 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 unsigned int sub_B87230(int a1, int a2)
 {
-  unsigned int result;
-  unsigned int v3;
-  char *dest;
-  vox::VoxThread::Self *desta;
-  int v6;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A8F8);
-  *(uint32_t *)(a1 + 4) = *(uint32_t *)(a2 + 4);
-  *(uint32_t *)(a1 + 8) = *(uint32_t *)a2;
-  *(uint32_t *)(a1 + 44) = *(uint32_t *)(a2 + 40);
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint8_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  vox::VoxThread::GetCurThreadId((vox::VoxThread::Self *)dest);
-  strcpy((char *)(a1 + 12), (const char *)(a2 + 8));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A938);
-  *(uint32_t *)(a1 + 68) = *(uint32_t *)(a2 + 44);
-  *(uint32_t *)(a1 + 72) = *(uint32_t *)(a2 + 96);
-  *(uint32_t *)(a1 + 76) = 0;
-  *(uint32_t *)(a1 + 80) = 0;
-  *(uint32_t *)(a1 + 84) = 1056964608;
-  *(uint32_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 92) = *(uint32_t *)(a2 + 88);
-  *(uint32_t *)(a1 + 96) = *(uint32_t *)(a2 + 92);
-  *(uint32_t *)(a1 + 112) = -1;
-  *(uint32_t *)(a1 + 120) = a1 + 120;
-  *(uint32_t *)(a1 + 124) = a1 + 120;
-  vox::VoxThread::GetCurThreadId(desta);
-  v6 = *(uint32_t *)(a1 + 68) + 1;
-  *(uint32_t *)(a1 + 100) = VoxAllocInternal(
-                            4 * v6,
-                            0,
-                            (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\..\\l"
-                                 "ib\\vox\\Plugins\\VehicleSounds\\vehicle_sounds.cpp"),
-                            (int)(uintptr_t)("VSTurboDumpEvent"),
-                            2281);
-  result = VoxAllocInternal(
-             4 * v6,
-             0,
-             (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\..\\lib\\vox\\Plugin"
-                  "s\\VehicleSounds\\vehicle_sounds.cpp"),
-             (int)(uintptr_t)("VSTurboDumpEvent"),
-             2284);
-  *(uint32_t *)(a1 + 108) = result;
-  if ( v6 != 0 )
-  {
-    for ( result = 0; result != v6; ++result )
-    {
-      while ( 1 )
-      {
-        *(uint32_t *)(*(uint32_t *)(a1 + 100) + 4 * result) = *(uint32_t *)(a2 + 4 * result + 48);
-        v3 = *(uint32_t *)(a1 + 68);
-        if ( v3 <= result )
-          break;
-        *(uint32_t *)(*(uint32_t *)(a1 + 108) + 4 * result) = result;
-        if ( v6 == ++result )
-          goto LABEL_6;
-      }
-      *(uint32_t *)(*(uint32_t *)(a1 + 108) + 4 * result) = v3;
-      *(uint32_t *)(a1 + 116) = result;
-    }
-  }
-LABEL_6:
-  *(float *)(a1 + 104) = 1.0 / (float)(1.0 - *(float *)(a1 + 92));
-  return result;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b87230)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -22981,14 +21707,7 @@ LABEL_6:
 // ----------------------------------------------------------------------------
 int sub_B873D0(int a1, int a2)
 {
-  int v2;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  v2 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-  if ( v2 != -8 )
-    *(uint32_t *)(v2 + 8) = a2;
-  return sub_1901920(v2, a1 + 120);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b873d0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -22997,25 +21716,7 @@ int sub_B873D0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_B87460(int a1, int a2)
 {
-  int result;
-  char *dest;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A8F8);
-  *(uint32_t *)(a1 + 4) = *(uint32_t *)(a2 + 4);
-  *(uint32_t *)(a1 + 8) = *(uint32_t *)a2;
-  *(uint32_t *)(a1 + 44) = *(uint32_t *)(a2 + 40);
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint8_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  vox::VoxThread::GetCurThreadId((vox::VoxThread::Self *)dest);
-  strcpy((char *)(a1 + 12), (const char *)(a2 + 8));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A958);
-  result = *(uint32_t *)(a2 + 44);
-  *(uint32_t *)(a1 + 72) = 0;
-  *(uint32_t *)(a1 + 68) = result;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b87460)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -23024,15 +21725,7 @@ int sub_B87460(int a1, int a2)
 // ----------------------------------------------------------------------------
 char * sub_B87500(char *a1, char *src)
 {
-  char *dest;
-
-  *((uint32_t *)a1 + 8) = *((uint32_t *)src + 8);
-  *((uint32_t *)a1 + 9) = *((uint32_t *)src + 9);
-  *((uint32_t *)a1 + 10) = 0;
-  *((uint32_t *)a1 + 11) = 0;
-  *((uint32_t *)a1 + 12) = 0;
-  vox::VoxThread::GetCurThreadId((vox::VoxThread::Self *)dest);
-  return strcpy(a1, src);
+  return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b87500)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)src);
 }
 
 // ----------------------------------------------------------------------------
@@ -23041,142 +21734,7 @@ char * sub_B87500(char *a1, char *src)
 // ----------------------------------------------------------------------------
 unsigned int sub_B87570(char *a1, int src)
 {
-  int v2;
-  unsigned int result;
-  char *v4;
-  char *v5;
-  char *v6;
-  int v7;
-  unsigned int v8;
-  uint32_t *v9;
-  char *v10;
-  uint32_t *v11;
-  char *v12;
-  uint32_t *v13;
-  void *v14;
-  char *dest;
-  char *v16;
-  unsigned int v17;
-  unsigned int v18;
-  char *v19;
-  char *v20;
-  int v21;
-  unsigned int v22;
-  int v23;
-
-  *((uint32_t *)a1 + 8) = *(uint32_t *)(src + 32);
-  *((uint32_t *)a1 + 9) = *(uint32_t *)(src + 36);
-  *((uint32_t *)a1 + 10) = 0;
-  *((uint32_t *)a1 + 11) = 0;
-  *((uint32_t *)a1 + 12) = 0;
-  vox::VoxThread::GetCurThreadId((vox::VoxThread::Self *)dest);
-  strcpy(a1, (const char *)src);
-  v2 = *(uint32_t *)(src + 40);
-  result = -1431655765 * (((int32_t)(*(uint32_t *)(src + 44) - v2)) >> 2);
-  if ( result != 0 )
-  {
-    v4 = *((char **)a1 + 11);
-    v5 = nullptr;
-    v17 = 0;
-    do
-    {
-      v6 = &v5[v2];
-      if ( *((char **)a1 + 12) == v4 )
-      {
-        v21 = 12;
-        v18 = -1431655765 * ((int)(uintptr_t)(&v4[-*((uint32_t *)a1 + 10)]) >> 2);
-        if ( v18 != 0 )
-        {
-          v8 = 1431655766 * ((int)(uintptr_t)(&v4[-*((uint32_t *)a1 + 10)]) >> 2);
-          if ( v18 > v8 || v8 > 0x15555555 )
-            v21 = -4;
-          else
-            v21 = 8 * ((int)(uintptr_t)(&v4[-*((uint32_t *)a1 + 10)]) >> 2);
-        }
-        v16 = v5;
-        v23 = VoxAllocInternal(v21, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-        v5 = v16;
-        v22 = v23 + 12;
-        v9 = (uint32_t *)(v23 + 12 * v18);
-        if ( v9 != nullptr )
-        {
-          *v9 = *(uint32_t *)v6;
-          v9[1] = *((uint32_t *)v6 + 1);
-          v9[2] = *((uint32_t *)v6 + 2);
-        }
-        v19 = *((char **)a1 + 10);
-        if ( v4 != v19 )
-        {
-          v10 = *((char **)a1 + 10);
-          v11 = (uint32_t *)v23;
-          do
-          {
-            if ( v11 != nullptr )
-            {
-              *v11 = *(uint32_t *)v10;
-              v11[1] = *((uint32_t *)v10 + 1);
-              v11[2] = *((uint32_t *)v10 + 2);
-            }
-            v10 += 12;
-            v11 += 3;
-          }
-          while ( v4 != v10 );
-          v22 = v23 + 4 * ((unsigned int)(v4 - (v19 + 12)) >> 2) + 24;
-        }
-        v20 = *((char **)a1 + 11);
-        if ( v4 == v20 )
-        {
-          v4 = (char *)v22;
-        }
-        else
-        {
-          v12 = v4;
-          v13 = (uint32_t *)v22;
-          do
-          {
-            if ( v13 != nullptr )
-            {
-              *v13 = *(uint32_t *)v12;
-              v13[1] = *((uint32_t *)v12 + 1);
-              v13[2] = *((uint32_t *)v12 + 2);
-            }
-            v12 += 12;
-            v13 += 3;
-          }
-          while ( v20 != v12 );
-          v4 = (char *)(v22 + 4 * ((unsigned int)(v20 - (v4 + 12)) >> 2) + 12);
-        }
-        v14 = *((void **)a1 + 10);
-        if ( v14 != nullptr )
-        {
-          VoxFreeInternal(v14);
-          v5 = v16;
-        }
-        *((uint32_t *)a1 + 11) = (uint32_t)(uintptr_t)(v4);
-        *((uint32_t *)a1 + 10) = v23;
-        *((uint32_t *)a1 + 12) = v21 + v23;
-      }
-      else
-      {
-        v7 = 0;
-        if ( v4 != nullptr )
-        {
-          *(uint32_t *)v4 = *(uint32_t *)v6;
-          *((uint32_t *)v4 + 1) = *((uint32_t *)v6 + 1);
-          *((uint32_t *)v4 + 2) = *((uint32_t *)v6 + 2);
-          v7 = *((uint32_t *)a1 + 11);
-        }
-        v4 = (char *)(v7 + 12);
-        *((uint32_t *)a1 + 11) = v7 + 12;
-      }
-      ++v17;
-      v5 += 12;
-      v2 = *(uint32_t *)(src + 40);
-      result = -1431655765 * (((int32_t)(*(uint32_t *)(src + 44) - v2)) >> 2);
-    }
-    while ( v17 < result );
-  }
-  return result;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b87570)((uint32_t)(uintptr_t)a1, (uint32_t)src);
 }
 
 // ----------------------------------------------------------------------------
@@ -23185,15 +21743,7 @@ unsigned int sub_B87570(char *a1, int src)
 // ----------------------------------------------------------------------------
 void * sub_B87830(int a1)
 {
-  void *result;
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  result = *(void **)(a1 + 40);
-  *(uint32_t *)(a1 + 44) = (uint32_t)(uintptr_t)(result);
-  if ( result != nullptr )
-    return (void *)VoxFreeInternal(result);
-  return result;
+  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b87830)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -23438,21 +21988,7 @@ g4_m128_lane<int32_t>(v3, 0) = *(uint32_t *)(v1 + 8);
 // ----------------------------------------------------------------------------
 char * sub_B87D20(char *a1, int a2)
 {
-  int v2;
-  char *dest;
-
-  *((uint32_t *)a1 + 8) = *(uint32_t *)a2;
-  *((uint32_t *)a1 + 9) = 0;
-  v2 = *(uint32_t *)(a2 + 36);
-  *((uint32_t *)a1 + 11) = 1065688760;
-  *((uint32_t *)a1 + 10) = v2;
-  a1[48] = 0;
-  *((uint32_t *)a1 + 13) = (uint32_t)(uintptr_t)(a1 + 52);
-  *((uint32_t *)a1 + 14) = (uint32_t)(uintptr_t)(a1 + 52);
-  *((uint32_t *)a1 + 15) = (uint32_t)(uintptr_t)(a1 + 60);
-  *((uint32_t *)a1 + 16) = (uint32_t)(uintptr_t)(a1 + 60);
-  vox::VoxThread::GetCurThreadId((vox::VoxThread::Self *)dest);
-  return strcpy(a1, (const char *)(a2 + 4));
+  return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b87d20)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -23461,14 +21997,7 @@ char * sub_B87D20(char *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_B87DA0(int a1, int a2)
 {
-  int v2;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  v2 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-  if ( v2 != -8 )
-    *(uint32_t *)(v2 + 8) = a2;
-  return sub_1901920(v2, a1 + 60);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b87da0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -23477,24 +22006,7 @@ int sub_B87DA0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_B87E40(int a1, char *src)
 {
-  int v2;
-  vox::VoxThread::Self *dest;
-
-  v2 = VoxAllocInternal(
-         (size_t)&dword_34,
-         0,
-         (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\..\\lib\\vox\\Plugins\\V"
-              "ehicleSounds\\vehicle_sounds.cpp"),
-         (int)(uintptr_t)("CreateEnvelope"),
-         3030);
-  *(uint32_t *)(v2 + 32) = *((uint32_t *)src + 8);
-  *(uint32_t *)(v2 + 36) = *((uint32_t *)src + 9);
-  *(uint32_t *)(v2 + 40) = 0;
-  *(uint32_t *)(v2 + 44) = 0;
-  *(uint32_t *)(v2 + 48) = 0;
-  vox::VoxThread::GetCurThreadId(dest);
-  strcpy((char *)v2, src);
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b87e40)((uint32_t)a1, (uint32_t)(uintptr_t)src);
 }
 
 // ----------------------------------------------------------------------------
@@ -23503,26 +22015,7 @@ int sub_B87E40(int a1, char *src)
 // ----------------------------------------------------------------------------
 int sub_B87EE0(int a1, int a2, int a3)
 {
-  int result;
-  uint32_t *v4;
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  result = 0;
-  v4 = *(uint32_t **)(a1 + 60);
-  if ( v4 != (uint32_t *)(a1 + 60) )
-  {
-    while ( 1 )
-    {
-      result = v4[2];
-      if ( a3 == *(uint32_t *)(result + 36) && a2 == *(uint32_t *)(result + 32) )
-        break;
-      v4 = (uint32_t *)*v4;
-      if ( (uint32_t *)(a1 + 60) == v4 )
-        return 0;
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_b87ee0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -23531,14 +22024,7 @@ int sub_B87EE0(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int sub_B87F70(int a1)
 {
-  int result;
-  int *i;
-  vox::VoxThread::Self *v3;
-
-  result = vox::VoxThread::GetCurThreadId(v3);
-  for ( i = *(int **)(a1 + 52); (int *)(a1 + 52) != i; i = (int *)*i )
-    result = G4_VCALL<int>(i[2], 8);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b87f70)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -24032,55 +22518,7 @@ long double sub_B88A70(int a1)
 // ----------------------------------------------------------------------------
 int sub_B88B10(int a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  vox::Mutex::Self *v5;
-  vox::VoxThread::Self *v6;
-
-  v1 = 0;
-  vox::VoxThread::GetCurThreadId(v5);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 1496));
-  vox::VoxThread::GetCurThreadId(v6);
-  if ( *(uint8_t *)(a1 + 1061) != 0 )
-  {
-    v2 = *(uint32_t *)(a1 + 1128);
-    if ( v2 != 3 )
-    {
-      if ( v2 == 2 )
-      {
-        v1 = 5;
-        if ( *(uint32_t *)(a1 + 1132) != 2 )
-          goto LABEL_8;
-      }
-      else
-      {
-        v3 = *(uint32_t *)(a1 + 1132);
-        if ( v3 == 1 || v2 == 1 )
-        {
-          v1 = 2 - (*(uint8_t *)(a1 + 1447) != 0);
-          goto LABEL_8;
-        }
-        if ( v3 != 2 )
-        {
-          if ( v3 != 3 )
-            goto LABEL_8;
-LABEL_10:
-          v1 = 4;
-          goto LABEL_8;
-        }
-      }
-      v1 = 6;
-      goto LABEL_8;
-    }
-    LOWORD(v1) = 3;
-    if ( *(uint32_t *)(a1 + 1132) != 3 )
-      goto LABEL_8;
-    goto LABEL_10;
-  }
-LABEL_8:
-  vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 1496));
-  return v1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b88b10)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -24089,43 +22527,7 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 char sub_B88BF0(int a1)
 {
-  char result;
-  int v2;
-  int v3;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  result = 0;
-  if ( *(uint8_t *)(a1 + 1061) != 0 )
-  {
-    v2 = *(uint32_t *)(a1 + 1128);
-    if ( v2 == 3 )
-    {
-      result = 3;
-      if ( *(uint32_t *)(a1 + 1132) == 3 )
-        return 4;
-    }
-    else
-    {
-      if ( v2 != 2 )
-      {
-        v3 = *(uint32_t *)(a1 + 1132);
-        if ( v3 == 1 || v2 == 1 )
-          return (*(uint8_t *)(a1 + 1447) == 0) + 1;
-        if ( v3 != 2 )
-        {
-          if ( v3 != 3 )
-            return result;
-          return 4;
-        }
-        return 6;
-      }
-      result = 5;
-      if ( *(uint32_t *)(a1 + 1132) == 2 )
-        return 6;
-    }
-  }
-  return result;
+  return (char)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b88bf0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -24134,32 +22536,7 @@ char sub_B88BF0(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_B88CB0(int a1, int a2, uint32_t *a3)
 {
-  uint32_t *result;
-  uint32_t *i;
-  int v5;
-  vox::VoxThread::Self *v6;
-
-  vox::VoxThread::GetCurThreadId(v6);
-  result = *(uint32_t **)(a1 + 1116);
-  for ( i = *(uint32_t **)(a1 + 1120); i != result; a3[7] = v5 )
-  {
-    while ( *result != a2 )
-    {
-      result += 8;
-      if ( i == result )
-        return result;
-    }
-    *a3 = a2;
-    a3[1] = result[1];
-    a3[2] = result[2];
-    a3[3] = result[3];
-    a3[4] = result[4];
-    a3[5] = result[5];
-    a3[6] = result[6];
-    v5 = result[7];
-    result += 8;
-  }
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_b88cb0)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -24168,39 +22545,7 @@ uint32_t * sub_B88CB0(int a1, int a2, uint32_t *a3)
 // ----------------------------------------------------------------------------
 int sub_B88D30(int a1)
 {
-  int result;
-  float v2; // xmm1_4
-  float v3; // xmm0_4
-  int v4; // xmm1_4
-  float v5; // xmm0_4
-  float v6; // xmm0_4
-  vox::VoxThread::Self *v7;
-
-  vox::VoxThread::GetCurThreadId(v7);
-  result = *(uint32_t *)(a1 + 1256);
-  if ( result == -1 )
-  {
-    *(uint32_t *)(a1 + 1404) = 1056964608;
-    *(uint32_t *)(a1 + 1408) = 1056964608;
-    return 1056964608;
-  }
-  else
-  {
-    v2 = *(double *)(a1 + 1260) - *(double *)(a1 + 1268);
-    v3 = (float)((float)*(int *)(a1 + 1252) - (float)result) / (float)(v2 * *(float *)(a1 + 1420));
-    v4 = 0;
-    v5 = (float)(v3 + *(float *)(a1 + 1424)) * *(float *)(a1 + 1416);
-    *(float *)(a1 + 1424) = v5;
-    v6 = v5 + 0.5;
-    *(float *)(a1 + 1404) = v6;
-    if ( v6 < 0.0 || (v4 = 1065353216, v6 > 1.0) )
-    {
-      *(uint32_t *)(a1 + 1404) = v4;
-      v6 = *(float *)&v4;
-    }
-    *(float *)(a1 + 1408) = v6;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b88d30)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -24209,418 +22554,7 @@ int sub_B88D30(int a1)
 // ----------------------------------------------------------------------------
 int sub_B88E00(int a1)
 {
-  int result;
-  bool v2;
-  int v3;
-  uint32_t *v4;
-  int v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  int src;
-  int v9;
-  char *v10;
-  int v11;
-  int v12;
-  uint32_t *v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  int v20;
-  int v21;
-  uint32_t *v22;
-  int v23;
-  int v24;
-  uint32_t *v25;
-  int v26;
-  int v27;
-  uint32_t *v28;
-  uint32_t *v29;
-  uint32_t *v30;
-  uint32_t *v31;
-  uint32_t *v32;
-  void *v33;
-  uint32_t *v34;
-  char *v35;
-  uint32_t *v36;
-  char *v37;
-  uint32_t *v38;
-  void *v39;
-  unsigned int v40;
-  unsigned int v41;
-  char *dest;
-  char *desta;
-  vox::VoxThread::Self *destd;
-  char *destb;
-  vox::VoxThread::Self *deste;
-  vox::VoxThread::Self *destf;
-  char *destc;
-  int v49;
-  int v50;
-  int v51;
-  unsigned int v52;
-  unsigned int v53;
-  uint32_t *v54;
-  uint32_t *v55;
-  int v56;
-  int v57;
-  int v58;
-  unsigned int v59;
-  char *v60;
-  char *v61;
-  unsigned int v62;
-  int v63;
-  int v64;
-  int v65;
-  int v66;
-  size_t v67;
-  int v68;
-  unsigned int v69;
-  unsigned int v70;
-  int v71;
-
-  result = vox::VoxThread::GetCurThreadId((vox::VoxThread::Self *)dest);
-  v55 = *(uint32_t **)(a1 + 1480);
-  if ( v55 != (uint32_t *)(a1 + 1480) )
-  {
-    do
-    {
-      v3 = v55[2];
-      v57 = v3;
-      if ( *(uint32_t *)(v3 + 4) == 1 )
-      {
-        v56 = *(uint32_t *)(v3 + 72);
-        v54 = *(uint32_t **)(a1 + 1472);
-        if ( v54 != (uint32_t *)(a1 + 1472) )
-        {
-          do
-          {
-            v4 = v54;
-            v5 = v54[2];
-            if ( v56 == *(uint32_t *)(v5 + 32) )
-            {
-              vox::VoxThread::GetCurThreadId((vox::VoxThread::Self *)desta);
-              v6 = *(uint32_t **)(v5 + 60);
-              v7 = (uint32_t *)(v5 + 60);
-              src = 0;
-              if ( v6 != v7 )
-              {
-                while ( 1 )
-                {
-                  src = v6[2];
-                  if ( *(uint32_t *)(src + 36) == 0 && *(uint32_t *)(src + 32) == 0 )
-                    break;
-                  v6 = (uint32_t *)*v6;
-                  if ( v7 == v6 )
-                  {
-                    src = 0;
-                    break;
-                  }
-                }
-              }
-              v9 = VoxAllocInternal(
-                     (size_t)&dword_34,
-                     0,
-                     (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\..\\lib\\vox"
-                          "\\Plugins\\VehicleSounds\\vehicle_sounds.cpp"),
-                     (int)(uintptr_t)("GetTurboDumpEnvelopes"),
-                     3563);
-              *(uint32_t *)(v9 + 32) = *(uint32_t *)(src + 32);
-              *(uint32_t *)(v9 + 36) = *(uint32_t *)(src + 36);
-              *(uint32_t *)(v9 + 40) = 0;
-              *(uint32_t *)(v9 + 44) = 0;
-              *(uint32_t *)(v9 + 48) = 0;
-              vox::VoxThread::GetCurThreadId(destd);
-              strcpy((char *)v9, (const char *)src);
-              if ( -1431655765 * (((int32_t)(*(uint32_t *)(src + 44) - *(uint32_t *)(src + 40))) >> 2) != 0 )
-              {
-                v71 = src;
-                v10 = *(char **)(v9 + 44);
-                v11 = 0;
-                v52 = 0;
-                v12 = *(uint32_t *)(src + 40);
-                do
-                {
-                  v13 = (uint32_t *)(v11 + v12);
-                  if ( *(char **)(v9 + 48) == v10 )
-                  {
-                    v65 = 12;
-                    v59 = -1431655765 * ((int)(uintptr_t)(&v10[-*(uint32_t *)(v9 + 40)]) >> 2);
-                    if ( v59 != 0 )
-                    {
-                      v40 = 1431655766 * ((int)(uintptr_t)(&v10[-*(uint32_t *)(v9 + 40)]) >> 2);
-                      if ( v59 > v40 || v40 > 0x15555555 )
-                        v65 = -4;
-                      else
-                        v65 = 8 * ((int)(uintptr_t)(&v10[-*(uint32_t *)(v9 + 40)]) >> 2);
-                    }
-                    v51 = v11;
-                    v67 = VoxAllocInternal(
-                            v65,
-                            0,
-                            (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"),
-                            (int)(uintptr_t)("internal_new"),
-                            181);
-                    v11 = v51;
-                    v69 = v67 + 12;
-                    v34 = (uint32_t *)(v67 + 12 * v59);
-                    if ( v34 != nullptr )
-                    {
-                      *v34 = *v13;
-                      v34[1] = v13[1];
-                      v34[2] = v13[2];
-                    }
-                    v60 = *(char **)(v9 + 40);
-                    if ( v10 != v60 )
-                    {
-                      v35 = *(char **)(v9 + 40);
-                      v36 = (uint32_t *)v67;
-                      do
-                      {
-                        if ( v36 != nullptr )
-                        {
-                          *v36 = *(uint32_t *)v35;
-                          v36[1] = *((uint32_t *)v35 + 1);
-                          v36[2] = *((uint32_t *)v35 + 2);
-                        }
-                        v35 += 12;
-                        v36 += 3;
-                      }
-                      while ( v10 != v35 );
-                      v69 = v67 + 4 * ((unsigned int)(v10 - (v60 + 12)) >> 2) + 24;
-                    }
-                    v61 = *(char **)(v9 + 44);
-                    if ( v10 == v61 )
-                    {
-                      v10 = (char *)v69;
-                    }
-                    else
-                    {
-                      v37 = v10;
-                      v38 = (uint32_t *)v69;
-                      do
-                      {
-                        if ( v38 != nullptr )
-                        {
-                          *v38 = *(uint32_t *)v37;
-                          v38[1] = *((uint32_t *)v37 + 1);
-                          v38[2] = *((uint32_t *)v37 + 2);
-                        }
-                        v37 += 12;
-                        v38 += 3;
-                      }
-                      while ( v61 != v37 );
-                      v10 = (char *)(v69 + 4 * ((unsigned int)(v61 - (v10 + 12)) >> 2) + 12);
-                    }
-                    v39 = *(void **)(v9 + 40);
-                    if ( v39 != nullptr )
-                    {
-                      VoxFreeInternal(v39);
-                      v11 = v51;
-                    }
-                    *(uint32_t *)(v9 + 44) = (uint32_t)(uintptr_t)(v10);
-                    *(uint32_t *)(v9 + 40) = v67;
-                    *(uint32_t *)(v9 + 48) = v65 + v67;
-                  }
-                  else
-                  {
-                    v14 = 0;
-                    if ( v10 != nullptr )
-                    {
-                      *(uint32_t *)v10 = *v13;
-                      *((uint32_t *)v10 + 1) = v13[1];
-                      *((uint32_t *)v10 + 2) = v13[2];
-                      v14 = *(uint32_t *)(v9 + 44);
-                    }
-                    v10 = (char *)(v14 + 12);
-                    *(uint32_t *)(v9 + 44) = v14 + 12;
-                  }
-                  ++v52;
-                  v11 += 12;
-                  v12 = *(uint32_t *)(v71 + 40);
-                }
-                while ( v52 < -1431655765 * (((int32_t)(*(uint32_t *)(v71 + 44) - v12)) >> 2) );
-              }
-              vox::VoxThread::GetCurThreadId((vox::VoxThread::Self *)destb);
-              v58 = v57 + 120;
-              v15 = VoxAllocInternal(
-                      0xCu,
-                      0,
-                      (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"),
-                      (int)(uintptr_t)("internal_new"),
-                      181);
-              if ( v15 != -8 )
-                *(uint32_t *)(v15 + 8) = v9;
-              sub_1901920(v15, v58);
-              v16 = v54[2];
-              v17 = 0;
-              vox::VoxThread::GetCurThreadId(deste);
-              v18 = *(uint32_t **)(v16 + 60);
-              v19 = (uint32_t *)(v16 + 60);
-              if ( v18 != v19 )
-              {
-                while ( 1 )
-                {
-                  v17 = v18[2];
-                  if ( *(uint32_t *)(v17 + 36) == 0 && *(uint32_t *)(v17 + 32) == 1 )
-                    break;
-                  v18 = (uint32_t *)*v18;
-                  if ( v19 == v18 )
-                  {
-                    v17 = 0;
-                    break;
-                  }
-                }
-              }
-              v20 = VoxAllocInternal(
-                      (size_t)&dword_34,
-                      0,
-                      (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\..\\lib\\vo"
-                           "x\\Plugins\\VehicleSounds\\vehicle_sounds.cpp"),
-                      (int)(uintptr_t)("GetTurboDumpEnvelopes"),
-                      3568);
-              *(uint32_t *)(v20 + 32) = *(uint32_t *)(v17 + 32);
-              *(uint32_t *)(v20 + 36) = *(uint32_t *)(v17 + 36);
-              *(uint32_t *)(v20 + 40) = 0;
-              *(uint32_t *)(v20 + 44) = 0;
-              *(uint32_t *)(v20 + 48) = 0;
-              vox::VoxThread::GetCurThreadId(destf);
-              strcpy((char *)v20, (const char *)v17);
-              if ( -1431655765 * (((int32_t)(*(uint32_t *)(v17 + 44) - *(uint32_t *)(v17 + 40))) >> 2) != 0 )
-              {
-                v21 = v17;
-                v22 = *(uint32_t **)(v20 + 44);
-                v23 = 0;
-                v53 = 0;
-                v24 = *(uint32_t *)(v17 + 40);
-                v49 = v21;
-                do
-                {
-                  v25 = (uint32_t *)(v23 + v24);
-                  if ( v22 == *(uint32_t **)(v20 + 48) )
-                  {
-                    v66 = 12;
-                    v62 = -1431655765 * (((int32_t)((int)(uintptr_t)(v22) - *(uint32_t *)(v20 + 40))) >> 2);
-                    if ( v62 != 0 )
-                    {
-                      v41 = 1431655766 * (((int32_t)((int)(uintptr_t)(v22) - *(uint32_t *)(v20 + 40))) >> 2);
-                      if ( v62 > v41 || v41 > 0x15555555 )
-                        v66 = -4;
-                      else
-                        v66 = 8 * (((int32_t)((int)(uintptr_t)(v22) - *(uint32_t *)(v20 + 40))) >> 2);
-                    }
-                    v50 = v23;
-                    v68 = VoxAllocInternal(
-                            v66,
-                            0,
-                            (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"),
-                            (int)(uintptr_t)("internal_new"),
-                            181);
-                    v23 = v50;
-                    v70 = v68 + 12;
-                    v28 = (uint32_t *)(v68 + 12 * v62);
-                    if ( v28 != nullptr )
-                    {
-                      *v28 = *v25;
-                      v28[1] = v25[1];
-                      v28[2] = v25[2];
-                    }
-                    v63 = *(uint32_t *)(v20 + 40);
-                    if ( v22 != (uint32_t *)v63 )
-                    {
-                      v29 = *(uint32_t **)(v20 + 40);
-                      v30 = (uint32_t *)v68;
-                      do
-                      {
-                        if ( v30 != nullptr )
-                        {
-                          *v30 = *v29;
-                          v30[1] = v29[1];
-                          v30[2] = v29[2];
-                        }
-                        v29 += 3;
-                        v30 += 3;
-                      }
-                      while ( v22 != v29 );
-                      v70 = v68 + 4 * (((unsigned int)(uintptr_t)(v22) - v63 - 12) >> 2) + 24;
-                    }
-                    v64 = *(uint32_t *)(v20 + 44);
-                    if ( v22 == (uint32_t *)v64 )
-                    {
-                      v22 = (uint32_t *)v70;
-                    }
-                    else
-                    {
-                      v31 = v22;
-                      v32 = (uint32_t *)v70;
-                      do
-                      {
-                        if ( v32 != nullptr )
-                        {
-                          *v32 = *v31;
-                          v32[1] = v31[1];
-                          v32[2] = v31[2];
-                        }
-                        v31 += 3;
-                        v32 += 3;
-                      }
-                      while ( (uint32_t *)v64 != v31 );
-                      v22 = (uint32_t *)(v70 + 4 * ((unsigned int)(v64 - (uint32_t)(uintptr_t)(v22 + 3)) >> 2) + 12);
-                    }
-                    v33 = *(void **)(v20 + 40);
-                    if ( v33 != nullptr )
-                    {
-                      VoxFreeInternal(v33);
-                      v23 = v50;
-                    }
-                    *(uint32_t *)(v20 + 44) = (uint32_t)(uintptr_t)(v22);
-                    *(uint32_t *)(v20 + 40) = v68;
-                    *(uint32_t *)(v20 + 48) = v66 + v68;
-                  }
-                  else
-                  {
-                    v26 = 0;
-                    if ( v22 != nullptr )
-                    {
-                      *v22 = *v25;
-                      v22[1] = v25[1];
-                      v22[2] = v25[2];
-                      v26 = *(uint32_t *)(v20 + 44);
-                    }
-                    v22 = (uint32_t *)(v26 + 12);
-                    *(uint32_t *)(v20 + 44) = v26 + 12;
-                  }
-                  ++v53;
-                  v23 += 12;
-                  v24 = *(uint32_t *)(v49 + 40);
-                }
-                while ( v53 < -1431655765 * (((int32_t)(*(uint32_t *)(v49 + 44) - v24)) >> 2) );
-              }
-              vox::VoxThread::GetCurThreadId((vox::VoxThread::Self *)destc);
-              v27 = VoxAllocInternal(
-                      0xCu,
-                      0,
-                      (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"),
-                      (int)(uintptr_t)("internal_new"),
-                      181);
-              if ( v27 != -8 )
-                *(uint32_t *)(v27 + 8) = v20;
-              result = sub_1901920(v27, v58);
-              v4 = v54;
-            }
-            v54 = (uint32_t *)*v4;
-          }
-          while ( a1 + 1472 != *v4 );
-        }
-      }
-      v2 = a1 + 1480 == *v55;
-      v55 = (uint32_t *)*v55;
-    }
-    while ( !v2 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b88e00)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -24629,26 +22563,7 @@ int sub_B88E00(int a1)
 // ----------------------------------------------------------------------------
 int sub_B89560(int a1, int a2)
 {
-  int result;
-  uint32_t *v3;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  result = 0;
-  v3 = *(uint32_t **)(a1 + 1480);
-  if ( v3 != (uint32_t *)(a1 + 1480) )
-  {
-    while ( 1 )
-    {
-      result = v3[2];
-      if ( *(uint32_t *)(result + 8) == a2 )
-        break;
-      v3 = (uint32_t *)*v3;
-      if ( (uint32_t *)(a1 + 1480) == v3 )
-        return 0;
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b89560)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -24657,26 +22572,7 @@ int sub_B89560(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_B895B0(int a1, int a2)
 {
-  int result;
-  uint32_t *v3;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  result = 0;
-  v3 = *(uint32_t **)(a1 + 1472);
-  if ( v3 != (uint32_t *)(a1 + 1472) )
-  {
-    while ( 1 )
-    {
-      result = v3[2];
-      if ( a2 == *(uint32_t *)(result + 32) )
-        break;
-      v3 = (uint32_t *)*v3;
-      if ( (uint32_t *)(a1 + 1472) == v3 )
-        return 0;
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b895b0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -24685,14 +22581,7 @@ int sub_B895B0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_B89600(int a1, unsigned int a2)
 {
-  int result;
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  result = -1;
-  if ( a2 < 4 )
-    return a2;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b89600)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -24701,14 +22590,7 @@ int sub_B89600(int a1, unsigned int a2)
 // ----------------------------------------------------------------------------
 int sub_B89640(int a1, unsigned int a2)
 {
-  int result;
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  result = -1;
-  if ( a2 < 2 )
-    return a2;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b89640)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -24717,14 +22599,7 @@ int sub_B89640(int a1, unsigned int a2)
 // ----------------------------------------------------------------------------
 int sub_B89680(int a1, unsigned int a2)
 {
-  int result;
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  result = -1;
-  if ( a2 < 7 )
-    return a2;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b89680)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -24733,14 +22608,7 @@ int sub_B89680(int a1, unsigned int a2)
 // ----------------------------------------------------------------------------
 int sub_B896C0(int a1, unsigned int a2)
 {
-  int result;
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  result = -1;
-  if ( a2 < 3 )
-    return a2;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b896c0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -24749,14 +22617,7 @@ int sub_B896C0(int a1, unsigned int a2)
 // ----------------------------------------------------------------------------
 int sub_B89700(int a1, unsigned int a2)
 {
-  int result;
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  result = -1;
-  if ( a2 < 2 )
-    return a2;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b89700)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -24765,14 +22626,7 @@ int sub_B89700(int a1, unsigned int a2)
 // ----------------------------------------------------------------------------
 int sub_B89740(int a1, unsigned int a2)
 {
-  int result;
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  result = -1;
-  if ( a2 < 4 )
-    return a2;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b89740)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -24781,14 +22635,7 @@ int sub_B89740(int a1, unsigned int a2)
 // ----------------------------------------------------------------------------
 int sub_B89780(int a1, unsigned int a2)
 {
-  int result;
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  result = -1;
-  if ( a2 < 7 )
-    return a2;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b89780)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -24797,30 +22644,7 @@ int sub_B89780(int a1, unsigned int a2)
 // ----------------------------------------------------------------------------
 int sub_B897C0(int a1, char a2)
 {
-  int v2;
-  bool v4;
-  vox::Mutex::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 1496));
-  v2 = *(uint32_t *)(a1 + 1132);
-  if ( v2 == 2 || v2 == 0 )
-  {
-    v4 = *(uint8_t *)(a1 + 1445) == 0;
-    *(uint32_t *)(a1 + 1128) = 1;
-    *(uint8_t *)(a1 + 1446) = a2;
-    if ( !v4 && a2 != 0 )
-      *(uint8_t *)(a1 + 1447) = 1;
-  }
-  else if ( v2 == 3 )
-  {
-    *(uint32_t *)(a1 + 1128) = 1;
-  }
-  else if ( *(uint32_t *)(a1 + 1128) != 1 )
-  {
-    *(uint32_t *)(a1 + 1128) = v2;
-  }
-  return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 1496)));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b897c0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -24829,21 +22653,7 @@ int sub_B897C0(int a1, char a2)
 // ----------------------------------------------------------------------------
 int sub_B89880(uint32_t *a1)
 {
-  int v1;
-  vox::Mutex::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 374));
-  v1 = a1[283];
-  if ( v1 == 3 || v1 == 1 )
-  {
-    a1[282] = 2;
-  }
-  else if ( a1[282] != 2 )
-  {
-    a1[282] = v1;
-  }
-  return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 374)));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b89880)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -24852,21 +22662,7 @@ int sub_B89880(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_B89900(uint32_t *a1)
 {
-  int v1;
-  vox::Mutex::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 374));
-  v1 = a1[283];
-  if ( v1 == 1 )
-  {
-    a1[282] = 3;
-  }
-  else if ( a1[282] != 3 )
-  {
-    a1[282] = v1;
-  }
-  return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 374)));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b89900)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -24875,21 +22671,7 @@ int sub_B89900(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_B89980(uint32_t *a1)
 {
-  int v1;
-  vox::Mutex::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 374));
-  v1 = a1[283];
-  if ( v1 == 3 )
-  {
-    a1[282] = 1;
-  }
-  else if ( a1[282] != 1 )
-  {
-    a1[282] = v1;
-  }
-  return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 374)));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b89980)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -24898,16 +22680,7 @@ int sub_B89980(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_B89A00(int a1, float a2)
 {
-  int v2; // xmm1_4
-  vox::Mutex::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 1496));
-  v2 = 1065353216;
-  *(float *)(a1 + 1136) = a2;
-  if ( a2 > 1.0 || (v2 = 0, a2 < 0.0) )
-    *(uint32_t *)(a1 + 1136) = v2;
-  return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 1496)));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b89a00)((uint32_t)a1, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -24916,21 +22689,7 @@ int sub_B89A00(int a1, float a2)
 // ----------------------------------------------------------------------------
 int sub_B89A90(int a1, float a2)
 {
-  vox::Mutex::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 1496));
-  *(uint32_t *)(a1 + 1436) = (int)(float)(16384.0 * a2);
-  if ( a2 <= 1.0 )
-  {
-    if ( a2 < 0.0 )
-      *(uint32_t *)(a1 + 1436) = 0;
-  }
-  else
-  {
-    *(uint32_t *)(a1 + 1436) = 0x4000;
-  }
-  return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 1496)));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b89a90)((uint32_t)a1, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -24939,181 +22698,7 @@ int sub_B89A90(int a1, float a2)
 // ----------------------------------------------------------------------------
 int sub_B89B30(long double a1, int a2, int *a3)
 {
-  int v3;
-  int v5;
-  double v6; // xmm1_8
-  double v7; // xmm2_8
-  double v8; // xmm0_8
-  bool v9;
-  double v10; // xmm2_8
-  int v11;
-  int v12;
-  int v13;
-  double v14; // xmm0_8
-  int v15;
-  int v16;
-  int v17;
-  vox::Mutex::Self *v18;
-  vox::Mutex::Self *v19;
-  vox::Mutex::Self *v20;
-  int v21;
-
-  vox::VoxThread::GetCurThreadId(v18);
-  if ( *(uint32_t *)(a2 + 1488) != 0
-    && (uint8_t)vox::VoxThread::IsTerminated(*(vox::VoxThread::Self **)(a2 + 1488)) != 0 )
-  {
-    if ( *(uint32_t *)(a2 + 1488) != 0 )
-    {
-      vox::VoxThread::Destroy(*(vox::VoxThread::Self **)(a2 + 1488));
-      VoxFreeInternal(*(void **)(a2 + 1488));
-    }
-    *(uint32_t *)(a2 + 1488) = 0;
-  }
-  vox::Mutex::Lock((vox::Mutex::Self *)(a2 + 1496));
-  v3 = 0;
-  if ( *(uint8_t *)(a2 + 1061) != 0 )
-  {
-    *(uint8_t *)(a2 + 1237) = 1;
-    *(uint32_t *)(a2 + 56) = a3[8];
-    *(uint32_t *)(a2 + 60) = a3[9];
-    *(uint32_t *)(a2 + 64) = a3[10];
-    *(uint32_t *)(a2 + 68) = a3[11];
-    *(uint32_t *)(a2 + 72) = a3[12];
-    *(uint32_t *)(a2 + 76) = a3[13];
-    *(uint32_t *)(a2 + 104) = a3[20];
-    *(uint32_t *)(a2 + 108) = a3[21];
-    *(uint32_t *)(a2 + 112) = a3[22];
-    *(uint32_t *)(a2 + 1428) = a3[1];
-    *(uint8_t *)(a2 + 1216) = *((uint8_t *)a3 + 92);
-    vox::VoxThread::GetCurThreadId(v19);
-    GetTime();
-    v5 = *(uint32_t *)(a2 + 1240);
-    v6 = a1;
-    v7 = *(double *)(a2 + 1396);
-    v8 = *(double *)(a2 + 1336);
-    if ( *a3 >= v5 )
-    {
-      v5 = *a3;
-      if ( (int32_t)*(uint32_t *)(a2 + 1244) <= *a3 )
-        v5 = *(uint32_t *)(a2 + 1244);
-    }
-    v9 = *(uint32_t *)(a2 + 1128) == 1;
-    *(uint32_t *)(a2 + 1284) = *(uint32_t *)(a2 + 1344);
-    *(uint32_t *)(a2 + 1288) = *(uint32_t *)(a2 + 1348);
-    *(uint32_t *)(a2 + 1292) = *(uint32_t *)(a2 + 1352);
-    *(uint32_t *)(a2 + 1296) = *(uint32_t *)(a2 + 1356);
-    *(uint32_t *)(a2 + 1300) = *(uint32_t *)(a2 + 1360);
-    *(uint32_t *)(a2 + 1304) = *(uint32_t *)(a2 + 1364);
-    *(uint32_t *)(a2 + 1308) = *(uint32_t *)(a2 + 1368);
-    *(uint32_t *)(a2 + 1312) = *(uint32_t *)(a2 + 1372);
-    *(uint32_t *)(a2 + 1316) = *(uint32_t *)(a2 + 1376);
-    *(uint32_t *)(a2 + 1320) = *(uint32_t *)(a2 + 1380);
-    *(uint32_t *)(a2 + 1324) = *(uint32_t *)(a2 + 1384);
-    *(uint32_t *)(a2 + 1328) = *(uint32_t *)(a2 + 1388);
-    *(uint32_t *)(a2 + 1332) = *(uint32_t *)(a2 + 1392);
-    *(uint32_t *)(a2 + 1336) = *(uint32_t *)(a2 + 1396);
-    *(uint32_t *)(a2 + 1340) = *(uint32_t *)(a2 + 1400);
-    if ( v9 && *(uint32_t *)(a2 + 1132) == 3 )
-    {
-      v10 = v6 - (v7 - v8);
-      *(double *)(a2 + 1336) = v10;
-    }
-    else
-    {
-      v10 = *(double *)(a2 + 1336);
-    }
-    *(uint32_t *)(a2 + 1344) = v5;
-    *(uint32_t *)(a2 + 1348) = a3[14];
-    *(uint32_t *)(a2 + 1352) = a3[15];
-    *(uint32_t *)(a2 + 1356) = a3[16];
-    *(uint32_t *)(a2 + 1360) = a3[17];
-    *(uint32_t *)(a2 + 1364) = a3[18];
-    *(uint32_t *)(a2 + 1368) = a3[19];
-    *(uint32_t *)(a2 + 1372) = a3[2];
-    v11 = v5 - *(uint32_t *)(a2 + 1284);
-    *(uint32_t *)(a2 + 1376) = a3[3];
-    *(uint32_t *)(a2 + 1380) = a3[4];
-    *(uint32_t *)(a2 + 1384) = a3[5];
-    *(uint32_t *)(a2 + 1388) = a3[6];
-    v12 = a3[7];
-    *(double *)(a2 + 1396) = v6;
-    *(uint32_t *)(a2 + 1392) = v12;
-    v13 = *(uint32_t *)(a2 + 1276);
-    *(uint32_t *)(a2 + 1280) = v13;
-    v14 = (double)v11 / (v6 - v10);
-    if ( v14 <= 300.0 || v13 == 1 )
-    {
-      v15 = v13;
-      if ( v14 < -300.0 )
-      {
-        v15 = -1;
-        if ( v13 != -1 )
-          *(uint32_t *)(a2 + 1276) = -1;
-      }
-    }
-    else
-    {
-      *(uint32_t *)(a2 + 1276) = 1;
-      v15 = 1;
-    }
-    if ( *(uint8_t *)(a2 + 1460) != 0 )
-    {
-      if ( *(uint8_t *)(a2 + 1432) != 0 )
-      {
-        if ( v13 == -1 && v15 == 1 )
-        {
-LABEL_33:
-          *(uint8_t *)(a2 + 1460) = 0;
-          *(uint64_t *)(a2 + 1464) = 0x3FF0000000000000LL;
-        }
-      }
-      else if ( v13 == 1 && v15 == -1 )
-      {
-        goto LABEL_33;
-      }
-    }
-    vox::VoxThread::GetCurThreadId(v20);
-    v3 = 0;
-    if ( *(uint8_t *)(a2 + 1061) == 0 )
-      goto LABEL_7;
-    v16 = *(uint32_t *)(a2 + 1128);
-    if ( v16 != 3 )
-    {
-      if ( v16 == 2 )
-      {
-        v3 = 5;
-        if ( *(uint32_t *)(a2 + 1132) != 2 )
-          goto LABEL_7;
-      }
-      else
-      {
-        v17 = *(uint32_t *)(a2 + 1132);
-        if ( v17 == 1 || v16 == 1 )
-        {
-          v3 = 2 - (*(uint8_t *)(a2 + 1447) != 0);
-          goto LABEL_7;
-        }
-        if ( v17 != 2 )
-        {
-          if ( v17 != 3 )
-            goto LABEL_7;
-LABEL_25:
-          v3 = 4;
-          goto LABEL_7;
-        }
-      }
-      v3 = 6;
-      goto LABEL_7;
-    }
-    LOBYTE(v3) = 3;
-    if ( *(uint32_t *)(a2 + 1132) != 3 )
-      goto LABEL_7;
-    goto LABEL_25;
-  }
-LABEL_7:
-  v21 = v3;
-  vox::Mutex::Unlock((vox::Mutex::Self *)(a2 + 1496));
-  return v21;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b89b30)((uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -25173,58 +22758,7 @@ LABEL_13:
 // ----------------------------------------------------------------------------
 int sub_B8A050(long double a1, int a2, int *a3)
 {
-  double v3; // xmm1_8
-  int v4;
-  double v5; // xmm0_8
-  bool v6;
-  int result;
-  vox::VoxThread::Self *v8;
-
-  vox::VoxThread::GetCurThreadId(v8);
-  GetTime();
-  v3 = *(double *)(a2 + 1396);
-  v4 = *(uint32_t *)(a2 + 1240);
-  v5 = *(double *)(a2 + 1336);
-  if ( *a3 >= v4 )
-  {
-    v4 = *a3;
-    if ( (int32_t)*(uint32_t *)(a2 + 1244) <= *a3 )
-      v4 = *(uint32_t *)(a2 + 1244);
-  }
-  v6 = *(uint32_t *)(a2 + 1128) == 1;
-  *(uint32_t *)(a2 + 1284) = *(uint32_t *)(a2 + 1344);
-  *(uint32_t *)(a2 + 1288) = *(uint32_t *)(a2 + 1348);
-  *(uint32_t *)(a2 + 1292) = *(uint32_t *)(a2 + 1352);
-  *(uint32_t *)(a2 + 1296) = *(uint32_t *)(a2 + 1356);
-  *(uint32_t *)(a2 + 1300) = *(uint32_t *)(a2 + 1360);
-  *(uint32_t *)(a2 + 1304) = *(uint32_t *)(a2 + 1364);
-  *(uint32_t *)(a2 + 1308) = *(uint32_t *)(a2 + 1368);
-  *(uint32_t *)(a2 + 1312) = *(uint32_t *)(a2 + 1372);
-  *(uint32_t *)(a2 + 1316) = *(uint32_t *)(a2 + 1376);
-  *(uint32_t *)(a2 + 1320) = *(uint32_t *)(a2 + 1380);
-  *(uint32_t *)(a2 + 1324) = *(uint32_t *)(a2 + 1384);
-  *(uint32_t *)(a2 + 1328) = *(uint32_t *)(a2 + 1388);
-  *(uint32_t *)(a2 + 1332) = *(uint32_t *)(a2 + 1392);
-  *(uint32_t *)(a2 + 1336) = *(uint32_t *)(a2 + 1396);
-  *(uint32_t *)(a2 + 1340) = *(uint32_t *)(a2 + 1400);
-  if ( v6 && *(uint32_t *)(a2 + 1132) == 3 )
-    *(double *)(a2 + 1336) = (double)a1 - (v3 - v5);
-  *(uint32_t *)(a2 + 1344) = v4;
-  *(uint32_t *)(a2 + 1348) = a3[14];
-  *(uint32_t *)(a2 + 1352) = a3[15];
-  *(uint32_t *)(a2 + 1356) = a3[16];
-  *(uint32_t *)(a2 + 1360) = a3[17];
-  *(uint32_t *)(a2 + 1364) = a3[18];
-  *(uint32_t *)(a2 + 1368) = a3[19];
-  *(uint32_t *)(a2 + 1372) = a3[2];
-  *(uint32_t *)(a2 + 1376) = a3[3];
-  *(uint32_t *)(a2 + 1380) = a3[4];
-  *(uint32_t *)(a2 + 1384) = a3[5];
-  *(uint32_t *)(a2 + 1388) = a3[6];
-  result = a3[7];
-  *(uint32_t *)(a2 + 1392) = result;
-  *(double *)(a2 + 1396) = a1;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b8a050)((uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -25233,76 +22767,7 @@ int sub_B8A050(long double a1, int a2, int *a3)
 // ----------------------------------------------------------------------------
 int sub_B8A210(int a1)
 {
-  int v1;
-  uint32_t *i;
-  uint32_t *v3;
-  int result;
-  int v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  vox::VoxThread::Self *v9;
-  vox::VoxThread::Self *v10;
-  uint32_t *v11;
-
-  v1 = a1;
-  vox::VoxThread::GetCurThreadId(v9);
-  for ( i = *(uint32_t **)(a1 + 1480); (uint32_t *)(a1 + 1480) != i; i = (uint32_t *)*i )
-  {
-    v10 = (vox::VoxThread::Self *)i[2];
-    (*(void (**)(uint32_t))(*(uint32_t *)v10 + 12))((uint32_t)(uintptr_t)(v10));
-  }
-  v3 = *(uint32_t **)(a1 + 1472);
-  result = a1 + 1472;
-  if ( v3 != (uint32_t *)(a1 + 1472) )
-  {
-    do
-    {
-      v5 = v3[2];
-      vox::VoxThread::GetCurThreadId(v10);
-      result = *(uint32_t *)(v5 + 52);
-      v6 = (uint32_t *)(v5 + 52);
-      if ( (uint32_t *)result != v6 )
-      {
-        v11 = v3;
-        v7 = v6;
-        v8 = (uint32_t *)result;
-        do
-        {
-          v10 = (vox::VoxThread::Self *)v8[2];
-          result = (*(int (**)(uint32_t))(*(uint32_t *)v10 + 8))((uint32_t)(uintptr_t)(v10));
-          v8 = (uint32_t *)*v8;
-        }
-        while ( v7 != v8 );
-        v3 = v11;
-      }
-      v3 = (uint32_t *)*v3;
-    }
-    while ( (uint32_t *)(a1 + 1472) != v3 );
-    v1 = a1;
-  }
-  *(uint32_t *)(v1 + 1128) = 0;
-  *(uint64_t *)(v1 + 1464) = 0x3FF0000000000000LL;
-  *(uint32_t *)(v1 + 1132) = 0;
-  *(uint32_t *)(v1 + 1136) = 1065353216;
-  *(uint32_t *)(v1 + 1256) = -1;
-  *(uint32_t *)(v1 + 1276) = 0;
-  *(uint32_t *)(v1 + 1280) = 0;
-  *(uint32_t *)(v1 + 1404) = 1056964608;
-  *(uint32_t *)(v1 + 1408) = 1056964608;
-  *(uint32_t *)(v1 + 1424) = 0;
-  *(uint8_t *)(v1 + 1432) = 0;
-  *(uint32_t *)(v1 + 1436) = 0x4000;
-  *(uint8_t *)(v1 + 1446) = 1;
-  *(uint8_t *)(v1 + 1447) = 0;
-  *(uint8_t *)(v1 + 1460) = 0;
-  *(uint8_t *)(v1 + 1236) = 0;
-  *(uint8_t *)(v1 + 1237) = 0;
-  *(uint32_t *)(v1 + 1284) = -1;
-  *(uint64_t *)(v1 + 1336) = 0;
-  *(uint32_t *)(v1 + 1344) = -1;
-  *(uint64_t *)(v1 + 1396) = 0;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b8a210)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -25333,183 +22798,7 @@ int sub_B8A380(int a1)
 // ----------------------------------------------------------------------------
 int sub_B8A3F0(long double a1, int a2)
 {
-  double v2; // xmm1_8
-  int v3;
-  int v4;
-  float v5; // xmm6_4
-  float v6; // xmm5_4
-  float v7; // xmm4_4
-  float v8; // xmm3_4
-  float v9; // xmm2_4
-  float v10; // xmm1_4
-  double v11; // xmm0_8
-  double v12; // xmm0_8
-  float v13; // xmm7_4
-  float v14; // xmm7_4
-  float v15; // xmm7_4
-  float v16; // xmm6_4
-  float v17; // xmm6_4
-  float v18; // xmm6_4
-  float v19; // xmm5_4
-  float v20; // xmm5_4
-  float v21; // xmm5_4
-  float v22; // xmm4_4
-  float v23; // xmm4_4
-  float v24; // xmm4_4
-  float v25; // xmm3_4
-  float v26; // xmm3_4
-  float v27; // xmm3_4
-  float v28; // xmm2_4
-  float v29; // xmm2_4
-  float v30; // xmm2_4
-  float v31; // xmm1_4
-  float v32; // xmm1_4
-  float v33; // xmm1_4
-  float v34; // xmm1_4
-  float v35; // xmm1_4
-  float v36; // xmm1_4
-  int v37;
-  int v38;
-  int result;
-  double v40; // xmm2_8
-  float v41; // xmm1_4
-  float v42; // xmm0_4
-  int v43; // xmm1_4
-  float v44; // xmm0_4
-  float v45; // xmm0_4
-  vox::VoxThread::Self *v46;
-  vox::VoxThread::Self *v47;
-  double v48;
-  float v49;
-  float v50;
-  float v51;
-  float v52;
-  float v53;
-  float v54;
-
-  vox::VoxThread::GetCurThreadId(v46);
-  GetTime();
-  if ( *(uint8_t *)(a2 + 1460) != 0 )
-  {
-    v2 = *(double *)(a2 + 1464);
-    if ( v2 > 0.5 )
-      *(double *)(a2 + 1464) = fmax(v2 - 0.1, 0.5);
-  }
-  v3 = *(uint32_t *)(a2 + 1284);
-  v50 = *(float *)(a2 + 1376);
-  v4 = *(uint32_t *)(a2 + 1344);
-  v49 = *(float *)(a2 + 1372);
-  v52 = *(float *)(a2 + 1384);
-  v51 = *(float *)(a2 + 1380);
-  v54 = *(float *)(a2 + 1392);
-  v53 = *(float *)(a2 + 1388);
-  v5 = *(float *)(a2 + 1348);
-  v6 = *(float *)(a2 + 1352);
-  v7 = *(float *)(a2 + 1356);
-  v8 = *(float *)(a2 + 1360);
-  v9 = *(float *)(a2 + 1364);
-  v10 = *(float *)(a2 + 1368);
-  v11 = *(double *)(a2 + 1396);
-  if ( v3 < 0 || (v48 = v11 - *(double *)(a2 + 1336)) <= *(double *)&qword_20DDE58 )
-  {
-    if ( v4 < 0 )
-    {
-      v4 = *(uint32_t *)(a2 + 1252);
-    }
-    else
-    {
-      *(uint32_t *)(a2 + 1252) = v4;
-      *(float *)(a2 + 32) = v49;
-      *(float *)(a2 + 36) = v50;
-      *(float *)(a2 + 40) = v51;
-      *(float *)(a2 + 44) = v52;
-      *(float *)(a2 + 80) = v5;
-      *(float *)(a2 + 84) = v6;
-      *(float *)(a2 + 88) = v7;
-      *(float *)(a2 + 92) = v8;
-      *(float *)(a2 + 96) = v9;
-      *(float *)(a2 + 100) = v10;
-      *(float *)(a2 + 48) = v53;
-      *(float *)(a2 + 52) = v54;
-    }
-  }
-  else
-  {
-    v12 = ((double)a1 - v11) / v48;
-    v4 += (int)((double)(v4 - v3) * *(double *)(a2 + 1464) * v12);
-    v13 = v5 - *(float *)(a2 + 1288);
-    *(uint32_t *)(a2 + 1252) = v4;
-    v14 = v13 * v12;
-    v15 = v14 + v5;
-    v16 = v6 - *(float *)(a2 + 1292);
-    *(float *)(a2 + 80) = v15;
-    v17 = v16 * v12;
-    v18 = v17 + v6;
-    v19 = v7 - *(float *)(a2 + 1296);
-    *(float *)(a2 + 84) = v18;
-    v20 = v19 * v12;
-    v21 = v20 + v7;
-    v22 = v8 - *(float *)(a2 + 1300);
-    *(float *)(a2 + 88) = v21;
-    v23 = v22 * v12;
-    v24 = v23 + v8;
-    v25 = v9 - *(float *)(a2 + 1304);
-    *(float *)(a2 + 92) = v24;
-    v26 = v25 * v12;
-    v27 = v26 + v9;
-    v28 = v10 - *(float *)(a2 + 1308);
-    *(float *)(a2 + 96) = v27;
-    v29 = v28 * v12;
-    v30 = v29 + v10;
-    v31 = v49 - *(float *)(a2 + 1312);
-    *(float *)(a2 + 100) = v30;
-    v32 = v31 * v12;
-    *(float *)(a2 + 32) = v32 + v49;
-    v33 = (float)(v50 - *(float *)(a2 + 1316)) * v12;
-    *(float *)(a2 + 36) = v33 + v50;
-    v34 = (float)(v51 - *(float *)(a2 + 1320)) * v12;
-    *(float *)(a2 + 40) = v34 + v51;
-    v35 = (float)(v52 - *(float *)(a2 + 1324)) * v12;
-    *(float *)(a2 + 44) = v35 + v52;
-    v36 = (float)(v53 - *(float *)(a2 + 1328)) * v12;
-    *(float *)(a2 + 48) = v36 + v53;
-    *(float *)&v12 = (float)(v54 - *(float *)(a2 + 1332)) * v12;
-    *(float *)(a2 + 52) = *(float *)&v12 + v54;
-  }
-  v37 = *(uint32_t *)(a2 + 1244);
-  if ( v37 < v4 || (v37 = *(uint32_t *)(a2 + 1240)) > v4 )
-    *(uint32_t *)(a2 + 1252) = v37;
-  *(double *)(a2 + 1260) = a1;
-  vox::VoxThread::GetCurThreadId(v47);
-  v38 = *(uint32_t *)(a2 + 1256);
-  if ( v38 == -1 )
-  {
-    result = *(uint32_t *)(a2 + 1252);
-    *(uint32_t *)(a2 + 1404) = 1056964608;
-    v45 = 0.5;
-    v40 = *(double *)(a2 + 1260);
-  }
-  else
-  {
-    result = *(uint32_t *)(a2 + 1252);
-    v40 = *(double *)(a2 + 1260);
-    v41 = v40 - *(double *)(a2 + 1268);
-    v42 = (float)((float)result - (float)v38) / (float)(v41 * *(float *)(a2 + 1420));
-    v43 = 0;
-    v44 = (float)(v42 + *(float *)(a2 + 1424)) * *(float *)(a2 + 1416);
-    *(float *)(a2 + 1424) = v44;
-    v45 = v44 + 0.5;
-    *(float *)(a2 + 1404) = v45;
-    if ( v45 < 0.0 || (v43 = 1065353216, v45 > 1.0) )
-    {
-      *(uint32_t *)(a2 + 1404) = v43;
-      v45 = *(float *)&v43;
-    }
-  }
-  *(float *)(a2 + 1408) = v45;
-  *(uint32_t *)(a2 + 1256) = result;
-  *(double *)(a2 + 1268) = v40;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b8a3f0)((uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -25992,434 +23281,7 @@ LABEL_20:
 // ----------------------------------------------------------------------------
 int sub_B8B430(int a1, unsigned int a2, int a3)
 {
-  int v3;
-  float v4; // xmm2_4
-  float v5; // xmm0_4
-  float v6; // xmm1_4
-  float v7; // xmm0_4
-  int v8;
-  int v9;
-  float v10; // xmm0_4
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  float v15; // xmm2_4
-  float v16; // xmm0_4
-  float v17; // xmm1_4
-  double v18; // xmm0_8
-  float v19; // xmm0_4
-  int result;
-  int v21;
-  unsigned int v22;
-  int v23;
-  int *v25;
-  uint32_t *v26;
-  int v27;
-  unsigned int v28;
-  __m128i v29;
-  int v30;
-  __m128i v31;
-  unsigned int v32;
-  __m128i v33;
-  __m128i v34;
-  __m128i v35;
-  __m128i v36;
-  int v37;
-  uint32_t *v38;
-  int v39;
-  float v40; // xmm3_4
-  float v41; // xmm5_4
-  float v42; // xmm1_4
-  float v43; // xmm6_4
-  float v44; // xmm0_4
-  float v45; // xmm0_4
-  float v46; // xmm4_4
-  float v47; // xmm2_4
-  float v48; // xmm6_4
-  float v49; // xmm2_4
-  double v50; // xmm0_8
-  float v51; // xmm0_4
-  float v52; // xmm5_4
-  int v53;
-  float v54; // xmm6_4
-  float v55; // xmm4_4
-  float v56; // xmm2_4
-  float v57; // xmm3_4
-  float v58; // xmm2_4
-  float v59; // xmm2_4
-  float v60; // xmm0_4
-  float v61; // xmm1_4
-  float v62; // xmm1_4
-  float v63; // xmm0_4
-  float v64; // xmm1_4
-  float v65; // xmm2_4
-  int v66;
-  float v67; // xmm0_4
-  float v68; // xmm2_4
-  float v69; // xmm1_4
-  float v70; // xmm2_4
-  float v71; // xmm3_4
-  float v72; // xmm0_4
-  vox::VoxThread::Self *v73;
-  vox::VoxThread::Self *v74;
-  vox::VoxThread::Self *v75;
-  vox::VoxThread::Self *v76;
-  int64_t v77;
-  uint64_t v78;
-  float v79;
-  float v80;
-  float v81;
-  unsigned int v82;
-  int64_t v83;
-  int v84;
-  int64_t v85;
-  float v86;
-  int64_t v87;
-  int v88;
-  int v89;
-  float v90;
-  int64_t v91;
-  uint32_t *v92;
-  uint64_t v93; // 0:esi.4,4:edi.4
-
-  vox::VoxThread::GetCurThreadId(v73);
-  v3 = (int)(float)(16384.0 * *(float *)(a1 + 1136));
-  vox::VoxThread::GetCurThreadId(v74);
-  if ( *(uint32_t *)(a1 + 4) != 0 )
-  {
-    v4 = *(float *)(a1 + 80);
-    v5 = *(float *)(a1 + 84);
-    v6 = *(float *)(a1 + 88);
-  }
-  else
-  {
-    v4 = *(float *)(a1 + 80) - *(float *)(a1 + 32);
-    v5 = *(float *)(a1 + 84) - *(float *)(a1 + 36);
-    v6 = *(float *)(a1 + 88) - *(float *)(a1 + 40);
-  }
-  v7 = sqrt((float)((float)((float)(v5 * v5) + (float)(v4 * v4)) + (float)(v6 * v6)));
-  if ( dword_20DDE80 == 1 )
-  {
-    v62 = *(float *)(a1 + 12);
-    if ( v62 > v7 )
-    {
-      v63 = v62 + 0.0;
-      if ( (float)(v62 + 0.0) <= 0.0 )
-        goto LABEL_64;
-    }
-    else
-    {
-      v63 = (float)((float)(fminf(v7, *(float *)(a1 + 8)) - v62) * *(float *)(a1 + 16)) + v62;
-      if ( v63 <= 0.0 )
-        goto LABEL_64;
-    }
-    v8 = (int)(float)((float)(v62 / v63) * 16384.0);
-    goto LABEL_7;
-  }
-  if ( dword_20DDE80 == 2 )
-  {
-    v64 = *(float *)(a1 + 12);
-    v65 = *(float *)(a1 + 8);
-    if ( v64 > v7 )
-    {
-      v67 = *(float *)(a1 + 12);
-      v66 = a1;
-    }
-    else
-    {
-      v66 = a1;
-      v67 = fminf(v7, v65);
-    }
-    v68 = v65 - v64;
-    if ( v68 > 0.0 )
-    {
-      v8 = (int)(float)(fmaxf(1.0 - (float)((float)((float)(v67 - v64) * *(float *)(v66 + 16)) / v68), 0.0) * 16384.0);
-      goto LABEL_7;
-    }
-    goto LABEL_64;
-  }
-  if ( dword_20DDE80 != 3 )
-  {
-    v8 = 0x4000;
-    goto LABEL_7;
-  }
-  v69 = *(float *)(a1 + 16);
-  if ( v69 <= 0.0 || (v70 = *(float *)(a1 + 12)) <= 0.0 )
-  {
-LABEL_64:
-    v8 = 0x4000;
-    goto LABEL_7;
-  }
-  v71 = *(float *)(a1 + 12);
-  if ( v70 <= v7 )
-    v71 = fminf(v7, *(float *)(a1 + 8));
-  v72 = pow((float)(v71 / v70), (float)-v69);
-  v8 = (int)(float)(v72 * 16384.0);
-LABEL_7:
-  v9 = v8 * v3;
-  vox::VoxThread::GetCurThreadId(v75);
-  v10 = *(float *)(a1 + 20);
-  v11 = v9 >> 14;
-  if ( v10 >= 360.0 )
-  {
-LABEL_8:
-    v12 = 0x4000;
-    goto LABEL_9;
-  }
-  v52 = *(float *)(a1 + 104);
-  if ( v52 == 0.0 )
-  {
-    v53 = a1;
-    v54 = *(float *)(a1 + 108);
-    if ( v54 == 0.0 )
-    {
-      v90 = *(float *)(a1 + 112);
-      if ( v90 == 0.0 )
-        goto LABEL_8;
-    }
-    else
-    {
-      v53 = a1;
-      v90 = *(float *)(a1 + 112);
-    }
-    if ( *(uint32_t *)(v53 + 4) != 0 )
-      goto LABEL_45;
-  }
-  else
-  {
-    v54 = *(float *)(a1 + 108);
-    v53 = a1;
-    v90 = *(float *)(a1 + 112);
-    if ( *(uint32_t *)(a1 + 4) != 0 )
-    {
-LABEL_45:
-      v55 = -*(float *)(v53 + 80);
-      v56 = -*(float *)(v53 + 84);
-      v57 = -*(float *)(v53 + 88);
-      goto LABEL_46;
-    }
-  }
-  v55 = *(float *)(v53 + 32) - *(float *)(v53 + 80);
-  v56 = *(float *)(v53 + 36) - *(float *)(v53 + 84);
-  v57 = *(float *)(v53 + 40) - *(float *)(v53 + 88);
-LABEL_46:
-  v79 = (float)((float)(v56 * v54) + (float)(v55 * v52)) + (float)(v90 * v57);
-  v58 = acos(sqrt((float)((float)(v79 * v79)
-                        / (float)((float)((float)((float)(v56 * v56) + (float)(v55 * v55)) + (float)(v57 * v57))
-                                * (float)((float)((float)(v54 * v54) + (float)(v90 * v90)) + (float)(v52 * v52))))));
-  v59 = v58 * 57.295776f;
-  if ( v79 < 0.0 )
-    v59 = 180.0 - v59;
-  v60 = v10 * 0.5;
-  if ( v59 <= v60 )
-    goto LABEL_8;
-  v61 = 0.5 * *(float *)(a1 + 24);
-  if ( v61 <= v59 )
-  {
-    v12 = (int)(float)(16384.0 * *(float *)(a1 + 28));
-  }
-  else
-  {
-    if ( (float)(v61 - v60) <= 0.0 )
-      goto LABEL_8;
-    v12 = (int)(float)((float)((float)((float)(v61 - v59) + (float)((float)(v59 - v60) * *(float *)(a1 + 28)))
-                             / (float)(v61 - v60))
-                     * 16384.0);
-  }
-LABEL_9:
-  v13 = v12 * v11;
-  vox::VoxThread::GetCurThreadId(v76);
-  v14 = v13 >> 14;
-  if ( *(uint32_t *)(a1 + 4) == 0 )
-  {
-    v40 = *(float *)(a1 + 80) - *(float *)(a1 + 32);
-    v41 = *(float *)(a1 + 84) - *(float *)(a1 + 36);
-    v42 = *(float *)(a1 + 88) - *(float *)(a1 + 40);
-    v43 = *(float *)(a1 + 64);
-    v44 = sqrt((float)((float)((float)(v41 * v41) + (float)(v40 * v40)) + (float)(v42 * v42)));
-    v86 = v44;
-    v81 = *(float *)(a1 + 60);
-    v45 = *(float *)(a1 + 76);
-    v46 = (float)(v81 * v45) - (float)(*(float *)(a1 + 72) * v43);
-    v80 = *(float *)(a1 + 68);
-    v47 = *(float *)(a1 + 56);
-    v48 = (float)(v43 * v80) - (float)(v45 * v47);
-    v49 = (float)(v47 * *(float *)(a1 + 72)) - (float)(v80 * v81);
-    v50 = sqrt((float)((float)((float)(v48 * v48) + (float)(v46 * v46)) + (float)(v49 * v49)));
-    if ( v86 > 0.0 )
-    {
-      v51 = v50;
-      if ( v51 > 0.0 )
-      {
-        v17 = sqrt((float)((float)((float)((float)((float)((float)((float)(v41 * v48) + (float)(v40 * v46))
-                                                         + (float)(v42 * v49))
-                                                 / v51)
-                                         / v86)
-                                 + 1.0)
-                         * 0.5));
-        v18 = (float)(1.0 - (float)(v17 * v17));
-        goto LABEL_12;
-      }
-    }
-LABEL_40:
-    v21 = 11585;
-    result = 11585;
-    goto LABEL_13;
-  }
-  v15 = *(float *)(a1 + 80);
-  v16 = sqrt((float)((float)((float)(*(float *)(a1 + 84) * *(float *)(a1 + 84)) + (float)(v15 * v15))
-                   + (float)(*(float *)(a1 + 88) * *(float *)(a1 + 88))));
-  if ( v16 <= 0.0 )
-    goto LABEL_40;
-  v17 = sqrt((float)((float)((float)(v15 / v16) + 1.0) * 0.5));
-  v18 = (float)(1.0 - (float)(v17 * v17));
-LABEL_12:
-  v19 = sqrt(v18);
-  result = (int)(float)(v19 * 16384.0);
-  v21 = (int)(float)(16384.0 * v17);
-LABEL_13:
-  HIDWORD(v83) = (result * v14) >> 14;
-  v22 = (v14 * v21) >> 14;
-  LODWORD(v83) = v22;
-  v23 = *(uint32_t *)(a1 + 1144);
-  if ( v23 != HIDWORD(v83) || (v84 = 0, *(uint32_t *)(a1 + 1148) != v22) )
-  {
-    result = *(uint32_t *)(a1 + 1140);
-    if ( a3 <= result )
-      result = a3;
-    v84 = result;
-  }
-  if ( *(uint8_t *)(a1 + 1236) != 0 )
-  {
-    v82 = dword_20DDE64;
-    if ( v84 <= 0 )
-      goto LABEL_24;
-    *(uint32_t *)(a1 + 1156) = v84;
-    *(uint32_t *)(a1 + 1152) = HIDWORD(v83);
-    *(uint32_t *)(a1 + 1164) = v84;
-    *(uint32_t *)(a1 + 1160) = v84;
-    LODWORD(v77) = 0;
-    HIDWORD(v77) = HIDWORD(v83) - v23;
-    v93 = v77 / v84;
-    *(uint64_t *)(a1 + 1168) = v93;
-    HIDWORD(v91) = HIDWORD(v83);
-    *(uint32_t *)(a1 + 1188) = v84;
-    *(uint32_t *)(a1 + 1196) = v84;
-    *(uint32_t *)(a1 + 1192) = v84;
-    LODWORD(v91) = 0;
-    *(uint32_t *)(a1 + 1184) = v22;
-    HIDWORD(v77) = v22 - *(uint32_t *)(a1 + 1148);
-    LODWORD(v77) = 0;
-    v85 = v77 / v84;
-    *(uint64_t *)(a1 + 1200) = v85;
-    HIDWORD(v87) = v22;
-    LODWORD(v87) = 0;
-  }
-  else
-  {
-    result = v84;
-    *(uint8_t *)(a1 + 1236) = 1;
-    v82 = dword_20DDE64;
-    if ( v84 <= 0 )
-      goto LABEL_24;
-    v87 = *(uint64_t *)(a1 + 1208);
-    v91 = *(uint64_t *)(a1 + 1176);
-    v93 = *(uint64_t *)(a1 + 1168);
-    v85 = *(uint64_t *)(a1 + 1200);
-  }
-  v78 = v93;
-  v88 = 0;
-  v25 = (int *)v82;
-  v26 = (uint32_t *)a2;
-  while ( 1 )
-  {
-    *(uint64_t *)(a1 + 1176) = v78 + v91;
-    *(uint64_t *)(a1 + 1208) = v85 + v87;
-    ++v88;
-    *v26 += (int)(*v25 * ((v78 + v91) >> 32)) >> 14;
-    v27 = *v25++;
-    result = (int)(((uint64_t)(v85 + v87) >> 32) * v27) >> 14;
-    v26[1] += result;
-    v26 += 2;
-    if ( v84 <= v88 )
-      break;
-    v91 = *(uint64_t *)(a1 + 1176);
-    v78 = *(uint64_t *)(a1 + 1168);
-    v87 = *(uint64_t *)(a1 + 1208);
-    v85 = *(uint64_t *)(a1 + 1200);
-  }
-  v82 = (unsigned int)(uintptr_t)(v25);
-  a2 = (unsigned int)(uintptr_t)(v26);
-LABEL_24:
-  if ( v83 != 0 )
-  {
-    v28 = a3 - v84;
-    if ( a3 - v84 > 0 )
-    {
-      v89 = 4 * (v28 >> 2);
-      if ( v89 == 0 || a2 <= v82 + 4 * v28 && v82 <= a2 + 8 * v28 || v28 <= 4 )
-      {
-        v37 = 0;
-        result = v82;
-        v38 = (uint32_t *)a2;
-        do
-        {
-LABEL_32:
-          ++v37;
-          *v38 += ((int32_t)(*(uint32_t *)result * HIDWORD(v83))) >> 14;
-          v39 = *(uint32_t *)result * v83;
-          result += 4;
-          v38[1] += v39 >> 14;
-          v38 += 2;
-        }
-        while ( (int)v28 > v37 );
-        goto LABEL_33;
-      }
-      v29 = _mm_shuffle_epi32(_mm_cvtsi32_si128(HIDWORD(v83)), 0);
-      v30 = 0;
-      v31 = _mm_shuffle_epi32(_mm_cvtsi32_si128(v22), 0);
-      v32 = 0;
-      do
-      {
-        v33 = *(__m128i *)(v82 + v30);
-        ++v32;
-        v34 = *(__m128i *)(a2 + 2 * v30 + 16);
-        v35 = _mm_add_epi32(
-                g4_m128_from<__m128i>(_mm_shuffle_ps(*(__m128 *)(a2 + 2 * v30),g4_m128_raw(G4_BITCAST<__m128>(v34)), 136)),
-                _mm_srai_epi32(
-                  _mm_unpacklo_epi32(
-                    _mm_shuffle_epi32(_mm_mul_epu32(v29, v33), 8),
-                    _mm_shuffle_epi32(_mm_mul_epu32(_mm_srli_si128(v29, 4), _mm_srli_si128(v33, 4)), 8)),
-                  0xEu));
-        v36 = _mm_add_epi32(
-                g4_m128_from<__m128i>(_mm_shuffle_ps(*(__m128 *)(a2 + 2 * v30),g4_m128_raw(G4_BITCAST<__m128>(v34)), 221)),
-                _mm_srai_epi32(
-                  _mm_unpacklo_epi32(
-                    _mm_shuffle_epi32(_mm_mul_epu32(v31, v33), 8),
-                    _mm_shuffle_epi32(_mm_mul_epu32(_mm_srli_si128(v31, 4), _mm_srli_si128(v33, 4)), 8)),
-                  0xEu));
-        *(__m128i *)(a2 + 2 * v30) = _mm_unpacklo_epi32(v35, v36);
-        *(__m128i *)(a2 + 2 * v30 + 16) = _mm_unpackhi_epi32(v35, v36);
-        v30 += 16;
-      }
-      while ( v32 < v28 >> 2 );
-      result = 4 * (v28 >> 2);
-      v28 = a3 - v84;
-      v37 = v89;
-      v92 = (uint32_t *)(a2 + 8 * v89);
-      if ( v89 != a3 - v84 )
-      {
-        result = v82 + 4 * v89;
-        v38 = v92;
-        goto LABEL_32;
-      }
-    }
-  }
-LABEL_33:
-  *(uint32_t *)(a1 + 1144) = HIDWORD(v83);
-  *(uint32_t *)(a1 + 1148) = v83;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_b8b430)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -27668,62 +24530,7 @@ int sub_B8E3A0(int a1)
 // ----------------------------------------------------------------------------
 int sub_B8E420(int a1)
 {
-  int v1;
-  int v2;
-  int v4;
-  int v5;
-  vox::Mutex::Self *v6;
-  vox::VoxThread::Self *v7;
-
-  v1 = 6;
-  v2 = *(uint32_t *)(a1 + 4);
-  if ( v2 != 0 )
-  {
-    vox::VoxThread::GetCurThreadId(v6);
-    LOWORD(v1) = 0;
-    vox::Mutex::Lock((vox::Mutex::Self *)(v2 + 1496));
-    vox::VoxThread::GetCurThreadId(v7);
-    if ( *(uint8_t *)(v2 + 1061) == 0 )
-    {
-LABEL_3:
-      vox::Mutex::Unlock((vox::Mutex::Self *)(v2 + 1496));
-      return v1;
-    }
-    v4 = *(uint32_t *)(v2 + 1128);
-    if ( v4 != 3 )
-    {
-      if ( v4 == 2 )
-      {
-        v1 = 5;
-        if ( *(uint32_t *)(v2 + 1132) != 2 )
-          goto LABEL_3;
-      }
-      else
-      {
-        v5 = *(uint32_t *)(v2 + 1132);
-        if ( v5 == 1 || v4 == 1 )
-        {
-          v1 = 2 - (*(uint8_t *)(v2 + 1447) != 0);
-          goto LABEL_3;
-        }
-        if ( v5 != 2 )
-        {
-          if ( v5 != 3 )
-            goto LABEL_3;
-LABEL_11:
-          v1 = 4;
-          goto LABEL_3;
-        }
-      }
-      v1 = 6;
-      goto LABEL_3;
-    }
-    LOWORD(v1) = 3;
-    if ( *(uint32_t *)(v2 + 1132) != 3 )
-      goto LABEL_3;
-    goto LABEL_11;
-  }
-  return v1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b8e420)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -27732,43 +24539,7 @@ LABEL_11:
 // ----------------------------------------------------------------------------
 int sub_B8E510(int a1, char a2)
 {
-  int result;
-  int v3;
-  int v4;
-  bool v5;
-  vox::Mutex::Self *v6;
-
-  result = a1;
-  v3 = *(uint32_t *)(a1 + 4);
-  if ( v3 != 0 )
-  {
-    vox::VoxThread::GetCurThreadId(v6);
-    vox::Mutex::Lock((vox::Mutex::Self *)(v3 + 1496));
-    v4 = *(uint32_t *)(v3 + 1132);
-    if ( v4 == 2 || v4 == 0 )
-    {
-      v5 = *(uint8_t *)(v3 + 1445) == 0;
-      *(uint32_t *)(v3 + 1128) = 1;
-      *(uint8_t *)(v3 + 1446) = a2;
-      if ( !v5 && a2 != 0 )
-        *(uint8_t *)(v3 + 1447) = 1;
-    }
-    else
-    {
-      if ( v4 == 3 )
-      {
-        *(uint32_t *)(v3 + 1128) = 1;
-        return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(v3 + 1496)));
-      }
-      if ( *(uint32_t *)(v3 + 1128) != 1 )
-      {
-        *(uint32_t *)(v3 + 1128) = v4;
-        return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(v3 + 1496)));
-      }
-    }
-    return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(v3 + 1496)));
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b8e510)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -27777,29 +24548,7 @@ int sub_B8E510(int a1, char a2)
 // ----------------------------------------------------------------------------
 int sub_B8E5E0(int a1)
 {
-  int result;
-  uint32_t *v2;
-  int v3;
-  vox::Mutex::Self *v4;
-
-  result = a1;
-  v2 = *(uint32_t **)(a1 + 4);
-  if ( v2 != nullptr )
-  {
-    vox::VoxThread::GetCurThreadId(v4);
-    vox::Mutex::Lock((vox::Mutex::Self *)(v2 + 374));
-    v3 = v2[283];
-    if ( v3 == 3 || v3 == 1 )
-    {
-      v2[282] = 2;
-    }
-    else if ( v2[282] != 2 )
-    {
-      v2[282] = v3;
-    }
-    return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(v2 + 374)));
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b8e5e0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -27808,29 +24557,7 @@ int sub_B8E5E0(int a1)
 // ----------------------------------------------------------------------------
 int sub_B8E660(int a1)
 {
-  int result;
-  uint32_t *v2;
-  int v3;
-  vox::Mutex::Self *v4;
-
-  result = a1;
-  v2 = *(uint32_t **)(a1 + 4);
-  if ( v2 != nullptr )
-  {
-    vox::VoxThread::GetCurThreadId(v4);
-    vox::Mutex::Lock((vox::Mutex::Self *)(v2 + 374));
-    v3 = v2[283];
-    if ( v3 == 1 )
-    {
-      v2[282] = 3;
-    }
-    else if ( v2[282] != 3 )
-    {
-      v2[282] = v3;
-    }
-    return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(v2 + 374)));
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b8e660)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -27839,29 +24566,7 @@ int sub_B8E660(int a1)
 // ----------------------------------------------------------------------------
 int sub_B8E6E0(int a1)
 {
-  int result;
-  uint32_t *v2;
-  int v3;
-  vox::Mutex::Self *v4;
-
-  result = a1;
-  v2 = *(uint32_t **)(a1 + 4);
-  if ( v2 != nullptr )
-  {
-    vox::VoxThread::GetCurThreadId(v4);
-    vox::Mutex::Lock((vox::Mutex::Self *)(v2 + 374));
-    v3 = v2[283];
-    if ( v3 == 3 )
-    {
-      v2[282] = 1;
-    }
-    else if ( v2[282] != 1 )
-    {
-      v2[282] = v3;
-    }
-    return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(v2 + 374)));
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b8e6e0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -27870,24 +24575,7 @@ int sub_B8E6E0(int a1)
 // ----------------------------------------------------------------------------
 int sub_B8E760(int a1, float a2)
 {
-  int result;
-  int v3;
-  int v4; // xmm1_4
-  vox::Mutex::Self *v5;
-
-  result = a1;
-  v3 = *(uint32_t *)(a1 + 4);
-  if ( v3 != 0 )
-  {
-    vox::VoxThread::GetCurThreadId(v5);
-    vox::Mutex::Lock((vox::Mutex::Self *)(v3 + 1496));
-    v4 = 1065353216;
-    *(float *)(v3 + 1136) = a2;
-    if ( a2 > 1.0 || (v4 = 0, a2 < 0.0) )
-      *(uint32_t *)(v3 + 1136) = v4;
-    return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(v3 + 1496)));
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b8e760)((uint32_t)a1, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -27896,29 +24584,7 @@ int sub_B8E760(int a1, float a2)
 // ----------------------------------------------------------------------------
 int sub_B8E800(int a1, float a2)
 {
-  int result;
-  int v3;
-  vox::Mutex::Self *v4;
-
-  result = a1;
-  v3 = *(uint32_t *)(a1 + 4);
-  if ( v3 != 0 )
-  {
-    vox::VoxThread::GetCurThreadId(v4);
-    vox::Mutex::Lock((vox::Mutex::Self *)(v3 + 1496));
-    *(uint32_t *)(v3 + 1436) = (int)(float)(16384.0 * a2);
-    if ( a2 <= 1.0 )
-    {
-      if ( a2 < 0.0 )
-        *(uint32_t *)(v3 + 1436) = 0;
-    }
-    else
-    {
-      *(uint32_t *)(v3 + 1436) = 0x4000;
-    }
-    return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(v3 + 1496)));
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b8e800)((uint32_t)a1, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -27969,26 +24635,7 @@ vox::Mutex::Self * sub_B8E8D0(int a1)
 // ----------------------------------------------------------------------------
 int sub_B8E980()
 {
-  int result;
-  vox::VoxThread::Self *v1;
-  int v2;
-
-  vox::VoxThread::GetCurThreadId(v1);
-  result = dword_20DDE50;
-  if ( dword_20DDE50 == 0 )
-  {
-    v2 = VoxAllocInternal(
-           0x64u,
-           0,
-           (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\..\\lib\\vox\\Plugins\\"
-                "VehicleSounds\\vehicle_sounds.cpp"),
-           (int)(uintptr_t)("GetInstance"),
-           6042);
-    sub_B8E8D0(v2);
-    dword_20DDE50 = v2;
-    return v2;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_b8e980)();
 }
 
 // ----------------------------------------------------------------------------
@@ -27997,129 +24644,7 @@ int sub_B8E980()
 // ----------------------------------------------------------------------------
 int sub_B8E9F0(int a1)
 {
-  int v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  int v4;
-  void *v5;
-  uint32_t *v6;
-  int *v7;
-  int v8;
-  int v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  int result;
-  vox::VoxThread::Self *v13;
-  vox::VoxThread::Self *v14;
-  int v15;
-  int *v16;
-  uint32_t *v17;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A938);
-  vox::VoxThread::GetCurThreadId(v13);
-  v1 = a1;
-  if ( *(uint32_t *)(a1 + 100) != 0 )
-  {
-    VoxFreeInternal(*(void **)(a1 + 100));
-    v1 = a1;
-    *(uint32_t *)(a1 + 100) = 0;
-  }
-  if ( *(uint32_t *)(v1 + 108) != 0 )
-  {
-    VoxFreeInternal(*(void **)(v1 + 108));
-    v1 = a1;
-    *(uint32_t *)(a1 + 108) = 0;
-  }
-  v2 = *(uint32_t **)(v1 + 120);
-  v3 = (uint32_t *)(v1 + 120);
-  if ( v2 != (uint32_t *)(v1 + 120) )
-  {
-    do
-    {
-      v4 = v2[2];
-      if ( v4 != 0 )
-      {
-        vox::VoxThread::GetCurThreadId(v14);
-        v5 = *(void **)(v4 + 40);
-        *(uint32_t *)(v4 + 44) = (uint32_t)(uintptr_t)(v5);
-        if ( v5 != nullptr )
-          VoxFreeInternal(v5);
-        VoxFreeInternal((void *)v2[2]);
-      }
-      v2 = (uint32_t *)*v2;
-    }
-    while ( v3 != v2 );
-    v2 = *(uint32_t **)(a1 + 120);
-  }
-  if ( v2 != v3 )
-  {
-    while ( 1 )
-    {
-      v6 = (uint32_t *)*v2;
-      VoxFreeInternal(v2);
-      if ( v6 == v3 )
-        break;
-      v2 = v6;
-    }
-  }
-  *(uint32_t *)(a1 + 120) = (uint32_t)(uintptr_t)(v3);
-  *(uint32_t *)(a1 + 124) = (uint32_t)(uintptr_t)(v3);
-  vox::VoxThread::GetCurThreadId(v14);
-  v15 = dword_20DDE50;
-  if ( dword_20DDE50 != 0
-    || (v15 = VoxAllocInternal(
-                0x64u,
-                0,
-                (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\..\\lib\\vox\\Plu"
-                     "gins\\VehicleSounds\\vehicle_sounds.cpp"),
-                (int)(uintptr_t)("GetInstance"),
-                6042),
-        sub_B8E8D0(v15),
-        dword_20DDE50 = v15,
-        v15 != 0) )
-  {
-    v7 = *(int **)(a1 + 56);
-    v16 = *(int **)(a1 + 60);
-    if ( v7 != v16 )
-    {
-      v17 = v3;
-      do
-      {
-        v8 = *v7;
-        if ( *v7 != 0 )
-        {
-          vox::Mutex::Lock((vox::Mutex::Self *)(v15 + 96));
-          v9 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-          if ( v9 != -8 )
-            *(uint32_t *)(v9 + 8) = v8;
-          sub_1901920(v9, v15 + 52);
-          vox::Mutex::Unlock((vox::Mutex::Self *)(v15 + 96));
-        }
-        ++v7;
-      }
-      while ( v16 != v7 );
-      v3 = v17;
-      v7 = *(int **)(a1 + 56);
-    }
-    *(uint32_t *)(a1 + 60) = (uint32_t)(uintptr_t)(v7);
-  }
-  v10 = *(uint32_t **)(a1 + 120);
-  if ( v10 != v3 )
-  {
-    while ( 1 )
-    {
-      v11 = (uint32_t *)*v10;
-      VoxFreeInternal(v10);
-      if ( v11 == v3 )
-        break;
-      v10 = v11;
-    }
-  }
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A8F8);
-  result = *(uint32_t *)(a1 + 56);
-  if ( result != 0 )
-    return VoxFreeInternal(*(void **)(a1 + 56));
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b8e9f0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -28231,135 +24756,7 @@ void sub_B8EE00(void *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_B8EE40(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  int v3;
-  int v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  void *v7;
-  void *v8;
-  void *v9;
-  int v10;
-  void *v11;
-  void *v12;
-  uint32_t *result;
-  uint32_t *v14;
-  vox::VoxThread::Self *v15;
-  vox::VoxThread::Self *v16;
-  vox::VoxThread::Self *v17;
-  int v18;
-  void *v19;
-  uint32_t *v20;
-
-  vox::VoxThread::GetCurThreadId(v15);
-  vox::VoxThread::GetCurThreadId(v16);
-  v18 = dword_20DDE50;
-  if ( dword_20DDE50 != 0
-    || (v18 = VoxAllocInternal(
-                0x64u,
-                0,
-                (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\..\\lib\\vox\\Plu"
-                     "gins\\VehicleSounds\\vehicle_sounds.cpp"),
-                (int)(uintptr_t)("GetInstance"),
-                6042),
-        sub_B8E8D0(v18),
-        dword_20DDE50 = v18,
-        v18 != 0) )
-  {
-    v1 = a1 + 13;
-    v2 = (uint32_t *)a1[13];
-    if ( v2 != a1 + 13 )
-    {
-      do
-      {
-        v3 = v2[2];
-        if ( v3 != 0 )
-        {
-          vox::Mutex::Lock((vox::Mutex::Self *)(v18 + 96));
-          v4 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-          if ( v4 != -8 )
-            *(uint32_t *)(v4 + 8) = v3;
-          sub_1901920(v4, v18 + 52);
-          vox::Mutex::Unlock((vox::Mutex::Self *)(v18 + 96));
-        }
-        v2 = (uint32_t *)*v2;
-      }
-      while ( a1 + 13 != v2 );
-      v1 = a1 + 13;
-      v2 = (uint32_t *)a1[13];
-    }
-    if ( v2 != v1 )
-    {
-      while ( 1 )
-      {
-        v5 = (uint32_t *)*v2;
-        VoxFreeInternal(v2);
-        if ( v1 == v5 )
-          break;
-        v2 = v5;
-      }
-    }
-    v6 = a1;
-    a1[13] = (uint32_t)(uintptr_t)(v1);
-    a1[14] = (uint32_t)(uintptr_t)(v1);
-  }
-  else
-  {
-    v6 = a1;
-    v1 = a1 + 13;
-  }
-  v7 = (void *)v6[15];
-  v8 = v6 + 15;
-  v19 = v8;
-  if ( v7 != v8 )
-  {
-    v20 = v1;
-    v9 = v8;
-    do
-    {
-      v10 = *((uint32_t *)v7 + 2);
-      if ( v10 != 0 )
-      {
-        vox::VoxThread::GetCurThreadId(v17);
-        v11 = *(void **)(v10 + 40);
-        *(uint32_t *)(v10 + 44) = (uint32_t)(uintptr_t)(v11);
-        if ( v11 != nullptr )
-          VoxFreeInternal(v11);
-        VoxFreeInternal(*((void **)v7 + 2));
-      }
-      v7 = *(void **)v7;
-    }
-    while ( v9 != v7 );
-    v1 = v20;
-    v7 = (void *)a1[15];
-  }
-  if ( v19 != v7 )
-  {
-    while ( 1 )
-    {
-      v12 = *(void **)v7;
-      VoxFreeInternal(v7);
-      if ( v12 == v19 )
-        break;
-      v7 = v12;
-    }
-  }
-  a1[15] = (uint32_t)(uintptr_t)(v19);
-  a1[16] = (uint32_t)(uintptr_t)(v19);
-  result = (uint32_t *)a1[13];
-  if ( v1 != result )
-  {
-    while ( 1 )
-    {
-      v14 = (uint32_t *)*result;
-      result = (uint32_t *)VoxFreeInternal(result);
-      if ( v1 == v14 )
-        break;
-      result = v14;
-    }
-  }
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b8ee40)((uint32_t)(uintptr_t)a1);
 }
 
 
@@ -28687,60 +25084,7 @@ void sub_B8F590(void *a1)
 // ----------------------------------------------------------------------------
 void * sub_B8F5D0(uint32_t *a1)
 {
-  void *result;
-  int v2;
-  int v3;
-  vox::Mutex::Self *v4;
-  int v5;
-  vox::VoxThread::Self *v6;
-  vox::VoxThread::Self *v7;
-  int v8;
-  int v9;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206A958);
-  vox::VoxThread::GetCurThreadId(v6);
-  result = (void *)a1[14];
-  if ( (unsigned int)(a1[15] - (uint32_t)(uintptr_t)(result)) >> 2 != 0 )
-  {
-    vox::VoxThread::GetCurThreadId(v7);
-    v2 = dword_20DDE50;
-    if ( dword_20DDE50 != 0
-      || (v9 = VoxAllocInternal(
-                 0x64u,
-                 0,
-                 (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\..\\lib\\vox\\Pl"
-                      "ugins\\VehicleSounds\\vehicle_sounds.cpp"),
-                 (int)(uintptr_t)("GetInstance"),
-                 6042),
-          sub_B8E8D0(v9),
-          v2 = v9,
-          dword_20DDE50 = v9,
-          v9 != 0) )
-    {
-      v3 = *(uint32_t *)(a1[15] - 4);
-      if ( v3 != 0 )
-      {
-        v4 = (vox::Mutex::Self *)(v2 + 96);
-        v8 = v2;
-        vox::Mutex::Lock((vox::Mutex::Self *)(v2 + 96));
-        v5 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-        if ( v5 != -8 )
-          *(uint32_t *)(v5 + 8) = v3;
-        sub_1901920(v5, v8 + 52);
-        vox::Mutex::Unlock(v4);
-      }
-      result = (void *)a1[14];
-      a1[15] = (uint32_t)(uintptr_t)(result);
-    }
-    else
-    {
-      result = (void *)a1[14];
-    }
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_206A8F8);
-  if ( result != nullptr )
-    return (void *)VoxFreeInternal(result);
-  return result;
+  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b8f5d0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -28749,247 +25093,7 @@ void * sub_B8F5D0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_B8F730(int a1, int a2)
 {
-  float v2; // xmm0_4
-  int v3;
-  int v4;
-  int v5;
-  bool v6;
-  int result;
-  int v8;
-  float v9; // xmm0_4
-  int v10;
-  int v11;
-  vox::VoxThread::Self *v12;
-  vox::VoxThread::Self *v13;
-  vox::VoxThread::Self *v14;
-  float v15;
-  float v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  vox::Mutex::Self *v28;
-  int v29;
-  int v30;
-  bool v31;
-  int v32;
-  int v33;
-  char v34;
-  char v35;
-  int v36;
-  int v37;
-
-  vox::VoxThread::GetCurThreadId(v12);
-  v2 = *(float *)(a2 + 8);
-  v34 = 0;
-  v3 = *(uint32_t *)a2;
-  v4 = *(uint32_t *)(a2 + 4);
-  v6 = *(uint32_t *)a2 == 1;
-  *(uint32_t *)(a1 + 168) = *(uint32_t *)(a2 + 32);
-  v5 = *(uint32_t *)(a2 + 36);
-  *(uint32_t *)(a1 + 204) = v5;
-  if ( v6 )
-  {
-    if ( v4 < (int32_t)*(uint32_t *)(a1 + 268) || v4 > (int32_t)*(uint32_t *)(a1 + 272) )
-    {
-      v3 = *(uint32_t *)(a1 + 220);
-      v31 = false;
-      v34 = 0;
-      if ( v3 == 1 )
-        v3 = 2;
-    }
-    else
-    {
-      v34 = 1;
-      v31 = *(uint32_t *)(a1 + 220) != 1;
-    }
-    if ( v5 >= 0 && v5 < (int32_t)*(uint32_t *)(a2 + 16) )
-      *(uint32_t *)(a1 + 212) = 0;
-    if ( v31 )
-    {
-      v24 = v3;
-      v19 = v4;
-      vox::VoxThread::GetCurThreadId(v13);
-      v3 = v24;
-      v32 = dword_20DDE50;
-      v4 = v19;
-      if ( dword_20DDE50 != 0
-        || (v32 = VoxAllocInternal(
-                    0x64u,
-                    0,
-                    (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\..\\lib\\vox\\"
-                         "Plugins\\VehicleSounds\\vehicle_sounds.cpp"),
-                    (int)(uintptr_t)("GetInstance"),
-                    6042),
-            sub_B8E8D0(v32),
-            v3 = v24,
-            dword_20DDE50 = v32,
-            v4 = v19,
-            v32 != 0) )
-      {
-        v25 = v3;
-        v20 = v4;
-        vox::VoxThread::GetCurThreadId(v14);
-        v28 = (vox::Mutex::Self *)(v32 + 96);
-        vox::Mutex::Lock((vox::Mutex::Self *)(v32 + 96));
-        v33 = v32 + 36;
-        v11 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-        if ( v11 != -8 )
-          *(uint32_t *)(v11 + 8) = a1;
-        sub_1901920(v11, v33);
-        vox::Mutex::Unlock(v28);
-        v4 = v20;
-        v3 = v25;
-      }
-    }
-  }
-  if ( *(uint32_t *)(a1 + 220) == 1 && *(uint32_t *)(a1 + 212) != 0 && (unsigned int)(v3 - 2) <= 1 )
-  {
-    *(uint8_t *)(a1 + 93) = 1;
-    v35 = 1;
-LABEL_13:
-    if ( *(uint8_t *)(a1 + 289) != 0 )
-    {
-      v8 = (int)(float)((float)((float)v4 / (float)*(int *)(a1 + 264)) * 16384.0);
-      *(uint32_t *)(a1 + 216) = v8;
-    }
-    else
-    {
-      *(uint32_t *)(a1 + 216) = 0x4000;
-      v8 = 0x4000;
-    }
-    v27 = 0;
-    *(uint32_t *)(a1 + 216) = ((int32_t)(*(uint32_t *)(a2 + 24) * v8)) >> 14;
-    if ( v35 == 0 )
-    {
-      v36 = *(uint32_t *)(a1 + 268);
-      if ( v4 >= v36 )
-      {
-        v29 = *(uint32_t *)(a1 + 276);
-        v9 = (float)(*(float *)(a1 + 284) * v2) * *(float *)(a1 + 88);
-        if ( v4 >= v29 )
-        {
-          v37 = *(uint32_t *)(a1 + 280);
-          if ( v4 <= v37 )
-          {
-            v27 = (int)(float)(v9 * 16384.0);
-          }
-          else
-          {
-            v30 = *(uint32_t *)(a1 + 272);
-            if ( v4 <= v30 )
-            {
-              if ( *(uint32_t *)(a1 + 300) != 0 )
-              {
-                if ( *(uint32_t *)(a1 + 300) == 1 )
-                {
-                  v26 = v3;
-                  v21 = v4;
-                  v16 = sub_B83130(v37, v30, v4, v9, 0.0);
-                  v4 = v21;
-                  v3 = v26;
-                  v27 = (int)(float)(v16 * 16384.0);
-                }
-              }
-              else
-              {
-                v27 = (int)(float)((float)((float)((float)((float)-v9 / (float)(v30 - v37)) * (float)(v4 - v37)) + v9)
-                                 * 16384.0);
-              }
-            }
-          }
-        }
-        else if ( *(uint32_t *)(a1 + 296) != 0 )
-        {
-          if ( *(uint32_t *)(a1 + 296) == 1 )
-          {
-            v22 = v3;
-            v17 = v4;
-            v15 = sub_B83130(v36, v29, v4, 0.0, v9);
-            v3 = v22;
-            v4 = v17;
-            v27 = (int)(float)(v15 * 16384.0);
-          }
-        }
-        else
-        {
-          v27 = (int)(float)((float)((float)(v4 - v36) * 16384.0) * (float)(v9 / (float)(v29 - v36)));
-        }
-      }
-    }
-    *(uint32_t *)(a1 + 208) = v27;
-    v23 = v3;
-    v18 = v4;
-    sub_B842A0(a1, *(uint32_t **)(a2 + 12), *(uint32_t *)(a2 + 16), *(uint32_t *)(a2 + 20));
-    v6 = *(uint8_t *)(a1 + 288) == 0;
-    v4 = v18;
-    *(uint32_t *)(a1 + 220) = v23;
-    if ( v6 )
-      goto LABEL_22;
-    goto LABEL_6;
-  }
-  v6 = v34 == 0;
-  v35 = *(uint8_t *)(a1 + 93);
-  if ( !v6 || *(uint8_t *)(a1 + 93) != 0 )
-    goto LABEL_13;
-  v6 = *(uint8_t *)(a1 + 288) == 0;
-  *(uint32_t *)(a1 + 220) = v3;
-  if ( v6 )
-    goto LABEL_22;
-LABEL_6:
-  if ( v4 >= (int32_t)*(uint32_t *)(a1 + 268) )
-  {
-    if ( v4 <= (int32_t)*(uint32_t *)(a1 + 272) )
-      goto LABEL_22;
-    v6 = *(uint32_t *)(a1 + 244) == 0;
-    if ( *(int *)(a1 + 244) > 0 )
-      return G4_VCALL<int>(a1, 8);
-  }
-  else
-  {
-    v6 = *(uint32_t *)(a1 + 244) == 0;
-    if ( *(int *)(a1 + 244) > 0 )
-      return G4_VCALL<int>(a1, 8);
-  }
-  if ( v6 )
-  {
-    v10 = *(uint32_t *)(a1 + 228);
-    if ( *(int *)(v10 + 12) > 0 || *(uint32_t *)(v10 + 16) != 0 )
-      return G4_VCALL<int>(a1, 8);
-  }
-LABEL_22:
-  result = *(uint32_t *)(a1 + 104);
-  if ( result > 0 && *(uint32_t *)(a1 + 112) == 0 )
-  {
-    *(uint32_t *)(a1 + 100) = -1;
-    *(uint32_t *)(a1 + 104) = 0;
-    *(uint32_t *)(a1 + 108) = 0;
-    *(uint32_t *)(a1 + 112) = 0;
-    *(uint32_t *)(a1 + 116) = 0;
-    *(uint32_t *)(a1 + 120) = 0;
-    *(uint32_t *)(a1 + 124) = 0;
-    *(uint32_t *)(a1 + 128) = 0;
-  }
-  if ( *(int *)(a1 + 140) > 0 && *(uint32_t *)(a1 + 148) == 0 )
-  {
-    *(uint32_t *)(a1 + 136) = -1;
-    *(uint32_t *)(a1 + 140) = 0;
-    *(uint32_t *)(a1 + 144) = 0;
-    *(uint32_t *)(a1 + 148) = 0;
-    *(uint32_t *)(a1 + 152) = 0;
-    *(uint32_t *)(a1 + 156) = 0;
-    *(uint32_t *)(a1 + 160) = 0;
-    *(uint32_t *)(a1 + 164) = 0;
-    *(uint8_t *)(a1 + 93) = 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b8f730)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -28998,60 +25102,7 @@ LABEL_22:
 // ----------------------------------------------------------------------------
 void sub_B8FD30(uint32_t *a1)
 {
-  void *v1;
-  int v2;
-  int v3;
-  vox::Mutex::Self *v4;
-  int v5;
-  vox::VoxThread::Self *v6;
-  vox::VoxThread::Self *v7;
-  int v8;
-  int v9;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206A958);
-  vox::VoxThread::GetCurThreadId(v6);
-  v1 = (void *)a1[14];
-  if ( (unsigned int)(a1[15] - (uint32_t)(uintptr_t)(v1)) >> 2 != 0 )
-  {
-    vox::VoxThread::GetCurThreadId(v7);
-    v2 = dword_20DDE50;
-    if ( dword_20DDE50 != 0
-      || (v9 = VoxAllocInternal(
-                 0x64u,
-                 0,
-                 (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\..\\lib\\vox\\Pl"
-                      "ugins\\VehicleSounds\\vehicle_sounds.cpp"),
-                 (int)(uintptr_t)("GetInstance"),
-                 6042),
-          sub_B8E8D0(v9),
-          v2 = v9,
-          dword_20DDE50 = v9,
-          v9 != 0) )
-    {
-      v3 = *(uint32_t *)(a1[15] - 4);
-      if ( v3 != 0 )
-      {
-        v4 = (vox::Mutex::Self *)(v2 + 96);
-        v8 = v2;
-        vox::Mutex::Lock((vox::Mutex::Self *)(v2 + 96));
-        v5 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-        if ( v5 != -8 )
-          *(uint32_t *)(v5 + 8) = v3;
-        sub_1901920(v5, v8 + 52);
-        vox::Mutex::Unlock(v4);
-      }
-      v1 = (void *)a1[14];
-      a1[15] = (uint32_t)(uintptr_t)(v1);
-    }
-    else
-    {
-      v1 = (void *)a1[14];
-    }
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_206A8F8);
-  if ( v1 != nullptr )
-    VoxFreeInternal(v1);
-  opDelete(a1);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_b8fd30)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -29060,113 +25111,7 @@ void sub_B8FD30(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_B8FE90(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  int v4;
-  int v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  int v10;
-  uint32_t *v11;
-  int v13;
-  vox::VoxThread::Self *v14;
-  void *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-
-  v1 = a1;
-  vox::VoxThread::GetCurThreadId(v14);
-  v2 = a1 + 11;
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 24));
-  v3 = (uint32_t *)a1[11];
-  if ( v3 != a1 + 11 )
-  {
-    do
-    {
-      v4 = a1[5];
-      v5 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-      if ( v5 != -8 )
-        *(uint32_t *)(v5 + 8) = v3[2];
-      sub_1901920(v5, v4);
-      v3 = (uint32_t *)*v3;
-    }
-    while ( a1 + 11 != v3 );
-    v1 = a1;
-    v2 = a1 + 11;
-    v3 = (uint32_t *)a1[11];
-  }
-  if ( v3 != v2 )
-  {
-    v16 = v1;
-    while ( 1 )
-    {
-      v6 = (uint32_t *)*v3;
-      VoxFreeInternal(v3);
-      if ( v6 == v2 )
-        break;
-      v3 = v6;
-    }
-    v1 = v16;
-  }
-  v1[11] = (uint32_t)(uintptr_t)(v2);
-  v1[12] = (uint32_t)(uintptr_t)(v2);
-  v7 = (uint32_t *)v1[9];
-  v17 = v1 + 9;
-  if ( v7 != v1 + 9 )
-  {
-    v8 = v1 + 7;
-    while ( 1 )
-    {
-      while ( 1 )
-      {
-        v9 = (uint32_t *)v1[7];
-        if ( v9 != v8 )
-          break;
-LABEL_18:
-        v7 = (uint32_t *)*v7;
-        if ( v17 == v7 )
-          goto LABEL_19;
-      }
-      v10 = v7[2];
-      while ( v9[2] != v10 )
-      {
-        v9 = (uint32_t *)*v9;
-        if ( v8 == v9 )
-          goto LABEL_18;
-      }
-      v15 = v9;
-      sub_1901940(v9);
-      VoxFreeInternal(v15);
-      v13 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-      if ( v13 != -8 )
-        *(uint32_t *)(v13 + 8) = v7[2];
-      sub_1901920(v13, v1 + 5);
-      v7 = (uint32_t *)*v7;
-      if ( v17 == v7 )
-      {
-LABEL_19:
-        v7 = (uint32_t *)v1[9];
-        break;
-      }
-    }
-  }
-  if ( v17 != v7 )
-  {
-    while ( 1 )
-    {
-      v11 = (uint32_t *)*v7;
-      VoxFreeInternal(v7);
-      if ( v17 == v11 )
-        break;
-      v7 = v11;
-    }
-  }
-  v1[9] = (uint32_t)(uintptr_t)(v17);
-  v1[10] = (uint32_t)(uintptr_t)(v17);
-  return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 24)));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b8fe90)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -29232,64 +25177,7 @@ void sub_B90190(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_B90230(uint32_t *a1)
 {
-  uint32_t *v1;
-  int v2;
-  uint32_t **v4;
-  uint32_t *v5;
-  uint32_t **v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  vox::Mutex::Self *v9;
-
-  vox::VoxThread::GetCurThreadId(v9);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 24));
-  v1 = (uint32_t *)a1[7];
-  if ( a1 + 7 == v1 )
-  {
-    v4 = (uint32_t **)(a1 + 5);
-    v5 = (uint32_t *)a1[5];
-    if ( a1 + 5 == v5 )
-    {
-      v7 = (uint32_t *)a1[11];
-      if ( a1 + 11 == v7 )
-      {
-        v8 = (uint32_t *)a1[9];
-        v2 = 0;
-        if ( a1 + 9 == v8 )
-          goto LABEL_4;
-        do
-          v8 = (uint32_t *)*v8;
-        while ( a1 + 9 != v8 );
-      }
-      else
-      {
-        do
-          v7 = (uint32_t *)*v7;
-        while ( a1 + 11 != v7 );
-      }
-    }
-    else
-    {
-      do
-      {
-        v6 = (uint32_t **)*v5;
-        if ( v4 == v6 )
-          break;
-        v5 = *v6;
-      }
-      while ( v4 != (uint32_t **)(uintptr_t)(v5) );
-    }
-  }
-  else
-  {
-    do
-      v1 = (uint32_t *)*v1;
-    while ( a1 + 7 != v1 );
-  }
-  v2 = 1;
-LABEL_4:
-  vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 24));
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b90230)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -29298,108 +25186,7 @@ LABEL_4:
 // ----------------------------------------------------------------------------
 int sub_B902C0(uint32_t *a1, char a2)
 {
-  uint32_t *v2;
-  unsigned int v3;
-  unsigned int v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  bool v7;
-  uint32_t *v8;
-  int v9;
-  uint32_t *v10;
-  int v11;
-  bool v12;
-  void (***v13)(void *);
-  void **v14;
-  void **v15;
-  vox::Mutex::Self *v17;
-  void **v18;
-  unsigned int v19;
-  void **v20;
-
-  vox::VoxThread::GetCurThreadId(v17);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 24));
-  v19 = 0;
-  v20 = (void **)(a1 + 15);
-  v18 = (void **)a1[15];
-  if ( a1 + 15 != (uint32_t *)(uintptr_t)(v18) )
-  {
-    v2 = (uint32_t *)a1[15];
-    v3 = 0;
-    do
-    {
-      v2 = (uint32_t *)*v2;
-      ++v3;
-    }
-    while ( a1 + 15 != v2 );
-    v19 = v3;
-  }
-  if ( a2 == 0 )
-  {
-    v4 = a1[4];
-    if ( v4 >= v19 )
-      v19 = v19 != 0;
-    else
-      v19 -= v4;
-  }
-  if ( v18 != v20 && v19 != 0 )
-  {
-    v5 = a1 + 7;
-    v6 = a1 + 5;
-    do
-    {
-      v7 = false;
-      v8 = (uint32_t *)a1[7];
-      if ( v8 != v5 )
-      {
-        do
-        {
-          v9 = v8[2];
-          v8 = (uint32_t *)*v8;
-          v7 = *(uint32_t *)(v9 + 40) == (uint32_t)(uintptr_t)(v18[2]);
-        }
-        while ( v5 != v8 && !v7 );
-      }
-      v10 = (uint32_t *)a1[5];
-      if ( v10 != v6 )
-      {
-        if ( v7 )
-          goto LABEL_27;
-        while ( 1 )
-        {
-          v11 = v10[2];
-          v10 = (uint32_t *)*v10;
-          v12 = v18[2] == *(void **)(v11 + 40);
-          v7 = v12;
-          if ( v6 == v10 )
-            break;
-          if ( v12 )
-            goto LABEL_27;
-        }
-      }
-      if ( !v7 )
-      {
-        v13 = (void (***)(void *))v18[2];
-        if ( v13 != nullptr )
-        {
-          (**v13)(v18[2]);
-          VoxFreeInternal(v18[2]);
-        }
-        v14 = (void **)*v18;
-        sub_1901940(v18);
-        VoxFreeInternal(v18);
-        --v19;
-        v18 = v14;
-        v15 = v14;
-        continue;
-      }
-LABEL_27:
-      v15 = (void **)*v18;
-      v18 = (void **)*v18;
-    }
-    while ( v20 != v15 && v19 != 0 );
-  }
-  return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 24)));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b902c0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -29408,51 +25195,7 @@ LABEL_27:
 // ----------------------------------------------------------------------------
 int sub_B90460(vox::VoxThread::Self **a1, int a2)
 {
-  int result;
-  int v3;
-  vox::VoxThread::Self *v4;
-  vox::VoxThread::Self *v5;
-  vox::VoxThread::Self *v6;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 23));
-  if ( a1[18] != nullptr && (uint8_t)vox::VoxThread::IsTerminated(a1[18]) != 0 )
-  {
-    if ( a1[18] != nullptr )
-    {
-      vox::VoxThread::Destroy(a1[18]);
-      VoxFreeInternal(a1[18]);
-    }
-    a1[18] = nullptr;
-  }
-  result = (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 23)));
-  if ( a2 != 0 )
-  {
-    vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 24));
-    v3 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-    if ( v3 != -8 )
-      *(uint32_t *)(v3 + 8) = a2;
-    sub_1901920(v3, a1 + 11);
-    vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 24));
-    vox::VoxThread::GetCurThreadId(v6);
-    vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 23));
-    if ( a1[17] == nullptr )
-    {
-      v4 = (vox::VoxThread::Self *)VoxAllocInternal(
-                               0x60u,
-                               0,
-                               (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\.."
-                                    "\\lib\\vox\\Plugins\\VehicleSounds\\vehicle_sounds.cpp"),
-                               (int)(uintptr_t)("StartDecodingThread"),
-                               6436);
-      vox::VoxThread::Construct(v4, (void (*)(void *, void *))sub_B924A0, a1, nullptr, "VehicleSoundsDecoding");
-      a1[17] = v4;
-      if ( v4 != nullptr )
-        *((uint8_t *)a1 + 80) = 1;
-    }
-    return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 23)));
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b90460)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -29461,82 +25204,7 @@ int sub_B90460(vox::VoxThread::Self **a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_B90600(vox::VoxThread::Self **a1, char *src)
 {
-  int v2;
-  vox::VoxThread::Self *dest;
-
-  v2 = VoxAllocInternal(
-         0x108u,
-         0,
-         (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\..\\lib\\vox\\Plugins\\V"
-              "ehicleSounds\\vehicle_sounds.cpp"),
-         (int)(uintptr_t)("CreateEventSound"),
-         6157);
-  *(uint32_t *)v2 = (uint32_t)(uintptr_t)(&off_206A898);
-  *(uint32_t *)(v2 + 36) = *((uint32_t *)src + 18);
-  *(uint32_t *)(v2 + 40) = *((uint32_t *)src + 17);
-  *(uint32_t *)(v2 + 44) = 0;
-  *(uint32_t *)(v2 + 48) = 0;
-  *(uint32_t *)(v2 + 52) = 0;
-  *(uint32_t *)(v2 + 56) = 0;
-  *(uint32_t *)(v2 + 60) = *((uint32_t *)src + 9);
-  *(uint32_t *)(v2 + 64) = *((uint32_t *)src + 10);
-  *(uint32_t *)(v2 + 68) = *((uint32_t *)src + 11);
-  *(uint32_t *)(v2 + 72) = *((uint32_t *)src + 12);
-  *(uint32_t *)(v2 + 76) = *((uint32_t *)src + 13);
-  *(uint32_t *)(v2 + 80) = *((uint32_t *)src + 14);
-  *(uint32_t *)(v2 + 84) = *((uint32_t *)src + 15);
-  *(uint32_t *)(v2 + 88) = *((uint32_t *)src + 16);
-  *(uint8_t *)(v2 + 92) = 0;
-  *(uint8_t *)(v2 + 93) = 0;
-  *(uint32_t *)(v2 + 96) = 0;
-  *(uint32_t *)(v2 + 100) = -1;
-  *(uint32_t *)(v2 + 104) = 0;
-  *(uint32_t *)(v2 + 108) = 0;
-  *(uint32_t *)(v2 + 112) = 0;
-  *(uint32_t *)(v2 + 116) = 0;
-  *(uint32_t *)(v2 + 120) = 0;
-  *(uint32_t *)(v2 + 124) = 0;
-  *(uint32_t *)(v2 + 128) = 0;
-  *(uint32_t *)(v2 + 132) = 0;
-  *(uint32_t *)(v2 + 136) = -1;
-  *(uint32_t *)(v2 + 140) = 0;
-  *(uint32_t *)(v2 + 144) = 0;
-  *(uint32_t *)(v2 + 148) = 0;
-  *(uint32_t *)(v2 + 152) = 0;
-  *(uint32_t *)(v2 + 156) = 0;
-  *(uint32_t *)(v2 + 160) = 0;
-  *(uint32_t *)(v2 + 164) = 0;
-  *(uint32_t *)(v2 + 168) = 0;
-  *(uint32_t *)(v2 + 172) = -1;
-  *(uint32_t *)(v2 + 176) = 0;
-  *(uint32_t *)(v2 + 180) = 0;
-  *(uint32_t *)(v2 + 184) = 0;
-  *(uint32_t *)(v2 + 188) = 0;
-  *(uint32_t *)(v2 + 192) = 0;
-  *(uint32_t *)(v2 + 196) = 0;
-  *(uint32_t *)(v2 + 200) = 0;
-  *(uint32_t *)(v2 + 204) = -1;
-  *(uint32_t *)(v2 + 208) = 0;
-  *(uint32_t *)(v2 + 212) = 0;
-  *(uint32_t *)(v2 + 220) = 0;
-  *(uint8_t *)(v2 + 224) = 1;
-  *(uint8_t *)(v2 + 226) = 0;
-  *(uint32_t *)(v2 + 228) = 0;
-  *(uint32_t *)(v2 + 232) = 0;
-  *(uint32_t *)(v2 + 236) = 0;
-  *(uint32_t *)(v2 + 240) = 0;
-  *(uint32_t *)(v2 + 244) = 0;
-  *(uint32_t *)(v2 + 248) = 0;
-  *(uint32_t *)(v2 + 252) = -1;
-  vox::Mutex::Construct((vox::Mutex::Self *)(v2 + 256));
-  vox::Mutex::Construct((vox::Mutex::Self *)(v2 + 260));
-  vox::VoxThread::GetCurThreadId(dest);
-  strcpy((char *)(v2 + 4), src);
-  *(uint8_t *)(v2 + 225) = *((uint32_t *)src + 8) != 0;
-  *(uint32_t *)v2 = (uint32_t)(uintptr_t)(&off_206A8D8);
-  sub_B84B70(v2, src);
-  sub_B90460(a1, v2);
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b90600)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)src);
 }
 
 // ----------------------------------------------------------------------------
@@ -29838,106 +25506,7 @@ LABEL_10:
 // ----------------------------------------------------------------------------
 int sub_B90CF0(vox::VoxThread::Self **a1, char *src)
 {
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  vox::VoxThread::Self *dest;
-  vox::VoxThread::Self *desta;
-  vox::VoxThread::Self *destb;
-  vox::VoxThread::Self *destc;
-
-  v2 = VoxAllocInternal(
-         0x130u,
-         0,
-         (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\..\\lib\\vox\\Plugins\\V"
-              "ehicleSounds\\vehicle_sounds.cpp"),
-         (int)(uintptr_t)("CreateLayerSound"),
-         6169);
-  *(uint32_t *)v2 = (uint32_t)(uintptr_t)(&off_206A898);
-  *(uint32_t *)(v2 + 36) = *((uint32_t *)src + 18);
-  *(uint32_t *)(v2 + 40) = *((uint32_t *)src + 17);
-  *(uint32_t *)(v2 + 44) = 0;
-  *(uint32_t *)(v2 + 48) = 0;
-  *(uint32_t *)(v2 + 52) = 0;
-  *(uint32_t *)(v2 + 56) = 0;
-  *(uint32_t *)(v2 + 60) = *((uint32_t *)src + 9);
-  *(uint32_t *)(v2 + 64) = *((uint32_t *)src + 10);
-  *(uint32_t *)(v2 + 68) = *((uint32_t *)src + 11);
-  *(uint32_t *)(v2 + 72) = *((uint32_t *)src + 12);
-  *(uint32_t *)(v2 + 76) = *((uint32_t *)src + 13);
-  *(uint32_t *)(v2 + 80) = *((uint32_t *)src + 14);
-  *(uint32_t *)(v2 + 84) = *((uint32_t *)src + 15);
-  *(uint32_t *)(v2 + 88) = *((uint32_t *)src + 16);
-  *(uint8_t *)(v2 + 92) = 0;
-  *(uint8_t *)(v2 + 93) = 0;
-  *(uint32_t *)(v2 + 96) = 0;
-  *(uint32_t *)(v2 + 100) = -1;
-  *(uint32_t *)(v2 + 104) = 0;
-  *(uint32_t *)(v2 + 108) = 0;
-  *(uint32_t *)(v2 + 112) = 0;
-  *(uint32_t *)(v2 + 116) = 0;
-  *(uint32_t *)(v2 + 120) = 0;
-  *(uint32_t *)(v2 + 124) = 0;
-  *(uint32_t *)(v2 + 128) = 0;
-  *(uint32_t *)(v2 + 132) = 0;
-  *(uint32_t *)(v2 + 136) = -1;
-  *(uint32_t *)(v2 + 140) = 0;
-  *(uint32_t *)(v2 + 144) = 0;
-  *(uint32_t *)(v2 + 148) = 0;
-  *(uint32_t *)(v2 + 152) = 0;
-  *(uint32_t *)(v2 + 156) = 0;
-  *(uint32_t *)(v2 + 160) = 0;
-  *(uint32_t *)(v2 + 164) = 0;
-  *(uint32_t *)(v2 + 168) = 0;
-  *(uint32_t *)(v2 + 172) = -1;
-  *(uint32_t *)(v2 + 176) = 0;
-  *(uint32_t *)(v2 + 180) = 0;
-  *(uint32_t *)(v2 + 184) = 0;
-  *(uint32_t *)(v2 + 188) = 0;
-  *(uint32_t *)(v2 + 192) = 0;
-  *(uint32_t *)(v2 + 196) = 0;
-  *(uint32_t *)(v2 + 200) = 0;
-  *(uint32_t *)(v2 + 204) = -1;
-  *(uint32_t *)(v2 + 208) = 0;
-  *(uint32_t *)(v2 + 212) = 0;
-  *(uint32_t *)(v2 + 220) = 0;
-  *(uint8_t *)(v2 + 224) = 1;
-  *(uint8_t *)(v2 + 226) = 0;
-  *(uint32_t *)(v2 + 228) = 0;
-  *(uint32_t *)(v2 + 232) = 0;
-  *(uint32_t *)(v2 + 236) = 0;
-  *(uint32_t *)(v2 + 240) = 0;
-  *(uint32_t *)(v2 + 244) = 0;
-  *(uint32_t *)(v2 + 248) = 0;
-  *(uint32_t *)(v2 + 252) = -1;
-  vox::Mutex::Construct((vox::Mutex::Self *)(v2 + 256));
-  vox::Mutex::Construct((vox::Mutex::Self *)(v2 + 260));
-  vox::VoxThread::GetCurThreadId(dest);
-  strcpy((char *)(v2 + 4), src);
-  v3 = *((uint32_t *)src + 8);
-  *(uint32_t *)v2 = (uint32_t)(uintptr_t)(&off_206A8B8);
-  *(uint8_t *)(v2 + 225) = v3 != 0;
-  *(uint32_t *)(v2 + 264) = *((uint32_t *)src + 21);
-  *(uint32_t *)(v2 + 268) = *((uint32_t *)src + 22);
-  *(uint32_t *)(v2 + 272) = *((uint32_t *)src + 23);
-  *(uint32_t *)(v2 + 276) = *((uint32_t *)src + 24);
-  *(uint32_t *)(v2 + 280) = *((uint32_t *)src + 25);
-  *(uint32_t *)(v2 + 284) = *((uint32_t *)src + 26);
-  *(uint32_t *)(v2 + 292) = *((uint32_t *)src + 31);
-  vox::VoxThread::GetCurThreadId(desta);
-  *(uint8_t *)(v2 + 288) = *((uint32_t *)src + 27) != 0;
-  *(uint8_t *)(v2 + 289) = *((uint32_t *)src + 28) != 0;
-  v4 = *((uint32_t *)src + 29);
-  vox::VoxThread::GetCurThreadId(destb);
-  *(uint32_t *)(v2 + 296) = v4 != 0;
-  v5 = *((uint32_t *)src + 30);
-  vox::VoxThread::GetCurThreadId(destc);
-  *(uint8_t *)(v2 + 92) = 1;
-  *(uint32_t *)(v2 + 300) = v5 != 0;
-  sub_B84B70(v2, src);
-  sub_B90460(a1, v2);
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b90cf0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)src);
 }
 
 // ----------------------------------------------------------------------------
@@ -29946,46 +25515,7 @@ int sub_B90CF0(vox::VoxThread::Self **a1, char *src)
 // ----------------------------------------------------------------------------
 vox::Mutex::Self * sub_B91010(int a1, char *a2)
 {
-  vox::VoxThread::Self **v2;
-  int v3;
-  vox::Mutex::Self *result;
-  int v5;
-  vox::VoxThread::Self *v6;
-  vox::VoxThread::Self *v7;
-
-  vox::VoxThread::GetCurThreadId(v6);
-  vox::VoxThread::GetCurThreadId(v7);
-  v2 = (vox::VoxThread::Self **)dword_20DDE50;
-  if ( dword_20DDE50 != 0
-    || (v2 = (vox::VoxThread::Self **)VoxAllocInternal(
-                                  0x64u,
-                                  0,
-                                  (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\"
-                                       "..\\lib\\vox\\Plugins\\VehicleSounds\\vehicle_sounds.cpp"),
-                                  (int)(uintptr_t)("GetInstance"),
-                                  6042),
-        result = sub_B8E8D0((int)(uintptr_t)(v2)),
-        dword_20DDE50 = (int)(uintptr_t)(v2),
-        v2 != nullptr) )
-  {
-    v3 = VoxAllocInternal(
-           0x130u,
-           0,
-           (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\..\\lib\\vox\\Plugins\\"
-                "VehicleSounds\\vehicle_sounds.cpp"),
-           (int)(uintptr_t)("CreateLayerSound"),
-           6169);
-    result = (vox::Mutex::Self *)sub_B853E0(v3, a2);
-    if ( v3 != 0 )
-    {
-      sub_B90460(v2, v3);
-      v5 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-      if ( v5 != -8 )
-        *(uint32_t *)(v5 + 8) = v3;
-      return (vox::Mutex::Self *)sub_1901920(v5, a1 + 52);
-    }
-  }
-  return result;
+  return (vox::Mutex::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b91010)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -29994,21 +25524,7 @@ vox::Mutex::Self * sub_B91010(int a1, char *a2)
 // ----------------------------------------------------------------------------
 int sub_B91140(int a1, int a2)
 {
-  int result;
-  int v3;
-  vox::VoxThread::Self *v4;
-
-  result = vox::VoxThread::GetCurThreadId(v4);
-  if ( a2 != 0 )
-  {
-    vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 96));
-    v3 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-    if ( v3 != -8 )
-      *(uint32_t *)(v3 + 8) = a2;
-    sub_1901920(v3, a1 + 36);
-    return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 96)));
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b91140)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -30017,164 +25533,7 @@ int sub_B91140(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_B911E0(int a1, int a2)
 {
-  float v2; // xmm0_4
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int result;
-  int v8;
-  int v9;
-  char v10;
-  vox::VoxThread::Self *v11;
-  vox::VoxThread::Self *v12;
-  size_t v13;
-
-  vox::VoxThread::GetCurThreadId(v11);
-  v2 = *(float *)(a2 + 4);
-  v3 = *(uint32_t *)a2;
-  *(uint32_t *)(a1 + 168) = *(uint32_t *)(a2 + 32);
-  v4 = *(uint32_t *)(a2 + 36);
-  *(uint32_t *)(a1 + 204) = v4;
-  if ( v4 < 0 )
-  {
-    if ( *(uint32_t *)(a1 + 36) != 2 )
-    {
-LABEL_5:
-      if ( v3 != 1 )
-      {
-        v5 = *(uint32_t *)(a1 + 220);
-LABEL_7:
-        *(uint8_t *)(a1 + 92) = *(uint8_t *)(a2 + 8);
-        if ( v5 != 1 )
-          goto LABEL_8;
-        goto LABEL_20;
-      }
-LABEL_29:
-      if ( *(uint32_t *)(a1 + 220) == 1 )
-      {
-        v3 = 1;
-        *(uint8_t *)(a1 + 92) = *(uint8_t *)(a2 + 8);
-        if ( *(uint32_t *)(a1 + 212) == 0 )
-          goto LABEL_8;
-        goto LABEL_21;
-      }
-      *(uint8_t *)(a1 + 224) = 0;
-      vox::VoxThread::GetCurThreadId(v12);
-      v3 = dword_20DDE50;
-      if ( dword_20DDE50 != 0
-        || (v3 = VoxAllocInternal(
-                   0x64u,
-                   0,
-                   (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\..\\lib\\vox\\"
-                        "Plugins\\VehicleSounds\\vehicle_sounds.cpp"),
-                   (int)(uintptr_t)("GetInstance"),
-                   6042),
-            sub_B8E8D0(v3),
-            dword_20DDE50 = v3,
-            v3 != 0) )
-      {
-        v13 = v3;
-        v3 = 1;
-        sub_B91140(v13, a1);
-        v5 = *(uint32_t *)(a1 + 220);
-      }
-      else
-      {
-        v5 = *(uint32_t *)(a1 + 220);
-        LOWORD(v3) = 1;
-      }
-      goto LABEL_7;
-    }
-    goto LABEL_18;
-  }
-  if ( v4 >= (int32_t)*(uint32_t *)(a2 + 16) )
-  {
-    if ( v3 == 1 && *(uint32_t *)(a1 + 36) == 2 )
-      goto LABEL_29;
-LABEL_18:
-    v8 = *(uint32_t *)(a1 + 220);
-    v3 = 2;
-    goto LABEL_19;
-  }
-  if ( *(uint32_t *)(a1 + 36) != 2 )
-  {
-    *(uint8_t *)(a1 + 92) = 1;
-    *(uint32_t *)(a1 + 212) = 0;
-    goto LABEL_5;
-  }
-  *(uint8_t *)(a1 + 93) = 1;
-  v8 = *(uint32_t *)(a1 + 220);
-  v3 = 2;
-LABEL_19:
-  *(uint8_t *)(a1 + 92) = *(uint8_t *)(a2 + 8);
-  if ( v8 == 1 )
-  {
-LABEL_20:
-    if ( *(uint32_t *)(a1 + 212) == 0 )
-      goto LABEL_8;
-LABEL_21:
-    if ( (unsigned int)(v3 - 2) <= 1 )
-    {
-      *(uint8_t *)(a1 + 93) = 1;
-      goto LABEL_23;
-    }
-  }
-LABEL_8:
-  if ( v3 == 1 )
-  {
-    v10 = *(uint8_t *)(a1 + 93);
-    *(uint32_t *)(a1 + 216) = *(uint32_t *)(a2 + 24);
-    if ( v10 == 0 )
-    {
-      v9 = (int)(float)((float)(v2 * *(float *)(a1 + 88)) * 16384.0);
-      goto LABEL_25;
-    }
-LABEL_24:
-    v9 = 0;
-LABEL_25:
-    *(uint32_t *)(a1 + 208) = v9;
-    sub_B842A0(a1, *(uint32_t **)(a2 + 12), *(uint32_t *)(a2 + 16), *(uint32_t *)(a2 + 20));
-    goto LABEL_10;
-  }
-  if ( *(uint8_t *)(a1 + 93) != 0 )
-  {
-LABEL_23:
-    *(uint32_t *)(a1 + 216) = *(uint32_t *)(a2 + 24);
-    goto LABEL_24;
-  }
-LABEL_10:
-  v6 = *(uint32_t *)(a1 + 104);
-  *(uint32_t *)(a1 + 220) = v3;
-  if ( v6 > 0 && *(uint32_t *)(a1 + 112) == 0 )
-  {
-    *(uint32_t *)(a1 + 100) = -1;
-    *(uint32_t *)(a1 + 104) = 0;
-    *(uint32_t *)(a1 + 108) = 0;
-    *(uint32_t *)(a1 + 112) = 0;
-    *(uint32_t *)(a1 + 116) = 0;
-    *(uint32_t *)(a1 + 120) = 0;
-    *(uint32_t *)(a1 + 124) = 0;
-    *(uint32_t *)(a1 + 128) = 0;
-  }
-  result = *(uint32_t *)(a1 + 140);
-  if ( result > 0 )
-  {
-    result = *(uint32_t *)(a1 + 148);
-    if ( result == 0 )
-    {
-      *(uint32_t *)(a1 + 136) = -1;
-      *(uint32_t *)(a1 + 140) = 0;
-      *(uint32_t *)(a1 + 144) = 0;
-      *(uint32_t *)(a1 + 148) = 0;
-      *(uint32_t *)(a1 + 152) = 0;
-      *(uint32_t *)(a1 + 156) = 0;
-      *(uint32_t *)(a1 + 160) = 0;
-      *(uint32_t *)(a1 + 164) = 0;
-      *(uint8_t *)(a1 + 93) = 0;
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b911e0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -30197,96 +25556,7 @@ int sub_B91500(vox::VoxThread::Self *a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int sub_B91550(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  void (***v5)(uint32_t);
-  uint32_t *v6;
-  uint32_t *v7;
-  vox::Mutex::Self *v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-
-  vox::VoxThread::GetCurThreadId(v9);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 24));
-  v1 = (uint32_t *)a1[13];
-  v14 = a1 + 13;
-  if ( v1 != a1 + 13 )
-  {
-    v2 = a1 + 7;
-    v3 = a1 + 5;
-    while ( 1 )
-    {
-      v4 = a1;
-      v5 = (void (***)(uint32_t))v1[2];
-      v6 = (uint32_t *)a1[7];
-      if ( v6 != v2 )
-        break;
-LABEL_18:
-      v6 = (uint32_t *)v4[5];
-      if ( v6 != v3 )
-      {
-        while ( v5 != (void (***)(uint32_t))v6[2] )
-        {
-          v6 = (uint32_t *)*v6;
-          if ( v3 == v6 )
-            goto LABEL_10;
-        }
-LABEL_7:
-        if ( v5 != nullptr )
-        {
-          v12 = v1;
-          v10 = v3;
-          (**v5)((uint32_t)(uintptr_t)(v5));
-          VoxFreeInternal(v5);
-          v3 = v10;
-          v1 = v12;
-        }
-        v13 = v1;
-        v11 = v3;
-        sub_1901940(v6);
-        VoxFreeInternal(v6);
-        v1 = v13;
-        v3 = v11;
-      }
-LABEL_10:
-      v1 = (uint32_t *)*v1;
-      if ( v14 == v1 )
-      {
-        v1 = (uint32_t *)a1[13];
-        goto LABEL_12;
-      }
-    }
-    while ( v5 != (void (***)(uint32_t))v6[2] )
-    {
-      v6 = (uint32_t *)*v6;
-      if ( v2 == v6 )
-      {
-        v4 = a1;
-        goto LABEL_18;
-      }
-    }
-    goto LABEL_7;
-  }
-LABEL_12:
-  if ( v14 != v1 )
-  {
-    while ( 1 )
-    {
-      v7 = (uint32_t *)*v1;
-      VoxFreeInternal(v1);
-      if ( v14 == v7 )
-        break;
-      v1 = v7;
-    }
-  }
-  a1[13] = (uint32_t)(uintptr_t)(v14);
-  a1[14] = (uint32_t)(uintptr_t)(v14);
-  return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 24)));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b91550)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -30295,133 +25565,7 @@ LABEL_12:
 // ----------------------------------------------------------------------------
 uint32_t * sub_B91680(int a1)
 {
-  vox::VoxThread::Self *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  uint32_t *result;
-  uint32_t *v16;
-  vox::Mutex::Self *v17;
-  uint32_t *v18;
-
-  vox::VoxThread::GetCurThreadId(v17);
-  v1 = *(vox::VoxThread::Self **)(a1 + 72);
-  *(uint8_t *)(a1 + 80) = 0;
-  if ( v1 != nullptr )
-  {
-    vox::VoxThread::Destroy(v1);
-    VoxFreeInternal(*(void **)(a1 + 72));
-    *(uint32_t *)(a1 + 72) = 0;
-  }
-  if ( *(uint32_t *)(a1 + 68) != 0 )
-  {
-    vox::VoxThread::Destroy(*(vox::VoxThread::Self **)(a1 + 68));
-    VoxFreeInternal(*(void **)(a1 + 68));
-    *(uint32_t *)(a1 + 68) = 0;
-  }
-  v2 = (uint32_t *)(a1 + 52);
-  v3 = *(uint32_t **)(a1 + 52);
-  if ( (uint32_t *)(a1 + 52) != v3 )
-  {
-    do
-      v3 = (uint32_t *)*v3;
-    while ( v2 != v3 );
-    sub_B91550((uint32_t *)a1);
-  }
-  v18 = (uint32_t *)(a1 + 60);
-  v4 = *(uint32_t **)(a1 + 60);
-  if ( (uint32_t *)(a1 + 60) != v4 )
-  {
-    do
-      v4 = (uint32_t *)*v4;
-    while ( v18 != v4 );
-    sub_B902C0((uint32_t *)a1, 1);
-  }
-  vox::Mutex::Destroy((vox::Mutex::Self *)(a1 + 96));
-  vox::Mutex::Destroy((vox::Mutex::Self *)(a1 + 92));
-  v5 = *(uint32_t **)(a1 + 60);
-  if ( v5 != v18 )
-  {
-    while ( 1 )
-    {
-      v6 = (uint32_t *)*v5;
-      VoxFreeInternal(v5);
-      if ( v6 == v18 )
-        break;
-      v5 = v6;
-    }
-  }
-  v7 = *(uint32_t **)(a1 + 52);
-  if ( v7 != v2 )
-  {
-    while ( 1 )
-    {
-      v8 = (uint32_t *)*v7;
-      VoxFreeInternal(v7);
-      if ( v8 == v2 )
-        break;
-      v7 = v8;
-    }
-  }
-  v9 = *(uint32_t **)(a1 + 44);
-  if ( v9 != (uint32_t *)(a1 + 44) )
-  {
-    while ( 1 )
-    {
-      v10 = (uint32_t *)*v9;
-      VoxFreeInternal(v9);
-      if ( v10 == (uint32_t *)(a1 + 44) )
-        break;
-      v9 = v10;
-    }
-  }
-  v11 = *(uint32_t **)(a1 + 36);
-  if ( v11 != (uint32_t *)(a1 + 36) )
-  {
-    while ( 1 )
-    {
-      v12 = (uint32_t *)*v11;
-      VoxFreeInternal(v11);
-      if ( v12 == (uint32_t *)(a1 + 36) )
-        break;
-      v11 = v12;
-    }
-  }
-  v13 = *(uint32_t **)(a1 + 28);
-  if ( v13 != (uint32_t *)(a1 + 28) )
-  {
-    while ( 1 )
-    {
-      v14 = (uint32_t *)*v13;
-      VoxFreeInternal(v13);
-      if ( v14 == (uint32_t *)(a1 + 28) )
-        break;
-      v13 = v14;
-    }
-  }
-  result = *(uint32_t **)(a1 + 20);
-  if ( result != (uint32_t *)(a1 + 20) )
-  {
-    while ( 1 )
-    {
-      v16 = (uint32_t *)*result;
-      result = (uint32_t *)VoxFreeInternal(result);
-      if ( v16 == (uint32_t *)(a1 + 20) )
-        break;
-      result = v16;
-    }
-  }
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b91680)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -30430,18 +25574,7 @@ uint32_t * sub_B91680(int a1)
 // ----------------------------------------------------------------------------
 int sub_B91810()
 {
-  int result;
-  vox::VoxThread::Self *v1;
-
-  vox::VoxThread::GetCurThreadId(v1);
-  result = dword_20DDE50;
-  if ( dword_20DDE50 != 0 )
-  {
-    sub_B91680(dword_20DDE50);
-    result = VoxFreeInternal((void *)dword_20DDE50);
-  }
-  dword_20DDE50 = 0;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_b91810)();
 }
 
 // ----------------------------------------------------------------------------
@@ -30450,53 +25583,7 @@ int sub_B91810()
 // ----------------------------------------------------------------------------
 int sub_B91860()
 {
-  int result;
-  int v1;
-  vox::VoxThread::Self *v2;
-  vox::VoxThread::Self *v3;
-  vox::VoxThread::Self *v4;
-  vox::vs::VSBufferPool::Self *v5;
-  vox::vs::VSBufferPool::Self *v6;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  if ( dword_20DDE64 != 0 )
-  {
-    VoxFreeInternal((void *)dword_20DDE64);
-    dword_20DDE64 = 0;
-    dword_20DDE60 = 0;
-  }
-  vox::VoxThread::GetCurThreadId(v3);
-  if ( dword_20DDE50 != 0
-    || (v1 = VoxAllocInternal(
-               0x64u,
-               0,
-               (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\..\\lib\\vox\\Plug"
-                    "ins\\VehicleSounds\\vehicle_sounds.cpp"),
-               (int)(uintptr_t)("GetInstance"),
-               6042),
-        sub_B8E8D0(v1),
-        dword_20DDE50 = v1,
-        v1 != 0) )
-  {
-    vox::VoxThread::GetCurThreadId(v4);
-    if ( dword_20DDE50 != 0 )
-    {
-      sub_B91680(dword_20DDE50);
-      VoxFreeInternal((void *)dword_20DDE50);
-    }
-    dword_20DDE50 = 0;
-  }
-  vox::VoxThread::GetCurThreadId(v4);
-  if ( dword_20DDE74 != 0 )
-  {
-    VoxFreeInternal((void *)dword_20DDE74);
-    dword_20DDE74 = 0;
-    dword_20DDE70 = 0;
-  }
-  result = vox::vs::VSBufferPool::GetInstance(v5);
-  if ( result != 0 )
-    return ((vox::vs::VSBufferPool::DestroyInstance(v6)), (int)0);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_b91860)();
 }
 
 // ----------------------------------------------------------------------------
@@ -30505,53 +25592,7 @@ int sub_B91860()
 // ----------------------------------------------------------------------------
 int sub_B91970()
 {
-  int result;
-  int v1;
-  vox::VoxThread::Self *v2;
-  vox::VoxThread::Self *v3;
-  vox::VoxThread::Self *v4;
-  vox::vs::VSBufferPool::Self *v5;
-  vox::vs::VSBufferPool::Self *v6;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  if ( dword_20DDE64 != 0 )
-  {
-    VoxFreeInternal((void *)dword_20DDE64);
-    dword_20DDE64 = 0;
-    dword_20DDE60 = 0;
-  }
-  vox::VoxThread::GetCurThreadId(v3);
-  if ( dword_20DDE50 != 0
-    || (v1 = VoxAllocInternal(
-               0x64u,
-               0,
-               (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\..\\lib\\vox\\Plug"
-                    "ins\\VehicleSounds\\vehicle_sounds.cpp"),
-               (int)(uintptr_t)("GetInstance"),
-               6042),
-        sub_B8E8D0(v1),
-        dword_20DDE50 = v1,
-        v1 != 0) )
-  {
-    vox::VoxThread::GetCurThreadId(v4);
-    if ( dword_20DDE50 != 0 )
-    {
-      sub_B91680(dword_20DDE50);
-      VoxFreeInternal((void *)dword_20DDE50);
-    }
-    dword_20DDE50 = 0;
-  }
-  vox::VoxThread::GetCurThreadId(v4);
-  if ( dword_20DDE74 != 0 )
-  {
-    VoxFreeInternal((void *)dword_20DDE74);
-    dword_20DDE74 = 0;
-    dword_20DDE70 = 0;
-  }
-  result = vox::vs::VSBufferPool::GetInstance(v5);
-  if ( result != 0 )
-    return ((vox::vs::VSBufferPool::DestroyInstance(v6)), (int)0);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_b91970)();
 }
 
 // ----------------------------------------------------------------------------
@@ -30560,26 +25601,7 @@ int sub_B91970()
 // ----------------------------------------------------------------------------
 int sub_B91A80(char *a1)
 {
-  vox::VoxThread::Self *v2;
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 92));
-  if ( *((uint32_t *)a1 + 17) == 0 )
-  {
-    v2 = (vox::VoxThread::Self *)VoxAllocInternal(
-                             0x60u,
-                             0,
-                             (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\..\\"
-                                  "lib\\vox\\Plugins\\VehicleSounds\\vehicle_sounds.cpp"),
-                             (int)(uintptr_t)("StartDecodingThread"),
-                             6436);
-    vox::VoxThread::Construct(v2, (void (*)(void *, void *))sub_B924A0, a1, nullptr, "VehicleSoundsDecoding");
-    *((uint32_t *)a1 + 17) = (uint32_t)(uintptr_t)(v2);
-    if ( v2 != nullptr )
-      a1[80] = 1;
-  }
-  return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 92)));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b91a80)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -30588,17 +25610,7 @@ int sub_B91A80(char *a1)
 // ----------------------------------------------------------------------------
 int sub_B91B50(int a1)
 {
-  vox::VoxThread::Self *v1;
-  vox::Mutex::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 92));
-  v1 = *(vox::VoxThread::Self **)(a1 + 68);
-  *(uint8_t *)(a1 + 80) = 0;
-  *(uint32_t *)(a1 + 72) = (uint32_t)(uintptr_t)(v1);
-  *(uint32_t *)(a1 + 68) = 0;
-  vox::VoxThread::StopAsync(v1);
-  return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 92)));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b91b50)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -30616,12 +25628,7 @@ int sub_B91BC0(long double a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_B924A0(long double a1, int a2)
 {
-  vox::VoxThread::Self *v3;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  vox::VoxThread::GetCurThreadId(v4);
-  return sub_B91BC0(a1, a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b924a0)((uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -33813,130 +28820,7 @@ int sub_B97F50()
 // ----------------------------------------------------------------------------
 int * sub_B980E0(glf::App::Self *a1)
 {
-  int RealTime;
-  int v2;
-  int Fs;
-  char *SDFolderPathPointer;
-  int *result;
-  glitch::os::Timer::Self *path;
-
-  glf::App::Construct(a1);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AA08);
-  *((uint8_t *)a1 + 784) = 0;
-  *((uint32_t *)a1 + 197) = -1;
-  *((uint8_t *)a1 + 792) = 0;
-  *((uint8_t *)a1 + 793) = 1;
-  *((uint8_t *)a1 + 794) = 0;
-  *((uint8_t *)a1 + 795) = 0;
-  *((uint8_t *)a1 + 796) = 0;
-  *((uint8_t *)a1 + 797) = 0;
-  *((uint32_t *)a1 + 202) = (uint32_t)(uintptr_t)((char *)a1 + 808);
-  *((uint32_t *)a1 + 203) = (uint32_t)(uintptr_t)((char *)a1 + 808);
-  *((uint8_t *)a1 + 798) = 0;
-  *((uint8_t *)a1 + 799) = 0;
-  *((uint32_t *)a1 + 204) = (uint32_t)(uintptr_t)((char *)a1 + 816);
-  *((uint32_t *)a1 + 205) = (uint32_t)(uintptr_t)((char *)a1 + 816);
-  *((uint32_t *)a1 + 200) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)a1 + 208) = 0;
-  *((uint32_t *)a1 + 206) = (uint32_t)(uintptr_t)((char *)a1 + 824);
-  *((uint32_t *)a1 + 207) = (uint32_t)(uintptr_t)((char *)a1 + 824);
-  *((uint32_t *)a1 + 212) = 0;
-  *((uint32_t *)a1 + 213) = 0;
-  *((uint32_t *)a1 + 214) = 0;
-  *((uint32_t *)a1 + 215) = 0;
-  *((uint32_t *)a1 + 216) = 0;
-  *((uint32_t *)a1 + 217) = 0;
-  *((uint8_t *)a1 + 872) = 0;
-  *((uint8_t *)a1 + 888) = 0;
-  *((uint8_t *)a1 + 889) = 0;
-  *((uint8_t *)a1 + 890) = 0;
-  *((uint8_t *)a1 + 891) = 0;
-  *((uint8_t *)a1 + 892) = 0;
-  *((uint8_t *)a1 + 893) = 0;
-  *((uint32_t *)a1 + 225) = 0;
-  *((uint8_t *)a1 + 904) = 0;
-  *((uint32_t *)a1 + 227) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)a1 + 228) = 0;
-  *((uint32_t *)a1 + 229) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)a1 + 920) = 0;
-  *((uint8_t *)a1 + 921) = 0;
-  *((uint8_t *)a1 + 922) = 1;
-  *((uint8_t *)a1 + 923) = 0;
-  *((uint32_t *)a1 + 231) = -1;
-  *((uint8_t *)a1 + 928) = 0;
-  *((uint32_t *)a1 + 233) = 0;
-  *((uint8_t *)a1 + 937) = 0;
-  *((uint8_t *)a1 + 952) = 0;
-  *((uint8_t *)a1 + 953) = 0;
-  *((uint32_t *)a1 + 239) = -1;
-  *((uint8_t *)a1 + 960) = 0;
-  *((uint32_t *)a1 + 241) = 0;
-  *((uint32_t *)a1 + 242) = 0;
-  *((uint32_t *)a1 + 243) = 0;
-  *((uint8_t *)a1 + 976) = 0;
-  *((uint8_t *)a1 + 977) = 0;
-  *((uint8_t *)a1 + 978) = 0;
-  *((uint8_t *)a1 + 979) = 0;
-  *((uint32_t *)a1 + 245) = -2;
-  *((uint8_t *)a1 + 984) = 0;
-  *((uint8_t *)a1 + 992) = 0;
-  *((uint8_t *)a1 + 993) = 0;
-  *((uint32_t *)a1 + 249) = 0;
-  *((uint32_t *)a1 + 250) = 0;
-  *((uint32_t *)a1 + 251) = 0;
-  gameswf::CharacterHandle::Construct((glf::App::Self *)((char *)a1 + 1008), nullptr);
-  glf::Mutex::Construct((char *)a1 + 1044, 0);
-  *((uint8_t *)a1 + 1048) = 0;
-  *((uint8_t *)a1 + 1049) = 0;
-  *((uint8_t *)a1 + 1050) = 0;
-  *((uint8_t *)a1 + 1051) = 0;
-  *((uint32_t *)a1 + 263) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)a1 + 264) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)a1 + 1060) = 0;
-  *((uint32_t *)a1 + 266) = 0;
-  *((uint32_t *)a1 + 267) = 0;
-  *((uint8_t *)a1 + 1072) = 0;
-  *((uint32_t *)a1 + 271) = 0;
-  {
-    int64_t t64 = glitch::os::Timer::getRealTime(path);
-    RealTime = (int)t64;
-    v2 = (int)(t64 >> 32);
-  }
-  *((uint32_t *)a1 + 273) = v2;
-  *((uint32_t *)a1 + 272) = RealTime;
-  *((uint32_t *)a1 + 274) = 0;
-  *((uint32_t *)a1 + 275) = 0;
-  *((uint32_t *)a1 + 276) = 0;
-  *((uint32_t *)a1 + 277) = 0;
-  *((uint32_t *)a1 + 278) = 0;
-  *((uint32_t *)a1 + 279) = 0;
-  sub_BDEC80();
-  Fs = glf::App::GetFs(a1);
-  glf::Fs::SetDir(Fs, 0, (char *)&unk_1B15112);
-  SDFolderPathPointer = GetSDFolderPathPointer();
-  chdir(SDFolderPathPointer);
-  *((uint8_t *)a1 + 1049) = nativeHasAnyInternetConnection() != 0;
-  if ( byte_20DE120 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20DE120) != 0 )
-  {
-    glitch::CIrrFactory::Construct((glitch::CIrrFactory::Self *)&dword_20DE128);
-    dword_20DE128 = (int)((uint32_t)(uintptr_t)&off_205EE88);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20DE120);
-    __cxa_atexit((void (*)(void *))sub_8AED50, &dword_20DE128, &unk_20D1280);
-  }
-  dword_20DDDC0 = (int)(uintptr_t)(a1);
-  if ( byte_20D5350 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5350) != 0 )
-  {
-    dword_20D5360 = (int)(uintptr_t)(&off_204A790);
-    byte_20D5364 = 0;
-    TiXmlDocument::Construct((TiXmlDocument::Self *)&unk_20D5368, true);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5350);
-    __cxa_atexit((void (*)(void *))sub_5E8920, (char *)&unk_20D5368 - 8, &unk_20D1280);
-  }
-  result = nullptr;
-  if ( byte_20D5364 == 0 )
-    result = (int *)(&dword_20D5360);
-  *((uint32_t *)a1 + 247) = (uint32_t)(uintptr_t)(result);
-  return result;
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b980e0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -34863,32 +29747,7 @@ void sub_B9C710(int a1)
 // ----------------------------------------------------------------------------
 void sub_B9C790(int a1, int a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  unsigned int x_4;
-  double v7;
-
-  v2 = dword_20DDDF0;
-  if ( (int32_t)dword_20DDDF0 > 0 )
-  {
-    if ( byte_20DDDE4 != 0 )
-    {
-      v3 = dword_20DE160;
-      v7 = sin((float)((float)(int32_t)dword_20DE160 * 0.017453292f));
-      v4 = 0;
-      if ( v3 + 10 < 360 )
-        v4 = v3 + 10;
-      dword_20DE160 = v4;
-      v2 += (int)(v7 * (float)((float)v2 * 0.33333334f));
-    }
-    v5 = (*(int (**)(uint32_t))(**(uint32_t **)(*(uint32_t *)(a1 + 832) + 20) + 12))(*(uint32_t *)(*(uint32_t *)(a1 + 832)
-                                                                                                 + 20))
-       - a2;
-    if ( v5 < 1000 / v2 )
-      glf::Thread::Sleep((glf::Thread::Self *)(1000 / v2 - v5), x_4);
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_b9c790)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -36314,12 +31173,7 @@ int sub_B9E9F0(int a1, char *a2)
 // ----------------------------------------------------------------------------
 int sub_B9EAA0(int a1, Json::Value::Self *a2)
 {
-  gaia::CrmManager::Self *Instance;
-  gaia::CrmManager::Self *v4;
-
-  *(uint8_t *)(a1 + 1072) = 1;
-  Instance = (gaia::CrmManager::Self *)gaia::CrmManager::GetInstance(v4);
-  return gaia::CrmManager::LaunchPopup(Instance, a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b9eaa0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -40941,197 +35795,7 @@ int sub_BA5ED0(glf::App::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_BA66E0(int a1)
 {
-  int v1;
-  int v2;
-  float v3; // xmm1_4
-  float v4; // xmm1_4
-  float v5; // xmm2_4
-  float v6; // xmm1_4
-  uint8_t *v7;
-  bool v8; // bp
-  int v9;
-  float v10; // xmm0_4
-  float v11; // xmm1_4
-  float v12; // xmm1_4
-  float v13; // xmm2_4
-  float v14; // xmm1_4
-  int v15;
-  int v16;
-  int *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  bool v20;
-  int *v21;
-
-  if ( *(uint8_t *)(a1 + 922) == 0 )
-    goto LABEL_13;
-  v1 = *(uint32_t *)(a1 + 996);
-  if ( v1 == 0 )
-  {
-    sub_B9EB40(a1);
-    v1 = *(uint32_t *)(a1 + 996);
-  }
-  v2 = *(uint32_t *)(a1 + 1076);
-  *(uint32_t *)(a1 + 932) += v2;
-  v3 = *(float *)v1;
-  *(uint32_t *)(v1 + 4) = *(uint32_t *)v1;
-  v4 = v3 - (float)v2;
-  *(float *)v1 = v4;
-  if ( v4 < 0.0 )
-  {
-    v5 = *(float *)(v1 + 12);
-    v4 = 0.0;
-    *(uint32_t *)v1 = 0;
-    if ( v5 == 0.0 )
-      goto LABEL_8;
-  }
-  else
-  {
-    v5 = *(float *)(v1 + 12);
-    if ( v5 == 0.0 )
-      goto LABEL_8;
-  }
-  *(float *)v1 = v4 + v5;
-  v6 = *(float *)(v1 + 16);
-  if ( v6 >= 0.0 != v5 >= 0.0 )
-  {
-    v20 = byte_20D2BE0 == 0;
-    *(uint32_t *)(v1 + 12) = 0;
-    *(uint32_t *)(v1 + 16) = 0;
-    if ( !v20 )
-      goto LABEL_9;
-LABEL_34:
-    if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2BE0) != 0 )
-    {
-      sub_A47850((int)(uintptr_t)(&unk_20D2C00));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2BE0);
-      __cxa_atexit((void (*)(void *))sub_A70B50, &unk_20D2C00, &unk_20D1280);
-    }
-    goto LABEL_9;
-  }
-  *(float *)(v1 + 16) = v6 - v5;
-LABEL_8:
-  if ( byte_20D2BE0 == 0 )
-    goto LABEL_34;
-LABEL_9:
-  v7 = nullptr;
-  v8 = true;
-  if ( byte_20D2C04 == 0 )
-    v7 = (uint8_t *)(&unk_20D2C00);
-  if ( v7[12] != 0 && sub_A48050((int)(uintptr_t)(v7)) != 1 && sub_A48050((int)(uintptr_t)(v7)) != 0 )
-  {
-    v8 = false;
-    if ( sub_A48050((int)(uintptr_t)(v7)) == 2 )
-      v8 = v7[26] != 0;
-  }
-  if ( **(float **)(a1 + 996) <= 0.0 && *(uint8_t *)(a1 + 1049) != 0 )
-  {
-    if ( byte_20D2450 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2450) != 0 )
-    {
-      sub_557B70((int)(uintptr_t)(&unk_20D2460));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2450);
-      __cxa_atexit((void (*)(void *))sub_550A70, &unk_20D2460, &unk_20D1280);
-    }
-    v18 = nullptr;
-    if ( byte_20D2464 == 0 )
-      v18 = (uint32_t *)(&unk_20D2460);
-    if ( v18[39] != 0 && v8 )
-    {
-      *(uint8_t *)(a1 + 923) = 1;
-      *(uint8_t *)(a1 + 922) = 0;
-    }
-  }
-LABEL_13:
-  if ( *(uint8_t *)(a1 + 937) == 0 )
-    goto LABEL_21;
-  v9 = *(uint32_t *)(a1 + 1000);
-  if ( v9 == 0 )
-  {
-    sub_B9EC30(a1);
-    v9 = *(uint32_t *)(a1 + 1000);
-  }
-  v10 = (float)*(int *)(a1 + 1076);
-  v11 = *(float *)v9;
-  *(uint32_t *)(v9 + 4) = *(uint32_t *)v9;
-  v12 = v11 - v10;
-  *(float *)v9 = v12;
-  if ( v12 < 0.0 )
-  {
-    v13 = *(float *)(v9 + 12);
-    v12 = 0.0;
-    *(uint32_t *)v9 = 0;
-    if ( v13 == 0.0 )
-      goto LABEL_20;
-  }
-  else
-  {
-    v13 = *(float *)(v9 + 12);
-    if ( v13 == 0.0 )
-      goto LABEL_20;
-  }
-  *(float *)v9 = v12 + v13;
-  v14 = *(float *)(v9 + 16);
-  if ( v14 >= 0.0 != v13 >= 0.0 )
-  {
-    *(uint32_t *)(v9 + 12) = 0;
-    *(uint32_t *)(v9 + 16) = 0;
-    if ( **(float **)(a1 + 1000) > 0.0 )
-      goto LABEL_21;
-    goto LABEL_47;
-  }
-  *(float *)(v9 + 16) = v14 - v13;
-LABEL_20:
-  if ( **(float **)(a1 + 1000) <= 0.0 )
-  {
-LABEL_47:
-    if ( *(uint8_t *)(a1 + 1049) != 0 )
-    {
-      if ( byte_20D2450 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2450) != 0 )
-      {
-        sub_557B70((int)(uintptr_t)(&unk_20D2460));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2450);
-        __cxa_atexit((void (*)(void *))sub_550A70, &unk_20D2460, &unk_20D1280);
-      }
-      v19 = nullptr;
-      if ( byte_20D2464 == 0 )
-        v19 = (uint32_t *)(&unk_20D2460);
-      if ( v19[39] != 0 )
-      {
-        *(uint8_t *)(a1 + 938) = 1;
-        *(uint8_t *)(a1 + 937) = 0;
-      }
-    }
-  }
-LABEL_21:
-  if ( *(uint8_t *)(a1 + 923) != 0
-    && byte_20C17F6 == 0
-    && (byte_20D186E != 0 || byte_20D186A != 0)
-    && *(uint8_t *)(a1 + 1049) != 0 )
-  {
-    sub_655F30();
-    if ( sub_63F5E0(v16) )
-    {
-      v17 = (int *)(uintptr_t)(sub_655F30());
-      if ( !sub_631070((int)(uintptr_t)(v17)) )
-      {
-        *(uint8_t *)(a1 + 923) = 0;
-        *(uint8_t *)(a1 + 937) = 1;
-      }
-    }
-  }
-  if ( *(uint8_t *)(a1 + 938) != 0
-    && byte_20C17F6 == 0
-    && (byte_20D186E != 0 || byte_20D186A != 0)
-    && *(uint8_t *)(a1 + 1049) != 0 )
-  {
-    sub_655F30();
-    if ( sub_63F5E0(v15) )
-    {
-      v21 = (int *)(uintptr_t)(sub_655F30());
-      if ( !sub_631070((int)(uintptr_t)(v21)) )
-        *(uint8_t *)(a1 + 938) = 0;
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_ba66e0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -41256,121 +35920,7 @@ bool sub_BA6E70(long double a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int sub_BA7DD0(long double a1, int a2)
 {
-  int *v2;
-  char v3; // di
-  int v4;
-  int result;
-  float v6; // xmm0_4
-  float v7; // xmm0_4
-  int v8;
-  uint32_t *EphemeralAllocation;
-  int v10;
-  int v11;
-  glf::TaskManager::Self *v12;
-  glf::task_detail::Self *v13;
-  float obj;
-  void *objb;
-  void *obja;
-  bool v17;
-
-  if ( (uint8_t)sub_62F450(1) == 0 )
-  {
-    if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-    {
-      sub_976230((int)(uintptr_t)(&dword_20D5240));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-      __cxa_atexit((void (*)(void *))sub_992DE0, &dword_20D5240, &unk_20D1280);
-    }
-    v2 = nullptr;
-    if ( byte_20D5248 == 0 )
-      v2 = (int *)(&dword_20D5240);
-    if ( !sub_9767E0((int)(uintptr_t)(v2)) )
-      goto LABEL_6;
-  }
-  if ( sub_62ED90() || (*(uint8_t *)unk_20D186C) != 0 || byte_20D186A != 0 || byte_20D186E != 0 )
-  {
-LABEL_6:
-    v17 = true;
-    v3 = 1;
-  }
-  else
-  {
-    v17 = (*(uint8_t *)unk_20D1869) != 0;
-    v3 = (*(uint8_t *)unk_20D1869) != 0;
-  }
-  v4 = sub_6645E0();
-  obj = (float)*(int *)(a2 + 1076) * 0.001f;
-  G4_VCALL<void>(v4, 32, obj, (int)(v3 == 0));
-  if ( *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 372) != 0 )
-  {
-    sub_6645E0();
-    v3 = v17 | !sub_665840();
-  }
-  if ( v3 != 0 )
-  {
-    sub_BA6E70(a1, a2, *(uint32_t *)(a2 + 1076));
-  }
-  else
-  {
-    v6 = (float)(1000.0 * *(float *)(sub_6645E0() + 16)) + 0.5;
-    if ( (int)v6 > 0 || *(uint8_t *)(a2 + 891) != 0 )
-      sub_BA6E70(a1, a2, (int)v6);
-  }
-  result = dword_20D90F0 + 540 * dword_20BAD70;
-  if ( *(uint8_t *)(result + 372) != 0 )
-  {
-    v7 = (float)*(int *)(a2 + 1076);
-    dword_20DDE00 = 0;
-    dword_20DDDF8 = LODWORD(v7);
-    LOBYTE(dword_20DDDFC) = v3;
-    v8 = (int)(uintptr_t)(glf::Task::opNew((glf::Task::Self *)&dword_24, LODWORD(obj)));
-    *(uint32_t *)v8 = ((uint32_t)(uintptr_t)&off_206E678);
-    *(uint32_t *)(v8 + 12) = 0;
-    *(uint8_t *)(v8 + 16) = 0;
-    *(uint32_t *)(v8 + 20) = 0;
-    *(uint8_t *)(v8 + 24) = 1;
-    *(uint32_t *)(v8 + 28) = 0;
-    *(uint32_t *)(v8 + 32) = 0;
-    EphemeralAllocation = (uint32_t *)glf::allocateEphemeralAllocation((glf::Self *)&byte_9[3], (unsigned int)(uintptr_t)(objb));
-    if ( EphemeralAllocation != nullptr )
-    {
-      *EphemeralAllocation = (uint32_t)(uintptr_t)(&off_206B140);
-      v10 = dword_20DDDFC;
-      EphemeralAllocation[1] = dword_20DDDF8;
-      EphemeralAllocation[2] = v10;
-    }
-    *(uint32_t *)(v8 + 28) = (uint32_t)(uintptr_t)(EphemeralAllocation);
-    *(uint32_t *)v8 = ((uint32_t)(uintptr_t)&off_206B158);
-    dword_20DDE00 = v8;
-    v11 = glf::task_detail::GrabGroup(v13);
-    v12 = (glf::TaskManager::Self *)dword_20DE3D0;
-    *(uint32_t *)(v8 + 32) = v11;
-    if ( v12 == nullptr )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20DE3E0, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(obja));
-      v12 = (glf::TaskManager::Self *)dword_20DE3D0;
-      if ( dword_20DE3D0 == 0 )
-      {
-        v12 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v12);
-        _mm_mfence();
-        dword_20DE3D0 = (int)(uintptr_t)(v12);
-      }
-      dword_20DE3E0 = 0;
-    }
-    if ( *((uint8_t *)v12 + 228) != 0 )
-    {
-      result = glf::Task::Start((glf::Task::Self *)v8);
-      if ( *(uint8_t *)(v8 + 24) != 0 )
-        return G4_VCALL<int>(v8, 4);
-    }
-    else
-    {
-      return (int)(uintptr_t)(glf::TaskManager::Push(v12, (glf::Task::Self *)v8, true));
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_ba7dd0)((uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -42797,27 +37347,7 @@ int * sub_BAF000(int *a1, int *a2, uint32_t *a3)
 // ----------------------------------------------------------------------------
 uint32_t * sub_BAF2D0(int a1, uint32_t *a2)
 {
-  uint32_t *result;
-  int v3;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  result = *(uint32_t **)(a1 + 44);
-  if ( result == *(uint32_t **)(a1 + 48) )
-    return (uint32_t *)g4_std::vector_vox_vs_VSEnvelopePoint_v_d724a6::M_insert_aux(
-                       a1 + 40,
-                       result,
-                       (int)(uintptr_t)(a2));
-  v3 = 0;
-  if ( result != nullptr )
-  {
-    *result = *a2;
-    result[1] = a2[1];
-    result[2] = a2[2];
-    v3 = *(uint32_t *)(a1 + 44);
-  }
-  *(uint32_t *)(a1 + 44) = v3 + 12;
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_baf2d0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -44334,25 +38864,7 @@ LABEL_210:
 // ----------------------------------------------------------------------------
 int sub_BB1600(long double a1, int a2)
 {
-  int result;
-  char v3;
-  vox::Mutex::Self *v4;
-
-  result = vox::VoxThread::GetCurThreadId(v4);
-  if ( *(uint8_t *)(a2 + 1060) == 0 )
-  {
-    vox::Mutex::Lock((vox::Mutex::Self *)(a2 + 1496));
-    v3 = sub_BAF350(a1, a2, a2 + 800, (int *)(a2 + 1064));
-    *(uint8_t *)(a2 + 1061) = v3;
-    if ( v3 != 0 && *(uint32_t *)(a2 + 1128) == 1 && *(uint8_t *)(a2 + 1445) != 0 && *(uint8_t *)(a2 + 1446) != 0 )
-      *(uint8_t *)(a2 + 1447) = 1;
-    vox::Mutex::Unlock((vox::Mutex::Self *)(a2 + 1496));
-    vox::Mutex::Lock((vox::Mutex::Self *)(a2 + 1496));
-    *(uint8_t *)(a2 + 1060) = 1;
-    vox::VoxThread::StopAsync(*(vox::VoxThread::Self **)(a2 + 1488));
-    return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a2 + 1496)));
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_bb1600)((uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -44361,176 +38873,7 @@ int sub_BB1600(long double a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_BB16D0(long double a1, char *a2, char *src, char *a4, uint32_t *a5, int a6)
 {
-  int v7;
-  int v8;
-  char *v9;
-  unsigned int v10;
-  char *v11;
-  int v12;
-  vox::VoxThread::Self *v13;
-  char *s;
-  char *sa;
-  char *sb;
-  char *sc;
-  char *sd;
-  int v19;
-  int v20;
-  char v21;
-  uint8_t v22;
-
-  vox::VoxThread::GetCurThreadId((vox::VoxThread::Self *)s);
-  vox::Mutex::Lock((vox::Mutex::Self *)(a2 + 1496));
-  v22 = 0;
-  if ( strlen(src) <= 0xFF )
-  {
-    strcpy(a2 + 800, src);
-    if ( strlen(a4) <= 0x1F )
-    {
-      strcpy(a2 + 1084, a4);
-      if ( a5 != nullptr )
-      {
-        *((uint32_t *)a2 + 1) = *a5;
-        *((uint32_t *)a2 + 2) = a5[1];
-        *((uint32_t *)a2 + 3) = a5[2];
-        *((uint32_t *)a2 + 4) = a5[3];
-        *((uint32_t *)a2 + 5) = a5[4];
-        *((uint32_t *)a2 + 6) = a5[5];
-        *((uint32_t *)a2 + 7) = a5[6];
-        *((uint32_t *)a2 + 8) = a5[7];
-        *((uint32_t *)a2 + 9) = a5[8];
-        *((uint32_t *)a2 + 10) = a5[9];
-        *((uint32_t *)a2 + 11) = a5[10];
-        *((uint32_t *)a2 + 12) = a5[11];
-        *((uint32_t *)a2 + 13) = a5[12];
-        *((uint32_t *)a2 + 14) = a5[13];
-        *((uint32_t *)a2 + 15) = a5[14];
-        *((uint32_t *)a2 + 16) = a5[15];
-        *((uint32_t *)a2 + 17) = a5[16];
-        *((uint32_t *)a2 + 18) = a5[17];
-        *((uint32_t *)a2 + 19) = a5[18];
-        *((uint32_t *)a2 + 20) = a5[19];
-        *((uint32_t *)a2 + 21) = a5[20];
-        *((uint32_t *)a2 + 22) = a5[21];
-        *((uint32_t *)a2 + 23) = a5[22];
-        *((uint32_t *)a2 + 24) = a5[23];
-        *((uint32_t *)a2 + 25) = a5[24];
-        *((uint32_t *)a2 + 26) = a5[25];
-        *((uint32_t *)a2 + 27) = a5[26];
-        *((uint32_t *)a2 + 28) = a5[27];
-      }
-      if ( vox::vs::VSBufferPool::GetInstance((vox::vs::VSBufferPool::Self *)sa) == 0 )
-        vox::vs::VSBufferPool::CreateInstance();
-      v7 = vox::MinibusDataGeneratorInterface::s_driverCallbackPeriod;
-      v19 = vox::MinibusDataGeneratorInterface::s_driverSampleRate;
-      *(double *)&qword_20DDE58 = (double)vox::MinibusDataGeneratorInterface::s_driverCallbackPeriod * 0.00006103515625;
-      vox::VoxThread::GetCurThreadId((vox::VoxThread::Self *)sb);
-      v8 = v19;
-      if ( (int32_t)dword_20C1A80 >= 0 )
-        v8 = dword_20C1A80;
-      if ( (int32_t)dword_20C1A70 >= 0 )
-        v7 = dword_20C1A70;
-      dword_20C1A80 = v8;
-      dword_20C1A70 = v7;
-      v9 = a2 + 280;
-      *((uint32_t *)a2 + 285) = (int)(float)((float)(int32_t)(vox::MinibusDataGeneratorInterface::s_driverSampleRate) * 0.003f);
-      *((uint32_t *)a2 + 69) = 0;
-      v10 = 512;
-      if ( ((unsigned int)(uintptr_t)(a2 + 280) & 1) != 0 )
-      {
-        a2[280] = 0;
-        v9 = a2 + 281;
-        LOWORD(v10) = 511;
-      }
-      if ( ((uint8_t)(uintptr_t)(v9) & 2) != 0 )
-      {
-        *(uint16_t *)v9 = 0;
-        v10 -= 2;
-        v9 += 2;
-      }
-      memset(v9, 0, 4 * (v10 >> 2));
-      v11 = &v9[4 * (v10 >> 2)];
-      if ( (v10 & 2) != 0 )
-      {
-        *(uint16_t *)v11 = 0;
-        v11 += 2;
-      }
-      if ( (v10 & 1) != 0 )
-        *v11 = 0;
-      *((uint32_t *)a2 + 198) = 0;
-      *((uint32_t *)a2 + 199) = 64;
-      *((uint32_t *)a2 + 37) = 0;
-      *((uint32_t *)a2 + 36) = 0;
-      *((uint32_t *)a2 + 35) = 0;
-      *((uint32_t *)a2 + 34) = 0;
-      *((uint32_t *)a2 + 47) = 0;
-      *((uint32_t *)a2 + 46) = 0;
-      *((uint32_t *)a2 + 45) = 0;
-      *((uint32_t *)a2 + 44) = 0;
-      *((uint32_t *)a2 + 57) = 0;
-      *((uint32_t *)a2 + 56) = 0;
-      *((uint32_t *)a2 + 55) = 0;
-      *((uint32_t *)a2 + 54) = 0;
-      *((uint32_t *)a2 + 67) = 0;
-      *((uint32_t *)a2 + 66) = 0;
-      *((uint32_t *)a2 + 65) = 0;
-      *((uint32_t *)a2 + 64) = 0;
-      if ( a6 == 0 )
-        goto LABEL_28;
-      v21 = *(uint8_t *)(a6 + 12);
-      *((uint32_t *)a2 + 373) = *(uint32_t *)(a6 + 8);
-      vox::VoxThread::GetCurThreadId((vox::VoxThread::Self *)sc);
-      v12 = dword_20DDE50;
-      if ( dword_20DDE50 != 0
-        || (v12 = VoxAllocInternal(
-                    0x64u,
-                    0,
-                    (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\..\\lib\\vox\\"
-                         "Plugins\\VehicleSounds\\vehicle_sounds.cpp"),
-                    (int)(uintptr_t)("GetInstance"),
-                    6042),
-            sub_B8E8D0(v12),
-            dword_20DDE50 = v12,
-            v12 != 0) )
-      {
-        v20 = *(uint32_t *)(a6 + 8);
-        vox::VoxThread::GetCurThreadId((vox::VoxThread::Self *)sd);
-        if ( v20 > 0 && *(uint32_t *)(v12 + 76) == 10 )
-          *(uint32_t *)(v12 + 76) = v20;
-      }
-      if ( v21 != 0 )
-      {
-        *((uint32_t *)a2 + 266) = *(uint32_t *)a6;
-        *((uint32_t *)a2 + 267) = *(uint32_t *)(a6 + 4);
-        *((uint32_t *)a2 + 268) = *(uint32_t *)(a6 + 8);
-        a2[1076] = *(uint8_t *)(a6 + 12);
-        v13 = (vox::VoxThread::Self *)VoxAllocInternal(
-                                  0x60u,
-                                  0,
-                                  (int)(uintptr_t)("F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\"
-                                       "..\\lib\\vox\\Plugins\\VehicleSounds\\vehicle_sounds.cpp"),
-                                  (int)(uintptr_t)("Init"),
-                                  3470);
-        vox::VoxThread::Construct(v13, (void (*)(void *, void *))sub_BB1BE0, a2, nullptr, "vox::VS::Update");
-        *((uint32_t *)a2 + 372) = (uint32_t)(uintptr_t)(v13);
-        v22 = 1;
-        if ( v13 == nullptr )
-        {
-          a2[1061] = 0;
-          a2[1060] = 1;
-          v22 = 0;
-        }
-      }
-      else
-      {
-LABEL_28:
-        v22 = sub_BAF350(a1, (int)(uintptr_t)(a2), (int)(uintptr_t)(a2 + 800), (int *)a6);
-        a2[1061] = v22;
-        a2[1060] = 1;
-      }
-    }
-  }
-  vox::Mutex::Unlock((vox::Mutex::Self *)(a2 + 1496));
-  return v22;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_bb16d0)((uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)src, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -44551,29 +38894,7 @@ int sub_BB1BA0(long double a1, char **a2, char *a3, char *a4, uint32_t *a5, int 
 // ----------------------------------------------------------------------------
 int sub_BB1BE0(long double a1, int a2)
 {
-  int result;
-  char v3;
-  vox::Mutex::Self *v4;
-  vox::VoxThread::Self *v5;
-  vox::VoxThread::Self *v6;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  vox::VoxThread::GetCurThreadId(v5);
-  result = vox::VoxThread::GetCurThreadId(v6);
-  if ( *(uint8_t *)(a2 + 1060) == 0 )
-  {
-    vox::Mutex::Lock((vox::Mutex::Self *)(a2 + 1496));
-    v3 = sub_BAF350(a1, a2, a2 + 800, (int *)(a2 + 1064));
-    *(uint8_t *)(a2 + 1061) = v3;
-    if ( v3 != 0 && *(uint32_t *)(a2 + 1128) == 1 && *(uint8_t *)(a2 + 1445) != 0 && *(uint8_t *)(a2 + 1446) != 0 )
-      *(uint8_t *)(a2 + 1447) = 1;
-    vox::Mutex::Unlock((vox::Mutex::Self *)(a2 + 1496));
-    vox::Mutex::Lock((vox::Mutex::Self *)(a2 + 1496));
-    *(uint8_t *)(a2 + 1060) = 1;
-    vox::VoxThread::StopAsync(*(vox::VoxThread::Self **)(a2 + 1488));
-    return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a2 + 1496)));
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_bb1be0)((uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -44931,1429 +39252,7 @@ void sub_BB1E70(uint32_t *a1, int a2, char *a3)
 // ----------------------------------------------------------------------------
 void sub_BB21C0(int a1)
 {
-  char *v1;
-  char *v2;
-  int v3;
-  int *v4;
-  unsigned int v5;
-  int v6;
-  int v7;
-  char *v8;
-  int v9;
-  char *v10;
-  char *v11;
-  int *v12;
-  int v13;
-  int v14;
-  char *v15;
-  int v16;
-  char *v17;
-  char *v18;
-  char *v19;
-  char *v20;
-  int *v21;
-  int v22;
-  int v23;
-  char *v24;
-  int v25;
-  char *v26;
-  char *v27;
-  char *v28;
-  char *v29;
-  char *v30;
-  char *v31;
-  char *v32;
-  char *v33;
-  char *v34;
-  char *v35;
-  char *v36;
-  int *v37;
-  int v38;
-  int v39;
-  char *v40;
-  int v41;
-  char *v42;
-  char *v43;
-  char *v44;
-  char *v45;
-  char *v46;
-  char *v47;
-  char *v48;
-  char *v49;
-  char *v50;
-  char *v51;
-  char *v52;
-  char *v53;
-  char *v54;
-  char *v55;
-  char *v56;
-  char *v57;
-  int *v58;
-  int v59;
-  int v60;
-  char *v61;
-  int v62;
-  char *v63;
-  char *v64;
-  char *v65;
-  int *v66;
-  int v67;
-  int v68;
-  char *v69;
-  int v70;
-  char *v71;
-  char *v72;
-  char *v73;
-  char *v74;
-  char *v75;
-  char *v76;
-  int *v77;
-  int v78;
-  int v79;
-  char *v80;
-  int v81;
-  char *v82;
-  typedef char *_g4_t_v83;
-  typedef char *_g4_t_v84;
-  typedef char *_g4_t_v85;
-  typedef char *_g4_t_v86;
-  typedef char *_g4_t_v87;
-  typedef char *_g4_t_v88;
-  typedef int _g4_t_v89;
-  typedef char *_g4_t_v90;
-  typedef int _g4_t_v91;
-  typedef char *_g4_t_v92;
-  typedef int _g4_t_v93;
-  typedef char *_g4_t_v94;
-  typedef int _g4_t_v95;
-  typedef char *_g4_t_v96;
-  typedef int _g4_t_v97;
-  typedef char *_g4_t_v98;
-  typedef int _g4_t_v99;
-  typedef char *_g4_t_v100;
-  typedef int _g4_t_v101;
-  typedef char *_g4_t_v102;
-  typedef char *_g4_t_v103;
-  typedef int _g4_t_v104;
-  typedef int _g4_t_v105;
-  typedef int _g4_t_v106;
-  typedef int _g4_t_v107;
-  typedef int _g4_t_v108;
-  typedef int _g4_t_v109;
-  typedef int _g4_t_v110;
-  typedef int *_g4_t_v111;
-  typedef char *_g4_t_v112;
-  typedef char *_g4_t_v113;
-  typedef char *_g4_t_v114;
-  typedef char *_g4_t_v115;
-  typedef char *_g4_t_v116;
-  typedef char *_g4_t_v117;
-  typedef char *_g4_t_v118;
-  typedef char *_g4_t_v119;
-  typedef char *_g4_t_v120;
-  typedef char *_g4_t_v121;
-  typedef char *_g4_t_v122;
-  typedef char *_g4_t_v123;
-  typedef char *_g4_t_v124;
-  typedef char *_g4_t_v125;
-  typedef char *_g4_t_v126;
-  typedef char *_g4_t_v127;
-  typedef char *_g4_t_v128;
-  typedef char *_g4_t_v129;
-  typedef char *_g4_t_v130;
-  typedef int _g4_t_v131;
-  typedef int _g4_t_v132;
-  typedef int _g4_t_v133;
-  typedef int _g4_t_v134;
-  typedef int _g4_t_v135;
-  typedef int _g4_t_v136;
-  typedef int _g4_t_v137;
-  typedef int _g4_t_v138;
-  typedef uint8_t _g4_t_v139[7];
-  typedef int _g4_t_v140;
-  typedef int _g4_t_v141;
-  typedef int _g4_t_v142;
-  typedef int _g4_t_v143;
-  typedef int _g4_t_v144;
-  typedef int _g4_t_v145;
-  typedef int _g4_t_v146;
-  typedef int _g4_t_v147;
-  typedef int _g4_t_v148;
-  typedef int _g4_t_v149;
-  typedef int _g4_t_v150;
-  typedef int _g4_t_v151;
-  typedef int _g4_t_v152;
-  typedef int _g4_t_v153;
-  typedef int _g4_t_v154;
-  typedef int _g4_t_v155;
-  typedef int _g4_t_v156;
-  typedef int _g4_t_v157;
-  typedef int _g4_t_v158;
-  typedef int _g4_t_v159;
-  typedef int _g4_t_v160;
-  typedef int _g4_t_v161;
-  typedef int _g4_t_v162;
-  typedef int _g4_t_v163;
-  typedef int _g4_t_v164;
-  typedef int _g4_t_v165;
-  typedef int _g4_t_v166;
-  typedef int _g4_t_v167;
-  typedef int _g4_t_v168;
-  typedef int _g4_t_v169;
-  typedef int _g4_t_v170;
-  typedef int _g4_t_v171;
-  typedef char *_g4_t_v172;
-  typedef char *_g4_t_v173;
-  typedef char *_g4_t_v174;
-  enum : size_t {
-    _g4_s0 = 320u,
-    _g4_s1 = (4u + sizeof(_g4_t_v83)) > _g4_s0 ? (4u + sizeof(_g4_t_v83)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v84)) > _g4_s1 ? (4u + sizeof(_g4_t_v84)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v85)) > _g4_s2 ? (4u + sizeof(_g4_t_v85)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v86)) > _g4_s3 ? (4u + sizeof(_g4_t_v86)) : _g4_s3,
-    _g4_s5 = (4u + sizeof(_g4_t_v87)) > _g4_s4 ? (4u + sizeof(_g4_t_v87)) : _g4_s4,
-    _g4_s6 = (4u + sizeof(_g4_t_v88)) > _g4_s5 ? (4u + sizeof(_g4_t_v88)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v89)) > _g4_s6 ? (32u + sizeof(_g4_t_v89)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v90)) > _g4_s7 ? (32u + sizeof(_g4_t_v90)) : _g4_s7,
-    _g4_s9 = (32u + sizeof(_g4_t_v91)) > _g4_s8 ? (32u + sizeof(_g4_t_v91)) : _g4_s8,
-    _g4_s10 = (32u + sizeof(_g4_t_v92)) > _g4_s9 ? (32u + sizeof(_g4_t_v92)) : _g4_s9,
-    _g4_s11 = (32u + sizeof(_g4_t_v93)) > _g4_s10 ? (32u + sizeof(_g4_t_v93)) : _g4_s10,
-    _g4_s12 = (32u + sizeof(_g4_t_v94)) > _g4_s11 ? (32u + sizeof(_g4_t_v94)) : _g4_s11,
-    _g4_s13 = (32u + sizeof(_g4_t_v95)) > _g4_s12 ? (32u + sizeof(_g4_t_v95)) : _g4_s12,
-    _g4_s14 = (32u + sizeof(_g4_t_v96)) > _g4_s13 ? (32u + sizeof(_g4_t_v96)) : _g4_s13,
-    _g4_s15 = (32u + sizeof(_g4_t_v97)) > _g4_s14 ? (32u + sizeof(_g4_t_v97)) : _g4_s14,
-    _g4_s16 = (32u + sizeof(_g4_t_v98)) > _g4_s15 ? (32u + sizeof(_g4_t_v98)) : _g4_s15,
-    _g4_s17 = (32u + sizeof(_g4_t_v99)) > _g4_s16 ? (32u + sizeof(_g4_t_v99)) : _g4_s16,
-    _g4_s18 = (32u + sizeof(_g4_t_v100)) > _g4_s17 ? (32u + sizeof(_g4_t_v100)) : _g4_s17,
-    _g4_s19 = (32u + sizeof(_g4_t_v101)) > _g4_s18 ? (32u + sizeof(_g4_t_v101)) : _g4_s18,
-    _g4_s20 = (32u + sizeof(_g4_t_v102)) > _g4_s19 ? (32u + sizeof(_g4_t_v102)) : _g4_s19,
-    _g4_s21 = (32u + sizeof(_g4_t_v103)) > _g4_s20 ? (32u + sizeof(_g4_t_v103)) : _g4_s20,
-    _g4_s22 = (36u + sizeof(_g4_t_v104)) > _g4_s21 ? (36u + sizeof(_g4_t_v104)) : _g4_s21,
-    _g4_s23 = (36u + sizeof(_g4_t_v105)) > _g4_s22 ? (36u + sizeof(_g4_t_v105)) : _g4_s22,
-    _g4_s24 = (36u + sizeof(_g4_t_v106)) > _g4_s23 ? (36u + sizeof(_g4_t_v106)) : _g4_s23,
-    _g4_s25 = (36u + sizeof(_g4_t_v107)) > _g4_s24 ? (36u + sizeof(_g4_t_v107)) : _g4_s24,
-    _g4_s26 = (36u + sizeof(_g4_t_v108)) > _g4_s25 ? (36u + sizeof(_g4_t_v108)) : _g4_s25,
-    _g4_s27 = (36u + sizeof(_g4_t_v109)) > _g4_s26 ? (36u + sizeof(_g4_t_v109)) : _g4_s26,
-    _g4_s28 = (36u + sizeof(_g4_t_v110)) > _g4_s27 ? (36u + sizeof(_g4_t_v110)) : _g4_s27,
-    _g4_s29 = (40u + sizeof(_g4_t_v111)) > _g4_s28 ? (40u + sizeof(_g4_t_v111)) : _g4_s28,
-    _g4_s30 = (44u + sizeof(_g4_t_v112)) > _g4_s29 ? (44u + sizeof(_g4_t_v112)) : _g4_s29,
-    _g4_s31 = (44u + sizeof(_g4_t_v113)) > _g4_s30 ? (44u + sizeof(_g4_t_v113)) : _g4_s30,
-    _g4_s32 = (44u + sizeof(_g4_t_v114)) > _g4_s31 ? (44u + sizeof(_g4_t_v114)) : _g4_s31,
-    _g4_s33 = (44u + sizeof(_g4_t_v115)) > _g4_s32 ? (44u + sizeof(_g4_t_v115)) : _g4_s32,
-    _g4_s34 = (44u + sizeof(_g4_t_v116)) > _g4_s33 ? (44u + sizeof(_g4_t_v116)) : _g4_s33,
-    _g4_s35 = (44u + sizeof(_g4_t_v117)) > _g4_s34 ? (44u + sizeof(_g4_t_v117)) : _g4_s34,
-    _g4_s36 = (48u + sizeof(_g4_t_v118)) > _g4_s35 ? (48u + sizeof(_g4_t_v118)) : _g4_s35,
-    _g4_s37 = (48u + sizeof(_g4_t_v119)) > _g4_s36 ? (48u + sizeof(_g4_t_v119)) : _g4_s36,
-    _g4_s38 = (48u + sizeof(_g4_t_v120)) > _g4_s37 ? (48u + sizeof(_g4_t_v120)) : _g4_s37,
-    _g4_s39 = (48u + sizeof(_g4_t_v121)) > _g4_s38 ? (48u + sizeof(_g4_t_v121)) : _g4_s38,
-    _g4_s40 = (48u + sizeof(_g4_t_v122)) > _g4_s39 ? (48u + sizeof(_g4_t_v122)) : _g4_s39,
-    _g4_s41 = (48u + sizeof(_g4_t_v123)) > _g4_s40 ? (48u + sizeof(_g4_t_v123)) : _g4_s40,
-    _g4_s42 = (48u + sizeof(_g4_t_v124)) > _g4_s41 ? (48u + sizeof(_g4_t_v124)) : _g4_s41,
-    _g4_s43 = (48u + sizeof(_g4_t_v125)) > _g4_s42 ? (48u + sizeof(_g4_t_v125)) : _g4_s42,
-    _g4_s44 = (48u + sizeof(_g4_t_v126)) > _g4_s43 ? (48u + sizeof(_g4_t_v126)) : _g4_s43,
-    _g4_s45 = (48u + sizeof(_g4_t_v127)) > _g4_s44 ? (48u + sizeof(_g4_t_v127)) : _g4_s44,
-    _g4_s46 = (48u + sizeof(_g4_t_v128)) > _g4_s45 ? (48u + sizeof(_g4_t_v128)) : _g4_s45,
-    _g4_s47 = (48u + sizeof(_g4_t_v129)) > _g4_s46 ? (48u + sizeof(_g4_t_v129)) : _g4_s46,
-    _g4_s48 = (48u + sizeof(_g4_t_v130)) > _g4_s47 ? (48u + sizeof(_g4_t_v130)) : _g4_s47,
-    _g4_s49 = (63u + sizeof(_g4_t_v131)) > _g4_s48 ? (63u + sizeof(_g4_t_v131)) : _g4_s48,
-    _g4_s50 = (64u + sizeof(_g4_t_v132)) > _g4_s49 ? (64u + sizeof(_g4_t_v132)) : _g4_s49,
-    _g4_s51 = (68u + sizeof(_g4_t_v133)) > _g4_s50 ? (68u + sizeof(_g4_t_v133)) : _g4_s50,
-    _g4_s52 = (72u + sizeof(_g4_t_v134)) > _g4_s51 ? (72u + sizeof(_g4_t_v134)) : _g4_s51,
-    _g4_s53 = (76u + sizeof(_g4_t_v135)) > _g4_s52 ? (76u + sizeof(_g4_t_v135)) : _g4_s52,
-    _g4_s54 = (80u + sizeof(_g4_t_v136)) > _g4_s53 ? (80u + sizeof(_g4_t_v136)) : _g4_s53,
-    _g4_s55 = (84u + sizeof(_g4_t_v137)) > _g4_s54 ? (84u + sizeof(_g4_t_v137)) : _g4_s54,
-    _g4_s56 = (88u + sizeof(_g4_t_v138)) > _g4_s55 ? (88u + sizeof(_g4_t_v138)) : _g4_s55,
-    _g4_s57 = (92u + sizeof(_g4_t_v139)) > _g4_s56 ? (92u + sizeof(_g4_t_v139)) : _g4_s56,
-    _g4_s58 = (100u + sizeof(_g4_t_v140)) > _g4_s57 ? (100u + sizeof(_g4_t_v140)) : _g4_s57,
-    _g4_s59 = (104u + sizeof(_g4_t_v141)) > _g4_s58 ? (104u + sizeof(_g4_t_v141)) : _g4_s58,
-    _g4_s60 = (108u + sizeof(_g4_t_v142)) > _g4_s59 ? (108u + sizeof(_g4_t_v142)) : _g4_s59,
-    _g4_s61 = (112u + sizeof(_g4_t_v143)) > _g4_s60 ? (112u + sizeof(_g4_t_v143)) : _g4_s60,
-    _g4_s62 = (116u + sizeof(_g4_t_v144)) > _g4_s61 ? (116u + sizeof(_g4_t_v144)) : _g4_s61,
-    _g4_s63 = (120u + sizeof(_g4_t_v145)) > _g4_s62 ? (120u + sizeof(_g4_t_v145)) : _g4_s62,
-    _g4_s64 = (124u + sizeof(_g4_t_v146)) > _g4_s63 ? (124u + sizeof(_g4_t_v146)) : _g4_s63,
-    _g4_s65 = (128u + sizeof(_g4_t_v147)) > _g4_s64 ? (128u + sizeof(_g4_t_v147)) : _g4_s64,
-    _g4_s66 = (132u + sizeof(_g4_t_v148)) > _g4_s65 ? (132u + sizeof(_g4_t_v148)) : _g4_s65,
-    _g4_s67 = (136u + sizeof(_g4_t_v149)) > _g4_s66 ? (136u + sizeof(_g4_t_v149)) : _g4_s66,
-    _g4_s68 = (140u + sizeof(_g4_t_v150)) > _g4_s67 ? (140u + sizeof(_g4_t_v150)) : _g4_s67,
-    _g4_s69 = (144u + sizeof(_g4_t_v151)) > _g4_s68 ? (144u + sizeof(_g4_t_v151)) : _g4_s68,
-    _g4_s70 = (148u + sizeof(_g4_t_v152)) > _g4_s69 ? (148u + sizeof(_g4_t_v152)) : _g4_s69,
-    _g4_s71 = (152u + sizeof(_g4_t_v153)) > _g4_s70 ? (152u + sizeof(_g4_t_v153)) : _g4_s70,
-    _g4_s72 = (156u + sizeof(_g4_t_v154)) > _g4_s71 ? (156u + sizeof(_g4_t_v154)) : _g4_s71,
-    _g4_s73 = (160u + sizeof(_g4_t_v155)) > _g4_s72 ? (160u + sizeof(_g4_t_v155)) : _g4_s72,
-    _g4_s74 = (164u + sizeof(_g4_t_v156)) > _g4_s73 ? (164u + sizeof(_g4_t_v156)) : _g4_s73,
-    _g4_s75 = (168u + sizeof(_g4_t_v157)) > _g4_s74 ? (168u + sizeof(_g4_t_v157)) : _g4_s74,
-    _g4_s76 = (172u + sizeof(_g4_t_v158)) > _g4_s75 ? (172u + sizeof(_g4_t_v158)) : _g4_s75,
-    _g4_s77 = (176u + sizeof(_g4_t_v159)) > _g4_s76 ? (176u + sizeof(_g4_t_v159)) : _g4_s76,
-    _g4_s78 = (180u + sizeof(_g4_t_v160)) > _g4_s77 ? (180u + sizeof(_g4_t_v160)) : _g4_s77,
-    _g4_s79 = (184u + sizeof(_g4_t_v161)) > _g4_s78 ? (184u + sizeof(_g4_t_v161)) : _g4_s78,
-    _g4_s80 = (188u + sizeof(_g4_t_v162)) > _g4_s79 ? (188u + sizeof(_g4_t_v162)) : _g4_s79,
-    _g4_s81 = (192u + sizeof(_g4_t_v163)) > _g4_s80 ? (192u + sizeof(_g4_t_v163)) : _g4_s80,
-    _g4_s82 = (196u + sizeof(_g4_t_v164)) > _g4_s81 ? (196u + sizeof(_g4_t_v164)) : _g4_s81,
-    _g4_s83 = (200u + sizeof(_g4_t_v165)) > _g4_s82 ? (200u + sizeof(_g4_t_v165)) : _g4_s82,
-    _g4_s84 = (204u + sizeof(_g4_t_v166)) > _g4_s83 ? (204u + sizeof(_g4_t_v166)) : _g4_s83,
-    _g4_s85 = (208u + sizeof(_g4_t_v167)) > _g4_s84 ? (208u + sizeof(_g4_t_v167)) : _g4_s84,
-    _g4_s86 = (212u + sizeof(_g4_t_v168)) > _g4_s85 ? (212u + sizeof(_g4_t_v168)) : _g4_s85,
-    _g4_s87 = (216u + sizeof(_g4_t_v169)) > _g4_s86 ? (216u + sizeof(_g4_t_v169)) : _g4_s86,
-    _g4_s88 = (220u + sizeof(_g4_t_v170)) > _g4_s87 ? (220u + sizeof(_g4_t_v170)) : _g4_s87,
-    _g4_s89 = (224u + sizeof(_g4_t_v171)) > _g4_s88 ? (224u + sizeof(_g4_t_v171)) : _g4_s88,
-    _g4_s90 = (228u + sizeof(_g4_t_v172)) > _g4_s89 ? (228u + sizeof(_g4_t_v172)) : _g4_s89,
-    _g4_s91 = (232u + sizeof(_g4_t_v173)) > _g4_s90 ? (232u + sizeof(_g4_t_v173)) : _g4_s90,
-    _g4_s92 = (236u + sizeof(_g4_t_v174)) > _g4_s91 ? (236u + sizeof(_g4_t_v174)) : _g4_s91
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s92];
-  _g4_t_v83 &v83 = *reinterpret_cast<_g4_t_v83 *>(_g4_sf + 4u);
-  _g4_t_v84 &v84 = *reinterpret_cast<_g4_t_v84 *>(_g4_sf + 4u);
-  _g4_t_v85 &v85 = *reinterpret_cast<_g4_t_v85 *>(_g4_sf + 4u);
-  _g4_t_v86 &v86 = *reinterpret_cast<_g4_t_v86 *>(_g4_sf + 4u);
-  _g4_t_v87 &v87 = *reinterpret_cast<_g4_t_v87 *>(_g4_sf + 4u);
-  _g4_t_v88 &v88 = *reinterpret_cast<_g4_t_v88 *>(_g4_sf + 4u);
-  _g4_t_v89 &v89 = *reinterpret_cast<_g4_t_v89 *>(_g4_sf + 32u);
-  _g4_t_v90 &v90 = *reinterpret_cast<_g4_t_v90 *>(_g4_sf + 32u);
-  _g4_t_v91 &v91 = *reinterpret_cast<_g4_t_v91 *>(_g4_sf + 32u);
-  _g4_t_v92 &v92 = *reinterpret_cast<_g4_t_v92 *>(_g4_sf + 32u);
-  _g4_t_v93 &v93 = *reinterpret_cast<_g4_t_v93 *>(_g4_sf + 32u);
-  _g4_t_v94 &v94 = *reinterpret_cast<_g4_t_v94 *>(_g4_sf + 32u);
-  _g4_t_v95 &v95 = *reinterpret_cast<_g4_t_v95 *>(_g4_sf + 32u);
-  _g4_t_v96 &v96 = *reinterpret_cast<_g4_t_v96 *>(_g4_sf + 32u);
-  _g4_t_v97 &v97 = *reinterpret_cast<_g4_t_v97 *>(_g4_sf + 32u);
-  _g4_t_v98 &v98 = *reinterpret_cast<_g4_t_v98 *>(_g4_sf + 32u);
-  _g4_t_v99 &v99 = *reinterpret_cast<_g4_t_v99 *>(_g4_sf + 32u);
-  _g4_t_v100 &v100 = *reinterpret_cast<_g4_t_v100 *>(_g4_sf + 32u);
-  _g4_t_v101 &v101 = *reinterpret_cast<_g4_t_v101 *>(_g4_sf + 32u);
-  _g4_t_v102 &v102 = *reinterpret_cast<_g4_t_v102 *>(_g4_sf + 32u);
-  _g4_t_v103 &v103 = *reinterpret_cast<_g4_t_v103 *>(_g4_sf + 32u);
-  _g4_t_v104 &v104 = *reinterpret_cast<_g4_t_v104 *>(_g4_sf + 36u);
-  _g4_t_v105 &v105 = *reinterpret_cast<_g4_t_v105 *>(_g4_sf + 36u);
-  _g4_t_v106 &v106 = *reinterpret_cast<_g4_t_v106 *>(_g4_sf + 36u);
-  _g4_t_v107 &v107 = *reinterpret_cast<_g4_t_v107 *>(_g4_sf + 36u);
-  _g4_t_v108 &v108 = *reinterpret_cast<_g4_t_v108 *>(_g4_sf + 36u);
-  _g4_t_v109 &v109 = *reinterpret_cast<_g4_t_v109 *>(_g4_sf + 36u);
-  _g4_t_v110 &v110 = *reinterpret_cast<_g4_t_v110 *>(_g4_sf + 36u);
-  _g4_t_v111 &v111 = *reinterpret_cast<_g4_t_v111 *>(_g4_sf + 40u);
-  _g4_t_v112 &v112 = *reinterpret_cast<_g4_t_v112 *>(_g4_sf + 44u);
-  _g4_t_v113 &v113 = *reinterpret_cast<_g4_t_v113 *>(_g4_sf + 44u);
-  _g4_t_v114 &v114 = *reinterpret_cast<_g4_t_v114 *>(_g4_sf + 44u);
-  _g4_t_v115 &v115 = *reinterpret_cast<_g4_t_v115 *>(_g4_sf + 44u);
-  _g4_t_v116 &v116 = *reinterpret_cast<_g4_t_v116 *>(_g4_sf + 44u);
-  _g4_t_v117 &v117 = *reinterpret_cast<_g4_t_v117 *>(_g4_sf + 44u);
-  _g4_t_v118 &v118 = *reinterpret_cast<_g4_t_v118 *>(_g4_sf + 48u);
-  _g4_t_v119 &v119 = *reinterpret_cast<_g4_t_v119 *>(_g4_sf + 48u);
-  _g4_t_v120 &v120 = *reinterpret_cast<_g4_t_v120 *>(_g4_sf + 48u);
-  _g4_t_v121 &v121 = *reinterpret_cast<_g4_t_v121 *>(_g4_sf + 48u);
-  _g4_t_v122 &v122 = *reinterpret_cast<_g4_t_v122 *>(_g4_sf + 48u);
-  _g4_t_v123 &v123 = *reinterpret_cast<_g4_t_v123 *>(_g4_sf + 48u);
-  _g4_t_v124 &v124 = *reinterpret_cast<_g4_t_v124 *>(_g4_sf + 48u);
-  _g4_t_v125 &v125 = *reinterpret_cast<_g4_t_v125 *>(_g4_sf + 48u);
-  _g4_t_v126 &v126 = *reinterpret_cast<_g4_t_v126 *>(_g4_sf + 48u);
-  _g4_t_v127 &v127 = *reinterpret_cast<_g4_t_v127 *>(_g4_sf + 48u);
-  _g4_t_v128 &v128 = *reinterpret_cast<_g4_t_v128 *>(_g4_sf + 48u);
-  _g4_t_v129 &v129 = *reinterpret_cast<_g4_t_v129 *>(_g4_sf + 48u);
-  _g4_t_v130 &v130 = *reinterpret_cast<_g4_t_v130 *>(_g4_sf + 48u);
-  _g4_t_v131 &v131 = *reinterpret_cast<_g4_t_v131 *>(_g4_sf + 63u);
-  _g4_t_v132 &v132 = *reinterpret_cast<_g4_t_v132 *>(_g4_sf + 64u);
-  _g4_t_v133 &v133 = *reinterpret_cast<_g4_t_v133 *>(_g4_sf + 68u);
-  _g4_t_v134 &v134 = *reinterpret_cast<_g4_t_v134 *>(_g4_sf + 72u);
-  _g4_t_v135 &v135 = *reinterpret_cast<_g4_t_v135 *>(_g4_sf + 76u);
-  _g4_t_v136 &v136 = *reinterpret_cast<_g4_t_v136 *>(_g4_sf + 80u);
-  _g4_t_v137 &v137 = *reinterpret_cast<_g4_t_v137 *>(_g4_sf + 84u);
-  _g4_t_v138 &v138 = *reinterpret_cast<_g4_t_v138 *>(_g4_sf + 88u);
-  _g4_t_v139 &v139 = *reinterpret_cast<_g4_t_v139 *>(_g4_sf + 92u);
-  _g4_t_v140 &v140 = *reinterpret_cast<_g4_t_v140 *>(_g4_sf + 100u);
-  _g4_t_v141 &v141 = *reinterpret_cast<_g4_t_v141 *>(_g4_sf + 104u);
-  _g4_t_v142 &v142 = *reinterpret_cast<_g4_t_v142 *>(_g4_sf + 108u);
-  _g4_t_v143 &v143 = *reinterpret_cast<_g4_t_v143 *>(_g4_sf + 112u);
-  _g4_t_v144 &v144 = *reinterpret_cast<_g4_t_v144 *>(_g4_sf + 116u);
-  _g4_t_v145 &v145 = *reinterpret_cast<_g4_t_v145 *>(_g4_sf + 120u);
-  _g4_t_v146 &v146 = *reinterpret_cast<_g4_t_v146 *>(_g4_sf + 124u);
-  _g4_t_v147 &v147 = *reinterpret_cast<_g4_t_v147 *>(_g4_sf + 128u);
-  _g4_t_v148 &v148 = *reinterpret_cast<_g4_t_v148 *>(_g4_sf + 132u);
-  _g4_t_v149 &v149 = *reinterpret_cast<_g4_t_v149 *>(_g4_sf + 136u);
-  _g4_t_v150 &v150 = *reinterpret_cast<_g4_t_v150 *>(_g4_sf + 140u);
-  _g4_t_v151 &v151 = *reinterpret_cast<_g4_t_v151 *>(_g4_sf + 144u);
-  _g4_t_v152 &v152 = *reinterpret_cast<_g4_t_v152 *>(_g4_sf + 148u);
-  _g4_t_v153 &v153 = *reinterpret_cast<_g4_t_v153 *>(_g4_sf + 152u);
-  _g4_t_v154 &v154 = *reinterpret_cast<_g4_t_v154 *>(_g4_sf + 156u);
-  _g4_t_v155 &v155 = *reinterpret_cast<_g4_t_v155 *>(_g4_sf + 160u);
-  _g4_t_v156 &v156 = *reinterpret_cast<_g4_t_v156 *>(_g4_sf + 164u);
-  _g4_t_v157 &v157 = *reinterpret_cast<_g4_t_v157 *>(_g4_sf + 168u);
-  _g4_t_v158 &v158 = *reinterpret_cast<_g4_t_v158 *>(_g4_sf + 172u);
-  _g4_t_v159 &v159 = *reinterpret_cast<_g4_t_v159 *>(_g4_sf + 176u);
-  _g4_t_v160 &v160 = *reinterpret_cast<_g4_t_v160 *>(_g4_sf + 180u);
-  _g4_t_v161 &v161 = *reinterpret_cast<_g4_t_v161 *>(_g4_sf + 184u);
-  _g4_t_v162 &v162 = *reinterpret_cast<_g4_t_v162 *>(_g4_sf + 188u);
-  _g4_t_v163 &v163 = *reinterpret_cast<_g4_t_v163 *>(_g4_sf + 192u);
-  _g4_t_v164 &v164 = *reinterpret_cast<_g4_t_v164 *>(_g4_sf + 196u);
-  _g4_t_v165 &v165 = *reinterpret_cast<_g4_t_v165 *>(_g4_sf + 200u);
-  _g4_t_v166 &v166 = *reinterpret_cast<_g4_t_v166 *>(_g4_sf + 204u);
-  _g4_t_v167 &v167 = *reinterpret_cast<_g4_t_v167 *>(_g4_sf + 208u);
-  _g4_t_v168 &v168 = *reinterpret_cast<_g4_t_v168 *>(_g4_sf + 212u);
-  _g4_t_v169 &v169 = *reinterpret_cast<_g4_t_v169 *>(_g4_sf + 216u);
-  _g4_t_v170 &v170 = *reinterpret_cast<_g4_t_v170 *>(_g4_sf + 220u);
-  _g4_t_v171 &v171 = *reinterpret_cast<_g4_t_v171 *>(_g4_sf + 224u);
-  _g4_t_v172 &v172 = *reinterpret_cast<_g4_t_v172 *>(_g4_sf + 228u);
-  _g4_t_v173 &v173 = *reinterpret_cast<_g4_t_v173 *>(_g4_sf + 232u);
-  _g4_t_v174 &v174 = *reinterpret_cast<_g4_t_v174 *>(_g4_sf + 236u);
-
-  v172 = nullptr;
-  v174 = nullptr;
-  v173 = nullptr;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v139[4]), "nexus 10", (int)(uintptr_t)(&v131));
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v139[4]));
-  }
-  else
-  {
-    v1 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v139[4]);
-      v1 = v173;
-    }
-    v173 = v1 + 4;
-  }
-  g4_std::string::Destroy(&v139[4]);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v140), "Nexus_10", (int)(uintptr_t)(&v132));
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v140));
-  }
-  else
-  {
-    v2 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v140);
-      v2 = v173;
-    }
-    v173 = v2 + 4;
-  }
-  g4_std::string::Destroy(&v140);
-  v4 = *(int **)(a1 + 76);
-  v111 = (int *)(a1 + 72);
-  if ( v4 == *(int **)(a1 + 80) )
-  {
-    sub_BA4BE0(v111, (std::vector<std::string> *)v4, v3, (std::vector<std::string> *)&v172);
-    v112 = v172;
-  }
-  else
-  {
-    if ( v4 != nullptr )
-    {
-      v5 = (v173 - v172) >> 2;
-      *v4 = 0;
-      v4[1] = 0;
-      v4[2] = 0;
-      if ( v5 != 0 )
-      {
-        if ( v5 > 0x3FFFFFFF )
-          goto LABEL_295;
-        v89 = 4 * v5;
-        v6 = opNew(4 * v5);
-        v7 = v89;
-      }
-      else
-      {
-        v7 = 0;
-        v6 = 0;
-      }
-      *v4 = v6;
-      v4[1] = v6;
-      v4[2] = v6 + v7;
-      v118 = v173;
-      v8 = v172;
-      v112 = v172;
-      if ( v173 != v172 )
-      {
-        do
-        {
-          if ( v6 != 0 )
-          {
-            v104 = v6;
-            v90 = v8;
-            g4_std::string::construct_copy(v6, v8);
-            v8 = v90;
-            v6 = v104;
-          }
-          v6 += 4;
-          v8 += 4;
-        }
-        while ( v118 != v8 );
-        v112 = v172;
-      }
-      v4[1] = v6;
-      v9 = *(uint32_t *)(a1 + 76);
-    }
-    else
-    {
-      v9 = 0;
-      v112 = v172;
-    }
-    *(uint32_t *)(a1 + 76) = v9 + 12;
-  }
-  v119 = v173;
-  if ( v112 != v173 )
-  {
-    v10 = v112;
-    do
-    {
-      v83 = v10;
-      v10 += 4;
-      g4_std::string::Destroy(v83);
-    }
-    while ( v119 != v10 );
-  }
-  v173 = v112;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v141), "nexus 7", (int)(uintptr_t)(&v132) + 1);
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v141));
-  }
-  else
-  {
-    v11 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v141);
-      v11 = v173;
-    }
-    v173 = v11 + 4;
-  }
-  g4_std::string::Destroy(&v141);
-  v12 = *(int **)(a1 + 76);
-  if ( v12 == *(int **)(a1 + 80) )
-  {
-    sub_BA4BE0(v111, *(std::vector<std::string> **)(a1 + 76), v3, (std::vector<std::string> *)&v172);
-    v17 = v172;
-    v113 = v172;
-  }
-  else
-  {
-    if ( v12 != nullptr )
-    {
-      v5 = (v173 - v172) >> 2;
-      *v12 = 0;
-      v12[1] = 0;
-      v12[2] = 0;
-      if ( v5 != 0 )
-      {
-        if ( v5 > 0x3FFFFFFF )
-          goto LABEL_295;
-        v91 = 4 * v5;
-        v13 = opNew(4 * v5);
-        v14 = v91;
-      }
-      else
-      {
-        v14 = 0;
-        v13 = 0;
-      }
-      *v12 = v13;
-      v12[1] = v13;
-      v12[2] = v13 + v14;
-      v120 = v173;
-      v15 = v172;
-      v113 = v172;
-      if ( v173 != v172 )
-      {
-        do
-        {
-          if ( v13 != 0 )
-          {
-            v105 = v13;
-            v92 = v15;
-            g4_std::string::construct_copy(v13, v15);
-            v15 = v92;
-            v13 = v105;
-          }
-          v13 += 4;
-          v15 += 4;
-        }
-        while ( v120 != v15 );
-        v113 = v172;
-      }
-      v12[1] = v13;
-      v16 = *(uint32_t *)(a1 + 76);
-    }
-    else
-    {
-      v16 = 0;
-      v113 = v172;
-    }
-    *(uint32_t *)(a1 + 76) = v16 + 12;
-    v17 = v113;
-  }
-  v121 = v173;
-  if ( v173 != v17 )
-  {
-    v18 = v17;
-    do
-    {
-      v84 = v18;
-      v18 += 4;
-      g4_std::string::Destroy(v84);
-    }
-    while ( v121 != v18 );
-  }
-  v173 = v113;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v142), "nexus 4", (int)(uintptr_t)(&v132) + 2);
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v142));
-  }
-  else
-  {
-    v19 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v142);
-      v19 = v173;
-    }
-    v173 = v19 + 4;
-  }
-  g4_std::string::Destroy(&v142);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v143), "Nexus_4", (int)(uintptr_t)(&v132) + 3);
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v143));
-  }
-  else
-  {
-    v20 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v143);
-      v20 = v173;
-    }
-    v173 = v20 + 4;
-  }
-  g4_std::string::Destroy(&v143);
-  v21 = *(int **)(a1 + 76);
-  if ( v21 == *(int **)(a1 + 80) )
-  {
-    sub_BA4BE0(v111, *(std::vector<std::string> **)(a1 + 76), v3, (std::vector<std::string> *)&v172);
-    v26 = v172;
-    v114 = v172;
-  }
-  else
-  {
-    if ( v21 != nullptr )
-    {
-      v5 = (v173 - v172) >> 2;
-      *v21 = 0;
-      v21[1] = 0;
-      v21[2] = 0;
-      if ( v5 != 0 )
-      {
-        if ( v5 > 0x3FFFFFFF )
-          goto LABEL_295;
-        v93 = 4 * v5;
-        v22 = opNew(4 * v5);
-        v23 = v93;
-      }
-      else
-      {
-        v23 = 0;
-        v22 = 0;
-      }
-      *v21 = v22;
-      v21[1] = v22;
-      v21[2] = v22 + v23;
-      v122 = v173;
-      v24 = v172;
-      v114 = v172;
-      if ( v173 != v172 )
-      {
-        do
-        {
-          if ( v22 != 0 )
-          {
-            v106 = v22;
-            v94 = v24;
-            g4_std::string::construct_copy(v22, v24);
-            v24 = v94;
-            v22 = v106;
-          }
-          v22 += 4;
-          v24 += 4;
-        }
-        while ( v122 != v24 );
-        v114 = v172;
-      }
-      v21[1] = v22;
-      v25 = *(uint32_t *)(a1 + 76);
-    }
-    else
-    {
-      v114 = v172;
-      v25 = 0;
-    }
-    *(uint32_t *)(a1 + 76) = v25 + 12;
-    v26 = v114;
-  }
-  v123 = v173;
-  if ( v173 != v26 )
-  {
-    v27 = v26;
-    do
-    {
-      v85 = v27;
-      v27 += 4;
-      g4_std::string::Destroy(v85);
-    }
-    while ( v123 != v27 );
-  }
-  v173 = v114;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v144), "gt-i9100", (int)(uintptr_t)(&v133));
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v144));
-  }
-  else
-  {
-    v28 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v144);
-      v28 = v173;
-    }
-    v173 = v28 + 4;
-  }
-  g4_std::string::Destroy(&v144);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v145), "gt-i9100m", (int)(uintptr_t)(&v133) + 1);
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v145));
-  }
-  else
-  {
-    v29 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v145);
-      v29 = v173;
-    }
-    v173 = v29 + 4;
-  }
-  g4_std::string::Destroy(&v145);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v146), "gt-i9100p", (int)(uintptr_t)(&v133) + 2);
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v146));
-  }
-  else
-  {
-    v30 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v146);
-      v30 = v173;
-    }
-    v173 = v30 + 4;
-  }
-  g4_std::string::Destroy(&v146);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v147), "gt-i9100t", (int)(uintptr_t)(&v133) + 3);
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v147));
-  }
-  else
-  {
-    v31 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v147);
-      v31 = v173;
-    }
-    v173 = v31 + 4;
-  }
-  g4_std::string::Destroy(&v147);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v148), "gt-i9105", (int)(uintptr_t)(&v134));
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v148));
-  }
-  else
-  {
-    v32 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v148);
-      v32 = v173;
-    }
-    v173 = v32 + 4;
-  }
-  g4_std::string::Destroy(&v148);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v149), "sc-02c", (int)(uintptr_t)(&v134) + 1);
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v149));
-  }
-  else
-  {
-    v33 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v149);
-      v33 = v173;
-    }
-    v173 = v33 + 4;
-  }
-  g4_std::string::Destroy(&v149);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v150), "shw-m250k", (int)(uintptr_t)(&v134) + 2);
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v150));
-  }
-  else
-  {
-    v34 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v150);
-      v34 = v173;
-    }
-    v173 = v34 + 4;
-  }
-  g4_std::string::Destroy(&v150);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v151), "shw-m250l", (int)(uintptr_t)(&v134) + 3);
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v151));
-  }
-  else
-  {
-    v35 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v151);
-      v35 = v173;
-    }
-    v173 = v35 + 4;
-  }
-  g4_std::string::Destroy(&v151);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v152), "shw-m250s", (int)(uintptr_t)(&v135));
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v152));
-  }
-  else
-  {
-    v36 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v152);
-      v36 = v173;
-    }
-    v173 = v36 + 4;
-  }
-  g4_std::string::Destroy(&v152);
-  v37 = *(int **)(a1 + 76);
-  if ( v37 == *(int **)(a1 + 80) )
-  {
-    sub_BA4BE0(v111, *(std::vector<std::string> **)(a1 + 76), v3, (std::vector<std::string> *)&v172);
-    v42 = v172;
-    v115 = v172;
-  }
-  else
-  {
-    if ( v37 != nullptr )
-    {
-      v5 = (v173 - v172) >> 2;
-      *v37 = 0;
-      v37[1] = 0;
-      v37[2] = 0;
-      if ( v5 != 0 )
-      {
-        if ( v5 > 0x3FFFFFFF )
-          goto LABEL_295;
-        v95 = 4 * v5;
-        v38 = opNew(4 * v5);
-        v39 = v95;
-      }
-      else
-      {
-        v39 = 0;
-        v38 = 0;
-      }
-      *v37 = v38;
-      v37[1] = v38;
-      v37[2] = v38 + v39;
-      v124 = v173;
-      v40 = v172;
-      v115 = v172;
-      if ( v173 != v172 )
-      {
-        do
-        {
-          if ( v38 != 0 )
-          {
-            v107 = v38;
-            v96 = v40;
-            g4_std::string::construct_copy(v38, v40);
-            v40 = v96;
-            v38 = v107;
-          }
-          v38 += 4;
-          v40 += 4;
-        }
-        while ( v124 != v40 );
-        v115 = v172;
-      }
-      v37[1] = v38;
-      v41 = *(uint32_t *)(a1 + 76);
-    }
-    else
-    {
-      v115 = v172;
-      v41 = 0;
-    }
-    *(uint32_t *)(a1 + 76) = v41 + 12;
-    v42 = v115;
-  }
-  v125 = v173;
-  if ( v173 != v42 )
-  {
-    v43 = v42;
-    do
-    {
-      v86 = v43;
-      v43 += 4;
-      g4_std::string::Destroy(v86);
-    }
-    while ( v125 != v43 );
-  }
-  v173 = v115;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v153), "gt-i9300", (int)(uintptr_t)(&v135) + 1);
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v153));
-  }
-  else
-  {
-    v44 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v153);
-      v44 = v173;
-    }
-    v173 = v44 + 4;
-  }
-  g4_std::string::Destroy(&v153);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v154), "gt-n7100", (int)(uintptr_t)(&v135) + 2);
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v154));
-  }
-  else
-  {
-    v45 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v154);
-      v45 = v173;
-    }
-    v173 = v45 + 4;
-  }
-  g4_std::string::Destroy(&v154);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v155), "sgh-n025", (int)(uintptr_t)(&v135) + 3);
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v155));
-  }
-  else
-  {
-    v46 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v155);
-      v46 = v173;
-    }
-    v173 = v46 + 4;
-  }
-  g4_std::string::Destroy(&v155);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v156), "gt-i9300t", (int)(uintptr_t)(&v136));
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v156));
-  }
-  else
-  {
-    v47 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v156);
-      v47 = v173;
-    }
-    v173 = v47 + 4;
-  }
-  g4_std::string::Destroy(&v156);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v157), "gt-i9303t", (int)(uintptr_t)(&v136) + 1);
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v157));
-  }
-  else
-  {
-    v48 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v157);
-      v48 = v173;
-    }
-    v173 = v48 + 4;
-  }
-  g4_std::string::Destroy(&v157);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v158), "gt-i9305", (int)(uintptr_t)(&v136) + 2);
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v158));
-  }
-  else
-  {
-    v49 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v158);
-      v49 = v173;
-    }
-    v173 = v49 + 4;
-  }
-  g4_std::string::Destroy(&v158);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v159), "gt-i9305t", (int)(uintptr_t)(&v136) + 3);
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v159));
-  }
-  else
-  {
-    v50 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v159);
-      v50 = v173;
-    }
-    v173 = v50 + 4;
-  }
-  g4_std::string::Destroy(&v159);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v160), "gt-i9308", (int)(uintptr_t)(&v137));
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v160));
-  }
-  else
-  {
-    v51 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v160);
-      v51 = v173;
-    }
-    v173 = v51 + 4;
-  }
-  g4_std::string::Destroy(&v160);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v161), "sch-i939", (int)(uintptr_t)(&v137) + 1);
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v161));
-  }
-  else
-  {
-    v52 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v161);
-      v52 = v173;
-    }
-    v173 = v52 + 4;
-  }
-  g4_std::string::Destroy(&v161);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v162), "sgh-n035", (int)(uintptr_t)(&v137) + 2);
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v162));
-  }
-  else
-  {
-    v53 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v162);
-      v53 = v173;
-    }
-    v173 = v53 + 4;
-  }
-  g4_std::string::Destroy(&v162);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v163), "shv-e210k", (int)(uintptr_t)(&v137) + 3);
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v163));
-  }
-  else
-  {
-    v54 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v163);
-      v54 = v173;
-    }
-    v173 = v54 + 4;
-  }
-  g4_std::string::Destroy(&v163);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v164), "shv-e210l", (int)(uintptr_t)(&v138));
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v164));
-  }
-  else
-  {
-    v55 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v164);
-      v55 = v173;
-    }
-    v173 = v55 + 4;
-  }
-  g4_std::string::Destroy(&v164);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v165), "shv-e210s", (int)(uintptr_t)(&v138) + 1);
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v165));
-  }
-  else
-  {
-    v56 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v165);
-      v56 = v173;
-    }
-    v173 = v56 + 4;
-  }
-  g4_std::string::Destroy(&v165);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v166), "shw-m440s", (int)(uintptr_t)(&v138) + 2);
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v166));
-  }
-  else
-  {
-    v57 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v166);
-      v57 = v173;
-    }
-    v173 = v57 + 4;
-  }
-  g4_std::string::Destroy(&v166);
-  v58 = *(int **)(a1 + 76);
-  if ( v58 == *(int **)(a1 + 80) )
-  {
-    sub_BA4BE0(v111, *(std::vector<std::string> **)(a1 + 76), v3, (std::vector<std::string> *)&v172);
-    v63 = v172;
-    v116 = v172;
-  }
-  else
-  {
-    if ( v58 != nullptr )
-    {
-      v5 = (v173 - v172) >> 2;
-      *v58 = 0;
-      v58[1] = 0;
-      v58[2] = 0;
-      if ( v5 != 0 )
-      {
-        if ( v5 > 0x3FFFFFFF )
-          goto LABEL_295;
-        v97 = 4 * v5;
-        v59 = opNew(4 * v5);
-        v60 = v97;
-      }
-      else
-      {
-        v60 = 0;
-        v59 = 0;
-      }
-      *v58 = v59;
-      v58[1] = v59;
-      v58[2] = v59 + v60;
-      v126 = v173;
-      v61 = v172;
-      v116 = v172;
-      if ( v173 != v172 )
-      {
-        do
-        {
-          if ( v59 != 0 )
-          {
-            v108 = v59;
-            v98 = v61;
-            g4_std::string::construct_copy(v59, v61);
-            v61 = v98;
-            v59 = v108;
-          }
-          v59 += 4;
-          v61 += 4;
-        }
-        while ( v126 != v61 );
-        v116 = v172;
-      }
-      v58[1] = v59;
-      v62 = *(uint32_t *)(a1 + 76);
-    }
-    else
-    {
-      v116 = v172;
-      v62 = 0;
-    }
-    *(uint32_t *)(a1 + 76) = v62 + 12;
-    v63 = v116;
-  }
-  v127 = v173;
-  if ( v173 != v63 )
-  {
-    v64 = v63;
-    do
-    {
-      v87 = v64;
-      v64 += 4;
-      g4_std::string::Destroy(v87);
-    }
-    while ( v127 != v64 );
-  }
-  v173 = v116;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v167), "lg-e970", (int)(uintptr_t)(&v138) + 3);
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v167));
-  }
-  else
-  {
-    v65 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v167);
-      v65 = v173;
-    }
-    v173 = v65 + 4;
-  }
-  g4_std::string::Destroy(&v167);
-  v66 = *(int **)(a1 + 76);
-  if ( v66 == *(int **)(a1 + 80) )
-  {
-    sub_BA4BE0(v111, *(std::vector<std::string> **)(a1 + 76), v3, (std::vector<std::string> *)&v172);
-    v71 = v172;
-    v117 = v172;
-  }
-  else
-  {
-    if ( v66 != nullptr )
-    {
-      v5 = (v173 - v172) >> 2;
-      *v66 = 0;
-      v66[1] = 0;
-      v66[2] = 0;
-      if ( v5 != 0 )
-      {
-        if ( v5 > 0x3FFFFFFF )
-          goto LABEL_295;
-        v99 = 4 * v5;
-        v67 = opNew(4 * v5);
-        v68 = v99;
-      }
-      else
-      {
-        v68 = 0;
-        v67 = 0;
-      }
-      *v66 = v67;
-      v66[1] = v67;
-      v66[2] = v67 + v68;
-      v128 = v173;
-      v69 = v172;
-      v117 = v172;
-      if ( v173 != v172 )
-      {
-        do
-        {
-          if ( v67 != 0 )
-          {
-            v109 = v67;
-            v100 = v69;
-            g4_std::string::construct_copy(v67, v69);
-            v69 = v100;
-            v67 = v109;
-          }
-          v67 += 4;
-          v69 += 4;
-        }
-        while ( v128 != v69 );
-        v117 = v172;
-      }
-      v66[1] = v67;
-      v70 = *(uint32_t *)(a1 + 76);
-    }
-    else
-    {
-      v117 = v172;
-      v70 = 0;
-    }
-    *(uint32_t *)(a1 + 76) = v70 + 12;
-    v71 = v117;
-  }
-  v129 = v173;
-  if ( v173 != v71 )
-  {
-    v72 = v71;
-    do
-    {
-      v88 = v72;
-      v72 += 4;
-      g4_std::string::Destroy(v88);
-    }
-    while ( v129 != v72 );
-  }
-  v173 = v117;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v168), "r800i", (int)(uintptr_t)(v139));
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v168));
-  }
-  else
-  {
-    v73 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v168);
-      v73 = v173;
-    }
-    v173 = v73 + 4;
-  }
-  g4_std::string::Destroy(&v168);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v169), "r800at", (int)(uintptr_t)(&v139[1]));
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v169));
-  }
-  else
-  {
-    v74 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v169);
-      v74 = v173;
-    }
-    v173 = v74 + 4;
-  }
-  g4_std::string::Destroy(&v169);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v170), "r800x", (int)(uintptr_t)(&v139[2]));
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v170));
-  }
-  else
-  {
-    v75 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v170);
-      v75 = v173;
-    }
-    v173 = v75 + 4;
-  }
-  g4_std::string::Destroy(&v170);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v171), "r800a", (int)(uintptr_t)(&v139[3]));
-  if ( v173 == v174 )
-  {
-    g4_std::vector_string_86c307::M_insert_aux((int *)&v172, v173, (int)(uintptr_t)(&v171));
-  }
-  else
-  {
-    v76 = nullptr;
-    if ( v173 != nullptr )
-    {
-      g4_std::string::construct_copy(v173, &v171);
-      v76 = v173;
-    }
-    v173 = v76 + 4;
-  }
-  g4_std::string::Destroy(&v171);
-  v77 = *(int **)(a1 + 76);
-  if ( v77 != *(int **)(a1 + 80) )
-  {
-    if ( v77 == nullptr )
-    {
-      v80 = v172;
-      v81 = 0;
-LABEL_234:
-      *(uint32_t *)(a1 + 76) = v81 + 12;
-      goto LABEL_235;
-    }
-    v5 = (v173 - v172) >> 2;
-    *v77 = 0;
-    v77[1] = 0;
-    v77[2] = 0;
-    if ( v5 == 0 )
-    {
-      v79 = 0;
-      v78 = 0;
-      goto LABEL_228;
-    }
-    if ( v5 <= 0x3FFFFFFF )
-    {
-      v101 = 4 * v5;
-      v78 = opNew(4 * v5);
-      v79 = v101;
-LABEL_228:
-      *v77 = v78;
-      v77[1] = v78;
-      v77[2] = v78 + v79;
-      v130 = v173;
-      v80 = v172;
-      if ( v173 != v172 )
-      {
-        do
-        {
-          if ( v78 != 0 )
-          {
-            v110 = v78;
-            v102 = v80;
-            g4_std::string::construct_copy(v78, v80);
-            v80 = v102;
-            v78 = v110;
-          }
-          v78 += 4;
-          v80 += 4;
-        }
-        while ( v130 != v80 );
-        v80 = v172;
-      }
-      v77[1] = v78;
-      v81 = *(uint32_t *)(a1 + 76);
-      goto LABEL_234;
-    }
-LABEL_295:
-    sub_18FFEE0(v3, v5);
-  }
-  sub_BA4BE0(v111, *(std::vector<std::string> **)(a1 + 76), v3, (std::vector<std::string> *)&v172);
-  v80 = v172;
-LABEL_235:
-  v82 = v173;
-  if ( v173 != v80 )
-  {
-    do
-    {
-      v103 = v80;
-      g4_std::string::Destroy(v80);
-      v80 = v103 + 4;
-    }
-    while ( v82 != v103 + 4 );
-    v80 = v172;
-  }
-  if ( v80 != nullptr )
-    opDelete(v80);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_bb21c0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -56553,57 +49452,7 @@ int sub_BCFE00(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_BCFE30(int a1)
 {
-  int Instance;
-  int64_t v2; // rax
-  glf::Task::Self *v4;
-  glf::Task::Self *v5;
-  int64_t v6; // rax
-  glf::TaskManager::Self *v8;
-  glf::TaskDirector::Self *v9;
-  glf::Self *v10;
-  glf::Self *v11;
-  unsigned int v12;
-  char v13;
-  int64_t v14; // 0:esi.4,4:edi.4
-
-  Instance = glf::TaskDirector::GetInstance(v9);
-  glf::TaskDirector::IsEquivalentHandlerRegistered(Instance, a1);
-  v2 = glf::GetMicroseconds(v10);
-  v14 = *(uint64_t *)(a1 + 16) + v2;
-  while ( dword_20D5400 != 0 )
-  {
-    v4 = (glf::Task::Self *)glf::TaskManager::Pop((glf::TaskManager::Self *)dword_20D5400);
-    v5 = v4;
-    if ( v4 == nullptr )
-      return 0;
-LABEL_4:
-    v13 = *((uint8_t *)v4 + 24);
-    glf::Task::Start(v5);
-    if ( v13 != 0 )
-    {
-      v11 = (glf::Self *)(v5);
-      (*(void (**)(uint32_t))(*(uint32_t *)v5 + 4))((uint32_t)(uintptr_t)(v5));
-    }
-    v6 = glf::GetMicroseconds(v11);
-    if ( v14 <= v6 )
-      return 1;
-  }
-  while ( __sync_val_compare_and_swap(&dword_20D5410, 0, 1) != 0 )
-    glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), v12);
-  v8 = (glf::TaskManager::Self *)dword_20D5400;
-  if ( dword_20D5400 == 0 )
-  {
-    v8 = (glf::TaskManager::Self *)opNew(0xE8u);
-    glf::TaskManager::Construct(v8);
-    _mm_mfence();
-    dword_20D5400 = (int)(uintptr_t)(v8);
-  }
-  dword_20D5410 = 0;
-  v4 = (glf::Task::Self *)glf::TaskManager::Pop(v8);
-  v5 = v4;
-  if ( v4 != nullptr )
-    goto LABEL_4;
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_bcfe30)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -56670,27 +49519,7 @@ LABEL_10:
 // ----------------------------------------------------------------------------
 int sub_BD0120()
 {
-  int result;
-  unsigned int v1;
-  glf::TaskManager::Self *v2;
-
-  result = dword_20D5400;
-  if ( dword_20D5400 == 0 )
-  {
-    while ( __sync_val_compare_and_swap(&dword_20D5410, 0, 1) != 0 )
-      glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), v1);
-    result = dword_20D5400;
-    if ( dword_20D5400 == 0 )
-    {
-      v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-      glf::TaskManager::Construct(v2);
-      _mm_mfence();
-      result = (int)(uintptr_t)(v2);
-      dword_20D5400 = (int)(uintptr_t)(v2);
-    }
-    dword_20D5410 = 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_bd0120)();
 }
 
 // ----------------------------------------------------------------------------
@@ -56699,46 +49528,7 @@ int sub_BD0120()
 // ----------------------------------------------------------------------------
 void sub_BD01C0(int a1, glf::TaskCondition::Self *a2)
 {
-  glf::TaskManager::Self *v2;
-  glf::TaskManager::Self *v3;
-  glf::TaskManager::Self *v4;
-  glf::TaskManager::Self *v5;
-
-  if ( a2 != nullptr )
-  {
-    v2 = (glf::TaskManager::Self *)dword_20D5400;
-    if ( dword_20D5400 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5410, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v4));
-      v2 = (glf::TaskManager::Self *)dword_20D5400;
-      if ( dword_20D5400 == 0 )
-      {
-        v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v2);
-        _mm_mfence();
-        dword_20D5400 = (int)(uintptr_t)(v2);
-      }
-      dword_20D5410 = 0;
-    }
-    glf::TaskManager::RemoveTaskCondition(v2, a2);
-    v3 = (glf::TaskManager::Self *)dword_20D5400;
-    if ( dword_20D5400 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5410, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v5));
-      v3 = (glf::TaskManager::Self *)dword_20D5400;
-      if ( dword_20D5400 == 0 )
-      {
-        v3 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v3);
-        _mm_mfence();
-        dword_20D5400 = (int)(uintptr_t)(v3);
-      }
-      dword_20D5410 = 0;
-    }
-    glf::TaskCondition::RemoveTaskManager(a2, v3);
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_bd01c0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -56747,46 +49537,7 @@ void sub_BD01C0(int a1, glf::TaskCondition::Self *a2)
 // ----------------------------------------------------------------------------
 void sub_BD02F0(int a1, glf::TaskCondition::Self *a2)
 {
-  glf::TaskManager::Self *v2;
-  glf::TaskManager::Self *v3;
-  glf::TaskManager::Self *v4;
-  glf::TaskManager::Self *v5;
-
-  if ( a2 != nullptr )
-  {
-    v2 = (glf::TaskManager::Self *)dword_20D5400;
-    if ( dword_20D5400 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5410, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v4));
-      v2 = (glf::TaskManager::Self *)dword_20D5400;
-      if ( dword_20D5400 == 0 )
-      {
-        v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v2);
-        _mm_mfence();
-        dword_20D5400 = (int)(uintptr_t)(v2);
-      }
-      dword_20D5410 = 0;
-    }
-    glf::TaskManager::AddTaskCondition(v2, a2);
-    v3 = (glf::TaskManager::Self *)dword_20D5400;
-    if ( dword_20D5400 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5410, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v5));
-      v3 = (glf::TaskManager::Self *)dword_20D5400;
-      if ( dword_20D5400 == 0 )
-      {
-        v3 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v3);
-        _mm_mfence();
-        dword_20D5400 = (int)(uintptr_t)(v3);
-      }
-      dword_20D5410 = 0;
-    }
-    glf::TaskCondition::AddTaskManager(a2, v3);
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_bd02f0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 
@@ -56850,51 +49601,7 @@ int (**sub_BD0420(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 void sub_BD0570(uint32_t *a1)
 {
-  glf::TaskCondition::Self *v1;
-  glf::TaskManager::Self *v2;
-  glf::TaskManager::Self *v3;
-  glf::TaskManager::Self *v4;
-  glf::TaskManager::Self *v5;
-
-  v1 = (glf::TaskCondition::Self *)a1[1];
-  *a1 = (uint32_t)(uintptr_t)(&off_206B028);
-  if ( v1 != nullptr )
-  {
-    v2 = (glf::TaskManager::Self *)dword_20D5400;
-    if ( dword_20D5400 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5410, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v4));
-      v2 = (glf::TaskManager::Self *)dword_20D5400;
-      if ( dword_20D5400 == 0 )
-      {
-        v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v2);
-        _mm_mfence();
-        dword_20D5400 = (int)(uintptr_t)(v2);
-      }
-      dword_20D5410 = 0;
-    }
-    glf::TaskManager::RemoveTaskCondition(v2, v1);
-    v3 = (glf::TaskManager::Self *)dword_20D5400;
-    if ( dword_20D5400 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5410, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v5));
-      v3 = (glf::TaskManager::Self *)dword_20D5400;
-      if ( dword_20D5400 == 0 )
-      {
-        v3 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v3);
-        _mm_mfence();
-        dword_20D5400 = (int)(uintptr_t)(v3);
-      }
-      dword_20D5410 = 0;
-    }
-    glf::TaskCondition::RemoveTaskManager(v1, v3);
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_2059FC8);
-  opDelete(a1);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_bd0570)((uint32_t)(uintptr_t)a1);
 }
 
 
@@ -56958,51 +49665,7 @@ int (**sub_BD06C0(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 void sub_BD0810(uint32_t *a1)
 {
-  glf::TaskCondition::Self *v1;
-  glf::TaskManager::Self *v2;
-  glf::TaskManager::Self *v3;
-  glf::TaskManager::Self *v4;
-  glf::TaskManager::Self *v5;
-
-  v1 = (glf::TaskCondition::Self *)a1[1];
-  *a1 = (uint32_t)(uintptr_t)(&off_206B028);
-  if ( v1 != nullptr )
-  {
-    v2 = (glf::TaskManager::Self *)dword_20D5400;
-    if ( dword_20D5400 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5410, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v4));
-      v2 = (glf::TaskManager::Self *)dword_20D5400;
-      if ( dword_20D5400 == 0 )
-      {
-        v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v2);
-        _mm_mfence();
-        dword_20D5400 = (int)(uintptr_t)(v2);
-      }
-      dword_20D5410 = 0;
-    }
-    glf::TaskManager::RemoveTaskCondition(v2, v1);
-    v3 = (glf::TaskManager::Self *)dword_20D5400;
-    if ( dword_20D5400 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5410, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v5));
-      v3 = (glf::TaskManager::Self *)dword_20D5400;
-      if ( dword_20D5400 == 0 )
-      {
-        v3 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v3);
-        _mm_mfence();
-        dword_20D5400 = (int)(uintptr_t)(v3);
-      }
-      dword_20D5410 = 0;
-    }
-    glf::TaskCondition::RemoveTaskManager(v1, v3);
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_2059FC8);
-  opDelete(a1);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_bd0810)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -57011,49 +49674,7 @@ void sub_BD0810(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_BD0960()
 {
-  glf::TaskManager::Self *v0;
-  glf::Task::Self *v1;
-  glf::Task::Self *v2;
-  char v3; // bp
-  unsigned int v5;
-
-  while ( 1 )
-  {
-    v0 = (glf::TaskManager::Self *)dword_20D5420;
-    if ( dword_20D5420 == 0 )
-    {
-LABEL_8:
-      while ( __sync_val_compare_and_swap(&dword_20D5430, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), v5);
-      v0 = (glf::TaskManager::Self *)dword_20D5420;
-      if ( dword_20D5420 == 0 )
-      {
-        v0 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v0);
-        _mm_mfence();
-        dword_20D5420 = (int)(uintptr_t)(v0);
-      }
-      dword_20D5430 = 0;
-    }
-    v1 = (glf::Task::Self *)glf::TaskManager::Pop(v0);
-    v2 = v1;
-    if ( v1 == nullptr )
-      return 0;
-    while ( 1 )
-    {
-      v3 = *((uint8_t *)v1 + 24);
-      glf::Task::Start(v1);
-      if ( v3 == 0 )
-        break;
-      G4_VCALL<void>(v2, 4);
-      if ( dword_20D5420 == 0 )
-        goto LABEL_8;
-      v1 = (glf::Task::Self *)glf::TaskManager::Pop((glf::TaskManager::Self *)dword_20D5420);
-      v2 = v1;
-      if ( v1 == nullptr )
-        return 0;
-    }
-  }
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_bd0960)();
 }
 
 // ----------------------------------------------------------------------------
@@ -57062,41 +49683,7 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 int sub_BD0A30()
 {
-  glf::TaskManager::Self *v0;
-  glf::Task::Self *v1;
-  int result;
-  char v3; // di
-  unsigned int v4;
-
-  v0 = (glf::TaskManager::Self *)dword_20DE3D0;
-  if ( dword_20DE3D0 == 0 )
-  {
-    while ( __sync_val_compare_and_swap(&dword_20DE3E0, 0, 1) != 0 )
-      glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), v4);
-    v0 = (glf::TaskManager::Self *)dword_20DE3D0;
-    if ( dword_20DE3D0 == 0 )
-    {
-      v0 = (glf::TaskManager::Self *)opNew(0xE8u);
-      glf::TaskManager::Construct(v0);
-      _mm_mfence();
-      dword_20DE3D0 = (int)(uintptr_t)(v0);
-    }
-    dword_20DE3E0 = 0;
-  }
-  v1 = (glf::Task::Self *)glf::TaskManager::Pop(v0);
-  result = 0;
-  if ( v1 != nullptr )
-  {
-    v3 = *((uint8_t *)v1 + 24);
-    glf::Task::Start(v1);
-    result = 1;
-    if ( v3 != 0 )
-    {
-      G4_VCALL<void>(v1, 4);
-      return 1;
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_bd0a30)();
 }
 
 // ----------------------------------------------------------------------------
@@ -57105,27 +49692,7 @@ int sub_BD0A30()
 // ----------------------------------------------------------------------------
 int sub_BD0B10()
 {
-  int result;
-  unsigned int v1;
-  glf::TaskManager::Self *v2;
-
-  result = dword_20DE3D0;
-  if ( dword_20DE3D0 == 0 )
-  {
-    while ( __sync_val_compare_and_swap(&dword_20DE3E0, 0, 1) != 0 )
-      glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), v1);
-    result = dword_20DE3D0;
-    if ( dword_20DE3D0 == 0 )
-    {
-      v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-      glf::TaskManager::Construct(v2);
-      _mm_mfence();
-      result = (int)(uintptr_t)(v2);
-      dword_20DE3D0 = (int)(uintptr_t)(v2);
-    }
-    dword_20DE3E0 = 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_bd0b10)();
 }
 
 // ----------------------------------------------------------------------------
@@ -57134,46 +49701,7 @@ int sub_BD0B10()
 // ----------------------------------------------------------------------------
 void sub_BD0BB0(int a1, glf::TaskCondition::Self *a2)
 {
-  glf::TaskManager::Self *v2;
-  glf::TaskManager::Self *v3;
-  glf::TaskManager::Self *v4;
-  glf::TaskManager::Self *v5;
-
-  if ( a2 != nullptr )
-  {
-    v2 = (glf::TaskManager::Self *)dword_20DE3D0;
-    if ( dword_20DE3D0 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20DE3E0, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v4));
-      v2 = (glf::TaskManager::Self *)dword_20DE3D0;
-      if ( dword_20DE3D0 == 0 )
-      {
-        v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v2);
-        _mm_mfence();
-        dword_20DE3D0 = (int)(uintptr_t)(v2);
-      }
-      dword_20DE3E0 = 0;
-    }
-    glf::TaskManager::AddTaskCondition(v2, a2);
-    v3 = (glf::TaskManager::Self *)dword_20DE3D0;
-    if ( dword_20DE3D0 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20DE3E0, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v5));
-      v3 = (glf::TaskManager::Self *)dword_20DE3D0;
-      if ( dword_20DE3D0 == 0 )
-      {
-        v3 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v3);
-        _mm_mfence();
-        dword_20DE3D0 = (int)(uintptr_t)(v3);
-      }
-      dword_20DE3E0 = 0;
-    }
-    glf::TaskCondition::AddTaskManager(a2, v3);
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_bd0bb0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -57182,46 +49710,7 @@ void sub_BD0BB0(int a1, glf::TaskCondition::Self *a2)
 // ----------------------------------------------------------------------------
 void sub_BD0CE0(int a1, glf::TaskCondition::Self *a2)
 {
-  glf::TaskManager::Self *v2;
-  glf::TaskManager::Self *v3;
-  glf::TaskManager::Self *v4;
-  glf::TaskManager::Self *v5;
-
-  if ( a2 != nullptr )
-  {
-    v2 = (glf::TaskManager::Self *)dword_20DE3D0;
-    if ( dword_20DE3D0 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20DE3E0, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v4));
-      v2 = (glf::TaskManager::Self *)dword_20DE3D0;
-      if ( dword_20DE3D0 == 0 )
-      {
-        v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v2);
-        _mm_mfence();
-        dword_20DE3D0 = (int)(uintptr_t)(v2);
-      }
-      dword_20DE3E0 = 0;
-    }
-    glf::TaskManager::RemoveTaskCondition(v2, a2);
-    v3 = (glf::TaskManager::Self *)dword_20DE3D0;
-    if ( dword_20DE3D0 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20DE3E0, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v5));
-      v3 = (glf::TaskManager::Self *)dword_20DE3D0;
-      if ( dword_20DE3D0 == 0 )
-      {
-        v3 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v3);
-        _mm_mfence();
-        dword_20DE3D0 = (int)(uintptr_t)(v3);
-      }
-      dword_20DE3E0 = 0;
-    }
-    glf::TaskCondition::RemoveTaskManager(a2, v3);
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_bd0ce0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -57230,51 +49719,7 @@ void sub_BD0CE0(int a1, glf::TaskCondition::Self *a2)
 // ----------------------------------------------------------------------------
 void sub_BD0E10(uint32_t *a1)
 {
-  glf::TaskCondition::Self *v1;
-  glf::TaskManager::Self *v2;
-  glf::TaskManager::Self *v3;
-  glf::TaskManager::Self *v4;
-  glf::TaskManager::Self *v5;
-
-  v1 = (glf::TaskCondition::Self *)a1[1];
-  *a1 = (uint32_t)(uintptr_t)(&off_206B0C8);
-  if ( v1 != nullptr )
-  {
-    v2 = (glf::TaskManager::Self *)dword_20DE3D0;
-    if ( dword_20DE3D0 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20DE3E0, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v4));
-      v2 = (glf::TaskManager::Self *)dword_20DE3D0;
-      if ( dword_20DE3D0 == 0 )
-      {
-        v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v2);
-        _mm_mfence();
-        dword_20DE3D0 = (int)(uintptr_t)(v2);
-      }
-      dword_20DE3E0 = 0;
-    }
-    glf::TaskManager::RemoveTaskCondition(v2, v1);
-    v3 = (glf::TaskManager::Self *)dword_20DE3D0;
-    if ( dword_20DE3D0 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20DE3E0, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v5));
-      v3 = (glf::TaskManager::Self *)dword_20DE3D0;
-      if ( dword_20DE3D0 == 0 )
-      {
-        v3 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v3);
-        _mm_mfence();
-        dword_20DE3D0 = (int)(uintptr_t)(v3);
-      }
-      dword_20DE3E0 = 0;
-    }
-    glf::TaskCondition::RemoveTaskManager(v1, v3);
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_2059FC8);
-  opDelete(a1);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_bd0e10)((uint32_t)(uintptr_t)a1);
 }
 
 
@@ -57621,51 +50066,7 @@ void sub_BD1200(glf::TaskThreadImpl::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_BD1620(uint32_t *a1)
 {
-  glf::TaskCondition::Self *v1;
-  glf::TaskManager::Self *v2;
-  glf::TaskManager::Self *v3;
-  glf::TaskManager::Self *v4;
-  glf::TaskManager::Self *v5;
-
-  v1 = (glf::TaskCondition::Self *)a1[1];
-  *a1 = (uint32_t)(uintptr_t)(&off_206B0C8);
-  if ( v1 != nullptr )
-  {
-    v2 = (glf::TaskManager::Self *)dword_20DE3D0;
-    if ( dword_20DE3D0 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20DE3E0, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v4));
-      v2 = (glf::TaskManager::Self *)dword_20DE3D0;
-      if ( dword_20DE3D0 == 0 )
-      {
-        v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v2);
-        _mm_mfence();
-        dword_20DE3D0 = (int)(uintptr_t)(v2);
-      }
-      dword_20DE3E0 = 0;
-    }
-    glf::TaskManager::RemoveTaskCondition(v2, v1);
-    v3 = (glf::TaskManager::Self *)dword_20DE3D0;
-    if ( dword_20DE3D0 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20DE3E0, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v5));
-      v3 = (glf::TaskManager::Self *)dword_20DE3D0;
-      if ( dword_20DE3D0 == 0 )
-      {
-        v3 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v3);
-        _mm_mfence();
-        dword_20DE3D0 = (int)(uintptr_t)(v3);
-      }
-      dword_20DE3E0 = 0;
-    }
-    glf::TaskCondition::RemoveTaskManager(v1, v3);
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_2059FC8);
-  opDelete(a1);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_bd1620)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -57674,27 +50075,7 @@ void sub_BD1620(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_BD1770()
 {
-  int result;
-  unsigned int v1;
-  glf::TaskManager::Self *v2;
-
-  result = dword_20D5420;
-  if ( dword_20D5420 == 0 )
-  {
-    while ( __sync_val_compare_and_swap(&dword_20D5430, 0, 1) != 0 )
-      glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), v1);
-    result = dword_20D5420;
-    if ( dword_20D5420 == 0 )
-    {
-      v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-      glf::TaskManager::Construct(v2);
-      _mm_mfence();
-      result = (int)(uintptr_t)(v2);
-      dword_20D5420 = (int)(uintptr_t)(v2);
-    }
-    dword_20D5430 = 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_bd1770)();
 }
 
 // ----------------------------------------------------------------------------
@@ -57703,46 +50084,7 @@ int sub_BD1770()
 // ----------------------------------------------------------------------------
 void sub_BD1810(int a1, glf::TaskCondition::Self *a2)
 {
-  glf::TaskManager::Self *v2;
-  glf::TaskManager::Self *v3;
-  glf::TaskManager::Self *v4;
-  glf::TaskManager::Self *v5;
-
-  if ( a2 != nullptr )
-  {
-    v2 = (glf::TaskManager::Self *)dword_20D5420;
-    if ( dword_20D5420 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5430, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v4));
-      v2 = (glf::TaskManager::Self *)dword_20D5420;
-      if ( dword_20D5420 == 0 )
-      {
-        v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v2);
-        _mm_mfence();
-        dword_20D5420 = (int)(uintptr_t)(v2);
-      }
-      dword_20D5430 = 0;
-    }
-    glf::TaskManager::AddTaskCondition(v2, a2);
-    v3 = (glf::TaskManager::Self *)dword_20D5420;
-    if ( dword_20D5420 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5430, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v5));
-      v3 = (glf::TaskManager::Self *)dword_20D5420;
-      if ( dword_20D5420 == 0 )
-      {
-        v3 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v3);
-        _mm_mfence();
-        dword_20D5420 = (int)(uintptr_t)(v3);
-      }
-      dword_20D5430 = 0;
-    }
-    glf::TaskCondition::AddTaskManager(a2, v3);
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_bd1810)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -57751,46 +50093,7 @@ void sub_BD1810(int a1, glf::TaskCondition::Self *a2)
 // ----------------------------------------------------------------------------
 void sub_BD1940(int a1, glf::TaskCondition::Self *a2)
 {
-  glf::TaskManager::Self *v2;
-  glf::TaskManager::Self *v3;
-  glf::TaskManager::Self *v4;
-  glf::TaskManager::Self *v5;
-
-  if ( a2 != nullptr )
-  {
-    v2 = (glf::TaskManager::Self *)dword_20D5420;
-    if ( dword_20D5420 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5430, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v4));
-      v2 = (glf::TaskManager::Self *)dword_20D5420;
-      if ( dword_20D5420 == 0 )
-      {
-        v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v2);
-        _mm_mfence();
-        dword_20D5420 = (int)(uintptr_t)(v2);
-      }
-      dword_20D5430 = 0;
-    }
-    glf::TaskManager::RemoveTaskCondition(v2, a2);
-    v3 = (glf::TaskManager::Self *)dword_20D5420;
-    if ( dword_20D5420 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5430, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v5));
-      v3 = (glf::TaskManager::Self *)dword_20D5420;
-      if ( dword_20D5420 == 0 )
-      {
-        v3 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v3);
-        _mm_mfence();
-        dword_20D5420 = (int)(uintptr_t)(v3);
-      }
-      dword_20D5430 = 0;
-    }
-    glf::TaskCondition::RemoveTaskManager(a2, v3);
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_bd1940)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -58098,51 +50401,7 @@ int (**sub_BD1F30(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 void sub_BD2080(uint32_t *a1)
 {
-  glf::TaskCondition::Self *v1;
-  glf::TaskManager::Self *v2;
-  glf::TaskManager::Self *v3;
-  glf::TaskManager::Self *v4;
-  glf::TaskManager::Self *v5;
-
-  v1 = (glf::TaskCondition::Self *)a1[1];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AFA8);
-  if ( v1 != nullptr )
-  {
-    v2 = (glf::TaskManager::Self *)dword_20D5420;
-    if ( dword_20D5420 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5430, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v4));
-      v2 = (glf::TaskManager::Self *)dword_20D5420;
-      if ( dword_20D5420 == 0 )
-      {
-        v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v2);
-        _mm_mfence();
-        dword_20D5420 = (int)(uintptr_t)(v2);
-      }
-      dword_20D5430 = 0;
-    }
-    glf::TaskManager::RemoveTaskCondition(v2, v1);
-    v3 = (glf::TaskManager::Self *)dword_20D5420;
-    if ( dword_20D5420 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5430, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v5));
-      v3 = (glf::TaskManager::Self *)dword_20D5420;
-      if ( dword_20D5420 == 0 )
-      {
-        v3 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v3);
-        _mm_mfence();
-        dword_20D5420 = (int)(uintptr_t)(v3);
-      }
-      dword_20D5430 = 0;
-    }
-    glf::TaskCondition::RemoveTaskManager(v1, v3);
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_2059FC8);
-  opDelete(a1);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_bd2080)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -58151,51 +50410,7 @@ void sub_BD2080(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_BD21D0(uint32_t *a1)
 {
-  glf::TaskCondition::Self *v1;
-  glf::TaskManager::Self *v2;
-  glf::TaskManager::Self *v3;
-  glf::TaskManager::Self *v4;
-  glf::TaskManager::Self *v5;
-
-  v1 = (glf::TaskCondition::Self *)a1[1];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AFA8);
-  if ( v1 != nullptr )
-  {
-    v2 = (glf::TaskManager::Self *)dword_20D5420;
-    if ( dword_20D5420 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5430, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v4));
-      v2 = (glf::TaskManager::Self *)dword_20D5420;
-      if ( dword_20D5420 == 0 )
-      {
-        v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v2);
-        _mm_mfence();
-        dword_20D5420 = (int)(uintptr_t)(v2);
-      }
-      dword_20D5430 = 0;
-    }
-    glf::TaskManager::RemoveTaskCondition(v2, v1);
-    v3 = (glf::TaskManager::Self *)dword_20D5420;
-    if ( dword_20D5420 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5430, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v5));
-      v3 = (glf::TaskManager::Self *)dword_20D5420;
-      if ( dword_20D5420 == 0 )
-      {
-        v3 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v3);
-        _mm_mfence();
-        dword_20D5420 = (int)(uintptr_t)(v3);
-      }
-      dword_20D5430 = 0;
-    }
-    glf::TaskCondition::RemoveTaskManager(v1, v3);
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_2059FC8);
-  opDelete(a1);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_bd21d0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------

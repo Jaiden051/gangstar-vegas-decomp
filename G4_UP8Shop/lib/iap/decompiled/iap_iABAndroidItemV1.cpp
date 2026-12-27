@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "iap_iABAndroidItemV1.h"
+extern "C" void g4r_1529fe0(void);
 
 // ----------------------------------------------------------------------------
 // Function: iap::iABAndroidItemV1::read  (binary VA: 0x151edc0)
@@ -659,116 +660,7 @@ void iap::iABAndroidItemV1::Destroy(iap::iABAndroidItemV1::Self *self)
 // ----------------------------------------------------------------------------
 iap::iABAndroidItemV1::Self * iap::iABAndroidItemV1::Construct(iap::iABAndroidItemV1::Self *self, const iap::iABAndroidItemV1::Self *a2)
 {
-  char v2;
-  char v3;
-  char v4;
-  char v5;
-  char v6;
-  char v7;
-  char v8;
-  int v9;
-  int v10;
-  int v11;
-  unsigned int v12;
-  int v13;
-  iap::iABAndroidItemV1::Self *result;
-  uint32_t *v15;
-  uint32_t *v16;
-  uint32_t *j;
-  int v18;
-  int i;
-
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_2096648);
-  *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)(&dword_213B814);
-  g4_std::string::assign_str((char *)self + 4, (char *)a2 + 4);
-  v2 = *((uint8_t *)a2 + 10);
-  *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)self + 10) = v2;
-  g4_std::string::assign_str((char *)self + 12, (char *)a2 + 12);
-  v3 = *((uint8_t *)a2 + 18);
-  *((uint32_t *)self + 5) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)self + 18) = v3;
-  g4_std::string::assign_str((char *)self + 20, (char *)a2 + 20);
-  v4 = *((uint8_t *)a2 + 26);
-  *((uint32_t *)self + 7) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)self + 26) = v4;
-  g4_std::string::assign_str((char *)self + 28, (char *)a2 + 28);
-  v5 = *((uint8_t *)a2 + 34);
-  *((uint32_t *)self + 9) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)self + 34) = v5;
-  g4_std::string::assign_str((char *)self + 36, (char *)a2 + 36);
-  v6 = *((uint8_t *)a2 + 42);
-  *((uint32_t *)self + 11) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)self + 42) = v6;
-  g4_std::string::assign_str((char *)self + 44, (char *)a2 + 44);
-  v7 = *((uint8_t *)a2 + 50);
-  *((uint32_t *)self + 13) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)self + 50) = v7;
-  g4_std::string::assign_str((char *)self + 52, (char *)a2 + 52);
-  v8 = *((uint8_t *)a2 + 58);
-  *((uint32_t *)self + 15) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)self + 58) = v8;
-  v9 = 0;
-  g4_std::string::assign_str((char *)self + 60, (char *)a2 + 60);
-  *((uint8_t *)self + 66) = *((uint8_t *)a2 + 66);
-  *((uint32_t *)self + 17) = *((uint32_t *)a2 + 17);
-  *((uint8_t *)self + 74) = *((uint8_t *)a2 + 74);
-  *((uint32_t *)self + 19) = *((uint32_t *)a2 + 19);
-  *((uint8_t *)self + 82) = *((uint8_t *)a2 + 82);
-  *((uint32_t *)self + 21) = *((uint32_t *)a2 + 21);
-  *((uint8_t *)self + 90) = *((uint8_t *)a2 + 90);
-  v11 = 0;
-  v12 = ((int32_t)(*((uint32_t *)a2 + 24) - *((uint32_t *)a2 + 23))) >> 3;
-  *((uint32_t *)self + 23) = 0;
-  *((uint32_t *)self + 24) = 0;
-  *((uint32_t *)self + 25) = 0;
-  if ( v12 != 0 )
-  {
-    if ( v12 > 0x1FFFFFFF )
-      sub_18FFEE0(v10, v12);
-    v9 = 8 * v12;
-    v11 = opNew(8 * v12);
-  }
-  *((uint32_t *)self + 23) = v11;
-  *((uint32_t *)self + 24) = v11;
-  *((uint32_t *)self + 25) = v11 + v9;
-  v13 = *((uint32_t *)a2 + 23);
-  for ( i = *((uint32_t *)a2 + 24); i != v13; v13 += 8 )
-  {
-    if ( v11 != 0 )
-    {
-      v18 = v11;
-      g4_std::string::construct_copy(v11, v13);
-      g4_std::string::construct_copy(v18 + 4, v13 + 4);
-      v11 = v18;
-    }
-    v11 += 8;
-  }
-  *((uint32_t *)self + 24) = v11;
-  *((uint32_t *)self + 27) = 0;
-  result = (iap::iABAndroidItemV1::Self *)((char *)self + 108);
-  *((uint32_t *)self + 28) = 0;
-  *((uint32_t *)self + 31) = 0;
-  *((uint32_t *)self + 29) = (uint32_t)(uintptr_t)((char *)self + 108);
-  *((uint32_t *)self + 30) = (uint32_t)(uintptr_t)((char *)self + 108);
-  v15 = *((uint32_t **)a2 + 28);
-  if ( v15 != nullptr )
-  {
-    v16 = g4_std::Rb_tree_string_pair_string_const_4216e3::M_copy(
-            (int)(uintptr_t)(self) + 104,
-            v15,
-            (int)(uintptr_t)(self) + 108);
-    *((uint32_t *)self + 28) = (uint32_t)(uintptr_t)(v16);
-    for ( j = v16; j[2] != 0; j = (uint32_t *)j[2] )
-      ;
-    *((uint32_t *)self + 29) = (uint32_t)(uintptr_t)(j);
-    while ( v16[3] != 0 )
-      v16 = (uint32_t *)v16[3];
-    *((uint32_t *)self + 30) = (uint32_t)(uintptr_t)(v16);
-    result = *((iap::iABAndroidItemV1::Self **)a2 + 31);
-    *((uint32_t *)self + 31) = (uint32_t)(uintptr_t)(result);
-  }
-  return result;
+  return (iap::iABAndroidItemV1::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1529fe0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 

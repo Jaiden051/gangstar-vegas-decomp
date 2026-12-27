@@ -5,6 +5,7 @@
 // ============================================================================
 #include "InAppBilling.h"
 #include "../../../sources/Core/Memory/GameAllocator.h"
+extern "C" void g4r_4da570(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_4da2a0(void);
@@ -4510,9 +4511,7 @@ const char * InAppBilling::getItemInfoArray(InAppBilling::Self *self)
 // ----------------------------------------------------------------------------
 const char * InAppBilling_GetItemInfoArray()
 {
-  InAppBilling::Self *v1;
-
-  return InAppBilling::getItemInfoArray(v1);
+  return (const char *)(uintptr_t)reinterpret_cast<uint32_t (*)()>(&g4r_4da570)();
 }
 
 // ----------------------------------------------------------------------------

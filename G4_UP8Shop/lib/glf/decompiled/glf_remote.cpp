@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_remote.h"
+extern "C" void g4r_cc1a30(void);
+extern "C" void g4r_cc2060(void);
 
 
 // recovered bodies (sources/Recovered)
@@ -102,46 +104,7 @@ int glf::remote::Controller::IsConnected(glf::remote::Controller::Self *self)
 // ----------------------------------------------------------------------------
 void glf::remote::Controller::Destroy(void ***self)
 {
-  glf::EventManager::Self *EventMgr;
-  void **v2;
-  void **v3;
-  void **v4;
-  int v5;
-  glf::Socket::Self *v6;
-
-  *self = (void **)((uint32_t)(uintptr_t)&off_206E620);
-  EventMgr = (glf::EventManager::Self *)glf::GetEventMgr();
-  glf::EventManager::RemoveEventReceiver(EventMgr, (glf::EventReceiver::Self *)self);
-  if ( (uint8_t)glf::remote::Controller::IsConnected((glf::remote::Controller::Self *)self) != 0 )
-    glf::remote::Controller::SendQuit((glf::remote::Controller::Self *)self);
-  glf::Socket::Deinit(v6);
-  v2 = *(self + 2);
-  if ( v2 != nullptr )
-  {
-    if ( v2[11] != nullptr )
-      opDelete(v2[11]);
-    v3 = (void **)*v2;
-    if ( *v2 != v2 )
-    {
-      while ( 1 )
-      {
-        v4 = (void **)*v3;
-        opDelete(v3);
-        if ( v4 == v2 )
-          break;
-        v3 = v4;
-      }
-    }
-    opDelete(v2);
-  }
-  glf::Socket::Destroy((glf::Socket::Self *)(self + 7));
-  v5 = (int)(uintptr_t)(*(self + 6));
-  if ( (uint32_t *)(v5 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v5 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy((void *)(v5 - 12));
-  }
-  *self = (void **)((uint32_t)(uintptr_t)&off_206D428);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_cc1a30)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -472,11 +435,7 @@ LABEL_7:
 // ----------------------------------------------------------------------------
 int glf::remote::Controller::Draw(int a1, glf::Self *a2)
 {
-  int result;
-
-  glf::remote::Canvas::Update(*(glf::remote::Canvas::Self **)(a1 + 8), a2);
-  *(uint8_t *)(a1 + 70) = 0;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_cc2060)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_Janus.h"
+extern "C" void g4r_14abaf0(void);
 
 
 // recovered bodies (sources/Recovered)
@@ -14,124 +15,7 @@ extern "C" void g4r_14c1490(void);
 // ----------------------------------------------------------------------------
 gaia::Janus::Self * gaia::Janus::ConstructJanusAuthScopesLog(gaia::Janus::Self *self, gaia::BaseServiceManager::Self *a2)
 {
-  unsigned int *v2;
-  unsigned int j;
-  int v4;
-  Json::Value::Self *v5;
-  Json::Value::Self *v6;
-  Json::Value::Self *v7;
-  bool v8;
-  int v9;
-  unsigned int k;
-  Json::Value::Self *v11;
-  Json::Value::Self *v12;
-  Json::Value::Self *v13;
-  unsigned int m;
-  int v15;
-  Json::Value::Self *v16;
-  Json::Value::Self *v17;
-  Json::Value::Self *v18;
-  void *v19;
-  Json::Value::Self *v21;
-  typedef __time_t _g4_t_TimeStamp;
-  typedef unsigned int *_g4_t_i;
-  typedef void (**_g4_t_v24)(Json::FastWriter::Self *);
-  typedef int _g4_t_v25;
-  typedef uint8_t _g4_t_v26[16];
-  typedef uint8_t _g4_t_v27[16];
-  typedef uint8_t _g4_t_v28[16];
-  typedef uint8_t _g4_t_v29[16];
-  typedef uint8_t _g4_t_v30[44];
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (12u + sizeof(_g4_t_TimeStamp)) > _g4_s0 ? (12u + sizeof(_g4_t_TimeStamp)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_i)) > _g4_s1 ? (28u + sizeof(_g4_t_i)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v24)) > _g4_s2 ? (36u + sizeof(_g4_t_v24)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v25)) > _g4_s3 ? (40u + sizeof(_g4_t_v25)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v26)) > _g4_s4 ? (48u + sizeof(_g4_t_v26)) : _g4_s4,
-    _g4_s6 = (64u + sizeof(_g4_t_v27)) > _g4_s5 ? (64u + sizeof(_g4_t_v27)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v28)) > _g4_s6 ? (80u + sizeof(_g4_t_v28)) : _g4_s6,
-    _g4_s8 = (96u + sizeof(_g4_t_v29)) > _g4_s7 ? (96u + sizeof(_g4_t_v29)) : _g4_s7,
-    _g4_s9 = (112u + sizeof(_g4_t_v30)) > _g4_s8 ? (112u + sizeof(_g4_t_v30)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_TimeStamp &TimeStamp = *reinterpret_cast<_g4_t_TimeStamp *>(_g4_sf + 12u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 28u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 36u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 40u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 48u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 64u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 80u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 96u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 112u);
-
-  TimeStamp = gaia::BaseServiceManager::GetTimeStamp();
-  Json::FastWriter::Construct((Json::FastWriter::Self *)&v24);
-  Json::Value::Construct((int)(uintptr_t)(v26), nullptr);
-  v2 = *((unsigned int **)a2 + 44);
-  for ( i = (unsigned int *)((char *)a2 + 168); i != v2; v2 = (unsigned int *)sub_1904890(v2) )
-  {
-    while ( v2[4] >= 0x14 )
-    {
-      Json::Value::Construct((Json::Value::Self *)v30, "Invalid Credential ");
-      v21 = (Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v26, v2[4]);
-      Json::Value::opAssign(v21, (const Json::Value::Self *)v30);
-      Json::Value::Destroy((Json::Value::Self *)v30);
-      v2 = (unsigned int *)sub_1904890(v2);
-      if ( i == v2 )
-        goto LABEL_18;
-    }
-    for ( j = v2[19]; v2 + 17 != (unsigned int *)j; j = sub_19048E0(j) )
-    {
-      v8 = g4_std::string::compare(j + 16, "auth_credential") == 0;
-      v9 = *(uint32_t *)(j + 20);
-      if ( v8 )
-        v4 = v9 - TimeStamp + 720;
-      else
-        v4 = v9 - TimeStamp + 7200;
-      if ( v4 < 0 )
-        v4 = 0;
-      Json::Value::Construct((Json::Value::Self *)v27, v4);
-      v5 = (Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v26, off_2037D80[v2[4]]);
-      v6 = (Json::Value::Self *)Json::Value::opIndex(v5, (char *)("AuthScopes"));
-      v7 = (Json::Value::Self *)Json::Value::opIndex(v6, (char **)(j + 16));
-      Json::Value::opAssign(v7, (const Json::Value::Self *)v27);
-      Json::Value::Destroy((Json::Value::Self *)v27);
-    }
-    for ( k = v2[25]; v2 + 23 != (unsigned int *)k; k = sub_19048E0(k) )
-    {
-      Json::Value::Construct((Json::Value::Self *)v28, *(uint32_t *)(k + 20));
-      v11 = (Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v26, off_2037D80[v2[4]]);
-      v12 = (Json::Value::Self *)Json::Value::opIndex(v11, (char *)("DeletedScopes"));
-      v13 = (Json::Value::Self *)Json::Value::opIndex(v12, (char **)(k + 16));
-      Json::Value::opAssign(v13, (const Json::Value::Self *)v28);
-      Json::Value::Destroy((Json::Value::Self *)v28);
-    }
-    for ( m = v2[31]; v2 + 29 != (unsigned int *)m; m = sub_19048E0(m) )
-    {
-      v15 = *(uint32_t *)(m + 20) - TimeStamp + 300;
-      if ( v15 < 0 )
-        v15 = 0;
-      Json::Value::Construct((Json::Value::Self *)v29, v15);
-      v16 = (Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v26, off_2037D80[v2[4]]);
-      v17 = (Json::Value::Self *)Json::Value::opIndex(v16, (char *)("TempBannedScopes"));
-      v18 = (Json::Value::Self *)Json::Value::opIndex(v17, (char **)(m + 16));
-      Json::Value::opAssign(v18, (const Json::Value::Self *)v29);
-      Json::Value::Destroy((Json::Value::Self *)v29);
-    }
-  }
-LABEL_18:
-  Json::FastWriter::write(self, (const Json::Value::Self *)&v24, (Json::Value::Self *)v26);
-  Json::Value::Destroy((Json::Value::Self *)v26);
-  v24 = (void (**)(Json::FastWriter::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2091B78));
-  v19 = (void *)(v25 - 12);
-  if ( (uint32_t *)(v25 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v25 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v19);
-  }
-  Json::Writer::Destroy((Json::Writer::Self *)&v24);
-  return self;
+  return (gaia::Janus::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_14abaf0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_ASNetStream.h"
+extern "C" void g4r_113a2b0(void);
 
 
 // recovered bodies (sources/Recovered)
@@ -2477,37 +2478,7 @@ LABEL_72:
 // ----------------------------------------------------------------------------
 int gameswf::ASNetStream::waitDispatchEvents(gameswf::ASNetStream::Self *self)
 {
-  int result;
-  pthread_mutex_t **GlobalMutex;
-  int v3;
-  pthread_mutex_t **v4;
-  int v5;
-
-  result = *((uint8_t *)self + 77);
-  if ( (uint8_t)result == 0 )
-  {
-    result = *((uint8_t *)self + 76);
-    if ( (uint8_t)result != 0 )
-    {
-      do
-      {
-        GlobalMutex = (pthread_mutex_t **)gameswf::getGlobalMutex();
-        glf::Mutex::Lock(GlobalMutex);
-        v3 = *((uint32_t *)self + 24);
-        v4 = (pthread_mutex_t **)gameswf::getGlobalMutex();
-        glf::Mutex::Unlock(v4);
-        gameswf::timer::sleep((gameswf::timer::Self *)((char *)&dword_0 + 1), v5);
-        result = *((uint8_t *)self + 77);
-        if ( (uint8_t)result != 0 )
-          break;
-        result = *((uint8_t *)self + 76);
-        if ( (uint8_t)result == 0 )
-          break;
-      }
-      while ( v3 != 0 );
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_113a2b0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2516,7 +2487,7 @@ int gameswf::ASNetStream::waitDispatchEvents(gameswf::ASNetStream::Self *self)
 // ----------------------------------------------------------------------------
 int gameswf::ASNetStream::readStream(long double a1, gameswf::timer::Self *a2, int a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_113a330)((uint32_t)(uintptr_t)a2, (uint32_t)a3);
+  return (int)reinterpret_cast<int64_t (*)(uint32_t, uint32_t)>(&g4r_113a330)((uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

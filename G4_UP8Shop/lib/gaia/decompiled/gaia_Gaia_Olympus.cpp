@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_Gaia_Olympus.h"
+extern "C" void g4r_1447fa0(void);
 
 
 // recovered bodies (sources/Recovered)
@@ -36,36 +37,7 @@ extern "C" void g4r_1479590(void);
 // ----------------------------------------------------------------------------
 int gaia::Gaia_Olympus::CancelRequest(glwebtools::Mutex::Self *a1, int a2)
 {
-  int v2;
-  int v3;
-  int Instance;
-  int v6;
-  glwebtools::Mutex::Self *v7;
-
-  v2 = -21;
-  if ( (uint8_t)gaia::Gaia::IsInitialized() != 0 )
-  {
-    glwebtools::Mutex::Lock(a1);
-    if ( *(uint32_t *)(gaia::Gaia::GetInstance() + 20) != 0 )
-    {
-      if ( a2 == 1 )
-      {
-        Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v7));
-        gaia::ThreadManager::CancelRequest(Instance, 2000);
-      }
-      v3 = gaia::Gaia::GetInstance();
-      v2 = gaia::BaseServiceManager::CancelRequest(*(uint32_t *)(v3 + 20), a2);
-      glwebtools::Mutex::Unlock(a1);
-    }
-    else
-    {
-      v6 = gaia::Gaia::GetInstance();
-      v2 = 0;
-      gaia::BaseServiceManager::CancelRequest(*(uint32_t *)(v6 + 48), 3010);
-      glwebtools::Mutex::Unlock(a1);
-    }
-  }
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1447fa0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

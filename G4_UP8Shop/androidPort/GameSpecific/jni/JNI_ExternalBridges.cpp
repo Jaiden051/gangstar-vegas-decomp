@@ -1,5 +1,6 @@
 #include "../../../sources/Core/Utils/DecompTypes.h"
 extern "C" void g4r_1967340(void);
+extern "C" void g4r_c6e810(void);
 // ============================================================================
 // Gangstar Vegas (G4_UP8Shop) - Cross-Platform Module: JNI_ExternalBridges.cpp
 // Portable implementation + Full IDA Pro Hex-Rays Decompilation (46 funcs)
@@ -659,11 +660,7 @@ int Java_com_gameloft_android_GAND_GloftGGSS_GL2JNILib_touchEvent(int a1, int a2
 // ----------------------------------------------------------------------------
 int Java_com_gameloft_android_GAND_GloftGGSS_GL2JNILib_getNumExtraContext()
 {
-  glf::App::Self *Instance;
-  glf::App::Self *v2;
-
-  Instance = (glf::App::Self *)glf::App::GetInstance(v2);
-  return *(uint32_t *)(glf::App::GetCreationSettings(Instance) + 60);
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_c6e810)();
 }
 
 // ----------------------------------------------------------------------------

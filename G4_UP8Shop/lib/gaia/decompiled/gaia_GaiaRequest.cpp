@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_GaiaRequest.h"
+extern "C" void g4r_14cfae0(void);
 extern "C" void g4r_14dbb00(void);
 
 
@@ -282,11 +283,7 @@ int gaia::GaiaRequest::SetAsyncOperation(gaia::GaiaRequest::Self *self, bool a2)
 // ----------------------------------------------------------------------------
 gaia::GaiaRequest::Self * gaia::GaiaRequest::GetInputValue(gaia::GaiaRequest::Self *self, Json::Value::Self **a2, char *a3)
 {
-  const Json::Value::Self *v3;
-
-  v3 = (const Json::Value::Self *)Json::Value::opIndex(a2[1], a3);
-  Json::Value::Construct(self, v3);
-  return self;
+  return (gaia::GaiaRequest::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_14cfae0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

@@ -18378,7 +18378,6 @@ int RAND_poll()
 {
   unsigned int v0;
   unsigned int v1;
-  uint64_t *v2;
   signed int v3;
   char *v4;
   char **v5;
@@ -18395,7 +18394,7 @@ int RAND_poll()
   typedef __uid_t _g4_t_v17;
   typedef struct pollfd _g4_t_fds;
   typedef uint8_t _g4_t_buf[32];
-  typedef uint64_t _g4_t_v20[38];
+  typedef struct stat _g4_t_v20[3];
   enum : size_t {
     _g4_s0 = 448u,
     _g4_s1 = (0u + sizeof(_g4_t_fd)) > _g4_s0 ? (0u + sizeof(_g4_t_fd)) : _g4_s0,
@@ -18419,24 +18418,22 @@ int RAND_poll()
 
   v16 = getpid();
   v15 = 0;
-  memset(v20, 0, 0x120u);
+  memset(v20, 0, sizeof(v20));
   v0 = 0;
   do
   {
     fd = open((const char *)(uintptr_t)off_2045E88[v0], 2304);
     if ( fd >= 0 )
     {
-      v14 = (struct stat *)&v20[12 * v0];
+      v14 = &v20[v0];
       if ( fstat(fd, v14) == 0 )
       {
         if ( v0 == 0 )
           goto LABEL_23;
         v1 = 0;
-        v2 = &v20[11];
-        while ( *v2 != v14[1].st_dev || v14->st_dev != *(v2 - 11) )
+        while ( v20[v1].st_ino != v14->st_ino || v14->st_dev != v20[v1].st_dev )
         {
           ++v1;
-          v2 += 12;
           if ( v1 == v0 )
             goto LABEL_23;
         }

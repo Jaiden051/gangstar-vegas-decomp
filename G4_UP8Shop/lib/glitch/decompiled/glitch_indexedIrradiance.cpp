@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_indexedIrradiance.h"
+extern "C" void g4r_d9fc00(void);
 
 
 
@@ -869,138 +870,7 @@ uint32_t * glitch::indexedIrradiance::CIndexedIrradianceManager::compressIndex(g
 // ----------------------------------------------------------------------------
 uint32_t * glitch::indexedIrradiance::CIndexedIrradianceManager::simulateIndexCompression(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int i;
-  const char *v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  uint32_t *v14;
-  int v15;
-  int v16;
-  void **v17;
-  char *v19;
-  char *v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-
-  v25 = 0;
-  v1 = *((uint32_t *)self + 21);
-  v2 = *((uint32_t *)self + 19);
-  *((uint32_t *)self + 14) = 2;
-  v3 = v1 / 2;
-  if ( v2 / 2 <= v1 / 2 )
-    v3 = v2 / 2;
-  v24 = v3;
-  v23 = 2 * *((uint32_t *)self + 20) * v2 * v1;
-  v4 = 2;
-LABEL_4:
-  v22 = 0;
-  while ( v22 < v23 && v24 > v4 )
-  {
-    glitch::indexedIrradiance::CIndexedIrradianceManager::compressIndex(self);
-    v5 = *((uint32_t *)self + 23) * *((uint32_t *)self + 22);
-    if ( v5 <= 0 )
-    {
-      v9 = *((const char **)self + 14);
-      v12 = 0;
-      v10 = 0;
-    }
-    else
-    {
-      v6 = 0;
-      for ( i = 0; i != v5; ++i )
-      {
-        if ( *(uint32_t *)(**((uint32_t **)self + 15) + 4 * i) != 0 )
-          ++v6;
-      }
-      v9 = *((const char **)self + 14);
-      v10 = 2 * *((uint32_t *)self + 20) * (uint32_t)(uintptr_t)(v9) * (uint32_t)(uintptr_t)(v9) * v6;
-      v11 = v10 + 1023;
-      if ( ((*((uint32_t *)self + 20) * (uint32_t)(uintptr_t)(v9) * (uint32_t)(uintptr_t)(v9) * v6) & 0x40000000) == 0 )
-        v11 = 2 * *((uint32_t *)self + 20) * (uint32_t)(uintptr_t)(v9) * (uint32_t)(uintptr_t)(v9) * v6;
-      v12 = v11 >> 10;
-    }
-    v13 = 4 * v5;
-    v22 = v13 + v10;
-    glf::Console::Print((glf::Console::Self *)"After compression with %d probes per sector:\n", v9);
-    glf::Console::Print((glf::Console::Self *)"\t Sector Index Size: %d KB\n", (const char *)(v13 / 1024));
-    glf::Console::Print((glf::Console::Self *)"\t Non-empty Sector Size: %d KB\n", (const char *)v12);
-    glf::Console::Print((glf::Console::Self *)"\t Total Size: %d KB\n", (const char *)(v22 / 1024));
-    v14 = *((uint32_t **)self + 15);
-    if ( *((int *)self + 18) > 0 )
-    {
-      v21 = 0;
-      do
-      {
-        v15 = *((uint32_t *)self + 23) * *((uint32_t *)self + 22);
-        if ( v15 <= 0 )
-        {
-          v17 = (void **)v14[v21];
-        }
-        else
-        {
-          v16 = 0;
-          v17 = (void **)v14[v21];
-          do
-          {
-            if ( v17[v16] != nullptr )
-            {
-              opDeleteArray(v17[v16]);
-              v14 = *((uint32_t **)self + 15);
-              v17 = (void **)v14[v21];
-            }
-            ++v16;
-          }
-          while ( v16 != v15 );
-        }
-        if ( v17 != nullptr )
-        {
-          opDeleteArray(v17);
-          v14 = *((uint32_t **)self + 15);
-        }
-        ++v21;
-      }
-      while ( (int32_t)(*((uint32_t *)self + 18)) > v21 );
-    }
-    if ( v14 != nullptr )
-      opDeleteArray(v14);
-    v4 = *((uint32_t *)self + 14);
-    if ( v22 < v23 )
-    {
-      if ( v4 > 8 )
-        v4 += 8;
-      else
-        v4 *= 2;
-      *((uint32_t *)self + 14) = v4;
-      ++v25;
-      v23 = v22;
-      goto LABEL_4;
-    }
-  }
-  if ( v25 != 0 )
-  {
-    if ( v4 <= 8 )
-      *((uint32_t *)self + 14) = v4 / 2;
-    else
-      *((uint32_t *)self + 14) = v4 - 8;
-  }
-  else
-  {
-    glf::Console::Print((glf::Console::Self *)"WARNING: Not enough empty areas, means you can disable index compression", v19);
-    glf::Console::Print((glf::Console::Self *)"WARNING: your irradiance file size is not optimal :(", v20);
-    *((uint32_t *)self + 14) = 1;
-  }
-  return glitch::indexedIrradiance::CIndexedIrradianceManager::compressIndex(self);
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_d9fc00)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

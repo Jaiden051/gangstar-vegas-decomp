@@ -1994,7 +1994,7 @@ void vox::EmitterObj::Construct(vox::EmitterObj::Self *self, int64_t a2, int a3,
 }
 
 // ----------------------------------------------------------------------------
-// Function: vox::EmitterObj::Get3DParameteri  (binary VA: 0x102e920)
+// Function: vox::EmitterObj::Get3DParameteri  (binary VA: 0x102f530)
 // Original: vox::EmitterObj::Get3DParameteri
 // ----------------------------------------------------------------------------
 pthread_mutex_t * vox::EmitterObj::Get3DParameteri(pthread_mutex_t **self, int a2, int *a3)

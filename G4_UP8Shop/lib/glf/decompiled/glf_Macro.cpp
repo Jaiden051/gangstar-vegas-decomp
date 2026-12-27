@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_Macro.h"
+extern "C" void g4r_c790c0(void);
 
 
 
@@ -627,7 +628,7 @@ int glf::Macro::Load(glf::Macro::Self *a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: glf::Macro::UpdateFrame  (binary VA: 0xc76e90)
+// Function: glf::Macro::UpdateFrame  (binary VA: 0xc773a0)
 // Original: glf::Macro::UpdateFrame
 // ----------------------------------------------------------------------------
 const char * glf::Macro::UpdateFrame(glf::Macro::Self *self)
@@ -1028,93 +1029,7 @@ int glf::Macro::Construct(glf::Macro::Self *a1, int a2)
 // ----------------------------------------------------------------------------
 int glf::Macro::Construct(glf::Macro::Self *a1, int a2, char **a3, char a4, int a5)
 {
-  int result;
-  uint32_t *v7;
-  bool v8;
-  int v9;
-  uint8_t v10[33];
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206D648);
-  *((uint32_t *)a1 + 2) = a2;
-  *((uint8_t *)a1 + 12) = a4;
-  *((uint8_t *)a1 + 4) = 1;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(a1) + 16, *a3, (int)(uintptr_t)(v10));
-  *((uint32_t *)a1 + 5) = a5;
-  sub_1900810((char *)a1 + 76);
-  *((uint32_t *)a1 + 47) = 0;
-  *((uint32_t *)a1 + 19) = (uint32_t)(uintptr_t)(&off_20AA2C0);
-  *((uint8_t *)a1 + 192) = 0;
-  *((uint8_t *)a1 + 193) = 0;
-  *((uint32_t *)a1 + 49) = 0;
-  *((uint32_t *)a1 + 50) = 0;
-  *((uint32_t *)a1 + 6) = (uint32_t)(uintptr_t)(&off_20AAF2C);
-  *((uint32_t *)a1 + 51) = 0;
-  *((uint32_t *)a1 + 52) = 0;
-  *(uint32_t *)((char *)*(&off_20AAF2C - 3) + (uint32_t)(uintptr_t)(a1) + 24) = (uint32_t)(uintptr_t)(&off_20AAF40);
-  *((uint32_t *)a1 + 7) = 0;
-  sub_19119D0((char *)a1 + *(uint32_t *)(*((uint32_t *)a1 + 6) - 12) + 24, 0);
-  *((uint32_t *)a1 + 8) = (uint32_t)(uintptr_t)(&off_20AAEEC);
-  *(uint32_t *)((char *)*(&off_20AAEEC - 3) + (uint32_t)(uintptr_t)(a1) + 32) = (uint32_t)(uintptr_t)(&off_20AAF00);
-  sub_19119D0((char *)a1 + *(uint32_t *)(*((uint32_t *)a1 + 8) - 12) + 32, 0);
-  *((uint32_t *)a1 + 6) = (uint32_t)(uintptr_t)(&off_20AAF6C);
-  *(uint32_t *)((char *)*(&off_20AAF6C - 3) + (uint32_t)(uintptr_t)(a1) + 24) = (uint32_t)(uintptr_t)(&off_20AAF94);
-  *((uint32_t *)a1 + 10) = 0;
-  *((uint32_t *)a1 + 11) = 0;
-  *((uint32_t *)a1 + 12) = 0;
-  *((uint32_t *)a1 + 13) = 0;
-  *((uint32_t *)a1 + 14) = 0;
-  *((uint32_t *)a1 + 15) = 0;
-  *((uint32_t *)a1 + 6) = (uint32_t)(uintptr_t)(&off_20AAFEC);
-  *((uint32_t *)a1 + 8) = ((uint32_t)(uintptr_t)&off_20AB000);
-  *((uint32_t *)a1 + 19) = (uint32_t)(uintptr_t)(&off_20AB014);
-  *((uint32_t *)a1 + 9) = (uint32_t)(uintptr_t)(&off_20AB2C8);
-  sub_1903A70((char *)a1 + 64);
-  *((uint32_t *)a1 + 17) = 24;
-  *((uint32_t *)a1 + 9) = (uint32_t)(uintptr_t)(&off_20AADA8);
-  *((uint32_t *)a1 + 18) = (uint32_t)(uintptr_t)(&dword_213B814);
-  sub_19119D0((char *)a1 + 76, (char *)a1 + 36);
-  *((uint32_t *)a1 + 54) = 0;
-  *((uint32_t *)a1 + 55) = 0;
-  *((uint32_t *)a1 + 53) = ((uint32_t)(uintptr_t)&off_206D898);
-  *((uint32_t *)a1 + 56) = 0;
-  *((uint32_t *)a1 + 69) = ((uint32_t)(uintptr_t)&off_206D5E8);
-  *((uint32_t *)a1 + 57) = 0;
-  *((uint32_t *)a1 + 71) = ((uint32_t)(uintptr_t)&off_206D608);
-  *((uint32_t *)a1 + 58) = 0;
-  *((uint32_t *)a1 + 76) = ((uint32_t)(uintptr_t)&off_206D628);
-  result = *((uint32_t *)a1 + 2);
-  *((uint32_t *)a1 + 59) = 0;
-  *((uint32_t *)a1 + 62) = 0;
-  *((uint32_t *)a1 + 63) = 0;
-  *((uint32_t *)a1 + 64) = 0;
-  *((uint32_t *)a1 + 65) = 0;
-  *((uint32_t *)a1 + 66) = 0;
-  *((uint32_t *)a1 + 67) = 0;
-  *((uint32_t *)a1 + 68) = 0;
-  *((uint32_t *)a1 + 77) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)a1 + 79) = 0;
-  *((uint32_t *)a1 + 80) = 0;
-  *((uint32_t *)a1 + 81) = 0;
-  v7 = *(uint32_t **)(result + 124);
-  v8 = v7 == *(uint32_t **)(result + 128);
-  *(uint32_t *)&v10[1] = (uint32_t)(uintptr_t)(a1);
-  if ( v8 )
-  {
-    result = g4_std_compat::vector_fill_insert(result + 120, v7, (int)(uintptr_t)(&v10[1]));
-  }
-  else
-  {
-    v9 = 0;
-    if ( v7 != nullptr )
-    {
-      *v7 = (uint32_t)(uintptr_t)(a1);
-      v9 = *(uint32_t *)(result + 124);
-    }
-    *(uint32_t *)(result + 124) = v9 + 4;
-  }
-  if ( a4 != 0 )
-    return glf::Macro::Load(a1, *((char **)a1 + 4), *((uint32_t *)a1 + 5));
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_c790c0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 

@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_GlyphProvider.h"
+extern "C" void g4r_10990d0(void);
 
 
 
@@ -31,89 +32,7 @@ void gameswf::GlyphProvider::Destroy(gameswf::TextureCache::Self **self)
 // ----------------------------------------------------------------------------
 int gameswf::GlyphProvider::drawBitmap(gameswf::GlyphProvider::Self *self, const FT_Bitmap_ *a2)
 {
-  int v2;
-  int i;
-  int rows;
-  int pitch;
-  const FT_Bitmap_ *v6;
-  int j;
-  uint8_t *buffer;
-  unsigned int width;
-  unsigned int v10;
-  unsigned int v11;
-  int v12;
-  unsigned int v13;
-  int v14;
-  int v16;
-  int Alpha;
-  unsigned int v18;
-  int v19;
-  int v20;
-
-  v2 = 1;
-  do
-  {
-    do
-      v2 *= 2;
-    while ( v2 <= 3 );
-  }
-  while ( v2 < a2->pitch );
-  for ( i = 1; i < a2->rows; i *= 2 )
-    ;
-  Alpha = (int)(uintptr_t)(gameswf::createAlpha((gameswf::Self *)v2, i, v16));
-  memset(*(void **)(Alpha + 8), 0, *(uint32_t *)(Alpha + 16) * *(uint32_t *)(Alpha + 12));
-  rows = a2->rows;
-  if ( a2->rows > 0 )
-  {
-    pitch = a2->pitch;
-    v20 = 0;
-    v6 = a2;
-    for ( j = *(uint32_t *)(Alpha + 20); ; j = *(uint32_t *)(Alpha + 20) )
-    {
-      buffer = v6->buffer;
-      width = a2->width;
-      if ( (int)width > 0 )
-      {
-        v18 = width - 1;
-        v10 = *(uint32_t *)(Alpha + 8) + v20 * j;
-        v11 = (unsigned int)(uintptr_t)(&buffer[v20 * pitch]);
-        v19 = 16 * (width >> 4);
-        if ( v19 == 0 )
-          goto LABEL_14;
-        if ( v11 <= v10 + 16 && v10 <= v11 + 16 || width <= 0xF )
-          goto LABEL_14;
-        v12 = 0;
-        v13 = 0;
-        do
-        {
-          ++v13;
-          *(__m128i *)(v10 + v12) = *(__m128i *)(v11 + v12);
-          v12 += 16;
-        }
-        while ( width >> 4 > v13 );
-        v11 += v19;
-        v10 += v19;
-        v18 -= v19;
-        if ( width != v19 )
-        {
-LABEL_14:
-          v14 = 0;
-          do
-          {
-            *(uint8_t *)(v10 + v14) = *(uint8_t *)(v11 + v14);
-            ++v14;
-          }
-          while ( (int)(v18 + 1 - v14) > 0 );
-        }
-        rows = a2->rows;
-      }
-      if ( ++v20 >= rows )
-        break;
-      v6 = a2;
-      pitch = a2->pitch;
-    }
-  }
-  return Alpha;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_10990d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

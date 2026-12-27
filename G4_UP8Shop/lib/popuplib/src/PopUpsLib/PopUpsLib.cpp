@@ -5,6 +5,7 @@
 
 // ============================================================================
 #include "Core/Utils/DecompTypes.h"
+extern "C" void g4r_1960bd0(void);
 
 
 
@@ -20,18 +21,7 @@ extern "C" void g4r_1963d20(void);
 // ----------------------------------------------------------------------------
 int sub_1960BD0(int a1)
 {
-  int Instance;
-  gaia::Gaia::Self *v3;
-
-  Instance = gaia::Gaia::GetInstance(v3);
-  g4_std::string::construct_copy(a1, Instance + 240);
-  if ( g4_std::string::compare(a1, (char *)&unk_1B15112) == 0 )
-    __assert2(
-      "F:/G4/G4_UP8Shop/lib/popuplib/src/PopUpsLib/PopUpsLib.cpp",
-      176,
-      "std::string GetClientID()",
-      "clientID != \"\"");
-  return a1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1960bd0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

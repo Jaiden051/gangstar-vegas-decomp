@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_core.h"
+extern "C" void g4r_cf3850(void);
+extern "C" void g4r_e55240(void);
+extern "C" void g4r_e57ee0(void);
 extern "C" void g4r_f31620(void);
 
 // recovered bodies (sources/Recovered)
@@ -660,38 +663,7 @@ glitch::core::CIntMapHelper<glitch::core::SIntMapItem<unsigned int, glitch::stre
 // ----------------------------------------------------------------------------
 int glitch::core::STraversalState_unsigned_int_150381::push(glitch::core::STraversalState<unsigned int> *self, const unsigned int *a2)
 {
-  int result;
-  unsigned int v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  int v6;
-
-  result = *((uint32_t *)self + 2);
-  v3 = *(uint32_t *)(result + 136);
-  if ( v3 > 0x1F )
-  {
-    v4 = (uint32_t *)glitch::core::allocProcessBuffer(0x8Cu, v6);
-    if ( v4 != nullptr )
-    {
-      *v4 = 0;
-      v4[1] = 0;
-      v4[34] = 1;
-      v4[2] = *a2;
-    }
-    v5 = *((uint32_t **)self + 1);
-    *v4 = (uint32_t)(uintptr_t)(self);
-    v4[1] = (uint32_t)(uintptr_t)(v5);
-    *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)(v4);
-    *v5 = (uint32_t)(uintptr_t)(v4);
-    result = **((uint32_t **)self + 2);
-    *((uint32_t *)self + 2) = result;
-  }
-  else
-  {
-    *(uint32_t *)(result + 136) = v3 + 1;
-    *(uint32_t *)(result + 4 * v3 + 8) = *a2;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_cf3850)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2503,23 +2475,7 @@ float * glitch::core::CMatrix4_float_id_d51f95::transformVect(float *a1, float *
 // ----------------------------------------------------------------------------
 glitch::core::SSharedString::Self * glitch::core::SSharedString::opAssign(glitch::core::SSharedString::Self *self, volatile int32_t **a2)
 {
-  glitch::core::SSharedString::Self *result;
-  volatile int32_t *v3;
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v4;
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v5;
-
-  result = self;
-  v3 = *a2;
-  if ( *a2 != nullptr )
-    __sync_add_and_fetch(v3, 1u);
-  v4 = *(glitch::core::detail::SSharedStringHeapEntry::SData::Self **)self;
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(v3);
-  if ( v4 != nullptr && __sync_fetch_and_add((volatile int32_t *)v4, 0xFFFFFFFF) == 1 )
-  {
-    glitch::core::detail::SSharedStringHeapEntry::SData::release(v4, v5);
-    return self;
-  }
-  return result;
+  return (glitch::core::SSharedString::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_e55240)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3438,14 +3394,7 @@ glitch::core::detail::SIDedCollection_video_SShaderParameterDe_d5840b::CEntry::S
 // ----------------------------------------------------------------------------
 void glitch::core::detail::SIDedCollection_video_SShaderParameterDe_d5840b::CEntry::Destroy(void **self)
 {
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v1;
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v2;
-
-  if ( *((uint8_t *)self + 32) != 0 && *(self + 7) != nullptr )
-    opDeleteArray(*(self + 7));
-  v1 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)*(self + 3);
-  if ( v1 != nullptr && __sync_fetch_and_add((volatile int32_t *)v1, 0xFFFFFFFF) == 1 )
-    glitch::core::detail::SSharedStringHeapEntry::SData::release(v1, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_e57ee0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

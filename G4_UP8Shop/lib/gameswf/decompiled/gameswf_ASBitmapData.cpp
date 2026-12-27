@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_ASBitmapData.h"
+extern "C" void g4r_115e2c0(void);
 
 
 
@@ -211,31 +212,7 @@ int gameswf::ASBitmapData::init(gameswf::ASBitmapData::Self *self, int a2, int a
 // ----------------------------------------------------------------------------
 int gameswf::ASBitmapData::init(int a1)
 {
-  char v1; // di
-  int v2;
-  gameswf::ASBitmapData::Self *v3;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-
-  v10 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * *(uint32_t *)(a1 + 20)));
-  v1 = 1;
-  v11 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 4 * (3 * *(uint32_t *)(a1 + 20) - 3)));
-  v2 = -1;
-  if ( *(int *)(a1 + 16) > 2 )
-  {
-    v1 = gameswf::ASValue::toBool((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 4 * (3 * *(uint32_t *)(a1 + 20) - 6)));
-    if ( *(int *)(a1 + 16) > 3 )
-      v2 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 4 * (3 * *(uint32_t *)(a1 + 20) - 9)));
-  }
-  v3 = *(gameswf::ASBitmapData::Self **)(a1 + 4);
-  if ( v3 != nullptr && G4_VCALL<uint8_t>(v3, 8, 65) == 0 )
-    v3 = nullptr;
-  return gameswf::ASBitmapData::init(v3, v10, v11, v1, v2, v5, v6, v7, v8, v9, v10, v11);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_115e2c0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_SpriteInstance.h"
+extern "C" void g4r_10e6640(void);
+extern "C" void g4r_10e3610(void);
 
 
 
@@ -818,37 +820,7 @@ int gameswf::SpriteInstance::replaceDisplayObject(gameswf::SpriteInstance::Self 
 // ----------------------------------------------------------------------------
 int gameswf::SpriteInstance::replaceMe(gameswf::SpriteInstance::Self *self, gameswf::CharacterDef::Self *a2)
 {
-  gameswf::RefCounted::Self *v2;
-  int v3;
-  gameswf::Self *WeakProxy;
-  int v5;
-  int v6;
-  char *v8;
-
-  v2 = *((gameswf::RefCounted::Self **)self + 14);
-  if ( v2 == nullptr )
-    goto LABEL_9;
-  if ( *(uint8_t *)(*((uint32_t *)self + 13) + 2) == 0 )
-  {
-    sub_7E5ED0((gameswf::Self **)self + 13, nullptr);
-    *((uint32_t *)self + 14) = 0;
-LABEL_9:
-    v3 = 0;
-    gameswf::logError((gameswf::Self *)"character can't replace _root\n", v8);
-    return v3;
-  }
-  v3 = G4_VCALL<int>(a2, 24, v2, 0);
-  *(uint32_t *)(v3 + 56) = (uint32_t)(uintptr_t)(v2);
-  WeakProxy = (gameswf::Self *)gameswf::RefCounted::getWeakProxy(v2);
-  sub_7E5ED0((gameswf::Self **)(v3 + 52), WeakProxy);
-  v5 = *((uint32_t *)self + 15);
-  if ( *(uint8_t *)v5 == 0xFF )
-    v6 = *(uint32_t *)(v5 + 12);
-  else
-    v6 = v5 + 1;
-  G4_VCALL<void>(v2, 200, v3, v6, *((uint16_t *)self + 70), 0, 0, 0, *((uint32_t *)self + 34), *((uint16_t *)self + 71));
-  gameswf::Character::invalidateBitmapCache(self);
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_10e3610)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1949,7 +1921,7 @@ gameswf::SpriteInstance::Self * gameswf::SpriteInstance::Construct(gameswf::Self
 }
 
 // ----------------------------------------------------------------------------
-// Function: gameswf::SpriteInstance::executeFrameTagsReverse  (binary VA: 0x10e4fc0)
+// Function: gameswf::SpriteInstance::executeFrameTagsReverse  (binary VA: 0x10e5150)
 // Original: gameswf::SpriteInstance::executeFrameTagsReverse
 // ----------------------------------------------------------------------------
 int gameswf::SpriteInstance::executeFrameTagsReverse(gameswf::SpriteInstance::Self *self, int a2)
@@ -2914,144 +2886,12 @@ gameswf::Self * gameswf::SpriteInstance::invokeConstructor(gameswf::Self ***self
 }
 
 // ----------------------------------------------------------------------------
-// Function: gameswf::SpriteInstance::addDisplayObject  (binary VA: 0x10e6450)
+// Function: gameswf::SpriteInstance::addDisplayObject  (binary VA: 0x10e6640)
 // Original: gameswf::SpriteInstance::addDisplayObject
 // ----------------------------------------------------------------------------
 gameswf::Character::Self * gameswf::SpriteInstance::addDisplayObject(gameswf::Character::Self *a1, uint16_t a2, int a3, int a4, uint32_t *a5, int a6, char a7, gameswf::CxForm::Self *a8, gameswf::Matrix::Self *a9, gameswf::Effect::Self *a10, float a11, uint16_t a12, char a13)
 {
-  int v13;
-  int CharacterAtDepth;
-  int v15;
-  gameswf::RefCounted::Self *v16;
-  gameswf::Character::Self *v17;
-  int i;
-  char *function_name;
-  int StandardMemberID;
-  int v21;
-  int v23;
-  const char *s2;
-  const char *s1;
-  int v26;
-  uint32_t *v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  gameswf::Self *v36;
-  int v37;
-  uint8_t v38[2];
-  int16_t v39;
-  int v40;
-
-  HIBYTE(v37) = a7;
-  HIWORD(v36) = a12;
-  LOWORD(v37) = a2;
-  LOBYTE(v34) = a13;
-  v13 = (*(int (**)(uint32_t, uint32_t))(**((uint32_t **)a1 + 63) + 88))(*((uint32_t *)a1 + 63), a2);
-  if ( v13 != 0
-    || (v13 = (*(int (**)(uint32_t, uint32_t))(**((uint32_t **)a1 + 63) + 152))(
-                *((uint32_t *)a1 + 63),
-                (uint16_t)v37)) != 0
-    || (v26 = *((uint32_t *)a1 + 63)) != 0
-    && (G4_VCALL<uint8_t>(v26, 8, 12) != 0
-     || (v27 = *((uint32_t **)a1 + 63)) != nullptr
-     && G4_VCALL<uint8_t>(v27, 8, 15) != 0
-     && (v26 = v27[18]) != 0
-     && G4_VCALL<uint8_t>(v26, 8, 12) != 0)
-    && (v13 = G4_VCALL<int>(v26, 176, a3, &v37)) != 0 )
-  {
-    CharacterAtDepth = gameswf::DisplayList::getCharacterAtDepth((gameswf::Character::Self *)((char *)a1 + 212), a6);
-    v15 = (uint16_t)v37;
-    if ( CharacterAtDepth == 0 || (uint16_t)v37 != *(uint32_t *)(CharacterAtDepth + 48) )
-      goto LABEL_4;
-    v23 = *(uint32_t *)(CharacterAtDepth + 60);
-    if ( v23 == a4 )
-      goto LABEL_26;
-    s2 = (const char *)(v23 + 1);
-    if ( *(uint8_t *)v23 == 0xFF )
-      s2 = *(const char **)(v23 + 12);
-    s1 = *(uint8_t *)a4 == 0xFF ? *(const char **)(a4 + 12) : (const char *)(a4 + 1);
-    if ( strcmp(s1, s2) == 0 )
-    {
-LABEL_26:
-      v17 = nullptr;
-      G4_VCALL<void>(a1, 192, a6, a8, a9, a10, LODWORD(a11), a12);
-    }
-    else
-    {
-LABEL_4:
-      v16 = (gameswf::RefCounted::Self *)G4_VCALL<int>(v13, 24, a1, v15);
-      v17 = (gameswf::Character::Self *)(v16);
-      if ( v16 != nullptr )
-        gameswf::RefCounted::addRef(v16);
-      *((uint8_t *)v17 + 153) = 1;
-      if ( *(char *)(a4 + 18) >= 0 )
-        sub_10E31A0((int)(uintptr_t)(v17), (char *)a4);
-      else
-        *((uint32_t *)v17 + 15) = a4;
-      *((uint8_t *)v17 + 156) = a13;
-      v35 = a5[1];
-      if ( v35 > 0 )
-      {
-        v33 = (int)(uintptr_t)(v17);
-        for ( i = 0; i != v35; ++i )
-        {
-          function_name = gameswf::EventId::get_function_name(*(gameswf::EventId::Self **)(*a5 + 4 * i));
-          v34 = *(uint32_t *)(*a5 + 4 * i) + 8;
-          StandardMemberID = gameswf::getStandardMemberID((gameswf::Self *)function_name);
-          if ( StandardMemberID == -1
-            || G4_VCALL<uint8_t>(v17, 32, StandardMemberID, v34) == 0 )
-          {
-            G4_VCALL<void>(v17, 48, function_name, v34);
-          }
-        }
-      }
-      gameswf::DisplayList::addDisplayObject(
-        (gameswf::DisplayList::Self *)((char *)a1 + 212),
-        v17,
-        a6,
-        SHIBYTE(v37),
-        a8,
-        a9,
-        a10,
-        a11,
-        a12,
-        v28,
-        v29,
-        v30,
-        v31,
-        v32,
-        v33,
-        v34,
-        v35,
-        (int)(uintptr_t)(a1) + 212,
-        v36,
-        v37);
-      v21 = *(uint32_t *)v17;
-      v38[0] = 19;
-      v38[1] = 0;
-      v39 = 0;
-      v40 = 0;
-      (*(void (**)(gameswf::Character::Self *, uint8_t *))(v21 + 64))(v17, v38);
-      if ( *(uint8_t *)(*((uint32_t *)a1 + 4) + 232) != 0
-        && (*(uint8_t (**)(gameswf::Character::Self *, int))(*(uint32_t *)v17 + 8))(v17, 2) != 0 )
-      {
-        gameswf::SpriteInstance::invokeConstructor((gameswf::Self ***)v17);
-      }
-      gameswf::Character::invalidateBitmapCache(a1);
-      gameswf::RefCounted::dropRef(v17);
-    }
-  }
-  else
-  {
-    v17 = nullptr;
-    gameswf::logError((gameswf::Self *)"sprite::addDisplayObject(): unknown cid = %d\n", (const char *)(uint16_t)v37);
-  }
-  return v17;
+  return (gameswf::Character::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_10e6640)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)a6, (uint32_t)a7, (uint32_t)(uintptr_t)a8, (uint32_t)(uintptr_t)a9, (uint32_t)(uintptr_t)a10, COERCE_UNSIGNED_INT(a11), (uint32_t)a12, (uint32_t)a13);
 }
 
 // ----------------------------------------------------------------------------
@@ -3335,7 +3175,7 @@ int gameswf::SpriteInstance::getLoadedBytes(gameswf::SpriteInstance::Self *self)
 }
 
 // ----------------------------------------------------------------------------
-// Function: gameswf::SpriteInstance::setFPS  (binary VA: 0x10e6f50)
+// Function: gameswf::SpriteInstance::setFPS  (binary VA: 0x10e74d0)
 // Original: gameswf::SpriteInstance::setFPS
 // ----------------------------------------------------------------------------
 gameswf::MovieDefImpl::Self * gameswf::SpriteInstance::setFPS(gameswf::Player::Self **self, float a2)
@@ -3398,7 +3238,7 @@ int gameswf::SpriteInstance::getStandardMember(gameswf::ASObject::Self *a1, int 
 }
 
 // ----------------------------------------------------------------------------
-// Function: gameswf::SpriteInstance::cloneDisplayObject  (binary VA: 0x10e7aa0)
+// Function: gameswf::SpriteInstance::cloneDisplayObject  (binary VA: 0x10e7e90)
 // Original: gameswf::SpriteInstance::cloneDisplayObject
 // ----------------------------------------------------------------------------
 gameswf::SpriteInstance::Self * gameswf::SpriteInstance::cloneDisplayObject(gameswf::SpriteInstance::Self *self, const gameswf::String::Self *a2, int a3)

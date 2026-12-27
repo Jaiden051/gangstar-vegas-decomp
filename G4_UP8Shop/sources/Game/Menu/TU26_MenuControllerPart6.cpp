@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU26_MenuControllerPart6.h"
+extern "C" void g4r_c00920(void);
 
 
 
@@ -859,68 +860,7 @@ LABEL_38:
 // ----------------------------------------------------------------------------
 int * sub_C00920(long double a1, int a2, int a3)
 {
-  int *result;
-  int v4;
-  int v5; // kr04_4
-  int v6;
-  int v7;
-  int v8;
-
-  if ( G4_VCALL<int>(a3, 8) == 13 && *(uint32_t *)(a3 + 12) == 7 )
-  {
-    result = (int *)sub_9784C0(*(uint32_t *)(dword_20DDDC0 + 868));
-    if ( (uint8_t)(uintptr_t)(result) != 0 )
-      return result;
-  }
-  else
-  {
-    result = *(int **)(a2 + 4);
-    if ( result == nullptr )
-      return result;
-    if ( (result[44] & 1) == 0 )
-      return result;
-    result = (int *)&byte_20D186E;
-    if ( byte_20D186E != 0 )
-      return result;
-  }
-  v5 = G4_VCALL<int>(a3, 8) - 7;
-  result = (int *)((char *)&dword_20B9FF4 + (uint32_t)jpt_C0099C[v5]);
-  switch ( v5 )
-  {
-    case 0:
-      result = sub_C00080(a2, a3);
-      break;
-    case 1:
-      result = (int *)sub_C00220(a2);
-      break;
-    case 2:
-    case 7:
-      v6 = sub_8F0680(v4);
-      result = (int *)G4_VCALL<int>(v6, 404, *(uint8_t *)(a3 + 8), *(uint32_t *)(a3 + 12));
-      break;
-    case 3:
-    case 5:
-      return result;
-    case 4:
-      if ( *(uint8_t *)(a3 + 8) != 0 )
-      {
-        v8 = sub_8F0680(v4);
-        result = (int *)G4_VCALL<int>(v8, 396, *(uint32_t *)(a3 + 12));
-      }
-      else
-      {
-        v7 = sub_8F0680(v4);
-        result = (int *)G4_VCALL<int>(v7, 400, *(uint32_t *)(a3 + 12));
-      }
-      break;
-    case 6:
-      result = sub_C00590((int)(uintptr_t)(result), v4, a1, a2, a3);
-      break;
-    default:
-      result = (int *)v5;
-      break;
-  }
-  return result;
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c00920)((uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

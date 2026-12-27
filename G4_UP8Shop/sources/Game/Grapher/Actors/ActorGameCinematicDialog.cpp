@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCinematicDialog.h"
+extern "C" void g4r_843d70(void);
 extern "C" void g4r_843e30(void);
 extern "C" void g4r_847b80(void);
 
@@ -292,22 +293,7 @@ int sub_843E30(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self
 // ----------------------------------------------------------------------------
 int sub_843D70(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2)
 {
-  int *v2;
-  vox::EmitterHandle::Self *v3;
-  void *obj;
-
-  grapher::ActorBase::Cancel(a1, a2);
-  if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-  {
-    sub_976230(&dword_20D5240);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-    __cxa_atexit((void (*)(void *))sub_992DE0, &dword_20D5240, &unk_20D1280);
-  }
-  v2 = nullptr;
-  if ( byte_20D5248 == 0 )
-    v2 = (int *)(&dword_20D5240);
-  v3 = (vox::EmitterHandle::Self *)sub_977870(v2, obj);
-  return ((sub_99BC10(v3)), (int)0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_843d70)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

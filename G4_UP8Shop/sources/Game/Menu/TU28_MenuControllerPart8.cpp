@@ -1,5 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU28_MenuControllerPart8.h"
+extern "C" void g4r_c049b0(void);
+extern "C" void g4r_c04cd0(void);
+extern "C" void g4r_c05120(void);
+extern "C" void g4r_c05270(void);
 
 // ----------------------------------------------------------------------------
 // Function: sub_C044E0  (binary VA: 0xc044e0)
@@ -190,26 +194,7 @@ int sub_C047A0(int a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_C049B0(int a1, int a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  uint32_t *result;
-  int v7;
-
-  sub_BDF8B0((uint32_t *)(a1 + 12), a2);
-  v2 = sub_BDF7E0((int *)(a1 + 12));
-  v4 = sub_C0BDD0(v3);
-  v5 = sub_C07B10(v4, v2);
-  result = (uint32_t *)sub_BDF7E0((int *)(a1 + 4));
-  if ( v5 >= (int)(uintptr_t)(result) )
-  {
-    v7 = 3;
-    if ( v5 <= 3 )
-      v7 = v5;
-    return sub_BDF8B0((uint32_t *)(a1 + 4), v7);
-  }
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c049b0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -305,11 +290,7 @@ void sub_C04A90(int a1)
 // ----------------------------------------------------------------------------
 int sub_C04CD0(int a1, int a2)
 {
-  int v2;
-  int v3;
-
-  v3 = sub_C0BDD0(v2);
-  return sub_C09730(v3, a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c04cd0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -468,26 +449,7 @@ uint32_t * sub_C050F0(int a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_C05120(int a1, char a2)
 {
-  int v2;
-  int *v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  uint32_t *result;
-
-  v2 = sub_BDF7E0((int *)(a1 + 12));
-  v3 = (int *)(a1 + 4);
-  v5 = sub_C0BDD0(v4);
-  v6 = sub_C07B10(v5, v2);
-  if ( a2 == 0 || (result = (uint32_t *)sub_BDF7E0(v3), v6 >= (int)(uintptr_t)(result)) )
-  {
-    v7 = 3;
-    if ( v6 <= 3 )
-      v7 = v6;
-    return sub_BDF8B0(v3, v7);
-  }
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c05120)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -517,144 +479,7 @@ int sub_C051B0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_C05270(uint8_t *a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int result;
-  int *v7;
-  int v8;
-  int *v9;
-  int Instance;
-  int v11;
-  int *v12;
-  int v13;
-  int v14;
-  int *v15;
-  int v16;
-  char *v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  typedef g4_cxa_guard_t *_g4_t_v22;
-  typedef int *_g4_t_lpdso_handle;
-  typedef void *_g4_t_ProfileField;
-  typedef int _g4_t_v25;
-  typedef char _g4_t_v26[4];
-  typedef glwebtools::Time::Self *_g4_t_v27;
-  typedef int _g4_t_v28[7];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v22)) > _g4_s0 ? (0u + sizeof(_g4_t_v22)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_lpdso_handle)) > _g4_s1 ? (8u + sizeof(_g4_t_lpdso_handle)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_ProfileField)) > _g4_s2 ? (24u + sizeof(_g4_t_ProfileField)) : _g4_s2,
-    _g4_s4 = (35u + sizeof(_g4_t_v25)) > _g4_s3 ? (35u + sizeof(_g4_t_v25)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v26)) > _g4_s4 ? (40u + sizeof(_g4_t_v26)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v27)) > _g4_s5 ? (44u + sizeof(_g4_t_v27)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v28)) > _g4_s6 ? (48u + sizeof(_g4_t_v28)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 0u);
-  _g4_t_lpdso_handle &lpdso_handle = *reinterpret_cast<_g4_t_lpdso_handle *>(_g4_sf + 8u);
-  _g4_t_ProfileField &ProfileField = *reinterpret_cast<_g4_t_ProfileField *>(_g4_sf + 24u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 35u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 40u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 44u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 48u);
-
-  v2 = sub_8F0680(v1);
-  v4 = (int)(uintptr_t)(a1 + 36);
-  if ( (uint8_t)sub_8F61C0(v2) == 0 )
-  {
-    if ( byte_20D2800 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2800) != 0 )
-    {
-      sub_AABC00((int)(uintptr_t)(&dword_20D2820));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2800);
-      __cxa_atexit((void (*)(void *))sub_542BE0, &dword_20D2820, &unk_20D1280);
-    }
-    v7 = nullptr;
-    v4 = (int)(uintptr_t)(a1 + 36);
-    if ( byte_20D2824 == 0 )
-      v7 = (int *)(&dword_20D2820);
-    if ( v7[124] == 0 && *(uint8_t *)(sub_8F0680(v3) + 5465) != 0 )
-    {
-      if ( *(uint8_t *)(sub_8F0680(v8) + 5464) != 0 )
-      {
-        sub_AA7BB0((int)(uintptr_t)(a1 + 36), (int)(uintptr_t)(&unk_1E13380));
-        if ( byte_20D2CF0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
-        {
-          sub_6E55D0(&dword_20D2D00);
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
-          __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
-        }
-        v12 = nullptr;
-        if ( byte_20D2D0C == 0 )
-          v12 = (int *)(&dword_20D2D00);
-        sub_6E5770(v12, 0);
-        v14 = sub_8F0680(v13);
-        sub_8F61D0(v14, 1);
-      }
-      else
-      {
-        if ( byte_20D12E0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D12E0) != 0 )
-        {
-          sub_A3F880(&dword_20D1300);
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D12E0);
-          __cxa_atexit((void (*)(void *))sub_A731A0, &dword_20D1300, &unk_20D1280);
-        }
-        v9 = nullptr;
-        v4 = (int)(uintptr_t)(a1 + 36);
-        if ( byte_20D1304 == 0 )
-          v9 = (int *)(&dword_20D1300);
-        if ( (uint8_t)sub_A41690(v9) != 0 )
-        {
-          Json::Value::Construct(v28, 0);
-          g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25) + 1, "last_purchase", (int)(uintptr_t)(&v25));
-          Instance = (int)(uintptr_t)(gaia::UserProfile::GetInstance((gaia::UserProfile::Self *)v22));
-          ProfileField = (void *)gaia::UserProfile::GetProfileField(Instance, (int)(uintptr_t)(&v25) + 1, (Json::Value::Self *)v28);
-          g4_std::string::Destroy((char *)&v25 + 1);
-          if ( ProfileField == (void *)-27 )
-          {
-            v21 = sub_8F0680(v11);
-            sub_8F61D0(v21, 1);
-          }
-          else if ( ProfileField == nullptr )
-          {
-            *(uint32_t *)v26 = 0;
-            Json::Value::asString((Json::Value::Self *)&v27, (int)(uintptr_t)(v28));
-            glwebtools::Time::ConvertISOTimeUTCToTimestamp(v27, v26, lpdso_handle);
-            if ( byte_20D12E0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D12E0) != 0 )
-            {
-              sub_A3F880(&dword_20D1300);
-              _cxa_guard_release((g4_cxa_guard_t *)&byte_20D12E0);
-              __cxa_atexit((void (*)(void *))sub_A731A0, &dword_20D1300, &unk_20D1280);
-            }
-            v15 = (int *)(&dword_20D1300);
-            if ( byte_20D1304 != 0 )
-              v15 = nullptr;
-            v16 = sub_A41350(v15);
-            v17 = (char *)((uint8_t *)(uintptr_t)0x76A700u) - (v16 - *(uint32_t *)v26);
-            v19 = sub_8F0680(v18);
-            sub_8F61D0(v19, 1);
-            v20 = 0;
-            if ( (int)(uintptr_t)(v17) >= 0 )
-              v20 = (int)(uintptr_t)(v17);
-            sub_C051B0((int)(uintptr_t)(a1), v20);
-            g4_std::string::Destroy(&v27);
-          }
-          v4 = (int)(uintptr_t)(a1 + 36);
-          Json::Value::Destroy((Json::Value::Self *)v28);
-        }
-      }
-    }
-  }
-  sub_AA7BF0(v4);
-  v5 = sub_AA7BC0(v4);
-  result = v5 ^ 1;
-  *a1 = result;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c05270)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------

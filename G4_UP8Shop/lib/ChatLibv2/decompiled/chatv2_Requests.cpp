@@ -307,7 +307,7 @@ int * chatv2::Requests::ArionRequestFactory::CreateLeaveChannelRequest(int *a1, 
 }
 
 // ----------------------------------------------------------------------------
-// Function: chatv2::Requests::ArionRequestFactory::OnChannelClientStartupFailed  (binary VA: 0x123b450)
+// Function: chatv2::Requests::ArionRequestFactory::OnChannelClientStartupFailed  (binary VA: 0x123ba70)
 // Original: chatv2::Requests::ArionRequestFactory::OnChannelClientStartupFailed
 // ----------------------------------------------------------------------------
 void chatv2::Requests::ArionRequestFactory::OnChannelClientStartupFailed(uint32_t *a1, chatv2::Core::ArionChannel::Self **a2, uint32_t *a3)

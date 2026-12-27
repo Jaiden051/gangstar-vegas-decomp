@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_intrusive_ptr_glitch.h"
+extern "C" void g4r_cf1010(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_d36230(void);
@@ -11,12 +12,7 @@ extern "C" void g4r_d37910(void);
 // ----------------------------------------------------------------------------
 void boost::intrusive_ptr_SSharedStringHeapEntry_S_d44db5::Destroy(glitch::core::detail::SSharedStringHeapEntry::SData::Self **self)
 {
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v1;
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v2;
-
-  v1 = *self;
-  if ( *self != nullptr && __sync_fetch_and_add((volatile int32_t *)v1, 0xFFFFFFFF) == 1 )
-    glitch::core::detail::SSharedStringHeapEntry::SData::release(v1, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_cf1010)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

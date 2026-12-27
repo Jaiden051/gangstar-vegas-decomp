@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpConvexR.h"
+extern "C" void g4r_184bf80(void);
+extern "C" void g4r_1854f00(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1854500(void);
@@ -142,109 +144,7 @@ uint32_t * hkpConvexRadiusViewer::create(uint32_t *a1)
 // ----------------------------------------------------------------------------
 hkpWorld::Self * hkpConvexRadiusViewer::addWorld(hkpConvexRadiusViewer::Self *self, hkpWorld::Self *a2)
 {
-  int address;
-  uint32_t *v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  hkpWorld::Self *result;
-  int v12;
-  int v13;
-  hkpWorldPostSimulationListener::Self *v14;
-  hkpWorldPostSimulationListener::Self *v15;
-  hkpWorldPostSimulationListener::Self *v16;
-  int v17;
-  int v18;
-  uint32_t *v19;
-
-  hkpWorld::addEntityListener(a2, (int)(uintptr_t)(self) + 40);
-  hkpWorld::addWorldPostSimulationListener(a2, (hkpConvexRadiusViewer::Self *)((char *)self + 44));
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v3 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                   *(uint32_t *)(*(uint32_t *)address + 44),
-                   16);
-  v3[1] = 0;
-  v3[2] = 0;
-  v3[3] = 0x80000000;
-  *v3 = (uint32_t)(uintptr_t)(a2);
-  v4 = *((uint32_t *)self + 13);
-  if ( v4 == (*((uint32_t *)self + 14) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore(
-      (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
-      (hkpConvexRadiusViewer::Self *)((char *)self + 48),
-      4,
-      (int)(uintptr_t)(v3));
-    v4 = *((uint32_t *)self + 13);
-    v3 = v19;
-  }
-  v17 = 0;
-  *(uint32_t *)(*((uint32_t *)self + 12) + 4 * v4) = (uint32_t)(uintptr_t)(v3);
-  ++*((uint32_t *)self + 13);
-  v5 = *((uint32_t *)a2 + 11);
-  if ( v5 > 0 )
-  {
-    do
-    {
-      v6 = *(uint32_t *)(*((uint32_t *)a2 + 10) + 4 * v17);
-      if ( *(int *)(v6 + 80) > 0 )
-      {
-        v7 = 0;
-        do
-        {
-          v14 = *(hkpWorldPostSimulationListener::Self **)(*(uint32_t *)(v6 + 76) + 4 * v7++);
-          G4_VCALL<void>(self, 48, v14);
-        }
-        while ( (int32_t)*(uint32_t *)(v6 + 80) > v7 );
-        v5 = *((uint32_t *)a2 + 11);
-      }
-      ++v17;
-    }
-    while ( v17 < v5 );
-  }
-  v18 = 0;
-  v8 = *((uint32_t *)a2 + 14);
-  if ( v8 > 0 )
-  {
-    do
-    {
-      v9 = *(uint32_t *)(*((uint32_t *)a2 + 13) + 4 * v18);
-      if ( *(int *)(v9 + 80) > 0 )
-      {
-        v10 = 0;
-        do
-        {
-          v15 = *(hkpWorldPostSimulationListener::Self **)(*(uint32_t *)(v9 + 76) + 4 * v10++);
-          G4_VCALL<void>(self, 48, v15);
-        }
-        while ( (int32_t)*(uint32_t *)(v9 + 80) > v10 );
-        v8 = *((uint32_t *)a2 + 14);
-      }
-      ++v18;
-    }
-    while ( v18 < v8 );
-  }
-  result = a2;
-  v12 = *((uint32_t *)a2 + 8);
-  if ( v12 != 0 )
-  {
-    result = *(hkpWorld::Self **)(v12 + 80);
-    if ( (int)(uintptr_t)(result) > 0 )
-    {
-      v13 = 0;
-      do
-      {
-        v16 = *(hkpWorldPostSimulationListener::Self **)(*(uint32_t *)(v12 + 76) + 4 * v13++);
-        result = (hkpWorld::Self *)G4_VCALL<int>(self, 48, v16);
-      }
-      while ( (int32_t)*(uint32_t *)(v12 + 80) > v13 );
-    }
-  }
-  return result;
+  return (hkpWorld::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_184bf80)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -651,48 +551,7 @@ uint8_t * hkpConvexRadiusBuilder::buildShapeDisplay_UserShapes(uint8_t *a1, int 
 // ----------------------------------------------------------------------------
 int hkpConvexRadiusBuilder::getCurrentRawGeometry(int a1, uint32_t *a2)
 {
-  int result;
-  int address;
-  hkGeometry::Self *v4;
-  hkDisplayConvex::Self *v5;
-  uint32_t *v6;
-  int v7;
-  int v8;
-
-  result = *(uint32_t *)(a1 + 12);
-  if ( result == 0 )
-  {
-    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    v4 = (hkGeometry::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                         *(uint32_t *)(*(uint32_t *)address + 44),
-                         32);
-    *((uint32_t *)v4 + 1) = -65535;
-    *(uint32_t *)v4 = ((uint32_t)(uintptr_t)&off_20586B8);
-    *((uint32_t *)v4 + 2) = 0;
-    *((uint32_t *)v4 + 3) = 0;
-    *((uint32_t *)v4 + 4) = 0x80000000;
-    *((uint32_t *)v4 + 5) = 0;
-    *((uint32_t *)v4 + 6) = 0;
-    *((uint32_t *)v4 + 7) = 0x80000000;
-    v5 = (hkDisplayConvex::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                              *(uint32_t *)(*(uint32_t *)address + 44),
-                              96);
-    hkDisplayConvex::Construct(v5, v4);
-    v6 = a2;
-    *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(v5);
-    v7 = a2[1];
-    if ( v7 == (a2[2] & 0x3FFFFFFF) )
-    {
-      hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, (hkMemoryAllocator::Self *)a2, 4, v8);
-      v5 = *(hkDisplayConvex::Self **)(a1 + 12);
-      v6 = a2;
-      v7 = a2[1];
-    }
-    *(uint32_t *)(*v6 + 4 * v7) = (uint32_t)(uintptr_t)(v5);
-    ++v6[1];
-    return *(uint32_t *)(a1 + 12);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1854f00)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

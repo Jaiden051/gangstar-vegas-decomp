@@ -8,6 +8,15 @@ alignas(16) static const uint32_t xmmword_1C7C490[4] = {0u, 1u, 2u, 3u};
 static inline uint64_t g4_m128_u64_lane(__m128 v, int i) { uint64_t a[2]; std::memcpy(a, &v, 16); return a[i]; }
 
 // Forward declarations for Group B recovered functions:
+extern "C" void g4r_187eb20(void);
+extern "C" void g4r_18854c0(void);
+extern "C" void g4r_18854f0(void);
+extern "C" void g4r_1891480(void);
+extern "C" void g4r_1891d90(void);
+extern "C" void g4r_18a5750(void);
+extern "C" void g4r_188f400(void);
+extern "C" void g4r_655b00(void);
+extern "C" void g4r_18915e0(void);
 extern "C" void g4r_1821450(void);
 extern "C" void g4r_18546a0(void);
 extern "C" void g4r_178dd90(void);
@@ -3622,67 +3631,7 @@ void sub_6567A0(uint32_t *a1, int a2)
 // Binary VA: 0x1891d90 (source: lib_batch_3.json)
 hkString::Self * sub_1891D90(hkString::Self **a1, hkStreamReader::Self *a2, hkString::Self *a3)
 {
-  hkString::Self *v3;
-  int v4;
-  hkString::Self *v5;
-  int v6;
-  int v7;
-  int v8;
-  hkString::Self *result;
-  hkString::Self *v10;
-  int v11; // [esp+Ch] [ebp-20h]
-  uint32_t v12[5];
-
-  hkXmlStreamParser::Construct((hkXmlStreamParser::Self *)a1, a2);
-  a1[30] = a3;
-  a1[31] = nullptr;
-  a1[32] = nullptr;
-  a1[33] = (hkString::Self *)0x80000000;
-  a1[34] = nullptr;
-  a1[35] = nullptr;
-  a1[36] = (hkString::Self *)0x80000000;
-  a1[37] = nullptr;
-  hkCachedHashMap_hkStringMapOperations_hk_b9db0c::Construct(a1 + 38);
-  a1[42] = nullptr;
-  a1[43] = nullptr;
-  a1[44] = (hkString::Self *)0x80000000;
-  hkCachedHashMap_hkStringMapOperations_hk_b9db0c::Construct(a1 + 45);
-  v3 = a1[32];
-  v4 = (unsigned int)(uintptr_t)a1[33] & 0x3FFFFFFF;
-  a1[49] = nullptr;
-  a1[50] = nullptr;
-  a1[51] = (hkString::Self *)0x80000000;
-  if ( v3 == (hkString::Self *)v4 )
-  {
-    hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, (hkMemoryAllocator::Self *)(a1 + 31), 4, v11);
-    v3 = a1[32];
-  }
-  *((uint32_t *)a1[31] + (uint32_t)(uintptr_t)v3) = 0;
-  v5 = a1[35];
-  v6 = (unsigned int)(uintptr_t)a1[36] & 0x3FFFFFFF;
-  a1[32] = (hkString::Self *)((char *)a1[32] + 1);
-  if ( v5 == (hkString::Self *)v6 )
-  {
-    hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, (hkMemoryAllocator::Self *)(a1 + 34), 4, v11);
-    v5 = a1[35];
-  }
-  *((uint32_t *)a1[34] + (uint32_t)(uintptr_t)v5) = (uint32_t)(uintptr_t)(&unk_1B15112);
-  v7 = (int)(uintptr_t)a1[35] + 1;
-  v8 = (unsigned int)(uintptr_t)a1[36] & 0x3FFFFFFF;
-  a1[35] = (hkString::Self *)v7;
-  if ( v7 == v8 )
-  {
-    hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, (hkMemoryAllocator::Self *)(a1 + 34), 4, v11);
-    v7 = (int)(uintptr_t)a1[35];
-  }
-  *((uint32_t *)a1[34] + v7) = 0;
-  a1[37] = (hkString::Self *)(&dword_0 + 2);
-  a1[35] = (hkString::Self *)((char *)a1[35] + 1);
-  v12[0] = (uint32_t)(uintptr_t)("#0000");
-  v12[1] = (uint32_t)(uintptr_t)(&a0000_0[hkString::strLen((hkString::Self *)"#0000")]);
-  result = (hkString::Self *)(uintptr_t)(sub_1891BB0((int)(uintptr_t)a1, (int)(uintptr_t)v12, (int)(uintptr_t)v10));
-  a1[52] = result;
-  return result;
+  return (hkString::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1891d90)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // Binary VA: 0x1704450 (source: lib_batch_3.json)
@@ -3952,59 +3901,7 @@ float ** sub_179C3F0(int a1, int a2, float **a3)
 // Binary VA: 0x187eb20 (source: lib_batch_3.json)
 uint8_t * sub_187EB20(uint8_t *a1, int *a2, int a3)
 {
-  hkString::Self *SectionHeader;
-  int v5;
-  char *v6;
-  int v7;
-  hkClass::Self *v8;
-  hkString::Self *v11;
-  int v13;
-
-  SectionHeader = (hkString::Self *)hkPackfileHeader::getSectionHeader((hkPackfileHeader::Self *)a2, a2, 0);
-  if ( a2[5] <= 0 )
-  {
-LABEL_13:
-    *a1 = 0;
-    return a1;
-  }
-  v5 = 0;
-  while ( hkString::strCmp(SectionHeader, hkBinaryPackfileWriter::SECTION_TAG_CLASSNAMES) != 0 )
-  {
-    ++v5;
-    SectionHeader = (hkString::Self *)((char *)SectionHeader + 64);
-    if ( a2[5] <= v5 )
-      goto LABEL_13;
-  }
-  if ( *((int *)SectionHeader + 6) > 6 )
-  {
-    v6 = (char *)a2 + *((uint32_t *)SectionHeader + 5);
-    v13 = *(uint32_t *)v6;
-    v11 = (hkString::Self *)(v6 + 5);
-    if ( v6[5] != -1 )
-    {
-      v7 = 0;
-      while ( v6[4] == 9 )
-      {
-        v8 = (hkClass::Self *)G4_VCALL<int>(a3, 24, v11);
-        if ( v8 == nullptr || v13 != hkClass::getSignature(v8, 0) )
-          break;
-        v7 += hkString::strLen(v11) + 6;
-        if ( *((uint32_t *)SectionHeader + 6) - 6 > v7 )
-        {
-          v6 = (char *)a2 + v7 + *((uint32_t *)SectionHeader + 5);
-          v13 = *(uint32_t *)v6;
-          v11 = (hkString::Self *)(v6 + 5);
-          if ( v6[5] != -1 )
-            continue;
-        }
-        goto LABEL_14;
-      }
-      goto LABEL_13;
-    }
-  }
-LABEL_14:
-  *a1 = 1;
-  return a1;
+  return (uint8_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_187eb20)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // Binary VA: 0x179cc20 (source: lib_batch_3.json)
@@ -4279,64 +4176,7 @@ float * sub_179C780(float *a1,
 // Binary VA: 0x18a5750 (source: lib_batch_3.json)
 int sub_18A5750(int a1, int a2)
 {
-  hkClass::Self *v4;
-  int ( *v5)(int, int);
-  int Name;
-  int v7;
-  int address;
-  int v9;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  hkString::Self *v16;
-  char *v17;
-  int v18[3];
-  uint8_t v19[540];
-
-  v4 = *(hkClass::Self **)(a1 + 4);
-  if ( v4 != nullptr )
-  {
-    v5 = *(int ( **)(int, int))(*(uint32_t *)a2 + 44);
-    Name = hkClass::getName(v4);
-    v7 = v5(a2, Name);
-    if ( v7 != 0 )
-    {
-      *(uint32_t *)(a1 + 4) = *(uint32_t *)(v7 + 12);
-    }
-    else
-    {
-      hkErrStream::Construct((hkErrStream::Self *)v18, (hkString::Self *)v19, 512);
-      v16 = (hkString::Self *)hkClass::getName(*(hkClass::Self **)(a1 + 4));
-      v17 = *(char **)a1;
-      v11 = hkOstream::opShl((int)(uintptr_t)v18, (hkString::Self *)"Ignore object at 0x");
-      v12 = hkOstream::opShl(v11, v17);
-      v13 = hkOstream::opShl(v12, (hkString::Self *)". Class '");
-      v14 = hkOstream::opShl(v13, v16);
-      hkOstream::opShl(v14, (hkString::Self *)"' is not registered in the provided hkDataWorldNative.");
-      hkError::messageWarning(
-        (hkError::Self *)0x1800473A,
-        (int)(uintptr_t)v19,
-        "Data/Native/hkDataObjectNative.cpp",
-        (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_324)->st_name + 2,
-        v15);
-      hkErrStream::Destroy((hkErrStream::Self *)v18);
-      *(uint32_t *)a1 = 0;
-      *(uint32_t *)(a1 + 4) = 0;
-    }
-  }
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v9 = (*(int ( **)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-         *(uint32_t *)(*(uint32_t *)address + 44),
-         28);
-  *(uint32_t *)(v9 + 4) = -65536;
-  *(uint32_t *)(v9 + 8) = 0;
-  *(uint32_t *)v9 = (uint32_t)(uintptr_t)&off_20A6D48;
-  hkClassAccessor::Construct(v9 + 12, a1);
-  *(uint32_t *)(v9 + 20) = a2;
-  *(uint8_t *)(v9 + 24) = 0;
-  return v9;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a5750)((uint32_t)a1, (uint32_t)a2);
 }
 
 // Binary VA: 0x18ea810 (source: lib_batch_4.json)
@@ -4389,27 +4229,7 @@ int sub_188B790(int a1, int a2, int a3)
 // Binary VA: 0x188f400 (source: lib_batch_3.json)
 int sub_188F400(int *a1, int a2, char a3, int a4, hkMemoryAllocator::Self *a5)
 {
-  int result;
-  int v6;
-  int v7; // [esp+Ch] [ebp-10h]
-
-  if ( a3 != 0 )
-  {
-    result = *a1;
-    if ( *a1 == 0 )
-    {
-      v6 = *((uint32_t *)a5 + 1);
-      if ( v6 == (*((uint32_t *)a5 + 2) & 0x3FFFFFFF) )
-      {
-        hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, a5, 4, v7);
-        v6 = *((uint32_t *)a5 + 1);
-      }
-      result = *(uint32_t *)a5;
-      *(uint32_t *)(*(uint32_t *)a5 + 4 * v6) = (uint32_t)(uintptr_t)(a1);
-      ++*((uint32_t *)a5 + 1);
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_188f400)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // Binary VA: 0x1556fa0 (source: lib_batch_2.json)
@@ -4932,20 +4752,7 @@ int sub_1558070(uint32_t *a1, int a2)
 // Binary VA: 0x655b00 (source: game_core_batch_1.json)
 void *sub_655B00()
 {
-  void *result;
-  int v1;
-  void *obj;
-
-  if ( byte_20D4B60 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60) != 0 )
-  {
-    sub_7B3590(v1, &unk_20D4B80, obj);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4B60);
-    __cxa_atexit((void (*)(void *))sub_7B7D00, &unk_20D4B80, &unk_20D1280);
-  }
-  result = nullptr;
-  if ( byte_20D4B84 == 0 )
-    return &unk_20D4B80;
-  return result;
+  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)()>(&g4r_655b00)();
 }
 
 // Binary VA: 0x1556b80 (source: lib_batch_2.json)
@@ -9291,93 +9098,13 @@ LABEL_5:
 // Binary VA: 0x18854c0 (source: lib_batch_3.json)
 int sub_18854C0(hkOArchive::Self *a1)
 {
-  return hkOArchive::write8u(a1, 3u);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18854c0)((uint32_t)(uintptr_t)a1);
 }
 
 // Binary VA: 0x18854f0 (source: lib_batch_3.json)
 int sub_18854F0(uint32_t *a1, hkString::Self *a2)
 {
-  int v3;
-  int v4;
-  int v5;
-  uint64_t v6; // rax
-  char v7;
-  uint64_t v8; // rax
-  uint8_t v9;
-  uint64_t v10; // rdi
-  char v11;
-  uint64_t v13; // rax
-  int64_t v14; // kr08_8
-  int64_t v15; // rdi
-  int64_t v16; // rax
-  char v17;
-  uint8_t v18;
-  hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *v20;
-  int v21; // [esp+1Ch] [ebp-20h]
-
-  if ( a2 == nullptr )
-    return hkOArchive::write8u((hkOArchive::Self *)a1, 3u);
-  v20 = (hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *)(a1 + 4);
-  v3 = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getWithDefault(
-         (hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *)(a1 + 4),
-         a2,
-         -1);
-  if ( v3 == -1 )
-  {
-    LODWORD(v13) = hkString::strLen(a2);
-    v14 = 2LL * (int)v13;
-    HIDWORD(v13) = HIDWORD(v14);
-    HIDWORD(v15) = v14;
-    v21 = v13;
-    LODWORD(v15) = v13 >> 31;
-    if ( v14 < 0 )
-    {
-      v16 = -2LL * v13;
-      LODWORD(v15) = HIDWORD(v16);
-      HIDWORD(v15) = v16 | 1;
-    }
-    while ( 1 )
-    {
-      v17 = BYTE4(v15);
-      HIDWORD(v15) = __PAIR64__(v15, HIDWORD(v15)) >> 7;
-      LODWORD(v15) = (unsigned int)v15 >> 7;
-      v18 = v17 & 0x7F;
-      if ( v15 == 0 )
-        break;
-      hkOArchive::write8u((hkOArchive::Self *)a1, v18 | 0x80);
-    }
-    hkOArchive::write8u((hkOArchive::Self *)a1, v18);
-    hkOArchive::writeRaw((hkOArchive::Self *)a1, a2, v21);
-    return hkCachedHashMap_hkStringMapOperations_hk_b9db0c::insert(v20, a2, a1[5] + 1);
-  }
-  else
-  {
-    v4 = -v3;
-    v5 = -v3 >> 31;
-    v6 = 2LL * -v3;
-    if ( v5 < 0 )
-    {
-      HIDWORD(v6) = (-2LL * __PAIR64__(v5, v4)) >> 32;
-      LODWORD(v6) = (-2 * v4) | 1;
-    }
-    v7 = v6;
-    v8 = v6 >> 7;
-    v9 = v7 & 0x7F;
-    v10 = __PAIR64__(v8, HIDWORD(v8));
-    if ( v8 != 0 )
-    {
-      do
-      {
-        hkOArchive::write8u((hkOArchive::Self *)a1, v9 | 0x80);
-        v11 = BYTE4(v10);
-        HIDWORD(v10) = __PAIR64__(v10, HIDWORD(v10)) >> 7;
-        LODWORD(v10) = (unsigned int)v10 >> 7;
-        v9 = v11 & 0x7F;
-      }
-      while ( v10 != 0 );
-    }
-    return hkOArchive::write8u((hkOArchive::Self *)a1, v9);
-  }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18854f0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // Binary VA: 0x1891470 (source: lib_batch_3.json)
@@ -9390,168 +9117,13 @@ int sub_1891470(int result, int16_t a2)
 // Binary VA: 0x1891480 (source: lib_batch_3.json)
 int sub_1891480(int a1, int a2, int a3)
 {
-  int Alignment;
-  int v4;
-  int v5;
-  int v7;
-  hkClass::Self *StructClass;
-  int v9;
-
-  switch ( a2 )
-  {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
-    case 14:
-    case 15:
-    case 16:
-    case 17:
-    case 18:
-    case 24:
-    case 31:
-    case 32:
-    case 34:
-      Alignment = hkClassMember::getAlignment((hkClass::Self **)a1);
-      break;
-    case 19:
-      Alignment = sub_1891480(a1, *(uint8_t *)(a1 + 13), a3);
-      break;
-    case 20:
-    case 21:
-    case 22:
-    case 26:
-    case 27:
-    case 28:
-    case 29:
-    case 30:
-    case 33:
-      Alignment = a3;
-      break;
-    case 25:
-      v7 = 0;
-      Alignment = 1;
-      StructClass = (hkClass::Self *)hkClassMember::getStructClass((hkClassMember::Self *)a1);
-      while ( v7 < hkClass::getNumMembers(StructClass) )
-      {
-        hkClassMember::Self *m25 = (hkClassMember::Self *)hkClass::getMember(StructClass, v7);
-        v9 = sub_1891480((int)(uintptr_t)m25, *((uint8_t *)m25 + 12), a3);
-        if ( Alignment < v9 )
-          Alignment = v9;
-        ++v7;
-      }
-      break;
-    default:
-      Alignment = -1;
-      break;
-  }
-  v4 = *(uint16_t *)(a1 + 16) & 0x980;
-  if ( (*(uint16_t *)(a1 + 16) & 0x980) != 0 )
-  {
-    v5 = 32;
-    if ( v4 != 2048 )
-      v5 = 8 * (v4 == 256) + 8;
-    if ( Alignment < v5 )
-      return v5;
-  }
-  return Alignment;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1891480)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // Binary VA: 0x18915e0 (source: lib_batch_3.json)
 int sub_18915E0(uint8_t *a1, uint8_t *a2, int a3)
 {
-  int result;
-  int v5;
-  hkClass::Self *StructClass;
-  int ObjectSize;
-  int CstyleArraySize;
-  int v9;
-  int v10;
-  int v11[3];
-  int v12[131];
-
-  switch ( a3 )
-  {
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
-    case 14:
-    case 15:
-    case 16:
-    case 17:
-    case 18:
-    case 24:
-    case 31:
-    case 32:
-      return hkClassMember::getSizeInBytes((hkClassMember::Self *)a1);
-    case 19:
-      return sub_18915E0(a1, a2, a1[13]);
-    case 20:
-    case 21:
-    case 29:
-    case 30:
-    case 33:
-      ObjectSize = *a2;
-      goto LABEL_11;
-    case 22:
-      v5 = 4;
-      goto LABEL_9;
-    case 23:
-      goto LABEL_5;
-    case 25:
-      StructClass = (hkClass::Self *)hkClassMember::getStructClass((hkClassMember::Self *)a1);
-      ObjectSize = hkClass::getObjectSize(StructClass);
-LABEL_11:
-      CstyleArraySize = hkClassMember::getCstyleArraySize((hkClassMember::Self *)a1);
-      v9 = 1;
-      if ( CstyleArraySize != 0 )
-        v9 = hkClassMember::getCstyleArraySize((hkClassMember::Self *)a1);
-      return ObjectSize * v9;
-    case 26:
-      v5 = 0;
-LABEL_9:
-      result = *a2 + v5 + 4;
-      break;
-    case 27:
-      result = 2 * *a2 + 4;
-      break;
-    case 28:
-      result = 2 * *a2;
-      break;
-    case 34:
-      result = 4;
-      break;
-    default:
-      hkErrStream::Construct((hkErrStream::Self *)v11, (hkString::Self *)v12, 512);
-      hkOstream::opShl((int)(uintptr_t)v11, (hkString::Self *)"Unknown class member type in structureLayout::getMemberSize().");
-      if ( hkError::messageError((hkError::Self *)0x50A18B58, (int)(uintptr_t)v12, "Util/hkStructureLayout.cpp", &dword_D0[3], v10) != 0 )
-        __builtin_debugtrap();
-      hkErrStream::Destroy((hkErrStream::Self *)v11);
-LABEL_5:
-      result = 0;
-      break;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18915e0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // Binary VA: 0x1938af0 (source: lib_batch_4.json)

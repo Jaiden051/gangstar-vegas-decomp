@@ -1,5 +1,8 @@
 #include "Core/Memory/GameAllocator.h"
 #include <cstdlib>
+extern "C" void g4r_5243e0(void);
+extern "C" void g4r_5249b0(void);
+extern "C" void g4r_524680(void);
 
 
 
@@ -633,60 +636,7 @@ int sub_524380(int a1)
 // ----------------------------------------------------------------------------
 int sub_5243E0(int a1, int a2, const char *length, int a4)
 {
-  unsigned int HomeDir;
-  uint32_t *v5;
-  int v6;
-  int v7;
-  const char *v8;
-  typedef char *_g4_t_filename;
-  typedef char *_g4_t_modes;
-  typedef char *_g4_t_modesa;
-  typedef char _g4_t_v13[1052];
-  enum : size_t {
-    _g4_s0 = 1152u,
-    _g4_s1 = (0u + sizeof(_g4_t_filename)) > _g4_s0 ? (0u + sizeof(_g4_t_filename)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_modes)) > _g4_s1 ? (4u + sizeof(_g4_t_modes)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_modesa)) > _g4_s2 ? (4u + sizeof(_g4_t_modesa)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v13)) > _g4_s3 ? (32u + sizeof(_g4_t_v13)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_filename &filename = *reinterpret_cast<_g4_t_filename *>(_g4_sf + 0u);
-  _g4_t_modes &modes = *reinterpret_cast<_g4_t_modes *>(_g4_sf + 4u);
-  _g4_t_modesa &modesa = *reinterpret_cast<_g4_t_modesa *>(_g4_sf + 4u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 32u);
-
-  HomeDir = glf::fs::GetHomeDir((glf::fs::Self *)filename);
-  glf::VJoinPath((glf::Self *)v13, (char *)(uintptr_t)0x400, 2u, HomeDir);
-  if ( a4 == 1 && (uint8_t)glf::fs::DoesFileExist((glf::fs::Self *)v13, modes) != 0 )
-  {
-    *(uint32_t *)__errno() = 0;
-    *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(fopen(v13, (const char *)&off_1B152A5));
-  }
-  else
-  {
-    *(uint32_t *)__errno() = 0;
-    *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(fopen(v13, (const char *)&off_1B1ABE3));
-  }
-  v5 = (uint32_t *)__errno();
-  glf::Console::Println((glf::Console::Self *)"create mmap file in %s (errno %d)\n", v13, *v5);
-  v6 = *(uint32_t *)(a1 + 20);
-  if ( v6 != 0 )
-  {
-    v7 = ftruncate(fileno((FILE *)(uintptr_t)v6), (__off_t)length);
-    v8 = "success";
-    if ( v7 != 0 )
-      v8 = "failure";
-    glf::Console::Println((glf::Console::Self *)"truncate to %d %s!\n", length, v8);
-    fseek(*(FILE **)(a1 + 20), 0, 2);
-    *(uint32_t *)(a1 + 12) = ftell(*(FILE **)(a1 + 20));
-    fseek(*(FILE **)(a1 + 20), 0, 0);
-    return 1;
-  }
-  else
-  {
-    glf::Console::Println((glf::Console::Self *)"fail !!\n", modesa);
-    return 0;
-  }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_5243e0)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)length, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -731,41 +681,7 @@ int sub_524620(uint32_t *a1, void *src, size_t n)
 // ----------------------------------------------------------------------------
 int sub_524680(int *a1, int a2)
 {
-  int result;
-  uint32_t *v3;
-  int v4;
-  size_t n;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-
-  v8 = *(uint32_t *)(a2 + 4);
-  v7 = *(uint32_t *)(*(uint32_t *)(a2 + 12) - 12);
-  result = 0;
-  if ( *a1 + 12 <= (unsigned int)a1[3] )
-  {
-    v3 = (uint32_t *)(a1[2] + *a1);
-    *v3 = (uint32_t)(uintptr_t)(&off_2058860);
-    v3[1] = v8;
-    v3[2] = v9;
-    v4 = *a1;
-    *a1 += 12;
-    if ( v4 + 16 <= (unsigned int)a1[3] )
-    {
-      *(uint32_t *)(a1[2] + v4 + 12) = v7;
-      n = v7 + 1;
-      v6 = *a1 + 4;
-      *a1 = v6;
-      if ( v6 + v7 + 1 <= (unsigned int)a1[3] )
-      {
-        memcpy((void *)(a1[2] + v6), *(const void **)(a2 + 12), n);
-        *a1 += n;
-        return 1;
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_524680)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -917,28 +833,7 @@ int sub_524950(int a1)
 // ----------------------------------------------------------------------------
 int sub_5249B0(int a1, int a2)
 {
-  FILE *v2;
-  int result;
-  char filename[1036];
-
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-  {
-    munmap(*(void **)a1, *(uint32_t *)(a1 + 4));
-    fclose(*(FILE **)(a1 + 8));
-    *(uint32_t *)(a1 + 8) = 0;
-  }
-  glf::VJoinPath((glf::Self *)filename, (char *)(uintptr_t)0x400, 2u, (unsigned int)(uintptr_t)("."), a2);
-  v2 = fopen(filename, "rb");
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(v2);
-  result = 0;
-  if ( v2 != nullptr )
-  {
-    fseek(v2, 0, 2);
-    *(uint32_t *)(a1 + 4) = ftell(*(FILE **)(a1 + 8));
-    fseek(*(FILE **)(a1 + 8), 0, 0);
-    return 1;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_5249b0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
