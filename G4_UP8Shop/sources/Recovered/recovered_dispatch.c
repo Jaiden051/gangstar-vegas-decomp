@@ -26,6 +26,7 @@ extern char g4sym_1318570[] __asm__("_Z15tr_stored_blockiiii");
 extern char g4sym_13186e0[] __asm__("_Z8tr_aligni");
 extern char g4sym_13194b0[] __asm__("_Z7adler32jPhj");
 extern char g4sym_1545f50[] __asm__("_ZN11hkArrayUtil7reserveEPNS_4SelfEPN17hkMemoryAllocator4SelfEPiii");
+extern char g4sym_1546030[] __asm__("_ZN11hkArrayUtil11reserveMoreEPNS_4SelfEPN17hkMemoryAllocator4SelfEii");
 extern char g4sym_1563420[] __asm__("_ZN11hkStringPtr8opAssignEPNS_4SelfEPN8hkString4SelfE");
 extern char g4sym_1564e30[] __asm__("_ZN15hkLifoAllocator19allocateFromNewSlabEPNS_4SelfEi");
 extern char g4sym_15653c0[] __asm__("_ZN15hkLifoAllocator13slowBlockFreeEPNS_4SelfEPci");
@@ -133,7 +134,7 @@ extern char g4rx_d5d2f0[] __asm__("g4r_d5d2f0");
 #define G4C_f361c0 ((int32_t (*)(int32_t *))((void *)g4sym_f361c0))
 #define G4C_f87da0 ((int32_t (*)(int32_t))((void *)g4sym_f87da0))
 extern char g4rx_f90a50[] __asm__("g4r_f90a50");
-#define G4C_f90a50 ((int32_t (*)(int32_t, char))((void *)g4rx_f90a50))
+#define G4C_f90a50 ((int32_t (*)(int32_t, int32_t))((void *)g4rx_f90a50))
 #define G4C_f912a0 ((int32_t (*)(uint32_t *))((void *)g4sym_f912a0))
 #define G4D_1b1f1ae ((char *)g4r_data(0x1b1f1aeu))
 #define G4D_1b67f23 ((char *)g4r_data(0x1b67f23u))
@@ -4020,39 +4021,28 @@ int32_t g4r_1706990(uint32_t * g4p_a1, int32_t * g4p_a2, int32_t g4p_a3, int32_t
   int32_t v8;
   int32_t v9;
   int32_t result;
-#define v11 (*(int32_t *)(_g4sf + 0))
-#define v12 (*(int32_t *)(_g4sf + 4))
-#define v13 (*(int32_t *)(_g4sf + 8))
-#define v14 (*(int32_t * *)(_g4sf + 12))
+#define v11 (*(uint32_t (*)[11])(_g4sf + 0))
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
   a4 = g4p_a4;
   a5 = g4p_a5;
-  v14 = a2;
-  v12 = -1;
+  v11[3] = a2;
+  v11[1] = -1;
   a1[2] = a5;
   a1[1] = -65535;
   *a1 = G4D_209be28;
   v5 = *a2;
-  v13 = a2[2];
+  v11[2] = a2[2];
   v6 = *a4;
-  v11 = *(_DWORD *)(v5 + 16);
+  v11[0] = *(_DWORD *)(v5 + 16);
   v7 = *(unsigned __int8 *)(*(_DWORD *)a3 + 8);
-  v8 = v6 + 35 * *(unsigned __int8 *)(v11 + 8);
+  v8 = v6 + 35 * *(unsigned __int8 *)(v11[0] + 8);
   if ( a4[6] != 0 )
     v9 = *(unsigned __int8 *)(v7 + v8 + 1641);
   else
     v9 = *(unsigned __int8 *)(v7 + v8 + 416);
-  result = (*(int (__cdecl **)(int, int, int, int, int, int, int, int))(v6 + 20 * v9 + 2868))(
-             (int)&v11,
-             a3,
-             (int)a4,
-             a5,
-             v11,
-             v12,
-             v13,
-             (int)v14);
+  result = (*(int (__cdecl **)(int, int, int, int))(v6 + 20 * v9 + 2868))((int)v11, a3, (int)a4, a5);
   a1[3] = result;
   a1[4] = 0;
   return result;
@@ -4063,9 +4053,6 @@ int32_t g4r_1706990(uint32_t * g4p_a1, int32_t * g4p_a2, int32_t g4p_a3, int32_t
 #undef a4
 #undef a5
 #undef v11
-#undef v12
-#undef v13
-#undef v14
 
 // x86 VA 0x170c9b0  _ZN14hkpBvTreeAgent18defaultAgentCreateERK9hkpCdBodyS2_RK17hkpCollisionInputP13hkpContactMgr  (sp fixes: )
 int32_t g4r_170c9b0(int32_t g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3, int32_t g4p_a4)

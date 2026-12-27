@@ -15,6 +15,8 @@ For every function it:
     prototypes translated to C.
 The emitter (recover_emit.py) turns the JSON into a C file.
 """
+import subprocess
+import os
 import json
 import re
 import sys
@@ -442,6 +444,34 @@ def frame_off(f, h, k, op):
     return disp + f.frsize - f.fpd if f.flags & ida_funcs.FUNC_FRAME else None
 
 
+_first_local = {}
+
+
+def first_local(f):
+    """Frame offset of the lowest local whose address is taken (lea r, [esp+n]). Outgoing args
+    never reach it: stores from there on fill a local struct, often one passed by address."""
+    if f.start_ea not in _first_local:
+        items, start, best = list(idautils.FuncItems(f.start_ea)), 0, 1 << 30
+        for i, h in enumerate(items[:40]):
+            if idc.print_insn_mnem(h) in ("sub", "and") and idc.print_operand(h, 0) == "esp":
+                start = i + 1  # skip the prologue's lea ecx, [esp+4]
+        for i in range(start, len(items)):
+            h, insn = items[i], ida_ua.insn_t()
+            if idc.print_insn_mnem(h) != "lea" or idc.print_operand(h, 0) == "esp" or not ida_ua.decode_insn(insn, h):
+                continue
+            o = idc.print_operand(h, 1)
+            if not re.match(r"\[esp[+\]]", o) or "*" in o or re.search(r"esp\+e[a-ds]", o):
+                continue
+            ahead = [idc.GetDisasm(x) for x in items[i + 1:i + 9]]
+            if any(d.startswith("rep ") for d in ahead):
+                continue  # a struct copied into the arg area
+            off = frame_off(f, h, 1, insn.ops[1])
+            if off is not None:
+                best = min(best, off)
+        _first_local[f.start_ea] = best
+    return _first_local[f.start_ea]
+
+
 def outgoing_arg_words(call_ea):
     """Count the stack words written as outgoing args for the call at call_ea:
     'mov [esp+disp], x' since the previous call, rebased to the sp at the call.
@@ -494,10 +524,73 @@ def outgoing_arg_words(call_ea):
     base = (sp_call + f.frsize + f.frregs) // 4
     reads = read_slots(f)
     area = outgoing_words(f) if any(base + w in reads for w in range(len(written))) else 0
+    limit = first_local(f) // 4 - base
     words = 0
-    while words in written and (words < area or base + words not in reads):
+    while words < limit and words in written and (words < area or base + words not in reads):
         words += 1
     return words
+
+
+_demangled = {}
+
+
+def demangle(name):
+    """IDA's demangler returns nothing on this database, so ask llvm-cxxfilt for every name at once."""
+    if not _demangled:
+        names = sorted({n for _, n in idautils.Names() if n.startswith("_Z")})
+        out = subprocess.run([os.path.join(os.environ["G4_LLVM_BIN"], "llvm-cxxfilt")], input="\n".join(names),
+                             capture_output=True, text=True, check=True).stdout.split("\n")
+        _demangled.update(zip(names, out))
+    return _demangled.get(name, "")
+
+
+def mangled_words(ea):
+    """Most stack words the mangled name of ea allows, or None if it does not say (a class passed
+    by value, a C name). A callee that realigns its stack decompiles with phantom trailing params;
+    passing them would swallow the caller's saved values."""
+    name = ida_name.get_name(ea)
+    if not name.startswith("_Z") or name.startswith("_ZT"):
+        return None
+    d = demangle(name)
+    d = re.sub(r"(?: const| volatile)+$", "", d)
+    if not d.endswith(")") or "..." in d:
+        return None
+    depth, i = 0, len(d) - 1
+    while i >= 0:
+        depth += (d[i] == ")") - (d[i] == "(")
+        if depth == 0:
+            break
+        i -= 1
+    params, cur, depth = [], "", 0
+    for ch in d[i + 1:-1]:
+        depth += (ch in "(<[") - (ch in ")>]")
+        if ch == "," and depth == 0:
+            params.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    params = [x.strip() for x in params + [cur] if x.strip() not in ("", "void")]
+    words = 0
+    for x in params:
+        x = re.sub(r"\b(?:const|volatile)\b", "", x).strip()
+        if x.endswith(("*", "&", ")")):
+            words += 1
+        elif re.fullmatch(r"(?:unsigned |signed )?(?:char|short|int|long)|bool|float|wchar_t|(?:unsigned|signed)", x):
+            words += 1
+        elif re.fullmatch(r"(?:unsigned |signed )?(?:long long|__int64)|double", x):
+            words += 2
+        elif re.match(r"(?:boost::(?:intrusive|shared)_ptr|std::(?:__\w+::)?basic_string)<", x) or x == "std::string":
+            words += 1  # not trivially copyable: passed by hidden reference
+        elif re.search(r"(?:^|::)(?:E_\w+|\w*Enum)$", x):
+            words += 1
+        else:
+            return None
+    path = re.sub(r"<.*>", "", d[:i]).split(" ")[-1].split("::")
+    if len(path) < 2:
+        return words
+    ctor = path[-1].lstrip("~") == path[-2]
+    # this, and maybe a hidden struct return, or the VTT of a base-object constructor or destructor
+    return words + (1 if ctor and not re.search(r"[CD]2E", name) else 2)
 
 
 def fix_call_arity(cfunc):
@@ -522,6 +615,7 @@ def fix_call_arity(cfunc):
             return 0
     V().apply_to(cfunc.body, None)
     changed = False
+    trimmed = set()
     int_t = ida_typeinf.tinfo_t(ida_typeinf.BT_INT32)
     for ea, t in found:
         if ea == ida_idaapi.BADADDR or idc.print_insn_mnem(ea) != "call":
@@ -533,7 +627,16 @@ def fix_call_arity(cfunc):
             continue  # register (usercall) args: leave alone
         words = sum((max(a.type.get_size(), 1) + 3) // 4 for a in ftd)
         n = outgoing_arg_words(ea)
-        if n <= words:
+        near = idc.get_operand_type(ea, 0) == ida_ua.o_near
+        most = mangled_words(idc.get_operand_value(ea, 0)) if near else None
+        if most is not None:
+            n = min(n, most)
+            while words > most and ftd.size():
+                words -= (max(ftd[ftd.size() - 1].type.get_size(), 1) + 3) // 4
+                ftd.pop_back()
+                trimmed.add(ea)
+            n = max(n, words)
+        if n <= words and ea not in trimmed:
             continue
         for i in range(n - words):
             fa = ida_typeinf.funcarg_t()
@@ -1274,9 +1377,52 @@ def restore_regparms(ea):
             ida_typeinf.apply_tinfo(f, old, ida_typeinf.TINFO_DEFINITE)
 
 
+def widen_narrow_args():
+    """Give 1/2-byte stack parameters that the body reads as a whole dword (or takes the address of) type int.
+
+    IDA guesses char for unused or passed-through arguments, which cuts pointers to one byte at every call."""
+    n = 0
+    for ea in idautils.Functions():
+        tif = ida_typeinf.tinfo_t()
+        ftd = ida_typeinf.func_type_data_t()
+        if not ida_nalt.get_tinfo(tif, ea) or not tif.get_func_details(ftd):
+            continue
+        slots = {ftd[i].argloc.stkoff() & ~3: i for i in range(ftd.size())
+                 if ftd[i].argloc.is_stkoff() and ftd[i].type.get_size() in (1, 2)}
+        pfn = ida_funcs.get_func(ea)
+        if not slots or not pfn:
+            continue
+        words = mangled_words(ea)
+        if words is not None and ftd.size() > words:
+            continue  # phantom parameters: do not make them definite
+        base = ida_frame.frame_off_args(pfn)
+        wide, narrow = set(), set()
+        for x in idautils.FuncItems(ea):
+            insn = ida_ua.insn_t()
+            if not ida_ua.decode_insn(insn, x):
+                continue
+            for k in (0, 1):
+                op = insn.ops[k]
+                if op.type not in (ida_ua.o_displ, ida_ua.o_phrase):
+                    continue
+                off = ida_frame.calc_stkvar_struc_offset(pfn, insn, k)
+                i = slots.get(off - base) if off != ida_idaapi.BADADDR and off >= base else None
+                if i is not None:
+                    full = insn.get_canon_mnem() == "lea" or ida_ua.get_dtype_size(op.dtype) >= 4
+                    (wide if full else narrow).add(i)
+        if not wide - narrow:
+            continue
+        for i in wide - narrow:
+            ftd[i].type = ida_typeinf.tinfo_t(ida_typeinf.BT_INT32)
+        nt = ida_typeinf.tinfo_t()
+        n += bool(nt.create_func(ftd) and ida_typeinf.apply_tinfo(ea, nt, ida_typeinf.TINFO_DEFINITE))
+    print("widened %d prototypes" % n, flush=True)
+
+
 def main():
     out_path = sys.argv[2]
     strip_added_args()
+    widen_narrow_args()
     vas = []
     for a in sys.argv[3:]:
         if a.startswith("@"):
