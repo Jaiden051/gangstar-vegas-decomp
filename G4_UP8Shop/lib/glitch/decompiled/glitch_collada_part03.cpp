@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_collada_part03.h"
+extern "C" void g4r_d4fc50(void);
 extern "C" void g4r_d4f5d0(void);
 
 
@@ -477,29 +478,7 @@ int glitch::collada::CModularSkinnedMeshSceneNode::deserializeAttributes(
         int a2,
         int a3)
 {
-  int v3;
-  int CategoryName;
-  char *v5;
-  int ModuleId;
-  int result;
-  char *v8;
-  int (*v9)(int, int);
-
-  v3 = 0;
-  glitch::scene::ISceneNode::deserializeAttributes(a1, a2, a3);
-  while ( 1 )
-  {
-    result = glitch::collada::CModularSkinnedMeshSceneNode::getCategoryCount(a1);
-    if ( v3 >= result )
-      break;
-    v9 = *(int (**)(int, int))(*(uint32_t *)a2 + 252);
-    CategoryName = glitch::collada::CModularSkinnedMeshSceneNode::getCategoryName(a1, v3);
-    v5 = (char *)v9(a2, CategoryName);
-    ModuleId = glitch::collada::CModularSkinnedMeshSceneNode::getModuleId(a1, v5);
-    v8 = (char *)v3++;
-    glitch::collada::CModularSkinnedMeshSceneNode::setCategoryModule(a1, (int)(uintptr_t)(v8), ModuleId, true);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_d4fc50)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 
@@ -2064,7 +2043,7 @@ int (**glitch::collada::CSceneNode::Construct_vf(
   *((uint32_t *)a1 + 79) = (uint32_t)(uintptr_t)(&off_207570C);
   *((uint32_t *)a1 + 80) = 0;
   *((uint32_t *)a1 + 78) = (uint32_t)(uintptr_t)(off_20756EC);
-  glitch::scene::CEmptySceneNode::Construct(a1, (int)(uintptr_t)(&off_2075A24));
+  glitch::scene::CEmptySceneNode::Construct((glitch::scene::CEmptySceneNode::Self *)a1, (int *)&off_2075A24, 0);
   v3 = *a2;
   v4 = *a2 == 0;
   *((uint32_t *)a1 + 72) = *a2;

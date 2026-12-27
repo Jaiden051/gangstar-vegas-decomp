@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_base_part07.h"
 extern "C" void g4r_18ef040(void);
+extern "C" void g4r_15527e0(void);
 extern "C" void g4r_18f2290(void);
 extern "C" void g4r_18ea660(void);
 extern "C" void g4r_18ea730(void);
@@ -697,7 +698,7 @@ hkMemoryAllocator::Self * hkDrawUtil::displayCone(hkDrawUtil::Self *self, float 
       *(v7 - 3) = (float)(v20[1] * v16) + *(v7 - 3);
       *(v7 - 2) = (float)(v20[2] * v16) + *(v7 - 2);
       *(v7 - 1) = (float)(v16 * v20[3]) + *(v7 - 1);
-      hkVector4f::setRotatedDir(v8, (const hkQuaternionf::Self *)v19, v8);
+      hkVector4f::setRotatedDir(v8, (const hkQuaternionf::Self *)v19, (const hkVector4f::Self *)v8);
       v8 = v17;
       a3 = v15;
     }
@@ -7174,7 +7175,7 @@ void (**hkDisplaySerializeOStream::Construct(
         uint32_t *a1,
         int a2))(hkDisplaySerializeOStream::Self * self)
 {
-  hkOArchive::Construct(a1, a2, 0);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_15527e0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, 0u);
   *a1 = ((uint32_t)(uintptr_t)&off_20A9020);
   return (void (**)(hkDisplaySerializeOStream::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20A9020));
 }

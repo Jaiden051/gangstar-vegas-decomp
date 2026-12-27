@@ -27,8 +27,15 @@ ALIASES = {
     # constructEffect(int, int) in the port is only a zero-filling shim
     "_ZNK6glitch7collada16CColladaDatabase15constructEffectEPNS_5video12IVideoDriverEPKcRKN5boost13intrusive_ptrINS0_14CRootSceneNodeEEE":
         "_ZN6glitch7collada16CColladaDatabase21constructEffectByNameEiPNS1_4SelfEiPcPj",
-    "_ZnwjN6glitch6memory13E_MEMORY_HINTE": "_Znwj",
-    "_ZnajN6glitch6memory13E_MEMORY_HINTE": "_Znaj",
+    # x86 global new/delete override to the game's tracked slab-pool allocator (opNew/opDelete)
+    "_Znwj": "_Z5opNewj",
+    "_Znaj": "_Z10opNewArrayj",
+    "_ZdlPv": "_Z8opDeletePv",
+    "_ZdaPv": "_Z13opDeleteArrayPv",
+    "_ZnwjN6glitch6memory13E_MEMORY_HINTE": "_Z5opNewj",
+    "_ZnajN6glitch6memory13E_MEMORY_HINTE": "_Z10opNewArrayj",
+    "_ZdlPvN6glitch6memory13E_MEMORY_HINTE": "_Z8opDeletePv",
+    "_ZdaPvN6glitch6memory13E_MEMORY_HINTE": "_Z13opDeleteArrayPv",
 }
 
 

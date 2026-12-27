@@ -1,5 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU06_PhysicsBodyAndSuspension.h"
+extern "C" void g4r_6883f0(void);
+extern "C" void g4r_69b5c0(void);
+extern "C" void g4r_69ba80(void);
+extern "C" void g4r_6abd20(void);
 extern "C" void g4r_693b50(void);
 extern "C" void g4r_69b3c0(void);
 extern "C" void g4r_6a92e0(void);
@@ -4684,69 +4688,7 @@ int sub_6882D0(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_6883F0(int a1)
 {
-  hkpPhysicsContext::Self *v1;
-  int v2;
-  int v3;
-  int v4;
-  typedef uint8_t _g4_t_v5[4];
-  typedef uint8_t _g4_t_v6[4];
-  typedef uint8_t _g4_t_v7[32];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v5)) > _g4_s0 ? (4u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v6)) > _g4_s1 ? (8u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v7)) > _g4_s2 ? (12u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-
-  if ( *(uint32_t *)(a1 + 180) != 0 )
-  {
-    v1 = *(hkpPhysicsContext::Self **)(a1 + 300);
-    if ( v1 != nullptr && (int)hkpPhysicsContext::findWorld(v1, *(hkpWorld::Self **)(a1 + 180)) < 0 )
-      hkpPhysicsContext::addWorld(*(hkpPhysicsContext::Self **)(a1 + 300), *(hkpWorld::Self **)(a1 + 180));
-  }
-  extStringPtr::Construct((extStringPtr *)v5, (extAllocator *)"Shapes");
-  v2 = *(uint32_t *)(a1 + 320);
-  if ( v2 == (*(uint32_t *)(a1 + 324) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore(
-      (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
-      (hkMemoryAllocator::Self *)(a1 + 316),
-      &loc_4);
-    v2 = *(uint32_t *)(a1 + 320);
-  }
-  extStringPtr::Construct((extStringPtr *)(*(uint32_t *)(a1 + 316) + 4 * v2), (const extStringPtr *)v5);
-  ++*(uint32_t *)(a1 + 320);
-  extStringPtr::Destroy((extStringPtr *)v5);
-  extStringPtr::Construct((extStringPtr *)v6, (extAllocator *)"Phantoms");
-  v3 = *(uint32_t *)(a1 + 320);
-  if ( v3 == (*(uint32_t *)(a1 + 324) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore(
-      (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
-      (hkMemoryAllocator::Self *)(a1 + 316),
-      &loc_4);
-    v3 = *(uint32_t *)(a1 + 320);
-  }
-  extStringPtr::Construct((extStringPtr *)(*(uint32_t *)(a1 + 316) + 4 * v3), (const extStringPtr *)v6);
-  ++*(uint32_t *)(a1 + 320);
-  extStringPtr::Destroy((extStringPtr *)v6);
-  extStringPtr::Construct((extStringPtr *)v7, (extAllocator *)"Debug Display");
-  v4 = *(uint32_t *)(a1 + 320);
-  if ( v4 == (*(uint32_t *)(a1 + 324) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore(
-      (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
-      (hkMemoryAllocator::Self *)(a1 + 316),
-      &loc_4);
-    v4 = *(uint32_t *)(a1 + 320);
-  }
-  extStringPtr::Construct((extStringPtr *)(*(uint32_t *)(a1 + 316) + 4 * v4), (const extStringPtr *)v7);
-  ++*(uint32_t *)(a1 + 320);
-  extStringPtr::Destroy((extStringPtr *)v7);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_6883f0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -5098,7 +5040,7 @@ int (**sub_688E40(int a1, int a2))(int)
   hkpVehicleDefaultSimulation::Self *v4;
 
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20553A8);
-  hkStringPtr::Construct(a1 + 20, a2);
+  hkStringPtr::Construct(); /* 0x15633b0 hkFinishLoadedObjectFlag ctor is a no-op */
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20A44E8);
   if ( a2 != 0 && *(uint32_t *)(a1 + 72) == 0 )
   {
@@ -16134,80 +16076,7 @@ int sub_69B3C0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_69B5C0(uint32_t *a1)
 {
-  int v1;
-  int i;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  extStringPtr *v7;
-  extStringPtr *v8;
-  int v9;
-  hkVisualDebugger::Self *v10;
-  int v12;
-
-  v1 = a1[83];
-  if ( v1 > 0 )
-  {
-    for ( i = 0; i < v1; ++i )
-    {
-      v3 = *(uint32_t *)(a1[82] + 4 * i);
-      if ( v3 != 0 )
-      {
-        (*(void (**)(uint32_t))(*(uint32_t *)v3 + 4))(*(uint32_t *)(a1[82] + 4 * i));
-        v1 = a1[83];
-      }
-    }
-  }
-  v4 = a1[80];
-  a1[83] = 0;
-  v5 = a1[79];
-  v6 = v4 - 1;
-  if ( v4 - 1 >= 0 )
-  {
-    v7 = (extStringPtr *)(v5 + 4 * v6);
-    do
-    {
-      --v6;
-      extStringPtr::Destroy(v7);
-      v7 = (extStringPtr *)((char *)v7 - 4);
-    }
-    while ( v6 != -1 );
-    v4 = a1[80];
-    v5 = a1[79];
-  }
-  v8 = (extStringPtr *)(v5 + 4 * v4);
-  v12 = -v4;
-  if ( -v4 >= 0 && v4 != 0 )
-  {
-    v9 = 0;
-    do
-    {
-      ++v9;
-      extStringPtr::Construct(v8);
-      v8 = (extStringPtr *)((char *)v8 + 4);
-    }
-    while ( v9 != v12 );
-  }
-  v10 = (hkVisualDebugger::Self *)a1[85];
-  a1[80] = 0;
-  if ( v10 != nullptr )
-  {
-    hkVisualDebugger::shutdown(v10);
-    sub_6B4810(a1[85]);
-    a1[85] = 0;
-  }
-  if ( a1[86] != 0 )
-  {
-    sub_6B4810(a1[86]);
-    a1[86] = 0;
-  }
-  if ( a1[75] != 0 )
-  {
-    sub_6B4810(a1[75]);
-    a1[75] = 0;
-  }
-  return G4_VCALL<int>(a1, 24);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_69b5c0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -16349,77 +16218,7 @@ int sub_69BA20()
 // ----------------------------------------------------------------------------
 int sub_69BA80(uint32_t *a1)
 {
-  int v1;
-  int i;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  extStringPtr *v7;
-  extStringPtr *v8;
-  int v9;
-  hkVisualDebugger::Self *v10;
-  int result;
-  int v12;
-
-  v1 = a1[83];
-  if ( v1 > 0 )
-  {
-    for ( i = 0; i < v1; ++i )
-    {
-      v3 = *(uint32_t *)(a1[82] + 4 * i);
-      if ( v3 != 0 )
-      {
-        (*(void (**)(uint32_t))(*(uint32_t *)v3 + 4))(*(uint32_t *)(a1[82] + 4 * i));
-        v1 = a1[83];
-      }
-    }
-  }
-  v4 = a1[80];
-  a1[83] = 0;
-  v5 = a1[79];
-  v6 = v4 - 1;
-  if ( v4 - 1 >= 0 )
-  {
-    v7 = (extStringPtr *)(v5 + 4 * v6);
-    do
-    {
-      --v6;
-      extStringPtr::Destroy(v7);
-      v7 = (extStringPtr *)((char *)v7 - 4);
-    }
-    while ( v6 != -1 );
-    v4 = a1[80];
-    v5 = a1[79];
-  }
-  v8 = (extStringPtr *)(v5 + 4 * v4);
-  v12 = -v4;
-  if ( -v4 >= 0 && v4 != 0 )
-  {
-    v9 = 0;
-    do
-    {
-      ++v9;
-      extStringPtr::Construct(v8);
-      v8 = (extStringPtr *)((char *)v8 + 4);
-    }
-    while ( v9 != v12 );
-  }
-  v10 = (hkVisualDebugger::Self *)a1[85];
-  a1[80] = 0;
-  if ( v10 != nullptr )
-  {
-    hkVisualDebugger::shutdown(v10);
-    sub_6B4810(a1[85]);
-    a1[85] = 0;
-  }
-  result = a1[86];
-  if ( result != 0 )
-  {
-    result = sub_6B4810(a1[86]);
-    a1[86] = 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_69ba80)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -21540,165 +21339,7 @@ int sub_6ABD10(int a1)
 // ----------------------------------------------------------------------------
 void sub_6ABD20(int a1)
 {
-  int v1;
-  int i;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  extStringPtr *v7;
-  extStringPtr *v8;
-  int v9;
-  hkVisualDebugger::Self *v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  extStringPtr *v15;
-  int v16;
-  int v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  int v20;
-
-  v1 = *(uint32_t *)(a1 + 332);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2052248);
-  *(uint32_t *)(a1 + 172) = ((uint32_t)(uintptr_t)&off_2052328);
-  if ( v1 > 0 )
-  {
-    for ( i = 0; i < v1; ++i )
-    {
-      v3 = *(uint32_t *)(*(uint32_t *)(a1 + 328) + 4 * i);
-      if ( v3 != 0 )
-      {
-        (*(void (**)(uint32_t))(*(uint32_t *)v3 + 4))(*(uint32_t *)(*(uint32_t *)(a1 + 328) + 4 * i));
-        v1 = *(uint32_t *)(a1 + 332);
-      }
-    }
-  }
-  v4 = *(uint32_t *)(a1 + 320);
-  *(uint32_t *)(a1 + 332) = 0;
-  v5 = *(uint32_t *)(a1 + 316);
-  v6 = v4 - 1;
-  if ( v4 - 1 >= 0 )
-  {
-    v7 = (extStringPtr *)(v5 + 4 * v6);
-    do
-    {
-      --v6;
-      extStringPtr::Destroy(v7);
-      v7 = (extStringPtr *)((char *)v7 - 4);
-    }
-    while ( v6 != -1 );
-    v4 = *(uint32_t *)(a1 + 320);
-    v5 = *(uint32_t *)(a1 + 316);
-  }
-  v8 = (extStringPtr *)(v5 + 4 * v4);
-  v20 = -v4;
-  if ( -v4 >= 0 && v4 != 0 )
-  {
-    v9 = 0;
-    do
-    {
-      ++v9;
-      extStringPtr::Construct(v8);
-      v8 = (extStringPtr *)((char *)v8 + 4);
-    }
-    while ( v9 != v20 );
-  }
-  v10 = *(hkVisualDebugger::Self **)(a1 + 340);
-  *(uint32_t *)(a1 + 320) = 0;
-  if ( v10 != nullptr )
-  {
-    hkVisualDebugger::shutdown(v10);
-    sub_6B4810(*(uint32_t *)(a1 + 340));
-    *(uint32_t *)(a1 + 340) = 0;
-  }
-  if ( *(uint32_t *)(a1 + 344) != 0 )
-  {
-    sub_6B4810(*(uint32_t *)(a1 + 344));
-    *(uint32_t *)(a1 + 344) = 0;
-  }
-  if ( *(uint32_t *)(a1 + 300) != 0 )
-  {
-    sub_6B4810(*(uint32_t *)(a1 + 300));
-    *(uint32_t *)(a1 + 300) = 0;
-  }
-  G4_VCALL<void>(a1, 24);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 368));
-  v11 = *(uint32_t *)(a1 + 364);
-  *(uint32_t *)(a1 + 360) = 0;
-  if ( v11 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *(uint32_t *)(a1 + 356),
-      4 * v11);
-  v12 = *(uint32_t *)(a1 + 336);
-  *(uint32_t *)(a1 + 356) = 0;
-  *(uint32_t *)(a1 + 364) = 0x80000000;
-  *(uint32_t *)(a1 + 332) = 0;
-  if ( v12 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *(uint32_t *)(a1 + 328),
-      4 * v12);
-  v13 = *(uint32_t *)(a1 + 320);
-  *(uint32_t *)(a1 + 328) = 0;
-  v14 = v13 - 1;
-  *(uint32_t *)(a1 + 336) = 0x80000000;
-  if ( v14 >= 0 )
-  {
-    v15 = (extStringPtr *)(*(uint32_t *)(a1 + 316) + 4 * v14);
-    do
-    {
-      --v14;
-      extStringPtr::Destroy(v15);
-      v15 = (extStringPtr *)((char *)v15 - 4);
-    }
-    while ( v14 != -1 );
-  }
-  v16 = *(uint32_t *)(a1 + 324);
-  *(uint32_t *)(a1 + 320) = 0;
-  if ( v16 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *(uint32_t *)(a1 + 316),
-      4 * v16);
-  v17 = *(uint32_t *)(a1 + 312);
-  *(uint32_t *)(a1 + 316) = 0;
-  *(uint32_t *)(a1 + 324) = 0x80000000;
-  *(uint32_t *)(a1 + 308) = 0;
-  if ( v17 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *(uint32_t *)(a1 + 304),
-      v17 << 6);
-  *(uint32_t *)(a1 + 304) = 0;
-  *(uint32_t *)(a1 + 312) = 0x80000000;
-  hkCachedHashMap_hkStringMapOperations_hk_b9db0c::Destroy((hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *)(a1 + 280));
-  hkCachedHashMap_hkStringMapOperations_hk_b9db0c::Destroy((hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *)(a1 + 264));
-  hkCachedHashMap_hkStringMapOperations_hk_b9db0c::Destroy((hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *)(a1 + 248));
-  v18 = *(uint32_t **)(a1 + 240);
-  if ( (uint32_t *)(a1 + 240) != v18 )
-  {
-    while ( 1 )
-    {
-      v19 = (uint32_t *)*v18;
-      g4_std::string::Destroy(v18 + 2);
-      opDelete(v18);
-      if ( (uint32_t *)(a1 + 240) == v19 )
-        break;
-      v18 = v19;
-    }
-  }
-  g4_std::Rb_tree_string_pair_string_const_16ee79::M_erase(
-    a1 + 216,
-    *(void **)(a1 + 224));
-  g4_std::Rb_tree_string_pair_string_const_55a534::M_erase(
-    a1 + 192,
-    *(void **)(a1 + 200));
-  *(uint32_t *)(a1 + 172) = (uint32_t)(uintptr_t)(&off_2054D28);
-  sub_675360(a1);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_6abd20)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

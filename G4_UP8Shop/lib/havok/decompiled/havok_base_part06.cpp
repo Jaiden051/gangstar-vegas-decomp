@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_base_part06.h"
+extern "C" void g4r_18baa20(void);
 extern "C" void g4r_18b3ec0(void);
 extern "C" void g4r_18b3f10(void);
 extern "C" void g4r_18b3f60(void);
@@ -1217,108 +1218,12 @@ int hkVersionPatchManager::addPatch(uint32_t *a1, uint32_t *a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: hkVersionPatchManager::applyPatches  (binary VA: 0x18b9bc0)
+// Function: hkVersionPatchManager::applyPatches  (binary VA: 0x18baa20)
 // Original: hkVersionPatchManager::applyPatches
 // ----------------------------------------------------------------------------
 hkVersionPatchManager::Self * hkVersionPatchManager::applyPatches(hkVersionPatchManager::Self *self, hkDataWorld::Self *a2, hkVersionPatchManager::ClassWrapper::Self *a3, uint32_t *a4)
 {
-  uint32_t *v4;
-  hkDataWorld::Self *v5;
-  hkDataWorld::Self *v6;
-  pthread_mutex_t *v7;
-  int v8;
-  uint32_t *v9;
-  volatile int32_t *v10;
-  int v11;
-  int32_t v12; // kr00_4
-  int32_t v13;
-  int32_t v14; // ett
-  hkDataWorld::Self *v16;
-  int *v17;
-  hkDataWorld::Self *v18;
-  int *v19;
-  uint32_t *v20;
-  uint32_t *v21;
-  hkVersionPatchManager::Self *v22;
-  uint32_t v23[3];
-  int v25[3];
-  hkVersionPatchManager::Self **v28;
-
-  v4 = v23;
-  v28 = &self;
-  v22 = self;
-  v5 = a2;
-  v18 = a2;
-  v19 = (int *)a3;
-  v20 = a4;
-  hkDefaultClassWrapper::Construct((hkDefaultClassWrapper::Self *)v23, nullptr);
-  v25[0] = 0;
-  v25[1] = 0;
-  v25[2] = 0x80000000;
-  if ( v20 != nullptr )
-    v4 = v20;
-  v6 = v5;
-  v21 = v4;
-  v7 = (pthread_mutex_t *)((char *)v5 + 36);
-  v8 = *((uint32_t *)v6 + 10);
-  if ( v8 != 0 )
-  {
-    while ( pthread_mutex_trylock(v7) != 0 )
-    {
-      if ( --v8 == 0 )
-        goto LABEL_20;
-    }
-  }
-  else
-  {
-LABEL_20:
-    if ( pthread_mutex_lock(v7) != 0 )
-    {
-      printf("%s:%d:%s\n", "../../Common/Base/Thread/Thread/Posix/hkPthreadUtil.h", 59, "lockMutexWithSpinCount");
-      perror("pthread_mutex_lock(&mutex)");
-      __builtin_debugtrap();
-    }
-  }
-  v17 = v19;
-  v16 = v18;
-  *(uint32_t *)v22 = 0;
-  hkVersionPatchManager::preparePatches(v22);
-  if ( *(uint32_t *)v22 == 0 )
-    sub_18B6880(v22, v19, v25);
-  if ( pthread_mutex_unlock(v7) != 0 )
-  {
-    printf("%s:%d:%s\n", "../../Common/Base/Thread/CriticalSection/Posix/hkPosixCriticalSection.inl", 38, "leave", v25);
-    perror("pthread_mutex_unlock(&m_mutex)");
-    __builtin_debugtrap();
-  }
-  v25[1] = 0;
-  if ( v25[2] >= 0 )
-    (*(void (**)(uint32_t *, int, int, uint32_t *, int *))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      v25[0],
-      4 * v25[2],
-      v21,
-      v25);
-  v9 = (uint32_t *)v23[2];
-  v25[0] = 0;
-  v25[2] = 0x80000000;
-  v23[0] = ((uint32_t)(uintptr_t)&off_20A7E88);
-  if ( v23[2] != 0 && *(uint16_t *)(v23[2] + 6) != 0 )
-  {
-    v10 = (volatile int32_t *)(v23[2] + 4);
-    do
-    {
-      v12 = v9[1];
-      HIWORD(v11) = HIWORD(v12);
-      LOWORD(v11) = 0;
-      v13 = v11 | (uint16_t)(v12 - 1);
-      v14 = v12;
-    }
-    while ( v14 != __sync_val_compare_and_swap(v10, v14, v13) );
-    if ( (uint16_t)v13 == 0 )
-      G4_VCALL<void>(v9, 16, v16, v17);
-  }
-  return v22;
+  return (hkVersionPatchManager::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_18baa20)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------

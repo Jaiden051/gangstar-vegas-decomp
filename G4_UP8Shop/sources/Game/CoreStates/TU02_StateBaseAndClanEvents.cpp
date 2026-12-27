@@ -26051,7 +26051,7 @@ int sub_581F20(gaia::Gaia::Self *a1, int a2, int a3)
     glf::Mutex::Unlock((gaia::Gaia::Self *)((char *)a1 + 12));
     sub_57AAF0(a1, 1);
     Instance = gaia::Gaia::GetInstance((gaia::Gaia::Self *)v8);
-    v5 = gaia::Gaia::Login(Instance, a2, a3, a3 + 4, 1, sub_583500, a1);
+    v5 = gaia::Gaia::Login(Instance, a2, a3, a3 + 4, 1, reinterpret_cast<decltype(&sub_583500)>(&g4r_583500), a1);
     if ( byte_20D2790 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2790) != 0 )
     {
       sub_527C00((int)(uintptr_t)(&unk_20D27A0));

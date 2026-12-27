@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_io_part02.h"
+extern "C" void g4r_ef5730(void);
 extern "C" void g4r_f0f380(void);
 
 // recovered bodies (sources/Recovered)
@@ -285,83 +286,7 @@ LABEL_17:
 // ----------------------------------------------------------------------------
 void glitch::io::CBinaryAttributesReader::readGroup(glitch::io::CBinaryAttributesReader::Self *self, glitch::io::IAttributes::Self *a2, int a3, int a4, int a5, int a6, int a7, unsigned int a8, int a9, int a10, int a11, unsigned int a12)
 {
-  uint32_t v12;
-  int v13;
-  uint32_t v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  unsigned int v27;
-  int v28;
-  volatile int32_t *v29[4];
-  int v30;
-  int v31;
-  int v32;
-
-  v29[0] = (volatile int32_t *)byte_20D3E78;
-  sub_EE3C80((int)(uintptr_t)(self), v29, v16, v17, v18, v19, v21, v23, v25, v27);
-  if ( *((uint32_t *)v29[0] - 3) != 0 )
-    G4_VCALL<void>(a2, 48, v29[0]);
-  (*(void (**)(uint32_t, int *, int, int, int, int, int, int, volatile int32_t *, volatile int32_t *, volatile int32_t *, volatile int32_t *))(**((uint32_t **)self + 1) + 12))(
-    *((uint32_t *)self + 1),
-    &v30,
-    4,
-    v20,
-    v22,
-    v24,
-    v26,
-    v28,
-    v29[0],
-    v29[1],
-    v29[2],
-    v29[3]);
-  v12 = a8;
-  if ( *((uint8_t *)self + 12) != 0 )
-  {
-    v12 = __builtin_bswap32(a8);
-    a8 = v12;
-  }
-  if ( v12 != 0 )
-  {
-    v13 = 0;
-    do
-    {
-      v31 = v13;
-      glitch::io::CBinaryAttributesReader::readGroup(self, a2);
-      v13 = v31 + 1;
-    }
-    while ( a8 > v31 + 1 );
-  }
-  (*(void (**)(uint32_t, unsigned int *, int))(**((uint32_t **)self + 1) + 12))(*((uint32_t *)self + 1), &a12, 4);
-  v14 = a12;
-  if ( *((uint8_t *)self + 12) != 0 )
-  {
-    v14 = __builtin_bswap32(a12);
-    a12 = v14;
-  }
-  if ( v14 != 0 )
-  {
-    v15 = 0;
-    do
-    {
-      v32 = v15;
-      glitch::io::CBinaryAttributesReader::readAttribute(self, a2);
-      v15 = v32 + 1;
-    }
-    while ( a12 > v32 + 1 );
-  }
-  if ( *(uint32_t *)(a4 - 12) != 0 )
-    G4_VCALL<void>(a2, 60);
-  g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)&a4);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_ef5730)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

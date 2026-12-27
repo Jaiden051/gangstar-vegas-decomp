@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_video_part01.h"
 extern "C" void g4r_dbb670(void);
+extern "C" void g4r_dc97e0(void);
 extern "C" void g4r_dbbf60(void);
 extern "C" void g4r_dbc200(void);
 extern "C" void g4r_dc5ca0(void);
@@ -7696,7 +7697,22 @@ volatile int32_t * glitch::video::CCommonGLDriverBase::drawQuads(int *a1, int *a
 }
 
 // ----------------------------------------------------------------------------
-// Function: glitch::video::getStringsInternal_ead9bd40  (binary VA: 0xd9bd40)
+// Function: glitch::video::CCommonGLDriverBase::drawQuads(rect<int>, rect<float>, SColor*)  (binary VA: 0xd9bd40)
+// ----------------------------------------------------------------------------
+template <typename T1, typename T3, typename T4>
+static volatile int32_t *g4_drawQuads_recti(T1 a1, const int *intRect, T3 uvRect, T4 color)
+{
+  float fRect[4];
+  fRect[0] = (float)intRect[0];
+  fRect[1] = (float)intRect[1];
+  fRect[2] = (float)intRect[2];
+  fRect[3] = (float)intRect[3];
+  return (volatile int32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_d9bab0)(
+      (uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)fRect, (uint32_t)(uintptr_t)uvRect, (uint32_t)(uintptr_t)color);
+}
+
+// ----------------------------------------------------------------------------
+// Function: glitch::video::getStringsInternal_ead9bd40  (binary VA: 0xd9bdb0)
 // Original: glitch::video::getStringsInternal
 // ----------------------------------------------------------------------------
 char ** glitch::video::getStringsInternal_ead9bd40()
@@ -13479,315 +13495,7 @@ int glitch::video::CBatchDriver::draw(int a1, volatile int32_t **a2, int a3, int
 // ============================================================================
 void glitch::video::assignTextureParameterSubIDs(glitch::video::Self *self, glitch::video::SShaderParameterDef::Self *a2)
 {
-  glitch::video::Self *v2;
-  size_t v3;
-  glitch::core::Self *v4;
-  glitch::video::Self *v5;
-  uint8_t *v6;
-  char *v7;
-  uint8_t v8;
-  int v9;
-  unsigned int v10;
-  uint8_t *v11;
-  uint8_t *v12;
-  uint8_t *v13;
-  uint8_t v14;
-  uint8_t *i;
-  size_t v16;
-  const char *s;
-  signed int v18;
-  uint8_t *v19;
-  char *v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  char *v25;
-  glitch::core::Self *j;
-  const char *v27;
-  glitch::video::Self *v28;
-  int v29;
-  bool v30;
-  const char *v31;
-  const char *v32;
-  const char *v33;
-  glitch::video::Self *v34;
-  glitch::video::Self *v35;
-  int v36;
-  int v37;
-  int *v38;
-  int v39;
-  char *s2;
-  char *s2b;
-  char *s2c;
-  char *s2a;
-  bool n;
-  char *v45;
-  char *v46;
-  char *v47;
-  uint8_t v48;
-  size_t v49;
-  glitch::core::Self *v50;
-  char *src;
-  char *srca;
-  char *v53;
-  signed int v54;
-  char v55;
-  uint8_t *v56;
-  glitch::core::Self *v57;
-  glitch::core::Self *v58;
-
-  if ( (uint16_t)(uintptr_t)(a2) == 0 )
-    return;
-  v2 = (glitch::video::Self *)((char *)self + 16 * (uint16_t)(uintptr_t)(a2));
-  v3 = 4 * (uint16_t)(uintptr_t)(a2);
-  v56 = (uint8_t *)glitch::core::allocProcessBuffer((uint16_t)(uintptr_t)(a2), (int)(uintptr_t)(s2));
-  v58 = (glitch::core::Self *)glitch::core::allocProcessBuffer(v3, (int)(uintptr_t)(s2b));
-  v4 = (glitch::core::Self *)glitch::core::allocProcessBuffer(v3, (int)(uintptr_t)(s2c));
-  v57 = v4;
-  if ( self == v2 )
-  {
-    v53 = (char *)v4;
-    v16 = 1;
-    v55 = 0;
-LABEL_74:
-    v25 = (char *)glitch::core::allocProcessBuffer(v16, (int)(uintptr_t)(s2a));
-    goto LABEL_48;
-  }
-  v5 = self;
-  src = (char *)v58;
-  v6 = v56;
-  v54 = 0;
-  v7 = (char *)v4;
-  do
-  {
-    while ( 1 )
-    {
-      v9 = *((uint8_t *)v5 + 8);
-      if ( (unsigned int)(v9 - 53) <= 1 || v9 == 2 )
-      {
-        v8 = *((uint8_t *)v5 + 10);
-        if ( v8 == 0xFF )
-        {
-          *(uint32_t *)src = (uint32_t)(uintptr_t)(v5);
-          src += 4;
-          v45 = v7;
-          s = (const char *)(*(uint32_t *)v5 + 4);
-          if ( *(uint32_t *)v5 == 0 )
-            s = nullptr;
-          v18 = strlen(s);
-          if ( v18 <= v54 )
-            v18 = v54;
-          v54 = v18;
-          v7 = v45;
-        }
-        else
-        {
-          *v6++ = v8;
-        }
-        goto LABEL_6;
-      }
-      if ( (unsigned int)(v9 - 59) <= 0xF )
-        break;
-LABEL_6:
-      v5 = (glitch::video::Self *)((char *)v5 + 16);
-      if ( v2 == v5 )
-        goto LABEL_11;
-    }
-    *(uint32_t *)v7 = (uint32_t)(uintptr_t)(v5);
-    v5 = (glitch::video::Self *)((char *)v5 + 16);
-    v7 += 4;
-  }
-  while ( v2 != v5 );
-LABEL_11:
-  v53 = v7;
-  if ( v56 == v6 )
-  {
-    v6 = v56;
-    v16 = v54 + 1;
-    goto LABEL_37;
-  }
-  _BitScanReverse(&v10, v6 - v56);
-  g4_std_compat::introsort_loop_bda1a1(v56, v6, 2 * (31 - (v10 ^ 0x1F)));
-  if ( v6 - v56 <= 16 )
-  {
-    g4_std_compat::insertion_sort_d66db0(v56, v6);
-    goto LABEL_36;
-  }
-  g4_std_compat::insertion_sort_d66db0(v56, v56 + 16);
-  if ( v56 + 16 == v6 )
-  {
-LABEL_36:
-    v16 = v54 + 1;
-    goto LABEL_37;
-  }
-  v11 = v6;
-  v12 = v56 + 16;
-  do
-  {
-    v13 = v12;
-    v14 = *(v12 - 1);
-    v48 = *v12;
-    if ( *v12 < v14 )
-    {
-      v13 = v12 - 1;
-      for ( i = v12; ; i = v13-- )
-      {
-        *i = v14;
-        v14 = *(v13 - 1);
-        if ( v48 >= v14 )
-          break;
-      }
-    }
-    ++v12;
-    *v13 = v48;
-  }
-  while ( v12 != v11 );
-  v6 = v11;
-  v16 = v54 + 1;
-LABEL_37:
-  if ( src == (char *)v58 )
-  {
-    v55 = 0;
-  }
-  else
-  {
-    v19 = v56;
-    v20 = (char *)v58;
-    v21 = 0;
-    do
-    {
-LABEL_40:
-      if ( v6 != v19 && (uint8_t)v21 == *v19 )
-      {
-        v23 = v21;
-        while ( 1 )
-        {
-          ++v19;
-          v21 = v23 + 1;
-          if ( v19 == v6 )
-            break;
-          v23 = *v19;
-          if ( (uint8_t)v23 != (uint8_t)v21 )
-          {
-            v24 = *(uint32_t *)v20;
-            v20 += 4;
-            *(uint8_t *)(v24 + 10) = v21++;
-            if ( v20 != src )
-              goto LABEL_40;
-            goto LABEL_46;
-          }
-        }
-      }
-      v22 = *(uint32_t *)v20;
-      v20 += 4;
-      *(uint8_t *)(v22 + 10) = v21++;
-    }
-    while ( v20 != src );
-LABEL_46:
-    v2 = (glitch::video::Self *)((char *)self + 16 * (uint16_t)(uintptr_t)(a2));
-    v55 = v21;
-  }
-  v25 = nullptr;
-  if ( v16 != 0 )
-    goto LABEL_74;
-LABEL_48:
-  if ( v53 != (char *)v57 )
-  {
-    for ( j = v57; v53 != (char *)j; j = (glitch::core::Self *)((char *)j + 4) )
-    {
-      v29 = **(uint32_t **)j;
-      v30 = v29 == 0;
-      v31 = (const char *)(v29 + 4);
-      v32 = nullptr;
-      v46 = (char *)(glitch::video::detail::SShaderParameterTypeInspection::AutomaticTextureParameterSuffix[*(uint8_t *)(*(uint32_t *)j + 8)
-                                                                                                 - 59]);
-      if ( !v30 )
-        v32 = v31;
-      srca = (char *)v32;
-      v49 = strlen(v32);
-      v47 = (char *)(v49 - 1 - strlen(v46));
-      strncpy(v25, srca, (size_t)v47);
-      v47[(uint32_t)(uintptr_t)(v25)] = 0;
-      if ( self == v2 )
-        goto LABEL_65;
-      v28 = self;
-      if ( v25 != nullptr )
-      {
-        v50 = j;
-        v33 = v25;
-        v34 = v2;
-        v35 = self;
-        do
-        {
-          v36 = *((uint8_t *)v35 + 8);
-          if ( (unsigned int)(v36 - 53) <= 1 || v36 == 2 )
-          {
-            v27 = (const char *)(*(uint32_t *)v35 + 4);
-            if ( *(uint32_t *)v35 == 0 )
-              v27 = nullptr;
-            if ( strcmp(v27, v33) == 0 )
-            {
-              v28 = v35;
-              v2 = v34;
-              v25 = (char *)v33;
-              j = v50;
-              goto LABEL_54;
-            }
-          }
-          v35 = (glitch::video::Self *)((char *)v35 + 16);
-        }
-        while ( v34 != v35 );
-        v2 = v34;
-        v25 = (char *)v33;
-        j = v50;
-LABEL_65:
-        v37 = glitch::video::guessShaderParameterType((glitch::video::Self *)srca, (const char *)&dword_0 + 1, n);
-        v38 = *(int **)j;
-        if ( v37 == 255 )
-        {
-          LOBYTE(v37) = 0;
-          if ( (unsigned int)*((uint8_t *)v38 + 9) - 12 <= 4 )
-          {
-            LOBYTE(v37) = 2;
-            *((uint8_t *)v38 + 10) = v55++;
-            v38 = *(int **)j;
-          }
-        }
-        *((uint8_t *)v38 + 8) = v37;
-        continue;
-      }
-      v39 = *((uint8_t *)self + 8);
-      if ( (unsigned int)(v39 - 53) > 1 )
-      {
-LABEL_71:
-        if ( v39 != 2 )
-          goto LABEL_69;
-      }
-      while ( *(uint32_t *)v28 != 0 )
-      {
-LABEL_69:
-        v28 = (glitch::video::Self *)((char *)v28 + 16);
-        if ( v2 == v28 )
-          goto LABEL_65;
-        v39 = *((uint8_t *)v28 + 8);
-        if ( (unsigned int)(v39 - 53) > 1 )
-          goto LABEL_71;
-      }
-LABEL_54:
-      *(uint8_t *)(*(uint32_t *)j + 10) = *((uint8_t *)v28 + 10);
-      if ( v2 == v28 )
-        goto LABEL_65;
-    }
-  }
-  if ( v25 != nullptr )
-    glitch::core::releaseProcessBuffer((glitch::core::Self *)v25, s2a);
-  if ( v57 != nullptr )
-    glitch::core::releaseProcessBuffer(v57, s2a);
-  if ( v58 != nullptr )
-    glitch::core::releaseProcessBuffer(v58, s2a);
-  if ( v56 != nullptr )
-    glitch::core::releaseProcessBuffer((glitch::core::Self *)v56, s2a);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_dc97e0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 
@@ -17240,10 +16948,10 @@ g4_m128_lane<int64_t>(v28, 1) = *((uint64_t *)a2 + 1);
     v27[1] = v14;
     v27[3] = v13;
     if ( a5 == nullptr )
-      return (int)(uintptr_t)(glitch::video::CCommonGLDriverBase::drawQuads(a1, &v28, v27, a4));
+      return (int)(uintptr_t)(g4_drawQuads_recti(a1, (const int *)&v28, v27, a4));
     result = glitch::video::IVideoDriver::clip((uint32_t *)(&v28), v27, (uint32_t *)(a5), nullptr);
     if ( (uint8_t)result != 0 )
-      return (int)(uintptr_t)(glitch::video::CCommonGLDriverBase::drawQuads(a1, &v28, v27, a4));
+      return (int)(uintptr_t)(g4_drawQuads_recti(a1, (const int *)&v28, v27, a4));
     return result;
   }
 LABEL_11:
@@ -17288,7 +16996,7 @@ g4_m128_lane<int32_t>(v28, 1) = v17;
 g4_m128_lane<int32_t>(v28, 0) = v18;
   }
   memset(v29, 0, 16);
-  return (int)(uintptr_t)(glitch::video::CCommonGLDriverBase::drawQuads(a1, &v28, v29, a4));
+  return (int)(uintptr_t)(g4_drawQuads_recti(a1, (const int *)&v28, v29, a4));
 }
 
 

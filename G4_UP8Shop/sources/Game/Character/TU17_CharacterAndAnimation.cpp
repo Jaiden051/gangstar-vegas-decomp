@@ -25206,7 +25206,7 @@ uint32_t * sub_993B70(int a1)
     G4_VCALL<void>(v35, 12);
   *(uint32_t *)(a1 + 600) = a1 + 3016;
   *(uint32_t *)(a1 + 596) = a1 + 2944;
-  sub_97BFB0((uint32_t *)(a1 + 3016), (int)(uintptr_t)(sub_9FE180), a1);
+  sub_97BFB0((uint32_t *)(a1 + 3016), (int)(uintptr_t)(&g4r_9fe180), a1); // G4_PTR32
   return sub_5EDFE0((uint32_t **)&v19);
 }
 

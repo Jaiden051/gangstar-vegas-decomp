@@ -24377,11 +24377,11 @@ void sub_7A1950(int a1)
   v10 = (gameswf::Self *)off_20BB8C4[0];
   v27 = *(uint32_t *)(a1 + 40);
   v11 = sub_59D9B0();
-  sub_7933D0((int)(uintptr_t)(v11), v10, (void (*)(const gameswf::ASNativeEventState::Self *))sub_7D9670, v27, (int)(uintptr_t)("stage"), 0);
+  sub_7933D0((int)(uintptr_t)(v11), v10, (void (*)(const gameswf::ASNativeEventState::Self *))&g4r_7d9670, v27, (int)(uintptr_t)("stage"), 0);
   v12 = (gameswf::Self *)off_20BB8C0[0];
   v28 = *(uint32_t *)(a1 + 40);
   v13 = sub_59D9B0();
-  sub_7933D0((int)(uintptr_t)(v13), v12, (void (*)(const gameswf::ASNativeEventState::Self *))sub_79EAA0, v28, (int)(uintptr_t)("stage"), 0);
+  sub_7933D0((int)(uintptr_t)(v13), v12, (void (*)(const gameswf::ASNativeEventState::Self *))&g4r_79eaa0, v28, (int)(uintptr_t)("stage"), 0);
   v14 = (gameswf::Self *)off_20BB8B8[0];
   v29 = *(uint32_t *)(a1 + 40);
   v15 = sub_59D9B0();

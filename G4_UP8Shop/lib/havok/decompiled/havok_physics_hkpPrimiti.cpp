@@ -486,7 +486,7 @@ hkMemoryAllocator::Self * hkpPrimitiveDrawer::displayCone(hkpPrimitiveDrawer::Se
       *(v11 - 3) = (float)(v30[1] * v13) + *(v11 - 3);
       *(v11 - 2) = (float)(v30[2] * v13) + *(v11 - 2);
       *(v11 - 1) = (float)(v13 * v30[3]) + *(v11 - 1);
-      hkVector4f::setRotatedDir(v12, (const hkQuaternionf::Self *)v29, v12);
+      hkVector4f::setRotatedDir(v12, (const hkQuaternionf::Self *)v29, (const hkVector4f::Self *)v12);
       v12 = v24;
       v14 = v21;
     }

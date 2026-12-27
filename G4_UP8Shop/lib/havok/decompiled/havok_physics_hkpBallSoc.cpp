@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpBallSoc.h"
+extern "C" void g4r_1771840(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1770870(void);
@@ -178,10 +179,7 @@ int hkpBallSocketChainData::useStabilizedCode(hkpBallSocketChainData::Self *self
 // ----------------------------------------------------------------------------
 int hkpBallSocketChainData::buildJacobian(int a1, int a2, int a3)
 {
-  if ( *(uint8_t *)(a1 + 60) != 0 )
-    return hkpBallSocketChainData::buildJacobian_Stabilized(a1, a2, a3);
-  else
-    return hkpBallSocketChainData::buildJacobian_Unstabilized(a1, a2, a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1771840)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

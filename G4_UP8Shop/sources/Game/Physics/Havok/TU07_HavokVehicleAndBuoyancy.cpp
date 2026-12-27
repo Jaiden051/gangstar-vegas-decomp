@@ -79,7 +79,7 @@ int sub_6B9E80()
     0,
     0);
   *(uint32_t *)&v2[3] = ((uint32_t)(uintptr_t)&off_20553A8);
-  hkStringPtr::Construct(v3, 0);
+  hkStringPtr::Construct(); /* 0x15633b0 hkFinishLoadedObjectFlag ctor is a no-op */
   dword_20D5FC4 = (int)(uintptr_t)("PhysicsVehicleInstance");
   v3[32] = ((uint32_t)(uintptr_t)&off_2054E7C);
   *(uint32_t *)&v2[3] = ((uint32_t)(uintptr_t)&off_2054E28);
@@ -6746,7 +6746,7 @@ LABEL_37:
       v131 = -v33;
       v130 = -1082130432;
       v95 = (int *)(*(int (**)(uint32_t, int))(**(uint32_t **)(v32 + 44) + 8))(*(uint32_t *)(v32 + 44), 112);
-      hkpStaticCompoundShape::Construct(v95, 1);
+      hkpStaticCompoundShape::Construct((int)(uintptr_t)v95, (char)1);
       v34 = v6[1] - 1;
       v100 = v34;
       if ( v34 >= 0 )
@@ -7306,7 +7306,7 @@ int sub_6CB360(hkpUnaryAction::Self *a1, hkpEntity::Self *a2, int a3)
 int (**sub_6CB3D0(uint32_t *a1, int a2))(int)
 {
   *a1 = ((uint32_t)(uintptr_t)&off_20553A8);
-  hkStringPtr::Construct(a1 + 5, a2);
+  hkStringPtr::Construct(); /* 0x15633b0 hkFinishLoadedObjectFlag ctor is a no-op */
   *a1 = ((uint32_t)(uintptr_t)&off_2057828);
   a1[8] = 0;
   a1[7] = ((uint32_t)(uintptr_t)&off_205786C);

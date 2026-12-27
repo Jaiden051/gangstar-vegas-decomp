@@ -1,5 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_collada_part02.h"
+extern "C" void g4r_d3fa70(void);
+extern "C" void g4r_d40800(void);
+extern "C" void g4r_d40890(void);
+extern "C" void g4r_d483c0(void);
 extern "C" void g4r_d1c780(void);
 
 
@@ -14924,7 +14928,7 @@ int g4_thunk_0xd3fa60_36(uint32_t *a1, int a2, int a3)
 // ============================================================================
 int glitch::collada::CRootSceneNode::deserializeAttributes(int a1, int a2, int a3)
 {
-  return glitch::scene::ISceneNode::deserializeAttributes(a1, a2, a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_d3fa70)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 
@@ -15613,22 +15617,7 @@ int glitch::collada::CSceneNodeAnimatorSet::setAnimationClip(
         glitch::collada::CSceneNodeAnimatorSet::Self *self,
         char *a2)
 {
-  int v2;
-  int result;
-  uint32_t *v4;
-
-  v2 = *((uint32_t *)self + 19);
-  if ( v2 == 0 )
-    return glitch::scene::ISceneNodeAnimator::setAnimationClip(self, a2);
-  result = (*(int (**)(int, char *))(*(uint32_t *)v2 + 8))(v2, a2);
-  *((uint32_t *)self + 20) = result;
-  if ( result != -1 )
-  {
-    v4 = (uint32_t *)(*(int (**)(uint32_t, int))(**((uint32_t **)self + 19) + 16))(*((uint32_t *)self + 19), result);
-    (*(void (**)(glitch::collada::CSceneNodeAnimatorSet::Self *, uint32_t))(*(uint32_t *)self + 164))(self, *v4);
-    return glitch::scene::ISceneNodeAnimator::setAnimationClip(self, v4[1]);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_d40800)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 
@@ -15641,18 +15630,7 @@ int glitch::collada::CSceneNodeAnimatorSet::setAnimationClip(
         glitch::collada::CSceneNodeAnimatorSet::Self *self,
         int a2)
 {
-  int v2;
-  uint32_t *v3;
-  int result;
-
-  v2 = *((uint32_t *)self + 19);
-  if ( v2 == 0 )
-    return glitch::scene::ISceneNodeAnimator::setAnimationClip(self, a2);
-  v3 = (uint32_t *)(*(int (**)(int, int))(*(uint32_t *)v2 + 16))(v2, a2);
-  (*(void (**)(glitch::collada::CSceneNodeAnimatorSet::Self *, uint32_t))(*(uint32_t *)self + 164))(self, *v3);
-  result = glitch::scene::ISceneNodeAnimator::setAnimationClip(self, v3[1]);
-  *((uint32_t *)self + 20) = a2;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_d40890)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 
@@ -19449,7 +19427,7 @@ int glitch::collada::CSceneNodeAnimatorSet::setTimelineCtrl(uint32_t *a1, uint32
     memset(v5, 0, 0x48u);
     v5[16] = (uint32_t)(uintptr_t)(&off_20483C0);
     v6 = v5;
-    glitch::collada::CTimelineController::Construct((glitch::collada::CTimelineController::Self *)v5);
+    glitch::collada::CTimelineController::Construct((glitch::collada::CTimelineController::Self *)v5, (int *)((char *)&off_20795A0 + 36));
     v6[16] = ((uint32_t)(uintptr_t)&off_2079660);
     *v6 = ((uint32_t)(uintptr_t)&off_20795EC);
     sub_8B1B00(v6 + 17);
@@ -19772,31 +19750,7 @@ uint32_t *glitch::collada::CSceneNodeAnimatorSet::setAnimationDictionary(
         glitch::scene::ISceneNodeAnimator::Self *a1,
         int *a2)
 {
-  int v2;
-  uint32_t *result;
-  uint32_t *v4;
-
-  v2 = *a2;
-  if ( *a2 != 0 )
-    sub_8B1B00((volatile int32_t *)(v2 + *(uint32_t *)(*(uint32_t *)v2 - 12) + 4));
-  result = *((uint32_t **)a1 + 19);
-  *((uint32_t *)a1 + 19) = v2;
-  if ( result != nullptr )
-  {
-    result = (uint32_t *)sub_5459C0((uint32_t *)((char *)result + *(uint32_t *)(*result - 12)));
-    v2 = *((uint32_t *)a1 + 19);
-  }
-  if ( v2 != 0 )
-  {
-    result = *((uint32_t **)a1 + 20);
-    if ( result != (uint32_t *)-1 )
-    {
-      v4 = (uint32_t *)(*(int (**)(int, uint32_t *))(*(uint32_t *)v2 + 16))(v2, result);
-      (*(void (**)(glitch::scene::ISceneNodeAnimator::Self *, uint32_t))(*(uint32_t *)a1 + 164))(a1, *v4);
-      return (uint32_t *)glitch::scene::ISceneNodeAnimator::setAnimationClip(a1, v4[1]);
-    }
-  }
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_d483c0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 

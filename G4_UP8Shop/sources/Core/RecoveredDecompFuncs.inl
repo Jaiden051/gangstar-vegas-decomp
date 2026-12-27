@@ -1810,9 +1810,9 @@ LABEL_6:
           v64 = hkOstream::opShl(
                   (int)(uintptr_t)v162,
                   (hkString::Self *)"Box shape too small compared to 'extra radius' - radius changed from ");
-          v65 = hkOstream::opShl(v64, LODWORD(v35));
+          v65 = hkOstream::opShl(v64, v35);
           v66 = hkOstream::opShl(v65, (hkString::Self *)" to ");
-          v67 = hkOstream::opShl(v66, LODWORD(v39));
+          v67 = hkOstream::opShl(v66, v39);
           hkOstream::opShl(v67, (hkString::Self *)".");
           hkError::messageWarning(
             (hkError::Self *)0xABBAFA2D,
@@ -1917,9 +1917,9 @@ LABEL_37:
               v30 = hkOstream::opShl(
                       (int)(uintptr_t)&v163,
                       (hkString::Self *)"Convex vertices shape too small compared to 'extra radius' - radius changed from ");
-              v31 = hkOstream::opShl(v30, LODWORD(v149));
+              v31 = hkOstream::opShl(v30, v149);
               v32 = hkOstream::opShl(v31, (hkString::Self *)" to ");
-              v33 = (int)(uintptr_t)(hkOstream::opShl(v32, v154));
+              v33 = hkOstream::opShl(v32, COERCE_FLOAT(v154));
               hkOstream::opShl(v33, (hkString::Self *)".");
               hkError::messageWarning(
                 (hkError::Self *)0xABBAFA2E,

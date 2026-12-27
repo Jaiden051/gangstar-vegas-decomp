@@ -33541,7 +33541,7 @@ LABEL_18:
     Json::Value::opAssign(v16, (const Json::Value::Self *)v36);
     g4_std::string::Destroy(&v28);
     Json::Value::Destroy((Json::Value::Self *)v36);
-    gaia::GaiaRequest::SetRunAsynchronous((gaia::GaiaRequest::Self *)v38, nullptr, nullptr);
+    gaia::GaiaRequest::SetRunAsynchronous((gaia::GaiaRequest::Self *)v38, static_cast<void (*)(gaia::GaiaRequest::Self)>(nullptr), static_cast<void *>(nullptr));
     v17 = gaia::Gaia::GetInstance((gaia::Gaia::Self *)v19);
     *(uint8_t *)(a1 + 316) = gaia::Gaia_Seshat::SetProfileVisibilitySelector(
                              *(gaia::Gaia_Seshat::Self **)(v17 + 568),

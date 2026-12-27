@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_base_part04.h"
+extern "C" void g4r_164fef0(void);
 extern "C" void g4r_165fc20(void);
 extern "C" void g4r_1666b60(void);
 extern "C" void g4r_16e2000(void);
@@ -2653,13 +2654,7 @@ bool hkGeometryProcessing::generateRandomDistribution(hkGeometryProcessing::Self
 // ----------------------------------------------------------------------------
 void hkGeometryProcessing::weldVertices(hkGeometryProcessing::Self *self)
 {
-  uint8_t v1[112];
-
-  hkgpMesh::Construct((hkgpMesh::Self *)v1);
-  hkgpMesh::appendFromGeometry((hkgpMesh::Self *)v1, self, (const hkTransformf::Self *)&unk_1D12FD0, -1, false, false);
-  hkGeometry::clear(self);
-  hkgpMesh::appendToGeometry((hkgpMesh::Self *)v1, self, false);
-  hkgpMesh::Destroy((hkgpMesh::Self *)v1);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_164fef0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

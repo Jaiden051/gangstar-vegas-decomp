@@ -24657,7 +24657,7 @@ LABEL_16:
     {
       v29 = v5;
       if ( v14 == 1 )
-        jcore::parsing::FormatToString<std::string,jcore::parsing::Placeholder>(v37, &v38, v39, *a4);
+        jcore::parsing::FormatToString_string_jcore_parsing_Pla_57f315((int *)v37, &v38, v39, *a4);
       else
         sub_1939D80((int)(uintptr_t)(v37), v38, 0);
       v5 = v29;

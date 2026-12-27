@@ -1154,7 +1154,7 @@ g4_m128_raw(v11) = *(unsigned int *)a1;
   {
     hkErrStream::Construct((hkErrStream::Self *)v34, (hkString::Self *)v35, 512);
     v22 = hkOstream::opShl((int)(uintptr_t)(v34), (hkString::Self *)"ratio: ");
-    v23 = hkOstream::opShl(v22, LODWORD(v21));
+    v23 = hkOstream::opShl(v22, v21);
     v24 = hkOstream::opShl(v23, (hkString::Self *)", ");
     hkOstream::opShl(v24, 1.0 - (float)(v16 * v26));
     hkError::messageReport(

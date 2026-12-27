@@ -2308,7 +2308,7 @@ LABEL_49:
               hkErrStream::Construct((hkErrStream::Self *)v133, (hkString::Self *)v134, 512);
               v29 = *(char **)a2;
               v30 = hkOstream::opShl((int)(uintptr_t)(v133), (hkString::Self *)"Unrecognised tagfile version ");
-              hkOstream::opShl(v30, v29);
+              hkOstream::opShl_ea154fdd0(v30, v29);
               hkError::messageWarning(
                 (hkError::Self *)0x2AB6036F,
                 (int)(uintptr_t)(v134),

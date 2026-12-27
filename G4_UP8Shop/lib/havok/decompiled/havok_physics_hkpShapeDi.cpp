@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpShapeDi.h"
+extern "C" void g4r_1821dd0(void);
 extern "C" void g4r_181ba00(void);
 extern "C" void g4r_181c0d0(void);
 extern "C" void g4r_181cb50(void);
@@ -3299,22 +3300,7 @@ int hkpShapeDisplayBuilder::buildShapeDisplayShapeSubParts(int a1, int a2, hkTra
 // ----------------------------------------------------------------------------
 int hkpShapeDisplayBuilder::buildShapeDisplay_ExtendedMeshShape(int a1, int a2, hkTransformf::Self *a3, hkMemoryAllocator::Self *a4)
 {
-  int v4;
-  int v5;
-
-  v4 = (*(int (**)(uint32_t *))(*hkSingleton<hkBuiltinTypeRegistry::Self>::s_instance + 28))(hkSingleton<hkBuiltinTypeRegistry::Self>::s_instance);
-  if ( (void *)G4_VCALL<int>(v4, 28, a2) == &hkpStorageExtendedMeshShapeClass )
-  {
-    hkpShapeDisplayBuilder::buildShapeDisplayTriangleSubPartsStorage(a1, a2, a3, (uint32_t *)(a4));
-    return hkpShapeDisplayBuilder::buildShapeDisplayShapeSubParts(a1, a2, a3, a4);
-  }
-  else
-  {
-    v5 = 0;
-    if ( a2 != 0 )
-      v5 = a2 + 16;
-    return hkpShapeDisplayBuilder::buildShapeDisplay_ShapeContainer(a1, v5, a3, a4);
-  }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1821dd0)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
