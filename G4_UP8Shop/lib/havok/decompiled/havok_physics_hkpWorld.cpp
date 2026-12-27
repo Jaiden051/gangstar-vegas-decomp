@@ -2997,7 +2997,7 @@ int hkpWorld::reenableCollisionBetweenEntityPair(hkpWorld::Self *self, hkpEntity
                (char *)a3 + 36);
     if ( (uint8_t)result != 0 )
     {
-      result = (*(int (**)(char *))(**((uint32_t **)v9 + 29) + 24))(&v10);
+      result = (*(int (**)(char *, uint32_t, char *, char *))(**((uint32_t **)v9 + 29) + 24))(&v10, *((uint32_t *)v9 + 29), v7, v8);
       if ( v10 != 0 )
       {
         result = hkAgentNnMachine_FindAgent((int)(uintptr_t)(v7), (int)(uintptr_t)(v8));
@@ -4094,10 +4094,11 @@ int hkpWorld::addEntityBatch(int a1, hkpEntity::Self *a2, int a3, int a4)
         {
           v25 = 32 * v77++;
           v56 = v76 + v25;
-          (*(void (**)(uint32_t, uint32_t, float))(**(uint32_t **)(v18 + 16) + 24))(
+          (*(void (**)(uint32_t, uint32_t, float, int))(**(uint32_t **)(v18 + 16) + 24))(
             *(uint32_t *)(v18 + 16),
             *(uint32_t *)(v18 + 24),
-            COERCE_FLOAT(LODWORD(v16)));
+            COERCE_FLOAT(LODWORD(v16)),
+            v56);
           *(uint32_t *)(v73 + 4 * v74++) = v18 + 36;
           hkpEntity::setCachedShapeData((hkpEntity::Self *)v18, (const hkpWorld::Self *)v17, v63);
         }
@@ -4494,18 +4495,20 @@ hkpWorld::Self * hkpWorld::removeEntityBatch(hkpWorld::Self *self, hkpWorld::Sel
     if ( v58 >= 0 )
     {
       v39 = (hkpEntity::Self *)(8 * v58);
-      (*(void (**)(uint32_t *, void *))(hkContainerHeapAllocator::s_alloc + 20))(
+      (*(void (**)(uint32_t *, void *, int))(hkContainerHeapAllocator::s_alloc + 20))(
         (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-        v56);
+        v56,
+        8 * v58);
     }
   }
   v54 = 0;
   if ( v55 >= 0 )
   {
     v39 = (hkpEntity::Self *)(4 * v55);
-    (*(void (**)(uint32_t *, int))(hkContainerTempAllocator::s_alloc[0] + 20))(
+    (*(void (**)(uint32_t *, int, int))(hkContainerTempAllocator::s_alloc[0] + 20))(
       (uint32_t *)(hkContainerTempAllocator::s_alloc),
-      v53);
+      v53,
+      4 * v55);
   }
   v20 = *address;
   v21 = *(uint32_t **)(*address + 4);
@@ -6090,7 +6093,7 @@ LABEL_68:
   {
     v54 = (hkpSimulationIsland::Self *)(4 * v71);
     v53 = v69;
-    (*(void (**)(uint32_t *))(hkContainerTempAllocator::s_alloc[0] + 20))((uint32_t *)(hkContainerTempAllocator::s_alloc));
+    (*(void (**)(uint32_t *, void *, int))(hkContainerTempAllocator::s_alloc[0] + 20))((uint32_t *)(hkContainerTempAllocator::s_alloc), (void *)v69, 4 * v71);
   }
   v47 = v67;
   if ( *((uint8_t *)v67 + 196) == 0 )
@@ -6379,7 +6382,7 @@ void hkpWorld::Destroy(hkpWorld::Self *self)
     }
     v21 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
     v94 = (hkpWorld::Self *)v20;
-    (*(void (**)(uint32_t))(**(uint32_t **)(*(uint32_t *)v21 + 44) + 12))(*(uint32_t *)(*(uint32_t *)v21 + 44));
+    (*(void (**)(uint32_t, void *, int))(**(uint32_t **)(*(uint32_t *)v21 + 44) + 12))(*(uint32_t *)(*(uint32_t *)v21 + 44), (void *)v20, 8);
     *((uint32_t *)self + 47) = 0;
   }
   v97 = *((uint32_t *)self + 112);
@@ -6389,7 +6392,7 @@ void hkpWorld::Destroy(hkpWorld::Self *self)
     {
       v23 = *(uint32_t *)(*((uint32_t *)self + 111) + 4 * i);
       v94 = self;
-      G4_VCALL<void>(v23, 24);
+      G4_VCALL<void>(v23, 24, self);
       v24 = *(uint16_t *)(v23 + 6) == 0;
       *(uint32_t *)(v23 + 8) = 0;
       if ( !v24 )

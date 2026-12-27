@@ -1133,14 +1133,11 @@ uint32_t * hkpShapeCollectionAgent::Construct(uint32_t *a1, uint32_t *a2, int a3
       v14 = *(uint32_t *)v7;
       v32 = (int *)&v29;
       v31 = v11;
-      v28[0] = (*(int (**)(int))(v14 + 24))(v7);
+      v28[0] = (*(int (**)(int, int, uint32_t *))(v14 + 24))(v7, v11, (uint32_t *)&v29);
       v28[1] = v11;
       v15 = **(uint32_t **)(v24 + 16);
       v32 = *(int **)(v24 + 16);
-      retaddr = v22;
-      a2 = (uint32_t *)v11;
-      a1 = (uint32_t *)v7;
-      (*(void (**)(char *, int *, int, int))(v15 + 28))(&v26, v32, v24, v25);
+      (*(void (**)(char *, int *, int, int, uint32_t *, int, int))(v15 + 28))(&v26, v32, v24, v25, v22, v7, v11);
       if ( v26 != 0 )
       {
         v16 = v20[3];

@@ -43269,7 +43269,9 @@ namespace hkpSimpleWorldRayCaster {
   int castRay(uint32_t *a1, int a2, int *a3, int a4, int a5, int a6);
   int castRaysFromSinglePoint(uint32_t *a1, int a2, int *a3, int a4, int a5, int a6, int a7);
 } // namespace hkpSimpleWorldRayCaster
+struct hkStepInfo;
 namespace hkpSimulation {
+  int integrateInternal(hkpSimulation::Self *self, const hkStepInfo *stepInfo);
   extern uintptr_t Members;
   extern uintptr_t createContinuous;
   extern uintptr_t createDiscrete;
@@ -91764,9 +91766,6 @@ namespace hkpShapeDisplayBuilder {
 }
 namespace hkpShapeRayCastJob {
   template <typename A1> inline void setRunsOnSpuOrPpu(A1) { hkpShapeRayCastJob::setRunsOnSpuOrPpu(); }
-}
-namespace hkpSimulation {
-  template <typename... Args> inline int integrateInternal(Args...) { return 0; }
 }
 namespace hkpSimulationIsland {
   template <typename A1> inline void isValid(A1) { hkpSimulationIsland::isValid(); }

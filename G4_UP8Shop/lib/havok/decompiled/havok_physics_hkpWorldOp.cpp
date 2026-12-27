@@ -1611,7 +1611,7 @@ LABEL_6:
   v150 = &v224;
   v225 = 0;
   v226 = -2147483616;
-  hkUnionFind::assignGroups((hkUnionFind::Self *)v214, (hkArray<int, hkContainerHeapAllocator::Self> *)v218);
+  hkUnionFind::assignGroups((hkUnionFind::Self *)v214, (hkArray<int, hkContainerHeapAllocator::Self> *)v218, (int *)&v224);
   v11 = v225;
   v167 = (v225 + 128) & 0xFFFFFF80;
   v12 = *v173;
@@ -1718,7 +1718,7 @@ LABEL_159:
       else
       {
         v151 = &v224;
-        hkUnionFind::reindex(v218, &v219, v41);
+        hkUnionFind::reindex((int)(uintptr_t)v218, (uint32_t *)&v219, (int)v41, (int *)&v224);
       }
       v55 = (4 * v220 + 127) & 0xFFFFFF80;
       v56 = *v173;
@@ -1905,7 +1905,7 @@ LABEL_266:
     v199 = 0;
 LABEL_130:
     v151 = &v224;
-    hkUnionFind::reindex(v218, &v219, v199);
+    hkUnionFind::reindex((int)(uintptr_t)v218, (uint32_t *)&v219, (int)v199, (int *)&v224);
     v68 = (4 * v220 + 127) & 0xFFFFFF80;
     v69 = *v173;
     if ( v68 > *((uint32_t *)*v173 + 2) || *((void **)v69 + 3) != (char *)v219 + v68 || v219 == *((void **)v69 + 5) )
@@ -4795,7 +4795,7 @@ LABEL_20:
     hkSweptTransformUtil::freezeMotionState(*(hkSweptTransformUtil::Self **)(v38 + 480), (int)(uintptr_t)(a1 + 60));
     v32 = *(uint32_t *)(v38 + 8);
     ++*(uint32_t *)(v38 + 140);
-    G4_VCALL<void>(v32, 56, &a1, 1);
+    G4_VCALL<void>(v32, 56, &a1, 1, v38, 7);
     hkpSimulation::collideEntitiesBroadPhaseDiscrete(
       (hkpSimulation::Self *)&a1,
       (hkpEntity::Self **)((char *)&dword_0 + 1),
@@ -7710,9 +7710,9 @@ LABEL_118:
             4);
           address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
           v176 = 4 * *((uint16_t *)v15 + 4);
-          (*(void (**)(uint32_t, uint32_t))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
+          (*(void (**)(uint32_t, uint32_t, uint32_t))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
             *(uint32_t *)(*(uint32_t *)address + 44),
-            v15[1]);
+            v15[1], v176);
           goto LABEL_29;
         case 0x12:
           v94 = v15[1];
@@ -7740,9 +7740,9 @@ LABEL_118:
           {
             v100 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
             v176 = 32;
-            (*(void (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v100 + 44) + 12))(
+            (*(void (**)(uint32_t, int, uint32_t))(**(uint32_t **)(*(uint32_t *)v100 + 44) + 12))(
               *(uint32_t *)(*(uint32_t *)v100 + 44),
-              v99);
+              v99, v176);
           }
           goto LABEL_29;
         case 0x13:
@@ -7912,9 +7912,9 @@ LABEL_118:
           }
           v74 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
           v176 = 4 * v200;
-          (*(void (**)(uint32_t, unsigned int))(**(uint32_t **)(*(uint32_t *)v74 + 44) + 12))(
+          (*(void (**)(uint32_t, unsigned int, uint32_t))(**(uint32_t **)(*(uint32_t *)v74 + 44) + 12))(
             *(uint32_t *)(*(uint32_t *)v74 + 44),
-            v65);
+            v65, v176);
           goto LABEL_29;
         case 0x19:
           hkpRigidBody::setPositionAndRotation(
@@ -7923,9 +7923,9 @@ LABEL_118:
             (const hkQuaternionf::Self *)(v15[2] + 16));
           v60 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
           v176 = 32;
-          (*(void (**)(uint32_t, uint32_t))(**(uint32_t **)(*(uint32_t *)v60 + 44) + 12))(
+          (*(void (**)(uint32_t, uint32_t, uint32_t))(**(uint32_t **)(*(uint32_t *)v60 + 44) + 12))(
             *(uint32_t *)(*(uint32_t *)v60 + 44),
-            v15[2]);
+            v15[2], v176);
           v21 = v15[1];
           if ( *(uint16_t *)(v21 + 6) == 0 )
             goto LABEL_29;
@@ -8009,9 +8009,9 @@ LABEL_118:
           (*(void (**)(uint32_t *, int, int))(*((uint32_t *)v43 + 56) + 100))((uint32_t *)v43 + 56, v194 + 16, v194);
           v44 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
           v176 = 32;
-          (*(void (**)(uint32_t, uint32_t))(**(uint32_t **)(*(uint32_t *)v44 + 44) + 12))(
+          (*(void (**)(uint32_t, uint32_t, uint32_t))(**(uint32_t **)(*(uint32_t *)v44 + 44) + 12))(
             *(uint32_t *)(*(uint32_t *)v44 + 44),
-            v15[2]);
+            v15[2], v176);
           v21 = v15[1];
           if ( *(uint16_t *)(v21 + 6) == 0 )
             goto LABEL_29;
@@ -8050,9 +8050,9 @@ LABEL_118:
           hkpWorld::activateRegion(*((hkpWorld::Self **)v182 + 3), (const hkAabb::Self *)v15[1], v176);
           v38 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
           v176 = 32;
-          (*(void (**)(uint32_t, uint32_t))(**(uint32_t **)(*(uint32_t *)v38 + 44) + 12))(
+          (*(void (**)(uint32_t, uint32_t, uint32_t))(**(uint32_t **)(*(uint32_t *)v38 + 44) + 12))(
             *(uint32_t *)(*(uint32_t *)v38 + 44),
-            v15[1]);
+            v15[1], v176);
           goto LABEL_29;
         case 0x22:
           hkpEntity::activate((hkpEntity::Self *)v15[1]);

@@ -1640,7 +1640,7 @@ LABEL_14:
       v11 = v66 + 112 * v6;
       v12 = *(uint32_t *)(v11 + 20);
       *(uint8_t *)(v11 + 39) |= 1u;
-      (*(void (**)(char *))(*(uint32_t *)v12 + 76))((char *)&v73 + 3);
+      (*(void (**)(char *, int, int, int *))(*(uint32_t *)v12 + 76))((char *)&v73 + 3, v12, v11, &v74);
       if ( HIBYTE(v73) == 0 )
       {
         v13 = *((uint32_t *)v65 + 12);

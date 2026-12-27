@@ -1,6 +1,16 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpSimulat.h"
 
+struct hkStepInfo
+{
+  float m_startTime;
+  float m_endTime;
+  float m_deltaTime;
+  float m_invDeltaTime;
+};
+
+extern "C" void g4r_176d930(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpSimulation::staticClass  (binary VA: 0x172d9b0)
 // Original: hkpSimulation::staticClass
@@ -1046,7 +1056,7 @@ LABEL_39:
 }
 
 // ----------------------------------------------------------------------------
-// Function: hkpSimulation::applyActions  (binary VA: 0x176d490)
+// Function: hkpSimulation::applyActions  (binary VA: 0x176d8a0)
 // Original: hkpSimulation::applyActions
 // ----------------------------------------------------------------------------
 int hkpSimulation::applyActions(hkpSimulation::Self *self)
@@ -1085,7 +1095,17 @@ int hkpSimulation::applyActions(hkpSimulation::Self *self)
 }
 
 // ----------------------------------------------------------------------------
-// Function: hkpSimulation::integrate  (binary VA: 0x176d930)
+// Function: hkpSimulation::integrateInternal  (binary VA: 0x176d930)
+// Original: hkpSimulation::integrateInternal
+// ----------------------------------------------------------------------------
+int hkpSimulation::integrateInternal(hkpSimulation::Self *self, const hkStepInfo *stepInfo)
+{
+  // the lift dropped this function: use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_176d930)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)stepInfo); // G4_PTR32
+}
+
+// ----------------------------------------------------------------------------
+// Function: hkpSimulation::integrate  (binary VA: 0x176dfe0)
 // Original: hkpSimulation::integrate
 // ----------------------------------------------------------------------------
 int hkpSimulation::integrate(hkpSimulation::Self *self, int a2)
@@ -1094,24 +1114,12 @@ int hkpSimulation::integrate(hkpSimulation::Self *self, int a2)
   int v3;
   uint32_t *v4;
   uint64_t v5; // rax
-  float v6; // xmm0_4
-  float v7; // xmm1_4
-  float v8; // xmm1_4
-  float *v9;
-  float v10;
-  float v11;
-  float v12;
-  float *v13;
+  float deltaTime;
+  hkStepInfo stepInfo;
+  uint32_t *world;
   int v14;
   uint32_t *v15;
   uint64_t v16; // rax
-  int v18;
-  int v19;
-  int v20;
-  float v21;
-  float v22;
-  float v23;
-  float v24;
 
   address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
   v3 = *address;
@@ -1123,41 +1131,17 @@ int hkpSimulation::integrate(hkpSimulation::Self *self, int a2)
     v4[1] = v5;
     *(uint32_t *)(v3 + 4) = (uint32_t)(uintptr_t)(v4 + 3);
   }
-  v21 = *((float *)self + 6);
-  v7 = v21;
-  v6 = v21;
-  *((float *)self + 7) = *(float *)&a2;
-  v22 = v7 + *(float *)&a2;
-  v23 = (float)(v7 + *(float *)&a2) - v6;
-  v8 = 0.0;
-  if ( v23 != 0.0 )
-    v8 = 1.0 / v23;
-  v9 = *((float **)self + 3);
-  v24 = v8;
-  v10 = v21;
-  v9[121] = v22;
-  v9[122] = v23;
-  v11 = v24;
-  v9[120] = v10;
-  v9[123] = v11;
-  v12 = v23;
-  v13 = *(float **)(*((uint32_t *)self + 3) + 112);
-  v13[20] = v10;
-  v13[21] = v22;
-  v13[23] = v24;
-  v13[22] = v12;
-  (*(void (**)(uint32_t, uint32_t, float *, int, int, int, float *, uint32_t))(**(uint32_t **)(*((uint32_t *)self + 3)
-                                                                                               + 76)
-                                                                                 + 24))(
-    *(uint32_t *)(*((uint32_t *)self + 3) + 76),
-    *((uint32_t *)self + 3),
-    &v21,
-    v18,
-    v19,
-    v20,
-    &v21,
-    *((uint32_t *)self + 3));
-  v14 = hkpSimulation::integrateInternal(self, a2);
+  deltaTime = *(float *)&a2;
+  *((float *)self + 7) = deltaTime;
+  stepInfo.m_startTime = *((float *)self + 6);
+  stepInfo.m_endTime = stepInfo.m_startTime + deltaTime;
+  stepInfo.m_deltaTime = stepInfo.m_endTime - stepInfo.m_startTime;
+  stepInfo.m_invDeltaTime = stepInfo.m_deltaTime != 0.0f ? 1.0f / stepInfo.m_deltaTime : 0.0f;
+  world = *((uint32_t **)self + 3);
+  memcpy(world + 120, &stepInfo, sizeof(stepInfo));
+  memcpy(*(uint32_t **)(world + 28) + 20, &stepInfo, sizeof(stepInfo));
+  G4_VCALL<void>(*(void **)(world + 19), 24, world, &stepInfo);
+  v14 = hkpSimulation::integrateInternal(self, &stepInfo);
   *((uint32_t *)self + 10) = v14;
   if ( v14 == 0 )
     *((uint8_t *)self + 16) = 0;

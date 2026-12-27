@@ -1208,9 +1208,10 @@ int hkpConstraintSolverSetup::buildJacobianElements(uint32_t *a1, unsigned int a
               {
                 v29 = 2;
                 hkSimpleContactConstraintData_fireCallbacks(
-                  *(uint32_t *)(*(uint32_t *)v8 + 12),
-                  a1,
-                  *(uint32_t *)(*(uint32_t *)(*(uint32_t *)v8 + 12) + 40));
+                  (hkpSimpleContactConstraintData::Self *)*(uint32_t *)(*(uint32_t *)v8 + 12),
+                  (int)(uintptr_t)a1,
+                  *(uint32_t *)(*(uint32_t *)(*(uint32_t *)v8 + 12) + 40),
+                  2);
                 v18 = *(uint8_t *)(v8 + 18);
               }
               if ( (v18 & 4) != 0 )
@@ -2523,7 +2524,7 @@ uint32_t * hkpConstraintSolverSetup::internalAddJacobianSchemas(int a1, int *a2,
     if ( v42 == 11 )
     {
       v58 = 1;
-      hkSimpleContactConstraintData_fireCallbacks(*(uint32_t *)(v85 + 12), v81, *(uint32_t *)(*(uint32_t *)(v85 + 12) + 40));
+      hkSimpleContactConstraintData_fireCallbacks((hkpSimpleContactConstraintData::Self *)*(uint32_t *)(v85 + 12), (int)(uintptr_t)v81, *(uint32_t *)(*(uint32_t *)(v85 + 12) + 40), 1);
       v43 = a1 + 16 * v77;
       v44 = v73;
     }

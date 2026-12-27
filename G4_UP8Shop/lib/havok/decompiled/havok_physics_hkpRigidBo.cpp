@@ -1150,7 +1150,7 @@ hkpEntity::Self * hkpRigidBody::updateBroadphaseAndResetCollisionInformationOfWa
       *(uint32_t *)(v2 + 140) = 1;
       v8[0] = (uint32_t)(uintptr_t)(v1);
       v6 = (hkpEntity::Self *)(&dword_0 + 1);
-      (*(void (**)(uint32_t, uint32_t *))(**(uint32_t **)(v2 + 8) + 56))(*(uint32_t *)(v2 + 8), v8);
+      (*(void (**)(uint32_t, uint32_t *, int, int, int))(**(uint32_t **)(v2 + 8) + 56))(*(uint32_t *)(v2 + 8), v8, 1, v2, 7);
       if ( *((uint32_t *)v1 + 4) != 0 )
         hkpSimulation::collideEntitiesBroadPhaseDiscrete(
           (hkpSimulation::Self *)v8,

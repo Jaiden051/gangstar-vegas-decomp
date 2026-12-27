@@ -52978,6 +52978,8 @@ extern "C" const void *g4_recovered_fn_target_vslots(uint32_t va);
 extern "C" const void *g4_recovered_fn_target_bake(uint32_t va);
 extern "C" const void *g4_recovered_fn_target_collada_nodes(uint32_t va);
 extern "C" const void *g4_recovered_fn_target_skinning(uint32_t va);
+extern "C" const void *g4_recovered_fn_target_physics(uint32_t va);
+extern "C" const void *g4_recovered_fn_target_vehicle(uint32_t va);
 extern "C" const void *g4_recovered_thunk_target(uint32_t va);
 
 static const void *lookup_fn_target(uint32_t orig_va) {
@@ -52989,6 +52991,8 @@ static const void *lookup_fn_target(uint32_t orig_va) {
   if (const void *r = g4_recovered_fn_target_bake(orig_va)) return r;
   if (const void *r = g4_recovered_fn_target_collada_nodes(orig_va)) return r;
   if (const void *r = g4_recovered_fn_target_skinning(orig_va)) return r;
+  if (const void *r = g4_recovered_fn_target_physics(orig_va)) return r;
+  if (const void *r = g4_recovered_fn_target_vehicle(orig_va)) return r;
   // this-adjusting thunks: the lift missed most of them, and in others it
   // dropped the struct-return pointer and adjusted that instead of this.
   if (const void *r = g4_recovered_thunk_target(orig_va)) return r;
