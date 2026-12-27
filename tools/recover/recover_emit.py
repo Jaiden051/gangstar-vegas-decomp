@@ -403,7 +403,7 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
     # struct-sized locals (g4r_blobN) that Hex-Rays reads as a scalar: take the
     # low word/dword through the macros, which work on any lvalue
     for lv in f["lvars"]:
-        if lv["name"] and lv["ctype"].startswith("g4r_blob") and "stk" in lv:
+        if lv["name"] and lv["ctype"].startswith("g4r_blob") and "[" not in lv["ctype"] and "stk" in lv:
             n = re.escape(lv["name"])
             bs = re.sub(r"\((?:unsigned )?__int16\)%s\b" % n, "LOWORD(%s)" % lv["name"], bs)
             bs = re.sub(r"(\w+(?:\[\d+\])? = )%s;" % n, r"\g<1>LODWORD(%s);" % lv["name"], bs)
@@ -423,6 +423,8 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
         if lv["name"] and lv["ctype"] == "void *":
             bs = re.sub(r"(?<![\w.>])%s->m128" % re.escape(lv["name"]), "((__m128i *)%s)->m128" % lv["name"], bs)
     bs = convert_sse_casts(bs)
+    # casts to C++ template types: only the pointer matters
+    bs = re.sub(r"\((?:\w|::)+<[^;\n]*?> ?\*\)", "(void *)", bs)
     bs = re.sub(r"\bstruct void\b", "void", bs).replace("__int128", "_OWORD")
     # 16-byte stores of a narrower value (movd/movq zero-extend)
     b16 = [re.escape(lv["name"]) for lv in f["lvars"] if lv["name"] and split_decl(lv["ctype"])[0] in ("g4r_blob16", "_OWORD", "g4r_blob16 *", "_OWORD *")]

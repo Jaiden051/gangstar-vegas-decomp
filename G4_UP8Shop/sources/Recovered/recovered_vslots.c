@@ -197483,7 +197483,7 @@ LABEL_22:
           v43 = *(_DWORD *)a5;
           v57 = *(_DWORD *)v11;
           v58 = *(_DWORD *)v24;
-          return (int *)(*(int (__cdecl **)(int, int))(v43 + 8))(a5, (int)LODWORD(v54));
+          return (int *)(*(int (__cdecl **)(int, int))(v43 + 8))(a5, (int)v54);
         }
         else
         {
