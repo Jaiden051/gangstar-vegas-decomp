@@ -2,6 +2,11 @@
 #include "havok_physics_hkpConvexR.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1854500(void);
+extern "C" void g4r_1854560(void);
+extern "C" void g4r_1854830(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_184c390(void);
 
 
@@ -492,15 +497,7 @@ void hkpConvexRadiusBuilder::Destroy(hkpConvexRadiusBuilder::Self *self)
 // ----------------------------------------------------------------------------
 void hkpConvexRadiusBuilder::Destroy_ea1854500(hkpConvexRadiusBuilder::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 16;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1854500)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -509,21 +506,7 @@ void hkpConvexRadiusBuilder::Destroy_ea1854500(hkpConvexRadiusBuilder::Self *sel
 // ----------------------------------------------------------------------------
 uint32_t * hkpConvexRadiusBuilder::getInitialContinueData()
 {
-  int address;
-  uint32_t *result;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  result = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                       *(uint32_t *)(*(uint32_t *)address + 44),
-                       28);
-  result[1] = -65535;
-  result[2] = 0;
-  *result = ((uint32_t)(uintptr_t)&off_20A13F0);
-  result[3] = 0;
-  result[4] = 0x80000000;
-  result[5] = -1;
-  result[6] = -1;
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)()>(&g4r_1854560)();
 }
 
 
@@ -546,13 +529,7 @@ hkpConvexRadiusBuilder::hkpConvexRadiusBuilderEnvironment::Self *hkpConvexRadius
 // ----------------------------------------------------------------------------
 void hkpConvexRadiusBuilder::Construct(hkpConvexRadiusBuilder::Self *self, const hkpConvexRadiusBuilder::hkpConvexRadiusBuilderEnvironment::Self *a2)
 {
-  int v2; // xmm0_4
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A4408);
-  *((uint32_t *)self + 1) = -65535;
-  v2 = *(uint32_t *)a2;
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 2) = v2;
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_1854830)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

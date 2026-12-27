@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpNullAge.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1711960(void);
+extern "C" void g4r_17119c0(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpNullAgent::getPenetrations  (binary VA: 0x17118f0)
 // Original: hkpNullAgent::getPenetrations
@@ -61,15 +65,7 @@ void hkpNullAgent::Destroy(hkpNullAgent::Self *self)
 // ----------------------------------------------------------------------------
 void hkpNullAgent::Destroy_ea1711960(hkpNullAgent::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 12;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1711960)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -78,9 +74,7 @@ void hkpNullAgent::Destroy_ea1711960(hkpNullAgent::Self *self)
 // ----------------------------------------------------------------------------
 void hkpNullAgent::Construct(hkpNullAgent::Self *self)
 {
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 2) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209C1C8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_17119c0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

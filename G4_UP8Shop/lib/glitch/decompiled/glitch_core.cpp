@@ -2,6 +2,9 @@
 #include "glitch_core.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_f360f0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_f74210(void);
 
 
@@ -16032,12 +16035,9 @@ void glitch::core::CProcessBufferHeap::Destroy(glitch::core::CProcessBufferHeap:
 // Function: glitch::core::setProcessBufferHeapSize  (binary VA: 0xf360f0)
 // Original: glitch::core::setProcessBufferHeapSize
 // ----------------------------------------------------------------------------
-char glitch::core::setProcessBufferHeapSize(glitch::core::Self *self)
+int glitch::core::setProcessBufferHeapSize(glitch::core::Self *self)
 {
-  glitch::core::CProcessBufferHeap::Self *ProcessBufferHeap;
-
-  ProcessBufferHeap = (glitch::core::CProcessBufferHeap::Self *)glitch::core::getProcessBufferHeap();
-  return glitch::core::CProcessBufferHeap::setSize(ProcessBufferHeap, (int)(uintptr_t)(self), false);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_f360f0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

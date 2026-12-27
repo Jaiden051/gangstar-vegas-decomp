@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameObjectSetProperty.h"
+extern "C" void g4r_c399a0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameObjectSetProperty::CreateInstance  (binary VA: 0x0)
@@ -147,58 +148,7 @@ int sub_C34FF0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_C399A0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorContext::Self *v4;
-  grapher::ActorVariable::Self *v5;
-  void **i;
-  void **v7;
-  void **v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  grapher::ActorContext::Self *v25;
-  grapher::ActorContext::Self *v26;
-  grapher::ActorContext::Self *v27;
-  void *v28[9];
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  v4 = sub_837200((int)(uintptr_t)(a1), Variable, a3, v9, v11, v13, v15, v17, v19, v21, v23, v25);
-  v5 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 2);
-  v27 = sub_837200((int)(uintptr_t)(a1), v5, a3, v10, v12, v14, v16, v18, v20, v22, v24, v26);
-  if ( (unsigned int)(uintptr_t)(v4) <= 0xE5 )
-  {
-    v28[0] = v28;
-    v28[1] = v28;
-    sub_8560A0(a1, 0, (int)(uintptr_t)(v28), (int)(uintptr_t)(a3), 0x7FFFFFFF);
-    for ( i = (void **)v28[0]; i != v28; i = (void **)*i )
-      G4_VCALL<void>(i[2], 120, v4, v27);
-    grapher::ActorBase::FireEvent(a1, 1, a3);
-    v7 = (void **)v28[0];
-    if ( v28[0] != v28 )
-    {
-      while ( 1 )
-      {
-        v8 = (void **)*v7;
-        opDelete(v7);
-        if ( v8 == v28 )
-          break;
-        v7 = v8;
-      }
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c399a0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

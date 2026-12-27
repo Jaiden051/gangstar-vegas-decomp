@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_internal_1_part01.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_19f3eb0(void);
+
 
 
 
@@ -13517,162 +13520,9 @@ void * sub_19F2E20(void *a1)
 // Function: UTF8_getc  (binary VA: 0x19f3eb0)
 // Original: UTF8_getc
 // ----------------------------------------------------------------------------
-char UTF8_getc(uint8_t *a1, int a2, unsigned int *a3)
+int UTF8_getc(uint8_t *a1, int a2, unsigned int *a3)
 {
-  char result;
-  unsigned int v4;
-  int v5;
-  int v6;
-  uint8_t v7; // si
-  uint8_t v8; // bp
-  uint8_t v9; // bp
-  uint8_t v10;
-  uint8_t v11; // si
-  uint8_t v12;
-  uint8_t v13;
-
-  result = 0;
-  if ( a2 > 0 )
-  {
-    v4 = *a1;
-    if ( (v4 & 0x80u) == 0 )
-    {
-      result = 1;
-LABEL_4:
-      *a3 = v4;
-      return result;
-    }
-    if ( (v4 & 0xE0) == 0xC0 )
-    {
-      if ( a2 == 1 )
-        return -1;
-      result = -3;
-      if ( (a1[1] & 0xC0) == 0x80 )
-      {
-        result = -4;
-        v4 = a1[1] & 0x3F | ((v4 & 0x1F) << 6);
-        if ( v4 > 0x7F )
-        {
-          result = 2;
-          goto LABEL_4;
-        }
-      }
-    }
-    else if ( (v4 & 0xF0) == 0xE0 )
-    {
-      result = -1;
-      if ( a2 > 2 )
-      {
-        result = -3;
-        if ( (a1[1] & 0xC0) == 0x80 && (a1[2] & 0xC0) == 0x80 )
-        {
-          v4 = a1[2] & 0x3F | ((a1[1] & 0x3F) << 6) | (uint16_t)((uint8_t)v4 << 12);
-          result = -4;
-          if ( v4 > 0x7FF )
-          {
-            result = 3;
-            goto LABEL_4;
-          }
-        }
-      }
-    }
-    else if ( (v4 & 0xF8) == 0xF0 )
-    {
-      result = -1;
-      if ( a2 > 3 )
-      {
-        result = -3;
-        if ( (a1[1] & 0xC0) == 0x80 && (a1[2] & 0xC0) == 0x80 )
-        {
-          v9 = a1[3];
-          if ( (v9 & 0xC0) == 0x80 )
-          {
-            v4 = ((a1[2] & 0x3F) << 6) | ((a1[1] & 0x3F) << 12) | v9 & 0x3F | ((v4 & 7) << 18);
-            result = -4;
-            if ( v4 > 0xFFFF )
-            {
-              result = 4;
-              goto LABEL_4;
-            }
-          }
-        }
-      }
-    }
-    else if ( (v4 & 0xFC) == 0xF8 )
-    {
-      result = -1;
-      if ( a2 > 4 )
-      {
-        v10 = a1[1];
-        result = -3;
-        if ( (v10 & 0xC0) == 0x80 )
-        {
-          v11 = a1[2];
-          if ( (v11 & 0xC0) == 0x80 )
-          {
-            v13 = a1[3];
-            if ( (v13 & 0xC0) == 0x80 && (a1[4] & 0xC0) == 0x80 )
-            {
-              v4 = ((v13 & 0x3F) << 6) | ((v11 & 0x3F) << 12) | a1[4] & 0x3F | ((v10 & 0x3F) << 18) | ((v4 & 3) << 24);
-              result = -4;
-              if ( v4 > 0x1FFFFF )
-              {
-                result = 5;
-                goto LABEL_4;
-              }
-            }
-          }
-        }
-      }
-    }
-    else
-    {
-      v5 = v4 & 0xFE;
-      result = -2;
-      if ( v5 == 252 )
-      {
-        result = -1;
-        if ( a2 > 5 )
-        {
-          v6 = a1[1];
-          LOWORD(v5) = 192;
-          result = -3;
-          if ( (v6 & v5) == 0x80 )
-          {
-            v7 = a1[2];
-            if ( (v7 & 0xC0) == 0x80 )
-            {
-              result = -3;
-              if ( (a1[3] & 0xC0) == 0x80 )
-              {
-                v12 = a1[4];
-                if ( (v12 & 0xC0) == 0x80 )
-                {
-                  v8 = a1[5];
-                  if ( (v8 & 0xC0) == 0x80 )
-                  {
-                    v4 = ((v12 & 0x3F) << 6)
-                       | ((a1[3] & 0x3F) << 12)
-                       | ((v7 & 0x3F) << 18)
-                       | v8 & 0x3F
-                       | ((v6 & 0x3F) << 24)
-                       | ((v4 & 1) << 30);
-                    result = -4;
-                    if ( v4 > 0x3FFFFFF )
-                    {
-                      result = 6;
-                      goto LABEL_4;
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_19f3eb0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

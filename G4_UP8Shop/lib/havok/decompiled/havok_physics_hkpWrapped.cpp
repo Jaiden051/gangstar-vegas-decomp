@@ -2,6 +2,11 @@
 #include "havok_physics_hkpWrapped.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1af4030(void);
+extern "C" void g4r_1af4060(void);
+extern "C" void g4r_1af4250(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1af40d0(void);
 extern "C" void g4r_1af4190(void);
 
@@ -29,8 +34,7 @@ int hkpWrappedConstraintData::getConstraintInfo(int a1, int a2)
 // ----------------------------------------------------------------------------
 hkpWrappedConstraintData::Self * hkpWrappedConstraintData::isValid(hkpWrappedConstraintData::Self *self, int a2)
 {
-  (*(void (**)(hkpWrappedConstraintData::Self *, int))(**(uint32_t **)(a2 + 12) + 28))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 12)));
-  return self;
+  return (hkpWrappedConstraintData::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1af4030)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -39,7 +43,7 @@ hkpWrappedConstraintData::Self * hkpWrappedConstraintData::isValid(hkpWrappedCon
 // ----------------------------------------------------------------------------
 int hkpWrappedConstraintData::getRuntimeInfo(int a1, char a2, int a3)
 {
-  return (*(int (**)(uint32_t, char, int))(**(uint32_t **)(a1 + 12) + 76))(*(uint32_t *)(a1 + 12), a2, a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1af4060)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -108,23 +112,7 @@ void (**hkpWrappedConstraintData::Construct(
 // ----------------------------------------------------------------------------
 void hkpWrappedConstraintData::Construct(hkpWrappedConstraintData::Self *self, hkpConstraintData::Self *a2)
 {
-  int v2;
-  int32_t v3; // kr00_4
-
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 2) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20B1F88);
-  if ( a2 != nullptr && *((uint16_t *)a2 + 3) != 0 )
-  {
-    do
-    {
-      v3 = *((uint32_t *)a2 + 1);
-      HIWORD(v2) = HIWORD(v3);
-      LOWORD(v2) = 0;
-    }
-    while ( v3 != __sync_val_compare_and_swap((volatile int32_t *)a2 + 1, v3, v2 | (uint16_t)(v3 + 1)) );
-  }
-  *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)(a2);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_1af4250)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 

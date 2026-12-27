@@ -2,6 +2,14 @@
 #include "havok_physics_hkpPointTo.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1721890(void);
+extern "C" void g4r_17219b0(void);
+extern "C" void g4r_17227b0(void);
+extern "C" void g4r_1725670(void);
+extern "C" void g4r_17256b0(void);
+extern "C" void g4r_1725710(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1721930(void);
 extern "C" void g4r_1722590(void);
 extern "C" void g4r_1722710(void);
@@ -66,13 +74,7 @@ void * hkpPointToPathConstraintData::staticClass()
 // ----------------------------------------------------------------------------
 uint32_t * hkpPointToPathConstraintData::getConstraintInfo(int a1, uint32_t *a2)
 {
-  a2[4] = a1 + 16;
-  a2[5] = 16;
-  *a2 = 0;
-  a2[1] = 384;
-  a2[2] = 8;
-  a2[3] = 8;
-  return a2;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1721890)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -123,15 +125,7 @@ void hkpPointToPathConstraintData::Destroy(hkpPointToPathConstraintData::Self *s
 // ----------------------------------------------------------------------------
 void hkpPointToPathConstraintData::Destroy_ea17219b0(hkpPointToPathConstraintData::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpPointToPathConstraintData::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 176;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_17219b0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -167,7 +161,7 @@ int hkpPointToPathConstraintData::setPath(hkpPointToPathConstraintData::Self *se
 // ----------------------------------------------------------------------------
 const hkTransformf::Self * hkpPointToPathConstraintData::calcPivot(hkpPointToPathConstraintData::Self *self, const hkTransformf::Self *a2, hkVector4f::Self *a3)
 {
-  return hkVector4f::setTransformedPos(a3, a2, (hkpPointToPathConstraintData::Self *)((char *)self + 96));
+  return (const hkTransformf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17227b0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -227,7 +221,7 @@ void hkpPointToPlaneConstraintData::Destroy(hkpPointToPlaneConstraintData::Self 
 // ----------------------------------------------------------------------------
 uint32_t * hkpPointToPlaneConstraintData::getConstraintInfo(int a1, uint32_t *a2)
 {
-  return hkpConstraintData::getConstraintInfoUtil(a1 + 16, 160, a2);
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1725670)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -236,15 +230,7 @@ uint32_t * hkpPointToPlaneConstraintData::getConstraintInfo(int a1, uint32_t *a2
 // ----------------------------------------------------------------------------
 hkpPointToPlaneConstraintData::Self * hkpPointToPlaneConstraintData::isValid(hkpPointToPlaneConstraintData::Self *self, int a2)
 {
-  bool isOrthonormal;
-  bool v3;
-
-  isOrthonormal = hkRotationf::isOrthonormal((hkRotationf::Self *)(a2 + 32), 0.00001f);
-  v3 = false;
-  if ( isOrthonormal )
-    v3 = hkRotationf::isOrthonormal((hkRotationf::Self *)(a2 + 96), 0.00001f);
-  *(uint8_t *)self = v3;
-  return self;
+  return (hkpPointToPlaneConstraintData::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_17256b0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -253,15 +239,7 @@ hkpPointToPlaneConstraintData::Self * hkpPointToPlaneConstraintData::isValid(hkp
 // ----------------------------------------------------------------------------
 void hkpPointToPlaneConstraintData::Destroy_ea1725710(hkpPointToPlaneConstraintData::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 176;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1725710)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

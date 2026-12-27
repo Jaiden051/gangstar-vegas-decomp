@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpLinkedC.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16da2b0(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpLinkedCollidable::staticClass  (binary VA: 0x169b1c0)
 // Original: hkpLinkedCollidable::staticClass
@@ -138,27 +141,7 @@ int hkpLinkedCollidable::getCollisionEntriesSorted(int a1, int a2, int *a3)
 // ----------------------------------------------------------------------------
 int hkpLinkedCollidable::sortEntries(hkpLinkedCollidable::Self *self)
 {
-  int v1;
-  int result;
-  int v3;
-
-  v1 = *((uint32_t *)self + 21);
-  if ( v1 > 1 )
-  {
-    sub_16D9EF0(*((uint32_t *)self + 20), v1 - 1);
-    v1 = *((uint32_t *)self + 21);
-  }
-  result = 0;
-  if ( v1 > 0 )
-  {
-    do
-    {
-      v3 = *(uint32_t *)(*((uint32_t *)self + 20) + 8 * result);
-      *(uint16_t *)(v3 + 2 * (*(uint32_t *)(v3 + 20) == (uint32_t)(uintptr_t)(self)) + 4) = result++;
-    }
-    while ( (int32_t)(*((uint32_t *)self + 21)) > result );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_16da2b0)((uint32_t)(uintptr_t)self);
 }
 
 

@@ -2,6 +2,13 @@
 #include "havok_physics_hkpTrigger.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1823d60(void);
+extern "C" void g4r_18243e0(void);
+extern "C" void g4r_1824470(void);
+extern "C" void g4r_18245a0(void);
+extern "C" void g4r_18250f0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1823df0(void);
 extern "C" void g4r_1823fd0(void);
 extern "C" void g4r_1824160(void);
@@ -29,24 +36,7 @@ void hkpTriggerVolume::triggerEventCallback()
 // ----------------------------------------------------------------------------
 hkpTriggerVolume::Self * hkpTriggerVolume::bodyOrderForQueues(hkpTriggerVolume::Self *self, const hkpTriggerVolume::EventInfo::Self *a2, const hkpTriggerVolume::EventInfo::Self *a3)
 {
-  char v3;
-  hkpTriggerVolume::Self *result;
-  unsigned int v5;
-
-  v3 = 1;
-  result = self;
-  v5 = *((uint32_t *)a3 + 1);
-  if ( *((uint32_t *)a2 + 1) < v5 )
-    goto LABEL_4;
-  if ( *((uint32_t *)a2 + 1) > v5 || *(uint32_t *)a2 >= *(uint32_t *)a3 )
-  {
-    v3 = 0;
-LABEL_4:
-    *(uint8_t *)self = v3;
-    return result;
-  }
-  *(uint8_t *)self = 1;
-  return result;
+  return (hkpTriggerVolume::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1823d60)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -142,15 +132,7 @@ void hkpTriggerVolume::Destroy(hkpTriggerVolume::Self *self)
 // ----------------------------------------------------------------------------
 void hkpTriggerVolume::Destroy_ea18243e0(hkpTriggerVolume::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpTriggerVolume::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 68;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18243e0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -159,11 +141,7 @@ void hkpTriggerVolume::Destroy_ea18243e0(hkpTriggerVolume::Self *self)
 // ----------------------------------------------------------------------------
 uint32_t * hkpTriggerVolume::Construct(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_20A1788);
-  a1[2] = ((uint32_t)(uintptr_t)&off_20A17CC);
-  a1[3] = ((uint32_t)(uintptr_t)&off_20A17F4);
-  a1[4] = ((uint32_t)(uintptr_t)&off_20A180C);
-  return a1;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1824470)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -181,7 +159,7 @@ int hkpTriggerVolume::triggerBodyEnteredWorld(hkpTriggerVolume::Self *self, hkpW
 // ----------------------------------------------------------------------------
 int hkpTriggerVolume::entityAddedCallback(hkpTriggerVolume::Self *self, hkpWorld::Self **a2)
 {
-  return hkpTriggerVolume::triggerBodyEnteredWorld(self, a2[2]);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18245a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -235,19 +213,7 @@ int hkpTriggerVolume::entityRemovedCallback(hkpRigidBody::Self **self, hkpEntity
 // ----------------------------------------------------------------------------
 hkpTriggerVolume::Self * hkpTriggerVolume::entityShapeSetCallback(hkpTriggerVolume::Self *self, hkpEntity::Self *a2)
 {
-  hkpTriggerVolume::Self *result;
-  int v3;
-
-  result = self;
-  v3 = *((uint32_t *)self + 9);
-  if ( v3 != 0 && *(uint32_t *)(*((uint32_t *)self + 8) + 16 * (v3 - 1) + 12) == 1 )
-  {
-    if ( *((hkpEntity::Self **)self + 11) == a2 )
-      return (hkpTriggerVolume::Self *)hkpTriggerVolume::triggerBodyLeftBroadphase(self);
-    else
-      return (hkpTriggerVolume::Self *)G4_VCALL<int>(self, 52, a2);
-  }
-  return result;
+  return (hkpTriggerVolume::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18250f0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

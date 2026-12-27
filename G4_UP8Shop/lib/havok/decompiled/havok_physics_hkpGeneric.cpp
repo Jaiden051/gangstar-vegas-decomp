@@ -2,6 +2,12 @@
 #include "havok_physics_hkpGeneric.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_17636c0(void);
+extern "C" void g4r_1781b60(void);
+extern "C" void g4r_1781d50(void);
+extern "C" void g4r_17836d0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1781be0(void);
 extern "C" void g4r_1781db0(void);
 extern "C" void g4r_1781e70(void);
@@ -43,20 +49,7 @@ void * hkpGenericConstraintDataScheme::staticClass()
 // ----------------------------------------------------------------------------
 int hkpGenericConstraintDataScheme::Construct(uint32_t *a1, int a2)
 {
-  int result;
-
-  result = a2;
-  if ( a2 != 0 )
-  {
-    *a1 = 0;
-    a1[2] = 0;
-    a1[3] = 0;
-    a1[1] = 16;
-    hkpConstraintConstructionKit::computeConstraintInfo(a1 + 7, a1);
-    result = a1[1];
-    *a1 = result;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_17636c0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -65,14 +58,7 @@ int hkpGenericConstraintDataScheme::Construct(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 __m128i * hkpGenericConstraintData::getConstraintInfo(uint32_t *a1, __m128i *a2)
 {
-  *a2 = g4_m128_from<__m128i>(0LL);
-g4_m128_lane<int32_t>(a2[1], 0) = (int32_t)(uintptr_t)(a1 + 4);
-g4_m128_lane<int32_t>(a2[1], 1) = 16;
-g4_m128_lane<int32_t>(*(a2), 0) = a1[8];
-g4_m128_lane<int32_t>(*(a2), 1) = a1[9];
-g4_m128_lane<int32_t>(*(a2), 2) = a1[10];
-g4_m128_lane<int32_t>(*(a2), 3) = a1[11];
-  return a2;
+  return (__m128i *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1781b60)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -123,15 +109,7 @@ void hkpGenericConstraintData::Destroy(hkpGenericConstraintData::Self *self)
 // ----------------------------------------------------------------------------
 void hkpGenericConstraintData::Destroy_ea1781d50(hkpGenericConstraintData::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpGenericConstraintData::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 96;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1781d50)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -203,8 +181,7 @@ char * hkpGenericConstraintData::hatchScheme(int a1, int a2, float *a3, int *a4)
 // ----------------------------------------------------------------------------
 char * hkpGenericConstraintData::buildJacobian(int a1, int a2, int *a3)
 {
-  (*(void (**)(int, int *, int, int))(a2 + 92))(a2, a3, a3[1], 8);
-  return hkpGenericConstraintData::hatchScheme(a1, a1 + 32, (float *)a2, a3);
+  return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17836d0)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

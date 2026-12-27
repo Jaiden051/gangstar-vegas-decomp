@@ -2,6 +2,10 @@
 #include "havok_physics_hkpMoppBvT.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_16d5a40(void);
+extern "C" void g4r_16d6230(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_16d5d40(void);
 extern "C" void g4r_16d6150(void);
 extern "C" void g4r_16d63e0(void);
@@ -50,15 +54,7 @@ int hkpMoppBvTreeShape::getAabb(hkpMoppBvTreeShape::Self *self, const hkTransfor
 // ----------------------------------------------------------------------------
 int hkpMoppBvTreeShape::calcSizeForSpu(int a1, int a2)
 {
-  unsigned int v3;
-
-  if ( *(uint8_t *)(*(uint32_t *)(a1 + 20) + 44) != 0 )
-    return -1;
-  v3 = (*(int (**)(uint32_t, int, int))(**(uint32_t **)(a1 + 52) + 72))(*(uint32_t *)(a1 + 52), a2, 256);
-  if ( v3 > 0x100 )
-    return -1;
-  *(uint32_t *)(a1 + 56) = v3;
-  return 64;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16d5a40)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -163,15 +159,7 @@ void hkpMoppBvTreeShape::Destroy(hkpMoppBvTreeShape::Self *self)
 // ----------------------------------------------------------------------------
 void hkpMoppBvTreeShape::Destroy_ea16d6230(hkpMoppBvTreeShape::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpMoppBvTreeShape::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 64;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16d6230)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

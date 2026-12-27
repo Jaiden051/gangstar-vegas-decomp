@@ -2,6 +2,18 @@
 #include "havok_physics_hkpListAge.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_16d1400(void);
+extern "C" void g4r_16d1450(void);
+extern "C" void g4r_16d1d20(void);
+extern "C" void g4r_16d1d60(void);
+extern "C" void g4r_16d1e30(void);
+extern "C" void g4r_16d1f80(void);
+extern "C" void g4r_16d1fe0(void);
+extern "C" void g4r_16d21a0(void);
+extern "C" void g4r_16d2340(void);
+extern "C" void g4r_16d23a0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_16d14d0(void);
 extern "C" void g4r_16d1a70(void);
 extern "C" void g4r_16d1bc0(void);
@@ -16,8 +28,7 @@ extern "C" void g4r_16d2080(void);
 // ----------------------------------------------------------------------------
 int hkpListAgent::cleanup(hkpListAgent::Self *self, hkpConstraintOwner::Self *a2)
 {
-  hkAgent1nMachine_Destroy((char *)self + 16, *((uint32_t *)self + 3), *((uint32_t *)self + 2), a2);
-  return G4_VCALL<int>(self, 4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16d1400)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -26,7 +37,7 @@ int hkpListAgent::cleanup(hkpListAgent::Self *self, hkpConstraintOwner::Self *a2
 // ----------------------------------------------------------------------------
 int hkpListAgent::invalidateTim(int a1, int a2)
 {
-  return hkAgent1nMachine_InvalidateTim(a1 + 16, a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16d1450)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -190,13 +201,7 @@ void hkpListAgent::Destroy_ea16d1bc0(hkpListAgent::Self *self)
 // ----------------------------------------------------------------------------
 int hkpListAgent::initAgentFunc(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(hkpListAgent::createListAAgent);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(hkpShapeCollectionAgent::staticGetPenetrations);
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(hkpShapeCollectionAgent::staticGetClosestPoints);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(hkpShapeCollectionAgent::staticLinearCast);
-  *(uint8_t *)(a1 + 16) = 1;
-  *(uint8_t *)(a1 + 17) = 1;
-  return a1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_16d1d20)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -205,13 +210,7 @@ int hkpListAgent::initAgentFunc(int a1)
 // ----------------------------------------------------------------------------
 int hkpListAgent::initAgentFuncInverse(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(hkpListAgent::createListBAgent);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpShapeCollectionAgent_530a10::staticGetPenetrations);
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpShapeCollectionAgent_530a10::staticGetClosestPoints);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpShapeCollectionAgent_530a10::staticLinearCast);
-  *(uint8_t *)(a1 + 16) = 0;
-  *(uint8_t *)(a1 + 17) = 1;
-  return a1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_16d1d60)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -229,14 +228,7 @@ int hkpListAgent::registerAgent(hkpListAgent::Self *self)
 // ----------------------------------------------------------------------------
 int hkpListAgent::Construct(uint32_t *a1, int a2, int a3, uint32_t *a4, int a5)
 {
-  a1[2] = a5;
-  a1[1] = -65535;
-  *a1 = ((uint32_t)(uintptr_t)&off_209B008);
-  a1[4] = 0;
-  a1[5] = 0;
-  a1[6] = 0x80000000;
-  a1[3] = *a4;
-  return hkAgent1nMachine_Create(a1 + 4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16d1e30)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -263,12 +255,7 @@ uint32_t * hkpListAgent::createListAAgent(int a1, int a2, uint32_t *a3, int a4)
 // ----------------------------------------------------------------------------
 int hkpListAgent::staticGetClosestPoints(int a1, uint32_t *a2, int a3, int a4)
 {
-  uint32_t v5[4];
-
-  v5[1] = 2139095022;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v5[2] = a4;
-  return hkpShapeCollectionAgent::staticGetClosestPoints(a2, a1, a3, (int)(uintptr_t)(v5));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16d1f80)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -277,7 +264,7 @@ int hkpListAgent::staticGetClosestPoints(int a1, uint32_t *a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 int hkpListAgent::getClosestPoints(int a1, int a2, uint32_t *a3, int a4, int a5)
 {
-  return hkpListAgent::staticGetClosestPoints(a2, a3, a4, a5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16d1fe0)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -295,7 +282,7 @@ int hkpListAgent::staticLinearCast(int a1, uint32_t *a2, float *a3, int a4, int 
 // ----------------------------------------------------------------------------
 int hkpListAgent::linearCast(int a1, int a2, uint32_t *a3, float *a4, int a5, int a6)
 {
-  return hkpListAgent::staticLinearCast(a2, a3, a4, a5, a6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16d21a0)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -304,12 +291,7 @@ int hkpListAgent::linearCast(int a1, int a2, uint32_t *a3, float *a4, int a5, in
 // ----------------------------------------------------------------------------
 int hkpListAgent::staticGetPenetrations(int a1, uint32_t *a2, int a3, int a4)
 {
-  uint32_t v5[4];
-
-  LOBYTE(v5[1]) = 0;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v5[2] = a4;
-  return hkpShapeCollectionAgent::staticGetPenetrations(a2, a1, a3, (int)(uintptr_t)(v5));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16d2340)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -318,7 +300,7 @@ int hkpListAgent::staticGetPenetrations(int a1, uint32_t *a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 int hkpListAgent::getPenetrations(int a1, int a2, uint32_t *a3, int a4, int a5)
 {
-  return hkpListAgent::staticGetPenetrations(a2, a3, a4, a5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16d23a0)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 

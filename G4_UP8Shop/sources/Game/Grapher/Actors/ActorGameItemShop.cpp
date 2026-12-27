@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameItemShop.h"
+extern "C" void g4r_c40920(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameItemShop::CreateInstance  (binary VA: 0x0)
@@ -99,19 +100,7 @@ int sub_C41E80(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_C40920(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  uint8_t *v3;
-
-  if ( byte_20D2D50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
-  {
-    sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
-    __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
-  }
-  v3 = nullptr;
-  if ( byte_20D2D64 == 0 )
-    v3 = (uint8_t *)(&unk_20D2D60);
-  v3[91] = a2 == 0;
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 2, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c40920)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

@@ -2,6 +2,9 @@
 #include "havok_physics_hkpMounted.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_18484d0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1848500(void);
 extern "C" void g4r_1848fc0(void);
 
@@ -28,8 +31,7 @@ void * hkpMountedBallGun::staticClass()
 // ----------------------------------------------------------------------------
 void hkpMountedBallGun::Destroy(hkpMountedBallGun::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A3C68);
-  hkpBallGun::Destroy(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18484d0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

@@ -2,6 +2,18 @@
 #include "havok_physics_hkpSimpleC.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_17052c0(void);
+extern "C" void g4r_1705310(void);
+extern "C" void g4r_1705370(void);
+extern "C" void g4r_17761b0(void);
+extern "C" void g4r_1776220(void);
+extern "C" void g4r_17764a0(void);
+extern "C" void g4r_17764f0(void);
+extern "C" void g4r_1776770(void);
+extern "C" void g4r_1777a00(void);
+extern "C" void g4r_1777bc0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1765550(void);
 extern "C" void g4r_17656c0(void);
 extern "C" void g4r_17657e0(void);
@@ -42,10 +54,7 @@ void g4r_177c240(void);
 // ----------------------------------------------------------------------------
 hkpSimpleClosestContactCollector::Self * hkpSimpleClosestContactCollector::reset(hkpSimpleClosestContactCollector::Self *self)
 {
-  *((uint32_t *)self + 11) = 2139095022;
-  *((uint8_t *)self + 8) = 0;
-  *((uint32_t *)self + 1) = 2139095022;
-  return self;
+  return (hkpSimpleClosestContactCollector::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_17052c0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -63,27 +72,7 @@ void hkpSimpleClosestContactCollector::Destroy(hkpSimpleClosestContactCollector:
 // ----------------------------------------------------------------------------
 int hkpSimpleClosestContactCollector::addCdPoint(int a1, int a2)
 {
-  int result;
-  float v3; // xmm0_4
-  int v4;
-
-  result = a1;
-  v3 = *(float *)(a2 + 28);
-  if ( *(uint8_t *)(a1 + 8) == 0 || *(float *)(a1 + 44) > v3 )
-  {
-    *(uint8_t *)(a1 + 8) = 1;
-    *(uint32_t *)(a1 + 16) = *(uint32_t *)a2;
-    *(uint32_t *)(a1 + 20) = *(uint32_t *)(a2 + 4);
-    *(uint32_t *)(a1 + 24) = *(uint32_t *)(a2 + 8);
-    *(uint32_t *)(a1 + 28) = *(uint32_t *)(a2 + 12);
-    *(uint32_t *)(a1 + 32) = *(uint32_t *)(a2 + 16);
-    *(uint32_t *)(a1 + 36) = *(uint32_t *)(a2 + 20);
-    *(uint32_t *)(a1 + 40) = *(uint32_t *)(a2 + 24);
-    v4 = *(uint32_t *)(a2 + 28);
-    *(float *)(a1 + 4) = v3;
-    *(uint32_t *)(a1 + 44) = v4;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1705310)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -92,14 +81,7 @@ int hkpSimpleClosestContactCollector::addCdPoint(int a1, int a2)
 // ----------------------------------------------------------------------------
 void hkpSimpleClosestContactCollector::Destroy_ea1705370(hkpSimpleClosestContactCollector::Self *self)
 {
-  int address;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2055250);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  (*(void (**)(uint32_t, hkpSimpleClosestContactCollector::Self *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-    *(uint32_t *)(*(uint32_t *)address + 44),
-    self,
-    48);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1705370)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -292,26 +274,7 @@ char * hkpSimpleConstraintContactMgr::getConstraintInstance_ea17761a0(hkpSimpleC
 // ----------------------------------------------------------------------------
 hkpSimpleConstraintContactMgr::Self * hkpSimpleConstraintContactMgr::reserveContactPointsImpl(hkpSimpleConstraintContactMgr::Self *self, int a2, int a3)
 {
-  hkpSimpleConstraintContactMgr::Self *result;
-  int v4;
-  uint16_t v5; // si
-  int v6;
-  int v7;
-  int v8;
-
-  result = self;
-  v4 = *(uint32_t *)(a2 + 60);
-  v5 = *(uint16_t *)(a2 + 16);
-  v6 = *(uint16_t *)(v4 + 12) - 1;
-  v7 = v5 + a3 + *(uint16_t *)(v4 + 4);
-  v8 = 1;
-  if ( v6 > v7 )
-  {
-    v8 = 0;
-    *(uint16_t *)(a2 + 16) = (uint8_t)(a3 + v5);
-  }
-  *(uint32_t *)self = v8;
-  return result;
+  return (hkpSimpleConstraintContactMgr::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17761b0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -329,16 +292,7 @@ int hkpSimpleConstraintContactMgr::getContactPoint(hkpSimpleConstraintContactMgr
 // ----------------------------------------------------------------------------
 int hkpSimpleConstraintContactMgr::getContactPointProperties(hkpSimpleConstraintContactMgr::Self *self, uint16_t a2)
 {
-  int v2;
-
-  v2 = *(uint8_t *)(*((uint32_t *)self + 8) + a2);
-  if ( v2 == 255 )
-    return 0;
-  else
-    return *(uint8_t *)(*((uint32_t *)self + 15) + 10) * v2
-         + 32 * *(uint16_t *)(*((uint32_t *)self + 15) + 6)
-         + *((uint32_t *)self + 15)
-         + 48;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1776220)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -394,7 +348,7 @@ int hkpSimpleConstraintContactMgr::getAllContactPointIds(hkpSimpleConstraintCont
 // ----------------------------------------------------------------------------
 int hkpSimpleConstraintContactMgr::toiCollisionResponseBeginCallback(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-  return hkpSimpleContactConstraintData::collisionResponseBeginCallback(a1 + 20, a2, a3, a4, a5, a6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_17764a0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -403,7 +357,7 @@ int hkpSimpleConstraintContactMgr::toiCollisionResponseBeginCallback(int a1, int
 // ----------------------------------------------------------------------------
 int hkpSimpleConstraintContactMgr::toiCollisionResponseEndCallback(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
-  return hkpSimpleContactConstraintData::collisionResponseEndCallback(a1 + 20, a2, a3, a4, a5, a6, a7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_17764f0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7);
 }
 
 // ----------------------------------------------------------------------------
@@ -421,15 +375,7 @@ int * hkpSimpleConstraintContactMgr::processContactImpl(int a1, int a2, int a3, 
 // ----------------------------------------------------------------------------
 void hkpSimpleConstraintContactMgr::Factory::Destroy_ea1776770(hkpSimpleConstraintContactMgr::Factory::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 12;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1776770)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -501,10 +447,7 @@ int hkpSimpleConstraintContactMgr::removeContactPointImpl(hkpSimpleConstraintCon
 // ----------------------------------------------------------------------------
 hkpSimpleConstraintContactMgr::Factory::Self * hkpSimpleConstraintContactMgr::Factory::Construct(hkpSimpleConstraintContactMgr::Factory::Self *self, hkpWorld::Self *a2)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A0888);
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 2) = (uint32_t)(uintptr_t)(a2);
-  return self;
+  return (hkpSimpleConstraintContactMgr::Factory::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1777a00)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -522,15 +465,7 @@ void hkpSimpleConstraintContactMgr::Destroy(hkpWorldCallbackUtil::Self **self)
 // ----------------------------------------------------------------------------
 void hkpSimpleConstraintContactMgr::Destroy_ea1777bc0(hkpWorldCallbackUtil::Self **self)
 {
-  int v1;
-  int v2;
-
-  hkpSimpleConstraintContactMgr::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 128;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1777bc0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

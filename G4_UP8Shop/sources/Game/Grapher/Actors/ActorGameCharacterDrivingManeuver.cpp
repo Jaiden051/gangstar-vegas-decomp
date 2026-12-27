@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterDrivingManeuver.h"
+extern "C" void g4r_8575e0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterDrivingManeuver::CreateInstance  (binary VA: 0x0)
@@ -145,74 +146,7 @@ int sub_850C80(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_8575E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorContext::Self *v3;
-  void **v4;
-  void **v5;
-  int *v6;
-  int v8;
-  void *v9[9];
-
-  v3 = a3;
-  v9[0] = v9;
-  v9[1] = v9;
-  sub_856780(a1, 0, (int)(uintptr_t)(v9), (int)(uintptr_t)(a3), 1);
-  v4 = (void **)v9[0];
-  if ( v9[0] != v9 )
-  {
-    v8 = *((uint32_t *)v9[0] + 2);
-    while ( 1 )
-    {
-      v5 = (void **)*v4;
-      opDelete(v4);
-      if ( v5 == v9 )
-        break;
-      v4 = v5;
-    }
-    v3 = a3;
-    if ( v8 != 0 )
-    {
-      v6 = (int *)(*(int (**)(uint32_t))(*(uint32_t *)v8 + 16))((uint32_t)(uintptr_t)(v8));
-      if ( v6 != nullptr )
-      {
-        if ( v6 == (int *)(&dword_20D75F0) )
-        {
-LABEL_12:
-          switch ( a2 )
-          {
-            case 0:
-              sub_9B4EB0(v8);
-              break;
-            case 1:
-              sub_9B49D0(v8);
-              break;
-            case 2:
-              sub_9B47F0(v8);
-              break;
-            case 3:
-              sub_9BA270(v8);
-              break;
-            case 4:
-              sub_9B4550(v8);
-              break;
-            default:
-              return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 5, v3));
-          }
-        }
-        else
-        {
-          while ( 1 )
-          {
-            v6 = (int *)v6[1];
-            if ( v6 == nullptr )
-              break;
-            if ( v6 == (int *)(&dword_20D75F0) )
-              goto LABEL_12;
-          }
-        }
-      }
-    }
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 5, v3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_8575e0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

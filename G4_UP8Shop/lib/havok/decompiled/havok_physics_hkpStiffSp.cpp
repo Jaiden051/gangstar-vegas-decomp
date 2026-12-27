@@ -2,6 +2,13 @@
 #include "havok_physics_hkpStiffSp.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1715fd0(void);
+extern "C" void g4r_1716040(void);
+extern "C" void g4r_1716080(void);
+extern "C" void g4r_1773e40(void);
+extern "C" void g4r_1773f40(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_17160e0(void);
 extern "C" void g4r_1773ed0(void);
 extern "C" void g4r_1774660(void);
@@ -52,13 +59,7 @@ int64_t hkpStiffSpringConstraintData::getRuntimeInfo(int a1, char a2, uint64_t *
 // ----------------------------------------------------------------------------
 hkpStiffSpringConstraintData::Self * hkpStiffSpringConstraintData::isValid(hkpStiffSpringConstraintData::Self *self, int a2)
 {
-  hkpStiffSpringConstraintData::Self *result;
-  float v3; // xmm0_4
-
-  result = self;
-  v3 = *(float *)(a2 + 84);
-  *(uint8_t *)self = v3 > 0.0 && *(float *)(a2 + 88) >= v3;
-  return result;
+  return (hkpStiffSpringConstraintData::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1715fd0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -85,7 +86,7 @@ void hkpStiffSpringConstraintData::Destroy(hkpStiffSpringConstraintData::Self *s
 // ----------------------------------------------------------------------------
 int hkpStiffSpringConstraintData::getConstraintInfo(int a1, int a2)
 {
-  return (int)(uintptr_t)(hkpConstraintData::getConstraintInfoUtil(a1 + 16, 76, a2));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1716040)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -94,15 +95,7 @@ int hkpStiffSpringConstraintData::getConstraintInfo(int a1, int a2)
 // ----------------------------------------------------------------------------
 void hkpStiffSpringConstraintData::Destroy_ea1716080(hkpStiffSpringConstraintData::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 96;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1716080)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -175,19 +168,7 @@ int hkpStiffSpringChainData::getType()
 // ----------------------------------------------------------------------------
 uint32_t * hkpStiffSpringChainData::getConstraintInfo(int a1, uint32_t *a2)
 {
-  int v3;
-
-  a2[4] = a1 + 16;
-  a2[5] = 16;
-  a2[2] = 0;
-  a2[3] = 0;
-  a2[1] = 16;
-  *a2 = 0;
-  v3 = *(uint32_t *)(a1 + 36);
-  a2[2] = v3;
-  a2[3] = v3;
-  a2[1] = ((60 * v3 + 4 * (5 * v3 + 5) + 47) & 0xFFFFFFF0) + 16;
-  return a2;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1773e40)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -226,15 +207,7 @@ void hkpStiffSpringChainData::Destroy(hkpStiffSpringChainData::Self *self)
 // ----------------------------------------------------------------------------
 void hkpStiffSpringChainData::Destroy_ea1773f40(hkpStiffSpringChainData::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpStiffSpringChainData::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 64;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1773f40)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameStatCounters.h"
+extern "C" void g4r_8316b0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameStatCounters::CreateInstance  (binary VA: 0x0)
@@ -136,21 +137,7 @@ int sub_825670(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_8316B0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  int v4;
-  grapher::ActorVariable::Self *v5;
-  int v6;
-  int v7;
-  int v9;
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-  v4 = (int)(uintptr_t)(sub_837200(a1, Variable, a3));
-  v5 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  v9 = (int)(uintptr_t)(sub_837200(a1, v5, a3));
-  v7 = sub_8F0680(v6);
-  if ( v7 != 0 )
-    sub_8F3C20(v7, v4, v9);
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_8316b0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

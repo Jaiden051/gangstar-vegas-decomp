@@ -2,6 +2,10 @@
 #include "havok_physics_hkpTypedBr.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1ada640(void);
+extern "C" void g4r_1ada710(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1ada580(void);
 extern "C" void g4r_1ada670(void);
 
@@ -36,8 +40,7 @@ void hkpTypedBroadPhaseDispatcher::Construct(hkpTypedBroadPhaseDispatcher::Self 
 // ----------------------------------------------------------------------------
 void hkpTypedBroadPhaseDispatcher::Destroy(hkpTypedBroadPhaseDispatcher::Self *self)
 {
-  *((uint32_t *)self + 66) = ((uint32_t)(uintptr_t)&off_209F128);
-  *((uint32_t *)self + 64) = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1ada640)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -55,25 +58,7 @@ int hkpTypedBroadPhaseDispatcher::addPairs(int a1, uint32_t *a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 int hkpTypedBroadPhaseDispatcher::removePairs(int a1, uint32_t *a2, int a3)
 {
-  int v3;
-  int v5;
-  int result;
-  uint32_t *v7;
-
-  v3 = a3 - 1;
-  if ( a3 - 1 >= 0 )
-  {
-    do
-    {
-      --v3;
-      v5 = *(uint32_t *)(a1 + 4 * (*(const int8_t *)(a2[1] + 4) + 8 * *(const int8_t *)(*a2 + 4)));
-      v7 = a2;
-      a2 += 2;
-      result = G4_VCALL<int>(v5, 12, v7);
-    }
-    while ( v3 != -1 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1ada710)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

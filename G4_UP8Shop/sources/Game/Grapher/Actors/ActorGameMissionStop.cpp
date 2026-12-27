@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameMissionStop.h"
+extern "C" void g4r_c3d040(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameMissionStop::CreateInstance  (binary VA: 0x0)
@@ -242,93 +243,7 @@ int sub_C2EEE0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_C3D040(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
 {
-  grapher::ActorContext::Self *a1 = nullptr;
-  grapher::ActorVariable::Self *v4;
-  grapher::ActorVariable::Self *v5;
-  g4_cxa_guard_t *v6;
-  int *v7;
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorVariable::Self *v10;
-  grapher::ActorVariable::Self *v11;
-  grapher::ActorContext::Self *v12;
-  int *v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  void *v18;
-  void *v19;
-  void *v20;
-  void *v21;
-  int v22;
-  int v23;
-  char v24;
-  grapher::ActorContext::Self *v25;
-  int v26;
-  int v27;
-  g4_cxa_guard_t *v28;
-  g4_cxa_guard_t *v29;
-  g4_cxa_guard_t *v30;
-  g4_cxa_guard_t *v31;
-  g4_cxa_guard_t *v32;
-  g4_cxa_guard_t *v33;
-  g4_cxa_guard_t *v34;
-  g4_cxa_guard_t *v35;
-  g4_cxa_guard_t *v36;
-  int v37;
-  int v38;
-  int v39;
-  int v40;
-  int v41;
-  int v42;
-  int v43;
-  int v44;
-  int v45;
-  int v46;
-  int v47;
-  grapher::ActorContext::Self *v48;
-  grapher::ActorContext::Self *v49;
-
-  if ( a3 != 0 )
-  {
-    if ( a3 == 1 )
-    {
-      Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a2, 4);
-      v25 = sub_837200((int)(uintptr_t)(a2), Variable, a4, v14, (int)(uintptr_t)(v18), v22, (int)(uintptr_t)(v28), (int)(uintptr_t)(v33), v37, v41, v45, a1);
-      v10 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a2, 2);
-      v31 = (g4_cxa_guard_t *)sub_837200((int)(uintptr_t)(a2), v10, a4, v16, (int)(uintptr_t)(v20), (int)(uintptr_t)(v25), (int)(uintptr_t)(v30), (int)(uintptr_t)(v35), v39, v43, v46, v48);
-      v11 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a2, 3);
-      v12 = sub_837200((int)(uintptr_t)(a2), v11, a4, v17, (int)(uintptr_t)(v21), v26, (int)(uintptr_t)(v31), (int)(uintptr_t)(v36), v40, v44, v47, v49);
-      if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
-      {
-        sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3C30);
-        __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
-      }
-      v13 = nullptr;
-      if ( byte_20D3C44 == 0 )
-        v13 = (int *)(&dword_20D3C40);
-      sub_631340(v13, (int)(uintptr_t)(v12), (int)(uintptr_t)(v32), v27);
-    }
-  }
-  else
-  {
-    v4 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a2, 6);
-    v23 = (uint8_t)sub_837730((int)(uintptr_t)(a2), v4, a4, v14, (int)(uintptr_t)(v18), v22, (int)(uintptr_t)(v28), (int)(uintptr_t)(v33), v37, v41);
-    v5 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a2, 5);
-    v6 = (g4_cxa_guard_t *)sub_837200((int)(uintptr_t)(a2), v5, a4, v15, (int)(uintptr_t)(v19), v23, (int)(uintptr_t)(v29), (int)(uintptr_t)(v34), v38, v42, v45, a1);
-    if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
-    {
-      sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3C30);
-      __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
-    }
-    v7 = nullptr;
-    if ( byte_20D3C44 == 0 )
-      v7 = (int *)(&dword_20D3C40);
-    sub_63C6B0((int)(uintptr_t)(v7), 1, v6, v24);
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a2, 2, a4));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c3d040)((uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 

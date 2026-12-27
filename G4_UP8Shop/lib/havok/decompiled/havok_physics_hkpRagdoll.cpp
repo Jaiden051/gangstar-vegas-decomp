@@ -2,6 +2,25 @@
 #include "havok_physics_hkpRagdoll.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1714690(void);
+extern "C" void g4r_1714790(void);
+extern "C" void g4r_1715530(void);
+extern "C" void g4r_1715580(void);
+extern "C" void g4r_1726420(void);
+extern "C" void g4r_1726490(void);
+extern "C" void g4r_17264d0(void);
+extern "C" void g4r_1726690(void);
+extern "C" void g4r_17266f0(void);
+extern "C" void g4r_1727920(void);
+extern "C" void g4r_1727970(void);
+extern "C" void g4r_17279d0(void);
+extern "C" void g4r_1727a10(void);
+extern "C" void g4r_1727a50(void);
+extern "C" void g4r_1727b40(void);
+extern "C" void g4r_1727b90(void);
+extern "C" void g4r_1727be0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_17146d0(void);
 extern "C" void g4r_17147f0(void);
 extern "C" void g4r_1714e40(void);
@@ -82,7 +101,7 @@ void hkpRagdollLimitsData::Destroy(hkpRagdollLimitsData::Self *self)
 // ----------------------------------------------------------------------------
 int hkpRagdollLimitsData::getConstraintInfo(int a1, int a2)
 {
-  return (int)(uintptr_t)(hkpConstraintData::getConstraintInfoUtil(a1 + 16, 208, a2));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1714690)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -100,15 +119,7 @@ hkpRagdollLimitsData::Self * hkpRagdollLimitsData::isValid(hkpRagdollLimitsData:
 // ----------------------------------------------------------------------------
 void hkpRagdollLimitsData::Destroy_ea1714790(hkpRagdollLimitsData::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 224;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1714790)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -153,19 +164,7 @@ void hkpRagdollLimitsData::Construct(hkpRagdollLimitsData::Self *self)
 // ----------------------------------------------------------------------------
 hkMatrix3f::Self * hkpRagdollLimitsData::getConstraintFrameA(hkpRagdollLimitsData::Self *self, hkMatrix3f::Self *a2)
 {
-  *(uint32_t *)a2 = *((uint32_t *)self + 8);
-  *((uint32_t *)a2 + 1) = *((uint32_t *)self + 9);
-  *((uint32_t *)a2 + 2) = *((uint32_t *)self + 10);
-  *((uint32_t *)a2 + 3) = *((uint32_t *)self + 11);
-  *((uint32_t *)a2 + 4) = *((uint32_t *)self + 12);
-  *((uint32_t *)a2 + 5) = *((uint32_t *)self + 13);
-  *((uint32_t *)a2 + 6) = *((uint32_t *)self + 14);
-  *((uint32_t *)a2 + 7) = *((uint32_t *)self + 15);
-  *((uint32_t *)a2 + 8) = *((uint32_t *)self + 16);
-  *((uint32_t *)a2 + 9) = *((uint32_t *)self + 17);
-  *((uint32_t *)a2 + 10) = *((uint32_t *)self + 18);
-  *((uint32_t *)a2 + 11) = *((uint32_t *)self + 19);
-  return a2;
+  return (hkMatrix3f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1715530)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -174,19 +173,7 @@ hkMatrix3f::Self * hkpRagdollLimitsData::getConstraintFrameA(hkpRagdollLimitsDat
 // ----------------------------------------------------------------------------
 hkMatrix3f::Self * hkpRagdollLimitsData::getConstraintFrameB(hkpRagdollLimitsData::Self *self, hkMatrix3f::Self *a2)
 {
-  *(uint32_t *)a2 = *((uint32_t *)self + 20);
-  *((uint32_t *)a2 + 1) = *((uint32_t *)self + 21);
-  *((uint32_t *)a2 + 2) = *((uint32_t *)self + 22);
-  *((uint32_t *)a2 + 3) = *((uint32_t *)self + 23);
-  *((uint32_t *)a2 + 4) = *((uint32_t *)self + 24);
-  *((uint32_t *)a2 + 5) = *((uint32_t *)self + 25);
-  *((uint32_t *)a2 + 6) = *((uint32_t *)self + 26);
-  *((uint32_t *)a2 + 7) = *((uint32_t *)self + 27);
-  *((uint32_t *)a2 + 8) = *((uint32_t *)self + 28);
-  *((uint32_t *)a2 + 9) = *((uint32_t *)self + 29);
-  *((uint32_t *)a2 + 10) = *((uint32_t *)self + 30);
-  *((uint32_t *)a2 + 11) = *((uint32_t *)self + 31);
-  return a2;
+  return (hkMatrix3f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1715580)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -289,23 +276,7 @@ int hkpRagdollConstraintData::getType()
 // ----------------------------------------------------------------------------
 int hkpRagdollConstraintData::setSolvingMethod(int a1, int a2)
 {
-  int result;
-
-  result = a2;
-  if ( a2 != 0 )
-  {
-    if ( a2 == 1 )
-    {
-      *(uint8_t *)(a1 + 162) = 0;
-      *(uint8_t *)(a1 + 370) = 1;
-    }
-  }
-  else
-  {
-    *(uint8_t *)(a1 + 162) = 1;
-    *(uint8_t *)(a1 + 370) = 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1726420)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -325,16 +296,7 @@ hkpRagdollConstraintData::Self * hkpRagdollConstraintData::getInertiaStabilizati
 // ----------------------------------------------------------------------------
 hkpRagdollConstraintData::Self * hkpRagdollConstraintData::setInertiaStabilizationFactor(hkpRagdollConstraintData::Self *self, float a2, float a3)
 {
-  hkpRagdollConstraintData::Self *result;
-  float v4; // xmm0_4
-
-  result = self;
-  v4 = 0.0;
-  if ( a3 >= 0.0 )
-    v4 = fminf(1.0, a3);
-  *(uint32_t *)self = 0;
-  *(float *)(LODWORD(a2) + 380) = v4;
-  return result;
+  return (hkpRagdollConstraintData::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1726490)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2), COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -343,7 +305,7 @@ hkpRagdollConstraintData::Self * hkpRagdollConstraintData::setInertiaStabilizati
 // ----------------------------------------------------------------------------
 uint32_t * hkpRagdollConstraintData::getConstraintInfo(int a1, uint32_t *a2)
 {
-  return hkpConstraintData::getConstraintInfoUtil(a1 + 16, 368, a2);
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_17264d0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -370,15 +332,7 @@ void hkpRagdollConstraintData::Destroy(hkpRagdollConstraintData::Self *self)
 // ----------------------------------------------------------------------------
 void hkpRagdollConstraintData::Destroy_ea1726690(hkpRagdollConstraintData::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpRagdollConstraintData::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 384;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1726690)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -387,17 +341,7 @@ void hkpRagdollConstraintData::Destroy_ea1726690(hkpRagdollConstraintData::Self 
 // ----------------------------------------------------------------------------
 int hkpRagdollConstraintData::Atoms::Construct(int a1, int a2)
 {
-  int result;
-
-  result = a1;
-  *(uint16_t *)(a1 + 164) = -1;
-  *(uint16_t *)(a1 + 166) = -1;
-  if ( a2 != 0 )
-  {
-    *(uint16_t *)(a1 + 164) = 144;
-    *(uint16_t *)(a1 + 166) = 148;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_17266f0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -461,19 +405,7 @@ hkVector4f::Self * hkpRagdollConstraintData::setAsymmetricConeAngle(hkpRagdollCo
 // ----------------------------------------------------------------------------
 hkMatrix3f::Self * hkpRagdollConstraintData::getConstraintFrameA(hkpRagdollConstraintData::Self *self, hkMatrix3f::Self *a2)
 {
-  *(uint32_t *)a2 = *((uint32_t *)self + 8);
-  *((uint32_t *)a2 + 1) = *((uint32_t *)self + 9);
-  *((uint32_t *)a2 + 2) = *((uint32_t *)self + 10);
-  *((uint32_t *)a2 + 3) = *((uint32_t *)self + 11);
-  *((uint32_t *)a2 + 4) = *((uint32_t *)self + 12);
-  *((uint32_t *)a2 + 5) = *((uint32_t *)self + 13);
-  *((uint32_t *)a2 + 6) = *((uint32_t *)self + 14);
-  *((uint32_t *)a2 + 7) = *((uint32_t *)self + 15);
-  *((uint32_t *)a2 + 8) = *((uint32_t *)self + 16);
-  *((uint32_t *)a2 + 9) = *((uint32_t *)self + 17);
-  *((uint32_t *)a2 + 10) = *((uint32_t *)self + 18);
-  *((uint32_t *)a2 + 11) = *((uint32_t *)self + 19);
-  return a2;
+  return (hkMatrix3f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1727920)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -482,19 +414,7 @@ hkMatrix3f::Self * hkpRagdollConstraintData::getConstraintFrameA(hkpRagdollConst
 // ----------------------------------------------------------------------------
 hkMatrix3f::Self * hkpRagdollConstraintData::getConstraintFrameB(hkpRagdollConstraintData::Self *self, hkMatrix3f::Self *a2)
 {
-  *(uint32_t *)a2 = *((uint32_t *)self + 24);
-  *((uint32_t *)a2 + 1) = *((uint32_t *)self + 25);
-  *((uint32_t *)a2 + 2) = *((uint32_t *)self + 26);
-  *((uint32_t *)a2 + 3) = *((uint32_t *)self + 27);
-  *((uint32_t *)a2 + 4) = *((uint32_t *)self + 28);
-  *((uint32_t *)a2 + 5) = *((uint32_t *)self + 29);
-  *((uint32_t *)a2 + 6) = *((uint32_t *)self + 30);
-  *((uint32_t *)a2 + 7) = *((uint32_t *)self + 31);
-  *((uint32_t *)a2 + 8) = *((uint32_t *)self + 32);
-  *((uint32_t *)a2 + 9) = *((uint32_t *)self + 33);
-  *((uint32_t *)a2 + 10) = *((uint32_t *)self + 34);
-  *((uint32_t *)a2 + 11) = *((uint32_t *)self + 35);
-  return a2;
+  return (hkMatrix3f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1727970)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -503,10 +423,7 @@ hkMatrix3f::Self * hkpRagdollConstraintData::getConstraintFrameB(hkpRagdollConst
 // ----------------------------------------------------------------------------
 hkMatrix3f::Self * hkpRagdollConstraintData::setTarget(hkpRagdollConstraintData::Self *self, const hkMatrix3f::Self *a2)
 {
-  return hkMatrix3f::setMul(
-           (hkpRagdollConstraintData::Self *)((char *)self + 192),
-           (hkpRagdollConstraintData::Self *)((char *)self + 96),
-           a2);
+  return (hkMatrix3f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_17279d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -515,10 +432,7 @@ hkMatrix3f::Self * hkpRagdollConstraintData::setTarget(hkpRagdollConstraintData:
 // ----------------------------------------------------------------------------
 hkMatrix3f::Self * hkpRagdollConstraintData::setTargetRelativeOrientationOfBodies(hkpRagdollConstraintData::Self *self, const hkRotationf::Self *a2)
 {
-  return hkMatrix3f::setMul(
-           (hkpRagdollConstraintData::Self *)((char *)self + 192),
-           a2,
-           (hkpRagdollConstraintData::Self *)((char *)self + 32));
+  return (hkMatrix3f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1727a10)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -527,10 +441,7 @@ hkMatrix3f::Self * hkpRagdollConstraintData::setTargetRelativeOrientationOfBodie
 // ----------------------------------------------------------------------------
 hkMatrix3f::Self * hkpRagdollConstraintData::getTarget(hkpRagdollConstraintData::Self *self, hkMatrix3f::Self *a2)
 {
-  return hkMatrix3f::setMulInverseMul(
-           a2,
-           (hkpRagdollConstraintData::Self *)((char *)self + 96),
-           (hkpRagdollConstraintData::Self *)((char *)self + 192));
+  return (hkMatrix3f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1727a50)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -557,7 +468,7 @@ int hkpRagdollConstraintData::setMotor(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int hkpRagdollConstraintData::setTwistMotor(hkpRagdollConstraintData::Self *self, hkpConstraintMotor::Self *a2)
 {
-  return hkpRagdollConstraintData::setMotor((int)(uintptr_t)(self), 0, (int)(uintptr_t)(a2));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1727b40)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -575,7 +486,7 @@ int hkpRagdollConstraintData::getConeMotor(hkpRagdollConstraintData::Self *self)
 // ----------------------------------------------------------------------------
 int hkpRagdollConstraintData::setConeMotor(hkpRagdollConstraintData::Self *self, hkpConstraintMotor::Self *a2)
 {
-  return hkpRagdollConstraintData::setMotor((int)(uintptr_t)(self), 2, (int)(uintptr_t)(a2));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1727b90)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -593,7 +504,7 @@ int hkpRagdollConstraintData::getPlaneMotor(hkpRagdollConstraintData::Self *self
 // ----------------------------------------------------------------------------
 int hkpRagdollConstraintData::setPlaneMotor(hkpRagdollConstraintData::Self *self, hkpConstraintMotor::Self *a2)
 {
-  return hkpRagdollConstraintData::setMotor((int)(uintptr_t)(self), 1, (int)(uintptr_t)(a2));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1727be0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

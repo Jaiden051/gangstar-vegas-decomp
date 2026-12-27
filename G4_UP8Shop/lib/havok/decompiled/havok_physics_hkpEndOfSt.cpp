@@ -2,6 +2,9 @@
 #include "havok_physics_hkpEndOfSt.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1767740(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1767370(void);
 extern "C" void g4r_1767480(void);
 extern "C" void g4r_17675c0(void);
@@ -60,15 +63,7 @@ uint32_t * hkpEndOfStepCallbackUtil::unregisterCollision(uint32_t *a1, int a2, i
 // ----------------------------------------------------------------------------
 hkpEndOfStepCallbackUtil::Collision::Self * hkpEndOfStepCallbackUtil::Collision::opEq(hkpEndOfStepCallbackUtil::Collision::Self *self, const hkpEndOfStepCallbackUtil::Collision::Self *a2, uint32_t *a3)
 {
-  bool v3;
-  hkpEndOfStepCallbackUtil::Collision::Self *result;
-
-  v3 = false;
-  result = self;
-  if ( *a3 == *(uint32_t *)a2 && a3[1] == *((uint32_t *)a2 + 1) )
-    v3 = a3[2] == *((uint32_t *)a2 + 2);
-  *(uint8_t *)self = v3;
-  return result;
+  return (hkpEndOfStepCallbackUtil::Collision::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1767740)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

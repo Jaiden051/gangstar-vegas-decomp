@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpSimpleW.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1aea480(void);
+
 
 
 // recovered bodies (sources/Recovered)
@@ -29,14 +32,7 @@ void hkpSimpleWorldRayCaster::Destroy(hkpSimpleWorldRayCaster::Self *self)
 // ----------------------------------------------------------------------------
 void hkpSimpleWorldRayCaster::Destroy_ea1aea480(hkpSimpleWorldRayCaster::Self *self)
 {
-  uint32_t *address;
-
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_2055238);
-  address = _emutls_get_address(g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-  (*(void (**)(uint32_t, hkpSimpleWorldRayCaster::Self *, int))(**(uint32_t **)(*address + 44) + 12))(
-    *(uint32_t *)(*address + 44),
-    self,
-    64);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1aea480)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

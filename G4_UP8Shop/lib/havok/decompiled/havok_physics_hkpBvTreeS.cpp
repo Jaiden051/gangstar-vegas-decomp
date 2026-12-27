@@ -2,6 +2,14 @@
 #include "havok_physics_hkpBvTreeS.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1692f10(void);
+extern "C" void g4r_169be70(void);
+extern "C" void g4r_169bf70(void);
+extern "C" void g4r_169c070(void);
+extern "C" void g4r_169c480(void);
+extern "C" void g4r_169c5c0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_169c4d0(void);
 extern "C" void g4r_169c900(void);
 extern "C" void g4r_169cb30(void);
@@ -37,15 +45,7 @@ void hkpBvTreeShape::Destroy(hkpBvTreeShape::Self *self)
 // ----------------------------------------------------------------------------
 void hkpBvTreeShape::Destroy_ea1692f10(hkpBvTreeShape::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 20;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1692f10)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -95,7 +95,7 @@ void * hkpBvTreeShape::staticClass()
 // ----------------------------------------------------------------------------
 int hkpBvTreeStreamAgent::getPenetrations(int a1, int a2, int a3, int a4, int a5)
 {
-  return hkpBvTreeAgent::staticGetPenetrations(a2, a3, a4, a5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_169be70)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -104,7 +104,7 @@ int hkpBvTreeStreamAgent::getPenetrations(int a1, int a2, int a3, int a4, int a5
 // ----------------------------------------------------------------------------
 int hkpBvTreeStreamAgent::getClosestPoints(int a1, int a2, int a3, int a4, int a5)
 {
-  return hkpBvTreeAgent::staticGetClosestPoints(a2, a3, a4, a5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_169bf70)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -113,7 +113,7 @@ int hkpBvTreeStreamAgent::getClosestPoints(int a1, int a2, int a3, int a4, int a
 // ----------------------------------------------------------------------------
 int hkpBvTreeStreamAgent::linearCast(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-  return hkpBvTreeAgent::staticLinearCast(a2, a3, a4, a5, a6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_169c070)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -122,8 +122,7 @@ int hkpBvTreeStreamAgent::linearCast(int a1, int a2, int a3, int a4, int a5, int
 // ----------------------------------------------------------------------------
 int hkpBvTreeStreamAgent::cleanup(hkpBvTreeStreamAgent::Self *self, hkpConstraintOwner::Self *a2)
 {
-  hkAgent1nMachine_Destroy((char *)self + 48, *((uint32_t *)self + 3), *((uint32_t *)self + 2), a2);
-  return G4_VCALL<int>(self, 4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_169c480)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -141,7 +140,7 @@ int hkpBvTreeStreamAgent::updateShapeCollectionFilter(uint32_t *a1, int a2, uint
 // ----------------------------------------------------------------------------
 int hkpBvTreeStreamAgent::invalidateTim(int a1, int a2)
 {
-  return hkAgent1nMachine_InvalidateTim(a1 + 48, a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_169c5c0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

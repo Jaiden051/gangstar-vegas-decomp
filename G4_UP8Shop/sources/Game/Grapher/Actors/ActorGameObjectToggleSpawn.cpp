@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameObjectToggleSpawn.h"
+extern "C" void g4r_c39290(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameObjectToggleSpawn::CreateInstance  (binary VA: 0x0)
@@ -131,101 +132,7 @@ int sub_C37250(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_C39290(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
 {
-  grapher::ActorContext::Self *a1 = nullptr;
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorContext::Self *v5;
-  int *v6;
-  char v8;
-  char v9;
-  int *v10;
-  char v11; // bp
-  char obj;
-  int v13;
-  int v14;
-  int v15;
-  void *v16;
-  grapher::ActorContext::Self *v17;
-  grapher::ActorContext::Self *v18;
-  g4_cxa_guard_t *v19;
-  int v20;
-  int v21;
-  int v22;
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a2, 0);
-  v5 = sub_837200((int)(uintptr_t)(a2), Variable, a4, v13, v14, v15, (int)(uintptr_t)(v16), (int)(uintptr_t)(v19), v20, v21, v22, a1);
-  switch ( a3 )
-  {
-    case 1:
-      v18 = v5;
-      sub_7349D0((int)(uintptr_t)(v5), 0);
-      if ( v18 != (grapher::ActorContext::Self *)0x7FFFFFFF )
-        return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a2, 3, a4));
-      if ( byte_20D5C00 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5C00) != 0 )
-      {
-        sub_76C650((int)(uintptr_t)(&dword_20D5C20));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5C00);
-        __cxa_atexit((void (*)(void *))sub_76F420, &dword_20D5C20, &unk_20D1280);
-      }
-      v6 = nullptr;
-      obj = 1;
-      if ( byte_20D5C24 == 0 )
-        v6 = (int *)(&dword_20D5C20);
-      goto LABEL_7;
-    case 2:
-      v17 = v5;
-      sub_734A20((int)(uintptr_t)(v5));
-      if ( v17 != (grapher::ActorContext::Self *)0x7FFFFFFF )
-        return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a2, 3, a4));
-      v8 = byte_20D5C00;
-      if ( byte_20D5C00 == 0 )
-      {
-        if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5C00) != 0 )
-        {
-          sub_76C650((int)(uintptr_t)(&dword_20D5C20));
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5C00);
-          __cxa_atexit((void (*)(void *))sub_76F420, &dword_20D5C20, &unk_20D1280);
-        }
-        v8 = byte_20D5C00;
-      }
-      v9 = byte_20D5C24;
-      v10 = nullptr;
-      if ( byte_20D5C24 == 0 )
-        v10 = (int *)(&dword_20D5C20);
-      v11 = *((uint8_t *)v10 + 93) ^ 1;
-      if ( v8 == 0 )
-      {
-        if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5C00) != 0 )
-        {
-          sub_76C650((int)(uintptr_t)(&dword_20D5C20));
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5C00);
-          __cxa_atexit((void (*)(void *))sub_76F420, &dword_20D5C20, &unk_20D1280);
-        }
-        v9 = byte_20D5C24;
-      }
-      v6 = nullptr;
-      obj = v11;
-      if ( v9 == 0 )
-        v6 = (int *)(&dword_20D5C20);
-      goto LABEL_7;
-    case 0:
-      sub_7349D0((int)(uintptr_t)(v5), 1);
-      if ( byte_20D5C00 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5C00) != 0 )
-      {
-        sub_76C650((int)(uintptr_t)(&dword_20D5C20));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5C00);
-        __cxa_atexit((void (*)(void *))sub_76F420, &dword_20D5C20, &unk_20D1280);
-      }
-      v6 = nullptr;
-      obj = 0;
-      if ( byte_20D5C24 == 0 )
-        v6 = (int *)(&dword_20D5C20);
-LABEL_7:
-      sub_7368C0((int)(uintptr_t)(v6), obj);
-      break;
-    default:
-      break;
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a2, 3, a4));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c39290)((uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 

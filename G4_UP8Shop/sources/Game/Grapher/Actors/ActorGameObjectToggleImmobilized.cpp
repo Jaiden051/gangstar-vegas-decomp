@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameObjectToggleImmobilized.h"
+extern "C" void g4r_c2bff0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameObjectToggleImmobilized::CreateInstance  (binary VA: 0x0)
@@ -128,81 +129,7 @@ int sub_C36BF0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_C2BFF0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  void **v3;
-  int v4;
-  int v5;
-  void **v6;
-  void **v7;
-  int v8;
-  char v9;
-  void *v10[9];
-
-  v10[0] = v10;
-  v10[1] = v10;
-  sub_8560A0(a1, 0, (int)(uintptr_t)(v10), (int)(uintptr_t)(a3), 0x7FFFFFFF);
-  v3 = (void **)v10[0];
-  if ( v10[0] != v10 )
-  {
-    v9 = a2 == 0;
-    while ( 1 )
-    {
-      v4 = (int)(uintptr_t)(v3[2]);
-      if ( v4 == 0 )
-        goto LABEL_4;
-      if ( *(uint32_t *)(*(uint32_t *)(v4 + 408) - 12) == 0 )
-        goto LABEL_4;
-      v5 = *(uint32_t *)(v4 + 404);
-      if ( v5 == 0 )
-        goto LABEL_4;
-      if ( ((*(int (**)(uint32_t))(*(uint32_t *)v5 + 32))(*(uint32_t *)(v4 + 404)) & 2) == 0 )
-      {
-        if ( *(uint32_t *)(*(uint32_t *)(v4 + 408) - 12) != 0 )
-        {
-          v8 = *(uint32_t *)(v4 + 404);
-          if ( v8 != 0 && (*(uint8_t (**)(uint32_t))(*(uint32_t *)v8 + 36))(*(uint32_t *)(v4 + 404)) != 0 )
-          {
-            if ( a2 == 2 )
-              v9 = *(uint8_t *)(v4 + 998) ^ 1;
-            if ( v9 != 0 )
-              sub_86D610(v4);
-            else
-              sub_86D5E0(v4);
-          }
-        }
-        goto LABEL_4;
-      }
-      if ( a2 == 2 )
-        v9 = *(float *)(v4 + 3220) < 1000000.0;
-      if ( v9 != 0 )
-      {
-        sub_980320(v4, 1232348160);
-LABEL_4:
-        v3 = (void **)*v3;
-        if ( v3 == v10 )
-          break;
-      }
-      else
-      {
-        sub_980340(v4);
-        v3 = (void **)*v3;
-        if ( v3 == v10 )
-          break;
-      }
-    }
-  }
-  grapher::ActorBase::FireEvent(a1, 3, a3);
-  v6 = (void **)v10[0];
-  if ( v10[0] != v10 )
-  {
-    while ( 1 )
-    {
-      v7 = (void **)*v6;
-      opDelete(v6);
-      if ( v7 == v10 )
-        break;
-      v6 = v7;
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c2bff0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

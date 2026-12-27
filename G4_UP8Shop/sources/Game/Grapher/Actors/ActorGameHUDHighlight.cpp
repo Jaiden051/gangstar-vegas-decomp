@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameHUDHighlight.h"
+extern "C" void g4r_c54000(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameHUDHighlight::CreateInstance  (binary VA: 0x0)
@@ -109,41 +110,7 @@ int sub_C42180(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_C54000(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
 {
-  grapher::ActorContext::Self *a1 = nullptr;
-  int *v4;
-  grapher::ActorVariable::Self *Variable;
-  int v7;
-  int v8;
-  int v9;
-  int *v10;
-  g4_cxa_guard_t *v11;
-  int v12;
-  int v13;
-  int v14;
-
-  if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
-  {
-    v10 = (int *)(&dword_20D3C40);
-    sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3C30);
-    __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
-  }
-  v4 = nullptr;
-  if ( byte_20D3C44 == 0 )
-    v4 = (int *)(&dword_20D3C40);
-  if ( (v4[12] & 1) != 0 )
-  {
-    Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a2, 0);
-    sub_837200((int)(uintptr_t)(a2), Variable, a4, v7, v8, v9, (int)(uintptr_t)(v10), (int)(uintptr_t)(v11), v12, v13, v14, a1);
-    if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-    {
-      sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-      __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-    }
-    sub_82B030();
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a2, 1, a4));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c54000)((uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 

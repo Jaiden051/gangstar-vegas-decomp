@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpFlagCdB.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1711ae0(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpFlagCdBodyPairCollector::Destroy  (binary VA: 0x1711ab0)
 // Original: hkpFlagCdBodyPairCollector::~hkpFlagCdBodyPairCollector
@@ -26,14 +29,7 @@ hkpFlagCdBodyPairCollector::Self * hkpFlagCdBodyPairCollector::addCdBodyPair(hkp
 // ----------------------------------------------------------------------------
 void hkpFlagCdBodyPairCollector::Destroy_ea1711ae0(hkpFlagCdBodyPairCollector::Self *self)
 {
-  int address;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2055268);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  (*(void (**)(uint32_t, hkpFlagCdBodyPairCollector::Self *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-    *(uint32_t *)(*(uint32_t *)address + 44),
-    self,
-    8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1711ae0)((uint32_t)(uintptr_t)self);
 }
 
 

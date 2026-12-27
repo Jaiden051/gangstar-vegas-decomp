@@ -2,6 +2,15 @@
 #include "havok_physics_hkpBallAnd.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1725ee0(void);
+extern "C" void g4r_1725f60(void);
+extern "C" void g4r_1725fe0(void);
+extern "C" void g4r_1726040(void);
+extern "C" void g4r_17260a0(void);
+extern "C" void g4r_17260e0(void);
+extern "C" void g4r_1726340(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1726140(void);
 extern "C" void g4r_1726210(void);
 
@@ -48,9 +57,7 @@ long double hkpBallAndSocketConstraintData::getBreachImpulse(hkpBallAndSocketCon
 // ----------------------------------------------------------------------------
 hkpBallAndSocketConstraintData::Self * hkpBallAndSocketConstraintData::setMaximumLinearImpulse(hkpBallAndSocketConstraintData::Self *self, float a2)
 {
-  *((float *)self + 17) = a2;
-  *((uint8_t *)self + 85) = a2 < 3.40282e38f;
-  return self;
+  return (hkpBallAndSocketConstraintData::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1725ee0)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -87,20 +94,7 @@ int hkpBallAndSocketConstraintData::getNotifiedBodyIndex(hkpBallAndSocketConstra
 // ----------------------------------------------------------------------------
 uint32_t * hkpBallAndSocketConstraintData::getRuntimeInfo(int a1, char a2, uint32_t *a3)
 {
-  uint32_t *result;
-
-  result = a3;
-  if ( a2 == 0 && *(float *)(a1 + 88) == 3.40282e38f )
-  {
-    *a3 = 0;
-    a3[1] = 0;
-  }
-  else
-  {
-    *a3 = 24;
-    a3[1] = 3;
-  }
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1725f60)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -135,23 +129,7 @@ int hkpBallAndSocketConstraintData::getType()
 // ----------------------------------------------------------------------------
 int hkpBallAndSocketConstraintData::setSolvingMethod(int a1, int a2)
 {
-  int result;
-
-  result = a2;
-  if ( a2 != 0 )
-  {
-    if ( a2 == 1 )
-    {
-      *(uint8_t *)(a1 + 66) = 0;
-      *(uint8_t *)(a1 + 82) = 1;
-    }
-  }
-  else
-  {
-    *(uint8_t *)(a1 + 66) = 1;
-    *(uint8_t *)(a1 + 82) = 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1725fe0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -171,16 +149,7 @@ hkpBallAndSocketConstraintData::Self * hkpBallAndSocketConstraintData::getInerti
 // ----------------------------------------------------------------------------
 hkpBallAndSocketConstraintData::Self * hkpBallAndSocketConstraintData::setInertiaStabilizationFactor(hkpBallAndSocketConstraintData::Self *self, float a2, float a3)
 {
-  hkpBallAndSocketConstraintData::Self *result;
-  float v4; // xmm0_4
-
-  result = self;
-  v4 = 0.0;
-  if ( a3 >= 0.0 )
-    v4 = fminf(1.0, a3);
-  *(uint32_t *)self = 0;
-  *(float *)(LODWORD(a2) + 92) = v4;
-  return result;
+  return (hkpBallAndSocketConstraintData::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1726040)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2), COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -198,7 +167,7 @@ void hkpBallAndSocketConstraintData::Destroy(hkpBallAndSocketConstraintData::Sel
 // ----------------------------------------------------------------------------
 uint32_t * hkpBallAndSocketConstraintData::getConstraintInfo(int a1, uint32_t *a2)
 {
-  return hkpConstraintData::getConstraintInfoUtil(a1 + 16, 80, a2);
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_17260a0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -207,15 +176,7 @@ uint32_t * hkpBallAndSocketConstraintData::getConstraintInfo(int a1, uint32_t *a
 // ----------------------------------------------------------------------------
 void hkpBallAndSocketConstraintData::Destroy_ea17260e0(hkpBallAndSocketConstraintData::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 96;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_17260e0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -242,15 +203,7 @@ const hkTransformf::Self * hkpBallAndSocketConstraintData::setInWorldSpace(hkpBa
 // ----------------------------------------------------------------------------
 hkpBallAndSocketConstraintData::Self * hkpBallAndSocketConstraintData::setInBodySpace(hkpBallAndSocketConstraintData::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3)
 {
-  *((uint32_t *)self + 8) = *(uint32_t *)a2;
-  *((uint32_t *)self + 9) = *((uint32_t *)a2 + 1);
-  *((uint32_t *)self + 10) = *((uint32_t *)a2 + 2);
-  *((uint32_t *)self + 11) = *((uint32_t *)a2 + 3);
-  *((uint32_t *)self + 12) = *(uint32_t *)a3;
-  *((uint32_t *)self + 13) = *((uint32_t *)a3 + 1);
-  *((uint32_t *)self + 14) = *((uint32_t *)a3 + 2);
-  *((uint32_t *)self + 15) = *((uint32_t *)a3 + 3);
-  return self;
+  return (hkpBallAndSocketConstraintData::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1726340)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

@@ -2,6 +2,13 @@
 #include "havok_physics_hkpReportC.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1777f30(void);
+extern "C" void g4r_1777f70(void);
+extern "C" void g4r_1777fd0(void);
+extern "C" void g4r_1778460(void);
+extern "C" void g4r_1778540(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1777ca0(void);
 extern "C" void g4r_1777d40(void);
 extern "C" void g4r_1778030(void);
@@ -86,15 +93,7 @@ int hkpReportContactMgr::confirmToi(int a1, uint32_t *a2, char a3)
 // ----------------------------------------------------------------------------
 uint32_t * hkpReportContactMgr::processContactImpl(int a1, int a2, int a3, int a4, uint32_t *a5)
 {
-  uint32_t *result;
-  int16_t v6;
-
-  result = (uint32_t *)a1;
-  v6 = *(uint16_t *)(a1 + 24);
-  *(uint16_t *)(a1 + 24) = v6 - 1;
-  if ( v6 == 0 )
-    return (uint32_t *)(uintptr_t)(sub_1777E30(a1, a2, a3, a5));
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1777f30)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -103,15 +102,7 @@ uint32_t * hkpReportContactMgr::processContactImpl(int a1, int a2, int a3, int a
 // ----------------------------------------------------------------------------
 void hkpReportContactMgr::Factory::Destroy_ea1777f70(hkpReportContactMgr::Factory::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 12;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1777f70)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -120,15 +111,7 @@ void hkpReportContactMgr::Factory::Destroy_ea1777f70(hkpReportContactMgr::Factor
 // ----------------------------------------------------------------------------
 void hkpReportContactMgr::Destroy_ea1777fd0(hkpReportContactMgr::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpReportContactMgr::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 28;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1777fd0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -164,18 +147,7 @@ int hkpReportContactMgr::addContactPointImpl(int a1, int a2, int a3, int a4, int
 // ----------------------------------------------------------------------------
 void hkpReportContactMgr::Construct(hkpReportContactMgr::Self *self, hkpWorld::Self *a2, hkpRigidBody::Self *a3, hkpRigidBody::Self *a4)
 {
-  uint16_t v4; // si
-
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 2) = 1;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A08C8);
-  v4 = *((uint16_t *)a3 + 83);
-  if ( *((uint16_t *)a4 + 83) <= v4 )
-    v4 = *((uint16_t *)a4 + 83);
-  *((uint16_t *)self + 12) = v4;
-  *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)(a2);
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(a3);
-  *((uint32_t *)self + 5) = (uint32_t)(uintptr_t)(a4);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1778460)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -193,10 +165,7 @@ hkpReportContactMgr::Self * hkpReportContactMgr::Factory::createContactMgr(int a
 // ----------------------------------------------------------------------------
 hkpReportContactMgr::Factory::Self * hkpReportContactMgr::Factory::Construct(hkpReportContactMgr::Factory::Self *self, hkpWorld::Self *a2)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A0928);
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 2) = (uint32_t)(uintptr_t)(a2);
-  return self;
+  return (hkpReportContactMgr::Factory::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1778540)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 

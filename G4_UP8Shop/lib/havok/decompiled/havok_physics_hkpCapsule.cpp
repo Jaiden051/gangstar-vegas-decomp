@@ -2,6 +2,18 @@
 #include "havok_physics_hkpCapsule.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1697820(void);
+extern "C" void g4r_1697890(void);
+extern "C" void g4r_16978f0(void);
+extern "C" void g4r_16b4bc0(void);
+extern "C" void g4r_16b4c40(void);
+extern "C" void g4r_16b60f0(void);
+extern "C" void g4r_16efaa0(void);
+extern "C" void g4r_16efcd0(void);
+extern "C" void g4r_16f2f40(void);
+extern "C" void g4r_16f2f80(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_16977a0(void);
 extern "C" void g4r_1697950(void);
 extern "C" void g4r_1697bb0(void);
@@ -85,28 +97,7 @@ void * hkpCapsuleShape::getCentre(hkpCapsuleShape::Self *self, hkVector4f::Self 
 // ----------------------------------------------------------------------------
 int hkpCapsuleShape::convertVertexIdsToVertices(int a1, uint16_t *a2, int a3, int a4)
 {
-  uint16_t *v4;
-  int result;
-  int v6;
-  int v7;
-
-  v4 = a2;
-  result = a4;
-  v6 = a1 + 32;
-  if ( a3 > 0 )
-  {
-    do
-    {
-      v7 = *v4++;
-      result += 16;
-      *(uint32_t *)(result - 16) = *(uint32_t *)(v7 + v6);
-      *(uint32_t *)(result - 12) = *(uint32_t *)(v7 + v6 + 4);
-      *(uint32_t *)(result - 8) = *(uint32_t *)(v7 + v6 + 8);
-      *(uint32_t *)(result - 4) = v7 | 0x3F000000;
-    }
-    while ( v4 != &a2[a3] );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1697820)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -128,15 +119,7 @@ hkVector4f::Self * hkpCapsuleShape::getFirstVertex(hkpCapsuleShape::Self *self, 
 // ----------------------------------------------------------------------------
 hkSphere::Self * hkpCapsuleShape::getCollisionSpheres(hkpCapsuleShape::Self *self, hkSphere::Self *a2)
 {
-  *(uint32_t *)a2 = *((uint32_t *)self + 8);
-  *((uint32_t *)a2 + 1) = *((uint32_t *)self + 9);
-  *((uint32_t *)a2 + 2) = *((uint32_t *)self + 10);
-  *((uint32_t *)a2 + 3) = *((uint32_t *)self + 11);
-  *((uint32_t *)a2 + 4) = *((uint32_t *)self + 12);
-  *((uint32_t *)a2 + 5) = *((uint32_t *)self + 13);
-  *((uint32_t *)a2 + 6) = *((uint32_t *)self + 14);
-  *((uint32_t *)a2 + 7) = *((uint32_t *)self + 15);
-  return a2;
+  return (hkSphere::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1697890)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -154,15 +137,7 @@ void hkpCapsuleShape::Destroy(hkpCapsuleShape::Self *self)
 // ----------------------------------------------------------------------------
 void hkpCapsuleShape::Destroy_ea16978f0(hkpCapsuleShape::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 64;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16978f0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -240,25 +215,7 @@ char * hkpCapsuleShape::castRay(char *a1, float *a2, __m128 *a3, int a4)
 // ----------------------------------------------------------------------------
 int hkpCapsuleCapsuleAgent::cleanup(hkpCapsuleCapsuleAgent::Self *self, hkpConstraintOwner::Self *a2)
 {
-  uint16_t *v2;
-  int result;
-
-  v2 = (uint16_t *)self;
-  do
-  {
-    result = v2[6];
-    if ( (uint16_t)result != 0xFFFF )
-      result = (*(int (**)(uint32_t, int, hkpConstraintOwner::Self *, uint32_t))(**((uint32_t **)self + 2) + 28))(
-                 *((uint32_t *)self + 2),
-                 result,
-                 a2,
-                 *((uint32_t *)self + 2));
-    ++v2;
-  }
-  while ( v2 != (uint16_t *)((char *)self + 6) );
-  if ( self != nullptr )
-    return G4_VCALL<int>(self, 4);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16b4bc0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -276,15 +233,7 @@ void hkpCapsuleCapsuleAgent::Destroy(hkpCapsuleCapsuleAgent::Self *self)
 // ----------------------------------------------------------------------------
 void hkpCapsuleCapsuleAgent::Destroy_ea16b4c40(hkpCapsuleCapsuleAgent::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 20;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16b4c40)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -338,7 +287,7 @@ int hkpCapsuleCapsuleAgent::staticGetPenetrations(int *a1, int *a2, int a3, int 
 // ----------------------------------------------------------------------------
 int hkpCapsuleCapsuleAgent::getPenetrations(int a1, int *a2, int *a3, int a4, int a5)
 {
-  return hkpCapsuleCapsuleAgent::staticGetPenetrations(a2, a3, a4, a5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16b60f0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -356,25 +305,7 @@ int hkpCapsuleCapsuleAgent::registerAgent(hkpCapsuleCapsuleAgent::Self *self)
 // ----------------------------------------------------------------------------
 int hkpCapsuleTriangleAgent::cleanup(hkpCapsuleTriangleAgent::Self *self, hkpConstraintOwner::Self *a2)
 {
-  uint16_t *v2;
-  int result;
-
-  v2 = (uint16_t *)self;
-  do
-  {
-    result = v2[6];
-    if ( (uint16_t)result != 0xFFFF )
-      result = (*(int (**)(uint32_t, int, hkpConstraintOwner::Self *, uint32_t))(**((uint32_t **)self + 2) + 28))(
-                 *((uint32_t *)self + 2),
-                 result,
-                 a2,
-                 *((uint32_t *)self + 2));
-    ++v2;
-  }
-  while ( v2 != (uint16_t *)((char *)self + 6) );
-  if ( self != nullptr )
-    return G4_VCALL<int>(self, 4);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16efaa0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -392,15 +323,7 @@ void hkpCapsuleTriangleAgent::Destroy(hkpCapsuleTriangleAgent::Self *self)
 // ----------------------------------------------------------------------------
 void hkpCapsuleTriangleAgent::Destroy_ea16efcd0(hkpCapsuleTriangleAgent::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 40;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16efcd0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -472,13 +395,7 @@ int hkpCapsuleTriangleAgent::staticGetClosestPoints(int *a1, int *a2, float *a3,
 // ----------------------------------------------------------------------------
 int hkpCapsuleTriangleAgent::initAgentFunc(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(hkpCapsuleTriangleAgent::createCapsuleTriangleAgent);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(hkpCapsuleTriangleAgent::staticGetPenetrations);
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(hkpCapsuleTriangleAgent::staticGetClosestPoints);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(((int * (*)(unsigned int, float *, float *, float *, int, int, int, int, int, int, int, unsigned int, int, int, int, int, int, int *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, g4_int128_t, float, int, int, int, int, int, int, int, int, int, int, int, float, float, float, float, unsigned int, unsigned int, unsigned int, unsigned int, g4_int128_t, int32_t, unsigned int, int32_t, int32_t, unsigned int, float *, int, int, int, int, int, int, unsigned int))hkpIterativeLinearCastAgent::staticLinearCast));
-  *(uint8_t *)(a1 + 16) = 0;
-  *(uint8_t *)(a1 + 17) = 0;
-  return a1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_16f2f40)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -487,13 +404,7 @@ int hkpCapsuleTriangleAgent::initAgentFunc(int a1)
 // ----------------------------------------------------------------------------
 int hkpCapsuleTriangleAgent::initAgentFuncInverse(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(hkpCapsuleTriangleAgent::createTriangleCapsuleAgent);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_38b2ef::staticGetPenetrations);
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_38b2ef::staticGetClosestPoints);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_38b2ef::staticLinearCast);
-  *(uint8_t *)(a1 + 16) = 1;
-  *(uint8_t *)(a1 + 17) = 0;
-  return a1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_16f2f80)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

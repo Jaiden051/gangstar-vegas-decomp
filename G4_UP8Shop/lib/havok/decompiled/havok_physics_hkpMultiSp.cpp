@@ -2,6 +2,12 @@
 #include "havok_physics_hkpMultiSp.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_16c2210(void);
+extern "C" void g4r_16c2280(void);
+extern "C" void g4r_16cefd0(void);
+extern "C" void g4r_16db8b0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_16c25d0(void);
 extern "C" void g4r_16c27d0(void);
 extern "C" void g4r_16c2e40(void);
@@ -56,24 +62,7 @@ int hkpMultiSphereShape::getNumCollisionSpheres(hkpMultiSphereShape::Self *self)
 // ----------------------------------------------------------------------------
 hkSphere::Self * hkpMultiSphereShape::getCollisionSpheres(hkpMultiSphereShape::Self *self, hkSphere::Self *a2)
 {
-  hkSphere::Self *result;
-  int v3;
-  hkpMultiSphereShape::Self *v4;
-  hkSphere::Self *i;
-
-  result = a2;
-  v3 = 0;
-  v4 = self;
-  for ( i = a2; (int32_t)(*((uint32_t *)self + 4)) > v3; i = (hkSphere::Self *)((char *)i + 16) )
-  {
-    ++v3;
-    *(uint32_t *)i = *((uint32_t *)v4 + 8);
-    *((uint32_t *)i + 1) = *((uint32_t *)v4 + 9);
-    *((uint32_t *)i + 2) = *((uint32_t *)v4 + 10);
-    *((uint32_t *)i + 3) = *((uint32_t *)v4 + 11);
-    v4 = (hkpMultiSphereShape::Self *)((char *)v4 + 16);
-  }
-  return result;
+  return (hkSphere::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16c2210)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -91,15 +80,7 @@ void hkpMultiSphereShape::Destroy(hkpMultiSphereShape::Self *self)
 // ----------------------------------------------------------------------------
 void hkpMultiSphereShape::Destroy_ea16c2280(hkpMultiSphereShape::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 160;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16c2280)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -327,15 +308,7 @@ void (**hkpMultiSphereShape::Construct(int a1, int a2))(hkpMultiSphereShape::Sel
 // ----------------------------------------------------------------------------
 int hkpMultiSphereAgent::cleanup(hkpMultiSphereAgent::Self *self, hkpConstraintOwner::Self *a2)
 {
-  int i;
-  int v3;
-
-  for ( i = 0; (int32_t)(*((uint32_t *)self + 4)) > i; ++i )
-  {
-    v3 = *(uint32_t *)(*((uint32_t *)self + 3) + 8 * i + 4);
-    G4_VCALL<void>(v3, 36, a2);
-  }
-  return G4_VCALL<int>(self, 4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16cefd0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -479,15 +452,7 @@ void hkpMultiSphereTriangleAgent::Destroy(hkpMultiSphereTriangleAgent::Self *sel
 // ----------------------------------------------------------------------------
 void hkpMultiSphereTriangleAgent::Destroy_ea16db8b0(hkpMultiSphereTriangleAgent::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 44;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16db8b0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

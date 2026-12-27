@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpWorldPo.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_172bb70(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpWorldPostSimulationListener::Destroy  (binary VA: 0x172bae0)
 // Original: hkpWorldPostSimulationListener::~hkpWorldPostSimulationListener
@@ -16,8 +19,7 @@ void hkpWorldPostSimulationListener::Destroy(hkpWorldPostSimulationListener::Sel
 // ----------------------------------------------------------------------------
 void hkpWorldPostSimulationListener::Destroy_ea172bb70(hkpWorldPostSimulationListener::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209E868);
-  opDelete(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_172bb70)((uint32_t)(uintptr_t)self);
 }
 
 

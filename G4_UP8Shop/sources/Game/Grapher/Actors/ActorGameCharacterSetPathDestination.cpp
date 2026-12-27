@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterSetPathDestination.h"
+extern "C" void g4r_c67ba0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterSetPathDestination::CreateInstance  (binary VA: 0x0)
@@ -133,40 +134,7 @@ int sub_C64080(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_C67BA0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int v3;
-  int v4;
-  int *v5;
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorVariable::Self *v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-
-  v3 = sub_857260(a1, 0, (int)(uintptr_t)(a3));
-  v4 = v3;
-  if ( v3 == 0 || (v5 = (int *)G4_VCALL<int>(v3, 16)) == nullptr )
-  {
-LABEL_7:
-    Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-    sub_837730((int)(uintptr_t)(a1), Variable, a3, v9, v10, v11, v12, v13, v14, v15);
-    return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
-  }
-  while ( v5 != (int *)(&dword_20D75F0) )
-  {
-    v5 = (int *)v5[1];
-    if ( v5 == nullptr )
-      goto LABEL_7;
-  }
-  v8 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  if ( (uint8_t)sub_837730((int)(uintptr_t)(a1), v8, a3, v9, v10, v11, v12, v13, v14, v15) != 0 )
-    sub_9B7730(v4);
-  else
-    sub_9B7550(v4);
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c67ba0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

@@ -2,6 +2,14 @@
 #include "havok_physics_hkpPowered.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_18491d0(void);
+extern "C" void g4r_1b03540(void);
+extern "C" void g4r_1b035a0(void);
+extern "C" void g4r_1b036f0(void);
+extern "C" void g4r_1b04c80(void);
+extern "C" void g4r_1b04cb0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1849030(void);
 extern "C" void g4r_1849230(void);
 extern "C" void g4r_1849300(void);
@@ -62,15 +70,7 @@ void hkpPoweredChainMapper::Destroy(hkpPoweredChainMapper::Self *self)
 // ----------------------------------------------------------------------------
 void hkpPoweredChainMapper::Destroy_ea18491d0(hkpPoweredChainMapper::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpPoweredChainMapper::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 44;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18491d0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -179,24 +179,7 @@ int hkpPoweredChainData::getType()
 // ----------------------------------------------------------------------------
 uint32_t * hkpPoweredChainData::getConstraintInfo(int a1, uint32_t *a2)
 {
-  int v3;
-  int v4;
-  int v5;
-
-  a2[4] = a1 + 16;
-  a2[5] = 16;
-  a2[2] = 0;
-  a2[3] = 0;
-  a2[1] = 16;
-  *a2 = 0;
-  v3 = *(uint32_t *)(a1 + 36);
-  v4 = 1296 * v3;
-  v5 = 9 * v3 + 9;
-  v3 *= 6;
-  a2[2] = v3;
-  a2[3] = v3;
-  a2[1] = ((v4 + 4 * v5 + 47) & 0xFFFFFFF0) + 16;
-  return a2;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1b03540)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -205,18 +188,7 @@ uint32_t * hkpPoweredChainData::getConstraintInfo(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int hkpPoweredChainData::getRuntimeInfo(int a1, int a2, uint32_t *a3)
 {
-  int v3;
-  int v4;
-  int v5;
-  int result;
-
-  v3 = *(uint32_t *)(a1 + 36);
-  a3[1] = 6 * v3;
-  v4 = 48 * v3;
-  v5 = v3 + 3;
-  result = 16 * v3;
-  *a3 = result + v4 + (v5 & 0xFFFFFFFC);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1b035a0)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -234,15 +206,7 @@ void hkpPoweredChainData::Destroy(hkpPoweredChainData::Self *self)
 // ----------------------------------------------------------------------------
 void hkpPoweredChainData::Destroy_ea1b036f0(hkpPoweredChainData::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpPoweredChainData::Destroy(self);
-  v1 = *(uint32_t *)(*_emutls_get_address(g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 80;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1b036f0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -287,11 +251,7 @@ int hkpPoweredChainData::addConstraintInfoInBodySpace(hkpPoweredChainData::Self 
 // ----------------------------------------------------------------------------
 uint8_t * hkpPoweredChainData::enableMotor(hkpPoweredChainData::Self *self, hkpConstraintChainInstance::Self *a2, char a3)
 {
-  uint8_t *result;
-
-  result = (uint8_t *)((char *)a2 + 48 * *(uint32_t *)(*((uint32_t *)self + 3) + 36) + *(uint32_t *)(*((uint32_t *)self + 12) + 28));
-  *result &= ~(3 << (((2 * a3)) & 31));
-  return result;
+  return (uint8_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1b04c80)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -300,11 +260,7 @@ uint8_t * hkpPoweredChainData::enableMotor(hkpPoweredChainData::Self *self, hkpC
 // ----------------------------------------------------------------------------
 uint8_t * hkpPoweredChainData::disableMotor(hkpPoweredChainData::Self *self, hkpConstraintChainInstance::Self *a2, char a3)
 {
-  uint8_t *result;
-
-  result = (uint8_t *)((char *)a2 + 48 * *(uint32_t *)(*((uint32_t *)self + 3) + 36) + *(uint32_t *)(*((uint32_t *)self + 12) + 28));
-  *result = (2 << (((2 * a3)) & 31)) | *result & ~(3 << (((2 * a3)) & 31));
-  return result;
+  return (uint8_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1b04cb0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 

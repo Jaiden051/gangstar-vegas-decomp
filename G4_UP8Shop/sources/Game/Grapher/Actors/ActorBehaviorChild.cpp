@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorBehaviorChild.h"
+extern "C" void g4r_855f30(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorBehaviorChild::CreateInstance  (binary VA: 0x0)
@@ -177,45 +178,7 @@ int sub_84EC10(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_855F30(grapher::ActorBase::Self *a1)
 {
-  grapher::ActorVariable::Self *Variable;
-  bool v2;
-  int v4;
-  int v5;
-  grapher::ActorManager::Self *v6;
-  g4_cxa_guard_t *v7;
-  int v8;
-  int v9;
-  int v10;
-  uint32_t v11[4];
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  sub_837C70(v11, (int)(uintptr_t)(a1), Variable, nullptr, v4, v5, (int)(uintptr_t)(v6), (int)(uintptr_t)(v7), v8, v9, v10);
-  v2 = byte_20D6700 == 0;
-  *((uint32_t *)a1 + 13) = 0;
-  if ( v2 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6700) != 0 )
-  {
-    grapher::ActorContext::Construct((grapher::ActorContext::Self *)&unk_20D6720, "default");
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D6700);
-    __cxa_atexit((void (*)(void *))grapher::ActorContext::Destroy, &unk_20D6720, &unk_20D1280);
-    if ( byte_20D5B50 != 0 )
-      goto LABEL_3;
-  }
-  else if ( byte_20D5B50 != 0 )
-  {
-    goto LABEL_3;
-  }
-  if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
-  }
-LABEL_3:
-  grapher::ActorManager::AddIntoUpdateList(
-    (grapher::ActorManager::Self *)&unk_20D5B60,
-    a1,
-    (grapher::ActorContext::Self *)&unk_20D6720);
-  return ((g4_std::string::Destroy(v11)), (int)0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_855f30)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------

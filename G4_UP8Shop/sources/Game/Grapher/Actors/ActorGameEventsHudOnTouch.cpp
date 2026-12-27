@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameEventsHudOnTouch.h"
+extern "C" void g4r_c52d50(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameEventsHudOnTouch::CreateInstance  (binary VA: 0x0)
@@ -272,32 +273,7 @@ LABEL_7:
 // ----------------------------------------------------------------------------
 int sub_C52D50(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
 {
-  grapher::ActorContext::Self *a1 = nullptr;
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorContext::Self *v5;
-  bool v6;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  g4_cxa_guard_t *v12;
-  int v13;
-  int v14;
-  int v15;
-
-  *((uint8_t *)a2 + 56) = 0;
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a2, 1);
-  v5 = sub_837200((int)(uintptr_t)(a2), Variable, a4, v8, v9, v10, v11, (int)(uintptr_t)(v12), v13, v14, v15, a1);
-  v6 = byte_20D5B50 == 0;
-  *((uint32_t *)a2 + 13) = (uint32_t)(uintptr_t)(v5);
-  if ( v6 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
-  }
-  grapher::ActorManager::AddIntoUpdateList((grapher::ActorManager::Self *)&unk_20D5B60, a2, a4);
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a2, 1, a4));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c52d50)((uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 

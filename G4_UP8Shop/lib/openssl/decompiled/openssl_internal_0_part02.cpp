@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_internal_0_part02.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1986a20(void);
+
 
 
 
@@ -1086,9 +1089,9 @@ char asn1_Finish(int a1)
 // Function: asn1_const_Finish  (binary VA: 0x1986a20)
 // Original: asn1_const_Finish
 // ----------------------------------------------------------------------------
-char asn1_const_Finish(int a1)
+int asn1_const_Finish(int a1)
 {
-  return sub_19865A0(a1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1986a20)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

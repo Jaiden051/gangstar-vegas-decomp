@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_crypto_ssl_part05.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1a2d4d0(void);
+
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1a1f140(void);
@@ -20374,27 +20377,9 @@ int X509_TRUST_get_by_id(int a1)
 // Function: X509_check_trust  (binary VA: 0x1a2d4d0)
 // Original: X509_check_trust
 // ----------------------------------------------------------------------------
-char X509_check_trust(int a1, int a2, int a3)
+int X509_check_trust(int a1, int a2, int a3)
 {
-  char result;
-  int v4;
-  char *v5;
-
-  result = 1;
-  if ( a2 != -1 )
-  {
-    v4 = X509_TRUST_get_by_id(a2);
-    if ( v4 == -1 )
-    {
-      return G4_MEM_CALL((uintptr_t)(off_20CF8E0), a2, a1);
-    }
-    else
-    {
-      v5 = X509_TRUST_get0(v4);
-      return (*((int (**)(char *, int, int))v5 + 2))(v5, a1, a3);
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1a2d4d0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

@@ -2,6 +2,11 @@
 #include "havok_physics_hkpPulleyC.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_171b650(void);
+extern "C" void g4r_171b6b0(void);
+extern "C" void g4r_171b6f0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_171b750(void);
 
 // ----------------------------------------------------------------------------
@@ -51,11 +56,7 @@ int64_t hkpPulleyConstraintData::getRuntimeInfo(int a1, char a2, uint64_t *a3)
 // ----------------------------------------------------------------------------
 hkpPulleyConstraintData::Self * hkpPulleyConstraintData::isValid(hkpPulleyConstraintData::Self *self, int a2)
 {
-  hkpPulleyConstraintData::Self *result;
-
-  result = self;
-  *(uint8_t *)self = *(float *)(a2 + 112) > 0.0 && *(float *)(a2 + 116) > 0.0;
-  return result;
+  return (hkpPulleyConstraintData::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_171b650)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -82,7 +83,7 @@ void hkpPulleyConstraintData::Destroy(hkpPulleyConstraintData::Self *self)
 // ----------------------------------------------------------------------------
 int hkpPulleyConstraintData::getConstraintInfo(int a1, int a2)
 {
-  return (int)(uintptr_t)(hkpConstraintData::getConstraintInfoUtil(a1 + 16, 112, a2));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_171b6b0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -91,15 +92,7 @@ int hkpPulleyConstraintData::getConstraintInfo(int a1, int a2)
 // ----------------------------------------------------------------------------
 void hkpPulleyConstraintData::Destroy_ea171b6f0(hkpPulleyConstraintData::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 128;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_171b6f0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

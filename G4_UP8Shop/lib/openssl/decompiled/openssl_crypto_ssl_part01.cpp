@@ -1,6 +1,15 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_crypto_ssl_part01.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_12e7820(void);
+extern "C" void g4r_12edbd0(void);
+extern "C" void g4r_12f7760(void);
+extern "C" void g4r_12fa4e0(void);
+extern "C" void g4r_12fa6d0(void);
+extern "C" void g4r_12fc7e0(void);
+extern "C" void g4r_12fce70(void);
+
 
 
 
@@ -515,50 +524,9 @@ LABEL_35:
 // Function: ssl_cert_type  (binary VA: 0x12e7820)
 // Original: ssl_cert_type
 // ----------------------------------------------------------------------------
-char ssl_cert_type(int a1, int *a2)
+int ssl_cert_type(int a1, int *a2)
 {
-  int *pubkey;
-  int v3;
-  char result;
-  char v5;
-
-  pubkey = a2;
-  if ( a2 == nullptr )
-  {
-    pubkey = (int *)X509_get_pubkey(a1);
-    if ( pubkey == nullptr )
-    {
-      result = -1;
-LABEL_14:
-      v5 = result;
-      EVP_PKEY_free(pubkey);
-      return v5;
-    }
-  }
-  v3 = *pubkey;
-  result = 0;
-  if ( *pubkey != 6 )
-  {
-    result = 2;
-    if ( v3 != 116 )
-    {
-      result = 5;
-      if ( v3 != 408 )
-      {
-        if ( v3 == 850 || v3 == 812 )
-        {
-          result = 6;
-        }
-        else if ( v3 == 851 || (result = -1, v3 == 811) )
-        {
-          result = 7;
-        }
-      }
-    }
-  }
-  if ( a2 == nullptr )
-    goto LABEL_14;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_12e7820)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -4403,32 +4371,9 @@ int ssl3_send_hello_request(uint32_t *a1)
 // Function: ssl3_check_client_hello  (binary VA: 0x12edbd0)
 // Original: ssl3_check_client_hello
 // ----------------------------------------------------------------------------
-char ssl3_check_client_hello(uint32_t *a1)
+int ssl3_check_client_hello(uint32_t *a1)
 {
-  char result;
-  int v2;
-  void *v3;
-  uint32_t v4[4];
-
-  result = (*(int (**)(uint32_t *, int, int, int, uint32_t, uint32_t *))(a1[2] + 48))(a1, 8576, 8577, -1, a1[66], v4);
-  if ( v4[0] != 0 )
-  {
-    *(uint32_t *)(a1[22] + 852) = 1;
-    v2 = a1[22];
-    result = 1;
-    if ( *(uint32_t *)(v2 + 832) == 1 )
-    {
-      v3 = *(void **)(v2 + 840);
-      result = 2;
-      if ( v3 != nullptr )
-      {
-        DH_free(v3);
-        *(uint32_t *)(a1[22] + 840) = 0;
-        return 2;
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_12edbd0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -7677,163 +7622,9 @@ int ssl_load_ciphers()
 // Function: ssl_cipher_get_evp  (binary VA: 0x12f7760)
 // Original: ssl_cipher_get_evp
 // ----------------------------------------------------------------------------
-bool ssl_cipher_get_evp(int a1, uint32_t *a2, uint32_t *a3, uint32_t *a4, uint32_t *a5, uint32_t *a6)
+int ssl_cipher_get_evp(int a1, uint32_t *a2, uint32_t *a3, uint32_t *a4, uint32_t *a5, uint32_t *a6)
 {
-  bool result;
-  int v7;
-  int v8;
-  unsigned int v9;
-  unsigned int v10;
-  unsigned int v11;
-  int v12;
-  int v13;
-  uint32_t *v14;
-  typedef uint32_t *_g4_t_v15;
-  typedef uint32_t _g4_t_v16[6];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v15)) > _g4_s0 ? (12u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v16)) > _g4_s1 ? (20u + sizeof(_g4_t_v16)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 20u);
-
-  result = false;
-  v7 = *(uint32_t *)(a1 + 180);
-  if ( v7 == 0 )
-    return result;
-  if ( a6 != nullptr )
-  {
-    CRYPTO_lock(5, 16, &unk_1B15112, 0);
-    if ( dword_2116F70 != 0 )
-    {
-      CRYPTO_lock(6, 16, &unk_1B15112, 0);
-    }
-    else
-    {
-      CRYPTO_lock(6, 16, &unk_1B15112, 0);
-      CRYPTO_lock(9, 16, &unk_1B15112, 0);
-      if ( dword_2116F70 == 0 )
-      {
-        CRYPTO_mem_ctrl(3);
-        dword_2116F70 = (uint32_t)(uintptr_t)(sk_new(sub_12F6AC0));
-        if ( dword_2116F70 != 0 )
-        {
-          v13 = (int)(uintptr_t)(CRYPTO_malloc(0xCu, (int)(uintptr_t)(&unk_1B15112), 0));
-          if ( v13 != 0 )
-          {
-            v15 = (uint32_t *)v13;
-            v14 = (uint32_t *)COMP_zlib();
-            v15[2] = (uint32_t)(uintptr_t)(v14);
-            if ( v14 != nullptr && *v14 == 0 )
-            {
-              CRYPTO_free(v15);
-            }
-            else
-            {
-              *v15 = 1;
-              v15[1] = v14[1];
-              sk_push(dword_2116F70, v15);
-            }
-          }
-        }
-        CRYPTO_mem_ctrl(2);
-      }
-      CRYPTO_lock(10, 16, &unk_1B15112, 0);
-    }
-    *a6 = 0;
-    v16[0] = *(uint32_t *)(a1 + 176);
-    if ( dword_2116F70 != 0 )
-    {
-      v8 = sk_find(dword_2116F70, v16);
-      if ( v8 < 0 )
-        *a6 = 0;
-      else
-        *a6 = sk_value(dword_2116F70, v8);
-    }
-  }
-  if ( a3 == nullptr || a2 == nullptr )
-    return false;
-  v9 = *(uint32_t *)(v7 + 20);
-  if ( v9 != 32 )
-  {
-    switch ( v9 )
-    {
-      case 1u:
-        v12 = 0;
-        break;
-      case 2u:
-        v12 = 1;
-        break;
-      case 4u:
-        v12 = 2;
-        break;
-      case 8u:
-        v12 = 3;
-        break;
-      case 0x10u:
-        v12 = 4;
-        break;
-      case 0x40u:
-        v12 = 6;
-        break;
-      case 0x80u:
-        v12 = 7;
-        break;
-      case 0x100u:
-        v12 = 8;
-        break;
-      case 0x200u:
-        v12 = 9;
-        break;
-      case 0x400u:
-        v12 = 10;
-        break;
-      case 0x800u:
-        v12 = 11;
-        break;
-      default:
-        *a2 = 0;
-        goto LABEL_18;
-    }
-    *a2 = (&dword_2116F20)[v12];
-    v10 = *(uint32_t *)(v7 + 24) - 1;
-    if ( v10 > 7 )
-      goto LABEL_37;
-    goto LABEL_19;
-  }
-  *a2 = (uint32_t)(uintptr_t)(EVP_enc_null());
-LABEL_18:
-  v10 = *(uint32_t *)(v7 + 24) - 1;
-  if ( v10 > 7 )
-  {
-LABEL_37:
-    *a3 = 0;
-    if ( a4 != nullptr )
-      *a4 = 0;
-    if ( a5 != nullptr )
-      *a5 = 0;
-    goto LABEL_24;
-  }
-LABEL_19:
-  v11 = dword_1CFAE40[v10];
-  if ( v11 > 4 )
-    goto LABEL_37;
-  *a3 = (&dword_2116F50)[v11];
-  if ( a4 != nullptr )
-    *a4 = dword_20C5870[v11];
-  if ( a5 != nullptr )
-    *a5 = (&dword_2116F60)[v11];
-LABEL_24:
-  result = false;
-  if ( *a2 != 0 && *a3 != 0 )
-  {
-    result = true;
-    if ( a4 != nullptr )
-      return *a4 != 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_12f7760)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -9615,121 +9406,18 @@ int SSL_CTX_sessions(int a1)
 // Function: SSL_CTX_ctrl  (binary VA: 0x12fa4e0)
 // Original: SSL_CTX_ctrl
 // ----------------------------------------------------------------------------
-char SSL_CTX_ctrl(uint32_t *a1, int a2, int a3, int a4)
+int SSL_CTX_ctrl(uint32_t *a1, int a2, int a3, int a4)
 {
-  int v4;
-
-  switch ( a2 )
-  {
-    case 16:
-      a1[47] = a4;
-      LOBYTE(v4) = 1;
-      break;
-    case 20:
-      v4 = lh_num_items(a1[4]);
-      break;
-    case 21:
-      v4 = a1[13];
-      break;
-    case 22:
-      v4 = a1[15];
-      break;
-    case 23:
-      v4 = a1[14];
-      break;
-    case 24:
-      v4 = a1[16];
-      break;
-    case 25:
-      v4 = a1[18];
-      break;
-    case 26:
-      v4 = a1[17];
-      break;
-    case 27:
-      v4 = a1[22];
-      break;
-    case 28:
-      v4 = a1[23];
-      break;
-    case 29:
-      v4 = a1[19];
-      break;
-    case 30:
-      v4 = a1[20];
-      break;
-    case 31:
-      v4 = a1[21];
-      break;
-    case 32:
-      v4 = a3 | a1[41];
-      a1[41] = v4;
-      break;
-    case 33:
-      v4 = a3 | a1[42];
-      a1[42] = v4;
-      break;
-    case 40:
-      v4 = a1[45];
-      break;
-    case 41:
-      v4 = a1[45];
-      a1[45] = a3;
-      break;
-    case 42:
-      v4 = a1[5];
-      a1[5] = a3;
-      break;
-    case 43:
-      v4 = a1[5];
-      break;
-    case 44:
-      v4 = a1[8];
-      a1[8] = a3;
-      break;
-    case 45:
-      v4 = a1[8];
-      break;
-    case 50:
-      v4 = a1[43];
-      break;
-    case 51:
-      v4 = a1[43];
-      a1[43] = a3;
-      break;
-    case 52:
-      LOBYTE(v4) = 0;
-      if ( (unsigned int)(a3 - 512) <= 0x3E00 )
-      {
-        a1[62] = a3;
-        LOBYTE(v4) = 1;
-      }
-      break;
-    case 77:
-      v4 = a1[41] & ~a3;
-      a1[41] = v4;
-      break;
-    case 78:
-      v4 = a1[42] & ~a3;
-      a1[42] = v4;
-      break;
-    default:
-      v4 = G4_VCALL<int>(a1, 68, a2, a3, a4);
-      break;
-  }
-  return v4;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_12fa4e0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
 // Function: SSL_CTX_callback_ctrl  (binary VA: 0x12fa6d0)
 // Original: SSL_CTX_callback_ctrl
 // ----------------------------------------------------------------------------
-char SSL_CTX_callback_ctrl(uint32_t *a1, int a2, int a3)
+int SSL_CTX_callback_ctrl(uint32_t *a1, int a2, int a3)
 {
-  if ( a2 != 15 )
-    return G4_VCALL<int>(a1, 112, a2, a3);
-  a1[46] = a3;
-  return 1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_12fa6d0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -11378,82 +11066,9 @@ int SSL_version(int a1)
 // Function: SSL_ctrl  (binary VA: 0x12fc7e0)
 // Original: SSL_ctrl
 // ----------------------------------------------------------------------------
-char SSL_ctrl(uint32_t *a1, int a2, int a3, int a4)
+int SSL_ctrl(uint32_t *a1, int a2, int a3, int a4)
 {
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-
-  switch ( a2 )
-  {
-    case 16:
-      a1[26] = a4;
-      LOBYTE(v4) = 1;
-      break;
-    case 17:
-      if ( SSL_version((int)(uintptr_t)(a1)) == 65279 || (v6 = SSL_version((int)(uintptr_t)(a1)), LOBYTE(v4) = 0, v6 == 256) )
-      {
-        *(uint32_t *)(a1[23] + 600) = a3;
-        LOBYTE(v4) = a3;
-      }
-      break;
-    case 32:
-      v7 = a1[64] | a3;
-      a1[64] = v7;
-      LOBYTE(v4) = v7;
-      break;
-    case 33:
-      v8 = a1[65] | a3;
-      a1[65] = v8;
-      LOBYTE(v4) = v8;
-      break;
-    case 40:
-      v4 = a1[24];
-      break;
-    case 41:
-      v4 = a1[24];
-      a1[24] = a3;
-      break;
-    case 50:
-      v4 = a1[66];
-      break;
-    case 51:
-      v4 = a1[66];
-      a1[66] = a3;
-      break;
-    case 52:
-      LOBYTE(v4) = 0;
-      if ( (unsigned int)(a3 - 512) <= 0x3E00 )
-      {
-        a1[69] = a3;
-        LOBYTE(v4) = 1;
-      }
-      break;
-    case 76:
-      v9 = a1[22];
-      LOBYTE(v4) = 0;
-      if ( v9 != 0 )
-        v4 = *(uint32_t *)(v9 + 1048);
-      break;
-    case 77:
-      v10 = a1[64] & ~a3;
-      a1[64] = v10;
-      LOBYTE(v4) = v10;
-      break;
-    case 78:
-      v5 = a1[65] & ~a3;
-      a1[65] = v5;
-      LOBYTE(v4) = v5;
-      break;
-    default:
-      LOBYTE(v4) = (*(int (**)(uint32_t *, int, int, int))(a1[2] + 64))(a1, a2, a3, a4);
-      break;
-  }
-  return v4;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_12fc7e0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -11702,70 +11317,9 @@ int SSL_want(int a1)
 // Function: SSL_get_error  (binary VA: 0x12fce70)
 // Original: SSL_get_error
 // ----------------------------------------------------------------------------
-char SSL_get_error(int a1, int a2)
+int SSL_get_error(int a1, int a2)
 {
-  char result;
-  unsigned int v3;
-  int rbio;
-  int v5;
-  int v6;
-  int retry_reason;
-  int v8;
-  int v9;
-
-  result = 0;
-  if ( a2 <= 0 )
-  {
-    v3 = ERR_peek_error();
-    if ( v3 != 0 )
-      return 4 * (HIBYTE(v3) == 2) + 1;
-    if ( a2 != 0 )
-    {
-      if ( SSL_want(a1) != 3 )
-        goto LABEL_19;
-      rbio = SSL_get_rbio(a1);
-      v5 = BIO_test_flags(rbio, 1);
-      result = 2;
-      if ( v5 != 0 )
-        return result;
-      v6 = BIO_test_flags(rbio, 2);
-      result = 3;
-      if ( v6 != 0 )
-        return result;
-      if ( BIO_test_flags(rbio, 4) == 0 )
-      {
-LABEL_19:
-        if ( SSL_want(a1) != 2 )
-          return (SSL_want(a1) != 4) + 4;
-        rbio = SSL_get_wbio(a1);
-        v8 = BIO_test_flags(rbio, 2);
-        result = 3;
-        if ( v8 != 0 )
-          return result;
-        v9 = BIO_test_flags(rbio, 1);
-        result = 2;
-        if ( v9 != 0 )
-          return result;
-        if ( BIO_test_flags(rbio, 4) == 0 )
-          return (SSL_want(a1) != 4) + 4;
-      }
-      retry_reason = BIO_get_retry_reason(rbio);
-      result = 7;
-      if ( retry_reason != 2 )
-        return 3 * (retry_reason == 3) + 5;
-    }
-    else
-    {
-      result = 6;
-      if ( *(uint32_t *)a1 != 2 )
-      {
-        result = 5;
-        if ( (*(uint8_t *)(a1 + 48) & 2) != 0 )
-          return 6 - (*(uint32_t *)(*(uint32_t *)(a1 + 88) + 388) != 0);
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_12fce70)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

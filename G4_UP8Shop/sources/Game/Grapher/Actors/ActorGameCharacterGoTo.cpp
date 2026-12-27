@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterGoTo.h"
+extern "C" void g4r_c5b120(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterGoTo::CreateInstance  (binary VA: 0x0)
@@ -222,14 +223,7 @@ int sub_C5F1A0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_C5B120(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int result;
-
-  if ( *((uint32_t *)a1 + 13) == 0 || (uint8_t)(result = sub_986060(*((uint32_t *)a1 + 13))) == 0 )
-  {
-    G4_VCALL<void>(a1, 28, a3);
-    return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 4, a3));
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c5b120)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

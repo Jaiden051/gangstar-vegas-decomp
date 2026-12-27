@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameGangBattlesRetrieveMember.h"
+extern "C" void g4r_c532e0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameGangBattlesRetrieveMember::CreateInstance  (binary VA: 0x0)
@@ -133,37 +134,7 @@ int sub_C46D30(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_C532E0(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
 {
-  grapher::ActorContext::Self *a1 = nullptr;
-  int *v4;
-  uint32_t *v5;
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorContext::Self *v7;
-  int v8;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int *v14;
-  int v15;
-  int v16;
-  int v17;
-
-  if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
-  {
-    v14 = (int *)(&dword_20D3C40);
-    sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3C30);
-    __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
-  }
-  v4 = nullptr;
-  if ( byte_20D3C44 == 0 )
-    v4 = (int *)(&dword_20D3C40);
-  v5 = (uint32_t *)v4[123];
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a2, 0);
-  v7 = sub_837200((int)(uintptr_t)(a2), Variable, a4, v10, v11, v12, v13, (int)(uintptr_t)(v14), v15, v16, v17, a1);
-  v8 = sub_8EB230(v5, (int)(uintptr_t)(v7));
-  sub_C4DA10(a2, v8, a4);
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a2, 1, a4));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c532e0)((uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 

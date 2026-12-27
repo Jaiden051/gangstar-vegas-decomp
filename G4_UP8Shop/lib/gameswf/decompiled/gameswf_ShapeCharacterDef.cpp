@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_ShapeCharacterDef.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_10e0260(void);
+
 
 
 // recovered bodies (sources/Recovered)
@@ -318,35 +321,7 @@ LABEL_15:
 // ----------------------------------------------------------------------------
 void gameswf::ShapeCharacterDef::display(gameswf::ShapeCharacterDef::Self *self, gameswf::Character::Self *a2)
 {
-  int v2;
-  gameswf::Self *v3;
-  void *v5;
-  int v6;
-
-  v2 = *((uint32_t *)a2 + 14);
-  if ( v2 != 0 )
-  {
-    v3 = *((gameswf::Self **)a2 + 13);
-    if ( *((uint8_t *)v3 + 2) == 0 )
-    {
-      if ( (*(uint16_t *)v3)-- == 1 )
-      {
-        v5 = nullptr;
-        gameswf::free_internal(v3);
-      }
-      *((uint32_t *)a2 + 13) = 0;
-      *((uint32_t *)a2 + 14) = 0;
-      v2 = 0;
-    }
-  }
-  *(float *)&v6 = ((long double (*)(int, void *))*(uint32_t *)(*(uint32_t *)v2 + 140))(v2, v5);
-  gameswf::ShapeCharacterDef::display(
-    self,
-    (int)(uintptr_t)(a2) + 112,
-    (uint32_t *)a2 + 20,
-    v6,
-    (uint32_t *)self + 7,
-    (uint32_t *)self + 11);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_10e0260)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

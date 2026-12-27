@@ -2,6 +2,12 @@
 #include "havok_physics_hkpHingeCo.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_17167c0(void);
+extern "C" void g4r_1716830(void);
+extern "C" void g4r_1716890(void);
+extern "C" void g4r_1716950(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_17168d0(void);
 extern "C" void g4r_17169b0(void);
 extern "C" void g4r_1716ba0(void);
@@ -92,23 +98,7 @@ int hkpHingeConstraintData::getType()
 // ----------------------------------------------------------------------------
 int hkpHingeConstraintData::setSolvingMethod(int a1, int a2)
 {
-  int result;
-
-  result = a2;
-  if ( a2 != 0 )
-  {
-    if ( a2 == 1 )
-    {
-      *(uint8_t *)(a1 + 162) = 0;
-      *(uint8_t *)(a1 + 194) = 1;
-    }
-  }
-  else
-  {
-    *(uint8_t *)(a1 + 162) = 1;
-    *(uint8_t *)(a1 + 194) = 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_17167c0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -128,16 +118,7 @@ hkpHingeConstraintData::Self * hkpHingeConstraintData::getInertiaStabilizationFa
 // ----------------------------------------------------------------------------
 hkpHingeConstraintData::Self * hkpHingeConstraintData::setInertiaStabilizationFactor(hkpHingeConstraintData::Self *self, float a2, float a3)
 {
-  hkpHingeConstraintData::Self *result;
-  float v4; // xmm0_4
-
-  result = self;
-  v4 = 0.0;
-  if ( a3 >= 0.0 )
-    v4 = fminf(1.0, a3);
-  *(uint32_t *)self = 0;
-  *(float *)(LODWORD(a2) + 204) = v4;
-  return result;
+  return (hkpHingeConstraintData::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1716830)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2), COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -155,7 +136,7 @@ void hkpHingeConstraintData::Destroy(hkpHingeConstraintData::Self *self)
 // ----------------------------------------------------------------------------
 int hkpHingeConstraintData::getConstraintInfo(int a1, int a2)
 {
-  return (int)(uintptr_t)(hkpConstraintData::getConstraintInfoUtil(a1 + 16, 192, a2));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1716890)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -173,15 +154,7 @@ hkpHingeConstraintData::Self * hkpHingeConstraintData::isValid(hkpHingeConstrain
 // ----------------------------------------------------------------------------
 void hkpHingeConstraintData::Destroy_ea1716950(hkpHingeConstraintData::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 208;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1716950)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

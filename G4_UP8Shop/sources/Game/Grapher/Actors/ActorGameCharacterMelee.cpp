@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterMelee.h"
+extern "C" void g4r_c67dd0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterMelee::CreateInstance  (binary VA: 0x0)
@@ -109,39 +110,7 @@ int sub_C652F0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_C67DD0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int *v3;
-  grapher::ActorVariable::Self *Variable;
-  char v5;
-  int v7;
-  int v8;
-  int v9;
-  int *v10;
-  g4_cxa_guard_t *v11;
-  g4_cxa_guard_t *v12;
-  int v13;
-  int v14;
-  int v15[4];
-
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v15) + 1, "Subject", (int)(uintptr_t)(v15));
-  if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
-  {
-    v10 = (int *)(&dword_20D4A60);
-    sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-    __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-  }
-  v3 = nullptr;
-  if ( byte_20D4A64 == 0 )
-    v3 = (int *)(&dword_20D4A60);
-  v11 = (g4_cxa_guard_t *)sub_5B44E0((int)(uintptr_t)(v3), (int)(uintptr_t)(v15) + 1, (unsigned int)(uintptr_t)(a3));
-  g4_std::string::Destroy((char *)v15 + 1);
-  if ( v11 != nullptr )
-  {
-    Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-    v5 = sub_837730((int)(uintptr_t)(a1), Variable, a3, v7, v8, v9, (int)(uintptr_t)(v10), (int)(uintptr_t)(v11), v13, v14);
-    sub_9832E0((int)(uintptr_t)(v12), v5);
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c67dd0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

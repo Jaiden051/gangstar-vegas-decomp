@@ -2,6 +2,12 @@
 #include "havok_physics_hkpMapPoin.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_16e9a20(void);
+extern "C" void g4r_16e9a50(void);
+extern "C" void g4r_16e9c80(void);
+extern "C" void g4r_16e9fc0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_16e9840(void);
 
 // ----------------------------------------------------------------------------
@@ -29,10 +35,7 @@ hkpMapPointsToSubShapeContactMgr::Self * hkpMapPointsToSubShapeContactMgr::reser
 // ----------------------------------------------------------------------------
 int hkpMapPointsToSubShapeContactMgr::removeContactPointImpl(hkpMapPointsToSubShapeContactMgr::Self *self, uint16_t a2, hkpConstraintOwner::Self *a3)
 {
-  return (*(int (**)(uint32_t, uint32_t, hkpConstraintOwner::Self *))(**((uint32_t **)self + 3) + 28))(
-           *((uint32_t *)self + 3),
-           a2,
-           a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16e9a20)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -41,12 +44,7 @@ int hkpMapPointsToSubShapeContactMgr::removeContactPointImpl(hkpMapPointsToSubSh
 // ----------------------------------------------------------------------------
 int hkpMapPointsToSubShapeContactMgr::processContactImpl(int a1, int a2, int a3, int a4, int a5)
 {
-  return (*(int (**)(uint32_t, int, int, int, int))(**(uint32_t **)(a1 + 12) + 32))(
-           *(uint32_t *)(a1 + 12),
-           a2,
-           a3,
-           a4,
-           a5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16e9a50)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -163,7 +161,7 @@ LABEL_15:
 // ----------------------------------------------------------------------------
 int hkpMapPointsToSubShapeContactMgr::removeToiImpl(int a1, int a2, int a3)
 {
-  return (*(int (**)(uint32_t, int, int))(**(uint32_t **)(a1 + 12) + 40))(*(uint32_t *)(a1 + 12), a2, a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16e9c80)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -181,15 +179,7 @@ void hkpMapPointsToSubShapeContactMgr::Destroy(hkpMapPointsToSubShapeContactMgr:
 // ----------------------------------------------------------------------------
 void hkpMapPointsToSubShapeContactMgr::Destroy_ea16e9fc0(hkpMapPointsToSubShapeContactMgr::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 20;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16e9fc0)((uint32_t)(uintptr_t)self);
 }
 
 

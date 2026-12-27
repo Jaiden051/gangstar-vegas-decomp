@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameHUDRaceLockControls.h"
+extern "C" void g4r_c4d4d0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameHUDRaceLockControls::CreateInstance  (binary VA: 0x0)
@@ -135,19 +136,7 @@ int * sub_C4D420(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2)
 // ----------------------------------------------------------------------------
 int sub_C4D4D0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int *v3;
-
-  if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-  {
-    sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-    __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-  }
-  v3 = nullptr;
-  if ( byte_20D49A8 == 0 )
-    v3 = (int *)(&dword_20D49A0);
-  *((uint8_t *)v3 + 72) = a2 == 0;
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 2, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c4d4d0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

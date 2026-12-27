@@ -2,6 +2,9 @@
 #include "havok_physics_hkpMotorAc.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_18290d0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1829300(void);
 extern "C" void g4r_1829370(void);
 extern "C" void g4r_18294d0(void);
@@ -27,8 +30,7 @@ void * hkpMotorAction::staticClass()
 // ----------------------------------------------------------------------------
 void hkpMotorAction::Destroy(hkpMotorAction::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A1908);
-  hkpUnaryAction::Destroy(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18290d0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

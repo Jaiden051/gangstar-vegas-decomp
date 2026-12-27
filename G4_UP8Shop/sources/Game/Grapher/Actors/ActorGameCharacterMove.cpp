@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterMove.h"
+extern "C" void g4r_c65850(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterMove::CreateInstance  (binary VA: 0x0)
@@ -119,43 +120,7 @@ int sub_C5FFA0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_C65850(__m128i a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
 {
-  int v4;
-  uint32_t *v5;
-  int *v6;
-  int64_t v8;
-
-  v4 = sub_857260(a2, 0, (int)(uintptr_t)(a4));
-  v5 = (uint32_t *)v4;
-  if ( v4 != 0 )
-  {
-    v6 = (int *)G4_VCALL<int>(v4, 16);
-    if ( v6 != nullptr )
-    {
-      if ( v6 == (int *)(&dword_20D75F0) )
-      {
-LABEL_8:
-        sub_9C5DF0(a1, v5);
-        if ( !sub_985ED0((int)(uintptr_t)(v5)) )
-        {
-          LODWORD(v8) = (uint32_t)(uintptr_t)(v5);
-          HIDWORD(v8) = (uint32_t)(uintptr_t)(v5 + 291);
-          sub_980500(v8);
-        }
-      }
-      else
-      {
-        while ( 1 )
-        {
-          v6 = (int *)v6[1];
-          if ( v6 == nullptr )
-            break;
-          if ( v6 == (int *)(&dword_20D75F0) )
-            goto LABEL_8;
-        }
-      }
-    }
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a2, 1, a4));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c65850)((uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 

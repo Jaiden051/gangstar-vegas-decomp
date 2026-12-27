@@ -2,6 +2,9 @@
 #include "havok_physics_hkpWorldLi.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1ad2540(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1ad2590(void);
 
 // recovered bodies (sources/Recovered)
@@ -31,14 +34,7 @@ long double hkpWorldLinearCaster::addBroadPhaseHandle(hkpWorldLinearCaster::Self
 // ----------------------------------------------------------------------------
 void hkpWorldLinearCaster::Destroy_ea1ad2540(hkpWorldLinearCaster::Self *self)
 {
-  uint32_t *address;
-
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_2055238);
-  address = _emutls_get_address(g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-  (*(void (**)(uint32_t, hkpWorldLinearCaster::Self *, int))(**(uint32_t **)(*address + 44) + 12))(
-    *(uint32_t *)(*address + 44),
-    self,
-    144);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1ad2540)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

@@ -2,6 +2,12 @@
 #include "havok_physics_hkpSphereT.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_16a4a60(void);
+extern "C" void g4r_16a4c70(void);
+extern "C" void g4r_16a6be0(void);
+extern "C" void g4r_16a6c20(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_16a4cd0(void);
 extern "C" void g4r_16a4ed0(void);
 extern "C" void g4r_16a4f50(void);
@@ -19,15 +25,7 @@ extern "C" void g4r_16a6d80(void);
 // ----------------------------------------------------------------------------
 int hkpSphereTriangleAgent::cleanup(hkpSphereTriangleAgent::Self *self, hkpConstraintOwner::Self *a2)
 {
-  int v2;
-
-  v2 = *((uint16_t *)self + 6);
-  if ( (uint16_t)v2 != 0xFFFF )
-    (*(void (**)(uint32_t, int, hkpConstraintOwner::Self *))(**((uint32_t **)self + 2) + 28))(
-      *((uint32_t *)self + 2),
-      v2,
-      a2);
-  return G4_VCALL<int>(self, 4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16a4a60)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -45,15 +43,7 @@ void hkpSphereTriangleAgent::Destroy(hkpSphereTriangleAgent::Self *self)
 // ----------------------------------------------------------------------------
 void hkpSphereTriangleAgent::Destroy_ea16a4c70(hkpSphereTriangleAgent::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 32;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16a4c70)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -125,13 +115,7 @@ int hkpSphereTriangleAgent::staticGetClosestPoints(int *a1, float **a2, int a3, 
 // ----------------------------------------------------------------------------
 int hkpSphereTriangleAgent::initAgentFunc(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(hkpSphereTriangleAgent::createSphereTriangleAgent);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(hkpSphereTriangleAgent::staticGetPenetrations);
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(hkpSphereTriangleAgent::staticGetClosestPoints);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(((int * (*)(unsigned int, float *, float *, float *, int, int, int, int, int, int, int, unsigned int, int, int, int, int, int, int *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, g4_int128_t, float, int, int, int, int, int, int, int, int, int, int, int, float, float, float, float, unsigned int, unsigned int, unsigned int, unsigned int, g4_int128_t, int32_t, unsigned int, int32_t, int32_t, unsigned int, float *, int, int, int, int, int, int, unsigned int))hkpIterativeLinearCastAgent::staticLinearCast));
-  *(uint8_t *)(a1 + 16) = 0;
-  *(uint8_t *)(a1 + 17) = 0;
-  return a1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_16a6be0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -140,13 +124,7 @@ int hkpSphereTriangleAgent::initAgentFunc(int a1)
 // ----------------------------------------------------------------------------
 int hkpSphereTriangleAgent::initAgentFuncInverse(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(hkpSphereTriangleAgent::createTriangleSphereAgent);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_4500b0::staticGetPenetrations);
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_4500b0::staticGetClosestPoints);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_4500b0::staticLinearCast);
-  *(uint8_t *)(a1 + 16) = 1;
-  *(uint8_t *)(a1 + 17) = 0;
-  return a1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_16a6c20)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

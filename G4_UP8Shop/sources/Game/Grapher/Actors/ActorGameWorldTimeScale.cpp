@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameWorldTimeScale.h"
+extern "C" void g4r_835340(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameWorldTimeScale::CreateInstance  (binary VA: 0x0)
@@ -109,13 +110,7 @@ int sub_8201D0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_835340(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  float v5;
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-  v5 = sub_838060(a1, Variable, a3);
-  sub_B9BCD0(dword_20DDDC0, COERCE_FLOAT(LODWORD(v5)));
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_835340)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

@@ -2,6 +2,9 @@
 #include "havok_physics_hkpReorien.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1846f90(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1846b80(void);
 extern "C" void g4r_1846fc0(void);
 extern "C" void g4r_1847030(void);
@@ -32,8 +35,7 @@ int hkpReorientAction::applyAction(int a1, int a2)
 // ----------------------------------------------------------------------------
 void hkpReorientAction::Destroy(hkpReorientAction::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A3B08);
-  hkpUnaryAction::Destroy(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1846f90)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

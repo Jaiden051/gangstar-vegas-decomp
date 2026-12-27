@@ -2,6 +2,10 @@
 #include "havok_physics_hkpGravity.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_18446c0(void);
+extern "C" void g4r_1844a00(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1843e50(void);
 extern "C" void g4r_1843f70(void);
 extern "C" void g4r_18440c0(void);
@@ -101,16 +105,7 @@ int hkpGravityGun::dropObject(hkpGravityGun::Self *self, int a2)
 // ----------------------------------------------------------------------------
 int hkpGravityGun::reset(hkpGravityGun::Self *self)
 {
-  int result;
-
-  result = *((uint32_t *)self + 9);
-  if ( result != 0 )
-  {
-    do
-      result = hkpGravityGun::dropObject(self, 0);
-    while ( *((uint32_t *)self + 9) != 0 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18446c0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -137,12 +132,7 @@ hkpEntity::Self * hkpGravityGun::gravityGunPush(hkpGravityGun::Self *self, const
 // ----------------------------------------------------------------------------
 hkpGravityGun::Self * hkpGravityGun::gravityGunPutDown(hkpGravityGun::Self *self)
 {
-  hkpGravityGun::Self *result;
-
-  result = self;
-  if ( *((uint32_t *)self + 9) != 0 )
-    return (hkpGravityGun::Self *)hkpGravityGun::dropObject(self, 0);
-  return result;
+  return (hkpGravityGun::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1844a00)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

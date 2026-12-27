@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_crypto_ssl_part04.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_19cb4a0(void);
+extern "C" void g4r_19d30b0(void);
+extern "C" void g4r_19d3b40(void);
+extern "C" void g4r_19f6190(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_19de500(void);
@@ -1535,53 +1541,9 @@ int PKCS7_add_attribute(int a1, int a2, int a3, int a4)
 // Function: PKCS7_ctrl  (binary VA: 0x19cb4a0)
 // Original: PKCS7_ctrl
 // ----------------------------------------------------------------------------
-char PKCS7_ctrl(uint32_t *a1, int a2, int a3)
+int PKCS7_ctrl(uint32_t *a1, int a2, int a3)
 {
-  int v3;
-  int v4;
-  int v5;
-
-  v3 = OBJ_obj2nid(a1[4]);
-  if ( a2 == 1 )
-  {
-    if ( v3 != 22 )
-    {
-LABEL_10:
-      ERR_put_error(33, 104, 104, (int)(uintptr_t)(&unk_1B15112), 0);
-      LOBYTE(v3) = 0;
-      return v3;
-    }
-    LOBYTE(v3) = 0;
-    a1[3] = a3;
-    if ( a3 != 0 )
-    {
-      v4 = OBJ_obj2nid(*(uint32_t *)(*(uint32_t *)(a1[5] + 20) + 16));
-      LOBYTE(v3) = a3;
-      if ( v4 == 21 )
-      {
-        ASN1_OCTET_STRING_free(*(uint32_t *)(*(uint32_t *)(a1[5] + 20) + 20));
-        *(uint32_t *)(*(uint32_t *)(a1[5] + 20) + 20) = 0;
-        LOBYTE(v3) = a3;
-      }
-    }
-  }
-  else
-  {
-    if ( a2 != 2 )
-    {
-      ERR_put_error(33, 104, 110, (int)(uintptr_t)(&unk_1B15112), 0);
-      LOBYTE(v3) = 0;
-      return v3;
-    }
-    if ( v3 != 22 )
-      goto LABEL_10;
-    v5 = a1[5];
-    LOBYTE(v3) = 1;
-    if ( v5 != 0 )
-      v3 = *(uint32_t *)(*(uint32_t *)(v5 + 20) + 20) == 0;
-    a1[3] = v3;
-  }
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_19cb4a0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3634,126 +3596,9 @@ LABEL_10:
 // Function: RSA_sign  (binary VA: 0x19d30b0)
 // Original: RSA_sign
 // ----------------------------------------------------------------------------
-char RSA_sign(unsigned int a1, int a2, int a3, int a4, int *a5, int a6)
+int RSA_sign(unsigned int a1, int a2, int a3, int a4, int *a5, int a6)
 {
-  int v6;
-  int (*v7)(unsigned int, int, int, int, int *, int);
-  char result;
-  int v9;
-  uint8_t *v10;
-  uint8_t *v11;
-  int v12;
-  typedef int _g4_t_v13;
-  typedef char _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef uint8_t *_g4_t_v17;
-  typedef uint32_t _g4_t_v18[2];
-  typedef uint32_t _g4_t_v19[2];
-  typedef char **_g4_t_v20;
-  typedef uint32_t _g4_t_v21[7];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v13)) > _g4_s0 ? (4u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v14)) > _g4_s1 ? (4u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v15)) > _g4_s2 ? (8u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v16)) > _g4_s3 ? (12u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v17)) > _g4_s4 ? (20u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v18)) > _g4_s5 ? (24u + sizeof(_g4_t_v18)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v19)) > _g4_s6 ? (32u + sizeof(_g4_t_v19)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v20)) > _g4_s7 ? (40u + sizeof(_g4_t_v20)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v21)) > _g4_s8 ? (48u + sizeof(_g4_t_v21)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 4u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 20u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 24u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 32u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 40u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 48u);
-
-  v6 = a2;
-  if ( (*(uint8_t *)(a6 + 60) & 0x40) != 0 )
-  {
-    v7 = *(int (**)(unsigned int, int, int, int, int *, int))(*(uint32_t *)(a6 + 8) + 44);
-    if ( v7 != nullptr )
-      return v7(a1, a2, a3, a4, a5, a6);
-  }
-  if ( a1 == 114 )
-  {
-    v15 = 36;
-    if ( a3 != 36 )
-    {
-      ERR_put_error(4, 117, 131, (int)(uintptr_t)(&unk_1B15112), 0);
-      return 0;
-    }
-  }
-  else
-  {
-    v18[0] = (uint32_t)(uintptr_t)(&v20);
-    v20 = OBJ_nid2obj(a1);
-    if ( v20 == nullptr )
-    {
-      ERR_put_error(4, 117, 117, (int)(uintptr_t)(&unk_1B15112), 0);
-      return 0;
-    }
-    if ( *(uint32_t *)(*(uint32_t *)v18[0] + 12) == 0 )
-    {
-      ERR_put_error(4, 117, 116, (int)(uintptr_t)(&unk_1B15112), 0);
-      return 0;
-    }
-    v19[1] = 0;
-    *(uint32_t *)(v18[0] + 4) = (uint32_t)(uintptr_t)(v19);
-    v19[0] = 5;
-    v21[2] = a2;
-    v18[1] = (uint32_t)(uintptr_t)(v21);
-    v21[0] = a3;
-    v15 = i2d_X509_SIG(v18, 0);
-    v6 = 0;
-  }
-  v13 = v6;
-  v16 = RSA_size(a6);
-  v9 = v13;
-  if ( v15 >= v16 - 10 )
-  {
-    ERR_put_error(4, 117, 112, (int)(uintptr_t)(&unk_1B15112), 0);
-    return 0;
-  }
-  if ( a1 == 114 )
-  {
-    v11 = nullptr;
-  }
-  else
-  {
-    v10 = CRYPTO_malloc(v16 + 1, (int)(uintptr_t)(&unk_1B15112), 0);
-    v11 = v10;
-    if ( v10 == nullptr )
-    {
-      ERR_put_error(4, 117, 65, (int)(uintptr_t)(&unk_1B15112), 0);
-      return 0;
-    }
-    v17 = v10;
-    i2d_X509_SIG(v18, &v17);
-    v9 = (int)(uintptr_t)(v11);
-  }
-  v12 = RSA_private_encrypt(v15, v9, a4, a6, 1);
-  result = 0;
-  if ( v12 > 0 )
-  {
-    result = 1;
-    *a5 = v12;
-  }
-  if ( a1 != 114 )
-  {
-    v14 = result;
-    OPENSSL_cleanse(v11, v16 + 1);
-    CRYPTO_free(v11);
-    return v14;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_19d30b0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -3876,31 +3721,9 @@ LABEL_15:
 // Function: RSA_X931_hash_id  (binary VA: 0x19d3b40)
 // Original: RSA_X931_hash_id
 // ----------------------------------------------------------------------------
-char RSA_X931_hash_id(int a1)
+int RSA_X931_hash_id(int a1)
 {
-  char result;
-
-  result = 52;
-  if ( a1 != 672 )
-  {
-    if ( a1 <= 672 )
-    {
-      result = 51;
-      if ( a1 == 64 )
-        return result;
-    }
-    else
-    {
-      result = 54;
-      if ( a1 == 673 )
-        return result;
-      result = 53;
-      if ( a1 == 674 )
-        return result;
-    }
-    return -1;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_19d3b40)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -14135,56 +13958,9 @@ bool X509_signature_print(uint32_t *a1, int *a2, int *a3)
 // Function: ASN1_STRING_print  (binary VA: 0x19f6190)
 // Original: ASN1_STRING_print
 // ----------------------------------------------------------------------------
-bool ASN1_STRING_print(uint32_t *a1, int *a2)
+int ASN1_STRING_print(uint32_t *a1, int *a2)
 {
-  bool result;
-  int v3;
-  int v4;
-  int v5;
-  char v6;
-  uint8_t v7[108];
-
-  result = false;
-  if ( a2 != nullptr )
-  {
-    v3 = a2[2];
-    result = true;
-    if ( *a2 > 0 )
-    {
-      v4 = 0;
-      v5 = 0;
-      do
-      {
-        while ( 1 )
-        {
-          v6 = *(uint8_t *)(v3 + v5);
-          if ( v6 == 127 )
-          {
-            v6 = 46;
-          }
-          else if ( v6 != 10 && v6 <= 31 && v6 != 13 )
-          {
-            v6 = 46;
-          }
-          v7[v4++] = v6;
-          if ( v4 > 79 )
-            break;
-          if ( *a2 <= ++v5 )
-            goto LABEL_13;
-        }
-        if ( BIO_write(a1, (int)(uintptr_t)(v7), v4) <= 0 )
-          return false;
-        v4 = 0;
-        ++v5;
-      }
-      while ( *a2 > v5 );
-LABEL_13:
-      result = true;
-      if ( v4 != 0 )
-        return BIO_write(a1, (int)(uintptr_t)(v7), v4) > 0;
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_19f6190)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

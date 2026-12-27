@@ -2,6 +2,9 @@
 #include "havok_physics_hkpWorldOb.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1748720(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1748090(void);
 extern "C" void g4r_1748190(void);
 extern "C" void g4r_17482d0(void);
@@ -108,39 +111,7 @@ hkpWorldObject::Self * hkpWorldObject::removeProperty(hkpWorldObject::Self *self
 // ----------------------------------------------------------------------------
 uint32_t * hkpWorldObject::editProperty(uint32_t *a1, int a2, int a3, int a4)
 {
-  uint32_t *result;
-  int v5;
-  uint32_t *v6;
-  int v7;
-  uint32_t *v8;
-
-  result = a1;
-  v5 = a1[32];
-  if ( v5 > 0 )
-  {
-    v6 = (uint32_t *)a1[31];
-    if ( *v6 == a2 )
-    {
-      v8 = (uint32_t *)a1[31];
-LABEL_8:
-      v8[2] = a3;
-      v8[3] = a4;
-      return (uint32_t *)a3;
-    }
-    else
-    {
-      result = v6 + 4;
-      v7 = 0;
-      while ( ++v7 != v5 )
-      {
-        v8 = result;
-        result += 4;
-        if ( *(result - 4) == a2 )
-          goto LABEL_8;
-      }
-    }
-  }
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1748720)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

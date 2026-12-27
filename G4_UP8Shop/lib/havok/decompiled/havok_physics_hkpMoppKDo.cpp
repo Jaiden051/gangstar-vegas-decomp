@@ -2,6 +2,11 @@
 #include "havok_physics_hkpMoppKDo.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1819c10(void);
+extern "C" void g4r_1819c50(void);
+extern "C" void g4r_1819cb0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1819cf0(void);
 extern "C" void g4r_1819de0(void);
 extern "C" void g4r_181aaf0(void);
@@ -12,13 +17,7 @@ extern "C" void g4r_181aaf0(void);
 // ----------------------------------------------------------------------------
 void hkpMoppKDopGeometriesVirtualMachine::Construct(hkpMoppKDopGeometriesVirtualMachine::Self *self)
 {
-  *((uint32_t *)self + 13) = 0;
-  *((uint32_t *)self + 14) = 0;
-  *((uint32_t *)self + 15) = 0x80000000;
-  *((uint8_t *)self + 176) = 0;
-  *((uint32_t *)self + 45) = -1;
-  *((uint8_t *)self + 184) = 0;
-  *((uint32_t *)self + 47) = 0;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1819c10)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -27,17 +26,7 @@ void hkpMoppKDopGeometriesVirtualMachine::Construct(hkpMoppKDopGeometriesVirtual
 // ----------------------------------------------------------------------------
 void hkpMoppKDopGeometriesVirtualMachine::Destroy(hkpMoppKDopGeometriesVirtualMachine::Self *self)
 {
-  int v1;
-
-  v1 = *((uint32_t *)self + 15);
-  *((uint32_t *)self + 14) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 13),
-      4 * v1);
-  *((uint32_t *)self + 13) = 0;
-  *((uint32_t *)self + 15) = 0x80000000;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1819c50)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -46,18 +35,7 @@ void hkpMoppKDopGeometriesVirtualMachine::Destroy(hkpMoppKDopGeometriesVirtualMa
 // ----------------------------------------------------------------------------
 uint32_t * hkpMoppKDopGeometriesVirtualMachine::pushKDop(uint32_t *a1, char a2, int a3)
 {
-  uint32_t *result;
-  int v4;
-
-  result = a1;
-  v4 = a1[16];
-  *(uint8_t *)(v4 + 109) = a2;
-  if ( a2 != 0 )
-    *(uint32_t *)(v4 + 104) = a3;
-  *(uint8_t *)(v4 + 108) = a1[43];
-  std::memcpy((void *)v4, a1 + 17, 104);
-  a1[16] += 112;
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1819cb0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

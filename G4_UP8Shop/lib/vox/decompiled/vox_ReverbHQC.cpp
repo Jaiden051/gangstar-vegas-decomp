@@ -1763,7 +1763,7 @@ LABEL_91:
 // Function: vox::ReverbHQC::LoadParameterBank  (binary VA: 0xfcc500)
 // Original: vox::ReverbHQC::LoadParameterBank
 // ----------------------------------------------------------------------------
-bool vox::ReverbHQC::LoadParameterBank(void **self, char *a2)
+int vox::ReverbHQC::LoadParameterBank(void **self, char *a2)
 {
   return vox::ReverbHQPresetBank::loadBank(self + 149, a2);
 }

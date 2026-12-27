@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameConditionIsIdle.h"
+extern "C" void g4r_c3f7f0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameConditionIsIdle::CreateInstance  (binary VA: 0x0)
@@ -128,36 +129,7 @@ int sub_C44010(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_C3F7F0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int v3;
-  uint32_t *v4;
-  int *v5;
-  char v7;
-
-  v3 = sub_857260(a1, 0, (int)(uintptr_t)(a3));
-  v4 = (uint32_t *)v3;
-  if ( v3 != 0 )
-  {
-    v5 = (int *)G4_VCALL<int>(v3, 16);
-    if ( v5 != nullptr )
-    {
-      if ( v5 == (int *)(&dword_20D75F0) )
-      {
-LABEL_9:
-        grapher::ActorBase::FireEvent(a1, 1, a3);
-        v7 = sub_9878A0(v4);
-        return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 3 - (v7 != 0), a3));
-      }
-      while ( 1 )
-      {
-        v5 = (int *)v5[1];
-        if ( v5 == nullptr )
-          break;
-        if ( v5 == (int *)(&dword_20D75F0) )
-          goto LABEL_9;
-      }
-    }
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c3f7f0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

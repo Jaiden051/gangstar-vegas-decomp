@@ -2,6 +2,12 @@
 #include "havok_physics_hkpConvexV.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_16b7460(void);
+extern "C" void g4r_16b7610(void);
+extern "C" void g4r_16d2470(void);
+extern "C" void g4r_16d2e30(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_16b7890(void);
 extern "C" void g4r_16b7a10(void);
 extern "C" void g4r_16b7c20(void);
@@ -67,93 +73,7 @@ void * hkpConvexVerticesConnectivity::staticClass()
 // ----------------------------------------------------------------------------
 uint32_t * hkpConvexVerticesConnectivityUtil::createGeometry(hkpConvexVerticesConnectivityUtil::Self *self, const hkpConvexVerticesShape::Self *a2)
 {
-  int address;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  int v6;
-  int v7;
-  int v8;
-  int *v9;
-  int v10;
-  int v11;
-  int v12;
-  uint32_t *v14;
-  int v15;
-  int v16;
-  int v17;
-  unsigned int v18;
-  int v19;
-  int v20;
-  int v21;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v3 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                   *(uint32_t *)(*(uint32_t *)address + 44),
-                   32);
-  v3[1] = -65535;
-  v14 = v3;
-  *v3 = ((uint32_t)(uintptr_t)&off_20586B8);
-  v3[2] = 0;
-  v3[3] = 0;
-  v3[4] = 0x80000000;
-  v3[5] = 0;
-  v3[6] = 0;
-  v3[7] = 0x80000000;
-  hkpConvexVerticesShape::getOriginalVertices(self, (hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *)(v3 + 2));
-  v17 = 0;
-  v20 = 0;
-  v4 = v14;
-  v21 = *((uint32_t *)a2 + 6);
-  if ( v21 > 0 )
-  {
-    v5 = v14;
-    do
-    {
-      v18 = *(uint8_t *)(*((uint32_t *)a2 + 5) + v17);
-      v6 = *((uint32_t *)a2 + 2);
-      v15 = *(uint16_t *)(v6 + 2 * v20);
-      if ( v18 > 2 )
-      {
-        v7 = v5[6];
-        v16 = 2 * *(uint8_t *)(*((uint32_t *)a2 + 5) + v17) - 4;
-        v8 = 0;
-        while ( 1 )
-        {
-          v10 = 2 * v20 + v8 + v6;
-          v11 = *(uint16_t *)(v10 + 4);
-          v12 = *(uint16_t *)(v10 + 2);
-          if ( (v5[7] & 0x3FFFFFFF) == v7 )
-          {
-            v19 = *(uint16_t *)(v10 + 2);
-            hkArrayUtil::reserveMore(
-              (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
-              (hkMemoryAllocator::Self *)(v5 + 5),
-              16,
-              v15);
-            v7 = v5[6];
-            v12 = v19;
-          }
-          v9 = (int *)(v5[5] + 16 * v7);
-          v8 += 2;
-          *v9 = v15;
-          v9[1] = v12;
-          v9[2] = v11;
-          v9[3] = -1;
-          v7 = v5[6] + 1;
-          v5[6] = v7;
-          if ( v8 == v16 )
-            break;
-          v6 = *((uint32_t *)a2 + 2);
-        }
-      }
-      ++v17;
-      v20 += v18;
-    }
-    while ( v17 != v21 );
-    return v5;
-  }
-  return v4;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16b7460)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -162,118 +82,7 @@ uint32_t * hkpConvexVerticesConnectivityUtil::createGeometry(hkpConvexVerticesCo
 // ----------------------------------------------------------------------------
 uint32_t * hkpConvexVerticesConnectivityUtil::createGeometry(hkpConvexVerticesConnectivityUtil::Self *self, const hkpConvexVerticesShape::Self *a2, const hkpConvexVerticesConnectivity::Self *a3)
 {
-  int address;
-  uint32_t *v4;
-  uint32_t *v5;
-  int i;
-  float *v7;
-  float v8; // xmm5_4
-  float v9; // xmm4_4
-  float v10; // xmm2_4
-  float v11; // xmm1_4
-  float v12; // xmm0_4
-  float v13; // xmm6_4
-  uint32_t *v14;
-  int v15;
-  int v16;
-  int v17;
-  int *v18;
-  int v19;
-  int v20;
-  int v21;
-  uint32_t *v23;
-  int v24;
-  int v25;
-  int v26;
-  unsigned int v27;
-  int v28;
-  int v29;
-  int v30;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v4 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                   *(uint32_t *)(*(uint32_t *)address + 44),
-                   32);
-  v4[1] = -65535;
-  v23 = v4;
-  *v4 = ((uint32_t)(uintptr_t)&off_20586B8);
-  v4[2] = 0;
-  v4[3] = 0;
-  v4[4] = 0x80000000;
-  v4[5] = 0;
-  v4[6] = 0;
-  v4[7] = 0x80000000;
-  hkpConvexVerticesShape::getOriginalVertices(self, (hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *)(v4 + 2));
-  v5 = v23;
-  for ( i = 0; (int32_t)v23[3] > i; v7[3] = (float)(v12 + v13) + *((float *)a3 + 15) )
-  {
-    v7 = (float *)(v23[2] + 16 * i++);
-    v8 = v7[1];
-    v9 = v7[2];
-    v10 = (float)((float)(*((float *)a3 + 1) * *v7) + (float)(*((float *)a3 + 5) * v8))
-        + (float)(*((float *)a3 + 9) * v9);
-    v11 = (float)((float)(*((float *)a3 + 2) * *v7) + (float)(*((float *)a3 + 6) * v8))
-        + (float)(*((float *)a3 + 10) * v9);
-    v12 = (float)(*((float *)a3 + 3) * *v7) + (float)(*((float *)a3 + 7) * v8);
-    v13 = *((float *)a3 + 11) * v9;
-    *v7 = (float)((float)((float)(*v7 * *(float *)a3) + (float)(v8 * *((float *)a3 + 4)))
-                + (float)(v9 * *((float *)a3 + 8)))
-        + *((float *)a3 + 12);
-    v7[1] = v10 + *((float *)a3 + 13);
-    v7[2] = v11 + *((float *)a3 + 14);
-  }
-  v26 = 0;
-  v29 = 0;
-  v14 = v23;
-  v30 = *((uint32_t *)a2 + 6);
-  if ( v30 > 0 )
-  {
-    do
-    {
-      v27 = *(uint8_t *)(*((uint32_t *)a2 + 5) + v26);
-      v15 = *((uint32_t *)a2 + 2);
-      v24 = *(uint16_t *)(v15 + 2 * v29);
-      if ( v27 > 2 )
-      {
-        v16 = v14[6];
-        v17 = 0;
-        v25 = 2 * *(uint8_t *)(*((uint32_t *)a2 + 5) + v26) - 4;
-        while ( 1 )
-        {
-          v19 = 2 * v29 + v17 + v15;
-          v20 = *(uint16_t *)(v19 + 4);
-          v21 = *(uint16_t *)(v19 + 2);
-          if ( (v14[7] & 0x3FFFFFFF) == v16 )
-          {
-            v28 = *(uint16_t *)(v19 + 2);
-            hkArrayUtil::reserveMore(
-              (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
-              (hkMemoryAllocator::Self *)(v14 + 5),
-              16,
-              v24);
-            v16 = v14[6];
-            v21 = v28;
-          }
-          v18 = (int *)(v14[5] + 16 * v16);
-          v17 += 2;
-          *v18 = v24;
-          v18[1] = v21;
-          v18[2] = v20;
-          v18[3] = -1;
-          v16 = v14[6] + 1;
-          v14[6] = v16;
-          if ( v17 == v25 )
-            break;
-          v15 = *((uint32_t *)a2 + 2);
-        }
-      }
-      ++v26;
-      v29 += v27;
-    }
-    while ( v26 != v30 );
-    return v14;
-  }
-  return v5;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16b7610)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -363,20 +172,7 @@ int hkpConvexVerticesShape::getNumCollisionSpheres(hkpConvexVerticesShape::Self 
 // ----------------------------------------------------------------------------
 hkVector4f::Self * hkpConvexVerticesShape::getFirstVertex(hkpConvexVerticesShape::Self *self, hkVector4f::Self *a2)
 {
-  int *v3;
-  int v4; // xmm1_4
-  int v5; // xmm2_4
-  int v6; // xmm0_4
-
-  v3 = *((int **)self + 16);
-  v4 = v3[8];
-  v5 = v3[4];
-  v6 = *v3;
-  *((uint32_t *)a2 + 3) = 0;
-  *(uint32_t *)a2 = v6;
-  *((uint32_t *)a2 + 1) = v5;
-  *((uint32_t *)a2 + 2) = v4;
-  return a2;
+  return (hkVector4f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16d2470)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -443,15 +239,7 @@ void hkpConvexVerticesShape::Destroy(hkpConvexVerticesShape::Self *self)
 // ----------------------------------------------------------------------------
 void hkpConvexVerticesShape::Destroy_ea16d2e30(hkpConvexVerticesShape::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpConvexVerticesShape::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 112;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16d2e30)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

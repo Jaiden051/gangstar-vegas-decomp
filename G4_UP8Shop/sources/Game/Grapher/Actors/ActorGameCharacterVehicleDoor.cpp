@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterVehicleDoor.h"
+extern "C" void g4r_83a6d0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterVehicleDoor::CreateInstance  (binary VA: 0x0)
@@ -153,76 +154,7 @@ int sub_83FC20(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_83A6D0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  uint32_t *v3;
-  uint32_t *v4;
-  int *v5;
-  int v6;
-  int *v7;
-  int v9;
-
-  v3 = (uint32_t *)sub_857260(a1, 0, a3);
-  v4 = v3;
-  if ( v3 != nullptr )
-  {
-    v5 = (int *)G4_VCALL<int>(v3, 16);
-    if ( v5 != nullptr )
-    {
-      if ( v5 == (int *)(&dword_20D75F0) )
-        goto LABEL_8;
-      while ( 1 )
-      {
-        v5 = (int *)v5[1];
-        if ( v5 == nullptr )
-          break;
-        if ( v5 == (int *)(&dword_20D75F0) )
-          goto LABEL_8;
-      }
-    }
-  }
-  v4 = nullptr;
-LABEL_8:
-  v6 = sub_857260(a1, 1, a3);
-  if ( v6 != 0 )
-  {
-    v9 = v6;
-    v7 = (int *)G4_VCALL<int>(v6, 16);
-    if ( v7 != nullptr )
-    {
-      if ( v7 == (int *)(&dword_20D68D0) )
-      {
-LABEL_15:
-        if ( v4 != nullptr )
-        {
-          switch ( a2 )
-          {
-            case 1:
-              G4_VCALL<void>(v4, 620, v9, v4[921]);
-              break;
-            case 2:
-              G4_VCALL<void>(v4, 616, v9);
-              break;
-            case 0:
-              G4_VCALL<void>(v4, 612, v9);
-              break;
-            default:
-              break;
-          }
-        }
-      }
-      else
-      {
-        while ( 1 )
-        {
-          v7 = (int *)v7[1];
-          if ( v7 == nullptr )
-            break;
-          if ( v7 == (int *)(&dword_20D68D0) )
-            goto LABEL_15;
-        }
-      }
-    }
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 3, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_83a6d0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

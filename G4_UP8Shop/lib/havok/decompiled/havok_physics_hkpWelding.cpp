@@ -2,6 +2,9 @@
 #include "havok_physics_hkpWelding.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1ad2b60(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1ad28d0(void);
 extern "C" void g4r_1ad2bd0(void);
 
@@ -185,21 +188,7 @@ void hkpWeldingUtility::initWeldingTable(hkpWeldingUtility::Self *self, float x)
 // ----------------------------------------------------------------------------
 int hkpWeldingUtility::calcEdgeAngleBitcode(hkpWeldingUtility::Self *self)
 {
-  int result;
-  float v2; // xmm0_4
-
-  result = 0;
-  while ( 1 )
-  {
-    v2 = (float)((float)result * 0.20943952f) - 3.1415927f;
-    if ( v2 >= *(float *)&self )
-      break;
-    if ( ++result == 31 )
-      return result;
-  }
-  if ( *(float *)&self > 0.0 && v2 != *(float *)&self )
-    --result;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1ad2b60)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

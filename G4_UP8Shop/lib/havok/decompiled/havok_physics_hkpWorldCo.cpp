@@ -2,6 +2,10 @@
 #include "havok_physics_hkpWorldCo.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_175ed10(void);
+extern "C" void g4r_175ef90(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_175e8b0(void);
 extern "C" void g4r_175eab0(void);
 
@@ -65,21 +69,7 @@ unsigned int hkpWorldConstraintUtil::removeAndDeleteModifier(uint32_t *a1, uint3
 // ----------------------------------------------------------------------------
 uint16_t * hkpWorldConstraintUtil::findModifier(int a1, int a2)
 {
-  uint16_t *result;
-  int v3;
-
-  result = *(uint16_t **)(a1 + 16);
-  if ( result == nullptr )
-    return nullptr;
-  v3 = *result;
-  while ( a2 != v3 )
-  {
-    result = *((uint16_t **)result + 5);
-    v3 = *result;
-    if ( (uint16_t)v3 <= 0x1Du )
-      return nullptr;
-  }
-  return result;
+  return (uint16_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_175ed10)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -114,33 +104,7 @@ hkpConstraintOwner::Self * hkpWorldConstraintUtil::addModifier(hkpConstraintOwne
 // ----------------------------------------------------------------------------
 hkpWorldConstraintUtil::Self * hkpWorldConstraintUtil::updateFatherOfMovedAtom(hkpWorldConstraintUtil::Self *self, hkpConstraintInstance::Self *a2, const hkpConstraintAtom::Self *a3, const hkpConstraintAtom::Self *a4)
 {
-  hkpWorldConstraintUtil::Self *result;
-  int v5;
-  int v6;
-
-  result = self;
-  v5 = *((uint32_t *)self + 4);
-  v6 = *((uint32_t *)self + 12);
-  if ( v5 == 0 )
-    goto LABEL_8;
-  if ( (hkpConstraintInstance::Self *)v5 == a2 )
-  {
-    *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(a3);
-LABEL_8:
-    if ( v6 != 0 )
-    {
-      *(uint32_t *)(v6 + 12) = (uint32_t)(uintptr_t)(a3);
-      *(uint16_t *)(v6 + 16) = (uint16_t)(uintptr_t)a4;
-      return (hkpWorldConstraintUtil::Self *)(uint16_t)(uintptr_t)a4;
-    }
-    return result;
-  }
-  while ( *(hkpConstraintInstance::Self **)(v5 + 20) != a2 )
-    v5 = *(uint32_t *)(v5 + 20);
-  result = (hkpWorldConstraintUtil::Self *)(uint16_t)(uintptr_t)a4;
-  *(uint32_t *)(v5 + 20) = (uint32_t)(uintptr_t)(a3);
-  *(uint16_t *)(v5 + 18) = (uint16_t)(uintptr_t)a4;
-  return result;
+  return (hkpWorldConstraintUtil::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_175ef90)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 

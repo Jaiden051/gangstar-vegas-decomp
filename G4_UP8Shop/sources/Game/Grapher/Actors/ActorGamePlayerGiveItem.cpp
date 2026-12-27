@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGamePlayerGiveItem.h"
+extern "C" void g4r_8331c0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGamePlayerGiveItem::CreateInstance  (binary VA: 0x0)
@@ -150,58 +151,7 @@ int sub_823F60(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_8331C0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorVariable::Self *v4;
-  int v5;
-  grapher::ActorVariable::Self *v6;
-  int v7;
-  uint8_t v8; // si
-  int i;
-  int *v10;
-  int *v11;
-  int v13;
-  int v14;
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-  v14 = (int)(uintptr_t)(sub_837200(a1, Variable, a3));
-  v4 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  v5 = (int)(uintptr_t)(sub_837200(a1, v4, a3));
-  v6 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 2);
-  v8 = sub_837730(a1, v6, a3);
-  if ( v5 == 7 )
-  {
-    v13 = sub_8F0680(v7);
-    G4_VCALL<void>(v13, 744, v8);
-  }
-  if ( v8 == 0 && v14 > 0 )
-  {
-    for ( i = 0; i != v14; ++i )
-    {
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_194B4)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
-        && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
-      {
-        sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
-        __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
-      }
-      v10 = nullptr;
-      if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_194C4)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
-        v10 = (int *)(&dword_20D34C0);
-      sub_5B6AA0(v10, v5);
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_194B4)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
-        && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
-      {
-        sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
-        __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
-      }
-      v11 = nullptr;
-      if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_194C4)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
-        v11 = (int *)(&dword_20D34C0);
-      sub_5B6F90(v11, v5);
-    }
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_8331c0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

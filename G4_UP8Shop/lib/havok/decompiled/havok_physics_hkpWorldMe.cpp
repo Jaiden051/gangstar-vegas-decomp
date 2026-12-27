@@ -2,6 +2,9 @@
 #include "havok_physics_hkpWorldMe.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_177d4f0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_177d260(void);
 extern "C" void g4r_177d340(void);
 extern "C" void g4r_177d540(void);
@@ -30,20 +33,7 @@ int hkpWorldMemoryUtil::checkMemoryForIntegration(hkpWorldMemoryUtil::Self *self
 // ----------------------------------------------------------------------------
 uint32_t * hkpWorldMemoryUtil::repeatCollideAndToiHandling(hkpWorldMemoryUtil::Self *self)
 {
-  uint32_t *result;
-  int v2;
-
-  result = *((uint32_t **)self + 2);
-  v2 = result[10];
-  if ( (v2 & 0xFFFFFFFD) == 0 )
-  {
-    (*(void (**)(uint32_t))(*result + 28))(*((uint32_t *)self + 2));
-    result = *((uint32_t **)self + 2);
-    v2 = result[10];
-  }
-  if ( v2 == 3 || v2 == 0 )
-    return (uint32_t *)G4_VCALL<int>(result, 32);
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_177d4f0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

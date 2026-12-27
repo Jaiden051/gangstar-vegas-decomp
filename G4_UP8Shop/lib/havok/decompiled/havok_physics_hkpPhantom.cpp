@@ -2,6 +2,14 @@
 #include "havok_physics_hkpPhantom.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_16b62f0(void);
+extern "C" void g4r_172bc20(void);
+extern "C" void g4r_172dfa0(void);
+extern "C" void g4r_172e190(void);
+extern "C" void g4r_182c8d0(void);
+extern "C" void g4r_182c980(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_16b61a0(void);
 extern "C" void g4r_16b6350(void);
 extern "C" void g4r_16b63f0(void);
@@ -134,15 +142,7 @@ void hkpPhantomAgent::Destroy(hkpPhantomAgent::Self *self)
 // ----------------------------------------------------------------------------
 void hkpPhantomAgent::Destroy_ea16b62f0(hkpPhantomAgent::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 36;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16b62f0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -196,14 +196,7 @@ void hkpPhantomOverlapListener::Destroy(hkpPhantomOverlapListener::Self *self)
 // ----------------------------------------------------------------------------
 void hkpPhantomOverlapListener::Destroy_ea172bc20(hkpPhantomOverlapListener::Self *self)
 {
-  int address;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209E838);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  (*(void (**)(uint32_t, hkpPhantomOverlapListener::Self *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-    *(uint32_t *)(*(uint32_t *)address + 44),
-    self,
-    4);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_172bc20)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -248,26 +241,7 @@ int hkpPhantom::removeNullPhantomListeners(hkpPhantom::Self *self)
 // ----------------------------------------------------------------------------
 int hkpPhantom::firePhantomDeleted(hkpPhantom::Self *self)
 {
-  int result;
-  int v2;
-  int v3;
-
-  result = *((uint32_t *)self + 38);
-  v2 = result - 1;
-  v3 = 4 * (result - 1);
-  if ( result - 1 >= 0 )
-  {
-    do
-    {
-      result = *(uint32_t *)(*((uint32_t *)self + 37) + v3);
-      if ( result != 0 )
-        result = G4_VCALL<int>(result, 20, self);
-      --v2;
-      v3 -= 4;
-    }
-    while ( v2 != -1 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_172dfa0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -285,15 +259,7 @@ void hkpPhantom::Destroy(hkpPhantom::Self *self)
 // ----------------------------------------------------------------------------
 void hkpPhantom::Destroy_ea172e190(hkpPhantom::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpPhantom::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 160;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_172e190)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -456,14 +422,7 @@ void hkpPhantomListener::phantomRemovedCallback()
 // ----------------------------------------------------------------------------
 int hkpPhantomListener::phantomShapeSetCallback(hkpPhantomListener::Self *self, hkpPhantom::Self *a2)
 {
-  int result;
-
-  if ( *((uint32_t *)a2 + 2) != 0 )
-  {
-    G4_VCALL<void>(self, 12, a2);
-    return G4_VCALL<int>(self, 8, a2);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_182c8d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -481,8 +440,7 @@ void hkpPhantomListener::phantomDeletedCallback()
 // ----------------------------------------------------------------------------
 void hkpPhantomListener::Destroy_ea182c980(hkpPhantomListener::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A1C28);
-  opDelete(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_182c980)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

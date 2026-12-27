@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameConditionStolen.h"
+extern "C" void g4r_c543f0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameConditionStolen::CreateInstance  (binary VA: 0x0)
@@ -184,23 +185,7 @@ int sub_C543E0(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self
 // ----------------------------------------------------------------------------
 int sub_C543F0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int result;
-
-  G4_VCALL<void>(a1, 28, a3);
-  if ( a2 == 0 )
-    *((uint8_t *)a1 + 56) = 0;
-  sub_C54180((grapher::ActorContext::Self *)&dword_20B9FF4, a1, a3);
-  if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
-  }
-  grapher::ActorManager::AddIntoUpdateList((grapher::ActorManager::Self *)&unk_20D5B60, a1, a3);
-  result = a2;
-  if ( a2 == 0 )
-    return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c543f0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

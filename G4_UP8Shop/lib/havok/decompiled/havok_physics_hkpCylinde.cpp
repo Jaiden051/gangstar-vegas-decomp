@@ -2,6 +2,10 @@
 #include "havok_physics_hkpCylinde.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1694330(void);
+extern "C" void g4r_16963d0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1693c90(void);
 extern "C" void g4r_1693d30(void);
 extern "C" void g4r_1694390(void);
@@ -84,15 +88,7 @@ void hkpCylinderShape::Destroy(hkpCylinderShape::Self *self)
 // ----------------------------------------------------------------------------
 void hkpCylinderShape::Destroy_ea1694330(hkpCylinderShape::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 96;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1694330)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -198,9 +194,7 @@ LABEL_3:
 // ----------------------------------------------------------------------------
 float * hkpCylinderShape::setNumberOfVirtualSideSegments(hkpCylinderShape::Self *self)
 {
-  hkpCylinderShape::s_virtualTesselationParameter = (float)((float)((int)(uintptr_t)(self) / 8) - 0.1f) / 0.707f;
-  hkpCylinderShape::s_virtualTesselationParameterInv = 1.0 / hkpCylinderShape::s_virtualTesselationParameter;
-  return &hkpCylinderShape::s_virtualTesselationParameterInv;
+  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_16963d0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

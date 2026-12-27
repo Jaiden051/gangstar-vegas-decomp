@@ -2,6 +2,13 @@
 #include "havok_physics_hkpSimpleB.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_173fa50(void);
+extern "C" void g4r_173faf0(void);
+extern "C" void g4r_173fb30(void);
+extern "C" void g4r_173fb60(void);
+extern "C" void g4r_173fbb0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_173fa80(void);
 
 // ----------------------------------------------------------------------------
@@ -53,8 +60,7 @@ hkpSimpleBreakableMaterial::Self * hkpSimpleBreakableMaterial::getShapeKeyMateri
 // ----------------------------------------------------------------------------
 void hkpSimpleBreakableMaterial::Destroy(hkpSimpleBreakableMaterial::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209F208);
-  hkpBreakableMaterial::Destroy(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_173fa50)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -72,11 +78,7 @@ void hkpSimpleBreakableMaterial::Destroy_ea173fa80(hkpSimpleBreakableMaterial::S
 // ----------------------------------------------------------------------------
 void hkpSimpleBreakableMaterial::Construct(hkpSimpleBreakableMaterial::Self *self, float a2)
 {
-  *((float *)self + 2) = a2;
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 3) = 17;
-  *((uint32_t *)self + 4) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209F208);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_173faf0)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -85,13 +87,7 @@ void hkpSimpleBreakableMaterial::Construct(hkpSimpleBreakableMaterial::Self *sel
 // ----------------------------------------------------------------------------
 uint32_t * hkpSimpleBreakableMaterial::Construct(uint32_t *a1, int a2)
 {
-  uint32_t *result;
-
-  result = a1;
-  *a1 = ((uint32_t)(uintptr_t)&off_209F208);
-  if ( a2 != 0 )
-    a1[3] = 17;
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_173fb30)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -100,12 +96,7 @@ uint32_t * hkpSimpleBreakableMaterial::Construct(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 void hkpSimpleBreakableMaterial::Construct(hkpSimpleBreakableMaterial::Self *self, const hkpSimpleBreakableMaterial::Self *a2)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209EDE8);
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 2) = *((uint32_t *)a2 + 2);
-  *((uint32_t *)self + 3) = *((uint32_t *)a2 + 3);
-  *((uint32_t *)self + 4) = *((uint32_t *)a2 + 4);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209F208);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_173fb60)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -114,15 +105,7 @@ void hkpSimpleBreakableMaterial::Construct(hkpSimpleBreakableMaterial::Self *sel
 // ----------------------------------------------------------------------------
 hkpSimpleBreakableMaterial::Self * hkpSimpleBreakableMaterial::duplicate(hkpSimpleBreakableMaterial::Self *self)
 {
-  int address;
-  hkpSimpleBreakableMaterial::Self *v2;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v2 = (hkpSimpleBreakableMaterial::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                                       *(uint32_t *)(*(uint32_t *)address + 44),
-                                       20);
-  hkpSimpleBreakableMaterial::Construct(v2, self);
-  return v2;
+  return (hkpSimpleBreakableMaterial::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_173fbb0)((uint32_t)(uintptr_t)self);
 }
 
 

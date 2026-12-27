@@ -2,6 +2,12 @@
 #include "havok_physics_hkpGroupCo.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_18301a0(void);
+extern "C" void g4r_1830600(void);
+extern "C" void g4r_1830760(void);
+extern "C" void g4r_18307d0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1830230(void);
 extern "C" void g4r_1830300(void);
 
@@ -26,11 +32,7 @@ void * hkpGroupCollisionFilter::staticClass()
 // ----------------------------------------------------------------------------
 void hkpGroupCollisionFilter::Destroy(hkpGroupCollisionFilter::Self *self)
 {
-  *((uint32_t *)self + 5) = (uint32_t)(uintptr_t)(&off_2054D80);
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(&off_2054D98);
-  *((uint32_t *)self + 3) = ((uint32_t)(uintptr_t)&off_2054DB0);
-  *((uint32_t *)self + 2) = (uint32_t)(uintptr_t)(&off_2054DD0);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18301a0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -66,8 +68,7 @@ hkpGroupCollisionFilter::Self * hkpGroupCollisionFilter::isCollisionEnabled(hkpG
 // ----------------------------------------------------------------------------
 hkpGroupCollisionFilter::Self * hkpGroupCollisionFilter::isCollisionEnabled(hkpGroupCollisionFilter::Self *self, const hkpCollidable::Self *a2, const hkpCollidable::Self *a3, int a4)
 {
-  hkpGroupCollisionFilter::isCollisionEnabled(self, (unsigned int)(uintptr_t)(a2), *((uint32_t *)a3 + 7), *(uint32_t *)(a4 + 28));
-  return self;
+  return (hkpGroupCollisionFilter::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1830600)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -91,11 +92,7 @@ hkpGroupCollisionFilter::Self * hkpGroupCollisionFilter::isCollisionEnabled(hkpG
 // ----------------------------------------------------------------------------
 hkpGroupCollisionFilter::Self * hkpGroupCollisionFilter::isCollisionEnabled(hkpGroupCollisionFilter::Self *a1, unsigned int a2, int a3, int a4, int a5)
 {
-  int v5;
-
-  v5 = G4_VCALL<int>(a4, 20, a5);
-  hkpGroupCollisionFilter::isCollisionEnabled(a1, a2, *(uint32_t *)(a3 + 32), v5);
-  return a1;
+  return (hkpGroupCollisionFilter::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1830760)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -104,8 +101,7 @@ hkpGroupCollisionFilter::Self * hkpGroupCollisionFilter::isCollisionEnabled(hkpG
 // ----------------------------------------------------------------------------
 hkpGroupCollisionFilter::Self * hkpGroupCollisionFilter::isCollisionEnabled_CdBody(hkpGroupCollisionFilter::Self *a1, unsigned int a2, int a3, int a4)
 {
-  hkpGroupCollisionFilter::isCollisionEnabled(a1, a2, *(uint32_t *)(a3 + 36), *(uint32_t *)(a4 + 28));
-  return a1;
+  return (hkpGroupCollisionFilter::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_18307d0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

@@ -2,6 +2,29 @@
 #include "havok_internal_3.h"
 
 // recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16c9180(void);
+extern "C" void g4r_16c91d0(void);
+extern "C" void g4r_172ca10(void);
+extern "C" void g4r_172d650(void);
+extern "C" void g4r_172d6b0(void);
+extern "C" void g4r_172dad0(void);
+extern "C" void g4r_172db00(void);
+extern "C" void g4r_172dc50(void);
+extern "C" void g4r_172f190(void);
+extern "C" void g4r_1730580(void);
+extern "C" void g4r_1730770(void);
+extern "C" void g4r_1730930(void);
+extern "C" void g4r_1730bb0(void);
+extern "C" void g4r_1731390(void);
+extern "C" void g4r_17313c0(void);
+extern "C" void g4r_17332f0(void);
+extern "C" void g4r_1733520(void);
+extern "C" void g4r_1735010(void);
+extern "C" void g4r_17406b0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_173cd50(void);
 
 
@@ -48,20 +71,7 @@ void nullsub_718()
 // ----------------------------------------------------------------------------
 int sub_16C9180(int a1, int a2)
 {
-  int result;
-
-  result = a1;
-  if ( a2 != 0 )
-  {
-    *(uint16_t *)(a1 + 64) = 0;
-    *(uint16_t *)(a1 + 66) = 0;
-    *(uint32_t *)(a1 + 68) = 0;
-    *(uint32_t *)(a1 + 72) = 0;
-    *(uint32_t *)(a1 + 32) = 1;
-    *(uint32_t *)(a1 + 48) = 0;
-    *(uint8_t *)(a1 + 25) = -20;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16c9180)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -79,19 +89,7 @@ void nullsub_719()
 // ----------------------------------------------------------------------------
 int sub_16C91D0(int a1, int a2)
 {
-  int result;
-
-  result = a1;
-  if ( a2 != 0 )
-  {
-    *(uint16_t *)(a1 + 32) = 0;
-    *(uint16_t *)(a1 + 34) = 0;
-    *(uint32_t *)(a1 + 36) = 0;
-    *(uint32_t *)(a1 + 40) = 0;
-    *(uint32_t *)a1 = 1;
-    *(uint32_t *)(a1 + 16) = 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16c91d0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -169,7 +167,7 @@ int sub_172C9F0(int (***a1)(uint32_t))
 // ----------------------------------------------------------------------------
 int sub_172CA10(int a1, int a2)
 {
-  return ((hkpStaticCompoundShapeBreakableMaterial::Construct((uint32_t *)(uintptr_t)(a1))), (int)0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_172ca10)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -382,14 +380,7 @@ uint32_t * sub_172CEE0()
 // ----------------------------------------------------------------------------
 int sub_172D650(int a1, int a2)
 {
-  int result;
-
-  result = a1;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_209F268);
-  if ( a2 != 0 )
-    *(uint16_t *)(a1 + 286) = 16256;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_209FB68);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_172d650)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -407,14 +398,7 @@ int sub_172D690(int (***a1)(uint32_t))
 // ----------------------------------------------------------------------------
 int sub_172D6B0(int a1, int a2)
 {
-  int result;
-
-  result = a1;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_209F268);
-  if ( a2 != 0 )
-    *(uint16_t *)(a1 + 286) = 16256;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_209EA08);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_172d6b0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -542,7 +526,7 @@ int sub_172DAB0(int (***a1)(uint32_t))
 // ----------------------------------------------------------------------------
 int sub_172DAD0(int a1, int a2)
 {
-  return ((hkpRigidBody::Construct((uint32_t *)(uintptr_t)(a1), a2)), (int)0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_172dad0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -551,16 +535,7 @@ int sub_172DAD0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_172DB00()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 624u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
-
-  hkpRigidBody::Construct((uint32_t *)&v1, 0);
-  return v1;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_172db00)();
 }
 
 // ----------------------------------------------------------------------------
@@ -611,7 +586,7 @@ int sub_172DC30(int (***a1)(uint32_t))
 // ----------------------------------------------------------------------------
 int sub_172DC50(int a1, int a2)
 {
-  return (int)(uintptr_t)(hkpSimpleBreakableMaterial::Construct(a1, a2));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_172dc50)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -668,7 +643,7 @@ int sub_172F170(int (***a1)(uint32_t))
 // ----------------------------------------------------------------------------
 int sub_172F190(hkpConstraintData::Self *a1, int a2)
 {
-  return (int)(uintptr_t)(hkpMalleableConstraintData::Construct(a1, a2));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_172f190)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -758,14 +733,7 @@ void sub_172F3B0()
 // ----------------------------------------------------------------------------
 int sub_1730580(int a1, int a2)
 {
-  int result;
-
-  result = a1;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_209F268);
-  if ( a2 != 0 )
-    *(uint16_t *)(a1 + 286) = 16256;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20A0168);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1730580)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -836,17 +804,7 @@ void (**sub_1730720(uint32_t *a1))(hkpConstraintChainInstanceAction::Self * self
 // ----------------------------------------------------------------------------
 int sub_1730770(int a1)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20553A8);
-  hkStringPtr::Destroy((hkStringPtr::Self *)(a1 + 20));
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 24;
-  if ( *(uint16_t *)(a1 + 6) != 0xFFFF )
-    v2 = *(uint16_t *)(a1 + 6);
-  return G4_VCALL<int>(v1, 12, a1, v2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1730770)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -895,7 +853,7 @@ int sub_1730910(int (***a1)(uint32_t))
 // ----------------------------------------------------------------------------
 int sub_1730930(hkpConstraintData::Self *a1, int a2)
 {
-  return (int)(uintptr_t)(hkpGenericConstraintData::Construct(a1, a2));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1730930)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -960,16 +918,7 @@ void sub_1730A90()
 // ----------------------------------------------------------------------------
 uint32_t * sub_1730BB0(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_209F548);
-  a1[2] = ((uint32_t)(uintptr_t)&off_209F590);
-  a1[3] = ((uint32_t)(uintptr_t)&off_209F5A4);
-  a1[4] = (uint32_t)(uintptr_t)(&off_209F5C0);
-  a1[12] = 0;
-  a1[13] = 0;
-  a1[14] = -1;
-  a1[5] = ((uint32_t)(uintptr_t)&off_209F5D4);
-  a1[16] = ((uint32_t)(uintptr_t)&off_209F5E8);
-  return a1;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1730bb0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -1164,7 +1113,7 @@ void nullsub_819()
 // ----------------------------------------------------------------------------
 int sub_1731390(int a1, int a2)
 {
-  return hkpGenericConstraintDataScheme::Construct(a1, a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1731390)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1173,48 +1122,7 @@ int sub_1731390(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_17313C0(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int result;
-
-  v1 = a1[15];
-  a1[14] = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      a1[13],
-      4 * v1);
-  v2 = a1[12];
-  a1[13] = 0;
-  a1[15] = 0x80000000;
-  a1[11] = 0;
-  if ( v2 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      a1[10],
-      4 * v2);
-  v3 = a1[9];
-  a1[10] = 0;
-  a1[12] = 0x80000000;
-  a1[8] = 0;
-  if ( v3 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      a1[7],
-      4 * v3);
-  result = a1[6];
-  a1[7] = 0;
-  a1[9] = 0x80000000;
-  a1[5] = 0;
-  if ( result >= 0 )
-    result = (*(int (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-               (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-               a1[4],
-               16 * result);
-  a1[4] = 0;
-  a1[6] = 0x80000000;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_17313c0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -1306,70 +1214,7 @@ void sub_1733120()
 // ----------------------------------------------------------------------------
 char * sub_17332F0(char *a1, uint32_t *a2, hkpPhysicsSystem::Self *a3)
 {
-  int v3;
-  int v4;
-  int i;
-  int v6;
-  int *v7;
-  int v8;
-  int v9;
-  int v10;
-  char v11;
-  hkpRigidBody::Self *v13;
-  int *v14;
-  bool v17;
-
-  v3 = a2[8];
-  if ( v3 != 0 )
-  {
-    v4 = *(uint32_t *)(v3 + 80);
-    if ( v4 > 0 )
-    {
-      for ( i = 0; i < v4; ++i )
-      {
-        v6 = *(uint32_t *)(v3 + 76);
-        if ( i != 0 || *(uint32_t *)(*(uint32_t *)v6 + 16) != 0 )
-        {
-          hkpPhysicsSystem::addRigidBody(a3, *(hkpRigidBody::Self **)(v6 + 4 * i));
-          v4 = *(uint32_t *)(v3 + 80);
-        }
-      }
-    }
-    v17 = v4 > 0;
-  }
-  else
-  {
-    v17 = false;
-  }
-  v7 = (int *)a2[13];
-  v8 = a2[14];
-  v14 = v7;
-  if ( 4 * v8 != 0 )
-  {
-    do
-    {
-      v9 = *v14;
-      if ( *(int *)(*v14 + 80) > 0 )
-      {
-        v10 = 0;
-        do
-        {
-          v13 = *(hkpRigidBody::Self **)(*(uint32_t *)(v9 + 76) + 4 * v10++);
-          hkpPhysicsSystem::addRigidBody(a3, v13);
-        }
-        while ( (int32_t)*(uint32_t *)(v9 + 80) > v10 );
-        v7 = (int *)a2[13];
-        v8 = a2[14];
-      }
-      ++v14;
-    }
-    while ( v14 != &v7[v8] );
-  }
-  v11 = 1;
-  if ( v8 <= 0 )
-    v11 = v17;
-  *a1 = v11;
-  return a1;
+  return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17332f0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1378,79 +1223,7 @@ char * sub_17332F0(char *a1, uint32_t *a2, hkpPhysicsSystem::Self *a3)
 // ----------------------------------------------------------------------------
 int sub_1733520(int a1)
 {
-  int v1;
-  int v2;
-  int32_t v3; // kr00_4
-  int32_t v4;
-  int32_t v5; // ett
-  int v6;
-  int v7;
-  int32_t v8; // kr04_4
-  int32_t v9;
-  int32_t v10; // ett
-  int v11;
-  int v12;
-  int32_t v13; // kr08_4
-  int32_t v14;
-  int32_t v15; // ett
-  int v16;
-  int v17;
-
-  v1 = *(uint32_t *)(a1 + 104);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20550C8);
-  if ( v1 != 0 && *(uint16_t *)(v1 + 6) != 0 )
-  {
-    do
-    {
-      v3 = *(uint32_t *)(v1 + 4);
-      HIWORD(v2) = HIWORD(v3);
-      LOWORD(v2) = 0;
-      v4 = v2 | (uint16_t)(v3 - 1);
-      v5 = v3;
-    }
-    while ( v5 != __sync_val_compare_and_swap((volatile int32_t *)(v1 + 4), v5, v4) );
-    if ( (uint16_t)v4 == 0 )
-      G4_VCALL<void>(v1, 16);
-  }
-  v6 = *(uint32_t *)(a1 + 88);
-  *(uint32_t *)(a1 + 104) = 0;
-  if ( v6 != 0 && *(uint16_t *)(v6 + 6) != 0 )
-  {
-    do
-    {
-      v8 = *(uint32_t *)(v6 + 4);
-      HIWORD(v7) = HIWORD(v8);
-      LOWORD(v7) = 0;
-      v9 = v7 | (uint16_t)(v8 - 1);
-      v10 = v8;
-    }
-    while ( v10 != __sync_val_compare_and_swap((volatile int32_t *)(v6 + 4), v10, v9) );
-    if ( (uint16_t)v9 == 0 )
-      G4_VCALL<void>(v6, 16);
-  }
-  v11 = *(uint32_t *)(a1 + 84);
-  *(uint32_t *)(a1 + 88) = 0;
-  if ( v11 != 0 && *(uint16_t *)(v11 + 6) != 0 )
-  {
-    do
-    {
-      v13 = *(uint32_t *)(v11 + 4);
-      HIWORD(v12) = HIWORD(v13);
-      LOWORD(v12) = 0;
-      v14 = v12 | (uint16_t)(v13 - 1);
-      v15 = v13;
-    }
-    while ( v15 != __sync_val_compare_and_swap((volatile int32_t *)(v11 + 4), v15, v14) );
-    if ( (uint16_t)v14 == 0 )
-      G4_VCALL<void>(v11, 16);
-  }
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v16 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v17 = 240;
-  if ( *(uint16_t *)(a1 + 6) != 0xFFFF )
-    v17 = *(uint16_t *)(a1 + 6);
-  return G4_VCALL<int>(v16, 12, a1, v17);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1733520)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -1459,43 +1232,7 @@ int sub_1733520(int a1)
 // ----------------------------------------------------------------------------
 int sub_1735010(hkpWorld::Self *a1, hkpPhysicsSystem::Self *a2)
 {
-  int result;
-  int v4;
-  int v5;
-  int i;
-  int v7;
-  hkpPhantom::Self *v8;
-
-  result = hkpWorld::getBroadPhaseBorder(a1);
-  v4 = result;
-  if ( result != 0 )
-  {
-    v5 = *((uint32_t *)a1 + 70);
-    for ( i = 0; i < v5; ++i )
-    {
-      v7 = *(uint32_t *)(*((uint32_t *)a1 + 69) + 4 * i);
-      if ( *(uint32_t *)(v4 + 24) != v7
-        && *(uint32_t *)(v4 + 28) != v7
-        && *(uint32_t *)(v4 + 32) != v7
-        && *(uint32_t *)(v4 + 36) != v7
-        && *(uint32_t *)(v4 + 40) != v7
-        && *(uint32_t *)(v4 + 44) != v7 )
-      {
-        result = hkpPhysicsSystem::addPhantom(a2, *(hkpPhantom::Self **)(*((uint32_t *)a1 + 69) + 4 * i));
-        v5 = *((uint32_t *)a1 + 70);
-      }
-    }
-  }
-  else if ( *((int *)a1 + 70) > 0 )
-  {
-    do
-    {
-      v8 = *(hkpPhantom::Self **)(*((uint32_t *)a1 + 69) + 4 * v4++);
-      result = hkpPhysicsSystem::addPhantom(a2, v8);
-    }
-    while ( v4 < (int32_t)(*((uint32_t *)a1 + 70)) );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1735010)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1533,19 +1270,7 @@ bool * sub_1740690(bool *a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 uint8_t * sub_17406B0(uint8_t *a1, int a2, int a3)
 {
-  uint8_t *result;
-  unsigned int v4;
-  int v5;
-  unsigned int v6;
-  unsigned int v7;
-
-  result = a1;
-  v4 = *(uint32_t *)(a2 + 48);
-  v5 = *(uint32_t *)(v4 + 4 * *(uint8_t *)(v4 + 26) + 4);
-  v6 = *(uint32_t *)(a3 + 48);
-  v7 = *(uint32_t *)(*(uint32_t *)(v6 + 4 * *(uint8_t *)(v6 + 26) + 4) + 208);
-  *a1 = *(uint32_t *)(v5 + 208) < v7 || *(uint32_t *)(v5 + 208) == v7 && v4 < v6;
-  return result;
+  return (uint8_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17406b0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 

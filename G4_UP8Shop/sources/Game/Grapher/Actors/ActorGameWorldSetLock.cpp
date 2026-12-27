@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameWorldSetLock.h"
+extern "C" void g4r_81f960(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameWorldSetLock::CreateInstance  (binary VA: 0x0)
@@ -128,51 +129,7 @@ int sub_828270(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_81F960(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int v3;
-  int v4;
-  int v5;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-
-  v3 = sub_857260(a1, 0, a3);
-  switch ( a2 )
-  {
-    case 1:
-      v18 = v3;
-      v8 = sub_8F0680(v4);
-      sub_9A5670(v8 + 2296, v18);
-      v10 = sub_8F0680(v9);
-      sub_98F350(v10, 0);
-      v12 = sub_8F0680(v11);
-      sub_98C400(v12);
-      v14 = sub_8F0680(v13);
-      sub_9D6B10(v14);
-      v16 = sub_8F0680(v15);
-      sub_90DA60(v16, v18, 0);
-      break;
-    case 2:
-      v7 = sub_8F0680(v4);
-      sub_9A5670(v7 + 2296, 0);
-      break;
-    case 0:
-      v17 = v3;
-      v5 = sub_8F0680(v4);
-      sub_90DA60(v5, v17, 1);
-      break;
-    default:
-      break;
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 3, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_81f960)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

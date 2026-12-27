@@ -2,6 +2,11 @@
 #include "havok_physics_hkpHingeLi.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_171ce70(void);
+extern "C" void g4r_171ceb0(void);
+extern "C" void g4r_171cf10(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_171cf70(void);
 extern "C" void g4r_171d0c0(void);
 extern "C" void g4r_171d380(void);
@@ -63,7 +68,7 @@ void hkpHingeLimitsData::Destroy(hkpHingeLimitsData::Self *self)
 // ----------------------------------------------------------------------------
 uint32_t * hkpHingeLimitsData::getConstraintInfo(int a1, uint32_t *a2)
 {
-  return hkpConstraintData::getConstraintInfoUtil(a1 + 16, 144, a2);
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_171ce70)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -72,15 +77,7 @@ uint32_t * hkpHingeLimitsData::getConstraintInfo(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 hkpHingeLimitsData::Self * hkpHingeLimitsData::isValid(hkpHingeLimitsData::Self *self, int a2)
 {
-  bool isOrthonormal;
-  bool v3;
-
-  isOrthonormal = hkRotationf::isOrthonormal((hkRotationf::Self *)(a2 + 32), 0.00001f);
-  v3 = false;
-  if ( isOrthonormal )
-    v3 = hkRotationf::isOrthonormal((hkRotationf::Self *)(a2 + 80), 0.00001f);
-  *(uint8_t *)self = v3;
-  return self;
+  return (hkpHingeLimitsData::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_171ceb0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -89,15 +86,7 @@ hkpHingeLimitsData::Self * hkpHingeLimitsData::isValid(hkpHingeLimitsData::Self 
 // ----------------------------------------------------------------------------
 void hkpHingeLimitsData::Destroy_ea171cf10(hkpHingeLimitsData::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 160;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_171cf10)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

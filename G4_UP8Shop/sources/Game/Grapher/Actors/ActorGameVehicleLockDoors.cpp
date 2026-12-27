@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameVehicleLockDoors.h"
+extern "C" void g4r_821440(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameVehicleLockDoors::CreateInstance  (binary VA: 0x0)
@@ -128,64 +129,7 @@ int sub_826340(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_821440(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  void **i;
-  uint8_t *v4;
-  int *v5;
-  bool v6;
-  bool v7;
-  void **v8;
-  void **v9;
-  void *v10[9];
-
-  v10[0] = v10;
-  v10[1] = v10;
-  sub_8560A0(a1, 0, (int)(uintptr_t)(v10), (int)(uintptr_t)(a3), 0x7FFFFFFF);
-  for ( i = (void **)v10[0]; i != v10; i = (void **)*i )
-  {
-    v4 = (uint8_t *)(i[2]);
-    if ( v4 != nullptr )
-    {
-      v5 = (int *)(*(int (**)(void *))(*(uint32_t *)v4 + 16))(i[2]);
-      if ( v5 != nullptr )
-      {
-        while ( v5 != (int *)(&dword_20D68D0) )
-        {
-          v5 = (int *)v5[1];
-          if ( v5 == nullptr )
-            goto LABEL_11;
-        }
-        v6 = false;
-        v7 = false;
-        if ( a2 != 1 )
-        {
-          LOBYTE(v6) = 1;
-          v7 = true;
-          if ( a2 == 2 )
-          {
-            v7 = (int32_t)v4[177] >= 0;
-            v6 = v7;
-          }
-        }
-        v4[1011] = v7;
-        G4_VCALL<void>(v4, 40, 0x8000, v6);
-      }
-    }
-LABEL_11:
-    ;
-  }
-  grapher::ActorBase::FireEvent(a1, 3, a3);
-  v8 = (void **)v10[0];
-  if ( v10[0] != v10 )
-  {
-    while ( 1 )
-    {
-      v9 = (void **)*v8;
-      opDelete(v8);
-      if ( v9 == v10 )
-        break;
-      v8 = v9;
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_821440)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

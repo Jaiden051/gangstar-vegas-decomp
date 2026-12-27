@@ -2,6 +2,11 @@
 #include "havok_physics_hkpMoppCac.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1b05d80(void);
+extern "C" void g4r_1b05ea0(void);
+extern "C" void g4r_1b05f00(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1b05c90(void);
 extern "C" void g4r_1b05d10(void);
 extern "C" void g4r_1b05e20(void);
@@ -41,26 +46,7 @@ float * hkpMoppCachedShapeMediator::findExtents(int a1, int a2, int a3, int a4, 
 // ----------------------------------------------------------------------------
 int hkpMoppCachedShapeMediator::getPrimitives(int a1, int *a2)
 {
-  int v2;
-  int result;
-  int v5;
-
-  v2 = 0;
-  v5 = *(uint32_t *)(a1 + 24);
-  result = (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 20) + 12))(*(uint32_t *)(a1 + 20));
-  if ( v5 > 0 )
-  {
-    do
-    {
-      a2[1] = v2;
-      *a2 = result;
-      a2 += 5;
-      ++v2;
-      result = (*(int (**)(uint32_t, int))(**(uint32_t **)(a1 + 20) + 16))(*(uint32_t *)(a1 + 20), result);
-    }
-    while ( v2 != v5 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1b05d80)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -101,15 +87,7 @@ void hkpMoppCachedShapeMediator::Destroy(hkpMoppCachedShapeMediator::Self *self)
 // ----------------------------------------------------------------------------
 void hkpMoppCachedShapeMediator::Destroy_ea1b05ea0(hkpMoppCachedShapeMediator::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpMoppCachedShapeMediator::Destroy(self);
-  v1 = *(uint32_t *)(*_emutls_get_address(g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 28;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1b05ea0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -118,13 +96,7 @@ void hkpMoppCachedShapeMediator::Destroy_ea1b05ea0(hkpMoppCachedShapeMediator::S
 // ----------------------------------------------------------------------------
 void hkpMoppCachedShapeMediator::Construct(hkpMoppCachedShapeMediator::Self *self, const hkpShapeContainer::Self *a2)
 {
-  *((uint32_t *)self + 1) = -65535;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20B2328);
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 4) = 0x80000000;
-  *((uint32_t *)self + 5) = (uint32_t)(uintptr_t)(a2);
-  *((uint32_t *)self + 6) = G4_VCALL<int>(a2, 8);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_1b05f00)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

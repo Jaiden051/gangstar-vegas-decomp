@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterLaunchCharacter.h"
+extern "C" void g4r_8581c0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterLaunchCharacter::CreateInstance  (binary VA: 0x0)
@@ -153,121 +154,7 @@ int sub_853B20(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_8581C0(grapher::ActorBase::Self *a1, int a2, int a3)
 {
-  grapher::ActorContext::Self *v3;
-  void ***v4;
-  int v5;
-  void **v6;
-  int v7;
-  int *v8;
-  void ***v9;
-  int v10;
-  void **v11;
-  int v12;
-  int *v13;
-  grapher::ActorContext::Self *v15;
-  grapher::ActorContext::Self *v16;
-  void *v17;
-  void **v18;
-  uint8_t v19[12];
-  int v20;
-  int v21;
-  int v22;
-
-  v3 = (grapher::ActorContext::Self *)a3;
-  v17 = &v17;
-  v18 = &v17;
-  sub_856780(a1, 0, (int)(uintptr_t)(&v17), a3, 1);
-  v4 = (void ***)v17;
-  if ( v17 != &v17 )
-  {
-    v5 = *((uint32_t *)v17 + 2);
-    while ( 1 )
-    {
-      v6 = *v4;
-      opDelete(v4);
-      if ( v6 == &v17 )
-        break;
-      v4 = (void ***)v6;
-    }
-    v7 = v5;
-    v3 = (grapher::ActorContext::Self *)a3;
-    if ( v7 != 0 )
-    {
-      v8 = (int *)G4_VCALL<int>(v7, 16);
-      if ( v8 != nullptr )
-      {
-        if ( v8 == (int *)(&dword_20D75F0) )
-          goto LABEL_12;
-        while ( 1 )
-        {
-          v8 = (int *)v8[1];
-          if ( v8 == nullptr )
-            break;
-          if ( v8 == (int *)(&dword_20D75F0) )
-            goto LABEL_12;
-        }
-      }
-    }
-  }
-  v7 = 0;
-LABEL_12:
-  v17 = &v17;
-  v18 = &v17;
-  sub_856780(a1, 1, (int)(uintptr_t)(&v17), (int)(uintptr_t)(v3), 1);
-  v9 = (void ***)v17;
-  if ( v17 != &v17 )
-  {
-    v16 = v3;
-    v15 = *((grapher::ActorContext::Self **)v17 + 2);
-    v10 = v7;
-    while ( 1 )
-    {
-      v11 = *v9;
-      opDelete(v9);
-      if ( v11 == &v17 )
-        break;
-      v9 = (void ***)v11;
-    }
-    v12 = v10;
-    v3 = v16;
-    if ( v15 != nullptr )
-    {
-      v13 = (int *)G4_VCALL<int>(v15, 16);
-      if ( v13 != nullptr )
-      {
-        if ( v13 == (int *)(&dword_20DE814) )
-        {
-LABEL_23:
-          if ( v12 != 0 )
-          {
-            sub_9E5400(v12);
-            *(uint32_t *)(v12 + 3780) = 0;
-            sub_9873B0(v12);
-            (*(void (**)(uint8_t *, grapher::ActorContext::Self *))(*(uint32_t *)v15 + 52))(v19, v15);
-            ((void (*)(int))v15)(v12);
-            sub_992A00(v12, 1);
-            sub_995690(v12);
-            v20 = 0;
-            v21 = 0;
-            v22 = 1232348160;
-            sub_97FEC0(v12);
-          }
-        }
-        else
-        {
-          while ( 1 )
-          {
-            v13 = (int *)v13[1];
-            if ( v13 == nullptr )
-              break;
-            if ( v13 == (int *)(&dword_20DE814) )
-              goto LABEL_23;
-          }
-        }
-      }
-    }
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, v3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_8581c0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 

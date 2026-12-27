@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "jsoncpp_all.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_11a2600(void);
+
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_119cdf0(void);
@@ -4679,36 +4682,9 @@ long double Json::Value::asDouble(Json::Value::Self *self)
 // Function: Json::Value::asBool  (binary VA: 0x11a2600)
 // Original: Json::Value::asBool
 // ----------------------------------------------------------------------------
-char Json::Value::asBool(Json::Value::Self *self)
+int Json::Value::asBool(Json::Value::Self *self)
 {
-  char result;
-
-  switch ( *((uint8_t *)self + 8) )
-  {
-    case 1:
-    case 2:
-      result = *(uint32_t *)self != 0;
-      break;
-    case 3:
-      result = *(double *)self != 0.0;
-      break;
-    case 4:
-      result = 0;
-      if ( *(uint32_t *)self != 0 )
-        result = **(uint8_t **)self != 0;
-      break;
-    case 5:
-      result = *(uint8_t *)self;
-      break;
-    case 6:
-    case 7:
-      result = *(uint32_t *)(*(uint32_t *)self + 20) != 0;
-      break;
-    default:
-      result = 0;
-      break;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_11a2600)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

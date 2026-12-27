@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameObjectFindRandom.h"
+extern "C" void g4r_c2dd10(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameObjectFindRandom::CreateInstance  (binary VA: 0x0)
@@ -144,73 +145,7 @@ int sub_C31A30(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_C2DD10(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  void **v3;
-  unsigned int v4;
-  unsigned int v5;
-  uint32_t *v6;
-  int v7;
-  int v8;
-  int *v9;
-  char *v10;
-  void **v11;
-  void **v12;
-  int v13;
-  int v14;
-  void *v15[9];
-
-  v15[0] = v15;
-  v15[1] = v15;
-  sub_8560A0(a1, 0, (int)(uintptr_t)(v15), (int)(uintptr_t)(a3), 0x7FFFFFFF);
-  v3 = (void **)v15[0];
-  if ( v15[0] == v15 )
-    goto LABEL_14;
-  v4 = 0;
-  do
-  {
-    v3 = (void **)*v3;
-    ++v4;
-  }
-  while ( v3 != v15 );
-  if ( v4 == 0 )
-  {
-LABEL_14:
-    v9 = (int *)((char *)&v13 + 1);
-    g4_std::string::construct_copy((char *)&v13 + 1, &unk_20D67EC);
-  }
-  else
-  {
-    v5 = lrand48();
-    v6 = (uint32_t *)(v15[0]);
-    v7 = v5 % v4;
-    if ( v5 % v4 != 0 )
-    {
-      v8 = 0;
-      do
-      {
-        ++v8;
-        v6 = (uint32_t *)*v6;
-      }
-      while ( v8 != v7 );
-    }
-    v9 = &v14;
-    v10 = (char *)G4_VCALL<int>(v6[2], 44);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), v10, (int)(uintptr_t)(&v13));
-  }
-  sub_C2DB70(a1, (int)(uintptr_t)(v9), a3);
-  g4_std::string::Destroy(v9);
-  grapher::ActorBase::FireEvent(a1, 1, a3);
-  v11 = (void **)v15[0];
-  if ( v15[0] != v15 )
-  {
-    while ( 1 )
-    {
-      v12 = (void **)*v11;
-      opDelete(v11);
-      if ( v12 == v15 )
-        break;
-      v11 = v12;
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c2dd10)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

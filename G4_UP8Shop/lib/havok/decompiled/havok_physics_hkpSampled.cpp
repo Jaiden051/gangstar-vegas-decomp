@@ -2,6 +2,10 @@
 #include "havok_physics_hkpSampled.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1ae6ff0(void);
+extern "C" void g4r_1ae75e0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1ae6b60(void);
 extern "C" void g4r_1ae6c40(void);
 extern "C" void g4r_1ae6cd0(void);
@@ -241,15 +245,7 @@ void hkpSampledHeightFieldShape::Destroy(hkpSampledHeightFieldShape::Self *self)
 // ----------------------------------------------------------------------------
 void hkpSampledHeightFieldShape::Destroy_ea1ae6ff0(hkpSampledHeightFieldShape::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpSampledHeightFieldShape::Destroy(self);
-  v1 = *(uint32_t *)(*_emutls_get_address(g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 128;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1ae6ff0)((uint32_t)(uintptr_t)self);
 }
 
 
@@ -298,117 +294,7 @@ uint32_t * hkpSampledHeightFieldShape::getHeightAndNormalAt(hkpSampledHeightFiel
 // ----------------------------------------------------------------------------
 hkVector4UtilImpl<float> * hkpSampledHeightFieldShape::Construct(int a1, unsigned int *a2, char a3)
 {
-  float v3; // xmm2_4
-  float v4; // xmm3_4
-  float v5; // xmm4_4
-  float v6; // xmm2_4
-  __m128i v7;
-  __m128i v8;
-  __m128i v9;
-  int v10;
-  int v11; // xmm7_4
-  int v12;
-  int v13;
-  float v14; // xmm5_4
-  float v15; // xmm4_4
-  float v16; // xmm1_4
-  hkVector4UtilImpl<float> *result;
-  float v18; // xmm0_4
-  float v19; // xmm2_4
-  float v20; // xmm2_4
-  float v21; // xmm1_4
-  float v22; // xmm0_4
-  float v23[4];
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20B1C28);
-  *(uint32_t *)(a1 + 4) = -65535;
-  *(uint8_t *)(a1 + 8) = 12;
-  *(uint8_t *)(a1 + 9) = 4;
-  *(uint8_t *)(a1 + 10) = 0;
-  *(uint8_t *)(a1 + 11) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0x80000000;
-  *(uint8_t *)(a1 + 53) = a3;
-  *(uint32_t *)(a1 + 40) = a2[4];
-  *(uint32_t *)(a1 + 44) = a2[5];
-  *(uint8_t *)(a1 + 52) = *((uint8_t *)a2 + 32);
-  v3 = (float)(int)a2[5] - 1.0;
-  v4 = *((float *)a2 + 7) - *((float *)a2 + 6);
-  v5 = (float)(int)a2[4] - 1.0;
-  *(float *)(a1 + 120) = v3;
-  *(float *)(a1 + 116) = v4;
-  *(float *)(a1 + 112) = v5;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(float *)(a1 + 112) = v5 * *(float *)a2;
-  *(float *)(a1 + 116) = v4 * *((float *)a2 + 1);
-  *(float *)(a1 + 120) = v3 * *((float *)a2 + 2);
-  *(float *)(a1 + 124) = *((float *)a2 + 3) * 0.0;
-  v6 = *((float *)a2 + 6);
-  if ( v6 > *((float *)a2 + 7) )
-  {
-    *(uint32_t *)(a1 + 32) = -8388626;
-    *(uint32_t *)(a1 + 36) = 2139095022;
-    *(uint32_t *)(a1 + 48) = -1082130432;
-    *(uint32_t *)(a1 + 116) = -1082130432;
-  }
-  else
-  {
-    *(float *)(a1 + 32) = v6;
-    *(uint32_t *)(a1 + 36) = a2[7];
-    *(float *)(a1 + 48) = (float)((float)(*((float *)a2 + 6) + *((float *)a2 + 7)) * 0.5) * *((float *)a2 + 1);
-  }
-  *(uint32_t *)(a1 + 64) = *a2;
-  *(uint32_t *)(a1 + 68) = a2[1];
-  *(uint32_t *)(a1 + 72) = a2[2];
-  *(uint32_t *)(a1 + 76) = a2[3];
-g4_m128_raw(v7) = *a2;
-g4_m128_raw(v8) = a2[1];
-g4_m128_raw(v9) = a2[2];
-  *(float *)&v10 = 3.40282e38f;
-  if ( _mm_cvtsi128_si32(v7) < 0 )
-    *(float *)&v10 = -3.40282e38f;
-  *(float *)&v11 = 3.40282e38f;
-  if ( _mm_cvtsi128_si32(v8) < 0 )
-    *(float *)&v11 = -3.40282e38f;
-  v12 = 2139095022;
-  if ( _mm_cvtsi128_si32(v9) < 0 )
-    v12 = -8388626;
-  *(float *)&v13 = 3.40282e38f;
-  if ( _mm_cvtsi128_si32(g4_to_m128i(0x3F800000u)) < 0 )
-    *(float *)&v13 = -3.40282e38f;
-  if ( *(float *)g4_m128_ptr<int32_t>(v7) == 0.0 )
-    v14 = *(float *)&v10;
-  else
-    v14 = 1.0 / *(float *)g4_m128_ptr<int32_t>(v7);
-  *(float *)(a1 + 80) = v14;
-  if ( *(float *)g4_m128_ptr<int32_t>(v8) == 0.0 )
-    v15 = *(float *)&v11;
-  else
-    v15 = 1.0 / *(float *)g4_m128_ptr<int32_t>(v8);
-  *(float *)(a1 + 84) = v15;
-  if ( *(float *)g4_m128_ptr<int32_t>(v9) == 0.0 )
-    *(uint32_t *)(a1 + 88) = v12;
-  else
-    *(float *)(a1 + 88) = 1.0 / *(float *)g4_m128_ptr<int32_t>(v9);
-  if ( 0.0 == 1.0 )
-    v16 = *(float *)&v13;
-  else
-    v16 = 1.0 / 1.0;
-  *(float *)(a1 + 92) = v16;
-  result = hkVector4UtilImpl_float_id_0c2ad1::getFloatToInt16FloorCorrection((hkVector4UtilImpl<float> *)v23);
-  v18 = v23[0];
-  *(uint32_t *)(a1 + 100) = 0;
-  v19 = *(float *)(a1 + 72);
-  *(uint32_t *)(a1 + 28) = 0;
-  v20 = v19 * v18;
-  v21 = *(float *)(a1 + 76) * v18;
-  v22 = v18 * *(float *)(a1 + 64);
-  *(float *)(a1 + 104) = v20;
-  *(float *)(a1 + 108) = v21;
-  *(float *)(a1 + 96) = v22;
-  return result;
+  return (hkVector4UtilImpl<float> *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1ae75e0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

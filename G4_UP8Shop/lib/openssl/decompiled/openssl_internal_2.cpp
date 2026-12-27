@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_internal_2.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1a4f2e0(void);
+
 
 
 
@@ -144,79 +147,9 @@ int sub_1A4F290(int a1, int a2)
 // Function: sub_1A4F2E0  (binary VA: 0x1a4f2e0)
 // Original: sub_1A4F2E0
 // ----------------------------------------------------------------------------
-char sub_1A4F2E0(int *a1, int a2)
+int sub_1A4F2E0(int *a1, int a2)
 {
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  unsigned int error;
-  int current_cipher;
-  const char *name;
-  char v11;
-  const char *v12;
-  typedef char _g4_t_v13;
-  typedef char _g4_t_v14[268];
-  enum : size_t {
-    _g4_s0 = 368u,
-    _g4_s1 = (12u + sizeof(_g4_t_v13)) > _g4_s0 ? (12u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v14)) > _g4_s1 ? (16u + sizeof(_g4_t_v14)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 16u);
-
-  v3 = *a1;
-  v4 = (int)(uintptr_t)(&a1[6 * a2 + 82]);
-  ERR_clear_error();
-  v5 = SSL_connect(*(uint32_t *)(v4 + 12));
-  if ( v5 == 1 )
-  {
-    *(uint32_t *)(v4 + 20) = 4;
-    current_cipher = SSL_get_current_cipher(*(uint32_t *)(v4 + 12));
-    name = SSL_CIPHER_get_name(current_cipher);
-    Curl_infof(v3, "SSL connection using %s\n", name);
-    return 0;
-  }
-  else
-  {
-    v6 = SSL_get_error(*(uint32_t *)(v4 + 12), v5);
-    if ( v6 == 2 )
-    {
-      *(uint32_t *)(v4 + 20) = 2;
-      return 0;
-    }
-    else if ( v6 == 3 )
-    {
-      *(uint32_t *)(v4 + 20) = 3;
-      return 0;
-    }
-    else
-    {
-      *(uint32_t *)(v4 + 20) = 1;
-      error = ERR_get_error();
-      if ( error == 336060550 || error == 336134278 )
-      {
-        ERR_error_string_n(error, v14, 0x100u);
-        v11 = 60;
-        v12 = "SSL certificate problem, verify that the CA cert is OK. Details:\n";
-      }
-      else
-      {
-        if ( error == 0 )
-        {
-          Curl_failf(v3, "Unknown SSL protocol error in connection to %s:%ld ", a1[32], a1[38]);
-          return 35;
-        }
-        ERR_error_string_n(error, v14, 0x100u);
-        v11 = 35;
-        v12 = (const char *)&unk_1B15112;
-      }
-      v13 = v11;
-      Curl_failf(v3, "%s%s", v12, v14);
-      return v13;
-    }
-  }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1a4f2e0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

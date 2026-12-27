@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameVehicleDestroy.h"
+extern "C" void g4r_833400(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameVehicleDestroy::CreateInstance  (binary VA: 0x0)
@@ -161,100 +162,7 @@ int sub_825DB0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_833400(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorVariable::Self *v4;
-  grapher::ActorVariable::Self *v5;
-  uint32_t *v6;
-  int v7;
-  int *v8;
-  int v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  uint32_t *i;
-  uint8_t *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  int v16;
-  uint8_t v17;
-  uint8_t v18;
-  uint8_t v19;
-  uint32_t v20[4];
-  uint32_t v21[7];
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  v19 = sub_837730(a1, Variable, a3);
-  v4 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 2);
-  v18 = sub_837730(a1, v4, a3);
-  v5 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 3);
-  v20[0] = (uint32_t)(uintptr_t)(v20);
-  v20[1] = (uint32_t)(uintptr_t)(v20);
-  v21[0] = (uint32_t)(uintptr_t)(v21);
-  v21[1] = (uint32_t)(uintptr_t)(v21);
-  v17 = sub_837730(a1, v5, a3);
-  sub_8560A0(a1, 0, (int)(uintptr_t)(v21), (int)(uintptr_t)(a3), 0x7FFFFFFF);
-  v6 = (uint32_t *)v21[0];
-  if ( (uint32_t *)v21[0] != v21 )
-  {
-    do
-    {
-      v7 = v6[2];
-      if ( v7 != 0 )
-      {
-        v16 = v6[2];
-        v8 = (int *)(*(int (**)(int))(*(uint32_t *)v7 + 16))(v16);
-        if ( v8 != nullptr )
-        {
-          while ( v8 != (int *)(&dword_20D68D0) )
-          {
-            v8 = (int *)v8[1];
-            if ( v8 == nullptr )
-              goto LABEL_10;
-          }
-          v9 = opNew(0xCu);
-          if ( v9 != -8 )
-            *(uint32_t *)(v9 + 8) = v16;
-          sub_1901920(v9, v20);
-        }
-      }
-LABEL_10:
-      v6 = (uint32_t *)*v6;
-    }
-    while ( v6 != v21 );
-    v10 = (uint32_t *)v21[0];
-    if ( (uint32_t *)v21[0] != v21 )
-    {
-      while ( 1 )
-      {
-        v11 = (uint32_t *)*v10;
-        opDelete(v10);
-        if ( v11 == v21 )
-          break;
-        v10 = v11;
-      }
-    }
-  }
-  for ( i = (uint32_t *)v20[0]; i != v20; i = (uint32_t *)*i )
-  {
-    if ( i[2] != 0 && (uint8_t)sub_C170A0(i[2]) != 0 )
-    {
-      v13 = (uint8_t *)i[2];
-      if ( v13[1006] == 0 )
-        G4_VCALL<void>(v13, 640, v19, v18, v17);
-    }
-  }
-  grapher::ActorBase::FireEvent(a1, 1, a3);
-  v14 = (uint32_t *)v20[0];
-  if ( (uint32_t *)v20[0] != v20 )
-  {
-    while ( 1 )
-    {
-      v15 = (uint32_t *)*v14;
-      opDelete(v14);
-      if ( v15 == v20 )
-        break;
-      v14 = v15;
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_833400)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

@@ -2,6 +2,18 @@
 #include "havok_physics_hkpSphereS.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1690bc0(void);
+extern "C" void g4r_1690cc0(void);
+extern "C" void g4r_1690d40(void);
+extern "C" void g4r_1692870(void);
+extern "C" void g4r_16e4010(void);
+extern "C" void g4r_16e4070(void);
+extern "C" void g4r_16e41c0(void);
+extern "C" void g4r_16e44f0(void);
+extern "C" void g4r_16e4ad0(void);
+extern "C" void g4r_16e4b30(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1690c30(void);
 extern "C" void g4r_1690e00(void);
 extern "C" void g4r_1691410(void);
@@ -52,25 +64,7 @@ g4_int128_t * hkpSphereShape::getSupportingVertex(int a1, int a2, g4_int128_t *a
 // ----------------------------------------------------------------------------
 uint32_t * hkpSphereShape::convertVertexIdsToVertices(int a1, int a2, int a3, int a4)
 {
-  int v4;
-  uint32_t *result;
-
-  v4 = a3 - 1;
-  result = (uint32_t *)(a4 + 16 * (a3 - 1));
-  if ( a3 - 1 >= 0 )
-  {
-    do
-    {
-      --v4;
-      *result = 0;
-      result[1] = 0;
-      result[2] = 0;
-      result[3] = 0;
-      result -= 4;
-    }
-    while ( v4 != -1 );
-  }
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1690bc0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -107,14 +101,7 @@ hkAabb::Self * hkpSphereShape::getAabb(hkpSphereShape::Self *self, const hkTrans
 // ----------------------------------------------------------------------------
 hkSphere::Self * hkpSphereShape::getCollisionSpheres(hkpSphereShape::Self *self, hkSphere::Self *a2)
 {
-  int v3; // xmm0_4
-
-  v3 = *((uint32_t *)self + 4);
-  *(uint32_t *)a2 = 0;
-  *((uint32_t *)a2 + 1) = 0;
-  *((uint32_t *)a2 + 2) = 0;
-  *((uint32_t *)a2 + 3) = v3;
-  return a2;
+  return (hkSphere::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1690cc0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -142,15 +129,7 @@ void hkpSphereShape::Destroy(hkpSphereShape::Self *self)
 // ----------------------------------------------------------------------------
 void hkpSphereShape::Destroy_ea1690d40(hkpSphereShape::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 32;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1690d40)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -177,14 +156,7 @@ int * hkpSphereShape::castRayBundle(int *a1, int a2, float *a3, int a4, int *a5)
 // ----------------------------------------------------------------------------
 void hkpSphereShape::Construct(hkpSphereShape::Self *self, float a2)
 {
-  *((float *)self + 4) = a2;
-  *((uint32_t *)self + 1) = -65535;
-  *((uint8_t *)self + 8) = 0;
-  *((uint8_t *)self + 9) = 4;
-  *((uint8_t *)self + 10) = 0;
-  *((uint8_t *)self + 11) = 0;
-  *((uint32_t *)self + 3) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2099128);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_1692870)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 
@@ -217,18 +189,7 @@ void * hkpSphereShape::staticClass()
 // ----------------------------------------------------------------------------
 int hkpSphereSphereAgent::cleanup(hkpSphereSphereAgent::Self *self, hkpConstraintOwner::Self *a2)
 {
-  int v2;
-
-  v2 = *((uint16_t *)self + 6);
-  if ( (uint16_t)v2 != 0xFFFF )
-  {
-    (*(void (**)(uint32_t, int, hkpConstraintOwner::Self *))(**((uint32_t **)self + 2) + 28))(
-      *((uint32_t *)self + 2),
-      v2,
-      a2);
-    *((uint16_t *)self + 6) = -1;
-  }
-  return G4_VCALL<int>(self, 4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16e4010)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -246,15 +207,7 @@ void hkpSphereSphereAgent::Destroy(hkpSphereSphereAgent::Self *self)
 // ----------------------------------------------------------------------------
 void hkpSphereSphereAgent::Destroy_ea16e4070(hkpSphereSphereAgent::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 16;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16e4070)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -272,7 +225,7 @@ int hkpSphereSphereAgent::staticGetPenetrations(uint32_t *a1, uint32_t *a2, int 
 // ----------------------------------------------------------------------------
 int hkpSphereSphereAgent::getPenetrations(int a1, uint32_t *a2, uint32_t *a3, int a4, int a5)
 {
-  return hkpSphereSphereAgent::staticGetPenetrations(a2, a3, a4, a5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16e41c0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -290,18 +243,7 @@ int hkpSphereSphereAgent::processCollision(int a1, uint32_t *a2, uint32_t *a3, i
 // ----------------------------------------------------------------------------
 int hkpSphereSphereAgent::createSphereSphereAgent(int a1, int a2, int a3, int a4)
 {
-  int address;
-  int result;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  result = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-             *(uint32_t *)(*(uint32_t *)address + 44),
-             16);
-  *(uint32_t *)(result + 4) = -65535;
-  *(uint32_t *)(result + 8) = a4;
-  *(uint16_t *)(result + 12) = -1;
-  *(uint32_t *)result = ((uint32_t)(uintptr_t)&off_209B528);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16e44f0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -344,11 +286,7 @@ int (**hkpSphereSphereAgent::initAgentFunc(
 // ----------------------------------------------------------------------------
 int hkpSphereSphereAgent::registerAgent(hkpSphereSphereAgent::Self *self)
 {
-  int (*v2[10])(int, int, int, int);
-
-  LOWORD(v2[4]) = 0;
-  hkpSphereSphereAgent::initAgentFunc(v2);
-  return hkpCollisionDispatcher::registerCollisionAgent((int *)self, (int)(uintptr_t)(v2), 0, 0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_16e4ad0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -357,11 +295,7 @@ int hkpSphereSphereAgent::registerAgent(hkpSphereSphereAgent::Self *self)
 // ----------------------------------------------------------------------------
 int hkpSphereSphereAgent::registerAgent2(hkpSphereSphereAgent::Self *self)
 {
-  int (*v2[10])(int, int, int, int);
-
-  LOWORD(v2[4]) = 0;
-  hkpSphereSphereAgent::initAgentFunc(v2);
-  return hkpCollisionDispatcher::registerCollisionAgent2((int *)self, (int)(uintptr_t)(v2), 0, 0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_16e4b30)((uint32_t)(uintptr_t)self);
 }
 
 

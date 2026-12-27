@@ -2,6 +2,9 @@
 #include "havok_physics_hkpFirstPe.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1840220(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1840030(void);
 extern "C" void g4r_1840110(void);
 
@@ -98,14 +101,7 @@ void hkpFirstPersonGun::Destroy_ea1840110(hkpFirstPersonGun::Self *self)
 // ----------------------------------------------------------------------------
 void hkpFirstPersonGun::Construct(hkpFirstPersonGun::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A35C8);
-  *((uint32_t *)self + 1) = -65535;
-  *((uint8_t *)self + 8) = 0;
-  hkStringPtr::Construct((hkpFirstPersonGun::Self *)((char *)self + 12), (hkString::Self *)&unk_1B15112);
-  *((uint8_t *)self + 16) = 113;
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 6) = 0;
-  *((uint32_t *)self + 7) = 0x80000000;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1840220)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

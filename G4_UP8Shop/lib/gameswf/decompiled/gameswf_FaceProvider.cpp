@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_FaceProvider.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_11701f0(void);
+
 
 
 // recovered bodies (sources/Recovered)
@@ -39,26 +42,9 @@ int gameswf::FaceProvider::FaceEntry::GetScript(gameswf::FaceProvider::FaceEntry
 // Function: gameswf::FaceProvider::FaceEntry::GetAvailableFaceStyle  (binary VA: 0x11701f0)
 // Original: gameswf::FaceProvider::FaceEntry::GetAvailableFaceStyle
 // ----------------------------------------------------------------------------
-char gameswf::FaceProvider::FaceEntry::GetAvailableFaceStyle(gameswf::FaceProvider::FaceEntry::Self *self, int a2)
+int gameswf::FaceProvider::FaceEntry::GetAvailableFaceStyle(gameswf::FaceProvider::FaceEntry::Self *self, int a2)
 {
-  char result;
-
-  result = a2;
-  if ( *((uint32_t *)self + a2) == 0 )
-  {
-    result = 0;
-    if ( *(uint32_t *)self == 0 )
-    {
-      result = 1;
-      if ( *((uint32_t *)self + 1) == 0 )
-      {
-        result = 2;
-        if ( *((uint32_t *)self + 2) == 0 )
-          return *((uint32_t *)self + 3) != 0 ? 3 : 0;
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_11701f0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

@@ -2,6 +2,9 @@
 #include "glitch_collada_part01.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_d19140(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_cfb380(void);
 
 // recovered bodies (sources/Recovered)
@@ -17977,78 +17980,7 @@ void glitch::collada::ps::CParticleSystemLifeModel::resetPLifeModel()
 // ----------------------------------------------------------------------------
 int glitch::collada::ps::CParticleSystemLifeModel::initPLife(float *a1, int *a2, int *a3)
 {
-  int *v3;
-  int result;
-  int v5;
-  float v6; // xmm0_4
-  float v7; // xmm2_4
-  float v8; // xmm3_4
-  int v9;
-  float v10; // xmm0_4
-  float v11; // xmm0_4
-  float v12; // xmm0_4
-  float v13; // xmm0_4
-  float v14;
-  unsigned int v15;
-
-  v3 = a2;
-  result = *(uint32_t *)a1;
-  v5 = (int)(uintptr_t)(a1) + *(uint32_t *)(*(uint32_t *)a1 - 12);
-  v6 = *(float *)(v5 + 60);
-  if ( a3 != a2 )
-  {
-    v7 = *(float *)(v5 + 64) - v6;
-    v8 = *(float *)(v5 + 52) - v6;
-    while ( 1 )
-    {
-      v13 = a1[3];
-      if ( v13 == 0.0 )
-      {
-        v9 = 3399 * ((int32_t)*(uint32_t *)(v5 + 100) / -44488) + 48271 * ((int32_t)*(uint32_t *)(v5 + 100) % 44488);
-        *(uint32_t *)(v5 + 100) = v9;
-        if ( v9 < 0 )
-        {
-          v9 += 0x7FFFFFFF;
-          *(uint32_t *)(v5 + 100) = v9;
-        }
-        v10 = (double)v9 * 4.656612875245797e-10;
-      }
-      else
-      {
-        *(float *)&v15 = v8 + *(float *)(v5 + 64);
-        v14 = glitch::collada::ps::CSmoothRandomGenerator::rand(
-                (glitch::collada::ps::CSmoothRandomGenerator::Self *)(v5 + 108),
-                0x11u,
-                v13,
-                v15);
-        v10 = v14;
-        v8 = *(float *)&v15;
-      }
-      v11 = (float)(v10 + -0.5) * a1[2];
-      *(uint32_t *)(*v3 + 84) = 0;
-      *(float *)(*v3 + 88) = v11 + a1[1];
-      result = *v3;
-      v12 = *(float *)(*v3 + 88);
-      if ( v12 == 0.0
-        || (*(float *)(result + 84) = *(float *)(result + 84) + (float)(v7 / v12),
-            v7 = v7 + *(float *)((char *)a1 + *(uint32_t *)(*(uint32_t *)a1 - 12) + 64),
-            result = *v3,
-            *(float *)(*v3 + 88) <= 0.0) )
-      {
-        *(uint32_t *)(result + 84) = 0x40000000;
-        result = *v3++;
-        *(uint32_t *)(result + 88) = -1082130432;
-        if ( a3 == v3 )
-          return result;
-      }
-      else if ( a3 == ++v3 )
-      {
-        return result;
-      }
-      v5 = (int)(uintptr_t)(a1) + *(uint32_t *)(*(uint32_t *)a1 - 12);
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_d19140)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

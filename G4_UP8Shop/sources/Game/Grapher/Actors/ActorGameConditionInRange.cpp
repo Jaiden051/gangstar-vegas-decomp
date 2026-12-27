@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameConditionInRange.h"
+extern "C" void g4r_c57050(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameConditionInRange::CreateInstance  (binary VA: 0x0)
@@ -220,100 +221,7 @@ int sub_C4EA40(char *a1, int a2, grapher::ActorContext::Self *a3)
 // ----------------------------------------------------------------------------
 void sub_C57050(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int v3;
-  int v4;
-  bool v5;
-  int v6;
-  int v7;
-  int v8;
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorVariable::Self *v10;
-  void **v11;
-  void **v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  grapher::ActorManager::Self *v27;
-  g4_cxa_guard_t *v28;
-  void *v29[9];
-
-  v3 = 0;
-  G4_VCALL<void>(a1, 28, a3);
-  v4 = sub_857260(a1, 0, (int)(uintptr_t)(a3));
-  v5 = v4 == 0;
-  v6 = v4 + 12;
-  v7 = *((uint32_t *)a1 + 13);
-  if ( !v5 )
-    v3 = v6;
-  if ( v7 != 0 )
-    sub_5459F0((int)(uintptr_t)(a1) + 52, v7 + 16);
-  if ( v3 != 0 )
-  {
-    v8 = 0;
-    *((uint32_t *)a1 + 13) = v3 - 12;
-    if ( v3 != 12 )
-      v8 = v3;
-    sub_C5A550(v8, (char *)a1 + 52, 0);
-  }
-  else
-  {
-    *((uint32_t *)a1 + 13) = 0;
-  }
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 2);
-  *((float *)a1 + 14) = sub_838060(
-                          (int)(uintptr_t)(a1),
-                          Variable,
-                          a3,
-                          v13,
-                          v15,
-                          v17,
-                          v19,
-                          v21,
-                          v23,
-                          v25,
-                          (int)(uintptr_t)(v27),
-                          (grapher::ActorContext::Self *)v28);
-  v29[0] = v29;
-  v29[1] = v29;
-  sub_8560A0(a1, 1, (int)(uintptr_t)(v29), (int)(uintptr_t)(a3), 0x7FFFFFFF);
-  if ( a2 == 0 )
-    *((uint8_t *)a1 + 61) = 0;
-  sub_C4E810(a1, a3);
-  v10 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 3);
-  if ( (uint8_t)sub_837730((int)(uintptr_t)(a1), v10, a3, v14, v16, v18, v20, v22, v24, v26) == 0 )
-  {
-    if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-    {
-      grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-      __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
-    }
-    grapher::ActorManager::AddIntoUpdateList((grapher::ActorManager::Self *)&unk_20D5B60, a1, a3);
-  }
-  grapher::ActorBase::FireEvent(a1, 1, a3);
-  v11 = (void **)v29[0];
-  if ( v29[0] != v29 )
-  {
-    while ( 1 )
-    {
-      v12 = (void **)*v11;
-      opDelete(v11);
-      if ( v12 == v29 )
-        break;
-      v11 = v12;
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c57050)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

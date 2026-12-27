@@ -2,6 +2,17 @@
 #include "havok_physics_hkpGroupFi.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_16b39c0(void);
+extern "C" void g4r_16b3a50(void);
+extern "C" void g4r_16b3c30(void);
+extern "C" void g4r_16b3d40(void);
+extern "C" void g4r_16b3db0(void);
+extern "C" void g4r_16b3f60(void);
+extern "C" void g4r_16b3fa0(void);
+extern "C" void g4r_16b3fd0(void);
+extern "C" void g4r_16b4010(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_16b3af0(void);
 extern "C" void g4r_16b3bb0(void);
 extern "C" void g4r_182c720(void);
@@ -36,11 +47,7 @@ int hkpGroupFilter::dummyUnused()
 // ----------------------------------------------------------------------------
 void hkpGroupFilter::Destroy(hkpGroupFilter::Self *self)
 {
-  *((uint32_t *)self + 5) = (uint32_t)(uintptr_t)(&off_2054D80);
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(&off_2054D98);
-  *((uint32_t *)self + 3) = ((uint32_t)(uintptr_t)&off_2054DB0);
-  *((uint32_t *)self + 2) = (uint32_t)(uintptr_t)(&off_2054DD0);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16b39c0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -49,15 +56,7 @@ void hkpGroupFilter::Destroy(hkpGroupFilter::Self *self)
 // ----------------------------------------------------------------------------
 void hkpGroupFilter::Destroy_ea16b3a50(hkpGroupFilter::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpGroupFilter::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 256;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16b3a50)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -84,8 +83,7 @@ hkpGroupFilter::Self * hkpGroupFilter::isCollisionEnabled(hkpGroupFilter::Self *
 // ----------------------------------------------------------------------------
 hkpGroupFilter::Self * hkpGroupFilter::isCollisionEnabled(hkpGroupFilter::Self *self, const hkpCollidable::Self *a2, const hkpCollidable::Self *a3, int a4)
 {
-  hkpGroupFilter::isCollisionEnabled(self, (unsigned int)(uintptr_t)(a2), *((uint32_t *)a3 + 7), *(uint32_t *)(a4 + 28));
-  return self;
+  return (hkpGroupFilter::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16b3c30)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -103,11 +101,7 @@ hkpGroupFilter::Self * hkpGroupFilter::isCollisionEnabled(hkpGroupFilter::Self *
 // ----------------------------------------------------------------------------
 hkpGroupFilter::Self * hkpGroupFilter::isCollisionEnabled(hkpGroupFilter::Self *a1, unsigned int a2, int a3, int a4, int a5)
 {
-  unsigned int v5;
-
-  v5 = G4_VCALL<int>(a4, 20, a5);
-  hkpGroupFilter::isCollisionEnabled(a1, a2, *(uint32_t *)(a3 + 32), v5);
-  return a1;
+  return (hkpGroupFilter::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16b3d40)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -116,8 +110,7 @@ hkpGroupFilter::Self * hkpGroupFilter::isCollisionEnabled(hkpGroupFilter::Self *
 // ----------------------------------------------------------------------------
 hkpGroupFilter::Self * hkpGroupFilter::isCollisionEnabled(hkpGroupFilter::Self *a1, unsigned int a2, int a3, int a4)
 {
-  hkpGroupFilter::isCollisionEnabled(a1, a2, *(uint32_t *)(a3 + 36), *(uint32_t *)(a4 + 28));
-  return a1;
+  return (hkpGroupFilter::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16b3db0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -135,21 +128,7 @@ hkpGroupFilter::Self * hkpGroupFilter::isCollisionEnabled(hkpGroupFilter::Self *
 // ----------------------------------------------------------------------------
 hkpGroupFilter::Self * hkpGroupFilter::enableCollisionsUsingBitfield(hkpGroupFilter::Self *self, unsigned int a2, unsigned int a3)
 {
-  int v3;
-  hkpGroupFilter::Self *result;
-
-  v3 = 0;
-  result = self;
-  do
-  {
-    if ( (a2 & (1 << ((v3) & 31))) != 0 )
-      *((uint32_t *)self + v3 + 13) |= a3;
-    if ( (a3 & (1 << ((v3) & 31))) != 0 )
-      *((uint32_t *)self + v3 + 13) |= a2;
-    ++v3;
-  }
-  while ( v3 != 32 );
-  return result;
+  return (hkpGroupFilter::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16b3f60)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -158,9 +137,7 @@ hkpGroupFilter::Self * hkpGroupFilter::enableCollisionsUsingBitfield(hkpGroupFil
 // ----------------------------------------------------------------------------
 hkpGroupFilter::Self * hkpGroupFilter::enableCollisionsBetween(hkpGroupFilter::Self *self, int a2, int a3)
 {
-  *((uint32_t *)self + a2 + 13) |= 1 << ((a3) & 31);
-  *((uint32_t *)self + a3 + 13) |= 1 << ((a2) & 31);
-  return self;
+  return (hkpGroupFilter::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16b3fa0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -169,9 +146,7 @@ hkpGroupFilter::Self * hkpGroupFilter::enableCollisionsBetween(hkpGroupFilter::S
 // ----------------------------------------------------------------------------
 hkpGroupFilter::Self * hkpGroupFilter::disableCollisionsBetween(hkpGroupFilter::Self *self, int a2, int a3)
 {
-  *((uint32_t *)self + a2 + 13) &= ~(1 << ((a3) & 31));
-  *((uint32_t *)self + a3 + 13) &= ~(1 << ((a2) & 31));
-  return self;
+  return (hkpGroupFilter::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16b3fd0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -180,21 +155,7 @@ hkpGroupFilter::Self * hkpGroupFilter::disableCollisionsBetween(hkpGroupFilter::
 // ----------------------------------------------------------------------------
 hkpGroupFilter::Self * hkpGroupFilter::disableCollisionsUsingBitfield(hkpGroupFilter::Self *self, unsigned int a2, unsigned int a3)
 {
-  int v3;
-  hkpGroupFilter::Self *result;
-
-  v3 = 0;
-  result = self;
-  do
-  {
-    if ( (a2 & (1 << ((v3) & 31))) != 0 )
-      *((uint32_t *)self + v3 + 13) &= ~a3;
-    if ( (a3 & (1 << ((v3) & 31))) != 0 )
-      *((uint32_t *)self + v3 + 13) &= ~a2;
-    ++v3;
-  }
-  while ( v3 != 32 );
-  return result;
+  return (hkpGroupFilter::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16b4010)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

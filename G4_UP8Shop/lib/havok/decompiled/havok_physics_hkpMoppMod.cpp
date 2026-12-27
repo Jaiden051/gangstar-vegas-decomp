@@ -2,6 +2,9 @@
 #include "havok_physics_hkpMoppMod.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1697290(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_17c6e30(void);
 
 
@@ -26,8 +29,7 @@ void hkpMoppModifier::Destroy(hkpMoppModifier::Self *self)
 // ----------------------------------------------------------------------------
 void hkpMoppModifier::Destroy_ea1697290(hkpMoppModifier::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2099518);
-  opDelete(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1697290)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

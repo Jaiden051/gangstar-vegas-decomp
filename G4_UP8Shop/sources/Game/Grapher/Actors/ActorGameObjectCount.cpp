@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameObjectCount.h"
+extern "C" void g4r_c38f30(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameObjectCount::CreateInstance  (binary VA: 0x0)
@@ -133,32 +134,7 @@ int sub_C30C30(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_C38F30(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  void **v3;
-  int i;
-  void **v5;
-  void **v6;
-  void *v7[9];
-
-  v7[0] = v7;
-  v7[1] = v7;
-  sub_8560A0(a1, 0, (int)(uintptr_t)(v7), (int)(uintptr_t)(a3), 0x7FFFFFFF);
-  v3 = (void **)v7[0];
-  for ( i = 0; v3 != v7; ++i )
-    v3 = (void **)*v3;
-  sub_836F40(a1, 1, i, a3);
-  grapher::ActorBase::FireEvent(a1, 1, a3);
-  v5 = (void **)v7[0];
-  if ( v7[0] != v7 )
-  {
-    while ( 1 )
-    {
-      v6 = (void **)*v5;
-      opDelete(v5);
-      if ( v6 == v7 )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c38f30)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

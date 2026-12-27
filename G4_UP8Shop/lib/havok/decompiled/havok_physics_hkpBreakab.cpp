@@ -2,6 +2,19 @@
 #include "havok_physics_hkpBreakab.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_172b140(void);
+extern "C" void g4r_1730090(void);
+extern "C" void g4r_1730120(void);
+extern "C" void g4r_17311a0(void);
+extern "C" void g4r_17311f0(void);
+extern "C" void g4r_17312d0(void);
+extern "C" void g4r_1731330(void);
+extern "C" void g4r_17667b0(void);
+extern "C" void g4r_17668a0(void);
+extern "C" void g4r_1766a50(void);
+extern "C" void g4r_1767070(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_172f780(void);
 extern "C" void g4r_172f830(void);
 extern "C" void g4r_172f910(void);
@@ -49,15 +62,7 @@ void hkpBreakableBody::Controller::Destroy(hkpBreakableBody::Controller::Self *s
 // ----------------------------------------------------------------------------
 void hkpBreakableBody::Controller::Destroy_ea172b140(hkpBreakableBody::Controller::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 12;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_172b140)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -228,15 +233,7 @@ void hkpBreakableMultiMaterial::Construct(hkpBreakableMultiMaterial::Self *self,
 // ----------------------------------------------------------------------------
 hkpBreakableMultiMaterial::InverseMapping::Self * hkpBreakableMultiMaterial::InverseMapping::Construct(hkpBreakableMultiMaterial::InverseMapping::Self *self)
 {
-  *((uint32_t *)self + 1) = -65535;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209EB80);
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 4) = 0x80000000;
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 6) = 0;
-  *((uint32_t *)self + 7) = 0x80000000;
-  return self;
+  return (hkpBreakableMultiMaterial::InverseMapping::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1730090)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -265,20 +262,7 @@ uint32_t * hkpBreakableMultiMaterial::InverseMapping::Construct(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int hkpBreakableMultiMaterial::findSubMaterial(hkpBreakableMultiMaterial::Self *self, const hkpBreakableMaterial::Self *a2)
 {
-  int result;
-  int v3;
-
-  result = *((uint32_t *)self + 6) - 1;
-  if ( result < 0 )
-    return -1;
-  v3 = *((uint32_t *)self + 5);
-  if ( a2 != *(const hkpBreakableMaterial::Self **)(v3 + 4 * result) )
-  {
-    do
-      --result;
-    while ( result != -1 && a2 != *(const hkpBreakableMaterial::Self **)(v3 + 4 * result) );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1730120)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -350,22 +334,7 @@ int hkpBreakableMaterial::getNumSubMaterials()
 // ----------------------------------------------------------------------------
 int hkpBreakableMaterial::ShapeKeyCollector::addShapeKeyBatch(hkpBreakableMaterial::ShapeKeyCollector::Self *self, const unsigned int *a2, int a3)
 {
-  int v3;
-  int result;
-  unsigned int v5;
-
-  v3 = 0;
-  result = a3;
-  if ( a3 > 0 )
-  {
-    do
-    {
-      v5 = a2[v3++];
-      result = G4_VCALL<int>(self, 8, v5);
-    }
-    while ( v3 != a3 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17311a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -374,21 +343,7 @@ int hkpBreakableMaterial::ShapeKeyCollector::addShapeKeyBatch(hkpBreakableMateri
 // ----------------------------------------------------------------------------
 int hkpBreakableMaterial::ShapeKeyCollector::addContiguousShapeKeyRange(hkpBreakableMaterial::ShapeKeyCollector::Self *self, unsigned int a2, int a3)
 {
-  int v3;
-  unsigned int v4;
-  int result;
-
-  v3 = 0;
-  if ( a3 > 0 )
-  {
-    do
-    {
-      v4 = v3++ | a2;
-      result = G4_VCALL<int>(self, 8, v4);
-    }
-    while ( v3 != a3 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17311f0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -416,15 +371,7 @@ void hkpBreakableMaterial::Destroy(hkpBreakableMaterial::Self *self)
 // ----------------------------------------------------------------------------
 void hkpBreakableMaterial::Destroy_ea17312d0(hkpBreakableMaterial::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpBreakableMaterial::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 20;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_17312d0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -433,15 +380,7 @@ void hkpBreakableMaterial::Destroy_ea17312d0(hkpBreakableMaterial::Self *self)
 // ----------------------------------------------------------------------------
 void hkpBreakableMaterial::ShapeKeyCollector::Destroy_ea1731330(hkpBreakableMaterial::ShapeKeyCollector::Self *self)
 {
-  int address;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209EDB0);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  (*(void (**)(uint32_t, hkpBreakableMaterial::ShapeKeyCollector::Self *, int))(**(uint32_t **)(*(uint32_t *)address + 44)
-                                                                              + 12))(
-    *(uint32_t *)(*(uint32_t *)address + 44),
-    self,
-    4);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1731330)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -496,10 +435,7 @@ hkpBreakableConstraintData::Self * hkpBreakableConstraintData::isBuildJacobianCa
 // ----------------------------------------------------------------------------
 int hkpBreakableConstraintData::getConstraintInfo(int a1, int a2)
 {
-  (*(void (**)(uint32_t, int))(**(uint32_t **)(a1 + 12) + 24))(*(uint32_t *)(a1 + 12), a2);
-  *(uint32_t *)(a2 + 16) = a1 + 16;
-  *(uint32_t *)(a2 + 20) = 16;
-  return 16;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_17667b0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -537,15 +473,7 @@ void hkpBreakableConstraintData::Destroy(hkpBreakableConstraintData::Self *self)
 // ----------------------------------------------------------------------------
 void hkpBreakableConstraintData::Destroy_ea17668a0(hkpBreakableConstraintData::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpBreakableConstraintData::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 48;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_17668a0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -572,30 +500,7 @@ int hkpBreakableConstraintData::deepClone(hkpBreakableConstraintData::Self *self
 // ----------------------------------------------------------------------------
 int hkpBreakableConstraintData::postFinish(hkpBreakableConstraintData::Self *self)
 {
-  int result;
-  typedef char _g4_t_v2;
-  typedef uint32_t _g4_t_v3[2];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v2)) > _g4_s0 ? (4u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v3)) > _g4_s1 ? (24u + sizeof(_g4_t_v3)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 4u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 24u);
-
-  result = *((uint32_t *)self + 3);
-  *((uint16_t *)self + 16) = 0;
-  *((uint16_t *)self + 17) = 0;
-  if ( result != 0 )
-  {
-    v2 = 1;
-    G4_VCALL<void>(result, 76, v2, v3);
-    *((uint16_t *)self + 16) = v3[0];
-    result = v3[1];
-    *((uint16_t *)self + 17) = v3[1];
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1766a50)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -632,7 +537,7 @@ int hkpBreakableConstraintData::buildJacobianCallback(int a1, uint32_t *a2, int 
 // ----------------------------------------------------------------------------
 int hkpBreakableConstraintData::buildNopJacobian(int a1, int a2, int a3)
 {
-  return (*(int (**)(int, int, uint32_t, int))(a2 + 92))(a2, a3, 0, 8);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1767070)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

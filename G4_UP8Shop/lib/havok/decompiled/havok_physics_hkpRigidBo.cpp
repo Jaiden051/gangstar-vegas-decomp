@@ -2,6 +2,25 @@
 #include "havok_physics_hkpRigidBo.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_172f450(void);
+extern "C" void g4r_172f600(void);
+extern "C" void g4r_172f690(void);
+extern "C" void g4r_175b970(void);
+extern "C" void g4r_175b9a0(void);
+extern "C" void g4r_175c250(void);
+extern "C" void g4r_175c420(void);
+extern "C" void g4r_175c880(void);
+extern "C" void g4r_175d070(void);
+extern "C" void g4r_175d0b0(void);
+extern "C" void g4r_175d0f0(void);
+extern "C" void g4r_175d140(void);
+extern "C" void g4r_175d180(void);
+extern "C" void g4r_175d1b0(void);
+extern "C" void g4r_175d200(void);
+extern "C" void g4r_175d250(void);
+extern "C" void g4r_175d280(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_175bba0(void);
 extern "C" void g4r_175bf80(void);
 extern "C" void g4r_175c1b0(void);
@@ -53,59 +72,7 @@ void * hkpRigidBody::staticClass()
 // ----------------------------------------------------------------------------
 void hkpRigidBodyCinfo::Construct(hkpRigidBodyCinfo::Self *self)
 {
-  *((g4_int128_t *)self + 1) = 0;
-  *((uint32_t *)self + 12) = 0;
-  *((uint32_t *)self + 13) = 0;
-  *((uint32_t *)self + 8) = 0;
-  *((uint32_t *)self + 14) = 0;
-  *((uint32_t *)self + 15) = 0;
-  *((uint32_t *)self + 9) = 0;
-  *((uint32_t *)self + 16) = 0;
-  *((uint32_t *)self + 17) = 0;
-  *((uint32_t *)self + 10) = 0;
-  *((uint32_t *)self + 18) = 0;
-  *((uint32_t *)self + 19) = 0;
-  *((uint32_t *)self + 11) = 1065353216;
-  *((uint32_t *)self + 21) = 0;
-  *((uint32_t *)self + 22) = 0;
-  *((uint32_t *)self + 23) = 0;
-  *((uint32_t *)self + 24) = 0;
-  *((uint32_t *)self + 26) = 0;
-  *((uint32_t *)self + 27) = 0;
-  *((uint32_t *)self + 28) = 0;
-  *((uint32_t *)self + 29) = 0;
-  *((uint32_t *)self + 31) = 0;
-  *((uint32_t *)self + 20) = 1065353216;
-  *((uint32_t *)self + 25) = 1065353216;
-  *((uint32_t *)self + 30) = 1065353216;
-  *((uint32_t *)self + 38) = 1028443341;
-  *((uint32_t *)self + 40) = 1056964608;
-  *((uint32_t *)self + 32) = 0;
-  *((uint32_t *)self + 42) = 1053609165;
-  *((uint32_t *)self + 33) = 0;
-  *((uint8_t *)self + 180) = 1;
-  *((uint32_t *)self + 34) = 0;
-  *((uint8_t *)self + 181) = 1;
-  *((uint32_t *)self + 35) = 0;
-  *((uint8_t *)self + 182) = 2;
-  *((uint32_t *)self + 37) = 0;
-  *(uint32_t *)self = 0;
-  *((uint32_t *)self + 41) = 0;
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 48) = 0;
-  *((uint32_t *)self + 36) = 1065353216;
-  *((uint8_t *)self + 200) = -1;
-  *((uint32_t *)self + 39) = 1065353216;
-  *((uint32_t *)self + 46) = -1082130432;
-  *((uint32_t *)self + 43) = 1128792064;
-  *((uint8_t *)self + 201) = 0;
-  *((uint32_t *)self + 44) = 1128792064;
-  *((uint8_t *)self + 202) = 0;
-  *((uint32_t *)self + 47) = 1065353216;
-  *((uint8_t *)self + 203) = 0;
-  *((uint8_t *)self + 196) = 1;
-  *((uint16_t *)self + 99) = -1;
-  *((uint8_t *)self + 204) = 0;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_172f450)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -114,24 +81,7 @@ void hkpRigidBodyCinfo::Construct(hkpRigidBodyCinfo::Self *self)
 // ----------------------------------------------------------------------------
 hkpRigidBodyCinfo::Self * hkpRigidBodyCinfo::setMassProperties(hkpRigidBodyCinfo::Self *self, const hkMassProperties::Self *a2)
 {
-  *((uint32_t *)self + 36) = *((uint32_t *)a2 + 1);
-  *((uint32_t *)self + 20) = *((uint32_t *)a2 + 8);
-  *((uint32_t *)self + 21) = *((uint32_t *)a2 + 9);
-  *((uint32_t *)self + 22) = *((uint32_t *)a2 + 10);
-  *((uint32_t *)self + 23) = *((uint32_t *)a2 + 11);
-  *((uint32_t *)self + 24) = *((uint32_t *)a2 + 12);
-  *((uint32_t *)self + 25) = *((uint32_t *)a2 + 13);
-  *((uint32_t *)self + 26) = *((uint32_t *)a2 + 14);
-  *((uint32_t *)self + 27) = *((uint32_t *)a2 + 15);
-  *((uint32_t *)self + 28) = *((uint32_t *)a2 + 16);
-  *((uint32_t *)self + 29) = *((uint32_t *)a2 + 17);
-  *((uint32_t *)self + 30) = *((uint32_t *)a2 + 18);
-  *((uint32_t *)self + 31) = *((uint32_t *)a2 + 19);
-  *((uint32_t *)self + 32) = *((uint32_t *)a2 + 4);
-  *((uint32_t *)self + 33) = *((uint32_t *)a2 + 5);
-  *((uint32_t *)self + 34) = *((uint32_t *)a2 + 6);
-  *((uint32_t *)self + 35) = *((uint32_t *)a2 + 7);
-  return self;
+  return (hkpRigidBodyCinfo::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_172f600)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -140,11 +90,7 @@ hkpRigidBodyCinfo::Self * hkpRigidBodyCinfo::setMassProperties(hkpRigidBodyCinfo
 // ----------------------------------------------------------------------------
 hkQuaternionf::Self * hkpRigidBodyCinfo::setTransform(hkpRigidBodyCinfo::Self *self, const hkTransformf::Self *a2)
 {
-  *((uint32_t *)self + 4) = *((uint32_t *)a2 + 12);
-  *((uint32_t *)self + 5) = *((uint32_t *)a2 + 13);
-  *((uint32_t *)self + 6) = *((uint32_t *)a2 + 14);
-  *((uint32_t *)self + 7) = *((uint32_t *)a2 + 15);
-  return hkQuaternionf::set((hkpRigidBodyCinfo::Self *)((char *)self + 32), a2);
+  return (hkQuaternionf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_172f690)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -162,8 +108,7 @@ char * hkpRigidBody::getMotionState(hkpRigidBody::Self *self)
 // ----------------------------------------------------------------------------
 void hkpRigidBody::Destroy(hkpRigidBody::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209FB28);
-  hkpEntity::Destroy(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_175b970)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -172,15 +117,7 @@ void hkpRigidBody::Destroy(hkpRigidBody::Self *self)
 // ----------------------------------------------------------------------------
 void hkpRigidBody::Destroy_ea175b9a0(hkpRigidBody::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpRigidBody::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 544;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_175b9a0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -334,26 +271,7 @@ int hkpRigidBody::setMotionType(hkpWorld::Self *a1, int a2, hkpEntity::Self *a3,
 // ----------------------------------------------------------------------------
 int hkpRigidBody::setCenterOfMassLocal(hkpRigidBody::Self *self, const hkVector4f::Self *a2)
 {
-  typedef float _g4_t_v3;
-  typedef float _g4_t_v4[6];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v4)) > _g4_s1 ? (16u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 16u);
-
-  (*(void (**)(char *, const hkVector4f::Self *))(*((uint32_t *)self + 56) + 60))((char *)self + 224, a2);
-  return hkpRigidBody::updateCachedShapeInfo(
-           self,
-           *((const hkpShape::Self **)self + 4),
-           (hkVector4f::Self *)v4,
-           v3,
-           v4[0],
-           v4[1],
-           v4[2]);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_175c250)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -380,186 +298,7 @@ void hkpRigidBody::enableDeactivation(hkpRigidBody::Self *self, bool a2)
 // ----------------------------------------------------------------------------
 void hkpRigidBody::Construct(hkpRigidBody::Self *self, const hkpRigidBodyCinfo::Self *a2)
 {
-  hkpRigidBody::Self *v2;
-  int v3;
-  int v4;
-  int v5;
-  int32_t v6; // kr00_4
-  int32_t v7;
-  int32_t v8; // ett
-  bool v9;
-  int v10;
-  __m128 v11;
-  __m128i v12;
-  __m128i v13;
-  __m128i v14;
-  __m128i v15;
-  char v16;
-  __m128i v17;
-  char ShapeDepth;
-  int v19;
-  int32_t v20; // kr04_4
-  float v21; // xmm1_4
-  hkpRigidBody::Self *thisa;
-  typedef const hkpShape::Self *_g4_t_v22;
-  typedef float _g4_t_v23;
-  typedef float _g4_t_v24;
-  typedef float _g4_t_v25;
-  typedef float _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef float _g4_t_v28[7];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v22)) > _g4_s0 ? (4u + sizeof(_g4_t_v22)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v23)) > _g4_s1 ? (12u + sizeof(_g4_t_v23)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v24)) > _g4_s2 ? (16u + sizeof(_g4_t_v24)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v25)) > _g4_s3 ? (20u + sizeof(_g4_t_v25)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v26)) > _g4_s4 ? (24u + sizeof(_g4_t_v26)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v27)) > _g4_s5 ? (40u + sizeof(_g4_t_v27)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v28)) > _g4_s6 ? (48u + sizeof(_g4_t_v28)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 4u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 12u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 16u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 20u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 24u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 40u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 48u);
-
-  v2 = self;
-  hkpEntity::Construct(self, *((const hkpShape::Self **)a2 + 1));
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209FB28);
-  *((uint8_t *)self + 136) = *((uint8_t *)a2 + 196);
-  *((uint16_t *)self + 83) = *((uint16_t *)a2 + 99);
-  *((uint32_t *)self + 11) = *(uint32_t *)a2;
-  v3 = *((uint32_t *)a2 + 48);
-  if ( v3 != 0 && *(uint16_t *)(v3 + 6) != 0 )
-  {
-    do
-    {
-      v20 = *(uint32_t *)(v3 + 4);
-      HIWORD(v19) = HIWORD(v20);
-      LOWORD(v19) = 0;
-    }
-    while ( v20 != __sync_val_compare_and_swap(
-                     (volatile int32_t *)(v3 + 4),
-                     v20,
-                     v19 | (uint16_t)(v20 + 1)) );
-    v2 = self;
-  }
-  v4 = *((uint32_t *)v2 + 132);
-  if ( v4 != 0 && *(uint16_t *)(v4 + 6) != 0 )
-  {
-    v27 = v3;
-    thisa = v2;
-    do
-    {
-      v6 = *(uint32_t *)(v4 + 4);
-      HIWORD(v5) = HIWORD(v6);
-      LOWORD(v5) = 0;
-      v7 = v5 | (uint16_t)(v6 - 1);
-      v8 = v6;
-    }
-    while ( v8 != __sync_val_compare_and_swap((volatile int32_t *)(v4 + 4), v8, v7) );
-    v2 = thisa;
-    v9 = (uint16_t)v7 == 0;
-    v3 = v27;
-    if ( v9 )
-    {
-      G4_VCALL<void>(v4, 16);
-      v3 = v27;
-    }
-  }
-  *((uint32_t *)v2 + 132) = v3;
-  v10 = *((char *)a2 + 180);
-  if ( (uint8_t)v10 == 5 )
-  {
-    hkpFixedRigidMotion::Construct(
-      (hkpRigidBody::Self *)((char *)v2 + 224),
-      (const hkpRigidBodyCinfo::Self *)((char *)a2 + 16),
-      (const hkpRigidBodyCinfo::Self *)((char *)a2 + 32));
-    v28[0] = *((float *)a2 + 43);
-    hkUFloat8::opAssign((hkpRigidBody::Self *)((char *)v2 + 410), v28);
-    v28[0] = *((float *)a2 + 44);
-    hkUFloat8::opAssign((hkpRigidBody::Self *)((char *)v2 + 411), v28);
-    hkpMotion::setDeactivationClass((hkpRigidBody::Self *)((char *)v2 + 224), 1);
-    *((uint32_t *)v2 + 6) = (uint32_t)(uintptr_t)((char *)v2 + 240);
-    v11 = _mm_cmple_ss(g4_m128_u32(*((unsigned int *)a2 + 46)), *(__m128 *)&dword_1C7B5A8);
-    *((uint32_t *)v2 + 23) =g4_m128_lane<uint32_t>(_mm_andnot_ps(v11, g4_m128_u32(*((unsigned int *)a2 + 46))), 0)
-                         |g4_m128_lane<int32_t>(v11, 0) & 0x7F7FFFEE;
-  }
-  else
-  {
-    hkpRigidBody::createDynamicRigidMotion(
-      v10,
-      (hkVector4f::Self *)((const hkpRigidBodyCinfo::Self *)((char *)a2 + 16)),
-      (hkQuaternionf::Self *)((const hkpRigidBodyCinfo::Self *)((char *)a2 + 32)),
-      *((uint32_t *)a2 + 36),
-      (float *)a2 + 20,
-      (int)(uintptr_t)(a2) + 128,
-      *((uint32_t *)a2 + 43),
-      *((uint32_t *)a2 + 44),
-      (hkpMotion::Self *)((hkpRigidBody::Self *)((char *)v2 + 224)));
-    hkpMotion::setDeactivationClass((hkpRigidBody::Self *)((char *)v2 + 224), *((char *)a2 + 182));
-    hkpEntity::activate(v2);
-    hkpMotion::setLinearVelocity((hkpRigidBody::Self *)((char *)v2 + 224), (const hkpRigidBodyCinfo::Self *)((char *)a2 + 48));
-    hkpEntity::activate(v2);
-    hkpMotion::setAngularVelocity((hkpRigidBody::Self *)((char *)v2 + 224), (const hkpRigidBodyCinfo::Self *)((char *)a2 + 64));
-    *((uint32_t *)v2 + 6) = (uint32_t)(uintptr_t)((char *)v2 + 240);
-    *((uint32_t *)v2 + 23) = *((uint32_t *)a2 + 46);
-  }
-  hkpRigidBody::enableDeactivation(v2, *((uint8_t *)a2 + 181) != 0);
-g4_m128_raw(v12) = *((unsigned int *)a2 + 37);
-g4_m128_raw(v13) = 0x3F808000u;
-  *(float *)g4_m128_ptr<int32_t>(v12) = *(float *)g4_m128_ptr<int32_t>(v12) * 1.0039062f;
-  *((uint16_t *)v2 + 202) = (unsigned int)_mm_cvtsi128_si32(v12) >> 16;
-g4_m128_raw(v14) = *((unsigned int *)a2 + 38);
-  *(float *)g4_m128_ptr<int32_t>(v14) = *(float *)g4_m128_ptr<int32_t>(v14) * 1.0039062f;
-  *((uint16_t *)v2 + 203) = (unsigned int)_mm_cvtsi128_si32(v14) >> 16;
-g4_m128_raw(v15) = *((unsigned int *)a2 + 47);
-  *(float *)g4_m128_ptr<int32_t>(v15) = *(float *)g4_m128_ptr<int32_t>(v15) * 1.0039062f;
-  *((uint16_t *)v2 + 204) = (unsigned int)_mm_cvtsi128_si32(v15) >> 16;
-  if ( *((uint32_t *)v2 + 4) != 0 )
-  {
-    hkpRigidBody::updateCachedShapeInfo(v2, *((const hkpShape::Self **)v2 + 4), (hkVector4f::Self *)v28, v23, v24, v25, v26);
-g4_m128_raw(v13) = 0x3F808000u;
-    if ( *((float *)v2 + 23) <= 0.0 )
-    {
-      v21 = fminf(fminf(v28[0], v28[1]), v28[2]);
-      if ( v21 >= 0.5 )
-        *((uint32_t *)v2 + 23) = 1036831949;
-      else
-        *((float *)v2 + 23) = v21 * 0.2f;
-    }
-  }
-  v16 = *((uint8_t *)a2 + 200);
-  if ( v16 == -1 )
-  {
-    if ( *((uint8_t *)v2 + 232) == 5 )
-    {
-      *((uint8_t *)v2 + 42) = 0;
-      goto LABEL_18;
-    }
-    v16 = (*((uint8_t *)a2 + 180) != 4) + 1;
-  }
-  *((uint8_t *)v2 + 42) = v16;
-LABEL_18:
-  *((uint8_t *)v2 + 204) = *((uint8_t *)a2 + 201);
-  if ( *((uint8_t *)a2 + 204) != 0 )
-    *((uint8_t *)v2 + 33) |= 1u;
-  *((uint32_t *)v2 + 35) = *((uint32_t *)a2 + 40);
-g4_m128_raw(v17) = *((unsigned int *)a2 + 41);
-  *(float *)g4_m128_ptr<int32_t>(v17) = *(float *)g4_m128_ptr<int32_t>(v17) * *(float *)g4_m128_ptr<int32_t>(v13);
-  *((uint16_t *)v2 + 69) = (unsigned int)_mm_cvtsi128_si32(v17) >> 16;
-  *((uint32_t *)v2 + 36) = *((uint32_t *)a2 + 42);
-  *(float *)g4_m128_ptr<int32_t>(v13) = *(float *)g4_m128_ptr<int32_t>(v13) * *((float *)a2 + 39);
-  *((uint16_t *)v2 + 255) = (unsigned int)_mm_cvtsi128_si32(v13) >> 16;
-  ShapeDepth = *((uint8_t *)a2 + 203);
-  if ( ShapeDepth < 0 )
-    ShapeDepth = hkpShapeDepthUtil::getShapeDepth(*((hkpShapeDepthUtil::Self **)a2 + 1), v22);
-  *((uint8_t *)v2 + 205) = ShapeDepth;
-  *((uint8_t *)v2 + 206) = *((uint8_t *)a2 + 202);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_175c420)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -568,67 +307,7 @@ g4_m128_raw(v17) = *((unsigned int *)a2 + 41);
 // ----------------------------------------------------------------------------
 int hkpRigidBody::getCinfo(hkpRigidBody::Self *self, hkpRigidBodyCinfo::Self *a2)
 {
-  uint16_t EncodedFloat;
-  int v3; // xmm0_4
-  uint16_t v4;
-  int v5; // xmm0_4
-  int result;
-  float Mass;
-
-  *((uint8_t *)a2 + 204) = *((uint8_t *)self + 33) & 1;
-  *((uint8_t *)a2 + 201) = *((uint8_t *)self + 204);
-  *((uint8_t *)a2 + 203) = *((uint8_t *)self + 205);
-  *((uint16_t *)a2 + 99) = *((uint16_t *)self + 83);
-  *((uint8_t *)a2 + 181) = hkpRigidBody::isDeactivationEnabled(self);
-  *((uint32_t *)a2 + 48) = *((uint32_t *)self + 132);
-  *((uint32_t *)a2 + 40) = *((uint32_t *)self + 35);
-  *((uint32_t *)a2 + 41) = *((int16_t *)self + 69) << 16;
-  *((uint8_t *)a2 + 196) = *((uint8_t *)self + 136);
-  *((uint32_t *)a2 + 42) = *((uint32_t *)self + 36);
-  *((uint32_t *)a2 + 37) = *((int16_t *)self + 202) << 16;
-  *((uint32_t *)a2 + 38) = *((int16_t *)self + 203) << 16;
-  *((uint32_t *)a2 + 12) = *((uint32_t *)self + 108);
-  *((uint32_t *)a2 + 13) = *((uint32_t *)self + 109);
-  *((uint32_t *)a2 + 14) = *((uint32_t *)self + 110);
-  *((uint32_t *)a2 + 15) = *((uint32_t *)self + 111);
-  *((uint32_t *)a2 + 16) = *((uint32_t *)self + 112);
-  *((uint32_t *)a2 + 17) = *((uint32_t *)self + 113);
-  *((uint32_t *)a2 + 18) = *((uint32_t *)self + 114);
-  *((uint32_t *)a2 + 19) = *((uint32_t *)self + 115);
-  Mass = hkpMotion::getMass((hkpRigidBody::Self *)((char *)self + 224));
-  *((float *)a2 + 36) = Mass;
-  (*(void (**)(char *, char *))(*((uint32_t *)self + 56) + 36))((char *)self + 224, (char *)a2 + 80);
-  *((uint8_t *)a2 + 180) = *((uint8_t *)self + 232);
-  *((uint8_t *)a2 + 182) = *((uint8_t *)self + 412);
-  EncodedFloat = hkUFloat8::getEncodedFloat((hkUFloat8::Self *)*((uint8_t *)self + 410));
-  v3 = 0;
-  if ( EncodedFloat != 0 )
-    v3 = (EncodedFloat + 243712) << 12;
-  *((uint32_t *)a2 + 43) = v3;
-  v4 = hkUFloat8::getEncodedFloat((hkUFloat8::Self *)*((uint8_t *)self + 411));
-  v5 = 0;
-  if ( v4 != 0 )
-    v5 = (v4 + 243712) << 12;
-  *((uint32_t *)a2 + 44) = v5;
-  *((uint32_t *)a2 + 4) = *((uint32_t *)self + 72);
-  *((uint32_t *)a2 + 5) = *((uint32_t *)self + 73);
-  *((uint32_t *)a2 + 6) = *((uint32_t *)self + 74);
-  *((uint32_t *)a2 + 7) = *((uint32_t *)self + 75);
-  *((uint32_t *)a2 + 8) = *((uint32_t *)self + 88);
-  *((uint32_t *)a2 + 9) = *((uint32_t *)self + 89);
-  *((uint32_t *)a2 + 10) = *((uint32_t *)self + 90);
-  *((uint32_t *)a2 + 11) = *((uint32_t *)self + 91);
-  *((uint32_t *)a2 + 32) = *((uint32_t *)self + 92);
-  *((uint32_t *)a2 + 33) = *((uint32_t *)self + 93);
-  *((uint32_t *)a2 + 34) = *((uint32_t *)self + 94);
-  *((uint32_t *)a2 + 35) = *((uint32_t *)self + 95);
-  *((uint32_t *)a2 + 1) = *((uint32_t *)self + 4);
-  *(uint32_t *)a2 = *((uint32_t *)self + 11);
-  *((uint32_t *)a2 + 46) = *((uint32_t *)self + 23);
-  *((uint8_t *)a2 + 200) = *((uint8_t *)self + 42);
-  result = *((int16_t *)self + 255) << 16;
-  *((uint32_t *)a2 + 39) = result;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_175c880)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -679,8 +358,7 @@ hkpEntity::Self * hkpRigidBody::updateBroadphaseAndResetCollisionInformationOfWa
 // ----------------------------------------------------------------------------
 hkpEntity::Self * hkpRigidBody::setPosition(hkpRigidBody::Self *self, const hkVector4f::Self *a2)
 {
-  (*(void (**)(char *, const hkVector4f::Self *))(*((uint32_t *)self + 56) + 64))((char *)self + 224, a2);
-  return hkpRigidBody::updateBroadphaseAndResetCollisionInformationOfWarpedBody(self);
+  return (hkpEntity::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_175d070)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -689,8 +367,7 @@ hkpEntity::Self * hkpRigidBody::setPosition(hkpRigidBody::Self *self, const hkVe
 // ----------------------------------------------------------------------------
 hkpEntity::Self * hkpRigidBody::setRotation(hkpRigidBody::Self *self, const hkQuaternionf::Self *a2)
 {
-  (*(void (**)(char *, const hkQuaternionf::Self *))(*((uint32_t *)self + 56) + 68))((char *)self + 224, a2);
-  return hkpRigidBody::updateBroadphaseAndResetCollisionInformationOfWarpedBody(self);
+  return (hkpEntity::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_175d0b0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -699,11 +376,7 @@ hkpEntity::Self * hkpRigidBody::setRotation(hkpRigidBody::Self *self, const hkQu
 // ----------------------------------------------------------------------------
 hkpEntity::Self * hkpRigidBody::setPositionAndRotation(hkpRigidBody::Self *self, const hkVector4f::Self *a2, const hkQuaternionf::Self *a3)
 {
-  (*(void (**)(char *, const hkVector4f::Self *, const hkQuaternionf::Self *))(*((uint32_t *)self + 56) + 72))(
-    (char *)self + 224,
-    a2,
-    a3);
-  return hkpRigidBody::updateBroadphaseAndResetCollisionInformationOfWarpedBody(self);
+  return (hkpEntity::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_175d0f0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -712,8 +385,7 @@ hkpEntity::Self * hkpRigidBody::setPositionAndRotation(hkpRigidBody::Self *self,
 // ----------------------------------------------------------------------------
 hkpEntity::Self * hkpRigidBody::setTransform(hkpRigidBody::Self *self, const hkTransformf::Self *a2)
 {
-  (*(void (**)(char *, const hkTransformf::Self *))(*((uint32_t *)self + 56) + 76))((char *)self + 224, a2);
-  return hkpRigidBody::updateBroadphaseAndResetCollisionInformationOfWarpedBody(self);
+  return (hkpEntity::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_175d140)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -722,7 +394,7 @@ hkpEntity::Self * hkpRigidBody::setTransform(hkpRigidBody::Self *self, const hkT
 // ----------------------------------------------------------------------------
 int hkpRigidBody::setMass(hkpRigidBody::Self *self, float a2)
 {
-  return (*(int (**)(char *, uint32_t))(*((uint32_t *)self + 56) + 20))((char *)self + 224, LODWORD(a2));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_175d180)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -731,7 +403,7 @@ int hkpRigidBody::setMass(hkpRigidBody::Self *self, float a2)
 // ----------------------------------------------------------------------------
 int hkpRigidBody::setMassInv(hkpRigidBody::Self *self, float a2)
 {
-  return (*(int (**)(char *, uint32_t))(*((uint32_t *)self + 56) + 28))((char *)self + 224, LODWORD(a2));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_175d1b0)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -750,11 +422,7 @@ hkpRigidBody::Self * hkpRigidBody::setFriction(hkpRigidBody::Self *self, float a
 // ----------------------------------------------------------------------------
 hkpRigidBody::Self * hkpRigidBody::setRollingFrictionMultiplier(hkpRigidBody::Self *self, float a2)
 {
-  __m128i v2;
-g4_m128_raw(v2) = 0x3F808000u;
-  *(float *)g4_m128_ptr<int32_t>(v2) = 1.0039062f * a2;
-  *((uint16_t *)self + 69) = (unsigned int)_mm_cvtsi128_si32(v2) >> 16;
-  return self;
+  return (hkpRigidBody::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_175d200)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -773,7 +441,7 @@ hkpRigidBody::Self * hkpRigidBody::setRestitution(hkpRigidBody::Self *self, floa
 // ----------------------------------------------------------------------------
 int hkpRigidBody::setInertiaLocal(hkpRigidBody::Self *self, const hkMatrix3f::Self *a2)
 {
-  return (*(int (**)(char *, const hkMatrix3f::Self *))(*((uint32_t *)self + 56) + 44))((char *)self + 224, a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_175d250)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -782,7 +450,7 @@ int hkpRigidBody::setInertiaLocal(hkpRigidBody::Self *self, const hkMatrix3f::Se
 // ----------------------------------------------------------------------------
 int hkpRigidBody::setInertiaInvLocal(hkpRigidBody::Self *self, const hkMatrix3f::Self *a2)
 {
-  return (*(int (**)(char *, const hkMatrix3f::Self *))(*((uint32_t *)self + 56) + 48))((char *)self + 224, a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_175d280)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

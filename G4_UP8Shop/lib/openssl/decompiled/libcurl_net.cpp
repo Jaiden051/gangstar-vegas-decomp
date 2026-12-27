@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "libcurl_net.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1a4f030(void);
+extern "C" void g4r_1a53620(void);
+extern "C" void g4r_1a53640(void);
+
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1a72b20(void);
@@ -3377,25 +3382,9 @@ int Curl_ssl_engines_list(int a1)
 // Function: Curl_ssl_initsessions  (binary VA: 0x1a4f030)
 // Original: Curl_ssl_initsessions
 // ----------------------------------------------------------------------------
-char Curl_ssl_initsessions(uint32_t *a1, size_t a2)
+int Curl_ssl_initsessions(uint32_t *a1, size_t a2)
 {
-  char result;
-  void *v3;
-
-  result = 0;
-  if ( a1[8501] == 0 )
-  {
-    v3 = (void *)(uintptr_t)(G4_MEM_CALL((uintptr_t)(Curl_ccalloc), a2, 80));
-    result = 27;
-    if ( v3 != nullptr )
-    {
-      a1[146] = a2;
-      a1[8501] = (uint32_t)(uintptr_t)(v3);
-      a1[8502] = 1;
-      return 0;
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1a4f030)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3726,21 +3715,18 @@ int Curl_ossl_close_all(int a1, int a2, int a3)
 // Function: Curl_ossl_connect_nonblocking  (binary VA: 0x1a53620)
 // Original: Curl_ossl_connect_nonblocking
 // ----------------------------------------------------------------------------
-char Curl_ossl_connect_nonblocking(void **a1, int a2, uint8_t *a3)
+int Curl_ossl_connect_nonblocking(void **a1, int a2, uint8_t *a3)
 {
-  return sub_1A51D90(a1, a2, 1, a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1a53620)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
 // Function: Curl_ossl_connect  (binary VA: 0x1a53640)
 // Original: Curl_ossl_connect
 // ----------------------------------------------------------------------------
-char Curl_ossl_connect(void **a1, int a2)
+int Curl_ossl_connect(void **a1, int a2)
 {
-  uint8_t v3[13];
-
-  v3[0] = 0;
-  return sub_1A51D90(a1, a2, 0, v3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1a53640)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

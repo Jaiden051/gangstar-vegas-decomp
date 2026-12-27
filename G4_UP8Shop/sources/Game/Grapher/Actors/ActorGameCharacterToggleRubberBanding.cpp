@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterToggleRubberBanding.h"
+extern "C" void g4r_84a4a0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterToggleRubberBanding::CreateInstance  (binary VA: 0x0)
@@ -200,123 +201,7 @@ int sub_83E4C0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_84A4A0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  uint32_t *i;
-  int v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  int v7;
-  int *v8;
-  grapher::ActorContext::Self *j;
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorVariable::Self *v11;
-  grapher::ActorVariable::Self *v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  int v36;
-  grapher::ActorContext::Self *v37;
-  grapher::ActorContext::Self *v38;
-  grapher::ActorContext::Self *v39;
-  grapher::ActorContext::Self *v40;
-  float v41;
-  uint32_t *v42;
-  float v43;
-  int v44;
-  uint32_t v45[7];
-
-  v45[0] = (uint32_t)(uintptr_t)(v45);
-  v45[1] = (uint32_t)(uintptr_t)(v45);
-  sub_8392C0(a1, 1, (int)(uintptr_t)(v45), (int)(uintptr_t)(a3));
-  if ( a2 != 0 )
-  {
-    for ( i = (uint32_t *)v45[0]; i != v45; i = (uint32_t *)*i )
-    {
-      v4 = i[2];
-      if ( v4 != 0 )
-      {
-        v42 = i;
-        sub_9A5700(v4);
-        i = v42;
-      }
-    }
-  }
-  else
-  {
-    v7 = sub_857260(a1, 0, a3);
-    v44 = v7;
-    if ( v7 != 0 )
-    {
-      v8 = (int *)G4_VCALL<int>(v7, 16);
-      if ( v8 != nullptr )
-      {
-        if ( v8 == (int *)(&dword_20D75F0) )
-        {
-LABEL_18:
-          for ( j = (grapher::ActorContext::Self *)v45[0]; j != (grapher::ActorContext::Self *)v45; j = *(grapher::ActorContext::Self **)j )
-          {
-            if ( *((uint32_t *)j + 2) != 0 )
-            {
-              v37 = j;
-              Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 2);
-              *(float *)&v35 = sub_838060((int)(uintptr_t)(a1), Variable, a3, v13, v16, v19, v22, v25, v28, v31, v34, v37);
-              v41 = *(float *)&v35;
-              v11 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 4);
-              *(float *)&v36 = sub_838060((int)(uintptr_t)(a1), v11, a3, v14, v17, v20, v23, v26, v29, v32, v35, v38);
-              v43 = *(float *)&v36;
-              v12 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 3);
-              *(float *)&v34 = sub_838060((int)(uintptr_t)(a1), v12, a3, v15, v18, v21, v24, v27, v30, v33, v36, v39);
-              sub_9A5730(*((uint32_t *)v40 + 2), v44, (int)*(float *)&v34, (int)v43, (int)v41);
-              j = v40;
-            }
-          }
-        }
-        else
-        {
-          while ( 1 )
-          {
-            v8 = (int *)v8[1];
-            if ( v8 == nullptr )
-              break;
-            if ( v8 == (int *)(&dword_20D75F0) )
-              goto LABEL_18;
-          }
-        }
-      }
-    }
-  }
-  grapher::ActorBase::FireEvent(a1, 2, a3);
-  v5 = (uint32_t *)v45[0];
-  if ( (uint32_t *)v45[0] != v45 )
-  {
-    while ( 1 )
-    {
-      v6 = (uint32_t *)*v5;
-      opDelete(v5);
-      if ( v6 == v45 )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_84a4a0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

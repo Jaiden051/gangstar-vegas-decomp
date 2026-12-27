@@ -394,6 +394,8 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
     stk = [lv for lv in f["lvars"] if "stk" in lv]
     lo = min((lv["stk"] for lv in stk), default=0) & ~15  # keep x86 stack alignment of every local
     hi = max((lv["stk"] + max(lv["width"], 4 if lv["is_arg"] else 1) for lv in stk), default=0)
+    if stk:
+        hi = max(hi, f.get("frame", 0))  # a callee may fill more of &local than Hex-Rays shows
     fsize = (hi - lo + 15) & ~15
     decl = []
     undef = []

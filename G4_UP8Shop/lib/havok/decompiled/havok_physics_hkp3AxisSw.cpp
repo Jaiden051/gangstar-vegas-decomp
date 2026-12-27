@@ -2,6 +2,15 @@
 #include "havok_physics_hkp3AxisSw.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_16a71c0(void);
+extern "C" void g4r_16a7350(void);
+extern "C" void g4r_16a7580(void);
+extern "C" void g4r_16b0320(void);
+extern "C" void g4r_16b0dc0(void);
+extern "C" void g4r_16b0e10(void);
+extern "C" void g4r_16b1100(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_16a7220(void);
 extern "C" void g4r_16a7db0(void);
 extern "C" void g4r_16a7fb0(void);
@@ -67,18 +76,7 @@ extern "C" void g4r_16ae280(void);
 // ----------------------------------------------------------------------------
 int hkp3AxisSweep::getOffsetLowHigh32bit(hkp3AxisSweep::Self *self, hkVector4f::Self *a2, hkVector4f::Self *a3)
 {
-  int result;
-
-  *(uint32_t *)a2 = *((uint32_t *)self + 28);
-  *((uint32_t *)a2 + 1) = *((uint32_t *)self + 29);
-  *((uint32_t *)a2 + 2) = *((uint32_t *)self + 30);
-  *((uint32_t *)a2 + 3) = *((uint32_t *)self + 31);
-  *(uint32_t *)a3 = *((uint32_t *)self + 32);
-  *((uint32_t *)a3 + 1) = *((uint32_t *)self + 33);
-  *((uint32_t *)a3 + 2) = *((uint32_t *)self + 34);
-  result = *((uint32_t *)self + 35);
-  *((uint32_t *)a3 + 3) = result;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16a71c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -105,22 +103,7 @@ float * hkp3AxisSweep::set32BitOffsetAndScale(hkp3AxisSweep::Self *self, const h
 // ----------------------------------------------------------------------------
 bool hkp3AxisSweep::areAabbsOverlapping(hkp3AxisSweep::Self *self, const hkpBroadPhaseHandle *a2, const hkpBroadPhaseHandle *a3)
 {
-  int v3;
-  int v4;
-  int v5;
-  bool result;
-
-  v3 = *((uint32_t *)self + 40);
-  v4 = v3 + 16 * *(uint32_t *)a2;
-  v5 = v3 + 16 * *(uint32_t *)a3;
-  result = false;
-  if ( (((*(uint16_t *)(v5 + 4) - *(uint16_t *)v4)
-       | (*(uint16_t *)(v5 + 10) - *(uint16_t *)(v4 + 8))
-       | (*(uint16_t *)(v4 + 4) - *(uint16_t *)v5)
-       | (*(uint16_t *)(v4 + 10) - *(uint16_t *)(v5 + 8)))
-      & 0x8000u) == 0 )
-    return (((*(uint32_t *)(v4 + 4) - *(uint32_t *)v5) | (*(uint32_t *)(v5 + 4) - *(uint32_t *)v4)) & 0x80008000) == 0;
-  return result;
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16a7350)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -165,15 +148,7 @@ void hkp3AxisSweep::Destroy(hkp3AxisSweep::Self *self)
 // ----------------------------------------------------------------------------
 void hkp3AxisSweep::Destroy_ea16a7580(hkp3AxisSweep::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkp3AxisSweep::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 224;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16a7580)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -499,19 +474,7 @@ void hkp3AxisSweep::checkConsistency()
 // ----------------------------------------------------------------------------
 char * hkp3AxisSweep::hkpBpAxis::find(int a1, char *a2, char *a3, uint16_t a4)
 {
-  char *result;
-
-  result = a2;
-  while ( a3 - result > 67 )
-  {
-    if ( *(uint16_t *)&result[4 * ((a3 - result) >> 3)] >= a4 )
-      a3 = &result[4 * ((a3 - result) >> 3)];
-    else
-      result += 4 * ((a3 - result) >> 3);
-  }
-  for ( ; a4 > *(uint16_t *)result; result += 4 )
-    ;
-  return result;
+  return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16b0320)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -538,7 +501,7 @@ int hkp3AxisSweep::querySingleAabb(int a1, unsigned int *a2, int a3, hkMemoryAll
 // ----------------------------------------------------------------------------
 int hkp3AxisSweep::querySingleAabb(int a1, unsigned int *a2, hkMemoryAllocator::Self *a3)
 {
-  return hkp3AxisSweep::querySingleAabb(a1, a2, 0, a3, nullptr, 0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16b0dc0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -547,7 +510,7 @@ int hkp3AxisSweep::querySingleAabb(int a1, unsigned int *a2, hkMemoryAllocator::
 // ----------------------------------------------------------------------------
 int hkp3AxisSweep::querySingleAabbWithCollector(int a1, unsigned int *a2, int a3)
 {
-  return hkp3AxisSweep::querySingleAabb(a1, a2, 2, nullptr, nullptr, a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16b0e10)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -565,10 +528,7 @@ float * hkp3AxisSweep::getAabbFromNode(int a1, uint16_t *a2, float *a3)
 // ----------------------------------------------------------------------------
 float * hkp3AxisSweep::getAabb(hkp3AxisSweep::Self *self, const hkpBroadPhaseHandle *a2, hkAabb::Self *a3)
 {
-  return hkp3AxisSweep::getAabbFromNode(
-           (int)(uintptr_t)(self),
-           (uint16_t *)(*((uint32_t *)self + 40) + 16 * *(uint32_t *)a2),
-           (float *)a3);
+  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16b1100)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

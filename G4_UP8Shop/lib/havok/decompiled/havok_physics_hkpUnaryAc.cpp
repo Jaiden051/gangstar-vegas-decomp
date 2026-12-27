@@ -2,6 +2,11 @@
 #include "havok_physics_hkpUnaryAc.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1747cc0(void);
+extern "C" void g4r_1747cf0(void);
+extern "C" void g4r_1747df0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1747d50(void);
 extern "C" void g4r_1747e50(void);
 
@@ -25,16 +30,7 @@ void * hkpUnaryAction::staticClass()
 // ----------------------------------------------------------------------------
 hkpWorld::Self * hkpUnaryAction::entityRemovedCallback(hkpUnaryAction::Self *self)
 {
-  hkpWorld::Self *result;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-
-  result = *((hkpWorld::Self **)self + 2);
-  if ( result != nullptr )
-    return hkpWorld::removeActionImmediately(result, self, v2, v3, v4, v5);
-  return result;
+  return (hkpWorld::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1747cc0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -43,20 +39,7 @@ hkpWorld::Self * hkpUnaryAction::entityRemovedCallback(hkpUnaryAction::Self *sel
 // ----------------------------------------------------------------------------
 int hkpUnaryAction::getEntities(int a1, hkMemoryAllocator::Self *a2)
 {
-  int v2;
-  int result;
-  int v4;
-
-  v2 = *((uint32_t *)a2 + 1);
-  if ( v2 == (*((uint32_t *)a2 + 2) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, a2, 4, v4);
-    v2 = *((uint32_t *)a2 + 1);
-  }
-  result = *(uint32_t *)a2;
-  *(uint32_t *)(*(uint32_t *)a2 + 4 * v2) = *(uint32_t *)(a1 + 24);
-  ++*((uint32_t *)a2 + 1);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1747cf0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -74,15 +57,7 @@ void hkpUnaryAction::Destroy(hkpUnaryAction::Self *self)
 // ----------------------------------------------------------------------------
 void hkpUnaryAction::Destroy_ea1747df0(hkpUnaryAction::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpUnaryAction::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 28;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1747df0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

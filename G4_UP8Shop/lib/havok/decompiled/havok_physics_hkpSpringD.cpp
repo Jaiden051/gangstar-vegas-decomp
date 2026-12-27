@@ -2,6 +2,11 @@
 #include "havok_physics_hkpSpringD.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_171ef40(void);
+extern "C" void g4r_171f040(void);
+extern "C" void g4r_171f090(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_171efa0(void);
 
 // ----------------------------------------------------------------------------
@@ -28,15 +33,7 @@ void hkpSpringDamperConstraintMotor::Destroy(hkpSpringDamperConstraintMotor::Sel
 // ----------------------------------------------------------------------------
 void hkpSpringDamperConstraintMotor::Destroy_ea171ef40(hkpSpringDamperConstraintMotor::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 28;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_171ef40)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -54,13 +51,7 @@ int hkpSpringDamperConstraintMotor::clone(hkpSpringDamperConstraintMotor::Self *
 // ----------------------------------------------------------------------------
 void hkpSpringDamperConstraintMotor::Construct(hkpSpringDamperConstraintMotor::Self *self)
 {
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 6) = 0;
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 3) = -915135488;
-  *((uint32_t *)self + 4) = 1232348160;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209D708);
-  *((uint8_t *)self + 8) = 3;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_171f040)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -69,13 +60,7 @@ void hkpSpringDamperConstraintMotor::Construct(hkpSpringDamperConstraintMotor::S
 // ----------------------------------------------------------------------------
 void hkpSpringDamperConstraintMotor::Construct(hkpSpringDamperConstraintMotor::Self *self, float a2, float a3, float a4)
 {
-  *((float *)self + 4) = a4;
-  *((float *)self + 5) = a2;
-  *((uint32_t *)self + 1) = -65535;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209D708);
-  *((uint8_t *)self + 8) = 3;
-  *((float *)self + 3) = -a4;
-  *((float *)self + 6) = a3;
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_171f090)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2), COERCE_UNSIGNED_INT(a3), COERCE_UNSIGNED_INT(a4));
 }
 
 

@@ -2,6 +2,14 @@
 #include "havok_physics_hkpRemoveT.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_16b4070(void);
+extern "C" void g4r_16b40e0(void);
+extern "C" void g4r_16b41b0(void);
+extern "C" void g4r_16b4300(void);
+extern "C" void g4r_16b4600(void);
+extern "C" void g4r_16b4640(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_16b4120(void);
 extern "C" void g4r_16b4200(void);
 extern "C" void g4r_16b4280(void);
@@ -28,38 +36,7 @@ void * hkpRemoveTerminalsMoppModifier::staticClass()
 // ----------------------------------------------------------------------------
 hkpRemoveTerminalsMoppModifier::Self * hkpRemoveTerminalsMoppModifier::shouldTerminalBeRemoved(hkpRemoveTerminalsMoppModifier::Self *self, unsigned int a2, const unsigned int *a3)
 {
-  hkpRemoveTerminalsMoppModifier::Self *result;
-  const unsigned int ***v4;
-  int v5;
-  const unsigned int **v6;
-  int v7;
-  char v8;
-
-  result = self;
-  v4 = *(const unsigned int ****)(a2 + 24);
-  v5 = (int)(uintptr_t)(v4[1]);
-  if ( v5 > 0 )
-  {
-    v6 = *v4;
-    if ( **v4 == a3 )
-    {
-      v8 = 1;
-      goto LABEL_7;
-    }
-    v7 = 0;
-    while ( ++v7 != v5 )
-    {
-      if ( v6[v7] == a3 )
-      {
-        *(uint8_t *)self = v7 >= 0;
-        return result;
-      }
-    }
-  }
-  v8 = 0;
-LABEL_7:
-  *(uint8_t *)self = v8;
-  return result;
+  return (hkpRemoveTerminalsMoppModifier::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16b4070)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -68,12 +45,7 @@ LABEL_7:
 // ----------------------------------------------------------------------------
 int64_t hkpRemoveTerminalsMoppModifier2::shouldTerminalBeRemoved(hkpRemoveTerminalsMoppModifier2::Self *self, unsigned int a2, const unsigned int *a3)
 {
-  int64_t result; // rax
-
-  LODWORD(result) = (uint32_t)(uintptr_t)(self);
-  HIDWORD(result) = !((*(uint32_t *)(**(uint32_t **)(a2 + 28) + 4 * ((int)(uintptr_t)(a3) >> 5)) >> (((char)(uintptr_t)a3) & 31)) & 1);
-  *(uint8_t *)self = BYTE4(result);
-  return result;
+  return (int64_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16b40e0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -91,9 +63,7 @@ void hkpRemoveTerminalsMoppModifier::Destroy(hkpRemoveTerminalsMoppModifier::Sel
 // ----------------------------------------------------------------------------
 void hkpRemoveTerminalsMoppModifier2::Destroy(hkpRemoveTerminalsMoppModifier2::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209A2C8);
-  *((uint32_t *)self + 2) = ((uint32_t)(uintptr_t)&off_209A2EC);
-  hkpRemoveTerminalsMoppModifier::Destroy((hkpRemoveTerminalsMoppModifier::Self *)(self));
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16b41b0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -120,15 +90,7 @@ void hkpRemoveTerminalsMoppModifier2::Destroy_ea16b4280(hkpRemoveTerminalsMoppMo
 // ----------------------------------------------------------------------------
 void hkpRemoveTerminalsMoppModifier::Destroy_ea16b4300(hkpRemoveTerminalsMoppModifier::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpRemoveTerminalsMoppModifier::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 28;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16b4300)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -156,17 +118,7 @@ void hkpRemoveTerminalsMoppModifier::Construct(hkpRemoveTerminalsMoppModifier::S
 // ----------------------------------------------------------------------------
 uint8_t * hkpRemoveTerminalsMoppModifier::applyRemoveTerminals(hkpRemoveTerminalsMoppModifier::Self *self, hkpMoppCode::Self *a2)
 {
-  int i;
-  unsigned int *v3;
-  uint8_t *result;
-
-  for ( i = 0; (int32_t)(*((uint32_t *)self + 4)) > i; *result = 0 )
-  {
-    v3 = (unsigned int *)(*((uint32_t *)self + 3) + 4 * i++);
-    result = (uint8_t *)(*((uint32_t *)a2 + 8) + (*v3 >> 8));
-    *v3 = *v3 & 0xFFFFFF00 | (uint8_t)*result;
-  }
-  return result;
+  return (uint8_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16b4600)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -175,12 +127,7 @@ uint8_t * hkpRemoveTerminalsMoppModifier::applyRemoveTerminals(hkpRemoveTerminal
 // ----------------------------------------------------------------------------
 int hkpRemoveTerminalsMoppModifier::undoRemoveTerminals(hkpRemoveTerminalsMoppModifier::Self *self, hkpMoppCode::Self *a2)
 {
-  int result;
-  unsigned int v3;
-
-  for ( result = 0; (int32_t)(*((uint32_t *)self + 4)) > result; *(uint8_t *)(*((uint32_t *)a2 + 8) + (v3 >> 8)) = v3 )
-    v3 = *(uint32_t *)(*((uint32_t *)self + 3) + 4 * result++);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16b4640)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

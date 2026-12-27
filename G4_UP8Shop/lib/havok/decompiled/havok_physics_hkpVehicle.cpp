@@ -2,6 +2,69 @@
 #include "havok_physics_hkpVehicle.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1728eb0(void);
+extern "C" void g4r_185cf50(void);
+extern "C" void g4r_185d020(void);
+extern "C" void g4r_185d190(void);
+extern "C" void g4r_185d410(void);
+extern "C" void g4r_185d470(void);
+extern "C" void g4r_185e010(void);
+extern "C" void g4r_185eac0(void);
+extern "C" void g4r_185f4d0(void);
+extern "C" void g4r_185f930(void);
+extern "C" void g4r_185f970(void);
+extern "C" void g4r_1860030(void);
+extern "C" void g4r_1860170(void);
+extern "C" void g4r_1860320(void);
+extern "C" void g4r_1860520(void);
+extern "C" void g4r_18631e0(void);
+extern "C" void g4r_1863e30(void);
+extern "C" void g4r_1864160(void);
+extern "C" void g4r_18643c0(void);
+extern "C" void g4r_1865270(void);
+extern "C" void g4r_18652c0(void);
+extern "C" void g4r_1865360(void);
+extern "C" void g4r_1865aa0(void);
+extern "C" void g4r_18663a0(void);
+extern "C" void g4r_18663f0(void);
+extern "C" void g4r_1866500(void);
+extern "C" void g4r_1866750(void);
+extern "C" void g4r_1866830(void);
+extern "C" void g4r_1866890(void);
+extern "C" void g4r_1866e40(void);
+extern "C" void g4r_1866e80(void);
+extern "C" void g4r_1866f90(void);
+extern "C" void g4r_1868260(void);
+extern "C" void g4r_18682b0(void);
+extern "C" void g4r_1868320(void);
+extern "C" void g4r_1868680(void);
+extern "C" void g4r_18688b0(void);
+extern "C" void g4r_1868df0(void);
+extern "C" void g4r_1868e50(void);
+extern "C" void g4r_1869ff0(void);
+extern "C" void g4r_186a040(void);
+extern "C" void g4r_186a1a0(void);
+extern "C" void g4r_186a670(void);
+extern "C" void g4r_186a6c0(void);
+extern "C" void g4r_186abe0(void);
+extern "C" void g4r_186b8f0(void);
+extern "C" void g4r_186ba60(void);
+extern "C" void g4r_186baa0(void);
+extern "C" void g4r_186bd90(void);
+extern "C" void g4r_186bdd0(void);
+extern "C" void g4r_186c3c0(void);
+extern "C" void g4r_186cf10(void);
+extern "C" void g4r_186d540(void);
+extern "C" void g4r_186df40(void);
+extern "C" void g4r_186f0e0(void);
+extern "C" void g4r_186f140(void);
+extern "C" void g4r_186f220(void);
+extern "C" void g4r_186f250(void);
+extern "C" void g4r_186f800(void);
+extern "C" void g4r_186f860(void);
+extern "C" void g4r_186fc70(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_185cea0(void);
 extern "C" void g4r_185cfb0(void);
 extern "C" void g4r_185d300(void);
@@ -168,15 +231,7 @@ void hkpVehicleFrictionDescription::Destroy(hkpVehicleFrictionDescription::Self 
 // ----------------------------------------------------------------------------
 void hkpVehicleFrictionDescription::Destroy_ea1728eb0(hkpVehicleFrictionDescription::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 216;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1728eb0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -561,15 +616,7 @@ void hkpVehicleDefaultSteering::Destroy(hkpVehicleDefaultSteering::Self *self)
 // ----------------------------------------------------------------------------
 void hkpVehicleSteering::Destroy_ea185cf50(hkpVehicleSteering::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 8;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_185cf50)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -587,13 +634,7 @@ void hkpVehicleDefaultSteering::Destroy_ea185cfb0(hkpVehicleDefaultSteering::Sel
 // ----------------------------------------------------------------------------
 void hkpVehicleDefaultSteering::Construct(hkpVehicleDefaultSteering::Self *self)
 {
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 1) = -65535;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A4468);
-  *((uint32_t *)self + 4) = 0;
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 6) = 0x80000000;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_185d020)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -620,15 +661,7 @@ void hkpVehicleEngine::Destroy(hkpVehicleEngine::Self *self)
 // ----------------------------------------------------------------------------
 void hkpVehicleEngine::Destroy_ea185d190(hkpVehicleEngine::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 8;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_185d190)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -673,9 +706,7 @@ long double hkpVehicleInstance::calcRPM(hkpVehicleInstance::Self *self)
 // ----------------------------------------------------------------------------
 int hkpVehicleInstance::addToWorld(hkpEntity::Self **self, hkpWorld::Self *a2)
 {
-  hkpWorld::addEntity(a2, *(self + 6), 1);
-  G4_VCALL<void>(*(self + 15), 40, a2);
-  return G4_VCALL<int>(*(self + 18), 28, a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_185d410)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -684,11 +715,7 @@ int hkpVehicleInstance::addToWorld(hkpEntity::Self **self, hkpWorld::Self *a2)
 // ----------------------------------------------------------------------------
 hkpWorld::Self * hkpVehicleInstance::removeFromWorld(hkpVehicleInstance::Self *self)
 {
-  uint8_t v3[9];
-
-  (*(void (**)(uint32_t))(**((uint32_t **)self + 18) + 32))(*((uint32_t *)self + 18));
-  (*(void (**)(uint32_t))(**((uint32_t **)self + 15) + 44))(*((uint32_t *)self + 15));
-  return hkpWorld::removeEntity((hkpWorld::Self *)v3, *(hkpEntity::Self **)(*((uint32_t *)self + 6) + 8), *((hkpWorld::Self **)self + 6));
+  return (hkpWorld::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_185d470)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -733,15 +760,7 @@ void hkpVehicleInstance::Destroy(hkpVehicleInstance::Self *self)
 // ----------------------------------------------------------------------------
 void hkpVehicleInstance::Destroy_ea185e010(hkpVehicleInstance::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpVehicleInstance::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 148;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_185e010)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -768,7 +787,7 @@ int * hkpVehicleInstance::clone(uint32_t *a1, hkpRigidBody::Self ***a2, int a3)
 // ----------------------------------------------------------------------------
 hkpWorld::Self * hkpVehicleInstance::setChassis(hkpWorld::Self **self, hkpRigidBody::Self *a2)
 {
-  return hkpUnaryAction::setEntity(self, a2);
+  return (hkpWorld::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_185eac0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1061,18 +1080,7 @@ int hkpVehicleInstance::updateWheels(uint32_t *a1, int a2, uint32_t *a3)
 // ----------------------------------------------------------------------------
 int hkpVehicleInstance::updateDriverInput(int a1, int a2, int a3)
 {
-  int result;
-
-  *(uint8_t *)(a3 + 13) = *(uint8_t *)(a1 + 108);
-  (*(void (**)(uint32_t, int, int, uint32_t, int))(**(uint32_t **)(a1 + 32) + 20))(
-    *(uint32_t *)(a1 + 32),
-    a2,
-    a1,
-    *(uint32_t *)(a1 + 88),
-    a3);
-  result = *(uint8_t *)(a3 + 13);
-  *(uint8_t *)(a1 + 108) = result;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_185f4d0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1117,12 +1125,7 @@ int hkpVehicleInstance::updateBrake(int a1, int a2, int a3, int *a4)
 // ----------------------------------------------------------------------------
 int hkpVehicleInstance::updateSuspension(int a1, int a2, int a3, uint32_t *a4)
 {
-  return (*(int (**)(uint32_t, int, int, int, uint32_t))(**(uint32_t **)(a1 + 52) + 20))(
-           *(uint32_t *)(a1 + 52),
-           a2,
-           a1,
-           a3,
-           *a4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_185f930)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1131,7 +1134,7 @@ int hkpVehicleInstance::updateSuspension(int a1, int a2, int a3, uint32_t *a4)
 // ----------------------------------------------------------------------------
 int hkpVehicleInstance::updateAerodynamics(int a1, int a2, int a3)
 {
-  return (*(int (**)(uint32_t, int, int, int))(**(uint32_t **)(a1 + 56) + 20))(*(uint32_t *)(a1 + 56), a2, a1, a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_185f970)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1176,7 +1179,7 @@ hkLifoAllocator::Self * hkpVehicleInstance::stepVehicle(hkpVehicleInstance::Self
 // ----------------------------------------------------------------------------
 hkLifoAllocator::Self * hkpVehicleInstance::applyAction(hkpVehicleInstance::Self *a1, int a2)
 {
-  return hkpVehicleInstance::stepVehicle(a1, a2);
+  return (hkLifoAllocator::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1860030)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1203,15 +1206,7 @@ void hkpVehicleAerodynamics::Destroy(hkpVehicleAerodynamics::Self *self)
 // ----------------------------------------------------------------------------
 void hkpVehicleAerodynamics::Destroy_ea1860170(hkpVehicleAerodynamics::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 8;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1860170)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1238,15 +1233,7 @@ void hkpVehicleVelocityDamper::Destroy(hkpVehicleVelocityDamper::Self *self)
 // ----------------------------------------------------------------------------
 void hkpVehicleVelocityDamper::Destroy_ea1860320(hkpVehicleVelocityDamper::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 8;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1860320)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1291,15 +1278,7 @@ void hkpVehicleSimulation::Destroy(hkpVehicleSimulation::Self *self)
 // ----------------------------------------------------------------------------
 void hkpVehicleSimulation::Destroy_ea1860520(hkpVehicleSimulation::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 8;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1860520)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1461,11 +1440,7 @@ float * hkpVehicleDefaultSimulation::getExtraTorqueFactor(int a1, int a2, float 
 // ----------------------------------------------------------------------------
 int hkpVehicleDefaultSimulation::applyFrictionSolver(int a1, int a2, int a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  v6[0] = *(uint32_t *)(a3 + 8);
-  v6[1] = *(uint32_t *)(a3 + 12);
-  return (int)(uintptr_t)(hkVehicleFrictionApplyVehicleFriction(v6, *(uint32_t *)(a1 + 80), a4, a5));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_18631e0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1519,13 +1494,7 @@ void hkpVehicleTransmission::Destroy(hkpVehicleTransmission::Self *self)
 // ----------------------------------------------------------------------------
 long double hkpVehicleDefaultTransmission::getCurrentRatio(int a1, int a2, int a3)
 {
-  float v3; // xmm0_4
-
-  if ( *(uint8_t *)(a3 + 13) != 0 )
-    v3 = -*(float *)(a1 + 24);
-  else
-    v3 = *(float *)(*(uint32_t *)(a1 + 28) + 4 * *(char *)(a3 + 14));
-  return (float)(v3 * *(float *)(a1 + 16));
+  return reinterpret_cast<double (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1863e30)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1606,15 +1575,7 @@ int hkpVehicleDefaultTransmission::updateCurrentGear(int a1, float a2, int a3, i
 // ----------------------------------------------------------------------------
 void hkpVehicleTransmission::Destroy_ea1864160(hkpVehicleTransmission::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 8;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1864160)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1650,10 +1611,7 @@ void hkpVehicleDefaultTransmission::Construct(hkpVehicleDefaultTransmission::Sel
 // ----------------------------------------------------------------------------
 long double hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio(hkpVehicleDefaultTransmission::Self *self, float a2, float a3, float a4)
 {
-  return (float)((float)(a3
-                       / (float)((float)((float)((float)((float)(1.609f * *(float *)&self) / 3.6f) / a2) * 60.0)
-                               / 6.2831855f))
-               / a4);
+  return reinterpret_cast<double (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_18643c0)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2), COERCE_UNSIGNED_INT(a3), COERCE_UNSIGNED_INT(a4));
 }
 
 // ----------------------------------------------------------------------------
@@ -1792,30 +1750,7 @@ void hkpVehicleData::Construct(hkpVehicleData::Self *self)
 // ----------------------------------------------------------------------------
 unsigned int hkpVehicleRayCastBatchingManager::getBufferSize(int a1, int a2, int a3)
 {
-  int v3;
-  int *v4;
-  int v5;
-  int v6;
-  int v7;
-
-  v3 = *(uint32_t *)(a3 + 4);
-  if ( v3 <= 0 )
-  {
-    v7 = 0;
-  }
-  else
-  {
-    v4 = *(int **)a3;
-    v5 = 0;
-    do
-    {
-      v6 = *v4++;
-      v5 += *(uint8_t *)(*(uint32_t *)(v6 + 28) + 32);
-    }
-    while ( v4 != (int *)(*(uint32_t *)a3 + 4 * v3) );
-    v7 = 160 * v5;
-  }
-  return 16 * a2 + ((v3 + 15) & 0xFFFFFFF0) + v7;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1865270)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1824,8 +1759,7 @@ unsigned int hkpVehicleRayCastBatchingManager::getBufferSize(int a1, int a2, int
 // ----------------------------------------------------------------------------
 void hkpVehicleRayCastBatchingManager::Destroy(hkpVehicleRayCastBatchingManager::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A54A8);
-  hkpVehicleManager::Destroy(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18652c0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1843,38 +1777,7 @@ void hkpVehicleRayCastBatchingManager::Destroy_ea18652f0(hkpVehicleRayCastBatchi
 // ----------------------------------------------------------------------------
 int hkpVehicleRayCastBatchingManager::getRaycastBatchFromBuffer(int a1, int a2, int a3, uint32_t *a4, int a5)
 {
-  int v5;
-  int *v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int result;
-
-  v5 = *(uint32_t *)(a5 + 4);
-  if ( v5 <= 0 )
-  {
-    v9 = 0;
-  }
-  else
-  {
-    v6 = *(int **)a5;
-    v7 = 0;
-    do
-    {
-      v8 = *v6++;
-      v7 += *(uint8_t *)(*(uint32_t *)(v8 + 28) + 32);
-    }
-    while ( v6 != (int *)(*(uint32_t *)a5 + 4 * v5) );
-    v9 = 80 * v7;
-  }
-  v10 = a2 + v9;
-  result = a2 + v9 + v9;
-  *a4 = a2;
-  a4[1] = v10;
-  a4[2] = result;
-  a4[3] = result + ((v5 + 15) & 0xFFFFFFF0);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1865360)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1919,15 +1822,7 @@ void hkpVehicleManager::Destroy(hkpVehicleManager::Self *self)
 // ----------------------------------------------------------------------------
 void hkpVehicleManager::Destroy_ea1865aa0(hkpVehicleManager::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpVehicleManager::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 20;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1865aa0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1972,23 +1867,7 @@ int hkpVehicleManager::stepVehicles(hkpEntity::Self *a1, int a2)
 // ----------------------------------------------------------------------------
 int hkpVehicleManager::addToWorld(hkpVehicleManager::Self *self, hkpWorld::Self *a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  int result;
-
-  v2 = 0;
-  v3 = *((uint32_t *)self + 3);
-  if ( v3 > 0 )
-  {
-    do
-    {
-      v4 = *(uint32_t *)(*((uint32_t *)self + 2) + 4 * v2++);
-      result = G4_VCALL<int>(v4, 44, a2);
-    }
-    while ( v2 != v3 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18663a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1997,23 +1876,7 @@ int hkpVehicleManager::addToWorld(hkpVehicleManager::Self *self, hkpWorld::Self 
 // ----------------------------------------------------------------------------
 int hkpVehicleManager::removeFromWorld(hkpVehicleManager::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int result;
-
-  v1 = 0;
-  v2 = *((uint32_t *)self + 3);
-  if ( v2 > 0 )
-  {
-    do
-    {
-      v3 = *(uint32_t *)(*((uint32_t *)self + 2) + 4 * v1++);
-      result = G4_VCALL<int>(v3, 48);
-    }
-    while ( v1 != v2 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_18663f0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2049,13 +1912,7 @@ long double hkpVehicleDefaultAnalogDriverInput::calcAcceleratorInput(int a1, int
 // ----------------------------------------------------------------------------
 long double hkpVehicleDefaultAnalogDriverInput::calcBrakeInput(int a1, int a2, int a3, int a4)
 {
-  float v4; // xmm1_4
-
-  if ( *(uint8_t *)(a3 + 140) != 0 && *(uint8_t *)(a1 + 20) != 0 )
-    v4 = -*(float *)(a4 + 12);
-  else
-    v4 = *(float *)(a4 + 12);
-  return fmaxf(0.0, v4);
+  return reinterpret_cast<double (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1866500)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -2140,15 +1997,7 @@ void hkpVehicleDefaultAnalogDriverInput::Destroy(hkpVehicleDefaultAnalogDriverIn
 // ----------------------------------------------------------------------------
 void hkpVehicleDefaultAnalogDriverInput::Destroy_ea1866750(hkpVehicleDefaultAnalogDriverInput::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 24;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1866750)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2166,15 +2015,7 @@ int hkpVehicleDriverInputAnalogStatus::clone(hkpVehicleDriverInputAnalogStatus::
 // ----------------------------------------------------------------------------
 void hkpVehicleDriverInput::Destroy_ea1866830(hkpVehicleDriverInput::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 8;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1866830)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2183,15 +2024,7 @@ void hkpVehicleDriverInput::Destroy_ea1866830(hkpVehicleDriverInput::Self *self)
 // ----------------------------------------------------------------------------
 void hkpVehicleDriverInputAnalogStatus::Destroy_ea1866890(hkpVehicleDriverInputAnalogStatus::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 20;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1866890)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2209,12 +2042,7 @@ bool * hkpVehicleDefaultAnalogDriverInput::calcTryingToReverse(bool *a1, int a2,
 // ----------------------------------------------------------------------------
 void hkpVehicleDefaultAnalogDriverInput::Construct(hkpVehicleDefaultAnalogDriverInput::Self *self)
 {
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 1) = -65535;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A4B48);
-  *((uint32_t *)self + 4) = 0;
-  *((uint8_t *)self + 20) = 0;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1866e40)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2223,8 +2051,7 @@ void hkpVehicleDefaultAnalogDriverInput::Construct(hkpVehicleDefaultAnalogDriver
 // ----------------------------------------------------------------------------
 void hkpVehicleLinearCastBatchingManager::Destroy(hkpVehicleLinearCastBatchingManager::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A54A8);
-  hkpVehicleManager::Destroy(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1866e80)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2251,19 +2078,7 @@ int hkpVehicleLinearCastBatchingManager::getTotalNumCommands(int a1, uint32_t *a
 // ----------------------------------------------------------------------------
 int hkpVehicleLinearCastBatchingManager::getBufferSize(int a1, int a2, uint32_t *a3)
 {
-  typedef int _g4_t_v4;
-  typedef uint32_t _g4_t_v5[4];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v4)) > _g4_s0 ? (8u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-
-  hkpVehicleLinearCastBatchingManager::getTotalNumCommands(a1, a3, (uint32_t *)(&v4), v5);
-  return 16 * a2 + 80 * v5[0] + (v4 << 6) + 48 * v4;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1866f90)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -2398,10 +2213,7 @@ void hkpVehicleDefaultSuspension::Destroy_ea18680f0(hkpVehicleDefaultSuspension:
 // ----------------------------------------------------------------------------
 long double hkpVehicleDefaultAerodynamics::calcAerodynamicDrag(hkpVehicleDefaultAerodynamics::Self *self, float a2)
 {
-  return (float)((float)((float)((float)((float)(-0.5 * *((float *)self + 2)) * *((float *)self + 4))
-                               * *((float *)self + 3))
-                       * fabs(a2))
-               * a2);
+  return reinterpret_cast<double (*)(uint32_t, uint32_t)>(&g4r_1868260)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -2410,10 +2222,7 @@ long double hkpVehicleDefaultAerodynamics::calcAerodynamicDrag(hkpVehicleDefault
 // ----------------------------------------------------------------------------
 long double hkpVehicleDefaultAerodynamics::calcAerodynamicLift(hkpVehicleDefaultAerodynamics::Self *self, float a2)
 {
-  return (float)((float)((float)((float)((float)(0.5 * *((float *)self + 2)) * *((float *)self + 5))
-                               * *((float *)self + 3))
-                       * a2)
-               * a2);
+  return reinterpret_cast<double (*)(uint32_t, uint32_t)>(&g4r_18682b0)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -2431,15 +2240,7 @@ void hkpVehicleDefaultAerodynamics::Destroy(hkpVehicleDefaultAerodynamics::Self 
 // ----------------------------------------------------------------------------
 void hkpVehicleDefaultAerodynamics::Destroy_ea1868320(hkpVehicleDefaultAerodynamics::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 48;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1868320)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2457,16 +2258,7 @@ void hkpVehicleDefaultAerodynamics::calcAerodynamics(float *a1, int a2, int a3, 
 // ----------------------------------------------------------------------------
 void hkpVehicleDefaultAerodynamics::Construct(hkpVehicleDefaultAerodynamics::Self *self)
 {
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 1) = -65535;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A4DC8);
-  *((uint32_t *)self + 4) = 0;
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 8) = 0;
-  *((uint32_t *)self + 9) = 0;
-  *((uint32_t *)self + 10) = 0;
-  *((uint32_t *)self + 11) = 0;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1868680)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2493,15 +2285,7 @@ void hkpVehicleDefaultEngine::Destroy(hkpVehicleDefaultEngine::Self *self)
 // ----------------------------------------------------------------------------
 void hkpVehicleDefaultEngine::Destroy_ea18688b0(hkpVehicleDefaultEngine::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 48;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18688b0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2555,15 +2339,7 @@ int hkpVehicleDefaultVelocityDamper::applyVelocityDamping(hkpVehicleDefaultVeloc
 // ----------------------------------------------------------------------------
 void hkpVehicleDefaultVelocityDamper::Destroy_ea1868df0(hkpVehicleDefaultVelocityDamper::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 20;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1868df0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2572,11 +2348,7 @@ void hkpVehicleDefaultVelocityDamper::Destroy_ea1868df0(hkpVehicleDefaultVelocit
 // ----------------------------------------------------------------------------
 void hkpVehicleDefaultVelocityDamper::Construct(hkpVehicleDefaultVelocityDamper::Self *self)
 {
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 1) = -65535;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A4EA8);
-  *((uint32_t *)self + 4) = 1065353216;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1868e50)((uint32_t)(uintptr_t)self);
 }
 
 
@@ -2684,25 +2456,7 @@ int hkpVehicleLinearCastWheelCollide::collideWheels(int *a1, int a2, int a3, int
 // ----------------------------------------------------------------------------
 int hkpVehicleLinearCastWheelCollide::getTotalNumCommands(hkpVehicleLinearCastWheelCollide::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v5;
-
-  v5 = *((uint32_t *)self + 5);
-  if ( v5 <= 0 )
-    return 0;
-  v1 = 0;
-  v2 = 0;
-  v3 = 0;
-  do
-  {
-    ++v2;
-    v3 += G4_VCALL<int>(self, 60, v1);
-    v1 = (uint8_t)v2;
-  }
-  while ( v5 > (uint8_t)v2 );
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1869ff0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2711,11 +2465,7 @@ int hkpVehicleLinearCastWheelCollide::getTotalNumCommands(hkpVehicleLinearCastWh
 // ----------------------------------------------------------------------------
 int hkpVehicleLinearCastWheelCollide::getNumCommands(hkpVehicleLinearCastWheelCollide::Self *self, uint8_t a2)
 {
-  uint32_t *v2;
-
-  v2 = *(uint32_t **)(*((uint32_t *)self + 4) + 96 * a2);
-  G4_VCALL<void>(v2, 52);
-  return v2[49];
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_186a040)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2742,26 +2492,7 @@ int hkpVehicleLinearCastWheelCollide::getCollisionOutputWithoutHit(int a1, int a
 // ----------------------------------------------------------------------------
 int hkpVehicleLinearCastWheelCollide::setCollisionFilterInfo(hkpVehicleLinearCastWheelCollide::Self *self, unsigned int a2)
 {
-  int64_t v2; // rax
-  int v3;
-  int v4;
-
-  v2 = 0;
-  v3 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 3) = a2;
-  if ( v3 > 0 )
-  {
-    do
-    {
-      v4 = *(uint32_t *)(*((uint32_t *)self + 4) + HIDWORD(v2));
-      if ( v4 != 0 )
-        *(uint32_t *)(v4 + 44) = a2;
-      LODWORD(v2) = v2 + 1;
-      HIDWORD(v2) += 96;
-    }
-    while ( (uint32_t)v2 != v3 );
-  }
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_186a1a0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2797,23 +2528,7 @@ int hkpVehicleLinearCastWheelCollide::getPhantoms(int a1, hkMemoryAllocator::Sel
 // ----------------------------------------------------------------------------
 hkpPhantom::Self * hkpVehicleLinearCastWheelCollide::addToWorld(hkpVehicleLinearCastWheelCollide::Self *self, hkpWorld::Self *a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  hkpPhantom::Self *result;
-
-  v2 = 0;
-  v3 = *((uint32_t *)self + 5);
-  if ( v3 > 0 )
-  {
-    do
-    {
-      v4 = 3 * v2++;
-      result = hkpWorld::addPhantom(a2, *(hkpPhantom::Self **)(*((uint32_t *)self + 4) + 32 * v4));
-    }
-    while ( v2 != v3 );
-  }
-  return result;
+  return (hkpPhantom::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_186a670)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2822,25 +2537,7 @@ hkpPhantom::Self * hkpVehicleLinearCastWheelCollide::addToWorld(hkpVehicleLinear
 // ----------------------------------------------------------------------------
 int hkpVehicleLinearCastWheelCollide::removeFromWorld(hkpVehicleLinearCastWheelCollide::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int result;
-  hkpWorld::Self **v5;
-
-  v1 = 0;
-  v2 = *((uint32_t *)self + 5);
-  if ( v2 > 0 )
-  {
-    do
-    {
-      v3 = 3 * v1++;
-      v5 = *(hkpWorld::Self ***)(*((uint32_t *)self + 4) + 32 * v3);
-      result = hkpWorld::removePhantom(v5[2], (hkpPhantom::Self *)v5);
-    }
-    while ( v1 != v2 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_186a6c0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2867,15 +2564,7 @@ void hkpVehicleLinearCastWheelCollide::Destroy(hkpVehicleLinearCastWheelCollide:
 // ----------------------------------------------------------------------------
 void hkpVehicleLinearCastWheelCollide::Destroy_ea186abe0(hkpVehicleLinearCastWheelCollide::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpVehicleLinearCastWheelCollide::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 56;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_186abe0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2965,7 +2654,7 @@ int hkpVehicleLinearCastWheelCollide::centerWheelContactPoint(int a1, int a2, ui
 // ----------------------------------------------------------------------------
 int hkpVehicleLinearCastWheelCollide::wheelCollideCallback(int a1, int a2, char a3, hkVector4f::Self *a4)
 {
-  return hkpVehicleLinearCastWheelCollide::centerWheelContactPoint(a1, a2, a3, a4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_186b8f0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -2974,23 +2663,7 @@ int hkpVehicleLinearCastWheelCollide::wheelCollideCallback(int a1, int a2, char 
 // ----------------------------------------------------------------------------
 int hkpVehicleCastBatchingManager::updateBeforeCollisionDetection(int a1, uint32_t *a2)
 {
-  int v2;
-  int v3;
-  hkpVehicleInstance::Self *v4;
-  int result;
-
-  v2 = 0;
-  v3 = a2[1];
-  if ( v3 > 0 )
-  {
-    do
-    {
-      v4 = *(hkpVehicleInstance::Self **)(*a2 + 4 * v2++);
-      result = hkpVehicleInstance::updateBeforeCollisionDetection(v4);
-    }
-    while ( v2 != v3 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_186ba60)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2999,8 +2672,7 @@ int hkpVehicleCastBatchingManager::updateBeforeCollisionDetection(int a1, uint32
 // ----------------------------------------------------------------------------
 void hkpVehicleCastBatchingManager::Destroy(hkpVehicleCastBatchingManager::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A54A8);
-  hkpVehicleManager::Destroy(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_186baa0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3041,12 +2713,7 @@ hkLifoAllocator::Self * hkpVehicleCastBatchingManager::stepVehiclesSynchronously
 // ----------------------------------------------------------------------------
 int hkpVehicleCastBatchingManager::addVehicle(hkpVehicleCastBatchingManager::Self *self, hkpVehicleInstance::Self *a2)
 {
-  int result;
-
-  hkpVehicleManager::addVehicle((hkpVehicleManager::Self *)(self), a2);
-  result = *(uint8_t *)(*((uint32_t *)a2 + 7) + 32);
-  *((uint16_t *)self + 10) += result;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_186bd90)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3055,12 +2722,7 @@ int hkpVehicleCastBatchingManager::addVehicle(hkpVehicleCastBatchingManager::Sel
 // ----------------------------------------------------------------------------
 int hkpVehicleCastBatchingManager::removeVehicle(hkpVehicleCastBatchingManager::Self *self, hkpVehicleInstance::Self *a2)
 {
-  int result;
-
-  hkpVehicleManager::removeVehicle((hkpVehicleManager::Self *)(self), a2);
-  result = *(uint8_t *)(*((uint32_t *)a2 + 7) + 32);
-  *((uint16_t *)self + 10) -= result;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_186bdd0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3105,8 +2767,7 @@ void * hkpVehicleSteeringAckerman::staticClass()
 // ----------------------------------------------------------------------------
 int hkpVehiclePerWheelSimulation::addToWorld(hkpVehiclePerWheelSimulation::Self *self, hkpWorld::Self *a2)
 {
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(a2);
-  return hkpWorld::addWorldPostSimulationListener(a2, (hkpVehiclePerWheelSimulation::Self *)((char *)self + 8));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_186c3c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3187,15 +2848,7 @@ void hkpVehiclePerWheelSimulation::Destroy(hkpVehiclePerWheelSimulation::Self *s
 // ----------------------------------------------------------------------------
 void hkpVehiclePerWheelSimulation::Destroy_ea186cf10(hkpVehiclePerWheelSimulation::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpVehiclePerWheelSimulation::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 52;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_186cf10)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3213,9 +2866,7 @@ hkpVehiclePerWheelSimulation::Self * hkpVehiclePerWheelSimulation::setupFriction
 // ----------------------------------------------------------------------------
 hkpVehiclePerWheelSimulation::Self * hkpVehiclePerWheelSimulation::simulateVehicle(hkpVehiclePerWheelSimulation::Self *a1, int a2, int a3, float **a4)
 {
-  hkpVehiclePerWheelSimulation::applySuspensionForces((int)(uintptr_t)(a1), a3, (int)(uintptr_t)(a4));
-  hkpVehiclePerWheelSimulation::applyAerodynamicForces((int)(uintptr_t)(a1), a3, a4);
-  return hkpVehiclePerWheelSimulation::setupFriction(a1, a3, (int)(uintptr_t)(a4));
+  return (hkpVehiclePerWheelSimulation::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_186d540)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -3287,15 +2938,7 @@ void hkpVehicleSteeringAckerman::Destroy_ea186ded0(hkpVehicleSteeringAckerman::S
 // ----------------------------------------------------------------------------
 void hkpVehicleSteeringAckerman::Construct(hkpVehicleSteeringAckerman::Self *self)
 {
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 1) = -65535;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A55A8);
-  *((uint32_t *)self + 4) = 0;
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 6) = 0x80000000;
-  *((uint32_t *)self + 8) = 1075419546;
-  *((uint32_t *)self + 7) = 1074580685;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_186df40)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3401,22 +3044,7 @@ int hkpVehicleRayCastWheelCollide::setCollisionFilterInfo(hkpVehicleRayCastWheel
 // ----------------------------------------------------------------------------
 int hkpVehicleRayCastWheelCollide::getPhantoms(int a1, hkMemoryAllocator::Self *a2)
 {
-  int v2;
-  int v3;
-  int result;
-  int v5;
-
-  v2 = *(uint32_t *)(a1 + 16);
-  v3 = *((uint32_t *)a2 + 1);
-  if ( v3 == (*((uint32_t *)a2 + 2) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, a2, 4, v5);
-    v3 = *((uint32_t *)a2 + 1);
-  }
-  result = *(uint32_t *)a2;
-  *(uint32_t *)(*(uint32_t *)a2 + 4 * v3) = v2;
-  ++*((uint32_t *)a2 + 1);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_186f0e0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3425,10 +3053,7 @@ int hkpVehicleRayCastWheelCollide::getPhantoms(int a1, hkMemoryAllocator::Self *
 // ----------------------------------------------------------------------------
 int hkpVehicleRayCastWheelCollide::updateBeforeCollisionDetection(hkpAabbPhantom::Self **self, const hkpVehicleInstance::Self *a2)
 {
-  uint8_t v3[44];
-
-  (*((void (**)(hkpAabbPhantom::Self **, const hkpVehicleInstance::Self *, uint8_t *))*self + 15))(self, a2, v3);
-  return hkpAabbPhantom::setAabb(*(self + 4), (const hkAabb::Self *)v3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_186f140)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3446,7 +3071,7 @@ int hkpVehicleRayCastWheelCollide::castSingleWheel(int a1, uint32_t *a2, hkVecto
 // ----------------------------------------------------------------------------
 hkpPhantom::Self * hkpVehicleRayCastWheelCollide::addToWorld(hkpPhantom::Self **self, hkpWorld::Self *a2)
 {
-  return hkpWorld::addPhantom(a2, *(self + 4));
+  return (hkpPhantom::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_186f220)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3455,7 +3080,7 @@ hkpPhantom::Self * hkpVehicleRayCastWheelCollide::addToWorld(hkpPhantom::Self **
 // ----------------------------------------------------------------------------
 int hkpVehicleRayCastWheelCollide::removeFromWorld(hkpVehicleRayCastWheelCollide::Self *self)
 {
-  return hkpWorld::removePhantom(*(hkpWorld::Self **)(*((uint32_t *)self + 4) + 8), *((hkpPhantom::Self **)self + 4));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_186f250)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3503,15 +3128,7 @@ void hkpVehicleRayCastWheelCollide::Destroy(hkpVehicleRayCastWheelCollide::Self 
 // ----------------------------------------------------------------------------
 void hkpVehicleRayCastWheelCollide::Destroy_ea186f800(hkpVehicleRayCastWheelCollide::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpVehicleRayCastWheelCollide::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 36;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_186f800)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3520,15 +3137,7 @@ void hkpVehicleRayCastWheelCollide::Destroy_ea186f800(hkpVehicleRayCastWheelColl
 // ----------------------------------------------------------------------------
 void hkpVehicleRayCastWheelCollide::Construct(hkpVehicleRayCastWheelCollide::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A5628);
-  *((uint32_t *)self + 1) = -65535;
-  *((uint8_t *)self + 8) = 0;
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 4) = 0;
-  *((uint32_t *)self + 6) = -65535;
-  *((uint32_t *)self + 5) = ((uint32_t)(uintptr_t)&off_20A4E48);
-  *((uint32_t *)self + 7) = ((uint32_t)(uintptr_t)&off_20A4E6C);
-  *((uint8_t *)self + 9) = 1;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_186f860)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3573,12 +3182,7 @@ void hkpVehicleDefaultBrake::Destroy_ea186fc00(hkpVehicleDefaultBrake::Self *sel
 // ----------------------------------------------------------------------------
 void hkpVehicleDefaultBrake::Construct(hkpVehicleDefaultBrake::Self *self)
 {
-  *((uint32_t *)self + 1) = -65535;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A5688);
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 4) = 0x80000000;
-  *((uint32_t *)self + 5) = 0;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_186fc70)((uint32_t)(uintptr_t)self);
 }
 
 

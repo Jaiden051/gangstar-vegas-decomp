@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterUseCover.h"
+extern "C" void g4r_84b2e0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterUseCover::CreateInstance  (binary VA: 0x0)
@@ -128,81 +129,7 @@ int sub_83F8F0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_84B2E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int v3;
-  int v4;
-  int v6;
-  int *v7;
-  int v8;
-  int *v9;
-  int v10;
-  int v11;
-  int v12;
-  int *v13;
-  int v14;
-  int *v15;
-
-  switch ( a2 )
-  {
-    case 1:
-      v10 = sub_8F0680(v3);
-      sub_8E9510(v10, 1);
-      *(uint8_t *)(sub_8F0680(v11) + 1090) = 0;
-      v12 = sub_5A5890("Cover", 0x4651FFB5u);
-      if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-      {
-        sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-        __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-      }
-      v13 = nullptr;
-      if ( byte_20D49A8 == 0 )
-        v13 = (int *)(&dword_20D49A0);
-      sub_835950((int)(uintptr_t)(v13), v12, 0, 0);
-      v14 = sub_5A5890("Cover", 0x4651FFB5u);
-      if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-      {
-        sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-        __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-      }
-      v15 = nullptr;
-      if ( byte_20D49A8 == 0 )
-        v15 = (int *)(&dword_20D49A0);
-      sub_835950((int)(uintptr_t)(v15), v14, 1, 0);
-      break;
-    case 2:
-      *(uint8_t *)(sub_8F0680(v3) + 1090) = 1;
-      v6 = sub_5A5890("Cover", 0x4651FFB5u);
-      if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-      {
-        sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-        __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-      }
-      v7 = nullptr;
-      if ( byte_20D49A8 == 0 )
-        v7 = (int *)(&dword_20D49A0);
-      sub_835950((int)(uintptr_t)(v7), v6, 1, 1);
-      v8 = sub_5A5890("Cover", 0x4651FFB5u);
-      if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-      {
-        sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-        __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-      }
-      v9 = nullptr;
-      if ( byte_20D49A8 == 0 )
-        v9 = (int *)(&dword_20D49A0);
-      sub_835950((int)(uintptr_t)(v9), v8, 0, 1);
-      break;
-    case 0:
-      v4 = sub_8F0680(v3);
-      sub_8E9510(v4, 1);
-      break;
-    default:
-      break;
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 3, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_84b2e0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

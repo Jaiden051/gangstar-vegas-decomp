@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameObjectSetAnim.h"
+extern "C" void g4r_c3b2e0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameObjectSetAnim::CreateInstance  (binary VA: 0x0)
@@ -144,57 +145,7 @@ int sub_C34BF0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_C3B2E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorBase::Self *v3;
-  grapher::ActorVariable::Self *Variable;
-  void **v5;
-  void **v6;
-  void **v7;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  uint8_t v17[5];
-  char *v18;
-  void *v19[9];
-
-  v3 = a1;
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  sub_837C70(&v18, (int)(uintptr_t)(a1), Variable, a3, v9, v10, v11, v12, v13, v14, v15);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17[1]), v18, (int)(uintptr_t)(v17));
-  g4_std::string::Destroy(&v18);
-  v19[0] = v19;
-  v16 = *(uint32_t *)&v17[1];
-  v19[1] = v19;
-  sub_8560A0(a1, 0, (int)(uintptr_t)(v19), 0, 0x7FFFFFFF);
-  v5 = (void **)v19[0];
-  if ( v19[0] != v19 )
-  {
-    do
-    {
-      G4_VCALL<void>(v5[2], 404, v16);
-      v5 = (void **)*v5;
-    }
-    while ( v5 != v19 );
-    v3 = a1;
-  }
-  grapher::ActorBase::FireEvent(v3, 1, a3);
-  v6 = (void **)v19[0];
-  if ( v19[0] != v19 )
-  {
-    while ( 1 )
-    {
-      v7 = (void **)*v6;
-      opDelete(v6);
-      if ( v7 == v19 )
-        break;
-      v6 = v7;
-    }
-  }
-  return ((g4_std::string::Destroy(&v17[1])), (int)0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c3b2e0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

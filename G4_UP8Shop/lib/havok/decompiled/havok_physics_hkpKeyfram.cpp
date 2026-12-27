@@ -2,6 +2,9 @@
 #include "havok_physics_hkpKeyfram.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_175dbb0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_175d970(void);
 extern "C" void g4r_175da50(void);
 extern "C" void g4r_175db30(void);
@@ -215,15 +218,7 @@ void hkpKeyframedRigidMotion::Destroy(hkpKeyframedRigidMotion::Self *self)
 // ----------------------------------------------------------------------------
 void hkpKeyframedRigidMotion::Destroy_ea175dbb0(hkpKeyframedRigidMotion::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpKeyframedRigidMotion::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 288;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_175dbb0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

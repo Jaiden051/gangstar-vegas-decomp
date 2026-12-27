@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_internal_1_part02.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1a3f230(void);
+
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1a2f570(void);
@@ -8417,23 +8420,9 @@ char * CONF_get_string(int a1, const char *a2, const char *name)
 // Function: CONF_new_data  (binary VA: 0x1a3f230)
 // Original: CONF_new_data
 // ----------------------------------------------------------------------------
-bool CONF_new_data(int a1)
+int CONF_new_data(int a1)
 {
-  bool result;
-  uint32_t *v2;
-
-  result = false;
-  if ( a1 != 0 )
-  {
-    result = true;
-    if ( *(uint32_t *)(a1 + 8) == 0 )
-    {
-      v2 = lh_new((int (*)(char *))sub_1A3EE60, (int (**)(const char *, const char *))sub_1A3EF70);
-      *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(v2);
-      return v2 != nullptr;
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1a3f230)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

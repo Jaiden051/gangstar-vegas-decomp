@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU18_TemplateLoaderAndAICamera.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_a37ea0(void);
+extern "C" void g4r_a380f0(void);
+
 
 
 
@@ -18322,274 +18326,18 @@ int sub_A37E00(int a1, char *s)
 // Function: sub_A37EA0  (binary VA: 0xa37ea0)
 // Original: sub_A37EA0
 // ----------------------------------------------------------------------------
-char sub_A37EA0(uint8_t **a1, uint8_t *a2, unsigned int *a3)
+int sub_A37EA0(uint8_t **a1, uint8_t *a2, unsigned int *a3)
 {
-  uint8_t *v4;
-  int v5;
-  int v6;
-  unsigned int v7;
-  char result;
-  uint8_t v9;
-  int16_t v10; // bp
-  uint8_t v11;
-  int v12;
-  int v13;
-
-  v4 = *a1;
-  v5 = **a1;
-  if ( (v5 & 0x80u) != 0 )
-  {
-    if ( (int)(uint8_t)v5 >> 5 == 6 )
-    {
-      if ( v4 == a2 )
-        goto LABEL_12;
-      *a1 = v4 + 1;
-      if ( v4 + 1 == a2 )
-        goto LABEL_12;
-      v9 = v4[1];
-      if ( (int)v9 >> 6 == 2 )
-      {
-        v6 = 2;
-        v7 = (v9 & 0x3F) + (((uint8_t)v5 << 6) & 0x7FF);
-        goto LABEL_3;
-      }
-    }
-    else if ( (int)(uint8_t)v5 >> 4 == 14 )
-    {
-      if ( v4 == a2 )
-        goto LABEL_12;
-      *a1 = v4 + 1;
-      if ( v4 + 1 == a2 )
-        goto LABEL_12;
-      v10 = v4[1];
-      if ( (int)v4[1] >> 6 == 2 )
-      {
-        *a1 = v4 + 2;
-        if ( a2 == v4 + 2 )
-          goto LABEL_12;
-        v11 = v4[2];
-        if ( (int)v11 >> 6 == 2 )
-        {
-          v7 = ((v10 << 6) & 0xFFF) + (v11 & 0x3F) + (uint16_t)((uint8_t)v5 << 12);
-          v6 = 3;
-          goto LABEL_3;
-        }
-      }
-    }
-    else
-    {
-      if ( (int)(uint8_t)v5 >> 3 != 30 )
-        return 2;
-      if ( v4 == a2 || (*a1 = v4 + 1, a2 == v4 + 1) )
-      {
-LABEL_12:
-        result = 1;
-        goto LABEL_6;
-      }
-      v12 = v4[1];
-      if ( v12 >> 6 == 2 )
-      {
-        *a1 = v4 + 2;
-        if ( a2 == v4 + 2 )
-          goto LABEL_12;
-        v13 = v4[2];
-        if ( v13 >> 6 == 2 )
-        {
-          *a1 = v4 + 3;
-          if ( a2 == v4 + 3 )
-            goto LABEL_12;
-          if ( (int)v4[3] >> 6 == 2 )
-          {
-            v7 = (((uint16_t)v13 << 6) & 0xFFF) + (v4[3] & 0x3F) + ((v5 << 18) & 0x1C0000) + ((v12 << 12) & 0x3FFFF);
-            if ( v7 > 0x10FFFF )
-            {
-              result = 5;
-              goto LABEL_6;
-            }
-            v6 = 4;
-            goto LABEL_3;
-          }
-        }
-      }
-    }
-    result = 3;
-    goto LABEL_6;
-  }
-  v6 = 1;
-  v7 = (uint8_t)v5;
-  if ( v4 == a2 )
-    goto LABEL_12;
-LABEL_3:
-  result = 5;
-  if ( v7 - 55296 <= 0x7FF )
-  {
-LABEL_6:
-    *a1 = v4;
-    return result;
-  }
-  if ( v7 > 0x7F )
-  {
-    if ( v7 > 0x7FF )
-    {
-      if ( v7 <= 0xFFFF && v6 != 3 )
-      {
-        result = 4;
-        goto LABEL_6;
-      }
-    }
-    else
-    {
-      result = 4;
-      if ( v6 != 2 )
-        goto LABEL_6;
-    }
-  }
-  else
-  {
-    result = 4;
-    if ( v6 != 1 )
-      goto LABEL_6;
-  }
-  *a3 = v7;
-  ++*a1;
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_a37ea0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_A380F0  (binary VA: 0xa380f0)
 // Original: sub_A380F0
 // ----------------------------------------------------------------------------
-char sub_A380F0(uint8_t **a1, uint8_t *a2, unsigned int *a3)
+int sub_A380F0(uint8_t **a1, uint8_t *a2, unsigned int *a3)
 {
-  uint8_t *v4;
-  int v5;
-  int v6;
-  unsigned int v7;
-  char result;
-  uint8_t v9;
-  int16_t v10; // bp
-  uint8_t v11;
-  int v12;
-  int v13;
-
-  v4 = *a1;
-  v5 = **a1;
-  if ( (v5 & 0x80u) != 0 )
-  {
-    if ( (int)(uint8_t)v5 >> 5 == 6 )
-    {
-      if ( v4 == a2 )
-        goto LABEL_12;
-      *a1 = v4 + 1;
-      if ( v4 + 1 == a2 )
-        goto LABEL_12;
-      v9 = v4[1];
-      if ( (int)v9 >> 6 == 2 )
-      {
-        v6 = 2;
-        v7 = (v9 & 0x3F) + (((uint8_t)v5 << 6) & 0x7FF);
-        goto LABEL_3;
-      }
-    }
-    else if ( (int)(uint8_t)v5 >> 4 == 14 )
-    {
-      if ( v4 == a2 )
-        goto LABEL_12;
-      *a1 = v4 + 1;
-      if ( v4 + 1 == a2 )
-        goto LABEL_12;
-      v10 = v4[1];
-      if ( (int)v4[1] >> 6 == 2 )
-      {
-        *a1 = v4 + 2;
-        if ( a2 == v4 + 2 )
-          goto LABEL_12;
-        v11 = v4[2];
-        if ( (int)v11 >> 6 == 2 )
-        {
-          v7 = ((v10 << 6) & 0xFFF) + (v11 & 0x3F) + (uint16_t)((uint8_t)v5 << 12);
-          v6 = 3;
-          goto LABEL_3;
-        }
-      }
-    }
-    else
-    {
-      if ( (int)(uint8_t)v5 >> 3 != 30 )
-        return 2;
-      if ( v4 == a2 || (*a1 = v4 + 1, a2 == v4 + 1) )
-      {
-LABEL_12:
-        result = 1;
-        goto LABEL_6;
-      }
-      v12 = v4[1];
-      if ( v12 >> 6 == 2 )
-      {
-        *a1 = v4 + 2;
-        if ( a2 == v4 + 2 )
-          goto LABEL_12;
-        v13 = v4[2];
-        if ( v13 >> 6 == 2 )
-        {
-          *a1 = v4 + 3;
-          if ( a2 == v4 + 3 )
-            goto LABEL_12;
-          if ( (int)v4[3] >> 6 == 2 )
-          {
-            v7 = (((uint16_t)v13 << 6) & 0xFFF) + (v4[3] & 0x3F) + ((v5 << 18) & 0x1C0000) + ((v12 << 12) & 0x3FFFF);
-            if ( v7 > 0x10FFFF )
-            {
-              result = 5;
-              goto LABEL_6;
-            }
-            v6 = 4;
-            goto LABEL_3;
-          }
-        }
-      }
-    }
-    result = 3;
-    goto LABEL_6;
-  }
-  v6 = 1;
-  v7 = (uint8_t)v5;
-  if ( v4 == a2 )
-    goto LABEL_12;
-LABEL_3:
-  result = 5;
-  if ( v7 - 55296 <= 0x7FF )
-  {
-LABEL_6:
-    *a1 = v4;
-    return result;
-  }
-  if ( v7 > 0x7F )
-  {
-    if ( v7 > 0x7FF )
-    {
-      if ( v7 <= 0xFFFF && v6 != 3 )
-      {
-        result = 4;
-        goto LABEL_6;
-      }
-    }
-    else
-    {
-      result = 4;
-      if ( v6 != 2 )
-        goto LABEL_6;
-    }
-  }
-  else
-  {
-    result = 4;
-    if ( v6 != 1 )
-      goto LABEL_6;
-  }
-  *a3 = v7;
-  ++*a1;
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_a380f0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

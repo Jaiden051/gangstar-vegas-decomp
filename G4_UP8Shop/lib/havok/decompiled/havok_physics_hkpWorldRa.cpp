@@ -2,6 +2,9 @@
 #include "havok_physics_hkpWorldRa.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_169a4e0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_169a530(void);
 
 
@@ -24,14 +27,7 @@ void hkpWorldRayCaster::Destroy(hkpWorldRayCaster::Self *self)
 // ----------------------------------------------------------------------------
 void hkpWorldRayCaster::Destroy_ea169a4e0(hkpWorldRayCaster::Self *self)
 {
-  int address;
-
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_2055238);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  (*(void (**)(uint32_t, hkpWorldRayCaster::Self *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-    *(uint32_t *)(*(uint32_t *)address + 44),
-    self,
-    80);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_169a4e0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

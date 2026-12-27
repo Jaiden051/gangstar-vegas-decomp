@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterGetWeaponDamage.h"
+extern "C" void g4r_c669a0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterGetWeaponDamage::CreateInstance  (binary VA: 0x0)
@@ -165,73 +166,7 @@ int sub_C5EBC0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_C669A0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int v3;
-  int v4;
-  int *v5;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int *v11;
-  int v12;
-  int v13;
-  int v14;
-  char v15;
-  char v16;
-
-  v3 = sub_857260(a1, 0, (int)(uintptr_t)(a3));
-  v4 = v3;
-  if ( v3 != 0 )
-  {
-    v5 = (int *)G4_VCALL<int>(v3, 16);
-    if ( v5 != nullptr )
-    {
-      if ( v5 == (int *)(&dword_20D75F0) )
-      {
-LABEL_8:
-        if ( G4_VCALL<int>(v4, 428) != 0 )
-        {
-          if ( a2 != 0 )
-          {
-            if ( a2 == 1 )
-            {
-              v15 = sub_987310(v4, 4096);
-              v16 = sub_97FD30(v4);
-              v11 = (int *)G4_VCALL<int>(v4, 428);
-              v12 = sub_5B20C0(v11, v16, v15);
-              sub_836F40(a1, 1, v12, a3);
-              v13 = G4_VCALL<int>(v4, 428);
-              sub_836F40(a1, 2, *(uint32_t *)(v13 + 616), a3);
-              v14 = G4_VCALL<int>(v4, 428);
-              sub_836F40(a1, 3, *(uint32_t *)(v14 + 604), a3);
-            }
-          }
-          else
-          {
-            v7 = G4_VCALL<int>(v4, 428);
-            v8 = sub_5B2200(v7);
-            sub_836F40(a1, 1, v8, a3);
-            v9 = G4_VCALL<int>(v4, 428);
-            sub_836F40(a1, 2, *(uint32_t *)(v9 + 608), a3);
-            v10 = G4_VCALL<int>(v4, 428);
-            sub_836F40(a1, 3, *(uint32_t *)(v10 + 596), a3);
-          }
-        }
-      }
-      else
-      {
-        while ( 1 )
-        {
-          v5 = (int *)v5[1];
-          if ( v5 == nullptr )
-            break;
-          if ( v5 == (int *)(&dword_20D75F0) )
-            goto LABEL_8;
-        }
-      }
-    }
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 2, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c669a0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

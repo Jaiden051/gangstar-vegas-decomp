@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameObjectTestProperty.h"
+extern "C" void g4r_c39800(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameObjectTestProperty::CreateInstance  (binary VA: 0x0)
@@ -169,90 +170,7 @@ int sub_C35E10(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_C39800(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorContext::Self *v4;
-  grapher::ActorVariable::Self *v5;
-  grapher::ActorVariable::Self *v6;
-  grapher::ActorContext::Self *v7;
-  void **v8;
-  void **v9;
-  void **v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  grapher::ActorContext::Self *v35;
-  grapher::ActorContext::Self *v36;
-  grapher::ActorContext::Self *v37;
-  grapher::ActorContext::Self *v38;
-  int v39;
-  uint32_t *i;
-  void *v41[2];
-  uint32_t v42[11];
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  v4 = sub_837200((int)(uintptr_t)(a1), Variable, a3, v11, v14, v17, v20, v23, v26, v29, v32, v36);
-  v5 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 2);
-  v38 = sub_837200((int)(uintptr_t)(a1), v5, a3, v12, v15, v18, v21, v24, v27, v30, v33, v37);
-  v6 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 3);
-  v7 = sub_837200((int)(uintptr_t)(a1), v6, a3, v13, v16, v19, v22, v25, v28, v31, v34, v38);
-  if ( (unsigned int)(uintptr_t)(v4) <= 0xE5 )
-  {
-    v35 = v7;
-    v41[0] = v41;
-    v41[1] = v41;
-    sub_8560A0(a1, 0, (int)(uintptr_t)(v41), (int)(uintptr_t)(a3), 0x7FFFFFFF);
-    v42[2] = (uint32_t)(uintptr_t)((char *)v4 + 25);
-    v8 = (void **)v41[0];
-    v42[3] = (uint32_t)(uintptr_t)((char *)v35 + 25);
-    v42[0] = v39;
-    v42[1] = 23;
-    for ( i = v42; v8 != v41; v8 = (void **)*v8 )
-    {
-      while ( sub_970B40(&i, v8[2], 0) != 0 )
-      {
-        grapher::ActorBase::FireEvent(a1, 1, a3);
-        v8 = (void **)*v8;
-        if ( v8 == v41 )
-          goto LABEL_7;
-      }
-      grapher::ActorBase::FireEvent(a1, 2, a3);
-    }
-LABEL_7:
-    grapher::ActorBase::FireEvent(a1, 3, a3);
-    v9 = (void **)v41[0];
-    if ( v41[0] != v41 )
-    {
-      while ( 1 )
-      {
-        v10 = (void **)*v9;
-        opDelete(v9);
-        if ( v10 == v41 )
-          break;
-        v9 = v10;
-      }
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c39800)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

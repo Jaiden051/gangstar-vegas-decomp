@@ -2,6 +2,12 @@
 #include "havok_physics_hkpWheelFr.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1722f20(void);
+extern "C" void g4r_1722f60(void);
+extern "C" void g4r_1722fc0(void);
+extern "C" void g4r_17231e0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1723000(void);
 
 // ----------------------------------------------------------------------------
@@ -98,7 +104,7 @@ void hkpWheelFrictionConstraintData::Destroy(hkpWheelFrictionConstraintData::Sel
 // ----------------------------------------------------------------------------
 uint32_t * hkpWheelFrictionConstraintData::getConstraintInfo(int a1, uint32_t *a2)
 {
-  return hkpConstraintData::getConstraintInfoUtil(a1 + 16, 184, a2);
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1722f20)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -107,15 +113,7 @@ uint32_t * hkpWheelFrictionConstraintData::getConstraintInfo(int a1, uint32_t *a
 // ----------------------------------------------------------------------------
 void hkpWheelFrictionConstraintData::Destroy_ea1722f60(hkpWheelFrictionConstraintData::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 208;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1722f60)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -124,13 +122,7 @@ void hkpWheelFrictionConstraintData::Destroy_ea1722f60(hkpWheelFrictionConstrain
 // ----------------------------------------------------------------------------
 hkpWheelFrictionConstraintData::Self * hkpWheelFrictionConstraintData::init(hkpWheelFrictionConstraintData::Self *self, hkpWheelFrictionConstraintAtom::Axle::Self *a2, float a3)
 {
-  *((float *)self + 44) = a3;
-  *((uint32_t *)self + 49) = (uint32_t)(uintptr_t)(a2);
-  *((uint8_t *)self + 163) = 1;
-  *((uint8_t *)self + 164) = 2;
-  *((uint32_t *)self + 42) = 2139095022;
-  *((uint8_t *)self + 162) = 1;
-  return self;
+  return (hkpWheelFrictionConstraintData::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1722fc0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -190,15 +182,7 @@ float * hkpWheelFrictionConstraintData::setSpinVelocity(hkpWheelFrictionConstrai
 // ----------------------------------------------------------------------------
 int hkpWheelFrictionConstraintData::setInvInertia(hkpWheelFrictionConstraintData::Self *self, float a2)
 {
-  int result;
-
-  result = *((uint32_t *)self + 49);
-  *(float *)(result + 20) = a2;
-  if ( a2 == 0.0 )
-    *(uint32_t *)(result + 24) = 0;
-  else
-    *(float *)(result + 24) = 1.0 / a2;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_17231e0)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------

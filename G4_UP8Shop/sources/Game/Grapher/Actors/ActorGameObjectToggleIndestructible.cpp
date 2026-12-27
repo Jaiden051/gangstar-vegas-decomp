@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameObjectToggleIndestructible.h"
+extern "C" void g4r_c2bea0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameObjectToggleIndestructible::CreateInstance  (binary VA: 0x0)
@@ -128,70 +129,7 @@ int sub_C36F20(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_C2BEA0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  void **v3;
-  void **v4;
-  void **v5;
-  void **v6;
-  void *v7[9];
-
-  v7[0] = v7;
-  v7[1] = v7;
-  sub_8560A0(a1, 0, (int)(uintptr_t)(v7), (int)(uintptr_t)(a3), 0x7FFFFFFF);
-  v3 = (void **)v7[0];
-  if ( v7[0] != v7 )
-  {
-    if ( a2 == 1 )
-    {
-      do
-      {
-        G4_VCALL<void>(v3[2], 40, 0x2000, 0);
-        v3 = (void **)*v3;
-      }
-      while ( v3 != v7 );
-    }
-    else if ( a2 == 2 )
-    {
-      do
-      {
-        G4_VCALL<void>(v3[2], 40, 0x2000, (*((uint8_t *)v3[2] + 177) & 0x20) == 0);
-        v3 = (void **)*v3;
-      }
-      while ( v3 != v7 );
-    }
-    else if ( a2 != 0 )
-    {
-      do
-      {
-        v6 = (void **)*v3;
-        if ( v6 == v7 )
-          break;
-        v3 = (void **)*v6;
-      }
-      while ( v3 != v7 );
-    }
-    else
-    {
-      do
-      {
-        G4_VCALL<void>(v3[2], 40, 0x2000, 1);
-        v3 = (void **)*v3;
-      }
-      while ( v3 != v7 );
-    }
-  }
-  grapher::ActorBase::FireEvent(a1, 3, a3);
-  v4 = (void **)v7[0];
-  if ( v7[0] != v7 )
-  {
-    while ( 1 )
-    {
-      v5 = (void **)*v4;
-      opDelete(v4);
-      if ( v5 == v7 )
-        break;
-      v4 = v5;
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c2bea0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

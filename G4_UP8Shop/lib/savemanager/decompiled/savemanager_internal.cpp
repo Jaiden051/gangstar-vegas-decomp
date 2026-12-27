@@ -465,9 +465,9 @@ int oc_huff_trees_unpack(int a1, int a2)
 // Function: oc_huff_trees_copy  (binary VA: 0x1394da0)
 // Original: oc_huff_trees_copy
 // ----------------------------------------------------------------------------
-char oc_huff_trees_copy(int a1, int a2)
+int oc_huff_trees_copy(int a1, int a2)
 {
-  return (char)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1394da0)((uint32_t)a1, (uint32_t)a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1394da0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

@@ -2,6 +2,14 @@
 #include "havok_physics_hkpFixedCo.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1713830(void);
+extern "C" void g4r_17138f0(void);
+extern "C" void g4r_1713980(void);
+extern "C" void g4r_17139f0(void);
+extern "C" void g4r_1713a50(void);
+extern "C" void g4r_1713a90(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1713af0(void);
 extern "C" void g4r_1713cf0(void);
 extern "C" void g4r_1714240(void);
@@ -30,9 +38,7 @@ void * hkpFixedConstraintData::staticClass()
 // ----------------------------------------------------------------------------
 hkpFixedConstraintData::Self * hkpFixedConstraintData::setMaximumLinearImpulse(hkpFixedConstraintData::Self *self, float a2)
 {
-  *((float *)self + 41) = a2;
-  *((uint8_t *)self + 181) = a2 < 3.40282e38f;
-  return self;
+  return (hkpFixedConstraintData::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1713830)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -88,20 +94,7 @@ int hkpFixedConstraintData::getNotifiedBodyIndex(hkpFixedConstraintData::Self *s
 // ----------------------------------------------------------------------------
 uint32_t * hkpFixedConstraintData::getRuntimeInfo(int a1, char a2, uint32_t *a3)
 {
-  uint32_t *result;
-
-  result = a3;
-  if ( a2 == 0 && *(float *)(a1 + 184) == 3.40282e38f )
-  {
-    *a3 = 0;
-    a3[1] = 0;
-  }
-  else
-  {
-    *a3 = 48;
-    a3[1] = 6;
-  }
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17138f0)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -136,23 +129,7 @@ int hkpFixedConstraintData::getType()
 // ----------------------------------------------------------------------------
 int hkpFixedConstraintData::setSolvingMethod(int a1, int a2)
 {
-  int result;
-
-  result = a2;
-  if ( a2 != 0 )
-  {
-    if ( a2 == 1 )
-    {
-      *(uint8_t *)(a1 + 162) = 0;
-      *(uint8_t *)(a1 + 178) = 1;
-    }
-  }
-  else
-  {
-    *(uint8_t *)(a1 + 162) = 1;
-    *(uint8_t *)(a1 + 178) = 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1713980)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -172,16 +149,7 @@ hkpFixedConstraintData::Self * hkpFixedConstraintData::getInertiaStabilizationFa
 // ----------------------------------------------------------------------------
 hkpFixedConstraintData::Self * hkpFixedConstraintData::setInertiaStabilizationFactor(hkpFixedConstraintData::Self *self, float a2, float a3)
 {
-  hkpFixedConstraintData::Self *result;
-  float v4; // xmm0_4
-
-  result = self;
-  v4 = 0.0;
-  if ( a3 >= 0.0 )
-    v4 = fminf(1.0, a3);
-  *(uint32_t *)self = 0;
-  *(float *)(LODWORD(a2) + 188) = v4;
-  return result;
+  return (hkpFixedConstraintData::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17139f0)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2), COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -199,7 +167,7 @@ void hkpFixedConstraintData::Destroy(hkpFixedConstraintData::Self *self)
 // ----------------------------------------------------------------------------
 int hkpFixedConstraintData::getConstraintInfo(int a1, int a2)
 {
-  return (int)(uintptr_t)(hkpConstraintData::getConstraintInfoUtil(a1 + 16, 192, a2));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1713a50)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -208,15 +176,7 @@ int hkpFixedConstraintData::getConstraintInfo(int a1, int a2)
 // ----------------------------------------------------------------------------
 void hkpFixedConstraintData::Destroy_ea1713a90(hkpFixedConstraintData::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 208;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1713a90)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

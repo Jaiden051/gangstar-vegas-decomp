@@ -2,6 +2,9 @@
 #include "havok_physics_hkpBvShape.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_16f4a30(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_16f4960(void);
 extern "C" void g4r_16f4a90(void);
 
@@ -81,15 +84,7 @@ void hkpBvShape::Destroy(hkpBvShape::Self *self)
 // ----------------------------------------------------------------------------
 void hkpBvShape::Destroy_ea16f4a30(hkpBvShape::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpBvShape::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 28;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16f4a30)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterEjectVehicle.h"
+extern "C" void g4r_8574c0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterEjectVehicle::CreateInstance  (binary VA: 0x0)
@@ -157,67 +158,7 @@ int sub_8507B0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_8574C0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorContext::Self *v3;
-  void **v4;
-  void **v5;
-  int *v6;
-  int v8;
-  void *v9[9];
-
-  v3 = a3;
-  v9[0] = v9;
-  v9[1] = v9;
-  sub_856780(a1, 0, (int)(uintptr_t)(v9), (int)(uintptr_t)(a3), 1);
-  v4 = (void **)v9[0];
-  if ( v9[0] != v9 )
-  {
-    v8 = *((uint32_t *)v9[0] + 2);
-    while ( 1 )
-    {
-      v5 = (void **)*v4;
-      opDelete(v4);
-      if ( v5 == v9 )
-        break;
-      v4 = v5;
-    }
-    v3 = a3;
-    if ( v8 != 0 )
-    {
-      v6 = (int *)G4_VCALL<int>(v8, 16);
-      if ( v6 != nullptr )
-      {
-        if ( v6 == (int *)(&dword_20D75F0) )
-        {
-LABEL_12:
-          if ( a2 != 0 )
-          {
-            if ( a2 == 1 )
-            {
-              G4_VCALL<void>(v8, 688);
-              G4_VCALL<void>(v8, 700, 0);
-            }
-          }
-          else
-          {
-            G4_VCALL<void>(v8, 672, 0);
-            G4_VCALL<void>(v8, 684);
-          }
-        }
-        else
-        {
-          while ( 1 )
-          {
-            v6 = (int *)v6[1];
-            if ( v6 == nullptr )
-              break;
-            if ( v6 == (int *)(&dword_20D75F0) )
-              goto LABEL_12;
-          }
-        }
-      }
-    }
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 2, v3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_8574c0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

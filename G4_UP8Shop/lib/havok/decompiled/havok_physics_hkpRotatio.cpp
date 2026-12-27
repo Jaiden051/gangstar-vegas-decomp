@@ -2,6 +2,12 @@
 #include "havok_physics_hkpRotatio.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_171da00(void);
+extern "C" void g4r_171da40(void);
+extern "C" void g4r_171daa0(void);
+extern "C" void g4r_171dc30(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_171db00(void);
 extern "C" void g4r_171dc80(void);
 
@@ -61,7 +67,7 @@ void hkpRotationalConstraintData::Destroy(hkpRotationalConstraintData::Self *sel
 // ----------------------------------------------------------------------------
 uint32_t * hkpRotationalConstraintData::getConstraintInfo(int a1, uint32_t *a2)
 {
-  return hkpConstraintData::getConstraintInfoUtil(a1 + 16, 128, a2);
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_171da00)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -70,15 +76,7 @@ uint32_t * hkpRotationalConstraintData::getConstraintInfo(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 hkpRotationalConstraintData::Self * hkpRotationalConstraintData::isValid(hkpRotationalConstraintData::Self *self, int a2)
 {
-  bool isOrthonormal;
-  bool v3;
-
-  isOrthonormal = hkRotationf::isOrthonormal((hkRotationf::Self *)(a2 + 32), 0.00001f);
-  v3 = false;
-  if ( isOrthonormal )
-    v3 = hkRotationf::isOrthonormal((hkRotationf::Self *)(a2 + 80), 0.00001f);
-  *(uint8_t *)self = v3;
-  return self;
+  return (hkpRotationalConstraintData::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_171da40)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -87,15 +85,7 @@ hkpRotationalConstraintData::Self * hkpRotationalConstraintData::isValid(hkpRota
 // ----------------------------------------------------------------------------
 void hkpRotationalConstraintData::Destroy_ea171daa0(hkpRotationalConstraintData::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 144;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_171daa0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -113,8 +103,7 @@ void hkpRotationalConstraintData::Construct(hkpRotationalConstraintData::Self *s
 // ----------------------------------------------------------------------------
 hkRotationf::Self * hkpRotationalConstraintData::setInWorldSpace(hkpRotationalConstraintData::Self *self, const hkQuaternionf::Self *a2, const hkQuaternionf::Self *a3)
 {
-  hkRotationf::set((hkpRotationalConstraintData::Self *)((char *)self + 32), a2);
-  return hkRotationf::set((hkpRotationalConstraintData::Self *)((char *)self + 80), a3);
+  return (hkRotationf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_171dc30)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

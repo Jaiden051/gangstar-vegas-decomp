@@ -2,6 +2,9 @@
 #include "openssl_crypto_ssl_part02.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1997030(void);
+
+// recovered bodies (sources/Recovered)
 
 // recovered bodies (sources/Recovered)
 
@@ -4481,17 +4484,9 @@ int DES_set_odd_parity(int a1)
 // Function: DES_check_key_parity  (binary VA: 0x1997030)
 // Original: DES_check_key_parity
 // ----------------------------------------------------------------------------
-char DES_check_key_parity(int a1)
+int DES_check_key_parity(int a1)
 {
-  int v1;
-
-  v1 = 0;
-  while ( *(uint8_t *)(a1 + v1) == byte_1D224A0[*(uint8_t *)(a1 + v1)] )
-  {
-    if ( ++v1 == 8 )
-      return 1;
-  }
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1997030)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

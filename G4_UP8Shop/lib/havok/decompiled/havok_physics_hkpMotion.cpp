@@ -2,6 +2,18 @@
 #include "havok_physics_hkpMotion.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_173fc20(void);
+extern "C" void g4r_173fcc0(void);
+extern "C" void g4r_173fcf0(void);
+extern "C" void g4r_1740050(void);
+extern "C" void g4r_1740080(void);
+extern "C" void g4r_17400b0(void);
+extern "C" void g4r_17400e0(void);
+extern "C" void g4r_1740120(void);
+extern "C" void g4r_1740150(void);
+extern "C" void g4r_17404e0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_173fd20(void);
 extern "C" void g4r_173fd90(void);
 extern "C" void g4r_173ffa0(void);
@@ -34,12 +46,7 @@ void hkpMotion::Destroy(hkpMotion::Self *self)
 // ----------------------------------------------------------------------------
 int hkpMotion::setMass(hkpMotion::Self *self, float a2)
 {
-  float v2; // xmm0_4
-
-  v2 = 0.0;
-  if ( a2 != 0.0 )
-    v2 = 1.0 / a2;
-  return G4_VCALL<int>(self, 28, COERCE_FLOAT(LODWORD(v2)));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_173fc20)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -68,11 +75,7 @@ int hkpMotion::setMassInv(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 hkpMotion::Self * hkpMotion::setLinearVelocity(hkpMotion::Self *self, const hkVector4f::Self *a2)
 {
-  *((uint32_t *)self + 52) = *(uint32_t *)a2;
-  *((uint32_t *)self + 53) = *((uint32_t *)a2 + 1);
-  *((uint32_t *)self + 54) = *((uint32_t *)a2 + 2);
-  *((uint32_t *)self + 55) = *((uint32_t *)a2 + 3);
-  return self;
+  return (hkpMotion::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_173fcc0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -81,11 +84,7 @@ hkpMotion::Self * hkpMotion::setLinearVelocity(hkpMotion::Self *self, const hkVe
 // ----------------------------------------------------------------------------
 hkpMotion::Self * hkpMotion::setAngularVelocity(hkpMotion::Self *self, const hkVector4f::Self *a2)
 {
-  *((uint32_t *)self + 56) = *(uint32_t *)a2;
-  *((uint32_t *)self + 57) = *((uint32_t *)a2 + 1);
-  *((uint32_t *)self + 58) = *((uint32_t *)a2 + 2);
-  *((uint32_t *)self + 59) = *((uint32_t *)a2 + 3);
-  return self;
+  return (hkpMotion::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_173fcf0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -121,9 +120,7 @@ int hkpMotion::setMass(int *a1, unsigned int *a2)
 // ----------------------------------------------------------------------------
 int hkpMotion::setCenterOfMassInLocal(hkpMotion::Self *self, const hkVector4f::Self *a2)
 {
-  hkMotionState::Self *v3;
-
-  return (int)(uintptr_t)(hkSweptTransformUtil::setCentreOfRotationLocal(a2, (hkpMotion::Self *)((char *)self + 16), v3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1740050)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -132,9 +129,7 @@ int hkpMotion::setCenterOfMassInLocal(hkpMotion::Self *self, const hkVector4f::S
 // ----------------------------------------------------------------------------
 int hkpMotion::setPosition(hkpMotion::Self *self, const hkVector4f::Self *a2)
 {
-  hkMotionState::Self *v3;
-
-  return (int)(uintptr_t)(hkSweptTransformUtil::warpToPosition(a2, (hkpMotion::Self *)((char *)self + 16), v3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1740080)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -143,9 +138,7 @@ int hkpMotion::setPosition(hkpMotion::Self *self, const hkVector4f::Self *a2)
 // ----------------------------------------------------------------------------
 int hkpMotion::setRotation(hkpMotion::Self *self, const hkQuaternionf::Self *a2)
 {
-  hkMotionState::Self *v3;
-
-  return hkSweptTransformUtil::warpToRotation(a2, (hkpMotion::Self *)((char *)self + 16), v3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_17400b0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -154,9 +147,7 @@ int hkpMotion::setRotation(hkpMotion::Self *self, const hkQuaternionf::Self *a2)
 // ----------------------------------------------------------------------------
 int hkpMotion::setPositionAndRotation(hkpMotion::Self *self, const hkVector4f::Self *a2, const hkQuaternionf::Self *a3)
 {
-  hkMotionState::Self *v4;
-
-  return hkSweptTransformUtil::warpTo(a2, a3, (hkpMotion::Self *)((char *)self + 16), v4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17400e0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -165,9 +156,7 @@ int hkpMotion::setPositionAndRotation(hkpMotion::Self *self, const hkVector4f::S
 // ----------------------------------------------------------------------------
 int hkpMotion::setTransform(hkpMotion::Self *self, const hkTransformf::Self *a2)
 {
-  hkMotionState::Self *v3;
-
-  return hkSweptTransformUtil::warpTo(a2, (hkpMotion::Self *)((char *)self + 16), v3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1740120)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -176,15 +165,7 @@ int hkpMotion::setTransform(hkpMotion::Self *self, const hkTransformf::Self *a2)
 // ----------------------------------------------------------------------------
 void hkpMotion::Destroy_ea1740150(hkpMotion::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 288;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1740150)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -220,7 +201,7 @@ long double hkpMotion::getMass(hkpMotion::Self *self)
 // ----------------------------------------------------------------------------
 int hkpMotion::approxTransformAt(hkpMotion::Self *self, float a2, hkTransformf::Self *a3)
 {
-  return (int)(uintptr_t)(hkSweptTransformf::approxTransformAt((hkpMotion::Self *)((char *)self + 80), a2, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17404e0)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2), (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

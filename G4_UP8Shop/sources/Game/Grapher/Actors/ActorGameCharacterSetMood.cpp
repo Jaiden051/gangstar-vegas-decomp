@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterSetMood.h"
+extern "C" void g4r_c6b8b0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterSetMood::CreateInstance  (binary VA: 0x0)
@@ -144,73 +145,7 @@ int sub_C628C0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_C6B8B0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int v3;
-  int v4;
-  int *v5;
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorVariable::Self *v8;
-  int v9;
-  int v10;
-  int *v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int *v20;
-  int v21;
-  int v22;
-  int v23;
-  char *s[8];
-
-  v3 = sub_857260(a1, 0, (int)(uintptr_t)(a3));
-  v4 = v3;
-  if ( v3 == 0 || (v5 = (int *)G4_VCALL<int>(v3, 16)) == nullptr )
-  {
-LABEL_7:
-    Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-    sub_837C70(s, (int)(uintptr_t)(a1), Variable, a3, v13, v14, v15, v16, v17, v18, v21);
-    goto LABEL_8;
-  }
-  while ( v5 != (int *)(&dword_20D75F0) )
-  {
-    v5 = (int *)v5[1];
-    if ( v5 == nullptr )
-      goto LABEL_7;
-  }
-  v8 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  sub_837C70(s, (int)(uintptr_t)(a1), v8, a3, v13, v14, v15, v16, v17, v18, v21);
-  v9 = sub_5A5890(s[0], 0xA078B2C1);
-  v10 = dword_20DE720;
-  if ( dword_20DE720 == 0 )
-  {
-    v19 = v9;
-    v22 = sub_4EBBF0(0x4Cu, 1);
-    sub_C01030(v22);
-    dword_20DE720 = v22;
-    sub_C025A0(v22);
-    v9 = v19;
-    v10 = dword_20DE720;
-  }
-  v11 = (int *)sub_C01ED0(v10, v9);
-  v12 = dword_20DE720;
-  if ( dword_20DE720 == 0 )
-  {
-    v20 = v11;
-    v23 = sub_4EBBF0(0x4Cu, 1);
-    sub_C01030(v23);
-    dword_20DE720 = v23;
-    sub_C025A0(v23);
-    v11 = v20;
-    v12 = dword_20DE720;
-  }
-  sub_C011B0(v12, v4, (uint32_t *)(v4 + 464), v11);
-LABEL_8:
-  grapher::ActorBase::FireEvent(a1, 1, a3);
-  return ((g4_std::string::Destroy(s)), (int)0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c6b8b0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

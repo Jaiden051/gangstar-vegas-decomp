@@ -2,6 +2,9 @@
 #include "havok_physics_hkpEntityA.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1753490(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1753e80(void);
 
 // ----------------------------------------------------------------------------
@@ -10,22 +13,7 @@ extern "C" void g4r_1753e80(void);
 // ----------------------------------------------------------------------------
 hkpEntityAabbUtil::Self * hkpEntityAabbUtil::entityBatchInvalidateAabb(hkpEntityAabbUtil::Self *self, hkpEntity::Self *const *a2)
 {
-  hkpEntityAabbUtil::Self *result;
-  int v3;
-
-  result = self;
-  if ( (int)(uintptr_t)(a2) > 0 )
-  {
-    do
-    {
-      v3 = *(uint32_t *)result;
-      result = (hkpEntityAabbUtil::Self *)((char *)result + 4);
-      *(uint32_t *)(v3 + 48) = 1;
-      *(uint32_t *)(v3 + 64) = 0;
-    }
-    while ( result != (hkpEntityAabbUtil::Self *)((char *)self + 4 * (uint32_t)(uintptr_t)(a2)) );
-  }
-  return result;
+  return (hkpEntityAabbUtil::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1753490)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

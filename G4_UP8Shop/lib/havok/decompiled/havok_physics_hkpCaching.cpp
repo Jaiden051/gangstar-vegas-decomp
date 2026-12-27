@@ -2,6 +2,10 @@
 #include "havok_physics_hkpCaching.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1762350(void);
+extern "C" void g4r_1763660(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1762200(void);
 extern "C" void g4r_17622a0(void);
 extern "C" void g4r_17623a0(void);
@@ -66,33 +70,7 @@ int hkpCachingShapePhantom::getPenetrations(uint32_t *a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 hkpCachingShapePhantom::Self * hkpCachingShapePhantom::isOverlappingCollidableAdded(hkpCachingShapePhantom::Self *self, const hkpCollidable::Self *a2, int a3)
 {
-  hkpCachingShapePhantom::Self *result;
-  int v4;
-  int v5;
-  int v6;
-
-  result = self;
-  v4 = *((uint32_t *)a2 + 85);
-  if ( v4 <= 0 )
-  {
-LABEL_6:
-    *(uint8_t *)self = 0;
-    return result;
-  }
-  v5 = *((uint32_t *)a2 + 84);
-  v6 = 0;
-  if ( *(uint32_t *)(v5 + 4) != a3 )
-  {
-    while ( ++v6 != v4 )
-    {
-      if ( *(uint32_t *)(v5 + 8 * v6 + 4) == a3 )
-        goto LABEL_7;
-    }
-    goto LABEL_6;
-  }
-LABEL_7:
-  *(uint8_t *)self = 1;
-  return result;
+  return (hkpCachingShapePhantom::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1762350)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -191,18 +169,7 @@ int * hkpCachingShapePhantom::clone(hkpCachingShapePhantom::Self *self)
 // ----------------------------------------------------------------------------
 void hkpCachingShapePhantom::ensureDeterministicOrder(hkpCachingShapePhantom::Self *self)
 {
-  int v1;
-
-  if ( *((uint8_t *)self + 348) != 0 )
-  {
-    v1 = *((uint32_t *)self + 85);
-    if ( v1 > 1 )
-      hkAlgorithm::quickSortRecursive_099293(
-        *((uint32_t *)self + 84),
-        0,
-        v1 - 1, 0);
-    *((uint8_t *)self + 348) = 0;
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1763660)((uint32_t)(uintptr_t)self);
 }
 
 

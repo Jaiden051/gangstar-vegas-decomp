@@ -2,6 +2,11 @@
 #include "havok_physics_hkpBvAgent.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_17053e0(void);
+extern "C" void g4r_1705430(void);
+extern "C" void g4r_1705d70(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1705570(void);
 extern "C" void g4r_1706a50(void);
 extern "C" void g4r_1706ac0(void);
@@ -38,16 +43,7 @@ void hkpBvAgent::Destroy(hkpBvAgent::Self *self)
 // ----------------------------------------------------------------------------
 int hkpBvAgent::cleanup(hkpBvAgent::Self *self, hkpConstraintOwner::Self *a2)
 {
-  int v2;
-
-  (*(void (**)(uint32_t, hkpConstraintOwner::Self *))(**((uint32_t **)self + 3) + 36))(*((uint32_t *)self + 3), a2);
-  v2 = *((uint32_t *)self + 4);
-  if ( v2 != 0 )
-  {
-    G4_VCALL<void>(v2, 36, a2);
-    *((uint32_t *)self + 4) = 0;
-  }
-  return G4_VCALL<int>(self, 4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_17053e0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -56,13 +52,7 @@ int hkpBvAgent::cleanup(hkpBvAgent::Self *self, hkpConstraintOwner::Self *a2)
 // ----------------------------------------------------------------------------
 int hkpBvAgent::invalidateTim(int a1, int a2)
 {
-  int result;
-
-  (*(void (**)(uint32_t, int))(**(uint32_t **)(a1 + 12) + 44))(*(uint32_t *)(a1 + 12), a2);
-  result = *(uint32_t *)(a1 + 16);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 44, a2);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1705430)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -161,15 +151,7 @@ int hkpBvAgent::linearCast(int a1, int *a2, int *a3, int a4, int a5, int a6, int
 // ----------------------------------------------------------------------------
 void hkpBvAgent::Destroy_ea1705d70(hkpBvAgent::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 20;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1705d70)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

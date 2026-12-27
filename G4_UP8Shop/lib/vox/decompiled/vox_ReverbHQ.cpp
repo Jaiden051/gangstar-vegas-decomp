@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_ReverbHQ.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_fccd80(void);
+
 // ----------------------------------------------------------------------------
 // Function: vox::ReverbHQ::ConnectToBus  (binary VA: 0xfc86f0)
 // Original: vox::ReverbHQ::ConnectToBus
@@ -106,16 +109,9 @@ int vox::ReverbHQ::SetParameters(vox::ReverbHQ::Self *self, vox::ReverbHQParamet
 // Function: vox::ReverbHQ::LoadParameterBank  (binary VA: 0xfccd80)
 // Original: vox::ReverbHQ::LoadParameterBank
 // ----------------------------------------------------------------------------
-bool vox::ReverbHQ::LoadParameterBank(void ***self, char *a2)
+int vox::ReverbHQ::LoadParameterBank(void ***self, char *a2)
 {
-  bool result;
-
-  result = true;
-  if ( *(self + 2) != nullptr )
-    result = vox::ReverbHQC::LoadParameterBank(*(self + 2), a2);
-  if ( *(self + 3) == nullptr && *(self + 2) == nullptr )
-    return false;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fccd80)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_VoxArchive.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1056ab0(void);
+
 
 
 // recovered bodies (sources/Recovered)
@@ -435,42 +438,9 @@ int vox::VoxArchive::collisionCheckStart(vox::VoxArchive::Self *self, unsigned i
 // Function: vox::VoxArchive::collisionCheckCallback  (binary VA: 0x1056ab0)
 // Original: vox::VoxArchive::collisionCheckCallback
 // ----------------------------------------------------------------------------
-bool vox::VoxArchive::collisionCheckCallback(vox::VoxArchive::Self *self, unsigned int a2, unsigned int a3)
+int vox::VoxArchive::collisionCheckCallback(vox::VoxArchive::Self *self, unsigned int a2, unsigned int a3)
 {
-  bool result;
-  int v4;
-  uint32_t *v5;
-  uint32_t *v6;
-
-  result = false;
-  if ( *((uint8_t *)self + 4) != 0 )
-  {
-    v4 = *((uint32_t *)self + 8);
-    v5 = (uint32_t *)(v4 + 16 * *((uint32_t *)self + 25));
-    v6 = (uint32_t *)(v4 + 16 * *((uint32_t *)self + 7));
-    if ( v5 < v6 && a2 >= *v5 )
-    {
-      if ( *v5 == a2 )
-        goto LABEL_11;
-      while ( 1 )
-      {
-        v5 += 4;
-        if ( v5 >= v6 || *v5 > a2 )
-          break;
-        if ( *v5 == a2 )
-        {
-LABEL_11:
-          if ( v5[1] >= a3 )
-            break;
-        }
-      }
-    }
-    *((uint32_t *)self + 25) = ((int)(uintptr_t)(v5) - v4) >> 4;
-    result = false;
-    if ( v5 != v6 && *v5 == a2 )
-      return a3 == v5[1];
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1056ab0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

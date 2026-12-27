@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterPushOutOfVehicle.h"
+extern "C" void g4r_c65b60(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterPushOutOfVehicle::CreateInstance  (binary VA: 0x0)
@@ -148,69 +149,7 @@ int sub_C60BB0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_C65B60(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int v3;
-  int v4;
-  int *v5;
-  int v6;
-  int *v7;
-
-  v3 = sub_857260(a1, 0, (int)(uintptr_t)(a3));
-  v4 = v3;
-  if ( v3 != 0 )
-  {
-    v5 = (int *)G4_VCALL<int>(v3, 16);
-    if ( v5 != nullptr )
-    {
-      if ( v5 == (int *)(&dword_20D75F0) )
-        goto LABEL_8;
-      while ( 1 )
-      {
-        v5 = (int *)v5[1];
-        if ( v5 == nullptr )
-          break;
-        if ( v5 == (int *)(&dword_20D75F0) )
-          goto LABEL_8;
-      }
-    }
-  }
-  v4 = 0;
-LABEL_8:
-  v6 = sub_857260(a1, 1, (int)(uintptr_t)(a3));
-  if ( v6 != 0 )
-  {
-    v7 = (int *)G4_VCALL<int>(v6, 16);
-    if ( v7 != nullptr )
-    {
-      if ( v7 == (int *)(&dword_20D68D0) )
-      {
-LABEL_15:
-        if ( v4 != 0 )
-        {
-          if ( a2 != 0 )
-          {
-            if ( a2 == 1 )
-              G4_VCALL<void>(v4, 656);
-          }
-          else
-          {
-            G4_VCALL<void>(v4, 652);
-          }
-        }
-      }
-      else
-      {
-        while ( 1 )
-        {
-          v7 = (int *)v7[1];
-          if ( v7 == nullptr )
-            break;
-          if ( v7 == (int *)(&dword_20D68D0) )
-            goto LABEL_15;
-        }
-      }
-    }
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 2, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c65b60)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

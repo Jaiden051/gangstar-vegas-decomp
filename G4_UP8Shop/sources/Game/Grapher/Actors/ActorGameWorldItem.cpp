@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameWorldItem.h"
+extern "C" void g4r_831500(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameWorldItem::CreateInstance  (binary VA: 0x0)
@@ -165,41 +166,7 @@ int sub_826E40(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_831500(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  int v4;
-  grapher::ActorVariable::Self *v5;
-  bool v6;
-  int *v8;
-  uint32_t *v9;
-  void *v10;
-  int v11;
-  uint32_t v12[6];
-
-  v10 = (void *)sub_857260(a1, 1, a3);
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-  v4 = (int)(uintptr_t)(sub_837200(a1, Variable, a3));
-  v5 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 2);
-  v11 = (int)(uintptr_t)(sub_837200(a1, v5, a3));
-  v6 = false;
-  if ( v4 >= 0 )
-    v6 = v4 < (unsigned int)dword_20D7EA0;
-  if ( v10 != nullptr && v6 )
-  {
-    (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)v10 + 52))(v12, (uint32_t)(uintptr_t)(v10));
-    if ( byte_20D2430 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2430) != 0 )
-    {
-      sub_7D1280(&dword_20D2438);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2430);
-      __cxa_atexit((void (*)(void *))sub_789DF0, &dword_20D2438, &unk_20D1280);
-    }
-    v8 = nullptr;
-    if ( byte_20D243C == 0 )
-      v8 = (int *)(&dword_20D2438);
-    v9 = sub_78A970((int)(uintptr_t)(v8), v4, v12, 1, 1u);
-    if ( v9 != nullptr && v11 >= 0 )
-      v9[31] = v11;
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 2, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_831500)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

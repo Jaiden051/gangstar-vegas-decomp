@@ -2,6 +2,23 @@
 #include "havok_physics_hkpBvCompr.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_170abf0(void);
+extern "C" void g4r_170b120(void);
+extern "C" void g4r_170b270(void);
+extern "C" void g4r_170b3d0(void);
+extern "C" void g4r_170b410(void);
+extern "C" void g4r_170b460(void);
+extern "C" void g4r_170b570(void);
+extern "C" void g4r_17b7fa0(void);
+extern "C" void g4r_17b8510(void);
+extern "C" void g4r_17c6160(void);
+extern "C" void g4r_17e3390(void);
+extern "C" void g4r_1818c60(void);
+extern "C" void g4r_1818ca0(void);
+extern "C" void g4r_1818ce0(void);
+extern "C" void g4r_1818e70(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_17b7fd0(void);
 extern "C" void g4r_17b8590(void);
 extern "C" void g4r_17b8750(void);
@@ -53,7 +70,7 @@ int hkpBvCompressedMeshAgent::staticLinearCast(const hkTransformf::Self **a1, in
 // ----------------------------------------------------------------------------
 int hkpBvCompressedMeshAgent::linearCast(int a1, const hkTransformf::Self **a2, int *a3, int a4, int a5, int a6)
 {
-  return hkpBvCompressedMeshAgent::staticLinearCast(a2, a3, a4, a5, a6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_170abf0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -62,19 +79,7 @@ int hkpBvCompressedMeshAgent::linearCast(int a1, const hkTransformf::Self **a2, 
 // ----------------------------------------------------------------------------
 void hkpBvCompressedMeshAgent::Destroy(hkpBvCompressedMeshAgent::Self *self)
 {
-  int v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209C148);
-  v1 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 3),
-      12 * v1);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_170b120)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -83,26 +88,7 @@ void hkpBvCompressedMeshAgent::Destroy(hkpBvCompressedMeshAgent::Self *self)
 // ----------------------------------------------------------------------------
 void hkpBvCompressedMeshAgent::Destroy_ea170b270(hkpBvCompressedMeshAgent::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209C148);
-  v1 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 3),
-      12 * v1);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v2 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v3 = 64;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v3 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v2, 12, self, v3);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_170b270)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -111,8 +97,7 @@ void hkpBvCompressedMeshAgent::Destroy_ea170b270(hkpBvCompressedMeshAgent::Self 
 // ----------------------------------------------------------------------------
 void hkpBvCompressedMeshAgent::Construct(hkpBvCompressedMeshAgent::Self *self, hkpContactMgr::Self *a2)
 {
-  hkpBvTreeAgent::Construct(self, a2);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209C008);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_170b3d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -121,15 +106,7 @@ void hkpBvCompressedMeshAgent::Construct(hkpBvCompressedMeshAgent::Self *self, h
 // ----------------------------------------------------------------------------
 hkpBvCompressedMeshAgent::Self * hkpBvCompressedMeshAgent::createShapeVsStaticMeshAgent(int a1, int a2, int a3, hkpContactMgr::Self *a4)
 {
-  int address;
-  hkpBvCompressedMeshAgent::Self *v5;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v5 = (hkpBvCompressedMeshAgent::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                                     *(uint32_t *)(*(uint32_t *)address + 44),
-                                     64);
-  hkpBvCompressedMeshAgent::Construct(v5, a4);
-  return v5;
+  return (hkpBvCompressedMeshAgent::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_170b410)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -138,15 +115,7 @@ hkpBvCompressedMeshAgent::Self * hkpBvCompressedMeshAgent::createShapeVsStaticMe
 // ----------------------------------------------------------------------------
 hkpBvCompressedMeshAgent::Self * hkpBvCompressedMeshAgent::createStaticMeshVsShapeAgent(int a1, int a2, int a3, hkpContactMgr::Self *a4)
 {
-  int address;
-  hkpBvCompressedMeshAgent::Self *v5;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v5 = (hkpBvCompressedMeshAgent::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                                     *(uint32_t *)(*(uint32_t *)address + 44),
-                                     64);
-  hkpBvCompressedMeshAgent::Construct(v5, a4);
-  return v5;
+  return (hkpBvCompressedMeshAgent::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_170b460)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -164,26 +133,7 @@ hkpBvCompressedMeshAgent::Self * hkpBvCompressedMeshAgent::createStaticMeshVsSta
 // ----------------------------------------------------------------------------
 int hkpBvCompressedMeshAgent::registerAgent(hkpBvCompressedMeshAgent::Self *self)
 {
-  uint32_t v2[11];
-
-  v2[0] = (uint32_t)(uintptr_t)(hkpBvCompressedMeshAgent::createStaticMeshVsShapeAgent);
-  v2[1] = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpBvCompressedMeshAgent_9ed280::staticGetPenetrations);
-  v2[2] = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpBvCompressedMeshAgent_9ed280::staticGetClosestPoints);
-  v2[3] = (uint32_t)(uintptr_t)(hkpSymmetricAgentLinearCast_hkpBvCompressedMeshAgent_9ed280::staticLinearCast);
-  LOWORD(v2[4]) = 257;
-  hkpCollisionDispatcher::registerCollisionAgent((int *)self, (int)(uintptr_t)(v2), 17, -1);
-  v2[1] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int))hkpBvTreeAgent::staticGetPenetrations));
-  v2[2] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int))hkpBvTreeAgent::staticGetClosestPoints));
-  v2[0] = (uint32_t)(uintptr_t)(hkpBvCompressedMeshAgent::createShapeVsStaticMeshAgent);
-  v2[3] = (uint32_t)(uintptr_t)(hkpBvCompressedMeshAgent::staticLinearCast);
-  LOWORD(v2[4]) = 256;
-  hkpCollisionDispatcher::registerCollisionAgent((int *)self, (int)(uintptr_t)(v2), -1, 17);
-  v2[1] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int))hkpBvTreeAgent::staticGetPenetrations));
-  v2[2] = (uint32_t)(uintptr_t)(((int (*)(const hkTransformf::Self **, uint32_t *, uint32_t *, int))hkpBvTreeAgent::staticGetClosestPoints));
-  LOWORD(v2[4]) = 256;
-  v2[0] = (uint32_t)(uintptr_t)(hkpBvCompressedMeshAgent::createStaticMeshVsStaticMeshAgent);
-  v2[3] = (uint32_t)(uintptr_t)(hkpBvCompressedMeshAgent::staticLinearCast);
-  return hkpCollisionDispatcher::registerCollisionAgent((int *)self, (int)(uintptr_t)(v2), 17, 17);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_170b570)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -210,8 +160,7 @@ void hkpBvCompressedMeshShapeGc::Destroy(hkpBvCompressedMeshShapeGc::Self *self)
 // ----------------------------------------------------------------------------
 void hkpBvCompressedMeshShapeGc::Destroy_ea17b7fa0(hkpBvCompressedMeshShapeGc::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A0C48);
-  opDelete(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_17b7fa0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -229,16 +178,7 @@ bool hkpBvCompressedMeshShapeGc::isKeyConvertionAllowed(hkpBvCompressedMeshShape
 // ----------------------------------------------------------------------------
 int hkpBvCompressedMeshShape::getAabb(hkpBvCompressedMeshShape::Self *self, const hkTransformf::Self *a2, float a3, hkAabb::Self *a4)
 {
-  typedef float _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-
-  v5 = a3;
-  return hkAabbUtil::calcAabb(a2, (char *)self + 96, &v5, a4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_17b8510)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3), (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -382,79 +322,7 @@ void hkpBvCompressedMeshShapeGc::appendCustomPrimitiveToGeometry(hkpBvCompressed
 // ----------------------------------------------------------------------------
 int hkpBvCompressedMeshShape::convertToGeometry(hkpBvCompressedMeshShape::Self *self, hkGeometry::Self *a2, const hkArray<unsigned int, hkContainerHeapAllocator::Self> *a3, const hkArray<unsigned int, hkContainerHeapAllocator::Self> *a4)
 {
-  int *v4;
-  hkpBvCompressedMeshShape::Self *v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int i;
-  int v14;
-  int savedregs;
-  typedef char *_g4_t_v16;
-  typedef hkpBvCompressedMeshShape::Self *_g4_t_v17;
-  typedef uint8_t _g4_t_v18[4];
-  typedef uint32_t _g4_t_v19[10];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v16)) > _g4_s0 ? (4u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v17)) > _g4_s1 ? (8u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v18)) > _g4_s2 ? (12u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v19)) > _g4_s3 ? (16u + sizeof(_g4_t_v19)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 4u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-
-  v19[6] = (uint32_t)(uintptr_t)(&self);
-  v4 = (int *)a2;
-  v5 = self;
-  v17 = self;
-  v19[2] = (uint32_t)(uintptr_t)(a4);
-  v19[0] = ((uint32_t)(uintptr_t)&off_20A0C60);
-  v19[1] = (uint32_t)(uintptr_t)(a3);
-  v16 = (char *)self + 80;
-  hkGeometry::clear(a2);
-  v6 = *((uint32_t *)v5 + 32);
-  v7 = v6 + v4[6];
-  v8 = v4[7] & 0x3FFFFFFF;
-  if ( v7 > v8 )
-  {
-    v9 = 2 * v8;
-    if ( v9 < v7 )
-      v9 = v6 + v4[6];
-    hkArrayUtil::reserve((hkArrayUtil::Self *)v18, (hkMemoryAllocator::Self *)&hkContainerHeapAllocator::s_alloc, v4 + 5, v9, 16);
-    v6 = *((uint32_t *)v17 + 32);
-  }
-  v10 = v4[3] + 3 * v6;
-  v11 = v4[4] & 0x3FFFFFFF;
-  if ( v10 > v11 )
-  {
-    v12 = 2 * v11;
-    if ( v10 >= v12 )
-      v12 = v10;
-    hkArrayUtil::reserve((hkArrayUtil::Self *)v18, (hkMemoryAllocator::Self *)&hkContainerHeapAllocator::s_alloc, v4 + 2, v12, 16);
-  }
-  for ( i = 0;
-        i < (int32_t)(*((uint32_t *)v17 + 36));
-        sub_17C5B60(
-          (int)(uintptr_t)(v16),
-          v14,
-          (int)(uintptr_t)(dword_20B9FF4),
-          (int)(uintptr_t)(&savedregs),
-          i,
-          (int)(uintptr_t)(v4),
-          v4,
-          (hkpBvCompressedMeshShapeGc::Self *)v19) )
-  {
-    v14 = i++;
-  }
-  return hkGeometryUtils::weldVertices((hkGeometryUtils::Self *)v4, nullptr);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_17c6160)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -481,15 +349,7 @@ void hkpBvCompressedMeshShape::Destroy(hkpBvCompressedMeshShape::Self *self)
 // ----------------------------------------------------------------------------
 void hkpBvCompressedMeshShape::Destroy_ea17e3390(hkpBvCompressedMeshShape::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpBvCompressedMeshShape::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 224;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_17e3390)((uint32_t)(uintptr_t)self);
 }
 
 
@@ -584,7 +444,7 @@ int hkpBvCompressedMeshShapeCinfo::getConvexShapeUserData()
 // ----------------------------------------------------------------------------
 hkString::Self * hkpBvCompressedMeshShapeCinfo::getTriangleUserString(hkpBvCompressedMeshShapeCinfo::Self *self, int a2, hkStringPtr::Self *a3)
 {
-  return hkStringPtr::set(a3, (hkString::Self *)&unk_1B15112, -1);
+  return (hkString::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1818c60)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -593,7 +453,7 @@ hkString::Self * hkpBvCompressedMeshShapeCinfo::getTriangleUserString(hkpBvCompr
 // ----------------------------------------------------------------------------
 hkString::Self * hkpBvCompressedMeshShapeCinfo::getConvexShapeUserString(hkpBvCompressedMeshShapeCinfo::Self *self, int a2, hkStringPtr::Self *a3)
 {
-  return hkStringPtr::set(a3, (hkString::Self *)&unk_1B15112, -1);
+  return (hkString::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1818ca0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -602,14 +462,7 @@ hkString::Self * hkpBvCompressedMeshShapeCinfo::getConvexShapeUserString(hkpBvCo
 // ----------------------------------------------------------------------------
 void hkpBvCompressedMeshShapeCinfo::Destroy_ea1818ce0(hkpBvCompressedMeshShapeCinfo::Self *self)
 {
-  int address;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A12C8);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  (*(void (**)(uint32_t, hkpBvCompressedMeshShapeCinfo::Self *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-    *(uint32_t *)(*(uint32_t *)address + 44),
-    self,
-    40);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1818ce0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -618,17 +471,7 @@ void hkpBvCompressedMeshShapeCinfo::Destroy_ea1818ce0(hkpBvCompressedMeshShapeCi
 // ----------------------------------------------------------------------------
 void hkpBvCompressedMeshShapeCinfo::Construct(hkpBvCompressedMeshShapeCinfo::Self *self)
 {
-  _mm_storeh_ps((double *)self + 2, G4_BITCAST<__m128>(xmmword_1C7CCE0));
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A12C8);
-  *((uint8_t *)self + 4) = 0;
-  *((uint8_t *)self + 5) = 0;
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 6) = 6;
-  *((uint8_t *)self + 28) = 1;
-  *((uint8_t *)self + 29) = 0;
-  *((uint32_t *)self + 8) = 0;
-  *((uint32_t *)self + 9) = 0;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1818e70)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

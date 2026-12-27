@@ -2,6 +2,12 @@
 #include "havok_physics_hkpPrismat.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1727cc0(void);
+extern "C" void g4r_1727e00(void);
+extern "C" void g4r_1728070(void);
+extern "C" void g4r_1728dc0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1727d00(void);
 extern "C" void g4r_1727d80(void);
 extern "C" void g4r_1727e60(void);
@@ -63,7 +69,7 @@ int hkpPrismaticConstraintData::getType()
 // ----------------------------------------------------------------------------
 uint32_t * hkpPrismaticConstraintData::getConstraintInfo(int a1, uint32_t *a2)
 {
-  return hkpConstraintData::getConstraintInfoUtil(a1 + 16, 240, a2);
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1727cc0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -90,15 +96,7 @@ void hkpPrismaticConstraintData::Destroy(hkpPrismaticConstraintData::Self *self)
 // ----------------------------------------------------------------------------
 void hkpPrismaticConstraintData::Destroy_ea1727e00(hkpPrismaticConstraintData::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpPrismaticConstraintData::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 256;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1727e00)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -116,17 +114,7 @@ void hkpPrismaticConstraintData::Construct(hkpPrismaticConstraintData::Self *sel
 // ----------------------------------------------------------------------------
 int hkpPrismaticConstraintData::Atoms::Construct(int a1, int a2)
 {
-  int result;
-
-  result = a1;
-  *(uint16_t *)(a1 + 148) = -1;
-  *(uint16_t *)(a1 + 150) = -1;
-  if ( a2 != 0 )
-  {
-    *(uint16_t *)(a1 + 148) = 80;
-    *(uint16_t *)(a1 + 150) = 84;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1728070)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -162,23 +150,7 @@ int hkpPrismaticConstraintData::setMotor(hkpPrismaticConstraintData::Self *self,
 // ----------------------------------------------------------------------------
 uint32_t * hkpPrismaticConstraintData::setMotorEnabled(int a1, uint32_t *a2, char a3)
 {
-  uint32_t *result;
-
-  result = a2;
-  *(uint8_t *)(a1 + 178) = a3 == 0;
-  *(uint8_t *)(a1 + 162) = a3;
-  if ( a2 != nullptr )
-  {
-    *a2 = 0;
-    a2[1] = 0;
-    a2[2] = 0;
-    a2[3] = 0;
-    a2[4] = 0;
-    a2[5] = 0;
-    a2[6] = 0;
-    a2[7] = 0;
-  }
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1728dc0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

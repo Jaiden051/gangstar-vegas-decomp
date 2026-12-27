@@ -680,6 +680,49 @@ def mangled_words(ea):
     return words + (1 if ctor and not re.search(r"[CD]2E", name) else 2)
 
 
+def saved_word(call_ea):
+    """Lowest word stored at [esp+4*n] before the call and loaded again after it, else None. The callee
+    owns its args, so that word is a value the caller saved and no arg reaches it. A mangled name does
+    not say whether a method is static, and IDA counts a "this" for the static ones too."""
+    f, sp = ida_funcs.get_func(call_ea), idc.get_spd(call_ea)
+    if not f:
+        return None
+
+    def word(h, k):
+        insn = ida_ua.insn_t()
+        if not re.match(r"(?:\w+ ptr )?\[esp", idc.print_operand(h, k)) or not ida_ua.decode_insn(insn, h):
+            return None
+        op = insn.ops[k]
+        disp = op.addr if op.type == ida_ua.o_displ else 0
+        return ((disp - (1 << 32) if disp >= 1 << 31 else disp) + idc.get_spd(h) - sp) // 4
+
+    live, h = set(), call_ea
+    for _ in range(40):
+        h = idc.prev_head(h, f.start_ea)
+        if h == ida_idaapi.BADADDR or idc.print_insn_mnem(h) in ("call", "retn", "jmp"):
+            break
+        k = store_operand(h)
+        w = word(h, k) if k is not None else None
+        if w is not None and w >= 0:
+            live.add(w)
+    out, h, seen = set(), idc.next_head(call_ea), set()
+    for _ in range(60):
+        if not live or not ida_funcs.func_contains(f, h) or h in seen:
+            break
+        seen.add(h)
+        m, store = idc.print_insn_mnem(h), store_operand(h)
+        for k in range(3):
+            w = word(h, k)
+            if w in live:
+                live.discard(w)
+                if k != store and m != "lea":
+                    out.add(w)
+        if m in ("call", "retn"):
+            break
+        h = idc.get_operand_value(h, 0) if m == "jmp" else idc.next_head(h)
+    return min(out) if out else None
+
+
 def fix_call_arity(cfunc):
     """Calls whose Hex-Rays prototype covers fewer stack words than the caller wrote
     (indirect calls with a guessed type, direct calls to functions IDA typed with too
@@ -723,6 +766,13 @@ def fix_call_arity(cfunc):
                 ftd.pop_back()
                 trimmed.add(ea)
             n = max(n, words)
+        saved = saved_word(ea)
+        if saved is not None and saved < words:
+            while words > saved and ftd.size():
+                words -= (max(ftd[ftd.size() - 1].type.get_size(), 1) + 3) // 4
+                ftd.pop_back()
+                trimmed.add(ea)
+            n = words
         if n <= words and ea not in trimmed:
             continue
         for i in range(n - words):
@@ -1506,10 +1556,29 @@ def widen_narrow_args():
     print("widened %d prototypes" % n, flush=True)
 
 
+def widen_narrow_returns():
+    """Hex-Rays types a function that writes only al/ax on its return paths as char/short, which
+    cuts values its callers read from the whole of eax (atomSizeRoundUp: 512 became 0)."""
+    n = 0
+    for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "wide_returns.txt")):
+        ea = int(line.split()[0], 16)
+        tif, ftd = ida_typeinf.tinfo_t(), ida_typeinf.func_type_data_t()
+        if not ida_nalt.get_tinfo(tif, ea):
+            c = ida_hexrays.decompile(ea)
+            if not c or not c.get_func_type(tif):
+                continue
+        if tif.get_func_details(ftd) and ftd.rettype.get_size() in (1, 2):
+            ftd.rettype = ida_typeinf.tinfo_t(ida_typeinf.BT_INT32)
+            nt = ida_typeinf.tinfo_t()
+            n += bool(nt.create_func(ftd) and ida_typeinf.apply_tinfo(ea, nt, ida_typeinf.TINFO_DEFINITE))
+    print("widened %d return types" % n, flush=True)
+
+
 def main():
     out_path = sys.argv[2]
     strip_added_args()
     widen_narrow_args()
+    widen_narrow_returns()
     vas = []
     for a in sys.argv[3:]:
         if a.startswith("@"):
@@ -1584,6 +1653,7 @@ def main():
         if "sub_%X(" % PC_THUNK in rec["text"]:  # ebx unresolved: every global address would be wrong
             print("THUNK %x" % ea, flush=True)
         rec["lvars"] = lvar_info(c)
+        rec["frame"] = max(-min(idc.get_spd(h) or 0 for h in idautils.FuncItems(ea)), 0)  # deepest esp, pushes included
         rec["warn"] = sorted({w.id for w in c.get_warnings()})
         rec["sig"] = sig_info(ea, c)
         rec["objs"] = [obj_info(o) for o in r.objs.values()]

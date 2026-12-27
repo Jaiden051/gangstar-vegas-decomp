@@ -2,6 +2,10 @@
 #include "havok_physics_hkpEntityE.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_175f0b0(void);
+extern "C" void g4r_175f190(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_175f020(void);
 extern "C" void g4r_175f110(void);
 
@@ -30,12 +34,7 @@ int hkpEntityEntityBroadPhaseListener::addCollisionPair(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 unsigned int hkpEntityEntityBroadPhaseListener::removeCollisionPair(int a1, uint32_t *a2)
 {
-  unsigned int result;
-
-  result = hkAgentNnMachine_FindAgent(*(char *)(*a2 + 5) + *a2, *(char *)(a2[1] + 5) + a2[1]);
-  if ( result != 0 )
-    return hkpWorldAgentUtil::removeAgent(result);
-  return result;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_175f0b0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -53,10 +52,7 @@ void hkpEntityEntityBroadPhaseListener::Destroy_ea175f110(hkpEntityEntityBroadPh
 // ----------------------------------------------------------------------------
 void hkpEntityEntityBroadPhaseListener::Construct(hkpEntityEntityBroadPhaseListener::Self *self, hkpWorld::Self *a2)
 {
-  *((uint32_t *)self + 2) = ((uint32_t)(uintptr_t)&off_209FD0C);
-  *((uint32_t *)self + 1) = -65535;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209FCE8);
-  *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)(a2);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_175f190)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 

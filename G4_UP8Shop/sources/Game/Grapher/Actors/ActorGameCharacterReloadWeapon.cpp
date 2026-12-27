@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterReloadWeapon.h"
+extern "C" void g4r_c656c0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterReloadWeapon::CreateInstance  (binary VA: 0x0)
@@ -124,42 +125,7 @@ int sub_C612D0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_C656C0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int v3;
-  int *v4;
-  int *v5;
-  int v7;
-
-  v3 = sub_857260(a1, 0, (int)(uintptr_t)(a3));
-  v4 = (int *)v3;
-  if ( v3 != 0 )
-  {
-    v5 = (int *)G4_VCALL<int>(v3, 16);
-    if ( v5 != nullptr )
-    {
-      if ( v5 == (int *)(&dword_20D75F0) )
-      {
-LABEL_8:
-        if ( a2 == 0 && (uint8_t)sub_9C8160((int)(uintptr_t)(v4)) != 0 )
-        {
-          v7 = G4_VCALL<int>(v4, 428);
-          if ( v7 != 0 )
-            sub_5B2B10(v7, v4[283]);
-        }
-      }
-      else
-      {
-        while ( 1 )
-        {
-          v5 = (int *)v5[1];
-          if ( v5 == nullptr )
-            break;
-          if ( v5 == (int *)(&dword_20D75F0) )
-            goto LABEL_8;
-        }
-      }
-    }
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 2, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c656c0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterRequestToken.h"
+extern "C" void g4r_c67c80(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterRequestToken::CreateInstance  (binary VA: 0x0)
@@ -142,66 +143,7 @@ int sub_C615B0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_C67C80(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int v3;
-  uint32_t *v4;
-  int *v5;
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorVariable::Self *v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  char v13;
-  int v14;
-  char v15;
-  int v16;
-  int v17;
-
-  v3 = sub_857260(a1, 0, (int)(uintptr_t)(a3));
-  v4 = (uint32_t *)v3;
-  if ( v3 == 0 || (v5 = (int *)G4_VCALL<int>(v3, 16)) == nullptr )
-  {
-LABEL_7:
-    Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-    sub_837730((int)(uintptr_t)(a1), Variable, a3, v9, v10, v11, v12, v14, v16, v17);
-    return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 3, a3));
-  }
-  while ( v5 != (int *)(&dword_20D75F0) )
-  {
-    v5 = (int *)v5[1];
-    if ( v5 == nullptr )
-      goto LABEL_7;
-  }
-  v8 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  v13 = sub_837730((int)(uintptr_t)(a1), v8, a3, v9, v10, v11, v12, v14, v16, v17);
-  if ( a2 == 1 )
-  {
-    if ( v13 != 0 )
-      sub_9ABCF0(v4);
-    else
-      sub_9AA950(v4);
-  }
-  else
-  {
-    if ( a2 == 2 )
-    {
-      v15 = 1;
-    }
-    else
-    {
-      v15 = 0;
-      if ( a2 != 0 )
-        return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 3, a3));
-    }
-    if ( !sub_97FD50((int)(uintptr_t)(v4)) )
-    {
-      if ( v13 != 0 )
-        sub_9AB7E0((int)(uintptr_t)(v4), v15);
-      else
-        sub_9A9DA0((int)(uintptr_t)(v4));
-    }
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 3, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c67c80)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

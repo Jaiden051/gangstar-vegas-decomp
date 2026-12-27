@@ -2,6 +2,9 @@
 #include "TU04_VehicleCollisionEffects.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_633520(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_62fee0(void);
 extern "C" void g4r_643110(void);
 
@@ -12343,18 +12346,9 @@ LABEL_13:
 // Function: sub_633520  (binary VA: 0x633520)
 // Original: sub_633520
 // ----------------------------------------------------------------------------
-char sub_633520(int a1, int a2, char a3)
+int sub_633520(int a1, int a2, char a3)
 {
-  int v3;
-
-  LOBYTE(v3) = 4;
-  if ( a3 == 0 )
-  {
-    LOBYTE(v3) = 0;
-    if ( a2 >= 0 && a2 < (int32_t)dword_20D9980 && dword_20D9980 == ((int32_t)(*(uint32_t *)(a1 + 460) - *(uint32_t *)(a1 + 456))) >> 3 )
-      return *(uint32_t *)(dword_20D9970 + 164 * a2 + 80);
-  }
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_633520)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

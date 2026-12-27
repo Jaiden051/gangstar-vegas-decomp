@@ -2,6 +2,24 @@
 #include "havok_physics_hkpPhysics.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1764600(void);
+extern "C" void g4r_182c410(void);
+extern "C" void g4r_182c610(void);
+extern "C" void g4r_182c9b0(void);
+extern "C" void g4r_182ca10(void);
+extern "C" void g4r_182ca70(void);
+extern "C" void g4r_182cad0(void);
+extern "C" void g4r_182cb20(void);
+extern "C" void g4r_182cb70(void);
+extern "C" void g4r_182cbc0(void);
+extern "C" void g4r_182d450(void);
+extern "C" void g4r_182d6d0(void);
+extern "C" void g4r_182d840(void);
+extern "C" void g4r_1845170(void);
+extern "C" void g4r_18451d0(void);
+extern "C" void g4r_18468b0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1763b20(void);
 extern "C" void g4r_17642f0(void);
 extern "C" void g4r_17644d0(void);
@@ -102,15 +120,7 @@ void hkpPhysicsSystem::Destroy(hkpPhysicsSystem::Self *self)
 // ----------------------------------------------------------------------------
 void hkpPhysicsSystem::Destroy_ea1764600(hkpPhysicsSystem::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpPhysicsSystem::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 68;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1764600)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -264,15 +274,7 @@ void hkpPhysicsSystemWithContacts::Destroy(hkpPhysicsSystemWithContacts::Self *s
 // ----------------------------------------------------------------------------
 void hkpPhysicsSystemWithContacts::Destroy_ea182c410(hkpPhysicsSystemWithContacts::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpPhysicsSystemWithContacts::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 80;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_182c410)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -290,39 +292,7 @@ unsigned int hkpPhysicsSystemWithContacts::copy(hkpPhysicsSystemWithContacts::Se
 // ----------------------------------------------------------------------------
 int hkpPhysicsSystemWithContacts::addContact(hkpPhysicsSystemWithContacts::Self *self, hkpSerializedAgentNnEntry::Self *a2)
 {
-  int v2;
-  int32_t v3; // kr00_4
-  int v4;
-  int result;
-  int v6;
-
-  if ( a2 != nullptr )
-  {
-    if ( *((uint16_t *)a2 + 3) != 0 )
-    {
-      do
-      {
-        v3 = *((uint32_t *)a2 + 1);
-        HIWORD(v2) = HIWORD(v3);
-        LOWORD(v2) = 0;
-      }
-      while ( v3 != __sync_val_compare_and_swap((volatile int32_t *)a2 + 1, v3, v2 | (uint16_t)(v3 + 1)) );
-    }
-    v4 = *((uint32_t *)self + 18);
-    if ( v4 == (*((uint32_t *)self + 19) & 0x3FFFFFFF) )
-    {
-      hkArrayUtil::reserveMore(
-        (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
-        (hkpPhysicsSystemWithContacts::Self *)((char *)self + 68),
-        4,
-        v6);
-      v4 = *((uint32_t *)self + 18);
-    }
-    result = *((uint32_t *)self + 17);
-    *(uint32_t *)(result + 4 * v4) = (uint32_t)(uintptr_t)(a2);
-    ++*((uint32_t *)self + 18);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_182c610)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -349,17 +319,7 @@ const char * hkpPhysicsContext::getType()
 // ----------------------------------------------------------------------------
 hkVisualDebugger::Self * hkpPhysicsContext::actionAddedCallback(hkpPhysicsContext::Self *self, hkpAction::Self *a2)
 {
-  hkVisualDebugger::Self *result;
-
-  result = *((hkVisualDebugger::Self **)self + 3);
-  if ( result != nullptr )
-    return (hkVisualDebugger::Self *)hkVisualDebugger::addTrackedObject(
-                                 result,
-                                 a2,
-                                 (const hkClass::Self *)&hkpActionClass,
-                                 "Actions",
-                                 0);
-  return result;
+  return (hkVisualDebugger::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_182c9b0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -368,17 +328,7 @@ hkVisualDebugger::Self * hkpPhysicsContext::actionAddedCallback(hkpPhysicsContex
 // ----------------------------------------------------------------------------
 hkVisualDebugger::Self * hkpPhysicsContext::entityAddedCallback(hkpPhysicsContext::Self *self, hkpEntity::Self *a2)
 {
-  hkVisualDebugger::Self *result;
-
-  result = *((hkVisualDebugger::Self **)self + 3);
-  if ( result != nullptr )
-    return (hkVisualDebugger::Self *)hkVisualDebugger::addTrackedObject(
-                                 result,
-                                 a2,
-                                 (const hkClass::Self *)&hkpEntityClass,
-                                 "Entities",
-                                 (unsigned int)(uintptr_t)(a2) + 16);
-  return result;
+  return (hkVisualDebugger::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_182ca10)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -387,17 +337,7 @@ hkVisualDebugger::Self * hkpPhysicsContext::entityAddedCallback(hkpPhysicsContex
 // ----------------------------------------------------------------------------
 hkVisualDebugger::Self * hkpPhysicsContext::phantomAddedCallback(hkpPhysicsContext::Self *self, hkpPhantom::Self *a2)
 {
-  hkVisualDebugger::Self *result;
-
-  result = *((hkVisualDebugger::Self **)self + 3);
-  if ( result != nullptr )
-    return (hkVisualDebugger::Self *)hkVisualDebugger::addTrackedObject(
-                                 result,
-                                 a2,
-                                 (const hkClass::Self *)&hkpPhantomClass,
-                                 "Phantoms",
-                                 (unsigned int)(uintptr_t)(a2) + 16);
-  return result;
+  return (hkVisualDebugger::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_182ca70)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -406,12 +346,7 @@ hkVisualDebugger::Self * hkpPhysicsContext::phantomAddedCallback(hkpPhysicsConte
 // ----------------------------------------------------------------------------
 int hkpPhysicsContext::entityRemovedCallback(hkpPhysicsContext::Self *self, hkpEntity::Self *a2)
 {
-  int result;
-
-  result = *((uint32_t *)self + 3);
-  if ( result != 0 )
-    return hkVisualDebugger::removeTrackedObject(*((hkVisualDebugger::Self **)self + 3), a2);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_182cad0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -420,12 +355,7 @@ int hkpPhysicsContext::entityRemovedCallback(hkpPhysicsContext::Self *self, hkpE
 // ----------------------------------------------------------------------------
 int hkpPhysicsContext::phantomRemovedCallback(hkpPhysicsContext::Self *self, hkpPhantom::Self *a2)
 {
-  int result;
-
-  result = *((uint32_t *)self + 3);
-  if ( result != 0 )
-    return hkVisualDebugger::removeTrackedObject(*((hkVisualDebugger::Self **)self + 3), a2);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_182cb20)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -434,12 +364,7 @@ int hkpPhysicsContext::phantomRemovedCallback(hkpPhysicsContext::Self *self, hkp
 // ----------------------------------------------------------------------------
 int hkpPhysicsContext::actionRemovedCallback(hkpPhysicsContext::Self *self, hkpAction::Self *a2)
 {
-  int result;
-
-  result = *((uint32_t *)self + 3);
-  if ( result != 0 )
-    return hkVisualDebugger::removeTrackedObject(*((hkVisualDebugger::Self **)self + 3), a2);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_182cb70)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -448,14 +373,7 @@ int hkpPhysicsContext::actionRemovedCallback(hkpPhysicsContext::Self *self, hkpA
 // ----------------------------------------------------------------------------
 void hkpPhysicsContext::constraintRemovedCallback(hkVisualDebugger::Self **self, hkpConstraintInstance::Self *a2)
 {
-  int v2;
-
-  if ( *(self + 3) != nullptr )
-  {
-    v2 = *((uint32_t *)a2 + 3);
-    if ( v2 != 0 && (*(int (**)(uint32_t))(*(uint32_t *)v2 + 20))(*((uint32_t *)a2 + 3)) != 11 )
-      hkVisualDebugger::removeTrackedObject(*(self + 3), a2);
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_182cbc0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -745,7 +663,7 @@ void hkpPhysicsContext::removeWorld(hkpPhysicsContext::Self *self, hkpWorld::Sel
 // ----------------------------------------------------------------------------
 void hkpPhysicsContext::worldDeletedCallback(hkpPhysicsContext::Self *self, hkpWorld::Self *a2)
 {
-  hkpPhysicsContext::removeWorld(self, a2);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_182d450)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -763,15 +681,7 @@ void hkpPhysicsContext::Destroy(hkpPhysicsContext::Self *self)
 // ----------------------------------------------------------------------------
 void hkpPhysicsContext::Destroy_ea182d6d0(hkpPhysicsContext::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpPhysicsContext::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 144;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_182d6d0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -821,25 +731,7 @@ void hkpPhysicsContext::setOwner(hkpPhysicsContext::Self *self, hkVisualDebugger
 // ----------------------------------------------------------------------------
 int hkpPhysicsContext::findWorld(hkpPhysicsContext::Self *self, hkpWorld::Self *a2)
 {
-  int v2;
-  hkpWorld::Self **v3;
-  int result;
-
-  v2 = *((uint32_t *)self + 28);
-  if ( v2 <= 0 )
-    return -1;
-  v3 = *((hkpWorld::Self ***)self + 27);
-  result = 0;
-  if ( *v3 != a2 )
-  {
-    while ( ++result != v2 )
-    {
-      if ( v3[result] == a2 )
-        return result;
-    }
-    return -1;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_182d840)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -875,15 +767,7 @@ void hkpPhysicsData::Destroy(hkpPhysicsData::Self *self)
 // ----------------------------------------------------------------------------
 void hkpPhysicsData::Destroy_ea1845170(hkpPhysicsData::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpPhysicsData::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 24;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1845170)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -892,12 +776,7 @@ void hkpPhysicsData::Destroy_ea1845170(hkpPhysicsData::Self *self)
 // ----------------------------------------------------------------------------
 void hkpPhysicsData::Construct(hkpPhysicsData::Self *self)
 {
-  *((uint32_t *)self + 1) = -65535;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A3928);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 4) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *((uint32_t *)self + 2) = 0;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18451d0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -960,14 +839,7 @@ void hkpPhysicsContextWorldListener::Destroy(hkpPhysicsContextWorldListener::Sel
 // ----------------------------------------------------------------------------
 void hkpPhysicsContextWorldListener::Destroy_ea18468b0(hkpPhysicsContextWorldListener::Self *self)
 {
-  int address;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A3A30);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  (*(void (**)(uint32_t, hkpPhysicsContextWorldListener::Self *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-    *(uint32_t *)(*(uint32_t *)address + 44),
-    self,
-    4);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18468b0)((uint32_t)(uintptr_t)self);
 }
 
 

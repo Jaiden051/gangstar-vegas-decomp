@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGamePhysicsExplosion.h"
+extern "C" void g4r_831fa0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGamePhysicsExplosion::CreateInstance  (binary VA: 0x0)
@@ -189,123 +190,7 @@ int sub_823150(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_831FA0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorBase::Self *v3;
-  grapher::ActorContext::Self *v4;
-  int v5;
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorVariable::Self *v7;
-  int v8;
-  int v9;
-  grapher::ActorVariable::Self *v10;
-  int v11;
-  uint32_t *v12;
-  volatile int32_t *v13;
-  grapher::ActorVariable::Self *v14;
-  grapher::ActorVariable::Self *v15;
-  int v16;
-  float v17; // xmm0_4
-  void *v18;
-  int v20;
-  void *v21;
-  int v22;
-  volatile int32_t *obj;
-  int v24;
-  float v25;
-  int v26;
-  float v27;
-  uint32_t *v28;
-  int v29;
-  float v30[2];
-  float v31;
-  float v32;
-  float v33;
-  float v34;
-  float v35;
-  int v36;
-  int v37;
-  float v38;
-  char v39;
-  grapher::ActorBase::Self **v40;
-
-  v40 = &a1;
-  v3 = a1;
-  v4 = a3;
-  v5 = sub_857260(a1, 0, a3);
-  if ( v5 != 0 )
-  {
-    v22 = v5;
-    (*(void (**)(float *, int))(*(uint32_t *)v5 + 52))(v30, v5);
-    v31 = v31 + 10.0;
-    Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v3, 2);
-    v24 = (int)(uintptr_t)(sub_837200(v3, Variable, v4));
-    v7 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v3, 1);
-    v8 = (int)(uintptr_t)(sub_837200(v3, v7, v4));
-    v32 = v30[0];
-    v36 = 1181376512;
-    v37 = 1120403456;
-    v33 = v30[1];
-    v39 = 1;
-    v34 = v31;
-    v35 = (float)v8;
-    v38 = (float)v24;
-    v9 = sub_6645E0();
-    G4_VCALL<void>(v9, 88);
-    v28 = nullptr;
-    v10 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v3, 3);
-    v26 = (int)(uintptr_t)(sub_837200(v3, v10, v4));
-    v11 = v22;
-    if ( byte_20D4B60 == 0 )
-    {
-      v20 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60);
-      v11 = v22;
-      if ( v20 != 0 )
-      {
-        sub_7B3590(v21, &dword_20D4B80);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4B60);
-        __cxa_atexit((void (*)(void *))sub_7B7D00, &dword_20D4B80, &unk_20D1280);
-        v11 = v22;
-      }
-    }
-    v12 = nullptr;
-    if ( byte_20D4B84 == 0 )
-      v12 = &dword_20D4B80;
-    sub_7B30D0(&v29, (int)(uintptr_t)(v12), v26, v30, v11, &v28, 0);
-    if ( v29 != 0 )
-      sub_5459F0((int)(uintptr_t)(&v29), v29 + 4);
-    v29 = 0;
-    if ( v28 != nullptr )
-    {
-      v13 = (volatile int32_t *)((uint32_t *)((char *)v28 + *(uint32_t *)(*v28 - 16)));
-      if ( __sync_fetch_and_add(v13 + 1, 0xFFFFFFFF) == 1 )
-      {
-        obj = v13;
-        G4_VCALL<void>(v13, 8);
-        G4_VCALL<void>(obj, 4);
-      }
-    }
-    v14 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v3, 4);
-    v27 = (float)(int)(uintptr_t)(sub_837200(v3, v14, v4));
-    v15 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v3, 2);
-    v16 = (int)(uintptr_t)(sub_837200(v3, v15, v4));
-    v17 = (float)v16;
-    if ( byte_20D4D58 == 0 )
-    {
-      v25 = (float)v16;
-      v17 = (float)v16;
-      if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D58) != 0 )
-      {
-        sub_8082D0((int)(uintptr_t)(&unk_20D4D60));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D58);
-        __cxa_atexit((void (*)(void *))sub_7F4170, &unk_20D4D60, &unk_20D1280);
-        v17 = v25;
-      }
-    }
-    v18 = nullptr;
-    if ( byte_20D4D64 == 0 )
-      v18 = &unk_20D4D60;
-    sub_808430((int)(uintptr_t)(v18), v30, v27, 0.0, v17, nullptr, 360, 0, 0, nullptr);
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(v3, 1, v4));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_831fa0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

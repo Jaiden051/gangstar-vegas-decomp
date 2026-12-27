@@ -2,6 +2,13 @@
 #include "havok_physics_hkpProject.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_184de30(void);
+extern "C" void g4r_184ea00(void);
+extern "C" void g4r_184ea70(void);
+extern "C" void g4r_184ebb0(void);
+extern "C" void g4r_184eca0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_184ddb0(void);
 extern "C" void g4r_184e640(void);
 extern "C" void g4r_184e6b0(void);
@@ -49,15 +56,7 @@ int hkpProjectileGun::stepGun(hkpProjectileGun::Self *self, float a2, hkpWorld::
 // ----------------------------------------------------------------------------
 hkpProjectileGun::Self * hkpProjectileGun::fireGun(hkpProjectileGun::Self *self, hkpWorld::Self *a2, const hkTransformf::Self *a3)
 {
-  hkpProjectileGun::Self *result;
-
-  result = self;
-  if ( *((float *)self + 10) <= 0.0 )
-  {
-    *((uint32_t *)self + 10) = *((uint32_t *)self + 9);
-    return (hkpProjectileGun::Self *)G4_VCALL<int>(self, 44, a2, a3);
-  }
-  return result;
+  return (hkpProjectileGun::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_184de30)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -111,31 +110,7 @@ void hkpProjectileGun::Destroy_ea184e8a0(hkpProjectileGun::Self *self)
 // ----------------------------------------------------------------------------
 int hkpProjectileGun::destroyAgedProjectiles(hkpProjectileGun::Self *self, float a2)
 {
-  int v2;
-  int v3;
-  int result;
-  hkpGunProjectile::Self *v5;
-
-  v2 = 0;
-  v3 = *((uint32_t *)self + 12);
-  if ( v3 > 0 )
-  {
-    do
-    {
-      while ( 1 )
-      {
-        result = *(uint32_t *)(*((uint32_t *)self + 11) + 4 * v2);
-        if ( *(float *)(result + 20) > a2 )
-          break;
-        if ( ++v2 == v3 )
-          return result;
-      }
-      v5 = *(hkpGunProjectile::Self **)(*((uint32_t *)self + 11) + 4 * v2++);
-      result = hkpGunProjectile::destroy(v5);
-    }
-    while ( v2 != v3 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_184ea00)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -144,23 +119,7 @@ int hkpProjectileGun::destroyAgedProjectiles(hkpProjectileGun::Self *self, float
 // ----------------------------------------------------------------------------
 hkpGunProjectile::Self * hkpProjectileGun::updateProjectiles(hkpProjectileGun::Self *self, float a2)
 {
-  int v2;
-  int v3;
-  hkpGunProjectile::Self *v4;
-  hkpGunProjectile::Self *result;
-
-  v2 = 0;
-  v3 = *((uint32_t *)self + 12);
-  if ( v3 > 0 )
-  {
-    do
-    {
-      v4 = *(hkpGunProjectile::Self **)(*((uint32_t *)self + 11) + 4 * v2++);
-      result = hkpGunProjectile::update(v4, a2);
-    }
-    while ( v2 != v3 );
-  }
-  return result;
+  return (hkpGunProjectile::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_184ea70)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -202,9 +161,7 @@ void hkpProjectileGun::removeDestroyedProjectiles(hkpProjectileGun::Self *self)
 // ----------------------------------------------------------------------------
 void hkpProjectileGun::onUpdate(hkpProjectileGun::Self *self, float a2)
 {
-  hkpProjectileGun::updateProjectiles(self, a2);
-  hkpProjectileGun::clearHitProjectiles(self);
-  hkpProjectileGun::removeDestroyedProjectiles(self);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_184ebb0)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -222,27 +179,7 @@ hkpEntity::Self * hkpProjectileGun::addProjectile(hkpProjectileGun::Self *self, 
 // ----------------------------------------------------------------------------
 int hkpProjectileGun::getFirstActiveProjectile(hkpProjectileGun::Self *self)
 {
-  int v1;
-  int *v2;
-  int result;
-  int v4;
-
-  v1 = *((uint32_t *)self + 12);
-  if ( v1 > 0 )
-  {
-    v2 = *((int **)self + 11);
-    result = *v2;
-    if ( (*(uint8_t *)(*v2 + 12) & 1) == 0 )
-      return result;
-    v4 = 0;
-    while ( ++v4 != v1 )
-    {
-      result = v2[v4];
-      if ( (*(uint8_t *)(result + 12) & 1) == 0 )
-        return result;
-    }
-  }
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_184eca0)((uint32_t)(uintptr_t)self);
 }
 
 

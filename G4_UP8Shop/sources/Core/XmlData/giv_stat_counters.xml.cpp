@@ -1,6 +1,7 @@
 #include "Core/Utils/StreamBase.h"
 
 #include "Core/XmlData/giv_stat_counters.xml.hpp"
+extern "C" void g4r_b0e610(void);
 
 namespace xmldata {
 namespace constants {
@@ -433,32 +434,7 @@ void giv_stat_counters::Unload()
 // ============================================================================
 int *sub_B0E610(unsigned int a1)
 {
-  if ( dword_20D7CC8 == 0 )
-  {
-    dword_20D7CCC = (uint32_t)(uintptr_t)(&dword_20D7CC4);
-    dword_20D7CD0 = (uint32_t)(uintptr_t)(&dword_20D7CC4);
-  }
-  int *v2 = (int *)dword_20D7CC8;
-  int *v3 = (int *)(&dword_20D7CC4);
-  while ( v2 != nullptr )
-  {
-    if ( (unsigned int)v2[4] >= a1 )
-    {
-      v3 = v2;
-      v2 = (int *)v2[2];
-    }
-    else
-    {
-      v2 = (int *)v2[3];
-    }
-  }
-  if ( v3 != (int *)(&dword_20D7CC4) && (unsigned int)v3[4] == a1 )
-    return v3 + 5;
-
-  uint32_t pair_ret[2] = {};
-  uint32_t val_pair[7] = { a1, 0u, 0u, 0u, 0u, 0u, 0u };
-  sub_ADDCB0((int)(uintptr_t)pair_ret, (int *)val_pair);
-  return reinterpret_cast<int *>(static_cast<uintptr_t>(pair_ret[0])) + 5;
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b0e610)((uint32_t)a1);
 }
 
 

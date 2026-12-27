@@ -2,6 +2,9 @@
 #include "havok_physics_hkpSimpleM.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1aec850(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1aec890(void);
 extern "C" void g4r_1aecb60(void);
 extern "C" void g4r_1aecc60(void);
@@ -35,23 +38,7 @@ unsigned int hkpSimpleMeshShape::setWeldingInfo(hkpSimpleMeshShape::Self *self, 
 // ----------------------------------------------------------------------------
 int hkpSimpleMeshShape::initWeldingInfo(int a1, char a2)
 {
-  int v2;
-  int result;
-  int v4;
-
-  v2 = *(uint32_t *)(a1 + 40);
-  *(uint8_t *)(a1 + 64) = a2;
-  result = 0;
-  if ( v2 > 0 )
-  {
-    do
-    {
-      v4 = result++;
-      *(uint16_t *)(*(uint32_t *)(a1 + 36) + 16 * v4 + 12) = 0;
-    }
-    while ( (int32_t)*(uint32_t *)(a1 + 40) > result );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1aec850)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

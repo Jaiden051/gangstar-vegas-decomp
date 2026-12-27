@@ -2,6 +2,12 @@
 #include "havok_physics_hkpLinearC.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_171dff0(void);
+extern "C" void g4r_171e150(void);
+extern "C" void g4r_171e410(void);
+extern "C" void g4r_171eee0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_171e030(void);
 extern "C" void g4r_171e0d0(void);
 extern "C" void g4r_171e1b0(void);
@@ -53,7 +59,7 @@ int hkpLinearClearanceConstraintData::getType()
 // ----------------------------------------------------------------------------
 uint32_t * hkpLinearClearanceConstraintData::getConstraintInfo(int a1, uint32_t *a2)
 {
-  return hkpConstraintData::getConstraintInfoUtil(a1 + 16, 272, a2);
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_171dff0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -80,15 +86,7 @@ void hkpLinearClearanceConstraintData::Destroy(hkpLinearClearanceConstraintData:
 // ----------------------------------------------------------------------------
 void hkpLinearClearanceConstraintData::Destroy_ea171e150(hkpLinearClearanceConstraintData::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpLinearClearanceConstraintData::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 288;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_171e150)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -106,17 +104,7 @@ void hkpLinearClearanceConstraintData::Construct(hkpLinearClearanceConstraintDat
 // ----------------------------------------------------------------------------
 int hkpLinearClearanceConstraintData::Atoms::Construct(int a1, int a2)
 {
-  int result;
-
-  result = a1;
-  *(uint16_t *)(a1 + 148) = -1;
-  *(uint16_t *)(a1 + 150) = -1;
-  if ( a2 != 0 )
-  {
-    *(uint16_t *)(a1 + 148) = 112;
-    *(uint16_t *)(a1 + 150) = 116;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_171e410)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -152,23 +140,7 @@ int hkpLinearClearanceConstraintData::setMotor(hkpLinearClearanceConstraintData:
 // ----------------------------------------------------------------------------
 uint32_t * hkpLinearClearanceConstraintData::setMotorEnabled(int a1, uint32_t *a2, char a3)
 {
-  uint32_t *result;
-
-  result = a2;
-  *(uint8_t *)(a1 + 178) = a3 == 0;
-  *(uint8_t *)(a1 + 162) = a3;
-  if ( a2 != nullptr )
-  {
-    *a2 = 0;
-    a2[1] = 0;
-    a2[2] = 0;
-    a2[3] = 0;
-    a2[4] = 0;
-    a2[5] = 0;
-    a2[6] = 0;
-    a2[7] = 0;
-  }
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_171eee0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 

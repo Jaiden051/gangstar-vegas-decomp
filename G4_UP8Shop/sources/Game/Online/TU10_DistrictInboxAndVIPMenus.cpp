@@ -5653,9 +5653,9 @@ int * sub_780A80(long double a1)
 // Function: sub_780CB0  (binary VA: 0x780cb0)
 // Original: sub_780CB0
 // ----------------------------------------------------------------------------
-bool sub_780CB0(int a1, int *a2)
+int sub_780CB0(int a1, int *a2)
 {
-  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_780cb0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_780cb0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

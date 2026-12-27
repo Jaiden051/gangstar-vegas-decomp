@@ -2,6 +2,10 @@
 #include "havok_physics_hkpShapeKe.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_181ae10(void);
+extern "C" void g4r_181ae50(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_181aee0(void);
 extern "C" void g4r_181afc0(void);
 extern "C" void g4r_181b1b0(void);
@@ -32,11 +36,7 @@ void * hkpShapeKeyTable::staticClass()
 // ----------------------------------------------------------------------------
 hkpShapeKeyTable::Block::Self * hkpShapeKeyTable::Block::Construct(hkpShapeKeyTable::Block::Self *self)
 {
-  hkpShapeKeyTable::Block::Self *result;
-
-  result = (hkpShapeKeyTable::Block::Self *)hkString::memSet(self, (void *)0xFFFFFFFF, 0xFCu);
-  *((uint32_t *)self + 63) = 0;
-  return result;
+  return (hkpShapeKeyTable::Block::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_181ae10)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -45,19 +45,7 @@ hkpShapeKeyTable::Block::Self * hkpShapeKeyTable::Block::Construct(hkpShapeKeyTa
 // ----------------------------------------------------------------------------
 void hkpShapeKeyTable::Block::Destroy(hkpShapeKeyTable::Block::Self *self)
 {
-  int v1;
-  int address;
-
-  v1 = *((uint32_t *)self + 63);
-  if ( v1 != 0 )
-  {
-    hkpShapeKeyTable::Block::Destroy(*((hkpShapeKeyTable::Block::Self **)self + 63));
-    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    (*(void (**)(uint32_t, int, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-      *(uint32_t *)(*(uint32_t *)address + 44),
-      v1,
-      256);
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_181ae50)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

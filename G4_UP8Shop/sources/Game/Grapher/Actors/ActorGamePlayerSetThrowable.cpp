@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGamePlayerSetThrowable.h"
+extern "C" void g4r_831770(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGamePlayerSetThrowable::CreateInstance  (binary VA: 0x0)
@@ -148,70 +149,7 @@ int sub_824880(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int * sub_831770(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  int v4;
-  grapher::ActorVariable::Self *v5;
-  int *result;
-  int v7;
-  int *v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int *v14;
-  int v15;
-  void (*v16)(int, int, uint8_t *);
-  int v17[2];
-  uint8_t v18[4];
-  uint8_t v19[4];
-  int v20;
-  uint8_t v21[16];
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-  v4 = (int)(uintptr_t)(sub_837200(a1, Variable, a3));
-  v5 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  result = (int *)sub_837200(a1, v5, a3);
-  v8 = result;
-  if ( v4 >= 0 )
-  {
-    result = (int *)(&dword_20D7EA0);
-    if ( v4 < (unsigned int)dword_20D7EA0 )
-    {
-      if ( a2 != 0 )
-      {
-        if ( a2 == 1 )
-        {
-          v12 = sub_8F0680(v7);
-          (*(void (**)(uint32_t, int, uint32_t))(**(uint32_t **)(v12 + 1132) + 40))(*(uint32_t *)(v12 + 1132), v4, 0);
-        }
-        else if ( a2 == 2 )
-        {
-          v13 = sub_8F0680(v7);
-          sub_9227C0(*(uint32_t *)(v13 + 1132), v4, 0);
-        }
-      }
-      else
-      {
-        v14 = v8;
-        sub_AB7AC0((int)(uintptr_t)(v17), *(glf::Self **)(dword_20D7E90 + 276 * v4 + 104));
-        v15 = *(uint32_t *)(sub_8F0680(v9) + 1132);
-        v16 = *(void (**)(int, int, uint8_t *))(*(uint32_t *)v15 + 44);
-        v20 = v17[1];
-        g4_std::string::construct_copy(v21, v18);
-        v16(v15, v4, v19);
-        g4_std::string::Destroy(v21);
-        v11 = sub_8F0680(v10);
-        if ( v14 == (int *)-1 )
-          sub_9227C0(*(uint32_t *)(v11 + 1132), v4, 1);
-        else
-          (*(void (**)(uint32_t, int, int *))(**(uint32_t **)(v11 + 1132) + 40))(*(uint32_t *)(v11 + 1132), v4, v14);
-        g4_std::string::Destroy(v18);
-      }
-      return (int *)grapher::ActorBase::FireEvent(a1, 3, a3);
-    }
-  }
-  return result;
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_831770)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

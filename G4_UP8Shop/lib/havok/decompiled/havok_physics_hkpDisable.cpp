@@ -2,6 +2,10 @@
 #include "havok_physics_hkpDisable.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1822880(void);
+extern "C" void g4r_1822b60(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1822560(void);
 extern "C" void g4r_1822930(void);
 extern "C" void g4r_18229a0(void);
@@ -96,15 +100,7 @@ void hkpDisableEntityCollisionFilter::Destroy(hkpDisableEntityCollisionFilter::S
 // ----------------------------------------------------------------------------
 void hkpDisableEntityCollisionFilter::Destroy_ea1822880(hkpDisableEntityCollisionFilter::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpDisableEntityCollisionFilter::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 64;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1822880)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -140,15 +136,7 @@ hkpDisableEntityCollisionFilter::Self * hkpDisableEntityCollisionFilter::removeE
 // ----------------------------------------------------------------------------
 int hkpDisableEntityCollisionFilter::entityRemovedCallback(hkpDisableEntityCollisionFilter::Self *self, hkpEntity::Self *a2)
 {
-  int result;
-  uint8_t v3[25];
-
-  if ( a2 != nullptr )
-  {
-    hkpDisableEntityCollisionFilter::removeEntityFromFilter((hkpDisableEntityCollisionFilter::Self *)v3, (hkpEntity::Self *)(self), (int)(uintptr_t)(a2));
-    return hkpEntity::removeEntityListener((int)(uintptr_t)(a2), (int)(uintptr_t)(self) + 48);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1822b60)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 

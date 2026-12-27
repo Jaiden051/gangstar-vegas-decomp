@@ -2,6 +2,10 @@
 #include "havok_physics_hkpWorldAg.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_175b620(void);
+extern "C" void g4r_175b7b0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_175b540(void);
 extern "C" void g4r_175b670(void);
 
@@ -81,15 +85,7 @@ int hkpWorldAgentUtil::removeAgent(unsigned int a1)
 // ----------------------------------------------------------------------------
 int hkpWorldAgentUtil::removeAgentAndItsToiEvents(unsigned int a1)
 {
-  (*(void (**)(uint32_t, unsigned int))(**(uint32_t **)(*(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 16)
-                                                                                  + *(char *)(*(uint32_t *)(a1 + 16) + 16)
-                                                                                  + 200)
-                                                                      + 24)
-                                                          + 8)
-                                            + 64))(
-    *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 16) + *(char *)(*(uint32_t *)(a1 + 16) + 16) + 200) + 24) + 8),
-    a1);
-  return hkpWorldAgentUtil::removeAgent(a1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_175b620)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -107,13 +103,7 @@ int hkpWorldAgentUtil::updateEntityShapeCollectionFilter(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int hkpWorldAgentUtil::invalidateTim(int a1, uint32_t *a2)
 {
-  int i;
-  int v3;
-  int result;
-
-  for ( i = 0; (int32_t)*(uint32_t *)(a1 + 100) > i; result = hkAgentNnMachine_InvalidateTimInAgent(v3, a2) )
-    v3 = *(uint32_t *)(*(uint32_t *)(a1 + 96) + 8 * i++);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_175b7b0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

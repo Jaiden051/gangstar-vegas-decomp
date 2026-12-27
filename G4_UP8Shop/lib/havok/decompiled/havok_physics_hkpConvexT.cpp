@@ -2,6 +2,11 @@
 #include "havok_physics_hkpConvexT.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_16c7970(void);
+extern "C" void g4r_16c7a50(void);
+extern "C" void g4r_16c7ab0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_169ff50(void);
 extern "C" void g4r_169ffe0(void);
 extern "C" void g4r_16a00f0(void);
@@ -181,13 +186,7 @@ int hkpConvexTranslateShape::calcSizeForSpu(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int hkpConvexTranslateShape::getSupportingVertex(int a1, int a2, float *a3)
 {
-  int result;
-
-  result = (*(int (**)(uint32_t, int, float *))(**(uint32_t **)(a1 + 24) + 40))(*(uint32_t *)(a1 + 24), a2, a3);
-  *a3 = *a3 + *(float *)(a1 + 32);
-  a3[1] = a3[1] + *(float *)(a1 + 36);
-  a3[2] = a3[2] + *(float *)(a1 + 40);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16c7970)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -205,14 +204,7 @@ int hkpConvexTranslateShape::convertVertexIdsToVertices(int a1, int a2, int a3, 
 // ----------------------------------------------------------------------------
 int hkpConvexTranslateShape::getCentre(hkpConvexTranslateShape::Self *self, hkVector4f::Self *a2)
 {
-  int result;
-
-  result = (*(int (**)(uint32_t, hkVector4f::Self *))(**((uint32_t **)self + 6) + 48))(*((uint32_t *)self + 6), a2);
-  *(float *)a2 = *(float *)a2 + *((float *)self + 8);
-  *((float *)a2 + 1) = *((float *)a2 + 1) + *((float *)self + 9);
-  *((float *)a2 + 2) = *((float *)a2 + 2) + *((float *)self + 10);
-  *((float *)a2 + 3) = *((float *)a2 + 3) + *((float *)self + 11);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16c7a50)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -221,14 +213,7 @@ int hkpConvexTranslateShape::getCentre(hkpConvexTranslateShape::Self *self, hkVe
 // ----------------------------------------------------------------------------
 int hkpConvexTranslateShape::getFirstVertex(hkpConvexTranslateShape::Self *self, hkVector4f::Self *a2)
 {
-  int result;
-
-  result = (*(int (**)(uint32_t, hkVector4f::Self *))(**((uint32_t **)self + 6) + 76))(*((uint32_t *)self + 6), a2);
-  *(float *)a2 = *(float *)a2 + *((float *)self + 8);
-  *((float *)a2 + 1) = *((float *)a2 + 1) + *((float *)self + 9);
-  *((float *)a2 + 2) = *((float *)a2 + 2) + *((float *)self + 10);
-  *((float *)a2 + 3) = *((float *)a2 + 3) + *((float *)self + 11);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16c7ab0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,24 +1,20 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpMoppCom.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1aeadf0(void);
+extern "C" void g4r_1b052e0(void);
+extern "C" void g4r_1b05380(void);
+extern "C" void g4r_1b053b0(void);
+extern "C" void g4r_1b05440(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpMoppCompilerInput::Construct  (binary VA: 0x1aeadf0)
 // Original: hkpMoppCompilerInput::hkpMoppCompilerInput
 // ----------------------------------------------------------------------------
 void hkpMoppCompilerInput::Construct(hkpMoppCompilerInput::Self *self)
 {
-  *(uint32_t *)self = 1028443341;
-  *((uint32_t *)self + 1) = 1028443341;
-  *((uint32_t *)self + 2) = 1028443341;
-  *((uint32_t *)self + 6) = 1050253722;
-  *((uint32_t *)self + 4) = 1053609165;
-  *((uint32_t *)self + 5) = 1036831949;
-  *((uint32_t *)self + 3) = 0;
-  *((uint8_t *)self + 28) = 1;
-  *((uint8_t *)self + 29) = 1;
-  *((uint8_t *)self + 31) = 1;
-  *((uint8_t *)self + 32) = 0;
-  *((uint8_t *)self + 30) = 0;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1aeadf0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -113,21 +109,7 @@ long double hkpMoppCompilerInput::getAbsoluteFitToleranceOfInternalNodes(hkpMopp
 // ----------------------------------------------------------------------------
 int hkpMoppCompiler::Construct(int a1, int a2)
 {
-  int result;
-
-  hkpMoppSplitter::hkpMoppSplitParams::Construct(a1 + 8, a2);
-  result = (int)(uintptr_t)(hkpMoppCostFunction::hkpMoppSplitCostParams::Construct(a1 + 32));
-  *(uint32_t *)(a1 + 64) = 1056964608;
-  *(uint32_t *)(a1 + 68) = 1045220557;
-  *(uint32_t *)(a1 + 72) = 1065353216;
-  *(uint32_t *)(a1 + 96) = 5;
-  *(uint32_t *)(a1 + 88) = 1028443341;
-  *(uint32_t *)(a1 + 80) = 1045220557;
-  *(uint32_t *)(a1 + 92) = 0;
-  *(uint32_t *)(a1 + 84) = 1045220557;
-  *(uint8_t *)(a1 + 100) = 1;
-  *(uint32_t *)(a1 + 4) = 0;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1b052e0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -145,13 +127,7 @@ void hkpMoppCompiler::Destroy()
 // ----------------------------------------------------------------------------
 hkpMoppCompiler::Self * hkpMoppCompiler::setSplitParams(hkpMoppCompiler::Self *self, const hkpMoppSplitter::hkpMoppSplitParams::Self *a2)
 {
-  *((uint32_t *)self + 2) = *(uint32_t *)a2;
-  *((uint32_t *)self + 3) = *((uint32_t *)a2 + 1);
-  *((uint32_t *)self + 4) = *((uint32_t *)a2 + 2);
-  *((uint32_t *)self + 5) = *((uint32_t *)a2 + 3);
-  *((uint32_t *)self + 6) = *((uint32_t *)a2 + 4);
-  *((uint8_t *)self + 28) = *((uint8_t *)a2 + 20);
-  return self;
+  return (hkpMoppCompiler::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1b05380)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -160,13 +136,7 @@ hkpMoppCompiler::Self * hkpMoppCompiler::setSplitParams(hkpMoppCompiler::Self *s
 // ----------------------------------------------------------------------------
 hkpMoppCompiler::Self * hkpMoppCompiler::setCostParams(hkpMoppCompiler::Self *self, const hkpMoppCostFunction::hkpMoppSplitCostParams::Self *a2)
 {
-  *((uint32_t *)self + 8) = *(uint32_t *)a2;
-  *((uint32_t *)self + 9) = *((uint32_t *)a2 + 1);
-  *((uint32_t *)self + 10) = *((uint32_t *)a2 + 2);
-  *((uint32_t *)self + 11) = *((uint32_t *)a2 + 3);
-  *((uint32_t *)self + 12) = *((uint32_t *)a2 + 4);
-  *((uint32_t *)self + 13) = *((uint32_t *)a2 + 5);
-  return self;
+  return (hkpMoppCompiler::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1b053b0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -204,20 +174,7 @@ hkpMoppCompiler::Self * hkpMoppCompiler::enableInterleavedBuilding(hkpMoppCompil
 // ----------------------------------------------------------------------------
 int hkpMoppCompiler::calculateRequiredBufferSize(hkpMoppCompiler::Self *self, hkpMoppMediator::Self *a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-
-  v2 = *((uint32_t *)self + 3);
-  v3 = v2 + G4_VCALL<int>(a2, 24);
-  v4 = 917504;
-  v5 = 224 * v3;
-  v6 = 5 * v3;
-  if ( *((uint8_t *)self + 28) == 0 )
-    v4 = v5;
-  return v4 + 4 * v6;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1b05440)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 

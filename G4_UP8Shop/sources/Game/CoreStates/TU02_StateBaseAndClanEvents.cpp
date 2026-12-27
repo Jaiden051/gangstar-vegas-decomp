@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU02_StateBaseAndClanEvents.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_5667f0(void);
+
 
 
 
@@ -16874,16 +16877,9 @@ int sub_5667C0()
 // Function: sub_5667F0  (binary VA: 0x5667f0)
 // Original: sub_5667F0
 // ----------------------------------------------------------------------------
-char sub_5667F0()
+int sub_5667F0()
 {
-  void *v0;
-  unsigned int v2;
-
-  v0 = sub_54A7C0();
-  if ( (uint8_t)sub_4FAFA0((int)(uintptr_t)(v0)) == 0 )
-    return 19;
-  v2 = sub_4FC880((int)(uintptr_t)(v0));
-  return sub_4FBA00((int)(uintptr_t)(v0), v2);
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_5667f0)();
 }
 
 // ----------------------------------------------------------------------------

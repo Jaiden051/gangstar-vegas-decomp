@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameWorldTimeFormat.h"
+extern "C" void g4r_831b50(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameWorldTimeFormat::CreateInstance  (binary VA: 0x0)
@@ -150,15 +151,7 @@ int sub_829280(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_831B50(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  int v5;
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-  v5 = (int)(uintptr_t)(sub_837200(a1, Variable, a3));
-  sub_836F40(a1, 1, v5 / 1000 / 60, a3);
-  sub_836F40(a1, 2, v5 / 1000 % 60, a3);
-  sub_836F40(a1, 3, v5 % 1000, a3);
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_831b50)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

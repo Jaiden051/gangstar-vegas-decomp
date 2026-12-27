@@ -2,6 +2,97 @@
 #include "havok_physics_hkpSymmetr.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_169beb0(void);
+extern "C" void g4r_169bf10(void);
+extern "C" void g4r_169bfb0(void);
+extern "C" void g4r_169c010(void);
+extern "C" void g4r_169c570(void);
+extern "C" void g4r_169c640(void);
+extern "C" void g4r_169c6a0(void);
+extern "C" void g4r_169c700(void);
+extern "C" void g4r_16a1330(void);
+extern "C" void g4r_16a1f20(void);
+extern "C" void g4r_16a1fc0(void);
+extern "C" void g4r_16a2590(void);
+extern "C" void g4r_16a2b60(void);
+extern "C" void g4r_16a4c10(void);
+extern "C" void g4r_16a4e70(void);
+extern "C" void g4r_16a5160(void);
+extern "C" void g4r_16a5ed0(void);
+extern "C" void g4r_16a6b80(void);
+extern "C" void g4r_16bc200(void);
+extern "C" void g4r_16bce40(void);
+extern "C" void g4r_16bcee0(void);
+extern "C" void g4r_16bd530(void);
+extern "C" void g4r_16be1c0(void);
+extern "C" void g4r_16c08d0(void);
+extern "C" void g4r_16c10a0(void);
+extern "C" void g4r_16c8350(void);
+extern "C" void g4r_16c83b0(void);
+extern "C" void g4r_16c8730(void);
+extern "C" void g4r_16c8780(void);
+extern "C" void g4r_16c87e0(void);
+extern "C" void g4r_16cdf30(void);
+extern "C" void g4r_16ce020(void);
+extern "C" void g4r_16ce110(void);
+extern "C" void g4r_16ce3f0(void);
+extern "C" void g4r_16ce500(void);
+extern "C" void g4r_16ce560(void);
+extern "C" void g4r_16ce5c0(void);
+extern "C" void g4r_16cf5a0(void);
+extern "C" void g4r_16cfe30(void);
+extern "C" void g4r_16d00a0(void);
+extern "C" void g4r_16d02d0(void);
+extern "C" void g4r_16d1540(void);
+extern "C" void g4r_16d2020(void);
+extern "C" void g4r_16d23e0(void);
+extern "C" void g4r_16db850(void);
+extern "C" void g4r_16dc8d0(void);
+extern "C" void g4r_16dcef0(void);
+extern "C" void g4r_16dd6c0(void);
+extern "C" void g4r_16dde70(void);
+extern "C" void g4r_16e9f70(void);
+extern "C" void g4r_16ea020(void);
+extern "C" void g4r_16ea080(void);
+extern "C" void g4r_16ea770(void);
+extern "C" void g4r_16ea810(void);
+extern "C" void g4r_16eaad0(void);
+extern "C" void g4r_16eab70(void);
+extern "C" void g4r_16ec540(void);
+extern "C" void g4r_16ec5e0(void);
+extern "C" void g4r_16ec630(void);
+extern "C" void g4r_16ec680(void);
+extern "C" void g4r_16ee5c0(void);
+extern "C" void g4r_16ee620(void);
+extern "C" void g4r_16efc70(void);
+extern "C" void g4r_16f0e10(void);
+extern "C" void g4r_16f1460(void);
+extern "C" void g4r_16f1d70(void);
+extern "C" void g4r_16f2ee0(void);
+extern "C" void g4r_1705650(void);
+extern "C" void g4r_17056a0(void);
+extern "C" void g4r_1705700(void);
+extern "C" void g4r_1706350(void);
+extern "C" void g4r_1706530(void);
+extern "C" void g4r_1706750(void);
+extern "C" void g4r_1706930(void);
+extern "C" void g4r_170a840(void);
+extern "C" void g4r_170a8a0(void);
+extern "C" void g4r_170aad0(void);
+extern "C" void g4r_170ac40(void);
+extern "C" void g4r_170ad90(void);
+extern "C" void g4r_170adf0(void);
+extern "C" void g4r_170ae50(void);
+extern "C" void g4r_170b020(void);
+extern "C" void g4r_170b070(void);
+extern "C" void g4r_170b190(void);
+extern "C" void g4r_170b200(void);
+extern "C" void g4r_170b320(void);
+extern "C" void g4r_170c220(void);
+extern "C" void g4r_170d4b0(void);
+extern "C" void g4r_170d810(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_169c0c0(void);
 extern "C" void g4r_169c210(void);
 extern "C" void g4r_169c750(void);
@@ -80,12 +171,7 @@ extern "C" void g4r_169c330(void);
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpBvTreeStreamAgent_b17254::getPenetrations(int a1, int a2, int a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  LOBYTE(v6[1]) = 0;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v6[2] = a5;
-  return hkpBvTreeStreamAgent::getPenetrations(a1, a3, a2, a4, (int)(uintptr_t)(v6));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_169beb0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -94,12 +180,7 @@ int hkpSymmetricAgentLinearCast_hkpBvTreeStreamAgent_b17254::getPenetrations(int
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpBvTreeAgent_1bd3bf::staticGetPenetrations(int a1, int a2, int a3, int a4)
 {
-  uint32_t v5[4];
-
-  LOBYTE(v5[1]) = 0;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v5[2] = a4;
-  return hkpBvTreeAgent::staticGetPenetrations(a2, a1, a3, v5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_169bf10)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -108,12 +189,7 @@ int hkpSymmetricAgentLinearCast_hkpBvTreeAgent_1bd3bf::staticGetPenetrations(int
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpBvTreeStreamAgent_b17254::getClosestPoints(int a1, int a2, int a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  v6[1] = 2139095022;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v6[2] = a5;
-  return hkpBvTreeStreamAgent::getClosestPoints(a1, a3, a2, a4, (int)(uintptr_t)(v6));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_169bfb0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -122,12 +198,7 @@ int hkpSymmetricAgentLinearCast_hkpBvTreeStreamAgent_b17254::getClosestPoints(in
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpBvTreeAgent_1bd3bf::staticGetClosestPoints(int a1, int a2, int a3, int a4)
 {
-  uint32_t v5[4];
-
-  v5[1] = 2139095022;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v5[2] = a4;
-  return hkpBvTreeAgent::staticGetClosestPoints(a2, a1, a3, v5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_169c010)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -163,7 +234,7 @@ int hkpSymmetricAgent_hkpShapeCollectionAgent_42da58::linearCast(int a1, int a2,
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpBvTreeStreamAgent_b17254::updateShapeCollectionFilter(uint32_t *a1, uint32_t *a2, int a3, int a4, int a5)
 {
-  return hkpBvTreeStreamAgent::updateShapeCollectionFilter(a1, a3, a2, a4, a5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_169c570)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -172,12 +243,7 @@ int hkpSymmetricAgentLinearCast_hkpBvTreeStreamAgent_b17254::updateShapeCollecti
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpShapeCollectionAgent_530a10::getPenetrations(int a1, int a2, int a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  LOBYTE(v6[1]) = 0;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v6[2] = a5;
-  return hkpShapeCollectionAgent::getPenetrations(a1, a3, a2, a4, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_169c640)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -186,12 +252,7 @@ int hkpSymmetricAgentLinearCast_hkpShapeCollectionAgent_530a10::getPenetrations(
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpShapeCollectionAgent_530a10::getClosestPoints(int a1, int a2, int a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  v6[1] = 2139095022;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v6[2] = a5;
-  return hkpShapeCollectionAgent::getClosestPoints(a1, a3, a2, a4, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_169c6a0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -200,7 +261,7 @@ int hkpSymmetricAgentLinearCast_hkpShapeCollectionAgent_530a10::getClosestPoints
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpShapeCollectionAgent_530a10::updateShapeCollectionFilter(int a1, int a2, int a3, int a4, int a5)
 {
-  return hkpShapeCollectionAgent::updateShapeCollectionFilter(a1, a3, a2, a4, a5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_169c700)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -317,15 +378,7 @@ int hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_5d8cb1::staticLinearCast(int a
 // ----------------------------------------------------------------------------
 void hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_5d8cb1::Destroy_ea16a1330(hkpSymmetricAgentLinearCast<hkpSphereBoxAgent::Self> *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 16;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16a1330)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -343,12 +396,7 @@ int hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_5d8cb1::processCollision(int a
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_5d8cb1::staticGetPenetrations(uint32_t *a1, uint32_t *a2, int a3, int a4)
 {
-  uint32_t v5[4];
-
-  LOBYTE(v5[1]) = 0;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v5[2] = a4;
-  return hkpSphereBoxAgent::staticGetPenetrations(a2, a1, a3, (int)(uintptr_t)(v5));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16a1f20)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -357,12 +405,7 @@ int hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_5d8cb1::staticGetPenetrations(
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_5d8cb1::getPenetrations(int a1, uint32_t *a2, uint32_t *a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  LOBYTE(v6[1]) = 0;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v6[2] = a5;
-  return hkpSphereBoxAgent::getPenetrations(a1, a3, a2, a4, (int)(uintptr_t)(v6));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16a1fc0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -371,12 +414,7 @@ int hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_5d8cb1::getPenetrations(int a1
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_5d8cb1::staticGetClosestPoints(uint32_t *a1, uint32_t *a2, int a3, int a4)
 {
-  int v5[4];
-
-  v5[1] = 2139095022;
-  v5[0] = (int)((uint32_t)(uintptr_t)&off_209B818);
-  v5[2] = a4;
-  return hkpSphereBoxAgent::staticGetClosestPoints(a2, a1, a3, v5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16a2590)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -385,12 +423,7 @@ int hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_5d8cb1::staticGetClosestPoints
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_5d8cb1::getClosestPoints(int a1, uint32_t *a2, uint32_t *a3, int a4, int a5)
 {
-  int v6[4];
-
-  v6[1] = 2139095022;
-  v6[0] = (int)((uint32_t)(uintptr_t)&off_209B818);
-  v6[2] = a5;
-  return hkpSphereBoxAgent::getClosestPoints(a1, a3, a2, a4, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16a2b60)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -426,15 +459,7 @@ int hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_4500b0::staticLinearCast(
 // ----------------------------------------------------------------------------
 void hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_4500b0::Destroy_ea16a4c10(hkpSymmetricAgentLinearCast<hkpSphereTriangleAgent::Self> *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 32;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16a4c10)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -443,12 +468,7 @@ void hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_4500b0::Destroy_ea16a4c1
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_4500b0::staticGetPenetrations(int *a1, int *a2, int a3, int a4)
 {
-  uint32_t v5[4];
-
-  LOBYTE(v5[1]) = 0;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v5[2] = a4;
-  return hkpSphereTriangleAgent::staticGetPenetrations(a2, a1, a3, (int)(uintptr_t)(v5));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16a4e70)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -457,12 +477,7 @@ int hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_4500b0::staticGetPenetrat
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_4500b0::getPenetrations(int a1, int *a2, int *a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  LOBYTE(v6[1]) = 0;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v6[2] = a5;
-  return hkpSphereTriangleAgent::getPenetrations(a1, a3, a2, a4, (int)(uintptr_t)(v6));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16a5160)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -480,12 +495,7 @@ int hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_4500b0::processCollision(
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_4500b0::getClosestPoints(int a1, float **a2, int *a3, int a4, int a5)
 {
-  int v6[4];
-
-  v6[1] = 2139095022;
-  v6[0] = (int)((uint32_t)(uintptr_t)&off_209B818);
-  v6[2] = a5;
-  return hkpSphereTriangleAgent::getClosestPoints(a1, a3, a2, a4, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16a5ed0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -494,12 +504,7 @@ int hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_4500b0::getClosestPoints(
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_4500b0::staticGetClosestPoints(float **a1, int *a2, int a3, int a4)
 {
-  uint32_t v5[4];
-
-  v5[1] = 2139095022;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v5[2] = a4;
-  return hkpSphereTriangleAgent::staticGetClosestPoints(a2, a1, a3, (int)(uintptr_t)(v5));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16a6b80)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -535,15 +540,7 @@ int hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_5d9101::staticLinearCast(i
 // ----------------------------------------------------------------------------
 void hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_5d9101::Destroy_ea16bc200(hkpSymmetricAgentLinearCast<hkpSphereCapsuleAgent::Self> *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 16;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16bc200)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -561,12 +558,7 @@ int hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_5d9101::processCollision(i
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_5d9101::staticGetPenetrations(int *a1, int *a2, int a3, int a4)
 {
-  uint32_t v5[4];
-
-  LOBYTE(v5[1]) = 0;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v5[2] = a4;
-  return hkpSphereCapsuleAgent::staticGetPenetrations(a2, a1, a3, (int)(uintptr_t)(v5));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16bce40)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -575,12 +567,7 @@ int hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_5d9101::staticGetPenetrati
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_5d9101::getPenetrations(int a1, int *a2, int *a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  LOBYTE(v6[1]) = 0;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v6[2] = a5;
-  return hkpSphereCapsuleAgent::getPenetrations(a1, a3, a2, a4, (int)(uintptr_t)(v6));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16bcee0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -589,12 +576,7 @@ int hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_5d9101::getPenetrations(in
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_5d9101::staticGetClosestPoints(uint32_t *a1, uint32_t *a2, int a3, int a4)
 {
-  int v5[4];
-
-  v5[1] = 2139095022;
-  v5[0] = (int)((uint32_t)(uintptr_t)&off_209B818);
-  v5[2] = a4;
-  return hkpSphereCapsuleAgent::staticGetClosestPoints(a2, a1, a3, v5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16bd530)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -603,12 +585,7 @@ int hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_5d9101::staticGetClosestPo
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_5d9101::getClosestPoints(int a1, uint32_t *a2, uint32_t *a3, int a4, int a5)
 {
-  int v6[4];
-
-  v6[1] = 2139095022;
-  v6[0] = (int)((uint32_t)(uintptr_t)&off_209B818);
-  v6[2] = a5;
-  return hkpSphereCapsuleAgent::getClosestPoints(a1, a3, a2, a4, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16be1c0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -617,12 +594,7 @@ int hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_5d9101::getClosestPoints(i
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpShapeCollectionAgent_530a10::staticGetPenetrations(int a1, uint32_t *a2, int a3, int a4)
 {
-  uint32_t v5[4];
-
-  LOBYTE(v5[1]) = 0;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v5[2] = a4;
-  return hkpShapeCollectionAgent::staticGetPenetrations(a2, a1, a3, (int)(uintptr_t)(v5));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16c08d0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -640,12 +612,7 @@ int hkpSymmetricAgentLinearCast_hkpShapeCollectionAgent_530a10::staticLinearCast
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpShapeCollectionAgent_530a10::staticGetClosestPoints(int a1, uint32_t *a2, int a3, int a4)
 {
-  uint32_t v5[4];
-
-  v5[1] = 2139095022;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v5[2] = a4;
-  return hkpShapeCollectionAgent::staticGetClosestPoints(a2, a1, a3, (int)(uintptr_t)(v5));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16c10a0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -654,12 +621,7 @@ int hkpSymmetricAgentLinearCast_hkpShapeCollectionAgent_530a10::staticGetClosest
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpMoppAgent_39c288::getPenetrations(int a1, int a2, int a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  LOBYTE(v6[1]) = 0;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v6[2] = a5;
-  return hkpBvTreeAgent::getPenetrations(a1, a3, a2, a4, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16c8350)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -668,12 +630,7 @@ int hkpSymmetricAgentLinearCast_hkpMoppAgent_39c288::getPenetrations(int a1, int
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpMoppAgent_39c288::getClosestPoints(int a1, int a2, int a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  v6[1] = 2139095022;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v6[2] = a5;
-  return hkpBvTreeAgent::getClosestPoints(a1, a3, a2, a4, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16c83b0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -700,7 +657,7 @@ int hkpSymmetricAgentLinearCast_hkpMoppAgent_39c288::processCollision(int a1, in
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpMoppAgent_39c288::updateShapeCollectionFilter(int a1, int a2, int a3, int a4, int a5)
 {
-  return (int)(uintptr_t)(hkpBvTreeAgent::updateShapeCollectionFilter(a1, a3, a2, a4, a5));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16c8730)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -709,12 +666,7 @@ int hkpSymmetricAgentLinearCast_hkpMoppAgent_39c288::updateShapeCollectionFilter
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpMoppAgent_39c288::staticGetPenetrations(int a1, int a2, int a3, int a4)
 {
-  uint32_t v5[4];
-
-  LOBYTE(v5[1]) = 0;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v5[2] = a4;
-  return hkpBvTreeAgent::staticGetPenetrations(a2, a1, a3, v5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16c8780)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -723,12 +675,7 @@ int hkpSymmetricAgentLinearCast_hkpMoppAgent_39c288::staticGetPenetrations(int a
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpMoppAgent_39c288::staticGetClosestPoints(int a1, int a2, int a3, int a4)
 {
-  uint32_t v5[4];
-
-  v5[1] = 2139095022;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v5[2] = a4;
-  return hkpBvTreeAgent::staticGetClosestPoints(a2, a1, a3, v5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16c87e0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -809,12 +756,7 @@ int hkpSymmetricAgent_hkpTransformAgent_17024b::linearCast(int a1, int a2, const
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpTransformAgent_52dea0::getClosestPoints(int a1, int a2, const hkTransformf::Self **a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  v6[1] = 2139095022;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v6[2] = a5;
-  return hkpTransformAgent::getClosestPoints(a1, a3, a2, a4, (int)(uintptr_t)(v6));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16cdf30)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -823,12 +765,7 @@ int hkpSymmetricAgentLinearCast_hkpTransformAgent_52dea0::getClosestPoints(int a
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpTransformAgent_52dea0::getPenetrations(int a1, int a2, const hkTransformf::Self **a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  LOBYTE(v6[1]) = 0;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v6[2] = a5;
-  return hkpTransformAgent::getPenetrations(a1, a3, a2, a4, (int)(uintptr_t)(v6));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16ce020)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -837,7 +774,7 @@ int hkpSymmetricAgentLinearCast_hkpTransformAgent_52dea0::getPenetrations(int a1
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpTransformAgent_52dea0::updateShapeCollectionFilter(int a1, int a2, const hkTransformf::Self **a3, int a4, int a5)
 {
-  return hkpTransformAgent::updateShapeCollectionFilter(a1, a3, a2, a4, a5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16ce110)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -855,12 +792,7 @@ int hkpSymmetricAgentLinearCast_hkpTransformAgent_52dea0::staticLinearCast(int *
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpTransformAgent_52dea0::staticGetClosestPoints(int *a1, const hkTransformf::Self **a2, uint32_t *a3, int a4)
 {
-  uint32_t v5[4];
-
-  v5[1] = 2139095022;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v5[2] = a4;
-  return hkpTransformAgent::staticGetClosestPoints(a2, a1, a3, (int)(uintptr_t)(v5));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16ce3f0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -869,12 +801,7 @@ int hkpSymmetricAgentLinearCast_hkpTransformAgent_52dea0::staticGetClosestPoints
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpTransformAgent_52dea0::staticGetPenetrations(int *a1, const hkTransformf::Self **a2, uint32_t *a3, int a4)
 {
-  uint32_t v5[4];
-
-  LOBYTE(v5[1]) = 0;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v5[2] = a4;
-  return hkpTransformAgent::staticGetPenetrations(a2, a1, a3, (int)(uintptr_t)(v5));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16ce500)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -883,15 +810,7 @@ int hkpSymmetricAgentLinearCast_hkpTransformAgent_52dea0::staticGetPenetrations(
 // ----------------------------------------------------------------------------
 void hkpSymmetricAgent_hkpTransformAgent_17024b::Destroy_ea16ce560(hkpSymmetricAgent<hkpTransformAgent::Self> *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 16;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16ce560)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -900,15 +819,7 @@ void hkpSymmetricAgent_hkpTransformAgent_17024b::Destroy_ea16ce560(hkpSymmetricA
 // ----------------------------------------------------------------------------
 void hkpSymmetricAgentLinearCast_hkpTransformAgent_52dea0::Destroy_ea16ce5c0(hkpSymmetricAgentLinearCast<hkpTransformAgent::Self> *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 16;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16ce5c0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -971,12 +882,7 @@ void hkpSymmetricAgentLinearCast_hkpMultiSphereAgent_39928a::Destroy_ea16cf2e0(h
 // ----------------------------------------------------------------------------
 uint32_t * hkpSymmetricAgentLinearCast_hkpMultiSphereAgent_39928a::staticGetClosestPoints(int a1, int *a2, uint32_t *a3, int a4)
 {
-  uint32_t v5[4];
-
-  v5[1] = 2139095022;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v5[2] = a4;
-  return hkpMultiSphereAgent::staticGetClosestPoints(a2, a1, a3, (int)(uintptr_t)(v5));
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16cf5a0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1003,12 +909,7 @@ uint32_t * hkpSymmetricAgentLinearCast_hkpMultiSphereAgent_39928a::staticLinearC
 // ----------------------------------------------------------------------------
 uint32_t * hkpSymmetricAgentLinearCast_hkpMultiSphereAgent_39928a::getClosestPoints(int a1, int a2, int *a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  v6[1] = 2139095022;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v6[2] = a5;
-  return hkpMultiSphereAgent::getClosestPoints(a1, a3, a2, a4, (int)(uintptr_t)(v6));
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16cfe30)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1017,12 +918,7 @@ uint32_t * hkpSymmetricAgentLinearCast_hkpMultiSphereAgent_39928a::getClosestPoi
 // ----------------------------------------------------------------------------
 uint32_t * hkpSymmetricAgentLinearCast_hkpMultiSphereAgent_39928a::staticGetPenetrations(int a1, int *a2, uint32_t *a3, int a4)
 {
-  uint32_t v5[4];
-
-  LOBYTE(v5[1]) = 0;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v5[2] = a4;
-  return hkpMultiSphereAgent::staticGetPenetrations(a2, a1, a3, (int)(uintptr_t)(v5));
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16d00a0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1031,12 +927,7 @@ uint32_t * hkpSymmetricAgentLinearCast_hkpMultiSphereAgent_39928a::staticGetPene
 // ----------------------------------------------------------------------------
 uint32_t * hkpSymmetricAgentLinearCast_hkpMultiSphereAgent_39928a::getPenetrations(int a1, int a2, int *a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  LOBYTE(v6[1]) = 0;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v6[2] = a5;
-  return hkpMultiSphereAgent::getPenetrations(a1, a3, a2, a4, v6);
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16d02d0)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1054,7 +945,7 @@ float * hkpSymmetricAgentLinearCast_hkpMultiSphereAgent_39928a::processCollision
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpListAgent_19578b::updateShapeCollectionFilter(int a1, int *a2, int a3, int a4, int a5)
 {
-  return hkpListAgent::updateShapeCollectionFilter(a1, a3, a2, a4, a5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16d1540)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1108,12 +999,7 @@ void hkpSymmetricAgentLinearCast_hkpListAgent_19578b::Destroy_ea16d1c70(hkpSymme
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpListAgent_19578b::getClosestPoints(int a1, uint32_t *a2, int a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  v6[1] = 2139095022;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v6[2] = a5;
-  return hkpListAgent::getClosestPoints(a1, a3, a2, a4, (int)(uintptr_t)(v6));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16d2020)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1131,12 +1017,7 @@ int hkpSymmetricAgent_hkpListAgent_ec9aa9::linearCast(int a1, uint32_t *a2, int 
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpListAgent_19578b::getPenetrations(int a1, uint32_t *a2, int a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  LOBYTE(v6[1]) = 0;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v6[2] = a5;
-  return hkpListAgent::getPenetrations(a1, a3, a2, a4, (int)(uintptr_t)(v6));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16d23e0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1172,15 +1053,7 @@ int hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAg_a8843a::staticLinearCas
 // ----------------------------------------------------------------------------
 void hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAg_a8843a::Destroy_ea16db850(hkpSymmetricAgentLinearCast<hkpMultiSphereTriangleAgent::Self> *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 44;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16db850)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1198,12 +1071,7 @@ int hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAg_a8843a::processCollisio
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAg_a8843a::getPenetrations(int a1, float **a2, int *a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  LOBYTE(v6[1]) = 0;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v6[2] = a5;
-  return hkpMultiSphereTriangleAgent::getPenetrations(a1, a3, a2, a4, (int)(uintptr_t)(v6));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16dc8d0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1212,12 +1080,7 @@ int hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAg_a8843a::getPenetrations
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAg_a8843a::staticGetPenetrations(float **a1, int *a2, int a3, int a4)
 {
-  uint32_t v5[4];
-
-  LOBYTE(v5[1]) = 0;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v5[2] = a4;
-  return hkpMultiSphereTriangleAgent::staticGetPenetrations(a2, a1, a3, (int)(uintptr_t)(v5));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16dcef0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1226,12 +1089,7 @@ int hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAg_a8843a::staticGetPenetr
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAg_a8843a::staticGetClosestPoints(float **a1, int *a2, int a3, int a4)
 {
-  uint32_t v5[4];
-
-  v5[1] = 2139095022;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v5[2] = a4;
-  return hkpMultiSphereTriangleAgent::staticGetClosestPoints(a2, a1, a3, (int)(uintptr_t)(v5));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16dd6c0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1240,12 +1098,7 @@ int hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAg_a8843a::staticGetCloses
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAg_a8843a::getClosestPoints(int a1, float **a2, int *a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  v6[1] = 2139095022;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v6[2] = a5;
-  return hkpMultiSphereTriangleAgent::getClosestPoints(a1, a3, a2, a4, (int)(uintptr_t)(v6));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16dde70)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1272,7 +1125,7 @@ void hkpSymmetricAgent_hkpConvexListAgent_e84c7a::Destroy(hkpSymmetricAgent<hkpC
 // ----------------------------------------------------------------------------
 void hkpSymmetricAgentLinearCast_hkpConvexListAgent_4b3445::updateShapeCollectionFilter(int a1, uint32_t *a2, int a3, int a4, int a5)
 {
-  hkpConvexListAgent::updateShapeCollectionFilter(a1, a3, a2, a4, a5);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16e9f70)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1281,15 +1134,7 @@ void hkpSymmetricAgentLinearCast_hkpConvexListAgent_4b3445::updateShapeCollectio
 // ----------------------------------------------------------------------------
 void hkpSymmetricAgent_hkpConvexListAgent_e84c7a::Destroy_ea16ea020(hkpSymmetricAgent<hkpConvexListAgent::Self> *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 128;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16ea020)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1298,15 +1143,7 @@ void hkpSymmetricAgent_hkpConvexListAgent_e84c7a::Destroy_ea16ea020(hkpSymmetric
 // ----------------------------------------------------------------------------
 void hkpSymmetricAgentLinearCast_hkpConvexListAgent_4b3445::Destroy_ea16ea080(hkpSymmetricAgentLinearCast<hkpConvexListAgent::Self> *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 128;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16ea080)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1333,12 +1170,7 @@ int hkpSymmetricAgent_hkpConvexListAgent_e84c7a::linearCast(int a1, uint32_t *a2
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpConvexListAgent_4b3445::staticGetPenetrations(uint32_t *a1, int a2, int a3, int a4)
 {
-  uint32_t v5[4];
-
-  LOBYTE(v5[1]) = 0;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v5[2] = a4;
-  return hkpConvexListAgent::staticGetPenetrations(a2, a1, a3, (int)(uintptr_t)(v5));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16ea770)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1347,12 +1179,7 @@ int hkpSymmetricAgentLinearCast_hkpConvexListAgent_4b3445::staticGetPenetrations
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpConvexListAgent_4b3445::getPenetrations(int a1, uint32_t *a2, int a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  LOBYTE(v6[1]) = 0;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v6[2] = a5;
-  return hkpConvexListAgent::getPenetrations(a1, a3, a2, a4, (int)(uintptr_t)(v6));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16ea810)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1361,12 +1188,7 @@ int hkpSymmetricAgentLinearCast_hkpConvexListAgent_4b3445::getPenetrations(int a
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpConvexListAgent_4b3445::staticGetClosestPoints(uint32_t *a1, int a2, int a3, int a4)
 {
-  uint32_t v5[4];
-
-  v5[1] = 2139095022;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v5[2] = a4;
-  return hkpConvexListAgent::staticGetClosestPoints(a2, a1, a3, v5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16eaad0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1375,12 +1197,7 @@ int hkpSymmetricAgentLinearCast_hkpConvexListAgent_4b3445::staticGetClosestPoint
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpConvexListAgent_4b3445::getClosestPoints(int a1, uint32_t *a2, int a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  v6[1] = 2139095022;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v6[2] = a5;
-  return hkpConvexListAgent::getClosestPoints(a1, a3, a2, a4, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16eab70)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1416,15 +1233,7 @@ int hkpSymmetricAgentFlipCastCollector::addCdPoint(int a1, int a2)
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentFlipBodyCollector::addCdBodyPair(hkpSymmetricAgentFlipBodyCollector::Self *self, const hkpCdBody::Self *a2, const hkpCdBody::Self *a3)
 {
-  int result;
-
-  (*(void (**)(uint32_t, const hkpCdBody::Self *, const hkpCdBody::Self *))(**((uint32_t **)self + 2) + 8))(
-    *((uint32_t *)self + 2),
-    a3,
-    a2);
-  result = *(uint8_t *)(*((uint32_t *)self + 2) + 4);
-  *((uint8_t *)self + 4) = result;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16ec540)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1460,14 +1269,7 @@ void hkpSymmetricAgentFlipCollector::Destroy(hkpSymmetricAgentFlipCollector::Sel
 // ----------------------------------------------------------------------------
 void hkpSymmetricAgentFlipCollector::Destroy_ea16ec5e0(hkpSymmetricAgentFlipCollector::Self *self)
 {
-  int address;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2055250);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  (*(void (**)(uint32_t, hkpSymmetricAgentFlipCollector::Self *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-    *(uint32_t *)(*(uint32_t *)address + 44),
-    self,
-    8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16ec5e0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1476,14 +1278,7 @@ void hkpSymmetricAgentFlipCollector::Destroy_ea16ec5e0(hkpSymmetricAgentFlipColl
 // ----------------------------------------------------------------------------
 void hkpSymmetricAgentFlipCastCollector::Destroy_ea16ec630(hkpSymmetricAgentFlipCastCollector::Self *self)
 {
-  int address;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2055250);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  (*(void (**)(uint32_t, hkpSymmetricAgentFlipCastCollector::Self *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-    *(uint32_t *)(*(uint32_t *)address + 44),
-    self,
-    48);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16ec630)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1492,14 +1287,7 @@ void hkpSymmetricAgentFlipCastCollector::Destroy_ea16ec630(hkpSymmetricAgentFlip
 // ----------------------------------------------------------------------------
 void hkpSymmetricAgentFlipBodyCollector::Destroy_ea16ec680(hkpSymmetricAgentFlipBodyCollector::Self *self)
 {
-  int address;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2055268);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  (*(void (**)(uint32_t, hkpSymmetricAgentFlipBodyCollector::Self *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-    *(uint32_t *)(*(uint32_t *)address + 44),
-    self,
-    12);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16ec680)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1508,12 +1296,7 @@ void hkpSymmetricAgentFlipBodyCollector::Destroy_ea16ec680(hkpSymmetricAgentFlip
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpStaticCompoundAgent_5a0393::staticGetPenetrations(int a1, int a2, int a3, int a4)
 {
-  uint32_t v5[4];
-
-  LOBYTE(v5[1]) = 0;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v5[2] = a4;
-  return hkpBvTreeAgent::staticGetPenetrations(a2, a1, a3, v5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16ee5c0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1522,12 +1305,7 @@ int hkpSymmetricAgentLinearCast_hkpStaticCompoundAgent_5a0393::staticGetPenetrat
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpStaticCompoundAgent_5a0393::staticGetClosestPoints(int a1, int a2, int a3, int a4)
 {
-  uint32_t v5[4];
-
-  v5[1] = 2139095022;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v5[2] = a4;
-  return hkpBvTreeAgent::staticGetClosestPoints(a2, a1, a3, v5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16ee620)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1572,15 +1350,7 @@ int hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_38b2ef::staticLinearCast
 // ----------------------------------------------------------------------------
 void hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_38b2ef::Destroy_ea16efc70(hkpSymmetricAgentLinearCast<hkpCapsuleTriangleAgent::Self> *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 40;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16efc70)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1598,12 +1368,7 @@ int hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_38b2ef::processCollision
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_38b2ef::getPenetrations(int a1, int *a2, int *a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  LOBYTE(v6[1]) = 0;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v6[2] = a5;
-  return hkpCapsuleTriangleAgent::getPenetrations(a1, a3, a2, a4, (int)(uintptr_t)(v6));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16f0e10)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1612,12 +1377,7 @@ int hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_38b2ef::getPenetrations(
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_38b2ef::staticGetPenetrations(int *a1, int *a2, int a3, int a4)
 {
-  uint32_t v5[4];
-
-  LOBYTE(v5[1]) = 0;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v5[2] = a4;
-  return hkpCapsuleTriangleAgent::staticGetPenetrations(a2, a1, a3, (int)(uintptr_t)(v5));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16f1460)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1626,12 +1386,7 @@ int hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_38b2ef::staticGetPenetra
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_38b2ef::getClosestPoints(int a1, int *a2, int *a3, float *a4, int a5)
 {
-  uint32_t v6[4];
-
-  v6[1] = 2139095022;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v6[2] = a5;
-  return hkpCapsuleTriangleAgent::getClosestPoints(a1, a3, a2, a4, (int)(uintptr_t)(v6));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16f1d70)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1640,12 +1395,7 @@ int hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_38b2ef::getClosestPoints
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_38b2ef::staticGetClosestPoints(int *a1, int *a2, float *a3, int a4)
 {
-  uint32_t v5[4];
-
-  v5[1] = 2139095022;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v5[2] = a4;
-  return hkpCapsuleTriangleAgent::staticGetClosestPoints(a2, a1, a3, (int)(uintptr_t)(v5));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16f2ee0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1672,7 +1422,7 @@ void hkpSymmetricAgent_hkpBvAgent_054336::Destroy(hkpSymmetricAgent<hkpBvAgent::
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpBvAgent_f657f2::updateShapeCollectionFilter(int a1, int a2, int *a3, int a4, int a5)
 {
-  return hkpBvAgent::updateShapeCollectionFilter(a1, a3, a2, a4, a5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1705650)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1681,15 +1431,7 @@ int hkpSymmetricAgentLinearCast_hkpBvAgent_f657f2::updateShapeCollectionFilter(i
 // ----------------------------------------------------------------------------
 void hkpSymmetricAgent_hkpBvAgent_054336::Destroy_ea17056a0(hkpSymmetricAgent<hkpBvAgent::Self> *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 20;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_17056a0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1698,15 +1440,7 @@ void hkpSymmetricAgent_hkpBvAgent_054336::Destroy_ea17056a0(hkpSymmetricAgent<hk
 // ----------------------------------------------------------------------------
 void hkpSymmetricAgentLinearCast_hkpBvAgent_f657f2::Destroy_ea1705700(hkpSymmetricAgentLinearCast<hkpBvAgent::Self> *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 20;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1705700)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1742,24 +1476,7 @@ int hkpSymmetricAgentLinearCast_hkpBvAgent_f657f2::processCollision(int a1, int 
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpBvAgent_f657f2::getClosestPoints(int a1, int *a2, int *a3, uint32_t *a4, int a5)
 {
-  typedef int _g4_t_v6;
-  typedef char _g4_t_v7;
-  typedef uint32_t _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v6)) > _g4_s0 ? (4u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v7)) > _g4_s1 ? (8u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v8)) > _g4_s2 ? (16u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-
-  v8[1] = 2139095022;
-  v8[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v8[2] = a5;
-  return hkpBvAgent::getClosestPoints(a1, a3, a2, a4, (int)(uintptr_t)(v8), v6, v7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1706350)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1768,15 +1485,7 @@ int hkpSymmetricAgentLinearCast_hkpBvAgent_f657f2::getClosestPoints(int a1, int 
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpBvAgent_f657f2::staticGetClosestPoints(int *a1, int *a2, int *a3, char a4)
 {
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-
-  return hkpBvAgent::staticGetClosestPoints(a2, a1, a3, (int)(uintptr_t)(&v5), (int)((uint32_t)(uintptr_t)&off_209B818), 2139095022, a4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1706530)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1785,24 +1494,7 @@ int hkpSymmetricAgentLinearCast_hkpBvAgent_f657f2::staticGetClosestPoints(int *a
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpBvAgent_f657f2::getPenetrations(int a1, int *a2, int *a3, uint32_t *a4, int a5)
 {
-  typedef int _g4_t_v6;
-  typedef char _g4_t_v7;
-  typedef uint32_t _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v6)) > _g4_s0 ? (4u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v7)) > _g4_s1 ? (8u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v8)) > _g4_s2 ? (16u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-
-  LOBYTE(v8[1]) = 0;
-  v8[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v8[2] = a5;
-  return hkpBvAgent::getPenetrations(a1, a3, a2, a4, (int)(uintptr_t)(v8), v6, v7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1706750)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1811,19 +1503,7 @@ int hkpSymmetricAgentLinearCast_hkpBvAgent_f657f2::getPenetrations(int a1, int *
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpBvAgent_f657f2::staticGetPenetrations(int *a1, int *a2, int *a3, char a4)
 {
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v6)) > _g4_s1 ? (4u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-
-  LOBYTE(v6) = 0;
-  return hkpBvAgent::staticGetPenetrations(a2, a1, a3, (int)(uintptr_t)(&v5), (int)((uint32_t)(uintptr_t)&off_209B848), v6, a4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1706930)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1832,12 +1512,7 @@ int hkpSymmetricAgentLinearCast_hkpBvAgent_f657f2::staticGetPenetrations(int *a1
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpBvCompressedMeshAgent_9ed280::staticGetPenetrations(int a1, int a2, int a3, int a4)
 {
-  uint32_t v5[4];
-
-  LOBYTE(v5[1]) = 0;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v5[2] = a4;
-  return hkpBvTreeAgent::staticGetPenetrations(a2, a1, a3, v5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_170a840)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1846,12 +1521,7 @@ int hkpSymmetricAgentLinearCast_hkpBvCompressedMeshAgent_9ed280::staticGetPenetr
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpBvCompressedMeshAgent_9ed280::staticGetClosestPoints(int a1, int a2, int a3, int a4)
 {
-  uint32_t v5[4];
-
-  v5[1] = 2139095022;
-  v5[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v5[2] = a4;
-  return hkpBvTreeAgent::staticGetClosestPoints(a2, a1, a3, v5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_170a8a0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1860,50 +1530,7 @@ int hkpSymmetricAgentLinearCast_hkpBvCompressedMeshAgent_9ed280::staticGetCloses
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpBvCompressedMeshAgent_9ed280::staticLinearCast(int *a1, const hkTransformf::Self **a2, float *a3, int a4, int a5)
 {
-  float v5; // xmm1_4
-  float v6; // xmm1_4
-  float v7; // xmm1_4
-  int v8;
-  int v9;
-  float v10; // xmm1_4
-  typedef uint32_t _g4_t_v12[4];
-  typedef uint32_t _g4_t_v13[12];
-  typedef float _g4_t_v14[31];
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v13)) > _g4_s1 ? (16u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (64u + sizeof(_g4_t_v14)) > _g4_s2 ? (64u + sizeof(_g4_t_v14)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 64u);
-
-  v5 = -a3[20];
-  std::memcpy(v14, a3, 112);
-  v14[20] = v5;
-  v6 = -a3[21];
-  v13[0] = ((uint32_t)(uintptr_t)&off_209B830);
-  v14[21] = v6;
-  v7 = a3[22];
-  *(float *)&v13[4] = a3[20];
-  v8 = *((uint32_t *)a3 + 21);
-  v14[22] = -v7;
-  v13[5] = v8;
-  v9 = *((uint32_t *)a3 + 22);
-  v10 = -a3[23];
-  *(float *)&v13[7] = a3[23];
-  v13[8] = a4;
-  v13[1] = 2139095022;
-  v14[23] = v10;
-  v13[6] = v9;
-  if ( a5 == 0 )
-    return hkpBvCompressedMeshAgent::staticLinearCast(a2, a1, (int)(uintptr_t)(v14), (int)(uintptr_t)(v13), 0);
-  v12[1] = 2139095022;
-  v12[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v12[2] = a5;
-  return hkpBvCompressedMeshAgent::staticLinearCast(a2, a1, (int)(uintptr_t)(v14), (int)(uintptr_t)(v13), (int)(uintptr_t)(v12));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_170aad0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1912,54 +1539,7 @@ int hkpSymmetricAgentLinearCast_hkpBvCompressedMeshAgent_9ed280::staticLinearCas
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgent_hkpBvCompressedMeshAgent_5cb5cd::linearCast(int a1, int *a2, const hkTransformf::Self **a3, int a4, int a5, int a6)
 {
-  float v6; // xmm1_4
-  int v7;
-  int v8;
-  int v9;
-  typedef float _g4_t_v11;
-  typedef uint32_t _g4_t_v12[12];
-  typedef uint32_t _g4_t_v13[12];
-  typedef float _g4_t_v14[31];
-  enum : size_t {
-    _g4_s0 = 304u,
-    _g4_s1 = (8u + sizeof(_g4_t_v11)) > _g4_s0 ? (8u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v12)) > _g4_s1 ? (16u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (64u + sizeof(_g4_t_v13)) > _g4_s2 ? (64u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (112u + sizeof(_g4_t_v14)) > _g4_s3 ? (112u + sizeof(_g4_t_v14)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 16u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 64u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 112u);
-
-  v6 = -*(float *)(a4 + 80);
-  std::memcpy(v14, (const void *)a4, 112);
-  v14[20] = v6;
-  v7 = *(uint32_t *)(a4 + 80);
-  v14[21] = -*(float *)(a4 + 84);
-  v8 = *(uint32_t *)(a4 + 84);
-  v9 = *(uint32_t *)(a4 + 88);
-  LODWORD(v14[22]) = v9 ^ 0x80000000;
-  v12[1] = 2139095022;
-  v11 = *(float *)(a4 + 92);
-  *(float *)&v12[7] = v11;
-  v12[8] = a5;
-  v12[0] = ((uint32_t)(uintptr_t)&off_209B830);
-  v14[23] = -v11;
-  v12[4] = v7;
-  v12[5] = v8;
-  v12[6] = v9;
-  if ( a6 == 0 )
-    return hkpBvCompressedMeshAgent::linearCast(a1, a3, a2, (int)(uintptr_t)(v14), (int)(uintptr_t)(v12), 0);
-  v13[0] = ((uint32_t)(uintptr_t)&off_209B830);
-  *(float *)&v13[7] = v11;
-  v13[1] = 2139095022;
-  v13[8] = a6;
-  v13[4] = v7;
-  v13[5] = v8;
-  v13[6] = v9;
-  return hkpBvCompressedMeshAgent::linearCast(a1, a3, a2, (int)(uintptr_t)(v14), (int)(uintptr_t)(v12), (int)(uintptr_t)(v13));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_170ac40)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -1968,12 +1548,7 @@ int hkpSymmetricAgent_hkpBvCompressedMeshAgent_5cb5cd::linearCast(int a1, int *a
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpBvCompressedMeshAgent_9ed280::getPenetrations(int a1, int a2, int a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  LOBYTE(v6[1]) = 0;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v6[2] = a5;
-  return hkpBvTreeAgent::getPenetrations(a1, a3, a2, a4, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_170ad90)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1982,12 +1557,7 @@ int hkpSymmetricAgentLinearCast_hkpBvCompressedMeshAgent_9ed280::getPenetrations
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpBvCompressedMeshAgent_9ed280::getClosestPoints(int a1, int a2, int a3, int a4, int a5)
 {
-  uint32_t v6[4];
-
-  v6[1] = 2139095022;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v6[2] = a5;
-  return hkpBvTreeAgent::getClosestPoints(a1, a3, a2, a4, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_170adf0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1996,80 +1566,7 @@ int hkpSymmetricAgentLinearCast_hkpBvCompressedMeshAgent_9ed280::getClosestPoint
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpBvCompressedMeshAgent_9ed280::processCollision(int a1, int a2, int a3, int a4, float *a5)
 {
-  unsigned int v5;
-  int result;
-  unsigned int v7;
-  float v8; // xmm0_4
-  float v9; // xmm3_4
-  float v10; // xmm5_4
-  float v11; // xmm6_4
-  float v12; // xmm1_4
-  float v13; // xmm0_4
-  int v14;
-  int v15;
-  int v16;
-  float v17; // xmm2_4
-  float v18; // xmm1_4
-  int v19;
-  float v20; // xmm3_4
-  float v21;
-  int16_t v22;
-
-  v21 = a5[3084];
-  v5 = *(uint32_t *)a5;
-  result = hkpBvTreeAgent::processCollision(a1, a3, a2, a4, a5);
-  if ( v5 < *(uint32_t *)a5 )
-  {
-    v7 = v5 + 20;
-    result = v5 + 16;
-    do
-    {
-      v8 = *(float *)(v5 + 28);
-      v7 += 48;
-      v9 = *(float *)(v7 - 52);
-      v5 += 48;
-      result += 48;
-      *(float *)(v5 - 48) = (float)(v8 * v9) + *(float *)(v5 - 48);
-      v10 = *(float *)(v7 - 48);
-      *(float *)(v5 - 44) = (float)(v8 * v10) + *(float *)(v5 - 44);
-      v11 = *(float *)(v7 - 44);
-      v12 = v8 * v11;
-      v13 = (float)(v8 * v8) + *(float *)(v5 - 36);
-      *(float *)(v5 - 40) = v12 + *(float *)(v5 - 40);
-      *(float *)(v5 - 36) = v13;
-      *(float *)(result - 48) = -v9;
-      *(float *)(result - 44) = -v10;
-      *(float *)(result - 40) = -v11;
-    }
-    while ( v5 < *(uint32_t *)a5 );
-  }
-  if ( v21 != a5[3084] )
-  {
-    v14 = *((uint8_t *)a5 + 12360);
-    v15 = *((uint8_t *)a5 + 12361);
-    v22 = *((uint16_t *)a5 + 6176);
-    *((uint8_t *)a5 + 12361) = v14;
-    *((uint8_t *)a5 + 12360) = v15;
-    v16 = (uint8_t)v15 + (uint8_t)v14 - 1;
-    result = v15 & v14;
-    v17 = -a5[3081];
-    v18 = -a5[3082];
-    v19 = (int)(uintptr_t)(a5) + 2 * v16;
-    v20 = -a5[3080];
-    *((uint8_t *)a5 + 12362) = __builtin_rotateleft8(*((uint8_t *)a5 + 12362), 4);
-    a5[3080] = v20;
-    a5[3081] = v17;
-    a5[3082] = v18;
-    *((uint16_t *)a5 + 6176) = *(uint16_t *)(v19 + 12352);
-    *(uint16_t *)(v19 + 12352) = v22;
-    if ( (uint8_t)result == 2 )
-    {
-      result = *((uint16_t *)a5 + 6177);
-      *((uint16_t *)a5 + 6177) = *((uint16_t *)a5 + 6178);
-      *((uint16_t *)a5 + 6178) = result;
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_170ae50)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -2078,7 +1575,7 @@ int hkpSymmetricAgentLinearCast_hkpBvCompressedMeshAgent_9ed280::processCollisio
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpBvCompressedMeshAgent_9ed280::updateShapeCollectionFilter(int a1, int a2, int a3, int a4, int a5)
 {
-  return (int)(uintptr_t)(hkpBvTreeAgent::updateShapeCollectionFilter(a1, a3, a2, a4, a5));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_170b020)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -2087,26 +1584,7 @@ int hkpSymmetricAgentLinearCast_hkpBvCompressedMeshAgent_9ed280::updateShapeColl
 // ----------------------------------------------------------------------------
 void hkpSymmetricAgent_hkpBvCompressedMeshAgent_5cb5cd::Destroy(hkpSymmetricAgent<hkpBvCompressedMeshAgent::Self> *self)
 {
-  int v1;
-  int v2;
-  int v3;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209C148);
-  v1 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 3),
-      12 * v1);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v2 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v3 = 64;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v3 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v2, 12, self, v3);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_170b070)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2115,19 +1593,7 @@ void hkpSymmetricAgent_hkpBvCompressedMeshAgent_5cb5cd::Destroy(hkpSymmetricAgen
 // ----------------------------------------------------------------------------
 void hkpSymmetricAgentLinearCast_hkpBvCompressedMeshAgent_9ed280::Destroy(hkpSymmetricAgentLinearCast<hkpBvCompressedMeshAgent::Self> *self)
 {
-  int v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209C148);
-  v1 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 3),
-      12 * v1);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_170b190)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2136,19 +1602,7 @@ void hkpSymmetricAgentLinearCast_hkpBvCompressedMeshAgent_9ed280::Destroy(hkpSym
 // ----------------------------------------------------------------------------
 void hkpSymmetricAgent_hkpBvCompressedMeshAgent_5cb5cd::Destroy_ea170b200(hkpSymmetricAgent<hkpBvCompressedMeshAgent::Self> *self)
 {
-  int v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209C148);
-  v1 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 3),
-      12 * v1);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_170b200)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2157,26 +1611,7 @@ void hkpSymmetricAgent_hkpBvCompressedMeshAgent_5cb5cd::Destroy_ea170b200(hkpSym
 // ----------------------------------------------------------------------------
 void hkpSymmetricAgentLinearCast_hkpBvCompressedMeshAgent_9ed280::Destroy_ea170b320(hkpSymmetricAgentLinearCast<hkpBvCompressedMeshAgent::Self> *self)
 {
-  int v1;
-  int v2;
-  int v3;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209C148);
-  v1 = *((uint32_t *)self + 5);
-  *((uint32_t *)self + 4) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 3),
-      12 * v1);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 5) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v2 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v3 = 64;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v3 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v2, 12, self, v3);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_170b320)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2185,7 +1620,7 @@ void hkpSymmetricAgentLinearCast_hkpBvCompressedMeshAgent_9ed280::Destroy_ea170b
 // ----------------------------------------------------------------------------
 uint32_t * hkpSymmetricAgentLinearCast_hkpBvTreeAgent_1bd3bf::updateShapeCollectionFilter(hkpNullAgent::Self *a1, uint32_t *a2, int a3, uint32_t *a4, int a5)
 {
-  return hkpBvTreeAgent::updateShapeCollectionFilter(a1, a3, a2, a4, a5);
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_170c220)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -2239,12 +1674,7 @@ int hkpSymmetricAgent_hkpBvTreeAgent_347e14::linearCast(int a1, uint32_t *a2, co
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpBvTreeAgent_1bd3bf::getClosestPoints(int a1, uint32_t *a2, const hkTransformf::Self **a3, uint32_t *a4, int a5)
 {
-  uint32_t v6[4];
-
-  v6[1] = 2139095022;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v6[2] = a5;
-  return hkpBvTreeAgent::getClosestPoints(a1, a3, a2, a4, (int)(uintptr_t)(v6));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_170d4b0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -2253,12 +1683,7 @@ int hkpSymmetricAgentLinearCast_hkpBvTreeAgent_1bd3bf::getClosestPoints(int a1, 
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpBvTreeAgent_1bd3bf::getPenetrations(int a1, uint32_t *a2, const hkTransformf::Self **a3, uint32_t *a4, int a5)
 {
-  uint32_t v6[4];
-
-  LOBYTE(v6[1]) = 0;
-  v6[0] = ((uint32_t)(uintptr_t)&off_209B848);
-  v6[2] = a5;
-  return hkpBvTreeAgent::getPenetrations(a1, a3, a2, a4, (int)(uintptr_t)(v6));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_170d810)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------

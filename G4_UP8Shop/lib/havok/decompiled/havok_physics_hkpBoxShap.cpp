@@ -2,6 +2,10 @@
 #include "havok_physics_hkpBoxShap.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_16da630(void);
+extern "C" void g4r_16db560(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_16da380(void);
 extern "C" void g4r_16da500(void);
 extern "C" void g4r_16da690(void);
@@ -101,15 +105,7 @@ hkVector4f::Self * hkpBoxShape::getCentre(hkpBoxShape::Self *self, hkVector4f::S
 // ----------------------------------------------------------------------------
 void hkpBoxShape::Destroy_ea16da630(hkpBoxShape::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpBoxShape::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 48;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16da630)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -169,14 +165,7 @@ void (**hkpBoxShape::Construct(int a1, int a2))(hkpBoxShape::Self * self)
 // ----------------------------------------------------------------------------
 const hkVector4f::Self * hkpBoxShape::setHalfExtents(hkpBoxShape::Self *self, const hkVector4f::Self *a2)
 {
-  float v3; // xmm0_4
-
-  v3 = fminf(fminf(*(float *)a2, *((float *)a2 + 1)), *((float *)a2 + 2));
-  *((uint32_t *)self + 8) = *(uint32_t *)a2;
-  *((uint32_t *)self + 9) = *((uint32_t *)a2 + 1);
-  *((uint32_t *)self + 10) = *((uint32_t *)a2 + 2);
-  *((float *)self + 11) = v3;
-  return a2;
+  return (const hkVector4f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16db560)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 

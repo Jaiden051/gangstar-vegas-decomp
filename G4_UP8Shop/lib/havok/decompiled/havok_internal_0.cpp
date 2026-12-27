@@ -1,11 +1,53 @@
-#include "Core/Utils/DecompTypes.h"
+#include "Core/Utils/DecompTypes.h"#include "havok_internal_0.h"
+
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1545850(void);
+extern "C" void g4r_1545880(void);
+extern "C" void g4r_15458b0(void);
+extern "C" void g4r_15458e0(void);
+extern "C" void g4r_1545910(void);
+extern "C" void g4r_1546340(void);
+extern "C" void g4r_1546380(void);
+extern "C" void g4r_15463d0(void);
+extern "C" void g4r_1546440(void);
+extern "C" void g4r_15464f0(void);
+extern "C" void g4r_1546730(void);
+extern "C" void g4r_15468b0(void);
+extern "C" void g4r_15469c0(void);
+extern "C" void g4r_1546a40(void);
+extern "C" void g4r_1547160(void);
+extern "C" void g4r_1578cb8(void);
+extern "C" void g4r_1579ac0(void);
+extern "C" void g4r_1579c30(void);
+extern "C" void g4r_157c530(void);
+extern "C" void g4r_157c590(void);
+extern "C" void g4r_157c5f0(void);
+extern "C" void g4r_157c650(void);
+extern "C" void g4r_157c6b0(void);
+extern "C" void g4r_157c710(void);
+extern "C" void g4r_157d6e0(void);
 extern "C" void g4r_157de70(void);
 extern "C" void g4r_157e4c0(void);
 extern "C" void g4r_157ec30(void);
 extern "C" void g4r_157fb50(void);
-extern "C" void g4r_1579ac0(void);
-#include "havok_internal_0.h"
+extern "C" void g4r_1588450(void);
+extern "C" void g4r_1590040(void);
+extern "C" void g4r_15912d0(void);
+extern "C" void g4r_1591930(void);
+extern "C" void g4r_1591b80(void);
+extern "C" void g4r_1593bc0(void);
+extern "C" void g4r_159a700(void);
+extern "C" void g4r_159a7d0(void);
+extern "C" void g4r_159a9d0(void);
+extern "C" void g4r_159aa70(void);
+extern "C" void g4r_159ab10(void);
+extern "C" void g4r_15a25a0(void);
+extern "C" void g4r_15a2810(void);
+extern "C" void g4r_15ab3d0(void);
+extern "C" void g4r_15ac010(void);
+extern "C" void g4r_15b6940(void);
+extern "C" void g4r_15b6f00(void);
+extern "C" void g4r_15c2ab0(void);
 
 // recovered from x86 (sources/Recovered)
 extern "C" {
@@ -86,7 +128,7 @@ void sub_1545820(int a1)
 // ----------------------------------------------------------------------------
 int sub_1545850(int a1, int a2)
 {
-  { hkMonitorStreamStringMap::Construct(); return 0; }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1545850)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -95,7 +137,7 @@ int sub_1545850(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_1545880(int a1, int a2)
 {
-  return hkMonitorStreamStringMap::StringMap::Construct(a1, a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1545880)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -104,7 +146,7 @@ int sub_1545880(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_15458B0(int a1, int a2)
 {
-  { hkStringPtr::Construct(a1, a2); return 0; }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_15458b0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -113,7 +155,7 @@ int sub_15458B0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_15458E0(int a1, int a2)
 {
-  { hkStringPtr::Construct(a1, a2); return 0; }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_15458e0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -122,32 +164,7 @@ int sub_15458E0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_1545910(uint32_t *a1)
 {
-  int v1;
-  hkStringPtr::Self *v2;
-  int result;
-
-  v1 = a1[1] - 1;
-  v2 = (hkStringPtr::Self *)(*a1 + 16 * v1 + 8);
-  if ( v1 >= 0 )
-  {
-    do
-    {
-      --v1;
-      hkStringPtr::Destroy(v2);
-      v2 = (hkStringPtr::Self *)((char *)v2 - 16);
-    }
-    while ( v1 != -1 );
-  }
-  result = a1[2];
-  a1[1] = 0;
-  if ( result >= 0 )
-    result = (*(int (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-               (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-               *a1,
-               16 * result);
-  *a1 = 0;
-  a1[2] = 0x80000000;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1545910)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -323,7 +340,7 @@ bool * sub_15462C0(bool *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_1546340(int a1)
 {
-  return AAsset_seek(*(uint32_t *)(a1 + 8), 0, 1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1546340)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -332,8 +349,7 @@ int sub_1546340(int a1)
 // ----------------------------------------------------------------------------
 unsigned int * sub_1546380(unsigned int *a1, int a2, int a3, int a4)
 {
-  *a1 = (unsigned int)AAsset_seek(*(uint32_t *)(a2 + 8), a3, a4) >> 31;
-  return a1;
+  return (unsigned int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1546380)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -342,16 +358,7 @@ unsigned int * sub_1546380(unsigned int *a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 int sub_15463D0(int a1, int a2, int a3)
 {
-  int v3;
-
-  v3 = 0;
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-  {
-    v3 = AAsset_read(*(uint32_t *)(a1 + 8), a2, a3);
-    if ( AAsset_seek(*(uint32_t *)(a1 + 8), -v3, 1) < 0 || v3 == 0 )
-      *(uint8_t *)(a1 + 12) = 1;
-  }
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_15463d0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -360,10 +367,7 @@ int sub_15463D0(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int sub_1546440(int a1, int a2, int a3)
 {
-  if ( *(uint32_t *)(a1 + 8) == 0 || AAsset_read(*(uint32_t *)(a1 + 8), a2, a3) > 0 )
-    return 0;
-  *(uint8_t *)(a1 + 12) = 1;
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1546440)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 
@@ -420,15 +424,7 @@ int (**sub_1546670(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 int sub_1546730(int a1)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 8;
-  if ( *(uint16_t *)(a1 + 6) != 0xFFFF )
-    v2 = *(uint16_t *)(a1 + 6);
-  return G4_VCALL<int>(v1, 12, a1, v2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1546730)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -437,15 +433,7 @@ int sub_1546730(int a1)
 // ----------------------------------------------------------------------------
 int sub_15468B0(int a1)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 8;
-  if ( *(uint16_t *)(a1 + 6) != 0xFFFF )
-    v2 = *(uint16_t *)(a1 + 6);
-  return G4_VCALL<int>(v1, 12, a1, v2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_15468b0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -454,21 +442,7 @@ int sub_15468B0(int a1)
 // ----------------------------------------------------------------------------
 int sub_15469C0(int a1)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2096928);
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-  {
-    AAsset_close(*(uint32_t *)(a1 + 8));
-    *(uint32_t *)(a1 + 8) = 0;
-  }
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 16;
-  if ( *(uint16_t *)(a1 + 6) != 0xFFFF )
-    v2 = *(uint16_t *)(a1 + 6);
-  return G4_VCALL<int>(v1, 12, a1, v2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_15469c0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -477,23 +451,7 @@ int sub_15469C0(int a1)
 // ----------------------------------------------------------------------------
 int sub_1546A40(int a1)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2096968);
-  if ( *(uint32_t *)(a1 + 20) != 0 )
-  {
-    AAssetDir_close(*(uint32_t *)(a1 + 20));
-    *(uint32_t *)(a1 + 20) = 0;
-  }
-  hkStringPtr::Destroy((hkStringPtr::Self *)(a1 + 16));
-  hkStringPtr::Destroy((hkStringPtr::Self *)(a1 + 12));
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 24;
-  if ( *(uint16_t *)(a1 + 6) != 0xFFFF )
-    v2 = *(uint16_t *)(a1 + 6);
-  return G4_VCALL<int>(v1, 12, a1, v2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1546a40)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -555,20 +513,7 @@ uint32_t * sub_1547070()
 // ----------------------------------------------------------------------------
 int sub_1547160()
 {
-  int result;
-
-  if ( dword_211A700 != 0 )
-  {
-    (**(void (***)(int))dword_211A700)(dword_211A700);
-    dword_211A700 = 0;
-  }
-  result = dword_211A710;
-  if ( dword_211A710 != 0 )
-  {
-    result = (**(int (***)(int))dword_211A710)(dword_211A710);
-    dword_211A710 = 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_1547160)();
 }
 
 // ----------------------------------------------------------------------------
@@ -783,37 +728,9 @@ uint32_t * sub_1575B00()
 // Function: sub_1578CB8  (binary VA: 0x1578cb8)
 // Original: sub_1578CB8
 // ----------------------------------------------------------------------------
-char sub_1578CB8(int a1)
+int sub_1578CB8(int a1)
 {
-  char result;
-
-  result = 11;
-  if ( a1 > 512 )
-  {
-    result = 12;
-    if ( a1 > 640 )
-    {
-      result = 13;
-      if ( a1 > 1024 )
-      {
-        result = 14;
-        if ( a1 > 2048 )
-        {
-          result = 15;
-          if ( a1 > 4096 )
-          {
-            result = 16;
-            if ( a1 > 0x2000 )
-            {
-              __builtin_debugtrap();
-              return -1;
-            }
-          }
-        }
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1578cb8)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -831,13 +748,7 @@ int sub_1579AC0(hkOstream::Self *a1, int a2, int a3, hkStackTracer::Self *a4, in
 // ----------------------------------------------------------------------------
 int sub_1579C30(hkString::Self *a1, int a2)
 {
-  int (*v2)(int, hkString::Self *, int);
-  int v3;
-  const char *v5;
-
-  v2 = *(int (**)(int, hkString::Self *, int))(*(uint32_t *)a2 + 24);
-  v3 = hkString::strLen(a1, v5);
-  return v2(a2, a1, v3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1579c30)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -957,18 +868,7 @@ void nullsub_608()
 // ----------------------------------------------------------------------------
 int sub_157C530(uint32_t *a1)
 {
-  int result;
-
-  result = a1[2];
-  a1[1] = 0;
-  if ( result >= 0 )
-    result = (*(int (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-               (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-               *a1,
-               4 * result);
-  *a1 = 0;
-  a1[2] = 0x80000000;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_157c530)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -977,18 +877,7 @@ int sub_157C530(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_157C590(uint32_t *a1)
 {
-  int result;
-
-  result = a1[2];
-  a1[1] = 0;
-  if ( result >= 0 )
-    result = (*(int (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-               (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-               *a1,
-               8 * result);
-  *a1 = 0;
-  a1[2] = 0x80000000;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_157c590)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -997,18 +886,7 @@ int sub_157C590(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_157C5F0(uint32_t *a1)
 {
-  int result;
-
-  result = a1[2];
-  a1[1] = 0;
-  if ( result >= 0 )
-    result = (*(int (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-               (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-               *a1,
-               8 * result);
-  *a1 = 0;
-  a1[2] = 0x80000000;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_157c5f0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -1017,18 +895,7 @@ int sub_157C5F0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_157C650(uint32_t *a1)
 {
-  int result;
-
-  result = a1[2];
-  a1[1] = 0;
-  if ( result >= 0 )
-    result = (*(int (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-               (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-               *a1,
-               8 * result);
-  *a1 = 0;
-  a1[2] = 0x80000000;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_157c650)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -1037,18 +904,7 @@ int sub_157C650(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_157C6B0(uint32_t *a1)
 {
-  int result;
-
-  result = a1[2];
-  a1[1] = 0;
-  if ( result >= 0 )
-    result = (*(int (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-               (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-               *a1,
-               4 * result);
-  *a1 = 0;
-  a1[2] = 0x80000000;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_157c6b0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -1057,18 +913,7 @@ int sub_157C6B0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_157C710(uint32_t *a1)
 {
-  int result;
-
-  result = a1[2];
-  a1[1] = 0;
-  if ( result >= 0 )
-    result = (*(int (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-               (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-               *a1,
-               8 * result);
-  *a1 = 0;
-  a1[2] = 0x80000000;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_157c710)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -1308,36 +1153,7 @@ uint32_t * sub_157D460()
 // ----------------------------------------------------------------------------
 int sub_157D6E0(int a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20586B8);
-  v1 = *(uint32_t *)(a1 + 28);
-  *(uint32_t *)(a1 + 24) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *(uint32_t *)(a1 + 20),
-      16 * v1);
-  v2 = *(uint32_t *)(a1 + 16);
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 28) = 0x80000000;
-  *(uint32_t *)(a1 + 12) = 0;
-  if ( v2 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *(uint32_t *)(a1 + 8),
-      16 * v2);
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 16) = 0x80000000;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v3 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v4 = 32;
-  if ( *(uint16_t *)(a1 + 6) != 0xFFFF )
-    v4 = *(uint16_t *)(a1 + 6);
-  return G4_VCALL<int>(v3, 12, a1, v4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_157d6e0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -1883,15 +1699,7 @@ uint32_t * sub_1587FD0()
 // ----------------------------------------------------------------------------
 hkBsdSocket::Self * sub_1588450()
 {
-  int address;
-  hkBsdSocket::Self *v1;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v1 = (hkBsdSocket::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                        *(uint32_t *)(*(uint32_t *)address + 44),
-                        36);
-  hkBsdSocket::Construct(v1, -1);
-  return v1;
+  return (hkBsdSocket::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)()>(&g4r_1588450)();
 }
 
 // ----------------------------------------------------------------------------
@@ -1933,39 +1741,7 @@ void sub_158A4C0()
 // ----------------------------------------------------------------------------
 void sub_1590040(hkClass::Self *a1, char *a2)
 {
-  hkString::Self *Name;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9[3];
-  typedef int _g4_t_v10[135];
-  enum : size_t {
-    _g4_s0 = 640u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v9)) > _g4_s1 ? (20u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v10)) > _g4_s2 ? (32u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 20u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 32u);
-
-  hkErrStream::Construct((hkErrStream::Self *)v9, (hkString::Self *)v10, 512);
-  Name = (hkString::Self *)hkClass::getName(a1);
-  v4 = hkOstream::opShl((int)(uintptr_t)(v9), (hkString::Self *)"Could not find the most derived class for virtual object ");
-  v5 = hkOstream::opShl(v4, Name);
-  v6 = hkOstream::opShl(v5, (hkString::Self *)" at ");
-  v7 = hkOstream::opShl(v6, a2);
-  hkOstream::opShl(v7, (hkString::Self *)". The object is replaced with HK_NULL.");
-  hkError::messageWarning(
-    (hkError::Self *)0x3476D70F,
-    (int)(uintptr_t)(v10),
-    "Reflection/Util/hkVariantDataUtil.cpp",
-    (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_284)->st_value + 3,
-    v8);
-  hkErrStream::Destroy((hkErrStream::Self *)v9);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_1590040)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2020,7 +1796,7 @@ void sub_1591900(hkcdPlanarCsgOperand::GeomSource::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_1591930(int a1, int a2)
 {
-  { hkcdPlanarCsgOperand::GeomSource::Construct(); return 0; }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1591930)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2107,16 +1883,7 @@ int sub_1591B50(int a1)
 // ----------------------------------------------------------------------------
 int sub_1591B80()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 3536u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
-
-  hkcdPlanarGeometryPolygonCollection::Construct((uint32_t *)&v1);
-  return v1;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_1591b80)();
 }
 
 // ----------------------------------------------------------------------------
@@ -2158,213 +1925,7 @@ int sub_1591BE0()
 // ----------------------------------------------------------------------------
 int sub_1593BC0(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-  int v7;
-  int v8;
-  void *v9;
-  hkLifoAllocator::Self **address;
-  int v11;
-  int v12;
-  hkLifoAllocator::Self *v13;
-  signed int v14;
-  int result;
-  hkLifoAllocator::Self **v16;
-  hkLifoAllocator::Self *v17;
-  char *v18;
-  int v19;
-  int v20;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef hkLifoAllocator::Self **_g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef signed int _g4_t_v28;
-  typedef char _g4_t_v29[4];
-  typedef void *_g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef signed int _g4_t_v32;
-  typedef void *_g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef uint32_t _g4_t_v36[2];
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef int *_g4_t_v44;
-  enum : size_t {
-    _g4_s0 = 3632u,
-    _g4_s1 = (4u + sizeof(_g4_t_v22)) > _g4_s0 ? (4u + sizeof(_g4_t_v22)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v23)) > _g4_s1 ? (12u + sizeof(_g4_t_v23)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v24)) > _g4_s2 ? (12u + sizeof(_g4_t_v24)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v25)) > _g4_s3 ? (16u + sizeof(_g4_t_v25)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v26)) > _g4_s4 ? (20u + sizeof(_g4_t_v26)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v27)) > _g4_s5 ? (20u + sizeof(_g4_t_v27)) : _g4_s5,
-    _g4_s7 = (20u + sizeof(_g4_t_v28)) > _g4_s6 ? (20u + sizeof(_g4_t_v28)) : _g4_s6,
-    _g4_s8 = (24u + sizeof(_g4_t_v29)) > _g4_s7 ? (24u + sizeof(_g4_t_v29)) : _g4_s7,
-    _g4_s9 = (28u + sizeof(_g4_t_v30)) > _g4_s8 ? (28u + sizeof(_g4_t_v30)) : _g4_s8,
-    _g4_s10 = (32u + sizeof(_g4_t_v31)) > _g4_s9 ? (32u + sizeof(_g4_t_v31)) : _g4_s9,
-    _g4_s11 = (36u + sizeof(_g4_t_v32)) > _g4_s10 ? (36u + sizeof(_g4_t_v32)) : _g4_s10,
-    _g4_s12 = (40u + sizeof(_g4_t_v33)) > _g4_s11 ? (40u + sizeof(_g4_t_v33)) : _g4_s11,
-    _g4_s13 = (44u + sizeof(_g4_t_v34)) > _g4_s12 ? (44u + sizeof(_g4_t_v34)) : _g4_s12,
-    _g4_s14 = (48u + sizeof(_g4_t_v35)) > _g4_s13 ? (48u + sizeof(_g4_t_v35)) : _g4_s13,
-    _g4_s15 = (60u + sizeof(_g4_t_v36)) > _g4_s14 ? (60u + sizeof(_g4_t_v36)) : _g4_s14,
-    _g4_s16 = (68u + sizeof(_g4_t_v37)) > _g4_s15 ? (68u + sizeof(_g4_t_v37)) : _g4_s15,
-    _g4_s17 = (72u + sizeof(_g4_t_v38)) > _g4_s16 ? (72u + sizeof(_g4_t_v38)) : _g4_s16,
-    _g4_s18 = (76u + sizeof(_g4_t_v39)) > _g4_s17 ? (76u + sizeof(_g4_t_v39)) : _g4_s17,
-    _g4_s19 = (3516u + sizeof(_g4_t_v40)) > _g4_s18 ? (3516u + sizeof(_g4_t_v40)) : _g4_s18,
-    _g4_s20 = (3520u + sizeof(_g4_t_v41)) > _g4_s19 ? (3520u + sizeof(_g4_t_v41)) : _g4_s19,
-    _g4_s21 = (3524u + sizeof(_g4_t_v42)) > _g4_s20 ? (3524u + sizeof(_g4_t_v42)) : _g4_s20,
-    _g4_s22 = (3528u + sizeof(_g4_t_v43)) > _g4_s21 ? (3528u + sizeof(_g4_t_v43)) : _g4_s21,
-    _g4_s23 = (3540u + sizeof(_g4_t_v44)) > _g4_s22 ? (3540u + sizeof(_g4_t_v44)) : _g4_s22
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s23];
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 4u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 12u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 12u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 16u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 20u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 20u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 20u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 24u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 28u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 32u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 36u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 40u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 44u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 48u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 60u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 68u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 72u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 76u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 3516u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 3520u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 3524u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 3528u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 3540u);
-
-  v44 = &a3;
-  v26 = a3;
-  v25 = a4;
-  v23 = a5;
-  v22 = a6;
-  v36[0] = ((uint32_t)(uintptr_t)&off_2097DB0);
-  v36[1] = -65535;
-  v37 = 0;
-  v38 = 0;
-  v39 = 0x80000000;
-  v40 = 0;
-  v41 = 0;
-  v42 = 0x80000000;
-  v43 = -1;
-  hkcdPlanarGeometryPrimitives::Collection_28_8c884a::clear((hkcdPlanarGeometryPrimitives::Collection<28> *)v36);
-  hkcdPlanarSolid::classifyPolygons(a1, a2, *(uint32_t *)(a1 + 20), v26, v25, v23, v22, v36);
-  v36[0] = ((uint32_t)(uintptr_t)&off_2097DB0);
-  v7 = v41;
-  v30 = nullptr;
-  v31 = 0;
-  v8 = (v41 + 31) >> 5;
-  v32 = 0x80000000;
-  v34 = v8;
-  if ( v8 == 0 )
-  {
-    v35 = v41;
-    v33 = nullptr;
-    v9 = nullptr;
-LABEL_3:
-    address = (hkLifoAllocator::Self **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-    goto LABEL_4;
-  }
-  v16 = (hkLifoAllocator::Self **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-  v17 = *v16;
-  v24 = v16;
-  v28 = (4 * v8 + 127) & 0xFFFFFF80;
-  v18 = *((char **)*v16 + 3);
-  if ( v28 <= (int32_t)(*((uint32_t *)v17 + 2)) && (unsigned int)(uintptr_t)(&v18[v28]) <= *((uint32_t *)v17 + 4) )
-    *((uint32_t *)v17 + 3) = (uint32_t)(uintptr_t)(&v18[v28]);
-  else
-    v18 = (char *)hkLifoAllocator::allocateFromNewSlab(v17, v28);
-  v30 = v18;
-  v33 = v18;
-  v32 = v8 | 0x80000000;
-  v19 = v8 & 0x3FFFFFFF;
-  v35 = v7;
-  if ( v8 <= (v8 & 0x3FFFFFFF) )
-  {
-    v9 = v18;
-    goto LABEL_3;
-  }
-  v20 = 2 * v19;
-  if ( 2 * v19 < v8 )
-    v20 = v8;
-  hkArrayUtil::reserve(
-    (hkArrayUtil::Self *)v29,
-    (hkMemoryAllocator::Self *)&hkContainerHeapAllocator::s_alloc,
-    (int *)&v30,
-    v20,
-    4);
-  v9 = v30;
-  address = v24;
-LABEL_4:
-  v31 = v8;
-  if ( v8 > 0 )
-  {
-    v27 = (int)(uintptr_t)(address);
-    memset(v9, 0, 4 * v8);
-    v9 = v30;
-    address = (hkLifoAllocator::Self **)v27;
-  }
-  v11 = v43;
-  if ( v43 != -1 )
-  {
-    while ( 1 )
-    {
-      *((uint32_t *)v9 + (v11 >> 5)) |= 1 << ((v11) & 31);
-      v43 = *(uint32_t *)(v40 + 8 * v43);
-      v11 = v43;
-      if ( v43 == -1 )
-        break;
-      v9 = v30;
-    }
-    v9 = v30;
-  }
-  v12 = 0;
-  v13 = *address;
-  v41 = 0;
-  if ( v33 != v9 )
-    v12 = v31;
-  v31 = v12;
-  v14 = (4 * v34 + 127) & 0xFFFFFF80;
-  if ( v14 > (int32_t)(*((uint32_t *)v13 + 2)) || *((void **)v13 + 3) != (char *)v33 + v14 || v33 == *((void **)v13 + 5) )
-    hkLifoAllocator::slowBlockFree(v13, (char *)v33, (4 * v34 + 127) & 0xFFFFFF80);
-  else
-    *((uint32_t *)v13 + 3) = (uint32_t)(uintptr_t)(v33);
-  v31 = 0;
-  if ( v32 >= 0 )
-    (*(void (**)(uint32_t *, void *, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      v30,
-      4 * v32);
-  v41 = 0;
-  if ( v42 >= 0 )
-    (*(void (**)(uint32_t *, int, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      v40,
-      8 * v42);
-  v40 = 0;
-  v42 = 0x80000000;
-  v36[0] = ((uint32_t)(uintptr_t)&off_2097D90);
-  result = v39;
-  v38 = 0;
-  if ( v39 >= 0 )
-    return (*(int (**)(uint32_t *, int, int))(hkContainerHeapAllocator::s_alloc + 20))(
-             (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-             v37,
-             4 * v39);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1593bc0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 
@@ -3377,15 +2938,7 @@ uint32_t * sub_159A400()
 // ----------------------------------------------------------------------------
 int sub_159A700(int a1)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 12;
-  if ( *(uint16_t *)(a1 + 6) != 0xFFFF )
-    v2 = *(uint16_t *)(a1 + 6);
-  return G4_VCALL<int>(v1, 12, a1, v2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_159a700)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -3394,17 +2947,7 @@ int sub_159A700(int a1)
 // ----------------------------------------------------------------------------
 unsigned int sub_159A7D0(uint32_t *a1, uint32_t *a2)
 {
-  int v2;
-  char v3; // di
-  char v4;
-
-  v2 = a2[2];
-  v3 = 4 * ((int32_t)a1[2] < v2) + 8;
-  v4 = 4 * ((int32_t)a1[2] < v2);
-  if ( (int32_t)a1[3] < (int32_t)a2[3] )
-    v4 = v3;
-  return (0xFAF8FAF0 >> ((((4 * (v4 | (*a1 < *a2) | (2 * (a1[1] < a2[1])))) & 0x1C | (*a1 == *a2) | (2 * (a1[1] == a2[1])))) & 31))
-       & 1;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_159a7d0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3413,17 +2956,7 @@ unsigned int sub_159A7D0(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 unsigned int sub_159A9D0(uint32_t *a1, uint32_t *a2)
 {
-  int v2;
-  char v3; // di
-  char v4;
-
-  v2 = a2[2];
-  v3 = 4 * ((int32_t)a1[2] < v2) + 8;
-  v4 = 4 * ((int32_t)a1[2] < v2);
-  if ( (int32_t)a1[3] < (int32_t)a2[3] )
-    v4 = v3;
-  return (0xFAF8FAF0 >> ((((4 * (v4 | (*a1 < *a2) | (2 * (a1[1] < a2[1])))) & 0x1C | (*a1 == *a2) | (2 * (a1[1] == a2[1])))) & 31))
-       & 1;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_159a9d0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3432,17 +2965,7 @@ unsigned int sub_159A9D0(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 unsigned int sub_159AA70(uint32_t *a1, uint32_t *a2)
 {
-  int v2;
-  char v3; // di
-  char v4;
-
-  v2 = a2[2];
-  v3 = 4 * ((int32_t)a1[2] < v2) + 8;
-  v4 = 4 * ((int32_t)a1[2] < v2);
-  if ( (int32_t)a1[3] < (int32_t)a2[3] )
-    v4 = v3;
-  return (0xFAF8FAF0 >> ((((4 * (v4 | (*a1 < *a2) | (2 * (a1[1] < a2[1])))) & 0x1C | (*a1 == *a2) | (2 * (a1[1] == a2[1])))) & 31))
-       & 1;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_159aa70)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3451,17 +2974,7 @@ unsigned int sub_159AA70(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 unsigned int sub_159AB10(uint32_t *a1, uint32_t *a2)
 {
-  int v2;
-  char v3; // di
-  char v4;
-
-  v2 = a2[2];
-  v3 = 4 * ((int32_t)a1[2] < v2) + 8;
-  v4 = 4 * ((int32_t)a1[2] < v2);
-  if ( (int32_t)a1[3] < (int32_t)a2[3] )
-    v4 = v3;
-  return (0xFAF8FAF0 >> ((((4 * (v4 | (*a1 < *a2) | (2 * (a1[1] < a2[1])))) & 0x1C | (*a1 == *a2) | (2 * (a1[1] == a2[1])))) & 31))
-       & 1;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_159ab10)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3801,157 +3314,7 @@ LABEL_10:
 // ----------------------------------------------------------------------------
 hkcdVertexGeometryImpl::VertexLinePair::Self * sub_15A25A0(hkAlgorithm::Self *a1, int a2)
 {
-  hkAlgorithm::Self *v2;
-  hkcdVertexGeometryImpl::VertexLinePair::Self *v3;
-  unsigned int v4;
-  int *v5;
-  int v6;
-  hkcdVertexGeometryImpl::VertexLinePair::Self *i;
-  int *v8;
-  unsigned int v9;
-  int v10;
-  hkcdVertexGeometryImpl::VertexLinePair::Self *result;
-  hkcdVertexGeometryImpl::VertexLinePair::Self *v12;
-  hkcdVertexGeometryImpl::VertexLinePair::Self *j;
-  unsigned int v14;
-  int *v15;
-  int v16;
-  uint32_t *v17;
-  int *v18;
-  unsigned int v19;
-  int v20;
-  hkcdVertexGeometryImpl::VertexLinePair::Self *v21;
-  int v22;
-  uint32_t *v23;
-  hkcdVertexGeometryImpl::VertexLinePair::Self *v24;
-  int v25;
-  uint32_t *k;
-  int v28;
-  int v29;
-  int v30;
-  hkcdVertexGeometryImpl::VertexLinePair::Self *v31;
-  hkcdVertexGeometryImpl::VertexLinePair::Self *v32;
-  int v33;
-  hkcdVertexGeometryImpl::VertexLinePair::Self *v35;
-
-  v2 = a1;
-  v32 = nullptr;
-  v3 = nullptr;
-  while ( 1 )
-  {
-    v4 = *((uint32_t *)v2 + 2 * (((int)(uintptr_t)(v3) + a2) >> 1) + 1);
-    v35 = (hkcdVertexGeometryImpl::VertexLinePair::Self *)((char *)v3 + 1);
-    v21 = (hkcdVertexGeometryImpl::VertexLinePair::Self *)((char *)v3 + 1);
-    v5 = (int *)((char *)v2 + 8 * (uint32_t)(uintptr_t)(v3));
-    v28 = -8 * (uint32_t)(uintptr_t)(v3) - (uint32_t)(uintptr_t)(v2);
-    v23 = (uint32_t *)(v5 + 1);
-    v6 = a2;
-    for ( i = v35; ; i = v21 )
-    {
-      v31 = (hkcdVertexGeometryImpl::VertexLinePair::Self *)((char *)i - 1);
-      if ( v4 <= *(uint32_t *)((char *)v23 + (uint32_t)(uintptr_t)(v5) + v28) )
-      {
-        v8 = (int *)((char *)a1 + 8 * v6);
-        v9 = v8[1];
-        if ( v4 < v9 )
-        {
-          v10 = (int)(uintptr_t)(a1) + 8 * v6 - 8;
-          do
-          {
-            v8 = (int *)v10;
-            v10 -= 8;
-            v9 = *(uint32_t *)(v10 + 12);
-            --v6;
-          }
-          while ( v4 < v9 );
-        }
-        if ( v6 < (int)(uintptr_t)(v31) )
-          break;
-        if ( (hkcdVertexGeometryImpl::VertexLinePair::Self *)v6 != v31 )
-        {
-          v29 = *v8;
-          *v8 = *v5;
-          v8[1] = v5[1];
-          *v5 = v29;
-          *(uint32_t *)((char *)v23 + (uint32_t)(uintptr_t)(v5) + v28) = v9;
-        }
-        --v6;
-        v31 = v21;
-        if ( v6 < (int)(uintptr_t)(v21) )
-          break;
-      }
-      v21 = (hkcdVertexGeometryImpl::VertexLinePair::Self *)((char *)v21 + 1);
-      v5 += 2;
-    }
-    v33 = v6;
-    if ( (int)(uintptr_t)(v32) < v6 )
-    {
-      v12 = v35;
-      for ( j = v32; ; j = v24 )
-      {
-        v22 = (int)(uintptr_t)(v12);
-        v14 = *((uint32_t *)a1 + 2 * (((int)(uintptr_t)(j) + v33) >> 1) + 1);
-        v15 = (int *)((char *)a1 + 8 * (uint32_t)(uintptr_t)(j));
-        v16 = v33;
-        v30 = -8 * (uint32_t)(uintptr_t)(j) - (uint32_t)(uintptr_t)(a1);
-        v17 = (uint32_t *)(v15 + 1);
-        for ( k = (uint32_t *)(v15 + 1); ; v17 = k )
-        {
-          v24 = (hkcdVertexGeometryImpl::VertexLinePair::Self *)(v22 - 1);
-          if ( v14 <= *(uint32_t *)((char *)v17 + (uint32_t)(uintptr_t)(v15) + v30) )
-          {
-            v18 = (int *)((char *)a1 + 8 * v16);
-            v19 = v18[1];
-            if ( v19 > v14 )
-            {
-              v20 = (int)(uintptr_t)(a1) + 8 * v16 - 8;
-              do
-              {
-                v18 = (int *)v20;
-                v20 -= 8;
-                v19 = *(uint32_t *)(v20 + 12);
-                --v16;
-              }
-              while ( v14 < v19 );
-            }
-            if ( v16 < (int)(uintptr_t)(v24) )
-              break;
-            if ( (hkcdVertexGeometryImpl::VertexLinePair::Self *)v16 != v24 )
-            {
-              v25 = *v18;
-              *v18 = *v15;
-              v18[1] = v15[1];
-              *v15 = v25;
-              *(uint32_t *)((char *)k + (uint32_t)(uintptr_t)(v15) + v30) = v19;
-            }
-            --v16;
-            v24 = (hkcdVertexGeometryImpl::VertexLinePair::Self *)v22;
-            if ( v16 < v22 )
-              break;
-          }
-          ++v22;
-          v15 += 2;
-        }
-        if ( (int)(uintptr_t)(v32) < v16 )
-          hkAlgorithm::quickSortRecursive_b1f75a(
-            a1,
-            v32,
-            v16,
-            (int (*)(int *, char *))hkcdVertexGeometryImpl::VertexLinePair::less);
-        if ( v33 <= (int)(uintptr_t)(v24) )
-          break;
-        v32 = v24;
-        v12 = (hkcdVertexGeometryImpl::VertexLinePair::Self *)((char *)v24 + 1);
-      }
-    }
-    result = v31;
-    if ( a2 <= (int)(uintptr_t)(v31) )
-      break;
-    v32 = v31;
-    v3 = v31;
-    v2 = a1;
-  }
-  return result;
+  return (hkcdVertexGeometryImpl::VertexLinePair::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_15a25a0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3960,447 +3323,7 @@ hkcdVertexGeometryImpl::VertexLinePair::Self * sub_15A25A0(hkAlgorithm::Self *a1
 // ----------------------------------------------------------------------------
 int hkAlgorithm::quickSortRecursive_hkcdVertexGeometryImpl_V_c9cd38(int a1, int a2, int a3, int a4)
 {
-  int result;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  uint32_t *v9;
-  int v10;
-  int v11;
-  int v12;
-  uint64_t v13; // rax
-  uint64_t v14; // rt0
-  int v15;
-  int64_t v16; // kr0C_8
-  unsigned int v17;
-  double v18; // xmm1_8
-  double v19; // xmm0_8^8
-  double v20; // xmm1_8^8
-  uint64_t v21; // rax
-  uint64_t v22; // rt0
-  int v23;
-  int64_t v24; // kr20_8
-  unsigned int v25;
-  double v26; // xmm1_8
-  double v27; // xmm0_8^8
-  double v28; // xmm1_8^8
-  int v29;
-  int v30;
-  int64_t v31; // rax
-  double v32; // xmm1_8
-  double v33; // xmm0_8^8
-  double v34; // xmm1_8^8
-  int64_t v35; // rax
-  int64_t v36; // kr3C_8
-  uint64_t v37; // rt0
-  double v38; // xmm1_8
-  double v39; // xmm0_8^8
-  double v40; // xmm1_8^8
-  typedef const hkcdPlanarGeometryPrimitives::Plane::Self *_g4_t_v41;
-  typedef uint64_t _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef uint64_t _g4_t_v44;
-  typedef uint64_t _g4_t_v45;
-  typedef int *_g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef int _g4_t_v48;
-  typedef int _g4_t_v49;
-  typedef uint64_t _g4_t_v50;
-  typedef uint64_t _g4_t_v51;
-  typedef uint64_t _g4_t_v52;
-  typedef int *_g4_t_v53;
-  typedef int _g4_t_v54;
-  typedef int _g4_t_v55;
-  typedef int _g4_t_v56;
-  typedef unsigned int _g4_t_v57;
-  typedef int _g4_t_v58;
-  typedef unsigned int _g4_t_v59;
-  typedef int _g4_t_v60;
-  typedef int16_t _g4_t_v61;
-  typedef int _g4_t_v62;
-  typedef int16_t _g4_t_v63;
-  typedef int64_t _g4_t_v64;
-  typedef uint64_t _g4_t_v65;
-  typedef uint32_t *_g4_t_i;
-  typedef __m128i _g4_t_v67;
-  typedef int _g4_t_v68;
-  typedef int _g4_t_v69;
-  typedef int _g4_t_v70;
-  typedef int _g4_t_v71;
-  typedef double _g4_t_v72;
-  typedef double _g4_t_v73;
-  typedef double _g4_t_v74;
-  typedef double _g4_t_v75;
-  typedef __m128i _g4_t_v76;
-  typedef int _g4_t_v77;
-  typedef int _g4_t_v78;
-  typedef int _g4_t_v79;
-  typedef int _g4_t_v80;
-  typedef double _g4_t_v81;
-  typedef double _g4_t_v82;
-  typedef double _g4_t_v83;
-  typedef double _g4_t_v84;
-  enum : size_t {
-    _g4_s0 = 464u,
-    _g4_s1 = (0u + sizeof(_g4_t_v41)) > _g4_s0 ? (0u + sizeof(_g4_t_v41)) : _g4_s0,
-    _g4_s2 = (56u + sizeof(_g4_t_v42)) > _g4_s1 ? (56u + sizeof(_g4_t_v42)) : _g4_s1,
-    _g4_s3 = (76u + sizeof(_g4_t_v43)) > _g4_s2 ? (76u + sizeof(_g4_t_v43)) : _g4_s2,
-    _g4_s4 = (80u + sizeof(_g4_t_v44)) > _g4_s3 ? (80u + sizeof(_g4_t_v44)) : _g4_s3,
-    _g4_s5 = (88u + sizeof(_g4_t_v45)) > _g4_s4 ? (88u + sizeof(_g4_t_v45)) : _g4_s4,
-    _g4_s6 = (96u + sizeof(_g4_t_v46)) > _g4_s5 ? (96u + sizeof(_g4_t_v46)) : _g4_s5,
-    _g4_s7 = (100u + sizeof(_g4_t_v47)) > _g4_s6 ? (100u + sizeof(_g4_t_v47)) : _g4_s6,
-    _g4_s8 = (104u + sizeof(_g4_t_v48)) > _g4_s7 ? (104u + sizeof(_g4_t_v48)) : _g4_s7,
-    _g4_s9 = (108u + sizeof(_g4_t_v49)) > _g4_s8 ? (108u + sizeof(_g4_t_v49)) : _g4_s8,
-    _g4_s10 = (112u + sizeof(_g4_t_v50)) > _g4_s9 ? (112u + sizeof(_g4_t_v50)) : _g4_s9,
-    _g4_s11 = (144u + sizeof(_g4_t_v51)) > _g4_s10 ? (144u + sizeof(_g4_t_v51)) : _g4_s10,
-    _g4_s12 = (144u + sizeof(_g4_t_v52)) > _g4_s11 ? (144u + sizeof(_g4_t_v52)) : _g4_s11,
-    _g4_s13 = (176u + sizeof(_g4_t_v53)) > _g4_s12 ? (176u + sizeof(_g4_t_v53)) : _g4_s12,
-    _g4_s14 = (188u + sizeof(_g4_t_v54)) > _g4_s13 ? (188u + sizeof(_g4_t_v54)) : _g4_s13,
-    _g4_s15 = (192u + sizeof(_g4_t_v55)) > _g4_s14 ? (192u + sizeof(_g4_t_v55)) : _g4_s14,
-    _g4_s16 = (196u + sizeof(_g4_t_v56)) > _g4_s15 ? (196u + sizeof(_g4_t_v56)) : _g4_s15,
-    _g4_s17 = (204u + sizeof(_g4_t_v57)) > _g4_s16 ? (204u + sizeof(_g4_t_v57)) : _g4_s16,
-    _g4_s18 = (208u + sizeof(_g4_t_v58)) > _g4_s17 ? (208u + sizeof(_g4_t_v58)) : _g4_s17,
-    _g4_s19 = (220u + sizeof(_g4_t_v59)) > _g4_s18 ? (220u + sizeof(_g4_t_v59)) : _g4_s18,
-    _g4_s20 = (224u + sizeof(_g4_t_v60)) > _g4_s19 ? (224u + sizeof(_g4_t_v60)) : _g4_s19,
-    _g4_s21 = (232u + sizeof(_g4_t_v61)) > _g4_s20 ? (232u + sizeof(_g4_t_v61)) : _g4_s20,
-    _g4_s22 = (240u + sizeof(_g4_t_v62)) > _g4_s21 ? (240u + sizeof(_g4_t_v62)) : _g4_s21,
-    _g4_s23 = (240u + sizeof(_g4_t_v63)) > _g4_s22 ? (240u + sizeof(_g4_t_v63)) : _g4_s22,
-    _g4_s24 = (240u + sizeof(_g4_t_v64)) > _g4_s23 ? (240u + sizeof(_g4_t_v64)) : _g4_s23,
-    _g4_s25 = (240u + sizeof(_g4_t_v65)) > _g4_s24 ? (240u + sizeof(_g4_t_v65)) : _g4_s24,
-    _g4_s26 = (248u + sizeof(_g4_t_i)) > _g4_s25 ? (248u + sizeof(_g4_t_i)) : _g4_s25,
-    _g4_s27 = (256u + sizeof(_g4_t_v67)) > _g4_s26 ? (256u + sizeof(_g4_t_v67)) : _g4_s26,
-    _g4_s28 = (272u + sizeof(_g4_t_v68)) > _g4_s27 ? (272u + sizeof(_g4_t_v68)) : _g4_s27,
-    _g4_s29 = (276u + sizeof(_g4_t_v69)) > _g4_s28 ? (276u + sizeof(_g4_t_v69)) : _g4_s28,
-    _g4_s30 = (280u + sizeof(_g4_t_v70)) > _g4_s29 ? (280u + sizeof(_g4_t_v70)) : _g4_s29,
-    _g4_s31 = (284u + sizeof(_g4_t_v71)) > _g4_s30 ? (284u + sizeof(_g4_t_v71)) : _g4_s30,
-    _g4_s32 = (288u + sizeof(_g4_t_v72)) > _g4_s31 ? (288u + sizeof(_g4_t_v72)) : _g4_s31,
-    _g4_s33 = (296u + sizeof(_g4_t_v73)) > _g4_s32 ? (296u + sizeof(_g4_t_v73)) : _g4_s32,
-    _g4_s34 = (304u + sizeof(_g4_t_v74)) > _g4_s33 ? (304u + sizeof(_g4_t_v74)) : _g4_s33,
-    _g4_s35 = (312u + sizeof(_g4_t_v75)) > _g4_s34 ? (312u + sizeof(_g4_t_v75)) : _g4_s34,
-    _g4_s36 = (320u + sizeof(_g4_t_v76)) > _g4_s35 ? (320u + sizeof(_g4_t_v76)) : _g4_s35,
-    _g4_s37 = (336u + sizeof(_g4_t_v77)) > _g4_s36 ? (336u + sizeof(_g4_t_v77)) : _g4_s36,
-    _g4_s38 = (340u + sizeof(_g4_t_v78)) > _g4_s37 ? (340u + sizeof(_g4_t_v78)) : _g4_s37,
-    _g4_s39 = (344u + sizeof(_g4_t_v79)) > _g4_s38 ? (344u + sizeof(_g4_t_v79)) : _g4_s38,
-    _g4_s40 = (348u + sizeof(_g4_t_v80)) > _g4_s39 ? (348u + sizeof(_g4_t_v80)) : _g4_s39,
-    _g4_s41 = (352u + sizeof(_g4_t_v81)) > _g4_s40 ? (352u + sizeof(_g4_t_v81)) : _g4_s40,
-    _g4_s42 = (360u + sizeof(_g4_t_v82)) > _g4_s41 ? (360u + sizeof(_g4_t_v82)) : _g4_s41,
-    _g4_s43 = (368u + sizeof(_g4_t_v83)) > _g4_s42 ? (368u + sizeof(_g4_t_v83)) : _g4_s42,
-    _g4_s44 = (376u + sizeof(_g4_t_v84)) > _g4_s43 ? (376u + sizeof(_g4_t_v84)) : _g4_s43
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s44];
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 0u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 56u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 76u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 80u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 88u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 96u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 100u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 104u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 108u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 112u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 144u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 144u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 176u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 188u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 192u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 196u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 204u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 208u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 220u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 224u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 232u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 240u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 240u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 240u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 240u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 248u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 256u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 272u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 276u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 280u);
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 284u);
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 288u);
-  _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 296u);
-  _g4_t_v74 &v74 = *reinterpret_cast<_g4_t_v74 *>(_g4_sf + 304u);
-  _g4_t_v75 &v75 = *reinterpret_cast<_g4_t_v75 *>(_g4_sf + 312u);
-  _g4_t_v76 &v76 = *reinterpret_cast<_g4_t_v76 *>(_g4_sf + 320u);
-  _g4_t_v77 &v77 = *reinterpret_cast<_g4_t_v77 *>(_g4_sf + 336u);
-  _g4_t_v78 &v78 = *reinterpret_cast<_g4_t_v78 *>(_g4_sf + 340u);
-  _g4_t_v79 &v79 = *reinterpret_cast<_g4_t_v79 *>(_g4_sf + 344u);
-  _g4_t_v80 &v80 = *reinterpret_cast<_g4_t_v80 *>(_g4_sf + 348u);
-  _g4_t_v81 &v81 = *reinterpret_cast<_g4_t_v81 *>(_g4_sf + 352u);
-  _g4_t_v82 &v82 = *reinterpret_cast<_g4_t_v82 *>(_g4_sf + 360u);
-  _g4_t_v83 &v83 = *reinterpret_cast<_g4_t_v83 *>(_g4_sf + 368u);
-  _g4_t_v84 &v84 = *reinterpret_cast<_g4_t_v84 *>(_g4_sf + 376u);
-
-  for ( result = a2; ; a2 = result )
-  {
-    v5 = *(uint32_t *)(a1 + 8 * ((a3 + result) >> 1));
-    v55 = v5 & 0x10000000;
-    v54 = v5 << 6;
-    v46 = (int *)(a1 + 8 * a2);
-    v47 = a2 + 1;
-    v56 = a3;
-    while ( 1 )
-    {
-      v43 = v47 - 1;
-      v6 = *(uint32_t *)(a4 + 8);
-      v7 = *(uint32_t *)(v6 + 32) + (*v46 << 6);
-      if ( (*v46 & 0x10000000) != 0 )
-      {
-        v65 = *(uint64_t *)(v7 + 16);
-        LODWORD(v45) = *(uint64_t *)(v7 + 24) >> 11;
-        HIDWORD(v45) = ((uint32_t)v65 << 21) | (*(uint32_t *)(v7 + 28) >> 11);
-        LODWORD(v35) = ~(((uint32_t)v45 << 11) | *(uint32_t *)(v7 + 24) & 0x7FF);
-        HIDWORD(v35) = ~(unsigned int)(v45 >> 21);
-        v67 = _mm_slli_epi64(
-                _mm_sub_epi64(
-                  g4_m128_from<__m128i>(0LL),
-                  _mm_or_si128(
-                    _mm_sub_epi64(
-                      g4_m128_from<__m128i>(0LL),
-                      _mm_srli_epi64(_mm_and_si128(G4_BITCAST<__m128i>(xmmword_1C7CC60), *(__m128i *)v7), 0xDu)),
-                    _mm_srli_epi64(*(__m128i *)v7, 0xEu))),
-                0xEu);
-        v36 = (v65 >> 14) | -(int64_t)((int64_t)((v65 & 0x8000000000000000LL) >> 13));
-        v69 = (uint64_t)(-16384 * v36) >> 32;
-        HIDWORD(v37) = ((unsigned int)((uint64_t)(v35 + 1) >> 32) >> 11)
-                     | (((v35 == -1) + ~(unsigned int)((uint64_t)SHIDWORD(v45) >> 21)) << 21);
-        LODWORD(v37) = (uint64_t)(v35 + 1) >> 11;
-        v68 = (-16384 * v36) | (HIDWORD(v37) >> 21);
-        v71 = v37 >> 21;
-        v70 = ((uint32_t)v37 << 11) | ((uint16_t)v35 + 1) & 0x7FF;
-        v38 = *(double *)(v7 + 32);
-        v39 = *(double *)(v7 + 56);
-        v40 = *(double *)(v7 + 40);
-        v74 = -*(double *)(v7 + 48);
-        v75 = -v39;
-        v72 = -v38;
-        v73 = -v40;
-      }
-      else
-      {
-        v67 = *(__m128i *)v7;
-        v68 = *(uint32_t *)(v7 + 16);
-        v69 = *(uint32_t *)(v7 + 20);
-        v70 = *(uint32_t *)(v7 + 24);
-        v71 = *(uint32_t *)(v7 + 28);
-        v72 = *(double *)(v7 + 32);
-        v73 = *(double *)(v7 + 40);
-        v74 = *(double *)(v7 + 48);
-        v75 = *(double *)(v7 + 56);
-      }
-      v8 = *(uint32_t *)(v6 + 32) + v54;
-      if ( v55 != 0 )
-      {
-        v52 = *(uint64_t *)(v8 + 16);
-        LODWORD(v44) = *(uint64_t *)(v8 + 24) >> 11;
-        HIDWORD(v44) = ((uint32_t)v52 << 21) | (*(uint32_t *)(v8 + 28) >> 11);
-        LODWORD(v31) = ~(((uint32_t)v44 << 11) | *(uint32_t *)(v8 + 24) & 0x7FF);
-        HIDWORD(v31) = ~(unsigned int)(v44 >> 21);
-        v64 = v31 + 1;
-        LODWORD(v42) = (uint64_t)(v31 + 1) >> 11;
-        HIDWORD(v42) = (HIDWORD(v64) >> 11)
-                     | (((v64 == 0) + ~(unsigned int)((uint64_t)SHIDWORD(v44) >> 21)) << 21);
-        LODWORD(v31) = (v52 & 0x8000000000000000LL) >> 13;
-        HIDWORD(v31) = (HIDWORD(v52) & 0x80000000) >> 13;
-        v76 = _mm_slli_epi64(
-                _mm_sub_epi64(
-                  g4_m128_from<__m128i>(0LL),
-                  _mm_or_si128(
-                    _mm_sub_epi64(
-                      g4_m128_from<__m128i>(0LL),
-                      _mm_srli_epi64(_mm_and_si128(G4_BITCAST<__m128i>(xmmword_1C7CC60), *(__m128i *)v8), 0xDu)),
-                    _mm_srli_epi64(*(__m128i *)v8, 0xEu))),
-                0xEu);
-        v78 = (-16384LL * ((v52 >> 14) | -v31)) >> 32;
-        v77 = (-16384 * ((v52 >> 14) | -(int)v31)) | (HIDWORD(v42) >> 21);
-        v80 = v42 >> 21;
-        v79 = ((uint32_t)v42 << 11) | v64 & 0x7FF;
-        v32 = *(double *)(v8 + 32);
-        v33 = *(double *)(v8 + 56);
-        v34 = *(double *)(v8 + 40);
-        v83 = -*(double *)(v8 + 48);
-        v84 = -v33;
-        v81 = -v32;
-        v82 = -v34;
-      }
-      else
-      {
-        v76 = *(__m128i *)v8;
-        v77 = *(uint32_t *)(v8 + 16);
-        v78 = *(uint32_t *)(v8 + 20);
-        v79 = *(uint32_t *)(v8 + 24);
-        v80 = *(uint32_t *)(v8 + 28);
-        v81 = *(double *)(v8 + 32);
-        v82 = *(double *)(v8 + 40);
-        v83 = *(double *)(v8 + 48);
-        v84 = *(double *)(v8 + 56);
-      }
-      if ( (hkcdPlanarGeometryPredicates::orientation(
-              *(hkcdPlanarGeometryPredicates::Self **)a4,
-              *(const hkcdPlanarGeometryPrimitives::Plane::Self **)(a4 + 4),
-              (const hkcdPlanarGeometryPrimitives::Plane::Self *)&v67,
-              (const hkcdPlanarGeometryPrimitives::Plane::Self *)&v76,
-              v41)
-          & 0xF) != 2 )
-      {
-        v9 = (uint32_t *)(a1 + 8 * v56);
-        v10 = a4;
-        for ( i = v9; ; v9 = i )
-        {
-          v53 = (int *)(v9);
-          v62 = *(uint32_t *)(v10 + 8);
-          v12 = *(uint32_t *)(v62 + 32) + v54;
-          if ( v55 != 0 )
-          {
-            v48 = v10;
-            v13 = *(uint64_t *)(v12 + 24);
-            v50 = *(uint64_t *)(v12 + 16);
-            v60 = v13 >> 11;
-            HIDWORD(v14) = ((uint32_t)v50 << 21) | (HIDWORD(v13) >> 11);
-            LODWORD(v14) = v60;
-            v15 = *(uint32_t *)(v12 + 24);
-            v61 = -(((uint16_t)v60 << 11) | v15 & 0x7FF);
-            v67 = _mm_slli_epi64(
-                    _mm_sub_epi64(
-                      g4_m128_from<__m128i>(0LL),
-                      _mm_or_si128(
-                        _mm_sub_epi64(
-                          g4_m128_from<__m128i>(0LL),
-                          _mm_srli_epi64(_mm_and_si128(G4_BITCAST<__m128i>(xmmword_1C7CC60), *(__m128i *)v12), 0xDu)),
-                        _mm_srli_epi64(*(__m128i *)v12, 0xEu))),
-                    0xEu);
-            v16 = -(int64_t)((int64_t)((v50 & 0x8000000000000000LL) >> 13)) | (v50 >> 14);
-            v59 = ((unsigned int)((__PAIR64__(~(unsigned int)(v14 >> 21), ~((v60 << 11) | v15 & 0x7FFu)) + 1) >> 32) >> 11)
-                | (((__PAIR64__(~(unsigned int)(v14 >> 21), ~((v60 << 11) | v15 & 0x7FFu)) == -1)
-                  + ~(unsigned int)((uint64_t)SHIDWORD(v14) >> 21)) << 21);
-            v69 = (uint64_t)(-16384 * v16) >> 32;
-            v68 = (-16384 * v16) | (v59 >> 21);
-            v17 = (__PAIR64__(~(unsigned int)(v14 >> 21), ~((v60 << 11) | v15 & 0x7FFu)) + 1) >> 11;
-            v71 = __PAIR64__(v59, v17) >> 21;
-            v10 = v48;
-            v70 = (v17 << 11) | v61 & 0x7FF;
-            v18 = *(double *)(v12 + 32);
-            v19 = *(double *)(v12 + 56);
-            v20 = *(double *)(v12 + 40);
-            v74 = -*(double *)(v12 + 48);
-            v75 = -v19;
-            v72 = -v18;
-            v73 = -v20;
-          }
-          else
-          {
-            v67 = *(__m128i *)v12;
-            v68 = *(uint32_t *)(v12 + 16);
-            v69 = *(uint32_t *)(v12 + 20);
-            v70 = *(uint32_t *)(v12 + 24);
-            v71 = *(uint32_t *)(v12 + 28);
-            v72 = *(double *)(v12 + 32);
-            v73 = *(double *)(v12 + 40);
-            v74 = *(double *)(v12 + 48);
-            v75 = *(double *)(v12 + 56);
-          }
-          v11 = *(uint32_t *)(v62 + 32) + (*i << 6);
-          if ( (*i & 0x10000000) != 0 )
-          {
-            v49 = v10;
-            v21 = *(uint64_t *)(v11 + 24);
-            v51 = *(uint64_t *)(v11 + 16);
-            v58 = v21 >> 11;
-            HIDWORD(v22) = ((uint32_t)v51 << 21) | (HIDWORD(v21) >> 11);
-            LODWORD(v22) = v58;
-            v23 = *(uint32_t *)(v11 + 24);
-            v63 = -(((uint16_t)v58 << 11) | v23 & 0x7FF);
-            v76 = _mm_slli_epi64(
-                    _mm_sub_epi64(
-                      g4_m128_from<__m128i>(0LL),
-                      _mm_or_si128(
-                        _mm_sub_epi64(
-                          g4_m128_from<__m128i>(0LL),
-                          _mm_srli_epi64(_mm_and_si128(G4_BITCAST<__m128i>(xmmword_1C7CC60), *(__m128i *)v11), 0xDu)),
-                        _mm_srli_epi64(*(__m128i *)v11, 0xEu))),
-                    0xEu);
-            v24 = -(int64_t)((int64_t)((v51 & 0x8000000000000000LL) >> 13)) | (v51 >> 14);
-            v57 = ((unsigned int)((__PAIR64__(~(unsigned int)(v22 >> 21), ~((v58 << 11) | v23 & 0x7FFu)) + 1) >> 32) >> 11)
-                | (((__PAIR64__(~(unsigned int)(v22 >> 21), ~((v58 << 11) | v23 & 0x7FFu)) == -1)
-                  + ~(unsigned int)((uint64_t)SHIDWORD(v22) >> 21)) << 21);
-            v78 = (uint64_t)(-16384 * v24) >> 32;
-            v77 = (-16384 * v24) | (v57 >> 21);
-            v25 = (__PAIR64__(~(unsigned int)(v22 >> 21), ~((v58 << 11) | v23 & 0x7FFu)) + 1) >> 11;
-            v80 = __PAIR64__(v57, v25) >> 21;
-            v10 = v49;
-            v79 = (v25 << 11) | v63 & 0x7FF;
-            v26 = *(double *)(v11 + 32);
-            v27 = *(double *)(v11 + 56);
-            v28 = *(double *)(v11 + 40);
-            v83 = -*(double *)(v11 + 48);
-            v84 = -v27;
-            v81 = -v26;
-            v82 = -v28;
-          }
-          else
-          {
-            v76 = *(__m128i *)v11;
-            v77 = *(uint32_t *)(v11 + 16);
-            v78 = *(uint32_t *)(v11 + 20);
-            v79 = *(uint32_t *)(v11 + 24);
-            v80 = *(uint32_t *)(v11 + 28);
-            v81 = *(double *)(v11 + 32);
-            v82 = *(double *)(v11 + 40);
-            v83 = *(double *)(v11 + 48);
-            v84 = *(double *)(v11 + 56);
-          }
-          i -= 2;
-          if ( (hkcdPlanarGeometryPredicates::orientation(
-                  *(hkcdPlanarGeometryPredicates::Self **)v10,
-                  *(const hkcdPlanarGeometryPrimitives::Plane::Self **)(v10 + 4),
-                  (const hkcdPlanarGeometryPrimitives::Plane::Self *)&v67,
-                  (const hkcdPlanarGeometryPrimitives::Plane::Self *)&v76,
-                  v41)
-              & 0xF) != 2 )
-            break;
-          --v56;
-        }
-        if ( v43 > v56 )
-          break;
-        if ( v43 != v56 )
-        {
-          v29 = *v53;
-          v30 = v53[1];
-          *v53 = *v46;
-          v53[1] = v46[1];
-          *v46 = v29;
-          v46[1] = v30;
-        }
-        --v56;
-        v43 = v47;
-        if ( v56 < v47 )
-          break;
-      }
-      v46 += 2;
-      ++v47;
-    }
-    if ( a2 < v56 )
-      break;
-    result = v43;
-    if ( a3 <= v43 )
-      return result;
-LABEL_24:
-    ;
-  }
-g4_m128_lane<int64_t>(v76, 0) = *(uint64_t *)a4;
-g4_m128_lane<int32_t>(v76, 2) = *(uint32_t *)(a4 + 8);
-  hkAlgorithm::quickSortRecursive_hkcdVertexGeometryImpl_V_c9cd38(
-    a1,
-    a2,
-    v56,
-    (int)(uintptr_t)(&v76));
-  result = v43;
-  if ( a3 > v43 )
-    goto LABEL_24;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_15a2810)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 
@@ -5020,7 +3943,7 @@ int sub_15AB3B0(int (***a1)(uint32_t))
 // ----------------------------------------------------------------------------
 int sub_15AB3D0(hkcdPlanarGeometry::Self *a1, int a2)
 {
-  return (int)(uintptr_t)(hkcdPlanarGeometry::Construct(a1, a2));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_15ab3d0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -5323,149 +4246,7 @@ LABEL_10:
 // ----------------------------------------------------------------------------
 hkndPlanarSimplificationImpl::EdgePolyPair::Self * sub_15AC010(hkAlgorithm::Self *a1, int a2)
 {
-  hkAlgorithm::Self *v2;
-  hkndPlanarSimplificationImpl::EdgePolyPair::Self *v3;
-  unsigned int v4;
-  int *v5;
-  int v6;
-  int *v7;
-  int v8;
-  int *v9;
-  unsigned int v10;
-  hkndPlanarSimplificationImpl::EdgePolyPair::Self *result;
-  int v12;
-  char *j;
-  unsigned int v14;
-  int v15;
-  int *v16;
-  int v17;
-  int *v18;
-  unsigned int v19;
-  int v20;
-  int *i;
-  int *v22;
-  hkndPlanarSimplificationImpl::EdgePolyPair::Self *v23;
-  int v24;
-  hkndPlanarSimplificationImpl::EdgePolyPair::Self *v25;
-  char *v27;
-  hkndPlanarSimplificationImpl::EdgePolyPair::Self *v28;
-  hkndPlanarSimplificationImpl::EdgePolyPair::Self *v29;
-  int v30;
-
-  v2 = a1;
-  v29 = nullptr;
-  v3 = nullptr;
-  while ( 1 )
-  {
-    v4 = *((uint32_t *)v2 + 2 * (((int)(uintptr_t)(v3) + a2) >> 1)) & 0xEFFFFFFF;
-    v5 = (int *)((char *)v2 + 8 * (uint32_t)(uintptr_t)(v3));
-    v27 = (char *)v3 + 1;
-    v23 = (hkndPlanarSimplificationImpl::EdgePolyPair::Self *)((char *)v3 + 1);
-    v6 = a2;
-    for ( i = v5; ; i += 2 )
-    {
-      v28 = (hkndPlanarSimplificationImpl::EdgePolyPair::Self *)((char *)v23 - 1);
-      if ( (*i & 0xEFFFFFFF) >= v4 )
-      {
-        v7 = (int *)((char *)a1 + 8 * v6);
-        v8 = *v7;
-        if ( (*v7 & 0xEFFFFFFF) > v4 )
-        {
-          v9 = (int *)((char *)a1 + 8 * v6 - 8);
-          do
-          {
-            v8 = *v9;
-            --v6;
-            v7 = v9;
-            v10 = *v9 & 0xEFFFFFFF;
-            v9 -= 2;
-          }
-          while ( v10 > v4 );
-        }
-        if ( v6 < (int)(uintptr_t)(v28) )
-          break;
-        if ( (hkndPlanarSimplificationImpl::EdgePolyPair::Self *)v6 != v28 )
-        {
-          v12 = v7[1];
-          *v7 = *i;
-          v7[1] = i[1];
-          *i = v8;
-          i[1] = v12;
-        }
-        --v6;
-        v28 = v23;
-        if ( v6 < (int)(uintptr_t)(v23) )
-          break;
-      }
-      v23 = (hkndPlanarSimplificationImpl::EdgePolyPair::Self *)((char *)v23 + 1);
-    }
-    v30 = v6;
-    if ( (int)(uintptr_t)(v29) < v6 )
-    {
-      for ( j = v27; ; j = (char *)v25 + 1 )
-      {
-        v24 = (int)(uintptr_t)(j);
-        v14 = *((uint32_t *)a1 + 2 * (((int)(uintptr_t)(v29) + v30) >> 1)) & 0xEFFFFFFF;
-        v22 = (int *)((char *)a1 + 8 * (uint32_t)(uintptr_t)(v29));
-        v15 = v30;
-        while ( 1 )
-        {
-          v25 = (hkndPlanarSimplificationImpl::EdgePolyPair::Self *)(j - 1);
-          if ( (*v22 & 0xEFFFFFFF) >= v14 )
-          {
-            v16 = (int *)((char *)a1 + 8 * v15);
-            v17 = *v16;
-            if ( (*v16 & 0xEFFFFFFF) > v14 )
-            {
-              v18 = (int *)((char *)a1 + 8 * v15 - 8);
-              do
-              {
-                v17 = *v18;
-                --v15;
-                v16 = v18;
-                v19 = *v18 & 0xEFFFFFFF;
-                v18 -= 2;
-              }
-              while ( v19 > v14 );
-            }
-            if ( v15 < (int)(uintptr_t)(v25) )
-              break;
-            if ( (hkndPlanarSimplificationImpl::EdgePolyPair::Self *)v15 != v25 )
-            {
-              v20 = v16[1];
-              *v16 = *v22;
-              v16[1] = v22[1];
-              *v22 = v17;
-              v22[1] = v20;
-            }
-            --v15;
-            v25 = (hkndPlanarSimplificationImpl::EdgePolyPair::Self *)v24;
-            if ( v15 < v24 )
-              break;
-          }
-          ++v24;
-          v22 += 2;
-          j = (char *)v24;
-        }
-        if ( v15 > (int)(uintptr_t)(v29) )
-          hkAlgorithm::quickSortRecursive_4ea6f0(
-            a1,
-            v29,
-            v15,
-            (int (*)(int *, char *))hkndPlanarSimplificationImpl::EdgePolyPair::edgeLess);
-        if ( (int)(uintptr_t)(v25) >= v30 )
-          break;
-        v29 = v25;
-      }
-    }
-    result = v28;
-    if ( a2 <= (int)(uintptr_t)(v28) )
-      break;
-    v29 = v28;
-    v3 = v28;
-    v2 = a1;
-  }
-  return result;
+  return (hkndPlanarSimplificationImpl::EdgePolyPair::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_15ac010)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -5483,7 +4264,7 @@ int sub_15B6920(int (***a1)(uint32_t))
 // ----------------------------------------------------------------------------
 int sub_15B6940(int a1, int a2)
 {
-  return (int)(uintptr_t)(hkcdPlanarGeometryPlanesCollection::Construct(a1, a2));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_15b6940)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -5676,7 +4457,7 @@ void nullsub_622()
 // ----------------------------------------------------------------------------
 int sub_15B6F00(hkcdPlanarGeometryPrimitives::Plane::Self *a1, int a2)
 {
-  return (int)(uintptr_t)hkcdPlanarGeometryPrimitives::Plane::Construct(a1, a2); // G4_PTR32: pointer narrowed to int (32-bit only)
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_15b6f00)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -6542,156 +5323,10 @@ LABEL_10:
 // ----------------------------------------------------------------------------
 hkcdBspImpl::MatPoly::Self * sub_15C2AB0(hkAlgorithm::Self *a1, int a2)
 {
-  hkAlgorithm::Self *v2;
-  hkcdBspImpl::MatPoly::Self *v3;
-  unsigned int v4;
-  unsigned int *v5;
-  int v6;
-  hkcdBspImpl::MatPoly::Self *i;
-  unsigned int *v8;
-  unsigned int v9;
-  int v10;
-  hkcdBspImpl::MatPoly::Self *result;
-  hkcdBspImpl::MatPoly::Self *j;
-  unsigned int v13;
-  unsigned int *v14;
-  int v15;
-  unsigned int *v16;
-  unsigned int v17;
-  int v18;
-  hkcdBspImpl::MatPoly::Self *v19;
-  int v20;
-  hkcdBspImpl::MatPoly::Self *v21;
-  unsigned int v22;
-  unsigned int v24;
-  hkcdBspImpl::MatPoly::Self *v25;
-  int v26;
-  uint32_t *v27;
-  uint32_t *v28;
-  hkcdBspImpl::MatPoly::Self *v29;
-  int v30;
-  hkcdBspImpl::MatPoly::Self *v32;
-
-  v2 = a1;
-  v29 = nullptr;
-  v3 = nullptr;
-  while ( 1 )
-  {
-    v4 = *((uint32_t *)v2 + 2 * (((int)(uintptr_t)(v3) + a2) >> 1));
-    v5 = (unsigned int *)((char *)v2 + 8 * (uint32_t)(uintptr_t)(v3));
-    v32 = (hkcdBspImpl::MatPoly::Self *)((char *)v3 + 1);
-    v19 = (hkcdBspImpl::MatPoly::Self *)((char *)v3 + 1);
-    v26 = -8 * (uint32_t)(uintptr_t)(v3) - (uint32_t)(uintptr_t)(v2);
-    v27 = v5 + 1;
-    v6 = a2;
-    for ( i = v32; ; i = v19 )
-    {
-      v25 = (hkcdBspImpl::MatPoly::Self *)((char *)i - 1);
-      if ( v4 <= *v5 )
-      {
-        v8 = (unsigned int *)((char *)a1 + 8 * v6);
-        v9 = *v8;
-        if ( v4 < *v8 )
-        {
-          v10 = (int)(uintptr_t)(a1) + 8 * v6 - 8;
-          do
-          {
-            v8 = (unsigned int *)v10;
-            v10 -= 8;
-            v9 = *(uint32_t *)(v10 + 8);
-            --v6;
-          }
-          while ( v4 < v9 );
-        }
-        if ( v6 < (int)(uintptr_t)(v25) )
-          break;
-        if ( (hkcdBspImpl::MatPoly::Self *)v6 != v25 )
-        {
-          v24 = v8[1];
-          *v8 = *v5;
-          v8[1] = v5[1];
-          *v5 = v9;
-          *(uint32_t *)((char *)v27 + (uint32_t)(uintptr_t)(v5) + v26) = v24;
-        }
-        --v6;
-        v25 = v19;
-        if ( v6 < (int)(uintptr_t)(v19) )
-          break;
-      }
-      v19 = (hkcdBspImpl::MatPoly::Self *)((char *)v19 + 1);
-      v5 += 2;
-    }
-    v30 = v6;
-    if ( (int)(uintptr_t)(v29) < v6 )
-    {
-      for ( j = v32; ; j = (hkcdBspImpl::MatPoly::Self *)((char *)v21 + 1) )
-      {
-        v20 = (int)(uintptr_t)(j);
-        v13 = *((uint32_t *)a1 + 2 * (((int)(uintptr_t)(v29) + v30) >> 1));
-        v14 = (unsigned int *)((char *)a1 + 8 * (uint32_t)(uintptr_t)(v29));
-        v15 = v30;
-        v28 = v14 + 1;
-        while ( 1 )
-        {
-          v21 = (hkcdBspImpl::MatPoly::Self *)(v20 - 1);
-          if ( v13 <= *v14 )
-          {
-            v16 = (unsigned int *)((char *)a1 + 8 * v15);
-            v17 = *v16;
-            if ( *v16 > v13 )
-            {
-              v18 = (int)(uintptr_t)(a1) + 8 * v15 - 8;
-              do
-              {
-                v16 = (unsigned int *)v18;
-                v18 -= 8;
-                v17 = *(uint32_t *)(v18 + 8);
-                --v15;
-              }
-              while ( v13 < v17 );
-            }
-            if ( v15 < (int)(uintptr_t)(v21) )
-              break;
-            if ( (hkcdBspImpl::MatPoly::Self *)v15 != v21 )
-            {
-              v22 = v16[1];
-              *v16 = *v14;
-              v16[1] = v14[1];
-              *v14 = v17;
-              *(uint32_t *)((char *)v28 + (uint32_t)(uintptr_t)(uintptr_t)((char *)v14 - 8 * (uint32_t)(uintptr_t)(v29) - (uint32_t)(uintptr_t)(a1))) = v22;
-            }
-            --v15;
-            v21 = (hkcdBspImpl::MatPoly::Self *)v20;
-            if ( v15 < v20 )
-              break;
-          }
-          v14 += 2;
-          ++v20;
-        }
-        if ( (int)(uintptr_t)(v29) < v15 )
-          hkAlgorithm::quickSortRecursive_97b4cb(
-            a1,
-            v29,
-            v15,
-            (int (*)(int *, char *))hkcdBspImpl::MatPoly::less);
-        if ( (int)(uintptr_t)(v21) >= v30 )
-          break;
-        v29 = v21;
-      }
-    }
-    result = v25;
-    if ( a2 <= (int)(uintptr_t)(v25) )
-      break;
-    v29 = v25;
-    v3 = v25;
-    v2 = a1;
-  }
-  return result;
+  return (hkcdBspImpl::MatPoly::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_15c2ab0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 #include "havok_missing_init_array.inl"
-
-// recovered bodies (sources/Recovered)
 
 
 

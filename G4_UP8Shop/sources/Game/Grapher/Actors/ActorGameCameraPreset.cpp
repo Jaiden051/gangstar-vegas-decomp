@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCameraPreset.h"
+extern "C" void g4r_855b10(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCameraPreset::CreateInstance  (binary VA: 0x0)
@@ -128,136 +129,7 @@ int sub_84E170(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_855B10(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  char v4;
-  char v5;
-  uint32_t *v6;
-  uint32_t **v7;
-  char v8;
-  uint32_t *v9;
-  int v10;
-  uint32_t *v11;
-  char v12;
-  uint32_t *v13;
-  void *v14;
-  void *v15;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  void *v22;
-  void *v23;
-  g4_cxa_guard_t *v24;
-  int v25;
-  int v26;
-  uint32_t v27[8];
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-  sub_837C70(v27, (int)(uintptr_t)(a1), Variable, a3, v18, v19, v20, v21, (int)(uintptr_t)(v22), (int)(uintptr_t)(v24), v25);
-  v4 = byte_20D4E40;
-  if ( byte_20D4E40 == 0 )
-  {
-    if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
-    {
-      sub_9C9CC0(&unk_20D4E60);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
-      __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
-    }
-    v4 = byte_20D4E40;
-  }
-  v5 = byte_20D4E64;
-  v6 = nullptr;
-  if ( byte_20D4E64 == 0 )
-    v6 = (uint32_t *)(&unk_20D4E60);
-  if ( v6[5] != 0 )
-  {
-    if ( v4 == 0 )
-    {
-      if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
-      {
-        sub_9C9CC0(&unk_20D4E60);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
-        __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
-      }
-      v5 = byte_20D4E64;
-    }
-    v7 = nullptr;
-    if ( v5 == 0 )
-      v7 = (uint32_t **)&unk_20D4E60;
-    (*(void (**)(uint32_t *, uint32_t *))(*v7[5] + 76))(v7[5], v27);
-    v4 = byte_20D4E40;
-  }
-  v26 = *(uint32_t *)(dword_20DA1B0 + 64);
-  if ( v4 == 0 )
-  {
-    if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
-    {
-      sub_9C9CC0(&unk_20D4E60);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
-      __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
-    }
-    v4 = byte_20D4E40;
-  }
-  v8 = byte_20D4E64;
-  v9 = nullptr;
-  if ( byte_20D4E64 == 0 )
-    v9 = (uint32_t *)(&unk_20D4E60);
-  v10 = 0;
-  if ( v9[5] != 0 )
-  {
-    if ( v4 == 0 )
-    {
-      if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
-      {
-        sub_9C9CC0(&unk_20D4E60);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
-        __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
-      }
-      v8 = byte_20D4E64;
-    }
-    v11 = nullptr;
-    if ( v8 == 0 )
-      v11 = (uint32_t *)(&unk_20D4E60);
-    v10 = sub_973DD0(v11[5]);
-    v4 = byte_20D4E40;
-  }
-  if ( v4 == 0 )
-  {
-    if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
-    {
-      sub_9C9CC0(&unk_20D4E60);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
-      __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
-    }
-    v4 = byte_20D4E40;
-  }
-  v12 = byte_20D4E64;
-  v13 = nullptr;
-  if ( byte_20D4E64 == 0 )
-    v13 = (uint32_t *)(&unk_20D4E60);
-  v14 = (void *)v13[4];
-  if ( v4 == 0 )
-  {
-    v23 = v14;
-    v17 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40);
-    v14 = v23;
-    v12 = byte_20D4E64;
-    if ( v17 != 0 )
-    {
-      sub_9C9CC0(&unk_20D4E60);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
-      __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
-      v12 = byte_20D4E64;
-      v14 = v23;
-    }
-  }
-  v15 = nullptr;
-  if ( v12 == 0 )
-    v15 = &unk_20D4E60;
-  sub_9CB030(v15, v14, v10, v26, 0, 1, 0, 1065353216);
-  grapher::ActorBase::FireEvent(a1, 1, a3);
-  return ((g4_std::string::Destroy(v27)), (int)0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_855b10)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

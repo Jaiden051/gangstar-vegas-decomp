@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterKill.h"
+extern "C" void g4r_c6a620(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterKill::CreateInstance  (binary VA: 0x0)
@@ -172,126 +173,7 @@ int sub_C5F9A0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_C6A620(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorVariable::Self *v4;
-  grapher::ActorVariable::Self *v5;
-  void **v6;
-  int v7;
-  int v8;
-  int v9;
-  uint32_t *v10;
-  int v11;
-  void **v12;
-  void **v13;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  void *obj;
-  void *obja;
-  void *objb;
-  void *objc;
-  int v33;
-  int v34;
-  int v35;
-  int16_t v36;
-  int v37;
-  int v38;
-  grapher::ActorContext::Self *v39;
-  grapher::ActorBase::Self *v40;
-  const char *v41;
-  void *v42[10];
-
-  v42[6] = &a1;
-  v40 = a1;
-  v39 = a3;
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  HIBYTE(v34) = sub_837730((int)(uintptr_t)(v40), Variable, v39, v15, v17, v20, v23, v26, (int)(uintptr_t)(obj), v33);
-  v4 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v40, 2);
-  BYTE2(v35) = sub_837730((int)(uintptr_t)(v40), v4, v39, v16, v18, v21, v24, v27, (int)(uintptr_t)(obja), v34);
-  v5 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v40, 3);
-  sub_837C70(&v41, (int)(uintptr_t)(v40), v5, v39, v19, v22, v25, v28, (int)(uintptr_t)(objb), v35, v37);
-  v42[0] = v42;
-  v42[1] = v42;
-  sub_8560A0(v40, 0, (int)(uintptr_t)(v42), (int)(uintptr_t)(v39), 0x7FFFFFFF);
-  v38 = -1;
-  if ( *((uint32_t *)v41 - 3) != 0 )
-    v38 = sub_C6A190(v41);
-  v6 = (void **)v42[0];
-  if ( v42[0] != v42 )
-  {
-    while ( 1 )
-    {
-      v10 = (uint32_t *)(v6[2]);
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1AA54)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
-        && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
-      {
-        sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-        __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-      }
-      if ( v10 == nullptr )
-        goto LABEL_13;
-      if ( *(uint32_t *)(v10[102] - 12) == 0 )
-        goto LABEL_13;
-      v7 = v10[101];
-      if ( v7 == 0 || ((*(int (**)(uint32_t))(*(uint32_t *)v7 + 32))(v10[101]) & 2) == 0 )
-        goto LABEL_13;
-      v8 = G4_VCALL<int>(v10, 560);
-      if ( sub_A6DB10(v8) != dword_20D76D0 )
-        break;
-      v11 = v10[468];
-      if ( (v11 & 0x2000) != 0 )
-      {
-LABEL_13:
-        v6 = (void **)*v6;
-        if ( v6 == v42 )
-          goto LABEL_20;
-      }
-      else
-      {
-        if ( (v11 & 0x1000) == 0 )
-          goto LABEL_11;
-        v6 = (void **)*v6;
-        if ( v6 == v42 )
-          goto LABEL_20;
-      }
-    }
-    objc = (void *)dword_20D76D0;
-    v9 = G4_VCALL<int>(v10, 560);
-    sub_A6DB00(v9, (int)(uintptr_t)(objc));
-    sub_BDEE30(v10 + 72, 0);
-LABEL_11:
-    G4_VCALL<void>(v10, 420, HIBYTE(v36), (uint8_t)v36);
-    if ( v38 != -1 )
-      sub_9D4450((int)(uintptr_t)(v10), v38, 1065353216, 125, 0, 1);
-    goto LABEL_13;
-  }
-LABEL_20:
-  grapher::ActorBase::FireEvent(v40, 1, v39);
-  v12 = (void **)v42[0];
-  if ( v42[0] != v42 )
-  {
-    while ( 1 )
-    {
-      v13 = (void **)*v12;
-      opDelete(v12);
-      if ( v13 == v42 )
-        break;
-      v12 = v13;
-    }
-  }
-  return ((g4_std::string::Destroy(&v41)), (int)0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c6a620)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

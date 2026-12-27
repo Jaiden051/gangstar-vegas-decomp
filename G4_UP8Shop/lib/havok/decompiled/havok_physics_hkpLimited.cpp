@@ -2,6 +2,15 @@
 #include "havok_physics_hkpLimited.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1711e00(void);
+extern "C" void g4r_1720910(void);
+extern "C" void g4r_1720980(void);
+extern "C" void g4r_17209c0(void);
+extern "C" void g4r_1720b20(void);
+extern "C" void g4r_1720e40(void);
+extern "C" void g4r_17217b0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1720a00(void);
 extern "C" void g4r_1720aa0(void);
 extern "C" void g4r_1720b80(void);
@@ -28,15 +37,7 @@ void hkpLimitedForceConstraintMotor::Destroy(hkpLimitedForceConstraintMotor::Sel
 // ----------------------------------------------------------------------------
 void hkpLimitedForceConstraintMotor::Destroy_ea1711e00(hkpLimitedForceConstraintMotor::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 20;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1711e00)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -130,23 +131,7 @@ int hkpLimitedHingeConstraintData::getType()
 // ----------------------------------------------------------------------------
 int hkpLimitedHingeConstraintData::setSolvingMethod(int a1, int a2)
 {
-  int result;
-
-  result = a2;
-  if ( a2 != 0 )
-  {
-    if ( a2 == 1 )
-    {
-      *(uint8_t *)(a1 + 162) = 0;
-      *(uint8_t *)(a1 + 258) = 1;
-    }
-  }
-  else
-  {
-    *(uint8_t *)(a1 + 162) = 1;
-    *(uint8_t *)(a1 + 258) = 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1720910)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -166,16 +151,7 @@ hkpLimitedHingeConstraintData::Self * hkpLimitedHingeConstraintData::getInertiaS
 // ----------------------------------------------------------------------------
 hkpLimitedHingeConstraintData::Self * hkpLimitedHingeConstraintData::setInertiaStabilizationFactor(hkpLimitedHingeConstraintData::Self *self, float a2, float a3)
 {
-  hkpLimitedHingeConstraintData::Self *result;
-  float v4; // xmm0_4
-
-  result = self;
-  v4 = 0.0;
-  if ( a3 >= 0.0 )
-    v4 = fminf(1.0, a3);
-  *(uint32_t *)self = 0;
-  *(float *)(LODWORD(a2) + 268) = v4;
-  return result;
+  return (hkpLimitedHingeConstraintData::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1720980)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2), COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -184,7 +160,7 @@ hkpLimitedHingeConstraintData::Self * hkpLimitedHingeConstraintData::setInertiaS
 // ----------------------------------------------------------------------------
 uint32_t * hkpLimitedHingeConstraintData::getConstraintInfo(int a1, uint32_t *a2)
 {
-  return hkpConstraintData::getConstraintInfoUtil(a1 + 16, 256, a2);
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_17209c0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -211,15 +187,7 @@ void hkpLimitedHingeConstraintData::Destroy(hkpLimitedHingeConstraintData::Self 
 // ----------------------------------------------------------------------------
 void hkpLimitedHingeConstraintData::Destroy_ea1720b20(hkpLimitedHingeConstraintData::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpLimitedHingeConstraintData::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 272;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1720b20)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -237,19 +205,7 @@ void hkpLimitedHingeConstraintData::Construct(hkpLimitedHingeConstraintData::Sel
 // ----------------------------------------------------------------------------
 uint16_t * hkpLimitedHingeConstraintData::Atoms::Construct(uint16_t *a1, int a2)
 {
-  uint16_t *result;
-
-  result = a1;
-  a1[82] = -1;
-  a1[83] = -1;
-  a1[84] = -1;
-  if ( a2 != 0 )
-  {
-    a1[82] = 80;
-    a1[83] = 84;
-    a1[84] = 32;
-  }
-  return result;
+  return (uint16_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1720e40)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -276,23 +232,7 @@ hkpLimitedHingeConstraintData::Self * hkpLimitedHingeConstraintData::setInBodySp
 // ----------------------------------------------------------------------------
 uint32_t * hkpLimitedHingeConstraintData::setMotorEnabled(int a1, uint32_t *a2, char a3)
 {
-  uint32_t *result;
-
-  result = a2;
-  *(uint8_t *)(a1 + 210) = a3 == 0;
-  *(uint8_t *)(a1 + 178) = a3;
-  if ( a2 != nullptr )
-  {
-    *a2 = 0;
-    a2[1] = 0;
-    a2[2] = 0;
-    a2[3] = 0;
-    a2[4] = 0;
-    a2[5] = 0;
-    a2[6] = 0;
-    a2[7] = 0;
-  }
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17217b0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

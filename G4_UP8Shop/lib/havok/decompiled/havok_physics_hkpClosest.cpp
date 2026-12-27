@@ -2,6 +2,11 @@
 #include "havok_physics_hkpClosest.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1690b30(void);
+extern "C" void g4r_169a230(void);
+extern "C" void g4r_169a340(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1690a80(void);
 extern "C" void g4r_169a290(void);
 
@@ -29,14 +34,7 @@ int hkpClosestRayHitCollector::addRayHit(float *a1, int a2, float *a3)
 // ----------------------------------------------------------------------------
 void hkpClosestRayHitCollector::Destroy_ea1690b30(hkpClosestRayHitCollector::Self *self)
 {
-  int address;
-
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_20551F0);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  (*(void (**)(uint32_t, hkpClosestRayHitCollector::Self *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-    *(uint32_t *)(*(uint32_t *)address + 44),
-    self,
-    96);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1690b30)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -45,9 +43,7 @@ void hkpClosestRayHitCollector::Destroy_ea1690b30(hkpClosestRayHitCollector::Sel
 // ----------------------------------------------------------------------------
 hkpClosestCdPointCollector::Self * hkpClosestCdPointCollector::reset(hkpClosestCdPointCollector::Self *self)
 {
-  *(uint64_t *)((char *)self + 44) = 2139095022;
-  *((uint32_t *)self + 1) = 2139095022;
-  return self;
+  return (hkpClosestCdPointCollector::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_169a230)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -74,14 +70,7 @@ int hkpClosestCdPointCollector::addCdPoint(int a1, int a2)
 // ----------------------------------------------------------------------------
 void hkpClosestCdPointCollector::Destroy_ea169a340(hkpClosestCdPointCollector::Self *self)
 {
-  int address;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2055250);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  (*(void (**)(uint32_t, hkpClosestCdPointCollector::Self *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-    *(uint32_t *)(*(uint32_t *)address + 44),
-    self,
-    80);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_169a340)((uint32_t)(uintptr_t)self);
 }
 
 

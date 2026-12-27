@@ -1164,7 +1164,7 @@ long double glwebtools::Json::Value::asDouble(glwebtools::Json::Value::Self *sel
 // Function: glwebtools::Json::Value::asBool  (binary VA: 0x13f69c0)
 // Original: glwebtools::Json::Value::asBool
 // ----------------------------------------------------------------------------
-char glwebtools::Json::Value::asBool(glwebtools::Json::Value::Self *self)
+int glwebtools::Json::Value::asBool(glwebtools::Json::Value::Self *self)
 {
   char result;
 

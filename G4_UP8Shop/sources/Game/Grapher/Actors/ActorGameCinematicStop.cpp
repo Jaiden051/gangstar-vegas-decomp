@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCinematicStop.h"
+extern "C" void g4r_8438b0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCinematicStop::CreateInstance  (binary VA: 0x0)
@@ -95,23 +96,7 @@ int sub_839180(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int * sub_8438B0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int *result;
-
-  if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-  {
-    sub_976230(&dword_20D5240);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-    __cxa_atexit((void (*)(void *))sub_992DE0, &dword_20D5240, &unk_20D1280);
-  }
-  result = nullptr;
-  if ( byte_20D5248 == 0 )
-    result = (int *)(&dword_20D5240);
-  if ( result[4] == 0 )
-  {
-    G4_VCALL<void>(a1, 28, a3);
-    return (int *)grapher::ActorBase::FireEvent(a1, 1, a3);
-  }
-  return result;
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_8438b0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

@@ -2,6 +2,11 @@
 #include "havok_physics_hkpMalleab.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1773a50(void);
+extern "C" void g4r_1773bd0(void);
+extern "C" void g4r_1773c30(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1773b50(void);
 extern "C" void g4r_1773c90(void);
 extern "C" void g4r_1773d40(void);
@@ -26,10 +31,7 @@ void * hkpMalleableConstraintData::staticClass()
 // ----------------------------------------------------------------------------
 int hkpMalleableConstraintData::getConstraintInfo(int a1, int a2)
 {
-  (*(void (**)(uint32_t, int))(**(uint32_t **)(a1 + 12) + 24))(*(uint32_t *)(a1 + 12), a2);
-  *(uint32_t *)(a2 + 16) = a1 + 16;
-  *(uint32_t *)(a2 + 20) = 16;
-  return 16;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1773a50)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -66,15 +68,7 @@ void hkpMalleableConstraintData::Destroy(hkpMalleableConstraintData::Self *self)
 // ----------------------------------------------------------------------------
 void hkpMalleableConstraintData::Destroy_ea1773bd0(hkpMalleableConstraintData::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpMalleableConstraintData::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 48;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1773bd0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -83,11 +77,7 @@ void hkpMalleableConstraintData::Destroy_ea1773bd0(hkpMalleableConstraintData::S
 // ----------------------------------------------------------------------------
 void hkpMalleableConstraintData::Construct(hkpMalleableConstraintData::Self *self, hkpConstraintData::Self *a2)
 {
-  hkpWrappedConstraintData::Construct(self, a2);
-  *((uint16_t *)self + 8) = 1;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A0528);
-  *((uint32_t *)self + 8) = 1008981770;
-  hkpBridgeConstraintAtom::init((hkpMalleableConstraintData::Self *)((char *)self + 16), self);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_1773c30)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

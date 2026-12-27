@@ -2,6 +2,13 @@
 #include "havok_physics_hkpShapeCo.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1697060(void);
+extern "C" void g4r_16970b0(void);
+extern "C" void g4r_16c0190(void);
+extern "C" void g4r_16c01e0(void);
+extern "C" void g4r_16ef730(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_16c1360(void);
 extern "C" void g4r_16c13d0(void);
 extern "C" void g4r_16c1480(void);
@@ -63,17 +70,7 @@ int hkpShapeContainer::getCollisionFilterInfo()
 // ----------------------------------------------------------------------------
 int hkpShapeContainer::getNumChildShapes(hkpShapeContainer::Self *self)
 {
-  int v1;
-  int i;
-
-  v1 = 0;
-  for ( i = G4_VCALL<int>(self, 12);
-        i != -1;
-        i = G4_VCALL<int>(self, 16, i) )
-  {
-    ++v1;
-  }
-  return v1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1697060)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -82,14 +79,7 @@ int hkpShapeContainer::getNumChildShapes(hkpShapeContainer::Self *self)
 // ----------------------------------------------------------------------------
 void hkpShapeContainer::Destroy_ea16970b0(hkpShapeContainer::Self *self)
 {
-  int address;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20994A8);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  (*(void (**)(uint32_t, hkpShapeContainer::Self *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-    *(uint32_t *)(*(uint32_t *)address + 44),
-    self,
-    4);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16970b0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -134,15 +124,7 @@ void * hkpShapeContainer::staticClass()
 // ----------------------------------------------------------------------------
 int hkpShapeCollectionAgent::cleanup(hkpShapeCollectionAgent::Self *self, hkpConstraintOwner::Self *a2)
 {
-  int i;
-  int v3;
-
-  for ( i = 0; (int32_t)(*((uint32_t *)self + 4)) > i; ++i )
-  {
-    v3 = *(uint32_t *)(*((uint32_t *)self + 3) + 8 * i + 4);
-    G4_VCALL<void>(v3, 36, a2);
-  }
-  return G4_VCALL<int>(self, 4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16c0190)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -151,13 +133,7 @@ int hkpShapeCollectionAgent::cleanup(hkpShapeCollectionAgent::Self *self, hkpCon
 // ----------------------------------------------------------------------------
 int hkpShapeCollectionAgent::invalidateTim(int a1, int a2)
 {
-  int i;
-  int v3;
-  int result;
-
-  for ( i = 0; (int32_t)*(uint32_t *)(a1 + 16) > i; result = G4_VCALL<int>(v3, 44, a2) )
-    v3 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 8 * i++ + 4);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16c01e0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1117,17 +1093,7 @@ void hkpShapeCollection::Destroy_ea16ef6b0(hkpShapeCollection::Self *self)
 // ----------------------------------------------------------------------------
 int hkpShapeCollection::Construct(int a1, char a2, char a3)
 {
-  *(uint8_t *)(a1 + 8) = a2;
-  *(uint32_t *)(a1 + 16) = ((uint32_t)(uintptr_t)&off_209BA08);
-  *(uint32_t *)(a1 + 4) = -65535;
-  *(uint8_t *)(a1 + 9) = 4;
-  *(uint8_t *)(a1 + 10) = 0;
-  *(uint8_t *)(a1 + 11) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_209B9A8);
-  *(uint8_t *)(a1 + 20) = 0;
-  *(uint8_t *)(a1 + 21) = a3;
-  return a1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16ef730)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 

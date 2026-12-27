@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameSoundOneLiners.h"
+extern "C" void g4r_8229e0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameSoundOneLiners::CreateInstance  (binary VA: 0x0)
@@ -99,19 +100,7 @@ int sub_828950(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_8229E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int *v3;
-
-  if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
-  {
-    sub_ADB4E0(&dword_20D4AC0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-    __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-  }
-  v3 = nullptr;
-  if ( byte_20D4AC4 == 0 )
-    v3 = (int *)(&dword_20D4AC0);
-  sub_AB55E0((int)(uintptr_t)(v3), a2 == 0);
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 2, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_8229e0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

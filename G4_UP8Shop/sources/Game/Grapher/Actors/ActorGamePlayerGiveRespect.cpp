@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGamePlayerGiveRespect.h"
+extern "C" void g4r_831970(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGamePlayerGiveRespect::CreateInstance  (binary VA: 0x0)
@@ -112,27 +113,7 @@ int sub_8285A0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_831970(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  int v4;
-  int v5;
-  int v6;
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-  v4 = (int)(uintptr_t)(sub_837200(a1, Variable, a3));
-  v6 = sub_8F0680(v5);
-  if ( v6 != 0 )
-  {
-    if ( v4 == -1 )
-    {
-      if ( *(uint32_t *)(v6 + 3388) == 0 )
-        sub_91E860(v6, 1);
-    }
-    else if ( v4 > 0 )
-    {
-      sub_91EF20(v6, v4);
-    }
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_831970)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

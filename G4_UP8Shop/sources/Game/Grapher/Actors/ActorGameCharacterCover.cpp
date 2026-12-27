@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterCover.h"
+extern "C" void g4r_84db80(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterCover::CreateInstance  (binary VA: 0x0)
@@ -116,43 +117,7 @@ int sub_84F7E0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_84DB80(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int *v3;
-  void *v5;
-  int v6[4];
-
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v6) + 1, "Subject", (int)(uintptr_t)(v6));
-  if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
-  {
-    sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-    __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-  }
-  v3 = nullptr;
-  if ( byte_20D4A64 == 0 )
-    v3 = (int *)(&dword_20D4A60);
-  v5 = (void *)sub_5B44E0((int)(uintptr_t)(v3), (int)(uintptr_t)(v6) + 1, (unsigned int)(uintptr_t)(a3));
-  g4_std::string::Destroy((char *)v6 + 1);
-  if ( v5 != nullptr )
-  {
-    if ( a2 == 1 )
-    {
-      G4_VCALL<void>(v5, 720, 1);
-    }
-    else if ( a2 <= 1 )
-    {
-      if ( a2 == 0 )
-        G4_VCALL<void>(v5, 716, 1);
-    }
-    else if ( a2 == 2 )
-    {
-      G4_VCALL<void>(v5, 716, 0);
-    }
-    else if ( a2 == 3 )
-    {
-      G4_VCALL<void>(v5, 720, 0);
-    }
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 4, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_84db80)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGamePlayerGiveCurrency.h"
+extern "C" void g4r_831a20(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGamePlayerGiveCurrency::CreateInstance  (binary VA: 0x0)
@@ -136,38 +137,7 @@ int sub_823BB0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_831A20(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  int v4;
-  grapher::ActorVariable::Self *v5;
-  int v6;
-  int v7;
-  int *v8;
-  int v10;
-  int v11;
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  v4 = (int)(uintptr_t)(sub_837200(a1, Variable, a3));
-  v5 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-  v6 = (int)(uintptr_t)(sub_837200(a1, v5, a3));
-  v7 = v6;
-  if ( byte_20D34B0 == 0 )
-  {
-    v11 = v6;
-    v10 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0);
-    v7 = v11;
-    if ( v10 != 0 )
-    {
-      sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
-      __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
-      v7 = v11;
-    }
-  }
-  v8 = nullptr;
-  if ( byte_20D34C4 == 0 )
-    v8 = (int *)(&dword_20D34C0);
-  sub_5B80A0((int)(uintptr_t)(v8), v4, v7);
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_831a20)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

@@ -2,6 +2,13 @@
 #include "havok_physics_hkpStorage.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_16b9650(void);
+extern "C" void g4r_16b9a80(void);
+extern "C" void g4r_16bb3a0(void);
+extern "C" void g4r_1ae5ab0(void);
+extern "C" void g4r_1ae9ed0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_16b9440(void);
 extern "C" void g4r_16b9530(void);
 extern "C" void g4r_16b9890(void);
@@ -99,105 +106,7 @@ void hkpStorageExtendedMeshShape::ShapeSubpartStorage::Destroy_ea16b9530(hkpStor
 // ----------------------------------------------------------------------------
 void hkpStorageExtendedMeshShape::MeshSubpartStorage::Destroy(hkpStorageExtendedMeshShape::MeshSubpartStorage::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  hkStringPtr::Self *v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209A4C0);
-  v1 = *((uint32_t *)self + 25);
-  *((uint32_t *)self + 24) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 23),
-      2 * (v1 & 0x3FFFFFFF));
-  v2 = *((uint32_t *)self + 21);
-  *((uint32_t *)self + 23) = 0;
-  v3 = v2 - 1;
-  *((uint32_t *)self + 25) = 0x80000000;
-  v4 = (hkStringPtr::Self *)(*((uint32_t *)self + 20) + 8 * (v2 - 1) + 4);
-  if ( v2 - 1 >= 0 )
-  {
-    do
-    {
-      --v3;
-      hkStringPtr::Destroy(v4);
-      v4 = (hkStringPtr::Self *)((char *)v4 - 8);
-    }
-    while ( v3 != -1 );
-  }
-  v5 = *((uint32_t *)self + 22);
-  *((uint32_t *)self + 21) = 0;
-  if ( v5 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 20),
-      8 * v5);
-  v6 = *((uint32_t *)self + 19);
-  *((uint32_t *)self + 20) = 0;
-  *((uint32_t *)self + 22) = 0x80000000;
-  *((uint32_t *)self + 18) = 0;
-  if ( v6 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 17),
-      12 * v6);
-  v7 = *((uint32_t *)self + 16);
-  *((uint32_t *)self + 17) = 0;
-  *((uint32_t *)self + 19) = 0x80000000;
-  *((uint32_t *)self + 15) = 0;
-  if ( v7 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 14),
-      v7 & 0x3FFFFFFF);
-  v8 = *((uint32_t *)self + 13);
-  *((uint32_t *)self + 14) = 0;
-  *((uint32_t *)self + 16) = 0x80000000;
-  *((uint32_t *)self + 12) = 0;
-  if ( v8 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 11),
-      4 * v8);
-  v9 = *((uint32_t *)self + 10);
-  *((uint32_t *)self + 11) = 0;
-  *((uint32_t *)self + 13) = 0x80000000;
-  *((uint32_t *)self + 9) = 0;
-  if ( v9 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 8),
-      2 * (v9 & 0x3FFFFFFF));
-  v10 = *((uint32_t *)self + 7);
-  *((uint32_t *)self + 8) = 0;
-  *((uint32_t *)self + 10) = 0x80000000;
-  *((uint32_t *)self + 6) = 0;
-  if ( v10 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 5),
-      v10 & 0x3FFFFFFF);
-  v11 = *((uint32_t *)self + 4);
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 7) = 0x80000000;
-  *((uint32_t *)self + 3) = 0;
-  if ( v11 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 2),
-      16 * v11);
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 4) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16b9650)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -215,15 +124,7 @@ void hkpStorageExtendedMeshShape::Destroy(hkpStorageExtendedMeshShape::Self *sel
 // ----------------------------------------------------------------------------
 void hkpStorageExtendedMeshShape::Destroy_ea16b9a80(hkpStorageExtendedMeshShape::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpStorageExtendedMeshShape::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 272;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16b9a80)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -250,112 +151,7 @@ int hkpStorageExtendedMeshShape::addTrianglesSubpart(hkpStorageExtendedMeshShape
 // ----------------------------------------------------------------------------
 void hkpStorageExtendedMeshShape::MeshSubpartStorage::Destroy_ea16bb3a0(hkpStorageExtendedMeshShape::MeshSubpartStorage::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  hkStringPtr::Self *v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209A4C0);
-  v1 = *((uint32_t *)self + 25);
-  *((uint32_t *)self + 24) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 23),
-      2 * (v1 & 0x3FFFFFFF));
-  v2 = *((uint32_t *)self + 21);
-  *((uint32_t *)self + 23) = 0;
-  v3 = v2 - 1;
-  *((uint32_t *)self + 25) = 0x80000000;
-  v4 = (hkStringPtr::Self *)(*((uint32_t *)self + 20) + 8 * (v2 - 1) + 4);
-  if ( v2 - 1 >= 0 )
-  {
-    do
-    {
-      --v3;
-      hkStringPtr::Destroy(v4);
-      v4 = (hkStringPtr::Self *)((char *)v4 - 8);
-    }
-    while ( v3 != -1 );
-  }
-  v5 = *((uint32_t *)self + 22);
-  *((uint32_t *)self + 21) = 0;
-  if ( v5 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 20),
-      8 * v5);
-  v6 = *((uint32_t *)self + 19);
-  *((uint32_t *)self + 20) = 0;
-  *((uint32_t *)self + 22) = 0x80000000;
-  *((uint32_t *)self + 18) = 0;
-  if ( v6 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 17),
-      12 * v6);
-  v7 = *((uint32_t *)self + 16);
-  *((uint32_t *)self + 17) = 0;
-  *((uint32_t *)self + 19) = 0x80000000;
-  *((uint32_t *)self + 15) = 0;
-  if ( v7 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 14),
-      v7 & 0x3FFFFFFF);
-  v8 = *((uint32_t *)self + 13);
-  *((uint32_t *)self + 14) = 0;
-  *((uint32_t *)self + 16) = 0x80000000;
-  *((uint32_t *)self + 12) = 0;
-  if ( v8 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 11),
-      4 * v8);
-  v9 = *((uint32_t *)self + 10);
-  *((uint32_t *)self + 11) = 0;
-  *((uint32_t *)self + 13) = 0x80000000;
-  *((uint32_t *)self + 9) = 0;
-  if ( v9 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 8),
-      2 * (v9 & 0x3FFFFFFF));
-  v10 = *((uint32_t *)self + 7);
-  *((uint32_t *)self + 8) = 0;
-  *((uint32_t *)self + 10) = 0x80000000;
-  *((uint32_t *)self + 6) = 0;
-  if ( v10 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 5),
-      v10 & 0x3FFFFFFF);
-  v11 = *((uint32_t *)self + 4);
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 7) = 0x80000000;
-  *((uint32_t *)self + 3) = 0;
-  if ( v11 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 2),
-      16 * v11);
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 4) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v12 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v13 = 104;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v13 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v12, 12, self, v13);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16bb3a0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -437,7 +233,7 @@ void * hkpStorageMeshShape::staticClass()
 // ----------------------------------------------------------------------------
 long double hkpStorageSampledHeightFieldShape::getHeightAtImpl(hkpStorageSampledHeightFieldShape::Self *self, int a2, int a3)
 {
-  return *(float *)(*((uint32_t *)self + 32) + 4 * (a2 + *((uint32_t *)self + 10) * a3));
+  return reinterpret_cast<double (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1ae5ab0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -604,15 +400,7 @@ void hkpStorageMeshShape::Destroy(hkpStorageMeshShape::Self *self)
 // ----------------------------------------------------------------------------
 void hkpStorageMeshShape::Destroy_ea1ae9ed0(hkpStorageMeshShape::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpStorageMeshShape::Destroy(self);
-  v1 = *(uint32_t *)(*_emutls_get_address(g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 112;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1ae9ed0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

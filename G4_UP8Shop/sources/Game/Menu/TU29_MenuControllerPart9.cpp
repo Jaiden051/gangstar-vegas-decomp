@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU29_MenuControllerPart9.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_c07850(void);
+
 
 
 
@@ -1244,83 +1247,9 @@ LABEL_10:
 // Function: sub_C07850  (binary VA: 0xc07850)
 // Original: sub_C07850
 // ----------------------------------------------------------------------------
-char sub_C07850(uint32_t *a1, int a2)
+int sub_C07850(uint32_t *a1, int a2)
 {
-  int v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  int v7;
-  typedef int _g4_t_v9[3];
-  typedef int _g4_t_v10[5];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v10)) > _g4_s1 ? (24u + sizeof(_g4_t_v10)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 24u);
-
-  LOBYTE(v2) = 1;
-  if ( a2 > 0 )
-  {
-    v3 = (uint32_t *)a1[62];
-    if ( v3 != nullptr )
-    {
-      v4 = a1 + 61;
-      v5 = (uint32_t *)a1[62];
-      v6 = a1 + 61;
-      do
-      {
-        while ( (int32_t)v5[4] >= a2 )
-        {
-          v6 = v5;
-          v5 = (uint32_t *)v5[2];
-          if ( v5 == nullptr )
-            goto LABEL_7;
-        }
-        v5 = (uint32_t *)v5[3];
-      }
-      while ( v5 != nullptr );
-LABEL_7:
-      if ( v4 == v6 )
-      {
-        LOBYTE(v2) = 1;
-      }
-      else
-      {
-        LOBYTE(v2) = 1;
-        if ( (int32_t)v6[4] <= a2 )
-        {
-          v7 = (int)(uintptr_t)(a1 + 61);
-          do
-          {
-            while ( (int32_t)v3[4] >= a2 )
-            {
-              v7 = (int)(uintptr_t)(v3);
-              v3 = (uint32_t *)v3[2];
-              if ( v3 == nullptr )
-                goto LABEL_13;
-            }
-            v3 = (uint32_t *)v3[3];
-          }
-          while ( v3 != nullptr );
-LABEL_13:
-          if ( v4 == (uint32_t *)v7 || (int32_t)*(uint32_t *)(v7 + 16) > a2 )
-          {
-            v10[0] = a2;
-            v10[1] = 0;
-            sub_C06EE0(v9, a1 + 60, v7, v10);
-            v7 = v9[0];
-          }
-          return *(uint32_t *)(v7 + 20);
-        }
-      }
-    }
-  }
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c07850)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

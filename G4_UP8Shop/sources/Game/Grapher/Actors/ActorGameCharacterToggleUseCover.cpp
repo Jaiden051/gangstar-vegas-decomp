@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterToggleUseCover.h"
+extern "C" void g4r_83ab40(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterToggleUseCover::CreateInstance  (binary VA: 0x0)
@@ -128,49 +129,7 @@ int sub_83F0C0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_83AB40(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int v3;
-  int v4;
-  int *v5;
-
-  v3 = sub_857260(a1, 0, a3);
-  v4 = v3;
-  if ( v3 != 0 )
-  {
-    v5 = (int *)G4_VCALL<int>(v3, 16);
-    if ( v5 != nullptr )
-    {
-      if ( v5 == (int *)(&dword_20D75F0) )
-      {
-LABEL_8:
-        switch ( a2 )
-        {
-          case 1:
-            *(uint8_t *)(v4 + 2213) = 0;
-            break;
-          case 2:
-            *(uint8_t *)(v4 + 2213) ^= 1u;
-            break;
-          case 0:
-            *(uint8_t *)(v4 + 2213) = 1;
-            break;
-          default:
-            break;
-        }
-      }
-      else
-      {
-        while ( 1 )
-        {
-          v5 = (int *)v5[1];
-          if ( v5 == nullptr )
-            break;
-          if ( v5 == (int *)(&dword_20D75F0) )
-            goto LABEL_8;
-        }
-      }
-    }
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 3, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_83ab40)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

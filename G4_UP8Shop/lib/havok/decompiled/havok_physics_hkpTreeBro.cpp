@@ -2,6 +2,24 @@
 #include "havok_physics_hkpTreeBro.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_17ce910(void);
+extern "C" void g4r_17ce940(void);
+extern "C" void g4r_17cec10(void);
+extern "C" void g4r_17cec50(void);
+extern "C" void g4r_17cf090(void);
+extern "C" void g4r_17d0260(void);
+extern "C" void g4r_17d61e0(void);
+extern "C" void g4r_17d76b0(void);
+extern "C" void g4r_17ffbd0(void);
+extern "C" void g4r_17ffc00(void);
+extern "C" void g4r_17ffec0(void);
+extern "C" void g4r_17fff00(void);
+extern "C" void g4r_1800330(void);
+extern "C" void g4r_1801490(void);
+extern "C" void g4r_1805b90(void);
+extern "C" void g4r_1807260(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_17ce9b0(void);
 extern "C" void g4r_17cec90(void);
 extern "C" void g4r_17ced20(void);
@@ -118,12 +136,7 @@ int hkpTreeBroadPhase::getAabbCacheSize(hkpTreeBroadPhase::Self *self)
 // ----------------------------------------------------------------------------
 int hkpTreeBroadPhase::calcAabbCache(hkpTreeBroadPhase::Self *self, const hkAabb::Self *a2, char *a3)
 {
-  int result;
-
-  result = *((uint32_t *)self + 76);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 116, a2, a3);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17ce910)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -132,12 +145,7 @@ int hkpTreeBroadPhase::calcAabbCache(hkpTreeBroadPhase::Self *self, const hkAabb
 // ----------------------------------------------------------------------------
 int hkpTreeBroadPhase::calcAabbCache(int a1, int a2, int a3)
 {
-  int result;
-
-  result = *(uint32_t *)(a1 + 304);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 120, a2, a3);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17ce940)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -164,19 +172,7 @@ int hkpTreeBroadPhase::set32BitOffsetAndScale(hkpTreeBroadPhase::Self *self, con
 // ----------------------------------------------------------------------------
 int hkpTreeBroadPhase::getCapabilityDelegate(int a1, int a2)
 {
-  int result;
-  int v3;
-
-  result = a1;
-  if ( (a2 & *(uint32_t *)(a1 + 12)) == 0 )
-  {
-    v3 = *(uint32_t *)(a1 + 304);
-    if ( v3 != 0 )
-      return G4_VCALL<int>(v3, 24, a2);
-    else
-      return 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_17cec10)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -185,17 +181,7 @@ int hkpTreeBroadPhase::getCapabilityDelegate(int a1, int a2)
 // ----------------------------------------------------------------------------
 int hkpTreeBroadPhase::getNumObjects(hkpTreeBroadPhase::Self *self)
 {
-  int v1;
-
-  v1 = *((uint32_t *)self + 76);
-  if ( v1 != 0 )
-    return (*(int (**)(uint32_t))(*(uint32_t *)v1 + 48))(*((uint32_t *)self + 76));
-  else
-    return *((uint32_t *)self + 44)
-         + *((uint32_t *)self + 36)
-         + *((uint32_t *)self + 28)
-         + *((uint32_t *)self + 20)
-         + *((uint32_t *)self + 12);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_17cec50)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -231,15 +217,7 @@ void hkpTreeBroadPhase::Destroy(hkpTreeBroadPhase::Self *self)
 // ----------------------------------------------------------------------------
 void hkpTreeBroadPhase::Destroy_ea17cf090(hkpTreeBroadPhase::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpTreeBroadPhase::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 320;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_17cf090)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -285,16 +263,7 @@ int hkpTreeBroadPhaseInternals::ConvexQuerySorted::processLeaf(int a1, int a2)
 // ----------------------------------------------------------------------------
 int hkpTreeBroadPhase::getMemoryFootPrint(hkpTreeBroadPhase::Self *self)
 {
-  return 32 * *((uint32_t *)self + 41)
-       + 32 * *((uint32_t *)self + 25)
-       + 32 * *((uint32_t *)self + 9)
-       + 32 * *((uint32_t *)self + 17)
-       + 68
-       + 32
-       + 32 * *((uint32_t *)self + 33)
-       + 32
-       + 32
-       + 8 * (*((uint32_t *)self + 52) + *((uint32_t *)self + 49));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_17d0260)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -505,7 +474,7 @@ int hkpTreeBroadPhase::querySingleAabbWithCollector(int a1, uint32_t *a2, int a3
 // ----------------------------------------------------------------------------
 int hkpTreeBroadPhase::querySingleAabb(int a1, uint32_t *a2, int a3)
 {
-  return hkpTreeBroadPhase::querySingleAabb(a1, a2, 0, a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17d61e0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -541,7 +510,7 @@ float * hkpTreeBroadPhase::updateAabbs(hkpTreeBroadPhase::Self *a1, hkpBroadPhas
 // ----------------------------------------------------------------------------
 float * hkpTreeBroadPhase::updateAabbs(hkpTreeBroadPhase::Self *a1, hkpBroadPhaseHandle **a2, hkAabb::Self *a3, int a4, int a5, int a6)
 {
-  return hkpTreeBroadPhase::updateAabbs(a1, a2, a3, 0, a4, a5, a6);
+  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_17d76b0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -674,12 +643,7 @@ int hkpTreeBroadPhase32::getAabbCacheSize(hkpTreeBroadPhase32::Self *self)
 // ----------------------------------------------------------------------------
 int hkpTreeBroadPhase32::calcAabbCache(hkpTreeBroadPhase32::Self *self, const hkAabb::Self *a2, char *a3)
 {
-  int result;
-
-  result = *((uint32_t *)self + 76);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 116, a2, a3);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17ffbd0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -688,12 +652,7 @@ int hkpTreeBroadPhase32::calcAabbCache(hkpTreeBroadPhase32::Self *self, const hk
 // ----------------------------------------------------------------------------
 int hkpTreeBroadPhase32::calcAabbCache(int a1, int a2, int a3)
 {
-  int result;
-
-  result = *(uint32_t *)(a1 + 304);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 120, a2, a3);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17ffc00)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -720,19 +679,7 @@ int hkpTreeBroadPhase32::set32BitOffsetAndScale(hkpTreeBroadPhase32::Self *self,
 // ----------------------------------------------------------------------------
 int hkpTreeBroadPhase32::getCapabilityDelegate(int a1, int a2)
 {
-  int result;
-  int v3;
-
-  result = a1;
-  if ( (a2 & *(uint32_t *)(a1 + 12)) == 0 )
-  {
-    v3 = *(uint32_t *)(a1 + 304);
-    if ( v3 != 0 )
-      return G4_VCALL<int>(v3, 24, a2);
-    else
-      return 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_17ffec0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -741,17 +688,7 @@ int hkpTreeBroadPhase32::getCapabilityDelegate(int a1, int a2)
 // ----------------------------------------------------------------------------
 int hkpTreeBroadPhase32::getNumObjects(hkpTreeBroadPhase32::Self *self)
 {
-  int v1;
-
-  v1 = *((uint32_t *)self + 76);
-  if ( v1 != 0 )
-    return (*(int (**)(uint32_t))(*(uint32_t *)v1 + 48))(*((uint32_t *)self + 76));
-  else
-    return *((uint32_t *)self + 44)
-         + *((uint32_t *)self + 36)
-         + *((uint32_t *)self + 28)
-         + *((uint32_t *)self + 20)
-         + *((uint32_t *)self + 12);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_17fff00)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -787,15 +724,7 @@ void hkpTreeBroadPhase32::Destroy(hkpTreeBroadPhase32::Self *self)
 // ----------------------------------------------------------------------------
 void hkpTreeBroadPhase32::Destroy_ea1800330(hkpTreeBroadPhase32::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpTreeBroadPhase32::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 320;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1800330)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -925,15 +854,7 @@ void hkpTreeBroadPhase32::Construct(hkpTreeBroadPhase32::Self *self, hkpBroadPha
 // ----------------------------------------------------------------------------
 hkpTreeBroadPhase32::Self * hkpTreeBroadPhase32_createTreeBroadPhase(hkpBroadPhase::Self *a1)
 {
-  int address;
-  hkpTreeBroadPhase32::Self *v2;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v2 = (hkpTreeBroadPhase32::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                                *(uint32_t *)(*(uint32_t *)address + 44),
-                                320);
-  hkpTreeBroadPhase32::Construct(v2, a1);
-  return v2;
+  return (hkpTreeBroadPhase32::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1801490)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -1068,7 +989,7 @@ hkpTreeBroadPhase32::Self * hkpTreeBroadPhase32::updateAabbs(hkpTreeBroadPhase32
 // ----------------------------------------------------------------------------
 hkpTreeBroadPhase32::Self * hkpTreeBroadPhase32::updateAabbs(hkpTreeBroadPhase32::Self *a1, hkpBroadPhaseHandle **a2, hkAabb::Self *a3, int a4, int a5, int a6)
 {
-  return hkpTreeBroadPhase32::updateAabbs(a1, a2, a3, 0, a4, a5, a6);
+  return (hkpTreeBroadPhase32::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1805b90)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -1122,7 +1043,7 @@ int hkpTreeBroadPhase32::querySingleAabbWithCollector(int a1, float *a2, int a3)
 // ----------------------------------------------------------------------------
 int hkpTreeBroadPhase32::querySingleAabb(int a1, float *a2, int a3)
 {
-  return hkpTreeBroadPhase32::querySingleAabb(a1, a2, 0, a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1807260)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

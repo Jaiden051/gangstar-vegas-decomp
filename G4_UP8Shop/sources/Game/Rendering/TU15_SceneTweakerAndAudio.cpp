@@ -1,5 +1,15 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU15_SceneTweakerAndAudio.h"
+extern "C" void g4r_886200(void);
+extern "C" void g4r_8c4360(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_86d690(void);
+extern "C" void g4r_86d6c0(void);
+extern "C" void g4r_86d7d0(void);
+extern "C" void g4r_86d990(void);
+extern "C" void g4r_86da70(void);
+extern "C" void g4r_86daa0(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_85b400(void);
@@ -12050,52 +12060,18 @@ void nullsub_308()
 // Function: sub_86D690  (binary VA: 0x86d690)
 // Original: sub_86D690
 // ----------------------------------------------------------------------------
-char sub_86D690(int a1, int a2)
+int sub_86D690(int a1, int a2)
 {
-  char result;
-
-  result = 32;
-  if ( a2 != 0 )
-  {
-    result = 33;
-    if ( a2 != 1 )
-    {
-      result = 32;
-      if ( a2 != 2 )
-      {
-        result = 33;
-        if ( a2 != 3 )
-          return -1;
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_86d690)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_86D6C0  (binary VA: 0x86d6c0)
 // Original: sub_86D6C0
 // ----------------------------------------------------------------------------
-char sub_86D6C0(int a1, int a2)
+int sub_86D6C0(int a1, int a2)
 {
-  char result;
-
-  result = 30;
-  if ( a2 != 0 )
-  {
-    result = 31;
-    if ( a2 != 1 )
-    {
-      result = 30;
-      if ( a2 != 2 )
-      {
-        result = 31;
-        if ( a2 != 3 )
-          return -1;
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_86d6c0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -12157,55 +12133,9 @@ char sub_86D6F0(int a1, int a2)
 // Function: sub_86D7D0  (binary VA: 0x86d7d0)
 // Original: sub_86D7D0
 // ----------------------------------------------------------------------------
-char sub_86D7D0(int a1, int a2)
+int sub_86D7D0(int a1, int a2)
 {
-  char result;
-  int v3;
-  bool v4; // si
-  typedef const char *_g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef char *_g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v6)) > _g4_s1 ? (20u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v7)) > _g4_s2 ? (28u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 20u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-
-  if ( a1 != 0 && *(uint32_t *)(*(uint32_t *)(a1 + 408) - 12) != 0 )
-  {
-    v3 = *(uint32_t *)(a1 + 404);
-    if ( v3 != 0 )
-    {
-      if ( (*(int (**)(uint32_t))(*(uint32_t *)v3 + 28))(*(uint32_t *)(a1 + 404)) == 5 )
-        return -1;
-      sub_AB7AC0((int)(uintptr_t)(&v6), (glf::Self *)"ATV");
-      v4 = glf::Stricmp(*(glf::Self **)(a1 + 408), v7, v5) == 0;
-      g4_std::string::Destroy(&v7);
-      if ( v4 )
-        return -1;
-    }
-  }
-  result = 52;
-  if ( a2 != 0 )
-  {
-    result = 53;
-    if ( a2 != 1 )
-    {
-      result = 52;
-      if ( a2 != 2 )
-      {
-        result = 53;
-        if ( a2 != 3 )
-          return -1;
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_86d7d0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -12267,107 +12197,27 @@ char sub_86D8B0(int a1, int a2)
 // Function: sub_86D990  (binary VA: 0x86d990)
 // Original: sub_86D990
 // ----------------------------------------------------------------------------
-char sub_86D990(int a1, int a2)
+int sub_86D990(int a1, int a2)
 {
-  char result;
-  int v3;
-  bool v4; // si
-  typedef const char *_g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef char *_g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v6)) > _g4_s1 ? (20u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v7)) > _g4_s2 ? (28u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 20u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-
-  if ( a1 != 0 && *(uint32_t *)(*(uint32_t *)(a1 + 408) - 12) != 0 )
-  {
-    v3 = *(uint32_t *)(a1 + 404);
-    if ( v3 != 0 )
-    {
-      if ( (*(int (**)(uint32_t))(*(uint32_t *)v3 + 28))(*(uint32_t *)(a1 + 404)) == 5 )
-        return -1;
-      sub_AB7AC0((int)(uintptr_t)(&v6), (glf::Self *)"ATV");
-      v4 = glf::Stricmp(*(glf::Self **)(a1 + 408), v7, v5) == 0;
-      g4_std::string::Destroy(&v7);
-      if ( v4 )
-        return -1;
-    }
-  }
-  result = -110;
-  if ( a2 != 0 )
-  {
-    result = -109;
-    if ( a2 != 1 )
-    {
-      result = -110;
-      if ( a2 != 2 )
-      {
-        result = -109;
-        if ( a2 != 3 )
-          return -1;
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_86d990)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_86DA70  (binary VA: 0x86da70)
 // Original: sub_86DA70
 // ----------------------------------------------------------------------------
-char sub_86DA70(int a1, int a2)
+int sub_86DA70(int a1, int a2)
 {
-  char result;
-
-  result = 45;
-  if ( a2 != 0 )
-  {
-    result = 47;
-    if ( a2 != 1 )
-    {
-      result = 45;
-      if ( a2 != 2 )
-      {
-        result = 47;
-        if ( a2 != 3 )
-          return -1;
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_86da70)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_86DAA0  (binary VA: 0x86daa0)
 // Original: sub_86DAA0
 // ----------------------------------------------------------------------------
-char sub_86DAA0(int a1, int a2)
+int sub_86DAA0(int a1, int a2)
 {
-  char result;
-
-  result = 44;
-  if ( a2 != 0 )
-  {
-    result = 46;
-    if ( a2 != 1 )
-    {
-      result = 44;
-      if ( a2 != 2 )
-      {
-        result = 46;
-        if ( a2 != 3 )
-          return -1;
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_86daa0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -25587,134 +25437,7 @@ char sub_885E80(int a1)
 // ----------------------------------------------------------------------------
 void sub_886200(int a1)
 {
-  int v1;
-  uint16_t *v2;
-  int v3;
-  uint16_t *v4;
-  unsigned int v5;
-  int v6;
-  uint16_t *v7;
-  uint16_t *v8;
-  int v9;
-  unsigned int v10;
-  int v11;
-  uint8_t *v12;
-  char *v13;
-  unsigned int v14;
-  int v15;
-  int *v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef uint32_t _g4_t_v19[23];
-  typedef char _g4_t_v20;
-  typedef uint32_t _g4_t_v21[31];
-  enum : size_t {
-    _g4_s0 = 336u,
-    _g4_s1 = (12u + sizeof(_g4_t_v17)) > _g4_s0 ? (12u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v18)) > _g4_s1 ? (28u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v19)) > _g4_s2 ? (32u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (124u + sizeof(_g4_t_v20)) > _g4_s3 ? (124u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (128u + sizeof(_g4_t_v21)) > _g4_s4 ? (128u + sizeof(_g4_t_v21)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 12u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 28u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 32u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 124u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 128u);
-
-  v1 = a1;
-  if ( *(uint32_t *)(a1 + 1488) == 0 )
-  {
-    v2 = (uint16_t *)(a1 + 1492);
-    v3 = sub_4EBBF0(8u, 1);
-    sub_B8DC70(v3);
-    *(uint32_t *)(a1 + 1488) = v3;
-    v19[0] = 0;
-    v19[1] = -1;
-    memset(&v19[2], 0, 32);
-    v19[11] = 0;
-    memset(&v19[13], 0, 40);
-    v19[10] = -1082130432;
-    v19[12] = 1065353216;
-    v20 = 0;
-    v4 = (uint16_t *)(v19);
-    v5 = 93;
-    if ( ((a1 + 1492) & 1) != 0 )
-    {
-      v2 = (uint16_t *)(a1 + 1493);
-      *(uint8_t *)(a1 + 1492) = v19[0];
-      v4 = (uint16_t *)((char *)v19 + 1);
-      v5 = 92;
-    }
-    if ( ((uint8_t)(uintptr_t)(v2) & 2) != 0 )
-    {
-      v5 -= 2;
-      *v2++ = *v4++;
-    }
-    v6 = 0;
-    std::memcpy(v2, v4, 4 * (v5 >> 2));
-    v8 = &v4[2 * (v5 >> 2)];
-    v7 = &v2[2 * (v5 >> 2)];
-    if ( (v5 & 2) != 0 )
-    {
-      *v7 = *v8;
-      v6 = 1;
-    }
-    if ( (v5 & 1) != 0 )
-      LOBYTE(v7[v6]) = v8[v6];
-    vox::Vox3DEmitterParameters::Construct((vox::Vox3DEmitterParameters::Self *)v21);
-    v9 = *(uint32_t *)(a1 + 2108);
-    memset(&v21[7], 0, 32);
-    v21[16] = 0;
-    memset(&v21[18], 0, 40);
-    v21[15] = -1082130432;
-    v21[17] = 1065353216;
-    v21[0] = 1;
-    v21[2] = 1065353216;
-    v21[1] = 2139095039;
-    if ( *(uint32_t *)(v9 - 12) != 0 )
-    {
-      v10 = 0;
-      v17 = a1 + 2108;
-      v11 = 0;
-      do
-      {
-        if ( *(int *)(v9 - 4) >= 0 )
-        {
-          sub_19397C0(v17);
-          v9 = *(uint32_t *)(a1 + 2108);
-        }
-        v12 = (uint8_t *)(v9 + v11);
-        v13 = (char *)(v9 + v11);
-        if ( *(int *)(v9 - 4) >= 0 )
-        {
-          sub_19397C0(v17);
-          v13 = (char *)(*(uint32_t *)(a1 + 2108) + v11);
-        }
-        v14 = *v13;
-        if ( v14 <= 0xFF )
-          LOWORD(v14) = *(uint16_t *)(tolower_tab_ + 2 * v14 + 2);
-        *v12 = v14;
-        v11 = ++v10;
-        v9 = *(uint32_t *)(a1 + 2108);
-      }
-      while ( v10 < *(uint32_t *)(v9 - 12) );
-      v1 = a1;
-    }
-    g4_std::string::construct_copy(&v18, v1 + 2112);
-    if ( *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 345) != 0 )
-      g4_std::string::assign_str(&v18, v1 + 2116);
-    if ( (uint8_t)sub_BB1BA0(*(void **)(v1 + 1488)) != 0 )
-    {
-      v15 = *(uint32_t *)(v1 + 1488);
-      v16 = sub_5F28E0();
-      sub_AB1570((int)(uintptr_t)(v16), v15);
-    }
-    *(uint32_t *)(v1 + 1592) = 1065353216;
-    sub_884500(v1);
-    g4_std::string::Destroy(&v18);
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_886200)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -56152,91 +55875,7 @@ LABEL_52:
 // ----------------------------------------------------------------------------
 volatile int32_t * sub_8C4360(int a1, int a2, boost::intrusive_ptr<glitch::io::IReadFile> *a3, glitch::streaming::CBaseGridStreamingManager::Self **a4)
 {
-  glitch::streaming::CBaseGridStreamingManager::Self *v4;
-  volatile int32_t *v5;
-  volatile int32_t *v6;
-  volatile int32_t *v7;
-  volatile int32_t **v8;
-  bool v9;
-  glitch::streaming::CBaseGridStreamingManager::Self *v10;
-  volatile int32_t ***v11;
-  volatile int32_t **v12;
-  volatile int32_t **v13;
-  volatile int32_t *v14;
-  volatile int32_t *result;
-  typedef volatile int32_t *_g4_t_v16;
-  typedef volatile int32_t *_g4_t_v17;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v16)) > _g4_s0 ? (0u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v17)) > _g4_s1 ? (16u + sizeof(_g4_t_v17)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 0u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 16u);
-
-  v4 = (glitch::streaming::CBaseGridStreamingManager::Self *)opNew(0xACu, 0);
-  glitch::streaming::CBaseGridStreamingManager::Construct(v4, a3);
-  *(uint32_t *)v4 = (uint32_t)(uintptr_t)(&off_2063488);
-  *a4 = v4;
-  v5 = (volatile int32_t *)opNew(0x7Cu, 0);
-  sub_8C3D90((glitch::scene::ICullerBase::Self *)v5, (uint32_t *)v4 + 25, (int *)a4 + 27);
-  if ( v5 != nullptr )
-    sub_8B1B00(v5 + 1);
-  v6 = *((volatile int32_t **)v4 + 36);
-  *((uint32_t *)v4 + 36) = (uint32_t)(uintptr_t)(v5);
-  if ( v6 != nullptr )
-    sub_5459C0(v6);
-  v7 = nullptr;
-  if ( v5 != nullptr )
-    v7 = v5 + 6;
-  v8 = (volatile int32_t **)a4[25];
-  v9 = v8 == (volatile int32_t **)a4[26];
-  v16 = v7;
-  if ( v9 )
-  {
-    sub_85DE80((int *)a4 + 24, &v16);
-  }
-  else
-  {
-    v10 = nullptr;
-    if ( v8 != nullptr )
-    {
-      *v8 = v7;
-      v10 = a4[25];
-    }
-    a4[25] = (glitch::streaming::CBaseGridStreamingManager::Self *)((char *)v10 + 4);
-  }
-  v17 = v5;
-  if ( v5 != nullptr )
-    sub_8B1B00(v5 + 1);
-  v11 = *(volatile int32_t ****)(a1 + 8);
-  v12 = v11[9];
-  if ( v12 == v11[10] )
-  {
-    g4_std::vector_intrusive_ptr_scene_ICul_fd0e1c::M_insert_aux(
-      v11 + 8,
-      v12,
-      &v17);
-  }
-  else
-  {
-    v13 = nullptr;
-    if ( v12 != nullptr )
-    {
-      v14 = v17;
-      v9 = v17 == nullptr;
-      *v12 = v17;
-      if ( !v9 )
-        sub_8B1B00(v14 + 1);
-      v13 = v11[9];
-    }
-    v11[9] = v13 + 1;
-  }
-  result = v17;
-  if ( v17 != nullptr )
-    return (volatile int32_t *)sub_5459C0(v17);
-  return result;
+  return (volatile int32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_8c4360)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 

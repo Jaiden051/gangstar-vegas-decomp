@@ -2,6 +2,10 @@
 #include "havok_physics_hkpMultith.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_186e500(void);
+extern "C" void g4r_186e5b0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_186e530(void);
 extern "C" void g4r_186e5f0(void);
 extern "C" void g4r_186e680(void);
@@ -33,8 +37,7 @@ void * hkpMultithreadedVehicleManager::staticClass()
 // ----------------------------------------------------------------------------
 void hkpMultithreadedVehicleManager::Destroy(hkpMultithreadedVehicleManager::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A55E8);
-  hkpVehicleManager::Destroy(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_186e500)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -61,23 +64,7 @@ int hkpMultithreadedVehicleManager::getBufferSize(int a1)
 // ----------------------------------------------------------------------------
 int hkpMultithreadedVehicleManager::updateBeforeCollisionDetection(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  hkpVehicleInstance::Self *v3;
-  int result;
-
-  v1 = 0;
-  v2 = a1[1];
-  if ( v2 > 0 )
-  {
-    do
-    {
-      v3 = *(hkpVehicleInstance::Self **)(*a1 + 4 * v1++);
-      result = hkpVehicleInstance::updateBeforeCollisionDetection(v3);
-    }
-    while ( v1 != v2 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_186e5b0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------

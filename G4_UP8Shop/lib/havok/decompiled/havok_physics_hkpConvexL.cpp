@@ -2,6 +2,20 @@
 #include "havok_physics_hkpConvexL.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_16c2f50(void);
+extern "C" void g4r_16c9590(void);
+extern "C" void g4r_16c95e0(void);
+extern "C" void g4r_16c9e80(void);
+extern "C" void g4r_16e9d10(void);
+extern "C" void g4r_16e9dc0(void);
+extern "C" void g4r_16e9e00(void);
+extern "C" void g4r_16e9e40(void);
+extern "C" void g4r_16ea400(void);
+extern "C" void g4r_16ea600(void);
+extern "C" void g4r_16ea7d0(void);
+extern "C" void g4r_16eab30(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_16c93d0(void);
 extern "C" void g4r_16c94d0(void);
 extern "C" void g4r_16c9d80(void);
@@ -63,15 +77,7 @@ void hkpConvexListFilter::Destroy(hkpConvexListFilter::Self *self)
 // ----------------------------------------------------------------------------
 void hkpConvexListFilter::Destroy_ea16c2f50(hkpConvexListFilter::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 8;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16c2f50)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -107,21 +113,7 @@ int hkpConvexListShape::getFirstVertex(hkpConvexListShape::Self *self, hkVector4
 // ----------------------------------------------------------------------------
 int hkpConvexListShape::getNumCollisionSpheres(hkpConvexListShape::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-
-  if ( *((int *)self + 18) <= 0 )
-    return 0;
-  v1 = 0;
-  v2 = 0;
-  do
-  {
-    v3 = *(uint32_t *)(*((uint32_t *)self + 17) + 4 * v1++);
-    v2 += G4_VCALL<int>(v3, 52);
-  }
-  while ( (int32_t)(*((uint32_t *)self + 18)) > v1 );
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_16c9590)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -130,21 +122,7 @@ int hkpConvexListShape::getNumCollisionSpheres(hkpConvexListShape::Self *self)
 // ----------------------------------------------------------------------------
 hkSphere::Self * hkpConvexListShape::getCollisionSpheres(hkpConvexListShape::Self *self, hkSphere::Self *a2)
 {
-  int v2;
-  hkSphere::Self *i;
-  int v4;
-  hkSphere::Self *v6;
-
-  v2 = 0;
-  for ( i = a2;
-        (int32_t)(*((uint32_t *)self + 18)) > v2;
-        i = (hkSphere::Self *)((char *)v6 + 16 * G4_VCALL<int>(v4, 52)) )
-  {
-    v6 = i;
-    v4 = *(uint32_t *)(*((uint32_t *)self + 17) + 4 * v2++);
-    G4_VCALL<void>(v4, 56, i);
-  }
-  return a2;
+  return (hkSphere::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16c95e0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -345,15 +323,7 @@ void hkpConvexListShape::Destroy(hkpConvexListShape::Self *self)
 // ----------------------------------------------------------------------------
 void hkpConvexListShape::Destroy_ea16c9e80(hkpConvexListShape::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpConvexListShape::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 80;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16c9e80)((uint32_t)(uintptr_t)self);
 }
 
 
@@ -432,10 +402,7 @@ void hkpConvexListAgent::Destroy(hkpConvexListAgent::Self *self)
 // ----------------------------------------------------------------------------
 uint32_t * hkpConvexListAgent::invalidateTim(int a1, int a2)
 {
-  if ( *(uint8_t *)(a1 + 120) != 0 )
-    return hkpGskBaseAgent::invalidateTim((uint32_t *)a1);
-  else
-    return (uint32_t *)hkAgent1nMachine_InvalidateTim(a1 + 48, a2);
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16e9d10)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -456,12 +423,7 @@ int hkpConvexListAgent::warpTime(int a1, float a2, int64_t a3)
 // ----------------------------------------------------------------------------
 hkpGskfAgent::Self * hkpConvexListAgent::removePoint(hkpConvexListAgent::Self *self, uint16_t a2)
 {
-  hkpGskfAgent::Self *result;
-
-  result = (hkpGskfAgent::Self *)(self);
-  if ( *((uint8_t *)self + 120) != 0 )
-    return hkpGskfAgent::removePoint(self, a2);
-  return result;
+  return (hkpGskfAgent::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16e9dc0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -470,12 +432,7 @@ hkpGskfAgent::Self * hkpConvexListAgent::removePoint(hkpConvexListAgent::Self *s
 // ----------------------------------------------------------------------------
 hkpGskfAgent::Self * hkpConvexListAgent::commitPotential(hkpConvexListAgent::Self *self, uint16_t a2)
 {
-  hkpGskfAgent::Self *result;
-
-  result = (hkpGskfAgent::Self *)(self);
-  if ( *((uint8_t *)self + 120) != 0 )
-    return hkpGskfAgent::commitPotential(self, a2);
-  return result;
+  return (hkpGskfAgent::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16e9e00)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -484,8 +441,7 @@ hkpGskfAgent::Self * hkpConvexListAgent::commitPotential(hkpConvexListAgent::Sel
 // ----------------------------------------------------------------------------
 void hkpConvexListAgent::createZombie(hkpConvexListAgent::Self *self, uint16_t a2)
 {
-  if ( *((uint8_t *)self + 120) != 0 )
-    hkpGskfAgent::createZombie(self, a2);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_16e9e40)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -521,7 +477,7 @@ int hkpConvexListAgent::staticLinearCast(int a1, uint32_t *a2, int a3, int a4, i
 // ----------------------------------------------------------------------------
 int hkpConvexListAgent::linearCast(int a1, int a2, uint32_t *a3, int a4, int a5, int a6)
 {
-  return hkpConvexListAgent::staticLinearCast(a2, a3, a4, a5, a6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16ea400)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -530,15 +486,7 @@ int hkpConvexListAgent::linearCast(int a1, int a2, uint32_t *a3, int a4, int a5,
 // ----------------------------------------------------------------------------
 void hkpConvexListAgent::Destroy_ea16ea600(hkpConvexListAgent::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 128;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16ea600)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -556,7 +504,7 @@ int hkpConvexListAgent::staticGetPenetrations(int a1, uint32_t *a2, int a3, int 
 // ----------------------------------------------------------------------------
 int hkpConvexListAgent::getPenetrations(int a1, int a2, uint32_t *a3, int a4, int a5)
 {
-  return hkpConvexListAgent::staticGetPenetrations(a2, a3, a4, a5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16ea7d0)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -574,7 +522,7 @@ int hkpConvexListAgent::staticGetClosestPoints(int a1, uint32_t *a2, int a3, uin
 // ----------------------------------------------------------------------------
 int hkpConvexListAgent::getClosestPoints(int a1, int a2, uint32_t *a3, int a4, uint32_t *a5)
 {
-  return hkpConvexListAgent::staticGetClosestPoints(a2, a3, a4, a5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16eab30)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------

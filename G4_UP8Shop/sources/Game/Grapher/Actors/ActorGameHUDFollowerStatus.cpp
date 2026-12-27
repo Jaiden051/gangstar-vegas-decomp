@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameHUDFollowerStatus.h"
+extern "C" void g4r_c52840(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameHUDFollowerStatus::CreateInstance  (binary VA: 0x0)
@@ -152,53 +153,7 @@ int sub_C478A0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_C52840(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4)
 {
-  grapher::ActorContext::Self *a1 = nullptr;
-  grapher::ActorVariable::Self *Variable;
-  int *v5;
-  int *v7;
-  int v8;
-  int v9;
-  int v10;
-  void *v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-
-  v12 = sub_857260(a2, 0, (int)(uintptr_t)(a4));
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a2, 1);
-  sub_837200((int)(uintptr_t)(a2), Variable, a4, v8, v9, v10, (int)(uintptr_t)(v11), v12, v14, v15, v16, a1);
-  if ( a3 != 0 )
-  {
-    if ( a3 == 1 && v13 != 0 )
-    {
-      if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-      {
-        sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-        __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-      }
-      v7 = nullptr;
-      if ( byte_20D49A8 == 0 )
-        v7 = (int *)(&dword_20D49A0);
-      sub_82B920((int)(uintptr_t)(v7), v13, 42);
-    }
-  }
-  else if ( v13 != 0 )
-  {
-    if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-    {
-      sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-      __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-    }
-    v5 = nullptr;
-    if ( byte_20D49A8 == 0 )
-      v5 = (int *)(&dword_20D49A0);
-    sub_82B8C0((int)(uintptr_t)(v5), v13, 42);
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a2, 2, a4));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c52840)((uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 

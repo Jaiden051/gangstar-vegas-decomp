@@ -2,6 +2,10 @@
 #include "havok_physics_hkpPositio.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_171b4b0(void);
+extern "C" void g4r_171b5c0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_171b510(void);
 
 // ----------------------------------------------------------------------------
@@ -28,15 +32,7 @@ void hkpPositionConstraintMotor::Destroy(hkpPositionConstraintMotor::Self *self)
 // ----------------------------------------------------------------------------
 void hkpPositionConstraintMotor::Destroy_ea171b4b0(hkpPositionConstraintMotor::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 36;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_171b4b0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -54,15 +50,7 @@ int hkpPositionConstraintMotor::clone(hkpPositionConstraintMotor::Self *self)
 // ----------------------------------------------------------------------------
 void hkpPositionConstraintMotor::Construct(hkpPositionConstraintMotor::Self *self)
 {
-  *((uint32_t *)self + 6) = 1065353216;
-  *((uint32_t *)self + 8) = 1065353216;
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 3) = -915135488;
-  *((uint32_t *)self + 4) = 1232348160;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209D1E8);
-  *((uint8_t *)self + 8) = 1;
-  *((uint32_t *)self + 5) = 1061997773;
-  *((uint32_t *)self + 7) = 0x40000000;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_171b5c0)((uint32_t)(uintptr_t)self);
 }
 
 

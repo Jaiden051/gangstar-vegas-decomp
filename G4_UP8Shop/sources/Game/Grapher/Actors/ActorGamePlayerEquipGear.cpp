@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGamePlayerEquipGear.h"
+extern "C" void g4r_8329e0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGamePlayerEquipGear::CreateInstance  (binary VA: 0x0)
@@ -127,19 +128,7 @@ int sub_8238A0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_8329E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  int v4;
-  int v5;
-  int v6;
-
-  if ( a2 == 0 )
-  {
-    Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-    v4 = (int)(uintptr_t)(sub_837200(a1, Variable, a3));
-    v6 = sub_8F0680(v5);
-    sub_90AA60(v6, v4);
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 2, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_8329e0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

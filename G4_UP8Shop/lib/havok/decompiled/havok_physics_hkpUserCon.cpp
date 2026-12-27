@@ -1,32 +1,17 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpUserCon.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1854450(void);
+extern "C" void g4r_1854630(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpUserConvexRadiusBuilder::Destroy  (binary VA: 0x1854450)
 // Original: hkpUserConvexRadiusBuilder::~hkpUserConvexRadiusBuilder
 // ----------------------------------------------------------------------------
 void hkpUserConvexRadiusBuilder::Destroy(hkpUserConvexRadiusBuilder::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A43E8);
-  v1 = *((uint32_t *)self + 4);
-  *((uint32_t *)self + 3) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 2),
-      8 * v1);
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 4) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v2 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v3 = 20;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v3 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v2, 12, self, v3);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1854450)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -35,19 +20,7 @@ void hkpUserConvexRadiusBuilder::Destroy(hkpUserConvexRadiusBuilder::Self *self)
 // ----------------------------------------------------------------------------
 void hkpUserConvexRadiusBuilder::Destroy_ea1854630(hkpUserConvexRadiusBuilder::Self *self)
 {
-  int v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A43E8);
-  v1 = *((uint32_t *)self + 4);
-  *((uint32_t *)self + 3) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 2),
-      8 * v1);
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 4) = 0x80000000;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1854630)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

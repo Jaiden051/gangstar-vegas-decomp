@@ -2,6 +2,17 @@
 #include "havok_physics_hkpStaticC.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_16ee9b0(void);
+extern "C" void g4r_16eeb70(void);
+extern "C" void g4r_16eec50(void);
+extern "C" void g4r_172d020(void);
+extern "C" void g4r_172d5c0(void);
+extern "C" void g4r_172d600(void);
+extern "C" void g4r_180d5f0(void);
+extern "C" void g4r_180d8d0(void);
+extern "C" void g4r_180de50(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_16eea00(void);
 extern "C" void g4r_16eeb00(void);
 extern "C" void g4r_16eeca0(void);
@@ -84,7 +95,7 @@ int hkpStaticCompoundAgent::staticLinearCast(float a1, float a2, float a3, float
 // ----------------------------------------------------------------------------
 int hkpStaticCompoundAgent::linearCast(int a1, float a2, float a3, float a4, float a5, float a6)
 {
-  return hkpStaticCompoundAgent::staticLinearCast(a2, a3, a4, a5, a6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16ee9b0)((uint32_t)a1, COERCE_UNSIGNED_INT(a2), COERCE_UNSIGNED_INT(a3), COERCE_UNSIGNED_INT(a4), COERCE_UNSIGNED_INT(a5), COERCE_UNSIGNED_INT(a6));
 }
 
 // ----------------------------------------------------------------------------
@@ -111,8 +122,7 @@ void hkpStaticCompoundAgent::Destroy_ea16eeb00(hkpStaticCompoundAgent::Self *sel
 // ----------------------------------------------------------------------------
 void hkpStaticCompoundAgent::Construct(hkpStaticCompoundAgent::Self *self, hkpContactMgr::Self *a2)
 {
-  hkpBvTreeAgent::Construct(self, a2);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209B928);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_16eeb70)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -139,15 +149,7 @@ hkpStaticCompoundAgent::Self * hkpStaticCompoundAgent::createStaticCompoundVsSha
 // ----------------------------------------------------------------------------
 hkpStaticCompoundAgent::Self * hkpStaticCompoundAgent::createStaticCompoundVsStaticCompoundAgent(int a1, int a2, int a3, hkpContactMgr::Self *a4)
 {
-  int address;
-  hkpStaticCompoundAgent::Self *v5;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v5 = (hkpStaticCompoundAgent::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                                   *(uint32_t *)(*(uint32_t *)address + 44),
-                                   64);
-  hkpStaticCompoundAgent::Construct(v5, a4);
-  return v5;
+  return (hkpStaticCompoundAgent::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16eec50)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -226,26 +228,7 @@ unsigned int hkpStaticCompoundShapeBreakableMaterial::convertShapeKeyToSubShapeI
 // ----------------------------------------------------------------------------
 int hkpStaticCompoundShapeBreakableMaterial::convertShapeKeysToSubShapeIds(hkpStaticCompoundShapeBreakableMaterial::Self *self, hkArray<unsigned int, hkContainerHeapAllocator::Self> *a2)
 {
-  char v2;
-  int result;
-  int v4;
-  uint32_t *v5;
-
-  v2 = *((uint8_t *)self + 13);
-  result = *((uint32_t *)a2 + 1) - 1;
-  v4 = 4 * result;
-  if ( result >= 0 )
-  {
-    do
-    {
-      --result;
-      v5 = (uint32_t *)(*(uint32_t *)a2 + v4);
-      v4 -= 4;
-      *v5 >>= ((v2) & 31);
-    }
-    while ( result != -1 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_172d020)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -323,8 +306,7 @@ void (**hkpStaticCompoundShapeBreakableMaterial::Construct(
 // ----------------------------------------------------------------------------
 void hkpStaticCompoundShapeBreakableMaterial::Construct(hkpStaticCompoundShapeBreakableMaterial::Self *self, const hkpStaticCompoundShapeBreakableMaterial::Self *a2)
 {
-  hkpBreakableMultiMaterial::Construct(self, a2);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209E9A8);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_172d5c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -333,16 +315,7 @@ void hkpStaticCompoundShapeBreakableMaterial::Construct(hkpStaticCompoundShapeBr
 // ----------------------------------------------------------------------------
 hkpStaticCompoundShapeBreakableMaterial::Self * hkpStaticCompoundShapeBreakableMaterial::duplicate(hkpStaticCompoundShapeBreakableMaterial::Self *self)
 {
-  int address;
-  hkpStaticCompoundShapeBreakableMaterial::Self *v2;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v2 = (hkpStaticCompoundShapeBreakableMaterial::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44)
-                                                                                  + 8))(
-                                                    *(uint32_t *)(*(uint32_t *)address + 44),
-                                                    36);
-  hkpStaticCompoundShapeBreakableMaterial::Construct(v2, self);
-  return v2;
+  return (hkpStaticCompoundShapeBreakableMaterial::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_172d600)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -441,14 +414,7 @@ void hkpStaticCompoundShape::Destroy(hkpStaticCompoundShape::Self *self)
 // ----------------------------------------------------------------------------
 void hkpStaticCompoundShape_Internals::AabbCastQuery::AabbCastCollectorWrapper::Destroy_ea180d5f0(hkpStaticCompoundShape_Internals::AabbCastQuery::AabbCastCollectorWrapper::Self *self)
 {
-  int address;
-
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_209B900);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  (*(void (**)(uint32_t, hkpStaticCompoundShape_Internals::AabbCastQuery::AabbCastCollectorWrapper::Self *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-    *(uint32_t *)(*(uint32_t *)address + 44),
-    self,
-    28);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_180d5f0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -475,15 +441,7 @@ int hkpStaticCompoundShape::getAabb(hkpStaticCompoundShape::Self *self, const hk
 // ----------------------------------------------------------------------------
 void hkpStaticCompoundShape::Destroy_ea180d8d0(hkpStaticCompoundShape::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpStaticCompoundShape::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 112;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_180d8d0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -537,27 +495,7 @@ int hkpStaticCompoundShape::isShapeKeyEnabled(hkpStaticCompoundShape::Self *self
 // ----------------------------------------------------------------------------
 int hkpStaticCompoundShape::enableAllInstancesAndShapeKeys(hkpStaticCompoundShape::Self *self)
 {
-  int result;
-  int v2;
-  int v3;
-  int v4;
-
-  hkpShapeKeyTable::clear((hkpStaticCompoundShape::Self *)((char *)self + 56));
-  result = *((uint32_t *)self + 9);
-  v2 = 0;
-  if ( result > 0 )
-  {
-    do
-    {
-      v3 = v2++;
-      result = *((uint32_t *)self + 8) + (v3 << 6);
-      v4 = *(uint32_t *)(result + 12);
-      *(uint32_t *)(result + 44) = 1056964608;
-      *(uint32_t *)(result + 12) = v4 & 0x78F | 0x3F000000;
-    }
-    while ( (int32_t)(*((uint32_t *)self + 9)) > v2 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_180de50)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

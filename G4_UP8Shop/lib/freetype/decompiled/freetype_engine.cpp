@@ -1,6 +1,15 @@
 #include "Core/Utils/DecompTypes.h"
 #include "freetype_engine.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_11aa810(void);
+extern "C" void g4r_11abc50(void);
+extern "C" void g4r_11ac870(void);
+extern "C" void g4r_11ad620(void);
+extern "C" void g4r_11ae880(void);
+extern "C" void g4r_11b18c0(void);
+extern "C" void g4r_11b2f30(void);
+
 
 
 
@@ -29,22 +38,9 @@ extern "C" void g4r_11b08f0(void);
 // Function: FT_RoundFix  (binary VA: 0x11aa810)
 // Original: FT_RoundFix
 // ----------------------------------------------------------------------------
-int16_t FT_RoundFix(int a1)
+int FT_RoundFix(int a1)
 {
-  int v1;
-  int v2;
-
-  if ( a1 < 0 )
-  {
-    v2 = 0x8000 - a1;
-    LOWORD(v2) = 0;
-    return -v2;
-  }
-  else
-  {
-    LOWORD(v1) = 0;
-  }
-  return v1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_11aa810)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -1133,52 +1129,18 @@ LABEL_15:
 // Function: FT_Select_Size  (binary VA: 0x11abbe0)
 // Original: FT_Select_Size
 // ----------------------------------------------------------------------------
-char FT_Select_Size(int a1, int a2)
+int FT_Select_Size(int a1, int a2)
 {
-  return (char)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_11abbe0)((uint32_t)a1, (uint32_t)a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_11abbe0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
 // Function: FT_Request_Size  (binary VA: 0x11abc50)
 // Original: FT_Request_Size
 // ----------------------------------------------------------------------------
-char FT_Request_Size(uint32_t *a1, int *a2)
+int FT_Request_Size(uint32_t *a1, int *a2)
 {
-  int v2;
-  int (*v3)(uint32_t, int *);
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-
-  LOBYTE(v2) = 35;
-  if ( a1 != nullptr )
-  {
-    LOBYTE(v2) = 6;
-    if ( a2 != nullptr && a2[1] >= 0 && a2[2] >= 0 && (unsigned int)*a2 <= 4 )
-    {
-      v3 = *(int (**)(uint32_t, int *))(*(uint32_t *)(a1[24] + 12) + 88);
-      if ( v3 != nullptr )
-      {
-        v2 = v3(a1[22], a2);
-      }
-      else if ( (a1[2] & 3) == 2 )
-      {
-        v2 = FT_Match_Size((int)(uintptr_t)(a1), a2, 0, &v5);
-        if ( v2 == 0 )
-          v2 = FT_Select_Size((int)(uintptr_t)(a1), v5);
-      }
-      else
-      {
-        FT_Request_Metrics((int)(uintptr_t)(a1), a2);
-        LOBYTE(v2) = 0;
-      }
-    }
-  }
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_11abc50)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1809,43 +1771,9 @@ int FT_Face_GetCharVariantIndex(uint32_t *a1, int a2, int a3)
 // Function: FT_Set_Charmap  (binary VA: 0x11ac870)
 // Original: FT_Set_Charmap
 // ----------------------------------------------------------------------------
-char FT_Set_Charmap(uint32_t *a1, int a2)
+int FT_Set_Charmap(uint32_t *a1, int a2)
 {
-  char result;
-  uint32_t *v3;
-  int CMap_Format;
-  uint32_t *v5;
-
-  result = 35;
-  if ( a1 != nullptr )
-  {
-    v3 = (uint32_t *)a1[10];
-    result = 38;
-    if ( v3 != nullptr )
-    {
-      CMap_Format = FT_Get_CMap_Format(a2);
-      result = 6;
-      if ( CMap_Format != 14 )
-      {
-        v5 = &v3[a1[9]];
-        if ( v3 < v5 )
-        {
-          do
-          {
-            if ( *v3 == a2 )
-            {
-              a1[23] = *v3;
-              return 0;
-            }
-            ++v3;
-          }
-          while ( v5 > v3 );
-          return 6;
-        }
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_11ac870)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2628,42 +2556,9 @@ LABEL_23:
 // Function: FT_Outline_Check  (binary VA: 0x11ad620)
 // Original: FT_Outline_Check
 // ----------------------------------------------------------------------------
-char FT_Outline_Check(int16_t *a1)
+int FT_Outline_Check(int16_t *a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int i;
-  int v5;
-
-  v1 = 6;
-  if ( a1 != nullptr )
-  {
-    v2 = *a1;
-    LOBYTE(v1) = 0;
-    v3 = a1[1];
-    if ( (v3 | v2) != 0 )
-    {
-      if ( v2 > 0 && v3 > 0 )
-      {
-        for ( i = -1; ; i = v5 )
-        {
-          v5 = *(int16_t *)(*((uint32_t *)a1 + 3) + 2 * v1);
-          if ( v5 >= v3 || v5 <= i )
-            break;
-          if ( v2 <= ++v1 )
-          {
-            LOBYTE(v1) = 0;
-            if ( v3 - 1 != v5 )
-              LOBYTE(v1) = 6;
-            return v1;
-          }
-        }
-      }
-      LOBYTE(v1) = 6;
-    }
-  }
-  return v1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_11ad620)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -3598,93 +3493,9 @@ LABEL_7:
 // Function: FT_Raccess_Get_HeaderInfo  (binary VA: 0x11ae880)
 // Original: FT_Raccess_Get_HeaderInfo
 // ----------------------------------------------------------------------------
-char FT_Raccess_Get_HeaderInfo(int a1, uint32_t *a2, unsigned int a3, unsigned int *a4, unsigned int *a5)
+int FT_Raccess_Get_HeaderInfo(int a1, uint32_t *a2, unsigned int a3, unsigned int *a4, unsigned int *a5)
 {
-  int v5;
-  int64_t v6; // rdi
-  bool v7;
-  uint16_t v8; // si
-  unsigned int v9;
-  typedef unsigned int _g4_t_v11;
-  typedef unsigned int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef unsigned int _g4_t_v14[3];
-  typedef char _g4_t_v15;
-  typedef uint8_t _g4_t_v16[16];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v11)) > _g4_s0 ? (8u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v12)) > _g4_s1 ? (12u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v13)) > _g4_s2 ? (28u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v14)) > _g4_s3 ? (32u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (47u + sizeof(_g4_t_v15)) > _g4_s4 ? (47u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v16)) > _g4_s5 ? (48u + sizeof(_g4_t_v16)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 32u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 47u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 48u);
-
-  v5 = FT_Stream_Seek(a2, a3);
-  v13 = v5;
-  if ( v5 == 0 )
-  {
-    v5 = FT_Stream_Read(a2, v14, 0x10u);
-    v13 = v5;
-    if ( v5 == 0 )
-    {
-      v12 = a3 + __builtin_bswap32(v14[0]);
-      *a5 = v12;
-      v11 = a3 + __builtin_bswap32(v14[1]);
-      if ( v12 + __builtin_bswap32(v14[2]) != v11 || v11 == a3 )
-      {
-        LOBYTE(v5) = 2;
-      }
-      else
-      {
-        v5 = FT_Stream_Seek(a2, v11);
-        v13 = v5;
-        if ( v5 == 0 )
-        {
-          v16[15] = v15 + 1;
-          v5 = FT_Stream_Read(a2, v16, 0x10u);
-          v13 = v5;
-          if ( v5 == 0 )
-          {
-            v6 = 0x100000001LL;
-            do
-            {
-              if ( v16[v5] != 0 )
-                LODWORD(v6) = 0;
-              v7 = v16[v5] == *((uint8_t *)v14 + v5);
-              ++v5;
-              if ( !v7 )
-                HIDWORD(v6) = 0;
-            }
-            while ( v5 != 16 );
-            LOBYTE(v5) = 2;
-            if ( v6 != 0 )
-            {
-              v13 = FT_Stream_Skip(a2, 8);
-              v8 = FT_Stream_ReadUShort(a2, &v13);
-              LOBYTE(v5) = v13;
-              if ( v13 == 0 )
-              {
-                v9 = v11 + v8;
-                v5 = FT_Stream_Seek(a2, v9);
-                if ( v5 == 0 )
-                  *a4 = v9;
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_11ae880)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -5953,89 +5764,9 @@ int FT_Stream_Free(int a1, int a2)
 // Function: FT_Stream_New  (binary VA: 0x11b18c0)
 // Original: FT_Stream_New
 // ----------------------------------------------------------------------------
-char FT_Stream_New(int *a1, int *a2, uint32_t *a3)
+int FT_Stream_New(int *a1, int *a2, uint32_t *a3)
 {
-  int v3;
-  uint32_t *v4;
-  int v5;
-  uint32_t *v6;
-  int v7;
-  int v8;
-  typedef uint32_t *_g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v10)) > _g4_s0 ? (8u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v12)) > _g4_s2 ? (16u + sizeof(_g4_t_v12)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 16u);
-
-  LOBYTE(v3) = 33;
-  *a3 = 0;
-  if ( a1 != nullptr )
-  {
-    LOBYTE(v3) = 6;
-    if ( a2 != nullptr )
-    {
-      v11 = *a1;
-      v4 = (uint32_t *)(ft_mem_alloc(*a1, 40, v12));
-      LOBYTE(v3) = v12[0];
-      v5 = v11;
-      v6 = a3;
-      if ( v12[0] == 0 )
-      {
-        v4[7] = v11;
-        v7 = *a2;
-        if ( (*a2 & 1) != 0 )
-        {
-          FT_Stream_OpenMemory(v4, a2[1], a2[2]);
-          v3 = v12[0];
-          v5 = v11;
-          v6 = a3;
-        }
-        else if ( (v7 & 4) != 0 )
-        {
-          v3 = FT_Stream_Open((int)(uintptr_t)(v4), (char *)a2[3]);
-          v8 = a2[3];
-          v12[0] = v3;
-          v4[4] = v8;
-          v5 = v11;
-          v6 = a3;
-        }
-        else
-        {
-          if ( (v7 & 2) == 0 || a2[4] == 0 )
-          {
-            v12[0] = 6;
-LABEL_14:
-            v10 = v6;
-            ft_mem_free(v5, (int)(uintptr_t)(v4));
-            LOBYTE(v3) = v12[0];
-            *v10 = 0;
-            return v3;
-          }
-          ft_mem_free(v11, (int)(uintptr_t)(v4));
-          v4 = (uint32_t *)a2[4];
-          v3 = v12[0];
-          v5 = v11;
-          v6 = a3;
-        }
-        if ( v3 == 0 )
-        {
-          v4[7] = v5;
-          *v6 = (uint32_t)(uintptr_t)(v4);
-          return v3;
-        }
-        goto LABEL_14;
-      }
-    }
-  }
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_11b18c0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -6781,73 +6512,9 @@ uint32_t * FT_List_Add(uint32_t *a1, uint32_t *a2)
 // Function: FT_New_Size  (binary VA: 0x11b2f30)
 // Original: FT_New_Size
 // ----------------------------------------------------------------------------
-char FT_New_Size(uint32_t *a1, uint32_t *a2)
+int FT_New_Size(uint32_t *a1, uint32_t *a2)
 {
-  char result;
-  int (*v3)(uint32_t *);
-  int v4;
-  typedef int _g4_t_v5;
-  typedef uint32_t *_g4_t_v6;
-  typedef uint32_t *_g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v6)) > _g4_s1 ? (20u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v7)) > _g4_s2 ? (24u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v8)) > _g4_s3 ? (28u + sizeof(_g4_t_v8)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v9)) > _g4_s4 ? (32u + sizeof(_g4_t_v9)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 20u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 24u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 32u);
-
-  result = 35;
-  if ( a1 != nullptr )
-  {
-    result = 36;
-    if ( a2 != nullptr )
-    {
-      result = 34;
-      if ( a1[24] != 0 )
-      {
-        *a2 = 0;
-        v8 = a1[25];
-        v5 = *(uint32_t *)(a1[24] + 12);
-        v7 = (uint32_t *)(ft_mem_alloc(v8, *(uint32_t *)(v5 + 40), v9));
-        v6 = nullptr;
-        if ( v9[0] != 0 )
-          goto LABEL_5;
-        v6 = (uint32_t *)(ft_mem_alloc(v8, 12, v9));
-        if ( v9[0] != 0 )
-          goto LABEL_5;
-        *v7 = (uint32_t)(uintptr_t)(a1);
-        v7[10] = 0;
-        v3 = *(int (**)(uint32_t *))(v5 + 56);
-        if ( v3 != nullptr )
-        {
-          v4 = v3(v7);
-          v9[0] = v4;
-        }
-        else
-        {
-          v4 = v9[0];
-        }
-        if ( v4 != 0 || (*a2 = (uint32_t)(uintptr_t)(v7), v6[2] = (uint32_t)(uintptr_t)(v7), FT_List_Add(a1 + 27, v6), result = 0, v9[0] != 0) )
-        {
-LABEL_5:
-          ft_mem_free(v8, (int)(uintptr_t)(v6));
-          ft_mem_free(v8, (int)(uintptr_t)(v7));
-          return v9[0];
-        }
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_11b2f30)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

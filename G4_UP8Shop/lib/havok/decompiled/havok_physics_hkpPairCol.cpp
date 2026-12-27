@@ -2,6 +2,10 @@
 #include "havok_physics_hkpPairCol.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1761690(void);
+extern "C" void g4r_17618d0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1761520(void);
 extern "C" void g4r_1761730(void);
 extern "C" void g4r_1761800(void);
@@ -147,15 +151,7 @@ void hkpPairCollisionFilter::Destroy(hkpPairCollisionFilter::Self *self)
 // ----------------------------------------------------------------------------
 void hkpPairCollisionFilter::Destroy_ea1761690(hkpPairCollisionFilter::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpPairCollisionFilter::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 64;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1761690)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -182,24 +178,7 @@ hkpPairCollisionFilter::Self * hkpPairCollisionFilter::isCollisionEnabled(hkpPai
 // ----------------------------------------------------------------------------
 int hkpPairCollisionFilter::clearAll(hkpPairCollisionFilter::Self *self)
 {
-  int64_t v1; // rax
-  int v2;
-
-  v1 = *((unsigned int *)self + 14);
-  v2 = *((uint32_t *)self + 14) + 1;
-  if ( (int)v1 >= 0 )
-  {
-    do
-    {
-      LODWORD(v1) = HIDWORD(v1)++;
-      LODWORD(v1) = *((uint32_t *)self + 12) + 16 * v1;
-      *(uint32_t *)v1 = 0;
-      *(uint32_t *)(v1 + 4) = 0;
-    }
-    while ( HIDWORD(v1) != v2 );
-  }
-  *((uint32_t *)self + 13) &= 0x80000000;
-  return v1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_17618d0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

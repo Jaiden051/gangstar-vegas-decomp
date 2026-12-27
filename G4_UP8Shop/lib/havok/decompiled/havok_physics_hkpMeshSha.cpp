@@ -2,6 +2,10 @@
 #include "havok_physics_hkpMeshSha.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1aeb750(void);
+extern "C" void g4r_1aeb9c0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1aeb790(void);
 extern "C" void g4r_1aeba30(void);
 extern "C" void g4r_1aebbb0(void);
@@ -42,12 +46,7 @@ void * hkpMeshShape::staticClass()
 // ----------------------------------------------------------------------------
 unsigned int hkpMeshShape::setWeldingInfo(hkpMeshShape::Self *self, unsigned int a2, int16_t a3)
 {
-  unsigned int result;
-
-  result = *(uint32_t *)(*((uint32_t *)self + 13) + 56 * (a2 >> (((32 - *((uint32_t *)self + 12))) & 31)) + 52)
-         + (a2 & (0xFFFFFFFF >> ((*((uint32_t *)self + 12)) & 31)));
-  *(uint16_t *)(*((uint32_t *)self + 16) + 2 * result) = a3;
-  return result;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1aeb750)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -65,28 +64,7 @@ int hkpMeshShape::getChildShape(int a1, unsigned int a2, int a3)
 // ----------------------------------------------------------------------------
 int hkpMeshShape::getCollisionFilterInfo(hkpMeshShape::Self *self, unsigned int a2)
 {
-  int v2;
-  unsigned int v3;
-  int v4;
-  uint8_t *v5;
-  int v6;
-  int v7;
-
-  v2 = *((uint32_t *)self + 12);
-  v3 = *((uint32_t *)self + 13) + 56 * (a2 >> (((32 - v2)) & 31));
-  v4 = *(uint32_t *)(v3 + 32);
-  if ( v4 != 0
-    && ((v5 = (uint8_t *)(v4 + *(uint32_t *)(v3 + 36) * (a2 & (0xFFFFFFFF >> ((v2) & 31)))), *(uint8_t *)(v3 + 17) == 1)
-      ? (v6 = *v5)
-      : (v6 = *(uint16_t *)v5),
-        (v7 = *(uint32_t *)(v3 + 40) + *(uint32_t *)(v3 + 44) * v6) != 0) )
-  {
-    return *(uint32_t *)v7;
-  }
-  else
-  {
-    return 0;
-  }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1aeb9c0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

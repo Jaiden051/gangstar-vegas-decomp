@@ -2,6 +2,12 @@
 #include "havok_physics_hkpContinu.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1740650(void);
+extern "C" void g4r_17407b0(void);
+extern "C" void g4r_1740ef0(void);
+extern "C" void g4r_1741af0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1740710(void);
 extern "C" void g4r_1740810(void);
 extern "C" void g4r_1740930(void);
@@ -72,18 +78,7 @@ void hkpContinuousSimulation::assertThereIsNoCollisionInformationForAgent()
 // ----------------------------------------------------------------------------
 int hkpContinuousSimulation::warpTime(hkpContinuousSimulation::Self *self, float a2)
 {
-  int v2;
-  int64_t i; // rax
-  float *v4;
-
-  v2 = *(uint32_t *)(*((uint32_t *)self + 3) + 8);
-  for ( i = 0; (int32_t)*(uint32_t *)(v2 + 52) > (int)i; *v4 = *v4 + a2 )
-  {
-    LODWORD(i) = i + 1;
-    v4 = (float *)(*(uint32_t *)(v2 + 48) + HIDWORD(i));
-    HIDWORD(i) += 112;
-  }
-  return i;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1740650)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -101,15 +96,7 @@ void hkpContinuousSimulation::Destroy(hkpContinuousSimulation::Self *self)
 // ----------------------------------------------------------------------------
 void hkpContinuousSimulation::Destroy_ea17407b0(hkpContinuousSimulation::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpContinuousSimulation::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 80;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_17407b0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -145,16 +132,7 @@ void hkpContinuousSimulation::Construct(hkpContinuousSimulation::Self *self, hkp
 // ----------------------------------------------------------------------------
 hkpContinuousSimulation::Self * hkpContinuousSimulation::create(hkpContinuousSimulation::Self *self)
 {
-  int address;
-  hkpContinuousSimulation::Self *v2;
-
-  *(uintptr_t *)(unk_21293C8) = (uintptr_t)(1);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v2 = (hkpContinuousSimulation::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                                    *(uint32_t *)(*(uint32_t *)address + 44),
-                                    80);
-  hkpContinuousSimulation::Construct(v2, (hkpWorld::Self *)(self));
-  return v2;
+  return (hkpContinuousSimulation::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1740ef0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -181,14 +159,7 @@ void hkpContinuousSimulation::collideEntitiesBroadPhaseContinuous(hkpContinuousS
 // ----------------------------------------------------------------------------
 int hkpContinuousSimulation::collideEntitiesNarrowPhaseContinuous(int a1, int a2, int a3, int a4)
 {
-  return ((hkpSimulation::processAgentsOfEntities(
-           a1,
-           a2,
-           a3,
-           a4,
-           hkpContinuousSimulation::processAgentCollideContinuous,
-           0,
-           0)), (int)0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1741af0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

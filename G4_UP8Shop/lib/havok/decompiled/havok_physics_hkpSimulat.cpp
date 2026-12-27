@@ -2,6 +2,19 @@
 #include "havok_physics_hkpSimulat.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_176c640(void);
+extern "C" void g4r_176c730(void);
+extern "C" void g4r_176c790(void);
+extern "C" void g4r_176c7f0(void);
+extern "C" void g4r_176f4b0(void);
+extern "C" void g4r_1783770(void);
+extern "C" void g4r_17837a0(void);
+extern "C" void g4r_17838f0(void);
+extern "C" void g4r_1783ac0(void);
+extern "C" void g4r_1783b20(void);
+extern "C" void g4r_1784050(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_176c5a0(void);
 extern "C" void g4r_176c670(void);
 extern "C" void g4r_176ca70(void);
@@ -160,7 +173,7 @@ int hkpSimulation::stepDeltaTime(hkpSimulation::Self *self, hkpWorld::Self *a2)
 // ----------------------------------------------------------------------------
 int hkpSimulation::processAgentResetCollisionInformation(int a1, int a2, uint32_t *a3)
 {
-  return hkAgentNnMachine_InvalidateTimInAgent(a2, a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_176c640)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -178,15 +191,7 @@ uint32_t * hkpSimulation::processAgentCollideDiscrete(int a1, int a2, int *a3, u
 // ----------------------------------------------------------------------------
 void hkpSimulation::Destroy_ea176c730(hkpSimulation::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpSimulation::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 44;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_176c730)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -195,16 +200,7 @@ void hkpSimulation::Destroy_ea176c730(hkpSimulation::Self *self)
 // ----------------------------------------------------------------------------
 void hkpSimulation::Construct(hkpSimulation::Self *self, hkpWorld::Self *a2)
 {
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 6) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A0208);
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)(a2);
-  *((uint32_t *)self + 8) = -1082130432;
-  *((uint32_t *)self + 9) = 953267991;
-  *((uint32_t *)self + 10) = 0;
-  *((uint8_t *)self + 16) = 1;
-  *((uint32_t *)self + 2) = 0;
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_176c790)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -213,16 +209,7 @@ void hkpSimulation::Construct(hkpSimulation::Self *self, hkpWorld::Self *a2)
 // ----------------------------------------------------------------------------
 hkpSimulation::Self * hkpSimulation::create(hkpSimulation::Self *self)
 {
-  int address;
-  hkpSimulation::Self *v2;
-
-  *(uintptr_t *)(unk_2129F44) = (uintptr_t)(1);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v2 = (hkpSimulation::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                          *(uint32_t *)(*(uint32_t *)address + 44),
-                          44);
-  hkpSimulation::Construct(v2, self);
-  return v2;
+  return (hkpSimulation::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_176c7f0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -766,7 +753,7 @@ void hkpSimulation::processAgentsOfEntities(int a1, int a2, int a3, int a4, char
 // ----------------------------------------------------------------------------
 void hkpSimulation::collideEntitiesNarrowPhaseDiscrete(int a1, int a2, int a3, int a4, int a5)
 {
-  hkpSimulation::processAgentsOfEntities(a1, a2, a3, a4, (char *)hkpSimulation::processAgentCollideDiscrete, 0, a5);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_176f4b0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -815,9 +802,7 @@ int hkpSimulationIsland::addCallbackRequest(hkpSimulationIsland::Self *self, hkp
 // ----------------------------------------------------------------------------
 int hkpSimulationIsland::addConstraintToCriticalLockedIsland(hkpSimulationIsland::Self *self, hkpConstraintInstance::Self *a2)
 {
-  return hkpWorldOperationUtil::addConstraintToCriticalLockedIsland(
-           *(hkpWorldOperationUtil::Self **)(*((uint32_t *)a2 + 5) + 8),
-           a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1783770)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -826,9 +811,7 @@ int hkpSimulationIsland::addConstraintToCriticalLockedIsland(hkpSimulationIsland
 // ----------------------------------------------------------------------------
 int hkpSimulationIsland::removeConstraintFromCriticalLockedIsland(hkpSimulationIsland::Self *self, hkpConstraintInstance::Self *a2)
 {
-  return hkpWorldOperationUtil::removeConstraintFromCriticalLockedIsland(
-           *(hkpWorldOperationUtil::Self **)(*((uint32_t *)a2 + 5) + 8),
-           a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_17837a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -846,15 +829,7 @@ void hkpSimulationIsland::Destroy(hkpSimulationIsland::Self *self)
 // ----------------------------------------------------------------------------
 void hkpSimulationIsland::Destroy_ea17838f0(hkpSimulationIsland::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpSimulationIsland::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 132;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_17838f0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -881,15 +856,7 @@ int hkpSimulationIsland::internalAddEntity(hkpSimulationIsland::Self *self, hkpE
 // ----------------------------------------------------------------------------
 hkpSimulationIsland::Self * hkpSimulationIsland::internalRemoveEntity(hkpSimulationIsland::Self *self, hkpEntity::Self *a2)
 {
-  *(uint32_t *)(*((uint32_t *)self + 19) + 4 * *((uint16_t *)a2 + 82)) = *(uint32_t *)(*((uint32_t *)self + 19)
-                                                                                       + 4 * *((uint32_t *)self + 20)
-                                                                                       - 4);
-  *(uint16_t *)(*(uint32_t *)(*((uint32_t *)self + 19) + 4 * *((uint16_t *)a2 + 82)) + 164) = *((uint16_t *)a2 + 82);
-  --*((uint32_t *)self + 20);
-  *((uint32_t *)a2 + 50) = 0;
-  *((uint16_t *)a2 + 82) = -1;
-  *((uint8_t *)self + 37) = *((uint8_t *)self + 37) & 0xFC | 1;
-  return self;
+  return (hkpSimulationIsland::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1783ac0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -898,25 +865,7 @@ hkpSimulationIsland::Self * hkpSimulationIsland::internalRemoveEntity(hkpSimulat
 // ----------------------------------------------------------------------------
 int hkpSimulationIsland::addAction(hkpSimulationIsland::Self *self, hkpAction::Self *a2)
 {
-  int v2;
-  int result;
-  int v4;
-
-  v2 = *((uint32_t *)self + 16);
-  if ( v2 == (*((uint32_t *)self + 17) & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore(
-      (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
-      (hkpSimulationIsland::Self *)((char *)self + 60),
-      4,
-      v4);
-    v2 = *((uint32_t *)self + 16);
-  }
-  result = *((uint32_t *)self + 15);
-  *(uint32_t *)(result + 4 * v2) = (uint32_t)(uintptr_t)(a2);
-  ++*((uint32_t *)self + 16);
-  *((uint32_t *)a2 + 3) = (uint32_t)(uintptr_t)(self);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1783b20)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -961,18 +910,7 @@ void hkpSimulationIsland::isValid()
 // ----------------------------------------------------------------------------
 hkpSimulationIsland::Self * hkpSimulationIsland::mergeConstraintInfo(hkpSimulationIsland::Self *self, hkpSimulationIsland::Self *a2)
 {
-  hkpSimulationIsland::Self *result;
-  int v3;
-
-  result = self;
-  v3 = *((uint32_t *)a2 + 2);
-  if ( (int32_t)(*((uint32_t *)self + 2)) >= v3 )
-    v3 = *((uint32_t *)self + 2);
-  *((uint32_t *)self + 2) = v3;
-  *((uint32_t *)self + 3) += *((uint32_t *)a2 + 3);
-  *((uint32_t *)self + 4) += *((uint32_t *)a2 + 4);
-  *((uint32_t *)self + 5) += *((uint32_t *)a2 + 5);
-  return result;
+  return (hkpSimulationIsland::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1784050)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

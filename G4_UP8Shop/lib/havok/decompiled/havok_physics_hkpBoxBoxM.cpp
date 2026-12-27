@@ -2,6 +2,9 @@
 #include "havok_physics_hkpBoxBoxM.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_16ca2f0(void);
+
+// recovered bodies (sources/Recovered)
 
 // ----------------------------------------------------------------------------
 // Function: hkpBoxBoxManifold::Construct  (binary VA: 0x16ca2f0)
@@ -9,17 +12,7 @@
 // ----------------------------------------------------------------------------
 void hkpBoxBoxManifold::Construct(hkpBoxBoxManifold::Self *self)
 {
-  *((uint16_t *)self + 1) = 0;
-  *((uint16_t *)self + 3) = 0;
-  *((uint16_t *)self + 5) = 0;
-  *((uint16_t *)self + 7) = 0;
-  *((uint16_t *)self + 9) = 0;
-  *((uint16_t *)self + 11) = 0;
-  *((uint16_t *)self + 13) = 0;
-  *((uint16_t *)self + 15) = 0;
-  *((uint8_t *)self + 33) = 0;
-  *((uint8_t *)self + 32) = 0;
-  *((uint8_t *)self + 34) = 0;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16ca2f0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

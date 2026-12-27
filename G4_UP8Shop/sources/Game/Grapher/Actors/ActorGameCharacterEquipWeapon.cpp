@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterEquipWeapon.h"
+extern "C" void g4r_856fe0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterEquipWeapon::CreateInstance  (binary VA: 0x0)
@@ -136,106 +137,7 @@ int sub_84FF40(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_856FE0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorContext::Self *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  char v8;
-  uint32_t *v9;
-  int v10;
-  grapher::ActorContext::Self *v11;
-  uint32_t v12[7];
-
-  v3 = a3;
-  v12[0] = (uint32_t)(uintptr_t)(v12);
-  v12[1] = (uint32_t)(uintptr_t)(v12);
-  sub_856EF0(a1, (int)(uintptr_t)(v12), (int)(uintptr_t)(a3));
-  if ( a2 == 1 )
-  {
-    if ( (uint32_t *)v12[0] == v12 )
-      goto LABEL_10;
-    v11 = a3;
-    v9 = (uint32_t *)v12[0];
-    do
-    {
-      if ( (uint8_t)sub_97FD30(v9[2]) != 0 )
-      {
-        sub_8F3950(v9[2]);
-      }
-      else
-      {
-        if ( (uint8_t)sub_8ED2A0(*(uint32_t *)(v9[2] + 1132), 1) != 0 )
-          (*(void (**)(uint32_t, int))(**(uint32_t **)(v9[2] + 1132) + 36))(*(uint32_t *)(v9[2] + 1132), 1);
-        else
-          sub_8ED2D0(*(uint32_t *)(v9[2] + 1132));
-        sub_9EE090(v9[2], 1);
-      }
-      v9 = (uint32_t *)*v9;
-    }
-    while ( v9 != v12 );
-LABEL_9:
-    v3 = v11;
-    goto LABEL_10;
-  }
-  if ( a2 == 2 )
-  {
-    if ( (uint32_t *)v12[0] == v12 )
-      goto LABEL_10;
-    v11 = a3;
-    v7 = (uint32_t *)v12[0];
-    do
-    {
-      v8 = sub_97FD30(v7[2]);
-      v10 = v7[2];
-      if ( v8 != 0 )
-      {
-        sub_906BC0(v10);
-      }
-      else if ( (uint8_t)sub_987F30(v10) == 0 )
-      {
-        sub_8ED2D0(*(uint32_t *)(v7[2] + 1132));
-        sub_9EE090(v7[2], 1);
-      }
-      v7 = (uint32_t *)*v7;
-    }
-    while ( v7 != v12 );
-    goto LABEL_9;
-  }
-  if ( a2 == 0 && (uint32_t *)v12[0] != v12 )
-  {
-    v11 = a3;
-    v4 = (uint32_t *)v12[0];
-    do
-    {
-      while ( (uint8_t)sub_97FD30(v4[2]) != 0 )
-      {
-        sub_8F39F0(v4[2]);
-        v4 = (uint32_t *)*v4;
-        if ( v4 == v12 )
-          goto LABEL_9;
-      }
-      G4_VCALL<void>(v4[2], 424, *(uint32_t *)(v4[2] + 2508));
-      sub_9EE090(v4[2], 1);
-      v4 = (uint32_t *)*v4;
-    }
-    while ( v4 != v12 );
-    goto LABEL_9;
-  }
-LABEL_10:
-  grapher::ActorBase::FireEvent(a1, 3, v3);
-  v5 = (uint32_t *)v12[0];
-  if ( (uint32_t *)v12[0] != v12 )
-  {
-    while ( 1 )
-    {
-      v6 = (uint32_t *)*v5;
-      opDelete(v5);
-      if ( v6 == v12 )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_856fe0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

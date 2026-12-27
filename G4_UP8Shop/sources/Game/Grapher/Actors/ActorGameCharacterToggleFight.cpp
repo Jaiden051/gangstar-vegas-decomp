@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterToggleFight.h"
+extern "C" void g4r_846d60(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterToggleFight::CreateInstance  (binary VA: 0x0)
@@ -161,100 +162,7 @@ int sub_83DC00(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_846D60(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  uint8_t *v3;
-  uint8_t *v4;
-  int *v5;
-  grapher::ActorVariable::Self *Variable;
-  uint8_t v8;
-  grapher::ActorVariable::Self *v9;
-  uint8_t v10;
-  grapher::ActorVariable::Self *v11;
-  uint8_t v12;
-  grapher::ActorVariable::Self *v13;
-  uint8_t v14;
-  grapher::ActorVariable::Self *v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  int v36;
-  void (*v37)(uint8_t *, int, uint32_t);
-  int v38;
-  void (*v39)(uint8_t *, int, uint32_t);
-  int v40;
-  void (*v41)(uint8_t *, int, uint32_t);
-  int v42;
-  void (*v43)(uint8_t *, int, uint32_t);
-  int v44;
-  int v45;
-  int v46;
-  int v47;
-  int v48;
-  int v49;
-  int v50;
-  int v51;
-  int v52;
-  int v53;
-
-  v3 = (uint8_t *)sub_857260(a1, 0, a3);
-  v4 = v3;
-  if ( v3 != nullptr )
-  {
-    v5 = (int *)G4_VCALL<int>(v3, 16);
-    if ( v5 != nullptr )
-    {
-      if ( v5 == (int *)(&dword_20D75F0) )
-      {
-LABEL_8:
-        v36 = *(uint32_t *)(*(uint32_t *)v4 + 120);
-        Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-        v8 = sub_837730((int)(uintptr_t)(a1), Variable, a3, v16, v21, v26, v31, v36, v44, v49);
-        v37(v4, 118, v8);
-        v38 = *(uint32_t *)(*(uint32_t *)v4 + 120);
-        v9 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 2);
-        v10 = sub_837730((int)(uintptr_t)(a1), v9, a3, v17, v22, v27, v32, v38, v45, v50);
-        v39(v4, 119, v10);
-        v40 = *(uint32_t *)(*(uint32_t *)v4 + 120);
-        v11 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 2);
-        v12 = sub_837730((int)(uintptr_t)(a1), v11, a3, v18, v23, v28, v33, v40, v46, v51);
-        v41(v4, 120, v12);
-        v42 = *(uint32_t *)(*(uint32_t *)v4 + 120);
-        v13 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 2);
-        v14 = sub_837730((int)(uintptr_t)(a1), v13, a3, v19, v24, v29, v34, v42, v47, v52);
-        v43(v4, 121, v14);
-        v15 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 3);
-        v4[2213] = sub_837730((int)(uintptr_t)(a1), v15, a3, v20, v25, v30, v35, (int)(uintptr_t)(v43), v48, v53);
-      }
-      else
-      {
-        while ( 1 )
-        {
-          v5 = (int *)v5[1];
-          if ( v5 == nullptr )
-            break;
-          if ( v5 == (int *)(&dword_20D75F0) )
-            goto LABEL_8;
-        }
-      }
-    }
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_846d60)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

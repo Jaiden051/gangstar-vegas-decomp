@@ -45,9 +45,9 @@ int hkpGsk::checkTriangleBoundaries(int a1, float *a2, int a3, int a4)
 // Function: hkpGsk::processEdgeTriangle  (binary VA: 0x178eb40)
 // Original: hkpGsk::processEdgeTriangle
 // ----------------------------------------------------------------------------
-char hkpGsk::processEdgeTriangle(int a1, __m128 *a2, __m128 *a3, uint32_t *a4, uint32_t *a5, char a6, int a7)
+int hkpGsk::processEdgeTriangle(int a1, __m128 *a2, __m128 *a3, uint32_t *a4, uint32_t *a5, char a6, int a7)
 {
-  return (char)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_178eb40)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)a6, (uint32_t)a7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_178eb40)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)a6, (uint32_t)a7);
 }
 
 // ----------------------------------------------------------------------------

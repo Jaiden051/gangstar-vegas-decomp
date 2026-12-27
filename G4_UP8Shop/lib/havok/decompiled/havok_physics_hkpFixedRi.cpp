@@ -2,6 +2,10 @@
 #include "havok_physics_hkpFixedRi.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1775dd0(void);
+extern "C" void g4r_1775e70(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1775bc0(void);
 extern "C" void g4r_1775e00(void);
 
@@ -56,8 +60,7 @@ void hkpFixedRigidMotion::setAngularVelocity()
 // ----------------------------------------------------------------------------
 void hkpFixedRigidMotion::Destroy(hkpFixedRigidMotion::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A06A8);
-  hkpKeyframedRigidMotion::Destroy(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1775dd0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -75,9 +78,7 @@ void hkpFixedRigidMotion::Destroy_ea1775e00(hkpFixedRigidMotion::Self *self)
 // ----------------------------------------------------------------------------
 void hkpFixedRigidMotion::Construct(hkpFixedRigidMotion::Self *self, const hkVector4f::Self *a2, const hkQuaternionf::Self *a3)
 {
-  hkpKeyframedRigidMotion::Construct(self, a2, a3);
-  *((uint8_t *)self + 8) = 5;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A06A8);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1775e70)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

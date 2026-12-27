@@ -2,6 +2,9 @@
 #include "havok_physics_hkpBinaryA.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1b02f70(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1b02fa0(void);
 extern "C" void g4r_1b03040(void);
 extern "C" void g4r_1b03120(void);
@@ -34,16 +37,7 @@ void * hkpBinaryAction::getClassType()
 // ----------------------------------------------------------------------------
 hkpWorld::Self * hkpBinaryAction::entityRemovedCallback(hkpBinaryAction::Self *self)
 {
-  hkpWorld::Self *result;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-
-  result = *((hkpWorld::Self **)self + 2);
-  if ( result != nullptr )
-    return hkpWorld::removeActionImmediately(result, self, v2, v3, v4, v5);
-  return result;
+  return (hkpWorld::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1b02f70)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

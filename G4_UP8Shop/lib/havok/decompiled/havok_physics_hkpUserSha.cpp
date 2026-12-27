@@ -2,6 +2,9 @@
 #include "havok_physics_hkpUserSha.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_184afd0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_184a370(void);
 extern "C" void g4r_184a480(void);
 extern "C" void g4r_184ece0(void);
@@ -117,20 +120,7 @@ void hkpUserShapePhantomTypeIdentifier::Destroy_ea184a480(hkpUserShapePhantomTyp
 // ----------------------------------------------------------------------------
 int hkpUserShapePhantomTypeIdentifier::registerShapePhantomType(uint32_t *a1, int a2)
 {
-  int v2;
-  int result;
-  int v4;
-
-  v2 = a1[3];
-  if ( v2 == (a1[4] & 0x3FFFFFFF) )
-  {
-    hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, (hkMemoryAllocator::Self *)(a1 + 2), 4, v4);
-    v2 = a1[3];
-  }
-  result = a1[2];
-  *(uint32_t *)(result + 4 * v2) = a2;
-  ++a1[3];
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_184afd0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

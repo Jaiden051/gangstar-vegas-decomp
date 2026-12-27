@@ -2,6 +2,11 @@
 #include "havok_physics_hkpAabbPha.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1748a70(void);
+extern "C" void g4r_1748ac0(void);
+extern "C" void g4r_1748e90(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1748b10(void);
 extern "C" void g4r_1748c80(void);
 extern "C" void g4r_1748d80(void);
@@ -66,15 +71,7 @@ int hkpAabbPhantom::getType()
 // ----------------------------------------------------------------------------
 hkAabb::Self * hkpAabbPhantom::calcAabb(hkpAabbPhantom::Self *self, hkAabb::Self *a2)
 {
-  *(uint32_t *)a2 = *((uint32_t *)self + 40);
-  *((uint32_t *)a2 + 1) = *((uint32_t *)self + 41);
-  *((uint32_t *)a2 + 2) = *((uint32_t *)self + 42);
-  *((uint32_t *)a2 + 3) = *((uint32_t *)self + 43);
-  *((uint32_t *)a2 + 4) = *((uint32_t *)self + 44);
-  *((uint32_t *)a2 + 5) = *((uint32_t *)self + 45);
-  *((uint32_t *)a2 + 6) = *((uint32_t *)self + 46);
-  *((uint32_t *)a2 + 7) = *((uint32_t *)self + 47);
-  return a2;
+  return (hkAabb::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1748a70)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -83,33 +80,7 @@ hkAabb::Self * hkpAabbPhantom::calcAabb(hkpAabbPhantom::Self *self, hkAabb::Self
 // ----------------------------------------------------------------------------
 hkpAabbPhantom::Self * hkpAabbPhantom::isOverlappingCollidableAdded(hkpAabbPhantom::Self *self, const hkpCollidable::Self *a2, int a3)
 {
-  hkpAabbPhantom::Self *result;
-  int v4;
-  uint32_t *v5;
-  int v6;
-
-  result = self;
-  v4 = *((uint32_t *)a2 + 49);
-  if ( v4 <= 0 )
-  {
-LABEL_6:
-    *(uint8_t *)self = 0;
-    return result;
-  }
-  v5 = *((uint32_t **)a2 + 48);
-  v6 = 0;
-  if ( *v5 != a3 )
-  {
-    while ( ++v6 != v4 )
-    {
-      if ( v5[v6] == a3 )
-        goto LABEL_7;
-    }
-    goto LABEL_6;
-  }
-LABEL_7:
-  *(uint8_t *)self = 1;
-  return result;
+  return (hkpAabbPhantom::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1748ac0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -154,15 +125,7 @@ void hkpAabbPhantom::Destroy(hkpAabbPhantom::Self *self)
 // ----------------------------------------------------------------------------
 void hkpAabbPhantom::Destroy_ea1748e90(hkpAabbPhantom::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpAabbPhantom::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 208;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1748e90)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

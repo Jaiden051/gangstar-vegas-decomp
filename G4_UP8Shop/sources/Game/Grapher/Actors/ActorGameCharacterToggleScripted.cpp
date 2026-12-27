@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterToggleScripted.h"
+extern "C" void g4r_8479e0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterToggleScripted::CreateInstance  (binary VA: 0x0)
@@ -153,85 +154,7 @@ int sub_83EC20(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_8479E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  void **v3;
-  char v4; // bp
-  int v5;
-  bool v6;
-  grapher::ActorVariable::Self *Variable;
-  char *v8;
-  size_t v9;
-  uint8_t *v10;
-  void **v11;
-  void **v12;
-  int v13;
-  int v14;
-  int v15;
-  void **v16;
-  int v17;
-  char *s;
-  void *v19[9];
-
-  v16 = v19;
-  v19[0] = v19;
-  v19[1] = v19;
-  sub_8392C0(a1, 0, (int)(uintptr_t)(v19), (int)(uintptr_t)(a3));
-  v3 = (void **)v19[0];
-  if ( v19[0] != v19 )
-  {
-    do
-    {
-      v10 = (uint8_t *)(v3[2]);
-      if ( v10 != nullptr )
-      {
-        if ( a2 != 0 )
-        {
-          if ( a2 == 2 )
-          {
-            v6 = G4_VCALL<int>(v10, 116, 136) == 0;
-            v5 = v6;
-            v4 = !v6;
-          }
-          else
-          {
-            v4 = 1;
-            v5 = 0;
-            v6 = false;
-          }
-        }
-        else
-        {
-          v4 = 0;
-          v5 = 1;
-          v6 = true;
-        }
-        LOBYTE(v15) = v6;
-        G4_VCALL<void>(v10, 120, 136, v5);
-        v10[2896] = v15;
-        v10[1964] = v4;
-        Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-        sub_837C70(&s, (int)(uintptr_t)(a1), Variable, a3, v13, v14, v15, (int)(uintptr_t)(v16), v17, (int)(uintptr_t)(s), (int)(uintptr_t)(v19[0]));
-        v8 = s;
-        v9 = strlen(s);
-        g4_std_compat::string_assign((int)(uintptr_t)(v10 + 3168), v8, v9);
-        g4_std::string::Destroy(&s);
-      }
-      v3 = (void **)*v3;
-    }
-    while ( v3 != v16 );
-  }
-  grapher::ActorBase::FireEvent(a1, 3, a3);
-  v11 = (void **)v19[0];
-  if ( v19[0] != v16 )
-  {
-    while ( 1 )
-    {
-      v12 = (void **)*v11;
-      opDelete(v11);
-      if ( v12 == v16 )
-        break;
-      v11 = v12;
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_8479e0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

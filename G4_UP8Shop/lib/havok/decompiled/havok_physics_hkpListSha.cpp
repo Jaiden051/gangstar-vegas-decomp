@@ -2,6 +2,15 @@
 #include "havok_physics_hkpListSha.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_16a4080(void);
+extern "C" void g4r_16a41f0(void);
+extern "C" void g4r_16a42b0(void);
+extern "C" void g4r_16a42e0(void);
+extern "C" void g4r_16a45e0(void);
+extern "C" void g4r_1784680(void);
+extern "C" void g4r_17846c0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_16a3af0(void);
 extern "C" void g4r_16a3ed0(void);
 extern "C" void g4r_16a40f0(void);
@@ -129,25 +138,7 @@ int hkpListShape::castRayWithCollector(int a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 int hkpListShape::getFirstKey(hkpListShape::Self *self)
 {
-  int v1;
-  unsigned int v2;
-
-  v1 = *((uint32_t *)self + 7);
-  if ( v1 <= 0 )
-    return -1;
-  if ( (*((uint8_t *)self + 80) & 1) == 0 )
-  {
-    v2 = 0;
-    while ( ++v2 != v1 )
-    {
-      if ( v2 == 256 )
-        return 256;
-      if ( ((1 << ((v2) & 31)) & *((uint32_t *)self + (v2 >> 5) + 20)) != 0 )
-        return v2;
-    }
-    return -1;
-  }
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_16a4080)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -165,15 +156,7 @@ void hkpListShape::Destroy(hkpListShape::Self *self)
 // ----------------------------------------------------------------------------
 void hkpListShape::Destroy_ea16a41f0(hkpListShape::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpListShape::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 112;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16a41f0)((uint32_t)(uintptr_t)self);
 }
 
 
@@ -205,19 +188,7 @@ void (**hkpListShape::Construct(int a1, int a2))(hkpListShape::Self * self)
 // ----------------------------------------------------------------------------
 int hkpListShape::disableChild(hkpListShape::Self *self, unsigned int a2)
 {
-  char *v2;
-  int v3;
-  int result;
-
-  v2 = (char *)self + 4 * (a2 >> 5);
-  v3 = *((uint32_t *)v2 + 20);
-  result = v3 & ~(1 << ((a2) & 31));
-  if ( v3 != result )
-  {
-    *((uint32_t *)v2 + 20) = result;
-    ++*((uint16_t *)self + 19);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16a42b0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -226,19 +197,7 @@ int hkpListShape::disableChild(hkpListShape::Self *self, unsigned int a2)
 // ----------------------------------------------------------------------------
 int hkpListShape::enableChild(hkpListShape::Self *self, unsigned int a2)
 {
-  char *v2;
-  int v3;
-  int result;
-
-  v2 = (char *)self + 4 * (a2 >> 5);
-  v3 = *((uint32_t *)v2 + 20);
-  result = v3 | (1 << ((a2) & 31));
-  if ( v3 != result )
-  {
-    *((uint32_t *)v2 + 20) = result;
-    --*((uint16_t *)self + 19);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16a42e0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -266,21 +225,7 @@ int * hkpListShape::recalcAabbExtents(hkpListShape::Self *self, hkAabb::Self *a2
 // ----------------------------------------------------------------------------
 int * hkpListShape::recalcAabbExtents(hkpListShape::Self *self)
 {
-  typedef int _g4_t_v2;
-  typedef float _g4_t_v3;
-  typedef float _g4_t_v4[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v2)) > _g4_s0 ? (8u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v3)) > _g4_s1 ? (12u + sizeof(_g4_t_v3)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v4)) > _g4_s2 ? (16u + sizeof(_g4_t_v4)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 8u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 16u);
-
-  return hkpListShape::recalcAabbExtents(self, (hkAabb::Self *)v4, v2, v3, v4[0], v4[1], v4[2], v4[3], v4[4], v4[5], v4[6]);
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_16a45e0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -460,8 +405,7 @@ void (**hkpListShapeBreakableMaterial::Construct(
 // ----------------------------------------------------------------------------
 void hkpListShapeBreakableMaterial::Construct(hkpListShapeBreakableMaterial::Self *self, const hkpListShapeBreakableMaterial::Self *a2)
 {
-  hkpBreakableMultiMaterial::Construct(self, a2);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A0AE8);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_1784680)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -470,15 +414,7 @@ void hkpListShapeBreakableMaterial::Construct(hkpListShapeBreakableMaterial::Sel
 // ----------------------------------------------------------------------------
 hkpListShapeBreakableMaterial::Self * hkpListShapeBreakableMaterial::duplicate(hkpListShapeBreakableMaterial::Self *self)
 {
-  int address;
-  hkpListShapeBreakableMaterial::Self *v2;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v2 = (hkpListShapeBreakableMaterial::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                                          *(uint32_t *)(*(uint32_t *)address + 44),
-                                          36);
-  hkpListShapeBreakableMaterial::Construct(v2, self);
-  return v2;
+  return (hkpListShapeBreakableMaterial::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_17846c0)((uint32_t)(uintptr_t)self);
 }
 
 

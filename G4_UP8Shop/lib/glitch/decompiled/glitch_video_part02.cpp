@@ -2,6 +2,9 @@
 #include "glitch_video_part02.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_e27e40(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_e34a20(void);
 
 
@@ -11334,36 +11337,9 @@ char ** glitch::video::getStringsInternal_eae27e20()
 // Function: glitch::video::pixel_format::getPackedType  (binary VA: 0xe27e40)
 // Original: glitch::video::pixel_format::getPackedType
 // ----------------------------------------------------------------------------
-char glitch::video::pixel_format::getPackedType(int a1)
+int glitch::video::pixel_format::getPackedType(int a1)
 {
-  uint8_t *v1;
-  int v2;
-  uint8_t v3;
-
-  v1 = &glitch::video::pixel_format::detail::PFDTable[40 * a1];
-  v2 = (uint8_t)v1[20];
-  v3 = v1[23];
-  if ( (*v1 & 0x40) == 0 && v3 != 1 )
-  {
-    if ( v1[20] != 0 )
-    {
-      if ( v2 == 1 )
-      {
-        LOBYTE(v2) = 2;
-        if ( v3 != 2 )
-          LOBYTE(v2) = -1;
-      }
-      else
-      {
-        LOBYTE(v2) = -1;
-      }
-    }
-    else
-    {
-      LOBYTE(v2) = 2 - (v3 < 3u);
-    }
-  }
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_e27e40)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

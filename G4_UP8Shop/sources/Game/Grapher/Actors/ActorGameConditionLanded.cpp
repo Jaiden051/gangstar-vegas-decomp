@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameConditionLanded.h"
+extern "C" void g4r_c419c0(void);
+extern "C" void g4r_c41820(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameConditionLanded::CreateInstance  (binary VA: 0x0)
@@ -124,72 +126,7 @@ int sub_C44340(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 char sub_C419C0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int v3;
-  int v4;
-  g4_cxa_guard_t *v6;
-
-  v3 = sub_857260(a1, 0, (int)(uintptr_t)(a3));
-  v4 = v3;
-  if ( v3 == 0 )
-    return v3;
-  v3 = *(uint32_t *)(*(uint32_t *)(v3 + 408) - 12);
-  if ( v3 == 0 )
-    return v3;
-  v3 = *(uint32_t *)(v4 + 404);
-  if ( v3 == 0 )
-    return v3;
-  if ( (*(uint8_t (**)(uint32_t))(*(uint32_t *)v3 + 36))(*(uint32_t *)(v4 + 404)) != 0 )
-  {
-    v6 = (g4_cxa_guard_t *)(*(uint32_t *)(**(uint32_t **)(v4 + 780) - 12) + *(uint32_t *)(v4 + 780));
-    if ( G4_VCALL<uint8_t>(v6, 220) == 0 )
-    {
-      v3 = G4_VCALL<int>(v4, 432);
-      if ( (uint8_t)v3 == 0 )
-        return v3;
-    }
-  }
-  else
-  {
-    v3 = *(uint32_t *)(*(uint32_t *)(v4 + 408) - 12);
-    if ( v3 == 0 )
-      return v3;
-    v3 = *(uint32_t *)(v4 + 404);
-    if ( v3 == 0 )
-      return v3;
-    LOBYTE(v3) = (*(int (**)(uint32_t))(*(uint32_t *)v3 + 32))(*(uint32_t *)(v4 + 404));
-    if ( (v3 & 2) == 0 )
-      return v3;
-    if ( (*(uint8_t (**)(uint32_t))(**(uint32_t **)(v4 + 1836) + 44))(*(uint32_t *)(v4 + 1836)) == 0 )
-    {
-      v3 = sub_97EB90(v4);
-      if ( (uint8_t)v3 == 0 )
-        return v3;
-    }
-    v3 = sub_9873F0(v4, 13);
-    if ( (uint8_t)v3 != 0 )
-      return v3;
-    v3 = sub_9873F0(v4, 12);
-    if ( (uint8_t)v3 != 0 )
-      return v3;
-    v3 = sub_9873F0(v4, 10);
-    if ( (uint8_t)v3 != 0 )
-      return v3;
-    v3 = sub_9873F0(v4, 11);
-    if ( (uint8_t)v3 != 0 )
-      return v3;
-    v3 = sub_9873F0(v4, 12);
-    if ( (uint8_t)v3 != 0 )
-      return v3;
-  }
-  grapher::ActorBase::FireEvent(a1, 2, a3);
-  if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
-  }
-  grapher::ActorManager::RemoveFromUpdateList((grapher::ActorManager::Self *)&unk_20D5B60, a1, a3);
-  return v3;
+  return (char)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c419c0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -198,15 +135,7 @@ char sub_C419C0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Sel
 // ----------------------------------------------------------------------------
 int sub_C41820(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  G4_VCALL<void>(a1, 28, a3);
-  if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
-  }
-  grapher::ActorManager::AddIntoUpdateList((grapher::ActorManager::Self *)&unk_20D5B60, a1, a3);
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c41820)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

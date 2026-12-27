@@ -52881,6 +52881,11 @@ static void g4_loc_A20BB0(uint8_t *self) {
 
 extern "C" void g4_animfilter_ctor_cookie(void) __asm__("_ZN6glitch7collada20CAnimationFilterBase9ConstructEPVii");
 extern "C" void g4_animset_prepare_handling2(void) __asm__("_ZN6glitch7collada21CSceneNodeAnimatorSet30prepareAnimationHandlingValuesEPPijxi");
+// Variadic functions, which only the port can define.
+extern "C" void g4_va_jni_call_static_object(void) __asm__("_ZN6JNIEnv22CallStaticObjectMethodEiiiz");
+extern "C" void g4_va_sub_A441F0(void) __asm__("_Z10sub_A441F0iPcz");
+extern "C" void g4_va_hkstringbuf_append_printf(void) __asm__("_ZN11hkStringBuf12appendPrintfEPNS_4SelfEPcz");
+extern "C" void g4_va_sub_191A680(void) __asm__("_Z11sub_191A680iPciS_z");
 extern "C" void g4_modskin_skey_ctor_resfile(void) __asm__("_ZN6glitch7collada18modularSkinnedMesh4SKey9ConstructEPjPiS4_S4_");
 extern "C" char *g4_glf_VJoinPathList(void *self, uint32_t max_len, uint32_t count, const char *const *parts) __asm__("_ZN3glf13VJoinPathListEPNS_4SelfEjjPKPKc");
 // x86 0xcbc550 glf::VJoinPath(char *buf, unsigned len, unsigned count, ...): varargs front end of VJoinPathList.
@@ -52937,6 +52942,10 @@ static const void *lookup_manual_fn_target(uint32_t orig_va) {
     case 0xd54e90u: return reinterpret_cast<const void *>(&g4_animfilter_ctor_cookie);  // CAnimationFilterBase(intrusive_ptr<CAnimationTreeCookie> const&)
     case 0xd5d220u: return reinterpret_cast<const void *>(&g4_animset_prepare_handling2);  // prepareAnimationHandlingValues(float, float, cookie&, CBlendingBuffer&)
     case 0xa20bb0u: return reinterpret_cast<const void *>(&g4_loc_A20BB0);
+    case 0x4bf550u: return reinterpret_cast<const void *>(&g4_va_jni_call_static_object);
+    case 0xa441f0u: return reinterpret_cast<const void *>(&g4_va_sub_A441F0);
+    case 0x15725e0u: return reinterpret_cast<const void *>(&g4_va_hkstringbuf_append_printf);
+    case 0x191a680u: return reinterpret_cast<const void *>(&g4_va_sub_191A680);
     case 0xcbc550u: return reinterpret_cast<const void *>(&g4_glf_VJoinPath);
     case 0xd0a5b0u: return reinterpret_cast<const void *>(&g4_modskin_skey_ctor_resfile);  // SKey(intrusive_ptr<CResFile>&, vector<SModularBuffer>&, vector<SCategory>&)
     case 0xef89d0u:  // CProjectionBasedLODSelector::getLODCount

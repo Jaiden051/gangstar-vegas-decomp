@@ -2,6 +2,9 @@
 #include "havok_physics_hkpMoppAge.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_16c8f60(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_16c8cb0(void);
 extern "C" void g4r_16c8e00(void);
 extern "C" void g4r_16c8fa0(void);
@@ -46,8 +49,7 @@ void hkpMoppAgent::Destroy_ea16c8e00(hkpMoppAgent::Self *self)
 // ----------------------------------------------------------------------------
 void hkpMoppAgent::Construct(hkpMoppAgent::Self *self, hkpContactMgr::Self *a2)
 {
-  hkpBvTreeAgent::Construct(self, a2);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209A9C8);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_16c8f60)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

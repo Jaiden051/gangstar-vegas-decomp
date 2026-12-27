@@ -2,6 +2,11 @@
 #include "havok_physics_hkpTriSamp.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1ad40f0(void);
+extern "C" void g4r_1ad4230(void);
+extern "C" void g4r_1ad48d0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1ad4060(void);
 extern "C" void g4r_1ad4150(void);
 extern "C" void g4r_1ad43b0(void);
@@ -59,30 +64,7 @@ int hkpTriSampledHeightFieldCollection::getCollisionFilterInfo()
 // ----------------------------------------------------------------------------
 unsigned int hkpTriSampledHeightFieldCollection::getNextKey(hkpTriSampledHeightFieldCollection::Self *self, unsigned int a2)
 {
-  unsigned int v2;
-  int v3;
-  int v4;
-  int v5;
-  unsigned int result;
-
-  if ( (a2 & 1) == 0 )
-    return a2 | 1;
-  v2 = HIWORD(a2);
-  v3 = ((uint16_t)a2 >> 1) + 1;
-  v4 = *((uint32_t *)self + 6);
-  if ( v3 != *(uint32_t *)(v4 + 40) - 1 )
-  {
-    v5 = 2 * v3;
-    return (v2 << 16) + v5;
-  }
-  ++v2;
-  result = 0xFFFFFFFF;
-  if ( v2 != *(uint32_t *)(v4 + 44) - 1 )
-  {
-    v5 = 0;
-    return (v2 << 16) + v5;
-  }
-  return result;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1ad40f0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -100,15 +82,7 @@ void hkpTriSampledHeightFieldCollection::Destroy(hkpTriSampledHeightFieldCollect
 // ----------------------------------------------------------------------------
 void hkpTriSampledHeightFieldCollection::Destroy_ea1ad4230(hkpTriSampledHeightFieldCollection::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpTriSampledHeightFieldCollection::Destroy(self);
-  v1 = *(uint32_t *)(*_emutls_get_address(g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 64;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1ad4230)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -187,14 +161,7 @@ int hkpTriSampledHeightFieldCollection::initWeldingInfo(hkpTriSampledHeightField
 // ----------------------------------------------------------------------------
 unsigned int hkpTriSampledHeightFieldCollection::setWeldingInfo(hkpTriSampledHeightFieldCollection::Self *self, unsigned int a2, int16_t a3)
 {
-  unsigned int result;
-
-  result = a2 & 1
-         | (2
-          * ((*(uint32_t *)(hkpTriSampledHeightFieldCollection::getHeightFieldShape(self) + 40) - 1) * HIWORD(a2)
-           + ((uint16_t)a2 >> 1)));
-  *(uint16_t *)(*((uint32_t *)self + 9) + 2 * result) = a3;
-  return result;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1ad48d0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3);
 }
 
 

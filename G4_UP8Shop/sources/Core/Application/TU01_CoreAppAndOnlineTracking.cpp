@@ -1,5 +1,8 @@
 #include "TU01_CoreAppAndOnlineTracking.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_4fba00(void);
+
 
 
 
@@ -9650,22 +9653,9 @@ LABEL_12:
 // Function: sub_4FBA00  (binary VA: 0x4fba00)
 // Original: sub_4FBA00
 // ----------------------------------------------------------------------------
-char sub_4FBA00(int a1, int a2)
+int sub_4FBA00(int a1, int a2)
 {
-  char result;
-
-  result = 13;
-  if ( a2 != 16 )
-  {
-    result = 19;
-    if ( a2 != 64 )
-    {
-      result = 20;
-      if ( a2 == 4 )
-        return 0;
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_4fba00)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

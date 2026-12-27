@@ -1,5 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU03_ProjectilesAndInput.h"
+extern "C" void g4r_5ac7b0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_5b1880(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_5a8510(void);
@@ -3700,47 +3704,7 @@ int sub_5AC4E0(int a1, uint32_t *a2, uint32_t *a3)
 // ----------------------------------------------------------------------------
 int sub_5AC7B0(int a1, uint32_t *a2)
 {
-  int v3;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-
-  v3 = a2[4] >> 30;
-  _mm_mfence();
-  if ( v3 == 2 )
-  {
-    v5 = a2[2];
-    _mm_mfence();
-    __sync_sub_and_fetch((volatile int32_t *)(v5 + 16), 1u);
-    v6 = a2[3];
-    _mm_mfence();
-    __sync_sub_and_fetch((volatile int32_t *)(v6 + 16), 1u);
-    v7 = *(uint32_t *)(a2[2] + 16);
-    _mm_mfence();
-    if ( (v7 & 0x3FFFFFFF) == 0 )
-      sub_5AC7B0(a1, (uint32_t *)a2[2]);
-    v8 = *(uint32_t *)(a2[3] + 16);
-    _mm_mfence();
-    if ( (v8 & 0x3FFFFFFF) == 0 )
-      sub_5AC7B0(a1, (uint32_t *)a2[3]);
-  }
-  if ( byte_20D53CC == 0 )
-  {
-    byte_20D53CC = 1;
-    glf::SpinLock::Construct((glf::SpinLock::Self *)&unk_20D53E0);
-    dword_20D53E4 = 0;
-    dword_20D53E8 = 0;
-    dword_20D53EC = 0;
-    dword_20D53F0 = 20;
-    dword_20D53F4 = 32;
-    dword_20D53F8 = 32;
-    dword_20D53FC = 0;
-  }
-  glf::SpinLock::Lock((glf::SpinLock::Self *)&unk_20D53E0);
-  *a2 = dword_20D53E4;
-  dword_20D53E4 = (int)(uintptr_t)(a2);
-  return (int)(uintptr_t)(glf::SpinLock::Unlock((glf::SpinLock::Self *)&unk_20D53E0));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_5ac7b0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -7151,20 +7115,9 @@ int sub_5B1850(int a1)
 // Function: sub_5B1880  (binary VA: 0x5b1880)
 // Original: sub_5B1880
 // ----------------------------------------------------------------------------
-char sub_5B1880(int a1)
+int sub_5B1880(int a1)
 {
-  int v1;
-  char result;
-
-  v1 = *(uint32_t *)(a1 + 520);
-  result = 37;
-  if ( v1 != 4 )
-  {
-    result = 38;
-    if ( v1 != 5 )
-      return 3 * (v1 == 6) + 36;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_5b1880)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

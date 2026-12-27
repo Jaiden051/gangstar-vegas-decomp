@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameObjectValue.h"
+extern "C" void g4r_c38db0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameObjectValue::CreateInstance  (binary VA: 0x0)
@@ -133,80 +134,7 @@ int sub_C378D0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_C38DB0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int v3;
-  int *v4;
-  void **v5;
-  void **v6;
-  int v7;
-  int *v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  uint32_t *v13;
-  void *v14[9];
-
-  v14[0] = v14;
-  v14[1] = v14;
-  v3 = sub_857260(a1, 0, (int)(uintptr_t)(a3));
-  if ( v3 != 0 )
-  {
-    v13 = (uint32_t *)v3;
-    v4 = (int *)G4_VCALL<int>(v3, 16);
-    if ( v4 != nullptr )
-    {
-      if ( v4 == (int *)(&dword_20D68D0) )
-      {
-LABEL_12:
-        v7 = v13[330];
-        if ( byte_20D34B0 == 0 )
-        {
-          v12 = v13[330];
-          v11 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0);
-          v7 = v12;
-          if ( v11 != 0 )
-          {
-            sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
-            _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
-            __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
-            v7 = v12;
-          }
-        }
-        v8 = (int *)(&dword_20D34C0);
-        if ( byte_20D34C4 != 0 )
-          v8 = nullptr;
-        v9 = sub_5B8890((int)(uintptr_t)(v8), v7);
-        v10 = 0;
-        if ( v9 >= 0 )
-          v10 = v9;
-        sub_836F40(a1, 1, v10, a3);
-      }
-      else
-      {
-        while ( 1 )
-        {
-          v4 = (int *)v4[1];
-          if ( v4 == nullptr )
-            break;
-          if ( v4 == (int *)(&dword_20D68D0) )
-            goto LABEL_12;
-        }
-      }
-    }
-  }
-  grapher::ActorBase::FireEvent(a1, 1, a3);
-  v5 = (void **)v14[0];
-  if ( v14[0] != v14 )
-  {
-    while ( 1 )
-    {
-      v6 = (void **)*v5;
-      opDelete(v5);
-      if ( v6 == v14 )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c38db0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

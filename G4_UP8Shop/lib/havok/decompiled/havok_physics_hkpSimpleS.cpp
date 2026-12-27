@@ -2,6 +2,10 @@
 #include "havok_physics_hkpSimpleS.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_17721e0(void);
+extern "C" void g4r_1772920(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1772790(void);
 extern "C" void g4r_1772890(void);
 extern "C" void g4r_1772980(void);
@@ -74,33 +78,7 @@ uint32_t * hkpSimpleShapePhantom::getPenetrations(uint32_t *a1, int a2, int *a3)
 // ----------------------------------------------------------------------------
 hkpSimpleShapePhantom::Self * hkpSimpleShapePhantom::isOverlappingCollidableAdded(hkpSimpleShapePhantom::Self *self, const hkpCollidable::Self *a2, int a3)
 {
-  hkpSimpleShapePhantom::Self *result;
-  int v4;
-  uint32_t *v5;
-  int v6;
-
-  result = self;
-  v4 = *((uint32_t *)a2 + 85);
-  if ( v4 <= 0 )
-  {
-LABEL_6:
-    *(uint8_t *)self = 0;
-    return result;
-  }
-  v5 = *((uint32_t **)a2 + 84);
-  v6 = 0;
-  if ( *v5 != a3 )
-  {
-    while ( ++v6 != v4 )
-    {
-      if ( v5[v6] == a3 )
-        goto LABEL_7;
-    }
-    goto LABEL_6;
-  }
-LABEL_7:
-  *(uint8_t *)self = 1;
-  return result;
+  return (hkpSimpleShapePhantom::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17721e0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -159,15 +137,7 @@ void hkpSimpleShapePhantom::Destroy(hkpSimpleShapePhantom::Self *self)
 // ----------------------------------------------------------------------------
 void hkpSimpleShapePhantom::Destroy_ea1772920(hkpSimpleShapePhantom::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpSimpleShapePhantom::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 352;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1772920)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

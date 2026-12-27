@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterSetMonitoredAnim.h"
+extern "C" void g4r_c6a4a0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterSetMonitoredAnim::CreateInstance  (binary VA: 0x0)
@@ -158,83 +159,7 @@ int sub_C623C0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_C6A4A0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int v3;
-  int v4;
-  int *v5;
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorVariable::Self *v8;
-  int v9;
-  int v10;
-  bool v11;
-  int v12;
-  int v13;
-  bool v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  char v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  const char *v32[8];
-
-  v3 = sub_857260(a1, 0, (int)(uintptr_t)(a3));
-  v4 = v3;
-  if ( v3 != 0 )
-  {
-    v5 = (int *)G4_VCALL<int>(v3, 16);
-    if ( v5 != nullptr )
-    {
-      if ( v5 == (int *)(&dword_20D75F0) )
-      {
-LABEL_8:
-        Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-        sub_837C70(v32, (int)(uintptr_t)(a1), Variable, a3, (int)(uintptr_t)(v32), v19, v22, v24, v27, v29, v31);
-        v8 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 2);
-        v26 = sub_837730((int)(uintptr_t)(a1), v8, a3, v15, v16, v20, v23, v25, v28, v30);
-        v9 = sub_C6A190(v32[0]);
-        v10 = 0;
-        if ( v9 >= 0 )
-          v10 = v9;
-        v21 = v10;
-        v11 = sub_988270((uint32_t *)(v4 + 460), v10, 1);
-        v12 = v21;
-        v13 = v17;
-        if ( v11 || (v14 = sub_988270((uint32_t *)(v4 + 460), v21, 0), v12 = v21, v13 = v17, v14) )
-        {
-          v18 = v13;
-          sub_97E8D0(v4, v12, v26 ^ 1);
-          g4_std::string::Destroy(v18);
-        }
-        else
-        {
-          g4_std::string::Destroy(v17);
-        }
-      }
-      else
-      {
-        while ( 1 )
-        {
-          v5 = (int *)v5[1];
-          if ( v5 == nullptr )
-            break;
-          if ( v5 == (int *)(&dword_20D75F0) )
-            goto LABEL_8;
-        }
-      }
-    }
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c6a4a0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

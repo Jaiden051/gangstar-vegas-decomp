@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterBurst.h"
+extern "C" void g4r_857ad0(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterBurst::CreateInstance  (binary VA: 0x0)
@@ -128,52 +129,7 @@ int sub_851E00(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_857AD0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  void **v3;
-  int *v4;
-  void **v6;
-  int v7;
-  void *v8[9];
-
-  v8[0] = v8;
-  v8[1] = v8;
-  sub_856780(a1, 0, (int)(uintptr_t)(v8), (int)(uintptr_t)(a3), 1);
-  v3 = (void **)v8[0];
-  if ( v8[0] != v8 )
-  {
-    v7 = *((uint32_t *)v8[0] + 2);
-    while ( 1 )
-    {
-      v6 = (void **)*v3;
-      opDelete(v3);
-      if ( v6 == v8 )
-        break;
-      v3 = v6;
-    }
-    if ( v7 != 0 )
-    {
-      v4 = (int *)G4_VCALL<int>(v7, 16);
-      if ( v4 != nullptr )
-      {
-        if ( v4 == (int *)(&dword_20D75F0) )
-        {
-LABEL_12:
-          sub_981CA0(v7);
-        }
-        else
-        {
-          while ( 1 )
-          {
-            v4 = (int *)v4[1];
-            if ( v4 == nullptr )
-              break;
-            if ( v4 == (int *)(&dword_20D75F0) )
-              goto LABEL_12;
-          }
-        }
-      }
-    }
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_857ad0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

@@ -2,6 +2,9 @@
 #include "havok_physics_hkpAllCdPo.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_169ea60(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_169e600(void);
 extern "C" void g4r_169e6e0(void);
 extern "C" void g4r_169e780(void);
@@ -50,14 +53,7 @@ void hkpAllCdPointCollector::Destroy_ea169e780(hkpAllCdPointCollector::Self *sel
 // ----------------------------------------------------------------------------
 int hkpAllCdPointCollector::sortHits(hkpAllCdPointCollector::Self *self)
 {
-  int v1;
-  int result;
-
-  v1 = *((uint32_t *)self + 5);
-  result = *((uint32_t *)self + 4);
-  if ( v1 > 1 )
-    return ((hkAlgorithm::quickSortRecursive_6204ce(result, 0, v1 - 1)), (int)0);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_169ea60)((uint32_t)(uintptr_t)self);
 }
 
 

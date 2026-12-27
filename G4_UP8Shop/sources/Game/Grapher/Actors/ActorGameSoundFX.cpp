@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameSoundFX.h"
+extern "C" void g4r_833e50(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameSoundFX::CreateInstance  (binary VA: 0x0)
@@ -124,75 +125,7 @@ int sub_824FB0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_833E50(grapher::ActorBase::Self *a1, char *a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorBase::Self *v3;
-  glf::Self *v5;
-  int *v6;
-  int v7;
-  char *v8;
-  int *v9;
-  int v10;
-  glf::Self *v11;
-  char *v12;
-  char *obj;
-  grapher::ActorContext::Self *v14;
-  uint32_t v15[4];
-  uint8_t v16[40];
-  grapher::ActorBase::Self **v17;
-
-  v17 = &a1;
-  v3 = a1;
-  obj = a2;
-  v14 = a3;
-
-  sub_837C70((uint32_t *)(v15), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), a3, 0, 0, 0, 0, 0, 0, 0);
-  if ( obj != nullptr )
-  {
-    if ( obj == (char *)((uint8_t *)&dword_0 + 1) )
-    {
-      v8 = (char *)v15[0];
-      if ( byte_20D4AB0 == 0 )
-      {
-        v12 = (char *)v15[0];
-        v10 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0);
-        v8 = v12;
-        if ( v10 != 0 )
-        {
-          sub_ADB4E0(&dword_20D4AC0);
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-          __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-          v8 = v12;
-        }
-      }
-      v9 = nullptr;
-      if ( byte_20D4AC4 == 0 )
-        v9 = (int *)(&dword_20D4AC0);
-      sub_AC3280((int)(uintptr_t)(v9), 2, v8, 1056964608);
-    }
-  }
-  else
-  {
-    v5 = (glf::Self *)v15[0];
-    if ( byte_20D4AB0 == 0 )
-    {
-      v11 = (glf::Self *)v15[0];
-      v7 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0);
-      v5 = v11;
-      if ( v7 != 0 )
-      {
-        sub_ADB4E0(&dword_20D4AC0);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-        __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-        v5 = v11;
-      }
-    }
-    v6 = nullptr;
-    if ( byte_20D4AC4 == 0 )
-      v6 = (int *)(&dword_20D4AC0);
-    sub_AC4FE0((vox::EmitterHandle::Self *)v16, (int)(uintptr_t)(v6), v5, 1028443341);
-    vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v16);
-  }
-  grapher::ActorBase::FireEvent(v3, 2, v14);
-  return ((g4_std::string::Destroy(v15)), (int)0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_833e50)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

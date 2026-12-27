@@ -2,6 +2,9 @@
 #include "TU05_WorldPhysicsAndMissions.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_668fe0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_657dc0(void);
 extern "C" void g4r_6586b0(void);
 extern "C" void g4r_6608f0(void);
@@ -11084,57 +11087,9 @@ int sub_668E90(int a1, int a2)
 // Function: sub_668FE0  (binary VA: 0x668fe0)
 // Original: sub_668FE0
 // ----------------------------------------------------------------------------
-char sub_668FE0(int a1, int a2, int a3)
+int sub_668FE0(int a1, int a2, int a3)
 {
-  char result;
-  uint32_t *v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-
-  result = -1;
-  if ( a3 >= 0 && a2 >= 0 && a2 < (unsigned int)dword_20D9980 )
-  {
-    v4 = (uint32_t *)(dword_20D9970 + 164 * a2);
-    result = 0;
-    v5 = v4[21];
-    v6 = v4[23];
-    if ( v5 >= v6 )
-    {
-      if ( a3 <= v5 )
-      {
-        result = 1;
-        if ( a3 <= (int32_t)v4[22] )
-        {
-          result = 2;
-          if ( a3 <= v6 )
-          {
-            v8 = v4[24];
-            result = 3;
-            if ( v8 >= 0 )
-              return (a3 <= v8) + 3;
-          }
-        }
-      }
-    }
-    else if ( a3 >= v5 )
-    {
-      result = 1;
-      if ( a3 >= (int32_t)v4[22] )
-      {
-        result = 2;
-        if ( a3 >= v6 )
-        {
-          v7 = v4[24];
-          result = 3;
-          if ( v7 >= 0 )
-            return (a3 >= v7) + 3;
-        }
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_668fe0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

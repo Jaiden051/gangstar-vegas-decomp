@@ -2,6 +2,18 @@
 #include "havok_physics_hkpCharact.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_17521b0(void);
+extern "C" void g4r_17521e0(void);
+extern "C" void g4r_1752230(void);
+extern "C" void g4r_1752460(void);
+extern "C" void g4r_17524a0(void);
+extern "C" void g4r_1752770(void);
+extern "C" void g4r_182e4d0(void);
+extern "C" void g4r_1832b00(void);
+extern "C" void g4r_1833920(void);
+extern "C" void g4r_1837110(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1752280(void);
 extern "C" void g4r_17523d0(void);
 extern "C" void g4r_17524e0(void);
@@ -43,13 +55,7 @@ extern "C" void g4r_182ebc0(void);
 // ----------------------------------------------------------------------------
 hkpCharacterMotion::Self * hkpCharacterMotion::setInertiaInvLocal(hkpCharacterMotion::Self *self, const hkMatrix3f::Self *a2)
 {
-  float v3; // xmm0_4
-
-  v3 = fminf(fminf(*(float *)a2, *((float *)a2 + 5)), *((float *)a2 + 10));
-  *((float *)self + 48) = v3;
-  *((float *)self + 49) = v3;
-  *((float *)self + 50) = v3;
-  return self;
+  return (hkpCharacterMotion::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_17521b0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -58,22 +64,7 @@ hkpCharacterMotion::Self * hkpCharacterMotion::setInertiaInvLocal(hkpCharacterMo
 // ----------------------------------------------------------------------------
 hkMatrix3f::Self * hkpCharacterMotion::getInertiaInvLocal(hkpCharacterMotion::Self *self, hkMatrix3f::Self *a2)
 {
-  int v3; // xmm1_4
-
-  v3 = *((uint32_t *)self + 48);
-  *((uint32_t *)a2 + 1) = 0;
-  *((uint32_t *)a2 + 2) = 0;
-  *((uint32_t *)a2 + 3) = 0;
-  *((uint32_t *)a2 + 4) = 0;
-  *((uint32_t *)a2 + 6) = 0;
-  *((uint32_t *)a2 + 7) = 0;
-  *((uint32_t *)a2 + 8) = 0;
-  *((uint32_t *)a2 + 9) = 0;
-  *((uint32_t *)a2 + 11) = 0;
-  *(uint32_t *)a2 = v3;
-  *((uint32_t *)a2 + 5) = v3;
-  *((uint32_t *)a2 + 10) = v3;
-  return a2;
+  return (hkMatrix3f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_17521e0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -82,22 +73,7 @@ hkMatrix3f::Self * hkpCharacterMotion::getInertiaInvLocal(hkpCharacterMotion::Se
 // ----------------------------------------------------------------------------
 hkMatrix3f::Self * hkpCharacterMotion::getInertiaInvWorld(hkpCharacterMotion::Self *self, hkMatrix3f::Self *a2)
 {
-  int v3; // xmm1_4
-
-  v3 = *((uint32_t *)self + 48);
-  *((uint32_t *)a2 + 1) = 0;
-  *((uint32_t *)a2 + 2) = 0;
-  *((uint32_t *)a2 + 3) = 0;
-  *((uint32_t *)a2 + 4) = 0;
-  *((uint32_t *)a2 + 6) = 0;
-  *((uint32_t *)a2 + 7) = 0;
-  *((uint32_t *)a2 + 8) = 0;
-  *((uint32_t *)a2 + 9) = 0;
-  *((uint32_t *)a2 + 11) = 0;
-  *(uint32_t *)a2 = v3;
-  *((uint32_t *)a2 + 5) = v3;
-  *((uint32_t *)a2 + 10) = v3;
-  return a2;
+  return (hkMatrix3f::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1752230)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -124,18 +100,7 @@ hkpCharacterMotion::Self * hkpCharacterMotion::applyForce(hkpCharacterMotion::Se
 // ----------------------------------------------------------------------------
 int hkpCharacterMotion::applyForce(hkpCharacterMotion::Self *self, unsigned int a2, __m128 *a3, const hkVector4f::Self *a4)
 {
-  int v4;
-  typedef __m128 _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 80u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-
-  v4 = *(uint32_t *)self;
-  v6 = _mm_mul_ps(_mm_shuffle_ps(G4_BITCAST<__m128>(a2), G4_BITCAST<__m128>(a2), 0), *a3);
-  return (*(int (**)(hkpCharacterMotion::Self *, __m128 *, const hkVector4f::Self *))(v4 + 100))(self, &v6, a4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1752460)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -144,18 +109,7 @@ int hkpCharacterMotion::applyForce(hkpCharacterMotion::Self *self, unsigned int 
 // ----------------------------------------------------------------------------
 int hkpCharacterMotion::applyTorque(hkpCharacterMotion::Self *self, unsigned int a2, __m128 *a3)
 {
-  int v3;
-  typedef __m128 _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 80u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-
-  v3 = *(uint32_t *)self;
-  v5 = _mm_mul_ps(_mm_shuffle_ps(G4_BITCAST<__m128>(a2), G4_BITCAST<__m128>(a2), 0), *a3);
-  return (*(int (**)(hkpCharacterMotion::Self *, __m128 *))(v3 + 104))(self, &v5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17524a0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -200,15 +154,7 @@ void hkpCharacterMotion::Destroy(hkpCharacterMotion::Self *self)
 // ----------------------------------------------------------------------------
 void hkpCharacterMotion::Destroy_ea1752770(hkpCharacterMotion::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 288;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1752770)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -280,15 +226,7 @@ int hkpCharacterRigidBodyListener::processActualPoints(int a1, int a2, int a3, i
 // ----------------------------------------------------------------------------
 void hkpCharacterRigidBodyListener::Destroy_ea182e4d0(hkpCharacterRigidBodyListener::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 8;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_182e4d0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -612,15 +550,7 @@ void hkpCharacterRigidBody::Destroy(hkpCharacterRigidBody::Self *self)
 // ----------------------------------------------------------------------------
 void hkpCharacterRigidBody::Destroy_ea1832b00(hkpCharacterRigidBody::Self *self)
 {
-  int v1;
-  int v2;
-
-  hkpCharacterRigidBody::Destroy(self);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 112;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1832b00)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -638,85 +568,7 @@ int hkpCharacterRigidBody::getSupportInfo(int a1, int a2, uint32_t *a3)
 // ----------------------------------------------------------------------------
 void hkpCharacterRigidBody::Construct(hkpCharacterRigidBody::Self *self, const hkpCharacterRigidBodyCinfo::Self *a2)
 {
-  int v2;
-  int v3; // xmm0_4
-  int v4;
-  int v5; // xmm1_4
-  int v6; // xmm0_4
-  int address;
-  typedef hkpRigidBody::Self *_g4_t_v8;
-  typedef float _g4_t_v9;
-  typedef uint8_t _g4_t_v10[48];
-  typedef uint32_t _g4_t_v11[55];
-  enum : size_t {
-    _g4_s0 = 352u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v9)) > _g4_s1 ? (12u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v10)) > _g4_s2 ? (16u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (64u + sizeof(_g4_t_v11)) > _g4_s3 ? (64u + sizeof(_g4_t_v11)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 64u);
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A2248);
-  *((uint32_t *)self + 1) = -65535;
-  *((uint32_t *)self + 2) = ((uint32_t)(uintptr_t)&off_20A227C);
-  *((uint32_t *)self + 3) = ((uint32_t)(uintptr_t)&off_20A22A0);
-  *((uint32_t *)self + 25) = 0;
-  *((uint32_t *)self + 26) = 0;
-  *((uint32_t *)self + 27) = 0x80000000;
-  hkpRigidBodyCinfo::Construct((hkpRigidBodyCinfo::Self *)v11);
-  v2 = *((uint32_t *)a2 + 3);
-  LOBYTE(v11[45]) = 7;
-  v11[1] = v2;
-  v11[4] = *((uint32_t *)a2 + 4);
-  v11[5] = *((uint32_t *)a2 + 5);
-  v11[6] = *((uint32_t *)a2 + 6);
-  v11[7] = *((uint32_t *)a2 + 7);
-  v11[8] = *((uint32_t *)a2 + 8);
-  v11[9] = *((uint32_t *)a2 + 9);
-  v3 = *((uint32_t *)a2 + 12);
-  v11[10] = *((uint32_t *)a2 + 10);
-  v4 = *((uint32_t *)a2 + 11);
-  LOBYTE(v11[50]) = 8;
-  v5 = *((uint32_t *)a2 + 14);
-  v11[11] = v4;
-  v11[36] = v3;
-  v6 = *((uint32_t *)a2 + 13);
-  v11[0] = *((uint32_t *)a2 + 2);
-  v11[40] = v6;
-  v11[43] = v5;
-  v11[46] = *((uint32_t *)a2 + 15);
-  v11[42] = 0;
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v8 = (hkpRigidBody::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                         *(uint32_t *)(*(uint32_t *)address + 44),
-                         544);
-  hkpRigidBody::Construct(v8, (const hkpRigidBodyCinfo::Self *)v11);
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(v8);
-  memset(v10, 0, sizeof(v10));
-  hkpRigidBody::setInertiaInvLocal(v8, (const hkMatrix3f::Self *)v10);
-  hkpWorldObject::addProperty(*((uint32_t **)self + 4), 4400, *((uint32_t *)a2 + 26), *((int *)a2 + 26) >> 31);
-  *((uint32_t *)self + 8) = *((uint32_t *)a2 + 16);
-  *((uint32_t *)self + 9) = *((uint32_t *)a2 + 17);
-  *((uint32_t *)self + 10) = *((uint32_t *)a2 + 18);
-  *((uint32_t *)self + 11) = *((uint32_t *)a2 + 19);
-  v9 = cosf(*((float *)a2 + 20));
-  *((float *)self + 13) = v9;
-  *((uint32_t *)self + 15) = *((uint32_t *)a2 + 24);
-  *((uint32_t *)self + 16) = *((uint32_t *)a2 + 25);
-  *((uint32_t *)self + 14) = *((uint32_t *)a2 + 23);
-  *((uint32_t *)self + 12) = *((uint32_t *)a2 + 22);
-  *((uint32_t *)self + 20) = 0;
-  *((uint32_t *)self + 21) = 0;
-  *((uint32_t *)self + 22) = 0;
-  *((uint32_t *)self + 23) = 0;
-  *((uint32_t *)self + 24) = *((uint32_t *)a2 + 21);
-  hkpEntity::addEntityListener(*((uint32_t *)self + 4), (int)(uintptr_t)(self) + 8);
-  *((uint32_t *)self + 5) = 0;
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_1833920)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -829,15 +681,7 @@ void hkpCharacterProxyCinfo::Destroy(hkpCharacterProxyCinfo::Self *self)
 // ----------------------------------------------------------------------------
 void hkpCharacterProxyCinfo::Destroy_ea1837110(hkpCharacterProxyCinfo::Self *self)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 144;
-  if ( *((uint16_t *)self + 3) != 0xFFFF )
-    v2 = *((uint16_t *)self + 3);
-  G4_VCALL<void>(v1, 12, self, v2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1837110)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

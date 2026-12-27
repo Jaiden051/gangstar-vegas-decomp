@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameObjectList.h"
+extern "C" void g4r_c2de30(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameObjectList::CreateInstance  (binary VA: 0x0)
@@ -187,57 +188,7 @@ int sub_C33620(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 unsigned int sub_C2DE30(grapher::ActorBase::Self *a1, unsigned int a2, grapher::ActorContext::Self *a3)
 {
-  unsigned int result;
-  void **v4;
-  void **v5;
-  void **v6;
-  void *v7;
-  char *v8;
-  void *v9;
-  void **v10;
-  int v11[4];
-
-  result = a2;
-  if ( a2 != 0 )
-  {
-    if ( a2 > 1 )
-      return result;
-    v5 = (void **)((char *)a1 + 52);
-  }
-  else
-  {
-    v4 = *((void ***)a1 + 13);
-    v5 = (void **)((char *)a1 + 52);
-    if ( v4 != (void **)((char *)a1 + 52) )
-    {
-      while ( 1 )
-      {
-        v10 = (void **)*v4;
-        opDelete(v4);
-        if ( v10 == v5 )
-          break;
-        v4 = v10;
-      }
-    }
-    *((uint32_t *)a1 + 13) = (uint32_t)(uintptr_t)(v5);
-    *((uint32_t *)a1 + 14) = (uint32_t)(uintptr_t)(v5);
-    sub_8560A0(a1, 0, (int)(uintptr_t)(a1) + 52, (int)(uintptr_t)(a3), 0x7FFFFFFF);
-    sub_C2C400((uint32_t *)a1 + 13);
-  }
-  v6 = *((void ***)a1 + 13);
-  if ( v6 == v5 || (v7 = v6[2], v9 = *((void **)a1 + 13), sub_1901940(v9), opDelete(v9), v7 == nullptr) )
-  {
-    v7 = nullptr;
-    g4_std::string::construct_copy((char *)v11 + 1, &unk_20D67EC);
-  }
-  else
-  {
-    v8 = (char *)G4_VCALL<int>(v7, 44);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(v11) + 1, v8, (int)(uintptr_t)(v11));
-  }
-  sub_C2DB70(a1, (int)(uintptr_t)(v11) + 1, a3);
-  g4_std::string::Destroy((char *)v11 + 1);
-  return (unsigned int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 3 - (v7 == nullptr), a3));
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c2de30)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

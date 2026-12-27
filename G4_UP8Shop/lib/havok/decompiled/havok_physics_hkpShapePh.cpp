@@ -2,6 +2,10 @@
 #include "havok_physics_hkpShapePh.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_1787550(void);
+extern "C" void g4r_17875e0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_1787610(void);
 extern "C" void g4r_1787790(void);
 extern "C" void g4r_1787800(void);
@@ -32,18 +36,7 @@ char * hkpShapePhantom::getMotionState(hkpShapePhantom::Self *self)
 // ----------------------------------------------------------------------------
 int hkpShapePhantom::calcAabb(hkpShapePhantom::Self *self, hkAabb::Self *a2)
 {
-  float v2; // xmm0_4
-  int v3;
-
-  v2 = 0.0;
-  v3 = *((uint32_t *)self + 2);
-  if ( v3 != 0 )
-    v2 = 0.5 * *(float *)(*(uint32_t *)(v3 + 112) + 12);
-  return (*(int (**)(uint32_t, char *, float, hkAabb::Self *))(**((uint32_t **)self + 4) + 24))(
-           *((uint32_t *)self + 4),
-           (char *)self + 160,
-           COERCE_FLOAT(LODWORD(v2)),
-           a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1787550)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -61,8 +54,7 @@ int hkpShapePhantom::deallocateInternalArrays(hkpShapePhantom::Self *self)
 // ----------------------------------------------------------------------------
 void hkpShapePhantom::Destroy(hkpShapePhantom::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A0B88);
-  hkpPhantom::Destroy(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_17875e0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

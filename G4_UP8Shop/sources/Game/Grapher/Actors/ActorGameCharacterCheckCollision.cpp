@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterCheckCollision.h"
+extern "C" void g4r_857980(void);
 
 // ----------------------------------------------------------------------------
 // Function: ActorGameCharacterCheckCollision::CreateInstance  (binary VA: 0x0)
@@ -132,66 +133,7 @@ int sub_851AB0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_857980(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  void **v3;
-  int *v4;
-  int v6;
-  void **v7;
-  uint32_t *v8;
-  void *v9[2];
-  int v10[3];
-  int v11[10];
-
-  v9[0] = v9;
-  v9[1] = v9;
-  sub_856780(a1, 0, (int)(uintptr_t)(v9), (int)(uintptr_t)(a3), 1);
-  v3 = (void **)v9[0];
-  if ( v9[0] != v9 )
-  {
-    v8 = *((uint32_t **)v9[0] + 2);
-    while ( 1 )
-    {
-      v7 = (void **)*v3;
-      opDelete(v3);
-      if ( v7 == v9 )
-        break;
-      v3 = v7;
-    }
-    if ( v8 != nullptr )
-    {
-      v4 = (int *)G4_VCALL<int>(v8, 16);
-      if ( v4 != nullptr )
-      {
-        if ( v4 == (int *)(&dword_20D75F0) )
-        {
-LABEL_12:
-          v6 = sub_9A27E0(v8);
-          if ( v6 != 0 )
-          {
-            if ( (uint8_t)sub_9815E0(v8) != 0 )
-            {
-              (*(void (**)(int *, uint32_t))(*(uint32_t *)v6 + 52))(v11, (uint32_t)(uintptr_t)(v6));
-              (*(void (**)(int *))(*v8 + 52))(v10);
-              sub_62AB50(v10, v11, -12829496);
-            }
-            v8[1078] = 500;
-            grapher::ActorBase::FireEvent(a1, 2, a3);
-          }
-        }
-        else
-        {
-          while ( 1 )
-          {
-            v4 = (int *)v4[1];
-            if ( v4 == nullptr )
-              break;
-            if ( v4 == (int *)(&dword_20D75F0) )
-              goto LABEL_12;
-          }
-        }
-      }
-    }
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_857980)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

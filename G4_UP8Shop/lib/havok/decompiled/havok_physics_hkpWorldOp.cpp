@@ -2,6 +2,11 @@
 #include "havok_physics_hkpWorldOp.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_174ce40(void);
+extern "C" void g4r_174cea0(void);
+extern "C" void g4r_1778610(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_174b9d0(void);
 extern "C" void g4r_174bef0(void);
 extern "C" void g4r_174c350(void);
@@ -141,18 +146,7 @@ int hkpWorldOperationUtil::removeAttachedActionsFromDynamicIsland(int a1, int a2
 // ----------------------------------------------------------------------------
 int hkpWorldOperationUtil::addConstraintToCriticalLockedIsland(hkpWorldOperationUtil::Self *self, hkpWorld::Self *a2)
 {
-  int result;
-  hkpWorld::Self *v3;
-  hkpConstraintInstance::Self *v4;
-  hkpConstraintInstance::Self *v5;
-
-  hkpWorldConstraintUtil::addConstraint(self, a2, v4);
-  result = *((uint32_t *)self + 82);
-  if ( result != 0 )
-    result = hkpWorldCallbackUtil::fireConstraintAdded(self, a2, v5);
-  if ( *((uint16_t *)a2 + 18) != 0 )
-    return hkpConstraintCallbackUtil::fireConstraintAdded(a2, v3);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_174ce40)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -161,14 +155,7 @@ int hkpWorldOperationUtil::addConstraintToCriticalLockedIsland(hkpWorldOperation
 // ----------------------------------------------------------------------------
 int hkpWorldOperationUtil::removeConstraintFromCriticalLockedIsland(hkpWorldOperationUtil::Self *self, hkpWorld::Self *a2)
 {
-  hkpWorld::Self *v3;
-  hkpConstraintInstance::Self *v4;
-
-  if ( *((uint32_t *)self + 82) != 0 )
-    hkpWorldCallbackUtil::fireConstraintRemoved(self, a2, v4);
-  if ( *((uint16_t *)a2 + 18) != 0 )
-    hkpConstraintCallbackUtil::fireConstraintRemoved(a2, v3);
-  return (int)(uintptr_t)(hkpWorldConstraintUtil::removeConstraint(a2, v3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_174cea0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -385,16 +372,7 @@ void hkpWorldOperationUtil::cleanupDirtyIslands(hkpWorldOperationUtil::Self *sel
 // ----------------------------------------------------------------------------
 void hkpWorldOperationQueue::Construct(hkpWorldOperationQueue::Self *self, hkpWorld::Self *a2)
 {
-  *(uint32_t *)self = 0;
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 2) = 0x80000000;
-  *((uint32_t *)self + 4) = 0;
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 6) = 0x80000000;
-  *((uint32_t *)self + 7) = 0;
-  *((uint32_t *)self + 8) = 0;
-  *((uint32_t *)self + 9) = 0x80000000;
-  *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)(a2);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_1778610)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
