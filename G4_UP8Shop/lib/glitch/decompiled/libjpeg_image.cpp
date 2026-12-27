@@ -859,7 +859,7 @@ int jpeg_set_quality(uint32_t *a1, int a2, char a3)
 {
   int v3;
 
-  LOWORD(v3) = jpeg_quality_scaling(a2);
+  v3 = jpeg_quality_scaling(a2);
   return jpeg_set_linear_quality(a1, v3, a3);
 }
 
@@ -3658,7 +3658,7 @@ LABEL_19:
         }
         while ( v43 == v42 );
       }
-      if ( v17 >= 1 << (v37 - 1) )
+      if ( v17 >= 1 << (((v37 - 1)) & 31) )
       {
         (*a1)[5] = (int (*)(uint32_t, uint32_t, uint32_t))byte_8;
         v31 = v16;
@@ -4625,7 +4625,7 @@ LABEL_22:
         while ( v55 == v51 );
         v45 = v22;
       }
-      if ( v21 >= 1 << (v48 - 1) )
+      if ( v21 >= 1 << (((v48 - 1)) & 31) )
       {
         (*a1)[5] = (int (*)(uint32_t, uint32_t, uint32_t))byte_8;
         v40 = v20;
@@ -4685,11 +4685,11 @@ LABEL_40:
       v31 = v19[v52];
       do
       {
-        if ( 1 << (8 - v52) > 0 )
+        if ( 1 << (((8 - v52)) & 31) > 0 )
         {
-          v32 = *(uint32_t *)&v56[4 * result + 257] << (8 - v52);
+          v32 = *(uint32_t *)&v56[4 * result + 257] << (((8 - v52)) & 31);
           v33 = (uint8_t *)(v44 + v32 + 1168);
-          v42 = 1 << (8 - v52);
+          v42 = 1 << (((8 - v52)) & 31);
           v34 = (int *)(v44 + 4 * v32 + 144);
           do
           {
@@ -4770,7 +4770,7 @@ LABEL_11:
       }
       v13 = 25 - a3;
       a3 = 25;
-      a2 <<= v13;
+      a2 <<= ((v13) & 31);
     }
   }
   else if ( a3 <= 24 )
@@ -4859,7 +4859,7 @@ int jpeg_huff_decode(int a1, int a2, int a3, int a4, int a5)
     v5 = *(uint32_t *)(a1 + 12);
   }
   v8 = v5 - a5;
-  v9 = ((1 << a5) - 1) & (v7 >> v8);
+  v9 = ((1 << ((a5) & 31)) - 1) & (v7 >> ((v8) & 31));
   if ( v9 > (int32_t)*(uint32_t *)(a4 + 4 * a5) )
   {
     v10 = v8;
@@ -4874,7 +4874,7 @@ int jpeg_huff_decode(int a1, int a2, int a3, int a4, int a5)
       }
       --v10;
       ++v6;
-      v9 = (2 * v9) | (v7 >> v10) & 1;
+      v9 = (2 * v9) | (v7 >> ((v10) & 31)) & 1;
       if ( (int32_t)*(uint32_t *)(a4 + 4 * v6) >= v9 )
       {
         v8 = v10;

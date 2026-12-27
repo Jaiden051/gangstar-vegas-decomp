@@ -1526,7 +1526,7 @@ int hkpSimpleContactConstraintAtomUtil::allocateAtom(hkpSimpleContactConstraintA
   int address;
   int result;
 
-  LOBYTE(v4) = atomSizeRoundUp(((uint32_t)(uintptr_t)(self) * (4 * (a3 + a2) + 52) + 63) & 0xFFFFFFF0);
+  v4 = atomSizeRoundUp(((uint32_t)(uintptr_t)(self) * (4 * (a3 + a2) + 52) + 63) & 0xFFFFFFF0);
   v5 = v4;
   address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
   result = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
@@ -1713,7 +1713,7 @@ hkpSimpleContactConstraintAtom::Self * hkpSimpleContactConstraintAtomUtil::expan
                                  *((uint8_t *)a1 + 9),
                                  *((uint16_t *)a1 + 6));
     hkpSimpleContactConstraintAtomUtil::copyContents((hkpSimpleContactConstraintAtomUtil::Self *)Atom, a1);
-    LOBYTE(v8) = atomSizeRoundUp(*((uint16_t *)a1 + 1));
+    v8 = atomSizeRoundUp(*((uint16_t *)a1 + 1));
     v14 = v8;
     address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
     (*(void (**)(uint32_t, hkpSimpleContactConstraintAtom::Self *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
@@ -1756,7 +1756,7 @@ hkpSimpleContactConstraintAtom::Self * hkpSimpleContactConstraintAtomUtil::optim
                                                    *((uint8_t *)a1 + 9),
                                                    *((uint16_t *)a1 + 6));
     hkpSimpleContactConstraintAtomUtil::copyContents(Atom, a1);
-    LOBYTE(v6) = atomSizeRoundUp(*((uint16_t *)a1 + 1));
+    v6 = atomSizeRoundUp(*((uint16_t *)a1 + 1));
     v7 = v6;
     address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
     (*(void (**)(uint32_t, hkpSimpleContactConstraintAtom::Self *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(

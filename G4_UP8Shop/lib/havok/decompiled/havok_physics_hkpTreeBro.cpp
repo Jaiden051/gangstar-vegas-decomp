@@ -4877,7 +4877,7 @@ void hkpTreeBroadPhase::castRay(int a1, int a2, float a3, int a4)
           v50[1] = 0.0;
           v50[2] = -0.0;
           v52 = 64;
-          v61 = (1 << v16) - 1;
+          v61 = (1 << ((v16) & 31)) - 1;
           v60[344] = v61;
           *(uint32_t *)&v60[340] = v35;
           v21 = *v32;
@@ -9541,7 +9541,7 @@ void hkpTreeBroadPhase32::castRay(int a1, int a2, float a3, int a4)
           v50[1] = 0.0;
           v50[2] = -0.0;
           v52 = 64;
-          v61 = (1 << v16) - 1;
+          v61 = (1 << ((v16) & 31)) - 1;
           v60[344] = v61;
           *(uint32_t *)&v60[340] = v35;
           v21 = *v32;

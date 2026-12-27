@@ -5929,7 +5929,7 @@ int sub_1A354D0(uint8_t *a1, int a2, int a3, int (*a4)(unsigned int, int), int a
           v13[0] = (v9 << 8) | v8;
           break;
         default:
-          LOBYTE(v10) = UTF8_getc(a1, v5, v13);
+          v10 = UTF8_getc(a1, v5, v13);
           if ( v10 < 0 )
             return -1;
           v5 -= v10;
@@ -9062,7 +9062,7 @@ int sub_1A3FB60(int a1, uint32_t *a2, int *a3)
       goto LABEL_5;
     }
     BUF_strlcpy(v3, "default", 0xAu);
-    LOBYTE(v4) = CONF_new_data(a1);
+    v4 = CONF_new_data(a1);
     if ( v4 == 0 )
     {
       v51 = 65;
@@ -9787,10 +9787,10 @@ LABEL_44:
                 if ( BN_div(nullptr, v54, __SPAIR64__((unsigned int)(uintptr_t)(v51), (unsigned int)(uintptr_t)(v52)), v44) == 0 )
                   goto LABEL_66;
                 v28 = (int *)BN_value_one();
-                LOBYTE(v29) = BN_sub((int)(uintptr_t)(v51), v54, v28);
+                v29 = BN_sub((int)(uintptr_t)(v51), v54, v28);
                 if ( v29 == 0 )
                   goto LABEL_66;
-                LOBYTE(v30) = BN_sub((int)(uintptr_t)(v39), v52, (int *)v51);
+                v30 = BN_sub((int)(uintptr_t)(v39), v52, (int *)v51);
                 if ( v30 == 0 )
                   goto LABEL_66;
                 if ( BN_cmp(v39, v49) >= 0 )
@@ -9801,7 +9801,7 @@ LABEL_44:
                     if ( BN_GENCB_call(a9, 2, 1) != 0 )
                     {
                       v32 = (int *)BN_value_one();
-                      LOBYTE(v33) = BN_sub((int)(uintptr_t)(v49), v39, v32);
+                      v33 = BN_sub((int)(uintptr_t)(v49), v39, v32);
                       if ( v33 != 0
                         && BN_div(v51, nullptr, __SPAIR64__((unsigned int)(uintptr_t)(v38), (unsigned int)(uintptr_t)(v49)), v44) != 0
                         && BN_set_word(v49, 2) != 0
@@ -12359,7 +12359,7 @@ LABEL_21:
         if ( *(uint32_t *)(v4 + 16) == 0 || *(uint32_t *)(v4 + 28) == 0 )
         {
 LABEL_35:
-          LOBYTE(v5) = BIO_ctrl(*(uint32_t **)(a1 + 36), 11, a3, a4);
+          v5 = BIO_ctrl(*(uint32_t **)(a1 + 36), 11, a3, a4);
           return v5;
         }
         *(uint32_t *)(v4 + 4) = 0;
@@ -12385,12 +12385,12 @@ LABEL_35:
         *(uint32_t *)(v4 + 24) = 1;
         *(uint32_t *)(v4 + 20) = 1;
         *(uint32_t *)(v4 + 16) = 0;
-        LOBYTE(v5) = BIO_ctrl(*(uint32_t **)(a1 + 36), 1, a3, a4);
+        v5 = BIO_ctrl(*(uint32_t **)(a1 + 36), 1, a3, a4);
         return v5;
       case 2:
         LOBYTE(v5) = 1;
         if ( *(int *)(v4 + 24) > 0 )
-          LOBYTE(v5) = BIO_ctrl(*(uint32_t **)(a1 + 36), 2, a3, a4);
+          v5 = BIO_ctrl(*(uint32_t **)(a1 + 36), 2, a3, a4);
         break;
       case 10:
         v7 = *(uint32_t *)(v4 + 4);
@@ -12398,11 +12398,11 @@ LABEL_35:
           OpenSSLDie((const char *)&unk_1B15112, 0, "ctx->buf_len >= ctx->buf_off");
         v5 = *(uint32_t *)v4 - v7;
         if ( v5 <= 0 )
-          LOBYTE(v5) = BIO_ctrl(*(uint32_t **)(a1 + 36), 10, a3, a4);
+          v5 = BIO_ctrl(*(uint32_t **)(a1 + 36), 10, a3, a4);
         break;
       default:
 LABEL_9:
-        LOBYTE(v5) = BIO_ctrl(*(uint32_t **)(a1 + 36), a2, a3, a4);
+        v5 = BIO_ctrl(*(uint32_t **)(a1 + 36), a2, a3, a4);
         return v5;
     }
   }
@@ -12435,7 +12435,7 @@ LABEL_9:
     }
     if ( *(uint32_t *)(v4 + 16) == 0 || (LOBYTE(v5) = 1, *(uint32_t *)(v4 + 28) == 0) )
 LABEL_31:
-      LOBYTE(v5) = BIO_ctrl(*(uint32_t **)(a1 + 36), 13, a3, a4);
+      v5 = BIO_ctrl(*(uint32_t **)(a1 + 36), 13, a3, a4);
   }
   return v5;
 }

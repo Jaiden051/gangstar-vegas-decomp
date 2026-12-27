@@ -117,11 +117,11 @@ int glwebtools::md5_finish(uint32_t *a1, int a2)
   char v4[36];
 
   for ( i = 0; i != 8; ++i )
-    v4[i] = a1[i >> 2] >> (8 * (i & 3));
+    v4[i] = a1[i >> 2] >> (((8 * (i & 3))) & 31);
   glwebtools::md5_append((int)(uintptr_t)(a1), ((char *)(&byte_1D0F9A0)), ((55 - (uint8_t)(*a1 >> 3)) & 0x3F) + 1);
   glwebtools::md5_append((int)(uintptr_t)(a1), v4, 8);
   for ( result = 0; result != 16; ++result )
-    *(uint8_t *)(a2 + result) = a1[(result >> 2) + 2] >> (8 * (result & 3));
+    *(uint8_t *)(a2 + result) = a1[(result >> 2) + 2] >> (((8 * (result & 3))) & 31);
   return result;
 }
 
@@ -242,7 +242,7 @@ unsigned int glwebtools::roundAllocToPowerOfTwo(glwebtools::Self *self)
     ++v1;
   }
   while ( v1 != 32 );
-  result = (((v3 + (v4 > 1)) & 0x20) == 0) << (v3 + (v4 > 1));
+  result = (((v3 + (v4 > 1)) & 0x20) == 0) << (((v3 + (v4 > 1))) & 31);
   if ( result < 4 )
     return 4;
   return result;

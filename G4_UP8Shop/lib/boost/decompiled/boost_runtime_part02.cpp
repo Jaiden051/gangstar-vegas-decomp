@@ -5281,7 +5281,7 @@ boost::date_time::second_clock<boost::posix_time::ptime> *boost::date_time::seco
     sub_132D8B6();
   if ( v3 <= 0xBu )
   {
-    v13 = 1 << v3;
+    v13 = 1 << ((v3) & 31);
     v14 = 30;
     if ( (v13 & 0xA50) == 0 )
     {

@@ -9626,7 +9626,7 @@ char SSL_CTX_ctrl(uint32_t *a1, int a2, int a3, int a4)
       LOBYTE(v4) = 1;
       break;
     case 20:
-      LOBYTE(v4) = lh_num_items(a1[4]);
+      v4 = lh_num_items(a1[4]);
       break;
     case 21:
       v4 = a1[13];
@@ -9714,7 +9714,7 @@ char SSL_CTX_ctrl(uint32_t *a1, int a2, int a3, int a4)
       a1[42] = v4;
       break;
     default:
-      LOBYTE(v4) = G4_VCALL<int>(a1, 68, a2, a3, a4);
+      v4 = G4_VCALL<int>(a1, 68, a2, a3, a4);
       break;
   }
   return v4;
@@ -11013,7 +11013,7 @@ LABEL_8:
     if ( (uint8_t)v2 != 0 )
     {
       v6 = time(nullptr);
-      LOBYTE(v2) = SSL_CTX_flush_sessions(a1[92], v6);
+      v2 = SSL_CTX_flush_sessions(a1[92], v6);
     }
   }
   return v2;
@@ -12438,7 +12438,7 @@ int SSL_dup(uint32_t *a1)
   }
   *(uint32_t *)(v3 + 256) = a1[64];
   *(uint32_t *)(v3 + 260) = a1[65];
-  LOBYTE(v5) = SSL_ctrl(a1, 50, 0, 0);
+  v5 = SSL_ctrl(a1, 50, 0, 0);
   SSL_ctrl((uint32_t *)v3, 51, v5, 0);
   ahead = SSL_get_read_ahead((int)(uintptr_t)(a1));
   SSL_set_read_ahead(v3, ahead);
@@ -13092,15 +13092,15 @@ int SSL_CTX_add_session(uint32_t *a1, int a2)
     *(uint32_t *)(a2 + 200) = (uint32_t)(uintptr_t)(v20);
     *(uint32_t *)(a2 + 204) = (uint32_t)(uintptr_t)(a1 + 7);
   }
-  LOBYTE(v9) = SSL_CTX_ctrl(a1, 43, 0, 0);
+  v9 = SSL_CTX_ctrl(a1, 43, 0, 0);
   v21 = a1 + 7;
   if ( v9 > 0 )
   {
     while ( 1 )
     {
-      LOBYTE(v10) = SSL_CTX_ctrl(a1, 20, 0, 0);
+      v10 = SSL_CTX_ctrl(a1, 20, 0, 0);
       v11 = v10;
-      LOBYTE(v12) = SSL_CTX_ctrl(a1, 43, 0, 0);
+      v12 = SSL_CTX_ctrl(a1, 43, 0, 0);
       if ( v11 <= v12 )
         break;
       v13 = (uint32_t *)a1[7];
@@ -14409,7 +14409,7 @@ LABEL_11:
   if ( (unsigned int)*(uint16_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 88) + 836) + 8) - 128 > 1 )
     goto LABEL_16;
   v16 = v3;
-  LOBYTE(v13) = SSL_ctrl((uint32_t *)a1, 32, 0, 0);
+  v13 = SSL_ctrl((uint32_t *)a1, 32, 0, 0);
   v3 = v16;
   if ( v13 >= 0 )
     goto LABEL_16;
@@ -17064,7 +17064,7 @@ int SSL_use_certificate(int a1, int a2)
     ERR_put_error(20, 191, 268, &unk_1B15112, 0);
     return 0;
   }
-  LOBYTE(v4) = ssl_cert_type(a2, pubkey);
+  v4 = ssl_cert_type(a2, pubkey);
   if ( v4 < 0 )
   {
     ERR_put_error(20, 191, 247, &unk_1B15112, 0);
@@ -17213,7 +17213,7 @@ int SSL_use_RSAPrivateKey(int a1, int a2)
         RSA_up_ref(a2);
         EVP_PKEY_assign((char *)v3, 6u, a2);
         v4 = *(uint32_t **)(a1 + 152);
-        LOBYTE(v5) = ssl_cert_type(0, (int *)v3);
+        v5 = ssl_cert_type(0, (int *)v3);
         if ( v5 < 0 )
         {
           v2 = 0;
@@ -17382,7 +17382,7 @@ int SSL_use_PrivateKey(int a1, int *a2)
     if ( ssl_cert_inst((int *)(a1 + 152)) != 0 )
     {
       v2 = *(uint32_t **)(a1 + 152);
-      LOBYTE(v3) = ssl_cert_type(0, a2);
+      v3 = ssl_cert_type(0, a2);
       if ( v3 < 0 )
       {
         ERR_put_error(20, 193, 247, &unk_1B15112, 0);
@@ -17561,7 +17561,7 @@ int SSL_CTX_use_certificate(int a1, int a2)
     ERR_put_error(20, 191, 268, &unk_1B15112, 0);
     return 0;
   }
-  LOBYTE(v4) = ssl_cert_type(a2, pubkey);
+  v4 = ssl_cert_type(a2, pubkey);
   if ( v4 < 0 )
   {
     ERR_put_error(20, 191, 247, &unk_1B15112, 0);
@@ -17708,7 +17708,7 @@ int SSL_CTX_use_RSAPrivateKey(int a1, int a2)
         RSA_up_ref(a2);
         EVP_PKEY_assign((char *)v3, 6u, a2);
         v4 = *(uint32_t **)(a1 + 176);
-        LOBYTE(v5) = ssl_cert_type(0, (int *)v3);
+        v5 = ssl_cert_type(0, (int *)v3);
         if ( v5 < 0 )
         {
           v2 = 0;
@@ -17873,7 +17873,7 @@ int SSL_CTX_use_PrivateKey(int a1, int *a2)
     if ( ssl_cert_inst((int *)(a1 + 176)) != 0 )
     {
       v2 = *(uint32_t **)(a1 + 176);
-      LOBYTE(v3) = ssl_cert_type(0, a2);
+      v3 = ssl_cert_type(0, a2);
       if ( v3 < 0 )
       {
         ERR_put_error(20, 193, 247, &unk_1B15112, 0);
@@ -18567,7 +18567,7 @@ int tls1_setup_key_block(int a1)
   v39 = 0;
   if ( *(uint32_t *)(*(uint32_t *)(a1 + 88) + 884) != 0 )
     return result;
-  LOBYTE(v2) = ssl_cipher_get_evp(*(uint32_t *)(a1 + 192), &v35, &v36, &v38, &v39, &v37);
+  v2 = ssl_cipher_get_evp(*(uint32_t *)(a1 + 192), &v35, &v36, &v38, &v39, &v37);
   if ( v2 == 0 )
   {
     ERR_put_error(20, 211, 138, &unk_1B15112, 0);

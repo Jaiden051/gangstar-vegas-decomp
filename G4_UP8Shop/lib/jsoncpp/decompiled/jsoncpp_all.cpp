@@ -4432,7 +4432,7 @@ int Json::Value::opGe(Json::Value::Self *self, const char **a2)
 {
   int v2;
 
-  LOBYTE(v2) = Json::Value::opLt(self, a2);
+  v2 = Json::Value::opLt(self, a2);
   return v2 ^ 1;
 }
 
@@ -4453,7 +4453,7 @@ int Json::Value::opLe(Json::Value::Self *self, const char **a2)
 {
   int v2;
 
-  LOBYTE(v2) = Json::Value::opGt(a2, self);
+  v2 = Json::Value::opGt(a2, self);
   return v2 ^ 1;
 }
 
@@ -4535,7 +4535,7 @@ int Json::Value::opNe(const char **self, const Json::Value::Self *a2)
 {
   int v2;
 
-  LOBYTE(v2) = Json::Value::opEq(self, a2);
+  v2 = Json::Value::opEq(self, a2);
   return v2 ^ 1;
 }
 
@@ -6021,8 +6021,8 @@ Json::Value::Self * Json::Value::Construct(Json::Value::Self *self, const Json::
   *((uint8_t *)self + 8) = v2;
   if ( v2 <= 7u )
   {
-    v3 = 1 << v2;
-    if ( ((1 << v2) & 0x2F) != 0 )
+    v3 = 1 << ((v2) & 31);
+    if ( ((1 << ((v2) & 31)) & 0x2F) != 0 )
     {
       v4 = *(uint32_t *)a2;
       *((uint32_t *)self + 1) = *((uint32_t *)a2 + 1);

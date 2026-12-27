@@ -7293,7 +7293,7 @@ void hb_ot_shape_glyphs_closure(int a1, uint32_t *a2, char *src, int a4, int a5)
         && *(uint8_t *)(a5 + 44) == 0
         && v18[0] <= 0xFFFFu )
       {
-        *(uint32_t *)(a5 + 4 * (v18[0] >> 5) + 48) |= 1 << SLOBYTE(v18[0]);
+        *(uint32_t *)(a5 + 4 * (v18[0] >> 5) + 48) |= 1 << ((SLOBYTE(v18[0])) & 31);
       }
       if ( horizontal_direction == 5 )
       {
@@ -7312,7 +7312,7 @@ void hb_ot_shape_glyphs_closure(int a1, uint32_t *a2, char *src, int a4, int a5)
             && *(uint8_t *)(a5 + 44) == 0
             && v18[0] <= 0xFFFFu )
           {
-            *(uint32_t *)(a5 + 4 * (v18[0] >> 5) + 48) |= 1 << SLOBYTE(v18[0]);
+            *(uint32_t *)(a5 + 4 * (v18[0] >> 5) + 48) |= 1 << ((SLOBYTE(v18[0])) & 31);
           }
         }
       }
@@ -10216,7 +10216,7 @@ int16_t hb_set_is_empty(int a1)
 // ----------------------------------------------------------------------------
 bool hb_set_has(int a1, unsigned int a2)
 {
-  return a2 <= 0xFFFF && ((1 << a2) & *(uint32_t *)(a1 + 4 * (a2 >> 5) + 48)) != 0;
+  return a2 <= 0xFFFF && ((1 << ((a2) & 31)) & *(uint32_t *)(a1 + 4 * (a2 >> 5) + 48)) != 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -10229,7 +10229,7 @@ int hb_set_add(int a1, unsigned int a2)
 
   result = a1;
   if ( *(uint8_t *)(a1 + 44) == 0 && a2 <= 0xFFFF )
-    *(uint32_t *)(a1 + 4 * (a2 >> 5) + 48) |= 1 << a2;
+    *(uint32_t *)(a1 + 4 * (a2 >> 5) + 48) |= 1 << ((a2) & 31);
   return result;
 }
 
@@ -10250,7 +10250,7 @@ unsigned int hb_set_add_range(int a1, unsigned int a2, int a3)
       if ( v3 <= 0xFFFF )
       {
         result = v3 >> 5;
-        *(uint32_t *)(a1 + 4 * (v3 >> 5) + 48) |= 1 << v3;
+        *(uint32_t *)(a1 + 4 * (v3 >> 5) + 48) |= 1 << ((v3) & 31);
       }
       ++v3;
     }
@@ -10269,7 +10269,7 @@ int hb_set_del(int a1, unsigned int a2)
 
   result = a1;
   if ( *(uint8_t *)(a1 + 44) == 0 && a2 <= 0xFFFF )
-    *(uint32_t *)(a1 + 4 * (a2 >> 5) + 48) &= ~(1 << a2);
+    *(uint32_t *)(a1 + 4 * (a2 >> 5) + 48) &= ~(1 << ((a2) & 31));
   return result;
 }
 
@@ -10290,7 +10290,7 @@ unsigned int hb_set_del_range(int a1, unsigned int a2, int a3)
       if ( v3 <= 0xFFFF )
       {
         result = v3 >> 5;
-        *(uint32_t *)(a1 + 4 * (v3 >> 5) + 48) &= ~(1 << v3);
+        *(uint32_t *)(a1 + 4 * (v3 >> 5) + 48) &= ~(1 << ((v3) & 31));
       }
       ++v3;
     }
@@ -10546,7 +10546,7 @@ LABEL_7:
       return -1;
   }
   v3 = 0;
-  while ( (v2 & (1 << v3)) == 0 )
+  while ( (v2 & (1 << ((v3) & 31))) == 0 )
   {
     if ( ++v3 == 32 )
       goto LABEL_7;
@@ -10577,7 +10577,7 @@ LABEL_3:
     if ( i == 0 )
       return -1;
   }
-  while ( (v2 & (1 << (v3 - 1))) == 0 )
+  while ( (v2 & (1 << (((v3 - 1)) & 31))) == 0 )
   {
     if ( v3 == 1 )
       goto LABEL_3;
@@ -13183,7 +13183,7 @@ LABEL_4:
         }
         v8 = (uint16_t)v17;
       }
-      if ( ((1 << v8) & *((uint32_t *)a2 + (v8 >> 5) + 12)) != 0 )
+      if ( ((1 << ((v8) & 31)) & *((uint32_t *)a2 + (v8 >> 5) + 12)) != 0 )
         return 1;
 LABEL_11:
       OT::Coverage::Iter::next((OT::Coverage::Iter::Self *)&v14);
@@ -14427,7 +14427,7 @@ LABEL_16:
               if ( v16 == (uint16_t)(v17[1] + (*v17 << 8)) )
               {
                 v18 = result + (uint16_t)(v10[3] + (v10[2] << 8));
-                if ( v18 <= 0xFFFF && ((1 << v18) & *(uint32_t *)(v24 + 4 * (v18 >> 5) + 48)) != 0 )
+                if ( v18 <= 0xFFFF && ((1 << ((v18) & 31)) & *(uint32_t *)(v24 + 4 * (v18 >> 5) + 48)) != 0 )
                   goto LABEL_24;
               }
             }
@@ -14800,13 +14800,13 @@ int OT::MultipleSubstFormat1::closure(OT::MultipleSubstFormat1::Self *self, OT::
       if ( v5 < v24 )
         v18 = (uint8_t *)v17;
       v19 = (uint16_t)((*v18 << 8) + v18[1]);
-      v16 = 1 << v19;
+      v16 = 1 << ((v19) & 31);
       v15 = v19 >> 5;
     }
     else
     {
       v15 = (uint16_t)v29 >> 5;
-      v16 = 1 << v29;
+      v16 = 1 << ((v29) & 31);
     }
     v25 = *((hb_set_t **)a2 + 1);
     if ( (v16 & *((uint32_t *)v25 + v15 + 12)) != 0 )
@@ -14961,12 +14961,12 @@ int OT::LigatureSubstFormat1::closure(OT::LigatureSubstFormat1::Self *self, OT::
       if ( v5 < v27 )
         v21 = (uint8_t *)v20;
       v29 = (uint16_t)((*v21 << 8) + v21[1]) >> 5;
-      v19 = 1 << v21[1];
+      v19 = 1 << ((v21[1]) & 31);
     }
     else
     {
       v29 = (uint16_t)v33 >> 5;
-      v19 = 1 << v33;
+      v19 = 1 << ((v33) & 31);
     }
     v7 = *((hb_set_t **)a2 + 1);
     if ( (v19 & *((uint32_t *)v7 + v29 + 12)) != 0 )
@@ -15007,7 +15007,7 @@ LABEL_27:
           else
           {
             v17 = 1;
-            while ( ((1 << v28[2 * v17 + 3])
+            while ( ((1 << ((v28[2 * v17 + 3]) & 31))
                    & *((uint32_t *)v7 + ((uint16_t)(v28[2 * v17 + 3] + (v28[2 * v17 + 2] << 8)) >> 5) + 12)) != 0 )
             {
               if ( v16 <= ++v17 )
@@ -15168,7 +15168,7 @@ OT::Coverage::Iter::Self * OT::LigatureSubstFormat1::collect_glyphs(OT::Ligature
     }
     v7 = *((uint32_t *)a2 + 2);
     if ( *(uint8_t *)(v7 + 44) == 0 )
-      *(uint32_t *)(v7 + 4 * (v30 >> 5) + 48) |= 1 << v30;
+      *(uint32_t *)(v7 + 4 * (v30 >> 5) + 48) |= 1 << ((v30) & 31);
     if ( v4 == 1 )
       v26 = v39;
     else
@@ -16162,7 +16162,7 @@ int OT::AlternateSubstFormat1::apply(OT::AlternateSubstFormat1::Self *self, OT::
       if ( v12 != 0 )
       {
         _BitScanForward(&v13, v12);
-        v14 = (v17 & v12) >> v13;
+        v14 = (v17 & v12) >> ((v13) & 31);
         if ( v14 <= v11 && v14 != 0 )
         {
           v15 = v14 - 1;
@@ -18612,7 +18612,7 @@ int OT::OffsetTo_OT_Device_OT_IntType_uns_36cbc8::sanitize(OT::OffsetTo<OT::Devi
             v8 = v6[3] + (v6[2] << 8);
             if ( v7 > v8 )
               return result;
-            if ( v11 >= 2 * ((v8 - v7) >> (4 - v6[5])) + 8 )
+            if ( v11 >= 2 * ((v8 - v7) >> (((4 - v6[5])) & 31)) + 8 )
               return 1;
           }
         }
@@ -21041,7 +21041,7 @@ int OT::SubstLookupSubTable::sanitize(OT::SubstLookupSubTable::Self *self, OT::h
                                       a2,
                                       (char *)self) != 0 )
               {
-                LOBYTE(v9) = OT::ArrayOf_OT_IntType_unsigned_shor_87f2db::sanitize(
+                v9 = OT::ArrayOf_OT_IntType_unsigned_shor_87f2db::sanitize(
                                (OT::ArrayOf<OT::IntType<unsigned short, 2U>, OT::IntType<unsigned short, 2U>> *)((OT::SubstLookupSubTable::Self *)((char *)self + 4)),
                                a2);
                 v4 = v9;
@@ -21115,7 +21115,7 @@ int OT::SubstLookupSubTable::sanitize(OT::SubstLookupSubTable::Self *self, OT::h
                                       a2,
                                       (char *)self) != 0 )
               {
-                LOBYTE(v7) = OT::ArrayOf_OT_IntType_unsigned_shor_87f2db::sanitize(
+                v7 = OT::ArrayOf_OT_IntType_unsigned_shor_87f2db::sanitize(
                                (OT::ArrayOf<OT::IntType<unsigned short, 2u>, OT::IntType<unsigned short, 2u>> *)&v13[2 * (uint16_t)(v13[1] + (*v13 << 8)) + 2],
                                a2);
                 v4 = v7;
@@ -22067,12 +22067,12 @@ int OT::SingleSubst::dispatch_OT_hb_closure_context_t_768ba0(uint8_t *a1, int a2
           if ( v19 < v28 )
             v23 = (uint8_t *)v22;
           v29 = (uint16_t)((*v23 << 8) + v23[1]) >> 5;
-          v21 = 1 << v23[1];
+          v21 = 1 << ((v23[1]) & 31);
         }
         else
         {
           v29 = (uint16_t)v33 >> 5;
-          v21 = 1 << v33;
+          v21 = 1 << ((v33) & 31);
         }
         v20 = *(hb_set_t **)(a2 + 4);
         if ( (v21 & *((uint32_t *)v20 + v29 + 12)) != 0 )
@@ -22134,7 +22134,7 @@ LABEL_11:
       }
       LOWORD(v12) = v33;
       v13 = *(hb_set_t **)(a2 + 4);
-      if ( ((1 << v33) & *((uint32_t *)v13 + ((uint16_t)v33 >> 5) + 12)) != 0 )
+      if ( ((1 << ((v33) & 31)) & *((uint32_t *)v13 + ((uint16_t)v33 >> 5) + 12)) != 0 )
 LABEL_22:
         hb_set_t::add(v13, (uint16_t)(v12 + a1[5] + (a1[4] << 8)));
 LABEL_18:
@@ -22153,7 +22153,7 @@ LABEL_20:
       v14 = (uint8_t *)v15;
     v12 = (uint16_t)((*v14 << 8) + v14[1]);
     v27 = v12 >> 5;
-    v11 = 1 << v14[1];
+    v11 = 1 << ((v14[1]) & 31);
 LABEL_17:
     v13 = *(hb_set_t **)(a2 + 4);
     if ( (v11 & *((uint32_t *)v13 + v27 + 12)) != 0 )
@@ -22317,7 +22317,7 @@ int OT::Context::dispatch_OT_hb_closure_context_t_768ba0(uint8_t *a1, int a2)
               if ( v28 == (uint16_t)(v31[1] + (*v31 << 8)) )
               {
                 v32 = v30 + (uint16_t)(v53[3] + (v53[2] << 8));
-                if ( v32 <= 0xFFFF && ((1 << v32) & *(uint32_t *)(v40 + 4 * (v32 >> 5) + 48)) != 0 )
+                if ( v32 <= 0xFFFF && ((1 << ((v32) & 31)) & *(uint32_t *)(v40 + 4 * (v32 >> 5) + 48)) != 0 )
                   break;
               }
               if ( v44 <= ++v30 )
@@ -22447,7 +22447,7 @@ LABEL_15:
         v10 = &v8[2 * v7 + 4];
         if ( (uint16_t)((v8[2] << 8) + v8[3]) <= v7 )
           v10 = (uint8_t *)&unk_2116E00;
-        v11 = ((1 << v10[1]) & *(uint32_t *)(v49 + 4 * ((uint16_t)((*v10 << 8) + v10[1]) >> 5) + 48)) != 0;
+        v11 = ((1 << ((v10[1]) & 31)) & *(uint32_t *)(v49 + 4 * ((uint16_t)((*v10 << 8) + v10[1]) >> 5) + 48)) != 0;
         goto LABEL_15;
       }
       break;
@@ -23452,7 +23452,7 @@ int OT::SubstLookup::dispatch_OT_hb_apply_context_t_d0f2c3(uint8_t *a1, OT::hb_a
           if ( v36 == 0 )
             goto LABEL_16;
           _BitScanForward(&v37, v36);
-          v38 = (v73[1] & v36) >> v37;
+          v38 = (v73[1] & v36) >> ((v37) & 31);
           if ( v38 > v35 || v38 == 0 )
             goto LABEL_16;
           v39 = v38 - 1;
@@ -24039,7 +24039,7 @@ int OT::PosLookup::apply_recurse_func(OT::PosLookup::Self *self, OT::hb_apply_co
   v11 = 0;
   if ( v10 != 0 )
   {
-    LOBYTE(v12) = OT::PosLookup::dispatch_OT_hb_apply_context_t_d0f2c3(v5, (OT::hb_apply_context_t::Self *)(self));
+    v12 = OT::PosLookup::dispatch_OT_hb_apply_context_t_d0f2c3(v5, (OT::hb_apply_context_t::Self *)(self));
     v11 = v12;
   }
   *((uint32_t *)self + 9) = v7;

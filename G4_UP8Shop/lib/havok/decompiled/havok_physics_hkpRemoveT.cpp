@@ -64,7 +64,7 @@ int64_t hkpRemoveTerminalsMoppModifier2::shouldTerminalBeRemoved(hkpRemoveTermin
   int64_t result; // rax
 
   LODWORD(result) = (uint32_t)(uintptr_t)(self);
-  HIDWORD(result) = !((*(uint32_t *)(**(uint32_t **)(a2 + 28) + 4 * ((int)(uintptr_t)(a3) >> 5)) >> (char)(uintptr_t)a3) & 1);
+  HIDWORD(result) = !((*(uint32_t *)(**(uint32_t **)(a2 + 28) + 4 * ((int)(uintptr_t)(a3) >> 5)) >> (((char)(uintptr_t)a3) & 31)) & 1);
   *(uint8_t *)self = BYTE4(result);
   return result;
 }

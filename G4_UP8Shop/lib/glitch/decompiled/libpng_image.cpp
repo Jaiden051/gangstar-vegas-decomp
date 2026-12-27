@@ -3418,7 +3418,7 @@ LABEL_8:
   *(uint32_t *)(a1 + 512) = v5 & 0xFFFFFFF7;
   if ( v6 != nullptr )
   {
-    v7 = 1 << (8 - *(uint8_t *)(a1 + 324));
+    v7 = 1 << (((8 - *(uint8_t *)(a1 + 324))) & 31);
     if ( v7 > 0 )
     {
       for ( i = 0; i != v7; ++i )
@@ -3433,7 +3433,7 @@ LABEL_8:
   v10 = *(uint32_t **)(a1 + 352);
   if ( v10 != nullptr )
   {
-    v11 = 1 << (8 - *(uint8_t *)(a1 + 324));
+    v11 = 1 << (((8 - *(uint8_t *)(a1 + 324))) & 31);
     if ( v11 > 0 )
     {
       for ( j = 0; j != v11; ++j )
@@ -3448,7 +3448,7 @@ LABEL_8:
   v14 = *(uint32_t **)(a1 + 356);
   if ( v14 != nullptr )
   {
-    v15 = 1 << (8 - *(uint8_t *)(a1 + 324));
+    v15 = 1 << (((8 - *(uint8_t *)(a1 + 324))) & 31);
     if ( v15 > 0 )
     {
       for ( k = 0; k != v15; ++k )
@@ -3768,7 +3768,7 @@ int16_t png_set_crc_action(int a1, int a2, int a3)
     if ( a2 <= 3 )
     {
       if ( a2 == 2 )
-        LOWORD(v3) = png_warning(a1, "Can't discard critical data on CRC error");
+        v3 = png_warning(a1, "Can't discard critical data on CRC error");
       goto LABEL_6;
     }
     if ( a2 == 4 )
@@ -4833,7 +4833,7 @@ int png_do_unpack(int *a1, int a2)
         do
         {
           v9 = v8 == 6;
-          v10 = ((int)*v7 >> v8) & 3;
+          v10 = ((int)*v7 >> ((v8) & 31)) & 3;
           v11 = v8 + 2;
           v8 = 0;
           *(uint8_t *)(a2 + v21 - 1 + v19) = v10;
@@ -4856,7 +4856,7 @@ int png_do_unpack(int *a1, int a2)
         v18 = 0;
         do
         {
-          *(uint8_t *)(a2 + v21 - 1 + v18--) = ((int)*v17 >> v22) & 0xF;
+          *(uint8_t *)(a2 + v21 - 1 + v18--) = ((int)*v17 >> ((v22) & 31)) & 0xF;
           if ( v22 == 4 )
             --v17;
           v22 = 4 * (v22 != 4);
@@ -4874,7 +4874,7 @@ int png_do_unpack(int *a1, int a2)
       do
       {
         v9 = v14 == 7;
-        v15 = ((int)*v13 >> v14) & 1;
+        v15 = ((int)*v13 >> ((v14) & 31)) & 1;
         v16 = v14 + 1;
         v14 = 0;
         *(uint8_t *)(a2 + v12 + v20) = v15;
@@ -5003,8 +5003,8 @@ int png_do_unshift(int *a1, int a2, uint8_t *a3)
         v53 = v54[0];
         v14 = a1[1];
         v51 = v14;
-        result = 15 >> SLOBYTE(v54[0]);
-        v47 = (15 >> SLOBYTE(v54[0])) | (240 >> SLOBYTE(v54[0])) & 0xF0;
+        result = 15 >> ((SLOBYTE(v54[0])) & 31);
+        v47 = (15 >> ((SLOBYTE(v54[0])) & 31)) | (240 >> ((SLOBYTE(v54[0])) & 31)) & 0xF0;
         if ( v14 != 0 )
         {
           result = a2;
@@ -5017,7 +5017,7 @@ int png_do_unshift(int *a1, int a2, uint8_t *a3)
           do
           {
             ++v16;
-            *(uint8_t *)result = v47 & ((int)*(uint8_t *)result >> v53);
+            *(uint8_t *)result = v47 & ((int)*(uint8_t *)result >> ((v53) & 31));
             ++result;
           }
           while ( v15 > v16 );
@@ -5069,7 +5069,7 @@ LABEL_40:
               result -= v16;
               do
               {
-                *(uint8_t *)(result + v16) = v47 & ((int)*(uint8_t *)(result + v16) >> v53);
+                *(uint8_t *)(result + v16) = v47 & ((int)*(uint8_t *)(result + v16) >> ((v53) & 31));
                 ++v16;
               }
               while ( v51 > v16 );
@@ -5087,7 +5087,7 @@ LABEL_40:
             do
             {
               result = v13 / v52;
-              *(uint8_t *)(a2 + v13) = (int)*(uint8_t *)(a2 + v13) >> v54[v13 % v52];
+              *(uint8_t *)(a2 + v13) = (int)*(uint8_t *)(a2 + v13) >> ((v54[v13 % v52]) & 31);
               ++v13;
             }
             while ( v13 != v44 * v52 );
@@ -5104,7 +5104,7 @@ LABEL_40:
             {
               v12 = v11 % v52;
               ++v11;
-              result = (int)(uint16_t)(v10[1] + (*v10 << 8)) >> v54[v12];
+              result = (int)(uint16_t)(v10[1] + (*v10 << 8)) >> ((v54[v12]) & 31);
               v10[1] = result;
               *v10 = BYTE1(result);
               v10 += 2;
@@ -5976,16 +5976,16 @@ int png_do_rgb_to_gray(int a1, int *a2, uint8_t *a3)
           {
             v64 = *(uint32_t *)(a1 + 324);
             v19 = (v85
-                 * *(uint16_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 356) + 4 * ((int)(uint8_t)v17 >> v64))
+                 * *(uint16_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 356) + 4 * ((int)(uint8_t)v17 >> ((v64) & 31)))
                                        + 2 * HIBYTE(v17))
                  + v83
-                 * *(uint16_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 356) + 4 * ((int)(uint8_t)v13 >> v64))
+                 * *(uint16_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 356) + 4 * ((int)(uint8_t)v13 >> ((v64) & 31)))
                                        + 2 * HIBYTE(v13))
                  + v84
                  * (unsigned int)*(uint16_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 356)
-                                                                 + 4 * ((int)(uint8_t)v15 >> v64))
+                                                                 + 4 * ((int)(uint8_t)v15 >> ((v64) & 31)))
                                                      + 2 * HIBYTE(v15))) >> 15;
-            v18 = *(uint16_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 352) + 4 * ((int)(uint8_t)v19 >> v64)) + 2 * BYTE1(v19));
+            v18 = *(uint16_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 352) + 4 * ((int)(uint8_t)v19 >> ((v64) & 31))) + 2 * BYTE1(v19));
             v69 = 1;
           }
           v11[1] = v18;
@@ -6139,15 +6139,15 @@ LABEL_4:
               {
                 v63 = v78[81];
                 v26 = (v85
-                     * *(uint16_t *)(*(uint32_t *)(v78[89] + 4 * ((int)(uint8_t)v24 >> v63))
+                     * *(uint16_t *)(*(uint32_t *)(v78[89] + 4 * ((int)(uint8_t)v24 >> ((v63) & 31)))
                                            + 2 * HIBYTE(v24))
                      + v83
-                     * *(uint16_t *)(*(uint32_t *)(v78[89] + 4 * ((int)(uint8_t)v22 >> v63))
+                     * *(uint16_t *)(*(uint32_t *)(v78[89] + 4 * ((int)(uint8_t)v22 >> ((v63) & 31)))
                                            + 2 * HIBYTE(v22))
                      + v84
-                     * (unsigned int)*(uint16_t *)(*(uint32_t *)(v78[89] + 4 * ((int)(uint8_t)v23 >> v63))
+                     * (unsigned int)*(uint16_t *)(*(uint32_t *)(v78[89] + 4 * ((int)(uint8_t)v23 >> ((v63) & 31)))
                                                          + 2 * HIBYTE(v23))) >> 15;
-                v25 = *(uint16_t *)(*(uint32_t *)(v78[88] + 4 * ((int)(uint8_t)v26 >> v63)) + 2 * BYTE1(v26));
+                v25 = *(uint16_t *)(*(uint32_t *)(v78[88] + 4 * ((int)(uint8_t)v26 >> ((v63) & 31))) + 2 * BYTE1(v26));
                 v69 = 1;
               }
               v20[1] = v25;
@@ -6453,13 +6453,13 @@ LABEL_26:
           }
           else
           {
-            v27 = *(uint16_t *)(*(uint32_t *)(a9 + 4 * ((int)v117 >> a12)) + 2 * *v25);
+            v27 = *(uint16_t *)(*(uint32_t *)(a9 + 4 * ((int)v117 >> ((a12) & 31))) + 2 * *v25);
             v25[1] = v27;
             *v25 = HIBYTE(v27);
-            v28 = *(uint16_t *)(*(uint32_t *)(a9 + 4 * ((int)v126 >> a12)) + 2 * v120);
+            v28 = *(uint16_t *)(*(uint32_t *)(a9 + 4 * ((int)v126 >> ((a12) & 31))) + 2 * v120);
             v25[3] = v28;
             v25[2] = HIBYTE(v28);
-            v29 = *(uint16_t *)(*(uint32_t *)(a9 + 4 * ((int)v122 >> a12)) + 2 * v128);
+            v29 = *(uint16_t *)(*(uint32_t *)(a9 + 4 * ((int)v122 >> ((a12) & 31))) + 2 * v128);
             v25[5] = v29;
             v25[4] = HIBYTE(v29);
           }
@@ -6552,11 +6552,11 @@ LABEL_4:
             v51 = 7;
             for ( j = 0; j != v118; ++j )
             {
-              if ( (((int)*v50 >> v51) & 1) == a3[4] )
+              if ( (((int)*v50 >> ((v51) & 31)) & 1) == a3[4] )
               {
-                v73 = *v50 & (32639 >> (7 - v51));
+                v73 = *v50 & (32639 >> (((7 - v51)) & 31));
                 *v50 = v73;
-                *v50 = ((uint8_t)*(uint16_t *)(a4 + 8) << v51) | v73;
+                *v50 = ((uint8_t)*(uint16_t *)(a4 + 8) << ((v51) & 31)) | v73;
               }
               if ( v51 != 0 )
               {
@@ -6581,17 +6581,17 @@ LABEL_4:
               for ( k = 0; k != v118; ++k )
               {
                 v111 = *v53;
-                v56 = (int)*v53 >> v54;
+                v56 = (int)*v53 >> ((v54) & 31);
                 if ( (v56 & 3) == a3[4] )
                 {
-                  v75 = (16191 >> (6 - v54)) & v111;
+                  v75 = (16191 >> (((6 - v54)) & 31)) & v111;
                   *v53 = v75;
-                  v57 = v75 | (*(uint16_t *)(a4 + 8) << v54);
+                  v57 = v75 | (*(uint16_t *)(a4 + 8) << ((v54) & 31));
                 }
                 else
                 {
-                  LOBYTE(v57) = (*(uint8_t *)(a6 + (((v56 & 3) << 6) | v56 & 3 | (16 * (v56 & 3)) | (4 * (v56 & 3)))) >> 6 << v54)
-                              | v111 & (16191 >> (6 - v54));
+                  LOBYTE(v57) = (*(uint8_t *)(a6 + (((v56 & 3) << 6) | v56 & 3 | (16 * (v56 & 3)) | (4 * (v56 & 3)))) >> 6 << ((v54) & 31))
+                              | v111 & (16191 >> (((6 - v54)) & 31));
                 }
                 *v53 = v57;
                 if ( v54 != 0 )
@@ -6613,11 +6613,11 @@ LABEL_4:
             v102 = 6;
             for ( m = 0; m != v118; ++m )
             {
-              if ( (((int)*v101 >> v102) & 3) == a3[4] )
+              if ( (((int)*v101 >> ((v102) & 31)) & 3) == a3[4] )
               {
-                v104 = *v101 & (16191 >> (6 - v102));
+                v104 = *v101 & (16191 >> (((6 - v102)) & 31));
                 *v101 = v104;
-                *v101 = ((uint8_t)*(uint16_t *)(a4 + 8) << v102) | v104;
+                *v101 = ((uint8_t)*(uint16_t *)(a4 + 8) << ((v102) & 31)) | v104;
               }
               if ( v102 != 0 )
               {
@@ -6642,17 +6642,17 @@ LABEL_4:
               for ( n = 0; n != v118; ++n )
               {
                 v112 = *v61;
-                v64 = (int)*v61 >> v62;
+                v64 = (int)*v61 >> ((v62) & 31);
                 if ( (v64 & 0xF) == a3[4] )
                 {
-                  v74 = (3855 >> (4 - v62)) & v112;
+                  v74 = (3855 >> (((4 - v62)) & 31)) & v112;
                   *v61 = v74;
-                  v65 = v74 | (*(uint16_t *)(a4 + 8) << v62);
+                  v65 = v74 | (*(uint16_t *)(a4 + 8) << ((v62) & 31));
                 }
                 else
                 {
-                  LOBYTE(v65) = (*(uint8_t *)(a6 + (v64 & 0xF | (16 * (v64 & 0xF)))) >> 4 << v62)
-                              | v112 & (3855 >> (4 - v62));
+                  LOBYTE(v65) = (*(uint8_t *)(a6 + (v64 & 0xF | (16 * (v64 & 0xF)))) >> 4 << ((v62) & 31))
+                              | v112 & (3855 >> (((4 - v62)) & 31));
                 }
                 *v61 = v65;
                 if ( v62 != 0 )
@@ -6674,11 +6674,11 @@ LABEL_4:
             v106 = 4;
             for ( ii = 0; ii != v118; ++ii )
             {
-              if ( (((int)*v105 >> v106) & 0xF) == a3[4] )
+              if ( (((int)*v105 >> ((v106) & 31)) & 0xF) == a3[4] )
               {
-                v108 = *v105 & (3855 >> (4 - v106));
+                v108 = *v105 & (3855 >> (((4 - v106)) & 31));
                 *v105 = v108;
-                *v105 = ((uint8_t)*(uint16_t *)(a4 + 8) << v106) | v108;
+                *v105 = ((uint8_t)*(uint16_t *)(a4 + 8) << ((v106) & 31)) | v108;
               }
               if ( v106 != 0 )
               {
@@ -6742,7 +6742,7 @@ LABEL_4:
                 }
                 else
                 {
-                  v68 = *(uint16_t *)(*(uint32_t *)(a9 + 4 * ((int)v69 >> a12)) + 2 * *v66);
+                  v68 = *(uint16_t *)(*(uint32_t *)(a9 + 4 * ((int)v69 >> ((a12) & 31))) + 2 * *v66);
                   v66[1] = v68;
                   *v66 = HIBYTE(v68);
                 }
@@ -6801,30 +6801,30 @@ LABEL_4:
               v127 = v38;
               v129 = 0xFFFF - v38;
               v39 = v129 * a5[1]
-                  + v38 * *(uint16_t *)(*(uint32_t *)(a11 + 4 * ((int)v37[1] >> a12)) + 2 * *v37)
+                  + v38 * *(uint16_t *)(*(uint32_t *)(a11 + 4 * ((int)v37[1] >> ((a12) & 31))) + 2 * *v37)
                   + 0x8000;
-              v40 = *(uint16_t *)(*(uint32_t *)(a10 + 4 * ((int)(uint8_t)((v39 + HIWORD(v39)) >> 16) >> a12))
+              v40 = *(uint16_t *)(*(uint32_t *)(a10 + 4 * ((int)(uint8_t)((v39 + HIWORD(v39)) >> 16) >> ((a12) & 31)))
                              + 2 * ((v39 + HIWORD(v39)) >> 24));
               *v36 = HIBYTE(v40);
               v36[1] = v40;
               v41 = (v129 * a5[2]
-                   + v127 * *(uint16_t *)(*(uint32_t *)(a11 + 4 * ((int)v37[3] >> a12)) + 2 * v37[2])
+                   + v127 * *(uint16_t *)(*(uint32_t *)(a11 + 4 * ((int)v37[3] >> ((a12) & 31))) + 2 * v37[2])
                    + 0x8000
                    + ((v129 * a5[2]
                      + v127
-                     * (unsigned int)*(uint16_t *)(*(uint32_t *)(a11 + 4 * ((int)v37[3] >> a12)) + 2 * v37[2])
+                     * (unsigned int)*(uint16_t *)(*(uint32_t *)(a11 + 4 * ((int)v37[3] >> ((a12) & 31))) + 2 * v37[2])
                      + 0x8000) >> 16)) >> 16;
-              v42 = *(uint16_t *)(*(uint32_t *)(a10 + 4 * ((int)(uint8_t)v41 >> a12)) + 2 * BYTE1(v41));
+              v42 = *(uint16_t *)(*(uint32_t *)(a10 + 4 * ((int)(uint8_t)v41 >> ((a12) & 31))) + 2 * BYTE1(v41));
               v36[2] = HIBYTE(v42);
               v36[3] = v42;
               v43 = (v129 * a5[3]
-                   + v127 * *(uint16_t *)(*(uint32_t *)(a11 + 4 * ((int)v37[5] >> a12)) + 2 * v37[4])
+                   + v127 * *(uint16_t *)(*(uint32_t *)(a11 + 4 * ((int)v37[5] >> ((a12) & 31))) + 2 * v37[4])
                    + 0x8000
                    + ((v129 * a5[3]
                      + v127
-                     * (unsigned int)*(uint16_t *)(*(uint32_t *)(a11 + 4 * ((int)v37[5] >> a12)) + 2 * v37[4])
+                     * (unsigned int)*(uint16_t *)(*(uint32_t *)(a11 + 4 * ((int)v37[5] >> ((a12) & 31))) + 2 * v37[4])
                      + 0x8000) >> 16)) >> 16;
-              v44 = *(uint16_t *)(*(uint32_t *)(a10 + 4 * ((int)(uint8_t)v43 >> a12)) + 2 * BYTE1(v43));
+              v44 = *(uint16_t *)(*(uint32_t *)(a10 + 4 * ((int)(uint8_t)v43 >> ((a12) & 31))) + 2 * BYTE1(v43));
 LABEL_57:
               v36[4] = HIBYTE(v44);
               v36[5] = v44;
@@ -6843,13 +6843,13 @@ LABEL_53:
             if ( v123 == v118 )
               goto LABEL_17;
           }
-          v71 = *(uint16_t *)(*(uint32_t *)(a9 + 4 * ((int)v37[1] >> a12)) + 2 * *v37);
+          v71 = *(uint16_t *)(*(uint32_t *)(a9 + 4 * ((int)v37[1] >> ((a12) & 31))) + 2 * *v37);
           *v36 = HIBYTE(v71);
           v36[1] = v71;
-          v72 = *(uint16_t *)(*(uint32_t *)(a9 + 4 * ((int)v37[3] >> a12)) + 2 * v37[2]);
+          v72 = *(uint16_t *)(*(uint32_t *)(a9 + 4 * ((int)v37[3] >> ((a12) & 31))) + 2 * v37[2]);
           v36[2] = HIBYTE(v72);
           v36[3] = v72;
-          v44 = *(uint16_t *)(*(uint32_t *)(a9 + 4 * ((int)v37[5] >> a12)) + 2 * v37[4]);
+          v44 = *(uint16_t *)(*(uint32_t *)(a9 + 4 * ((int)v37[5] >> ((a12) & 31))) + 2 * v37[4]);
           goto LABEL_57;
         }
         goto LABEL_18;
@@ -7013,16 +7013,16 @@ LABEL_114:
           v48 = v47[3] + (v47[2] << 8);
           if ( v48 == 0xFFFF )
           {
-            v70 = *(uint16_t *)(*(uint32_t *)(a9 + 4 * ((int)v47[1] >> a12)) + 2 * *v47);
+            v70 = *(uint16_t *)(*(uint32_t *)(a9 + 4 * ((int)v47[1] >> ((a12) & 31))) + 2 * *v47);
             v45[1] = v70;
             *v45 = HIBYTE(v70);
           }
           else if ( v48 != 0 )
           {
             v49 = a5[4] * (0xFFFF - v48)
-                + v48 * *(uint16_t *)(*(uint32_t *)(a11 + 4 * ((int)v47[1] >> a12)) + 2 * *v47)
+                + v48 * *(uint16_t *)(*(uint32_t *)(a11 + 4 * ((int)v47[1] >> ((a12) & 31))) + 2 * *v47)
                 + 0x8000;
-            LOWORD(v49) = *(uint16_t *)(*(uint32_t *)(a10 + 4 * ((int)(uint8_t)((HIWORD(v49) + v49) >> 16) >> a12))
+            LOWORD(v49) = *(uint16_t *)(*(uint32_t *)(a10 + 4 * ((int)(uint8_t)((HIWORD(v49) + v49) >> 16) >> ((a12) & 31)))
                                    + 2 * ((HIWORD(v49) + v49) >> 24));
             v45[1] = v49;
             *v45 = BYTE1(v49);
@@ -7244,13 +7244,13 @@ LABEL_11:
         do
         {
           ++v10;
-          v12 = *(uint16_t *)(*(uint32_t *)(a4 + 4 * ((int)v11[1] >> a5)) + 2 * *v11);
+          v12 = *(uint16_t *)(*(uint32_t *)(a4 + 4 * ((int)v11[1] >> ((a5) & 31))) + 2 * *v11);
           v11[1] = v12;
           *v11 = HIBYTE(v12);
-          v13 = *(uint16_t *)(*(uint32_t *)(a4 + 4 * ((int)v11[3] >> a5)) + 2 * v11[2]);
+          v13 = *(uint16_t *)(*(uint32_t *)(a4 + 4 * ((int)v11[3] >> ((a5) & 31))) + 2 * v11[2]);
           v11[3] = v13;
           v11[2] = HIBYTE(v13);
-          v14 = *(uint16_t *)(*(uint32_t *)(a4 + 4 * ((int)v11[5] >> a5)) + 2 * v11[4]);
+          v14 = *(uint16_t *)(*(uint32_t *)(a4 + 4 * ((int)v11[5] >> ((a5) & 31))) + 2 * v11[4]);
           v11[5] = v14;
           v11[4] = HIBYTE(v14);
           v11 += 6;
@@ -7329,7 +7329,7 @@ LABEL_4:
         do
         {
           ++v16;
-          v18 = *(uint16_t *)(*(uint32_t *)(a4 + 4 * ((int)v15[1] >> a5)) + 2 * *v15);
+          v18 = *(uint16_t *)(*(uint32_t *)(a4 + 4 * ((int)v15[1] >> ((a5) & 31))) + 2 * *v15);
           v15[1] = v18;
           *v15 = HIBYTE(v18);
           v15 += 2;
@@ -7369,7 +7369,7 @@ LABEL_4:
           do
           {
             ++v24;
-            v27 = *(uint16_t *)(*(uint32_t *)(a4 + 4 * ((int)v25[1] >> a5)) + 2 * *v25);
+            v27 = *(uint16_t *)(*(uint32_t *)(a4 + 4 * ((int)v25[1] >> ((a5) & 31))) + 2 * *v25);
             v25[1] = v27;
             *v25 = HIBYTE(v27);
             v25 += 4;
@@ -7411,13 +7411,13 @@ LABEL_4:
           do
           {
             ++v19;
-            v21 = *(uint16_t *)(*(uint32_t *)(a4 + 4 * ((int)v20[1] >> a5)) + 2 * *v20);
+            v21 = *(uint16_t *)(*(uint32_t *)(a4 + 4 * ((int)v20[1] >> ((a5) & 31))) + 2 * *v20);
             v20[1] = v21;
             *v20 = HIBYTE(v21);
-            v22 = *(uint16_t *)(*(uint32_t *)(a4 + 4 * ((int)v20[3] >> a5)) + 2 * v20[2]);
+            v22 = *(uint16_t *)(*(uint32_t *)(a4 + 4 * ((int)v20[3] >> ((a5) & 31))) + 2 * v20[2]);
             v20[3] = v22;
             v20[2] = HIBYTE(v22);
-            v23 = *(uint16_t *)(*(uint32_t *)(a4 + 4 * ((int)v20[5] >> a5)) + 2 * v20[4]);
+            v23 = *(uint16_t *)(*(uint32_t *)(a4 + 4 * ((int)v20[5] >> ((a5) & 31))) + 2 * v20[4]);
             v20[5] = v23;
             v20[4] = HIBYTE(v23);
             v20 += 8;
@@ -7494,7 +7494,7 @@ int png_do_expand_palette(int *a1, int a2, int a3, int a4, int a5)
     for ( i = v33 - 1 + a2; ; i = v33 - 1 + a2 )
     {
       v23 = v20 + 2;
-      *(uint8_t *)(i + v19) = ((int)*v21 >> v20) & 3;
+      *(uint8_t *)(i + v19) = ((int)*v21 >> ((v20) & 31)) & 3;
       if ( v20 == 6 )
       {
         v23 = 0;
@@ -7519,7 +7519,7 @@ int png_do_expand_palette(int *a1, int a2, int a3, int a4, int a5)
     for ( j = v32; ; j = v32 )
     {
       v28 = v24 + 1;
-      *(uint8_t *)(j + v26) = ((int)*v25 >> v24) & 1;
+      *(uint8_t *)(j + v26) = ((int)*v25 >> ((v24) & 31)) & 1;
       if ( v24 == 7 )
       {
         v28 = 0;
@@ -7541,7 +7541,7 @@ int png_do_expand_palette(int *a1, int a2, int a3, int a4, int a5)
     for ( k = v33 - 1 + a2; ; k = v33 - 1 + a2 )
     {
       v18 = v16 + 4;
-      *(uint8_t *)(k + v15) = ((int)*v14 >> v16) & 0xF;
+      *(uint8_t *)(k + v15) = ((int)*v14 >> ((v16) & 31)) & 0xF;
       if ( v16 == 4 )
       {
         v18 = 0;
@@ -7787,7 +7787,7 @@ LABEL_21:
         for ( i = v42; ; i = v42 )
         {
           v34 = v31 + 1;
-          *(uint8_t *)(i + v32) = -(((int)*v30 >> v31) & 1);
+          *(uint8_t *)(i + v32) = -(((int)*v30 >> ((v31) & 31)) & 1);
           if ( v31 == 7 )
           {
             v34 = 0;
@@ -7811,10 +7811,10 @@ LABEL_21:
           while ( 1 )
           {
             v12 = v9 + 2;
-            *(uint8_t *)(v52 + v11) = ((((int)*v10 >> v9) & 3) << 6)
-                                  | ((int)*v10 >> v9) & 3
-                                  | (4 * (((int)*v10 >> v9) & 3))
-                                  | (16 * (((int)*v10 >> v9) & 3));
+            *(uint8_t *)(v52 + v11) = ((((int)*v10 >> ((v9) & 31)) & 3) << 6)
+                                  | ((int)*v10 >> ((v9) & 31)) & 3
+                                  | (4 * (((int)*v10 >> ((v9) & 31)) & 3))
+                                  | (16 * (((int)*v10 >> ((v9) & 31)) & 3));
             if ( v9 == 6 )
             {
               v12 = 0;
@@ -7841,7 +7841,7 @@ LABEL_21:
         v58 = a1;
         while ( 1 )
         {
-          *(uint8_t *)(v38 + v37) = (16 * (((int)*v36 >> v35) & 0xF)) | ((int)*v36 >> v35) & 0xF;
+          *(uint8_t *)(v38 + v37) = (16 * (((int)*v36 >> ((v35) & 31)) & 0xF)) | ((int)*v36 >> ((v35) & 31)) & 0xF;
           if ( v35 == 4 )
             --v36;
           if ( --v37 == v51 )
@@ -8507,7 +8507,7 @@ LABEL_12:
     if ( v49 >= 0 )
     {
       v68 = 8 - v49;
-      v66 = 1 << (8 - v49);
+      v66 = 1 << (((8 - v49)) & 31);
       v65 = v66;
       v8 = (uint8_t)v49;
       v48 = 4 * v66;
@@ -8563,7 +8563,7 @@ LABEL_12:
     v51 = v65 << 8;
     v18 = 0;
     v62 = 0;
-    v67 = 255 >> v49;
+    v67 = 255 >> ((v49) & 31);
     do
     {
       v19 = g4_to_m128d(0);
@@ -8574,7 +8574,7 @@ LABEL_12:
                     _mm_cvttpd_epi32(_mm_sub_pd(v19, _mm_and_pd(G4_BITCAST<__m128d>(xmmword_1C7C210), v20))),
                     _mm_slli_epi32(G4_BITCAST<__m128i>(v20), 0x1Fu)));
             k >= v18;
-            *(uint16_t *)(*(uint32_t *)(*(uint32_t *)(v2 + 348) + 4 * v22) + 2 * (v21 >> v68)) = v62 | ((uint16_t)v62 << 8) )
+            *(uint16_t *)(*(uint32_t *)(*(uint32_t *)(v2 + 348) + 4 * v22) + 2 * (v21 >> ((v68) & 31))) = v62 | ((uint16_t)v62 << 8) )
       {
         v21 = v18;
         v22 = v18++ & v67;
@@ -8582,7 +8582,7 @@ LABEL_12:
       ++v62;
     }
     while ( v62 != 256 );
-    for ( ; v18 < v51; *(uint16_t *)(*(uint32_t *)(*(uint32_t *)(v2 + 348) + 4 * v24) + 2 * (v23 >> v68)) = -1 )
+    for ( ; v18 < v51; *(uint16_t *)(*(uint32_t *)(*(uint32_t *)(v2 + 348) + 4 * v24) + 2 * (v23 >> ((v68) & 31))) = -1 )
     {
       v23 = v18;
       v24 = v18++ & v67;
@@ -9011,11 +9011,11 @@ LABEL_19:
             v15 = 0;
             do
             {
-              *(uint8_t *)(*(uint32_t *)(v1 + 256) + v15) = (int)*(uint8_t *)(*(uint32_t *)(v1 + 256) + v15) >> v92;
-              *(uint8_t *)(*(uint32_t *)(v1 + 256) + v15 + 1) = (int)*(uint8_t *)(*(uint32_t *)(v1 + 256) + v15 + 1) >> v85;
+              *(uint8_t *)(*(uint32_t *)(v1 + 256) + v15) = (int)*(uint8_t *)(*(uint32_t *)(v1 + 256) + v15) >> ((v92) & 31);
+              *(uint8_t *)(*(uint32_t *)(v1 + 256) + v15 + 1) = (int)*(uint8_t *)(*(uint32_t *)(v1 + 256) + v15 + 1) >> ((v85) & 31);
               v16 = *(uint32_t *)(v1 + 256) + v15;
               v15 += 3;
-              result = (int)*(uint8_t *)(v16 + 2) >> v87;
+              result = (int)*(uint8_t *)(v16 + 2) >> ((v87) & 31);
               *(uint8_t *)(v16 + 2) = result;
             }
             while ( v15 != 3 * (uint16_t)(v12 - 1) + 3 );
@@ -9032,7 +9032,7 @@ LABEL_19:
     if ( v3 != 3 )
     {
       v22 = *(uint8_t *)(v1 + 284);
-      v94 = (double)(unsigned int)((1 << *(uint8_t *)(v1 + 275)) + 1);
+      v94 = (double)(unsigned int)((1 << ((*(uint8_t *)(v1 + 275)) & 31)) + 1);
       if ( v22 == 2 )
       {
         v32 = *(float *)(v1 + 328);
@@ -11777,7 +11777,7 @@ char png_combine_row(int a1, uint8_t *a2, int a3)
           do
           {
             if ( (v25 & a3) != 0 )
-              *v3 = ((((int)*v42 >> v6) & 3) << v6) | *v3 & (16191 >> (6 - v6));
+              *v3 = ((((int)*v42 >> ((v6) & 31)) & 3) << ((v6) & 31)) | *v3 & (16191 >> (((6 - v6)) & 31));
             if ( v6 == v33 )
             {
               ++v42;
@@ -11813,7 +11813,7 @@ char png_combine_row(int a1, uint8_t *a2, int a3)
           do
           {
             if ( (v17 & a3) != 0 )
-              *v3 = ((((int)*v40 >> v6) & 0xF) << v6) | *v3 & (3855 >> (4 - v6));
+              *v3 = ((((int)*v40 >> ((v6) & 31)) & 0xF) << ((v6) & 31)) | *v3 & (3855 >> (((4 - v6)) & 31));
             if ( v6 == v31 )
             {
               ++v40;
@@ -11851,7 +11851,7 @@ char png_combine_row(int a1, uint8_t *a2, int a3)
           do
           {
             if ( (v21 & a3) != 0 )
-              *v3 = ((((int)*v38 >> v6) & 1) << v6) | *v3 & (32639 >> (7 - v6));
+              *v3 = ((((int)*v38 >> ((v6) & 31)) & 1) << ((v6) & 31)) | *v3 & (32639 >> (((7 - v6)) & 31));
             if ( v6 == v32 )
             {
               ++v38;
@@ -12077,10 +12077,10 @@ int png_do_read_interlace(int a1)
           if ( v39 > 0 )
           {
             v17 = 0;
-            v40 = ((int)*v21 >> v28) & 3;
+            v40 = ((int)*v21 >> ((v28) & 31)) & 3;
             do
             {
-              *v11 = (v40 << result) | *v11 & (16191 >> (6 - result));
+              *v11 = (v40 << ((result) & 31)) | *v11 & (16191 >> (((6 - result)) & 31));
               v12 = result + v36;
               v2 = v44 == result;
               result = v32;
@@ -12134,10 +12134,10 @@ int png_do_read_interlace(int a1)
           if ( v39 > 0 )
           {
             v19 = 0;
-            v42 = ((int)*v23 >> v30) & 0xF;
+            v42 = ((int)*v23 >> ((v30) & 31)) & 0xF;
             do
             {
-              *v15 = (v42 << result) | *v15 & (3855 >> (4 - result));
+              *v15 = (v42 << ((result) & 31)) | *v15 & (3855 >> (((4 - result)) & 31));
               v16 = result + v38;
               v2 = v46 == result;
               result = v34;
@@ -12191,10 +12191,10 @@ int png_do_read_interlace(int a1)
             if ( v39 > 0 )
             {
               v18 = 0;
-              v41 = ((int)*v22 >> v29) & 1;
+              v41 = ((int)*v22 >> ((v29) & 31)) & 1;
               do
               {
-                *v13 = (v41 << result) | *v13 & (32639 >> (7 - result));
+                *v13 = (v41 << ((result) & 31)) | *v13 & (32639 >> (((7 - result)) & 31));
                 v14 = result + v37;
                 v2 = v45 == result;
                 result = v33;
@@ -13741,7 +13741,7 @@ void png_set_tRNS(int a1, int a2, void *src, size_t n, int a5)
     }
     if ( a5 != 0 )
     {
-      v7 = 1 << *(uint8_t *)(a2 + 24);
+      v7 = 1 << ((*(uint8_t *)(a2 + 24)) & 31);
       v8 = *(uint8_t *)(a2 + 25);
       if ( v8 != 0 )
       {
@@ -15913,7 +15913,7 @@ void png_write_image(int a1, int a2)
 
   if ( a1 != 0 )
   {
-    LOBYTE(v2) = png_set_interlace_handling(a1);
+    v2 = png_set_interlace_handling(a1);
     v7 = v2;
     if ( v2 > 0 )
     {
@@ -16879,7 +16879,7 @@ int png_do_pack(uint32_t *a1, uint8_t *a2, int a3)
       v15 = 0;
       do
       {
-        v15 |= (a2[v5] & 3) << v13;
+        v15 |= (a2[v5] & 3) << ((v13) & 31);
         if ( v13 != 0 )
         {
           v13 -= 2;
@@ -16913,7 +16913,7 @@ int png_do_pack(uint32_t *a1, uint8_t *a2, int a3)
       v9 = 0;
       do
       {
-        v9 |= (a2[v5] & 0xF) << v7;
+        v9 |= (a2[v5] & 0xF) << ((v7) & 31);
         if ( v7 != 0 )
         {
           v7 -= 4;
@@ -18144,7 +18144,7 @@ int png_write_IHDR(int a1, int a2, int a3, unsigned int a4, int a5, int a6, int 
   switch ( a5 )
   {
     case 0:
-      if ( a4 > 0x10 || ((1 << a4) & 0x10116) == 0 )
+      if ( a4 > 0x10 || ((1 << ((a4) & 31)) & 0x10116) == 0 )
         png_error(a1, (int)(uintptr_t)("Invalid bit depth for grayscale image"));
       goto LABEL_56;
     case 2:
@@ -18153,7 +18153,7 @@ int png_write_IHDR(int a1, int a2, int a3, unsigned int a4, int a5, int a6, int 
       *(uint8_t *)(a1 + 278) = 3;
       break;
     case 3:
-      if ( a4 > 8 || ((1 << a4) & 0x116) == 0 )
+      if ( a4 > 8 || ((1 << ((a4) & 31)) & 0x116) == 0 )
         png_error(a1, (int)(uintptr_t)("Invalid bit depth for paletted image"));
 LABEL_56:
       *(uint8_t *)(a1 + 278) = 1;
@@ -18373,7 +18373,7 @@ int png_write_IDAT(int a1, uint8_t *a2, unsigned int a3)
       v7 = *(uint32_t *)(a1 + 184)
          * ((*(uint32_t *)(a1 + 180) * *(uint8_t *)(a1 + 275) * (unsigned int)*(uint8_t *)(a1 + 278) + 15) >> 3);
       v4 = v8 >> 4;
-      for ( i = 1 << ((v8 >> 4) + 7); i > 0xFF && v7 <= i; --v4 )
+      for ( i = 1 << ((((v8 >> 4) + 7)) & 31); i > 0xFF && v7 <= i; --v4 )
         i >>= 1;
       v6 = (16 * v4) | 8;
       if ( v8 != (uint8_t)v6 )
@@ -18786,7 +18786,7 @@ int png_write_tRNS(int a1, int a2, int a3, int a4, int a5)
   {
     case 0:
       v6 = *(uint16_t *)(a3 + 8);
-      if ( v6 < 1 << *(uint8_t *)(a1 + 275) )
+      if ( v6 < 1 << ((*(uint8_t *)(a1 + 275)) & 31) )
       {
         png_save_uint_16(v8, v6);
         return png_write_chunk(a1, v7, (int)(uintptr_t)(v8), 2);
@@ -18870,7 +18870,7 @@ LABEL_8:
   else
   {
     v3 = *((uint16_t *)a2 + 4);
-    if ( v3 >= 1 << *(uint8_t *)(a1 + 275) )
+    if ( v3 >= 1 << ((*(uint8_t *)(a1 + 275)) & 31) )
     {
       return png_warning(a1, "Ignoring attempt to write bKGD chunk out-of-range for bit_depth");
     }
@@ -20065,7 +20065,7 @@ unsigned int png_do_write_interlace(unsigned int *a1, uint8_t *dest, int a3)
         {
           while ( 1 )
           {
-            v14 |= (((int)dest[v13 >> 2] >> (2 * (~(uint8_t)v13 & 3))) & 3) << v15;
+            v14 |= (((int)dest[v13 >> 2] >> (((2 * (~(uint8_t)v13 & 3))) & 31)) & 3) << ((v15) & 31);
             if ( v15 != 0 )
               break;
             v16 = v14;
@@ -20098,7 +20098,7 @@ LABEL_21:
         {
           while ( 1 )
           {
-            v14 |= (((int)dest[v20 >> 1] >> ((v20 & 1) == 0 ? 4 : 0)) & 0xF) << v21;
+            v14 |= (((int)dest[v20 >> 1] >> ((((v20 & 1) == 0 ? 4 : 0)) & 31)) & 0xF) << ((v21) & 31);
             if ( v21 != 0 )
               break;
             v22 = v14;
@@ -20131,7 +20131,7 @@ LABEL_37:
           {
             while ( 1 )
             {
-              v14 |= (((int)dest[v17 >> 3] >> (~(uint8_t)v17 & 7)) & 1) << v18;
+              v14 |= (((int)dest[v17 >> 3] >> (~(uint8_t)v17 & 7)) & 1) << ((v18) & 31);
               if ( v18 != 0 )
                 break;
               v19 = v14;

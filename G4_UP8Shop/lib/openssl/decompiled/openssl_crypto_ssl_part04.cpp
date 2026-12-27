@@ -3239,7 +3239,7 @@ void * RSA_verify_PKCS1_PSS(int a1, int a2, uint32_t *a3, uint8_t *a4, int a5)
     }
     v16 = ((uint8_t)BN_num_bits(*(uint32_t **)(a1 + 16)) - 1) & 7;
     v8 = RSA_size(a1);
-    if ( (*a4 & (255 << v16)) != 0 )
+    if ( (*a4 & (255 << ((v16) & 31))) != 0 )
     {
       ERR_put_error(4, 126, 133, (int)(uintptr_t)(&unk_1B15112), 0);
       return nullptr;
@@ -3288,7 +3288,7 @@ LABEL_32:
     }
     if ( v16 != 0 )
     {
-      v12 = *v9 & (255 >> (8 - v16));
+      v12 = *v9 & (255 >> (((8 - v16)) & 31));
       *v9 = v12;
     }
     else
@@ -3476,7 +3476,7 @@ LABEL_12:
         v12[i + 1] ^= *((uint8_t *)v10 + i);
     }
     if ( v15 != 0 )
-      *a2 &= 255 >> (8 - v15);
+      *a2 &= 255 >> (((8 - v15)) & 31);
     a2[v16 - 1] = -68;
     result = 1;
   }
@@ -13856,7 +13856,7 @@ LABEL_21:
   v18 = v8;
   if ( (v17 & 1) != 0 )
   {
-    LOBYTE(v13) = ASN1_const_check_infinite_end(v16, v8);
+    v13 = (__typeof__(v13))(uintptr_t)(ASN1_const_check_infinite_end(v16, v8));
     v16[1] = v13;
     v9 = v13 == nullptr;
   }

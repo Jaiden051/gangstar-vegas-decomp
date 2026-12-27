@@ -2893,13 +2893,13 @@ void hkgpAbstractMesh_hkgpIndexedMeshDefinitio_896e27::EdgeIterator::next(hkgpAb
       v2 = *((uint32_t *)self + 1);
       while ( 1 )
       {
-        v2 = (9 >> (2 * v2)) & 3;
+        v2 = (9 >> (((2 * v2)) & 31)) & 3;
         *((uint32_t *)self + 1) = v2;
         if ( v2 == 0 )
           break;
         v7 = &v1[v2];
         v6 = *(uint32_t *)(v7[2] + 8);
-        v5 = *(uint32_t *)(v1[(9 >> (2 * v2)) + 2] + 8);
+        v5 = *(uint32_t *)(v1[(9 >> (((2 * v2)) & 31)) + 2] + 8);
         if ( v6 < v5 || v6 <= v5 )
           return;
         if ( (v7[5] & 0xFFFFFFFC) == 0 )
@@ -3467,14 +3467,14 @@ uint8_t *hkgpIndexedMesh::canFlipEdge(uint8_t *a1, int a2, int a3, int a4)
   if ( v11 == 0 )
     goto LABEL_18;
   v4 = 2 * (*(uint32_t *)(a3 + 4 * a4 + 20) & 3);
-  v5 = a3 + 4 * ((18 >> (2 * a4)) & 3);
-  v12 = v11 + 4 * ((18 >> v4) & 3);
+  v5 = a3 + 4 * ((18 >> (((2 * a4)) & 31)) & 3);
+  v12 = v11 + 4 * ((18 >> ((v4) & 31)) & 3);
   if ( *(uint32_t *)(v5 + 8) == *(uint32_t *)(v12 + 8) )
     goto LABEL_18;
   v6 = *(uint32_t *)(v5 + 20) & 0xFFFFFFFC;
   v7 = *(uint32_t *)(v12 + 20) & 0xFFFFFFFC;
-  v8 = *(uint32_t *)(v11 + 4 * ((9 >> v4) & 3) + 20) & 0xFFFFFFFC;
-  v9 = *(uint32_t *)(a3 + 4 * ((9 >> (2 * a4)) & 3) + 20) & 0xFFFFFFFC;
+  v8 = *(uint32_t *)(v11 + 4 * ((9 >> ((v4) & 31)) & 3) + 20) & 0xFFFFFFFC;
+  v9 = *(uint32_t *)(a3 + 4 * ((9 >> (((2 * a4)) & 31)) & 3) + 20) & 0xFFFFFFFC;
   if ( v9 != 0 )
   {
     if ( v6 != 0 && v9 == v6 )
@@ -3544,15 +3544,15 @@ uint32_t *hkgpIndexedMesh::flipEdge(uint32_t *a1, int a2, uint32_t *a3, int a4)
   v18 = &a3[a4];
   v4 = (uint32_t *)(v18[5] & 0xFFFFFFFC);
   v14 = v18[5] & 3;
-  v15 = a3[((9 >> (2 * a4)) & 3) + 5];
+  v15 = a3[((9 >> (((2 * a4)) & 31)) & 3) + 5];
   v19 = v15 & 0xFFFFFFFC;
-  v5 = &a3[(18 >> (2 * a4)) & 3];
+  v5 = &a3[(18 >> (((2 * a4)) & 31)) & 3];
   v6 = v5[5];
   v7 = v5[2];
   v16 = v6;
   v22 = v6 & 3;
-  v13 = v4[((9 >> (2 * v14)) & 3) + 5];
-  v8 = &v4[(18 >> (2 * v14)) & 3];
+  v13 = v4[((9 >> (((2 * v14)) & 31)) & 3) + 5];
+  v8 = &v4[(18 >> (((2 * v14)) & 31)) & 3];
   v17 = v8[5];
   v20 = v13 & 0xFFFFFFFC;
   v9 = v8[2];
@@ -3691,17 +3691,17 @@ uint32_t *hkgpIndexedMesh::splitEdge(uint32_t *a1, uint32_t *a2, uint32_t *a3, i
   if ( (v5 & 0xFFFFFFFC) != 0 )
   {
     v69 = v4[2];
-    v85 = a3[((9 >> (2 * a4)) & 3) + 5];
+    v85 = a3[((9 >> (((2 * a4)) & 31)) & 3) + 5];
     v87 = v85 & 0xFFFFFFFC;
-    v6 = &a3[(18 >> (2 * a4)) & 3];
+    v6 = &a3[(18 >> (((2 * a4)) & 31)) & 3];
     v91 = v6[5];
     v92 = v91 & 0xFFFFFFFC;
     v7 = 2 * (v5 & 3);
     v80 = v64[(v5 & 3) + 2];
     v82 = v6[2];
-    v71 = v64[((9 >> v7) & 3) + 5];
+    v71 = v64[((9 >> ((v7) & 31)) & 3) + 5];
     v88 = v71 & 0xFFFFFFFC;
-    v8 = &v64[(18 >> v7) & 3];
+    v8 = &v64[(18 >> ((v7) & 31)) & 3];
     v9 = v8[2];
     v73 = v8[5];
     ++*(uint32_t *)(v82 + 16);
@@ -3905,11 +3905,11 @@ LABEL_15:
     goto LABEL_5;
   }
   v68 = v4[2];
-  v39 = &a3[(9 >> (2 * a4)) & 3];
+  v39 = &a3[(9 >> (((2 * a4)) & 31)) & 3];
   v72 = v39[5];
   v76 = v39[2];
   v74 = v72 & 0xFFFFFFFC;
-  v40 = &a3[(18 >> (2 * a4)) & 3];
+  v40 = &a3[(18 >> (((2 * a4)) & 31)) & 3];
   v81 = v40[5];
   v79 = v40[2];
   ++*(uint32_t *)(v79 + 16);
@@ -4112,7 +4112,7 @@ int hkgpIndexedMesh::getReachableRing(int a1, unsigned int a2, int a3, hkMemoryA
     *(uint32_t *)(*(uint32_t *)a4 + 4 * v6) = v5;
     v6 = *((uint32_t *)a4 + 1) + 1;
     *((uint32_t *)a4 + 1) = v6;
-    v7 = *(uint32_t *)(v5 + 4 * ((18 >> (2 * v14)) & 3) + 20);
+    v7 = *(uint32_t *)(v5 + 4 * ((18 >> (((2 * v14)) & 31)) & 3) + 20);
     v14 = v7 & 3;
     v5 = v7 & 0xFFFFFFFC;
     if ( (v7 & 0xFFFFFFFC) == 0 )
@@ -4121,7 +4121,7 @@ int hkgpIndexedMesh::getReachableRing(int a1, unsigned int a2, int a3, hkMemoryA
     if ( v7 == a3 + a2 )
       return v16;
   }
-  v9 = (9 >> (2 * (*(uint8_t *)(a2 + 4 * a3 + 20) & 3))) & 3;
+  v9 = (9 >> (((2 * (*(uint8_t *)(a2 + 4 * a3 + 20) & 3))) & 31)) & 3;
   v10 = *(uint32_t *)(a2 + 4 * a3 + 20) & 0xFFFFFFFC;
   if ( v10 != 0 )
   {
@@ -4141,7 +4141,7 @@ int hkgpIndexedMesh::getReachableRing(int a1, unsigned int a2, int a3, hkMemoryA
       v6 = *((uint32_t *)a4 + 1) + 1;
       *((uint32_t *)a4 + 1) = v6;
       v12 = *(uint32_t *)(v10 + 4 * v9 + 20);
-      v9 = (9 >> (2 * (v12 & 3))) & 3;
+      v9 = (9 >> (((2 * (v12 & 3))) & 31)) & 3;
       v10 = v12 & 0xFFFFFFFC;
     }
     while ( v10 != 0 );
@@ -4461,7 +4461,7 @@ LABEL_11:
     v43[1] = v12;
   }
   v13 = *(int **)(v51 + 4 * v47 + 8);
-  v52 = *(uint32_t *)(v51 + 4 * ((9 >> (2 * v47)) & 3) + 8);
+  v52 = *(uint32_t *)(v51 + 4 * ((9 >> (((2 * v47)) & 31)) & 3) + 8);
   if ( (*(uint8_t (**)(int, uint32_t **, int *, int))(*(uint32_t *)v45 + 16))(v45, &v59, v13, v52) != 0 )
   {
     if ( v60 > 0 )
@@ -4574,7 +4574,7 @@ LABEL_38:
                     v41 = v24;
                     v42 = v26 + 4 * v24;
                     v48 = 0;
-                    v40 = (9 >> (2 * v24)) & 3;
+                    v40 = (9 >> (((2 * v24)) & 31)) & 3;
                     v39 = v26 + v24;
                     v29 = 0;
                     while ( 2 )
@@ -4724,7 +4724,7 @@ int hkgpIndexedMesh::growStrip(int a1, unsigned int a2, unsigned int a3, hkMemor
       v14 = 9;
       if ( (v11 & 1) == 0 )
         v14 = 18;
-      v15 = *(uint32_t *)(v12 + 4 * ((v14 >> v13) & 3) + 20);
+      v15 = *(uint32_t *)(v12 + 4 * ((v14 >> ((v13) & 31)) & 3) + 20);
       v16 = v15;
       v12 = v15 & 0xFFFFFFFC;
       v6 = v16 & 3;
@@ -5130,11 +5130,11 @@ LABEL_66:
         result = 9;
         while ( 1 )
         {
-          v17 = (9 >> (2 * v17)) & 3;
+          v17 = (9 >> (((2 * v17)) & 31)) & 3;
           if ( v17 != 0 )
           {
             v31 = &v50[v17];
-            v32 = *(uint32_t *)(v50[(9 >> (2 * v17)) + 2] + 8);
+            v32 = *(uint32_t *)(v50[(9 >> (((2 * v17)) & 31)) + 2] + 8);
             v33 = *(uint32_t *)(v31[2] + 8);
             if ( v33 < v32 || v33 <= v32 )
               goto LABEL_45;
@@ -5425,7 +5425,7 @@ int hkgpIndexedMesh::getBothRings(int a1, unsigned int a2, int a3, int *a4)
   v31 = a2;
   v23 = a3;
   v30 = *(uint32_t *)(a2 + 4 * a3 + 8);
-  v5 = (9 >> (2 * a3)) & 3;
+  v5 = (9 >> (((2 * a3)) & 31)) & 3;
   v6 = *(uint32_t *)(a2 + 4 * v5 + 8);
   a4[1] = 0;
   v27 = *(uint32_t *)(v6 + 16) + *(uint32_t *)(v30 + 16);
@@ -5961,7 +5961,7 @@ LABEL_35:
           if ( (v76 & 1) != 0 )
             v32 = v37[1];
           else
-            v32 = (9 >> (2 * *((uint8_t *)v37 + 4))) & 3;
+            v32 = (9 >> (((2 * *((uint8_t *)v37 + 4))) & 31)) & 3;
           v33 = *(uint32_t *)(*(uint32_t *)(v38 + 4 * v32 + 8) + 8);
           if ( (*((uint32_t *)v27 + 2) & 0x3FFFFFFF) == v70 )
           {
@@ -5992,10 +5992,10 @@ LABEL_35:
         }
         v30 = *((uint32_t *)v27 + 1);
       }
-      v43 = *(uint32_t *)(*(uint32_t *)(v83[2 * v31 - 2] + 4 * ((18 >> (2 * LOBYTE(v83[2 * v31 - 1]))) & 3) + 8) + 8);
+      v43 = *(uint32_t *)(*(uint32_t *)(v83[2 * v31 - 2] + 4 * ((18 >> (((2 * LOBYTE(v83[2 * v31 - 1]))) & 31)) & 3) + 8) + 8);
       if ( (*((uint32_t *)v27 + 2) & 0x3FFFFFFF) == v30 )
       {
-        v77 = *(uint32_t *)(*(uint32_t *)(v83[2 * v31 - 2] + 4 * ((18 >> (2 * LOBYTE(v83[2 * v31 - 1]))) & 3) + 8) + 8);
+        v77 = *(uint32_t *)(*(uint32_t *)(v83[2 * v31 - 2] + 4 * ((18 >> (((2 * LOBYTE(v83[2 * v31 - 1]))) & 31)) & 3) + 8) + 8);
         hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, v27, 4, v55);
         v30 = *((uint32_t *)v27 + 1);
         v43 = v77;
@@ -6932,7 +6932,7 @@ LABEL_11:
     *((uint32_t *)v4 + 1) = v8 + 1;
     v9[1] = v5;
     *v9 = i;
-    v5 = (9 >> (2 * v5)) & 3;
+    v5 = (9 >> (((2 * v5)) & 31)) & 3;
     v10 = i + 4 * v5;
     if ( *(uint32_t *)(v10 + 8) == *(uint32_t *)(v21 + 8) )
       break;
@@ -6941,7 +6941,7 @@ LABEL_11:
     {
       for ( i = v11 & 0xFFFFFFFC; ; i = *(uint32_t *)(i + 4 * v5 + 20) & 0xFFFFFFFC )
       {
-        v5 = (9 >> (2 * (v11 & 3))) & 3;
+        v5 = (9 >> (((2 * (v11 & 3))) & 31)) & 3;
         v11 = *(uint32_t *)(i + 4 * v5 + 20);
         if ( (v11 & 0xFFFFFFFC) == 0 )
           break;
@@ -6959,8 +6959,8 @@ LABEL_11:
     goto LABEL_19;
   if ( *(uint32_t *)(**(uint32_t **)v4 + 4 * *(uint32_t *)(*(uint32_t *)v4 + 4) + 8) == *(uint32_t *)(*(uint32_t *)(*(uint32_t *)v4 + ((v13 + 0x3FFFFFF) << 6))
                                                                                           + 4
-                                                                                          * ((9 >> (2
-                                                                                                  * *(uint32_t *)(*(uint32_t *)v4 + ((v13 + 0x3FFFFFF) << 6) + 4)))
+                                                                                          * ((9 >> (((2
+                                                                                                  * *(uint32_t *)(*(uint32_t *)v4 + ((v13 + 0x3FFFFFF) << 6) + 4))) & 31))
                                                                                            & 3)
                                                                                           + 8) )
   {
@@ -6975,8 +6975,8 @@ LABEL_19:
         return result;
       v17 = v15[1];
       v20 = v15[17];
-      if ( *(uint32_t *)(*v15 + 4 * v17 + 8) == *(uint32_t *)(v16 + 4 * ((9 >> (2 * v20)) & 3) + 8)
-        && *(uint32_t *)(*v15 + 4 * ((9 >> (2 * v17)) & 3) + 8) == *(uint32_t *)(v16 + 4 * v20 + 8) )
+      if ( *(uint32_t *)(*v15 + 4 * v17 + 8) == *(uint32_t *)(v16 + 4 * ((9 >> (((2 * v20)) & 31)) & 3) + 8)
+        && *(uint32_t *)(*v15 + 4 * ((9 >> (((2 * v17)) & 31)) & 3) + 8) == *(uint32_t *)(v16 + 4 * v20 + 8) )
       {
         return result;
       }
@@ -8456,8 +8456,8 @@ hkMatrix3f::Self *hkgpMesh::tetrahedronVolume6(hkMatrix3f::Self *a1, int a2, int
   v15 = *(uint32_t *)(v14 + 20) & 0xFFFFFFFC;
   if ( v15 != 0 )
   {
-    v4 = *(float **)(v15 + 4 * ((18 >> (2 * (*(uint8_t *)(v14 + 20) & 3))) & 3) + 8);
-    v5 = *(float **)(a2 + 4 * ((18 >> (2 * a3)) & 3) + 8);
+    v4 = *(float **)(v15 + 4 * ((18 >> (((2 * (*(uint8_t *)(v14 + 20) & 3))) & 31)) & 3) + 8);
+    v5 = *(float **)(a2 + 4 * ((18 >> (((2 * a3)) & 31)) & 3) + 8);
     v6 = *(float **)(v15 + 4 * (*(uint32_t *)(v14 + 20) & 3) + 8);
     v7 = v6[11];
     v8 = *(float **)(v14 + 8);
@@ -8600,18 +8600,18 @@ uint32_t * hkgpMesh::flipEdge(uint32_t *a1, int a2, int a3, int a4)
   v10 = v25 & 3;
   if ( (v25 & 0xFFFFFFFC) != 0 )
   {
-    v15 = *(uint32_t *)(a3 + 4 * ((9 >> (2 * a4)) & 3) + 20);
-    v5 = (18 >> (2 * a4)) & 3;
+    v15 = *(uint32_t *)(a3 + 4 * ((9 >> (((2 * a4)) & 31)) & 3) + 20);
+    v5 = (18 >> (((2 * a4)) & 31)) & 3;
     v18 = a3 + 4 * v5;
     v16 = *(uint32_t *)(v18 + 20);
     v6 = *(uint32_t *)(v12 + 20) & 3;
     v21 = v16 & 0xFFFFFFFC;
     v13 = 2 * v10;
-    v11 = (9 >> (2 * v10)) & 3;
+    v11 = (9 >> (((2 * v10)) & 31)) & 3;
     v19 = v4 + 4 * v11;
     v17 = *(uint32_t *)(v19 + 20);
     v22 = v17 & 0xFFFFFFFC;
-    v7 = (18 >> v13) & 3;
+    v7 = (18 >> ((v13) & 31)) & 3;
     v14 = v4 + 4 * v7;
     v24 = *(uint32_t *)(v14 + 20);
     v23 = v24 & 0xFFFFFFFC;
@@ -8620,9 +8620,9 @@ uint32_t * hkgpMesh::flipEdge(uint32_t *a1, int a2, int a3, int a4)
     *(uint32_t *)(v20 + 8) = *(uint32_t *)(v18 + 8);
     *(uint32_t *)(v18 + 20) = v4 + v7;
     *(uint32_t *)(v14 + 20) = a3 + v5;
-    *(uint32_t *)(a3 + 4 * ((9 >> (2 * a4)) & 3) + 20) = v15;
+    *(uint32_t *)(a3 + 4 * ((9 >> (((2 * a4)) & 31)) & 3) + 20) = v15;
     if ( (v15 & 0xFFFFFFFC) != 0 )
-      *(uint32_t *)((v15 & 0xFFFFFFFC) + 4 * (v15 & 3) + 20) = a3 + ((9 >> (2 * a4)) & 3);
+      *(uint32_t *)((v15 & 0xFFFFFFFC) + 4 * (v15 & 3) + 20) = a3 + ((9 >> (((2 * a4)) & 31)) & 3);
     *(uint32_t *)(v12 + 20) = v24;
     if ( v23 != 0 )
       *(uint32_t *)(v23 + 4 * (v24 & 3) + 20) = a3 + a4;
@@ -9347,8 +9347,8 @@ int hkgpMesh::bindEdgeList(hkgpMesh::Self *self, hkArray<hkgpMeshBase::Edge, hkC
         while ( 1 )
         {
           v9 = *(uint32_t *)(v8 + 4);
-          if ( *(uint32_t *)(v6 + 4 * ((9 >> (2 * v9)) & 3) + 8) == *(uint32_t *)(*v5 + 4 * v27 + 8)
-            && *(uint32_t *)(v25 + 4 * ((9 >> (2 * v27)) & 3) + 8) == *(uint32_t *)(v6 + 4 * v9 + 8) )
+          if ( *(uint32_t *)(v6 + 4 * ((9 >> (((2 * v9)) & 31)) & 3) + 8) == *(uint32_t *)(*v5 + 4 * v27 + 8)
+            && *(uint32_t *)(v25 + 4 * ((9 >> (((2 * v27)) & 31)) & 3) + 8) == *(uint32_t *)(v6 + 4 * v9 + 8) )
           {
             v10 = v9;
             v4 = (int *)v19;
@@ -9564,7 +9564,7 @@ LABEL_7:
   {
     v5 = *(int **)a3;
     v24 = 0;
-    v6 = *(float **)(a4 + 4 * ((9 >> (2 * a5)) & 3) + 8);
+    v6 = *(float **)(a4 + 4 * ((9 >> (((2 * a5)) & 31)) & 3) + 8);
     while ( 1 )
     {
       v7 = *v5;
@@ -9574,8 +9574,8 @@ LABEL_7:
         v9 = *(float **)(v7 + 4 * v8 + 8);
         v10 = 2 * v8;
         v25 = v9;
-        v11 = *(float **)(v7 + 4 * ((9 >> v10) & 3) + 8);
-        v12 = *(float **)(v7 + 4 * ((18 >> v10) & 3) + 8);
+        v11 = *(float **)(v7 + 4 * ((9 >> ((v10) & 31)) & 3) + 8);
+        v12 = *(float **)(v7 + 4 * ((18 >> ((v10) & 31)) & 3) + 8);
         v13 = v25[8];
         v14 = v25[9];
         v27 = v25[10];
@@ -10066,10 +10066,10 @@ int g4_hkgpTopology_Edge_MeshBase::bindSides(
   char v16;
 
   v1 = 2 * *((uint32_t *)self + 1);
-  v2 = *(uint32_t *)(*(uint32_t *)self + 4 * ((9 >> v1) & 3) + 20);
+  v2 = *(uint32_t *)(*(uint32_t *)self + 4 * ((9 >> ((v1) & 31)) & 3) + 20);
   v3 = v2 & 0xFFFFFFFC;
   v14 = v2 & 3;
-  result = *(uint32_t *)(*(uint32_t *)self + 4 * ((18 >> v1) & 3) + 20);
+  result = *(uint32_t *)(*(uint32_t *)self + 4 * ((18 >> ((v1) & 31)) & 3) + 20);
   v5 = result & 3;
   if ( (result & 0xFFFFFFFC) != 0 )
   {
@@ -10097,7 +10097,7 @@ int g4_hkgpTopology_Edge_MeshBase::bindSides(
   v6 = *(uint32_t *)self;
   v15 = g4_fnstatic_2405bc886a;
   v7 = *(int *)unk_2123D84;
-  v8 = (9 >> (2 * *((uint32_t *)self + 1))) & 3;
+  v8 = (9 >> (((2 * *((uint32_t *)self + 1))) & 31)) & 3;
   v9 = *(int *)unk_2123D84
      + g4_fnstatic_2405bc886a;
   v10 = g4_fnstatic_2405bc886a == 0;
@@ -10121,7 +10121,7 @@ int g4_hkgpTopology_Edge_MeshBase::bindSides(
        + g4_fnstatic_2405bc886a;
   }
   v12 = *(uint32_t *)self;
-  v13 = (18 >> (2 * *((uint32_t *)self + 1))) & 3;
+  v13 = (18 >> (((2 * *((uint32_t *)self + 1))) & 31)) & 3;
   *(uint32_t *)(*(uint32_t *)self + 4 * v13 + 20) = v9;
   if ( v11 != 0 )
     *(uint32_t *)(v11 + 4 * result + 20) = v12 + v13;
@@ -10444,7 +10444,7 @@ bool g4_hkgpTopology_Edge_MeshBase::isMaster(
 
   v1 = *((uint32_t *)self + 1);
   v2 = *(uint32_t *)self + 4 * v1;
-  v3 = *(float **)(*(uint32_t *)self + 4 * ((9 >> (2 * v1)) & 3) + 8);
+  v3 = *(float **)(*(uint32_t *)self + 4 * ((9 >> (((2 * v1)) & 31)) & 3) + 8);
   v4 = *(float **)(v2 + 8);
   v5 = v4[8];
   v6 = v3[8];
@@ -10543,7 +10543,7 @@ LABEL_25:
             v5,
             v2[2]);
         }
-        if ( v2[2] == v13[((9 >> (2 * i)) & 3) + 2] )
+        if ( v2[2] == v13[((9 >> (((2 * i)) & 31)) & 3) + 2] )
         {
           v10 = 7;
           goto LABEL_26;
@@ -10558,7 +10558,7 @@ LABEL_25:
           v7 = hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long>>::findKey(
                  (hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *)v18,
                  v3);
-          v8 = &v13[(9 >> (2 * i)) & 3];
+          v8 = &v13[(9 >> (((2 * i)) & 31)) & 3];
           if ( v7 > v19 )
           {
             v9 = *((uint32_t **)self + 7);
@@ -10579,14 +10579,14 @@ LABEL_27:
               (hkMemoryAllocator::Self *)&hkContainerHeapAllocator::s_alloc,
               v3,
               v3);
-            v8 = &v13[(9 >> (2 * i)) & 3];
+            v8 = &v13[(9 >> (((2 * i)) & 31)) & 3];
           }
-          if ( v2[2] != *(uint32_t *)(v3 + 4 * ((9 >> (2 * v12)) & 3) + 8) || *(uint32_t *)(v3 + 4 * v12 + 8) != v8[2] )
+          if ( v2[2] != *(uint32_t *)(v3 + 4 * ((9 >> (((2 * v12)) & 31)) & 3) + 8) || *(uint32_t *)(v3 + 4 * v12 + 8) != v8[2] )
           {
             v10 = 5;
             goto LABEL_26;
           }
-          if ( v13[((18 >> (2 * i)) & 3) + 2] == *(uint32_t *)(v3 + 4 * ((18 >> (2 * v12)) & 3) + 8) )
+          if ( v13[((18 >> (((2 * i)) & 31)) & 3) + 2] == *(uint32_t *)(v3 + 4 * ((18 >> (((2 * v12)) & 31)) & 3) + 8) )
           {
             v10 = 4;
             goto LABEL_26;
@@ -10762,9 +10762,9 @@ LABEL_6:
     v14 = _mm_cvtsi128_si32(v5) & 0x7FFFFF | 0x800000;
     v15 = (_mm_cvtsi128_si32(v5) >> 31) | 1;
     if ( v13 > 23 )
-      v16 = v14 << (v12 + 106);
+      v16 = v14 << (((v12 + 106)) & 31);
     else
-      v16 = v14 >> (23 - v13);
+      v16 = v14 >> (((23 - v13)) & 31);
     v17 = v11 & 0x80000000 | (v15 * v16) & 0x7FFFFFFF;
   }
   v18 = _mm_cvtsi128_si32(v6);
@@ -10779,9 +10779,9 @@ LABEL_6:
     v20 = _mm_cvtsi128_si32(v6) & 0x7FFFFF | 0x800000;
     v21 = (_mm_cvtsi128_si32(v6) >> 31) | 1;
     if ( v27 <= 23 )
-      v22 = v20 >> (23 - v27);
+      v22 = v20 >> (((23 - v27)) & 31);
     else
-      v22 = v20 << (v19 + 106);
+      v22 = v20 << (((v19 + 106)) & 31);
     v23 = v18 & 0x80000000 | (v22 * v21) & 0x7FFFFFFF;
   }
   v24 = *((uint32_t *)self + 401);
@@ -10839,7 +10839,7 @@ int g4_hkgpTriangulatorType::Edge::canFlip(
   if ( (v4 & 0xFFFFFFFC) == 0 )
     return 0;
   v16 = *(uint32_t *)(v3 + 8);
-  v5 = *(uint32_t *)(v2 + 4 * ((9 >> (2 * v1)) & 3) + 8);
+  v5 = *(uint32_t *)(v2 + 4 * ((9 >> (((2 * v1)) & 31)) & 3) + 8);
   v6 = *(uint32_t *)(v16 + 8);
   if ( v6 < (int32_t)*(uint32_t *)(v5 + 8) || v6 <= (int32_t)*(uint32_t *)(v5 + 8) && *(uint32_t *)(v16 + 12) <= *(uint32_t *)(v5 + 12) )
   {
@@ -10854,8 +10854,8 @@ int g4_hkgpTriangulatorType::Edge::canFlip(
       return 0;
   }
   v17 = v4 & 3;
-  v8 = *(uint32_t *)(v15 + 4 * ((18 >> (2 * (v4 & 3))) & 3) + 8);
-  v9 = *(uint32_t *)(v2 + 4 * ((18 >> (2 * v1)) & 3) + 8);
+  v8 = *(uint32_t *)(v15 + 4 * ((18 >> (((2 * (v4 & 3))) & 31)) & 3) + 8);
+  v9 = *(uint32_t *)(v2 + 4 * ((18 >> (((2 * v1)) & 31)) & 3) + 8);
   v10 = *(uint32_t *)(v8 + 12);
   v11 = *(uint32_t *)(v8 + 8);
   v18 = *(uint32_t *)(v9 + 8);
@@ -10958,7 +10958,7 @@ LABEL_23:
         v23 = v2[1];
         v22 = *v2;
         v3 = v24[2];
-        v4 = v26[((9 >> (2 * v25)) & 3) + 2];
+        v4 = v26[((9 >> (((2 * v25)) & 31)) & 3) + 2];
         v5 = *v2
            + 12
            * (((unsigned int)(3424933 * (*(uint32_t *)(v3 + 12) + (*(uint32_t *)(v3 + 8) << 15)))
@@ -10983,7 +10983,7 @@ LABEL_25:
           v20 = 0;
         v9 = v24[5] & 3;
         v10 = *(uint32_t *)(v21 + 4 * v9 + 8);
-        v11 = *(uint32_t *)(v21 + 4 * ((9 >> (2 * v9)) & 3) + 8);
+        v11 = *(uint32_t *)(v21 + 4 * ((9 >> (((2 * v9)) & 31)) & 3) + 8);
         v12 = v22
             + 12
             * (((unsigned int)(3424933 * (*(uint32_t *)(v10 + 12) + (*(uint32_t *)(v10 + 8) << 15)))
@@ -11232,7 +11232,7 @@ LABEL_9:
             {
               *(uint32_t *)&v25[4 * v16] = v22;
               v16 = ++v26;
-              v17 = *(uint32_t *)(v22 + 4 * ((18 >> (2 * v23)) & 3) + 20);
+              v17 = *(uint32_t *)(v22 + 4 * ((18 >> (((2 * v23)) & 31)) & 3) + 20);
               LOBYTE(v23) = v17 & 3;
               v22 = v17 & 0xFFFFFFFC;
               if ( (v17 & 0xFFFFFFFC) == 0
@@ -12072,14 +12072,14 @@ void g4_hkgpAbstractMesh_MeshBase::EdgeIterator::next(
     v2 = *((uint32_t *)self + 1);
     while ( 1 )
     {
-      v2 = (9 >> (2 * v2)) & 3;
+      v2 = (9 >> (((2 * v2)) & 31)) & 3;
       *((uint32_t *)self + 1) = v2;
       if ( v2 == 0 )
         break;
       v3 = &v1[v2];
       v4 = (float *)v3[2];
       v5 = v4[8];
-      v6 = (float *)v1[(9 >> (2 * v2)) + 2];
+      v6 = (float *)v1[(9 >> (((2 * v2)) & 31)) + 2];
       v7 = v6[8];
       if ( v7 > v5
         || v5 <= v7 && ((v8 = v4[9], (v9 = v6[9]) > v8) || v8 <= v9 && v6[10] >= v4[10])
@@ -12125,7 +12125,7 @@ void g4_hkgpAbstractMesh_MeshBase::EdgeIterator::Construct(
   *((uint32_t *)a1 + 1) = a3;
   if ( a2 != 0 )
   {
-    v3 = *(float **)(a2 + 4 * ((9 >> (2 * a3)) & 3) + 8);
+    v3 = *(float **)(a2 + 4 * ((9 >> (((2 * a3)) & 31)) & 3) + 8);
     v4 = a2 + 4 * a3;
     v5 = v3[8];
     v6 = *(float **)(v4 + 8);
@@ -12274,7 +12274,7 @@ g4_m128_raw(v12) = 0;
       {
         v7 = v37[1];
         if ( (*(uint32_t *)(*v37 + 4 * v7 + 20) & 0xFFFFFFFC) != 0
-          && (*(uint32_t *)(*v37 + 4 * ((9 >> (2 * v7)) & 3) + 20) & 0xFFFFFFFC) != 0 )
+          && (*(uint32_t *)(*v37 + 4 * ((9 >> (((2 * v7)) & 31)) & 3) + 20) & 0xFFFFFFFC) != 0 )
         {
           v8 = v37;
           v9 = 0;
@@ -12285,7 +12285,7 @@ g4_m128_raw(v12) = 0;
             if ( (*(uint32_t *)(v11 + 4 * v10 + 20) & 0xFFFFFFFC) != 0 )
             {
               v8 += 2;
-              if ( (*(uint32_t *)(v11 + 4 * ((9 >> (2 * v10)) & 3) + 20) & 0xFFFFFFFC) != 0 )
+              if ( (*(uint32_t *)(v11 + 4 * ((9 >> (((2 * v10)) & 31)) & 3) + 20) & 0xFFFFFFFC) != 0 )
                 continue;
             }
             goto LABEL_11;
@@ -12447,12 +12447,12 @@ LABEL_6:
                  + (float)(*(float *)(v4 + 40) * *(float *)(v7 + 40))) >= a2 )
       {
         v14 = *(uint32_t *)(v5 + 8);
-        v15 = (const hkVector4f::Self *)(*(uint32_t *)(v7 + 4 * ((18 >> (2 * (v6 & 3))) & 3) + 8) + 32);
-        v16 = (hkGeometryProcessing::Self *)(*(uint32_t *)(v4 + 4 * ((18 >> (2 * v19)) & 3) + 8) + 32);
+        v15 = (const hkVector4f::Self *)(*(uint32_t *)(v7 + 4 * ((18 >> (((2 * (v6 & 3))) & 31)) & 3) + 8) + 32);
+        v16 = (hkGeometryProcessing::Self *)(*(uint32_t *)(v4 + 4 * ((18 >> (((2 * v19)) & 31)) & 3) + 8) + 32);
         hkGeometryProcessing::crossOffset(
           v16,
           v15,
-          (const hkVector4f::Self *)(*(uint32_t *)(v4 + 4 * ((9 >> (2 * v19)) & 3) + 8) + 32),
+          (const hkVector4f::Self *)(*(uint32_t *)(v4 + 4 * ((9 >> (((2 * v19)) & 31)) & 3) + 8) + 32),
           (const hkVector4f::Self *)v20);
         hkGeometryProcessing::crossOffset((hkGeometryProcessing::Self *)(v15), (const hkVector4f::Self *)(v16), (const hkVector4f::Self *)(v14 + 32), (const hkVector4f::Self *)v21);
         v11 = *(float *)(v4 + 32);
@@ -12692,7 +12692,7 @@ int hkgpMesh::floodFillDetachedParts(hkgpMesh::Self *self)
             v3 = v19;
           }
           v10 = (unsigned int *)(v4 + 8 * v3);
-          v10[1] = (9 >> v15) & 3;
+          v10[1] = (9 >> ((v15) & 31)) & 3;
           *v10 = v9;
           v11 = ++v19;
           if ( v19 == (v20 & 0x3FFFFFFF) )
@@ -12706,7 +12706,7 @@ int hkgpMesh::floodFillDetachedParts(hkgpMesh::Self *self)
           }
           v12 = (unsigned int *)(v18 + 8 * v11);
           *v12 = v9;
-          v12[1] = (18 >> v15) & 3;
+          v12[1] = (18 >> ((v15) & 31)) & 3;
           v3 = ++v19;
         }
         while ( v19 != 0 );
@@ -12842,7 +12842,7 @@ LABEL_6:
         {
           v10 = 2 * (v7 & 3);
           *(uint32_t *)(v20 + 48) = v19;
-          v11 = (9 >> v10) & 3;
+          v11 = (9 >> ((v10) & 31)) & 3;
           if ( v8 == (v26 & 0x3FFFFFFF) )
           {
             v22 = v10;
@@ -12859,7 +12859,7 @@ LABEL_6:
           *v12 = v20;
           v12[1] = v11;
           v13 = v25 + 1;
-          v14 = (18 >> v10) & 3;
+          v14 = (18 >> ((v10) & 31)) & 3;
           if ( ++v25 == (v26 & 0x3FFFFFFF) )
           {
             hkArrayUtil::reserveMore(
@@ -13077,7 +13077,7 @@ LABEL_4:
         v57 = v40;
         v4 = v40;
         v48 = v43;
-        v5 = (uint32_t *)i[((9 >> (2 * v43)) & 3) + 2];
+        v5 = (uint32_t *)i[((9 >> (((2 * v43)) & 31)) & 3) + 2];
         v58 = v5[8];
         v59 = v5[9];
         v6 = v5[10];
@@ -13115,7 +13115,7 @@ LABEL_4:
             v64 = *(float *)&v45 + v64;
             v62 = fminf(v62, (float)((float)(v56[0] * v65) + (float)(v56[1] * v66)) + (float)(v56[2] * *(float *)&v67));
           }
-          v11 = v2[((18 >> (2 * v48)) & 3) + 5];
+          v11 = v2[((18 >> (((2 * v48)) & 31)) & 3) + 5];
           v2 = (unsigned int *)(v11 & 0xFFFFFFFC);
           if ( (v11 & 0xFFFFFFFC) == 0 )
             break;
@@ -13124,7 +13124,7 @@ LABEL_4:
           v4 = v57;
           v48 = v11 & 3;
         }
-        v12 = (9 >> (2 * (i[v43 + 5] & 3))) & 3;
+        v12 = (9 >> (((2 * (i[v43 + 5] & 3))) & 31)) & 3;
         v13 = (uint32_t *)(i[v43 + 5] & 0xFFFFFFFC);
         if ( v13 != nullptr )
         {
@@ -13133,7 +13133,7 @@ LABEL_4:
             if ( (uint8_t)g4_hkgpMesh_CollapseMetric::opCall((int)(uintptr_t)&v57, v13, v12) == 0 )
               break;
             v14 = v13[v12 + 5];
-            v12 = (9 >> (2 * (v13[v12 + 5] & 3))) & 3;
+            v12 = (9 >> (((2 * (v13[v12 + 5] & 3))) & 31)) & 3;
             v13 = (uint32_t *)(v14 & 0xFFFFFFFC);
           }
           while ( (v14 & 0xFFFFFFFC) != 0 );
@@ -13152,7 +13152,7 @@ LABEL_16:
           v15 = v65;
           v16 = *(uint32_t *)(LODWORD(v65) + 4);
           if ( (*(uint32_t *)(*(uint32_t *)LODWORD(v65) + 4 * v16 + 20) & 0xFFFFFFFC) == 0
-            || (*(uint32_t *)(*(uint32_t *)LODWORD(v65) + 4 * ((9 >> (2 * v16)) & 3) + 20) & 0xFFFFFFFC) == 0 )
+            || (*(uint32_t *)(*(uint32_t *)LODWORD(v65) + 4 * ((9 >> (((2 * v16)) & 31)) & 3) + 20) & 0xFFFFFFFC) == 0 )
           {
             goto LABEL_25;
           }
@@ -13164,7 +13164,7 @@ LABEL_16:
             if ( (*(uint32_t *)(v19 + 4 * v18 + 20) & 0xFFFFFFFC) != 0 )
             {
               LODWORD(v15) += 8;
-              if ( (*(uint32_t *)(v19 + 4 * ((9 >> (2 * v18)) & 3) + 20) & 0xFFFFFFFC) != 0 )
+              if ( (*(uint32_t *)(v19 + 4 * ((9 >> (((2 * v18)) & 31)) & 3) + 20) & 0xFFFFFFFC) != 0 )
                 continue;
             }
             goto LABEL_25;
@@ -13186,7 +13186,7 @@ LABEL_16:
           {
             v23 = *(uint32_t *)(LODWORD(v21) + 4);
             LODWORD(v21) += 8;
-            *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(LODWORD(v21) - 8) + 4 * ((9 >> (2 * v23)) & 3) + 8) + 84) = 0;
+            *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(LODWORD(v21) - 8) + 4 * ((9 >> (((2 * v23)) & 31)) & 3) + 8) + 84) = 0;
           }
           while ( LODWORD(v21) != v22 );
           v20 = v49;
@@ -13201,7 +13201,7 @@ LABEL_16:
           {
             v26 = v24[1];
             v24 += 2;
-            *(uint32_t *)(*(uint32_t *)(*(v24 - 2) + 4 * ((9 >> (2 * v26)) & 3) + 8) + 84) = 0;
+            *(uint32_t *)(*(uint32_t *)(*(v24 - 2) + 4 * ((9 >> (((2 * v26)) & 31)) & 3) + 8) + 84) = 0;
           }
           while ( v24 != v25 );
           v20 = v46;
@@ -13215,7 +13215,7 @@ LABEL_16:
           {
             v29 = *(uint32_t *)(LODWORD(v27) + 4);
             LODWORD(v27) += 8;
-            v30 = *(uint32_t *)(*(uint32_t *)(LODWORD(v27) - 8) + 4 * ((9 >> (2 * v29)) & 3) + 8);
+            v30 = *(uint32_t *)(*(uint32_t *)(LODWORD(v27) - 8) + 4 * ((9 >> (((2 * v29)) & 31)) & 3) + 8);
             ++*(uint32_t *)(v30 + 84);
           }
           while ( LODWORD(v27) != v28 );
@@ -13230,7 +13230,7 @@ LABEL_16:
           {
             v33 = v31[1];
             v31 += 2;
-            v34 = *(uint32_t *)(*(v31 - 2) + 4 * ((9 >> (2 * v33)) & 3) + 8);
+            v34 = *(uint32_t *)(*(v31 - 2) + 4 * ((9 >> (((2 * v33)) & 31)) & 3) + 8);
             *(uint32_t *)(v34 + 84) += 2;
           }
           while ( v31 != v32 );
@@ -13243,7 +13243,7 @@ LABEL_16:
           do
           {
             if ( *(uint32_t *)(*(uint32_t *)(*(uint32_t *)LODWORD(v35)
-                                       + 4 * ((9 >> (2 * *(uint32_t *)(LODWORD(v35) + 4))) & 3)
+                                       + 4 * ((9 >> (((2 * *(uint32_t *)(LODWORD(v35) + 4))) & 31)) & 3)
                                        + 8)
                            + 84) == 3 )
               ++v36;
@@ -13266,7 +13266,7 @@ LABEL_26:
         }
       }
       if ( v39 == v53 || v39 == v55[0] )
-        v39 = *(uint32_t *)(v53 + 4 * ((9 >> (2 * v54)) & 3) + 20) & 0xFFFFFFFC;
+        v39 = *(uint32_t *)(v53 + 4 * ((9 >> (((2 * v54)) & 31)) & 3) + 20) & 0xFFFFFFFC;
       hkgpMesh::collapseEdge(v40, (uint32_t *)v53, v54, 0);
       hkArray<hkgpMeshBase::Edge,hkContainerHeapAllocator::Self>::clearAndDeallocate((hkArray<hkgpMeshBase::Edge, hkContainerHeapAllocator::Self> *)&v69);
       hkArray<hkgpMeshBase::Edge,hkContainerHeapAllocator::Self>::clearAndDeallocate((hkArray<hkgpMeshBase::Edge, hkContainerHeapAllocator::Self> *)&v65);
@@ -13452,16 +13452,16 @@ g4_m128_raw(v10) = *(unsigned int *)(v7 + 36);
         v53 = v31[9];
         v56 = v31[10];
         v51 = v31[11];
-        v33 = *(float **)(v5 + 4 * ((9 >> v32) & 3) + 8);
+        v33 = *(float **)(v5 + 4 * ((9 >> ((v32) & 31)) & 3) + 8);
         v34 = v33[9];
         v35 = v33[10];
         v50 = v33[11];
-        v36 = *(float **)(v5 + 4 * ((18 >> v32) & 3) + 8);
+        v36 = *(float **)(v5 + 4 * ((18 >> ((v32) & 31)) & 3) + 8);
         v37 = v36[8];
         v38 = v36[9];
         v39 = v36[11];
         v49 = v36[10];
-        v40 = *(float **)((v30 & 0xFFFFFFFC) + 4 * ((18 >> (2 * (v30 & 3))) & 3) + 8);
+        v40 = *(float **)((v30 & 0xFFFFFFFC) + 4 * ((18 >> (((2 * (v30 & 3))) & 31)) & 3) + 8);
         v60[0] = v33[8] - v54;
         v60[2] = v35 - v56;
         v41 = v40[10];
@@ -13957,7 +13957,7 @@ g4_m128_raw(v26) = 0u;
           v44 = v42[1];
           v45 = *(float **)(*v42 + 4 * v44 + 8);
           v67 = (float)(v45[12] * v41) + v45[8];
-          v46 = *(float **)(v43 + 4 * ((9 >> (2 * v44)) & 3) + 8);
+          v46 = *(float **)(v43 + 4 * ((9 >> (((2 * v44)) & 31)) & 3) + 8);
           v56 = (float)(v45[15] * v41) + v45[11];
           v55 = v45[10] + (float)(v45[14] * v41);
           v57 = (float)(v46[12] * v41) + v46[8];
@@ -14246,10 +14246,10 @@ g4_m128_raw(v9) = *(unsigned int *)(v6 + 40);
             *(uint32_t *)(v17 + 52) = *(uint32_t *)(v6 + 52);
             v18 = 2 * (v16 & 3);
             v22 = v16 & 0xFFFFFFFC;
-            v23 = (9 >> v18) & 3;
+            v23 = (9 >> ((v18) & 31)) & 3;
             sub_1654CD0((hkMemoryAllocator::Self *)&v30, &v22);
             v22 = v17;
-            v23 = (18 >> v18) & 3;
+            v23 = (18 >> ((v18) & 31)) & 3;
             sub_1654CD0((hkMemoryAllocator::Self *)&v30, &v22);
             v12 = v31;
             if ( v31 == 0 )
@@ -15181,7 +15181,7 @@ int g4_hkgpTriangulatorType::Edge::isConstrained(
   v1 = *((uint32_t *)self + 1);
   v2 = *(uint32_t *)self;
   v3 = v1;
-  v4 = *(uint32_t *)(*(uint32_t *)self + 4 * ((9 >> (2 * v1)) & 3) + 8);
+  v4 = *(uint32_t *)(*(uint32_t *)self + 4 * ((9 >> (((2 * v1)) & 31)) & 3) + 8);
   v5 = *(uint32_t *)self + 4 * v1;
   v6 = *(uint32_t *)(v5 + 8);
   v7 = *(uint32_t *)(v4 + 8);
@@ -15194,7 +15194,7 @@ int g4_hkgpTriangulatorType::Edge::isConstrained(
       v3 = v8 & 3;
     }
   }
-  return *(uint8_t *)(v2 + 32) & 7 & (1 << v3);
+  return *(uint8_t *)(v2 + 32) & 7 & (1 << ((v3) & 31));
 }
 
 
@@ -15219,7 +15219,7 @@ int g4_hkgpTriangulatorType::Edge::getAndClearConstraint(
   v1 = *((uint32_t *)self + 1);
   v2 = *(uint32_t *)self;
   v3 = v1;
-  v4 = *(uint32_t *)(*(uint32_t *)self + 4 * ((9 >> (2 * v1)) & 3) + 8);
+  v4 = *(uint32_t *)(*(uint32_t *)self + 4 * ((9 >> (((2 * v1)) & 31)) & 3) + 8);
   v5 = *(uint32_t *)self + 4 * v1;
   v6 = *(uint32_t *)(v5 + 8);
   v7 = *(uint32_t *)(v4 + 8);
@@ -15232,7 +15232,7 @@ int g4_hkgpTriangulatorType::Edge::getAndClearConstraint(
       v3 = v8 & 3;
     }
   }
-  result = *(uint8_t *)(v2 + 32) & 7 & (1 << v3);
+  result = *(uint8_t *)(v2 + 32) & 7 & (1 << ((v3) & 31));
   *(uint8_t *)(v2 + 32) = *(uint8_t *)(v2 + 32) & 7 & ~(uint8_t)result | *(uint8_t *)(v2 + 32) & 0xF8;
   return result;
 }
@@ -15259,7 +15259,7 @@ int g4_hkgpTriangulatorType::Edge::setConstrained(
   v1 = *((uint32_t *)self + 1);
   v2 = *(uint32_t *)self;
   v3 = v1;
-  v4 = *(uint32_t *)(*(uint32_t *)self + 4 * ((9 >> (2 * v1)) & 3) + 8);
+  v4 = *(uint32_t *)(*(uint32_t *)self + 4 * ((9 >> (((2 * v1)) & 31)) & 3) + 8);
   v5 = *(uint32_t *)self + 4 * v1;
   v6 = *(uint32_t *)(v5 + 8);
   v7 = *(uint32_t *)(v4 + 8);
@@ -15272,7 +15272,7 @@ int g4_hkgpTriangulatorType::Edge::setConstrained(
       v3 = v8 & 3;
     }
   }
-  result = *(uint8_t *)(v2 + 32) & 7 | (1 << v3) & 7;
+  result = *(uint8_t *)(v2 + 32) & 7 | (1 << ((v3) & 31)) & 7;
   *(uint8_t *)(v2 + 32) = result | *(uint8_t *)(v2 + 32) & 0xF8;
   return result;
 }
@@ -15368,10 +15368,10 @@ g4_hkgpTriangulatorType::Edge *g4_hkgpTriangulatorType::Edge::flip(
   _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 32u);
 
   v2 = *a2;
-  v3 = (18 >> (2 * a2[1])) & 3;
+  v3 = (18 >> (((2 * a2[1])) & 31)) & 3;
   v50 = *a2 + 4 * v3;
   v4 = *(uint32_t *)(v50 + 8);
-  v5 = *(uint32_t *)(*a2 + 4 * ((9 >> (2 * v3)) & 3) + 8);
+  v5 = *(uint32_t *)(*a2 + 4 * ((9 >> (((2 * v3)) & 31)) & 3) + 8);
   v6 = *(uint32_t *)(v5 + 8);
   if ( (int32_t)*(uint32_t *)(v4 + 8) >= v6 && ((int32_t)*(uint32_t *)(v4 + 8) > v6 || *(uint32_t *)(v4 + 12) > *(uint32_t *)(v5 + 12)) )
   {
@@ -15383,14 +15383,14 @@ g4_hkgpTriangulatorType::Edge *g4_hkgpTriangulatorType::Edge::flip(
     }
   }
   v8 = *(uint8_t *)(v2 + 32);
-  v51 = v8 & 7 & (1 << v3);
-  *(uint8_t *)(v2 + 32) = v8 & 7 & ~(v8 & 7 & (1 << v3)) | v8 & 0xF8;
+  v51 = v8 & 7 & (1 << ((v3) & 31));
+  *(uint8_t *)(v2 + 32) = v8 & 7 & ~(v8 & 7 & (1 << ((v3) & 31))) | v8 & 0xF8;
   v9 = *(uint32_t *)(*a2 + 4 * a2[1] + 20) & 0xFFFFFFFC;
-  v10 = (18 >> (2 * (*(uint32_t *)(*a2 + 4 * a2[1] + 20) & 3))) & 3;
+  v10 = (18 >> (((2 * (*(uint32_t *)(*a2 + 4 * a2[1] + 20) & 3))) & 31)) & 3;
   v48 = v9 + 4 * v10;
   v11 = *(uint32_t *)(v48 + 8);
   v12 = v10;
-  v13 = *(uint32_t *)(v9 + 4 * ((9 >> (2 * v10)) & 3) + 8);
+  v13 = *(uint32_t *)(v9 + 4 * ((9 >> (((2 * v10)) & 31)) & 3) + 8);
   v14 = *(uint32_t *)(v13 + 8);
   if ( (int32_t)*(uint32_t *)(v11 + 8) >= v14 && ((int32_t)*(uint32_t *)(v11 + 8) > v14 || *(uint32_t *)(v11 + 12) > *(uint32_t *)(v13 + 12)) )
   {
@@ -15402,8 +15402,8 @@ g4_hkgpTriangulatorType::Edge *g4_hkgpTriangulatorType::Edge::flip(
     }
   }
   v16 = *(uint8_t *)(v9 + 32);
-  v49 = v16 & 7 & (1 << v12);
-  *(uint8_t *)(v9 + 32) = v16 & 7 & ~(v16 & 7 & (1 << v12)) | v16 & 0xF8;
+  v49 = v16 & 7 & (1 << ((v12) & 31));
+  *(uint8_t *)(v9 + 32) = v16 & 7 & ~(v16 & 7 & (1 << ((v12) & 31))) | v16 & 0xF8;
   v17 = a2[1];
   v44 = *a2;
   v18 = *a2 + 4 * v17;
@@ -15411,8 +15411,8 @@ g4_hkgpTriangulatorType::Edge *g4_hkgpTriangulatorType::Edge::flip(
   v20 = v19 & 3;
   v42 = v19;
   v47 = v19 & 0xFFFFFFFC;
-  v46 = (18 >> (2 * v17)) & 3;
-  v45 = (18 >> (2 * (v19 & 3))) & 3;
+  v46 = (18 >> (((2 * v17)) & 31)) & 3;
+  v45 = (18 >> (((2 * (v19 & 3))) & 31)) & 3;
   v21 = (v19 & 0xFFFFFFFC) + 4 * v45;
   *(uint32_t *)(v18 + 8) = *(uint32_t *)(v21 + 8);
   v22 = v44 + 4 * v46;
@@ -15432,7 +15432,7 @@ g4_hkgpTriangulatorType::Edge *g4_hkgpTriangulatorType::Edge::flip(
     *(uint32_t *)(v28 + 4 * v43 + 20) = a2[1] + *a2;
   *(uint32_t *)(v22 + 20) = v47 + v45;
   *(uint32_t *)(v21 + 20) = v46 + v44;
-  v29 = (18 >> (2 * *((uint8_t *)a2 + 4))) & 3;
+  v29 = (18 >> (((2 * *((uint8_t *)a2 + 4))) & 31)) & 3;
   v30 = *a2;
   *(uint32_t *)self = *a2;
   *((uint32_t *)self + 1) = v29;
@@ -15440,14 +15440,14 @@ g4_hkgpTriangulatorType::Edge *g4_hkgpTriangulatorType::Edge::flip(
   {
     v40 = *(uint32_t *)(v30 + 4 * v29 + 20);
     v53[0] = v40 & 0xFFFFFFFC;
-    v53[1] = (9 >> (2 * (v40 & 3))) & 3;
+    v53[1] = (9 >> (((2 * (v40 & 3))) & 31)) & 3;
     g4_hkgpTriangulatorType::Edge::setConstrained((g4_hkgpTriangulatorType::Edge *)v53);
   }
   if ( v49 == 0 )
     return self;
-  v32 = (9 >> (2 * v29)) & 3;
+  v32 = (9 >> (((2 * v29)) & 31)) & 3;
   v33 = v32;
-  v34 = (9 >> (2 * v32)) & 3;
+  v34 = (9 >> (((2 * v32)) & 31)) & 3;
   v35 = v30 + 4 * v32;
   v36 = *(uint32_t *)(v35 + 8);
   v52 = v35;
@@ -15466,7 +15466,7 @@ g4_hkgpTriangulatorType::Edge *g4_hkgpTriangulatorType::Edge::flip(
       }
     }
   }
-  *(uint8_t *)(v30 + 32) = *(uint8_t *)(v30 + 32) & 7 | (1 << v33) & 7 | *(uint8_t *)(v30 + 32) & 0xF8;
+  *(uint8_t *)(v30 + 32) = *(uint8_t *)(v30 + 32) & 7 | (1 << ((v33) & 31)) & 7 | *(uint8_t *)(v30 + 32) & 0xF8;
   return self;
 }
 
@@ -16585,7 +16585,7 @@ static int g4_SparseEdgeDataPolicy_setEdgeData(
   }
   v4 = a2[1];
   v5 = *(uint32_t *)(*a2 + 4 * v4 + 8);
-  v40 = *(uint32_t *)(*a2 + 4 * ((9 >> (2 * v4)) & 3) + 8);
+  v40 = *(uint32_t *)(*a2 + 4 * ((9 >> (((2 * v4)) & 31)) & 3) + 8);
   v42 = (3424933 * (*(uint32_t *)(v5 + 12) + (*(uint32_t *)(v5 + 8) << 15)))
       ^ (1661161 * (*(uint32_t *)(v40 + 12) + (*(uint32_t *)(v40 + 8) << 15)));
   v6 = *v3 + 12 * (v42 % v3[1]);
@@ -19267,7 +19267,7 @@ g4_m128_raw(v9) = *((unsigned int *)i + 10);
           {
             v11 = *((float **)v71 + 2);
             v12 = v11[8];
-            v68 = (int *)&i[(9 >> (2 * j)) & 3];
+            v68 = (int *)&i[(9 >> (((2 * j)) & 31)) & 3];
             v13 = (float *)v68[2];
             v14 = v13[8];
             if ( v14 > v12 || v12 <= v14 && ((v15 = v11[9], (v16 = v13[9]) > v15) || v15 <= v16 && v13[10] >= v11[10]) )
@@ -19313,14 +19313,14 @@ g4_m128_raw(v28) = *((unsigned int *)v70 + 10);
                         v33 = v31[11];
                         v84[2] = v32;
                         v84[3] = v33;
-                        v34 = i[((18 >> (2 * j)) & 3) + 2];
+                        v34 = i[((18 >> (((2 * j)) & 31)) & 3) + 2];
                         v85[0] = *(uint32_t *)(LODWORD(v34) + 32);
                         v85[1] = *(uint32_t *)(LODWORD(v34) + 36);
                         v35 = *(uint32_t *)(LODWORD(v34) + 40);
                         v36 = *(uint32_t *)(LODWORD(v34) + 44);
                         v85[2] = v35;
                         v85[3] = v36;
-                        v37 = *((uint32_t **)v70 + ((18 >> (2 * (v66 & 3))) & 3) + 2);
+                        v37 = *((uint32_t **)v70 + ((18 >> (((2 * (v66 & 3))) & 31)) & 3) + 2);
                         v86[0] = v37[8];
                         v86[1] = v37[9];
                         v38 = v37[10];
@@ -19809,7 +19809,7 @@ int hkgpMesh::bindEdge(int a1, int a2, int a3, char a4, char a5)
   if ( (*(uint32_t *)(v6 + 20) & 0xFFFFFFFC) == 0 )
   {
     v7 = *(uint32_t *)(v6 + 8);
-    v13 = *(uint32_t *)(a2 + 4 * ((9 >> (2 * a3)) & 3) + 8);
+    v13 = *(uint32_t *)(a2 + 4 * ((9 >> (((2 * a3)) & 31)) & 3) + 8);
     v8 = *(uint32_t **)(a1 + 28);
     if ( v8 != nullptr )
     {
@@ -19987,7 +19987,7 @@ g4_hkgpTriangulatorType *g4_hkgpTriangulatorType::locateVertex(
   {
     v43 = *((uint32_t *)a2 + 10);
     v6 = a3[1];
-    for ( i = (9 >> (2 * v5)) & 3; ; i = 1 )
+    for ( i = (9 >> (((2 * v5)) & 31)) & 3; ; i = 1 )
     {
       v8 = v38[i + 2];
       v39 = (a5 - *(uint32_t *)(v38[v6 + 2] + 12)) * (*(uint32_t *)(v8 + 8) - *(uint32_t *)(v38[v6 + 2] + 8))
@@ -20006,9 +20006,9 @@ g4_hkgpTriangulatorType *g4_hkgpTriangulatorType::locateVertex(
           v11 = 2 * (v10 & 3);
           v9 = v10 & 0xFFFFFFFC;
           v38 = (uint32_t *)v9;
-          v5 = (9 >> v11) & 3;
+          v5 = (9 >> ((v11) & 31)) & 3;
           v6 = v5;
-          v12 = *(uint32_t *)(v9 + 4 * ((9 >> (2 * ((9 >> v11) & 3))) & 3) + 8);
+          v12 = *(uint32_t *)(v9 + 4 * ((9 >> (((2 * ((9 >> ((v11) & 31)) & 3))) & 31)) & 3) + 8);
           v36 = *(uint32_t *)(v12 + 12);
           v40 = *(uint32_t *)(v12 + 8);
         }
@@ -20040,12 +20040,12 @@ LABEL_13:
     {
       v45 = v15;
       v47 = v15;
-      v46 = (9 >> (2 * j)) & 3;
-      v48 = (18 >> (2 * j)) & 3;
-      v23 = *(uint32_t *)(v15 + 4 * ((9 >> (2 * v46)) & 3) + 8);
+      v46 = (9 >> (((2 * j)) & 31)) & 3;
+      v48 = (18 >> (((2 * j)) & 31)) & 3;
+      v23 = *(uint32_t *)(v15 + 4 * ((9 >> (((2 * v46)) & 31)) & 3) + 8);
       v35 = (g4_hkgpTopology_Edge_Tri *)((*(uint32_t *)(v23 + 8) - v14) * (a5 - v13) - (a4 - v14) * (*(uint32_t *)(v23 + 12) - v13));
       v44[0] = (uint32_t)(uintptr_t)(v35);
-      v24 = *(uint32_t *)(v15 + 4 * ((9 >> (2 * v48)) & 3) + 8);
+      v24 = *(uint32_t *)(v15 + 4 * ((9 >> (((2 * v48)) & 31)) & 3) + 8);
       v25 = *(uint32_t *)(v15 + 4 * v48 + 8);
       v26 = (a5 - *(uint32_t *)(v25 + 12)) * (*(uint32_t *)(v24 + 8) - *(uint32_t *)(v25 + 8))
           - (a4 - *(uint32_t *)(v25 + 8)) * (*(uint32_t *)(v24 + 12) - *(uint32_t *)(v25 + 12));
@@ -20065,7 +20065,7 @@ LABEL_13:
       v15 = v19;
       if ( v20 )
         goto LABEL_13;
-      v22 = *(uint32_t *)(v19 + 4 * ((9 >> (2 * v21)) & 3) + 8);
+      v22 = *(uint32_t *)(v19 + 4 * ((9 >> (((2 * v21)) & 31)) & 3) + 8);
       v14 = *(uint32_t *)(v22 + 8);
       v13 = *(uint32_t *)(v22 + 12);
     }
@@ -20314,7 +20314,7 @@ int g4_hkgpTriangulatorType::partition(
           v19 = v16 & 3;
           v37 = v19;
           v39 = *(uint32_t *)(v41 + 4 * i + 20) & 0xFFFFFFFC;
-          v35 = *(uint32_t *)(v17 + 4 * ((9 >> (2 * v19)) & 3) + 8);
+          v35 = *(uint32_t *)(v17 + 4 * ((9 >> (((2 * v19)) & 31)) & 3) + 8);
           v36 = v17 + 4 * v19;
           v20 = *(uint32_t *)(v36 + 8);
           v21 = *(uint32_t *)(v35 + 8);
@@ -20590,7 +20590,7 @@ void g4_hkgpTriangulatorType::flushConform(
       v47 = *v42;
       v6 = *(uint32_t *)(v5 + 8);
       v38 = v6;
-      v43 = *(uint32_t *)(v3 + 4 * ((9 >> (2 * v2)) & 3) + 8);
+      v43 = *(uint32_t *)(v3 + 4 * ((9 >> (((2 * v2)) & 31)) & 3) + 8);
       v7 = *(uint32_t *)(v43 + 8);
       if ( v6 >= v7 )
       {
@@ -20603,8 +20603,8 @@ void g4_hkgpTriangulatorType::flushConform(
       v9 = *(uint8_t *)(v47 + 32) & 7;
       if ( !_bittest(&v9, (uint8_t)v2) )
       {
-        v10 = *(uint32_t *)((v50 & 0xFFFFFFFC) + 4 * ((18 >> (2 * (v50 & 3))) & 3) + 8);
-        v11 = *(uint32_t *)(v3 + 4 * ((18 >> v40) & 3) + 8);
+        v10 = *(uint32_t *)((v50 & 0xFFFFFFFC) + 4 * ((18 >> (((2 * (v50 & 3))) & 31)) & 3) + 8);
+        v11 = *(uint32_t *)(v3 + 4 * ((18 >> ((v40) & 31)) & 3) + 8);
         v12 = *(uint32_t *)(v10 + 8);
         v13 = *(uint32_t *)(v10 + 12);
         v14 = *(uint32_t *)(v11 + 12) - v13;
@@ -20642,7 +20642,7 @@ LABEL_24:
   if ( (v52 & 0xFFFFFFFC) == 0 )
     goto LABEL_28;
   v46 = *(uint32_t *)(v18 + 8);
-  v19 = *(uint32_t *)(v61 + 4 * ((9 >> (2 * v62)) & 3) + 8);
+  v19 = *(uint32_t *)(v61 + 4 * ((9 >> (((2 * v62)) & 31)) & 3) + 8);
   v20 = *(uint32_t *)(v46 + 8);
   if ( v20 >= (int32_t)*(uint32_t *)(v19 + 8)
     && (v20 > (int32_t)*(uint32_t *)(v19 + 8)
@@ -20660,8 +20660,8 @@ LABEL_24:
   }
   v23 = v52 & 3;
   v53 = v52 & 3;
-  v24 = *(uint32_t *)(v56 + 4 * ((18 >> (v53 + v23)) & 3) + 8);
-  v25 = *(uint32_t *)(v61 + 4 * ((18 >> (2 * v62)) & 3) + 8);
+  v24 = *(uint32_t *)(v56 + 4 * ((18 >> (((v53 + v23)) & 31)) & 3) + 8);
+  v25 = *(uint32_t *)(v61 + 4 * ((18 >> (((2 * v62)) & 31)) & 3) + 8);
   v39 = *(uint32_t *)(v24 + 12);
   v41 = *(uint32_t *)(v24 + 8);
   v44 = *(uint32_t *)(v25 + 8);
@@ -20705,10 +20705,10 @@ LABEL_24:
     ++v54;
     v33 = (int *)(v32 + 8 * v27);
     *v33 = v61;
-    v33[1] = (9 >> (2 * v62)) & 3;
+    v33[1] = (9 >> (((2 * v62)) & 31)) & 3;
     v34 = *(uint32_t *)(v61 + 4 * v62 + 20);
     v33[2] = v34 & 0xFFFFFFFC;
-    v33[3] = (18 >> (2 * (v34 & 3))) & 3;
+    v33[3] = (18 >> (((2 * (v34 & 3))) & 31)) & 3;
     goto LABEL_23;
   }
 LABEL_28:
@@ -21223,11 +21223,11 @@ uint32_t *g4_hkgpTriangulatorType::insertVertex(
     v16 = v15;
     v195 = v15;
     v17 = v222;
-    v211 = (9 >> v16) & 3;
+    v211 = (9 >> ((v16) & 31)) & 3;
     v183 = v222 + 4 * v211;
     v18 = *(uint32_t *)(v183 + 8);
     v19 = v222;
-    v20 = *(uint32_t *)(v222 + 4 * ((9 >> (2 * ((9 >> v16) & 3))) & 3) + 8);
+    v20 = *(uint32_t *)(v222 + 4 * ((9 >> (((2 * ((9 >> ((v16) & 31)) & 3))) & 31)) & 3) + 8);
     v21 = *(uint32_t *)(v20 + 8);
     if ( (int32_t)*(uint32_t *)(v18 + 8) >= v21 )
     {
@@ -21243,11 +21243,11 @@ uint32_t *g4_hkgpTriangulatorType::insertVertex(
       }
     }
     v23 = *(uint8_t *)(v19 + 32);
-    v206 = v23 & 7 & (1 << v211);
-    *(uint8_t *)(v19 + 32) = v23 & 7 & ~(v23 & 7 & (1 << v211)) | v23 & 0xF8;
-    v24 = (18 >> v195) & 3;
+    v206 = v23 & 7 & (1 << ((v211) & 31));
+    *(uint8_t *)(v19 + 32) = v23 & 7 & ~(v23 & 7 & (1 << ((v211) & 31))) | v23 & 0xF8;
+    v24 = (18 >> ((v195) & 31)) & 3;
     v25 = v24;
-    v26 = *(uint32_t *)(v17 + 4 * ((9 >> (2 * v24)) & 3) + 8);
+    v26 = *(uint32_t *)(v17 + 4 * ((9 >> (((2 * v24)) & 31)) & 3) + 8);
     v27 = v17 + 4 * v24;
     v28 = *(uint32_t *)(v27 + 8);
     v212 = v27;
@@ -21266,7 +21266,7 @@ uint32_t *g4_hkgpTriangulatorType::insertVertex(
       }
     }
     v31 = *(uint8_t *)(v17 + 32);
-    v196 = v31 & 7 & (1 << v25);
+    v196 = v31 & 7 & (1 << ((v25) & 31));
     *(uint8_t *)(v17 + 32) = v31 & 7 & ~(uint8_t)v196 | v31 & 0xF8;
     v180 = *(g4_hkgpTriangulatorType::Edge **)(v212 + 8);
     v184 = *(uint32_t *)(v183 + 8);
@@ -21304,7 +21304,7 @@ LABEL_16:
         *(uint16_t *)(v213 + 32) &= 0x1Fu;
         *(uint16_t *)(v213 + 34) = 0;
         v185 = *(uint32_t *)(v37 + 4 * v36 + 8);
-        v181 = *(g4_hkgpTriangulatorType::Edge **)(v37 + 4 * ((18 >> (2 * v36)) & 3) + 8);
+        v181 = *(g4_hkgpTriangulatorType::Edge **)(v37 + 4 * ((18 >> (((2 * v36)) & 31)) & 3) + 8);
         v38 = *((uint32_t **)v34 + 8);
         if ( v38 == nullptr || (v39 = (uint32_t *)v38[512]) == nullptr )
         {
@@ -21363,7 +21363,7 @@ LABEL_21:
         v42 = 2 * v223;
         *((uint16_t *)v39 + 16) &= 0x1Fu;
         v176 = v42;
-        v191 = 18 >> v42;
+        v191 = 18 >> ((v42) & 31);
         v43 = v222;
         v192 = v191 & 3;
         v39[4] = (uint32_t)(uintptr_t)(v41);
@@ -21376,7 +21376,7 @@ LABEL_21:
         *((uint8_t *)v39 + 32) = *(uint8_t *)(v43 + 32) & 0x10 | v39[8] & 0xEF;
         *((uint16_t *)v39 + 16) = *(uint16_t *)(v43 + 32) & 0xFFE0 | v39[8] & 0x1F;
         *((uint16_t *)v39 + 17) = *(uint16_t *)(v43 + 34);
-        v186 = (9 >> v176) & 3;
+        v186 = (9 >> ((v176) & 31)) & 3;
         v177 = v43 + 4 * v186;
         v44 = *(uint32_t *)(v177 + 20);
         *(uint32_t *)(v213 + 20) = v44;
@@ -21573,7 +21573,7 @@ LABEL_66:
       {
         v215 = v225;
         v117 = *(uint32_t *)(v224 + 4 * v225 + 8);
-        v194 = *(uint32_t *)(v224 + 4 * ((9 >> (2 * v225)) & 3) + 8);
+        v194 = *(uint32_t *)(v224 + 4 * ((9 >> (((2 * v225)) & 31)) & 3) + 8);
         v188 = (3424933 * (*(uint32_t *)(v117 + 12) + (*(uint32_t *)(v117 + 8) << 15)))
              ^ (1661161 * (*(uint32_t *)(v194 + 12) + (*(uint32_t *)(v194 + 8) << 15)));
         v118 = *v116 + 12 * (v188 % v116[1]);
@@ -21687,11 +21687,11 @@ LABEL_42:
   if ( (v178 & 0xFFFFFFFC) == 0 )
   {
     v232 = v222;
-    v233 = (18 >> (2 * v223)) & 3;
+    v233 = (18 >> (((2 * v223)) & 31)) & 3;
     v201 = g4_hkgpTriangulatorType::Edge::getAndClearConstraint((g4_hkgpTriangulatorType::Edge *)&v232);
     v136 = g4_hkgpTriangulatorType::newTriangle(
              v219,
-             *(Vertex **)(v222 + 4 * ((18 >> (2 * v223)) & 3) + 8),
+             *(Vertex **)(v222 + 4 * ((18 >> (((2 * v223)) & 31)) & 3) + 8),
              *(Vertex **)(v222 + 4 * v223 + 8),
              (Vertex *)v57);
     v218 = v136;
@@ -21703,7 +21703,7 @@ LABEL_42:
       *((uint16_t *)v136 + 17) = *(uint16_t *)(v137 + 34);
       v138 = 2 * v223;
       *(uint32_t *)(v137 + 4 * v223 + 8) = (uint32_t)(uintptr_t)(v57);
-      v139 = *(uint32_t *)(v137 + 4 * ((18 >> v138) & 3) + 20);
+      v139 = *(uint32_t *)(v137 + 4 * ((18 >> ((v138) & 31)) & 3) + 20);
       v140 = v139 & 3;
       v218[5] = v139;
       v141 = v139 & 0xFFFFFFFC;
@@ -21718,7 +21718,7 @@ LABEL_42:
         *(uint32_t *)(*v142 + 4 * v142[1] + 20) = (uint32_t)(uintptr_t)((char *)v218 + 1);
       }
       v144 = v222;
-      v145 = (18 >> (2 * v223)) & 3;
+      v145 = (18 >> (((2 * v223)) & 31)) & 3;
       v124 = v222 == 0;
       v143[7] = v145 + v222;
       if ( !v124 )
@@ -21736,7 +21736,7 @@ LABEL_42:
         g4_hkgpTriangulatorType::Edge::setConstrained((g4_hkgpTriangulatorType::Edge *)&v232);
         v155 = v218[7];
         v232 = v155 & 0xFFFFFFFC;
-        v233 = (9 >> (2 * (v155 & 3))) & 3;
+        v233 = (9 >> (((2 * (v155 & 3))) & 31)) & 3;
         g4_hkgpTriangulatorType::Edge::setConstrained((g4_hkgpTriangulatorType::Edge *)&v232);
         sub_166BDC0((int)(uintptr_t)v219, (unsigned int)(uintptr_t)v218, 1, (int)(uintptr_t)&v235);
         sub_166BDC0((int)(uintptr_t)v219, v218[7] & 0xFFFFFFFC, v218[7] & 3, (int)(uintptr_t)&v235);
@@ -21779,7 +21779,7 @@ LABEL_55:
       *v151 = v222;
       v152 = v223;
       v151[3] = 0;
-      v151[1] = (9 >> (2 * v152)) & 3;
+      v151[1] = (9 >> (((2 * v152)) & 31)) & 3;
       v151[2] = (int)(uintptr_t)v218;
 LABEL_89:
       v95 = *(uint32_t *)(v222 + 4 * v223 + 8);
@@ -21819,16 +21819,16 @@ LABEL_75:
   }
   v58 = *(uint32_t *)(v222 + 4 * v223 + 20) & 3;
   v232 = v222;
-  v233 = (18 >> (2 * v223)) & 3;
+  v233 = (18 >> (((2 * v223)) & 31)) & 3;
   v167 = g4_hkgpTriangulatorType::Edge::getAndClearConstraint((g4_hkgpTriangulatorType::Edge *)&v232);
   v160 = 2 * v58;
-  v193 = (18 >> (2 * v58)) & 3;
+  v193 = (18 >> (((2 * v58)) & 31)) & 3;
   v232 = v178 & 0xFFFFFFFC;
   v233 = v193;
   v165 = g4_hkgpTriangulatorType::Edge::getAndClearConstraint((g4_hkgpTriangulatorType::Edge *)&v232);
   v187 = g4_hkgpTriangulatorType::newTriangle(
            v219,
-           *(Vertex **)(v222 + 4 * ((18 >> (2 * v223)) & 3) + 8),
+           *(Vertex **)(v222 + 4 * ((18 >> (((2 * v223)) & 31)) & 3) + 8),
            *(Vertex **)(v222 + 4 * v223 + 8),
            (Vertex *)v57);
   v172 = v214 + 4 * v58;
@@ -21853,7 +21853,7 @@ LABEL_75:
   v163 = v61;
   v162 = v198 + 4 * v61;
   *(uint32_t *)(v162 + 8) = (uint32_t)(uintptr_t)(v57);
-  v62 = (18 >> (2 * v61)) & 3;
+  v62 = (18 >> (((2 * v61)) & 31)) & 3;
   v161 = v198 + 4 * v62;
   v63 = *(uint32_t *)(v161 + 20);
   v187[5] = v63;
@@ -21986,9 +21986,9 @@ LABEL_88:
     v93[5] = 0;
     v93[7] = 0;
     v93[6] = (int)(uintptr_t)v209;
-    v93[1] = (9 >> (2 * v94)) & 3;
+    v93[1] = (9 >> (((2 * v94)) & 31)) & 3;
     v93[2] = v214;
-    v93[3] = (9 >> v160) & 3;
+    v93[3] = (9 >> ((v160) & 31)) & 3;
     v93[4] = (int)(uintptr_t)v187;
     goto LABEL_89;
   }
@@ -22102,7 +22102,7 @@ g4_hkgpTriangulatorType *g4_hkgpTriangulatorType::conformEdge(
   v3 = a3[1];
   v4 = *a3 + 4 * v3;
   v39 = *(uint32_t *)(v4 + 8);
-  v40 = *(uint32_t *)(*a3 + 4 * ((9 >> (2 * v3)) & 3) + 8);
+  v40 = *(uint32_t *)(*a3 + 4 * ((9 >> (((2 * v3)) & 31)) & 3) + 8);
   v38 = (*(uint32_t *)(v4 + 20) & 0xFFFFFFFC) == 0;
   v5 = (*(uint32_t *)(v4 + 20) & 0xFFFFFFFC) != 0 ? 4 : 2;
   v6 = *((uint32_t *)a2 + 13);
@@ -22142,17 +22142,17 @@ g4_hkgpTriangulatorType *g4_hkgpTriangulatorType::conformEdge(
   *((uint32_t *)v11 + 13) = v7;
   v13 = (uint32_t *)(v12 + 8 * v6);
   *v13 = *a3;
-  v13[1] = (9 >> (2 * a3[1])) & 3;
+  v13[1] = (9 >> (((2 * a3[1])) & 31)) & 3;
   v13[2] = *a3;
-  v13[3] = (18 >> (2 * *((uint8_t *)a3 + 4))) & 3;
+  v13[3] = (18 >> (((2 * *((uint8_t *)a3 + 4))) & 31)) & 3;
   if ( !v38 )
   {
     v33 = *(uint32_t *)(*a3 + 4 * a3[1] + 20);
     v13[4] = v33 & 0xFFFFFFFC;
-    v13[5] = (9 >> (2 * (v33 & 3))) & 3;
+    v13[5] = (9 >> (((2 * (v33 & 3))) & 31)) & 3;
     v34 = *(uint32_t *)(*a3 + 4 * a3[1] + 20);
     v13[6] = v34 & 0xFFFFFFFC;
-    v13[7] = (18 >> (2 * (v34 & 3))) & 3;
+    v13[7] = (18 >> (((2 * (v34 & 3))) & 31)) & 3;
   }
   g4_hkgpTriangulatorType::flushConform((g4_hkgpTriangulatorType *)(a2));
   v14 = a3[1];
@@ -22182,7 +22182,7 @@ g4_hkgpTriangulatorType *g4_hkgpTriangulatorType::conformEdge(
   v20 = *((uint32_t *)v16 + 1);
   v21 = 2 * v20;
   v22 = *v19;
-  if ( v40 != *(uint32_t *)(*v19 + 4 * ((9 >> (2 * v20)) & 3) + 8) )
+  if ( v40 != *(uint32_t *)(*v19 + 4 * ((9 >> (((2 * v20)) & 31)) & 3) + 8) )
   {
     v23 = v22 + 4 * v20;
     v24 = *(uint32_t *)(v23 + 8);
@@ -22199,7 +22199,7 @@ g4_hkgpTriangulatorType *g4_hkgpTriangulatorType::conformEdge(
       goto LABEL_28;
     while ( 1 )
     {
-      v28 = (9 >> (2 * (v26 & 3))) & 3;
+      v28 = (9 >> (((2 * (v26 & 3))) & 31)) & 3;
       v26 = *(uint32_t *)(v27 + 4 * v28 + 20);
       if ( (v26 & 0xFFFFFFFC) == 0 )
         break;
@@ -22209,18 +22209,18 @@ g4_hkgpTriangulatorType *g4_hkgpTriangulatorType::conformEdge(
     *((uint32_t *)self + 1) = v28;
     v21 = 2 * v28;
     *(uint32_t *)self = v27;
-    if ( v40 != *(uint32_t *)(v27 + 4 * ((9 >> v21) & 3) + 8) )
+    if ( v40 != *(uint32_t *)(v27 + 4 * ((9 >> ((v21) & 31)) & 3) + 8) )
     {
 LABEL_28:
       do
       {
-        v29 = *(uint32_t *)(v22 + 4 * ((18 >> v21) & 3) + 20);
+        v29 = *(uint32_t *)(v22 + 4 * ((18 >> ((v21) & 31)) & 3) + 20);
         v30 = v29;
         v22 = v29 & 0xFFFFFFFC;
         v31 = v30 & 3;
         v21 = 2 * v31;
       }
-      while ( v40 != *(uint32_t *)(v22 + 4 * ((9 >> (2 * v31)) & 3) + 8) );
+      while ( v40 != *(uint32_t *)(v22 + 4 * ((9 >> (((2 * v31)) & 31)) & 3) + 8) );
       *(uint32_t *)self = v22;
       *((uint32_t *)self + 1) = v31;
     }
@@ -22489,7 +22489,7 @@ LABEL_17:
   v72 = *(uint32_t *)(v112 + 4 * v113 + 8);
   v10 = *(g4_hkgpTriangulatorType::Edge **)(v72 + 12);
   v79 = *(uint32_t *)(v72 + 8);
-  v11 = *(uint32_t *)(v112 + 4 * ((9 >> (2 * v113)) & 3) + 8);
+  v11 = *(uint32_t *)(v112 + 4 * ((9 >> (((2 * v113)) & 31)) & 3) + 8);
   v82 = v98 - v10;
   v81 = v10;
   if ( (int32_t)((v98 - v10) * (*(uint32_t *)(v11 + 8) - v79) - (v99 - v79) * (*(uint32_t *)(v11 + 12) - (int)(uintptr_t)v10)) < 0 )
@@ -22497,25 +22497,25 @@ LABEL_17:
     while ( 1 )
     {
       v12 = *(uint32_t *)(v9 + 4 * v100 + 20);
-      v100 = (9 >> (2 * (v12 & 3))) & 3;
+      v100 = (9 >> (((2 * (v12 & 3))) & 31)) & 3;
       v13 = *(uint32_t *)((v12 & 0xFFFFFFFC) + 4 * v100 + 8);
-      v14 = *(uint32_t *)((v12 & 0xFFFFFFFC) + 4 * ((9 >> (2 * ((9 >> (2 * (v12 & 3))) & 3))) & 3) + 8);
+      v14 = *(uint32_t *)((v12 & 0xFFFFFFFC) + 4 * ((9 >> (((2 * ((9 >> (((2 * (v12 & 3))) & 31)) & 3))) & 31)) & 3) + 8);
       if ( (int32_t)(((int)(uintptr_t)v98 - *(uint32_t *)(v13 + 12)) * (*(uint32_t *)(v14 + 8) - *(uint32_t *)(v13 + 8))
          - (v99 - *(uint32_t *)(v13 + 8)) * (*(uint32_t *)(v14 + 12) - *(uint32_t *)(v13 + 12))) >= 0 )
         break;
       v9 = v12 & 0xFFFFFFFC;
     }
     v109 = v12 & 0xFFFFFFFC;
-    v110 = (9 >> (2 * (v12 & 3))) & 3;
+    v110 = (9 >> (((2 * (v12 & 3))) & 31)) & 3;
     v9 = v12 & 0xFFFFFFFC;
     v91 = v110;
   }
   v15 = v9;
   for ( i = v91; ; i = v22 )
   {
-    v17 = (18 >> (2 * i)) & 3;
+    v17 = (18 >> (((2 * i)) & 31)) & 3;
     v18 = v15 + 4 * v17;
-    v19 = (9 >> (2 * v17)) & 3;
+    v19 = (9 >> (((2 * v17)) & 31)) & 3;
     v20 = *(uint32_t *)(v18 + 8);
     if ( (int32_t)(((int)(uintptr_t)v98 - *(uint32_t *)(v20 + 12)) * (*(uint32_t *)(*(uint32_t *)(v15 + 4 * v19 + 8) + 8) - *(uint32_t *)(v20 + 8))
        - (v99 - *(uint32_t *)(v20 + 8)) * (*(uint32_t *)(*(uint32_t *)(v15 + 4 * v19 + 8) + 12) - *(uint32_t *)(v20 + 12))) > 0 )
@@ -22530,7 +22530,7 @@ LABEL_17:
     v91 = v22;
   }
   v71 = v15;
-  v75 = *(uint32_t *)(v15 + 4 * ((9 >> (2 * v91)) & 3) + 8);
+  v75 = *(uint32_t *)(v15 + 4 * ((9 >> (((2 * v91)) & 31)) & 3) + 8);
   if ( v99 == *(uint32_t *)(v75 + 8)
     && v98 == *(g4_hkgpTriangulatorType::Edge **)(v75 + 12) )
   {
@@ -22601,14 +22601,14 @@ LABEL_15:
     return v24;
   }
 LABEL_22:
-  v88 = *(uint32_t *)(v15 + 4 * ((9 >> (2 * v91)) & 3) + 8);
+  v88 = *(uint32_t *)(v15 + 4 * ((9 >> (((2 * v91)) & 31)) & 3) + 8);
   v104 = v15;
-  v27 = (9 >> (2 * v91)) & 3;
+  v27 = (9 >> (((2 * v91)) & 31)) & 3;
   v94 = *(g4_hkgpTriangulatorType::Edge **)(v75 + 12);
   v101 = *(uint32_t *)(v75 + 8);
   while ( 1 )
   {
-    v28 = *(uint32_t *)(v104 + 4 * ((9 >> (2 * v27)) & 3) + 8);
+    v28 = *(uint32_t *)(v104 + 4 * ((9 >> (((2 * v27)) & 31)) & 3) + 8);
     v89 = *(uint32_t *)(v28 + 8);
     v85 = *(uint32_t *)(v28 + 12);
     v29 = (v98 - v94) * (v89 - v101) - (v99 - v101) * (v85 - (uint32_t)(uintptr_t)v94);
@@ -22649,7 +22649,7 @@ LABEL_22:
       {
         v87[1] = v71;
         *v87 = 4;
-        v87[2] = (9 >> (2 * v91)) & 3;
+        v87[2] = (9 >> (((2 * v91)) & 31)) & 3;
         return v87;
       }
       if ( v45 - v46 >= 0 )
@@ -22660,17 +22660,17 @@ LABEL_22:
         v47 = v91;
         while ( 1 )
         {
-          v84 = (9 >> (2 * v47)) & 3;
+          v84 = (9 >> (((2 * v47)) & 31)) & 3;
           if ( v88 == v75 )
             break;
-          v110 = (9 >> (2 * v47)) & 3;
+          v110 = (9 >> (((2 * v47)) & 31)) & 3;
           v48 = v110;
           v86 = v109;
           v49 = v110;
           v105 = v103;
           while ( 1 )
           {
-            v51 = *(uint32_t *)(v105 + 4 * ((9 >> (2 * v49)) & 3) + 8);
+            v51 = *(uint32_t *)(v105 + 4 * ((9 >> (((2 * v49)) & 31)) & 3) + 8);
             v90 = *(uint32_t *)(v51 + 8);
             v96 = *(uint32_t *)(v51 + 12);
             if ( (int32_t)((*(uint32_t *)(v88 + 8) - *(uint32_t *)(v72 + 8)) * (v96 - *(uint32_t *)(v72 + 12))
@@ -22679,7 +22679,7 @@ LABEL_22:
             v50 = *(uint32_t *)(v105 + 4 * v49 + 20) & 3;
             v86 = *(uint32_t *)(v105 + 4 * v49 + 20) & 0xFFFFFFFC;
             v105 = v86;
-            v48 = (9 >> (2 * v50)) & 3;
+            v48 = (9 >> (((2 * v50)) & 31)) & 3;
             v49 = v48;
           }
           v110 = v48;
@@ -22703,7 +22703,7 @@ LABEL_22:
             v53 = v84;
             while ( 1 )
             {
-              v54 = (9 >> (2 * v53)) & 3;
+              v54 = (9 >> (((2 * v53)) & 31)) & 3;
               if ( *(uint32_t *)(v103 + 4 * v54 + 8) == v75 )
                 break;
               if ( g4_hkgpTriangulatorType::Edge::canFlip((g4_hkgpTriangulatorType::Edge *)&v109) != 0 )
@@ -22717,7 +22717,7 @@ LABEL_22:
                 {
                   --v106;
                   v56 = *(uint32_t *)((*(uint32_t *)(v107 + 4 * v108 + 20) & 0xFFFFFFFC)
-                                  + 4 * ((9 >> (2 * (*(uint32_t *)(v107 + 4 * v108 + 20) & 3))) & 3)
+                                  + 4 * ((9 >> (((2 * (*(uint32_t *)(v107 + 4 * v108 + 20) & 3))) & 31)) & 3)
                                   + 20);
                   v109 = v56 & 0xFFFFFFFC;
                   v103 = v56 & 0xFFFFFFFC;
@@ -22728,7 +22728,7 @@ LABEL_22:
                   v57 = *(uint32_t *)(v107 + 4 * v108 + 20);
                   v109 = v57 & 0xFFFFFFFC;
                   v103 = v57 & 0xFFFFFFFC;
-                  v110 = (18 >> (2 * (v57 & 3))) & 3;
+                  v110 = (18 >> (((2 * (v57 & 3))) & 31)) & 3;
                 }
                 v53 = v110;
               }
@@ -22738,7 +22738,7 @@ LABEL_22:
                 v55 = *(uint32_t *)(v103 + 4 * v53 + 20);
                 v109 = v55 & 0xFFFFFFFC;
                 v103 = v55 & 0xFFFFFFFC;
-                v110 = (9 >> (2 * (v55 & 3))) & 3;
+                v110 = (9 >> (((2 * (v55 & 3))) & 31)) & 3;
                 v53 = v110;
               }
             }
@@ -22754,7 +22754,7 @@ LABEL_22:
               v63 = v61;
               for ( j = v60; ; v97 = j )
               {
-                v67 = (18 >> (2 * v63)) & 3;
+                v67 = (18 >> (((2 * v63)) & 31)) & 3;
                 v68 = j + 4 * v67;
                 if ( (int32_t)((*(uint32_t *)(v88 + 8) - *(uint32_t *)(v72 + 8))
                    * (*(uint32_t *)(*(uint32_t *)(v68 + 8) + 12) - *(uint32_t *)(v72 + 12))
@@ -22771,14 +22771,14 @@ LABEL_22:
               v109 = v97;
               --v80;
               v83 = v67;
-              v75 = *(uint32_t *)(j + 4 * ((9 >> (2 * v67)) & 3) + 8);
+              v75 = *(uint32_t *)(j + 4 * ((9 >> (((2 * v67)) & 31)) & 3) + 8);
               v47 = v67;
             }
             else
             {
               v103 = v60;
               v83 = v61;
-              v62 = *(uint32_t *)(v60 + 4 * ((9 >> (2 * v61)) & 3) + 8);
+              v62 = *(uint32_t *)(v60 + 4 * ((9 >> (((2 * v61)) & 31)) & 3) + 8);
               v47 = v61;
               v75 = v62;
             }
@@ -22837,7 +22837,7 @@ LABEL_30:
     v34 = v33 & 0xFFFFFFFC;
     v104 = v33 & 0xFFFFFFFC;
     v95 = 2 * (v33 & 3);
-    v27 = (18 >> v95) & 3;
+    v27 = (18 >> ((v95) & 31)) & 3;
     v88 = *(uint32_t *)((v33 & 0xFFFFFFFC) + 4 * v27 + 8);
     v35 = *(g4_hkgpTriangulatorType::Edge **)(v88 + 12);
     v102 = v82 * (*(uint32_t *)(v88 + 8) - v79);
@@ -22845,7 +22845,7 @@ LABEL_30:
     v37 = v102 == v36;
     if ( v102 - v36 < 0 )
     {
-      v27 = (9 >> v95) & 3;
+      v27 = (9 >> ((v95) & 31)) & 3;
       v88 = *(uint32_t *)(v34 + 4 * v27 + 8);
       v101 = *(uint32_t *)(v88 + 8);
       v94 = *(g4_hkgpTriangulatorType::Edge **)(v88 + 12);
@@ -22885,7 +22885,7 @@ LABEL_68:
   {
     *v87 = 4;
     v87[1] = v104;
-    v87[2] = (9 >> (2 * v27)) & 3;
+    v87[2] = (9 >> (((2 * v27)) & 31)) & 3;
   }
   else
   {
@@ -23008,7 +23008,7 @@ void g4_hkgpTriangulatorType::conformEdges(
         v32 = v3 & 0xFFFFFFFC;
         if ( (v3 & 0xFFFFFFFC) != 0 )
         {
-          v4 = v34[((9 >> (2 * i)) & 3) + 2];
+          v4 = v34[((9 >> (((2 * i)) & 31)) & 3) + 2];
           v30 = v33[2];
           v5 = *(uint32_t *)(v30 + 8);
           v6 = *(uint32_t *)(v4 + 8);
@@ -23030,11 +23030,11 @@ void g4_hkgpTriangulatorType::conformEdges(
           {
             v22 = v3 & 3;
             v23 = *(uint32_t *)(v4 + 12);
-            v11 = *(uint32_t *)(v32 + 4 * ((18 >> (2 * (v3 & 3))) & 3) + 8);
+            v11 = *(uint32_t *)(v32 + 4 * ((18 >> (((2 * (v3 & 3))) & 31)) & 3) + 8);
             v21 = *(uint32_t *)(v30 + 12);
             v31 = *(uint32_t *)(v11 + 8);
             v29 = *(uint32_t *)(v11 + 12);
-            v12 = v34[((18 >> (2 * i)) & 3) + 2];
+            v12 = v34[((18 >> (((2 * i)) & 31)) & 3) + 2];
             v20 = *(uint32_t *)(v12 + 8);
             v19 = *(uint32_t *)(v12 + 12);
             v28 = v20 - v31;
@@ -26667,7 +26667,7 @@ int g4_hkgpCgoInternal::updateEdge(g4_hkgpCgoInternal *a1, int a2, uint32_t *a3)
   v5 = v4;
   v6 = *(uint32_t *)(*(uint32_t *)(*v4 + 4 * v4[1] + 8) + 8);
   *(uint32_t *)(v3 + 32) = v6;
-  v7 = *(uint32_t *)(*(uint32_t *)(*v5 + 4 * ((9 >> (2 * v5[1])) & 3) + 8) + 8);
+  v7 = *(uint32_t *)(*(uint32_t *)(*v5 + 4 * ((9 >> (((2 * v5[1])) & 31)) & 3) + 8) + 8);
   *(uint32_t *)(v3 + 36) = v7;
   v8 = (uint32_t *)(*(uint32_t *)(*((uint32_t *)v172 + 19) + 8) + 16 * v6);
   *(uint32_t *)(v3 + 48) = *v8;
@@ -27914,7 +27914,7 @@ unsigned int g4_hkgpCgoInternal::ICollapse::bind(int a1, int a2, int a3, int a4,
     *(uint32_t *)(v17 + 4 * v5 + 12) = -1;
     *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 4) + 176) + 48 * *(uint32_t *)(*(uint32_t *)(a2 + 4 * a3 + 8) + 8) + 4) = 0;
     *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 4) + 176)
-              + 48 * *(uint32_t *)(*(uint32_t *)(a2 + 4 * ((9 >> (2 * a3)) & 3) + 8) + 8)
+              + 48 * *(uint32_t *)(*(uint32_t *)(a2 + 4 * ((9 >> (((2 * a3)) & 31)) & 3) + 8) + 8)
               + 4) = 0;
     v12 = *(uint32_t *)(a1 + 4);
   }
@@ -28877,7 +28877,7 @@ int g4_hkgpCgoInternal::load(g4_hkgpCgoInternal *self, hkGeometry::Self *a2)
   v319 = *(float *)&v46;
   if ( v45 > 0 )
   {
-    v189 = -1 << v45;
+    v189 = -1 << ((v45) & 31);
     v190 = v318;
     v191 = v45 >> 5;
     v192 = ~v189;
@@ -28982,7 +28982,7 @@ g4_m128_raw(v73) =g4_m128_lane<uint32_t>(v73, 0);
       v49 = (int *)(LODWORD(v318) + 4 * (v315 >> 5));
       v50 = *v49;
 LABEL_63:
-      *v49 = v50 | (1 << v48);
+      *v49 = v50 | (1 << ((v48) & 31));
       *(uint32_t *)(v96 + 44) = v289;
       v51 = *(uint32_t *)(v96 + 16);
       if ( v51 != (*(uint32_t *)(v96 + 20) & 0x3FFFFFFF) )
@@ -29032,7 +29032,7 @@ LABEL_44:
       v55 = (int *)(LODWORD(v318) + 4 * (v316 >> 5));
       v56 = *v55;
     }
-    *v55 = v56 | (1 << v54);
+    *v55 = v56 | (1 << ((v54) & 31));
     *(uint32_t *)(v53 + 44) = v289;
     v57 = *(uint32_t *)(v53 + 16);
     if ( v57 == (*(uint32_t *)(v53 + 20) & 0x3FFFFFFF) )
@@ -29062,7 +29062,7 @@ LABEL_48:
     }
     else
     {
-      *v61 = v62 | (1 << v59);
+      *v61 = v62 | (1 << ((v59) & 31));
       *(uint32_t *)(v60 + 44) = v289;
       v63 = *(uint32_t *)(v60 + 16);
       if ( v63 != (*(uint32_t *)(v60 + 20) & 0x3FFFFFFF) )
@@ -29147,18 +29147,18 @@ LABEL_85:
         v259 = v143[3];
         v271 = v143[2];
         v254 = v143[1];
-        v250 = &v97[(9 >> (2 * v98)) & 3];
+        v250 = &v97[(9 >> (((2 * v98)) & 31)) & 3];
         v144 = (float *)(v291 + 16 * *(uint32_t *)(v250[2] + 8));
         v145 = v144[1];
         v253 = v144[2];
         v251 = v144[3];
-        v146 = (float *)(v291 + 16 * *(uint32_t *)(v97[((18 >> (2 * v98)) & 3) + 2] + 8));
+        v146 = (float *)(v291 + 16 * *(uint32_t *)(v97[((18 >> (((2 * v98)) & 31)) & 3) + 2] + 8));
         v147 = *v146;
         v148 = v146[1];
         v149 = v146[2];
         v150 = v146[3];
         v151 = (float *)(v291
-                       + 16 * *(uint32_t *)(*(uint32_t *)((v101 & 0xFFFFFFFC) + 4 * ((18 >> (2 * (v101 & 3))) & 3) + 8) + 8));
+                       + 16 * *(uint32_t *)(*(uint32_t *)((v101 & 0xFFFFFFFC) + 4 * ((18 >> (((2 * (v101 & 3))) & 31)) & 3) + 8) + 8));
         v152 = *v151;
         v153 = v151[1];
         v154 = v151[2];
@@ -29194,7 +29194,7 @@ LABEL_85:
     else
     {
       *(uint8_t *)(*((uint32_t *)v312 + 44) + 48 * *(uint32_t *)(v300[2] + 8) + 41) = 1;
-      v158 = &v97[(9 >> (2 * v98)) & 3];
+      v158 = &v97[(9 >> (((2 * v98)) & 31)) & 3];
       *(uint8_t *)(*((uint32_t *)v312 + 44) + 48 * *(uint32_t *)(v158[2] + 8) + 41) = 1;
       if ( *((uint8_t *)v312 + 48) != 0 )
       {
@@ -29256,7 +29256,7 @@ g4_m128_raw(v162) = *(unsigned int *)(v159 + 8);
           v182 = *((uint32_t *)v312 + 48);
           v282 = *((uint32_t *)v312 + 47);
           v273 = v182;
-          v158 = &v97[(9 >> (2 * v98)) & 3];
+          v158 = &v97[(9 >> (((2 * v98)) & 31)) & 3];
         }
         *((uint32_t *)v312 + 48) = v182 + 1;
         v183 = v282 + 48 * v273;
@@ -29299,11 +29299,11 @@ g4_m128_raw(v162) = *(unsigned int *)(v159 + 8);
     }
     while ( 1 )
     {
-      v98 = (9 >> (2 * v98)) & 3;
+      v98 = (9 >> (((2 * v98)) & 31)) & 3;
       if ( v98 == 0 )
         break;
       v301 = &v97[v98];
-      v102 = *(uint32_t *)(v97[(9 >> (2 * v98)) + 2] + 8);
+      v102 = *(uint32_t *)(v97[(9 >> (((2 * v98)) & 31)) + 2] + 8);
       v103 = *(uint32_t *)(v301[2] + 8);
       if ( v103 < v102 )
         goto LABEL_85;
@@ -29401,11 +29401,11 @@ LABEL_114:
     v294 = ++v316;
     while ( 1 )
     {
-      v106 = (9 >> (2 * v106)) & 3;
+      v106 = (9 >> (((2 * v106)) & 31)) & 3;
       if ( v106 == 0 )
         break;
       v197 = &v303[v106];
-      v198 = *(uint32_t *)(v303[(9 >> (2 * v106)) + 2] + 8);
+      v198 = *(uint32_t *)(v303[(9 >> (((2 * v106)) & 31)) + 2] + 8);
       v199 = *(uint32_t *)(v197[2] + 8);
       if ( v199 < v198 || v199 <= v198 )
       {
@@ -30209,11 +30209,11 @@ int g4_hkgpCgoInternal::flipEdge(uint32_t *a1, int *a2)
   v53 = *a2 + 4 * v44;
   v55 = *(uint32_t *)(v53 + 20) & 0xFFFFFFFC;
   v51 = *(uint32_t *)(v53 + 20) & 3;
-  EdgeInfo = (uint32_t *)g4_hkgpCgoInternal::getEdgeInfo((int)(uintptr_t)a1, *a2, (9 >> (2 * v44)) & 3);
-  v3 = (18 >> (2 * v44)) & 3;
+  EdgeInfo = (uint32_t *)g4_hkgpCgoInternal::getEdgeInfo((int)(uintptr_t)a1, *a2, (9 >> (((2 * v44)) & 31)) & 3);
+  v3 = (18 >> (((2 * v44)) & 31)) & 3;
   v40 = g4_hkgpCgoInternal::getEdgeInfo((int)(uintptr_t)v2, (int)(uintptr_t)v56, v3);
-  v39 = (uint32_t *)g4_hkgpCgoInternal::getEdgeInfo((int)(uintptr_t)v2, v55, (9 >> (2 * v51)) & 3);
-  v48 = (18 >> (2 * v51)) & 3;
+  v39 = (uint32_t *)g4_hkgpCgoInternal::getEdgeInfo((int)(uintptr_t)v2, v55, (9 >> (((2 * v51)) & 31)) & 3);
+  v48 = (18 >> (((2 * v51)) & 31)) & 3;
   v38 = (uint32_t *)g4_hkgpCgoInternal::getEdgeInfo((int)(uintptr_t)v2, v55, v48);
   v4 = v2[44];
   v54 = 48 * *(uint32_t *)(*(uint32_t *)(v53 + 8) + 8) + v4;
@@ -30229,11 +30229,11 @@ int g4_hkgpCgoInternal::flipEdge(uint32_t *a1, int *a2)
   LOBYTE(v36) = v58;
   g4_hkgpCgoInternal::setEdgeInfo((int)(uintptr_t)v2, (int)(uintptr_t)v57, v58, v33);
   LOBYTE(v36) = 2 * (uint8_t)(uintptr_t)v36;
-  g4_hkgpCgoInternal::setEdgeInfo((int)(uintptr_t)v2, (int)(uintptr_t)v5, (9 >> (char)(uintptr_t)v36) & 3, (uint32_t *)v40);
-  g4_hkgpCgoInternal::setEdgeInfo((int)(uintptr_t)v2, (int)(uintptr_t)v5, (18 >> (char)(uintptr_t)v36) & 3, v39);
+  g4_hkgpCgoInternal::setEdgeInfo((int)(uintptr_t)v2, (int)(uintptr_t)v5, (9 >> (((char)(uintptr_t)v36) & 31)) & 3, (uint32_t *)v40);
+  g4_hkgpCgoInternal::setEdgeInfo((int)(uintptr_t)v2, (int)(uintptr_t)v5, (18 >> (((char)(uintptr_t)v36) & 31)) & 3, v39);
   LOBYTE(v40) = 2 * (v35 & 3);
-  g4_hkgpCgoInternal::setEdgeInfo((int)(uintptr_t)v2, v45, (9 >> v40) & 3, v38);
-  g4_hkgpCgoInternal::setEdgeInfo((int)(uintptr_t)v2, v45, (18 >> v40) & 3, EdgeInfo);
+  g4_hkgpCgoInternal::setEdgeInfo((int)(uintptr_t)v2, v45, (9 >> ((v40) & 31)) & 3, v38);
+  g4_hkgpCgoInternal::setEdgeInfo((int)(uintptr_t)v2, v45, (18 >> ((v40) & 31)) & 3, EdgeInfo);
   g4_hkgpCgoInternal::updatePlane((int)(uintptr_t)v2, v5);
   g4_hkgpCgoInternal::updatePlane((int)(uintptr_t)v2, (uint32_t *)(v37[5] & 0xFFFFFFFC));
   v6 = *(uint32_t *)(v54 + 16);
@@ -30636,7 +30636,7 @@ int g4_hkgpCgoInternal::collapseEdge(int a1, int a2)
     hkErrStream::Destroy((hkErrStream::Self *)&v61);
     v35 = *(uint32_t *)(v56 + 52);
     if ( v35 != 0 )
-      G4_VCALL<void>(v35, 8, *(uint32_t *)(*(uint32_t *)(*(uint32_t *)v55 + 4 * *(uint32_t *)(v55 + 4) + 8) + 8), *(uint32_t *)(*(uint32_t *)(*(uint32_t *)v55 + 4 * ((9 >> (2 * *(uint32_t *)(v55 + 4))) & 3) + 8) + 8));
+      G4_VCALL<void>(v35, 8, *(uint32_t *)(*(uint32_t *)(*(uint32_t *)v55 + 4 * *(uint32_t *)(v55 + 4) + 8) + 8), *(uint32_t *)(*(uint32_t *)(*(uint32_t *)v55 + 4 * ((9 >> (((2 * *(uint32_t *)(v55 + 4))) & 31)) & 3) + 8) + 8));
     g4_hkgpCgoInternal::flipEdge((uint32_t *)v56, (int *)v55);
     v2 = *(uint8_t *)(v55 + 36);
   }
@@ -30647,7 +30647,7 @@ int g4_hkgpCgoInternal::collapseEdge(int a1, int a2)
     v59 = 0;
     v4 = *(uint32_t *)(v55 + 4);
     v50 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)v55 + 4 * v4 + 8) + 8);
-    v5 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)v55 + 4 * ((9 >> (2 * v4)) & 3) + 8) + 8);
+    v5 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)v55 + 4 * ((9 >> (((2 * v4)) & 31)) & 3) + 8) + 8);
     v60 = 0x80000000;
     v51 = v5;
     v52 = 48 * v50 + *(uint32_t *)(v56 + 176);

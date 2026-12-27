@@ -126,15 +126,15 @@ int gameswf::Stream::readUInt(gameswf::Stream::Self *self, int a2)
         if ( v4 > v3 )
         {
           v8 = *((uint8_t *)self + 8);
-          *((uint8_t *)self + 8) = v8 & ((1 << (v4 - v3)) - 1);
+          *((uint8_t *)self + 8) = v8 & ((1 << (((v4 - v3)) & 31)) - 1);
           *((uint8_t *)self + 9) = v4 - v3;
-          return v5 | ((int)v8 >> (v4 - v3));
+          return v5 | ((int)v8 >> (((v4 - v3)) & 31));
         }
         v3 -= v4;
         *((uint8_t *)self + 9) = 0;
         v6 = *((uint8_t *)self + 8);
         *((uint8_t *)self + 8) = 0;
-        v5 |= v6 << v3;
+        v5 |= v6 << ((v3) & 31);
         v4 = 0;
       }
       else
@@ -171,7 +171,7 @@ int gameswf::Stream::readSInt(gameswf::Stream::Self *self, int a2)
 
   result = gameswf::Stream::readUInt(self, a2);
   if ( _bittest(&result, (uint8_t)(a2 - 1)) )
-    return (-1 << a2) | result;
+    return (-1 << ((a2) & 31)) | result;
   return result;
 }
 

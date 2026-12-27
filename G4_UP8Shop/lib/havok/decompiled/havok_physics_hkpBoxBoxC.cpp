@@ -97,7 +97,7 @@ hkpBoxBoxManifold::Self * hkpBoxBoxCollisionDetection::checkCompleteness(hkpBoxB
         v33 = 2 * ((v31 & 4) == 0);
         if ( hkVector4Comparison_maskToFirstIndex[a4 >> 4] == 0 )
           goto LABEL_36;
-        v34 = 1 << (2 * (v33 + ((v31 & 2) == 0)));
+        v34 = 1 << (((2 * (v33 + ((v31 & 2) == 0)))) & 31);
         v35 = 2 * v34;
         v36 = v6 + v34;
         if ( (v6 & v35) == 0 )
@@ -105,7 +105,7 @@ hkpBoxBoxManifold::Self * hkpBoxBoxCollisionDetection::checkCompleteness(hkpBoxB
         if ( v50 != 1 )
         {
 LABEL_36:
-          v38 = 1 << (2 * (v32 + v33 + 4));
+          v38 = 1 << (((2 * (v32 + v33 + 4))) & 31);
           if ( (v6 & (2 * v38)) == 0 )
             v6 += v38;
           if ( v50 == 2 )
@@ -122,7 +122,7 @@ LABEL_36:
         v10 = 2 * ((v8 & 4) == 0);
         if ( hkVector4Comparison_maskToFirstIndex[a3 >> 4] != 0 )
         {
-          v11 = 1 << (2 * (v10 + ((v8 & 2) == 0)));
+          v11 = 1 << (((2 * (v10 + ((v8 & 2) == 0)))) & 31);
           v12 = 2 * v11;
           v13 = v7 + v11;
           if ( (v7 & v12) == 0 )
@@ -130,13 +130,13 @@ LABEL_36:
           if ( v46 == 1 )
             goto LABEL_8;
         }
-        v37 = 1 << (2 * (v9 + v10 + 4));
+        v37 = 1 << (((2 * (v9 + v10 + 4))) & 31);
         if ( (v7 & (2 * v37)) == 0 )
           v7 += v37;
         if ( v46 != 2 )
         {
 LABEL_8:
-          v14 = 1 << (2 * (v9 + 2 * v47 + 8));
+          v14 = 1 << (((2 * (v9 + 2 * v47 + 8))) & 31);
           v15 = 2 * v14;
           v16 = v7 + v14;
           if ( (v15 & v7) == 0 )
@@ -154,7 +154,7 @@ LABEL_8:
       {
         v20 = v40 + 2 * v48 + 8;
 LABEL_15:
-        v21 = 1 << (2 * v20);
+        v21 = 1 << (((2 * v20)) & 31);
         v22 = 2 * v21;
         v23 = v7 + v21;
         if ( (v7 & v22) == 0 )
@@ -162,8 +162,8 @@ LABEL_15:
         goto LABEL_17;
       }
       v42 = 2 * (v40 + 2 * v19 + 4);
-      if ( (v7 & (2 * (1 << v42))) == 0 )
-        v7 += 1 << v42;
+      if ( (v7 & (2 * (1 << ((v42) & 31)))) == 0 )
+        v7 += 1 << ((v42) & 31);
 LABEL_17:
       v24 = (int)*((uint8_t *)i + 1) >> 4;
       v25 = (v24 & 2) == 0;
@@ -174,8 +174,8 @@ LABEL_17:
         if ( (*((uint8_t *)i + 1) & 0xF) == 1 )
         {
           v41 = 2 * (v39 + 2 * v26 + 4);
-          if ( (v6 & (2 * (1 << v41))) == 0 )
-            v6 += 1 << v41;
+          if ( (v6 & (2 * (1 << ((v41) & 31)))) == 0 )
+            v6 += 1 << ((v41) & 31);
           goto LABEL_10;
         }
         v27 = v39 + 2 * v25 + 8;
@@ -185,7 +185,7 @@ LABEL_17:
         v27 = v26 + v26 + v25;
       }
 LABEL_19:
-      v28 = 1 << (2 * v27);
+      v28 = 1 << (((2 * v27)) & 31);
       v29 = 2 * v28;
       v30 = v6 + v28;
       if ( (v6 & v29) == 0 )
@@ -1789,7 +1789,7 @@ char hkpBoxBoxCollisionDetection::addAdditionalEdgeHelper(float *a1, uint8_t *a2
   memset(v14, 0, 32);
   v15 = 0;
   v18 = v7;
-  LOBYTE(v6) = hkpBoxBoxCollisionDetection::isValidEdgeEdge(a1, (int)(uintptr_t)(v14));
+  v6 = hkpBoxBoxCollisionDetection::isValidEdgeEdge(a1, (int)(uintptr_t)(v14));
   if ( (uint8_t)v6 != 0 )
   {
     LOBYTE(v6) = (uint8_t)(uintptr_t)(v11);

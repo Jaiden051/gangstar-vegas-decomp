@@ -31310,7 +31310,7 @@ void * sub_AD6BE0(int a1)
     glf::Mutex::Lock(v1);
   if ( *(uint32_t *)(a1 + 60) <= 9u )
   {
-    v2 = 1 << *(uint32_t *)(a1 + 60);
+    v2 = 1 << ((*(uint32_t *)(a1 + 60)) & 31);
     if ( (v2 & 0x3DD) != 0 )
     {
 LABEL_5:
@@ -34672,7 +34672,7 @@ LABEL_213:
                 break;
               v70 = (int *)&v48[v68];
               v172 = v70;
-              if ( *v70 < 0 || ((1 << *v70) & *(uint32_t *)&v181[4 * ((unsigned int)*v70 >> 5)]) == 0 )
+              if ( *v70 < 0 || ((1 << ((*v70) & 31)) & *(uint32_t *)&v181[4 * ((unsigned int)*v70 >> 5)]) == 0 )
                 goto LABEL_153;
 LABEL_154:
               ++v69;
@@ -34727,7 +34727,7 @@ LABEL_99:
               v229 = ++v47;
               if ( v47 == v230 )
                 break;
-              if ( ((1 << v47) & *(uint32_t *)&v181[4 * ((unsigned int)v47 >> 5)]) == 0 )
+              if ( ((1 << ((v47) & 31)) & *(uint32_t *)&v181[4 * ((unsigned int)v47 >> 5)]) == 0 )
                 goto LABEL_178;
             }
 LABEL_133:
@@ -34765,7 +34765,7 @@ LABEL_134:
           v229 = v47 + 1;
           if ( v224 != v226 + 8 * (v225 - (uint32_t)(uintptr_t)(v223))
             && v59 < v230
-            && ((1 << v59) & *((uint32_t *)v223 + ((unsigned int)v59 >> 5))) != 0 )
+            && ((1 << ((v59) & 31)) & *((uint32_t *)v223 + ((unsigned int)v59 >> 5))) != 0 )
           {
             v60 = v47 + 2;
             do
@@ -34774,7 +34774,7 @@ LABEL_134:
               if ( v60 == v230 )
                 break;
               v61 = v60 >> 5;
-              v62 = 1 << v60++;
+              v62 = 1 << ((v60++) & 31);
             }
             while ( (v62 & *((uint32_t *)v223 + v61)) != 0 );
 LABEL_93:
@@ -34812,7 +34812,7 @@ LABEL_124:
                 break;
               v58 = (int *)&v170[v55];
               v171 = v58;
-              if ( *v58 < 0 || ((1 << *v58) & *(uint32_t *)&v180[4 * ((unsigned int)*v58 >> 5)]) == 0 )
+              if ( *v58 < 0 || ((1 << ((*v58) & 31)) & *(uint32_t *)&v180[4 * ((unsigned int)*v58 >> 5)]) == 0 )
                 goto LABEL_128;
 LABEL_129:
               ++v56;
@@ -34883,7 +34883,7 @@ LABEL_142:
                 v229 = v44 + 1;
                 if ( v224 == v226 + 8 * (v225 - (uint32_t)(uintptr_t)(v223))
                   || v63 >= v230
-                  || ((1 << v63) & *((uint32_t *)v223 + ((unsigned int)v63 >> 5))) == 0 )
+                  || ((1 << ((v63) & 31)) & *((uint32_t *)v223 + ((unsigned int)v63 >> 5))) == 0 )
                 {
                   goto LABEL_89;
                 }
@@ -34894,7 +34894,7 @@ LABEL_142:
                   if ( v64 == v230 )
                     break;
                   v65 = v64 >> 5;
-                  v66 = 1 << v64++;
+                  v66 = 1 << ((v64++) & 31);
                 }
                 while ( (v66 & *((uint32_t *)v223 + v65)) != 0 );
                 goto LABEL_93;
@@ -34904,7 +34904,7 @@ LABEL_142:
                 v229 = ++v44;
                 if ( v44 == v230 )
                   break;
-                if ( ((1 << v44) & *(uint32_t *)&v180[4 * ((unsigned int)v44 >> 5)]) == 0 )
+                if ( ((1 << ((v44) & 31)) & *(uint32_t *)&v180[4 * ((unsigned int)v44 >> 5)]) == 0 )
                   goto LABEL_164;
               }
             }
@@ -80759,8 +80759,8 @@ unsigned int g4_std::vector_bool_id_5cad55::M_fill_insert(int a1, unsigned int *
       {
         while ( 1 )
         {
-          v43 = 1 << v25;
-          if ( ((1 << v26) & *v41) != 0 )
+          v43 = 1 << ((v25) & 31);
+          if ( ((1 << ((v26) & 31)) & *v41) != 0 )
             break;
           *v24 &= ~v43;
           if ( v26 == 31 )
@@ -80820,8 +80820,8 @@ LABEL_52:
     {
       while ( 1 )
       {
-        v44 = 1 << v29;
-        if ( ((1 << v30) & *v38) != 0 )
+        v44 = 1 << ((v29) & 31);
+        if ( ((1 << ((v30) & 31)) & *v38) != 0 )
           break;
         *v28 &= ~v44;
         if ( v30 == 31 )
@@ -80870,11 +80870,11 @@ LABEL_47:
     {
       while ( v6 != 0 )
       {
-        v40 = 1 << --v6;
+        v40 = 1 << ((--v6) & 31);
         if ( v12 == 0 )
           goto LABEL_14;
 LABEL_10:
-        v33 = 1 << --v12;
+        v33 = 1 << ((--v12) & 31);
         if ( (v40 & *v35) == 0 )
           goto LABEL_11;
 LABEL_15:

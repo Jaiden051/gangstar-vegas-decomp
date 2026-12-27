@@ -61,7 +61,7 @@ LABEL_7:
           do
           {
             ++v8;
-            LOBYTE(v4) = gameswf::Stream::readVU32(a2);
+            v4 = gameswf::Stream::readVU32(a2);
           }
           while ( v7 != v8 );
         }

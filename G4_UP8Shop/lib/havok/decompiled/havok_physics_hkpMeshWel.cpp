@@ -214,9 +214,9 @@ int hkpMeshWeldingUtility::modifyCombinedEdgesBitcode(hkpMeshWeldingUtility::Sel
 {
   int v3;
 
-  v3 = ~(31 << (5 * a2));
+  v3 = ~(31 << (((5 * a2)) & 31));
   LOWORD(v3) = (uint16_t)(uintptr_t)self & v3;
-  return (a3 << (5 * a2)) | v3;
+  return (a3 << (((5 * a2)) & 31)) | v3;
 }
 
 // ----------------------------------------------------------------------------
@@ -225,7 +225,7 @@ int hkpMeshWeldingUtility::modifyCombinedEdgesBitcode(hkpMeshWeldingUtility::Sel
 // ----------------------------------------------------------------------------
 int hkpMeshWeldingUtility::calcSingleEdgeBitcode(hkpMeshWeldingUtility::Self *self, uint16_t a2)
 {
-  return ((int)(uint16_t)(uintptr_t)self >> (5 * a2)) & 0x1F;
+  return ((int)(uint16_t)(uintptr_t)self >> (((5 * a2)) & 31)) & 0x1F;
 }
 
 // ----------------------------------------------------------------------------

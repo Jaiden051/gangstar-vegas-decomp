@@ -437,7 +437,7 @@ int hkpShapeKeyTable::exists(hkpShapeKeyTable::Self *self, unsigned int a2)
 
   v2 = ((uint8_t)(a2 >> 6) ^ (uint8_t)(a2 - 57)) & 0x1F;
   result = 0;
-  if ( ((1 << v2) & *((uint32_t *)self + 1)) != 0 )
+  if ( ((1 << ((v2) & 31)) & *((uint32_t *)self + 1)) != 0 )
   {
     v4 = *(uint32_t *)self + (v2 << 8);
     while ( a2 > *(uint32_t *)(v4 + 248) )

@@ -2209,7 +2209,7 @@ int sub_19D2440(uint32_t *a1, int a2)
   uint32_t *v5;
   void **v6;
 
-  LOBYTE(v2) = sub_19D14B0(a1);
+  v2 = sub_19D14B0(a1);
   v3 = 0;
   if ( v2 != 0 )
   {
@@ -5842,7 +5842,7 @@ unsigned int WHIRLPOOL_BitUpdate(int a1, uint8_t *a2, unsigned int a3)
   result = v4 >> 3;
   if ( v19 == v23 )
   {
-    *(uint8_t *)(a1 + result + 64) |= *a2 & (255 >> v19);
+    *(uint8_t *)(a1 + result + 64) |= *a2 & (255 >> ((v19) & 31));
     result = 8 - v19;
     v3 = (char *)(a2 + 1);
     v4 += 8 - v19;
@@ -5897,14 +5897,14 @@ LABEL_29:
   }
   while ( a3 > 7 )
   {
-    v21 = (int)(uint8_t)v3[1] >> (8 - v23);
-    v7 = ((uint8_t)*v3 << v23) | (uint8_t)v21;
-    v22 = (*v3 << v23) | v21;
+    v21 = (int)(uint8_t)v3[1] >> (((8 - v23)) & 31);
+    v7 = ((uint8_t)*v3 << ((v23) & 31)) | (uint8_t)v21;
+    v22 = (*v3 << ((v23) & 31)) | v21;
     if ( v19 != 0 )
     {
       v4 += 8;
       a3 -= 8;
-      *(uint8_t *)(a1 + result + 64) |= (int)(uint8_t)v7 >> v19;
+      *(uint8_t *)(a1 + result + 64) |= (int)(uint8_t)v7 >> ((v19) & 31);
       v8 = result + 1;
       if ( v4 <= 0x1FF )
         goto LABEL_11;
@@ -5923,7 +5923,7 @@ LABEL_29:
     v8 = 0;
 LABEL_11:
     if ( v19 != 0 )
-      *(uint8_t *)(a1 + v8 + 64) = v22 << (8 - v19);
+      *(uint8_t *)(a1 + v8 + 64) = v22 << (((8 - v19)) & 31);
     result = a3;
     *(uint32_t *)(a1 + 128) = v4;
     if ( a3 == 0 )
@@ -5931,12 +5931,12 @@ LABEL_11:
     ++v3;
     result = v4 >> 3;
   }
-  v9 = (uint8_t)*v3 << v23;
+  v9 = (uint8_t)*v3 << ((v23) & 31);
   v10 = v9;
   if ( v19 != 0 )
   {
     v11 = a3 + v4;
-    *(uint8_t *)(a1 + result + 64) |= (int)(uint8_t)v9 >> v19;
+    *(uint8_t *)(a1 + result + 64) |= (int)(uint8_t)v9 >> ((v19) & 31);
     v12 = result + 1;
     if ( v11 != 512 )
       goto LABEL_18;
@@ -5956,7 +5956,7 @@ LABEL_25:
 LABEL_18:
   if ( v19 != 0 )
   {
-    result = v10 << (8 - v19);
+    result = v10 << (((8 - v19)) & 31);
     *(uint8_t *)(a1 + v12 + 64) = result;
   }
   *(uint32_t *)(a1 + 128) = v11;
@@ -6021,7 +6021,7 @@ int WHIRLPOOL_Final(uint32_t *a1, uint32_t *a2)
   v3 = a2[32] >> 3;
   v4 = a2[32] & 7;
   if ( v4 != 0 )
-    *((uint8_t *)a2 + v3 + 64) |= 128 >> v4;
+    *((uint8_t *)a2 + v3 + 64) |= 128 >> ((v4) & 31);
   else
     *((uint8_t *)a2 + v3 + 64) = 0x80;
   v5 = v3 + 1;
@@ -12105,7 +12105,7 @@ LABEL_8:
       memcpy(v7 + 1, *(const void **)(a1 + 8), n);
       v8 = &v10[n];
       if ( n > 0 )
-        *(v8 - 1) &= 255 << v11;
+        *(v8 - 1) &= 255 << ((v11) & 31);
       *a2 = v8;
     }
   }
@@ -12160,7 +12160,7 @@ void ** c2i_ASN1_BIT_STRING(void ***a1, char **a2, int a3)
         return v3;
       }
       memcpy(v5, src, n);
-      v10[a3 - 2] &= 255 << v9;
+      v10[a3 - 2] &= 255 << ((v9) & 31);
       src += n;
     }
     v6 = v3[2];
@@ -16018,7 +16018,7 @@ int sub_19FC150(int a1, unsigned int a2)
   if ( a2 > 0xC )
     return 0;
   result = 1;
-  if ( ((1 << a2) & 0x1A16) == 0 )
+  if ( ((1 << ((a2) & 31)) & 0x1A16) == 0 )
     return 0;
   return result;
 }
@@ -18928,12 +18928,12 @@ LABEL_26:
         {
           if ( BN_cmp(a2, a3) >= 0 )
           {
-            LOBYTE(v6) = BN_sub((int)(uintptr_t)(a2), a2, a3);
+            v6 = BN_sub((int)(uintptr_t)(a2), a2, a3);
             if ( v6 == 0 )
               break;
             if ( BN_cmp(a2, a3) >= 0 )
             {
-              LOBYTE(v7) = BN_sub((int)(uintptr_t)(a2), a2, a3);
+              v7 = BN_sub((int)(uintptr_t)(a2), a2, a3);
               if ( v7 == 0 )
                 break;
             }
@@ -19054,7 +19054,7 @@ LABEL_17:
       {
         if ( v14 != 0 )
         {
-          v15 = *v8 | (3 << (v14 - 1));
+          v15 = *v8 | (3 << (((v14 - 1)) & 31));
         }
         else
         {
@@ -19064,9 +19064,9 @@ LABEL_17:
       }
       else
       {
-        v15 = *v8 | (1 << v14);
+        v15 = *v8 | (1 << ((v14) & 31));
       }
-      *v8 = v15 & ~(-1 << (v14 + 1));
+      *v8 = v15 & ~(-1 << (((v14 + 1)) & 31));
       if ( a5 != 0 )
         v8[v7 - 1] |= 1u;
       v10 = BN_bin2bn(v8, v7, a2) != nullptr;
@@ -21789,7 +21789,7 @@ int sub_1A17D90(uint32_t *a1, int a2)
   uint32_t *v4;
   uint32_t *v5;
 
-  LOBYTE(v2) = sub_1A17AD0(a1);
+  v2 = sub_1A17AD0(a1);
   v3 = 0;
   if ( v2 != 0 )
   {
@@ -22050,7 +22050,7 @@ int sub_1A18460(uint32_t *a1, int a2)
   uint32_t *v4;
   uint32_t *v5;
 
-  LOBYTE(v2) = sub_1A18030(a1);
+  v2 = sub_1A18030(a1);
   v3 = 0;
   if ( v2 != 0 )
   {
@@ -24893,7 +24893,7 @@ char sub_1A1E4C0(int a1, int a2, int a3, int a4)
       {
         v5 = EVP_DigestInit_ex((int)(uintptr_t)(v4), *v4, nullptr);
         if ( v5 > 0 )
-          LOBYTE(v5) = BIO_ctrl(*(uint32_t **)(a1 + 36), 1, a3, a4);
+          v5 = BIO_ctrl(*(uint32_t **)(a1 + 36), 1, a3, a4);
       }
       break;
     case 12:
@@ -24934,7 +24934,7 @@ char sub_1A1E4C0(int a1, int a2, int a3, int a4)
       }
       break;
     default:
-      LOBYTE(v5) = BIO_ctrl(*(uint32_t **)(a1 + 36), a2, a3, a4);
+      v5 = BIO_ctrl(*(uint32_t **)(a1 + 36), a2, a3, a4);
       return v5;
   }
   return v5;
@@ -25076,8 +25076,8 @@ int sub_1A20980(int a1, int a2, int a3, int a4, uint32_t *a5, int a6, void (*a7)
   if ( a3 % 8 != 0 )
   {
     for ( result = 0; result != 16; ++result )
-      *((uint8_t *)a5 + result) = ((int)*((uint8_t *)v17 + v12 + result + 1) >> (8 - a3 % 8))
-                              | (*((uint8_t *)v17 + v12 + result) << (a3 % 8));
+      *((uint8_t *)a5 + result) = ((int)*((uint8_t *)v17 + v12 + result + 1) >> (((8 - a3 % 8)) & 31))
+                              | (*((uint8_t *)v17 + v12 + result) << (((a3 % 8)) & 31));
   }
   else
   {
@@ -25754,7 +25754,7 @@ LABEL_5:
                a4,
                *(uint32_t *)(a3 + 68)) != 0 )
         {
-          LOBYTE(v11) = BN_sub((int)(uintptr_t)(a1), a1, v30);
+          v11 = BN_sub((int)(uintptr_t)(a1), a1, v30);
           if ( v11 != 0 && (a1[3] == 0 || BN_add((int)(uintptr_t)(a1), a1, *(int **)(a3 + 28)) != 0) )
           {
             v28 = false;
@@ -25788,7 +25788,7 @@ LABEL_5:
                            a4,
                            *(uint32_t *)(a3 + 64)) != 0 )
                     {
-                      LOBYTE(v14) = BN_sub((int)(uintptr_t)(v31), v31, a2);
+                      v14 = BN_sub((int)(uintptr_t)(v31), v31, a2);
                       if ( v14 != 0 )
                       {
                         HIDWORD(v26) = *(uint32_t *)(a3 + 16);

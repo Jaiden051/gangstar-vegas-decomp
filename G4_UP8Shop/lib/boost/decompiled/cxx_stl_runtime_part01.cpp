@@ -11213,8 +11213,8 @@ LABEL_5:
   LOWORD(i) = 1;
   do
   {
-    *(uint8_t *)(a1 + v4 + 1168) = i << v4;
-    result = sub_1906BB0(a1, i << v4);
+    *(uint8_t *)(a1 + v4 + 1168) = i << ((v4) & 31);
+    result = sub_1906BB0(a1, i << ((v4) & 31));
     *(uint32_t *)(a1 + 4 * v4++ + 1184) = result;
   }
   while ( v4 != 16 );
@@ -12525,7 +12525,7 @@ char sub_1908AF0(int a1, int a2, int a3, int a4)
   sub_190A6D0(a1);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20A9CC8);
   sub_1907EB0(a1 + 36, a2, a3);
-  LOBYTE(v4) = sub_1907FD0((uint32_t *)(a1 + 36));
+  v4 = sub_1907FD0((uint32_t *)(a1 + 36));
   if ( (uint8_t)v4 != 0 )
   {
     *(uint32_t *)(a1 + 44) = a3;
@@ -12557,7 +12557,7 @@ char sub_1908BB0(int a1, int a2, int a3, int a4)
   sub_190A6D0(a1);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20A9CC8);
   sub_1907E40(a1 + 36, a2);
-  LOBYTE(v4) = sub_1907FD0((uint32_t *)(a1 + 36));
+  v4 = sub_1907FD0((uint32_t *)(a1 + 36));
   if ( (uint8_t)v4 != 0 )
   {
     *(uint32_t *)(a1 + 44) = a3;
@@ -12677,7 +12677,7 @@ char sub_1908D90(int a1, int a2, int a3, int a4)
   sub_190DD80(a1);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20A9D08);
   sub_1907EB0(a1 + 36, a2, a3);
-  LOBYTE(v4) = sub_1907FD0((uint32_t *)(a1 + 36));
+  v4 = sub_1907FD0((uint32_t *)(a1 + 36));
   if ( (uint8_t)v4 != 0 )
   {
     *(uint32_t *)(a1 + 44) = a3;
@@ -12709,7 +12709,7 @@ char sub_1908E50(int a1, int a2, int a3, int a4)
   sub_190DD80(a1);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20A9D08);
   sub_1907E40(a1 + 36, a2);
-  LOBYTE(v4) = sub_1907FD0((uint32_t *)(a1 + 36));
+  v4 = sub_1907FD0((uint32_t *)(a1 + 36));
   if ( (uint8_t)v4 != 0 )
   {
     *(uint32_t *)(a1 + 44) = a3;

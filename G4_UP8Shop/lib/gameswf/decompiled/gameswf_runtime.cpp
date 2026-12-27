@@ -5270,7 +5270,7 @@ int gameswf::define_bits_jpeg3_loader(gameswf::Self *self, gameswf::Stream::Self
   gameswf::Stream::Self *thisb;
   gameswf::RefCounted::Self *v27;
 
-  LOWORD(v20) = gameswf::Stream::readU16(self);
+  v20 = gameswf::Stream::readU16(self);
   gameswf::Stream::readU32(self);
   gameswf::Stream::getPosition(self);
   if ( G4_VCALL<int>(a3, 184, v14, v15, v16, v17, v18, v19, v20) == 0 )
@@ -5392,7 +5392,7 @@ int gameswf::define_bits_jpeg_loader(gameswf::Self *self, gameswf::Stream::Self 
   gameswf::Stream::Self *thisb;
   gameswf::RefCounted::Self *v27;
 
-  LOWORD(v20) = gameswf::Stream::readU16(self);
+  v20 = gameswf::Stream::readU16(self);
   if ( G4_VCALL<int>(a3, 184, v14, v15, v16, v17, v18, v19, v20) == 0 )
     gameswf::logError((gameswf::Self *)"gameswf is not linked to jpeglib -- can't load jpeg image data!\n", v21);
   BitmapInfoEmpty = (gameswf::Stream::Self *)gameswf::render::createBitmapInfoEmpty(
@@ -5512,7 +5512,7 @@ int gameswf::define_bits_jpeg2_loader(gameswf::Self *self, gameswf::Stream::Self
   gameswf::Stream::Self *thisb;
   gameswf::RefCounted::Self *v27;
 
-  LOWORD(v20) = gameswf::Stream::readU16(self);
+  v20 = gameswf::Stream::readU16(self);
   if ( G4_VCALL<int>(a3, 184, v14, v15, v16, v17, v18, v19, v20) == 0 )
     gameswf::logError((gameswf::Self *)"gameswf is not linked to jpeglib -- can't load jpeg image data!\n", v21);
   BitmapInfoEmpty = (gameswf::Stream::Self *)gameswf::render::createBitmapInfoEmpty(
@@ -6037,7 +6037,7 @@ int gameswf::define_native_image_loader(gameswf::Self **self, gameswf::Stream::S
   int v21;
 
   HIWORD(v21) = gameswf::Stream::readU16((gameswf::Stream::Self *)self);
-  LOWORD(v21) = gameswf::Stream::readU16((gameswf::Stream::Self *)self);
+  v21 = gameswf::Stream::readU16((gameswf::Stream::Self *)self);
   HIWORD(v20) = gameswf::Stream::readU16((gameswf::Stream::Self *)self);
   BYTE1(v20) = gameswf::Stream::readU8((gameswf::Stream::Self *)self);
   U32 = (gameswf::MemBuf::Self *)gameswf::Stream::readU32((gameswf::Stream::Self *)self);
@@ -21849,7 +21849,7 @@ int gameswf::YCrCbToRGB(int *a1, uint8_t *a2, int a3)
       if ( v45 <= 0 )
         goto LABEL_21;
       v40 = (uint8_t *)(v7 + v46 * i);
-      v9 = v5 * (v46 >> v49);
+      v9 = v5 * (v46 >> ((v49) & 31));
       v41 = (uint8_t *)(v9 + v8);
       v42 = (uint8_t *)(v9 + result);
       if ( v48 == 0 )
@@ -22005,11 +22005,11 @@ void * gameswf::YCrCbToTexture(uint32_t *a1, char **a2, void **a3)
   v18 = a3[2];
   v8 = a2[1];
   v9 = a2[2];
-  v17 = v16 >> v20;
+  v17 = v16 >> ((v20) & 31);
   if ( v17 > 0 )
   {
     v10 = 0;
-    v11 = n >> v21;
+    v11 = n >> ((v21) & 31);
     do
     {
       v12 = v10;

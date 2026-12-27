@@ -1020,7 +1020,7 @@ int glwebtools::Json::Value::opNe(const char **self, const glwebtools::Json::Val
 {
   int v2;
 
-  LOBYTE(v2) = glwebtools::Json::Value::opEq(self, a2);
+  v2 = glwebtools::Json::Value::opEq(self, a2);
   return v2 ^ 1;
 }
 
@@ -3567,7 +3567,7 @@ int glwebtools::Json::Value::opLe(glwebtools::Json::Value::Self *self, const cha
 {
   int v2;
 
-  LOBYTE(v2) = glwebtools::Json::Value::opGt(a2, self);
+  v2 = glwebtools::Json::Value::opGt(a2, self);
   return v2 ^ 1;
 }
 
@@ -3579,7 +3579,7 @@ int glwebtools::Json::Value::opGe(glwebtools::Json::Value::Self *self, const cha
 {
   int v2;
 
-  LOBYTE(v2) = glwebtools::Json::Value::opLt(self, a2);
+  v2 = glwebtools::Json::Value::opLt(self, a2);
   return v2 ^ 1;
 }
 
@@ -4139,8 +4139,8 @@ glwebtools::Json::Value::Self * glwebtools::Json::Value::Construct(glwebtools::J
   *((uint8_t *)self + 8) = v2;
   if ( v2 <= 7u )
   {
-    v3 = 1 << v2;
-    if ( ((1 << v2) & 0x2F) != 0 )
+    v3 = 1 << ((v2) & 31);
+    if ( ((1 << ((v2) & 31)) & 0x2F) != 0 )
     {
       v4 = *(uint32_t *)a2;
       *((uint32_t *)self + 1) = *((uint32_t *)a2 + 1);

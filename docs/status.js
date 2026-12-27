@@ -22,7 +22,7 @@ window.STATUS = {
   // One-line headline shown in the big Metro tile at the top.
   headline: {
     phase: "Phase 3: On-device bring-up (3D gameplay & audio)",
-    summary: "About 7,400 functions have been regenerated from the x86 binary in bulk, the main menu is complete, and the 3D scene is drawn again after New Game. The level still crashes a few seconds in, so the next step is fixing that memory corruption, then character animation and ground streaming."
+    summary: "About 7,400 functions have been regenerated from the x86 binary in bulk, the main menu is complete, and the 3D scene is drawn again after New Game. The Mission 1 intro plays with a posed driver, car interior and city, and runs for about a minute before a physics crash, which is the next thing to fix."
   },
 
   // Quick-fact Metro tiles under the headline.
@@ -68,7 +68,8 @@ window.STATUS = {
 
   // Current blockers holding back the next milestone.
   blockers: [
-    "The level crashes a few seconds after New Game: a scene-batching thread reads corrupted memory (TU03).",
+    "The level crashes about a minute after New Game, in a Havok convex hull sort.",
+    "A noise-filled quad covers the top right corner of the level.",
     "The New Game preview video in the main menu is blocky and has wrong colours in places.",
     "The Glotv3 analytics thread uses a full CPU core retrying a failed log write.",
     "Jason Malone spawns in A-pose and immediate ground mesh under player is missing/flat.",
@@ -78,6 +79,7 @@ window.STATUS = {
 
   // Newest entries first.
   log: [
+    { date: "2026-12-27", text: "The Mission 1 intro now shows the driver posed at the wheel, the car interior and the Strip. Two differences between x86 and ARM were behind the memory corruption and hangs: x86 takes shift counts modulo 32 while ARM gives 0 for larger ones, so allocator bitmaps lost every slot after the 31st; and call results stored only in the low byte of a variable that was then read whole. Both are fixed across the whole tree (about 5,600 shifts and 800 calls) and in the generator. 84 scene batching functions were regenerated too." },
     { date: "2026-12-27", text: "The 3D scene is drawn again after New Game: the car with its headlights, traffic and pedestrians. The camera had a field of view of zero, because virtual calls that return a float were typed as returning nothing and their result was lost. The generator now types these calls correctly, and 254 functions with the same fault were regenerated (camera, vehicles, HUD, animation, Havok). The level now crashes a few seconds in, on corrupted memory in scene batching." },
     { date: "2026-12-27", text: "The main menu is complete again after the bulk regeneration: background, icons and all labels. The text was missing because FreeType calls between regenerated functions passed a phantom register argument that shifted the real ones; the generator now rewrites every such call. Shims that split a merged 64-bit parameter into two words and lost the last argument are fixed too, which removes a physics crash after New Game and restores arguments to two character animation functions. Still open: the New Game preview video is tinted magenta and the 3D scene is not drawn." },
     { date: "2026-12-27", text: "Switched from fixing crashes one by one to batch sweeps. About 6,900 functions are now regenerated from x86 with tools/recover (dispatch, narrowphase, gameplay, glitch, libtheora and more), signed comparisons and shifts that had become unsigned are fixed across the tree, and calls that dropped register arguments are found by a scan and regenerated. New Game runs without crashing; the 3D scene is not drawn yet after this rework." },

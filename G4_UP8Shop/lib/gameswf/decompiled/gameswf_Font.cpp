@@ -1817,7 +1817,7 @@ LABEL_58:
     return result;
   }
   v118 = gameswf::Stream::getPosition(a2);
-  LOWORD(v32) = gameswf::Stream::readU16(a2);
+  v32 = gameswf::Stream::readU16(a2);
   v91 = 0;
   v33 = (gameswf::Self *)gameswf::malloc_internal(4u);
   v100 = v33;

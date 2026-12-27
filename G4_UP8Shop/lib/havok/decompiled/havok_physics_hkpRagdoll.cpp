@@ -674,8 +674,8 @@ long double hkpRagdollConstraintData::getBreachImpulse(hkpRagdollConstraintData:
 // ----------------------------------------------------------------------------
 int hkpRagdollConstraintData::setBodyToNotify(hkpRagdollConstraintData::Self *self, char a2)
 {
-  *((uint8_t *)self + 371) = 1 << a2;
-  return 1 << a2;
+  *((uint8_t *)self + 371) = 1 << ((a2) & 31);
+  return 1 << ((a2) & 31);
 }
 
 // ----------------------------------------------------------------------------

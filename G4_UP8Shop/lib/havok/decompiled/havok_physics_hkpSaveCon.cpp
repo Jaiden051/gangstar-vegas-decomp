@@ -105,7 +105,7 @@ LABEL_3:
     }
     v7 = a6 + 32;
   }
-  LOBYTE(v8) = hkpSaveContactPointsUtil::getSerializedAgentType(*(int (**)(int, int, hkpBoxBoxManifold::Self *, int, int))(*a3 + (((uint8_t)a6[1] + 104) << 6) + 8));
+  v8 = hkpSaveContactPointsUtil::getSerializedAgentType(*(int (**)(int, int, hkpBoxBoxManifold::Self *, int, int))(*a3 + (((uint8_t)a6[1] + 104) << 6) + 8));
   if ( v8 != a2 || a2 == 0 )
     goto LABEL_3;
   (*(void (**)(uint8_t *, uint8_t *, int, int, uint32_t))(*a3 + ((uint8_t)a6[1] << 6) + 6628))(
@@ -152,7 +152,7 @@ uint32_t * hkpSaveContactPointsUtil::serializeEntry(uint32_t *a1, uint8_t *a2, c
       v12 = (int)(uintptr_t)(&a2[(a3 == 0 ? 0xFFFFFFF0 : 0) + 48]);
 LABEL_7:
       v13 = *(int (**)(int, int, hkpBoxBoxManifold::Self *, int, int))(*a4 + (((uint8_t)a2[1] + 104) << 6) + 8);
-      LOBYTE(v9) = hkpSaveContactPointsUtil::getSerializedAgentType(v13);
+      v9 = hkpSaveContactPointsUtil::getSerializedAgentType(v13);
       *a6 = v9;
       switch ( v9 )
       {
@@ -160,13 +160,13 @@ LABEL_7:
         case 2:
         case 3:
         case 4:
-          LOBYTE(v11) = hkpSaveContactPointsUtil::getSerializedAgentType(v13);
+          v11 = hkpSaveContactPointsUtil::getSerializedAgentType(v13);
           *a1 = 0;
           *a6 = v11;
           *a5 = (uint8_t)a2[3];
           return a1;
         case 5:
-          LOBYTE(v8) = hkpSaveContactPointsUtil::getSerializedAgentType(v13);
+          v8 = hkpSaveContactPointsUtil::getSerializedAgentType(v13);
           *a6 = v8;
           *a5 = (uint8_t)a2[3];
           if ( (*(uint8_t *)(v12 + 11) & 0x20) != 0 )
@@ -179,7 +179,7 @@ LABEL_7:
         case 8:
         case 9:
           *a5 = (uint8_t)a2[3];
-          LOBYTE(v10) = hkpSaveContactPointsUtil::getSerializedAgentType(v13);
+          v10 = hkpSaveContactPointsUtil::getSerializedAgentType(v13);
           *a6 = v10;
           *a7 = v12 + 4;
           hkpSaveContactPointsUtil::serialize1nTrack(a1);
@@ -751,7 +751,7 @@ LABEL_3:
     }
     v9 = (int)(uintptr_t)(a6 + 32);
   }
-  LOBYTE(v7) = hkpSaveContactPointsUtil::getSerializedAgentType(*(int (**)(int, int, hkpBoxBoxManifold::Self *, int, int))(*a5 + (((uint8_t)a6[1] + 104) << 6) + 8));
+  v7 = hkpSaveContactPointsUtil::getSerializedAgentType(*(int (**)(int, int, hkpBoxBoxManifold::Self *, int, int))(*a5 + (((uint8_t)a6[1] + 104) << 6) + 8));
   if ( v7 != a3 )
     goto LABEL_3;
   switch ( a3 )
@@ -1153,7 +1153,7 @@ LABEL_16:
       v28[12] = v57;
       v28[10] = v29;
       v62 = v10[15];
-      LOBYTE(v30) = atomSizeRoundUp(*(uint16_t *)(v62 + 2));
+      v30 = atomSizeRoundUp(*(uint16_t *)(v62 + 2));
       v71 = v30;
       address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
       (*(void (**)(uint32_t, int, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
@@ -1984,8 +1984,8 @@ void hkpSaveContactPointsEndianUtil::swapEndianTypeInEntry(uint32_t *a1, char *a
   v6 = *a2;
   if ( (uint8_t)*a2 > 0xEu )
     return;
-  v7 = 1 << v6;
-  if ( ((1 << v6) & 0xC0C) != 0 )
+  v7 = 1 << ((v6) & 31);
+  if ( ((1 << ((v6) & 31)) & 0xC0C) != 0 )
   {
     v8 = (uint8_t *)(a2 + 32);
     if ( a4 == 0 )
@@ -2110,7 +2110,7 @@ void hkpSaveContactPointsEndianUtil::swapEndianTypeInEntry(uint32_t *a1, char *a
       a2[30] = v118;
     }
 LABEL_5:
-    LOBYTE(v9) = hkpSaveContactPointsUtil::getSerializedAgentType(*(int (**)(int, int, hkpBoxBoxManifold::Self *, int, int))(*a1 + (((uint8_t)a2[1] + 104) << 6) + 8));
+    v9 = hkpSaveContactPointsUtil::getSerializedAgentType(*(int (**)(int, int, hkpBoxBoxManifold::Self *, int, int))(*a1 + (((uint8_t)a2[1] + 104) << 6) + 8));
     *a5 = (uint8_t)a2[3];
     switch ( v9 )
     {

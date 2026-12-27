@@ -2674,7 +2674,7 @@ LABEL_4:
   {
     while ( 1 )
     {
-      *((uint32_t *)v9 + (v11 >> 5)) |= 1 << v11;
+      *((uint32_t *)v9 + (v11 >> 5)) |= 1 << ((v11) & 31);
       v43 = *(uint32_t *)(v40 + 8 * v43);
       v11 = v43;
       if ( v43 == -1 )
@@ -3755,7 +3755,7 @@ unsigned int sub_159A7D0(uint32_t *a1, uint32_t *a2)
   v4 = 4 * ((int32_t)a1[2] < v2);
   if ( (int32_t)a1[3] < (int32_t)a2[3] )
     v4 = v3;
-  return (0xFAF8FAF0 >> ((4 * (v4 | (*a1 < *a2) | (2 * (a1[1] < a2[1])))) & 0x1C | (*a1 == *a2) | (2 * (a1[1] == a2[1]))))
+  return (0xFAF8FAF0 >> ((((4 * (v4 | (*a1 < *a2) | (2 * (a1[1] < a2[1])))) & 0x1C | (*a1 == *a2) | (2 * (a1[1] == a2[1])))) & 31))
        & 1;
 }
 
@@ -3774,7 +3774,7 @@ unsigned int sub_159A9D0(uint32_t *a1, uint32_t *a2)
   v4 = 4 * ((int32_t)a1[2] < v2);
   if ( (int32_t)a1[3] < (int32_t)a2[3] )
     v4 = v3;
-  return (0xFAF8FAF0 >> ((4 * (v4 | (*a1 < *a2) | (2 * (a1[1] < a2[1])))) & 0x1C | (*a1 == *a2) | (2 * (a1[1] == a2[1]))))
+  return (0xFAF8FAF0 >> ((((4 * (v4 | (*a1 < *a2) | (2 * (a1[1] < a2[1])))) & 0x1C | (*a1 == *a2) | (2 * (a1[1] == a2[1])))) & 31))
        & 1;
 }
 
@@ -3793,7 +3793,7 @@ unsigned int sub_159AA70(uint32_t *a1, uint32_t *a2)
   v4 = 4 * ((int32_t)a1[2] < v2);
   if ( (int32_t)a1[3] < (int32_t)a2[3] )
     v4 = v3;
-  return (0xFAF8FAF0 >> ((4 * (v4 | (*a1 < *a2) | (2 * (a1[1] < a2[1])))) & 0x1C | (*a1 == *a2) | (2 * (a1[1] == a2[1]))))
+  return (0xFAF8FAF0 >> ((((4 * (v4 | (*a1 < *a2) | (2 * (a1[1] < a2[1])))) & 0x1C | (*a1 == *a2) | (2 * (a1[1] == a2[1])))) & 31))
        & 1;
 }
 
@@ -3812,7 +3812,7 @@ unsigned int sub_159AB10(uint32_t *a1, uint32_t *a2)
   v4 = 4 * ((int32_t)a1[2] < v2);
   if ( (int32_t)a1[3] < (int32_t)a2[3] )
     v4 = v3;
-  return (0xFAF8FAF0 >> ((4 * (v4 | (*a1 < *a2) | (2 * (a1[1] < a2[1])))) & 0x1C | (*a1 == *a2) | (2 * (a1[1] == a2[1]))))
+  return (0xFAF8FAF0 >> ((((4 * (v4 | (*a1 < *a2) | (2 * (a1[1] < a2[1])))) & 0x1C | (*a1 == *a2) | (2 * (a1[1] == a2[1])))) & 31))
        & 1;
 }
 
@@ -6247,7 +6247,7 @@ int hkcdBspBooleanImpl::mergeInPlace_hkcdConvexCellsTree3D_aa178e(int a1, int a2
       if ( v16 == 3 )
         v14[6] = v17;
       else
-        v14[6] = ((unsigned int)(v54 == 0 ? -1780281 : -1383197) >> (2 * (v17 | (4 * v16)))) & 3;
+        v14[6] = ((unsigned int)(v54 == 0 ? -1780281 : -1383197) >> (((2 * (v17 | (4 * v16)))) & 31)) & 3;
     }
     else
     {
@@ -6256,19 +6256,19 @@ int hkcdBspBooleanImpl::mergeInPlace_hkcdConvexCellsTree3D_aa178e(int a1, int a2
       v38 = 2 * (v16 | 4);
       if ( v54 != 0 )
       {
-        v43 = 0xFFEAE4E3 >> v38;
+        v43 = 0xFFEAE4E3 >> ((v38) & 31);
         v40 = 2 * (v16 | 8);
         v41 = v43 & 3;
         v42 = 0xFFEAE4E3;
       }
       else
       {
-        v39 = 0xFFE4D5C7 >> v38;
+        v39 = 0xFFE4D5C7 >> ((v38) & 31);
         v40 = 2 * (v16 | 8);
         v41 = v39 & 3;
         v42 = 0xFFE4D5C7;
       }
-      if ( v41 != ((v42 >> v40) & 3) )
+      if ( v41 != ((v42 >> ((v40) & 31)) & 3) )
       {
 LABEL_18:
         v58 = *(uint32_t *)(v57 + 16);
@@ -6608,14 +6608,14 @@ int hkcdBspBooleanImpl::mergeInPlace_hkcdConvexCellsTree2D_b4dfb9(int a1, int a2
     if ( v17 - 1 <= 1 )
     {
       if ( v16 != 3 )
-        v17 = ((unsigned int)(v54 == 0 ? -1780281 : -1383197) >> (2 * (v17 | (4 * v16)))) & 3;
+        v17 = ((unsigned int)(v54 == 0 ? -1780281 : -1383197) >> (((2 * (v17 | (4 * v16)))) & 31)) & 3;
       v14[6] = v17;
     }
     else if ( (unsigned int)(v16 - 1) > 1
            || ((v41 = 2 * (v16 | 4), v54 != 0)
-             ? (v56 = (0xFFEAE4E3 >> v41) & 3, v42 = 2 * (v16 | 8), v43 = 0xFFEAE4E3)
-             : (v56 = (0xFFE4D5C7 >> v41) & 3, v42 = 2 * (v16 | 8), v43 = 0xFFE4D5C7),
-               v56 != ((v43 >> v42) & 3)) )
+             ? (v56 = (0xFFEAE4E3 >> ((v41) & 31)) & 3, v42 = 2 * (v16 | 8), v43 = 0xFFEAE4E3)
+             : (v56 = (0xFFE4D5C7 >> ((v41) & 31)) & 3, v42 = 2 * (v16 | 8), v43 = 0xFFE4D5C7),
+               v56 != ((v43 >> ((v42) & 31)) & 3)) )
     {
       v59 = *(uint32_t *)(v58 + 16);
       v18 = hkcdPlanarGeometry::classify(*(uint32_t *)(v55 + 12), v61, v59);

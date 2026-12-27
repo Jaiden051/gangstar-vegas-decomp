@@ -2325,7 +2325,7 @@ unsigned int glf::debugger::Tweakable::Color::Construct(uint8_t *a1, uint32_t *a
         LOWORD(v7) = *(uint16_t *)(tolower_tab_ + 2 * v7 + 2);
       if ( (uint8_t)(v7 - 48) > 9u )
         break;
-      v5 |= ((char)v7 - 48) << v4;
+      v5 |= ((char)v7 - 48) << ((v4) & 31);
 LABEL_4:
       v4 += 4;
       --v3;
@@ -2335,7 +2335,7 @@ LABEL_4:
     if ( (uint8_t)(v7 - 97) > 5u )
       goto LABEL_4;
     --v3;
-    v8 = ((char)v7 - 87) << v4;
+    v8 = ((char)v7 - 87) << ((v4) & 31);
     v4 += 4;
     v5 |= v8;
   }

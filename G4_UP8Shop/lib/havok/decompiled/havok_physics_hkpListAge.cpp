@@ -151,7 +151,7 @@ hkLifoAllocator::Self * hkpListAgent::processCollision(int a1, int a2, int *a3, 
     v28 = 0;
     do
     {
-      if ( v27 > 0xFF || ((1 << v27) & *(uint32_t *)(v32 + 4 * (v27 >> 5) + 80)) != 0 )
+      if ( v27 > 0xFF || ((1 << ((v27) & 31)) & *(uint32_t *)(v32 + 4 * (v27 >> 5) + 80)) != 0 )
         *(uint32_t *)&v26[4 * v28++] = v27;
       ++v27;
     }

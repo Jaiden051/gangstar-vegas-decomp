@@ -5475,7 +5475,7 @@ int16_t glitch::collada::CSkinnedMesh::releaseProcessBuffer(
     *((uint32_t *)self + 10) = v3;
   }
   if ( (v3 & 4) != 0 )
-    LOWORD(v3) = glitch::collada::ISkinnedMesh::releaseProcessBuffer(self, a2, a3, v5);
+    v3 = glitch::collada::ISkinnedMesh::releaseProcessBuffer(self, a2, a3, v5);
   return v3;
 }
 
@@ -5521,7 +5521,7 @@ int glitch::collada::CMorphingMesh::releaseProcessBuffer(
     *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(*(uint32_t *)(*((uint32_t *)v6 + 1) + 24) + 12 * Technique + 4) + 32) + 40)
   & 0x10001,
     0);
-  result = ~(1 << a3);
+  result = ~(1 << ((a3) & 31));
   *((uint32_t *)self + 8) &= result;
   return result;
 }
@@ -5835,7 +5835,7 @@ int glitch::collada::CMorphingMesh::init(int a1, int a2, uint8_t a3, int *a4)
       }
       if ( a3 != 0 )
       {
-        *(uint32_t *)(a1 + 32) &= ~(1 << v32);
+        *(uint32_t *)(a1 + 32) &= ~(1 << ((v32) & 31));
       }
       else
       {
@@ -5867,7 +5867,7 @@ int glitch::collada::CMorphingMesh::init(int a1, int a2, uint8_t a3, int *a4)
           *(uint8_t *)(v8 + 40) = 1;
         }
         sub_5459C0((volatile int32_t *)v8);
-        *(uint32_t *)(a1 + 32) |= 1 << v32;
+        *(uint32_t *)(a1 + 32) |= 1 << ((v32) & 31);
       }
       ++v32;
       v33 += 12;
@@ -9200,7 +9200,7 @@ int glitch::collada::CMorphingMesh::onPrepareBufferForRendering(
     }
     if ( (v12 & 4) != 0 )
     {
-      *((uint32_t *)a1 + 8) |= 1 << a4;
+      *((uint32_t *)a1 + 8) |= 1 << ((a4) & 31);
 LABEL_25:
       v22 = v12;
       if ( v12 == 5 )
@@ -9214,7 +9214,7 @@ LABEL_16:
     return v19;
   }
   LOWORD(v4) = 1;
-  if ( ((1 << a4) & *((uint32_t *)a1 + 8)) == 0 )
+  if ( ((1 << ((a4) & 31)) & *((uint32_t *)a1 + 8)) == 0 )
   {
     v14 = (int *)(*((uint32_t *)a1 + 10) + 12 * a4);
     v10 = *v14;
@@ -9262,7 +9262,7 @@ LABEL_16:
     if ( result == 5 )
       v5 = a4 | 0x80000000;
     glitch::collada::CMorphingMesh::morph(a1, v5);
-    *((uint32_t *)a1 + 20) &= ~(v4 << v5);
+    *((uint32_t *)a1 + 20) &= ~(v4 << ((v5) & 31));
     return v17;
   }
   return result;
@@ -9553,13 +9553,13 @@ int glitch::collada::CSkinnedMesh::updateTechnique(glitch::collada::CSkinnedMesh
     v6 = v15 & 0x1F;
     if ( v5 != 0 )
     {
-      v7 = 1 << v6;
-      *((uint32_t *)v2 + 8) |= 1 << v6;
+      v7 = 1 << ((v6) & 31);
+      *((uint32_t *)v2 + 8) |= 1 << ((v6) & 31);
     }
     else
     {
-      v7 = 1 << v6;
-      *((uint32_t *)v2 + 8) &= ~(1 << v6);
+      v7 = 1 << ((v6) & 31);
+      *((uint32_t *)v2 + 8) &= ~(1 << ((v6) & 31));
     }
     if ( v16[0] != nullptr )
     {
@@ -15142,8 +15142,8 @@ int glitch::collada::ps::CParticleSystemStripBaker::bakeContinuous(
         v36 = 0.5 * v60[23];
         if ( v71 > 5 )
           goto LABEL_25;
-        v37 = 1 << v71;
-        if ( ((1 << v71) & 0x15) != 0 )
+        v37 = 1 << ((v71) & 31);
+        if ( ((1 << ((v71) & 31)) & 0x15) != 0 )
           goto LABEL_25;
         if ( (v37 & 0xA) != 0 )
         {

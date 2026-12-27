@@ -143,7 +143,7 @@ char sub_C419C0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Sel
     v6 = (g4_cxa_guard_t *)(*(uint32_t *)(**(uint32_t **)(v4 + 780) - 12) + *(uint32_t *)(v4 + 780));
     if ( G4_VCALL<uint8_t>(v6, 220) == 0 )
     {
-      LOBYTE(v3) = G4_VCALL<int>(v4, 432);
+      v3 = G4_VCALL<int>(v4, 432);
       if ( (uint8_t)v3 == 0 )
         return v3;
     }
@@ -161,23 +161,23 @@ char sub_C419C0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Sel
       return v3;
     if ( (*(uint8_t (**)(uint32_t))(**(uint32_t **)(v4 + 1836) + 44))(*(uint32_t *)(v4 + 1836)) == 0 )
     {
-      LOBYTE(v3) = sub_97EB90(v4);
+      v3 = sub_97EB90(v4);
       if ( (uint8_t)v3 == 0 )
         return v3;
     }
-    LOBYTE(v3) = sub_9873F0(v4, 13);
+    v3 = sub_9873F0(v4, 13);
     if ( (uint8_t)v3 != 0 )
       return v3;
-    LOBYTE(v3) = sub_9873F0(v4, 12);
+    v3 = sub_9873F0(v4, 12);
     if ( (uint8_t)v3 != 0 )
       return v3;
-    LOBYTE(v3) = sub_9873F0(v4, 10);
+    v3 = sub_9873F0(v4, 10);
     if ( (uint8_t)v3 != 0 )
       return v3;
-    LOBYTE(v3) = sub_9873F0(v4, 11);
+    v3 = sub_9873F0(v4, 11);
     if ( (uint8_t)v3 != 0 )
       return v3;
-    LOBYTE(v3) = sub_9873F0(v4, 12);
+    v3 = sub_9873F0(v4, 12);
     if ( (uint8_t)v3 != 0 )
       return v3;
   }

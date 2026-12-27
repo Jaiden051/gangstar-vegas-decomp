@@ -1068,7 +1068,7 @@ int * Curl_hash_alloc(int a1, int a2, int a3, int a4)
   v4 = (int *)((int (*)(int))Curl_cmalloc)(24);
   if ( v4 != nullptr )
   {
-    LOBYTE(v5) = Curl_hash_init(v4, a1, a2, a3, a4);
+    v5 = Curl_hash_init(v4, a1, a2, a3, a4);
     if ( v5 != 0 )
     {
       v7 = v4;
@@ -1363,7 +1363,7 @@ int * Curl_global_host_cache_init()
   result = (int *)(uintptr_t)(((int *)(&dword_21425A0)));
   if ( dword_214259C == 0 )
   {
-    LOBYTE(v1) = Curl_hash_init(((int *)(&dword_21425A0)), 7, (int)(uintptr_t)(Curl_hash_str), (int)(uintptr_t)(Curl_str_key_compare), (int)(uintptr_t)(sub_1A4AF00));
+    v1 = Curl_hash_init(((int *)(&dword_21425A0)), 7, (int)(uintptr_t)(Curl_hash_str), (int)(uintptr_t)(Curl_str_key_compare), (int)(uintptr_t)(sub_1A4AF00));
     v2 = v1;
     result = nullptr;
     if ( v2 == 0 )
@@ -2627,7 +2627,7 @@ int curl_share_setopt(uint32_t *a1, int a2, int a3)
     switch ( a2 )
     {
       case 1:
-        *a1 |= 1 << a3;
+        *a1 |= 1 << ((a3) & 31);
         if ( a3 == 2 )
         {
           result = 0;
@@ -2766,7 +2766,7 @@ char Curl_share_lock(int a1, int a2, int a3)
   if ( v4 != nullptr )
   {
     result = 0;
-    if ( ((1 << a2) & *v4) != 0 )
+    if ( ((1 << ((a2) & 31)) & *v4) != 0 )
     {
       v5 = (void (*)(int, int, int, uint32_t))v4[2];
       if ( v5 != nullptr )
@@ -2794,7 +2794,7 @@ char Curl_share_unlock(int a1, int a2)
   if ( v3 != nullptr )
   {
     result = 0;
-    if ( ((1 << a2) & *v3) != 0 )
+    if ( ((1 << ((a2) & 31)) & *v3) != 0 )
     {
       v4 = (void (*)(int, int, uint32_t))v3[3];
       if ( v4 != nullptr )
@@ -4386,7 +4386,7 @@ int Curl_single_getsock(int *a1, uint32_t *a2, int a3)
         v8 = v6 & 1;
       }
       a2[v8] = v7;
-      v9 = 1 << (v8 + 16);
+      v9 = 1 << (((v8 + 16)) & 31);
       return v9 | result;
     }
   }
@@ -4445,7 +4445,7 @@ int Curl_pretransfer(int a1)
 
   if ( *(uint32_t *)(a1 + 916) != 0 )
   {
-    LOBYTE(v1) = Curl_ssl_initsessions((uint32_t *)a1, *(uint32_t *)(a1 + 584));
+    v1 = Curl_ssl_initsessions((uint32_t *)a1, *(uint32_t *)(a1 + 584));
     v2 = v1;
     if ( v1 == 0 )
     {

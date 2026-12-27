@@ -562,7 +562,7 @@ uint32_t * g4r_d5d5a0(uint32_t * g4p_a1, void * g4p_a2, int32_t * * g4p_a3)
           if ( v19 == 0 )
             break;
           v20 = *(_DWORD *)(v19 + 8);
-          if ( v20 == 0 || ((1 << *(_WORD *)v32) & *(_DWORD *)(v20 + 4 * ((int)*(unsigned __int16 *)v32 >> 5))) != 0 )
+          if ( v20 == 0 || ((1 << ((*(_WORD *)v32) & 31)) & *(_DWORD *)(v20 + 4 * ((int)*(unsigned __int16 *)v32 >> 5))) != 0 )
             break;
         }
         v32 = (int *)((char *)v32 + 2);
@@ -5136,7 +5136,7 @@ LABEL_87:
         v26 = (float)((float)0 * 65536.0) + (float)(unsigned __int8)v193;
         v27 = (float)((float)0 * 65536.0) + (float)LOBYTE(v194);
         v28 = (float)((float)0 * 65536.0) + (float)LOBYTE(v195);
-        v29 = 1 << v6;
+        v29 = 1 << ((v6) & 31);
         v30 = *(float *)v5;
         v31 = (float)v29;
         v32 = *((float *)v5 + 7);

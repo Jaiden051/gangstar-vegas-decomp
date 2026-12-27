@@ -9072,7 +9072,7 @@ unsigned int sub_62E5F0(int a1)
     v21 = nullptr;
     v6 = *(uint16_t *)(v5 + 40);
     if ( v6 == -1 )
-      LOBYTE(v6) = glitch::video::CMaterialRendererManager::createMaterialRenderer(v5, (int)(uintptr_t)(v1), 0, nullptr);
+      v6 = glitch::video::CMaterialRendererManager::createMaterialRenderer(v5, (int)(uintptr_t)(v1), 0, nullptr);
     glitch::video::CMaterialRendererManager::getMaterialInstance((glitch::video::CMaterial::Self **)v22, (int)(uintptr_t)(v5), v6, 1);
     glitch::video::IVideoDriver::setMaterial(v1, (int)(uintptr_t)(v22), (int)(uintptr_t)(&v21));
     v7 = v22[0];
@@ -17459,7 +17459,7 @@ char sub_63D940(uint32_t *a1)
   v2 = nullptr;
   if ( byte_20D2464 == 0 )
     v2 = (uint32_t *)(&unk_20D2460);
-  LOBYTE(v3) = sub_557AC0(1);
+  v3 = sub_557AC0(1);
   if ( (uint8_t)v3 != 0 )
   {
     v3 = v2[42];
@@ -21804,7 +21804,7 @@ char sub_64FD00(int a1, long double a2, int a3, int a4, int a5)
       v24 = nullptr;
       if ( byte_20D2464 == 0 )
         v24 = (uint32_t *)(&unk_20D2460);
-      LOBYTE(v5) = sub_557AC0(1);
+      v5 = sub_557AC0(1);
       if ( (uint8_t)v5 != 0 )
       {
         v5 = v24[42];
@@ -21824,7 +21824,7 @@ char sub_64FD00(int a1, long double a2, int a3, int a4, int a5)
           v27 = 0;
           if ( v26 )
             v27 = v25[42];
-          LOBYTE(v5) = sub_51D2D0(v27, (int)(uintptr_t)(v29));
+          v5 = sub_51D2D0(v27, (int)(uintptr_t)(v29));
           *(uint32_t *)(a3 + 24) = -1;
         }
       }
@@ -21841,7 +21841,7 @@ char sub_64FD00(int a1, long double a2, int a3, int a4, int a5)
         v11 = (int)(uintptr_t)(sub_655F30(v10));
         *(uint8_t *)(a3 + 20) = g4_std::string::compare(v11 + 124, (char *)&unk_1B15112) != 0;
         v13 = (int)(uintptr_t)(sub_655F30(v12));
-        LOBYTE(v5) = sub_64F8F0(v14, a2, v13);
+        v5 = sub_64F8F0(v14, a2, v13);
       }
     }
     goto LABEL_9;

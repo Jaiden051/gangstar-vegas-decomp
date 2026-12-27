@@ -7319,7 +7319,7 @@ LABEL_33:
     || ((unsigned int)(v37 = *(uint8_t *)(v91 + 8)) > 0x1B && *(uint8_t *)(v91 + 8) <= 0x2Fu || v37 == 27)
     && v104 == 19
     || (v38 = *(uint8_t *)(v91 + 9),
-        ((1 << v104) & glitch::video::detail::SShaderParameterTypeInspection::Convertions[v38]) != 0)
+        ((1 << ((v104) & 31)) & glitch::video::detail::SShaderParameterTypeInspection::Convertions[v38]) != 0)
     || v104 == 7 && (v38 == 7 || v38 == 6) )
   {
     v43 = *((uint16_t *)a2 + 6);
@@ -15397,7 +15397,7 @@ void * glitch::video::CVertexStreams::Construct(int a1, int a2, int a3, uint8_t 
   {
     do
     {
-      for ( i = v10; (a3 & (1 << i)) == 0; LOWORD(v10) = i )
+      for ( i = v10; (a3 & (1 << ((i) & 31))) == 0; LOWORD(v10) = i )
         ++i;
       if ( a6 != nullptr )
       {
@@ -15510,7 +15510,7 @@ glitch::video::CVertexStreams::Self ** glitch::video::CVertexStreams::allocate(g
     v4 = v10;
     do
     {
-      v5 = 2 << v3++;
+      v5 = 2 << ((v3++) & 31);
       v4 |= v5;
     }
     while ( a2 > (uint8_t)v3 );
@@ -15599,7 +15599,7 @@ int glitch::video::CVertexStreams::getActiveAttributeMask(glitch::video::CVertex
     do
     {
       if ( *(uint32_t *)v1 != 0 )
-        result |= 1 << *((uint16_t *)v1 + 4);
+        result |= 1 << ((*((uint16_t *)v1 + 4)) & 31);
       v1 = (glitch::video::CVertexStreams::Self *)((char *)v1 + 16);
     }
     while ( v2 != v1 );
@@ -15809,7 +15809,7 @@ int glitch::video::CVertexStreams::isHomogeneous(glitch::video::CVertexStreams::
     v7 = 0;
     while ( 1 )
     {
-      while ( (v3 & (1 << v5)) == 0 )
+      while ( (v3 & (1 << ((v5) & 31))) == 0 )
       {
         ++v5;
         if ( v3 == 0 )
@@ -15826,7 +15826,7 @@ int glitch::video::CVertexStreams::isHomogeneous(glitch::video::CVertexStreams::
         v7 = *Stream;
       }
       v4 = (char *)(Stream + 4);
-      v3 &= ~(1 << v5++);
+      v3 &= ~(1 << ((v5++) & 31));
       if ( v3 == 0 )
         return 1;
     }
@@ -15953,7 +15953,7 @@ int glitch::video::CVertexStreams::setupStreams(glitch::video::CVertexStreams::S
   {
     do
     {
-      if ( ((1 << *((uint16_t *)v5 + 4)) & v11) != 0 )
+      if ( ((1 << ((*((uint16_t *)v5 + 4)) & 31)) & v11) != 0 )
       {
         v6 = *a2;
         if ( *a2 != nullptr )
@@ -16076,7 +16076,7 @@ LABEL_12:
     v13 = (glitch::video::CVertexStreams::Self *)((char *)a1 + 20);
     do
     {
-      if ( (a3 & (1 << *((uint16_t *)v13 + 4))) != 0 )
+      if ( (a3 & (1 << ((*((uint16_t *)v13 + 4)) & 31))) != 0 )
         *((uint16_t *)v13 + 7) = v18;
       v13 = (glitch::video::CVertexStreams::Self *)((char *)v13 + 16);
     }

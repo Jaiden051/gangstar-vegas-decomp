@@ -185,7 +185,7 @@ LABEL_5:
       while ( 1 )
       {
         v7 = (glf::App::Self *)(uint16_t)v4;
-        if ( ((1 << v4) & *((uint32_t *)self + 252)) == 0 )
+        if ( ((1 << ((v4) & 31)) & *((uint32_t *)self + 252)) == 0 )
           break;
         ++v4;
         glEnableVertexAttribArray(v7);
@@ -1558,10 +1558,10 @@ LABEL_56:
           v36 = 1;
           do
           {
-            while ( (v34 & (v36 << v35)) == 0 )
+            while ( (v34 & (v36 << ((v35) & 31))) == 0 )
               ++v35;
             v74 = v36;
-            v75 = v36 << v35;
+            v75 = v36 << ((v35) & 31);
             v72 = v35;
             glDisableVertexAttribArray(v35);
             v35 = v72 + 1;
@@ -2758,8 +2758,8 @@ int glitch::video::ITexture::getSlicePitch(glitch::video::ITexture::Self *self, 
 
   v2 = G4_VCALL<int>(self, 36, a2);
   v3 = 1;
-  if ( *((int *)self + 6) >> a2 > 0 )
-    v3 = *((int *)self + 6) >> a2;
+  if ( *((int *)self + 6) >> ((a2) & 31) > 0 )
+    v3 = *((int *)self + 6) >> ((a2) & 31);
   return v2 * v3;
 }
 
@@ -6426,7 +6426,7 @@ int glitch::video::CMaterial::updateHashCode(glitch::video::CMaterial::Self *sel
   }
   if ( v5 > 0x23 )
     sub_1900210("bitset::reset");
-  result = ~(1 << v5);
+  result = ~(1 << ((v5) & 31));
   *((uint32_t *)self + (v5 >> 5) + 5) &= result;
   return result;
 }
@@ -9617,7 +9617,7 @@ int glitch::video::SRenderPass::deserializeAttributes(int a1, int a2)
   v10 = v55;
   LOBYTE(v10) = 0;
   v56 = v77 | (16 * v9) | v10;
-  LOBYTE(v7) = G4_VCALL<int>(a2, 228, "RedMask");
+  v7 = (__typeof__(v7))(uintptr_t)(G4_VCALL<int>(a2, 228, "RedMask"));
   LOBYTE(v77) = G4_VCALL<int>(a2, 228, "GreenMask");
   v89 = G4_VCALL<int>(a2, 228, "BlueMask");
   v88 = G4_VCALL<int>(a2, 228, "AlphaMask");
@@ -11080,13 +11080,13 @@ unsigned int glitch::video::CTextureManager::getMinimumMipmapForFormat(uint32_t 
     v10 = v22 - a2;
     v9 = v22 - a2;
   }
-  v11 = v19 >> v9;
-  if ( v19 >> v9 <= 0 )
+  v11 = v19 >> ((v9) & 31);
+  if ( v19 >> ((v9) & 31) <= 0 )
     v11 = 1;
-  v12 = v20 >> v9;
-  if ( v20 >> v9 <= 0 )
+  v12 = v20 >> ((v9) & 31);
+  if ( v20 >> ((v9) & 31) <= 0 )
     v12 = 1;
-  v13 = v18 >> v9;
+  v13 = v18 >> ((v9) & 31);
   if ( v13 <= 0 )
     v13 = 1;
   v23 = v13;
@@ -11098,14 +11098,14 @@ unsigned int glitch::video::CTextureManager::getMinimumMipmapForFormat(uint32_t 
   {
     do
     {
-      v12 = v20 >> --v14;
-      if ( v20 >> v14 <= 0 )
+      v12 = v20 >> ((--v14) & 31);
+      if ( v20 >> ((v14) & 31) <= 0 )
         v12 = 1;
-      v11 = v19 >> v14;
-      if ( v19 >> v14 <= 0 )
+      v11 = v19 >> ((v14) & 31);
+      if ( v19 >> ((v14) & 31) <= 0 )
         v11 = 1;
-      v15 = v18 >> v14;
-      if ( v18 >> v14 <= 0 )
+      v15 = v18 >> ((v14) & 31);
+      if ( v18 >> ((v14) & 31) <= 0 )
         v15 = 1;
     }
     while ( v17 > v12 );
@@ -11248,9 +11248,9 @@ unsigned int glitch::video::CVirtualTexture::getByteOffset(glitch::video::CVirtu
   int v7;
   int v8;
 
-  v8 = *((int *)self + 9) >> a2;
-  v2 = *((int *)self + 10) >> a2;
-  v3 = *((int *)self + 11) >> a2;
+  v8 = *((int *)self + 9) >> ((a2) & 31);
+  v2 = *((int *)self + 10) >> ((a2) & 31);
+  v3 = *((int *)self + 11) >> ((a2) & 31);
   v7 = v3 * G4_VCALL<int>(self, 44, a2);
   v4 = v7 + v2 * G4_VCALL<int>(self, 36, a2);
   v5 = &glitch::video::pixel_format::detail::PFDTable[40 * ((*(uint32_t *)(*((uint32_t *)self + 4) + 36) >> 6) & 0x3F)];
@@ -11478,8 +11478,8 @@ unsigned int glitch::video::ITexture::getPitch(glitch::video::ITexture::Self *se
   if ( ((*(uint32_t *)(*((uint32_t *)self + 4) + 36) >> 3) & 7) == 1 )
     return (*(int (**)(glitch::video::ITexture::Self *))(*(uint32_t *)self + 32))(self);
   v2 = 1;
-  if ( *((int *)self + 5) >> a2 > 0 )
-    v2 = *((int *)self + 5) >> a2;
+  if ( *((int *)self + 5) >> ((a2) & 31) > 0 )
+    v2 = *((int *)self + 5) >> ((a2) & 31);
   return glitch::video::pixel_format::computePitch((*(uint32_t *)(*((uint32_t *)self + 4) + 36) >> 6) & 0x3F, v2);
 }
 
@@ -11525,12 +11525,12 @@ unsigned int glitch::video::pixel_format::computeMipmapSizeInBytes(int a1, unsig
   v5 = a2;
   if ( a5 == 0 )
   {
-    v5 = a2 >> a4;
-    if ( a2 >> a4 == 0 )
+    v5 = a2 >> ((a4) & 31);
+    if ( a2 >> ((a4) & 31) == 0 )
       v5 = 1;
   }
-  v6 = a3 >> a4;
-  if ( a3 >> a4 == 0 )
+  v6 = a3 >> ((a4) & 31);
+  if ( a3 >> ((a4) & 31) == 0 )
     v6 = 1;
   return glitch::video::pixel_format::computeSizeInBytes(a1, v5, v6);
 }
@@ -11548,15 +11548,15 @@ unsigned int glitch::video::pixel_format::computeMipmapSizeInBytes(int a1, unsig
   v6 = a2;
   if ( a6 == 0 )
   {
-    v6 = a2 >> a5;
-    if ( a2 >> a5 == 0 )
+    v6 = a2 >> ((a5) & 31);
+    if ( a2 >> ((a5) & 31) == 0 )
       v6 = 1;
   }
-  v7 = a3 >> a5;
-  if ( a3 >> a5 == 0 )
+  v7 = a3 >> ((a5) & 31);
+  if ( a3 >> ((a5) & 31) == 0 )
     v7 = 1;
-  v8 = a4 >> a5;
-  if ( a4 >> a5 == 0 )
+  v8 = a4 >> ((a5) & 31);
+  if ( a4 >> ((a5) & 31) == 0 )
     v8 = 1;
   return glitch::video::pixel_format::computeSizeInBytes(a1, v6, v7, v8);
 }
@@ -12841,7 +12841,7 @@ int glitch::video::pixel_format::twiddleUV(glitch::video::pixel_format::Self *se
     while ( (unsigned int)(uintptr_t)(v4) > v8 );
     v11 = 2 * v6;
   }
-  return v9 | (v13 >> v6 << v11);
+  return v9 | (v13 >> ((v6) & 31) << ((v11) & 31));
 }
 
 // ----------------------------------------------------------------------------
@@ -13773,15 +13773,15 @@ uint32_t * glitch::video::ITexture::setWrap(glitch::video::ITexture::Self *a1, c
   const char *v5;
 
   v3 = *((uint32_t *)a1 + 4);
-  result = (uint32_t *)((*(uint32_t *)(v3 + 36) >> (3 * a2 + 20)) & 7);
+  result = (uint32_t *)((*(uint32_t *)(v3 + 36) >> (((3 * a2 + 20)) & 31)) & 7);
   if ( (uint32_t *)a3 != result )
   {
     if ( a3 != 0 && a3 != 4 )
     {
 LABEL_3:
-      *(uint32_t *)(v3 + 36) = ((a3 & 7) << (3 * a2 + 20)) | *(uint32_t *)(v3 + 36) & ~(7 << (3 * a2 + 20));
-      result = (uint32_t *)(128 << a2);
-      *(uint16_t *)(*((uint32_t *)a1 + 4) + 42) |= 128 << a2;
+      *(uint32_t *)(v3 + 36) = ((a3 & 7) << (((3 * a2 + 20)) & 31)) | *(uint32_t *)(v3 + 36) & ~(7 << (((3 * a2 + 20)) & 31));
+      result = (uint32_t *)(128 << ((a2) & 31));
+      *(uint16_t *)(*((uint32_t *)a1 + 4) + 42) |= 128 << ((a2) & 31);
       return result;
     }
     if ( glitch::video::ITexture::isPowerOfTwo(a1) )
@@ -14628,7 +14628,7 @@ glitch::video::CImage::Self * glitch::video::CImage::getDimension(glitch::video:
   *((uint32_t *)self + 1) = v5;
   if ( v4 > 0 )
   {
-    v6 = (unsigned int)v4 >> a3;
+    v6 = (unsigned int)v4 >> ((a3) & 31);
     v7 = 1;
     if ( v6 != 0 )
       v7 = v6;
@@ -14637,7 +14637,7 @@ glitch::video::CImage::Self * glitch::video::CImage::getDimension(glitch::video:
   v8 = *((uint32_t *)self + 1);
   if ( v8 > 0 )
   {
-    v9 = (unsigned int)v8 >> a3;
+    v9 = (unsigned int)v8 >> ((a3) & 31);
     v10 = 1;
     if ( v9 != 0 )
       v10 = v9;
@@ -16171,11 +16171,11 @@ static int g4_IImageLoader_loadData(void *reader_p, const uint32_t *desc, void *
       ok = 0;
       break;
     }
-    int mw = texW >> mip;
+    int mw = texW >> ((mip) & 31);
     if ( mw <= 0 ) mw = 1;
-    int mh = texH >> mip;
+    int mh = texH >> ((mip) & 31);
     if ( mh <= 0 ) mh = 1;
-    uint32_t md = texD >> mip;
+    uint32_t md = texD >> ((mip) & 31);
     if ( md == 0 ) md = 1;
     uint32_t totalRows = md * (uint32_t)mh;
     void *dstBuf = (void *)(uintptr_t)G4_VCALL<int>(&policy[2], 8, face, (uint32_t)mip);

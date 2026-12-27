@@ -2197,12 +2197,12 @@ char sub_8DD840(int a1, int a2)
   if ( v2 != 0 )
   {
     v3 = G4_VCALL<int>(a1, 428);
-    LOBYTE(v2) = sub_5B1A50(v3);
+    v2 = sub_5B1A50(v3);
     if ( (uint8_t)v2 == 0 )
     {
       v4 = *(uint32_t *)(a1 + 1132);
       v5 = G4_VCALL<int>(a1, 428);
-      LOBYTE(v2) = sub_5B2B10(v5, v4);
+      v2 = sub_5B2B10(v5, v4);
     }
   }
   *(uint8_t *)(a1 + 2532) = 0;
@@ -5105,11 +5105,11 @@ char sub_8E1C90(int a1)
   int v4;
 
   sub_965600(a1);
-  LOBYTE(v1) = G4_VCALL<int>(a1, 568);
+  v1 = G4_VCALL<int>(a1, 568);
   if ( (uint8_t)v1 != 0 )
   {
     v2 = G4_VCALL<int>(a1, 428);
-    LOBYTE(v1) = sub_5B1B10(v2);
+    v1 = sub_5B1B10(v2);
     if ( (uint8_t)v1 == 0 )
     {
       v1 = sub_5B1900(v2);
@@ -5125,10 +5125,10 @@ char sub_8E1C90(int a1)
             v4 = *(uint32_t *)(v3 + 16) + 12 * v1;
             if ( *(uint8_t *)(v4 + 8) != 0 || (LOBYTE(v1) = sub_BDEF50(v4, 0), (uint8_t)v1 != 0) )
             {
-              LOBYTE(v1) = sub_9878E0(a1);
+              v1 = sub_9878E0(a1);
               if ( (uint8_t)v1 != 0 )
               {
-                LOBYTE(v1) = G4_VCALL<int>(a1, 724);
+                v1 = G4_VCALL<int>(a1, 724);
                 if ( (uint8_t)v1 == 0 && *(uint8_t *)(a1 + 654) != 0 )
                   LOBYTE(v1) = (uint8_t)(uintptr_t)(sub_9C8050(*(uint32_t *)(dword_20DDDC0 + 868), 1, 0, 0));
               }
@@ -17100,9 +17100,9 @@ LABEL_3:
     }
     goto LABEL_27;
   }
-  if ( ((1 << v4) & 0x1DE) == 0 )
+  if ( ((1 << ((v4) & 31)) & 0x1DE) == 0 )
   {
-    if ( ((1 << v4) & 1) != 0 )
+    if ( ((1 << ((v4) & 31)) & 1) != 0 )
     {
       v12 = sub_9873F0(a2, 13);
       v6 = v12 == 0 ? 80 : 40;
@@ -17837,7 +17837,7 @@ bool sub_8F7600(uint32_t *a1, int a2)
   {
     v3 = a1[37];
     if ( a2 < (unsigned int)(a1[40] - a1[38] + 8 * (a1[39] - v3)) )
-      return ((1 << a2) & *(uint32_t *)(v3 + 4 * ((unsigned int)a2 >> 5))) != 0;
+      return ((1 << ((a2) & 31)) & *(uint32_t *)(v3 + 4 * ((unsigned int)a2 >> 5))) != 0;
   }
   return result;
 }
@@ -17854,7 +17854,7 @@ void sub_8F7660(uint32_t *a1, int a2)
   {
     v2 = a1[37];
     if ( a2 < (unsigned int)(a1[40] - a1[38] + 8 * (a1[39] - v2)) )
-      *(uint32_t *)(v2 + 4 * ((unsigned int)a2 >> 5)) |= 1 << a2;
+      *(uint32_t *)(v2 + 4 * ((unsigned int)a2 >> 5)) |= 1 << ((a2) & 31);
   }
 }
 
@@ -18273,8 +18273,8 @@ int sub_8F7860(int a1, int a2, char a3)
                 v40 = v52;
                 do
                 {
-                  v41 = 1 << v38;
-                  if ( ((1 << v39) & *v54) != 0 )
+                  v41 = 1 << ((v38) & 31);
+                  if ( ((1 << ((v39) & 31)) & *v54) != 0 )
                     *(uint32_t *)v40 |= v41;
                   else
                     *(uint32_t *)v40 &= ~v41;
@@ -18327,8 +18327,8 @@ int sub_8F7860(int a1, int a2, char a3)
                 v47 = v58;
                 do
                 {
-                  v66 = 1 << v46;
-                  if ( ((1 << v45) & *v53) != 0 )
+                  v66 = 1 << ((v46) & 31);
+                  if ( ((1 << ((v45) & 31)) & *v53) != 0 )
                     *(uint32_t *)v47 |= v66;
                   else
                     *(uint32_t *)v47 &= ~v66;
@@ -18424,7 +18424,7 @@ int sub_8F7860(int a1, int a2, char a3)
           {
             if ( v65 == v22 )
               return result;
-            *(uint32_t *)result &= ~(1 << v22);
+            *(uint32_t *)result &= ~(1 << ((v22) & 31));
             if ( v22 == 31 )
               break;
 LABEL_23:
@@ -18440,7 +18440,7 @@ LABEL_26:
           v23 = v3[38];
         }
 LABEL_22:
-        *(uint32_t *)result &= ~(1 << v22);
+        *(uint32_t *)result &= ~(1 << ((v22) & 31));
         if ( v22 == 31 )
           goto LABEL_26;
         goto LABEL_23;
@@ -25174,7 +25174,7 @@ char sub_9062B0(int *a1, int a2)
   _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
 
   v2 = sub_59D770();
-  LOBYTE(v3) = sub_5B7590((int)(uintptr_t)(v2), a2);
+  v3 = sub_5B7590((int)(uintptr_t)(v2), a2);
   if ( (uint8_t)v3 != 0 )
   {
     if ( G4_VCALL<int>(a1, 428) == 0
@@ -25189,7 +25189,7 @@ char sub_9062B0(int *a1, int a2)
         v8 = 0;
         v6 = (*(int (**)(int *))(v5 + 428))(a1);
         v9 = 0;
-        LOBYTE(v3) = sub_5B2D30(v6, &v9, (float *)&v8);
+        v3 = sub_5B2D30(v6, &v9, (float *)&v8);
       }
     }
   }
@@ -25359,14 +25359,14 @@ char sub_906590(int a1, char a2)
         goto LABEL_8;
       v5 = *(uint32_t *)(v2 + 492);
       v6 = sub_59D770();
-      LOBYTE(v2) = sub_5B7660((int)(uintptr_t)(v6), v5);
+      v2 = sub_5B7660((int)(uintptr_t)(v6), v5);
       if ( (uint8_t)v2 != 0 )
         break;
       if ( a2 == 0 )
         goto LABEL_8;
       v10 = *(uint32_t *)(*v4 + 492);
       v11 = sub_59D770();
-      LOBYTE(v2) = sub_5B76A0((int)(uintptr_t)(v11), v10);
+      v2 = sub_5B76A0((int)(uintptr_t)(v11), v10);
       if ( (uint8_t)v2 != 0 )
         break;
       if ( ++v3 == v13 )
@@ -25386,7 +25386,7 @@ LABEL_9:
     if ( v2 != 0 )
     {
       *(uint8_t *)(v2 + 64) = 0;
-      LOBYTE(v2) = G4_VCALL<int>(v2, 28);
+      v2 = G4_VCALL<int>(v2, 28);
       *(uint8_t *)(v9 + 62) = 0;
     }
 LABEL_8:
@@ -25540,7 +25540,7 @@ LABEL_8:
         v5 = *(uint32_t *)(v6 + 4 * v8);
         if ( v5 != 0 )
         {
-          LOBYTE(v5) = sub_5B1A70(*(uint32_t *)(v6 + 4 * v8));
+          v5 = sub_5B1A70(*(uint32_t *)(v6 + 4 * v8));
           if ( (uint8_t)v5 == 0 )
           {
             v5 = sub_8ECC60(v4, 1, v11, v12);
@@ -25554,7 +25554,7 @@ LABEL_8:
                 {
                   v5 = *(uint32_t *)(v5 + 492);
                   if ( v5 != -1 )
-                    LOBYTE(v5) = G4_VCALL<int>(a1, 424, v5);
+                    v5 = G4_VCALL<int>(a1, 424, v5);
                 }
               }
             }
@@ -25608,9 +25608,9 @@ char sub_906A30(uint32_t *a1, int a2)
         if ( byte_20D5144 == 0 )
           v7 = (int *)(&dword_20D5140);
         if ( sub_78D190((int)(uintptr_t)(v7), (int)(uintptr_t)(a1), v6) )
-          LOBYTE(v3) = G4_VCALL<int>(a1, 424, *(uint32_t *)(v6 + 492));
+          v3 = G4_VCALL<int>(a1, 424, *(uint32_t *)(v6 + 492));
         else
-          LOBYTE(v3) = sub_906870(a1, *(uint32_t *)(v6 + 492));
+          v3 = sub_906870(a1, *(uint32_t *)(v6 + 492));
       }
     }
   }
@@ -25857,7 +25857,7 @@ LABEL_11:
             v8 != nullptr) )
       {
         sub_BDF7A0(v12, 1);
-        LOBYTE(v7) = sub_732BC0((int)(uintptr_t)(v8), 90, v12[0], v12[1]);
+        v7 = (__typeof__(v7))(uintptr_t)(sub_732BC0((int)(uintptr_t)(v8), 90, v12[0], v12[1]));
       }
     }
   }
@@ -25882,7 +25882,7 @@ LABEL_11:
           }
           v10 = (signed int)(uintptr_t)(v4[1]);
           v6 = sub_59D770();
-          LOBYTE(v7) = sub_5B76E0((int)(uintptr_t)(v6), v10, 0);
+          v7 = (__typeof__(v7))(uintptr_t)(sub_5B76E0((int)(uintptr_t)(v6), v10, 0));
           if ( (uint8_t)(uintptr_t)(v7) != 0 && *((uint8_t *)v4 + 188) == 0 )
             break;
         }
@@ -27744,9 +27744,9 @@ char sub_90A0F0(uint32_t *a1)
         if ( byte_20D5144 == 0 )
           v7 = (int *)(&dword_20D5140);
         if ( sub_78D190((int)(uintptr_t)(v7), (int)(uintptr_t)(a1), v6) )
-          LOBYTE(v3) = G4_VCALL<int>(a1, 424, *(uint32_t *)(v6 + 492));
+          v3 = G4_VCALL<int>(a1, 424, *(uint32_t *)(v6 + 492));
         else
-          LOBYTE(v3) = sub_906870(a1, *(uint32_t *)(v6 + 492));
+          v3 = sub_906870(a1, *(uint32_t *)(v6 + 492));
       }
     }
   }
@@ -27799,9 +27799,9 @@ char sub_90A270(uint32_t *a1)
         if ( byte_20D5144 == 0 )
           v7 = (int *)(&dword_20D5140);
         if ( sub_78D190((int)(uintptr_t)(v7), (int)(uintptr_t)(a1), v6) )
-          LOBYTE(v3) = G4_VCALL<int>(a1, 424, *(uint32_t *)(v6 + 492));
+          v3 = G4_VCALL<int>(a1, 424, *(uint32_t *)(v6 + 492));
         else
-          LOBYTE(v3) = sub_906870(a1, *(uint32_t *)(v6 + 492));
+          v3 = sub_906870(a1, *(uint32_t *)(v6 + 492));
       }
     }
   }
@@ -28816,7 +28816,7 @@ char sub_90C1F0(int *a1, int a2)
       (*(void (**)(float *, int *))(*a1 + 52))(&v23, a1);
       {
         void *v_cam = sub_5F2A60();
-        LOBYTE(v4) = sub_974130((int)(uintptr_t)&v20, (int)(uintptr_t)v_cam);
+        v4 = sub_974130((int)(uintptr_t)&v20, (int)(uintptr_t)v_cam);
       }
       v5 = (float)((float)(*((float *)a1 + 121)
                          - (float)((float)((float)(v22 - v25) * (float)(v22 - v25))
@@ -28849,7 +28849,7 @@ char sub_90C1F0(int *a1, int a2)
         {
           if ( v6 > v7 )
           {
-            LOBYTE(v4) = sub_9045F0((int)(uintptr_t)(&dword_20D5540), v7, v6);
+            v4 = sub_9045F0((int)(uintptr_t)(&dword_20D5540), v7, v6);
             v5 = v4 ^ 1;
           }
           else
@@ -30253,20 +30253,20 @@ LABEL_5:
   v3 = (*(int (**)(int))(v2 + 428))(a1);
   if ( !sub_5B1BB0(v3) )
     *(uint8_t *)(a1 + 968) = 0;
-  LOBYTE(v4) = sub_9878E0(a1);
+  v4 = sub_9878E0(a1);
   if ( (uint8_t)v4 != 0 )
   {
     v5 = G4_VCALL<int>(a1, 428);
-    LOBYTE(v4) = sub_5B1BB0(v5);
+    v4 = sub_5B1BB0(v5);
     if ( (uint8_t)v4 == 0 && *(uint32_t *)(a1 + 2180) == 4 && *(uint8_t *)(a1 + 968) == 0 )
     {
-      LOBYTE(v4) = sub_9882F0(a1 + 460, 2);
+      v4 = sub_9882F0(a1 + 460, 2);
       if ( (uint8_t)v4 == 0 )
       {
         *(uint8_t *)(a1 + 1103) = 0;
         sub_987490(a1);
         G4_VCALL<void>(a1, 464, 1);
-        LOBYTE(v4) = sub_8E8FA0(a1);
+        v4 = sub_8E8FA0(a1);
       }
     }
   }
@@ -30275,7 +30275,7 @@ LABEL_5:
     v4 = dword_20DDD80 - dword_20D70A0;
     dword_20D70A0 = dword_20DDD80 - dword_20D70A0;
     if ( dword_20D70A0 != 0 )
-      LOBYTE(v4) = printf(
+      v4 = printf(
                      "time: %10u\t\t\tshots: %5u\t\t\tRoF: %f shots/second\n",
                      v4,
                      dword_20D7090,
@@ -38973,7 +38973,7 @@ bool sub_922190(int a1, int a2, int a3, int a4, char a5)
       {
         v38 = *(uint32_t *)(a1 + 148);
         if ( a3 < (unsigned int)(*(uint32_t *)(a1 + 160) - *(uint32_t *)(a1 + 152) + 8 * (*(uint32_t *)(a1 + 156) - v38)) )
-          *(uint32_t *)(v38 + 4 * ((unsigned int)a3 >> 5)) |= 1 << a3;
+          *(uint32_t *)(v38 + 4 * ((unsigned int)a3 >> 5)) |= 1 << ((a3) & 31);
       }
       if ( a5 != 0 && a2 != 0 )
       {
@@ -43262,7 +43262,7 @@ LABEL_6:
   {
 LABEL_8:
     v5 = G4_VCALL<int>(a1, 428);
-    LOBYTE(v6) = sub_5B1A50(v5);
+    v6 = sub_5B1A50(v5);
     if ( (uint8_t)v6 != 0 )
     {
       (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(&v28, (uint32_t)(uintptr_t)(a1));
@@ -43272,7 +43272,7 @@ LABEL_8:
                  + (float)((float)(v27 - v30) * (float)(v27 - v30))) >= 1440000.0
         || (LOBYTE(v6) = sub_989380(a1), (uint8_t)v6 == 0) )
       {
-        LOBYTE(v6) = sub_9856D0(a1);
+        v6 = sub_9856D0(a1);
         if ( (uint8_t)v6 != 0 && *(uint8_t *)(a1 + 1102) == 0 && *(uint8_t *)(a1 + 1103) != 0 )
           sub_9EB340(a1, 1);
       }
@@ -43283,30 +43283,30 @@ LABEL_8:
     v7 = *(uint32_t *)(a1 + 2296);
     if ( v7 != 0 && (*(uint8_t (**)(uint32_t))(*(uint32_t *)v7 + 208))(*(uint32_t *)(a1 + 2296)) == 0 )
     {
-      LOBYTE(v6) = G4_VCALL<int>(a1, 724);
+      v6 = G4_VCALL<int>(a1, 724);
       if ( (uint8_t)v6 == 0 )
       {
-        LOBYTE(v6) = sub_9882C0(a1 + 460, 8);
+        v6 = sub_9882C0(a1 + 460, 8);
         if ( (uint8_t)v6 == 0 && *(uint8_t *)(a1 + 2336) == 0 )
         {
-          LOBYTE(v6) = sub_981A10(a1);
+          v6 = sub_981A10(a1);
           if ( (uint8_t)v6 != 0 )
           {
-            LOBYTE(v6) = sub_987490(a1);
+            v6 = sub_987490(a1);
           }
           else if ( *(uint8_t *)(a1 + 2408) != 0 )
           {
             v16 = G4_VCALL<int>(a1, 428);
-            LOBYTE(v6) = sub_5B1A50(v16);
+            v6 = sub_5B1A50(v16);
             if ( (uint8_t)v6 == 0 )
-              LOBYTE(v6) = sub_985930(a1);
+              v6 = sub_985930(a1);
           }
         }
       }
     }
     else
     {
-      LOBYTE(v6) = G4_VCALL<int>(a1, 464, 1);
+      v6 = G4_VCALL<int>(a1, 464, 1);
     }
   }
   return v6;
@@ -56468,7 +56468,7 @@ LABEL_2:
   {
     while ( 1 )
     {
-      *result |= 1 << a2;
+      *result |= 1 << ((a2) & 31);
       if ( a2 == 31 )
         break;
       ++a2;
@@ -56478,7 +56478,7 @@ LABEL_2:
   {
     while ( 1 )
     {
-      *result &= ~(1 << a2);
+      *result &= ~(1 << ((a2) & 31));
       if ( a2 == 31 )
         break;
       ++a2;
@@ -56499,7 +56499,7 @@ LABEL_11:
       return result;
     while ( 1 )
     {
-      *a3 &= ~(1 << a2);
+      *a3 &= ~(1 << ((a2) & 31));
       v8 = a2 + 1;
       if ( a2 == 31 )
         break;
@@ -56510,7 +56510,7 @@ LABEL_11:
   }
   while ( a2 != a4 )
   {
-    *result |= 1 << a2;
+    *result |= 1 << ((a2) & 31);
     if ( a2 == 31 )
       goto LABEL_10;
     ++a2;
@@ -56603,26 +56603,26 @@ LABEL_52:
 LABEL_16:
   if ( v29 == 0 )
   {
-    *v12 &= ~(1 << v13);
+    *v12 &= ~(1 << ((v13) & 31));
     v14 = v13 + 1;
     if ( v13 != 31 )
     {
       do
       {
-        *v12 &= ~(1 << v14);
+        *v12 &= ~(1 << ((v14) & 31));
         v15 = v14++ == 31;
       }
       while ( !v15 );
     }
     goto LABEL_19;
   }
-  *v12 |= 1 << v13;
+  *v12 |= 1 << ((v13) & 31);
   v22 = v13 + 1;
   if ( v13 != 31 )
   {
     do
     {
-      *v12 |= 1 << v22;
+      *v12 |= 1 << ((v22) & 31);
       v15 = v22++ == 31;
     }
     while ( !v15 );
@@ -56645,7 +56645,7 @@ LABEL_21:
       goto LABEL_25;
     while ( 1 )
     {
-      *v28 &= ~(1 << v13);
+      *v28 &= ~(1 << ((v13) & 31));
       v16 = v13 + 1;
       if ( v13 == 31 )
         break;
@@ -56656,7 +56656,7 @@ LABEL_21:
   }
   while ( v13 != 0 )
   {
-    *v12 |= 1 << v13;
+    *v12 |= 1 << ((v13) & 31);
     if ( v13 == 31 )
       goto LABEL_19;
     ++v13;
@@ -56671,7 +56671,7 @@ LABEL_30:
   {
     while ( v18 != a4 )
     {
-      v26 = 1 << v18++;
+      v26 = 1 << ((v18++) & 31);
       *v19 |= v26;
       if ( v18 == 32 )
       {
@@ -56684,12 +56684,12 @@ LABEL_30:
           {
             do
             {
-              v23 = 1 << v18;
+              v23 = 1 << ((v18) & 31);
               v24 = v18 + 1;
               *v19 |= v23;
               if ( v24 == 32 )
                 break;
-              v25 = 1 << v24;
+              v25 = 1 << ((v24) & 31);
               v18 = v24 + 1;
               *v19 |= v25;
             }
@@ -56699,7 +56699,7 @@ LABEL_30:
           {
             do
             {
-              v20 = 1 << v18++;
+              v20 = 1 << ((v18++) & 31);
               *v19 &= ~v20;
             }
             while ( v18 != 32 );
@@ -56715,7 +56715,7 @@ LABEL_28:
   {
     do
     {
-      v21 = 1 << v18++;
+      v21 = 1 << ((v18++) & 31);
       *a3 &= ~v21;
       if ( v18 == 32 )
         goto LABEL_28;

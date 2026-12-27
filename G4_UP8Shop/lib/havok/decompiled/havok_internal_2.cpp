@@ -1786,7 +1786,7 @@ int sub_16556B0(int a1, int *a2)
     return 0;
   v3 = a2[1];
   v4 = *(uint32_t *)(v2 + 4 * v3 + 8);
-  v5 = *(uint32_t *)(v2 + 4 * ((9 >> (2 * v3)) & 3) + 8);
+  v5 = *(uint32_t *)(v2 + 4 * ((9 >> (((2 * v3)) & 31)) & 3) + 8);
   v6 = **(uint32_t **)a1
      + 12
      * (((unsigned int)(3424933 * (*(uint32_t *)(v4 + 12) + (*(uint32_t *)(v4 + 8) << 15)))
@@ -2487,7 +2487,7 @@ float * sub_16566B0(float *a1, uint32_t *a2, int a3)
       v9[3] = v15[11];
       v10 = v27 + 1;
       v27 = v10;
-      v11 = *(uint32_t **)(*(uint32_t *)(*v24 + v14) + 4 * ((9 >> (2 * *(uint8_t *)(*v24 + v14 + 4))) & 3) + 8);
+      v11 = *(uint32_t **)(*(uint32_t *)(*v24 + v14) + 4 * ((9 >> (((2 * *(uint8_t *)(*v24 + v14 + 4))) & 31)) & 3) + 8);
       if ( v10 == (v28 & 0x3FFFFFFF) )
       {
         hkArrayUtil::reserveMore(
@@ -2586,7 +2586,7 @@ int hkgpTopology::Edge_hkgpMeshBase_Edge_hkgpMe_5ece7f::applyFan_hkgpMesh_FanEdg
     *(uint32_t *)(v5 + 8 * v3) = v4;
     v3 = *((uint32_t *)a2 + 1) + 1;
     *((uint32_t *)a2 + 1) = v3;
-    v6 = *(uint32_t *)(v12 + 4 * ((18 >> (2 * v13)) & 3) + 20);
+    v6 = *(uint32_t *)(v12 + 4 * ((18 >> (((2 * v13)) & 31)) & 3) + 20);
     v12 = v6 & 0xFFFFFFFC;
     v13 = v6 & 3;
     if ( (v6 & 0xFFFFFFFC) == 0 )
@@ -2596,7 +2596,7 @@ int hkgpTopology::Edge_hkgpMeshBase_Edge_hkgpMe_5ece7f::applyFan_hkgpMesh_FanEdg
   }
   v8 = *(uint32_t *)(v11 + 4 * v2 + 20);
   v12 = v8 & 0xFFFFFFFC;
-  v13 = (9 >> (2 * (v8 & 3))) & 3;
+  v13 = (9 >> (((2 * (v8 & 3))) & 31)) & 3;
   if ( (v8 & 0xFFFFFFFC) == 0 )
     return 1;
   do
@@ -2604,7 +2604,7 @@ int hkgpTopology::Edge_hkgpMeshBase_Edge_hkgpMe_5ece7f::applyFan_hkgpMesh_FanEdg
     sub_1654CD0(a2, &v12);
     v9 = *(uint32_t *)(v12 + 4 * v13 + 20);
     v12 = v9 & 0xFFFFFFFC;
-    v13 = (9 >> (2 * (v9 & 3))) & 3;
+    v13 = (9 >> (((2 * (v9 & 3))) & 31)) & 3;
   }
   while ( (v9 & 0xFFFFFFFC) != 0 );
   return 1;

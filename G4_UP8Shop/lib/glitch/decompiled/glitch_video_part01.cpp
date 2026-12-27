@@ -3732,10 +3732,10 @@ int glitch::video::detail::getStrides(glitch::video::detail::Self *self, uint32_
     do
     {
       v6 = *(uint16_t *)(v4 + 8);
-      if ( (v2 & (1 << v6)) != 0 )
+      if ( (v2 & (1 << ((v6) & 31))) != 0 )
       {
         *(uint32_t *)(v4 + 4) = v5;
-        v2 &= ~(1 << v6);
+        v2 &= ~(1 << ((v6) & 31));
         v5 += *(uint16_t *)(v4 + 12)
             * *((uint8_t *)&glitch::video::detail::SVertexAttributeTypeInspection::ValueTypeSize
               + *(uint16_t *)(v4 + 10));
@@ -3779,7 +3779,7 @@ glitch::video::CVertexStreams::Self ** glitch::video::detail::assignBuffer(int *
     {
       while ( 1 )
       {
-        v8 = 1 << *(uint16_t *)(v7 + 8);
+        v8 = 1 << ((*(uint16_t *)(v7 + 8)) & 31);
         if ( (v6 & v8) != 0 )
           break;
         v7 += 16;
@@ -3791,7 +3791,7 @@ glitch::video::CVertexStreams::Self ** glitch::video::detail::assignBuffer(int *
       if ( *a1 != 0 )
       {
         v14 = *a1;
-        v11 = 1 << *(uint16_t *)(v7 + 8);
+        v11 = 1 << ((*(uint16_t *)(v7 + 8)) & 31);
         sub_8B1B00((volatile int32_t *)(v9 + 4));
         v8 = v11;
         v9 = v14;
@@ -3838,7 +3838,7 @@ glitch::video::detail::Self * glitch::video::detail::clearBuffer(glitch::video::
   glitch::video::CVertexStreams::Self *v16;
 
   v3 = (int)(uintptr_t)(*a3) + 20;
-  for ( i = 1 << *((uint16_t *)*a3 + 14); (a2 & i) == 0; i = 1 << *(uint16_t *)(v3 + 8) )
+  for ( i = 1 << ((*((uint16_t *)*a3 + 14)) & 31); (a2 & i) == 0; i = 1 << ((*(uint16_t *)(v3 + 8)) & 31) )
     v3 += 16;
   v5 = a2 & ~i;
   v6 = *(volatile int32_t **)v3;
@@ -3857,7 +3857,7 @@ glitch::video::detail::Self * glitch::video::detail::clearBuffer(glitch::video::
   {
     while ( 1 )
     {
-      v10 = 1 << *(uint16_t *)(v3 + 8);
+      v10 = 1 << ((*(uint16_t *)(v3 + 8)) & 31);
       if ( (v5 & v10) != 0 )
         break;
       v3 += 16;
@@ -4404,7 +4404,7 @@ int glitch::video::IVideoDriver::disableFeature(uint32_t *a1, unsigned int a2)
 {
   int result;
 
-  result = ~(1 << a2);
+  result = ~(1 << ((a2) & 31));
   a1[(a2 >> 5) + 63] &= result;
   switch ( a2 )
   {
@@ -5230,8 +5230,8 @@ LABEL_35:
       v36 = Technique;
       v23 = Technique >> 5;
       v39 = *a2;
-      v21 = 1 << v36;
-      if ( ((1 << v36) & *((uint32_t *)*a2 + v23 + 3)) != 0 )
+      v21 = 1 << ((v36) & 31);
+      if ( ((1 << ((v36) & 31)) & *((uint32_t *)*a2 + v23 + 3)) != 0 )
       {
         if ( v36 > 0x23 )
           sub_1900210("bitset::reset");
@@ -8519,8 +8519,8 @@ glitch::video::SFixedGLShaderTexEnv::Self * glitch::video::SFixedGLShaderTexEnv:
     v5 = (v2 >> 18) & 3;
     if ( v3 == 7 )
       goto LABEL_5;
-    v10 = 1 << v3;
-    if ( ((1 << v3) & 0x6D) != 0 )
+    v10 = 1 << ((v3) & 31);
+    if ( ((1 << ((v3) & 31)) & 0x6D) != 0 )
     {
       v15 = v5 == 0 || v4 == 0;
       if ( v4 == 1 || v5 == 1 )
@@ -8557,8 +8557,8 @@ LABEL_6:
     v8 = HIBYTE(v2) & 3;
     if ( v6 == 7 )
       goto LABEL_7;
-    v13 = 1 << v6;
-    if ( ((1 << v6) & 0x6D) != 0 )
+    v13 = 1 << ((v6) & 31);
+    if ( ((1 << ((v6) & 31)) & 0x6D) != 0 )
     {
       v9 = v8 == 0 || v7 == 0;
       if ( v7 == 1 || v8 == 1 )
@@ -21871,9 +21871,9 @@ void glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableShaderHand
       v2 = 0;
       do
       {
-        while ( (v1 & (1 << v2)) == 0 )
+        while ( (v1 & (1 << ((v2) & 31))) == 0 )
           ++v2;
-        v3 = 1 << v2;
+        v3 = 1 << ((v2) & 31);
         glDisableVertexAttribArray(v2++);
         v1 &= ~v3;
       }
@@ -22546,7 +22546,7 @@ int glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableShaderHandl
   int result;
 
   result = a1 + ((a2 - 76) << 6) + 3032;
-  if ( ((1 << (a2 - 76)) & *(uint32_t *)(a1 + 4 * a3 + 4696)) != 0 )
+  if ( ((1 << (((a2 - 76)) & 31)) & *(uint32_t *)(a1 + 4 * a3 + 4696)) != 0 )
     return glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHandler::Self>>::updateMatrixForShader(
              a1,
              a2,
@@ -22588,7 +22588,7 @@ unsigned int glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableSh
   uint16_t *v6 = a3;
 
   unsigned v7 = *(uint16_t *)(streams + 16 * *a6 + 8);
-  if ( v7 <= *(uint8_t *)(a5 + 12) && ((4u << v7) & *(uint16_t *)(a5 + 14)) != 0 )
+  if ( v7 <= *(uint8_t *)(a5 + 12) && ((4u << ((v7) & 31)) & *(uint16_t *)(a5 + 14)) != 0 )
   {
     float v15 = df[807], v16 = df[806];
     float *r = (float *)(*(uint32_t *)(a5 + 16) + 24 * v7 + 12);
@@ -22624,7 +22624,7 @@ unsigned int glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableSh
     GLint loc = *(GLint *)(def + 4);
     if ( type - 76 <= 0x1B )
     {
-      unsigned bit = 1u << (type - 76);
+      unsigned bit = 1u << (((type - 76)) & 31);
       float *m = (float *)(d + 64 * (type - 76) + 3032);
       if ( (bit & du[1174]) != 0 )
         m = (float *)(uintptr_t)Drv::updateMatrixForShader((int)(uintptr_t)a1, (int)type, 0);
@@ -22651,7 +22651,7 @@ unsigned int glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableSh
         uint8_t s = a6[*(uint8_t *)(def + 10)];
         unsigned u;
         const float *v = noScaleOffset;
-        if ( s != 0xFF && (u = *(uint16_t *)(streams + 16 * s + 8)) <= *(uint8_t *)(a5 + 12) && ((4u << u) & *(uint16_t *)(a5 + 14)) != 0 )
+        if ( s != 0xFF && (u = *(uint16_t *)(streams + 16 * s + 8)) <= *(uint8_t *)(a5 + 12) && ((4u << ((u) & 31)) & *(uint16_t *)(a5 + 14)) != 0 )
         {
           float *r = (float *)(*(uint32_t *)(a5 + 16) + 24 * u);
           tmp[0] = r[0]; tmp[1] = r[1]; tmp[2] = r[3]; tmp[3] = r[4];
@@ -22666,7 +22666,7 @@ unsigned int glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableSh
         uint8_t s = a6[*(uint8_t *)(def + 10)];
         unsigned u;
         const float *v = type == 0x38 ? noScale : noOffset;
-        if ( s != 0xFF && (u = *(uint16_t *)(streams + 16 * s + 8)) <= *(uint8_t *)(a5 + 12) && ((4u << u) & *(uint16_t *)(a5 + 14)) != 0 )
+        if ( s != 0xFF && (u = *(uint16_t *)(streams + 16 * s + 8)) <= *(uint8_t *)(a5 + 12) && ((4u << ((u) & 31)) & *(uint16_t *)(a5 + 14)) != 0 )
           v = (const float *)(*(uint32_t *)(a5 + 16) + 24 * u + (type == 0x38 ? 0 : 12));
         if ( vtype == 6 )
           glUniform2fv(loc, 1, v);
@@ -23035,7 +23035,7 @@ LABEL_12:
           *(uint32_t *)(v34 + 1004) = v25;
         }
       }
-      if ( ((1 << v8) & *v31) != 0 )
+      if ( ((1 << ((v8) & 31)) & *v31) != 0 )
       {
         if ( (*(int (**)(glitch::video::CCommonGLDriver<glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHandler::Self>>, glitch::video::detail::CProgrammableGLFunctionPointerSet>::CTexture *))(*(uint32_t *)self + 60))(self) != 0 )
           pixels = (GLvoid *)(*(int (**)(glitch::video::CCommonGLDriver<glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHandler::Self>>, glitch::video::detail::CProgrammableGLFunctionPointerSet>::CTexture *, int, GLint))(*(uint32_t *)self + 68))(
@@ -23045,18 +23045,18 @@ LABEL_12:
         else
           pixels = nullptr;
         v32 = *((uint32_t *)self + 5);
-        v12 = *((int *)self + 6) >> i;
+        v12 = *((int *)self + 6) >> ((i) & 31);
         v13 = 1;
         if ( v12 <= 0 )
           v12 = 1;
-        v14 = v32 >> i;
-        if ( v32 >> i <= 0 )
+        v14 = v32 >> ((i) & 31);
+        if ( v32 >> ((i) & 31) <= 0 )
           v14 = 1;
         width = v14;
         if ( v36 == 2 )
         {
-          if ( *((uint32_t *)self + 7) >> i != 0 )
-            v13 = *((uint32_t *)self + 7) >> i;
+          if ( *((uint32_t *)self + 7) >> ((i) & 31) != 0 )
+            v13 = *((uint32_t *)self + 7) >> ((i) & 31);
           targeta = v13;
           if ( (glitch::video::pixel_format::detail::PFDTable[40
                                                             * ((*(uint32_t *)(*((uint32_t *)self + 4) + 36) >> 6) & 0x3F)]
@@ -23680,7 +23680,7 @@ int glitch::video::CCommonGLDriver<glitch::video::CProgrammableGLDriver<glitch::
   glf::App::HasContext(v22);
   for ( i = 0; i != 8; v23 = i )
   {
-    if ( ((1 << (i + 3)) & *((uint32_t *)v1 + 63)) != 0 && *((uint32_t *)v1 + 23) != 0 )
+    if ( ((1 << (((i + 3)) & 31)) & *((uint32_t *)v1 + 63)) != 0 && *((uint32_t *)v1 + 23) != 0 )
     {
       v32 = (glf::Thread::Self *)(v1);
       v24 = 0;
@@ -25573,14 +25573,14 @@ LABEL_22:
       if ( v9 != 6 )
       {
         LOBYTE(v8) = 1;
-        v8 = ((v8 << v25) & 0xCFFF0000) != 0;
+        v8 = ((v8 << ((v25) & 31)) & 0xCFFF0000) != 0;
       }
       glVertexAttribPointer(v35, v32, dword_1CAB820[v9], v8, v10, v7);
       v11 = (glf::App::Self *)glf::App::GetInstance();
       glf::App::HasContext(v11);
       v38 += 12;
-      result = 1 << v35;
-      v34 |= 1 << v35;
+      result = 1 << ((v35) & 31);
+      v34 |= 1 << ((v35) & 31);
     }
     while ( v38 != v31 );
   }
@@ -25594,9 +25594,9 @@ LABEL_23:
       v20 = 0;
       do
       {
-        while ( (v19 & (1 << v20)) == 0 )
+        while ( (v19 & (1 << ((v20) & 31))) == 0 )
           ++v20;
-        v29 = 1 << v20;
+        v29 = 1 << ((v20) & 31);
         v26 = v20;
         glEnableVertexAttribArray(v20);
         result = ~v29;
@@ -25614,10 +25614,10 @@ LABEL_23:
       v23 = 0;
       do
       {
-        result = 1 << v23;
-        if ( (v22 & (1 << v23)) != 0 )
+        result = 1 << ((v23) & 31);
+        if ( (v22 & (1 << ((v23) & 31))) != 0 )
         {
-          v30 = 1 << v23;
+          v30 = 1 << ((v23) & 31);
           v27 = v23;
           if ( (result & v34) != 0 )
           {
@@ -25964,7 +25964,7 @@ int glitch::video::CProgrammableShaderHandlerBase_video_CGLSLShaderHandler_e01c8
   if ( v8 != 0xFF )
   {
     unsigned int v9 = *(uint16_t *)(a4 + 16 * v8 + 28);
-    if ( v9 <= *(uint8_t *)(a4 + 12) && (*(uint16_t *)(a4 + 14) & (4u << v9)) != 0 )
+    if ( v9 <= *(uint8_t *)(a4 + 12) && (*(uint16_t *)(a4 + 14) & (4u << ((v9) & 31))) != 0 )
     {
       int mode = (int)*(uint8_t *)(a3 + 8) - 55;
       GLfloat out[4] = { in[0], in[1], in[2], in[3] };
@@ -25972,7 +25972,7 @@ int glitch::video::CProgrammableShaderHandlerBase_video_CGLSLShaderHandler_e01c8
       if ( mode == 1 )
       {
         *(uint32_t *)(a7 + 4 * v9) = (uint32_t)a6;
-        *a8 |= (1u << v9);
+        *a8 |= (1u << ((v9) & 31));
         out[0] = base[0] * in[0];
         out[1] = base[1] * in[1];
         out[2] = base[2] * in[2];
@@ -25981,7 +25981,7 @@ int glitch::video::CProgrammableShaderHandlerBase_video_CGLSLShaderHandler_e01c8
       else if ( mode == 2 )
       {
         const float *o = base + 3;
-        if ( (*a8 & (1u << v9)) != 0 )
+        if ( (*a8 & (1u << ((v9) & 31))) != 0 )
         {
           const float *sc = (const float *)(uintptr_t)*(uint32_t *)(a7 + 4 * v9);
           out[0] = o[0] * sc[0] + in[0];

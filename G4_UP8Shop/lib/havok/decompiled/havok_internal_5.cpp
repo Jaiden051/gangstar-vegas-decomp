@@ -173,9 +173,9 @@ unsigned int sub_17CE870(__m128i a1)
   v4 = _mm_cvtsi128_si32(a1) & 0x7FFFFF | 0x800000;
   v5 = (_mm_cvtsi128_si32(a1) >> 31) | 1;
   if ( v3 > 23 )
-    v6 = v4 << (v2 + 106);
+    v6 = v4 << (((v2 + 106)) & 31);
   else
-    v6 = v4 >> (23 - v3);
+    v6 = v4 >> (((23 - v3)) & 31);
   return v1 & 0x80000000 | (v5 * v6) & 0x7FFFFFFF;
 }
 
@@ -3825,11 +3825,11 @@ int hkcdTreeQueries_hkcdTreeQueriesStacks_Dy_799dd9::RayCastBatchWrapper_hkpTree
       if ( v40 > v41 )
       {
         if ( fminf(v38, v40) >= fmaxf(v37, v41) )
-          return (uint8_t)v5 << v31;
+          return (uint8_t)v5 << ((v31) & 31);
       }
       else if ( fminf(v38, v41) >= fmaxf(v37, v40) )
       {
-        return (uint8_t)v5 << v31;
+        return (uint8_t)v5 << ((v31) & 31);
       }
       ++v31;
       v29 += 12;

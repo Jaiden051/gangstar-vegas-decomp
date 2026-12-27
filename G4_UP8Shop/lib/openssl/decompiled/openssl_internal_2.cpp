@@ -180,7 +180,7 @@ char sub_1A4F2E0(int *a1, int a2)
   }
   else
   {
-    LOBYTE(v6) = SSL_get_error(*(uint32_t *)(v4 + 12), v5);
+    v6 = SSL_get_error(*(uint32_t *)(v4 + 12), v5);
     if ( v6 == 2 )
     {
       *(uint32_t *)(v4 + 20) = 2;
@@ -846,7 +846,7 @@ int sub_1A51B00(int *a1, int a2, int a3, int a4, uint32_t *a5)
   v8 = v7;
   if ( v7 < 0 )
   {
-    LOBYTE(v10) = SSL_get_error(v6[85], v7);
+    v10 = SSL_get_error(v6[85], v7);
     if ( v10 > 3 )
     {
       if ( v10 == 6 )
@@ -4274,13 +4274,13 @@ uint32_t * sub_1A6BA70(int a1, uint32_t *a2)
   v2 = 0;
   memset(src, 255, 20);
   v23 = sub_1A6B950(a2, src);
-  while ( (((1 << v2) | (1 << (v2 + 16))) & v23) != 0 )
+  while ( (((1 << ((v2) & 31)) | (1 << (((v2 + 16)) & 31))) & v23) != 0 )
   {
     v38 = src[v2];
     v3 = Curl_hash_pick(*(int **)(a1 + 92), (int)(uintptr_t)(&v38), 4);
     v4 = v3;
-    v5 = ((1 << v2) & v23) != 0;
-    if ( ((1 << (v2 + 16)) & v23) != 0 )
+    v5 = ((1 << ((v2) & 31)) & v23) != 0;
+    if ( ((1 << (((v2 + 16)) & 31)) & v23) != 0 )
       v5 |= 2u;
     if ( v3 == 0 )
     {

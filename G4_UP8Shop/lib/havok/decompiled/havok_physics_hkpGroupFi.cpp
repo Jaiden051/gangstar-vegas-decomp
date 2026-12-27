@@ -112,7 +112,7 @@ hkpGroupFilter::Self * hkpGroupFilter::isCollisionEnabled(hkpGroupFilter::Self *
 
   result = self;
   if ( ((a4 ^ a3) & 0xFFFF0000) != 0 || (a3 & 0xFFFF0000) == 0 )
-    *(uint8_t *)self = ((1 << a4) & *(uint32_t *)(a2 + 4 * (a3 & 0x1F) + 52)) != 0;
+    *(uint8_t *)self = ((1 << ((a4) & 31)) & *(uint32_t *)(a2 + 4 * (a3 & 0x1F) + 52)) != 0;
   else
     *(uint8_t *)self = ((a3 >> 5) & 0x1F) != ((a4 >> 10) & 0x1F) && ((a4 >> 5) & 0x1F) != ((a3 >> 10) & 0x1F);
   return result;
@@ -182,9 +182,9 @@ hkpGroupFilter::Self * hkpGroupFilter::enableCollisionsUsingBitfield(hkpGroupFil
   result = self;
   do
   {
-    if ( (a2 & (1 << v3)) != 0 )
+    if ( (a2 & (1 << ((v3) & 31))) != 0 )
       *((uint32_t *)self + v3 + 13) |= a3;
-    if ( (a3 & (1 << v3)) != 0 )
+    if ( (a3 & (1 << ((v3) & 31))) != 0 )
       *((uint32_t *)self + v3 + 13) |= a2;
     ++v3;
   }
@@ -198,8 +198,8 @@ hkpGroupFilter::Self * hkpGroupFilter::enableCollisionsUsingBitfield(hkpGroupFil
 // ----------------------------------------------------------------------------
 hkpGroupFilter::Self * hkpGroupFilter::enableCollisionsBetween(hkpGroupFilter::Self *self, int a2, int a3)
 {
-  *((uint32_t *)self + a2 + 13) |= 1 << a3;
-  *((uint32_t *)self + a3 + 13) |= 1 << a2;
+  *((uint32_t *)self + a2 + 13) |= 1 << ((a3) & 31);
+  *((uint32_t *)self + a3 + 13) |= 1 << ((a2) & 31);
   return self;
 }
 
@@ -209,8 +209,8 @@ hkpGroupFilter::Self * hkpGroupFilter::enableCollisionsBetween(hkpGroupFilter::S
 // ----------------------------------------------------------------------------
 hkpGroupFilter::Self * hkpGroupFilter::disableCollisionsBetween(hkpGroupFilter::Self *self, int a2, int a3)
 {
-  *((uint32_t *)self + a2 + 13) &= ~(1 << a3);
-  *((uint32_t *)self + a3 + 13) &= ~(1 << a2);
+  *((uint32_t *)self + a2 + 13) &= ~(1 << ((a3) & 31));
+  *((uint32_t *)self + a3 + 13) &= ~(1 << ((a2) & 31));
   return self;
 }
 
@@ -227,9 +227,9 @@ hkpGroupFilter::Self * hkpGroupFilter::disableCollisionsUsingBitfield(hkpGroupFi
   result = self;
   do
   {
-    if ( (a2 & (1 << v3)) != 0 )
+    if ( (a2 & (1 << ((v3) & 31))) != 0 )
       *((uint32_t *)self + v3 + 13) &= ~a3;
-    if ( (a3 & (1 << v3)) != 0 )
+    if ( (a3 & (1 << ((v3) & 31))) != 0 )
       *((uint32_t *)self + v3 + 13) &= ~a2;
     ++v3;
   }

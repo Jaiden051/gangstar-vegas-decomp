@@ -788,12 +788,12 @@ int glf::Thread::Start(glf::Thread::Self *self, glf::Runnable::Self *a2, int a3)
   else if ( a3 >= 0 )
   {
     v6 = arg[9];
-    v7 = 1u << a3;
+    v7 = 1u << ((a3) & 31);
   }
   else
   {
     v6 = arg[8];
-    v7 = 1u << (-(char)a3);
+    v7 = 1u << (((-(char)a3)) & 31);
   }
   if ( (v6 & v7) != 0 )
     arg[3] = (uint32_t)v3;
@@ -892,7 +892,7 @@ int glf::Thread::Impl::SetPriority(glf::Thread::Impl::Self *self, int a2)
   if ( vm != 0 )
   {
     uint32_t mask_set = (a2 < 0) ? *((uint32_t *)self + 8) : *((uint32_t *)self + 9);
-    uint32_t bit = (a2 < 0) ? (1u << (-(char)a2)) : (1u << a2);
+    uint32_t bit = (a2 < 0) ? (1u << (((-(char)a2)) & 31)) : (1u << ((a2) & 31));
     if ( (mask_set & bit) != 0 )
     {
       int env = 0;

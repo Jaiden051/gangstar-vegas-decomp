@@ -634,15 +634,15 @@ void hkpContinuousSimulation::collideEntitiesBroadPhaseContinuousFindPairs(int a
         v15 += 32;
         ++v36;
         ++a2;
-        v34 = *(uint32_t *)(v20 + 56) - (*(uint8_t *)(v20 + 62) << v16);
+        v34 = *(uint32_t *)(v20 + 56) - (*(uint8_t *)(v20 + 62) << ((v16) & 31));
         v17 = *(uint8_t *)(v20 + 60);
-        *((uint32_t *)v15 - 7) = *(uint32_t *)(v20 + 52) - (*(uint8_t *)(v20 + 61) << v16);
+        *((uint32_t *)v15 - 7) = *(uint32_t *)(v20 + 52) - (*(uint8_t *)(v20 + 61) << ((v16) & 31));
         --v37;
-        *((uint32_t *)v15 - 8) = v35 - (v17 << v16);
+        *((uint32_t *)v15 - 8) = v35 - (v17 << ((v16) & 31));
         *((uint32_t *)v15 - 6) = v34;
-        v18 = *(uint32_t *)(v20 + 68) + (*(uint8_t *)(v20 + 77) << v16);
-        v19 = *(uint32_t *)(v20 + 72) + (*(uint8_t *)(v20 + 78) << v16);
-        *((uint32_t *)v15 - 4) = *(uint32_t *)(v20 + 64) + (*(uint8_t *)(v20 + 76) << v16);
+        v18 = *(uint32_t *)(v20 + 68) + (*(uint8_t *)(v20 + 77) << ((v16) & 31));
+        v19 = *(uint32_t *)(v20 + 72) + (*(uint8_t *)(v20 + 78) << ((v16) & 31));
+        *((uint32_t *)v15 - 4) = *(uint32_t *)(v20 + 64) + (*(uint8_t *)(v20 + 76) << ((v16) & 31));
         *((uint32_t *)v15 - 3) = v18;
         *((uint32_t *)v15 - 2) = v19;
       }
@@ -940,16 +940,16 @@ void hkpContinuousSimulation::collideEntitiesBroadPhaseContinuous(hkpContinuousS
         }
         v16 = *(uint8_t *)(v22 + 63);
         v70 += 4;
-        v72 = *(uint32_t *)(v22 + 52) - (*(uint8_t *)(v22 + 61) << v16);
-        v17 = *(uint32_t *)(v22 + 56) - (*(uint8_t *)(v22 + 62) << v16);
+        v72 = *(uint32_t *)(v22 + 52) - (*(uint8_t *)(v22 + 61) << ((v16) & 31));
+        v17 = *(uint32_t *)(v22 + 56) - (*(uint8_t *)(v22 + 62) << ((v16) & 31));
         ++a2;
         --v69;
-        *(uint32_t *)v73 = v23 - (*(uint8_t *)(v22 + 60) << v16);
+        *(uint32_t *)v73 = v23 - (*(uint8_t *)(v22 + 60) << ((v16) & 31));
         *((uint32_t *)v73 + 1) = v72;
         *((uint32_t *)v73 + 2) = v17;
-        v18 = *(uint32_t *)(v22 + 68) + (*(uint8_t *)(v22 + 77) << v16);
-        v19 = *(uint32_t *)(v22 + 72) + (*(uint8_t *)(v22 + 78) << v16);
-        v20 = *(uint8_t *)(v22 + 76) << v16;
+        v18 = *(uint32_t *)(v22 + 68) + (*(uint8_t *)(v22 + 77) << ((v16) & 31));
+        v19 = *(uint32_t *)(v22 + 72) + (*(uint8_t *)(v22 + 78) << ((v16) & 31));
+        v20 = *(uint8_t *)(v22 + 76) << ((v16) & 31);
         v21 = v73;
         v73 += 32;
         *((uint32_t *)v21 + 4) = *(uint32_t *)(v22 + 64) + v20;

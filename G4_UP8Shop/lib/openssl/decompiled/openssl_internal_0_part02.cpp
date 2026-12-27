@@ -5126,7 +5126,7 @@ LABEL_62:
       LOBYTE(v7) = 1;
       return v7;
     case 143:
-      LOBYTE(v7) = sub_1991AA0((int)(uintptr_t)(a1), a4);
+      v7 = sub_1991AA0((int)(uintptr_t)(a1), a4);
       return v7;
     case 144:
       v11 = 0x7FFFFFFF;
@@ -5145,7 +5145,7 @@ LABEL_62:
       }
       return v7;
     case 145:
-      LOBYTE(v7) = sub_19919B0((int)(uintptr_t)(a1), a4);
+      v7 = sub_19919B0((int)(uintptr_t)(a1), a4);
       return v7;
     case 146:
       v10 = 0x7FFFFFFF;
@@ -6503,7 +6503,7 @@ int sub_1995480(int a1, int a2, int a3, uint32_t *a4)
             *(uint32_t *)(v6 + 72) = v10;
             *(uint32_t *)(v6 + 100) = v10;
             *(uint32_t *)(v6 + 104) = *(uint32_t *)(v6 + 68);
-            LOBYTE(v11) = deflate(v6 + 88, 4);
+            v11 = deflate(v6 + 88, 4);
             if ( v11 == 1 )
             {
               *(uint32_t *)(v6 + 80) = 1;
@@ -6622,7 +6622,7 @@ int sub_19957B0(int a1, int a2, int a3, int a4, int a5)
   v5[18] = a3;
   if ( a5 != 0 )
   {
-    LOBYTE(v7) = deflate((int)(uintptr_t)(v5 + 14), 2);
+    v7 = deflate((int)(uintptr_t)(v5 + 14), 2);
     v8 = v7;
     result = -1;
     if ( v8 == 0 )
@@ -6905,7 +6905,7 @@ LABEL_12:
       v3[18] = v8;
       v3[25] = v8;
       v3[26] = v3[17];
-      LOBYTE(v9) = deflate((int)(uintptr_t)(v3 + 22), 0);
+      v9 = deflate((int)(uintptr_t)(v3 + 22), 0);
       if ( v9 != 0 )
         break;
       i = v3[17] - v3[26];
@@ -11812,9 +11812,9 @@ LABEL_30:
     ERR_put_error(16, 143, 65, &unk_1B15112, 0);
     goto LABEL_13;
   }
-  v18 = 1 << a2;
+  v18 = 1 << ((a2) & 31);
   v20 = v4;
-  v19 = 2 * (1 << a2);
+  v19 = 2 * (1 << ((a2) & 31));
   v22 = a1;
   v6 = (v19 - 1) & *(uint32_t *)*a1;
   v7 = 0;
@@ -11830,7 +11830,7 @@ LABEL_30:
       if ( v21 <= v8 )
         v12 = v6 & ((v19 - 1) >> 1);
     }
-    if ( v12 >= v18 || -(1 << a2) >= v12 || (v12 & 1) == 0 || (v6 -= v12, v6 != v19) && v6 != 0 && v6 != v18 )
+    if ( v12 >= v18 || -(1 << ((a2) & 31)) >= v12 || (v12 & 1) == 0 || (v6 -= v12, v6 != v19) && v6 != 0 && v6 != v18 )
     {
 LABEL_10:
       v5 = v20;
@@ -12161,7 +12161,7 @@ LABEL_84:
   v84 = v74[1];
   v28 = BN_num_bits(a3);
   v29 = v74[2];
-  v85 = 1 << (v74[3] - 1);
+  v85 = 1 << (((v74[3] - 1)) & 31);
   if ( v74[5] != v29 * v85 )
   {
     n = 68;
@@ -12372,7 +12372,7 @@ LABEL_75:
     while ( 1 )
     {
       v72[v34] = (uint32_t)(uintptr_t)(v33);
-      if ( 1 << (v64[4 * v34] - 1) != 0 )
+      if ( 1 << (((v64[4 * v34] - 1)) & 31) != 0 )
         break;
 LABEL_86:
       if ( (char *)++v34 == v73 )
@@ -12391,7 +12391,7 @@ LABEL_86:
         goto LABEL_82;
       ++v35;
       ++v33;
-      if ( 1 << (v64[4 * v34] - 1) <= v35 )
+      if ( 1 << (((v64[4 * v34] - 1)) & 31) <= v35 )
         goto LABEL_86;
     }
   }
@@ -12423,7 +12423,7 @@ LABEL_82:
       {
         if ( EC_POINT_dbl((int *)a1, v60, *(uint32_t **)v72[v10], a7) == 0 )
           goto LABEL_129;
-        if ( (unsigned int)(1 << (v64[4 * v10] - 1)) > 1 )
+        if ( (unsigned int)(1 << (((v64[4 * v10] - 1)) & 31)) > 1 )
         {
           v48 = 1;
           while ( EC_POINT_add(
@@ -12433,7 +12433,7 @@ LABEL_82:
                     v60,
                     a7) != 0 )
           {
-            if ( 1 << (v64[4 * v10] - 1) <= (unsigned int)++v48 )
+            if ( 1 << (((v64[4 * v10] - 1)) & 31) <= (unsigned int)++v48 )
               goto LABEL_131;
           }
 LABEL_129:
@@ -19571,7 +19571,7 @@ int sub_19B4AA0(int a1, int a2, int a3, unsigned int a4)
           v13 = -(((int)*(uint8_t *)(a3 + (v6 >> 3)) >> (~(uint8_t)v6 & 7)) & 1) & 0x80;
           DES_cfb_encrypt(&v13, v14, 1, 1, *(uint32_t *)(a1 + 96), a1 + 32, *(uint32_t *)(a1 + 8));
           v8 = v6++ & 7;
-          *(uint8_t *)(a2 + v7) = ((v14[0] & 0x80) >> v8) | *(uint8_t *)(a2 + v7) & ~(128 >> v8);
+          *(uint8_t *)(a2 + v7) = ((v14[0] & 0x80) >> ((v8) & 31)) | *(uint8_t *)(a2 + v7) & ~(128 >> ((v8) & 31));
         }
         while ( v6 != v11 );
       }
@@ -19946,7 +19946,7 @@ int sub_19B5370(int a1, int a2, int a3, int a4)
         a1 + 32,
         v6);
       v7 = i & 7;
-      *(uint8_t *)(a2 + v5) = ((v10[0] & 0x80) >> v7) | *(uint8_t *)(a2 + v5) & ~(128 >> v7);
+      *(uint8_t *)(a2 + v5) = ((v10[0] & 0x80) >> ((v7) & 31)) | *(uint8_t *)(a2 + v5) & ~(128 >> ((v7) & 31));
     }
   }
   return 1;

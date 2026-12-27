@@ -550,8 +550,8 @@ LABEL_10:
       }
       if ( v7 > 7u )
         goto LABEL_8;
-      v10 = 1 << v7;
-      if ( ((1 << v7) & 0x94) != 0 )
+      v10 = 1 << ((v7) & 31);
+      if ( ((1 << ((v7) & 31)) & 0x94) != 0 )
       {
         *(self + 60) = (gameswf::RefCounted::Self *)(&dword_0 + 2);
       }

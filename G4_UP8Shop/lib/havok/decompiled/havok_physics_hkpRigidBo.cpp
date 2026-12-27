@@ -1130,7 +1130,7 @@ hkpRigidBody::Self * hkpRigidBody::checkPerformance(hkpRigidBody::Self *self, in
     if ( (uint8_t)(*(uint8_t *)(a2 + 232) - 4) > 1u )
     {
       if ( (unsigned int)(v5 - 7) > 0xF
-        || ((1 << (v5 - 7)) & 0x8605) == 0
+        || ((1 << (((v5 - 7)) & 31)) & 0x8605) == 0
         || (v9 = G4_VCALL<int>(v3, 64),
             v10 = G4_VCALL<int>(v9, 8),
             v4 = 0,

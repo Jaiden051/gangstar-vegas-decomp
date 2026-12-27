@@ -2716,7 +2716,7 @@ LABEL_29:
                           {
                             v13 = v11 - v17;
                             v17 = v11;
-                            v19 = (v19 << v13) | 1;
+                            v19 = (v19 << ((v13) & 31)) | 1;
                           }
                           if ( ++v11 == v20 )
                             break;
@@ -2759,7 +2759,7 @@ LABEL_50:
         v6 = 0;
         if ( BN_mod_mul_reciprocal(v21, v15, v15, v24, a5) != 0 )
         {
-          v16 = 1 << (v20 - 1);
+          v16 = 1 << (((v20 - 1)) & 31);
           if ( v16 > 1 )
           {
             LOWORD(v6) = 1;
@@ -3215,7 +3215,7 @@ LABEL_40:
                           {
                             v27 = v24 - v35;
                             v35 = v24;
-                            v26 = (v26 << v27) | 1;
+                            v26 = (v26 << ((v27) & 31)) | 1;
                           }
                           if ( ++v24 == v42 )
                             break;
@@ -3260,7 +3260,7 @@ LABEL_62:
         v12 = false;
         if ( v15 == 0 )
           goto LABEL_15;
-        v34 = 1 << (v42 - 1);
+        v34 = 1 << (((v42 - 1)) & 31);
         if ( v34 > 1 )
         {
           for ( i = 1; i != v34; ++i )
@@ -3600,7 +3600,7 @@ LABEL_24:
                           {
                             v20 = v17 - v24;
                             v24 = v17;
-                            v19 = (v19 << v20) | 1;
+                            v19 = (v19 << ((v20) & 31)) | 1;
                           }
                           if ( ++v17 == v28 )
                             break;
@@ -3645,7 +3645,7 @@ LABEL_47:
         v8 = 0;
         if ( v10 != 0 )
         {
-          v27 = 1 << (v28 - 1);
+          v27 = 1 << (((v28 - 1)) & 31);
           if ( v27 > 1 )
           {
             for ( i = 1; i != v27; ++i )
@@ -3810,7 +3810,7 @@ LABEL_8:
         {
           if ( BN_mod_mul_montgomery(v45, v55[0], v55[0], v47, a7) == 0 )
             goto LABEL_29;
-          v51 = 1 << (v48 - 1);
+          v51 = 1 << (((v48 - 1)) & 31);
           if ( v51 > 1 )
           {
             v54 = a6;
@@ -3851,7 +3851,7 @@ LABEL_8:
             if ( BN_mod_mul_montgomery(v45, v20, v20, v47, a7) == 0 )
               goto LABEL_29;
             LOWORD(v13) = 1;
-            v21 = v13 << (v49 - 1);
+            v21 = v13 << (((v49 - 1)) & 31);
             if ( v21 > 1 )
             {
               v22 = 1;
@@ -4056,7 +4056,7 @@ LABEL_2:
             goto LABEL_2;
           goto LABEL_16;
         }
-        LOBYTE(v11) = BN_sub((int)(uintptr_t)(v4), v4, v8);
+        v11 = BN_sub((int)(uintptr_t)(v4), v4, v8);
         if ( v11 == 0 )
           goto LABEL_2;
 LABEL_25:
@@ -4303,7 +4303,7 @@ LABEL_64:
           v44 = v46;
         }
         v43 = v31;
-        LOBYTE(v34) = BN_sub((int)(uintptr_t)(v44), (int *)a3, v44);
+        v34 = BN_sub((int)(uintptr_t)(v44), (int *)a3, v44);
         v31 = v43;
         if ( v34 != 0 )
           goto LABEL_64;
@@ -4409,7 +4409,7 @@ LABEL_43:
     v20 = v48;
     v4 = a4;
 LABEL_105:
-    LOBYTE(v35) = BN_sub((int)(uintptr_t)(v47), (int *)a3, v47);
+    v35 = BN_sub((int)(uintptr_t)(v47), (int *)a3, v47);
     if ( v35 != 0 )
       goto LABEL_101;
     goto LABEL_28;
@@ -4434,7 +4434,7 @@ LABEL_105:
       goto LABEL_84;
     if ( BN_ucmp(v20, v57) >= 0 )
     {
-      LOBYTE(v32) = BN_sub((int)(uintptr_t)(v24), (int *)v20, v57);
+      v32 = BN_sub((int)(uintptr_t)(v24), (int *)v20, v57);
       if ( v32 == 0 || BN_add((int)(uintptr_t)(v45), v57, v21) == 0 )
       {
 LABEL_84:
@@ -4450,7 +4450,7 @@ LABEL_84:
       {
         if ( BN_set_word(v45, 3) == 0 )
           goto LABEL_84;
-        LOBYTE(v33) = BN_sub((int)(uintptr_t)(v24), v24, v21);
+        v33 = BN_sub((int)(uintptr_t)(v24), v24, v21);
         if ( v33 == 0 )
           goto LABEL_84;
       }
@@ -4463,7 +4463,7 @@ LABEL_48:
 LABEL_54:
     if ( BN_set_word(v45, 1) == 0 )
       goto LABEL_84;
-    LOBYTE(v28) = BN_sub((int)(uintptr_t)(v24), (int *)v20, v21);
+    v28 = BN_sub((int)(uintptr_t)(v24), (int *)v20, v21);
     if ( v28 == 0 )
       goto LABEL_84;
     v25 = v45;
@@ -4764,7 +4764,7 @@ int BN_mod_sub(uint32_t *a1, int *a2, int *a3, unsigned int a4, int *a5)
   int v5;
   int v6;
 
-  LOBYTE(v5) = BN_sub((int)(uintptr_t)(a1), a2, a3);
+  v5 = BN_sub((int)(uintptr_t)(a1), a2, a3);
   v6 = 0;
   if ( v5 != 0 )
     return BN_nnmod(a1, __SPAIR64__(a4, (unsigned int)(uintptr_t)(a1)), a5);
@@ -4780,7 +4780,7 @@ int BN_mod_sub_quick(int *a1, int *a2, int *a3, int *a4)
   int v4;
   int v5;
 
-  LOBYTE(v4) = BN_sub((int)(uintptr_t)(a1), a2, a3);
+  v4 = BN_sub((int)(uintptr_t)(a1), a2, a3);
   v5 = 0;
   if ( v4 != 0 && (LOBYTE(v5) = 1, a1[3] != 0) )
     return BN_add((int)(uintptr_t)(a1), a1, a4);
@@ -4914,7 +4914,7 @@ LABEL_13:
 LABEL_9:
     if ( BN_cmp(a1, a4) >= 0 )
     {
-      LOBYTE(v7) = BN_sub((int)(uintptr_t)(a1), a1, a4);
+      v7 = BN_sub((int)(uintptr_t)(a1), a1, a4);
       if ( v7 == 0 )
         return 0;
     }
@@ -5284,13 +5284,13 @@ int BN_mul(uint32_t *a1, int a2, int a3, int *a4)
         if ( v12 == nullptr )
           goto LABEL_18;
         v13 = v22 - 1;
-        v23 = 1 << v13;
-        if ( v5 > 1 << v13 || v4 > v23 )
+        v23 = 1 << ((v13) & 31);
+        if ( v5 > 1 << ((v13) & 31) || v4 > v23 )
         {
-          v16 = 8 * (1 << v13);
+          v16 = 8 * (1 << ((v13) & 31));
           if ( v16 > (int)(uintptr_t)(v12[2]) )
           {
-            v20 = 8 * (1 << v13);
+            v20 = 8 * (1 << ((v13) & 31));
             v18 = bn_expand2((int)(uintptr_t)(v12), v20);
             v16 = v20;
             if ( v18 == 0 )
@@ -6726,7 +6726,7 @@ uint8_t * BN_bn2hex(uint32_t *a1)
       {
         for ( i = 24; i != -8; i -= 8 )
         {
-          v5 = *(uint32_t *)(*a1 + v9) >> i;
+          v5 = *(uint32_t *)(*a1 + v9) >> ((i) & 31);
           v6 = v3 | (uint8_t)v5;
           v3 = 0;
           if ( v6 != 0 )
@@ -7184,7 +7184,7 @@ int BN_print(uint32_t *a1, uint32_t *a2)
         {
           while ( 1 )
           {
-            v8 = v6 | (*(uint32_t *)(*a2 + v5) >> i) & 0xF;
+            v8 = v6 | (*(uint32_t *)(*a2 + v5) >> ((i) & 31)) & 0xF;
             v6 = 0;
             if ( v8 != 0 )
               break;
@@ -7192,7 +7192,7 @@ int BN_print(uint32_t *a1, uint32_t *a2)
             if ( i == -4 )
               goto LABEL_10;
           }
-          if ( BIO_write(a1, (int)(uint8_t)a0123456789abcd_3[(*(uint32_t *)(*a2 + v5) >> i) & 0xF], 1) != 1 )
+          if ( BIO_write(a1, (int)(uint8_t)a0123456789abcd_3[(*(uint32_t *)(*a2 + v5) >> ((i) & 31)) & 0xF], 1) != 1 )
             return 0;
           v6 = 1;
         }
@@ -7682,8 +7682,8 @@ int BN_lshift(void **a1, int *a2, int a3)
       do
       {
         v11 = *(uint32_t *)(v4 + 4 * v9--);
-        *(uint32_t *)v10 |= v11 >> (32 - a3 % 32);
-        *((uint32_t *)v10 - 1) = v11 << (a3 % 32);
+        *(uint32_t *)v10 |= v11 >> (((32 - a3 % 32)) & 31);
+        *((uint32_t *)v10 - 1) = v11 << (((a3 % 32)) & 31);
         v10 -= 4;
       }
       while ( v9 != -1 );
@@ -7779,14 +7779,14 @@ int BN_rshift(unsigned int **a1, unsigned int **a2, int a3)
       v10 = 0;
       do
       {
-        v11 = v9 >> v4;
+        v11 = v9 >> ((v4) & 31);
         v9 = v15[v10 + 1];
-        v8[v10++] = v11 | (v9 << (32 - a3 % 32));
+        v8[v10++] = v11 | (v9 << (((32 - a3 % 32)) & 31));
       }
       while ( v10 != v16 );
       v8 += v10;
     }
-    *v8 = v9 >> v4;
+    *v8 = v9 >> ((v4) & 31);
   }
   else
   {
@@ -7899,7 +7899,7 @@ LABEL_14:
       v17 = v3;
       v10 = BN_num_bits_word(v3);
       v11 = (uint64_t **)v15;
-      if ( v3 == 1 << (v10 - 1) )
+      if ( v3 == 1 << (((v10 - 1)) & 31) )
       {
         if ( 4 * v3 <= (int32_t)*(uint32_t *)(v15 + 8) || (v13 = bn_expand2(v15, 4 * v3), v11 = (uint64_t **)v15, v13 != 0) )
         {
@@ -8285,7 +8285,7 @@ int BN_div_word(uint32_t *a1, unsigned int a2)
     {
       v4 = BN_num_bits_word(a2);
       v16 = 32 - v4;
-      v15 = a2 << (32 - v4);
+      v15 = a2 << (((32 - v4)) & 31);
       v5 = BN_lshift((void **)a1, a1, 32 - v4);
       result = -1;
       if ( v5 != 0 )
@@ -8312,7 +8312,7 @@ int BN_div_word(uint32_t *a1, unsigned int a2)
           while ( v7 != -1 );
           v3 = v14;
           v6 = v14[1];
-          result = v9 >> v16;
+          result = v9 >> ((v16) & 31);
         }
         if ( v6 > 0 )
         {
@@ -11214,10 +11214,10 @@ LABEL_37:
             if ( (a3 & 7) != 0 )
             {
               memmove(&dest, v65, 9u);
-              for ( i = 0; i != 8; *((uint8_t *)&v69 + i + 3) = ((int)*((uint8_t *)&dest + i) >> (8 - a3 % 8))
+              for ( i = 0; i != 8; *((uint8_t *)&v69 + i + 3) = ((int)*((uint8_t *)&dest + i) >> (((8 - a3 % 8)) & 31))
                                                             | v25 )
               {
-                v25 = *((uint8_t *)&dest + i) << (a3 % 8);
+                v25 = *((uint8_t *)&dest + i) << (((a3 % 8)) & 31);
                 *((uint8_t *)&dest + i++) = v25;
               }
             }
@@ -11339,9 +11339,9 @@ LABEL_8:
           if ( (a3 & 7) != 0 )
           {
             memmove(&dest, src, 9u);
-            for ( j = 0; j != 8; *((uint8_t *)&v69 + j + 3) = ((int)*((uint8_t *)&dest + j) >> (8 - a3 % 8)) | v16 )
+            for ( j = 0; j != 8; *((uint8_t *)&v69 + j + 3) = ((int)*((uint8_t *)&dest + j) >> (((8 - a3 % 8)) & 31)) | v16 )
             {
-              v16 = *((uint8_t *)&dest + j) << (a3 % 8);
+              v16 = *((uint8_t *)&dest + j) << (((a3 % 8)) & 31);
               *((uint8_t *)&dest + j++) = v16;
             }
           }
@@ -11772,8 +11772,8 @@ LABEL_36:
             p_dest = &dest;
             do
             {
-              *(uint8_t *)p_dest = ((int)*((uint8_t *)p_dest + v57 + 1) >> (8 - v53))
-                               | (*((uint8_t *)p_dest + v57) << v53);
+              *(uint8_t *)p_dest = ((int)*((uint8_t *)p_dest + v57 + 1) >> (((8 - v53)) & 31))
+                               | (*((uint8_t *)p_dest + v57) << ((v53) & 31));
               p_dest = (int *)((char *)p_dest + 1);
             }
             while ( p_dest != &v62 );
@@ -11876,7 +11876,7 @@ LABEL_70:
               v13 = &dest;
               do
               {
-                *(uint8_t *)v13 = ((int)*((uint8_t *)v13 + v57 + 1) >> (8 - v53)) | (*((uint8_t *)v13 + v57) << v53);
+                *(uint8_t *)v13 = ((int)*((uint8_t *)v13 + v57 + 1) >> (((8 - v53)) & 31)) | (*((uint8_t *)v13 + v57) << ((v53) & 31));
                 v13 = (int *)((char *)v13 + 1);
               }
               while ( v13 != &v62 );
@@ -17193,7 +17193,7 @@ int CRYPTO_cfb128_1_encrypt(int a1, int a2, int a3, int a4, uint32_t *a5, int a6
       v11 = i & 7;
       v12 = ~(1 << (~(uint8_t)i & 7));
       LOBYTE(v12) = *v10 & v12;
-      result = ((v14[0] & 0x80) >> v11) | v12;
+      result = ((v14[0] & 0x80) >> ((v11) & 31)) | v12;
       *v10 = result;
     }
   }
@@ -18738,7 +18738,7 @@ LABEL_21:
         }
       }
       v27 = (int *)BN_value_one();
-      LOBYTE(v28) = BN_sub((int)(uintptr_t)(v48), *(int **)(a1 + 32), v27);
+      v28 = BN_sub((int)(uintptr_t)(v48), *(int **)(a1 + 32), v27);
       if ( v28 == 0 || !BN_gcd(v51, v48, *(uint32_t **)(a1 + 20), v50) )
       {
 LABEL_48:
@@ -18763,11 +18763,11 @@ LABEL_48:
     if ( BN_mul(*(uint32_t **)(a1 + 16), *(uint32_t *)(a1 + 28), *(uint32_t *)(a1 + 32), v50) == 0 )
       goto LABEL_22;
     v30 = (int *)BN_value_one();
-    LOBYTE(v31) = BN_sub((int)(uintptr_t)(v51), *(int **)(a1 + 28), v30);
+    v31 = BN_sub((int)(uintptr_t)(v51), *(int **)(a1 + 28), v30);
     if ( v31 == 0 )
       goto LABEL_22;
     v32 = (int *)BN_value_one();
-    LOBYTE(v33) = BN_sub((int)(uintptr_t)(v48), *(int **)(a1 + 32), v32);
+    v33 = BN_sub((int)(uintptr_t)(v48), *(int **)(a1 + 32), v32);
     if ( v33 == 0 || BN_mul(v52, (int)(uintptr_t)(v51), (int)(uintptr_t)(v48), v50) == 0 )
       goto LABEL_22;
     if ( (*(uint8_t *)(a1 + 61) & 1) == 0 )

@@ -4916,7 +4916,7 @@ LABEL_23:
         {
           g4_std::string::Rep::M_destroy(v23);
         }
-        LOBYTE(v24) = chatv2::Connectivity::HTTPResponse::HTTPStatus::ToStatusEnum(v48);
+        v24 = chatv2::Connectivity::HTTPResponse::HTTPStatus::ToStatusEnum(v48);
         v25 = (uint32_t *)v52;
         if ( v52 == 0 )
         {

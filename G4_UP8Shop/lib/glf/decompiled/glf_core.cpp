@@ -436,7 +436,7 @@ char glf::AndroidOrientationChanged(glf::Self *self)
     v5[0] = 100;
     v5[1] = v1;
     EventMgr = (glf::EventManager::Self *)glf::GetEventMgr();
-    LOBYTE(v1) = glf::EventManager::SendEvent(EventMgr, (int)(uintptr_t)(v5));
+    v1 = glf::EventManager::SendEvent(EventMgr, (int)(uintptr_t)(v5));
     dword_20C1B50 = v2;
   }
   return v1;
@@ -3138,7 +3138,7 @@ int glf::core::FromVoxArchive::collisionCheck(glf::core::FromVoxArchive::Self *s
     do
     {
       v8 = v6;
-      LOBYTE(v7) = glf::core::FromVoxArchive::collisionCheckCallback(
+      v7 = glf::core::FromVoxArchive::collisionCheckCallback(
                      a2,
                      *(uint32_t *)(*((uint32_t *)v6 + 8) + v5),
                      *(uint32_t *)(*((uint32_t *)v6 + 8) + v5 + 4));
@@ -3374,7 +3374,7 @@ char glf::core::FromVoxArchive::Construct(glf::core::FromVoxArchive::Self *a1, i
       }
       v19 = v9;
       glf::core::FromVoxLinAlloc::AddSize(v23, strlen(src) + 1, 8);
-      LOBYTE(v6) = glf::core::FromVoxLinAlloc::Allocate(v23);
+      v6 = glf::core::FromVoxLinAlloc::Allocate(v23);
       if ( (uint8_t)v6 != 0 )
       {
         Mem = glf::core::FromVoxLinAlloc::GetMem(v23, 24 * *((uint32_t *)a1 + 7), 24);
@@ -3411,7 +3411,7 @@ char glf::core::FromVoxArchive::Construct(glf::core::FromVoxArchive::Self *a1, i
               if ( 4 * *((uint32_t *)a1 + 7) != G4_VCALL<int>(v19, 12, *((uint32_t *)a1 + 12), 4 * *((uint32_t *)a1 + 7)) )
               {
                 G4_VCALL<void>(v19, 8);
-                LOBYTE(v6) = G4_VCALL<int>(v19, 4);
+                v6 = G4_VCALL<int>(v19, 4);
                 return v6;
               }
               *((uint32_t *)a1 + 13) = glf::core::FromVoxLinAlloc::GetMem(v23, v22, 8);

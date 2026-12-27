@@ -784,7 +784,7 @@ int glf::EventManager::RaiseEvent(glf::EventManager::Self *a1, uint16_t *a2)
           if ( v7[4] != 0 )
           {
             if ( (v8 = v5[7], v9 = v5[5], v10 = v5[8], v11 = v5[6], v8 == v9) && v10 == v11
-              || v13 < v10 - v11 + 8 * (v8 - v9) && ((1 << v13) & *(uint32_t *)(v9 + v14)) != 0 )
+              || v13 < v10 - v11 + 8 * (v8 - v9) && ((1 << ((v13) & 31)) & *(uint32_t *)(v9 + v14)) != 0 )
             {
               if ( G4_VCALL<uint8_t>(v7, 8, a2) != 0 )
                 break;

@@ -692,7 +692,7 @@ int gameswf::RenderFX::preloadGlyphs(int a1, char *a2, char *s, int a4, char a5,
   v15 = a6;
   while ( 1 )
   {
-    LOWORD(v8) = gameswf::decodeNextUnicodeCharacter(&a2);
+    v8 = gameswf::decodeNextUnicodeCharacter(&a2);
     v9 = v8;
     if ( v8 == 0 )
       break;
@@ -2624,7 +2624,7 @@ char gameswf::RenderFX::collectCharacters(int a1, int a2, gameswf::Character::Se
 LABEL_18:
           if ( a3 != nullptr )
           {
-            LOBYTE(v6) = G4_VCALL<int>(a3, 8, 4);
+            v6 = G4_VCALL<int>(a3, 8, 4);
             if ( (uint8_t)v6 != 0 )
             {
               v6 = *((uint32_t *)a3 + 54);
@@ -2634,7 +2634,7 @@ LABEL_18:
                 do
                 {
                   v20 = *(gameswf::Character::Self **)(*((uint32_t *)a3 + 53) + 4 * v11++);
-                  LOBYTE(v6) = gameswf::RenderFX::collectCharacters(a1, a2, v20, needle, a5);
+                  v6 = gameswf::RenderFX::collectCharacters(a1, a2, v20, needle, a5);
                 }
                 while ( v11 < (int32_t)(*((uint32_t *)a3 + 54)) );
               }

@@ -491,7 +491,7 @@ int vox::VoxArchive::collisionCheck(vox::VoxArchive::Self *self, vox::VoxArchive
     v4 = 0;
     do
     {
-      LOBYTE(v5) = vox::VoxArchive::collisionCheckCallback(
+      v5 = vox::VoxArchive::collisionCheckCallback(
                      a2,
                      *(uint32_t *)(*((uint32_t *)self + 8) + 16 * v4),
                      *(uint32_t *)(*((uint32_t *)self + 8) + 16 * v4 + 4));

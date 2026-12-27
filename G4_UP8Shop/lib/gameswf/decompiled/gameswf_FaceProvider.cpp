@@ -69,7 +69,7 @@ int gameswf::FaceProvider::FaceEntry::GetFace(gameswf::FaceProvider::FaceEntry::
 {
   int v2;
 
-  LOBYTE(v2) = gameswf::FaceProvider::FaceEntry::GetAvailableFaceStyle(self, a2);
+  v2 = gameswf::FaceProvider::FaceEntry::GetAvailableFaceStyle(self, a2);
   return *((uint32_t *)self + v2);
 }
 
@@ -175,7 +175,7 @@ int gameswf::FaceProvider::GetHBFontByFaceId(gameswf::FaceProvider::Self *self, 
   int v3;
 
   v2 = (gameswf::FaceProvider::FaceEntry::Self *)(*(uint32_t *)self + 36 * (a2 >> 2));
-  LOBYTE(v3) = gameswf::FaceProvider::FaceEntry::GetAvailableFaceStyle(v2, a2 & 3);
+  v3 = gameswf::FaceProvider::FaceEntry::GetAvailableFaceStyle(v2, a2 & 3);
   return *((uint32_t *)v2 + v3 + 4);
 }
 
@@ -244,7 +244,7 @@ int gameswf::FaceProvider::GetFaceIdByWChar(gameswf::FaceProvider::Self *self, u
     *a5 = result;
   v12 = (gameswf::FaceProvider::FaceEntry::Self *)(*(uint32_t *)v5 + v8);
   Style = gameswf::FaceProvider::FaceEntry::GetStyle(v12, a3, a4);
-  LOBYTE(v14) = gameswf::FaceProvider::FaceEntry::GetAvailableFaceStyle(v12, Style);
+  v14 = gameswf::FaceProvider::FaceEntry::GetAvailableFaceStyle(v12, Style);
   return (4 * PreferedTypefaceId) | v14;
 }
 

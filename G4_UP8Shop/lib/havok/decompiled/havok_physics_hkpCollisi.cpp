@@ -284,7 +284,7 @@ LABEL_13:
   }
   while ( v14 != 8 );
   for ( j = 0; j != 35; ++j )
-    *((uint32_t *)a1 + j + 68) = 1 << j;
+    *((uint32_t *)a1 + j + 68) = 1 << ((j) & 31);
   result = hkpCollisionDispatcher::resetCreationFunctions(a1);
   *((uint8_t *)a1 + 8401) = 0;
   return result;

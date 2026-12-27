@@ -1149,7 +1149,7 @@ char marisa::grimoire::io::Reader::read_data(marisa::grimoire::io::Reader::Self 
 
   buf = ptr;
   v4 = n;
-  LOBYTE(v5) = marisa::grimoire::io::Reader::is_open(self);
+  v5 = marisa::grimoire::io::Reader::is_open(self);
   if ( (uint8_t)v5 == 0 )
     goto LABEL_15;
   if ( n != 0 )
@@ -1434,7 +1434,7 @@ char marisa::grimoire::io::Writer::write_data(marisa::grimoire::io::Writer::Self
 
   buf = ptr;
   v4 = a3;
-  LOBYTE(v5) = marisa::grimoire::io::Writer::is_open(self);
+  v5 = marisa::grimoire::io::Writer::is_open(self);
   if ( (uint8_t)v5 == 0 )
     goto LABEL_16;
   if ( a3 != 0 )
@@ -2312,7 +2312,7 @@ void marisa::grimoire::trie::LoudsTrie::fill_cache(marisa::grimoire::trie::Louds
       LOBYTE(v3) = 0;
       v6[2] = v3 | *(uint8_t *)(*((uint32_t *)self + 79) + v7);
       v4 = -256;
-      if ( ((*(uint32_t *)(*((uint32_t *)self + 54) + 4 * (v7 >> 5)) >> v7) & 1) != 0 )
+      if ( ((*(uint32_t *)(*((uint32_t *)self + 54) + 4 * (v7 >> 5)) >> ((v7) & 31)) & 1) != 0 )
       {
         marisa::grimoire::vector::BitVector::rank1((marisa::grimoire::trie::LoudsTrie::Self *)((char *)self + 208), v7);
         v9 = *((uint32_t *)self + 90);
@@ -2320,11 +2320,11 @@ void marisa::grimoire::trie::LoudsTrie::fill_cache(marisa::grimoire::trie::Louds
         v11 = (v9 * v8) & 0x1F;
         v12 = v10 >> 5;
         if ( (unsigned int)(v11 + v9) <= 0x20 )
-          v13 = *((uint32_t *)self + 91) & (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v12) >> v11);
+          v13 = *((uint32_t *)self + 91) & (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v12) >> ((v11) & 31));
         else
           v13 = *((uint32_t *)self + 91)
-              & ((*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v12) >> v11)
-               | (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v12 + 4) << (32 - v11)));
+              & ((*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v12) >> ((v11) & 31))
+               | (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v12 + 4) << (((32 - v11)) & 31)));
         v4 = v13 << 8;
       }
       ++v2;
@@ -2460,7 +2460,7 @@ LABEL_20:
         return result;
     }
     v8 = *((uint32_t *)self + 80);
-    if ( ((*(uint32_t *)(*((uint32_t *)self + 54) + 4 * (a3 >> 5)) >> a3) & 1) == 0 )
+    if ( ((*(uint32_t *)(*((uint32_t *)self + 54) + 4 * (a3 >> 5)) >> ((a3) & 31)) & 1) == 0 )
       break;
     v42 = *(uint8_t *)(v8 + a3);
     marisa::grimoire::vector::BitVector::rank1((marisa::grimoire::trie::LoudsTrie::Self *)((char *)self + 208), a3);
@@ -2469,11 +2469,11 @@ LABEL_20:
     v12 = (v10 * v9) & 0x1F;
     v13 = v11 >> 5;
     if ( (unsigned int)(v12 + v10) <= 0x20 )
-      v14 = *((uint32_t *)self + 91) & (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v13) >> v12);
+      v14 = *((uint32_t *)self + 91) & (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v13) >> ((v12) & 31));
     else
       v14 = *((uint32_t *)self + 91)
-          & ((*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v13) >> v12)
-           | (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v13 + 4) << (32 - v12)));
+          & ((*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v13) >> ((v12) & 31))
+           | (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v13 + 4) << (((32 - v12)) & 31)));
     v15 = *((marisa::grimoire::trie::LoudsTrie::Self **)self + 125);
     v33 = v42 | (v14 << 8);
     if ( v15 != nullptr )
@@ -2678,7 +2678,7 @@ int marisa::grimoire::trie::LoudsTrie::reverse_lookup(marisa::grimoire::trie::Lo
     *((uint32_t *)a2 + 5) = result;
     return result;
   }
-  while ( ((*(uint32_t *)(*((uint32_t *)v2 + 54) + 4 * (v5 >> 5)) >> v5) & 1) != 0 )
+  while ( ((*(uint32_t *)(*((uint32_t *)v2 + 54) + 4 * (v5 >> 5)) >> ((v5) & 31)) & 1) != 0 )
   {
     v44 = v3[3];
     v42 = *(uint8_t *)(*((uint32_t *)v2 + 80) + v5);
@@ -2688,11 +2688,11 @@ int marisa::grimoire::trie::LoudsTrie::reverse_lookup(marisa::grimoire::trie::Lo
     v9 = (v7 * v6) & 0x1F;
     v10 = v8 >> 5;
     if ( (unsigned int)(v9 + v7) <= 0x20 )
-      v11 = *((uint32_t *)v2 + 91) & (*(uint32_t *)(*((uint32_t *)v2 + 86) + 4 * v10) >> v9);
+      v11 = *((uint32_t *)v2 + 91) & (*(uint32_t *)(*((uint32_t *)v2 + 86) + 4 * v10) >> ((v9) & 31));
     else
       v11 = *((uint32_t *)v2 + 91)
-          & ((*(uint32_t *)(*((uint32_t *)v2 + 86) + 4 * v10) >> v9)
-           | (*(uint32_t *)(*((uint32_t *)v2 + 86) + 4 * v10 + 4) << (32 - v9)));
+          & ((*(uint32_t *)(*((uint32_t *)v2 + 86) + 4 * v10) >> ((v9) & 31))
+           | (*(uint32_t *)(*((uint32_t *)v2 + 86) + 4 * v10 + 4) << (((32 - v9)) & 31)));
     v12 = *((marisa::grimoire::trie::LoudsTrie::Self **)v2 + 125);
     v37 = v42 | (v11 << 8);
     if ( v12 != nullptr )
@@ -2903,7 +2903,7 @@ int marisa::grimoire::trie::LoudsTrie::match(marisa::grimoire::trie::LoudsTrie::
       v6 = v4 + 12 * (a3 & *((uint32_t *)self + 132));
       if ( a3 == *(uint32_t *)(v6 + 4) )
         break;
-      if ( ((*(uint32_t *)(*((uint32_t *)self + 54) + 4 * (a3 >> 5)) >> a3) & 1) != 0 )
+      if ( ((*(uint32_t *)(*((uint32_t *)self + 54) + 4 * (a3 >> 5)) >> ((a3) & 31)) & 1) != 0 )
       {
         v32 = *(uint8_t *)(*((uint32_t *)self + 80) + a3);
         v27 = (marisa::grimoire::trie::Tail::Self *)((marisa::grimoire::trie::LoudsTrie::Self *)((char *)self + 208));
@@ -2915,11 +2915,11 @@ int marisa::grimoire::trie::LoudsTrie::match(marisa::grimoire::trie::LoudsTrie::
           v10 = (v8 * v7) & 0x1F;
           v11 = v9 >> 5;
           if ( (unsigned int)(v10 + v8) <= 0x20 )
-            v12 = *((uint32_t *)self + 91) & (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v11) >> v10);
+            v12 = *((uint32_t *)self + 91) & (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v11) >> ((v10) & 31));
           else
             v12 = *((uint32_t *)self + 91)
-                & ((*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v11) >> v10)
-                 | (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v11 + 4) << (32 - v10)));
+                & ((*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v11) >> ((v10) & 31))
+                 | (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v11 + 4) << (((32 - v10)) & 31)));
           v13 = *((marisa::grimoire::trie::LoudsTrie::Self **)self + 125);
           v28 = a2;
           v29 = v32 | (v12 << 8);
@@ -2937,11 +2937,11 @@ int marisa::grimoire::trie::LoudsTrie::match(marisa::grimoire::trie::LoudsTrie::
           v24 = (v22 * v21) & 0x1F;
           v25 = v23 >> 5;
           if ( (unsigned int)(v24 + v22) <= 0x20 )
-            v26 = *((uint32_t *)self + 91) & (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v25) >> v24);
+            v26 = *((uint32_t *)self + 91) & (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v25) >> ((v24) & 31));
           else
             v26 = *((uint32_t *)self + 91)
-                & ((*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v25) >> v24)
-                 | (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v25 + 4) << (32 - v24)));
+                & ((*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v25) >> ((v24) & 31))
+                 | (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v25 + 4) << (((32 - v24)) & 31)));
           v29 = v32 | (v26 << 8);
           v28 = a2;
         }
@@ -3034,7 +3034,7 @@ LABEL_5:
           return result;
         }
         v5 = v3[13];
-        if ( ((*(uint32_t *)(*((uint32_t *)self + 28) + 4 * (v3[12] >> 5)) >> v3[12]) & 1) != 0 )
+        if ( ((*(uint32_t *)(*((uint32_t *)self + 28) + 4 * (v3[12] >> 5)) >> ((v3[12]) & 31)) & 1) != 0 )
         {
           v6 = *(uint32_t *)a2;
           *((uint32_t *)a2 + 4) = v5;
@@ -3083,7 +3083,7 @@ int marisa::grimoire::trie::LoudsTrie::lookup(marisa::grimoire::trie::LoudsTrie:
     v2 = v3[13];
   }
   result = 0;
-  if ( ((*(uint32_t *)(*((uint32_t *)self + 28) + 4 * (v3[12] >> 5)) >> *((uint8_t *)v3 + 48)) & 1) != 0 )
+  if ( ((*(uint32_t *)(*((uint32_t *)self + 28) + 4 * (v3[12] >> 5)) >> ((*((uint8_t *)v3 + 48)) & 31)) & 1) != 0 )
   {
     v6 = *(uint32_t *)a2;
     *((uint32_t *)a2 + 4) = v4;
@@ -3192,7 +3192,7 @@ int marisa::grimoire::trie::LoudsTrie::prefix_match(marisa::grimoire::trie::Loud
     else
     {
       v5 = *((uint32_t *)self + 80);
-      if ( ((*(uint32_t *)(*((uint32_t *)self + 54) + 4 * (a3 >> 5)) >> a3) & 1) != 0 )
+      if ( ((*(uint32_t *)(*((uint32_t *)self + 54) + 4 * (a3 >> 5)) >> ((a3) & 31)) & 1) != 0 )
       {
         v41 = *(uint8_t *)(v5 + a3);
         marisa::grimoire::vector::BitVector::rank1((marisa::grimoire::trie::LoudsTrie::Self *)((char *)self + 208), a3);
@@ -3201,11 +3201,11 @@ int marisa::grimoire::trie::LoudsTrie::prefix_match(marisa::grimoire::trie::Loud
         v16 = (v14 * v13) & 0x1F;
         v17 = v15 >> 5;
         if ( (unsigned int)(v16 + v14) <= 0x20 )
-          v18 = *((uint32_t *)self + 91) & (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v17) >> v16);
+          v18 = *((uint32_t *)self + 91) & (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v17) >> ((v16) & 31));
         else
           v18 = *((uint32_t *)self + 91)
-              & ((*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v17) >> v16)
-               | (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v17 + 4) << (32 - v16)));
+              & ((*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v17) >> ((v16) & 31))
+               | (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v17 + 4) << (((32 - v16)) & 31)));
         v19 = *((marisa::grimoire::trie::LoudsTrie::Self **)self + 125);
         v34 = v41 | (v18 << 8);
         if ( v19 != nullptr )
@@ -3523,7 +3523,7 @@ g4_m128_lane<int32_t>(v3[2], 1) = v46 + 1;
     }
     v69 = (unsigned int *)(v21 + 20 * v8);
     v22 = v69[1];
-    v23 = *(uint32_t *)(*((uint32_t *)v2 + 2) + 4 * (v22 >> 5)) >> v22;
+    v23 = *(uint32_t *)(*((uint32_t *)v2 + 2) + 4 * (v22 >> 5)) >> ((v22) & 31);
     v69[1] = v22 + 1;
     if ( (v23 & 1) != 0 )
       break;
@@ -3637,7 +3637,7 @@ LABEL_24:
   }
   ++g4_m128_lane<int32_t>(v3[3], 2);
   v10 = *v69;
-  if ( ((*(uint32_t *)(*((uint32_t *)v2 + 54) + 4 * (*v69 >> 5)) >> *v69) & 1) != 0 )
+  if ( ((*(uint32_t *)(*((uint32_t *)v2 + 54) + 4 * (*v69 >> 5)) >> ((*v69) & 31)) & 1) != 0 )
   {
     v11 = v69[3];
     v12 = v11 + 1;
@@ -3653,11 +3653,11 @@ LABEL_24:
     v15 = (v13 * v12) & 0x1F;
     v16 = v14 >> 5;
     if ( (unsigned int)(v15 + v13) <= 0x20 )
-      v17 = *((uint32_t *)v2 + 91) & (*(uint32_t *)(*((uint32_t *)v2 + 86) + 4 * v16) >> v15);
+      v17 = *((uint32_t *)v2 + 91) & (*(uint32_t *)(*((uint32_t *)v2 + 86) + 4 * v16) >> ((v15) & 31));
     else
       v17 = *((uint32_t *)v2 + 91)
-          & ((*(uint32_t *)(*((uint32_t *)v2 + 86) + 4 * v16) >> v15)
-           | (*(uint32_t *)(*((uint32_t *)v2 + 86) + 4 * v16 + 4) << (32 - v15)));
+          & ((*(uint32_t *)(*((uint32_t *)v2 + 86) + 4 * v16) >> ((v15) & 31))
+           | (*(uint32_t *)(*((uint32_t *)v2 + 86) + 4 * v16 + 4) << (((32 - v15)) & 31)));
     v18 = *((marisa::grimoire::trie::LoudsTrie::Self **)v2 + 125);
     v56 = v64 | (v17 << 8);
     if ( v18 != nullptr )
@@ -3688,7 +3688,7 @@ g4_m128_lane<int32_t>(*(v3), 3) = v19;
   }
   v20 = *v69;
   v69[2] = v19;
-  if ( ((*(uint32_t *)(*((uint32_t *)v2 + 28) + 4 * (v20 >> 5)) >> v20) & 1) == 0 )
+  if ( ((*(uint32_t *)(*((uint32_t *)v2 + 28) + 4 * (v20 >> 5)) >> ((v20) & 31)) & 1) == 0 )
   {
     v8 =g4_m128_lane<int32_t>(v3[3], 2);
     goto LABEL_24;
@@ -4782,7 +4782,7 @@ LABEL_13:
   v16 = 0;
   for ( i = 0; v16 < v103; *(uint32_t *)(v101 + v18) >>= 8 )
   {
-    while ( ((*(uint32_t *)(*((uint32_t *)a1 + 54) + 4 * (i >> 5)) >> i) & 1) == 0 )
+    while ( ((*(uint32_t *)(*((uint32_t *)a1 + 54) + 4 * (i >> 5)) >> ((i) & 31)) & 1) == 0 )
       ++i;
     v18 = 4 * v16;
     v19 = *(uint32_t *)(v101 + 4 * v16++);
@@ -5174,7 +5174,7 @@ LABEL_42:
 LABEL_12:
   v23 = 0;
   if ( v22 != 0 )
-    v23 = 0xFFFFFFFF >> (32 - v22);
+    v23 = 0xFFFFFFFF >> (((32 - v22)) & 31);
   if ( v18 != 0 )
   {
     v6 = 0;
@@ -5183,10 +5183,10 @@ LABEL_12:
     {
       v8 = v6 & 0x1F;
       v20 = *(uint32_t *)(*((uint32_t *)a2 + 2) + 4 * v7) & v23;
-      *(uint32_t *)(v19 + 4 * (v6 >> 5)) = (v20 << v8) | *(uint32_t *)(v19 + 4 * (v6 >> 5)) & ~(v23 << v8);
+      *(uint32_t *)(v19 + 4 * (v6 >> 5)) = (v20 << ((v8) & 31)) | *(uint32_t *)(v19 + 4 * (v6 >> 5)) & ~(v23 << ((v8) & 31));
       if ( v8 + v22 > 0x20 )
-        *(uint32_t *)(v19 + 4 * (v6 >> 5) + 4) = (v20 >> (32 - v8))
-                                             | *(uint32_t *)(v19 + 4 * (v6 >> 5) + 4) & ~(v23 >> (32 - v8));
+        *(uint32_t *)(v19 + 4 * (v6 >> 5) + 4) = (v20 >> (((32 - v8)) & 31))
+                                             | *(uint32_t *)(v19 + 4 * (v6 >> 5) + 4) & ~(v23 >> (((32 - v8)) & 31));
       ++v7;
       v6 += v22;
     }
@@ -5670,7 +5670,7 @@ int marisa::grimoire::trie::LoudsTrie::find_child(marisa::grimoire::trie::LoudsT
   }
   v7 = marisa::grimoire::vector::BitVector::select0(self, *(uint32_t *)(v2 + 48)) + 1;
   result = 0;
-  if ( ((*(uint32_t *)(*((uint32_t *)self + 2) + 4 * (v7 >> 5)) >> v7) & 1) != 0 )
+  if ( ((*(uint32_t *)(*((uint32_t *)self + 2) + 4 * (v7 >> 5)) >> ((v7) & 31)) & 1) != 0 )
   {
     v9 = v7 + -1 - *(uint32_t *)(v2 + 48);
     *(uint32_t *)(v2 + 48) = v9;
@@ -5678,7 +5678,7 @@ int marisa::grimoire::trie::LoudsTrie::find_child(marisa::grimoire::trie::LoudsT
     v20 = v7;
     while ( 1 )
     {
-      if ( ((*(uint32_t *)(*((uint32_t *)self + 54) + 4 * (v9 >> 5)) >> v9) & 1) != 0 )
+      if ( ((*(uint32_t *)(*((uint32_t *)self + 54) + 4 * (v9 >> 5)) >> ((v9) & 31)) & 1) != 0 )
       {
         if ( v21 == -1 )
         {
@@ -5697,11 +5697,11 @@ int marisa::grimoire::trie::LoudsTrie::find_child(marisa::grimoire::trie::LoudsT
         v22 = (v10 * v21) & 0x1F;
         v11 = (unsigned int)(v10 * v21) >> 5;
         if ( (unsigned int)(v22 + v10) <= 0x20 )
-          v12 = *((uint32_t *)self + 91) & (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v11) >> v22);
+          v12 = *((uint32_t *)self + 91) & (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v11) >> ((v22) & 31));
         else
           v12 = *((uint32_t *)self + 91)
-              & ((*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v11) >> v22)
-               | (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v11 + 4) << (32 - v22)));
+              & ((*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v11) >> ((v22) & 31))
+               | (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v11 + 4) << (((32 - v22)) & 31)));
         v13 = *((marisa::grimoire::trie::LoudsTrie::Self **)self + 125);
         v19 = v23 | (v12 << 8);
         if ( v13 != nullptr )
@@ -5725,7 +5725,7 @@ int marisa::grimoire::trie::LoudsTrie::find_child(marisa::grimoire::trie::LoudsT
       }
       ++v20;
       *(uint32_t *)(v2 + 48) = ++v9;
-      if ( ((*(uint32_t *)(*((uint32_t *)self + 2) + 4 * (v20 >> 5)) >> v20) & 1) == 0 )
+      if ( ((*(uint32_t *)(*((uint32_t *)self + 2) + 4 * (v20 >> 5)) >> ((v20) & 31)) & 1) == 0 )
         return 0;
     }
   }
@@ -5811,13 +5811,13 @@ int marisa::grimoire::trie::LoudsTrie::predictive_find_child(marisa::grimoire::t
   }
   v6 = marisa::grimoire::vector::BitVector::select0(self, v2[12]) + 1;
   result = 0;
-  if ( ((*(uint32_t *)(*((uint32_t *)self + 2) + 4 * (v6 >> 5)) >> v6) & 1) == 0 )
+  if ( ((*(uint32_t *)(*((uint32_t *)self + 2) + 4 * (v6 >> 5)) >> ((v6) & 31)) & 1) == 0 )
     return result;
   v8 = v6 + -1 - v2[12];
   v2[12] = v8;
   v25 = -1;
   v22 = v6;
-  while ( ((*(uint32_t *)(*((uint32_t *)self + 54) + 4 * (v8 >> 5)) >> v8) & 1) != 0 )
+  while ( ((*(uint32_t *)(*((uint32_t *)self + 54) + 4 * (v8 >> 5)) >> ((v8) & 31)) & 1) != 0 )
   {
     if ( v25 == -1 )
     {
@@ -5834,11 +5834,11 @@ int marisa::grimoire::trie::LoudsTrie::predictive_find_child(marisa::grimoire::t
     v26 = (unsigned int)(v9 * v25) >> 5;
     v10 = ((uint8_t)v9 * (uint8_t)v25) & 0x1F;
     if ( (unsigned int)(v10 + v9) <= 0x20 )
-      v11 = *((uint32_t *)self + 91) & (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v26) >> v10);
+      v11 = *((uint32_t *)self + 91) & (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v26) >> ((v10) & 31));
     else
       v11 = *((uint32_t *)self + 91)
-          & ((*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v26) >> v10)
-           | (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v26 + 4) << (32 - v10)));
+          & ((*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v26) >> ((v10) & 31))
+           | (*(uint32_t *)(*((uint32_t *)self + 86) + 4 * v26 + 4) << (((32 - v10)) & 31)));
     v12 = *((marisa::grimoire::trie::LoudsTrie::Self **)self + 125);
     v21 = v27 | (v11 << 8);
     if ( v12 != nullptr )
@@ -5856,7 +5856,7 @@ int marisa::grimoire::trie::LoudsTrie::predictive_find_child(marisa::grimoire::t
 LABEL_13:
     ++v22;
     v2[12] = ++v8;
-    if ( ((*(uint32_t *)(*((uint32_t *)self + 2) + 4 * (v22 >> 5)) >> v22) & 1) == 0 )
+    if ( ((*(uint32_t *)(*((uint32_t *)self + 2) + 4 * (v22 >> 5)) >> ((v22) & 31)) & 1) == 0 )
       return 0;
   }
   v24 = *(uint8_t *)(*((uint32_t *)self + 80) + v8);
@@ -6781,7 +6781,7 @@ int marisa::grimoire::vector::BitVector::push_back(marisa::grimoire::vector::Bit
   if ( a2 )
   {
     result = *((uint32_t *)self + 1) + 4 * (v2 >> 5);
-    *(uint32_t *)result |= 1 << v2;
+    *(uint32_t *)result |= 1 << ((v2) & 31);
     ++*((uint32_t *)self + 7);
     v2 = *((uint32_t *)self + 6);
   }
@@ -7165,7 +7165,7 @@ LABEL_57:
       *(uint32_t *)(v3 + 12) = ++v20;
       v24 = *(uint32_t *)(*((uint32_t *)self + 8) + 4 * (a3 >> 5));
       v25 = a3++;
-      result = v24 >> v25;
+      result = v24 >> ((v25) & 31);
     }
     while ( (result & 1) == 0 );
   }
@@ -7312,7 +7312,7 @@ int marisa::grimoire::trie::Tail::match(marisa::grimoire::trie::Tail::Self *self
     while ( *(uint8_t *)(*((uint32_t *)self + 2) + v4) == *(uint8_t *)(*(uint32_t *)v3 + v5) )
     {
       *(uint32_t *)(v10 + 52) = ++v5;
-      if ( ((*(uint32_t *)(*((uint32_t *)self + 8) + 4 * (v4 >> 5)) >> v4) & 1) != 0 )
+      if ( ((*(uint32_t *)(*((uint32_t *)self + 8) + 4 * (v4 >> 5)) >> ((v4) & 31)) & 1) != 0 )
         return 1;
       v3 = a2;
       ++v4;
@@ -7800,7 +7800,7 @@ LABEL_60:
     *(uint32_t *)(v3 + 12) = v27;
     v23 = v28 + 1;
     *(uint32_t *)(v3 + 52) = v23;
-    if ( ((*(uint32_t *)(*((uint32_t *)self + 8) + 4 * (a3 >> 5)) >> a3) & 1) != 0 )
+    if ( ((*(uint32_t *)(*((uint32_t *)self + 8) + 4 * (a3 >> 5)) >> ((a3) & 31)) & 1) != 0 )
       return 1;
     ++a3;
     if ( v23 >= *((uint32_t *)a2 + 1) )
@@ -7917,7 +7917,7 @@ LABEL_122:
         v60 = *(uint32_t *)(*((uint32_t *)self + 8) + 4 * (a3 >> 5));
         v61 = a3++;
       }
-      while ( ((v60 >> v61) & 1) == 0 );
+      while ( ((v60 >> ((v61) & 31)) & 1) == 0 );
       return 1;
     }
   }
@@ -9480,7 +9480,7 @@ LABEL_199:
         *(uint32_t *)(a1 + 36) = v153;
       }
       v71 = (uint32_t *)(*(uint32_t *)(a1 + 28) + 4 * (v63 >> 5));
-      *v71 |= 1 << v63;
+      *v71 |= 1 << ((v63) & 31);
       ++*(uint32_t *)(a1 + 52);
       ++*(uint32_t *)(a1 + 48);
 LABEL_61:
@@ -10534,7 +10534,7 @@ LABEL_27:
             abort();
         }
       }
-      if ( ((*(uint32_t *)(*((uint32_t *)v4 + 2) + 4 * (v23 >> 5)) >> v23) & 1) != 0 )
+      if ( ((*(uint32_t *)(*((uint32_t *)v4 + 2) + 4 * (v23 >> 5)) >> ((v23) & 31)) & 1) != 0 )
       {
         if ( a4 && (v161 & 0x1FF) == 0 )
         {

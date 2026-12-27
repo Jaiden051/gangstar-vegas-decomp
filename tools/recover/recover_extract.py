@@ -880,7 +880,7 @@ def fix_callee_types(cfunc):
             return 0
     V().apply_to(cfunc.body, None)
     for ea in set(calls):
-        if ea in _callee_done or seg_kind(ea) != "code" or not ida_funcs.get_func(ea):
+        if ea == PC_THUNK or ea in _callee_done or seg_kind(ea) != "code" or not ida_funcs.get_func(ea):
             continue
         cur = ida_typeinf.tinfo_t()
         has = ida_nalt.get_tinfo(cur, ea)
@@ -1341,6 +1341,8 @@ def main():
         r = Refs()
         r.apply_to(c.body, None)
         rec["text"] = "\n".join(ida_lines.tag_remove(l.line) for l in c.get_pseudocode())
+        if "sub_%X(" % PC_THUNK in rec["text"]:  # ebx unresolved: every global address would be wrong
+            print("THUNK %x" % ea, flush=True)
         rec["lvars"] = lvar_info(c)
         rec["warn"] = sorted({w.id for w in c.get_warnings()})
         rec["sig"] = sig_info(ea, c)

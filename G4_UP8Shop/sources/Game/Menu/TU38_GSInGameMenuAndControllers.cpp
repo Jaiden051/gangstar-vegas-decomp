@@ -2640,7 +2640,7 @@ char sub_C29C40(int a1, int a2, char a3)
     v4 = nullptr;
     if ( byte_20D5248 == 0 )
       v4 = (int *)(&dword_20D5240);
-    LOBYTE(v3) = sub_9767E0((int)(uintptr_t)(v4));
+    v3 = sub_9767E0((int)(uintptr_t)(v4));
     if ( (uint8_t)v3 == 0 )
     {
       if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
@@ -2652,7 +2652,7 @@ char sub_C29C40(int a1, int a2, char a3)
       v5 = nullptr;
       if ( byte_20D5248 == 0 )
         v5 = (int *)(&dword_20D5240);
-      LOBYTE(v3) = sub_977850((int)(uintptr_t)(v5));
+      v3 = sub_977850((int)(uintptr_t)(v5));
       if ( (uint8_t)v3 == 0 && *(uint8_t *)(a1 + 47) != 0 )
       {
         v6 = *(uint32_t *)(a2 + 4);
@@ -2674,7 +2674,7 @@ char sub_C29C40(int a1, int a2, char a3)
           if ( v6 <= 6 )
             v7 = 4 * v6;
         }
-        LOBYTE(v3) = glf::SimpleButton::IsUp((glf::SimpleButton::Self *)(*(uint32_t *)(a2 + 8) + v7));
+        v3 = glf::SimpleButton::IsUp((glf::SimpleButton::Self *)(*(uint32_t *)(a2 + 8) + v7));
         if ( (uint8_t)v3 == 0 )
           goto LABEL_21;
         v9 = *(uint32_t *)(a2 + 4);
@@ -2696,7 +2696,7 @@ char sub_C29C40(int a1, int a2, char a3)
           if ( v9 <= 4 )
             v10 = 4 * v9;
         }
-        LOBYTE(v3) = glf::SimpleButton::IsUp((glf::SimpleButton::Self *)(*(uint32_t *)(a2 + 8) + v10));
+        v3 = glf::SimpleButton::IsUp((glf::SimpleButton::Self *)(*(uint32_t *)(a2 + 8) + v10));
         if ( (uint8_t)v3 == 0 )
           goto LABEL_21;
         v11 = *(uint32_t *)(a2 + 4);
@@ -2718,7 +2718,7 @@ char sub_C29C40(int a1, int a2, char a3)
           if ( v11 <= 3 )
             v12 = 4 * v11;
         }
-        LOBYTE(v3) = glf::SimpleButton::IsUp((glf::SimpleButton::Self *)(*(uint32_t *)(a2 + 8) + v12));
+        v3 = glf::SimpleButton::IsUp((glf::SimpleButton::Self *)(*(uint32_t *)(a2 + 8) + v12));
         if ( (uint8_t)v3 != 0
           && (v13 = (glf::SimpleButton::Self *)sub_7EAAC0((unsigned int *)(a2 + 4), 6u),
               LOBYTE(v3) = glf::SimpleButton::IsUp(v13),
@@ -2740,7 +2740,7 @@ char sub_C29C40(int a1, int a2, char a3)
             v14 = nullptr;
             if ( byte_20D54A8 == 0 )
               v14 = (int *)(&dword_20D54A0);
-            LOBYTE(v3) = sub_A736A0(v14, (int)(uintptr_t)(v19));
+            v3 = sub_A736A0(v14, (int)(uintptr_t)(v19));
           }
           else
           {
@@ -2757,7 +2757,7 @@ char sub_C29C40(int a1, int a2, char a3)
             v15 = nullptr;
             if ( byte_20D54A8 == 0 )
               v15 = (int *)(&dword_20D54A0);
-            LOBYTE(v3) = sub_A736A0(v15, (int)(uintptr_t)(v17));
+            v3 = sub_A736A0(v15, (int)(uintptr_t)(v17));
           }
         }
         else
@@ -2778,7 +2778,7 @@ LABEL_21:
             v8 = nullptr;
             if ( byte_20D54A8 == 0 )
               v8 = (int *)(&dword_20D54A0);
-            LOBYTE(v3) = sub_A736A0(v8, (int)(uintptr_t)(v18));
+            v3 = sub_A736A0(v8, (int)(uintptr_t)(v18));
           }
         }
       }

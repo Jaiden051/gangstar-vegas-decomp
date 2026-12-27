@@ -8359,8 +8359,8 @@ int sub_6E2FA0(int a1, float a2, float *a3)
             v25 = G4_VCALL<uint8_t>(v47, 36, 32) == 0;
             v43 = v47[10];
             v39 = v25
-                ? ((int)*(uint16_t *)(v43 + 4) >> v37) & 1
-                : ((int)*(uint16_t *)(v43 + 6) >> v37) & 1;
+                ? ((int)*(uint16_t *)(v43 + 4) >> ((v37) & 31)) & 1
+                : ((int)*(uint16_t *)(v43 + 6) >> ((v37) & 31)) & 1;
             ++v37;
             sub_62AB50((int *)v65, (int *)v66, (uint8_t)v39 == 0 ? 1347440780 : 1347456080);
             sub_62AB50((int *)v67, (int *)v68, -2130735928);
@@ -8518,9 +8518,9 @@ int sub_6E3860(uint32_t *a1, char a2)
   v2 = G4_VCALL<uint8_t>(a1, 36, 32) == 0;
   v3 = a1[10];
   if ( v2 )
-    return ((int)*(uint16_t *)(v3 + 4) >> a2) & 1;
+    return ((int)*(uint16_t *)(v3 + 4) >> ((a2) & 31)) & 1;
   else
-    return ((int)*(uint16_t *)(v3 + 6) >> a2) & 1;
+    return ((int)*(uint16_t *)(v3 + 6) >> ((a2) & 31)) & 1;
 }
 
 // ----------------------------------------------------------------------------
@@ -8879,10 +8879,10 @@ int sub_6E3FF0(uint8_t **a1)
     v5 = a1[10];
     if ( v1 )
     {
-      if ( (((int)*((uint16_t *)v5 + 2) >> v4) & 1) != 0 )
+      if ( (((int)*((uint16_t *)v5 + 2) >> ((v4) & 31)) & 1) != 0 )
         return v4;
     }
-    else if ( (((int)*((uint16_t *)v5 + 3) >> v4) & 1) != 0 )
+    else if ( (((int)*((uint16_t *)v5 + 3) >> ((v4) & 31)) & 1) != 0 )
     {
       return v4;
     }
@@ -8915,10 +8915,10 @@ int sub_6E4090(uint8_t **a1)
     v4 = a1[10];
     if ( v1 )
     {
-      if ( (((int)*((uint16_t *)v4 + 2) >> v3) & 1) != 0 )
+      if ( (((int)*((uint16_t *)v4 + 2) >> ((v3) & 31)) & 1) != 0 )
         return v3;
     }
-    else if ( (((int)*((uint16_t *)v4 + 3) >> v3) & 1) != 0 )
+    else if ( (((int)*((uint16_t *)v4 + 3) >> ((v3) & 31)) & 1) != 0 )
     {
       return v3;
     }
@@ -9175,9 +9175,9 @@ LABEL_27:
       v6 = v35;
       v13 = *((uint32_t *)a1 + 10);
       if ( v3 )
-        v14 = ((int)*(uint16_t *)(v13 + 4) >> v10) & 1;
+        v14 = ((int)*(uint16_t *)(v13 + 4) >> ((v10) & 31)) & 1;
       else
-        v14 = ((int)*(uint16_t *)(v13 + 6) >> v10) & 1;
+        v14 = ((int)*(uint16_t *)(v13 + 6) >> ((v10) & 31)) & 1;
       if ( (uint8_t)v14 != 0 )
       {
         v12 = (float)v10;
@@ -9843,7 +9843,7 @@ int sub_6E5110(int a1, int a2)
         goto LABEL_3;
       }
       v25[0] = (uint32_t)(uintptr_t)(&off_2058A88);
-      LOBYTE(v7) = sub_6E4750(a1, (int)(uintptr_t)(v25));
+      v7 = sub_6E4750(a1, (int)(uintptr_t)(v25));
       v5 = v7;
       if ( (uint8_t)v7 != 0 && byte_20DDDF7 != 0 )
       {
@@ -9877,7 +9877,7 @@ LABEL_11:
       goto LABEL_12;
     }
     v25[0] = (uint32_t)(uintptr_t)(&off_20588E0);
-    LOBYTE(v9) = sub_6E4750(a1, (int)(uintptr_t)(v25));
+    v9 = sub_6E4750(a1, (int)(uintptr_t)(v25));
     v5 = v9;
     if ( (uint8_t)v9 == 0 || byte_20DDDF7 == 0 || v26 != 0 )
       goto LABEL_11;
@@ -10388,7 +10388,7 @@ char sub_6E5D40(int a1)
       v9 = sub_8054B0(v8, v12);
       if ( v9 != 0 )
         v13[3] = *(uint32_t *)(v9 + 4);
-      LOBYTE(v2) = sub_6E4640(a1, (int)(uintptr_t)(v13));
+      v2 = sub_6E4640(a1, (int)(uintptr_t)(v13));
       ++v12;
     }
     while ( v12 != v11 );
@@ -12400,7 +12400,7 @@ int sub_6EE030(int a1, int a2)
     if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_17304)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
       v8 = (int *)(&dword_20D1300);
     v15[4] = sub_A40A80(v8, v10);
-    LOBYTE(v9) = sub_6E4640(a1, (int)(uintptr_t)(v15));
+    v9 = sub_6E4640(a1, (int)(uintptr_t)(v15));
     v7 = v9;
     if ( (uint8_t)v9 == 0 )
       break;
@@ -15292,7 +15292,7 @@ char sub_6F29B0(long double a1, int a2)
   _g4_t_v103 &v103 = *reinterpret_cast<_g4_t_v103 *>(_g4_sf + 92u);
 
   v2 = (uint32_t *)(sub_548500());
-  LOBYTE(v3) = sub_557AC0(1);
+  v3 = sub_557AC0(1);
   if ( (uint8_t)v3 != 0 )
   {
     v3 = v2[42];
@@ -16714,7 +16714,7 @@ LABEL_30:
     if ( v95 == 17 )
     {
       v99[0] = (uint32_t)(uintptr_t)(&off_2058880);
-      LOBYTE(v9) = sub_6E4750(a1, (int)(uintptr_t)(v99));
+      v9 = sub_6E4750(a1, (int)(uintptr_t)(v99));
       v7 = v9;
       if ( (uint8_t)v9 != 0 )
         *(uintptr_t *)(unk_20C15B8) = (uintptr_t)(v100);
@@ -16725,7 +16725,7 @@ LABEL_30:
       if ( v95 == 12 )
       {
         v99[0] = (uint32_t)(uintptr_t)(&off_20588A0);
-        LOBYTE(v12) = sub_6E4750(a1, (int)(uintptr_t)(v99));
+        v12 = sub_6E4750(a1, (int)(uintptr_t)(v99));
         v7 = v12;
         if ( (uint8_t)v12 != 0 )
         {
@@ -16754,7 +16754,7 @@ LABEL_30:
         if ( v95 == 14 )
         {
           v99[0] = (uint32_t)(uintptr_t)(&off_20588C0);
-          LOBYTE(v26) = sub_6E4750(a1, (int)(uintptr_t)(v99));
+          v26 = sub_6E4750(a1, (int)(uintptr_t)(v99));
           v7 = v26;
           if ( (uint8_t)v26 != 0 )
           {
@@ -16781,7 +16781,7 @@ LABEL_30:
         if ( v95 < 14 )
         {
           v99[0] = (uint32_t)(uintptr_t)(&off_20588C0);
-          LOBYTE(v24) = sub_6E4750(a1, (int)(uintptr_t)(v99));
+          v24 = sub_6E4750(a1, (int)(uintptr_t)(v99));
           v7 = v24;
           if ( (uint8_t)v24 != 0 )
           {
@@ -16808,7 +16808,7 @@ LABEL_30:
         if ( v95 == 15 )
         {
           v99[0] = (uint32_t)(uintptr_t)(&off_20588A0);
-          LOBYTE(v41) = sub_6E4750(a1, (int)(uintptr_t)(v99));
+          v41 = sub_6E4750(a1, (int)(uintptr_t)(v99));
           v7 = v41;
           if ( (uint8_t)v41 != 0 )
           {
@@ -16842,7 +16842,7 @@ LABEL_30:
       if ( v95 == 9 )
       {
         v99[0] = (uint32_t)(uintptr_t)(&off_20588A0);
-        LOBYTE(v10) = sub_6E4750(a1, (int)(uintptr_t)(v99));
+        v10 = sub_6E4750(a1, (int)(uintptr_t)(v99));
         v7 = v10;
         if ( (uint8_t)v10 != 0 )
         {
@@ -16879,7 +16879,7 @@ LABEL_30:
         if ( v95 == 10 )
         {
           v99[0] = (uint32_t)(uintptr_t)(&off_20588A0);
-          LOBYTE(v32) = sub_6E4750(a1, (int)(uintptr_t)(v99));
+          v32 = sub_6E4750(a1, (int)(uintptr_t)(v99));
           v7 = v32;
           if ( (uint8_t)v32 != 0 )
           {
@@ -16905,7 +16905,7 @@ LABEL_30:
         else
         {
           v99[0] = (uint32_t)(uintptr_t)(&off_20588A0);
-          LOBYTE(v30) = sub_6E4750(a1, (int)(uintptr_t)(v99));
+          v30 = sub_6E4750(a1, (int)(uintptr_t)(v99));
           v7 = v30;
           if ( (uint8_t)v30 != 0 )
           {
@@ -16933,7 +16933,7 @@ LABEL_30:
       if ( v95 == 8 )
       {
         v99[0] = (uint32_t)(uintptr_t)(&off_2058880);
-        LOBYTE(v6) = sub_6E4750(a1, (int)(uintptr_t)(v99));
+        v6 = sub_6E4750(a1, (int)(uintptr_t)(v99));
         v7 = v6;
         if ( (uint8_t)v6 != 0 )
         {
@@ -16968,14 +16968,14 @@ LABEL_37:
 LABEL_84:
       v36 = &v96;
 LABEL_85:
-      LOBYTE(v23) = sub_6E4750(a1, (int)(uintptr_t)(v36));
+      v23 = sub_6E4750(a1, (int)(uintptr_t)(v36));
       v7 = v23;
       goto LABEL_38;
     }
     if ( v95 == 22 )
     {
       v99[0] = (uint32_t)(uintptr_t)(&off_2058880);
-      LOBYTE(v19) = sub_6E4750(a1, (int)(uintptr_t)(v99));
+      v19 = sub_6E4750(a1, (int)(uintptr_t)(v99));
       v7 = v19;
       if ( (uint8_t)v19 != 0 )
       {
@@ -17004,7 +17004,7 @@ LABEL_85:
       if ( v95 == 19 )
       {
         v99[0] = (uint32_t)(uintptr_t)(&off_20588A0);
-        LOBYTE(v18) = sub_6E4750(a1, (int)(uintptr_t)(v99));
+        v18 = sub_6E4750(a1, (int)(uintptr_t)(v99));
         v7 = v18;
         if ( (uint8_t)v18 != 0 )
         {
@@ -17017,7 +17017,7 @@ LABEL_85:
       else if ( v95 < 19 )
       {
         v99[0] = (uint32_t)(uintptr_t)(&off_20588A0);
-        LOBYTE(v16) = sub_6E4750(a1, (int)(uintptr_t)(v99));
+        v16 = sub_6E4750(a1, (int)(uintptr_t)(v99));
         v7 = v16;
         if ( (uint8_t)v16 != 0 )
         {
@@ -17046,7 +17046,7 @@ LABEL_85:
       else if ( v95 == 20 )
       {
         v99[0] = (uint32_t)(uintptr_t)(&off_2058880);
-        LOBYTE(v34) = sub_6E4750(a1, (int)(uintptr_t)(v99));
+        v34 = sub_6E4750(a1, (int)(uintptr_t)(v99));
         v7 = v34;
         if ( (uint8_t)v34 != 0 )
         {
@@ -17072,7 +17072,7 @@ LABEL_85:
       else
       {
         v99[0] = (uint32_t)(uintptr_t)(&off_2058880);
-        LOBYTE(v14) = sub_6E4750(a1, (int)(uintptr_t)(v99));
+        v14 = sub_6E4750(a1, (int)(uintptr_t)(v99));
         v7 = v14;
         if ( (uint8_t)v14 != 0 )
         {
@@ -17135,7 +17135,7 @@ LABEL_38:
         break;
       case 30:
         v99[0] = (uint32_t)(uintptr_t)(&off_20588A0);
-        LOBYTE(v28) = sub_6E4750(a1, (int)(uintptr_t)(v99));
+        v28 = sub_6E4750(a1, (int)(uintptr_t)(v99));
         v7 = v28;
         if ( (uint8_t)v28 != 0 )
         {
@@ -17163,7 +17163,7 @@ LABEL_38:
         goto LABEL_37;
       case 41:
         v99[0] = (uint32_t)(uintptr_t)(&off_20588A0);
-        LOBYTE(v21) = sub_6E4750(a1, (int)(uintptr_t)(v99));
+        v21 = sub_6E4750(a1, (int)(uintptr_t)(v99));
         v7 = v21;
         if ( (uint8_t)v21 != 0 )
         {
@@ -17191,7 +17191,7 @@ LABEL_38:
         goto LABEL_37;
       case 42:
         v99[0] = (uint32_t)(uintptr_t)(&off_2058880);
-        LOBYTE(v39) = sub_6E4750(a1, (int)(uintptr_t)(v99));
+        v39 = sub_6E4750(a1, (int)(uintptr_t)(v99));
         v7 = v39;
         if ( (uint8_t)v39 != 0 )
         {
@@ -27477,7 +27477,7 @@ LABEL_50:
                             {
                               v115 = v79;
                               v101 = v44;
-                              LOBYTE(v13) = sub_70BDC0(*(uint32_t *)(v136 + 16), a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7);
+                              v13 = (__typeof__(v13))(uintptr_t)(sub_70BDC0(*(uint32_t *)(v136 + 16), a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7));
                               v44 = v101;
                               v79 = v115;
                             }
@@ -27485,20 +27485,20 @@ LABEL_50:
                             {
                               v114 = v79;
                               v100 = v44;
-                              LOBYTE(v13) = sub_70BDC0(*(uint32_t *)(v136 + 16) + 36, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7);
+                              v13 = (__typeof__(v13))(uintptr_t)(sub_70BDC0(*(uint32_t *)(v136 + 16) + 36, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7));
                               v44 = v100;
                               v79 = v114;
                             }
                             if ( v79 )
                             {
                               v96 = v44;
-                              LOBYTE(v13) = sub_70BDC0(*(uint32_t *)(v136 + 16) + 72, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7);
+                              v13 = (__typeof__(v13))(uintptr_t)(sub_70BDC0(*(uint32_t *)(v136 + 16) + 72, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7));
                               v44 = v96;
                             }
                             if ( v135 != 0 )
                             {
                               v93 = v44;
-                              LOBYTE(v13) = sub_70BDC0(*(uint32_t *)(v136 + 16) + 108, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7);
+                              v13 = (__typeof__(v13))(uintptr_t)(sub_70BDC0(*(uint32_t *)(v136 + 16) + 108, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7));
                               v44 = v93;
                             }
                           }
@@ -27536,7 +27536,7 @@ LABEL_50:
                             {
                               v121 = *(uint32_t *)(v148 + 16);
                               v107 = v44;
-                              LOBYTE(v13) = sub_70BDC0(*(uint32_t *)(v70 + 52), a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7);
+                              v13 = (__typeof__(v13))(uintptr_t)(sub_70BDC0(*(uint32_t *)(v70 + 52), a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7));
                               v44 = v107;
                               v70 = v121;
                             }
@@ -27544,7 +27544,7 @@ LABEL_50:
                             {
                               v120 = v70;
                               v106 = v44;
-                              LOBYTE(v13) = sub_70BDC0(*(uint32_t *)(v70 + 52) + 36, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7);
+                              v13 = (__typeof__(v13))(uintptr_t)(sub_70BDC0(*(uint32_t *)(v70 + 52) + 36, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7));
                               v44 = v106;
                               v70 = v120;
                             }
@@ -27552,14 +27552,14 @@ LABEL_50:
                             {
                               v119 = v70;
                               v105 = v44;
-                              LOBYTE(v13) = sub_70BDC0(*(uint32_t *)(v70 + 52) + 72, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7);
+                              v13 = (__typeof__(v13))(uintptr_t)(sub_70BDC0(*(uint32_t *)(v70 + 52) + 72, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7));
                               v44 = v105;
                               v70 = v119;
                             }
                             if ( v134 != 0 )
                             {
                               v92 = v44;
-                              LOBYTE(v13) = sub_70BDC0(*(uint32_t *)(v70 + 52) + 108, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7);
+                              v13 = (__typeof__(v13))(uintptr_t)(sub_70BDC0(*(uint32_t *)(v70 + 52) + 108, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7));
                               v44 = v92;
                             }
                           }
@@ -27601,7 +27601,7 @@ LABEL_50:
                             {
                               v113 = *(uint32_t *)(v148 + 16);
                               v99 = v44;
-                              LOBYTE(v13) = sub_70BDC0(*(uint32_t *)(v64 + 88), a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7);
+                              v13 = (__typeof__(v13))(uintptr_t)(sub_70BDC0(*(uint32_t *)(v64 + 88), a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7));
                               v44 = v99;
                               v64 = v113;
                             }
@@ -27609,7 +27609,7 @@ LABEL_50:
                             {
                               v112 = v64;
                               v98 = v44;
-                              LOBYTE(v13) = sub_70BDC0(*(uint32_t *)(v64 + 88) + 36, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7);
+                              v13 = (__typeof__(v13))(uintptr_t)(sub_70BDC0(*(uint32_t *)(v64 + 88) + 36, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7));
                               v44 = v98;
                               v64 = v112;
                             }
@@ -27617,14 +27617,14 @@ LABEL_50:
                             {
                               v111 = v64;
                               v97 = v44;
-                              LOBYTE(v13) = sub_70BDC0(*(uint32_t *)(v64 + 88) + 72, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7);
+                              v13 = (__typeof__(v13))(uintptr_t)(sub_70BDC0(*(uint32_t *)(v64 + 88) + 72, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7));
                               v44 = v97;
                               v64 = v111;
                             }
                             if ( v137 != 0 )
                             {
                               v91 = v44;
-                              LOBYTE(v13) = sub_70BDC0(*(uint32_t *)(v64 + 88) + 108, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7);
+                              v13 = (__typeof__(v13))(uintptr_t)(sub_70BDC0(*(uint32_t *)(v64 + 88) + 108, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7));
                               v44 = v91;
                             }
                           }
@@ -27666,7 +27666,7 @@ LABEL_50:
                           {
                             v117 = v58;
                             v103 = v44;
-                            LOBYTE(v13) = sub_70BDC0(*(uint32_t *)(v58 + 124), a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7);
+                            v13 = (__typeof__(v13))(uintptr_t)(sub_70BDC0(*(uint32_t *)(v58 + 124), a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7));
                             v44 = v103;
                             v58 = v117;
                           }
@@ -27674,7 +27674,7 @@ LABEL_50:
                           {
                             v116 = v58;
                             v102 = v44;
-                            LOBYTE(v13) = sub_70BDC0(*(uint32_t *)(v58 + 124) + 36, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7);
+                            v13 = (__typeof__(v13))(uintptr_t)(sub_70BDC0(*(uint32_t *)(v58 + 124) + 36, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7));
                             v44 = v102;
                             v58 = v116;
                           }
@@ -27682,14 +27682,14 @@ LABEL_50:
                           {
                             v118 = v58;
                             v104 = v44;
-                            LOBYTE(v13) = sub_70BDC0(*(uint32_t *)(v58 + 124) + 72, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7);
+                            v13 = (__typeof__(v13))(uintptr_t)(sub_70BDC0(*(uint32_t *)(v58 + 124) + 72, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7));
                             v44 = v104;
                             v58 = v118;
                           }
                           if ( v145 != 0 )
                           {
                             v90 = v44;
-                            LOBYTE(v13) = sub_70BDC0(*(uint32_t *)(v58 + 124) + 108, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7);
+                            v13 = (__typeof__(v13))(uintptr_t)(sub_70BDC0(*(uint32_t *)(v58 + 124) + 108, a2, COERCE_FLOAT(LODWORD(a3)), a4, a5, a6, a7));
                             v44 = v90;
                           }
                           goto LABEL_61;

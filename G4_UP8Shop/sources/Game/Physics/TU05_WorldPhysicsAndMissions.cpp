@@ -4649,8 +4649,8 @@ LABEL_8:
       *(v15 - 1) &= ~0x10000u;
     if ( ++v17 == 32 )
       break;
-    v16 = 1 << v17;
-    if ( ((1 << v17) & 0x10000) != 0 )
+    v16 = 1 << ((v17) & 31);
+    if ( ((1 << ((v17) & 31)) & 0x10000) != 0 )
       *v15 &= 1u;
     ++v15;
   }
@@ -4666,8 +4666,8 @@ LABEL_8:
       *(v14 - 1) &= ~0x20000u;
     if ( ++v20 == 32 )
       break;
-    v19 = 1 << v20;
-    if ( ((1 << v20) & 0x20000) != 0 )
+    v19 = 1 << ((v20) & 31);
+    if ( ((1 << ((v20) & 31)) & 0x20000) != 0 )
       *v14 &= 1u;
     ++v14;
   }
@@ -4696,8 +4696,8 @@ int64_t sub_65DF70(int a1, int64_t a2)
   result = a2;
   if ( (unsigned int)a2 <= 0x1F && HIDWORD(a2) <= 0x1F )
   {
-    *(uint32_t *)(a1 + 4 * a2 + 8) |= 1 << SBYTE4(a2);
-    *(uint32_t *)(a1 + 4 * HIDWORD(a2) + 8) |= 1 << a2;
+    *(uint32_t *)(a1 + 4 * a2 + 8) |= 1 << ((SBYTE4(a2)) & 31);
+    *(uint32_t *)(a1 + 4 * HIDWORD(a2) + 8) |= 1 << ((a2) & 31);
   }
   return result;
 }
@@ -4713,8 +4713,8 @@ int sub_65DFC0(int a1, int a2, int a3)
   result = a2;
   if ( (unsigned int)(a2 - 1) <= 0x1E && (unsigned int)(a3 - 1) <= 0x1E )
   {
-    *(uint32_t *)(a1 + 4 * a2 + 8) &= ~(1 << a3);
-    result = ~(1 << a2);
+    *(uint32_t *)(a1 + 4 * a2 + 8) &= ~(1 << ((a3) & 31));
+    result = ~(1 << ((a2) & 31));
     *(uint32_t *)(a1 + 4 * a3 + 8) &= result;
   }
   return result;
@@ -4734,9 +4734,9 @@ int sub_65E020(int a1, int64_t a2)
   {
     for ( i = 0; i != 32; ++i )
     {
-      if ( ((unsigned int)a2 & (1 << i)) != 0 )
+      if ( ((unsigned int)a2 & (1 << ((i) & 31))) != 0 )
         *(uint32_t *)(a1 + 4 * i + 8) |= HIDWORD(a2);
-      if ( (HIDWORD(a2) & (1 << i)) != 0 )
+      if ( (HIDWORD(a2) & (1 << ((i) & 31))) != 0 )
         *(uint32_t *)(a1 + 4 * i + 8) |= a2;
     }
   }
@@ -4757,9 +4757,9 @@ int sub_65E060(int a1, int64_t a2)
   {
     for ( i = 0; i != 32; ++i )
     {
-      if ( ((unsigned int)a2 & (1 << i)) != 0 )
+      if ( ((unsigned int)a2 & (1 << ((i) & 31))) != 0 )
         *(uint32_t *)(a1 + 4 * i + 8) &= ~HIDWORD(a2);
-      if ( (HIDWORD(a2) & (1 << i)) != 0 )
+      if ( (HIDWORD(a2) & (1 << ((i) & 31))) != 0 )
         *(uint32_t *)(a1 + 4 * i + 8) &= ~(uint32_t)a2;
     }
   }
@@ -10930,7 +10930,7 @@ int sub_668BE0(int a1, int a2, char a3, char a4)
 {
   int result;
 
-  result = 1 << (a4 + 5 * a3 - 5 - 1);
+  result = 1 << (((a4 + 5 * a3 - 5 - 1)) & 31);
   *(uint32_t *)(a1 + 4 * a2) |= result;
   return result;
 }
@@ -21018,7 +21018,7 @@ char sub_67DA70(int a1, unsigned int a2, unsigned int a3, char a4)
   {
     if ( ((a2 ^ a3) & 0xFFFF0000) != 0 || (a2 & 0xFFFF0000) == 0 )
     {
-      return ((1 << a3) & *(uint32_t *)(a1 + 4 * (a2 & 0x1F) + 8)) != 0;
+      return ((1 << ((a3) & 31)) & *(uint32_t *)(a1 + 4 * (a2 & 0x1F) + 8)) != 0;
     }
     else
     {

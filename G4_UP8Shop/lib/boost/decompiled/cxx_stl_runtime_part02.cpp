@@ -13192,7 +13192,7 @@ uint32_t * sub_1925940(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a
   sub_1924850(v14, a2, a3, a4, a5, a6, v9, v10, a9, *(char **)(v11[2] + 8));
   a4 = v14[1];
   a3 = (uint32_t *)v14[0];
-  LOBYTE(v9) = sub_19225E0(&a3);
+  v9 = sub_19225E0(&a3);
   if ( (uint8_t)v9 == (uint8_t)sub_19225E0(&a5) )
     *v10 |= 2u;
   v12 = a4;
@@ -13219,7 +13219,7 @@ uint32_t * sub_1925A00(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a
   sub_1924850(v14, a2, a3, a4, a5, a6, v9, v10, a9, *(char **)(v11[2] + 16));
   a4 = v14[1];
   a3 = (uint32_t *)v14[0];
-  LOBYTE(v9) = sub_19225E0(&a3);
+  v9 = sub_19225E0(&a3);
   if ( (uint8_t)v9 == (uint8_t)sub_19225E0(&a5) )
     *v10 |= 2u;
   v12 = a4;

@@ -33,6 +33,8 @@
 
 // recovered bodies (sources/Recovered)
 
+// recovered bodies (sources/Recovered)
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_19ae670(void);
@@ -3057,7 +3059,7 @@ int BN_set_params(int a1, int a2, int a3, int a4)
     if ( a1 <= 31 )
       v5 = a1;
     dword_2140584 = v5;
-    dword_20CB6E8 = 1 << v5;
+    dword_20CB6E8 = 1 << ((v5) & 31);
   }
   if ( a2 >= 0 )
   {
@@ -3065,7 +3067,7 @@ int BN_set_params(int a1, int a2, int a3, int a4)
     if ( a2 <= 31 )
       v6 = a2;
     dword_2140588 = v6;
-    dword_20CB6EC = 1 << v6;
+    dword_20CB6EC = 1 << ((v6) & 31);
   }
   if ( a3 >= 0 )
   {
@@ -3073,7 +3075,7 @@ int BN_set_params(int a1, int a2, int a3, int a4)
     if ( a3 <= 31 )
       v7 = a3;
     dword_214058C = v7;
-    dword_20CB6F0 = 1 << v7;
+    dword_20CB6F0 = 1 << ((v7) & 31);
   }
   if ( a4 >= 0 )
   {
@@ -3081,8 +3083,8 @@ int BN_set_params(int a1, int a2, int a3, int a4)
     if ( a4 <= 31 )
       v8 = a4;
     dword_2140590 = v8;
-    dword_20CB6F4 = 1 << v8;
-    return 1 << v8;
+    dword_20CB6F4 = 1 << ((v8) & 31);
+    return 1 << ((v8) & 31);
   }
   return result;
 }
@@ -3595,7 +3597,7 @@ int BN_bn2bin(uint32_t *a1, uint8_t *a2)
       v8 = (int)v7 / 4;
       v9 = v7 % 4;
       LODWORD(v7) = v7 - 1;
-      *a2++ = *(uint32_t *)(*a1 + 4 * v8) >> (8 * v9);
+      *a2++ = *(uint32_t *)(*a1 + 4 * v8) >> (((8 * v9)) & 31);
     }
     while ( (uint32_t)v7 != -1 );
   }
@@ -3735,7 +3737,7 @@ LABEL_4:
       a1[1] = v5 + 1;
     }
     v3 = 1;
-    *(uint32_t *)(*a1 + 4 * v5) |= 1 << v2;
+    *(uint32_t *)(*a1 + 4 * v5) |= 1 << ((v2) & 31);
   }
   return v3;
 }
@@ -3754,7 +3756,7 @@ int BN_clear_bit(uint32_t *a1, int a2)
   if ( a2 >= 0 && a2 >> 5 < (int32_t)a1[1] )
   {
     LOBYTE(result) = 1;
-    *(uint32_t *)(*a1 + 4 * (a2 >> 5)) &= ~(result << a2);
+    *(uint32_t *)(*a1 + 4 * (a2 >> 5)) &= ~(result << ((a2) & 31));
     v3 = a1[1];
     result = 1;
     if ( v3 > 0 )
@@ -3784,7 +3786,7 @@ int BN_is_bit_set(uint32_t *a1, int a2)
 
   result = 0;
   if ( a2 >= 0 && a2 >> 5 < (int32_t)a1[1] )
-    return (*(uint32_t *)(*a1 + 4 * (a2 >> 5)) >> a2) & 1;
+    return (*(uint32_t *)(*a1 + 4 * (a2 >> 5)) >> ((a2) & 31)) & 1;
   return result;
 }
 
@@ -4613,7 +4615,7 @@ int DES_set_key_checked(void *a1, uint32_t *a2)
   int v3;
   int is_weak_key;
 
-  LOBYTE(v2) = DES_check_key_parity((int)(uintptr_t)(a1));
+  v2 = DES_check_key_parity((int)(uintptr_t)(a1));
   v3 = -1;
   if ( v2 != 0 )
   {

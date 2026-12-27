@@ -4169,7 +4169,7 @@ int hkPoweredChain_OverwriteVelocityWithExplicitImpulse(int a1, int a2, int a3, 
   v4 = (uint8_t *)(a3 + (a1 << 6));
   v5 = a4 + 32 * a1;
   v6 = &v4[20 * a2];
-  result = ((int)*v4 >> (2 * a2)) & 3;
+  result = ((int)*v4 >> (((2 * a2)) & 31)) & 3;
   if ( result == 1 )
     *(uint32_t *)(v5 + 4 * a2 + 16) = *((uint32_t *)v6 + 1);
   else
@@ -4438,8 +4438,8 @@ int * hkPoweredChain_ScanAndDisableMotors(uint32_t *a1, int *a2, int *a3, float 
     while ( v23 != -1 );
     if ( v18 != -1 )
     {
-      *(uint8_t *)(a1[9] + (v18 << 6)) = ((2 * (*a4 <= *(float *)(a1[9] + (v18 << 6) + 20 * v19 + 4)) + 1) << (2 * v19))
-                                     | *(uint8_t *)(a1[9] + (v18 << 6)) & ~(3 << (2 * v19));
+      *(uint8_t *)(a1[9] + (v18 << 6)) = ((2 * (*a4 <= *(float *)(a1[9] + (v18 << 6) + 20 * v19 + 4)) + 1) << (((2 * v19)) & 31))
+                                     | *(uint8_t *)(a1[9] + (v18 << 6)) & ~(3 << (((2 * v19)) & 31));
       *a2 = v18;
       *a3 = v19;
       return a3;
@@ -4878,9 +4878,9 @@ int * hkPoweredChain_ScanAndEnableMotors(uint32_t *a1, int *a2, int *a3)
     v39 = v31;
     do
     {
-      if ( (((int)*(uint8_t *)(v30 + v26) >> (2 * v9)) & 1) == 0 )
+      if ( (((int)*(uint8_t *)(v30 + v26) >> (((2 * v9)) & 31)) & 1) == 0 )
         goto LABEL_9;
-      v36 = ((int)*(uint8_t *)(v30 + v26) >> (2 * v9)) & 3;
+      v36 = ((int)*(uint8_t *)(v30 + v26) >> (((2 * v9)) & 31)) & 3;
       v10 = a1[6];
       v33 = v9;
       v11 = a1[7];
@@ -4945,7 +4945,7 @@ LABEL_9:
   }
   if ( v23 != -1 )
   {
-    *(uint8_t *)(v26 + (v23 << 6)) &= ~(3 << (2 * v24));
+    *(uint8_t *)(v26 + (v23 << 6)) &= ~(3 << (((2 * v24)) & 31));
     *a2 = v23;
     result = a3;
     *a3 = v24;

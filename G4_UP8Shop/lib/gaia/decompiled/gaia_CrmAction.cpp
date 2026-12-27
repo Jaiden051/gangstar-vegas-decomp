@@ -499,7 +499,7 @@ bool gaia::CrmAction::Evaluate(int a1, const char **a2, int a3, const char **a4,
     }
     else if ( Json::Value::type(v6) == 5 )
     {
-      LOBYTE(v19) = Json::Value::asBool(v6);
+      v19 = Json::Value::asBool(v6);
       v20 = v19;
       v32 = g4_std::string::compare((int)(uintptr_t)(a4), "true") == 0;
       if ( g4_std::string::compare(a3, "==") != 0 )

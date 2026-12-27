@@ -1596,7 +1596,7 @@ int TiXmlDocument::LoadFile(TiXmlNode::Self *a1, const char *s, int a3)
   v6 = TiXmlFOpen((char *)(*((uint32_t *)a1 + 8) + 8), "rb");
   if ( v6 != nullptr )
   {
-    LOBYTE(v7) = TiXmlDocument::LoadFile(a1, v6, a3);
+    v7 = TiXmlDocument::LoadFile(a1, v6, a3);
     v8 = v7;
     fclose(v6);
   }
@@ -1651,7 +1651,7 @@ int TiXmlDocument::SaveFile(TiXmlDocument::Self *self, char *a2)
   stream = v3;
   if ( v3 != nullptr )
   {
-    LOBYTE(v5) = TiXmlDocument::SaveFile(self, v3);
+    v5 = TiXmlDocument::SaveFile(self, v3);
     v2 = v5;
     fclose(stream);
   }

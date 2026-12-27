@@ -84,7 +84,7 @@ hkpCompressedMeshShape::Self * hkpCompressedMeshShape::setWeldingInfo(hkpCompres
   int v7;
 
   result = self;
-  v4 = a2 >> *((uint32_t *)self + 7);
+  v4 = a2 >> ((*((uint32_t *)self + 7)) & 31);
   if ( v4 != 0 )
   {
     v5 = *((uint32_t *)self + 30);
@@ -884,8 +884,8 @@ int hkpCompressedMeshShape::getNextKey(hkpCompressedMeshShape::Self *self, unsig
   }
   NextIndex = *((uint32_t *)self + 9) & a2;
   v3 = *((uint32_t *)self + 7);
-  v4 = a2 >> v3;
-  if ( a2 >> v3 == 0 )
+  v4 = a2 >> ((v3) & 31);
+  if ( a2 >> ((v3) & 31) == 0 )
   {
     v11 = NextIndex + 1;
     v23 = NextIndex + 1;
@@ -911,7 +911,7 @@ LABEL_14:
     NextIndex = -1;
     v4 = 1;
   }
-  v18 = (1 << (32 - v3)) - 1;
+  v18 = (1 << (((32 - v3)) & 31)) - 1;
   if ( v4 == v18 || (v5 = v4 - 1, v20 = v5, (int32_t)(*((uint32_t *)self + 31)) <= v5) )
   {
     v10 = NextIndex + 1;
@@ -936,7 +936,7 @@ LABEL_14:
         goto LABEL_11;
 LABEL_8:
       v22 = NextIndex;
-      v6 = *((uint32_t *)self + 8) & NextIndex | ((v24[0] & 1) << *((uint32_t *)self + 6)) | (v20 << *((uint32_t *)self + 7));
+      v6 = *((uint32_t *)self + 8) & NextIndex | ((v24[0] & 1) << ((*((uint32_t *)self + 6)) & 31)) | (v20 << ((*((uint32_t *)self + 7)) & 31));
       v7 = G4_VCALL<int>(self, 96, v6, v26);
       v25 = hkDefaultTriangleDegeneracyTolerance;
       isDegenerate = hkcdTriangleUtil::isDegenerate(v7 + 32, v7 + 48, v7 + 64, &v25);
@@ -957,7 +957,7 @@ LABEL_11:
 LABEL_24:
   result = -1;
   if ( (int32_t)(*((uint32_t *)self + 34)) > v10 )
-    return v10 | (v18 << *((uint32_t *)self + 7));
+    return v10 | (v18 << ((*((uint32_t *)self + 7)) & 31));
   return result;
 }
 
@@ -1240,9 +1240,9 @@ hkpConvexVerticesShape::Self * hkpCompressedMeshShape::getChildShape(int a1, uns
   _g4_t_v104 &v104 = *reinterpret_cast<_g4_t_v104 *>(_g4_sf + 272u);
 
   v64 = *(uint32_t *)(a1 + 32) & a2;
-  v3 = a2 >> *(uint32_t *)(a1 + 28);
+  v3 = a2 >> ((*(uint32_t *)(a1 + 28)) & 31);
   v58 = *(uint32_t *)(a1 + 24);
-  if ( (1 << (32 - *(uint32_t *)(a1 + 28))) - 1 == v3 )
+  if ( (1 << (((32 - *(uint32_t *)(a1 + 28))) & 31)) - 1 == v3 )
   {
     v19 = *(float *)(a1 + 40);
     v80 = hkQsTransformf_identityStorage;
@@ -1448,7 +1448,7 @@ hkpConvexVerticesShape::Self * hkpCompressedMeshShape::getChildShape(int a1, uns
         v62 = (hkpCompressedMeshShape::Chunk::Self *)(v4 + 80 * v8);
       if ( *(uint8_t *)(a1 + 44) != 6 )
         *((uint16_t *)a3 + 10) = *(uint16_t *)(*((uint32_t *)v62 + 13) + 2 * v60);
-      v65 = v64 >> v58;
+      v65 = v64 >> ((v58) & 31);
       hkpCompressedMeshShape::Chunk::getTriangle(
         v62,
         3 * *(uint16_t *)(*((uint32_t *)v62 + 7) + 2 * v60),
@@ -1802,8 +1802,8 @@ int hkpCompressedMeshShape::isValidShapeKey(hkpCompressedMeshShape::Self *self, 
   int NextIndex;
   int v13[7];
 
-  v2 = a2 >> *((uint32_t *)self + 7);
-  v3 = (int)(*((uint32_t *)self + 8) & a2) >> *((uint32_t *)self + 6);
+  v2 = a2 >> ((*((uint32_t *)self + 7)) & 31);
+  v3 = (int)(*((uint32_t *)self + 8) & a2) >> ((*((uint32_t *)self + 6)) & 31);
   if ( v2 == 0 )
     return v3 != 0;
   v5 = v2 - 1;
@@ -1839,8 +1839,8 @@ hkpCompressedMeshShape::Self * hkpCompressedMeshShape::setShapeKeyBitsPerIndex(h
   {
     *((uint32_t *)self + 7) = a2 + 1;
     *((uint32_t *)self + 6) = a2;
-    *((uint32_t *)self + 8) = (1 << (a2 + 1)) - 1;
-    *((uint32_t *)self + 9) = (1 << a2) - 1;
+    *((uint32_t *)self + 8) = (1 << (((a2 + 1)) & 31)) - 1;
+    *((uint32_t *)self + 9) = (1 << ((a2) & 31)) - 1;
   }
   return result;
 }
@@ -2114,13 +2114,13 @@ int hkpCompressedMeshShape::getMaterial(hkpCompressedMeshShape::Self *self, unsi
   {
     v3 = *((uint32_t *)self + 7);
     v4 = *((uint32_t *)self + 9) & a2;
-    v5 = a2 >> v3;
-    if ( a2 >> v3 == 0 )
+    v5 = a2 >> ((v3) & 31);
+    if ( a2 >> ((v3) & 31) == 0 )
     {
       v11 = *(uint32_t *)(*((uint32_t *)self + 27) + 16 * v4 + 8);
       return v2 + v11 * *((uint16_t *)self + 100);
     }
-    if ( v5 != (1 << (32 - v3)) - 1 )
+    if ( v5 != (1 << (((32 - v3)) & 31)) - 1 )
     {
       v6 = *((uint32_t *)self + 30);
       v7 = v6 + 80 * v5 - 80;
@@ -2799,12 +2799,12 @@ uint32_t * hkpCompressedMeshShapeBuilder::addInstance(hkpCompressedMeshShapeBuil
         if ( v43 == -1 || *v71 == 0 )
           goto LABEL_27;
         v59 = *((uint32_t *)a4 + 7);
-        v63 = v43 >> v59;
-        if ( v43 >> v59 == 0 )
+        v63 = v43 >> ((v59) & 31);
+        if ( v43 >> ((v59) & 31) == 0 )
           break;
-        if ( (1 << (32 - v59)) - 1 == v63 )
+        if ( (1 << (((32 - v59)) & 31)) - 1 == v63 )
           goto LABEL_27;
-        v43 = v43 & *((uint32_t *)a4 + 8) | ((v63 + v52 - v71[1]) << v59);
+        v43 = v43 & *((uint32_t *)a4 + 8) | ((v63 + v52 - v71[1]) << ((v59) & 31));
         if ( (*((uint32_t *)a5 + 2) & 0x3FFFFFFF) == v42 )
         {
 LABEL_34:
@@ -3101,9 +3101,9 @@ g4_m128_raw(v9) = *((unsigned int *)self + 2);
     v13 = _mm_cvtsi128_si32(v7) & 0x7FFFFF | 0x800000;
     v14 = (_mm_cvtsi128_si32(v7) >> 31) | 1;
     if ( v12 > 23 )
-      v15 = v13 << (v11 + 106);
+      v15 = v13 << (((v11 + 106)) & 31);
     else
-      v15 = v13 >> (23 - v12);
+      v15 = v13 >> (((23 - v12)) & 31);
     v16 = (float)(int)(v10 & 0x80000000 | (v14 * v15) & 0x7FFFFFFF);
   }
   v17 = _mm_cvtsi128_si32(v8);
@@ -3118,9 +3118,9 @@ g4_m128_raw(v9) = *((unsigned int *)self + 2);
     v20 = _mm_cvtsi128_si32(v8) & 0x7FFFFF | 0x800000;
     v21 = (_mm_cvtsi128_si32(v8) >> 31) | 1;
     if ( v19 <= 23 )
-      v22 = v20 >> (23 - v19);
+      v22 = v20 >> (((23 - v19)) & 31);
     else
-      v22 = v20 << (v18 + 106);
+      v22 = v20 << (((v18 + 106)) & 31);
     v23 = (float)(int)(v17 & 0x80000000 | (v21 * v22) & 0x7FFFFFFF);
   }
   v24 = _mm_cvtsi128_si32(v9);
@@ -3135,9 +3135,9 @@ g4_m128_raw(v9) = *((unsigned int *)self + 2);
     v27 = _mm_cvtsi128_si32(v9) & 0x7FFFFF | 0x800000;
     v28 = (_mm_cvtsi128_si32(v9) >> 31) | 1;
     if ( v26 <= 23 )
-      v29 = v27 >> (23 - v26);
+      v29 = v27 >> (((23 - v26)) & 31);
     else
-      v29 = v27 << (v25 + 106);
+      v29 = v27 << (((v25 + 106)) & 31);
     v30 = (float)(int)(v24 & 0x80000000 | (v28 * v29) & 0x7FFFFFFF);
   }
   *(float *)self = v16 * *(float *)&a2;
@@ -3325,8 +3325,8 @@ g4_m128_raw(v13) = v10[2];
       v16 = (int)(v14 - 151) >> 31;
       v34 = v16 & (23 - v32);
       v17 = _mm_cvtsi128_si32(v11) & ~(((_mm_cvtsi128_si32(v11) & 0x7FFFFFFF) - 1) >> 31);
-      v18 = (v17 & 0x7FFFFF | 0x800000) & (~v16 | (-8388608 >> ((v16 & 0x17) - v34)));
-      *(uint16_t *)((char *)v37 + *(uint32_t *)v33) = (~(v32 >> 31) & (((v17 >> 31) | (v18 + v18 - 1)) - v18 + 1)) >> v34 << (~(uint8_t)v16 & v15);
+      v18 = (v17 & 0x7FFFFF | 0x800000) & (~v16 | (-8388608 >> ((((v16 & 0x17) - v34)) & 31)));
+      *(uint16_t *)((char *)v37 + *(uint32_t *)v33) = (~(v32 >> 31) & (((v17 >> 31) | (v18 + v18 - 1)) - v18 + 1)) >> ((v34) & 31) << (((~(uint8_t)v16 & v15)) & 31);
       v19 = (_mm_cvtsi128_si32(v12) & 0x7F800000u) >> 23;
       v30 = v19 + 106;
       v35 = v19 - 127;
@@ -3337,13 +3337,13 @@ g4_m128_raw(v13) = v10[2];
       *(uint16_t *)((char *)v37 + *(uint32_t *)v33 + 2) = (~(v35 >> 31)
                                                     & (((v21 >> 31)
                                                       | (((v21 & 0x7FFFFF | 0x800000)
-                                                        & (~v20 | (-8388608 >> ((v20 & 0x17) - v18))))
+                                                        & (~v20 | (-8388608 >> ((((v20 & 0x17) - v18)) & 31))))
                                                        + ((v21 & 0x7FFFFF | 0x800000)
-                                                        & (~v20 | (-8388608 >> ((v20 & 0x17) - v18))))
+                                                        & (~v20 | (-8388608 >> ((((v20 & 0x17) - v18)) & 31))))
                                                        - 1))
                                                      - ((v21 & 0x7FFFFF | 0x800000)
-                                                      & (~v20 | (-8388608 >> ((v20 & 0x17) - v18))))
-                                                     + 1)) >> v18 << (~(uint8_t)v20 & v30);
+                                                      & (~v20 | (-8388608 >> ((((v20 & 0x17) - v18)) & 31))))
+                                                     + 1)) >> ((v18) & 31) << (((~(uint8_t)v20 & v30)) & 31);
       v22 = (_mm_cvtsi128_si32(v13) & 0x7F800000u) >> 23;
       v36 = v22 - 127;
       LOBYTE(v21) = v22 + 106;
@@ -3356,13 +3356,13 @@ g4_m128_raw(v13) = v10[2];
       *(uint16_t *)((char *)v25 + *(uint32_t *)v33 + 4) = (~(v36 >> 31)
                                                     & (((v24 >> 31)
                                                       | (((v24 & 0x7FFFFF | 0x800000)
-                                                        & (~v23 | (-8388608 >> ((v23 & 0x17) - (v23 & (23 - v36))))))
+                                                        & (~v23 | (-8388608 >> ((((v23 & 0x17) - (v23 & (23 - v36)))) & 31))))
                                                        + ((v24 & 0x7FFFFF | 0x800000)
-                                                        & (~v23 | (-8388608 >> ((v23 & 0x17) - (v23 & (23 - v36))))))
+                                                        & (~v23 | (-8388608 >> ((((v23 & 0x17) - (v23 & (23 - v36)))) & 31))))
                                                        - 1))
                                                      - ((v24 & 0x7FFFFF | 0x800000)
-                                                      & (~v23 | (-8388608 >> ((v23 & 0x17) - (v23 & (23 - v36))))))
-                                                     + 1)) >> (v23 & (23 - v36)) << (~(uint8_t)v23 & v31);
+                                                      & (~v23 | (-8388608 >> ((((v23 & 0x17) - (v23 & (23 - v36)))) & 31))))
+                                                     + 1)) >> (((v23 & (23 - v36))) & 31) << (((~(uint8_t)v23 & v31)) & 31);
       result = v37;
     }
     while ( v37 != (const hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *)v26 );
@@ -6692,9 +6692,9 @@ LABEL_256:
         v145 = v144[3];
         v221 = (hkpCompressedMeshShapeBuilder::MappingTree::Self *)v144[1];
         v144[2] = v217 - 1;
-        *(uint32_t *)(*v141 + v209 + 16) = (v217 << *(uint32_t *)(*((uint32_t *)address + 64) + 28))
+        *(uint32_t *)(*v141 + v209 + 16) = (v217 << ((*(uint32_t *)(*((uint32_t *)address + 64) + 28)) & 31))
                                        | *(uint32_t *)(*((uint32_t *)address + 64) + 32) & (unsigned int)(uintptr_t)(v221)
-                                       | ((v145 & 1) << *(uint32_t *)(*((uint32_t *)address + 64) + 24));
+                                       | ((v145 & 1) << ((*(uint32_t *)(*((uint32_t *)address + 64) + 24)) & 31));
         if ( v141[1] <= v142 )
           break;
         v217 = *((uint32_t *)v191 + 1);

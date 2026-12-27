@@ -1012,7 +1012,7 @@ g4_m128_raw(v35) = *(unsigned int *)v31;
   }
   *(float *)g4_m128_ptr<int32_t>(v35) = *(float *)g4_m128_ptr<int32_t>(v35) * v42;
   v43 = v34 * v42;
-  v44 = ((int)*((uint16_t *)self + 10) >> (5 * v9)) & 0x1F;
+  v44 = ((int)*((uint16_t *)self + 10) >> (((5 * v9)) & 31)) & 0x1F;
   v45 = v35;
   v46 = v42 * v115;
   if ( v123 == 5 )

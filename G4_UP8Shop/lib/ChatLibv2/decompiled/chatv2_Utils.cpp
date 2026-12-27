@@ -128,7 +128,7 @@ int chatv2::Utils::Helper::ChatLibThreadSleepFor(chatv2::Utils::Helper::Self *se
     sub_1237F28();
   if ( v3 <= 0xBu )
   {
-    v17 = 1 << v3;
+    v17 = 1 << ((v3) & 31);
     v18 = 30;
     if ( (v17 & 0xA50) == 0 )
     {

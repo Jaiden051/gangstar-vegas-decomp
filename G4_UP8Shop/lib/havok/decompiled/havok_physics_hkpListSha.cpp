@@ -98,13 +98,13 @@ unsigned int hkpListShape::getNextKey(hkpListShape::Self *self, unsigned int a2)
   v4 = *((uint32_t *)self + 7);
   if ( (int)(a2 + 1) >= v4 )
     return -1;
-  if ( result <= 0xFF && ((1 << v3) & *((uint32_t *)self + (result >> 5) + 20)) == 0 )
+  if ( result <= 0xFF && ((1 << ((v3) & 31)) & *((uint32_t *)self + (result >> 5) + 20)) == 0 )
   {
     while ( (int)++v3 < v4 )
     {
       if ( v3 == 256 )
         return 256;
-      if ( ((1 << v3) & *((uint32_t *)self + (v3 >> 5) + 20)) != 0 )
+      if ( ((1 << ((v3) & 31)) & *((uint32_t *)self + (v3 >> 5) + 20)) != 0 )
         return v3;
     }
     return -1;
@@ -181,7 +181,7 @@ int hkpListShape::castRayWithCollector(int a1, int a2, int a3, int a4)
     v8 = *(uint32_t *)(a1 + 28);
     for ( i = 0; (int)i < v8; ++i )
     {
-      while ( i <= 0xFF && ((1 << i) & *(uint32_t *)(a1 + 4 * (i >> 5) + 80)) == 0 )
+      while ( i <= 0xFF && ((1 << ((i) & 31)) & *(uint32_t *)(a1 + 4 * (i >> 5) + 80)) == 0 )
       {
         if ( (int)++i >= v8 )
           goto LABEL_12;
@@ -206,7 +206,7 @@ int hkpListShape::castRayWithCollector(int a1, int a2, int a3, int a4)
     v16 = 0;
     do
     {
-      if ( v16 > 0xFF || ((1 << v16) & *(uint32_t *)(a1 + 4 * (v16 >> 5) + 80)) != 0 )
+      if ( v16 > 0xFF || ((1 << ((v16) & 31)) & *(uint32_t *)(a1 + 4 * (v16 >> 5) + 80)) != 0 )
       {
         v17 = *(uint32_t *)(*(uint32_t *)(a1 + 24) + 16 * v16);
         v25 = a3;
@@ -254,7 +254,7 @@ int hkpListShape::getFirstKey(hkpListShape::Self *self)
     {
       if ( v2 == 256 )
         return 256;
-      if ( ((1 << v2) & *((uint32_t *)self + (v2 >> 5) + 20)) != 0 )
+      if ( ((1 << ((v2) & 31)) & *((uint32_t *)self + (v2 >> 5) + 20)) != 0 )
         return v2;
     }
     return -1;
@@ -375,7 +375,7 @@ int hkpListShape::disableChild(hkpListShape::Self *self, unsigned int a2)
 
   v2 = (char *)self + 4 * (a2 >> 5);
   v3 = *((uint32_t *)v2 + 20);
-  result = v3 & ~(1 << a2);
+  result = v3 & ~(1 << ((a2) & 31));
   if ( v3 != result )
   {
     *((uint32_t *)v2 + 20) = result;
@@ -396,7 +396,7 @@ int hkpListShape::enableChild(hkpListShape::Self *self, unsigned int a2)
 
   v2 = (char *)self + 4 * (a2 >> 5);
   v3 = *((uint32_t *)v2 + 20);
-  result = v3 | (1 << a2);
+  result = v3 | (1 << ((a2) & 31));
   if ( v3 != result )
   {
     *((uint32_t *)v2 + 20) = result;
@@ -432,7 +432,7 @@ int hkpListShape::setEnabledChildren(hkpListShape::Self *self, const hkBitField:
     }
     v3 = *(uint32_t *)a2;
   }
-  v5 = 2 * ~(-1 << (*((uint8_t *)a2 + 12) - 1)) + 1;
+  v5 = 2 * ~(-1 << (((*((uint8_t *)a2 + 12) - 1)) & 31)) + 1;
   v6 = v2 - 1;
   if ( v6 < 0 )
   {

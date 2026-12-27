@@ -3849,7 +3849,7 @@ LABEL_6:
         *(uint32_t *)(a1 + 64) = v8 + 24;
       }
     }
-    LOBYTE(v9) = glf::fs2::MountPoint::IsValid((glf::fs2::MountPoint::Self *)v14);
+    v9 = glf::fs2::MountPoint::IsValid((glf::fs2::MountPoint::Self *)v14);
     v10 = v9;
     glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v15);
     if ( v14[2] != nullptr )
@@ -7238,7 +7238,7 @@ int glf::fs2::IndexData::GetSubFolderIdx(glf::fs2::IndexData::Self *a1, int16_t 
   v5 = -1;
   if ( a3 != a4 )
   {
-    LOWORD(v7) = glf::fs2::IndexData::GetSubFolderIdx(a1, a2, a3 + (a4 - a3) / 2);
+    v7 = glf::fs2::IndexData::GetSubFolderIdx(a1, a2, a3 + (a4 - a3) / 2);
     v5 = v7;
     s = (const char *)glf::fs2::IndexData::GetFolderName(a1, v7);
     v8 = strlen(s);
@@ -11651,7 +11651,7 @@ int glf::fs2::Path::HasRootName(glf::fs2::Path::Self *self)
   uint8_t v4[8];
 
   glf::fs2::Path::RootName((glf::fs2::Path::Self *)v4, self);
-  LOBYTE(v1) = glf::fs2::Path::Empty((glf::fs2::Path::Self *)v4);
+  v1 = glf::fs2::Path::Empty((glf::fs2::Path::Self *)v4);
   v2 = v1;
   glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v4);
   return v2 ^ 1;
@@ -12008,7 +12008,7 @@ int glf::fs2::Path::HasStem(glf::fs2::Path::Self *self)
   uint8_t v4[8];
 
   glf::fs2::Path::Stem((glf::fs2::Path::Self *)v4, (uint32_t *)(self));
-  LOBYTE(v1) = glf::fs2::Path::Empty((glf::fs2::Path::Self *)v4);
+  v1 = glf::fs2::Path::Empty((glf::fs2::Path::Self *)v4);
   v2 = v1;
   glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v4);
   return v2 ^ 1;
@@ -12070,7 +12070,7 @@ int glf::fs2::Path::IsRelative(glf::fs2::Path::Self *self)
   uint8_t v4[8];
 
   glf::fs2::Path::RelativePath((glf::fs2::Path::Self *)v4, (int *)self);
-  LOBYTE(v1) = glf::fs2::Path::Empty((glf::fs2::Path::Self *)v4);
+  v1 = glf::fs2::Path::Empty((glf::fs2::Path::Self *)v4);
   v2 = v1;
   glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v4);
   return v2 ^ 1;
@@ -12087,7 +12087,7 @@ int glf::fs2::Path::HasRelativePath(glf::fs2::Path::Self *self)
   uint8_t v4[8];
 
   glf::fs2::Path::RelativePath((glf::fs2::Path::Self *)v4, (int *)self);
-  LOBYTE(v1) = glf::fs2::Path::Empty((glf::fs2::Path::Self *)v4);
+  v1 = glf::fs2::Path::Empty((glf::fs2::Path::Self *)v4);
   v2 = v1;
   glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v4);
   return v2 ^ 1;
@@ -12139,7 +12139,7 @@ int glf::fs2::Path::HasExtension(glf::fs2::Path::Self *self)
   uint8_t v4[8];
 
   glf::fs2::Path::Extension((glf::fs2::Path::Self *)v4, (uint32_t *)(self));
-  LOBYTE(v1) = glf::fs2::Path::Empty((glf::fs2::Path::Self *)v4);
+  v1 = glf::fs2::Path::Empty((glf::fs2::Path::Self *)v4);
   v2 = v1;
   glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v4);
   return v2 ^ 1;
@@ -12290,7 +12290,7 @@ int glf::fs2::Path::HasParentPath(glf::fs2::Path::Self *self)
   uint8_t v4[8];
 
   glf::fs2::Path::ParentPath((glf::fs2::Path::Self *)v4, self);
-  LOBYTE(v1) = glf::fs2::Path::Empty((glf::fs2::Path::Self *)v4);
+  v1 = glf::fs2::Path::Empty((glf::fs2::Path::Self *)v4);
   v2 = v1;
   glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v4);
   return v2 ^ 1;
@@ -12371,7 +12371,7 @@ int glf::fs2::Path::HasRootDirectory(glf::fs2::Path::Self *self)
   uint8_t v4[8];
 
   glf::fs2::Path::RootDirectory((glf::fs2::Path::Self *)v4, self);
-  LOBYTE(v1) = glf::fs2::Path::Empty((glf::fs2::Path::Self *)v4);
+  v1 = glf::fs2::Path::Empty((glf::fs2::Path::Self *)v4);
   v2 = v1;
   glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v4);
   return v2 ^ 1;

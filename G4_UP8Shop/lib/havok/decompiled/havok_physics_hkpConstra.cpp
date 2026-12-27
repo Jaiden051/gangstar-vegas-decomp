@@ -8063,7 +8063,7 @@ hkpConstraintDataUtils::Self * hkpConstraintDataUtils::constraintSupportsPivotGe
   v2 = G4_VCALL<int>(a2, 20);
   v3 = false;
   if ( v2 <= 0x18 )
-    v3 = ((1 << v2) & 0x180F3C7) != 0;
+    v3 = ((1 << ((v2) & 31)) & 0x180F3C7) != 0;
   *(uint8_t *)self = v3;
   return self;
 }

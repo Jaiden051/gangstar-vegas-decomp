@@ -703,7 +703,7 @@ int gameswf::String::formatUnicodeText(gameswf::String::Self *self, gameswf::Sel
       v7 = *i;
       *(uint32_t *)v10 = 0;
       v8 = v7 - 33;
-      if ( v8 > 0x1Eu || (result = 1 << v8, ((1 << v8) & 0x46001419) == 0) )
+      if ( v8 > 0x1Eu || (result = 1 << ((v8) & 31), ((1 << ((v8) & 31)) & 0x46001419) == 0) )
       {
 LABEL_3:
         *(uint8_t *)a2 = v6;

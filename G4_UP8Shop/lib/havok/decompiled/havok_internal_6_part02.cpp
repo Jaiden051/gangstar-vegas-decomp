@@ -4450,7 +4450,7 @@ uint32_t * sub_18BF760(uint32_t *a1, int a2, int a3)
         hkIArchive::readArrayGeneric(v131, v134, 1, 1);
         v7 = v6;
         v6 += 7;
-        v5 |= (v134[0] & 0x7F) << v7;
+        v5 |= (v134[0] & 0x7F) << ((v7) & 31);
       }
       while ( SLOBYTE(v134[0]) < 0 );
     }
@@ -4472,7 +4472,7 @@ uint32_t * sub_18BF760(uint32_t *a1, int a2, int a3)
               hkIArchive::readArrayGeneric(v131, v134, 1, 1);
               v28 = v27;
               v27 += 7;
-              v26 |= (v134[0] & 0x7F) << v28;
+              v26 |= (v134[0] & 0x7F) << ((v28) & 31);
             }
             while ( SLOBYTE(v134[0]) < 0 );
           }
@@ -4492,7 +4492,7 @@ uint32_t * sub_18BF760(uint32_t *a1, int a2, int a3)
                 hkIArchive::readArrayGeneric(v131, v134, 1, 1);
                 v36 = v35;
                 v35 += 7;
-                v34 |= (v134[0] & 0x7F) << v36;
+                v34 |= (v134[0] & 0x7F) << ((v36) & 31);
               }
               while ( SLOBYTE(v134[0]) < 0 );
             }
@@ -4606,7 +4606,7 @@ LABEL_49:
                   hkIArchive::readArrayGeneric(v131, v134, 1, 1);
                   v80 = v79;
                   v79 += 7;
-                  v78 |= (v134[0] & 0x7F) << v80;
+                  v78 |= (v134[0] & 0x7F) << ((v80) & 31);
                 }
                 while ( SLOBYTE(v134[0]) < 0 );
               }
@@ -4681,7 +4681,7 @@ LABEL_49:
               hkIArchive::readArrayGeneric(v131, v133, 1, 1);
               v20 = v19;
               v19 += 7;
-              v18 |= (v133[0] & 0x7F) << v20;
+              v18 |= (v133[0] & 0x7F) << ((v20) & 31);
             }
             while ( v133[0] < 0 );
           }
@@ -4728,7 +4728,7 @@ LABEL_49:
               hkIArchive::readArrayGeneric(v131, v133, 1, 1);
               v24 = v23;
               v23 += 7;
-              v22 |= (v133[0] & 0x7F) << v24;
+              v22 |= (v133[0] & 0x7F) << ((v24) & 31);
             }
             while ( v133[0] < 0 );
           }
@@ -4750,7 +4750,7 @@ LABEL_49:
               hkIArchive::readArrayGeneric(v131, v133, 1, 1);
               v49 = v48;
               v48 += 7;
-              v47 |= (v133[0] & 0x7F) << v49;
+              v47 |= (v133[0] & 0x7F) << ((v49) & 31);
             }
             while ( v133[0] < 0 );
           }
@@ -4775,7 +4775,7 @@ LABEL_49:
               hkIArchive::readArrayGeneric(v131, v133, 1, 1);
               v54 = v53;
               v53 += 7;
-              v52 |= (v133[0] & 0x7F) << v54;
+              v52 |= (v133[0] & 0x7F) << ((v54) & 31);
             }
             while ( v133[0] < 0 );
           }
@@ -4816,7 +4816,7 @@ LABEL_49:
                 hkIArchive::readArrayGeneric(v131, v133, 1, 1);
                 v59 = v58;
                 v58 += 7;
-                v57 |= (v133[0] & 0x7F) << v59;
+                v57 |= (v133[0] & 0x7F) << ((v59) & 31);
               }
               while ( v133[0] < 0 );
             }
@@ -4862,7 +4862,7 @@ LABEL_49:
                 hkIArchive::readArrayGeneric(v131, v133, 1, 1);
                 v63 = v62;
                 v62 += 7;
-                v61 |= (v133[0] & 0x7F) << v63;
+                v61 |= (v133[0] & 0x7F) << ((v63) & 31);
               }
               while ( v133[0] < 0 );
             }
@@ -4883,7 +4883,7 @@ LABEL_49:
                   hkIArchive::readArrayGeneric(v131, v133, 1, 1);
                   v72 = v71;
                   v71 += 7;
-                  v70 |= (v133[0] & 0x7F) << v72;
+                  v70 |= (v133[0] & 0x7F) << ((v72) & 31);
                 }
                 while ( v133[0] < 0 );
               }
@@ -4905,7 +4905,7 @@ LABEL_49:
                   hkIArchive::readArrayGeneric(v131, v133, 1, 1);
                   v75 = v74;
                   v74 += 7;
-                  v73 |= (v133[0] & 0x7F) << v75;
+                  v73 |= (v133[0] & 0x7F) << ((v75) & 31);
                 }
                 while ( v133[0] < 0 );
               }
@@ -5017,7 +5017,7 @@ LABEL_20:
               hkIArchive::readArrayGeneric(v131, v134, 1, 1);
               v17 = v16;
               v16 += 7;
-              v5 |= (v134[0] & 0x7F) << v17;
+              v5 |= (v134[0] & 0x7F) << ((v17) & 31);
             }
             while ( SLOBYTE(v134[0]) < 0 );
           }

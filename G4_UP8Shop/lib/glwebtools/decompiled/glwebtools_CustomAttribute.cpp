@@ -59,7 +59,7 @@ int glwebtools::CustomAttribute::opEq(const void **self, const void **a2)
   v2 = 0;
   if ( *((uint32_t *)*self - 3) == *((uint32_t *)*a2 - 3) && memcmp(*self, *a2, *((uint32_t *)*self - 3)) == 0 )
   {
-    LOBYTE(v4) = glwebtools::CustomArgument::opEq(self + 1, a2 + 1);
+    v4 = glwebtools::CustomArgument::opEq(self + 1, a2 + 1);
     return v4;
   }
   return v2;

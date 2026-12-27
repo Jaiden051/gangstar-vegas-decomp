@@ -12204,7 +12204,7 @@ int16_t glitch::core::updateInstancedParameters(int a1, uint8_t a2, uint8_t a3, 
           v13 = 0;
           if ( v11 < *(uint16_t *)(v12 + 14) )
             v13 = *(uint32_t *)(v12 + 32) + 16 * v11;
-          LOWORD(v8) = glitch::video::detail::IMaterialParameters_video_CMaterial_ISharedM_2c2257::setParameter(
+          v8 = glitch::video::detail::IMaterialParameters_video_CMaterial_ISharedM_2c2257::setParameter(
                          *a4,
                          v15,
                          a7,
@@ -15697,7 +15697,7 @@ char glitch::core::CContinuousAllocator::free(unsigned int **self, unsigned int 
     if ( v13 == v2[17] )
     {
 LABEL_29:
-      LOBYTE(v6) = sub_F23600((int *)v2 + 15, &v31);
+      v6 = sub_F23600((int *)v2 + 15, &v31);
 LABEL_23:
       *((uint8_t *)v2 + 44) = 1;
       return v6;
@@ -15717,7 +15717,7 @@ LABEL_20:
   v6 = (int)(uintptr_t)(v2[13]);
   if ( (unsigned int *)v6 == v2[14] )
   {
-    LOBYTE(v6) = sub_F23600((int *)v2 + 12, &v32);
+    v6 = sub_F23600((int *)v2 + 12, &v32);
   }
   else
   {
@@ -15745,7 +15745,7 @@ LABEL_20:
       {
         v24 = (int *)&v21[i];
         v29 = v21;
-        LOBYTE(v6) = glitch::core::CContinuousAllocator::compareNodePtr(*v24, v22);
+        v6 = glitch::core::CContinuousAllocator::compareNodePtr(*v24, v22);
         v21 = v29;
         if ( (uint8_t)v6 == 0 )
           break;
@@ -16018,7 +16018,7 @@ void glitch::core::CProcessBufferHeap::Destroy(glitch::core::CProcessBufferHeap:
 {
   int v1;
 
-  LOBYTE(v1) = glitch::core::CProcessBufferHeap::setSize(self, 0, false);
+  v1 = glitch::core::CProcessBufferHeap::setSize(self, 0, false);
   if ( v1 == 1 )
   {
     glitch::os::Printer::log((int)(uintptr_t)("Destroying process buffer heap with allocated blocks:"), 3);
@@ -16133,18 +16133,18 @@ char glitch::core::processBufferHeapInit(glitch::core::Self *self)
 
   if ( (uint8_t)(uintptr_t)(self) != 0 )
   {
-    LOBYTE(v1) = glitch::core::setProcessBufferHeapSize((glitch::core::Self *)&reinterpret_cast<G4Elf32Sym *>(stru_3FFF4)->st_info);
+    v1 = glitch::core::setProcessBufferHeapSize((glitch::core::Self *)&reinterpret_cast<G4Elf32Sym *>(stru_3FFF4)->st_info);
   }
   else
   {
-    LOBYTE(v1) = glitch::core::setProcessBufferHeapSize(nullptr);
+    v1 = glitch::core::setProcessBufferHeapSize(nullptr);
     if ( v1 == 1 )
     {
       glitch::os::Printer::log((int)(uintptr_t)("Freeing process buffer heap would fail due to the following allocated blocks:"), 3);
       glitch::core::dumpProcessBufferAllocations((int)glitch::os::Printer::Logger, 3);
       glitch::os::Printer::log((int)(uintptr_t)("Freeing anyways (at Glitch exit)"), 3);
       ProcessBufferHeap = (glitch::core::CProcessBufferHeap::Self *)glitch::core::getProcessBufferHeap();
-      LOBYTE(v1) = glitch::core::CProcessBufferHeap::setSize(ProcessBufferHeap, 0, true);
+      v1 = glitch::core::CProcessBufferHeap::setSize(ProcessBufferHeap, 0, true);
     }
   }
   return v1;
@@ -18175,7 +18175,7 @@ LABEL_18:
                 while ( v164 != v146 );
               }
             }
-            if ( (*(uint16_t *)(v157 + 14) & (8 << v143)) != 0 )
+            if ( (*(uint16_t *)(v157 + 14) & (8 << ((v143) & 31))) != 0 )
             {
               v90 = *(uint32_t *)(v157 + 16);
               v91 = (float *)(v90 + 8 * (3 * v143 + 3));
@@ -20085,7 +20085,7 @@ LABEL_174:
     }
     v82 = (uint8_t)(v168 - 1);
     v83 = *((uint32_t *)v215 + 4);
-    *((uint16_t *)v215 + 7) |= 8 << (v168 - 1);
+    *((uint16_t *)v215 + 7) |= 8 << (((v168 - 1)) & 31);
     v84 = (float *)(v83 + 8 * (3 * v82 + 3));
     *v84 = v79;
     v84[1] = v78;
@@ -21927,7 +21927,7 @@ g4_m128_lane<float>(v54, 0) = (float)((float)(g4_m128_lane<float>(v54, 0) *g4_m1
   {
     while ( 1 )
     {
-      if ( ((*(uint32_t *)(*((uint32_t *)v83 + 42) + 4 * (v82 >> 5)) >> v82) & 1) != 0 )
+      if ( ((*(uint32_t *)(*((uint32_t *)v83 + 42) + 4 * (v82 >> 5)) >> ((v82) & 31)) & 1) != 0 )
         goto LABEL_76;
       v84 = v83[40];
       v85 = (float *)(*((uint32_t *)v83 + 14) + 12 * v82);
@@ -22102,7 +22102,7 @@ g4_m128_raw(v93) = *(unsigned int *)(v202 + 8);
           for ( m = 0; m != v246; ++m )
           {
             v95 = *(uint32_t *)(v92 + 4 * m);
-            if ( ((*(uint32_t *)(*((uint32_t *)v236 + 42) + 4 * (v95 >> 5)) >> v95) & 1) == 0 )
+            if ( ((*(uint32_t *)(*((uint32_t *)v236 + 42) + 4 * (v95 >> 5)) >> ((v95) & 31)) & 1) == 0 )
             {
 g4_m128_raw(v96) = *(unsigned int *)(v202 + 16);
 g4_m128_lane<float>(v96, 0) = (float)((float)(g4_m128_lane<float>(v96, 0) * *(float *)(v225 + 12 * v95 + 4))
@@ -22521,7 +22521,7 @@ LABEL_151:
                 v129 = *(uint32_t *)(v127 + 4 * v128);
                 v259[0] = v129;
                 v130 = a1[1];
-                if ( ((*(uint32_t *)(*((uint32_t *)v130 + 42) + 4 * (v129 >> 5)) >> v129) & 1) == 0 )
+                if ( ((*(uint32_t *)(*((uint32_t *)v130 + 42) + 4 * (v129 >> 5)) >> ((v129) & 31)) & 1) == 0 )
                 {
                   v131 = v130[40];
                   v132 = (float *)(*((uint32_t *)v130 + 14) + 12 * v129);
@@ -25486,7 +25486,7 @@ g4_m128_lane<int32_t>(v56, 0) = 0;
                     v127 = 0;
                     while ( 1 )
                     {
-                      if ( ((*(uint32_t *)(v28[35] + 4 * (v127 >> 5)) >> v127) & 1) == 0 )
+                      if ( ((*(uint32_t *)(v28[35] + 4 * (v127 >> 5)) >> ((v127) & 31)) & 1) == 0 )
                       {
                         v129 = (int *)v493;
                         v147 = (float *)(v28[26] + 12 * v127);
@@ -25732,7 +25732,7 @@ LABEL_152:
                     do
                     {
                       v209 = *(uint32_t *)(v206 + 4 * v207);
-                      if ( ((*(uint32_t *)(v456[35] + 4 * (v209 >> 5)) >> v209) & 1) == 0
+                      if ( ((*(uint32_t *)(v456[35] + 4 * (v209 >> 5)) >> ((v209) & 31)) & 1) == 0
                         && (float)((float)((float)(*(float *)(v397 + 32) * *(float *)(v456[26] + 12 * v209 + 4))
                                          + (float)(*(float *)(v397 + 28) * *(float *)(v456[26] + 12 * v209)))
                                  + (float)(*(float *)(v397 + 36) * *(float *)(v456[26] + 12 * v209 + 8))) > v208 )
@@ -26646,7 +26646,7 @@ LABEL_343:
                               v332 = *(uint32_t *)(v331 + 4 * v464);
                               v486[0] = v332;
                               v333 = a1[1];
-                              if ( ((*(uint32_t *)(v333[35] + 4 * (v332 >> 5)) >> v332) & 1) == 0 && v411 > 0 )
+                              if ( ((*(uint32_t *)(v333[35] + 4 * (v332 >> 5)) >> ((v332) & 31)) & 1) == 0 && v411 > 0 )
                               {
                                 v334 = (float *)(v333[26] + 12 * v332);
                                 v335 = 0;

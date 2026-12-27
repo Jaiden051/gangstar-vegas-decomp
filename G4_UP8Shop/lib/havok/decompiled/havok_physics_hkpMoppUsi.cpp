@@ -285,9 +285,9 @@ LABEL_51:
       case 3:
       case 4:
         v16 = a2[5];
-        v165 = a2[2] + ((uint8_t)v7 << v16);
-        v166 = a2[3] + ((uint8_t)(uintptr_t)v162 << v16);
-        v17 = a2[4] + (LOBYTE(v161) << v16);
+        v165 = a2[2] + ((uint8_t)v7 << ((v16) & 31));
+        v166 = a2[3] + ((uint8_t)(uintptr_t)v162 << ((v16) & 31));
+        v17 = a2[4] + (LOBYTE(v161) << ((v16) & 31));
         v168 = v16 - v5;
         v167 = v17;
         v164 = a2[1];
@@ -408,7 +408,7 @@ LABEL_51:
       case 18:
         v21 = v5 - 16;
         v169 = *(float *)a4;
-        v22 = (uint8_t)v7 << a2[5];
+        v22 = (uint8_t)v7 << ((a2[5]) & 31);
         v170 = *(float *)(a4 + 4);
         v171 = *(float *)(a4 + 8);
         v172 = *(uint32_t *)(a4 + 12);
@@ -419,7 +419,7 @@ LABEL_51:
         v160 = a2 + 2;
         v23 = &a2[v21 + 2];
         *(float *)(a4 + 4 * v21 + 16) = (float)(*v23 + v22) * a1[4];
-        *(&v169 + v21) = (float)(*v23 + ((uint8_t)(uintptr_t)v162 << a2[5])) * a1[4];
+        *(&v169 + v21) = (float)(*v23 + ((uint8_t)(uintptr_t)v162 << ((a2[5]) & 31))) * a1[4];
         v162 = (float *)LOBYTE(v161);
         v24 = 0;
         v25 = a3 + 4;
@@ -468,8 +468,8 @@ LABEL_51:
         v175 = *(float *)(a4 + 24);
         v176 = *(uint32_t *)(a4 + 28);
         v44 = a1[4];
-        *(&v169 + v41) = (float)(v43 + ((uint8_t)v7 << v42)) * v44;
-        *(float *)(a4 + 4 * v41 + 16) = (float)(v43 + (((uint8_t)v7 + 1) << v42)) * v44;
+        *(&v169 + v41) = (float)(v43 + ((uint8_t)v7 << ((v42) & 31))) * v44;
+        *(float *)(a4 + 4 * v41 + 16) = (float)(v43 + (((uint8_t)v7 + 1) << ((v42) & 31))) * v44;
         v162 = (float *)(uint8_t)(uintptr_t)v162;
         v24 = 0;
         v25 = a3 + 3;
@@ -479,7 +479,7 @@ LABEL_51:
       case 37:
         v45 = v5 - 35;
         v169 = *(float *)a4;
-        v46 = (uint8_t)v7 << a2[5];
+        v46 = (uint8_t)v7 << ((a2[5]) & 31);
         v170 = *(float *)(a4 + 4);
         v171 = *(float *)(a4 + 8);
         v172 = *(uint32_t *)(a4 + 12);
@@ -490,7 +490,7 @@ LABEL_51:
         v160 = a2 + 2;
         v47 = &a2[v45 + 2];
         *(float *)(a4 + 4 * v45 + 16) = (float)(*v47 + v46) * a1[4];
-        *(&v169 + v45) = (float)(*v47 + ((uint8_t)(uintptr_t)v162 << a2[5])) * a1[4];
+        *(&v169 + v45) = (float)(*v47 + ((uint8_t)(uintptr_t)v162 << ((a2[5]) & 31))) * a1[4];
         v25 = a3 + 7;
         v24 = (LOBYTE(v161) << 8) + (uint8_t)a3[4];
         v162 = (float *)((uint8_t)a3[6] + ((uint8_t)a3[5] << 8));
@@ -504,10 +504,10 @@ LABEL_31:
             v56 = i;
             v57 = &v160[v56];
             LODWORD(v161) = a4 + v56 * 4;
-            *(float *)(a4 + v56 * 4) = (float)(v160[v56] + ((uint8_t)v25[v24 + 1] << a2[5])) * a1[4];
+            *(float *)(a4 + v56 * 4) = (float)(v160[v56] + ((uint8_t)v25[v24 + 1] << ((a2[5]) & 31))) * a1[4];
             v58 = (uint8_t)v25[v24 + 2];
             v24 += 3;
-            *(float *)(LODWORD(v161) + 16) = (float)(*v57 + (v58 << a2[5])) * a1[4];
+            *(float *)(LODWORD(v161) + 16) = (float)(*v57 + (v58 << ((a2[5]) & 31))) * a1[4];
             goto LABEL_31;
           }
           LODWORD(v161) = a4 + 4 * v27 - 164;
@@ -534,10 +534,10 @@ LABEL_31:
             v59 = a2[5];
             v60 = v160[v32];
             v61 = a1[4];
-            v62 = (float)(v60 + (*((uint8_t *)v162 + (uint32_t)(uintptr_t)(v25) + 1) << v59)) * v61;
+            v62 = (float)(v60 + (*((uint8_t *)v162 + (uint32_t)(uintptr_t)(v25) + 1) << ((v59) & 31))) * v61;
             v63 = v162;
             v162 = (float *)((char *)v162 + 3);
-            v64 = *((uint8_t *)v63 + (uint32_t)(uintptr_t)(v25) + 2) << v59;
+            v64 = *((uint8_t *)v63 + (uint32_t)(uintptr_t)(v25) + 2) << ((v59) & 31);
             *(&v169 + v32) = v62;
             *(&v173 + v32) = (float)(v60 + v64) * v61;
           }
@@ -778,10 +778,10 @@ LABEL_71:
         v49 = (uint32_t *)((int *)((char *)a2 + v48 + 8));
         v50 = (float *)(a4 + v48);
         a3 += 3;
-        v51 = (float)(int32_t)((*v49 + ((uint8_t)v7 << a2[5]))) * a1[4];
+        v51 = (float)(int32_t)((*v49 + ((uint8_t)v7 << ((a2[5]) & 31)))) * a1[4];
         v52 = (uint8_t)(uintptr_t)v162;
         *v50 = v51;
-        v50[4] = (float)(int32_t)((*v49 + (v52 << a2[5]))) * a1[4];
+        v50[4] = (float)(int32_t)((*v49 + (v52 << ((a2[5]) & 31)))) * a1[4];
         goto LABEL_42;
       case 41:
       case 42:
@@ -1296,9 +1296,9 @@ LABEL_51:
       case 3:
       case 4:
         v16 = a2[5];
-        v167 = a2[2] + ((uint8_t)v7 << v16);
-        v168 = a2[3] + (LOBYTE(v164) << v16);
-        v17 = a2[4] + (LOBYTE(v163) << v16);
+        v167 = a2[2] + ((uint8_t)v7 << ((v16) & 31));
+        v168 = a2[3] + (LOBYTE(v164) << ((v16) & 31));
+        v17 = a2[4] + (LOBYTE(v163) << ((v16) & 31));
         v170 = v16 - v5;
         v169 = v17;
         v166 = a2[1];
@@ -1418,7 +1418,7 @@ LABEL_51:
       case 18:
         v20 = v5 - 16;
         v171 = *(float *)a4;
-        v21 = (uint8_t)v7 << a2[5];
+        v21 = (uint8_t)v7 << ((a2[5]) & 31);
         v172 = *(float *)(a4 + 4);
         v173 = *(float *)(a4 + 8);
         v174 = *(uint32_t *)(a4 + 12);
@@ -1429,7 +1429,7 @@ LABEL_51:
         v162 = a2 + 2;
         v22 = &a2[v20 + 2];
         *(float *)(a4 + 4 * v20 + 16) = (float)(*v22 + v21) * *(float *)(a1 + 16);
-        *(&v171 + v20) = (float)(*v22 + (LOBYTE(v164) << a2[5])) * *(float *)(a1 + 16);
+        *(&v171 + v20) = (float)(*v22 + (LOBYTE(v164) << ((a2[5]) & 31))) * *(float *)(a1 + 16);
         LODWORD(v164) = LOBYTE(v163);
         v23 = 0;
         v24 = a3 + 4;
@@ -1478,8 +1478,8 @@ LABEL_51:
         v177 = *(float *)(a4 + 24);
         v178 = *(uint32_t *)(a4 + 28);
         v43 = *(float *)(a1 + 16);
-        *(&v171 + v40) = (float)(v42 + ((uint8_t)v7 << v41)) * v43;
-        *(float *)(a4 + 4 * v40 + 16) = (float)(v42 + (((uint8_t)v7 + 1) << v41)) * v43;
+        *(&v171 + v40) = (float)(v42 + ((uint8_t)v7 << ((v41) & 31))) * v43;
+        *(float *)(a4 + 4 * v40 + 16) = (float)(v42 + (((uint8_t)v7 + 1) << ((v41) & 31))) * v43;
         LODWORD(v164) = LOBYTE(v164);
         v23 = 0;
         v24 = a3 + 3;
@@ -1489,7 +1489,7 @@ LABEL_51:
       case 37:
         v44 = v5 - 35;
         v171 = *(float *)a4;
-        v45 = (uint8_t)v7 << a2[5];
+        v45 = (uint8_t)v7 << ((a2[5]) & 31);
         v172 = *(float *)(a4 + 4);
         v173 = *(float *)(a4 + 8);
         v174 = *(uint32_t *)(a4 + 12);
@@ -1500,7 +1500,7 @@ LABEL_51:
         v162 = a2 + 2;
         v46 = &a2[v44 + 2];
         *(float *)(a4 + 4 * v44 + 16) = (float)(*v46 + v45) * *(float *)(a1 + 16);
-        *(&v171 + v44) = (float)(*v46 + (LOBYTE(v164) << a2[5])) * *(float *)(a1 + 16);
+        *(&v171 + v44) = (float)(*v46 + (LOBYTE(v164) << ((a2[5]) & 31))) * *(float *)(a1 + 16);
         v24 = a3 + 7;
         v23 = (LOBYTE(v163) << 8) + (uint8_t)a3[4];
         LODWORD(v164) = (uint8_t)a3[6] + ((uint8_t)a3[5] << 8);
@@ -1514,11 +1514,11 @@ LABEL_31:
             v55 = i;
             v56 = &v162[v55];
             LODWORD(v163) = a4 + v55 * 4;
-            *(float *)(a4 + v55 * 4) = (float)(v162[v55] + ((uint8_t)v24[v23 + 1] << a2[5]))
+            *(float *)(a4 + v55 * 4) = (float)(v162[v55] + ((uint8_t)v24[v23 + 1] << ((a2[5]) & 31)))
                                      * *(float *)(a1 + 16);
             v57 = (uint8_t)v24[v23 + 2];
             v23 += 3;
-            *(float *)(LODWORD(v163) + 16) = (float)(*v56 + (v57 << a2[5])) * *(float *)(a1 + 16);
+            *(float *)(LODWORD(v163) + 16) = (float)(*v56 + (v57 << ((a2[5]) & 31))) * *(float *)(a1 + 16);
             goto LABEL_31;
           }
           v28 = (uint8_t)v24[v23 + 1] << 16;
@@ -1543,10 +1543,10 @@ LABEL_31:
             v58 = a2[5];
             v59 = v162[v31];
             v60 = *(float *)(a1 + 16);
-            v61 = (float)(v59 + ((uint8_t)v24[LODWORD(v164) + 1] << v58)) * v60;
+            v61 = (float)(v59 + ((uint8_t)v24[LODWORD(v164) + 1] << ((v58) & 31))) * v60;
             v62 = v164;
             LODWORD(v164) += 3;
-            v63 = (uint8_t)v24[LODWORD(v62) + 2] << v58;
+            v63 = (uint8_t)v24[LODWORD(v62) + 2] << ((v58) & 31);
             *(&v171 + v31) = v61;
             *(&v175 + v31) = (float)(v59 + v63) * v60;
           }
@@ -1797,10 +1797,10 @@ LABEL_71:
         v48 = (uint32_t *)((int *)((char *)a2 + v47 + 8));
         v49 = (float *)(a4 + v47);
         a3 += 3;
-        v50 = (float)(int32_t)((*v48 + ((uint8_t)v7 << a2[5]))) * *(float *)(a1 + 16);
+        v50 = (float)(int32_t)((*v48 + ((uint8_t)v7 << ((a2[5]) & 31)))) * *(float *)(a1 + 16);
         v51 = LOBYTE(v164);
         *v49 = v50;
-        v49[4] = (float)(int32_t)((*v48 + (v51 << a2[5]))) * *(float *)(a1 + 16);
+        v49[4] = (float)(int32_t)((*v48 + (v51 << ((a2[5]) & 31)))) * *(float *)(a1 + 16);
         goto LABEL_42;
       case 41:
       case 42:
@@ -2233,11 +2233,11 @@ LABEL_51:
       case 4:
         v9 += 4;
         v17 = a2[5];
-        v112 = a2[2] + ((uint8_t)v7 << v17);
+        v112 = a2[2] + ((uint8_t)v7 << ((v17) & 31));
         v18 = v17;
-        v113 = a2[3] + ((uint8_t)v8 << v17);
+        v113 = a2[3] + ((uint8_t)v8 << ((v17) & 31));
         LOBYTE(v107) = v9[1];
-        v19 = a2[4] + ((uint8_t)v108 << v17);
+        v19 = a2[4] + ((uint8_t)v108 << ((v17) & 31));
         v115 = v18 - v109;
         v114 = v19;
         v111 = a2[1];
@@ -2355,8 +2355,8 @@ LABEL_51:
         v123 = *(uint32_t *)(a4 + 28);
         LODWORD(v107) = (uint32_t)(uintptr_t)(a2 + 2);
         LODWORD(v109) = (uint32_t)(uintptr_t)(&a2[v109 - 14]);
-        *(float *)(a4 + 4 * v24 + 16) = (float)(int32_t)((*(uint32_t *)(uintptr_t)v109 + ((uint8_t)v7 << a2[5]))) * a1[4];
-        v25 = (float)(int32_t)((*(uint32_t *)(uintptr_t)v109 + ((uint8_t)v8 << a2[5]))) * a1[4];
+        *(float *)(a4 + 4 * v24 + 16) = (float)(int32_t)((*(uint32_t *)(uintptr_t)v109 + ((uint8_t)v7 << ((a2[5]) & 31)))) * a1[4];
+        v25 = (float)(int32_t)((*(uint32_t *)(uintptr_t)v109 + ((uint8_t)v8 << ((a2[5]) & 31)))) * a1[4];
         v26 = v9 + 4;
         LODWORD(v109) = (uint8_t)v108;
         v27 = 0;
@@ -2403,8 +2403,8 @@ LABEL_51:
         v43 = (uint8_t)v7;
         LODWORD(v108) = (uint8_t)v7 + 1;
         v44 = a2[5];
-        LODWORD(v108) = (uint32_t)v108 << v44;
-        v45 = v43 << v44;
+        LODWORD(v108) = (uint32_t)v108 << ((v44) & 31);
+        v45 = v43 << ((v44) & 31);
         LODWORD(v107) = (uint32_t)(uintptr_t)(a2 + 2);
         v46 = a2[(uint32_t)v109 + 2];
         v47 = a1[4];
@@ -2432,10 +2432,10 @@ LABEL_51:
         v123 = *(uint32_t *)(a4 + 28);
         LODWORD(v107) = (uint32_t)(uintptr_t)(a2 + 2);
         LODWORD(v109) = (uint32_t)(uintptr_t)(&a2[v109 - 33]);
-        *(float *)(a4 + 4 * v52 + 16) = (float)(int32_t)((*(uint32_t *)(uintptr_t)v109 + ((uint8_t)v7 << a2[5]))) * a1[4];
+        *(float *)(a4 + 4 * v52 + 16) = (float)(int32_t)((*(uint32_t *)(uintptr_t)v109 + ((uint8_t)v7 << ((a2[5]) & 31)))) * a1[4];
         v53 = v9[4];
         v54 = v9[6];
-        *(&v116 + v52) = (float)(int32_t)((*(uint32_t *)(uintptr_t)v109 + ((uint8_t)v8 << a2[5]))) * a1[4];
+        *(&v116 + v52) = (float)(int32_t)((*(uint32_t *)(uintptr_t)v109 + ((uint8_t)v8 << ((a2[5]) & 31)))) * a1[4];
         v27 = ((uint8_t)v108 << 8) + v53;
         LODWORD(v109) = v54 + (v9[5] << 8);
         v26 = v9 + 7;
@@ -2449,10 +2449,10 @@ LABEL_31:
             v59 = 4 * i;
             v60 = (uint32_t *)(v59 + LODWORD(v107));
             LODWORD(v108) = a4 + v59;
-            *(float *)(a4 + v59) = (float)(int32_t)((*(uint32_t *)(v59 + LODWORD(v107)) + (v26[v27 + 1] << a2[5]))) * a1[4];
+            *(float *)(a4 + v59) = (float)(int32_t)((*(uint32_t *)(v59 + LODWORD(v107)) + (v26[v27 + 1] << ((a2[5]) & 31)))) * a1[4];
             v61 = v26[v27 + 2];
             v27 += 3;
-            *(float *)(v108 + 16) = (float)(int32_t)((*v60 + (v61 << a2[5]))) * a1[4];
+            *(float *)(v108 + 16) = (float)(int32_t)((*v60 + (v61 << ((a2[5]) & 31)))) * a1[4];
             goto LABEL_31;
           }
           LODWORD(v108) = a4 + 4 * v29 - 164;
@@ -2476,10 +2476,10 @@ LABEL_31:
           {
             v62 = a2[5];
             v63 = *(uint32_t *)(LODWORD(v107) + 4 * v33);
-            v64 = (float)(v63 + (v26[(uint32_t)v109 + 1] << v62)) * v34;
+            v64 = (float)(v63 + (v26[(uint32_t)v109 + 1] << ((v62) & 31))) * v34;
             v65 = (int)(uintptr_t)(v109);
             LODWORD(v109) = v109 + 3;
-            v66 = v26[v65 + 2] << v62;
+            v66 = v26[v65 + 2] << ((v62) & 31);
             *(&v116 + v33) = v64;
             *(&v120 + v33) = (float)(v63 + v66) * v34;
           }
@@ -2602,8 +2602,8 @@ LABEL_67:
         v55 = 4 * v109 - 152;
         LODWORD(v109) = a4 + v55;
         v56 = (uint32_t *)((int *)((char *)a2 + v55 + 8));
-        *(float *)(a4 + v55) = (float)(int32_t)((*v56 + ((uint8_t)v7 << a2[5]))) * a1[4];
-        *(float *)(v109 + 16) = (float)(int32_t)((*v56 + ((uint8_t)v8 << a2[5]))) * a1[4];
+        *(float *)(a4 + v55) = (float)(int32_t)((*v56 + ((uint8_t)v7 << ((a2[5]) & 31)))) * a1[4];
+        *(float *)(v109 + 16) = (float)(int32_t)((*v56 + ((uint8_t)v8 << ((a2[5]) & 31)))) * a1[4];
         goto LABEL_42;
       case 41:
       case 42:
@@ -2966,9 +2966,9 @@ LABEL_50:
       case 4:
         LODWORD(v8) += 4;
         v19 = a2[5];
-        v117 = a2[2] + ((uint8_t)v10 << v19);
-        v118 = a2[3] + ((uint8_t)v9 << v19);
-        v20 = a2[4] + ((uint8_t)v113 << v19);
+        v117 = a2[2] + ((uint8_t)v10 << ((v19) & 31));
+        v118 = a2[3] + ((uint8_t)v9 << ((v19) & 31));
+        v20 = a2[4] + ((uint8_t)v113 << ((v19) & 31));
         v120 = v19 - v114;
         LOBYTE(v19) = *(uint8_t *)(LODWORD(v8) + 1);
         v119 = v20;
@@ -3100,8 +3100,8 @@ LABEL_50:
         v128 = *(uint32_t *)(a4 + 28);
         LODWORD(v112) = (uint32_t)(uintptr_t)(a2 + 2);
         LODWORD(v114) = (uint32_t)(uintptr_t)(&a2[v114 - 14]);
-        *(float *)(a4 + 4 * v26 + 16) = (float)(int32_t)((*(uint32_t *)(uintptr_t)v114 + ((uint8_t)v10 << a2[5]))) * a1[4];
-        v27 = (float)(int32_t)((*(uint32_t *)(uintptr_t)v114 + ((uint8_t)v9 << a2[5]))) * a1[4];
+        *(float *)(a4 + 4 * v26 + 16) = (float)(int32_t)((*(uint32_t *)(uintptr_t)v114 + ((uint8_t)v10 << ((a2[5]) & 31)))) * a1[4];
+        v27 = (float)(int32_t)((*(uint32_t *)(uintptr_t)v114 + ((uint8_t)v9 << ((a2[5]) & 31)))) * a1[4];
         v28 = LODWORD(v8) + 4;
         *(&v121 + v26) = v27;
         LODWORD(v114) = (uint8_t)v113;
@@ -3151,8 +3151,8 @@ LABEL_50:
         v128 = *(uint32_t *)(a4 + 28);
         v45 = a2[5];
         LODWORD(v113) = (uint8_t)v10 + 1;
-        v46 = (uint8_t)v10 << v45;
-        LODWORD(v113) = (uint32_t)v113 << v45;
+        v46 = (uint8_t)v10 << ((v45) & 31);
+        LODWORD(v113) = (uint32_t)v113 << ((v45) & 31);
         LODWORD(v112) = (uint32_t)(uintptr_t)(a2 + 2);
         v47 = a2[(uint32_t)v114 + 2];
         v48 = a1[4];
@@ -3180,9 +3180,9 @@ LABEL_50:
         v128 = *(uint32_t *)(a4 + 28);
         LODWORD(v112) = (uint32_t)(uintptr_t)(a2 + 2);
         LODWORD(v114) = (uint32_t)(uintptr_t)(&a2[v114 - 33]);
-        *(float *)(a4 + 4 * v53 + 16) = (float)(int32_t)((*(uint32_t *)(uintptr_t)v114 + ((uint8_t)v10 << a2[5]))) * a1[4];
+        *(float *)(a4 + 4 * v53 + 16) = (float)(int32_t)((*(uint32_t *)(uintptr_t)v114 + ((uint8_t)v10 << ((a2[5]) & 31)))) * a1[4];
         v54 = *(uint8_t *)(LODWORD(v8) + 4);
-        v55 = (float)(int32_t)((*(uint32_t *)(uintptr_t)v114 + ((uint8_t)v9 << a2[5]))) * a1[4];
+        v55 = (float)(int32_t)((*(uint32_t *)(uintptr_t)v114 + ((uint8_t)v9 << ((a2[5]) & 31)))) * a1[4];
         v56 = *(uint8_t *)(LODWORD(v8) + 5) << 8;
         *(&v121 + v53) = v55;
         v29 = v54 + ((uint8_t)v113 << 8);
@@ -3199,11 +3199,11 @@ LABEL_30:
             v62 = (uint32_t *)(v61 + LODWORD(v112));
             LODWORD(v113) = a4 + v61;
             *(float *)(a4 + v61) = (float)(int32_t)((*(uint32_t *)(v61 + LODWORD(v112))
-                                         + (*(uint8_t *)(v28 + v29 + 1) << a2[5])))
+                                         + (*(uint8_t *)(v28 + v29 + 1) << ((a2[5]) & 31))))
                                  * a1[4];
             v63 = *(uint8_t *)(v28 + v29 + 2);
             v29 += 3;
-            *(float *)(v113 + 16) = (float)(int32_t)((*v62 + (v63 << a2[5]))) * a1[4];
+            *(float *)(v113 + 16) = (float)(int32_t)((*v62 + (v63 << ((a2[5]) & 31)))) * a1[4];
             goto LABEL_30;
           }
           LODWORD(v113) = a4 + 4 * v31 - 164;
@@ -3229,10 +3229,10 @@ LABEL_30:
           {
             v64 = a2[5];
             v65 = *(uint32_t *)(LODWORD(v112) + 4 * v35);
-            v66 = (float)(v65 + (*(uint8_t *)(v28 + v114 + 1) << v64)) * v36;
+            v66 = (float)(v65 + (*(uint8_t *)(v28 + v114 + 1) << ((v64) & 31))) * v36;
             v67 = (int)(uintptr_t)(v114);
             LODWORD(v114) = v114 + 3;
-            v68 = *(uint8_t *)(v28 + v67 + 2) << v64;
+            v68 = *(uint8_t *)(v28 + v67 + 2) << ((v64) & 31);
             *(&v121 + v35) = v66;
             *(&v125 + v35) = (float)(v65 + v68) * v36;
           }
@@ -3372,8 +3372,8 @@ LABEL_65:
         v58 = (char *)a2 + v57;
         v59 = (float *)(a4 + v57);
         LODWORD(v114) = (uint32_t)(uintptr_t)(v58 + 8);
-        *v59 = (float)(int32_t)((*((uint32_t *)v58 + 2) + ((uint8_t)v10 << a2[5]))) * a1[4];
-        v59[4] = (float)(int32_t)((*(uint32_t *)(uintptr_t)v114 + ((uint8_t)v9 << a2[5]))) * a1[4];
+        *v59 = (float)(int32_t)((*((uint32_t *)v58 + 2) + ((uint8_t)v10 << ((a2[5]) & 31)))) * a1[4];
+        v59[4] = (float)(int32_t)((*(uint32_t *)(uintptr_t)v114 + ((uint8_t)v9 << ((a2[5]) & 31)))) * a1[4];
         goto LABEL_41;
       case 41:
       case 42:

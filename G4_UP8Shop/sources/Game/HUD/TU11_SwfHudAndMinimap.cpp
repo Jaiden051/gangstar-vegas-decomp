@@ -8548,7 +8548,7 @@ char sub_800000(int a1, int a2)
       v3 = &unk_20D4E60;
     v2 = sub_974E20(v3);
     if ( v2 != 0 )
-      LOBYTE(v2) = sub_7FA290(a2, &v6, v5);
+      v2 = sub_7FA290(a2, &v6, v5);
   }
   return v2;
 }
@@ -8587,7 +8587,7 @@ char sub_8000D0(int a1, int a2)
       v3 = &unk_20D4E60;
     v2 = sub_974E20(v3);
     if ( v2 != 0 )
-      LOBYTE(v2) = sub_7FA290(a2, &v6, v5);
+      v2 = sub_7FA290(a2, &v6, v5);
   }
   return v2;
 }

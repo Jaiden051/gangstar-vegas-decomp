@@ -1858,7 +1858,7 @@ int gameswf::ASValue::opNe(gameswf::ASValue::Self *self, const gameswf::ASValue:
 {
   int v2;
 
-  LOBYTE(v2) = gameswf::ASValue::opEq(self, a2);
+  v2 = gameswf::ASValue::opEq(self, a2);
   return v2 ^ 1;
 }
 

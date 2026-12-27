@@ -155,7 +155,8 @@ extern char g4rx_192d040[] __asm__("g4r_192d040");
 #define G4C_5459c0 ((int32_t (*)(int32_t *))((void *)g4sym_5459c0))
 #define G4C_549020 ((void * (*)(int32_t *, int32_t *, int32_t *))((void *)g4sym_549020))
 #define G4C_5ed4f0 ((void (*)())((void *)g4sym_5ed4f0))
-#define G4C_5edfe0 ((uint32_t * (*)(uint32_t * *))((void *)g4sym_5edfe0))
+extern char g4rx_5edfe0[] __asm__("g4r_5edfe0");
+#define G4C_5edfe0 ((uint32_t * (*)(uint32_t * *))((void *)g4rx_5edfe0))
 #define G4C_804610 ((int32_t (*)(uint32_t *, int32_t, int32_t))((void *)g4sym_804610))
 extern char g4rx_80a380[] __asm__("g4r_80a380");
 #define G4C_80a380 ((int32_t * (*)(int32_t *, char *))((void *)g4rx_80a380))
@@ -353,7 +354,7 @@ extern char g4rx_f761d0[] __asm__("g4r_f761d0");
 #define G4V_5459c0 ((void *)g4sym_5459c0)
 #define G4V_549020 ((void *)g4sym_549020)
 #define G4V_5ed4f0 ((void *)g4sym_5ed4f0)
-#define G4V_5edfe0 ((void *)g4sym_5edfe0)
+#define G4V_5edfe0 ((void *)g4rx_5edfe0)
 #define G4V_804610 ((void *)g4sym_804610)
 #define G4V_80a380 ((void *)g4rx_80a380)
 #define G4V_815830 ((void *)g4rx_815830)
@@ -3559,7 +3560,7 @@ int32_t g4r_d6e440(uint32_t * g4p_a1, uint32_t * g4p_a2)
   if ( v37 != 0 )
   {
     v5 = *(_DWORD *)(v2 + 4);
-    v35 = 1 << v5;
+    v35 = 1 << ((v5) & 31);
     v40 = v5 >> 5;
     if ( v5 <= 0x72 )
     {
@@ -5895,7 +5896,7 @@ uint32_t * g4r_d5e680(uint32_t * g4p_a1, void * g4p_a2, int32_t * * g4p_a3, uint
           if ( v20 == 0 )
             break;
           v21 = *(_DWORD *)(v20 + 8);
-          if ( v21 == 0 || ((1 << *v32) & *(_DWORD *)(v21 + 4 * ((int)(unsigned __int16)*v32 >> 5))) != 0 )
+          if ( v21 == 0 || ((1 << ((*v32) & 31)) & *(_DWORD *)(v21 + 4 * ((int)(unsigned __int16)*v32 >> 5))) != 0 )
             break;
         }
         if ( v30 == ++v32 )
@@ -6146,7 +6147,7 @@ uint32_t * g4r_d5ec50(uint32_t * g4p_a1, float g4p_a2, float g4p_a3, int32_t * *
             if ( v21 == 0 )
               break;
             v22 = *(_DWORD *)(v21 + 8);
-            if ( v22 == 0 || ((1 << *v33) & *(_DWORD *)(v22 + 4 * (v20 >> 5))) != 0 )
+            if ( v22 == 0 || ((1 << ((*v33) & 31)) & *(_DWORD *)(v22 + 4 * (v20 >> 5))) != 0 )
               break;
           }
           if ( v32 == ++v33 )

@@ -2181,7 +2181,7 @@ int glitch::io::CZipWriter::addNewFile(glitch::io::CZipWriter::Self *self, const
   do
   {
     if ( (v5 & 1) != 0 )
-      v6 |= 1 << v4;
+      v6 |= 1 << ((v4) & 31);
     --v4;
     v5 >>= 1;
   }
@@ -2259,7 +2259,7 @@ int glitch::io::CZipWriter::addNewFile(glitch::io::CZipWriter::Self *self, const
       do
       {
         if ( (v23 & 1) != 0 )
-          v27 |= 1 << v26;
+          v27 |= 1 << ((v26) & 31);
         --v26;
         v23 >>= 1;
       }

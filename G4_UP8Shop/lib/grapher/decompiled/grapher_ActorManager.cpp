@@ -831,7 +831,7 @@ char * grapher::ActorManager::RegisterActorForManualEvent(uint32_t *a1, char **a
         do
         {
           if ( (v25 & 1) != 0 )
-            v26 |= 1 << v22;
+            v26 |= 1 << ((v22) & 31);
           --v22;
           v25 >>= 1;
         }
@@ -1197,7 +1197,7 @@ void grapher::ActorManager::DeregisterActorForManualEvent(uint32_t *a1, char **a
           do
           {
             if ( (v17 & 1) != 0 )
-              v18 |= 1 << v14;
+              v18 |= 1 << ((v14) & 31);
             --v14;
             v17 >>= 1;
           }
@@ -1345,7 +1345,7 @@ bool grapher::ActorManager::IsActorRegisteredForManualEvent(int a1, char **a2, i
           do
           {
             if ( (v19 & 1) != 0 )
-              v20 |= 1 << v16;
+              v20 |= 1 << ((v16) & 31);
             --v16;
             v19 >>= 1;
           }
@@ -1912,7 +1912,7 @@ void grapher::ActorManager::ManualCancel(
           do
           {
             if ( (v19 & 1) != 0 )
-              v20 |= 1 << v16;
+              v20 |= 1 << ((v16) & 31);
             --v16;
             v19 >>= 1;
           }

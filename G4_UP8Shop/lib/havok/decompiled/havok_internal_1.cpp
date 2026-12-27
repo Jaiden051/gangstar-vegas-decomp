@@ -293,7 +293,7 @@ LABEL_15:
   {
     while ( 1 )
     {
-      *((uint32_t *)v17 + (v18 >> 5)) |= 1 << v18;
+      *((uint32_t *)v17 + (v18 >> 5)) |= 1 << ((v18) & 31);
       v54 = *(uint32_t *)(v51 + 8 * v54);
       v18 = v54;
       if ( v54 == -1 )
@@ -1125,9 +1125,9 @@ g4_m128_lane<int64_t>(v45, 0) = v22;
   v18 =g4_m128_lane<int64_t>(v44, 1) >> (v16 & 0x1F);
   if ( (v16 & 0x20) != 0 )
     LODWORD(v18) = (uint64_t)(g4_m128_lane<int64_t>(v44, 1) >> (v16 & 0x1F)) >> 32;
-  v19 = (uint64_t)g4_m128_lane<int64_t>(v44, 0) >> v16;
+  v19 = (uint64_t)g4_m128_lane<int64_t>(v44, 0) >> ((v16) & 31);
   if ( (v16 & 0x20) != 0 )
-    v19 =g4_m128_lane<int32_t>(v44, 1) >> v16;
+    v19 =g4_m128_lane<int32_t>(v44, 1) >> ((v16) & 31);
   a2[1] = v18;
   *a2 = v19;
   a2[2] = v43;
@@ -4943,7 +4943,7 @@ int hkcdSimdTreeUtils::Build::IRefit::refitNode_hkcdSimdTreeUtils_Build_19571c(u
     {
       v4 = v3 >> 1;
       v5 = v4 & a1[3];
-      v6 = v4 >> a1[2];
+      v6 = v4 >> ((a1[2]) & 31);
       v44 = v5;
       G4_VCALL<void>(*a1, 8, *(uint32_t *)(a1[1] + 16 * v6 + 12) & 0xC0FFFFFF, &v48);
       if ( v44 + 1 > 1 )
@@ -5019,7 +5019,7 @@ g4_m128_lane<uint64_t>(v58, 1) = 0x7F7FFFEE7F7FFFEELL;
   }
   v30 = v9 >> 1;
   v31 = v30 & a1[3];
-  v32 = v30 >> a1[2];
+  v32 = v30 >> ((a1[2]) & 31);
   v46 = v31;
   G4_VCALL<void>(*a1, 8, *(uint32_t *)(a1[1] + 16 * v32 + 12) & 0xC0FFFFFF, &v53);
   if ( v46 + 1 <= 1 )
@@ -5052,7 +5052,7 @@ LABEL_9:
   {
     v11 = v10 >> 1;
     v12 = v11 & a1[3];
-    v13 = v11 >> a1[2];
+    v13 = v11 >> ((a1[2]) & 31);
     v45 = v12;
     G4_VCALL<void>(*a1, 8, *(uint32_t *)(a1[1] + 16 * v13 + 12) & 0xC0FFFFFF, &v58);
     if ( v45 + 1 > 1 )
@@ -5110,7 +5110,7 @@ LABEL_25:
   }
   v35 = v16 >> 1;
   v36 = v35 & a1[3];
-  v37 = v35 >> a1[2];
+  v37 = v35 >> ((a1[2]) & 31);
   v47 = v36;
   G4_VCALL<void>(*a1, 8, *(uint32_t *)(a1[1] + 16 * v37 + 12) & 0xC0FFFFFF, &v63);
   if ( v47 + 1 <= 1 )
@@ -5506,7 +5506,7 @@ int hkcdSimdTreeUtils::Build::IRefit::refitNode_hkcdSimdTreeUtils_Build_80437c(i
     {
       v5 = v4 >> 1;
       v6 = a1[3] & (v4 >> 1);
-      v7 = a1[1] + 16 * (v5 >> a1[2]);
+      v7 = a1[1] + 16 * (v5 >> ((a1[2]) & 31));
       v8 = *a1;
       v9 = (float *)(16 * (*(uint32_t *)(v7 + 12) & 0xC0FFFFFF) + *a1);
       v10 = v9[3];
@@ -5627,7 +5627,7 @@ g4_m128_lane<uint64_t>(v174, 1) = 0x7F7FFFEE7F7FFFEELL;
   }
   v79 = v34 >> 1;
   v80 = a1[3] & (v34 >> 1);
-  v81 = a1[1] + 16 * (v79 >> a1[2]);
+  v81 = a1[1] + 16 * (v79 >> ((a1[2]) & 31));
   v82 = *a1;
   v83 = (float *)(16 * (*(uint32_t *)(v81 + 12) & 0xC0FFFFFF) + *a1);
   v84 = v83[3];
@@ -5704,7 +5704,7 @@ LABEL_10:
   {
     v36 = v35 >> 1;
     v37 = a1[3] & (v35 >> 1);
-    v38 = a1[1] + 16 * (v36 >> a1[2]);
+    v38 = a1[1] + 16 * (v36 >> ((a1[2]) & 31));
     v39 = *a1;
     v40 = (float *)(16 * (*(uint32_t *)(v38 + 12) & 0xC0FFFFFF) + *a1);
     v41 = v40[3];
@@ -5804,7 +5804,7 @@ LABEL_28:
   {
     v108 = v64 >> 1;
     v109 = a1[3] & (v64 >> 1);
-    v110 = a1[1] + 16 * (v108 >> a1[2]);
+    v110 = a1[1] + 16 * (v108 >> ((a1[2]) & 31));
     v111 = *a1;
     v112 = (float *)(16 * (*(uint32_t *)(v110 + 12) & 0xC0FFFFFF) + *a1);
     v113 = v112[3];
@@ -6425,7 +6425,7 @@ int hkcdSimdTreeUtils::Build::IRefit::refitNode_hkcdSimdTreeUtils_Build_f16f63(i
     {
       v5 = v4 >> 1;
       v6 = a1[3] & (v4 >> 1);
-      v7 = a1[1] + 16 * (v5 >> a1[2]);
+      v7 = a1[1] + 16 * (v5 >> ((a1[2]) & 31));
       v88 = *a1;
       v8 = (__m128 *)(32 * (*(uint32_t *)(v7 + 12) & 0xC0FFFFFF) + *a1);
       v92 = *v8;
@@ -6523,7 +6523,7 @@ g4_m128_lane<uint64_t>(v102, 1) = 0x7F7FFFEE7F7FFFEELL;
   }
   v52 = v20 >> 1;
   v53 = a1[3] & (v20 >> 1);
-  v54 = a1[1] + 16 * (v52 >> a1[2]);
+  v54 = a1[1] + 16 * (v52 >> ((a1[2]) & 31));
   v90 = *a1;
   v55 = (__m128 *)(32 * (*(uint32_t *)(v54 + 12) & 0xC0FFFFFF) + *a1);
   v97 = *v55;
@@ -6577,7 +6577,7 @@ LABEL_10:
   {
     v22 = v21 >> 1;
     v23 = a1[3] & (v21 >> 1);
-    v24 = a1[1] + 16 * (v22 >> a1[2]);
+    v24 = a1[1] + 16 * (v22 >> ((a1[2]) & 31));
     v89 = *a1;
     v25 = (__m128 *)(32 * (*(uint32_t *)(v24 + 12) & 0xC0FFFFFF) + *a1);
     v102 = *v25;
@@ -6656,7 +6656,7 @@ LABEL_28:
   }
   v67 = v37 >> 1;
   v68 = a1[3] & (v37 >> 1);
-  v69 = a1[1] + 16 * (v67 >> a1[2]);
+  v69 = a1[1] + 16 * (v67 >> ((a1[2]) & 31));
   v91 = *a1;
   v70 = (__m128 *)(32 * (*(uint32_t *)(v69 + 12) & 0xC0FFFFFF) + *a1);
   v107 = *v70;
@@ -7107,7 +7107,7 @@ g4_m128_lane<uint64_t>(v119, 1) = 0x7F7FFFEE7F7FFFEELL;
   }
   v32 = v5 >> 1;
   v33 = v32 & *((uint32_t *)self + 30);
-  v34 = 16 * (v32 >> *((uint32_t *)self + 29));
+  v34 = 16 * (v32 >> ((*((uint32_t *)self + 29)) & 31));
   hkIntSpaceUtil::restoreAabb(
     self,
     (const hkAabb16::Self *)(*((uint32_t *)self + 24)
@@ -7177,7 +7177,7 @@ LABEL_6:
   {
     v7 = v6 >> 1;
     v8 = v7 & *((uint32_t *)self + 30);
-    v9 = 16 * (v7 >> *((uint32_t *)self + 29));
+    v9 = 16 * (v7 >> ((*((uint32_t *)self + 29)) & 31));
     hkIntSpaceUtil::restoreAabb(
       self,
       (const hkAabb16::Self *)(*((uint32_t *)self + 24)
@@ -7274,7 +7274,7 @@ LABEL_24:
   {
     v42 = v18 >> 1;
     v43 = v42 & *((uint32_t *)self + 30);
-    v44 = 16 * (v42 >> *((uint32_t *)self + 29));
+    v44 = 16 * (v42 >> ((*((uint32_t *)self + 29)) & 31));
     hkIntSpaceUtil::restoreAabb(
       self,
       (const hkAabb16::Self *)(*((uint32_t *)self + 24)
@@ -10377,7 +10377,7 @@ int hkcdStaticTree::Filtering_1_2bf985::computeFilter_hkcdStaticMeshTreeBase_30a
     result = v18 | hkcdStaticTree::Filtering_1_2bf985::computeFilter_hkcdStaticMeshTreeBase_30a435(a1, v27, a3);
     *(uint32_t *)(a3 + 4 * ((int32_t)*(uint32_t *)(a2 + 32) / 32)) = *(uint32_t *)(a3 + 4 * ((int32_t)*(uint32_t *)(a2 + 32) / 32))
                                                       & __builtin_rotateleft32(-2, (int32_t)*(uint32_t *)(a2 + 32) % 32)
-                                                      | ((uint8_t)result << ((int32_t)*(uint32_t *)(a2 + 32) % 32));
+                                                      | ((uint8_t)result << ((((int32_t)*(uint32_t *)(a2 + 32) % 32)) & 31));
   }
   else
   {
@@ -10385,7 +10385,7 @@ int hkcdStaticTree::Filtering_1_2bf985::computeFilter_hkcdStaticMeshTreeBase_30a
     v5 = v4 + 31;
     if ( v4 >= 0 )
       v5 = *(uint32_t *)(a2 + 32);
-    return (*(uint32_t *)(a3 + 4 * (v5 >> 5)) >> ((int32_t)*(uint32_t *)(a2 + 32) % 32)) & 1;
+    return (*(uint32_t *)(a3 + 4 * (v5 >> 5)) >> ((((int32_t)*(uint32_t *)(a2 + 32) % 32)) & 31)) & 1;
   }
   return result;
 }
@@ -12453,7 +12453,7 @@ hkArrayUtil::Self * sub_16400E0(int *a1, int a2, int a3)
     v12 = (v4 - 1) >> 5;
     v13 = v4 - 32 * v12;
     if ( v13 <= 31 )
-      *(uint32_t *)(*a1 + 4 * v12) &= ~(-1 << v13);
+      *(uint32_t *)(*a1 + 4 * v12) &= ~(-1 << ((v13) & 31));
   }
   result = (hkArrayUtil::Self *)(a1[2] & 0x3FFFFFFF);
   a1[3] = a2;
@@ -12478,8 +12478,8 @@ hkArrayUtil::Self * sub_16400E0(int *a1, int a2, int a3)
     v8 = v15;
     v18 = a2 >> 5;
     v16 = v15 >> 5;
-    v9 = -1 << v8;
-    v10 = -1 << a2;
+    v9 = -1 << ((v8) & 31);
+    v10 = -1 << ((a2) & 31);
     v11 = *a1;
     result = (hkArrayUtil::Self *)~v10;
     if ( v16 == v18 )

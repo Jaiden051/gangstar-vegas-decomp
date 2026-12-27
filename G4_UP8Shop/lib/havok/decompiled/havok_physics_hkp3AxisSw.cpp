@@ -2152,8 +2152,8 @@ LABEL_3:
       v5 >>= 1;
     }
     while ( v5 != 0 );
-    v58 = (1 << v6) + (1 << v6) + 510;
-    v55 = (1 << v6) - 1;
+    v58 = (1 << ((v6) & 31)) + (1 << ((v6) & 31)) + 510;
+    v55 = (1 << ((v6) & 31)) - 1;
     goto LABEL_6;
   }
   v55 = -1;
@@ -2314,8 +2314,8 @@ LABEL_15:
         v59 = *((uint32_t *)v4 + 41);
         v49 = 16 - *((uint32_t *)v4 + 53);
         *(uint16_t *)v48 = v59;
-        v50 = v65 << v49;
-        *((uint16_t *)v48 + 1) = v65 << v49;
+        v50 = v65 << ((v49) & 31);
+        *((uint16_t *)v48 + 1) = v65 << ((v49) & 31);
         v51 = *((uint32_t *)v4 + 41);
         if ( v51 == (*((uint32_t *)v4 + 42) & 0x3FFFFFFF) )
         {
@@ -3039,10 +3039,10 @@ unsigned int hkp3AxisSweep::setBitsBasedOnXInterval(uint32_t *a1, int a2, int a3
   if ( a1[52] != 0 )
   {
     v11 = 16 - a1[53];
-    if ( a3 >> v11 > 0 )
+    if ( a3 >> ((v11) & 31) > 0 )
     {
-      v12 = (uint16_t *)(a1[54] + 16 * ((a3 >> v11) + 0xFFFFFFF));
-      *(uint32_t *)(v6 + ((*v12 >> 3) & 0x1FFC)) ^= 1 << *v12;
+      v12 = (uint16_t *)(a1[54] + 16 * ((a3 >> ((v11) & 31)) + 0xFFFFFFF));
+      *(uint32_t *)(v6 + ((*v12 >> 3) & 0x1FFC)) ^= 1 << ((*v12) & 31);
       v13 = *((uint16_t **)v12 + 1);
       v25 = &v13[*((uint32_t *)v12 + 2)];
       if ( *((int *)v12 + 2) > 0 )
@@ -3051,7 +3051,7 @@ unsigned int hkp3AxisSweep::setBitsBasedOnXInterval(uint32_t *a1, int a2, int a3
         {
           v14 = *v13;
           if ( (uint16_t)v14 != a5 )
-            *(uint32_t *)(v6 + ((v14 >> 3) & 0x1FFC)) ^= 1 << v14;
+            *(uint32_t *)(v6 + ((v14 >> 3) & 0x1FFC)) ^= 1 << ((v14) & 31);
           ++v13;
         }
         while ( v13 != v25 );
@@ -3071,7 +3071,7 @@ unsigned int hkp3AxisSweep::setBitsBasedOnXInterval(uint32_t *a1, int a2, int a3
           if ( (*(uint8_t *)v10 & 1) == 0 )
           {
             v17 = (*(uint16_t *)(v10 + 2) >> 3) & 0x1FFC;
-            *(uint32_t *)(v6 + v17) &= ~(1 << *(uint16_t *)(v10 + 2));
+            *(uint32_t *)(v6 + v17) &= ~(1 << ((*(uint16_t *)(v10 + 2)) & 31));
           }
           v10 += 4;
         }
@@ -3089,7 +3089,7 @@ unsigned int hkp3AxisSweep::setBitsBasedOnXInterval(uint32_t *a1, int a2, int a3
     {
       v19 = *(uint16_t *)(v18 + 2);
       v18 += 4;
-      *(uint32_t *)(v6 + ((v19 >> 3) & 0x1FFC)) ^= 1 << v19;
+      *(uint32_t *)(v6 + ((v19 >> 3) & 0x1FFC)) ^= 1 << ((v19) & 31);
     }
     while ( v18 < v24 );
     v10 += 4 * ((v24 + ~v10) >> 2) + 4;
@@ -3104,7 +3104,7 @@ unsigned int hkp3AxisSweep::setBitsBasedOnXInterval(uint32_t *a1, int a2, int a3
       if ( (*(uint8_t *)result & 1) == 0 )
       {
         v21 = (*(uint16_t *)(result + 2) >> 3) & 0x1FFC;
-        *(uint32_t *)(v6 + v21) ^= 1 << *(uint16_t *)(result + 2);
+        *(uint32_t *)(v6 + v21) ^= 1 << ((*(uint16_t *)(result + 2)) & 31);
       }
       result += 4;
     }
@@ -3885,11 +3885,11 @@ g4_m128_raw(v20) = a2[6];
   v21 = (uint16_t *)(*(uint32_t *)(a1 + 172) + 4);
   if ( *(uint32_t *)(a1 + 208) != 0 )
   {
-    v22 = (int)(uint16_t)v17 >> (16 - *(uint8_t *)(a1 + 212));
+    v22 = (int)(uint16_t)v17 >> (((16 - *(uint8_t *)(a1 + 212))) & 31);
     if ( v22 != 0 )
     {
       v23 = (uint16_t *)(*(uint32_t *)(a1 + 216) + 16 * (v22 + 0xFFFFFFF));
-      *(unsigned int *)((char *)v6 + ((*v23 >> 3) & 0x1FFC)) ^= 1 << *v23;
+      *(unsigned int *)((char *)v6 + ((*v23 >> 3) & 0x1FFC)) ^= 1 << ((*v23) & 31);
       v24 = *((uint16_t **)v23 + 1);
       if ( *((int *)v23 + 2) > 0 )
       {
@@ -3898,7 +3898,7 @@ g4_m128_raw(v20) = a2[6];
         {
           v25 = *v24;
           v26 = *v24++;
-          *(unsigned int *)((char *)v6 + ((v26 >> 3) & 0x1FFC)) ^= 1 << v25;
+          *(unsigned int *)((char *)v6 + ((v26 >> 3) & 0x1FFC)) ^= 1 << ((v25) & 31);
         }
         while ( v24 != v41 );
       }
@@ -3913,7 +3913,7 @@ g4_m128_raw(v20) = a2[6];
           if ( (*(uint8_t *)v21 & 1) == 0 )
           {
             v29 = (v21[1] >> 3) & 0x1FFC;
-            *(unsigned int *)((char *)v6 + v29) &= ~(1 << v21[1]);
+            *(unsigned int *)((char *)v6 + v29) &= ~(1 << ((v21[1]) & 31));
           }
           v21 += 2;
         }
@@ -3927,7 +3927,7 @@ g4_m128_raw(v20) = a2[6];
   {
     v32 = v21[1];
     v21 += 2;
-    *(unsigned int *)((char *)v6 + ((v32 >> 3) & 0x1FFC)) ^= 1 << v32;
+    *(unsigned int *)((char *)v6 + ((v32 >> 3) & 0x1FFC)) ^= 1 << ((v32) & 31);
     v30 = *v21;
   }
   if ( v42 > i )
@@ -3937,7 +3937,7 @@ g4_m128_raw(v20) = a2[6];
       if ( (v30 & 1) == 0 )
       {
         v33 = (v21[1] >> 3) & 0x1FFC;
-        *(unsigned int *)((char *)v6 + v33) ^= 1 << v21[1];
+        *(unsigned int *)((char *)v6 + v33) ^= 1 << ((v21[1]) & 31);
       }
       v21 += 2;
       v30 = *v21;

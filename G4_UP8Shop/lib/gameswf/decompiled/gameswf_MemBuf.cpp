@@ -98,7 +98,7 @@ void * gameswf::MemBuf::append(gameswf::MemBuf::Self *self, void *src, size_t a3
   {
     if ( (int)(uintptr_t)(v5) > (int32_t)(*((uint32_t *)self + 1)) )
     {
-      LOBYTE(v7) = gameswf::MemBuf::capacity(v5);
+      v7 = gameswf::MemBuf::capacity(v5);
       gameswf::MemBuf::reserve(self, v7);
       n = a3;
     }
@@ -217,7 +217,7 @@ int gameswf::MemBuf::opAssign(void **self, const gameswf::MemBuf::Self *a2)
   {
     if ( (int)(uintptr_t)(n) > (int)(uintptr_t)(*(self + 1)) )
     {
-      LOBYTE(v4) = gameswf::MemBuf::capacity(*(gameswf::MemBuf::Self **)a2);
+      v4 = gameswf::MemBuf::capacity(*(gameswf::MemBuf::Self **)a2);
       gameswf::MemBuf::reserve((gameswf::MemBuf::Self *)self, v4);
     }
     *self = n;

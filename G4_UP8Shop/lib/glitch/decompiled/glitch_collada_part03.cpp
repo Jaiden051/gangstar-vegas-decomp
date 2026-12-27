@@ -4118,7 +4118,7 @@ int glitch::collada::CAnimationFilterBase::disableAnimation(glitch::collada::CAn
       if ( a2 == *(void **)(*(uint32_t *)(v7 + 60) + 4 * v6) )
       {
         v9 = (uint32_t *)(*((uint32_t *)self + 2) + 4 * (v6 >> 5));
-        *v9 &= ~(1 << v6);
+        *v9 &= ~(1 << ((v6) & 31));
       }
       if ( ++v6 == result )
         break;
@@ -4198,7 +4198,7 @@ uint32_t * glitch::collada::CAnimationFilterBase::disableAnimation(int a1, int a
         v13 = v7 >> 5;
         v14 = v7++;
         result = (uint32_t *)(*(uint32_t *)(a1 + 8) + 4 * v13);
-        *result &= ~(1 << v14);
+        *result &= ~(1 << ((v14) & 31));
         if ( v7 == v15 )
           return result;
       }
@@ -4224,7 +4224,7 @@ int glitch::collada::CAnimationFilterBase::disableAnimation(glitch::collada::CAn
   int result;
 
   v2 = (uint32_t *)(*((uint32_t *)self + 2) + 4 * (a2 / 32));
-  result = ~(1 << a2);
+  result = ~(1 << ((a2) & 31));
   *v2 &= result;
   return result;
 }
@@ -4280,7 +4280,7 @@ uint32_t * glitch::collada::CAnimationFilterBase::disableAnimation(int a1, int a
         v10 = v12 >> 5;
         v11 = v12++;
         result = (uint32_t *)(*(uint32_t *)(a1 + 8) + 4 * v10);
-        *result &= ~(1 << v11);
+        *result &= ~(1 << ((v11) & 31));
         if ( v12 == v6 )
           return result;
       }
@@ -4543,7 +4543,7 @@ int glitch::collada::CAnimationFilterBase::enableAnimation(glitch::collada::CAni
       if ( a2 == *(void **)(*(uint32_t *)(v7 + 60) + 4 * v6) )
       {
         v9 = (uint32_t *)(*((uint32_t *)self + 2) + 4 * (v6 >> 5));
-        *v9 |= 1 << v6;
+        *v9 |= 1 << ((v6) & 31);
       }
       if ( ++v6 == result )
         break;
@@ -4623,7 +4623,7 @@ uint32_t * glitch::collada::CAnimationFilterBase::enableAnimation(int a1, int a2
         v13 = v7 >> 5;
         v14 = v7++;
         result = (uint32_t *)(*(uint32_t *)(a1 + 8) + 4 * v13);
-        *result |= 1 << v14;
+        *result |= 1 << ((v14) & 31);
         if ( v7 == v15 )
           return result;
       }
@@ -4648,7 +4648,7 @@ uint32_t * glitch::collada::CAnimationFilterBase::enableAnimation(glitch::collad
   uint32_t *result;
 
   result = (uint32_t *)(*((uint32_t *)self + 2) + 4 * (a2 / 32));
-  *result |= 1 << a2;
+  *result |= 1 << ((a2) & 31);
   return result;
 }
 
@@ -4703,7 +4703,7 @@ uint32_t * glitch::collada::CAnimationFilterBase::enableAnimation(int a1, int a2
         v10 = v12 >> 5;
         v11 = v12++;
         result = (uint32_t *)(*(uint32_t *)(a1 + 8) + 4 * v10);
-        *result |= 1 << v11;
+        *result |= 1 << ((v11) & 31);
         if ( v12 == v6 )
           return result;
       }
@@ -4854,7 +4854,7 @@ bool glitch::collada::CAnimationFilterBase::isAnimationEnabled(int a1, int a2, i
           v14 = *(uint32_t *)(G4_MEM_CALL(0x464C458F, 0, v8) + 4) == a3;
         }
         if ( v14 )
-          return ((1 << v8) & *(uint32_t *)(*(uint32_t *)(a1 + 8) + 4 * (v8 >> 5))) != 0;
+          return ((1 << ((v8) & 31)) & *(uint32_t *)(*(uint32_t *)(a1 + 8) + 4 * (v8 >> 5))) != 0;
       }
       if ( ++v8 == v6 )
         break;
@@ -8944,7 +8944,7 @@ uint16_t * glitch::collada::CSceneNodeAnimatorBlenderBase::computeBlendedValue(i
           if ( v13 == 0 )
             break;
           v14 = *(uint32_t *)(v13 + 8);
-          if ( v14 == 0 || ((1 << v12) & *(uint32_t *)(v14 + 4 * ((int)*v17 >> 5))) != 0 )
+          if ( v14 == 0 || ((1 << ((v12) & 31)) & *(uint32_t *)(v14 + 4 * ((int)*v17 >> 5))) != 0 )
             break;
         }
         result = ++v17;
@@ -9057,7 +9057,7 @@ int glitch::collada::CSceneNodeAnimatorBlenderBase::applyBlendedValue(int a1, ui
           if ( v11 == 0 )
             break;
           v12 = *(uint32_t *)(v11 + 8);
-          if ( v12 == 0 || ((1 << v16) & *(uint32_t *)(v12 + 4 * result)) != 0 )
+          if ( v12 == 0 || ((1 << ((v16) & 31)) & *(uint32_t *)(v12 + 4 * result)) != 0 )
             break;
         }
         if ( v13 == ++v15 )
@@ -9927,7 +9927,7 @@ LABEL_33:
         do
         {
           v24 = *v65;
-          result = 1 << v24;
+          result = 1 << ((v24) & 31);
           v25 = *(uint32_t *)HIDWORD(a2);
           if ( *(uint32_t *)(*(uint32_t *)(*(uint32_t *)HIDWORD(a2) + 60) + 4 * v24) != 0 )
           {
@@ -10013,7 +10013,7 @@ LABEL_57:
         do
         {
           v37 = *v66;
-          result = 1 << v37;
+          result = 1 << ((v37) & 31);
           v38 = *(uint32_t *)HIDWORD(a2);
           if ( *(uint32_t *)(*(uint32_t *)(*(uint32_t *)HIDWORD(a2) + 60) + 4 * v37) != 0 )
           {
@@ -10119,7 +10119,7 @@ LABEL_57:
       if ( v12 != 0 )
       {
         v13 = *(uint32_t *)(v12 + 8);
-        if ( v13 != 0 && ((1 << v10) & *(uint32_t *)(v13 + 4 * ((int)*v64 >> 5))) == 0 )
+        if ( v13 != 0 && ((1 << ((v10) & 31)) & *(uint32_t *)(v13 + 4 * ((int)*v64 >> 5))) == 0 )
           goto LABEL_12;
       }
       if ( *(uint32_t *)(*(uint32_t *)(v67 + 60) + 4 * v10) != 0 && *(uint8_t *)(*(uint32_t *)(v67 + 48) + v10) != 0 )
@@ -10457,8 +10457,8 @@ LABEL_27:
                 v28 = *((uint32_t *)result + 3);
                 if ( v28 == 0
                   || (v29 = *(uint32_t *)(v28 + 8)) == 0
-                  || (result = (volatile int32_t *)(1 << v26),
-                      ((1 << v26) & *(uint32_t *)(v29 + 4 * (v26 >> 5))) != 0) )
+                  || (result = (volatile int32_t *)(1 << ((v26) & 31)),
+                      ((1 << ((v26) & 31)) & *(uint32_t *)(v29 + 4 * (v26 >> 5))) != 0) )
                 {
                   v30 = a1[10][20] + 8 * ((uint32_t)(uintptr_t)(a1[14]) + v26);
                   result = *(volatile int32_t **)v30;
@@ -10534,7 +10534,7 @@ LABEL_27:
           v38 = *((uint32_t *)result + 3);
           if ( v38 == 0
             || (v39 = *(uint32_t *)(v38 + 8)) == 0
-            || (result = (volatile int32_t *)(1 << v36), ((1 << v36) & *(uint32_t *)(v39 + 4 * (v36 >> 5))) != 0) )
+            || (result = (volatile int32_t *)(1 << ((v36) & 31)), ((1 << ((v36) & 31)) & *(uint32_t *)(v39 + 4 * (v36 >> 5))) != 0) )
           {
             v40 = a1[10][20] + 8 * ((uint32_t)(uintptr_t)(a1[14]) + v36);
             result = *(volatile int32_t **)v40;
@@ -10605,8 +10605,8 @@ LABEL_27:
         v12 = *(uint32_t *)(v11 + 8);
         if ( v12 != 0 )
         {
-          result = (volatile int32_t *)(1 << v9);
-          if ( ((1 << v9) & *(uint32_t *)(v12 + 4 * (v9 >> 5))) == 0 )
+          result = (volatile int32_t *)(1 << ((v9) & 31));
+          if ( ((1 << ((v9) & 31)) & *(uint32_t *)(v12 + 4 * (v9 >> 5))) == 0 )
             goto LABEL_7;
         }
       }
@@ -10975,7 +10975,7 @@ const glitch::collada::CAnimationFilterBase::Self * glitch::collada::CSceneNodeA
             if ( v19 == 0 )
               break;
             v20 = *(uint32_t *)(v19 + 8);
-            if ( v20 == 0 || ((1 << *v30) & *(uint32_t *)(v20 + 4 * (v18 >> 5))) != 0 )
+            if ( v20 == 0 || ((1 << ((*v30) & 31)) & *(uint32_t *)(v20 + 4 * (v18 >> 5))) != 0 )
               break;
           }
           if ( v29 == ++v30 )
@@ -11171,7 +11171,7 @@ int glitch::collada::CSceneNodeAnimatorTrackBlender::initAnimatorFilters(int a1,
       if ( *(uint32_t *)(*(uint32_t *)(*a3 + 60) + 4 * v6) == 0
         || (v7 = *(uint32_t *)(result + 12)) != 0
         && (v8 = *(uint32_t *)(v7 + 8)) != 0
-        && (result = 1 << v6, ((1 << v6) & *(uint32_t *)(v8 + 4 * (v6 >> 5))) == 0) )
+        && (result = 1 << ((v6) & 31), ((1 << ((v6) & 31)) & *(uint32_t *)(v8 + 4 * (v6 >> 5))) == 0) )
       {
 LABEL_3:
         v5 += 2;
@@ -11503,7 +11503,7 @@ int glitch::collada::CSceneNodeAnimatorTrackBlender::computeAnimationValues(int 
           if ( *(uint32_t *)(*(uint32_t *)(*(uint32_t *)HIDWORD(a2) + 60) + 4 * v25) == 0
             || (v27 = *(uint32_t *)(v26 + 12)) != 0
             && (v28 = *(uint32_t *)(v27 + 8)) != 0
-            && ((1 << v25) & *(uint32_t *)(v28 + 4 * (v25 >> 5))) == 0 )
+            && ((1 << ((v25) & 31)) & *(uint32_t *)(v28 + 4 * (v25 >> 5))) == 0 )
           {
             v67 += 2;
             if ( v67 == v63 )
@@ -11563,7 +11563,7 @@ int glitch::collada::CSceneNodeAnimatorTrackBlender::computeAnimationValues(int 
         if ( *(uint32_t *)(*(uint32_t *)(*(uint32_t *)HIDWORD(a2) + 60) + 4 * v35) == 0
           || (v36 = *(uint32_t *)(*(uint32_t *)HIDWORD(a2) + 12)) != 0
           && (v37 = *(uint32_t *)(v36 + 8)) != 0
-          && ((1 << v35) & *(uint32_t *)(v37 + 4 * (v35 >> 5))) == 0 )
+          && ((1 << ((v35) & 31)) & *(uint32_t *)(v37 + 4 * (v35 >> 5))) == 0 )
         {
           v34 += 2;
           if ( v34 == v68 )
@@ -11915,7 +11915,7 @@ volatile int32_t * glitch::collada::CSceneNodeAnimatorTrackBlender::applyAnimati
         if ( *(uint32_t *)(*(uint32_t *)(*(uint32_t *)HIDWORD(a2) + 60) + 4 * v24) == 0
           || (v25 = *(uint32_t *)(*(uint32_t *)HIDWORD(a2) + 12)) != 0
           && (v26 = *(uint32_t *)(v25 + 8)) != 0
-          && ((1 << v24) & *(uint32_t *)(v26 + 4 * (v24 >> 5))) == 0 )
+          && ((1 << ((v24) & 31)) & *(uint32_t *)(v26 + 4 * (v24 >> 5))) == 0 )
         {
           v23 += 2;
           if ( v23 == v61 )
@@ -11972,7 +11972,7 @@ volatile int32_t * glitch::collada::CSceneNodeAnimatorTrackBlender::applyAnimati
           if ( *(uint32_t *)(*(uint32_t *)(*(uint32_t *)HIDWORD(a2) + 60) + 4 * v33) == 0
             || (v34 = *(uint32_t *)(*(uint32_t *)HIDWORD(a2) + 12)) != 0
             && (v35 = *(uint32_t *)(v34 + 8)) != 0
-            && ((1 << v33) & *(uint32_t *)(v35 + 4 * (v33 >> 5))) == 0 )
+            && ((1 << ((v33) & 31)) & *(uint32_t *)(v35 + 4 * (v33 >> 5))) == 0 )
           {
             v32 += 2;
             if ( v32 == v62 )
@@ -12456,7 +12456,7 @@ LABEL_48:
         if ( *(uint32_t *)(*(uint32_t *)(*(uint32_t *)a3 + 60) + 4 * v39) != 0 )
         {
           v17 = *(uint32_t *)(*(uint32_t *)a3 + 12);
-          if ( v17 == 0 || (v18 = *(uint32_t *)(v17 + 8)) == 0 || ((1 << v39) & *(uint32_t *)(v18 + 4 * (v39 >> 5))) != 0 )
+          if ( v17 == 0 || (v18 = *(uint32_t *)(v17 + 8)) == 0 || ((1 << ((v39) & 31)) & *(uint32_t *)(v18 + 4 * (v39 >> 5))) != 0 )
           {
             v19 = (uint32_t *)(*((int (**)(glitch::collada::CAnimationFilterBase::Self **))*a1 + 21))(a1);
             v25 = (char *)v39;

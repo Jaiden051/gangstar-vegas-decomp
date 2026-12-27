@@ -10895,12 +10895,12 @@ bool sub_7884B0(int a1, int a2)
   if ( byte_20D13C4 == 0 )
     v6 = &unk_20D13C0;
   v7 = sub_4F8E00(a2);
-  LOBYTE(v8) = sub_4FBA00((int)(uintptr_t)(v6), v7);
+  v8 = sub_4FBA00((int)(uintptr_t)(v6), v7);
   v17 = v8;
   v9 = (char *)sub_4F8D90(a2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), v9, (int)(uintptr_t)(&v20));
   v10 = sub_4FC880((int)(uintptr_t)(v6));
-  LOBYTE(v11) = sub_4FBA00((int)(uintptr_t)(v6), v10);
+  v11 = sub_4FBA00((int)(uintptr_t)(v6), v10);
   v18 = v11;
   v16 = *(uint32_t *)(a1 + 24);
   v19 = *(uint32_t *)(v16 - 12);
@@ -11021,12 +11021,12 @@ bool sub_7887A0(int a1, int a2)
       v7 = nullptr;
     v16 = v7;
     v8 = sub_4F8E00(a2);
-    LOBYTE(v9) = sub_4FBA00((int)(uintptr_t)(v16), v8);
+    v9 = sub_4FBA00((int)(uintptr_t)(v16), v8);
     v18 = v9;
     v10 = (char *)sub_4F8D90(a2);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), v10, (int)(uintptr_t)(v21));
     v11 = sub_4FC880((int)(uintptr_t)(v16));
-    LOBYTE(v12) = sub_4FBA00((int)(uintptr_t)(v16), v11);
+    v12 = sub_4FBA00((int)(uintptr_t)(v16), v11);
     v19 = v12;
     v17 = *(g4_cxa_guard_t **)&v21[1];
     v20 = *(uint32_t *)(*(uint32_t *)&v21[1] - 12);
@@ -13215,7 +13215,7 @@ int sub_78BB50(int a1, uint32_t *a2, char a3)
       v5 = 19;
       if ( v9 != 0x80000000 )
       {
-        LOBYTE(v10) = sub_4FBA00((int)(uintptr_t)(v14), v9);
+        v10 = sub_4FBA00((int)(uintptr_t)(v14), v9);
         v5 = v10;
       }
     }
@@ -13408,7 +13408,7 @@ int sub_78BFD0(int a1, char a2)
       v4 = 19;
       if ( v8 != 0x80000000 )
       {
-        LOBYTE(v9) = sub_4FBA00((int)(uintptr_t)(v7), v8);
+        v9 = sub_4FBA00((int)(uintptr_t)(v7), v8);
         v4 = v9;
       }
     }
@@ -23370,7 +23370,7 @@ char sub_79EEB0()
   uint32_t *v4;
 
   v0 = (uint32_t *)(sub_548500());
-  LOBYTE(v1) = sub_557AC0(1);
+  v1 = sub_557AC0(1);
   if ( (uint8_t)v1 != 0 )
   {
     v1 = v0[42];
@@ -23492,7 +23492,7 @@ char sub_79F120()
   int v4;
 
   v0 = (uint32_t *)(sub_548500());
-  LOBYTE(v1) = sub_557AC0(1);
+  v1 = sub_557AC0(1);
   if ( (uint8_t)v1 != 0 )
   {
     v1 = v0[42];
@@ -23522,7 +23522,7 @@ char sub_79F1A0()
   int v4;
 
   v0 = (uint32_t *)(sub_548500());
-  LOBYTE(v1) = sub_557AC0(1);
+  v1 = sub_557AC0(1);
   if ( (uint8_t)v1 != 0 )
   {
     v1 = v0[42];
@@ -23552,7 +23552,7 @@ char sub_79F220()
   int v4;
 
   v0 = (uint32_t *)(sub_548500());
-  LOBYTE(v1) = sub_557AC0(1);
+  v1 = sub_557AC0(1);
   if ( (uint8_t)v1 != 0 )
   {
     v1 = v0[42];
@@ -24760,7 +24760,7 @@ char sub_7A1390(long double a1)
     if ( *(uint8_t *)(v1 + 16) == 0 )
     {
       v2 = (uint32_t *)(sub_548500());
-      LOBYTE(v1) = sub_557AC0(1);
+      v1 = sub_557AC0(1);
       if ( (uint8_t)v1 != 0 )
       {
         v1 = v2[42];
@@ -24773,7 +24773,7 @@ char sub_7A1390(long double a1)
             v5 = (uint8_t *)v3[42];
           sub_5130E0(a1, v5, 2u, 1);
           v6 = (uint32_t *)(sub_548500());
-          LOBYTE(v1) = sub_557AC0(1);
+          v1 = sub_557AC0(1);
           if ( (uint8_t)v1 != 0 )
           {
             v1 = v6[42];
@@ -24811,7 +24811,7 @@ char sub_7A14A0(long double a1)
   int v9;
 
   v1 = (uint32_t *)(sub_548500());
-  LOBYTE(v2) = sub_557AC0(1);
+  v2 = sub_557AC0(1);
   if ( (uint8_t)v2 != 0 )
   {
     v2 = v1[42];
@@ -24824,7 +24824,7 @@ char sub_7A14A0(long double a1)
         v5 = (uint8_t *)v3[42];
       sub_5130E0(a1, v5, 2u, 1);
       v6 = (uint32_t *)(sub_548500());
-      LOBYTE(v2) = sub_557AC0(1);
+      v2 = sub_557AC0(1);
       if ( (uint8_t)v2 != 0 )
       {
         v2 = v6[42];
@@ -25818,7 +25818,7 @@ char sub_7A39E0()
   sub_5855A0((int)(uintptr_t)(v0), v8);
   g4_std::string::Destroy(v8);
   v1 = (uint32_t *)(sub_548500());
-  LOBYTE(v2) = sub_557AC0(1);
+  v2 = sub_557AC0(1);
   if ( (uint8_t)v2 != 0 )
   {
     v2 = v1[42];
@@ -25931,7 +25931,7 @@ char sub_7A3B00(int a1)
   gameswf::ASValue::getMember((gameswf::ASValue::Self *)(a1 + 28), (const gameswf::String::Self *)v27, (gameswf::ASValue::Self *)v24);
   v2 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)v24);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v24);
-  LOBYTE(v3) = sub_59CE50((int)(uintptr_t)(v27));
+  v3 = sub_59CE50((int)(uintptr_t)(v27));
   if ( v2 > 0 )
   {
     sub_776320((gameswf::String::Self *)v28, (gameswf::Self *)"itemUid");
@@ -25953,7 +25953,7 @@ char sub_7A3B00(int a1)
     gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v26);
     sub_59CE50((int)(uintptr_t)(v29));
     v8 = (uint32_t *)(sub_548500());
-    LOBYTE(v3) = sub_557AC0(1);
+    v3 = sub_557AC0(1);
     if ( (uint8_t)v3 != 0 )
     {
       v3 = v8[42];
@@ -26481,7 +26481,7 @@ int sub_7A4A20(int a1)
   v3 = sub_70D580();
   v4 = sub_A40090(v3, v1);
   v5 = sub_70D580();
-  LOBYTE(v1) = sub_A40B60(v5, v1);
+  v1 = sub_A40B60(v5, v1);
   v6 = sub_70D580();
   v7 = sub_A41350(v6);
   v8 = 0;
@@ -27401,7 +27401,7 @@ char sub_7A5F40(long double a1, int a2)
   _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 16u);
   _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 28u);
 
-  LOBYTE(v2) = sub_557AC0(0);
+  v2 = sub_557AC0(0);
   if ( (uint8_t)v2 != 0 )
   {
     if ( sub_655C20()[124] != 0 )
@@ -27437,7 +27437,7 @@ char sub_7A5F40(long double a1, int a2)
         sub_59CE50((int)(uintptr_t)(v17));
       }
       v6 = (uint32_t *)(sub_548500());
-      LOBYTE(v2) = sub_557AC0(1);
+      v2 = sub_557AC0(1);
       if ( (uint8_t)v2 != 0 )
       {
         v2 = v6[42];
@@ -32547,11 +32547,11 @@ char sub_7AE8B0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, char a8,
       v19 = nullptr;
       if ( byte_20D13C4 == 0 )
         v19 = &unk_20D13C0;
-      LOBYTE(v20) = sub_4FBA00((int)(uintptr_t)(v19), v18);
+      v20 = (__typeof__(v20))(uintptr_t)(sub_4FBA00((int)(uintptr_t)(v19), v18));
       v31 = v20;
       v21 = (char *)sub_4F8D90(a2);
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v36), v21, (int)(uintptr_t)(&v34));
-      LOBYTE(v22) = sub_5667F0();
+      v22 = sub_5667F0();
       v30 = v22;
       Instance = gaia::Gaia::GetInstance(s);
       obja = (void *)gaia::Gaia_Hermes::SendMessageToUser(
@@ -32892,11 +32892,11 @@ int sub_7AEF10(int a1)
           v15 = nullptr;
           if ( byte_20D13C4 == 0 )
             v15 = &unk_20D13C0;
-          LOBYTE(v16) = sub_4FBA00((int)(uintptr_t)(v15), v14);
+          v16 = (__typeof__(v16))(uintptr_t)(sub_4FBA00((int)(uintptr_t)(v15), v14));
           v34 = v16;
           v17 = (char *)sub_4F8D90((int)(uintptr_t)(v28));
           g4_std::string::construct_from_cstr((int)(uintptr_t)(&v41), v17, (int)(uintptr_t)(&v37) + 2);
-          LOBYTE(v18) = sub_5667F0();
+          v18 = (__typeof__(v18))(uintptr_t)(sub_5667F0());
           v29 = v18;
           Instance = gaia::Gaia::GetInstance(s);
           v24 = (gameswf::String::Self *)gaia::Gaia_Hermes::SendMessageToUser(
@@ -44842,7 +44842,7 @@ char sub_7BF290(int a1, int a2, int a3)
       v38 = (int)(uintptr_t)(sub_7E7620(a2 + 80));
       if ( (uint8_t)sub_7E5E50(v38 + 48, "data.settings") != 0 )
       {
-        LOBYTE(v3) = sub_7E5E50(a2 + 40, "ControlsSettings");
+        v3 = (__typeof__(v3))(uintptr_t)(sub_7E5E50(a2 + 40, "ControlsSettings"));
         if ( (uint8_t)(uintptr_t)(v3) == 0 )
           return (char)(uintptr_t)(v3);
         sub_77F530(v757, (gameswf::RefCounted::Self *)a2);
@@ -44897,7 +44897,7 @@ char sub_7BF290(int a1, int a2, int a3)
       v39 = (int)(uintptr_t)(sub_7E7620(v37));
       if ( (uint8_t)sub_7E5E50(v39 + 48, "data.menusSettings.igm") != 0 )
       {
-        LOBYTE(v3) = sub_7E5E50(a2 + 40, "MapSettings");
+        v3 = (__typeof__(v3))(uintptr_t)(sub_7E5E50(a2 + 40, "MapSettings"));
         if ( (uint8_t)(uintptr_t)(v3) == 0 )
           return (char)(uintptr_t)(v3);
         sub_77F530(v757, (gameswf::RefCounted::Self *)a2);
@@ -44984,7 +44984,7 @@ char sub_7BF290(int a1, int a2, int a3)
       v44 = (int)(uintptr_t)(sub_7E7620(v37));
       if ( (uint8_t)sub_7E5E50(v44 + 48, "data.menusSettings") != 0 )
       {
-        LOBYTE(v3) = sub_7E5E50(a2 + 40, "GlobalSettings");
+        v3 = (__typeof__(v3))(uintptr_t)(sub_7E5E50(a2 + 40, "GlobalSettings"));
         if ( (uint8_t)(uintptr_t)(v3) == 0 )
           return (char)(uintptr_t)(v3);
         v16 = (const gameswf::String::Self *)v652;
@@ -44999,7 +44999,7 @@ char sub_7BF290(int a1, int a2, int a3)
       v45 = (int)(uintptr_t)(sub_7E7620(v37));
       if ( (uint8_t)sub_7E5E50(v45 + 48, "data.stock") != 0 )
       {
-        LOBYTE(v3) = sub_7E5E50(a2 + 40, "StockGroups");
+        v3 = (__typeof__(v3))(uintptr_t)(sub_7E5E50(a2 + 40, "StockGroups"));
         if ( (uint8_t)(uintptr_t)(v3) == 0 )
           return (char)(uintptr_t)(v3);
         sub_77F530(v757, (gameswf::RefCounted::Self *)a2);
@@ -45086,7 +45086,7 @@ char sub_7BF290(int a1, int a2, int a3)
         }
         else
         {
-          LOBYTE(v3) = sub_7E5E50(a2 + 40, "ServerMessageType");
+          v3 = (__typeof__(v3))(uintptr_t)(sub_7E5E50(a2 + 40, "ServerMessageType"));
           if ( (uint8_t)(uintptr_t)(v3) == 0 )
             return (char)(uintptr_t)(v3);
           sub_77F530(v757, (gameswf::RefCounted::Self *)a2);
@@ -45195,7 +45195,7 @@ char sub_7BF290(int a1, int a2, int a3)
         }
         else
         {
-          LOBYTE(v3) = sub_7E5E50(v48, "SocialEventSettings");
+          v3 = (__typeof__(v3))(uintptr_t)(sub_7E5E50(v48, "SocialEventSettings"));
           if ( (uint8_t)(uintptr_t)(v3) == 0 )
             return (char)(uintptr_t)(v3);
           v16 = (const gameswf::String::Self *)v633;
@@ -45211,7 +45211,7 @@ char sub_7BF290(int a1, int a2, int a3)
       v49 = (int)(uintptr_t)(sub_7E7620(v37));
       if ( (uint8_t)sub_7E5E50(v49 + 48, "elements.hud") != 0 )
       {
-        LOBYTE(v3) = sub_7E5E50(a2 + 40, "ObjectiveDirectionIndicator");
+        v3 = (__typeof__(v3))(uintptr_t)(sub_7E5E50(a2 + 40, "ObjectiveDirectionIndicator"));
         if ( (uint8_t)(uintptr_t)(v3) == 0 )
           return (char)(uintptr_t)(v3);
         sub_77F530(v757, (gameswf::RefCounted::Self *)a2);
@@ -45286,7 +45286,7 @@ char sub_7BF290(int a1, int a2, int a3)
       v50 = (int)(uintptr_t)(sub_7E7620(v37));
       if ( (uint8_t)sub_7E5E50(v50 + 48, "elements.dialogs") != 0 )
       {
-        LOBYTE(v3) = sub_7E5E50(a2 + 40, "DialogsTypes");
+        v3 = (__typeof__(v3))(uintptr_t)(sub_7E5E50(a2 + 40, "DialogsTypes"));
         if ( (uint8_t)(uintptr_t)(v3) == 0 )
           return (char)(uintptr_t)(v3);
         sub_77F530(v757, (gameswf::RefCounted::Self *)a2);
@@ -45591,7 +45591,7 @@ char sub_7BF290(int a1, int a2, int a3)
       v51 = (int)(uintptr_t)(sub_7E7620(v37));
       if ( (uint8_t)sub_7E5E50(v51 + 48, "elements.stock") != 0 )
       {
-        LOBYTE(v3) = sub_7E5E50(a2 + 40, "RenderTarget");
+        v3 = (__typeof__(v3))(uintptr_t)(sub_7E5E50(a2 + 40, "RenderTarget"));
         if ( (uint8_t)(uintptr_t)(v3) == 0 )
           return (char)(uintptr_t)(v3);
         sub_77F530(v757, (gameswf::RefCounted::Self *)a2);
@@ -45676,7 +45676,7 @@ char sub_7BF290(int a1, int a2, int a3)
       v52 = (int)(uintptr_t)(sub_7E7620(v37));
       if ( (uint8_t)sub_7E5E50(v52 + 48, "elements.tutorials") != 0 )
       {
-        LOBYTE(v3) = sub_7E5E50(a2 + 40, "TutorialBase");
+        v3 = (__typeof__(v3))(uintptr_t)(sub_7E5E50(a2 + 40, "TutorialBase"));
         if ( (uint8_t)(uintptr_t)(v3) == 0 )
           return (char)(uintptr_t)(v3);
         sub_77F530(v757, (gameswf::RefCounted::Self *)a2);
@@ -45761,7 +45761,7 @@ char sub_7BF290(int a1, int a2, int a3)
       v53 = (int)(uintptr_t)(sub_7E7620(v37));
       if ( (uint8_t)sub_7E5E50(v53 + 48, "util.display") != 0 )
       {
-        LOBYTE(v3) = sub_7E5E50(a2 + 40, "SceneLighting");
+        v3 = (__typeof__(v3))(uintptr_t)(sub_7E5E50(a2 + 40, "SceneLighting"));
         if ( (uint8_t)(uintptr_t)(v3) != 0 )
         {
           sub_77F530(v94, (gameswf::RefCounted::Self *)a2);
@@ -45805,7 +45805,7 @@ char sub_7BF290(int a1, int a2, int a3)
       v57 = (int)(uintptr_t)(sub_7E7620(v37));
       if ( (uint8_t)sub_7E5E50(v57 + 48, "minigames.blackjack.settings") != 0 )
       {
-        LOBYTE(v3) = sub_7E5E50(a2 + 40, "BlackJackSettings");
+        v3 = (__typeof__(v3))(uintptr_t)(sub_7E5E50(a2 + 40, "BlackJackSettings"));
         if ( (uint8_t)(uintptr_t)(v3) == 0 )
           return (char)(uintptr_t)(v3);
         sub_77F530(v757, (gameswf::RefCounted::Self *)a2);
@@ -45940,7 +45940,7 @@ char sub_7BF290(int a1, int a2, int a3)
       v58 = (int)(uintptr_t)(sub_7E7620(v37));
       if ( (uint8_t)sub_7E5E50(v58 + 48, "minigames.videopoker.settings") != 0 )
       {
-        LOBYTE(v3) = sub_7E5E50(a2 + 40, "VideoPokerSettings");
+        v3 = (__typeof__(v3))(uintptr_t)(sub_7E5E50(a2 + 40, "VideoPokerSettings"));
         if ( (uint8_t)(uintptr_t)(v3) == 0 )
           return (char)(uintptr_t)(v3);
         sub_77F530(v757, (gameswf::RefCounted::Self *)a2);
@@ -46096,10 +46096,10 @@ char sub_7BF290(int a1, int a2, int a3)
       if ( (uint8_t)sub_7E5E50(v59 + 48, "minigames.slotmachine.settings") == 0 )
       {
         v62 = (int)(uintptr_t)(sub_7E7620(v37));
-        LOBYTE(v3) = sub_7E5E50(v62 + 48, "menus.igm");
+        v3 = (__typeof__(v3))(uintptr_t)(sub_7E5E50(v62 + 48, "menus.igm"));
         if ( (uint8_t)(uintptr_t)(v3) == 0 )
           return (char)(uintptr_t)(v3);
-        LOBYTE(v3) = sub_7E5E50(a2 + 40, "Map");
+        v3 = (__typeof__(v3))(uintptr_t)(sub_7E5E50(a2 + 40, "Map"));
         if ( (uint8_t)(uintptr_t)(v3) == 0 )
           return (char)(uintptr_t)(v3);
         sub_77F530(v757, (gameswf::RefCounted::Self *)a2);
@@ -46127,7 +46127,7 @@ LABEL_35:
         LOBYTE(v3) = (uint8_t)(uintptr_t)(sub_7E5E90(v757));
         return (char)(uintptr_t)(v3);
       }
-      LOBYTE(v3) = sub_7E5E50(a2 + 40, "SlotMachineSettings");
+      v3 = (__typeof__(v3))(uintptr_t)(sub_7E5E50(a2 + 40, "SlotMachineSettings"));
       if ( (uint8_t)(uintptr_t)(v3) == 0 )
         return (char)(uintptr_t)(v3);
       sub_77F530(v757, (gameswf::RefCounted::Self *)a2);
@@ -46332,7 +46332,7 @@ LABEL_10:
     {
       v9 = (*(uint16_t *)v757[0])-- == 1;
       if ( v9 )
-        LOBYTE(v3) = gameswf::free_internal(v3, nullptr, v71);
+        v3 = (__typeof__(v3))(uintptr_t)(gameswf::free_internal(v3, nullptr, v71));
     }
     return (char)(uintptr_t)(v3);
   }
@@ -46599,7 +46599,7 @@ char sub_7C5B50(gameswf::FlashFX::Self *a1, gameswf::ASClass::Self *a2)
 LABEL_11:
     v6 = (*(uint16_t *)v2)-- == 1;
     if ( v6 )
-      LOBYTE(v2) = gameswf::free_internal(v2, nullptr, (unsigned int)(uintptr_t)(v13));
+      v2 = (__typeof__(v2))(uintptr_t)(gameswf::free_internal(v2, nullptr, (unsigned int)(uintptr_t)(v13)));
     return (char)(uintptr_t)(v2);
   }
   v7 = *((gameswf::Self **)a2 + 20);
@@ -46618,7 +46618,7 @@ LABEL_11:
     v8 = *((const char **)v2 + 15);
   if ( strcmp(v8, "managers") != 0 )
   {
-    LOBYTE(v2) = sub_7BF290((int)(uintptr_t)(a1), (int)(uintptr_t)(a2), (int)(uintptr_t)(v12));
+    v2 = (__typeof__(v2))(uintptr_t)(sub_7BF290((int)(uintptr_t)(a1), (int)(uintptr_t)(a2), (int)(uintptr_t)(v12)));
     return (char)(uintptr_t)(v2);
   }
   v9 = (char *)a2 + 41;
@@ -55577,7 +55577,7 @@ char sub_7D9B40()
   sub_5855A0((int)(uintptr_t)(v2), v1);
   g4_std::string::Destroy(v1);
   v3 = (uint32_t *)(sub_548500());
-  LOBYTE(v4) = sub_557AC0(1);
+  v4 = sub_557AC0(1);
   if ( (uint8_t)v4 != 0 )
   {
     v4 = v3[42];
@@ -58538,7 +58538,7 @@ char sub_7DDB20(int a1)
   if ( v1 <= 7 )
     *(uint8_t *)(v2[24] + v1) = 0;
   v3 = (uint32_t *)(sub_548500());
-  LOBYTE(v4) = sub_557AC0(1);
+  v4 = sub_557AC0(1);
   if ( (uint8_t)v4 != 0 )
   {
     v4 = v3[42];
@@ -58568,7 +58568,7 @@ char sub_7DDB20(int a1)
       v8 = 0;
       if ( v7 )
         v8 = v6[42];
-      LOBYTE(v4) = sub_512890(v8, 52245, (int)(uintptr_t)(v5));
+      v4 = sub_512890(v8, 52245, (int)(uintptr_t)(v5));
     }
   }
   return v4;

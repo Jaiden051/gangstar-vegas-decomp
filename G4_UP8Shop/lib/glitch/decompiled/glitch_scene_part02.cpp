@@ -2664,7 +2664,7 @@ int glitch::scene::CNodeRegistrationCounter::registerNode(int a1, int a2, int a3
 {
   int result;
 
-  if ( a6 <= 9 && (result = 1, ((1 << a6) & 0x2F8) != 0) )
+  if ( a6 <= 9 && (result = 1, ((1 << ((a6) & 31)) & 0x2F8) != 0) )
   {
     ++*(uint32_t *)(a1 + 4);
   }
@@ -5750,7 +5750,7 @@ int glitch::scene::CRenderDataToCullingDataGatherer::registerNode(
         int a5,
         unsigned int a6)
 {
-  if ( a6 > 9 || ((1 << a6) & 0x2F8) == 0 )
+  if ( a6 > 9 || ((1 << ((a6) & 31)) & 0x2F8) == 0 )
     return 0;
   **(uint32_t **)(a1 + 4) = a2;
   *(uint32_t *)(*(uint32_t *)(a1 + 4) + 4) = a5;
@@ -19765,8 +19765,8 @@ unsigned int glitch::scene::CTerrainSceneNode::getIndex(
       if ( v20 != nullptr )
       {
         v21 = *v20;
-        if ( *v19 < *v20 && (((1 << v21) - 1) & a5) != 0 )
-          v7 = -(1 << v21) & a5;
+        if ( *v19 < *v20 && (((1 << ((v21) & 31)) - 1) & a5) != 0 )
+          v7 = -(1 << ((v21) & 31)) & a5;
       }
     }
   }
@@ -19777,8 +19777,8 @@ unsigned int glitch::scene::CTerrainSceneNode::getIndex(
     if ( v9 != nullptr )
     {
       v10 = *v9;
-      if ( (int32_t)*v8 < v10 && (((1 << v10) - 1) & a5) != 0 )
-        v7 = -(1 << v10) & a5;
+      if ( (int32_t)*v8 < v10 && (((1 << ((v10) & 31)) - 1) & a5) != 0 )
+        v7 = -(1 << ((v10) & 31)) & a5;
     }
     v11 = *((uint32_t *)self + 83);
   }
@@ -19804,8 +19804,8 @@ unsigned int glitch::scene::CTerrainSceneNode::getIndex(
     if ( (int32_t)*v12 >= v14 )
       goto LABEL_12;
   }
-  if ( (((1 << v14) - 1) & a6) != 0 )
-    v6 = -(1 << v14) & a6;
+  if ( (((1 << ((v14) & 31)) - 1) & a6) != 0 )
+    v6 = -(1 << ((v14) & 31)) & a6;
 LABEL_12:
   v15 = *((uint32_t *)self + 82);
   if ( v6 >= v15 )

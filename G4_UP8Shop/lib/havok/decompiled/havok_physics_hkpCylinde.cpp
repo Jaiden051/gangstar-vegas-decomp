@@ -891,9 +891,9 @@ g4_m128_lane<float>(v19, 0) = (float)((float)(g4_m128_lane<float>(v19, 0) * hkpC
     v25 = _mm_cvtsi128_si32(g4_m128_raw(G4_BITCAST<__m128i>(v19))) & 0x7FFFFF | 0x800000;
     v26 = (_mm_cvtsi128_si32(g4_m128_raw(G4_BITCAST<__m128i>(v19))) >> 31) | 1;
     if ( v46 > 23 )
-      v27 = v25 << (v24 + 106);
+      v27 = v25 << (((v24 + 106)) & 31);
     else
-      v27 = v25 >> (23 - v46);
+      v27 = v25 >> (((23 - v46)) & 31);
     v28 = v23 & 0x80000000 | (v26 * v27) & 0x7FFFFFFF;
   }
   v43 = v44 + v28;
@@ -1304,7 +1304,7 @@ g4_m128_raw(v3) = 0;
         {
           v8 = _mm_cvtsi128_si32(v3) & 0x7FFFFF | 0x800000;
           v9 = (_mm_cvtsi128_si32(v3) >> 31) | 1;
-          v10 = v7 <= 23 ? v8 >> (23 - v7) : v8 << (v6 + 106);
+          v10 = v7 <= 23 ? v8 >> (((23 - v7)) & 31) : v8 << (((v6 + 106)) & 31);
           if ( (v5 & 0x80000000 | (v10 * v9) & 0x7FFFFFFF) != 0 )
           {
             result = (void (**)(hkpCylinderShape::Self *))&hkpCylinderShape::s_intRoundUpThreshold;
@@ -1532,7 +1532,7 @@ g4_m128_raw(v6) = 0;
       {
         v12 = _mm_cvtsi128_si32(v6) & 0x7FFFFF | 0x800000;
         v13 = (_mm_cvtsi128_si32(v6) >> 31) | 1;
-        v14 = v11 <= 23 ? v12 >> (23 - v11) : v12 << (v10 + 106);
+        v14 = v11 <= 23 ? v12 >> (((23 - v11)) & 31) : v12 << (((v10 + 106)) & 31);
         if ( (v9 & 0x80000000 | (v14 * v13) & 0x7FFFFFFF) != 0 )
         {
           v5 = self;

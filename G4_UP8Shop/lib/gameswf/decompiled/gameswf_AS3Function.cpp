@@ -5001,7 +5001,7 @@ LABEL_225:
         v132 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
         v625[0] = 2;
         v625[1] = 0;
-        v133 = (double)(v131 << v132);
+        v133 = (double)(v131 << ((v132) & 31));
         v134 = *((uint32_t *)v9 + 1);
         v135 = *(uint32_t *)v9;
         v626 = v133;
@@ -5015,7 +5015,7 @@ LABEL_225:
         v137 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
         v627[0] = 2;
         v627[1] = 0;
-        v138 = (double)(v136 >> v137);
+        v138 = (double)(v136 >> ((v137) & 31));
         v139 = *((uint32_t *)v9 + 1);
         v140 = *(uint32_t *)v9;
         v628 = v138;

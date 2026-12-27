@@ -8640,7 +8640,7 @@ LABEL_199:
             if ( v300 == *(uint32_t *)(*((uint32_t *)v32 + 10) + v390) )
             {
               v38 = v320;
-              if ( ((1 << v345) & *((uint32_t *)v320 + (v345 >> 5) + 5)) != 0 )
+              if ( ((1 << ((v345) & 31)) & *((uint32_t *)v320 + (v345 >> 5) + 5)) != 0 )
               {
                 srcb = *(void **)(*(uint32_t *)(*(uint32_t *)(*((uint32_t *)v320 + 1) + 24) + v329 + 4) + 32);
                 glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v404, (int)(uintptr_t)(srcb));
@@ -8662,7 +8662,7 @@ LABEL_199:
                 }
               }
               v39 = *(uint32_t *)(*((uint32_t *)v38 + 8) + v316);
-              if ( ((1 << v313) & *((uint32_t *)v361 + (v313 >> 5) + 5)) != 0 )
+              if ( ((1 << ((v313) & 31)) & *((uint32_t *)v361 + (v313 >> 5) + 5)) != 0 )
               {
                 srca = *(void **)(*(uint32_t *)(*(uint32_t *)(*((uint32_t *)v361 + 1) + 24) + v324 + 4) + 32);
                 glitch::video::IShader::getBatchBaker((glitch::video::IShader::Self *)&v405, (int)(uintptr_t)(srca));
@@ -9132,9 +9132,9 @@ LABEL_160:
         *(uint32_t *)(v92 + 36) = v91;
         *(uint8_t *)(v92 + 40) = 1;
       }
-      *((uint32_t *)v302 + 8) |= 1 << v331;
+      *((uint32_t *)v302 + 8) |= 1 << ((v331) & 31);
       v94 = *(uint32_t *)(v84 + 24);
-      for ( k = *(uint32_t *)(v84 + 28); k != v94; *(uint32_t *)(v96 + 32) |= 1 << v97 )
+      for ( k = *(uint32_t *)(v84 + 28); k != v94; *(uint32_t *)(v96 + 32) |= 1 << ((v97) & 31) )
       {
         v96 = *(uint32_t *)(*((uint32_t *)v302 + 45) + 36 * *(uint32_t *)v94 + 4);
         v97 = *(uint8_t *)(v94 + 4);
@@ -9759,7 +9759,7 @@ int glitch::collada::CModularSkinnedMesh::onPrepareBufferForRendering(
       }
       if ( (v12 & 4) != 0 )
       {
-        *((uint32_t *)a3 + 8) |= 1 << a6;
+        *((uint32_t *)a3 + 8) |= 1 << ((a6) & 31);
         v19 = v12;
         glitch::collada::CModularSkinnedMesh::skin(a3, a6, a4, a5, 0);
         v14 = *((uint32_t *)a3 + 10);
@@ -15385,7 +15385,7 @@ int glitch::collada::CAnimationSetTransformationTemplate::isAnimationExist(int a
         if ( v8 != 0 || *(uint32_t *)(a2 + 4) > 0xDu )
           goto LABEL_10;
         LOBYTE(v8) = 1;
-        v5 = v8 << *(uint32_t *)(a2 + 4);
+        v5 = v8 << ((*(uint32_t *)(a2 + 4)) & 31);
         if ( (v5 & 0x3C00) == 0 )
           break;
         v3 = *(uint32_t *)(a1 + 4);
@@ -16143,7 +16143,7 @@ int glitch::collada::CDynamicAnimationSet::remAnimation(uint32_t *a1, int a2)
       {
         if ( v6 > 0x72 )
           sub_1900210("bitset::test");
-        if ( ((1 << v6)
+        if ( ((1 << ((v6) & 31))
             & *(uint32_t *)(glitch::collada::detail::ISceneNodeAnimatorChannelType::CompatibilityTable
                         + 16 * v7
                         + 4 * (v6 >> 5))) != 0
@@ -23037,8 +23037,8 @@ volatile int32_t *glitch::collada::detail::ISkinTechnique::initProxyBuffer(
     {
       while ( 1 )
       {
-        v16 = 8 << v8;
-        if ( ((8 << v8) & *((uint16_t *)v72 + 7)) == 0 )
+        v16 = 8 << ((v8) & 31);
+        if ( ((8 << ((v8) & 31)) & *((uint16_t *)v72 + 7)) == 0 )
           break;
         *(uint16_t *)(v6 + 14) |= v16;
         ++v8;

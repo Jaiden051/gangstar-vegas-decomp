@@ -551,7 +551,7 @@ char sub_C114C0(int *a1, int a2, char a3)
 
   sub_BDEDB0(a1 + 72, a2);
   v3 = sub_BDED20(a1 + 70);
-  LOBYTE(v4) = sub_BDEF50(a1 + 72, v3);
+  v4 = sub_BDEF50(a1 + 72, v3);
   if ( (uint8_t)v4 != 0 )
   {
     if ( a3 != 0 )
@@ -3837,7 +3837,7 @@ char sub_C16270(int a1, int a2)
   {
     v2 = *(uint32_t *)(a1 + 404);
     if ( v2 != 0 )
-      LOBYTE(v2) = sub_A3E5C0(*(uint32_t *)(a1 + 404));
+      v2 = sub_A3E5C0(*(uint32_t *)(a1 + 404));
   }
   return v2;
 }
@@ -5264,8 +5264,8 @@ int sub_C180F0(int a1, char a2)
   {
     result = *(uint32_t *)(a1 + 404);
     if ( result != 0 )
-      return G4_VCALL<int>(result, 60, ((a2 & 0x20) == 0) << a2,
-               ((a2 & 0x20) != 0) << a2);
+      return G4_VCALL<int>(result, 60, ((a2 & 0x20) == 0) << ((a2) & 31),
+               ((a2 & 0x20) != 0) << ((a2) & 31));
   }
   return result;
 }
@@ -5351,7 +5351,7 @@ bool sub_C18390(int a1, unsigned int a2)
   {
     v3 = *(uint32_t *)(a1 + 420);
     v4 = sub_8F0680();
-    return v4 != a1 && a1 != *(uint32_t *)(v4 + 2296) && 1 << a2 == ((1 << a2) & v3);
+    return v4 != a1 && a1 != *(uint32_t *)(v4 + 2296) && 1 << ((a2) & 31) == ((1 << ((a2) & 31)) & v3);
   }
   return result;
 }

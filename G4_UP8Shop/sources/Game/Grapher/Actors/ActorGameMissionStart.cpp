@@ -227,7 +227,7 @@ char sub_C3B760(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Sel
         v16 = nullptr;
         if ( byte_20D5248 == 0 )
           v16 = (int *)(&dword_20D5240);
-        LOBYTE(v7) = sub_9767D0((int)(uintptr_t)(v16));
+        v7 = sub_9767D0((int)(uintptr_t)(v16));
         if ( (uint8_t)v7 == 0 )
           LOBYTE(v7) = (uint8_t)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 2, a3));
       }
@@ -259,7 +259,7 @@ char sub_C3B760(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Sel
     v14 = nullptr;
     if ( byte_20D3C44 == 0 )
       v14 = (int *)(&dword_20D3C40);
-    LOBYTE(v7) = sub_6310F0((int)(uintptr_t)(v14), v12, v13, v9, v40);
+    v7 = sub_6310F0((int)(uintptr_t)(v14), v12, v13, v9, v40);
   }
   return v7;
 }

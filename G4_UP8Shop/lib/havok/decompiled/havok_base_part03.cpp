@@ -9866,9 +9866,9 @@ hkVariantDataUtil::Self * hkVariantDataUtil::needsConstruction(hkVariantDataUtil
   v3 = *((uint8_t *)a3 + 12) - 20;
   if ( v3 > 0xD )
     goto LABEL_4;
-  if ( ((1 << v3) & 0x2105) == 0 )
+  if ( ((1 << ((v3) & 31)) & 0x2105) == 0 )
   {
-    if ( ((1 << v3) & 0x20) != 0 )
+    if ( ((1 << ((v3) & 31)) & 0x20) != 0 )
     {
       v5 = *(int (**)(const hkTypeInfoRegistry::Self *, int))(*(uint32_t *)a2 + 36);
       Class = (hkClass::Self *)hkClassMember::getClass(a3);
@@ -20030,7 +20030,7 @@ int hkSimdInt_256_cd9042::compareFractions(hkSimdInt<256> *self, const hkSimdInt
      | ((*((uint64_t *)self + 1) | *((uint64_t *)self + 3) | *(uint64_t *)self | *((uint64_t *)self + 2)) == 0 ? 2 : 0)
      | (((int32_t)(*((uint32_t *)a4 + 3) ^ *((uint32_t *)a3 + 3))) >> 31) & 4
      | ((*((uint64_t *)a3 + 1) | *((uint64_t *)a3 + 3) | *(uint64_t *)a3 | *((uint64_t *)a3 + 2)) == 0 ? 8 : 0);
-  v5 = (1381150211 >> (2 * v4)) & 3;
+  v5 = (1381150211 >> (((2 * v4)) & 31)) & 3;
   if ( v5 != 3 )
     return v5 - 1;
   v8 = v4 == 5;
@@ -22048,7 +22048,7 @@ int hkSimdInt_512_c37013::compareFractions(__m128i *self, __m128i *a2, __m128i *
        |g4_m128_lane<int64_t>(a3[3], 0)) == 0
       ? 8
       : 0);
-  v5 = (1381150211 >> (2 * v4)) & 3;
+  v5 = (1381150211 >> (((2 * v4)) & 31)) & 3;
   if ( v5 != 3 )
     return v5 - 1;
   v8 = v4 == 5;
@@ -28432,14 +28432,14 @@ g4_m128_raw(v71) = *((unsigned int *)v65 + 3);
       v84 = v68 & 0x7FFFFF | 0x800000;
       if ( v72 <= 23 )
       {
-        v42 = v84 >> (-106 - v70);
+        v42 = v84 >> (((-106 - v70)) & 31);
       }
       else
       {
         v43 = 4294967296.0;
         if ( v72 > 31 )
           goto LABEL_9;
-        v42 = v84 << (v70 + 106);
+        v42 = v84 << (((v70 + 106)) & 31);
       }
       v43 = (float)((float)HIWORD(v42) * 65536.0) + (float)(uint16_t)v42;
 LABEL_9:
@@ -28460,11 +28460,11 @@ LABEL_9:
             v49 = 4294967296.0;
             goto LABEL_14;
           }
-          v48 = v47 << (v45 + 106);
+          v48 = v47 << (((v45 + 106)) & 31);
         }
         else
         {
-          v48 = v47 >> (-106 - v45);
+          v48 = v47 >> (((-106 - v45)) & 31);
         }
         v49 = (float)((float)HIWORD(v48) * 65536.0) + (float)(uint16_t)v48;
       }
@@ -28486,11 +28486,11 @@ LABEL_14:
             v55 = 4294967296.0;
             goto LABEL_19;
           }
-          v54 = v53 << (v51 + 106);
+          v54 = v53 << (((v51 + 106)) & 31);
         }
         else
         {
-          v54 = v53 >> (-106 - v51);
+          v54 = v53 >> (((-106 - v51)) & 31);
         }
         v55 = (float)((float)HIWORD(v54) * 65536.0) + (float)(uint16_t)v54;
       }
@@ -28512,11 +28512,11 @@ LABEL_19:
             v61 = 4294967296.0;
             goto LABEL_24;
           }
-          v60 = v59 << (v57 + 106);
+          v60 = v59 << (((v57 + 106)) & 31);
         }
         else
         {
-          v60 = v59 >> (-106 - v57);
+          v60 = v59 >> (((-106 - v57)) & 31);
         }
         v61 = (float)((float)HIWORD(v60) * 65536.0) + (float)(uint16_t)v60;
       }
@@ -33224,7 +33224,7 @@ int hkGeometryProcessing::laplacianSmoothing(__m128i a1, hkGeometryProcessing::S
       while ( v9 != nullptr )
       {
 LABEL_19:
-        v12 = &v9[(9 >> (2 * v45)) & 3];
+        v12 = &v9[(9 >> (((2 * v45)) & 31)) & 3];
         v13 = &v9[v45];
         v14 = (float *)(*((uint32_t *)v41 + 2) + 16 * *(uint32_t *)(v12[2] + 8));
         v15 = (float *)(v46 + 16 * *(uint32_t *)(v13[2] + 8));
@@ -33247,7 +33247,7 @@ LABEL_20:
         LOBYTE(v18) = v45;
         do
         {
-          v18 = (9 >> (2 * v18)) & 3;
+          v18 = (9 >> (((2 * v18)) & 31)) & 3;
           if ( v18 == 0 )
           {
             v45 = 0;
@@ -33255,7 +33255,7 @@ LABEL_20:
           }
           v42 = &v9[v18];
           v19 = *(uint32_t *)(v42[2] + 8);
-          v20 = *(uint32_t *)(v9[(9 >> (2 * v18)) + 2] + 8);
+          v20 = *(uint32_t *)(v9[(9 >> (((2 * v18)) & 31)) + 2] + 8);
           if ( v19 < v20 )
           {
             v45 = v18;

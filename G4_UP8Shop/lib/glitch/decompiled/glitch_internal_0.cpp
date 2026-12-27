@@ -7884,9 +7884,9 @@ int sub_D40E80(int result, int a2)
   v2 = *(uint32_t *)(result + 4);
   v3 = *(uint32_t **)result;
   if ( a2 != 0 )
-    *v3 |= 1 << v2;
+    *v3 |= 1 << ((v2) & 31);
   else
-    *v3 &= ~(1 << v2);
+    *v3 &= ~(1 << ((v2) & 31));
   return result;
 }
 

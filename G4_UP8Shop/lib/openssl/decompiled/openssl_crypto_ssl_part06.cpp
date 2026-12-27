@@ -514,12 +514,12 @@ LABEL_10:
       v36 += v38 - v31[0];
     v9 += *(uint32_t *)v27;
   }
-  LOBYTE(v10) = ASN1_const_check_infinite_end(v31, (int)(uintptr_t)(&v37[-v31[0]]));
+  v10 = ASN1_const_check_infinite_end(v31, (int)(uintptr_t)(&v37[-v31[0]]));
   v31[1] = v10;
   if ( v10 == 0 )
     goto LABEL_10;
 LABEL_17:
-  LOBYTE(v11) = asn1_const_Finish((int)(uintptr_t)(v31));
+  v11 = asn1_const_Finish((int)(uintptr_t)(v31));
   v12 = v32;
   if ( v11 != 0 )
   {
@@ -2193,7 +2193,7 @@ int * d2i_X509_PKEY(int **a1, int *a2, int a3)
       v4[10] = 0;
       v4[11] = 0;
     }
-    LOBYTE(v15) = asn1_const_Finish((int)(uintptr_t)(v17));
+    v15 = asn1_const_Finish((int)(uintptr_t)(v17));
     if ( v15 != 0 )
     {
       *a2 = (int)(uintptr_t)(v17[0]);
@@ -2349,7 +2349,7 @@ int BN_GF2m_mod_arr(uint32_t *a1, uint32_t *a2, uint32_t *a3)
   }
   v6 = (uint32_t *)*a1;
   v27 = v4 - 1;
-  for ( j = v3 / 32; j < v27; v6[v27 - j - 1] ^= v8 << (32 - v14) )
+  for ( j = v3 / 32; j < v27; v6[v27 - j - 1] ^= v8 << (((32 - v14)) & 31) )
   {
     while ( 1 )
     {
@@ -2372,16 +2372,16 @@ LABEL_11:
         v11 = *a3 - v9;
         v12 = v11 % 32;
         v13 = v27 - v11 / 32;
-        v6[v13] ^= v8 >> v12;
+        v6[v13] ^= v8 >> ((v12) & 31);
         if ( v12 != 0 )
-          v6[v13 - 1] ^= v8 << (32 - v12);
+          v6[v13 - 1] ^= v8 << (((32 - v12)) & 31);
         ++v10;
         v9 = v10[1];
       }
       while ( v9 != 0 );
     }
     v14 = (int32_t)*a3 % 32;
-    v6[v27 - j] ^= v8 >> v14;
+    v6[v27 - j] ^= v8 >> ((v14) & 31);
     if ( v14 == 0 )
       goto LABEL_11;
   }
@@ -2391,11 +2391,11 @@ LABEL_20:
     v15 = (int32_t)*a3 % 32;
     v16 = &v6[j];
     v17 = *v16;
-    for ( k = *v16 >> v15; k != 0; k = *v16 >> v15 )
+    for ( k = *v16 >> ((v15) & 31); k != 0; k = *v16 >> ((v15) & 31) )
     {
       if ( v15 != 0 )
       {
-        *v16 = v17 << (32 - v15) >> (32 - v15);
+        *v16 = v17 << (((32 - v15)) & 31) >> (((32 - v15)) & 31);
         v19 = a3;
         *v6 ^= k;
         v20 = a3[1];
@@ -2416,8 +2416,8 @@ LABEL_32:
           v26 = v16;
           do
           {
-            v6[v24 / 32] ^= k << (v24 % 32);
-            v25 = k >> (32 - v24 % 32);
+            v6[v24 / 32] ^= k << (((v24 % 32)) & 31);
+            v25 = k >> (((32 - v24 % 32)) & 31);
             if ( v25 != 0 && v24 % 32 != 0 )
               v6[v24 / 32 + 1] ^= v25;
             ++v28;
@@ -3659,7 +3659,7 @@ LABEL_10:
         if ( BN_rand((void **)a1, a2, 0, 1) != 0
           && BN_div(nullptr, v28, __SPAIR64__((unsigned int)(uintptr_t)(a4), (unsigned int)(uintptr_t)(a1)), v9) != 0 )
         {
-          LOBYTE(v13) = BN_sub((int)(uintptr_t)(a1), (int *)a1, v28);
+          v13 = BN_sub((int)(uintptr_t)(a1), (int *)a1, v28);
           if ( v13 != 0 )
           {
             if ( a5 != nullptr )
@@ -3711,7 +3711,7 @@ LABEL_9:
       goto LABEL_9;
     if ( BN_div(nullptr, v36, __SPAIR64__((unsigned int)(uintptr_t)(v27), (unsigned int)(uintptr_t)(v33)), v9) == 0 )
       goto LABEL_9;
-    LOBYTE(v16) = BN_sub((int)(uintptr_t)(v33), (int *)v33, v36);
+    v16 = BN_sub((int)(uintptr_t)(v33), (int *)v33, v36);
     if ( v16 == 0 )
       goto LABEL_9;
     if ( a5 != nullptr )
@@ -6038,7 +6038,7 @@ int * d2i_ASN1_SET(int **a1, int *a2, int a3, int (*a4)(uint32_t, uint8_t **, in
           {
             if ( (v21 & 1) != 0 )
             {
-              LOBYTE(v18) = ASN1_const_check_infinite_end(v20, v24);
+              v18 = (__typeof__(v18))(uintptr_t)(ASN1_const_check_infinite_end(v20, v24));
               v20[1] = v18;
               v16 = v18 != nullptr;
             }

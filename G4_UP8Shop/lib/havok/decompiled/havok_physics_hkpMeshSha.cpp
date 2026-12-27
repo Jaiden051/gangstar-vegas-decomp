@@ -34,8 +34,8 @@ unsigned int hkpMeshShape::setWeldingInfo(hkpMeshShape::Self *self, unsigned int
 {
   unsigned int result;
 
-  result = *(uint32_t *)(*((uint32_t *)self + 13) + 56 * (a2 >> (32 - *((uint32_t *)self + 12))) + 52)
-         + (a2 & (0xFFFFFFFF >> *((uint32_t *)self + 12)));
+  result = *(uint32_t *)(*((uint32_t *)self + 13) + 56 * (a2 >> (((32 - *((uint32_t *)self + 12))) & 31)) + 52)
+         + (a2 & (0xFFFFFFFF >> ((*((uint32_t *)self + 12)) & 31)));
   *(uint16_t *)(*((uint32_t *)self + 16) + 2 * result) = a3;
   return result;
 }
@@ -78,8 +78,8 @@ int hkpMeshShape::getChildShape(int a1, unsigned int a2, int a3)
 
   result = a3;
   v4 = *(uint32_t *)(a1 + 48);
-  v27 = a2 & (0xFFFFFFFF >> v4);
-  v5 = *(uint32_t *)(a1 + 52) + 56 * (a2 >> (32 - v4));
+  v27 = a2 & (0xFFFFFFFF >> ((v4) & 31));
+  v5 = *(uint32_t *)(a1 + 52) + 56 * (a2 >> (((32 - v4)) & 31));
   v30 = *(uint32_t *)(v5 + 24) & v27;
   if ( *(uint8_t *)(v5 + 16) == 1 )
   {
@@ -161,10 +161,10 @@ int hkpMeshShape::getCollisionFilterInfo(hkpMeshShape::Self *self, unsigned int 
   int v7;
 
   v2 = *((uint32_t *)self + 12);
-  v3 = *((uint32_t *)self + 13) + 56 * (a2 >> (32 - v2));
+  v3 = *((uint32_t *)self + 13) + 56 * (a2 >> (((32 - v2)) & 31));
   v4 = *(uint32_t *)(v3 + 32);
   if ( v4 != 0
-    && ((v5 = (uint8_t *)(v4 + *(uint32_t *)(v3 + 36) * (a2 & (0xFFFFFFFF >> v2))), *(uint8_t *)(v3 + 17) == 1)
+    && ((v5 = (uint8_t *)(v4 + *(uint32_t *)(v3 + 36) * (a2 & (0xFFFFFFFF >> ((v2) & 31)))), *(uint8_t *)(v3 + 17) == 1)
       ? (v6 = *v5)
       : (v6 = *(uint16_t *)v5),
         (v7 = *(uint32_t *)(v3 + 40) + *(uint32_t *)(v3 + 44) * v6) != 0) )
@@ -291,8 +291,8 @@ int hkpMeshShape::getNextKey(hkpMeshShape::Self *self, unsigned int a2)
   _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
   _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 32u);
 
-  v2 = a2 >> (32 - *((uint8_t *)self + 48));
-  v3 = a2 & (0xFFFFFFFF >> *((uint8_t *)self + 48));
+  v2 = a2 >> (((32 - *((uint8_t *)self + 48))) & 31);
+  v3 = a2 & (0xFFFFFFFF >> ((*((uint8_t *)self + 48)) & 31));
   while ( 1 )
   {
     v5 = v3 + 1;
@@ -307,7 +307,7 @@ int hkpMeshShape::getNextKey(hkpMeshShape::Self *self, unsigned int a2)
     v5 = 0;
 LABEL_4:
     v9 = v5;
-    v10 = v4 | (v2 << (32 - *((uint8_t *)self + 48)));
+    v10 = v4 | (v2 << (((32 - *((uint8_t *)self + 48))) & 31));
     v6 = (float *)G4_VCALL<int>(self, 100, v10, &v12);
     LODWORD(v11) = hkDefaultTriangleDegeneracyTolerance;
     isDegenerate = hkcdTriangleUtil::isDegenerate(v6 + 8, v6 + 12, v6 + 16, &v11);

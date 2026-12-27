@@ -228,7 +228,7 @@ int hkpStaticCompoundShapeBreakableMaterial::getSubShapeMaterialIndex(hkpStaticC
 // ----------------------------------------------------------------------------
 int hkpStaticCompoundShapeBreakableMaterial::getShapeKeyMaterial(hkpStaticCompoundShapeBreakableMaterial::Self *self, const hkcdShape::Self *a2, unsigned int a3)
 {
-  return *(uint32_t *)(*((uint32_t *)self + 5) + 4 * *(int16_t *)(*((uint32_t *)a2 + 11) + 2 * (a3 >> *((uint8_t *)self + 13))));
+  return *(uint32_t *)(*((uint32_t *)self + 5) + 4 * *(int16_t *)(*((uint32_t *)a2 + 11) + 2 * (a3 >> ((*((uint8_t *)self + 13)) & 31))));
 }
 
 // ----------------------------------------------------------------------------
@@ -237,7 +237,7 @@ int hkpStaticCompoundShapeBreakableMaterial::getShapeKeyMaterial(hkpStaticCompou
 // ----------------------------------------------------------------------------
 unsigned int hkpStaticCompoundShapeBreakableMaterial::convertShapeKeyToSubShapeId(hkpStaticCompoundShapeBreakableMaterial::Self *self, unsigned int a2)
 {
-  return a2 >> *((uint8_t *)self + 13);
+  return a2 >> ((*((uint8_t *)self + 13)) & 31);
 }
 
 // ----------------------------------------------------------------------------
@@ -261,7 +261,7 @@ int hkpStaticCompoundShapeBreakableMaterial::convertShapeKeysToSubShapeIds(hkpSt
       --result;
       v5 = (uint32_t *)(*(uint32_t *)a2 + v4);
       v4 -= 4;
-      *v5 >>= v2;
+      *v5 >>= ((v2) & 31);
     }
     while ( result != -1 );
   }
@@ -333,7 +333,7 @@ int hkpStaticCompoundShapeBreakableMaterial::getShapeKeysForSubShapes(hkpStaticC
     {
       while ( 1 )
       {
-        v10 = a3[v11] << v12;
+        v10 = a3[v11] << ((v12) & 31);
         v9 = *(uint32_t *)(*((uint32_t *)a2 + 8) + (a3[v11] << 6) + 48);
         v6 = G4_VCALL<int>(v9, 64);
         v7 = v6;
@@ -694,14 +694,14 @@ int hkpStaticCompoundShape::getFirstKey(hkpStaticCompoundShape::Self *self)
   {
     v3 = (*(int (**)(uint32_t))(**(uint32_t **)(*((uint32_t *)self + 8) + (v1 << 6) + 48) + 64))(*(uint32_t *)(*((uint32_t *)self + 8) + (v1 << 6) + 48));
     if ( v3 == 0 )
-      return v1 << *((uint8_t *)self + 24);
+      return v1 << ((*((uint8_t *)self + 24)) & 31);
     v2 = G4_VCALL<int>(v3, 12);
     if ( v2 != -1 )
       break;
     if ( (int32_t)(*((uint32_t *)self + 9)) <= ++v1 )
       return -1;
   }
-  return v2 | (v1 << *((uint8_t *)self + 24));
+  return v2 | (v1 << ((*((uint8_t *)self + 24)) & 31));
 }
 
 // ----------------------------------------------------------------------------
@@ -721,7 +721,7 @@ int hkpStaticCompoundShape::getNextKey(hkpStaticCompoundShape::Self *self, unsig
   int v11;
 
   v11 = *((uint32_t *)self + 7);
-  v2 = a2 >> *((uint8_t *)self + 24);
+  v2 = a2 >> ((*((uint8_t *)self + 24)) & 31);
   v3 = v2;
   v10 = *(uint32_t *)(*((uint32_t *)self + 8) + (v2 << 6) + 48);
   v4 = G4_VCALL<int>(v10, 64);
@@ -729,7 +729,7 @@ int hkpStaticCompoundShape::getNextKey(hkpStaticCompoundShape::Self *self, unsig
   {
     v5 = G4_VCALL<int>(v4, 16, a2 & v11);
     if ( v5 != -1 )
-      return v5 | (v2 << *((uint8_t *)self + 24));
+      return v5 | (v2 << ((*((uint8_t *)self + 24)) & 31));
   }
   v7 = (v2 + 1) << 6;
   do
@@ -738,12 +738,12 @@ int hkpStaticCompoundShape::getNextKey(hkpStaticCompoundShape::Self *self, unsig
       return -1;
     v8 = (*(int (**)(uint32_t))(**(uint32_t **)(*((uint32_t *)self + 8) + v7 + 48) + 64))(*(uint32_t *)(*((uint32_t *)self + 8) + v7 + 48));
     if ( v8 == 0 )
-      return v3 << *((uint8_t *)self + 24);
+      return v3 << ((*((uint8_t *)self + 24)) & 31);
     v9 = G4_VCALL<int>(v8, 12);
     v7 += 64;
   }
   while ( v9 == -1 );
-  return v9 | (v3 << *((uint8_t *)self + 24));
+  return v9 | (v3 << ((*((uint8_t *)self + 24)) & 31));
 }
 
 // ----------------------------------------------------------------------------
@@ -963,7 +963,7 @@ int hkpStaticCompoundShape::getCollisionFilterInfo(hkpStaticCompoundShape::Self 
     v4 += 3;
     *(uint32_t *)(v3 + 4) = (uint32_t)(uintptr_t)(v4);
   }
-  v6 = *((uint32_t *)self + 8) + (a2 >> *((uint8_t *)self + 24) << 6);
+  v6 = *((uint32_t *)self + 8) + (a2 >> ((*((uint8_t *)self + 24)) & 31) << 6);
   v7 = *(uint32_t *)(v6 + 56);
   if ( v7 != 0 )
   {
@@ -973,7 +973,7 @@ int hkpStaticCompoundShape::getCollisionFilterInfo(hkpStaticCompoundShape::Self 
     }
     else
     {
-      v13 = *((uint32_t *)self + 8) + (a2 >> *((uint8_t *)self + 24) << 6);
+      v13 = *((uint32_t *)self + 8) + (a2 >> ((*((uint8_t *)self + 24)) & 31) << 6);
       v14 = *((uint32_t *)self + 7);
       v8 = (*(int (**)(uint32_t))(**(uint32_t **)(v6 + 48) + 64))(*(uint32_t *)(v6 + 48));
       v9 = G4_VCALL<int>(v8, 20, a2 & v14);
@@ -1136,14 +1136,14 @@ int hkpStaticCompoundShape_Internals::AabbCastQuery::AabbCastCollectorWrapper::a
   v5 = *(uint8_t *)(v2 + 24);
   if ( (result & 0x10) == 0 )
   {
-    v6 = a2 | (*((uint32_t *)self + 4) << v5);
+    v6 = a2 | (*((uint32_t *)self + 4) << ((v5) & 31));
     if ( a2 > 0x24 )
     {
       if ( (result & 0x40) == 0 )
         goto LABEL_10;
       result = (uint8_t)hkpShapeKeyTable::exists(
                                   (hkpShapeKeyTable::Self *)(v2 + 56),
-                                  a2 | (*((uint32_t *)self + 4) << v5))
+                                  a2 | (*((uint32_t *)self + 4) << ((v5) & 31)))
              ^ 1;
     }
     else
@@ -1153,11 +1153,11 @@ int hkpStaticCompoundShape_Internals::AabbCastQuery::AabbCastCollectorWrapper::a
       if ( a2 > 0xC )
       {
         v4 += 32;
-        v7 = 1 << (a2 - 13);
+        v7 = 1 << (((a2 - 13)) & 31);
       }
       else
       {
-        v7 = 1 << (a2 + 11);
+        v7 = 1 << (((a2 + 11)) & 31);
       }
       result = (*(uint32_t *)(v4 + 12) & v7 & 0xC0FFFFFF) == 0;
     }
@@ -1238,7 +1238,7 @@ int hkpStaticCompoundShape::Construct(int a1, int a2)
     if ( v3 >= 0 )
     {
       LOBYTE(result) = 1;
-      result = (result << v3) - 1;
+      result = (result << ((v3) & 31)) - 1;
     }
     *(uint32_t *)(a1 + 28) = result;
   }
@@ -1261,7 +1261,7 @@ unsigned int hkpStaticCompoundShape::setShapeKeyEnabled(hkpStaticCompoundShape::
   int v10;
   int v11;
 
-  v3 = *((uint32_t *)self + 8) + (a2 >> *((uint8_t *)self + 24) << 6);
+  v3 = *((uint32_t *)self + 8) + (a2 >> ((*((uint8_t *)self + 24)) & 31) << 6);
   v4 = *(uint32_t *)(v3 + 12);
   result = v4 & 0xC0FFFFFF;
   v6 = v4 & 0x7F;
@@ -1281,8 +1281,8 @@ unsigned int hkpStaticCompoundShape::setShapeKeyEnabled(hkpStaticCompoundShape::
       return result;
     if ( v8 <= 0xC )
     {
-      v9 = *((uint32_t *)self + 8) + (a2 >> *((uint8_t *)self + 24) << 6);
-      v10 = 1 << (v8 + 11);
+      v9 = *((uint32_t *)self + 8) + (a2 >> ((*((uint8_t *)self + 24)) & 31) << 6);
+      v10 = 1 << (((v8 + 11)) & 31);
       if ( a3 == 0 )
         goto LABEL_11;
     }
@@ -1290,7 +1290,7 @@ unsigned int hkpStaticCompoundShape::setShapeKeyEnabled(hkpStaticCompoundShape::
     {
       v9 = v3 + 32;
       result = *(uint32_t *)(v3 + 44) & 0xC0FFFFFF;
-      v10 = 1 << (v8 - 13);
+      v10 = 1 << (((v8 - 13)) & 31);
       if ( a3 == 0 )
       {
 LABEL_11:
@@ -1345,7 +1345,7 @@ int hkpStaticCompoundShape::isShapeKeyEnabled(hkpStaticCompoundShape::Self *self
 
   for ( i = a2; ; i = v7 )
   {
-    v4 = (uint32_t *)(*((uint32_t *)self + 8) + (i >> *((uint8_t *)self + 24) << 6));
+    v4 = (uint32_t *)(*((uint32_t *)self + 8) + (i >> ((*((uint8_t *)self + 24)) & 31) << 6));
     v5 = v4[3];
     v6 = v5 & 0xC0FFFFFF;
     if ( (v5 & 0x10) != 0 )
@@ -1357,12 +1357,12 @@ int hkpStaticCompoundShape::isShapeKeyEnabled(hkpStaticCompoundShape::Self *self
         goto LABEL_5;
       if ( v7 <= 0xC )
       {
-        v10 = 1 << (v7 + 11);
+        v10 = 1 << (((v7 + 11)) & 31);
       }
       else
       {
         v6 = v4[11] & 0xC0FFFFFF;
-        v10 = 1 << (v7 - 13);
+        v10 = 1 << (((v7 - 13)) & 31);
       }
       v11 = (v10 & v6) == 0;
     }
@@ -1386,7 +1386,7 @@ LABEL_5:
   }
   result = 1;
   if ( v7 <= 0xFF )
-    return *((uint32_t *)v8 + (v7 >> 5) + 20) & (1 << v7);
+    return *((uint32_t *)v8 + (v7 >> 5) + 20) & (1 << ((v7) & 31));
   return result;
 }
 
@@ -3213,7 +3213,7 @@ int hkpStaticCompoundShape::bake(long double a1, hkpStaticCompoundShape::Self *s
   v89 = 0;
   v91 = 0x80000000;
   v92 = g4_to_m128i(0);
-  *((uint32_t *)v82 + 7) = (1 << *((uint8_t *)v82 + 24)) - 1;
+  *((uint32_t *)v82 + 7) = (1 << ((*((uint8_t *)v82 + 24)) & 31)) - 1;
   if ( v2 <= 0 )
   {
     hkcdDynamicTree::Tree_hkcdDynamicTree_DynamicS_40926f::rebuildBranchSAH(&v85, &v89, 0, 1, 32, 16);
@@ -3785,7 +3785,7 @@ int hkpStaticCompoundShape::addInstance(hkpStaticCompoundShape::Self *self, cons
         if ( v24 <= 6 )
         {
           v25 = v43;
-          if ( ((1 << v24) & 0x4B) == 0 )
+          if ( ((1 << ((v24) & 31)) & 0x4B) == 0 )
             v25 = v42;
           v36 = v25;
         }
@@ -4107,7 +4107,7 @@ __m128i * hkpStaticCompoundShape::getChildShape(int a1, unsigned int a2, __m128i
     v4[1] = v5;
     *(uint32_t *)(v111 + 4) = (uint32_t)(uintptr_t)(v4 + 3);
   }
-  v6 = *(uint32_t *)(a1 + 32) + (a2 >> *(uint8_t *)(a1 + 24) << 6);
+  v6 = *(uint32_t *)(a1 + 32) + (a2 >> ((*(uint8_t *)(a1 + 24)) & 31) << 6);
   v7 = *(__m128i **)(v6 + 48);
   v8 = *(uint32_t *)(v6 + 12) & 0xC0FFFFFF;
   if ( (*(uint32_t *)(v6 + 12) & 1) == 0 )
@@ -4136,9 +4136,9 @@ LABEL_9:
       hkErrStream::Destroy((hkErrStream::Self *)&v112);
       goto LABEL_12;
     }
-    if ( ((1 << v9) & 0xC3B) == 0 )
+    if ( ((1 << ((v9) & 31)) & 0xC3B) == 0 )
     {
-      if ( ((1 << v9) & 4) != 0 )
+      if ( ((1 << ((v9) & 31)) & 4) != 0 )
       {
         v52 = *(float *)(v6 + 28);
         v53 = *(float *)(v6 + 36) * *(float *)&g4_m128_lane<int32_t>(v7[2], 1);

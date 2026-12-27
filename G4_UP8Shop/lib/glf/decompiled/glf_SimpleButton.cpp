@@ -146,7 +146,7 @@ int glf::SimpleButton::WasUp(glf::SimpleButton::Self *self)
 {
   int v1;
 
-  LOBYTE(v1) = glf::SimpleButton::WasDown(self);
+  v1 = glf::SimpleButton::WasDown(self);
   return v1 ^ 1;
 }
 

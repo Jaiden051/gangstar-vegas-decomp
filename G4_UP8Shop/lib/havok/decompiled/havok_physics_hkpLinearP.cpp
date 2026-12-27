@@ -202,9 +202,9 @@ float * hkpLinearParametricCurve::getPoint(hkpLinearParametricCurve::Self *self,
   v5 = (int)(v3 - 151) >> 31;
   v6 = v5 & (23 - (((LODWORD(a2) & 0x7F800000u) >> 23) - 127));
   v7 = (LODWORD(a2) & ~(((int32_t)((LODWORD(a2) & 0x7FFFFFFF) - 1)) >> 31) & 0x7FFFFF | 0x800000)
-     & (~v5 | (-8388608 >> ((v5 & 0x17) - v6)));
+     & (~v5 | (-8388608 >> ((((v5 & 0x17) - v6)) & 31)));
   v8 = (~((int)(((LODWORD(a2) & 0x7F800000u) >> 23) - 127) >> 31)
-      & ((((LODWORD(a2) & ~(((LODWORD(a2) & 0x7FFFFFFF) - 1) >> 31)) >> 31) | (v7 + v7 - 1)) - v7 + 1)) >> v6 << (~(uint8_t)v5 & v4);
+      & ((((LODWORD(a2) & ~(((LODWORD(a2) & 0x7FFFFFFF) - 1) >> 31)) >> 31) | (v7 + v7 - 1)) - v7 + 1)) >> ((v6) & 31) << (((~(uint8_t)v5 & v4)) & 31);
   if ( v8 < 0 )
     v8 = 0;
   if ( v8 + 1 < (int32_t)(*((uint32_t *)self + 9)) )
@@ -258,8 +258,8 @@ long double hkpLinearParametricCurve::getLengthFromStart(hkpLinearParametricCurv
   v5 = (int)(v2 - 151) >> 31;
   v6 = v5 & (23 - v3);
   v7 = (LODWORD(a2) & ~(((int32_t)((LODWORD(a2) & 0x7FFFFFFF) - 1)) >> 31) & 0x7FFFFF | 0x800000)
-     & (~v5 | (-8388608 >> ((v5 & 0x17) - v6)));
-  v8 = (~(v3 >> 31) & ((((LODWORD(a2) & ~(((LODWORD(a2) & 0x7FFFFFFF) - 1) >> 31)) >> 31) | (v7 + v7 - 1)) - v7 + 1)) >> v6 << (~(uint8_t)v5 & v4);
+     & (~v5 | (-8388608 >> ((((v5 & 0x17) - v6)) & 31)));
+  v8 = (~(v3 >> 31) & ((((LODWORD(a2) & ~(((LODWORD(a2) & 0x7FFFFFFF) - 1) >> 31)) >> 31) | (v7 + v7 - 1)) - v7 + 1)) >> ((v6) & 31) << (((~(uint8_t)v5 & v4)) & 31);
   v9 = *((uint32_t *)self + 9);
   if ( v8 < 0 )
     v8 = 0;
@@ -525,9 +525,9 @@ signed int hkpLinearParametricCurve::getTangent(hkpLinearParametricCurve::Self *
   {
     v6 = a2 & 0x7FFFFF | 0x800000;
     if ( v5 > 23 )
-      v7 = v6 << (((a2 & 0x7F800000u) >> 23) + 106);
+      v7 = v6 << (((((a2 & 0x7F800000u) >> 23) + 106)) & 31);
     else
-      v7 = v6 >> (23 - v5);
+      v7 = v6 >> (((23 - v5)) & 31);
     result = (((a2 >> 31) | 1) * v7) & 0x7FFFFFFF | a2 & 0x80000000;
     if ( result < 0 )
       result = 0;

@@ -8553,9 +8553,9 @@ int hkFloatParseUtil::equals(hkFloatParseUtil::Self *self, hkFloatParseUtil::Sel
   int v5;
   int v6;
 
-  LOBYTE(v2) = hkFloatParseUtil::getFloatType(self);
+  v2 = hkFloatParseUtil::getFloatType(self);
   v3 = v2;
-  LOBYTE(v4) = hkFloatParseUtil::getFloatType(a2);
+  v4 = hkFloatParseUtil::getFloatType(a2);
   v6 = 0;
   if ( v3 == v4 )
   {
@@ -8609,7 +8609,7 @@ hkStringBuf::Self * hkFloatParseUtil::calcFloatText(hkFloatParseUtil::Self *self
 {
   int v2;
 
-  LOBYTE(v2) = hkFloatParseUtil::getFloatType(self);
+  v2 = hkFloatParseUtil::getFloatType(self);
   if ( v2 == 5 )
     return (hkStringBuf::Self *)hkStringBuf::printf(a2, "%g", *(float *)&self);
   else
@@ -8642,7 +8642,7 @@ hkStringBuf::Self * hkFloatParseUtil::calcFloatTextWithPoint(hkFloatParseUtil::S
   int v2;
   hkStringBuf::Self *result;
 
-  LOBYTE(v2) = hkFloatParseUtil::getFloatType(self);
+  v2 = hkFloatParseUtil::getFloatType(self);
   if ( v2 != 5 )
     return hkStringBuf::opAssign(a2, (hkString::Self *)off_203E230[v2]);
   hkStringBuf::printf(a2, "%g", *(float *)&self);
@@ -12434,9 +12434,9 @@ LABEL_77:
                     v21 = *(uint8_t *)(Member + 13) - 1;
                     if ( v21 <= 0x1F )
                     {
-                      if ( ((1 << v21) & 0x800007FF) != 0 )
+                      if ( ((1 << ((v21) & 31)) & 0x800007FF) != 0 )
                         goto LABEL_24;
-                      if ( ((1 << v21) & 0x3F800) != 0 )
+                      if ( ((1 << ((v21) & 31)) & 0x3F800) != 0 )
                       {
                         v249 *= v20 >> 2;
                         v20 = 4;

@@ -3794,7 +3794,7 @@ static uint32_t *g4_CAnimationTargets_set_d824a0(uint32_t *a1, int a2)
     for ( i = 0; i != v18; ++i )
     {
       result = *(uint32_t **)(a2 + 8);
-      if ( ((1 << i) & result[i >> 5]) != 0 )
+      if ( ((1 << ((i) & 31)) & result[i >> 5]) != 0 )
       {
         v7 = (char *)a1[3];
         v25 = i;

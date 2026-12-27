@@ -12258,8 +12258,8 @@ int hkTrackerLayoutCalculator::getReferencesRecursive(hkTrackerLayoutCalculator:
   v8 = *a4 - 1;
   if ( v8 <= 0x12 )
   {
-    result = 1 << v8;
-    if ( ((1 << v8) & 0x28004) != 0 )
+    result = 1 << ((v8) & 31);
+    if ( ((1 << ((v8) & 31)) & 0x28004) != 0 )
     {
       Handler = hkTrackerLayoutCalculator::getHandler(a1, (const hkSubString::Self *)(a4 + 1));
       if ( Handler != 0 )
@@ -12459,8 +12459,8 @@ unsigned int hkTrackerLayoutCalculator::calcMembers(hkTrackerLayoutCalculator::S
     v7 = *(uint32_t *)a2 - 1;
     if ( v7 <= 0x12 )
     {
-      result = 1 << v7;
-      if ( ((1 << v7) & 0x28004) != 0 )
+      result = 1 << ((v7) & 31);
+      if ( ((1 << ((v7) & 31)) & 0x28004) != 0 )
       {
         result = hkTrackerLayoutCalculator::getLayout(a1, a2);
         if ( result != 0 && *(int *)(result + 16) > 0 )
@@ -12575,8 +12575,8 @@ void hkTrackerLayoutCalculator::calcMemberNames(hkTrackerLayoutCalculator::Self 
   v5 = *(uint32_t *)a2 - 1;
   if ( v5 > 0x12 )
     return;
-  v6 = 1 << v5;
-  if ( ((1 << v5) & 0x28004) != 0 )
+  v6 = 1 << ((v5) & 31);
+  if ( ((1 << ((v5) & 31)) & 0x28004) != 0 )
   {
     Layout = hkTrackerLayoutCalculator::getLayout(a1, a2);
     v16 = Layout;

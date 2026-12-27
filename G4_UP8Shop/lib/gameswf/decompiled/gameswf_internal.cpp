@@ -2424,7 +2424,7 @@ LABEL_54:
     {
       v35 = byte_1CC1C80[v40 >> 30] + 30;
 LABEL_42:
-      v36 = (uint8_t)(v67 & ((1 << v35) - 1));
+      v36 = (uint8_t)(v67 & ((1 << ((v35) & 31)) - 1));
     }
     if ( v71 <= v36 )
       break;
@@ -3851,7 +3851,7 @@ int sub_1055122(uint32_t *a1, int a2, int a3)
     v35 = 36 - sub_1046FC0(a3);
     while ( v30 > v21 )
     {
-      *(uint16_t *)(v19 + 2 * v21) = 4 * ((unsigned int)sub_1046AC0(v21) >> v35);
+      *(uint16_t *)(v19 + 2 * v21) = 4 * ((unsigned int)sub_1046AC0(v21) >> ((v35) & 31));
       ++v21;
     }
     return 1;
@@ -4916,17 +4916,17 @@ int huff_init_lut(int a1)
 
   v104 = 16 - a1;
   v1 = (char *)mpc_HuffDSCF;
-  v116 = (1 << a1) - 1;
+  v116 = (1 << ((a1) & 31)) - 1;
   if ( v116 >= 0 )
   {
-    v2 = (1 << a1) - 1;
+    v2 = (1 << ((a1) & 31)) - 1;
     v3 = 0;
     do
     {
       while ( 1 )
       {
         v5 = &v1[4 * v3];
-        if ( (int)*(uint16_t *)v5 >> v104 >= v2 )
+        if ( (int)*(uint16_t *)v5 >> ((v104) & 31) >= v2 )
           break;
         v4 = (char *)&mpc_HuffDSCF + 2 * v2--;
         v4[4] = v5[2];
@@ -4950,12 +4950,12 @@ int huff_init_lut(int a1)
         break;
       do
         ++v3;
-      while ( v2 == (int)*(uint16_t *)&v1[4 * v3] >> v104 );
+      while ( v2 == (int)*(uint16_t *)&v1[4 * v3] >> ((v104) & 31) );
       --v2;
     }
     while ( v2 != -1 );
 LABEL_10:
-    v7 = (1 << a1) - 1;
+    v7 = (1 << ((a1) & 31)) - 1;
     v8 = 0;
     v9 = (char *)mpc_HuffHdr;
     do
@@ -4963,7 +4963,7 @@ LABEL_10:
       while ( 1 )
       {
         v11 = &v9[4 * v8];
-        if ( (int)*(uint16_t *)v11 >> v104 >= v7 )
+        if ( (int)*(uint16_t *)v11 >> ((v104) & 31) >= v7 )
           break;
         v10 = (char *)&mpc_HuffHdr + 2 * v7--;
         v10[4] = v11[2];
@@ -4987,12 +4987,12 @@ LABEL_10:
         break;
       do
         ++v8;
-      while ( v7 == (int)*(uint16_t *)&v9[4 * v8] >> v104 );
+      while ( v7 == (int)*(uint16_t *)&v9[4 * v8] >> ((v104) & 31) );
       --v7;
     }
     while ( v7 != -1 );
 LABEL_18:
-    v13 = (1 << a1) - 1;
+    v13 = (1 << ((a1) & 31)) - 1;
     v14 = (char *)mpc_can_SCFI;
     v105 = (uint8_t *)(uintptr_t)(off_20C33A4);
     v15 = 0;
@@ -5002,7 +5002,7 @@ LABEL_18:
       {
         v16 = &v14[4 * v15];
         v17 = v16[2];
-        if ( (int)*(uint16_t *)v16 >> v104 < v13 )
+        if ( (int)*(uint16_t *)v16 >> ((v104) & 31) < v13 )
           break;
         if ( a1 < v17 )
         {
@@ -5014,13 +5014,13 @@ LABEL_18:
         {
           v86 = (char *)&mpc_can_SCFI + 2 * v13;
           v86[8] = v17;
-          v86[9] = v105[(uint8_t)(v16[3] - (v13 >> (a1 - v16[2])))];
+          v86[9] = v105[(uint8_t)(v16[3] - (v13 >> (((a1 - v16[2])) & 31)))];
         }
         if ( v13 != 0 )
         {
           do
             ++v15;
-          while ( v13 == (int)*(uint16_t *)&v14[4 * v15] >> v104 );
+          while ( v13 == (int)*(uint16_t *)&v14[4 * v15] >> ((v104) & 31) );
           if ( --v13 != -1 )
             continue;
         }
@@ -5036,13 +5036,13 @@ LABEL_18:
       {
         v85 = (char *)&mpc_can_SCFI + 2 * v13;
         v85[8] = v17;
-        v85[9] = v105[(uint8_t)(v16[3] - (v13 >> (a1 - v16[2])))];
+        v85[9] = v105[(uint8_t)(v16[3] - (v13 >> (((a1 - v16[2])) & 31)))];
       }
       --v13;
     }
     while ( v13 != -1 );
 LABEL_28:
-    v18 = (1 << a1) - 1;
+    v18 = (1 << ((a1) & 31)) - 1;
     v19 = (char *)off_20C3428;
     v106 = (uint8_t *)(uintptr_t)(off_20C342C);
     v20 = 0;
@@ -5052,7 +5052,7 @@ LABEL_28:
       {
         v21 = &v19[4 * v20];
         v22 = v21[2];
-        if ( (int)*(uint16_t *)v21 >> v104 < v18 )
+        if ( (int)*(uint16_t *)v21 >> ((v104) & 31) < v18 )
           break;
         if ( a1 < v22 )
         {
@@ -5064,13 +5064,13 @@ LABEL_28:
         {
           v88 = (char *)&mpc_can_SCFI + 2 * v18 + 136;
           v88[8] = v22;
-          v88[9] = v106[(uint8_t)(v21[3] - (v18 >> (a1 - v21[2])))];
+          v88[9] = v106[(uint8_t)(v21[3] - (v18 >> (((a1 - v21[2])) & 31)))];
         }
         if ( v18 != 0 )
         {
           do
             ++v20;
-          while ( v18 == (int)*(uint16_t *)&v19[4 * v20] >> v104 );
+          while ( v18 == (int)*(uint16_t *)&v19[4 * v20] >> ((v104) & 31) );
           if ( --v18 != -1 )
             continue;
         }
@@ -5086,13 +5086,13 @@ LABEL_28:
       {
         v87 = (char *)&mpc_can_SCFI + 2 * v18 + 136;
         v87[8] = v22;
-        v87[9] = v106[(uint8_t)(v21[3] - (v18 >> (a1 - v21[2])))];
+        v87[9] = v106[(uint8_t)(v21[3] - (v18 >> (((a1 - v21[2])) & 31)))];
       }
       --v18;
     }
     while ( v18 != -1 );
 LABEL_38:
-    v23 = (1 << a1) - 1;
+    v23 = (1 << ((a1) & 31)) - 1;
     v24 = (char *)mpc_can_DSCF;
     v107 = (uint8_t *)(uintptr_t)(off_20C3284);
     v25 = 0;
@@ -5102,7 +5102,7 @@ LABEL_38:
       {
         v26 = &v24[4 * v25];
         v27 = v26[2];
-        if ( (int)*(uint16_t *)v26 >> v104 < v23 )
+        if ( (int)*(uint16_t *)v26 >> ((v104) & 31) < v23 )
           break;
         if ( a1 < v27 )
         {
@@ -5114,13 +5114,13 @@ LABEL_38:
         {
           v90 = (char *)&mpc_can_DSCF + 2 * v23;
           v90[8] = v27;
-          v90[9] = v107[(uint8_t)(v26[3] - (v23 >> (a1 - v26[2])))];
+          v90[9] = v107[(uint8_t)(v26[3] - (v23 >> (((a1 - v26[2])) & 31)))];
         }
         if ( v23 != 0 )
         {
           do
             ++v25;
-          while ( v23 == (int)*(uint16_t *)&v24[4 * v25] >> v104 );
+          while ( v23 == (int)*(uint16_t *)&v24[4 * v25] >> ((v104) & 31) );
           if ( --v23 != -1 )
             continue;
         }
@@ -5136,13 +5136,13 @@ LABEL_38:
       {
         v89 = (char *)&mpc_can_DSCF + 2 * v23;
         v89[8] = v27;
-        v89[9] = v107[(uint8_t)(v26[3] - (v23 >> (a1 - v26[2])))];
+        v89[9] = v107[(uint8_t)(v26[3] - (v23 >> (((a1 - v26[2])) & 31)))];
       }
       --v23;
     }
     while ( v23 != -1 );
 LABEL_48:
-    v28 = (1 << a1) - 1;
+    v28 = (1 << ((a1) & 31)) - 1;
     v29 = (char *)off_20C3308;
     v108 = (uint8_t *)(uintptr_t)(off_20C330C);
     v30 = 0;
@@ -5152,7 +5152,7 @@ LABEL_48:
       {
         v31 = &v29[4 * v30];
         v32 = v31[2];
-        if ( (int)*(uint16_t *)v31 >> v104 < v28 )
+        if ( (int)*(uint16_t *)v31 >> ((v104) & 31) < v28 )
           break;
         if ( a1 < v32 )
         {
@@ -5164,13 +5164,13 @@ LABEL_48:
         {
           v92 = (char *)&mpc_can_DSCF + 2 * v28 + 136;
           v92[8] = v32;
-          v92[9] = v108[(uint8_t)(v31[3] - (v28 >> (a1 - v31[2])))];
+          v92[9] = v108[(uint8_t)(v31[3] - (v28 >> (((a1 - v31[2])) & 31)))];
         }
         if ( v28 != 0 )
         {
           do
             ++v30;
-          while ( v28 == (int)*(uint16_t *)&v29[4 * v30] >> v104 );
+          while ( v28 == (int)*(uint16_t *)&v29[4 * v30] >> ((v104) & 31) );
           if ( --v28 != -1 )
             continue;
         }
@@ -5186,13 +5186,13 @@ LABEL_48:
       {
         v91 = (char *)&mpc_can_DSCF + 2 * v28 + 136;
         v91[8] = v32;
-        v91[9] = v108[(uint8_t)(v31[3] - (v28 >> (a1 - v31[2])))];
+        v91[9] = v108[(uint8_t)(v31[3] - (v28 >> (((a1 - v31[2])) & 31)))];
       }
       --v28;
     }
     while ( v28 != -1 );
 LABEL_58:
-    v33 = (1 << a1) - 1;
+    v33 = (1 << ((a1) & 31)) - 1;
     v34 = (char *)mpc_can_Res;
     v109 = (void **)(uintptr_t)(off_20C30C4);
     v35 = 0;
@@ -5202,7 +5202,7 @@ LABEL_58:
       {
         v36 = &v34[4 * v35];
         v37 = v36[2];
-        if ( (int)*(uint16_t *)v36 >> v104 < v33 )
+        if ( (int)*(uint16_t *)v36 >> ((v104) & 31) < v33 )
           break;
         if ( a1 < v37 )
         {
@@ -5214,13 +5214,13 @@ LABEL_58:
         {
           v94 = (char *)&mpc_can_Res + 2 * v33;
           v94[8] = v37;
-          v94[9] = *((uint8_t *)v109 + (uint8_t)(v36[3] - (v33 >> (a1 - v36[2]))));
+          v94[9] = *((uint8_t *)v109 + (uint8_t)(v36[3] - (v33 >> (((a1 - v36[2])) & 31))));
         }
         if ( v33 != 0 )
         {
           do
             ++v35;
-          while ( v33 == (int)*(uint16_t *)&v34[4 * v35] >> v104 );
+          while ( v33 == (int)*(uint16_t *)&v34[4 * v35] >> ((v104) & 31) );
           if ( --v33 != -1 )
             continue;
         }
@@ -5236,13 +5236,13 @@ LABEL_58:
       {
         v93 = (char *)&mpc_can_Res + 2 * v33;
         v93[8] = v37;
-        v93[9] = *((uint8_t *)v109 + (uint8_t)(v36[3] - (v33 >> (a1 - v36[2]))));
+        v93[9] = *((uint8_t *)v109 + (uint8_t)(v36[3] - (v33 >> (((a1 - v36[2])) & 31))));
       }
       --v33;
     }
     while ( v33 != -1 );
 LABEL_68:
-    v38 = (1 << a1) - 1;
+    v38 = (1 << ((a1) & 31)) - 1;
     v39 = (char *)off_20C3148;
     v110 = (void **)(uintptr_t)(off_20C314C);
     v40 = 0;
@@ -5252,7 +5252,7 @@ LABEL_68:
       {
         v41 = &v39[4 * v40];
         v42 = v41[2];
-        if ( (int)*(uint16_t *)v41 >> v104 < v38 )
+        if ( (int)*(uint16_t *)v41 >> ((v104) & 31) < v38 )
           break;
         if ( a1 < v42 )
         {
@@ -5264,13 +5264,13 @@ LABEL_68:
         {
           v96 = (char *)&mpc_can_Res + 2 * v38 + 136;
           v96[8] = v42;
-          v96[9] = *((uint8_t *)v110 + (uint8_t)(v41[3] - (v38 >> (a1 - v41[2]))));
+          v96[9] = *((uint8_t *)v110 + (uint8_t)(v41[3] - (v38 >> (((a1 - v41[2])) & 31))));
         }
         if ( v38 != 0 )
         {
           do
             ++v40;
-          while ( v38 == (int)*(uint16_t *)&v39[4 * v40] >> v104 );
+          while ( v38 == (int)*(uint16_t *)&v39[4 * v40] >> ((v104) & 31) );
           if ( --v38 != -1 )
             continue;
         }
@@ -5286,13 +5286,13 @@ LABEL_68:
       {
         v95 = (char *)&mpc_can_Res + 2 * v38 + 136;
         v95[8] = v42;
-        v95[9] = *((uint8_t *)v110 + (uint8_t)(v41[3] - (v38 >> (a1 - v41[2]))));
+        v95[9] = *((uint8_t *)v110 + (uint8_t)(v41[3] - (v38 >> (((a1 - v41[2])) & 31))));
       }
       --v38;
     }
     while ( v38 != -1 );
 LABEL_78:
-    v43 = (1 << a1) - 1;
+    v43 = (1 << ((a1) & 31)) - 1;
     v44 = (char *)mpc_can_Q1;
     v111 = (uint8_t *)(uintptr_t)(off_20C3024);
     v45 = 0;
@@ -5302,7 +5302,7 @@ LABEL_78:
       {
         v46 = &v44[4 * v45];
         v47 = v46[2];
-        if ( (int)*(uint16_t *)v46 >> v104 < v43 )
+        if ( (int)*(uint16_t *)v46 >> ((v104) & 31) < v43 )
           break;
         if ( a1 < v47 )
         {
@@ -5314,13 +5314,13 @@ LABEL_78:
         {
           v98 = (char *)&mpc_can_Q1 + 2 * v43;
           v98[8] = v47;
-          v98[9] = v111[(uint8_t)(v46[3] - (v43 >> (a1 - v46[2])))];
+          v98[9] = v111[(uint8_t)(v46[3] - (v43 >> (((a1 - v46[2])) & 31)))];
         }
         if ( v43 != 0 )
         {
           do
             ++v45;
-          while ( v43 == (int)*(uint16_t *)&v44[4 * v45] >> v104 );
+          while ( v43 == (int)*(uint16_t *)&v44[4 * v45] >> ((v104) & 31) );
           if ( --v43 != -1 )
             continue;
         }
@@ -5336,13 +5336,13 @@ LABEL_78:
       {
         v97 = (char *)&mpc_can_Q1 + 2 * v43;
         v97[8] = v47;
-        v97[9] = v111[(uint8_t)(v46[3] - (v43 >> (a1 - v46[2])))];
+        v97[9] = v111[(uint8_t)(v46[3] - (v43 >> (((a1 - v46[2])) & 31)))];
       }
       --v43;
     }
     while ( v43 != -1 );
 LABEL_88:
-    v48 = (1 << a1) - 1;
+    v48 = (1 << ((a1) & 31)) - 1;
     v49 = (char *)mpc_can_Q9up;
     v112 = (uint8_t *)(uintptr_t)(off_20C2F84);
     v50 = 0;
@@ -5352,7 +5352,7 @@ LABEL_88:
       {
         v51 = &v49[4 * v50];
         v52 = v51[2];
-        if ( v48 > (int)*(uint16_t *)v51 >> v104 )
+        if ( v48 > (int)*(uint16_t *)v51 >> ((v104) & 31) )
           break;
         if ( a1 < v52 )
         {
@@ -5364,13 +5364,13 @@ LABEL_88:
         {
           v100 = (char *)&mpc_can_Q9up + 2 * v48;
           v100[8] = v52;
-          v100[9] = v112[(uint8_t)(v51[3] - (v48 >> (a1 - v51[2])))];
+          v100[9] = v112[(uint8_t)(v51[3] - (v48 >> (((a1 - v51[2])) & 31)))];
         }
         if ( v48 != 0 )
         {
           do
             ++v50;
-          while ( v48 == (int)*(uint16_t *)&v49[4 * v50] >> v104 );
+          while ( v48 == (int)*(uint16_t *)&v49[4 * v50] >> ((v104) & 31) );
           if ( --v48 != -1 )
             continue;
         }
@@ -5386,7 +5386,7 @@ LABEL_88:
       {
         v99 = (char *)&mpc_can_Q9up + 2 * v48;
         v99[8] = v52;
-        v99[9] = v112[(uint8_t)(v51[3] - (v48 >> (a1 - v51[2])))];
+        v99[9] = v112[(uint8_t)(v51[3] - (v48 >> (((a1 - v51[2])) & 31)))];
       }
       --v48;
     }
@@ -5404,7 +5404,7 @@ LABEL_98:
       if ( i == 6 )
       {
         v59 = *v117;
-        result = (1 << a1) - 1;
+        result = (1 << ((a1) & 31)) - 1;
         if ( v116 < 0 )
           goto LABEL_121;
         v60 = (void **)(&mpc_HuffQ + 33 * v115 + 397);
@@ -5416,7 +5416,7 @@ LABEL_98:
         v114 = v113[1];
         if ( v116 < 0 )
           goto LABEL_121;
-        v55 = (1 << a1) - 1;
+        v55 = (1 << ((a1) & 31)) - 1;
         v56 = 0;
         do
         {
@@ -5424,7 +5424,7 @@ LABEL_98:
           {
             v57 = (uint16_t *)(v54 + 4 * v56);
             v58 = *((uint8_t *)v57 + 2);
-            if ( v55 > (int)*v57 >> v104 )
+            if ( v55 > (int)*v57 >> ((v104) & 31) )
               break;
             if ( a1 < v58 )
             {
@@ -5436,13 +5436,13 @@ LABEL_98:
             {
               v102 = (char *)v113 + 2 * v55;
               v102[8] = v58;
-              v102[9] = *(uint8_t *)(v114 + (uint8_t)(*((uint8_t *)v57 + 3) - (v55 >> (a1 - *((uint8_t *)v57 + 2)))));
+              v102[9] = *(uint8_t *)(v114 + (uint8_t)(*((uint8_t *)v57 + 3) - (v55 >> (((a1 - *((uint8_t *)v57 + 2))) & 31))));
             }
             if ( v55 != 0 )
             {
               do
                 ++v56;
-              while ( v55 == (int)*(uint16_t *)(v54 + 4 * v56) >> v104 );
+              while ( v55 == (int)*(uint16_t *)(v54 + 4 * v56) >> ((v104) & 31) );
               if ( --v55 != -1 )
                 continue;
             }
@@ -5458,7 +5458,7 @@ LABEL_98:
           {
             v101 = (char *)v113 + 2 * v55;
             v101[8] = v58;
-            v101[9] = *(uint8_t *)(v114 + (uint8_t)(*((uint8_t *)v57 + 3) - (v55 >> (a1 - *((uint8_t *)v57 + 2)))));
+            v101[9] = *(uint8_t *)(v114 + (uint8_t)(*((uint8_t *)v57 + 3) - (v55 >> (((a1 - *((uint8_t *)v57 + 2))) & 31))));
           }
           --v55;
         }
@@ -5467,7 +5467,7 @@ LABEL_112:
         v59 = *v117;
         v60 = (void **)(&mpc_HuffQ + 66 * i + 33 * v115 + 1);
       }
-      v61 = (1 << a1) - 1;
+      v61 = (1 << ((a1) & 31)) - 1;
       v103 = (uint8_t *)v60 + 2 * v116;
       result = 0;
       do
@@ -5476,7 +5476,7 @@ LABEL_112:
         {
           v63 = (uint16_t *)(v59 + 4 * result);
           v64 = *((uint8_t *)v63 + 2);
-          if ( v61 <= (int)*v63 >> v104 )
+          if ( v61 <= (int)*v63 >> ((v104) & 31) )
             break;
           v62 = v103;
           v103 -= 2;
@@ -5500,7 +5500,7 @@ LABEL_112:
           break;
         do
           ++result;
-        while ( v61 == (int)*(uint16_t *)(v59 + 4 * result) >> v104 );
+        while ( v61 == (int)*(uint16_t *)(v59 + 4 * result) >> ((v104) & 31) );
         v103 -= 2;
         --v61;
       }
@@ -5771,7 +5771,7 @@ int sub_10877F0(int a1, uint32_t *a2, int a3)
       switch ( *(uint32_t *)(*(uint32_t *)(a1 + 4) + 4 * v5) )
       {
         case 1:
-          LOBYTE(v6) = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
+          v6 = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
           v3 += v6;
           if ( (int)(a2[21] << 8) >> 8 > (int)(uintptr_t)(v42) )
           {
@@ -5791,7 +5791,7 @@ int sub_10877F0(int a1, uint32_t *a2, int a3)
             continue;
           return v3;
         case 2:
-          LOBYTE(v35) = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
+          v35 = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
           v3 += v35;
           v36 = *(uint32_t *)(*(uint32_t *)(a2[43] + 16)
                           + 4 * *(uint32_t *)(a2[29] + 4 * (*(uint32_t *)(a2[16] + 4 * (uint32_t)(uintptr_t)(v42)) >> 8)));
@@ -5815,12 +5815,12 @@ int sub_10877F0(int a1, uint32_t *a2, int a3)
             continue;
           return v3;
         case 4:
-          LOBYTE(v33) = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
+          v33 = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
           v3 += v33;
           v32 = v42;
           goto LABEL_41;
         case 5:
-          LOBYTE(v31) = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
+          v31 = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
           v3 += v31;
           v32 = *(char **)(a2[10] + 4 * (uint32_t)(uintptr_t)(v42));
 LABEL_41:
@@ -5832,7 +5832,7 @@ LABEL_41:
           continue;
         case 6:
           ++v5;
-          LOBYTE(v30) = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
+          v30 = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
           v3 += v30;
           gameswf::logMsg((gameswf::Self *)"\t\tvalue: %ui\n", *(const char **)(a2[12] + 4 * (uint32_t)(uintptr_t)(v42)));
           v4 = *(uint32_t *)(a1 + 8);
@@ -5841,7 +5841,7 @@ LABEL_41:
           return v3;
         case 7:
           ++v5;
-          LOBYTE(v28) = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
+          v28 = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
           v3 += v28;
           v29 = *(double *)(a2[14] + 8 * (uint32_t)(uintptr_t)(v42));
           gameswf::logMsg(
@@ -5853,7 +5853,7 @@ LABEL_41:
             continue;
           return v3;
         case 8:
-          LOBYTE(v25) = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
+          v25 = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
           v3 += v25;
           v26 = *(uint32_t *)(*(uint32_t *)(a2[43] + 16) + 4 * *(uint32_t *)(a2[29] + 4 * (uint32_t)(uintptr_t)(v42)));
           if ( *(uint8_t *)v26 == 0xFF )
@@ -5868,7 +5868,7 @@ LABEL_41:
           return v3;
         case 9:
           ++v5;
-          LOBYTE(v24) = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
+          v24 = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
           v3 += v24;
           gameswf::logMsg((gameswf::Self *)"\t\tcount: %i\n", v42);
           v4 = *(uint32_t *)(a1 + 8);
@@ -5877,7 +5877,7 @@ LABEL_41:
           return v3;
         case 0xA:
           ++v5;
-          LOBYTE(v23) = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
+          v23 = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
           v3 += v23;
           gameswf::logMsg((gameswf::Self *)"\t\tclass: %i\n", v42);
           v4 = *(uint32_t *)(a1 + 8);
@@ -5885,7 +5885,7 @@ LABEL_41:
             continue;
           return v3;
         case 0xB:
-          LOBYTE(v20) = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
+          v20 = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
           v3 += v20;
           v21 = *(uint32_t *)(*(uint32_t *)(a2[43] + 16)
                           + 4
@@ -5903,7 +5903,7 @@ LABEL_41:
           return v3;
         case 0xC:
           ++v5;
-          LOBYTE(v19) = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
+          v19 = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
           v3 += v19;
           gameswf::logMsg((gameswf::Self *)"\t\texception: %i\n", v42);
           v4 = *(uint32_t *)(a1 + 8);
@@ -5912,7 +5912,7 @@ LABEL_41:
           return v3;
         case 0xD:
           ++v5;
-          LOBYTE(v18) = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
+          v18 = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
           v3 += v18;
           gameswf::logMsg((gameswf::Self *)"\t\tregister: %i\n", v42);
           v4 = *(uint32_t *)(a1 + 8);
@@ -5921,7 +5921,7 @@ LABEL_41:
           return v3;
         case 0xE:
           ++v5;
-          LOBYTE(v17) = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
+          v17 = gameswf::readVU30((gameswf::Self *)&v42, (int *)(v3 + a3));
           v3 += v17;
           gameswf::logMsg((gameswf::Self *)"\t\tslot index: %i\n", v42);
           v4 = *(uint32_t *)(a1 + 8);
@@ -5945,7 +5945,7 @@ LABEL_41:
           v11 = v3 + 3;
           v42 = (char *)(v10 | v9);
           gameswf::logMsg((gameswf::Self *)"\t\tdefault offset: %i\n", (const char *)(v10 | v9));
-          LOBYTE(v12) = gameswf::readVU30((gameswf::Self *)v43, (int *)(v11 + a3));
+          v12 = gameswf::readVU30((gameswf::Self *)v43, (int *)(v11 + a3));
           v3 = v12 + v11;
           if ( v43[0] >= 0 )
           {
@@ -14613,9 +14613,9 @@ void * sub_1136E90(int a1, size_t *a2, int a3, int a4)
   v12 = nullptr;
   while ( 1 )
   {
-    v7 = a3 << v4;
-    v11 = a4 << v4;
-    if ( a4 << v4 > a3 << v4 )
+    v7 = a3 << ((v4) & 31);
+    v11 = a4 << ((v4) & 31);
+    if ( a4 << ((v4) & 31) > a3 << ((v4) & 31) )
     {
       do
       {

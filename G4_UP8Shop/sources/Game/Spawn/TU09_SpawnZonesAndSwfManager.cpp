@@ -23065,7 +23065,7 @@ int sub_73A710(int a1)
 
   v1 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * *(uint32_t *)(a1 + 20)));
   v2 = sub_59D770();
-  LOBYTE(v3) = sub_5B57D0((int)(uintptr_t)(v2), v1);
+  v3 = sub_5B57D0((int)(uintptr_t)(v2), v1);
   v4 = v3;
   v5 = sub_59D770();
   v6 = sub_5B5B50((int)(uintptr_t)(v5), v4);
@@ -25943,7 +25943,7 @@ int sub_73EB80(int a1)
     if ( *(uint8_t *)(a1 + 694) == 0 )
     {
       v5 = (int *)(uintptr_t)(sub_655F30());
-      LOBYTE(v6) = sub_631070((int)(uintptr_t)(v5));
+      v6 = sub_631070((int)(uintptr_t)(v5));
       return v6 ^ 1;
     }
   }
@@ -28544,7 +28544,7 @@ int sub_7438B0(int a1, int a2, char a3)
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v33);
   v12 = *(uint32_t *)(a1 + 12);
   v13 = (int *)(uintptr_t)(sub_655F30());
-  LOBYTE(v14) = sub_633520((int)(uintptr_t)(v13), v12, a3);
+  v14 = sub_633520((int)(uintptr_t)(v13), v12, a3);
   *(double *)&v32[2] = (double)v14;
   v24 = v14;
   v32[0] = 2;
@@ -31443,7 +31443,7 @@ char sub_74B550()
   int v4;
 
   v0 = (uint32_t *)(sub_548500());
-  LOBYTE(v1) = sub_557AC0(1);
+  v1 = sub_557AC0(1);
   if ( (uint8_t)v1 != 0 )
   {
     v1 = v0[42];
@@ -31473,7 +31473,7 @@ char sub_74B5D0()
   uint32_t *v4;
 
   v0 = (uint32_t *)(sub_548500());
-  LOBYTE(v1) = sub_557AC0(1);
+  v1 = sub_557AC0(1);
   if ( (uint8_t)v1 != 0 )
   {
     v1 = v0[42];
@@ -35225,7 +35225,7 @@ LABEL_9:
       gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v104);
       v45 = *(gameswf::Player::Self **)(sub_655F30()[13] + 140);
       v33 = (int *)(uintptr_t)(sub_655F30());
-      LOBYTE(v34) = sub_668FE0(v33[13], (int)(uintptr_t)(v41), (int)(uintptr_t)(v45));
+      v34 = sub_668FE0(v33[13], (int)(uintptr_t)(v41), (int)(uintptr_t)(v45));
       v107 = (double)v34;
       v106[0] = 2;
       v106[1] = 0;
@@ -35516,7 +35516,7 @@ int * sub_751890(int a1)
   {
     v2 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * *(uint32_t *)(a1 + 20)));
     v3 = sub_59D770();
-    LOBYTE(v4) = sub_5B57D0((int)(uintptr_t)(v3), v2);
+    v4 = sub_5B57D0((int)(uintptr_t)(v3), v2);
     v5 = v4;
     v16 = nullptr;
     v17 = 0;
@@ -42755,10 +42755,10 @@ char sub_75D130(float *a1, int a2)
   _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 60u);
   _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 72u);
 
-  LOBYTE(v2) = G4_VCALL<int>(a1, 180);
+  v2 = G4_VCALL<int>(a1, 180);
   if ( (uint8_t)v2 != 0 )
   {
-    LOBYTE(v2) = sub_C170A0(a1);
+    v2 = sub_C170A0(a1);
     if ( (uint8_t)v2 != 0 )
     {
       if ( *((uint8_t *)a1 + 709) != 0 )
@@ -42833,10 +42833,10 @@ char sub_75D280(int a1, int a2)
   }
   if ( (uint8_t)sub_C170A0(a1) == 0 )
     G4_VCALL<void>(a1, 100);
-  LOBYTE(v2) = G4_VCALL<int>(a1, 180);
+  v2 = G4_VCALL<int>(a1, 180);
   if ( (uint8_t)v2 != 0 )
   {
-    LOBYTE(v2) = sub_C170A0(a1);
+    v2 = sub_C170A0(a1);
     if ( (uint8_t)v2 != 0 )
     {
       if ( *(uint8_t *)(a1 + 709) != 0 )
@@ -42891,10 +42891,10 @@ char sub_75D490(float *a1, int a2)
   _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 60u);
   _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 72u);
 
-  LOBYTE(v2) = G4_VCALL<int>(a1, 180);
+  v2 = G4_VCALL<int>(a1, 180);
   if ( (uint8_t)v2 != 0 )
   {
-    LOBYTE(v2) = sub_C170A0(a1);
+    v2 = sub_C170A0(a1);
     if ( (uint8_t)v2 != 0 )
     {
       if ( *((uint8_t *)a1 + 709) != 0 )
@@ -42951,10 +42951,10 @@ char sub_75D5E0(float *a1, int a2)
 
   if ( (uint8_t)sub_C170A0(a1) == 0 )
     G4_VCALL<void>(a1, 100);
-  LOBYTE(v2) = G4_VCALL<int>(a1, 180);
+  v2 = G4_VCALL<int>(a1, 180);
   if ( (uint8_t)v2 != 0 )
   {
-    LOBYTE(v2) = sub_C170A0(a1);
+    v2 = sub_C170A0(a1);
     if ( (uint8_t)v2 != 0 )
     {
       if ( *((uint8_t *)a1 + 709) != 0 )
@@ -45158,7 +45158,7 @@ LABEL_15:
               gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v156);
               v38 = false;
               if ( v73 )
-                v38 = ((1 << (char)(uintptr_t)(v82)) & *(uint32_t *)(*((uint32_t *)v95 + 37) + 4 * ((unsigned int)(uintptr_t)(v82) >> 5))) != 0;
+                v38 = ((1 << (((char)(uintptr_t)(v82)) & 31)) & *(uint32_t *)(*((uint32_t *)v95 + 37) + 4 * ((unsigned int)(uintptr_t)(v82) >> 5))) != 0;
               v158[4] = v38;
               v158[0] = 1;
               v158[1] = 0;
@@ -49430,14 +49430,14 @@ char sub_76E880(int a1)
     v1 = *(uint32_t *)(a1 + 8);
     *(uint32_t *)(a1 + 16) = 0;
     if ( v1 != 0 )
-      LOBYTE(v1) = G4_VCALL<int>(v1, 4);
+      v1 = G4_VCALL<int>(v1, 4);
     *(uint32_t *)(a1 + 8) = 0;
   }
   if ( *(uint8_t *)(a1 + 92) != 0 )
     return v1;
   if ( *(uint8_t *)(a1 + 93) != 0 )
     return v1;
-  LOBYTE(v1) = sub_62ED90();
+  v1 = sub_62ED90();
   if ( (uint8_t)v1 != 0 )
     return v1;
   v1 = *(uint32_t *)(a1 + 16);
@@ -49676,7 +49676,7 @@ LABEL_23:
   if ( v1 == 2 )
   {
     v44 = sub_548DD0();
-    LOBYTE(v1) = sub_973BA0(v44);
+    v1 = sub_973BA0(v44);
     if ( (uint8_t)v1 == 0 )
       return v1;
     if ( v84 != 0 )
@@ -49712,7 +49712,7 @@ LABEL_47:
     v3 = sub_8F0680(v2);
     v4 = G4_VCALL<int>(v3, 456);
     v6 = sub_8F0680(v5);
-    LOBYTE(v1) = sub_97EB90(v6);
+    v1 = sub_97EB90(v6);
     if ( (uint8_t)v1 != 0 || v4 != 0 && (LOBYTE(v1) = G4_VCALL<int>(v4, 432), (uint8_t)v1 != 0) )
     {
       v7 = *(uint32_t *)(a1 + 60);
@@ -55441,8 +55441,8 @@ int sub_776670(int a1, int a2)
     {
       while ( 1 )
       {
-        v24 = 1 << v23;
-        if ( ((1 << v22) & *(uint32_t *)v31) == 0 )
+        v24 = 1 << ((v23) & 31);
+        if ( ((1 << ((v22) & 31)) & *(uint32_t *)v31) == 0 )
           break;
         *(uint32_t *)v21 |= v24;
         if ( v22 == 31 )
@@ -56238,8 +56238,8 @@ int sub_7771E0(int a1, int a2)
       {
         while ( 1 )
         {
-          v23 = 1 << v21;
-          if ( ((1 << v22) & *(uint32_t *)v40) == 0 )
+          v23 = 1 << ((v21) & 31);
+          if ( ((1 << ((v22) & 31)) & *(uint32_t *)v40) == 0 )
             break;
           *(uint32_t *)v20 |= v23;
           if ( v22 == 31 )

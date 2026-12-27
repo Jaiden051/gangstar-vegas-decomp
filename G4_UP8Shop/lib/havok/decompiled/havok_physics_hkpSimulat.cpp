@@ -2259,7 +2259,7 @@ int hkpSimulationIsland::isFullyConnected(hkpSimulationIsland::Self *self)
   v12 = v5;
   v13 = v1;
   hkUnionFind::Construct((hkUnionFind::Self *)v14, (int)(uintptr_t)(&v12), *((uint32_t *)self + 20));
-  LOBYTE(v6) = hkpSimulationIsland::isFullyConnected(self, (hkUnionFind::Self *)v14);
+  v6 = hkpSimulationIsland::isFullyConnected(self, (hkUnionFind::Self *)v14);
   v7 = v6;
   v8 = (4 * v13 + 127) & 0xFFFFFF80;
   v9 = *v11;

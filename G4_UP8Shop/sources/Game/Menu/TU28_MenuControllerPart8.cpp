@@ -651,7 +651,7 @@ int sub_C05270(uint8_t *a1)
     }
   }
   sub_AA7BF0(v4);
-  LOBYTE(v5) = sub_AA7BC0(v4);
+  v5 = sub_AA7BC0(v4);
   result = v5 ^ 1;
   *a1 = result;
   return result;

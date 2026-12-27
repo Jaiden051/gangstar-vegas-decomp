@@ -44,8 +44,8 @@ long double hkpHingeConstraintData::getBreachImpulse(hkpHingeConstraintData::Sel
 // ----------------------------------------------------------------------------
 int hkpHingeConstraintData::setBodyToNotify(hkpHingeConstraintData::Self *self, char a2)
 {
-  *((uint8_t *)self + 195) = 1 << a2;
-  return 1 << a2;
+  *((uint8_t *)self + 195) = 1 << ((a2) & 31);
+  return 1 << ((a2) & 31);
 }
 
 // ----------------------------------------------------------------------------

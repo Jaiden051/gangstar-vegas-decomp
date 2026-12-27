@@ -64,8 +64,8 @@ long double hkpBallAndSocketConstraintData::getMaximumLinearImpulse(hkpBallAndSo
 // ----------------------------------------------------------------------------
 int hkpBallAndSocketConstraintData::setBodyToNotify(hkpBallAndSocketConstraintData::Self *self, char a2)
 {
-  *((uint8_t *)self + 83) = 1 << a2;
-  return 1 << a2;
+  *((uint8_t *)self + 83) = 1 << ((a2) & 31);
+  return 1 << ((a2) & 31);
 }
 
 // ----------------------------------------------------------------------------

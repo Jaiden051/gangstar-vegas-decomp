@@ -164,18 +164,18 @@ char sub_8339E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Sel
   v6 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
   v13 = sub_837730(a1, v6, a3);
   v12 = sub_62EDB0();
-  LOBYTE(v4) = sub_62ED90();
+  v4 = (__typeof__(v4))(uintptr_t)(sub_62ED90());
   if ( (uint8_t)(uintptr_t)v4 != 0 )
     return (char)(uintptr_t)v4;
   if ( v13 != 0 && *((uint32_t *)a1 + 13) != 0 && (uint8_t)sub_977A40(*((uint32_t *)a1 + 13)) == 0 || v12 == v5 )
   {
     if ( *((uint32_t *)a1 + 13) != 0 )
     {
-      LOBYTE(v4) = sub_977A60(*((uint32_t *)a1 + 13));
+      v4 = (__typeof__(v4))(uintptr_t)(sub_977A60(*((uint32_t *)a1 + 13)));
       if ( (uint8_t)(uintptr_t)v4 == 0 )
         return (char)(uintptr_t)v4;
     }
-    LOBYTE(v4) = sub_62F450(1);
+    v4 = (__typeof__(v4))(uintptr_t)(sub_62F450(1));
     if ( (uint8_t)(uintptr_t)v4 == 0 || v12 != v5 )
       return (char)(uintptr_t)v4;
     v8 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
@@ -195,7 +195,7 @@ char sub_8339E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Sel
     }
     grapher::ActorBase::FireEvent(a1, 2, a3);
 LABEL_17:
-    LOBYTE(v4) = G4_VCALL<int>(a1, 28, a3);
+    v4 = (__typeof__(v4))(uintptr_t)(G4_VCALL<int>(a1, 28, a3));
     return (char)(uintptr_t)v4;
   }
   sub_64CAC0(v5);
@@ -203,7 +203,7 @@ LABEL_17:
   if ( **(uint8_t **)(dword_20D9390 + 96 * v5 + 20) != 0 )
     goto LABEL_17;
   v7 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  LOBYTE(v4) = sub_837730(a1, v7, a3);
+  v4 = (__typeof__(v4))(uintptr_t)(sub_837730(a1, v7, a3));
   if ( (uint8_t)(uintptr_t)v4 != 0 )
   {
     if ( byte_20D5DA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5DA0) != 0 )
@@ -215,7 +215,7 @@ LABEL_17:
     v9 = nullptr;
     if ( byte_20D5DAC == 0 )
       v9 = (int *)(&dword_20D5DA8);
-    LOBYTE(v4) = sub_99C110(v9, 4);
+    v4 = (__typeof__(v4))(uintptr_t)(sub_99C110(v9, 4));
   }
   return (char)(uintptr_t)(v4);
 }

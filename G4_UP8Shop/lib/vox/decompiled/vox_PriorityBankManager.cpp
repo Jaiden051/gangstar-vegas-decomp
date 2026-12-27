@@ -648,7 +648,7 @@ int vox::PriorityBankManager::CanAddEmitter(long double a1, pthread_mutex_t **se
   v5 = 0;
   if ( a3 < ((char *)*(self + 1) - (char *)*self) >> 2 )
   {
-    LOBYTE(v7) = vox::PriorityBank::CanAddEmitter(a1, *((vox::PriorityBank::Self **)&G4_MUTEX_LOCK(*self) + a3), nullptr, a4, a5);
+    v7 = vox::PriorityBank::CanAddEmitter(a1, *((vox::PriorityBank::Self **)&G4_MUTEX_LOCK(*self) + a3), nullptr, a4, a5);
     v5 = v7;
   }
   vox::Mutex::Unlock(self + 3);

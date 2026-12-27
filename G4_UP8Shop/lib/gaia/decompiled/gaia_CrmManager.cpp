@@ -302,7 +302,7 @@ int gaia::CrmManager::IsPopupAvailable(gaia::CrmManager::Self *self, const Json:
   if ( !Json::Value::isNull(v2) && Json::Value::type(v2) == 4 )
   {
     Json::Value::asString((Json::Value::Self *)v6, (int)(uintptr_t)(v2));
-    LOBYTE(v5) = gaia::CrmManager::IsOfflineWSAvailable((int)(uintptr_t)(self), v6);
+    v5 = gaia::CrmManager::IsOfflineWSAvailable((int)(uintptr_t)(self), v6);
     v3 = v5;
     g4_std::string::Destroy(v6);
   }

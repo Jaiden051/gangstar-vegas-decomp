@@ -7045,7 +7045,7 @@ bool sub_557AC0(char a1)
     v1 = dword_20D4050 | 0x1F;
     dword_20D4050 |= 0x1Fu;
   }
-  return ((1 << a1) & v1) != 0;
+  return ((1 << ((a1) & 31)) & v1) != 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -16987,7 +16987,7 @@ void * sub_5669B0()
   v1 = sub_4FC880((int)(uintptr_t)(v0));
   if ( v1 == 0x80000000 )
     v1 = 64;
-  LOBYTE(v2) = sub_4FBA00((int)(uintptr_t)(v0), v1);
+  v2 = sub_4FBA00((int)(uintptr_t)(v0), v1);
   v3 = v2;
   v8 = &unk_213B814;
   Instance = (gaia::Gaia::Self *)gaia::Gaia::GetInstance(v7);
@@ -17569,7 +17569,7 @@ LABEL_6:
     if ( v6 != 0 )
     {
       v16 = sub_4FC880((int)(uintptr_t)(v19));
-      LOBYTE(v17) = sub_4FBA00((int)(uintptr_t)(v19), v16);
+      v17 = sub_4FBA00((int)(uintptr_t)(v19), v16);
       v7 = v17;
     }
     v20 = (void *)v7;
@@ -17723,7 +17723,7 @@ int sub_568E00(int a1, int a2, int a3)
   if ( (uint8_t)sub_4FAFA0((int)(uintptr_t)(v4)) != 0 )
   {
     v16 = sub_4FC880((int)(uintptr_t)(v4));
-    LOBYTE(v17) = sub_4FBA00((int)(uintptr_t)(v4), v16);
+    v17 = sub_4FBA00((int)(uintptr_t)(v4), v16);
     v3 = v17;
   }
   Instance = gaia::Gaia::GetInstance((gaia::Gaia::Self *)s);
@@ -18168,7 +18168,7 @@ int sub_569BD0(int a1, int a2)
       if ( (uint8_t)sub_4FAFA0((int)(uintptr_t)(v20)) != 0 )
       {
         v26 = sub_4FC880((int)(uintptr_t)(v20));
-        LOBYTE(v27) = sub_4FBA00((int)(uintptr_t)(v20), v26);
+        v27 = sub_4FBA00((int)(uintptr_t)(v20), v26);
         v19 = v27;
       }
       Instance = gaia::Gaia::GetInstance((gaia::Gaia::Self *)v31);
@@ -18196,7 +18196,7 @@ int sub_569BD0(int a1, int a2)
       if ( (uint8_t)sub_4FAFA0((int)(uintptr_t)(v16)) != 0 )
       {
         v24 = sub_4FC880((int)(uintptr_t)(v16));
-        LOBYTE(v25) = sub_4FBA00((int)(uintptr_t)(v16), v24);
+        v25 = sub_4FBA00((int)(uintptr_t)(v16), v24);
         v15 = v25;
       }
       v17 = gaia::Gaia::GetInstance((gaia::Gaia::Self *)v30);
@@ -18222,7 +18222,7 @@ int sub_569BD0(int a1, int a2)
       if ( (uint8_t)sub_4FAFA0((int)(uintptr_t)(v12)) != 0 )
       {
         v22 = sub_4FC880((int)(uintptr_t)(v12));
-        LOBYTE(v23) = sub_4FBA00((int)(uintptr_t)(v12), v22);
+        v23 = sub_4FBA00((int)(uintptr_t)(v12), v22);
         v11 = v23;
       }
       v13 = gaia::Gaia::GetInstance((gaia::Gaia::Self *)v29);
@@ -18275,7 +18275,7 @@ LABEL_20:
       if ( (uint8_t)sub_4FAFA0((int)(uintptr_t)(v5)) != 0 )
       {
         v6 = sub_4FC880((int)(uintptr_t)(v5));
-        LOBYTE(v7) = sub_4FBA00((int)(uintptr_t)(v5), v6);
+        v7 = sub_4FBA00((int)(uintptr_t)(v5), v6);
         v4 = v7;
       }
       v8 = gaia::Gaia::GetInstance((gaia::Gaia::Self *)v28);
@@ -18950,7 +18950,7 @@ char * sub_56AD30(int a1, int a2)
     *(uint8_t *)(a1 + 64) = 1;
     v12 = sub_54A7C0();
     v13 = sub_4FC880((int)(uintptr_t)(v12));
-    LOBYTE(v14) = sub_4FBA00((int)(uintptr_t)(v12), v13);
+    v14 = sub_4FBA00((int)(uintptr_t)(v12), v13);
     v15 = v14;
     if ( byte_20D2BE0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2BE0) != 0 )
     {
@@ -21016,7 +21016,7 @@ int sub_56F080(int a1)
     if ( v3 != 0x80000000 )
     {
       v5 = sub_54A7C0();
-      LOBYTE(v6) = sub_4FBA00((int)(uintptr_t)(v5), v3);
+      v6 = sub_4FBA00((int)(uintptr_t)(v5), v3);
       v4 = v6;
     }
     v9 = v4;
@@ -21302,7 +21302,7 @@ int sub_570FB0(int a1)
     if ( v3 != 0x80000000 )
     {
       v5 = sub_54A7C0();
-      LOBYTE(v6) = sub_4FBA00((int)(uintptr_t)(v5), v3);
+      v6 = sub_4FBA00((int)(uintptr_t)(v5), v3);
       v4 = v6;
     }
     v9 = v4;
@@ -26509,7 +26509,7 @@ void sub_57ADA0(gaia::Gaia::Self *a1)
     if ( v3 != 0 )
     {
       v10 = sub_4FC880((int)(uintptr_t)(v2));
-      LOBYTE(v11) = sub_4FBA00((int)(uintptr_t)(v2), v10);
+      v11 = sub_4FBA00((int)(uintptr_t)(v2), v10);
       v4 = v11;
     }
     Json::Value::Construct((Json::Value::Self *)v19, v4);
@@ -26646,7 +26646,7 @@ void sub_57B0A0(uint32_t *a1)
     if ( v5 != 0 )
     {
       v12 = sub_4FC880((int)(uintptr_t)(v4));
-      LOBYTE(v13) = sub_4FBA00((int)(uintptr_t)(v4), v12);
+      v13 = sub_4FBA00((int)(uintptr_t)(v4), v12);
       v6 = v13;
     }
     Json::Value::Construct((Json::Value::Self *)v23, v6);
@@ -28327,7 +28327,7 @@ void sub_580BC0(gaia::Gaia::Self *a1)
     if ( v2 != 0 )
     {
       v10 = sub_4FC880((int)(uintptr_t)(v1));
-      LOBYTE(v11) = sub_4FBA00((int)(uintptr_t)(v1), v10);
+      v11 = sub_4FBA00((int)(uintptr_t)(v1), v10);
       v3 = v11;
     }
     Json::Value::Construct((Json::Value::Self *)v19, v3);
@@ -28446,7 +28446,7 @@ void sub_580EB0(uint32_t *a1)
     if ( v4 != 0 )
     {
       v10 = sub_4FC880((int)(uintptr_t)(v3));
-      LOBYTE(v11) = sub_4FBA00((int)(uintptr_t)(v3), v10);
+      v11 = sub_4FBA00((int)(uintptr_t)(v3), v10);
       v5 = v11;
     }
     Json::Value::Construct((Json::Value::Self *)v19, v5);
@@ -29177,7 +29177,7 @@ int sub_583140(uint32_t *a1)
   {
     v13 = v3;
     v5 = sub_54A7C0();
-    LOBYTE(v4) = sub_4FBA00((int)(uintptr_t)(v5), v13);
+    v4 = sub_4FBA00((int)(uintptr_t)(v5), v13);
   }
   a1[48] = v4;
   a1[50] = a1[54];

@@ -64,8 +64,8 @@ long double hkpFixedConstraintData::getMaximumAngularImpulse(hkpFixedConstraintD
 // ----------------------------------------------------------------------------
 int hkpFixedConstraintData::setBodyToNotify(hkpFixedConstraintData::Self *self, char a2)
 {
-  *((uint8_t *)self + 179) = 1 << a2;
-  return 1 << a2;
+  *((uint8_t *)self + 179) = 1 << ((a2) & 31);
+  return 1 << ((a2) & 31);
 }
 
 // ----------------------------------------------------------------------------

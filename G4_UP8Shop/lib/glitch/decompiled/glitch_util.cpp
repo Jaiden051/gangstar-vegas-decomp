@@ -487,7 +487,7 @@ LABEL_2:
   {
 LABEL_8:
     glitch::util::CAreaManager::verifyEdgeList(a2);
-    LOBYTE(v8) = glitch::util::CAreaManager::verifyEdgeList(a4);
+    v8 = glitch::util::CAreaManager::verifyEdgeList(a4);
     return v8;
   }
   while ( 1 )

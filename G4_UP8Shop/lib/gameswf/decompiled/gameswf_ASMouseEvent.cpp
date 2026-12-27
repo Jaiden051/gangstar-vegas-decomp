@@ -174,7 +174,7 @@ char gameswf::ASMouseEvent::init(int a1)
   v9 = v26;
   if ( (int32_t)*(uint32_t *)(v1 + 16) > v26 )
   {
-    LOBYTE(v8) = gameswf::ASValue::toBool((gameswf::ASValue::Self *)(**(uint32_t **)(v1 + 12) + 12
+    v8 = gameswf::ASValue::toBool((gameswf::ASValue::Self *)(**(uint32_t **)(v1 + 12) + 12
                                                                                       * (*(uint32_t *)(v1 + 20) - v26)));
     v9 = v25;
     v24 = v22;

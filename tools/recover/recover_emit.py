@@ -16,6 +16,8 @@ import subprocess
 import re
 import sys
 
+import x86_semantics
+
 C_KEYWORDS = {"auto", "break", "case", "char", "const", "continue", "default", "do", "double", "else",
               "enum", "extern", "float", "for", "goto", "if", "inline", "int", "long", "register",
               "restrict", "return", "short", "signed", "sizeof", "static", "struct", "switch",
@@ -675,7 +677,7 @@ def main():
     o.append("    default: return 0;")
     o.append("  }")
     o.append("}")
-    open(dst, "w", newline="\n").write("\n".join(o) + "\n")
+    open(dst, "w", newline="\n").write(x86_semantics.fix("\n".join(o) + "\n")[0])
     print("emitted %d functions -> %s" % (len(done), dst))
 
 

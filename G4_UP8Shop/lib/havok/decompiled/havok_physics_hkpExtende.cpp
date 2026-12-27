@@ -197,8 +197,8 @@ int hkpExtendedMeshShape::getNextKey(hkpExtendedMeshShape::Self *self, unsigned 
   _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 32u);
 
   v2 = *((uint32_t *)self + 45);
-  v10 = (a2 & 0x7FFFFFFF) >> (32 - v2);
-  v9 = a2 & (0xFFFFFFFF >> v2);
+  v10 = (a2 & 0x7FFFFFFF) >> (((32 - v2)) & 31);
+  v9 = a2 & (0xFFFFFFFF >> ((v2) & 31));
   v8 = a2 & 0x80000000;
   while ( 1 )
   {
@@ -221,7 +221,7 @@ int hkpExtendedMeshShape::getNextKey(hkpExtendedMeshShape::Self *self, unsigned 
 LABEL_12:
     v4 = v3;
 LABEL_8:
-    v5 = (v10 << (32 - *((uint8_t *)self + 180))) | v8 | v4;
+    v5 = (v10 << (((32 - *((uint8_t *)self + 180))) & 31)) | v8 | v4;
     v6 = G4_VCALL<int>(self, 108, v5, &v12);
     if ( *(uint8_t *)(v6 + 8) == 2 )
     {
@@ -325,8 +325,8 @@ LABEL_6:
 LABEL_9:
   if ( v13 >= 0 )
   {
-    result = *(uint32_t *)(*((uint32_t *)v3 + 46) + 112 * ((unsigned int)v13 >> (32 - *((uint32_t *)v3 + 45))) + 40)
-           + (v13 & (0xFFFFFFFF >> *((uint32_t *)v3 + 45)));
+    result = *(uint32_t *)(*((uint32_t *)v3 + 46) + 112 * ((unsigned int)v13 >> (((32 - *((uint32_t *)v3 + 45))) & 31)) + 40)
+           + (v13 & (0xFFFFFFFF >> ((*((uint32_t *)v3 + 45)) & 31)));
     *(uint16_t *)(*((uint32_t *)v3 + 52) + 2 * result) = v12;
   }
   return result;
@@ -562,8 +562,8 @@ int32_t hkpExtendedMeshShape::getChildShape(int a1, int a2, int32_t a3)
   _g4_t_v81 &v81 = *reinterpret_cast<_g4_t_v81 *>(_g4_sf + 223u);
   _g4_t_v82 &v82 = *reinterpret_cast<_g4_t_v82 *>(_g4_sf + 271u);
 
-  v3 = (a2 & 0x7FFFFFFFu) >> (32 - *(uint32_t *)(a1 + 180));
-  v78 = a2 & (0xFFFFFFFF >> *(uint32_t *)(a1 + 180));
+  v3 = (a2 & 0x7FFFFFFFu) >> (((32 - *(uint32_t *)(a1 + 180))) & 31);
+  v78 = a2 & (0xFFFFFFFF >> ((*(uint32_t *)(a1 + 180)) & 31));
   if ( a2 < 0 )
   {
     v29 = (uint32_t *)((unsigned int)(uintptr_t)(v81) & 0xFFFFFFC0);
@@ -907,7 +907,7 @@ int hkpExtendedMeshShape::getNumChildShapesInTrianglesSubpart(hkpExtendedMeshSha
   {
     ChildShape = hkpExtendedMeshShape::getChildShape(
                    (int)(uintptr_t)(self),
-                   v3 | (a3 << (32 - *((uint8_t *)self + 180))),
+                   v3 | (a3 << (((32 - *((uint8_t *)self + 180))) & 31)),
                    (int32_t)(uintptr_t)(&v8));
     v7 = hkDefaultTriangleDegeneracyTolerance;
     v6 += hkcdTriangleUtil::isDegenerate(ChildShape + 32, ChildShape + 48, ChildShape + 64, &v7) == 0;
@@ -943,7 +943,7 @@ int hkpExtendedMeshShape::getMeshMaterial(hkpExtendedMeshShape::Self *self, sign
   uint8_t *v10;
   int v11;
 
-  v2 = (a2 & 0x7FFFFFFFu) >> (32 - *((uint32_t *)self + 45));
+  v2 = (a2 & 0x7FFFFFFFu) >> (((32 - *((uint32_t *)self + 45))) & 31);
   if ( a2 < 0 )
   {
     v3 = (char *)(*((uint32_t *)self + 49) + (v2 << 6));
@@ -962,7 +962,7 @@ int hkpExtendedMeshShape::getMeshMaterial(hkpExtendedMeshShape::Self *self, sign
   v9 = v5 >> 1;
   if ( v8 <= 0 || v4 == 0 )
     return 0;
-  v10 = (uint8_t *)(v7 * (a2 & (0xFFFFFFFF >> *((uint32_t *)self + 45))) + v4);
+  v10 = (uint8_t *)(v7 * (a2 & (0xFFFFFFFF >> ((*((uint32_t *)self + 45)) & 31))) + v4);
   if ( v9 == 1 )
     v11 = *v10;
   else
@@ -2967,7 +2967,7 @@ int hkpExtendedMeshShapeBreakableMaterial::getSubShapeMaterialIndex(hkpExtendedM
   v3 = (const hkcdShape::Self *)a2;
   if ( *((uint8_t *)a2 + 8) == 9 )
     v3 = a2[13];
-  v4 = (a3 & 0x7FFFFFFFu) >> (32 - *((uint8_t *)v3 + 180));
+  v4 = (a3 & 0x7FFFFFFFu) >> (((32 - *((uint8_t *)v3 + 180))) & 31);
   if ( a3 < 0 )
     v5 = *((uint32_t *)v3 + 49) + (v4 << 6);
   else
@@ -2988,7 +2988,7 @@ int hkpExtendedMeshShapeBreakableMaterial::getShapeKeyMaterial(hkpExtendedMeshSh
   v3 = (const hkcdShape::Self *)a2;
   if ( *((uint8_t *)a2 + 8) == 9 )
     v3 = a2[13];
-  v4 = (a3 & 0x7FFFFFFFu) >> (32 - *((uint8_t *)v3 + 180));
+  v4 = (a3 & 0x7FFFFFFFu) >> (((32 - *((uint8_t *)v3 + 180))) & 31);
   if ( a3 < 0 )
     v5 = *(int16_t *)(*((uint32_t *)v3 + 49) + (v4 << 6) + 2);
   else
@@ -3002,7 +3002,7 @@ int hkpExtendedMeshShapeBreakableMaterial::getShapeKeyMaterial(hkpExtendedMeshSh
 // ----------------------------------------------------------------------------
 unsigned int hkpExtendedMeshShapeBreakableMaterial::convertShapeKeyToSubShapeId(hkpExtendedMeshShapeBreakableMaterial::Self *self, unsigned int a2)
 {
-  return a2 & (-1 << *((uint8_t *)self + 13));
+  return a2 & (-1 << ((*((uint8_t *)self + 13)) & 31));
 }
 
 // ----------------------------------------------------------------------------
@@ -3017,7 +3017,7 @@ int hkpExtendedMeshShapeBreakableMaterial::convertShapeKeysToSubShapeIds(hkpExte
   uint32_t *v5;
 
   result = *((uint32_t *)a2 + 1) - 1;
-  v3 = -1 << *((uint8_t *)self + 13);
+  v3 = -1 << ((*((uint8_t *)self + 13)) & 31);
   v4 = 4 * result;
   if ( result >= 0 )
   {
@@ -3045,7 +3045,7 @@ int hkpExtendedMeshShapeBreakableMaterial::getShapeKeysForSubShapes(hkpExtendedM
   int v8;
 
   v5 = 0;
-  v8 = -1 << *((uint8_t *)self + 13);
+  v8 = -1 << ((*((uint8_t *)self + 13)) & 31);
   result = a4;
   if ( a4 > 0 )
   {
@@ -3100,7 +3100,7 @@ int hkpExtendedMeshShapeBreakableMaterial::createInverseMapping(hkpExtendedMeshS
           {
             v4 = (int *)(v9 + 4 * (result + *v8));
             v5 = *v4;
-            v6 = (*v4 & 0x7FFFFFFFu) >> (32 - *((uint8_t *)v2 + 180));
+            v6 = (*v4 & 0x7FFFFFFFu) >> (((32 - *((uint8_t *)v2 + 180))) & 31);
             v7 = *v4 < 0 ? *((uint32_t *)v2 + 49) + (v6 << 6) : *((uint32_t *)v2 + 46) + 112 * v6;
             if ( (*(uint8_t *)v7 & 1) != 0 )
               break;
@@ -3178,7 +3178,7 @@ int hkpExtendedMeshShapeBreakableMaterial::getSubShapeMaterialIndices(int a1, in
     v14 = 4 * (v4 - 1);
     do
     {
-      v11 = (*(uint32_t *)(*a3 + v14) & 0x7FFFFFFFu) >> (32 - *(uint8_t *)(a2 + 180));
+      v11 = (*(uint32_t *)(*a3 + v14) & 0x7FFFFFFFu) >> (((32 - *(uint8_t *)(a2 + 180))) & 31);
       if ( *(int *)(*a3 + v14) >= 0 )
         v10 = *(uint32_t *)(a2 + 184) + 112 * v11;
       else

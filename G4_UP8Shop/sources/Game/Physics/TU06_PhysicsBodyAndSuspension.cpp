@@ -6396,7 +6396,7 @@ int sub_68B120(int a1, int a2, int a3)
           while ( 1 )
           {
             v7 = v5;
-            v8 = v6 >> *(uint8_t *)(v5 + 24);
+            v8 = v6 >> ((*(uint8_t *)(v5 + 24)) & 31);
             if ( v8 >= (int32_t)*(uint32_t *)(v5 + 36) )
               break;
             v6 &= *(uint32_t *)(v5 + 28);
@@ -7019,7 +7019,7 @@ int sub_68BBF0(signed int a1, int a2, int a3, int a4)
       break;
     v18 = v7;
     v7 &= *(uint32_t *)(v5 + 28);
-    a1 = v18 >> *(uint8_t *)(v5 + 24);
+    a1 = v18 >> ((*(uint8_t *)(v5 + 24)) & 31);
     v19 = 0;
     if ( (int32_t)*(uint32_t *)(v5 + 36) > a1 )
       v19 = *(uint32_t *)(*(uint32_t *)(v5 + 32) + (a1 << 6) + 48);
@@ -7204,7 +7204,7 @@ bool sub_68C200(int a1, int a2, unsigned int a3)
         v8 = a3;
         for ( i = *(uint32_t *)(a2 + 16); ; i = *(uint32_t *)(v9 + 48) )
         {
-          v6 = v8 >> *(uint8_t *)(v5 + 24);
+          v6 = v8 >> ((*(uint8_t *)(v5 + 24)) & 31);
           if ( v6 >= (int32_t)*(uint32_t *)(v5 + 36) )
             break;
           v8 &= *(uint32_t *)(v5 + 28);
@@ -15943,7 +15943,7 @@ void sub_69ACC0(int a1, int a2, float a3, int a4)
           }
           v12 = v9;
           v9 &= *(uint32_t *)(v10 + 28);
-          v7 = v12 >> *(uint8_t *)(v10 + 24);
+          v7 = v12 >> ((*(uint8_t *)(v10 + 24)) & 31);
           v13 = 0;
           if ( (int32_t)*(uint32_t *)(v10 + 36) > v7 )
             v13 = *(uint32_t *)(*(uint32_t *)(v10 + 32) + (v7 << 6) + 48);
@@ -16843,7 +16843,7 @@ LABEL_12:
   {
     v8 = a2;
     a2 &= *(uint32_t *)(v5 + 28);
-    v9 = v8 >> *(uint8_t *)(v5 + 24);
+    v9 = v8 >> ((*(uint8_t *)(v5 + 24)) & 31);
     if ( (int32_t)*(uint32_t *)(v5 + 36) <= v9 )
       v5 = 0;
     else
@@ -17103,7 +17103,7 @@ bool sub_69D610(int a1, int *a2, int *a3, int a4, int *a5)
       return *a5 != -1;
     *(uint32_t *)a4 = v5;
     v9 = *a3;
-    *a5 = (unsigned int)*a3 >> *(uint8_t *)(v5 + 24);
+    *a5 = (unsigned int)*a3 >> ((*(uint8_t *)(v5 + 24)) & 31);
     *a3 = v9 & *(uint32_t *)(v5 + 28);
     v8 = *a5;
     if ( *a5 < 0 || v8 >= (int32_t)(*(uint32_t *)(*(uint32_t *)a4 + 36)) )
@@ -20230,7 +20230,7 @@ int sub_6A4050(int a1, int a2, int a3, int a4, int a5, int a6)
       {
         v16 = v13;
         v13 &= *(uint32_t *)(v14 + 28);
-        v17 = v16 >> *(uint8_t *)(v14 + 24);
+        v17 = v16 >> ((*(uint8_t *)(v14 + 24)) & 31);
         if ( v17 >= (int32_t)*(uint32_t *)(v14 + 36) )
           v14 = 0;
         else
@@ -20270,7 +20270,7 @@ LABEL_22:
       {
         v22 = v19;
         v19 &= *(uint32_t *)(v20 + 28);
-        v23 = v22 >> *(uint8_t *)(v20 + 24);
+        v23 = v22 >> ((*(uint8_t *)(v20 + 24)) & 31);
         if ( v23 >= (int32_t)*(uint32_t *)(v20 + 36) )
           v20 = 0;
         else
@@ -20417,7 +20417,7 @@ LABEL_10:
   {
     v25 = v24;
     v24 &= *(uint32_t *)(v21 + 28);
-    v26 = v25 >> *(uint8_t *)(v21 + 24);
+    v26 = v25 >> ((*(uint8_t *)(v21 + 24)) & 31);
     if ( v26 >= (int32_t)*(uint32_t *)(v21 + 36) )
       v21 = 0;
     else
@@ -29068,7 +29068,7 @@ LABEL_77:
       }
       while ( v91 != -1 && v35 != 0 && *(uint8_t *)(v35 + 8) == 16 )
       {
-        v70 = v91 >> *(uint8_t *)(v35 + 24);
+        v70 = v91 >> ((*(uint8_t *)(v35 + 24)) & 31);
         v91 &= *(uint32_t *)(v35 + 28);
         if ( v70 >= (int32_t)*(uint32_t *)(v35 + 36) )
           v35 = 0;
@@ -29101,7 +29101,7 @@ LABEL_20:
     {
       v47 = v45;
       v45 &= *(uint32_t *)(v44 + 28);
-      v48 = v47 >> *(uint8_t *)(v44 + 24);
+      v48 = v47 >> ((*(uint8_t *)(v44 + 24)) & 31);
       if ( v48 >= (int32_t)*(uint32_t *)(v44 + 36) )
         v44 = 0;
       else

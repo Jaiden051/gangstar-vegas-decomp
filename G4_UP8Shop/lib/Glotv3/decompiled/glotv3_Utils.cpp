@@ -1130,7 +1130,7 @@ LABEL_28:
   v51 = 0;
   while ( 1 )
   {
-    *(uint8_t *)v214 = v210 >> (8 * v51);
+    *(uint8_t *)v214 = v210 >> (((8 * v51)) & 31);
     v214 = (int *)((char *)v214 + 1);
     if ( v214 == &v277 )
       break;
@@ -3615,7 +3615,7 @@ int glotv3::Utils::ZipIt(glotv3::Utils::Self *self, const std::vector<char> *a2,
     {
       v20[3] = (size_t)v21;
       v20[4] = 4096;
-      LOBYTE(v5) = deflate((int)(uintptr_t)(v20), 4);
+      v5 = deflate((int)(uintptr_t)(v20), 4);
       v13 = v5;
       v6 = *((char **)a2 + 1);
       v19 = *(uint8_t **)a2;

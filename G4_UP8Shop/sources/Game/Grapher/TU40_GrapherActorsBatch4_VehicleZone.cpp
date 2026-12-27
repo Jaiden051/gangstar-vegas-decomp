@@ -9622,7 +9622,7 @@ int sub_C57AF0(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2)
     v5 = nullptr;
     if ( byte_20D6104 == 0 )
       v5 = &unk_20D6100;
-    LOBYTE(v6) = sub_ABE220((int)(uintptr_t)(v5), (const char **)v10);
+    v6 = sub_ABE220((int)(uintptr_t)(v5), (const char **)v10);
     v3 = v6 ^ 1;
   }
   g4_std::string::Destroy(v10);

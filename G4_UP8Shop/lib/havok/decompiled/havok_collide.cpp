@@ -368,7 +368,7 @@ LABEL_4:
   {
     for ( sa = (uint32_t *)(v4); ; sa = (uint32_t *)(v23) )
     {
-      sa[v5 >> 5] |= 1 << v5;
+      sa[v5 >> 5] |= 1 << ((v5) & 31);
       v5 = *(uint32_t *)(*((uint32_t *)v1 + 864) + 8 * *((uint32_t *)v1 + 867));
       *((uint32_t *)v1 + 867) = v5;
       if ( v5 == -1 )
@@ -2865,7 +2865,7 @@ int hkcdPlanarCsgOperand::removeUnusedPlanes(hkcdPlanarCsgOperand::Self *self)
   if ( v3 > 0 )
   {
     v15 = v25;
-    v16 = -1 << v3;
+    v16 = -1 << ((v3) & 31);
     v17 = v3 >> 5;
     v18 = ~v16;
     if ( v17 != 0 )
@@ -4509,7 +4509,7 @@ int hkcdVertexGeometry::remapVertices(hkcdVertexGeometry::Self *self, const hkAr
         v12[3] = v8;
         v12[2] = v15;
         v10 = v8 >> 5;
-        v11 = 1 << v8--;
+        v11 = 1 << ((v8--) & 31);
         v27 -= 16;
         *((uint32_t *)v31 + v10) |= v11;
         if ( v8 == -1 )
@@ -4566,7 +4566,7 @@ LABEL_14:
           v28 = (int)(uintptr_t)(&v17[v16 + 1]);
           do
           {
-            if ( ((*((uint32_t *)v31 + (((int32_t)(*(uint32_t *)(v28 + 4 * v20 + 4) & 0xFFFFFFF)) >> 5)) >> *(uint32_t *)(v28 + 4 * v20 + 4))
+            if ( ((*((uint32_t *)v31 + (((int32_t)(*(uint32_t *)(v28 + 4 * v20 + 4) & 0xFFFFFFF)) >> 5)) >> ((*(uint32_t *)(v28 + 4 * v20 + 4)) & 31))
                 & 1) != 0 )
               *(uint32_t *)(v28 + 4 * v20 + 4) = ~*(uint32_t *)(v28 + 4 * v20 + 4) & 0x10000000
                                              | *(uint32_t *)(v28 + 4 * v20 + 4) & 0xEFFFFFFF;
@@ -5054,7 +5054,7 @@ int hkcdPlanarGeometryPrimitives::Collection_28_8c884a::blockAlloc(hkcdPlanarGeo
   {
     v119 = v4;
     v7 = v4;
-    v6 = ~(1 << v4);
+    v6 = ~(1 << ((v4) & 31));
   }
   else
   {
@@ -5062,16 +5062,16 @@ int hkcdPlanarGeometryPrimitives::Collection_28_8c884a::blockAlloc(hkcdPlanarGeo
     v119 = 5;
     v7 = 5;
   }
-  v8 = (((1 << (v5 - v7)) + (v114 & ~(1 << v5)) - 1) & -(1 << (v5 - v7))) >> (v5 - v7);
-  v9 = v8 >> v119;
+  v8 = (((1 << (((v5 - v7)) & 31)) + (v114 & ~(1 << ((v5) & 31))) - 1) & -(1 << (((v5 - v7)) & 31))) >> (((v5 - v7)) & 31);
+  v9 = v8 >> ((v119) & 31);
   v120 = v6 & v8;
   v117 = v4 + v9;
-  v109 = -1 << (v6 & v8);
+  v109 = -1 << (((v6 & v8)) & 31);
   v104 = v4 + v9 + 4;
   v10 = *((uint32_t *)self + v104 + 2) & v109;
   if ( v10 == 0 )
   {
-    v11 = *((uint32_t *)self + 5) & (-1 << (v117 + 1));
+    v11 = *((uint32_t *)self + 5) & (-1 << (((v117 + 1)) & 31));
     if ( v11 == 0 )
       goto LABEL_15;
     v12 = (v11 & -v11) - 1 - ((((v11 & (unsigned int)-v11) - 1) >> 1) & 0x55555555);
@@ -5093,14 +5093,14 @@ int hkcdPlanarGeometryPrimitives::Collection_28_8c884a::blockAlloc(hkcdPlanarGeo
     v16 = self;
     goto LABEL_8;
   }
-  v109 = -1 << v120;
+  v109 = -1 << ((v120) & 31);
 LABEL_15:
   v38 = 5;
   v39 = v117 + 2;
   if ( v117 <= 4 )
     v38 = v117;
-  v40 = 1 << v39;
-  v107 = v120 << (v39 - v38);
+  v40 = 1 << ((v39) & 31);
+  v107 = v120 << (((v39 - v38)) & 31);
   v41 = *((uint32_t *)self + 3);
   v42 = v41 - 4;
   v113 = v41 - 4;
@@ -5177,14 +5177,14 @@ LABEL_15:
     v81 = ((v80 - ((v80 >> 1) & 0x55555555)) & 0x33333333) + (((v80 - ((v80 >> 1) & 0x55555555)) >> 2) & 0x33333333);
     v82 = (16843009 * (((v81 >> 4) + v81) & 0xF0F0F0F)) >> 24;
     v83 = v82 - 1;
-    v99 = v98 & ~(1 << (v82 - 1));
+    v99 = v98 & ~(1 << (((v82 - 1)) & 31));
     v84 = v82 - 3;
     v85 = v82 - 3 <= 4;
     v86 = 5;
     v97 = v84;
     if ( v85 )
       v86 = v84;
-    v100 = v99 >> (v83 - v86);
+    v100 = v99 >> (((v83 - v86)) & 31);
     v95 = v78[1];
     v87 = *v78 & 0x1FFFFFFF;
     *(uint32_t *)(v108 + 4 * v95) = v87 | *(uint32_t *)(v108 + 4 * v95) & 0xE0000000;
@@ -5198,11 +5198,11 @@ LABEL_15:
       {
         LOWORD(v92) = 1;
         v93 = (char *)v122 + 4 * v97;
-        v94 = ~(v92 << v100);
+        v94 = ~(v92 << ((v100) & 31));
         v76 = (v94 & *((uint32_t *)v93 + 6)) == 0;
         *((uint32_t *)v93 + 6) &= v94;
         if ( v76 )
-          *((uint32_t *)v122 + 5) &= ~(1 << v97);
+          *((uint32_t *)v122 + 5) &= ~(1 << ((v97) & 31));
       }
     }
     v89 = *((uint32_t *)v122 + 2);
@@ -5248,24 +5248,24 @@ LABEL_15:
         & 0xF0F0F0F)) >> 24;
   v62 = v61 - 3;
   v63 = v61 - 1;
-  v64 = v59 & ~(1 << v63);
+  v64 = v59 & ~(1 << ((v63) & 31));
   v65 = 5;
   if ( v62 <= 4 )
     v65 = v62;
-  v66 = v64 >> (v63 - v65);
+  v66 = v64 >> (((v63 - v65)) & 31);
   v67 = (char *)v122 + 128 * v62 + 4 * v66;
   v68 = (unsigned int *)(v108 + 4 * *((uint32_t *)v67 + 32));
   v58[1] = *((uint32_t *)v67 + 32);
   *v58 &= 0xE0000000;
   *v68 = v113 & 0x1FFFFFFF | *v68 & 0xE0000000;
   *((uint32_t *)v67 + 32) = v113;
-  v69 = *((uint32_t *)v122 + 5) | (1 << v62);
+  v69 = *((uint32_t *)v122 + 5) | (1 << ((v62) & 31));
   *((uint32_t *)v122 + 5) = v69;
-  *((uint32_t *)v122 + v62 + 6) |= 1 << v66;
+  *((uint32_t *)v122 + v62 + 6) |= 1 << ((v66) & 31);
   v70 = *((uint32_t *)v122 + v104 + 2) & v109;
   if ( v70 == 0 )
   {
-    v71 = (-1 << (v117 + 1)) & v69;
+    v71 = (-1 << (((v117 + 1)) & 31)) & v69;
     if ( v71 == 0 )
     {
       v15 = 0;
@@ -5301,11 +5301,11 @@ LABEL_8:
     if ( v19 == 0 )
     {
       v74 = (char *)v122 + 4 * v117;
-      v75 = ~(1 << v120);
+      v75 = ~(1 << ((v120) & 31));
       v76 = (v75 & *((uint32_t *)v74 + 6)) == 0;
       *((uint32_t *)v74 + 6) &= v75;
       if ( v76 )
-        *((uint32_t *)v122 + 5) &= ~(1 << v117);
+        *((uint32_t *)v122 + 5) &= ~(1 << ((v117) & 31));
     }
   }
   *v105 = v106;
@@ -5337,19 +5337,19 @@ LABEL_8:
     v29 = 5;
     v30 = (16843009 * (v28 & 0xF0F0F0F)) >> 24;
     v31 = v30 - 1;
-    v32 = v115 & ~(1 << (v30 - 1));
+    v32 = v115 & ~(1 << (((v30 - 1)) & 31));
     v33 = v30 - 3;
     if ( v33 <= 4 )
       v29 = v33;
-    v34 = v32 >> (v31 - v29);
+    v34 = v32 >> (((v31 - v29)) & 31);
     v116 = (char *)v122 + 128 * v33 + 4 * v34;
     v35 = *((uint32_t *)v116 + 32);
     v112[1] = v35;
     *v112 &= 0xE0000000;
     *(uint32_t *)(v118 + 4 * v35) = v121 & 0x1FFFFFFF | *(uint32_t *)(v118 + 4 * v35) & 0xE0000000;
     *((uint32_t *)v116 + 32) = v121;
-    *((uint32_t *)v122 + 5) |= 1 << v33;
-    *((uint32_t *)v122 + v33 + 6) |= 1 << v34;
+    *((uint32_t *)v122 + 5) |= 1 << ((v33) & 31);
+    *((uint32_t *)v122 + v33 + 6) |= 1 << ((v34) & 31);
   }
   v36 = v18[2];
   *v18 &= ~0x80000000;
@@ -10241,7 +10241,7 @@ unsigned int hkcdConvexCellsTreeImpl::vectorLess(uint32_t *a1, uint32_t *a2)
   v4 = 4 * ((int32_t)a1[2] < v2);
   if ( (int32_t)a1[3] < (int32_t)a2[3] )
     v4 = v3;
-  return (0xFAF8FAF0 >> ((4 * (v4 | (*a1 < *a2) | (2 * (a1[1] < a2[1])))) & 0x1C | (*a1 == *a2) | (2 * (a1[1] == a2[1]))))
+  return (0xFAF8FAF0 >> ((((4 * (v4 | (*a1 < *a2) | (2 * (a1[1] < a2[1])))) & 0x1C | (*a1 == *a2) | (2 * (a1[1] == a2[1])))) & 31))
        & 1;
 }
 
@@ -12825,13 +12825,13 @@ unsigned int hkcdPlanarGeometryPrimitives::Collection_28_8c884a::blockFree(hkcdP
     v38 = (16843009 * (((v37 >> 4) + v37) & 0xF0F0F0F)) >> 24;
     v39 = v38 - 3;
     v40 = v38 - 1;
-    v41 = v33 & ~(1 << v40);
+    v41 = v33 & ~(1 << ((v40) & 31));
     v42 = v39;
     v43 = v39 <= 4;
     v44 = 5;
     if ( v43 )
       v44 = v42;
-    v45 = v41 >> (v40 - v44);
+    v45 = v41 >> (((v40 - v44)) & 31);
     v59 = *v34 & 0x1FFFFFFF;
     v67 = v34[1];
     *(uint32_t *)(v52 + 4 * v67) = v59 | *(uint32_t *)(v52 + 4 * v67) & 0xE0000000;
@@ -12843,10 +12843,10 @@ unsigned int hkcdPlanarGeometryPrimitives::Collection_28_8c884a::blockFree(hkcdP
       if ( v67 == 0 )
       {
         v50 = (char *)self + 4 * v42;
-        v51 = *((uint32_t *)v50 + 6) & ~(1 << v45);
+        v51 = *((uint32_t *)v50 + 6) & ~(1 << ((v45) & 31));
         *((uint32_t *)v50 + 6) = v51;
         if ( v51 == 0 )
-          *((uint32_t *)self + 5) &= ~(1 << v42);
+          *((uint32_t *)self + 5) &= ~(1 << ((v42) & 31));
       }
     }
     v47 = *((uint32_t *)self + 2);
@@ -12897,13 +12897,13 @@ unsigned int hkcdPlanarGeometryPrimitives::Collection_28_8c884a::blockFree(hkcdP
          * (((v21 & 0x33333333) + ((v21 >> 2) & 0x33333333) + (((v21 & 0x33333333) + ((v21 >> 2) & 0x33333333)) >> 4))
           & 0xF0F0F0F)) >> 24;
     v66 = v60 - 1;
-    v55 = v57 & ~(1 << (v60 - 1));
+    v55 = v57 & ~(1 << (((v60 - 1)) & 31));
     v22 = v60 - 3;
     v23 = 5;
     v61 = v60 - 3;
     if ( v61 <= 4 )
       v23 = v22;
-    v56 = v55 >> (v66 - v23);
+    v56 = v55 >> (((v66 - v23)) & 31);
     v24 = *(uint32_t *)(v10 + 4);
     v63 = *(uint32_t *)(v52 + v64) & 0x1FFFFFFF;
     *(uint32_t *)(v52 + 4 * v24) = v63 | *(uint32_t *)(v52 + 4 * v24) & 0xE0000000;
@@ -12915,11 +12915,11 @@ unsigned int hkcdPlanarGeometryPrimitives::Collection_28_8c884a::blockFree(hkcdP
       if ( v24 == 0 )
       {
         v29 = (char *)self + 4 * v61;
-        v30 = ~(1 << v56);
+        v30 = ~(1 << ((v56) & 31));
         v31 = (v30 & *((uint32_t *)v29 + 6)) == 0;
         *((uint32_t *)v29 + 6) &= v30;
         if ( v31 )
-          *((uint32_t *)self + 5) &= ~(1 << v61);
+          *((uint32_t *)self + 5) &= ~(1 << ((v61) & 31));
       }
     }
     v26 = *((uint32_t *)self + 2);
@@ -12964,19 +12964,19 @@ unsigned int hkcdPlanarGeometryPrimitives::Collection_28_8c884a::blockFree(hkcdP
         & 0xF0F0F0F)) >> 24;
   v15 = v14 - 3;
   v16 = v14 - 1;
-  v17 = v12 & ~(1 << v16);
+  v17 = v12 & ~(1 << ((v16) & 31));
   v18 = 5;
   if ( v15 <= 4 )
     v18 = v15;
-  result = v17 >> (v16 - v18);
+  result = v17 >> (((v16 - v18)) & 31);
   v54 = (char *)self + 128 * v15 + 4 * result;
   v20 = *((uint32_t *)v54 + 32);
   v11[1] = v20;
   *v11 &= 0xE0000000;
   *(uint32_t *)(v52 + 4 * v20) = a2 & 0x1FFFFFFF | *(uint32_t *)(v52 + 4 * v20) & 0xE0000000;
   *((uint32_t *)v54 + 32) = a2;
-  *((uint32_t *)self + 5) |= 1 << v15;
-  *((uint32_t *)self + v15 + 6) |= 1 << result;
+  *((uint32_t *)self + 5) |= 1 << ((v15) & 31);
+  *((uint32_t *)self + v15 + 6) |= 1 << ((result) & 31);
   return result;
 }
 
@@ -14000,7 +14000,7 @@ LABEL_134:
                               | ((int)(v28
                                      | (((HIDWORD(v165) >> 14)
                                        | ((uint64_t)-(int64_t)((v165 & 0x8000000000000000LL) >> 13) >> 32)) >> 31)
-                                     | (SHIDWORD(v134) >> 31) & 2) >> hkVector4Comparison_maskToFirstIndex[v27 & 7])
+                                     | (SHIDWORD(v134) >> 31) & 2) >> ((hkVector4Comparison_maskToFirstIndex[v27 & 7]) & 63))
                               & 1)
                              + 20));
   *v114 = v29[4] & 0x1FFFFFFF;
@@ -16834,19 +16834,19 @@ LABEL_6:
         v61 = 2 * (v17 | 4);
         if ( v87 != 0 )
         {
-          v101 = 0xFFEAE4E3 >> v61;
+          v101 = 0xFFEAE4E3 >> ((v61) & 31);
           v62 = 2 * (v17 | 8);
           v102 = v101 & 3;
           v63 = 0xFFEAE4E3;
         }
         else
         {
-          v103 = 0xFFE4D5C7 >> v61;
+          v103 = 0xFFE4D5C7 >> ((v61) & 31);
           v62 = 2 * (v17 | 8);
           v102 = v103 & 3;
           v63 = 0xFFE4D5C7;
         }
-        if ( v102 == ((v63 >> v62) & 3) )
+        if ( v102 == ((v63 >> ((v62) & 31)) & 3) )
           goto LABEL_15;
         if ( (unsigned int)(v105 - 1) > 1 )
         {
@@ -16886,19 +16886,19 @@ LABEL_15:
           v67 = 2 * (v51 | 4);
           if ( v87 != 0 )
           {
-            v108 = 0xFFEAE4E3 >> v67;
+            v108 = 0xFFEAE4E3 >> ((v67) & 31);
             v68 = 2 * (v51 | 8);
             v109 = v108 & 3;
             v69 = 0xFFEAE4E3;
           }
           else
           {
-            v110 = 0xFFE4D5C7 >> v67;
+            v110 = 0xFFE4D5C7 >> ((v67) & 31);
             v68 = 2 * (v51 | 8);
             v109 = v110 & 3;
             v69 = 0xFFE4D5C7;
           }
-          if ( v109 == ((v69 >> v68) & 3) )
+          if ( v109 == ((v69 >> ((v68) & 31)) & 3) )
             goto LABEL_19;
           if ( (unsigned int)(v52 - 1) <= 1 )
           {
@@ -19008,7 +19008,7 @@ LABEL_7:
   {
     while ( 1 )
     {
-      *((uint32_t *)v11 + (v13 >> 5)) |= 1 << v13;
+      *((uint32_t *)v11 + (v13 >> 5)) |= 1 << ((v13) & 31);
       v44 = *(uint32_t *)(v41 + 8 * v44);
       v13 = v44;
       if ( v44 == -1 )
@@ -20587,7 +20587,7 @@ uint32_t * hkcdPlanarSolid::collectUsedPlaneIds(hkcdPlanarSolid::Self *self, hkB
       v6 = *(uint32_t *)(v3 + 8) + v5;
       v7 = *(uint32_t *)(v6 + 16);
       if ( *(uint32_t *)(v6 + 24) != 15 && v7 != 0xFFFFFFF )
-        *(uint32_t *)(*(uint32_t *)a2 + ((v7 >> 3) & 0xFDFFFFFC)) |= 1 << v7;
+        *(uint32_t *)(*(uint32_t *)a2 + ((v7 >> 3) & 0xFDFFFFFC)) |= 1 << ((v7) & 31);
       --v4;
       v5 -= 28;
       if ( v4 == -1 )
@@ -26902,7 +26902,7 @@ unsigned int hkcdPlaneWeldUtilImpl::vectorLess(uint32_t *a1, uint32_t *a2)
   v4 = 4 * ((int32_t)a1[2] < v2);
   if ( (int32_t)a1[3] < (int32_t)a2[3] )
     v4 = v3;
-  return (0xFAF8FAF0 >> ((4 * (v4 | (*a1 < *a2) | (2 * (a1[1] < a2[1])))) & 0x1C | (*a1 == *a2) | (2 * (a1[1] == a2[1]))))
+  return (0xFAF8FAF0 >> ((((4 * (v4 | (*a1 < *a2) | (2 * (a1[1] < a2[1])))) & 0x1C | (*a1 == *a2) | (2 * (a1[1] == a2[1])))) & 31))
        & 1;
 }
 
@@ -28270,7 +28270,7 @@ LABEL_110:
         if ( v131 > v26 )
           v27 = 4 * (v103 < v128) + 8;
         v92 = v112 == v133;
-        if ( ((0xFAF8FAF0 >> ((4 * (v27 | v25)) & 0x1C | (v112 == v133) | (2 * (v141 == v137)))) & 1) == 0 )
+        if ( ((0xFAF8FAF0 >> ((((4 * (v27 | v25)) & 0x1C | (v112 == v133) | (2 * (v141 == v137)))) & 31)) & 1) == 0 )
         {
           v113 = (v112 > v133) | (2 * (v141 > v137));
           v28 = 4 * (v103 > v128);
@@ -29662,8 +29662,8 @@ int64_t hkcdPlanarGeometryPrimitives::Plane::simplify(hkcdPlanarGeometryPrimitiv
       if ( (int)v72 > (int)v69 )
         LOBYTE(v72) = v69;
       v98 = v72;
-      v135 = v91 >> v69;
-      v74 = v89 >> v72;
+      v135 = v91 >> ((v69) & 31);
+      v74 = v89 >> ((v72) & 31);
       while ( 1 )
       {
         v75 = (v74 & -(int)v74) - 1 - (((((unsigned int)v74 & -(int)v74) - 1) >> 1) & 0x55555555);
@@ -29680,7 +29680,7 @@ int64_t hkcdPlanarGeometryPrimitives::Plane::simplify(hkcdPlanarGeometryPrimitiv
             + 32;
         if ( v78 > 0x1F )
           LOBYTE(v78) = v79;
-        v80 = v74 >> v78;
+        v80 = v74 >> ((v78) & 63);
         v102 = v135 - v80;
         v112 = v80 - v135;
         v81 = v80;
@@ -29694,11 +29694,11 @@ int64_t hkcdPlanarGeometryPrimitives::Plane::simplify(hkcdPlanarGeometryPrimitiv
           if ( v112 == 0 )
           {
 LABEL_110:
-            v82 = v81 << v98 >> 32;
-            v83 = (uint32_t)v81 << v98;
+            v82 = v81 << ((v98) & 63) >> 32;
+            v83 = (uint32_t)v81 << ((v98) & 63);
             if ( (v98 & 0x20) != 0 )
             {
-              v82 = (uint32_t)v81 << v98;
+              v82 = (uint32_t)v81 << ((v98) & 63);
               v83 = 0;
             }
             v126 = __PAIR64__(v82, v83);
@@ -29759,8 +29759,8 @@ LABEL_58:
   if ( (int)v51 > (int)v48 )
     LOBYTE(v51) = v48;
   v101 = v51;
-  v134 = v126 >> v48;
-  v53 = v90 >> v51;
+  v134 = v126 >> ((v48) & 31);
+  v53 = v90 >> ((v51) & 31);
   while ( 1 )
   {
     v54 = (v53 & -(int)v53) - 1 - (((((unsigned int)v53 & -(int)v53) - 1) >> 1) & 0x55555555);
@@ -29773,7 +29773,7 @@ LABEL_58:
         + 32;
     if ( v57 > 0x1F )
       LOBYTE(v57) = v58;
-    v59 = v53 >> v57;
+    v59 = v53 >> ((v57) & 63);
     v107 = v134 - v59;
     v111 = v59 - v134;
     v60 = v59;
@@ -29794,11 +29794,11 @@ LABEL_74:
   if ( v111 != 0 )
     goto LABEL_74;
 LABEL_83:
-  v61 = v60 << v101 >> 32;
-  v62 = (uint32_t)v60 << v101;
+  v61 = v60 << ((v101) & 63) >> 32;
+  v62 = (uint32_t)v60 << ((v101) & 63);
   if ( (v101 & 0x20) != 0 )
   {
-    v61 = (uint32_t)v60 << v101;
+    v61 = (uint32_t)v60 << ((v101) & 63);
     v62 = 0;
   }
   v126 = __PAIR64__(v61, v62);
@@ -30799,15 +30799,15 @@ hkcdPlanarGeometryPrimitives::Plane::Self * hkcdPlanarGeometryPrimitives::Plane:
   v23 = v17 - 54;
   if ( v23 > v15 - 15 )
     v23 = v22;
-  v24 = (uint64_t)(v52 << v23) >> 32;
-  v25 = (uint32_t)v52 << v23;
+  v24 = (uint64_t)(v52 << ((v23) & 31)) >> 32;
+  v25 = (uint32_t)v52 << ((v23) & 31);
   if ( (v23 & 0x20) != 0 )
   {
-    v24 = (uint32_t)v52 << v23;
+    v24 = (uint32_t)v52 << ((v23) & 31);
     v25 = 0;
   }
-  v46 = v45 << v23;
-  v50 = v49 << v23;
+  v46 = v45 << ((v23) & 31);
+  v50 = v49 << ((v23) & 31);
   hkSimdInt_128_cf2f01::setShiftLeft((hkSimdInt<128> *)&v58, (const hkSimdInt<128> *)&v58, v23);
   v26 = g4_m128_from<__m128d>(COERCE_UNSIGNED_INT64((double)(int64_t)(16 * __PAIR64__(v24, v25))));
   v27 = g4_m128_from<__m128d>(COERCE_UNSIGNED_INT64((double)(16 * v46)));
@@ -31331,7 +31331,7 @@ int hkcdPlanarGeometryPlanesCollection::applyTransform(__m128i a1, hkcdPlanarGeo
   uint64_t v253; // 0:esi.4,4:edi.4
   uint64_t v254; // 0:esi.4,4:edi.4
 
-  *(float *)g4_m128_ptr<int32_t>(a1) = (float)(1 << a4) / 1.1f;
+  *(float *)g4_m128_ptr<int32_t>(a1) = (float)(1 << ((a4) & 31)) / 1.1f;
 g4_m128_raw(v7) = *((unsigned int *)a3 + 1);
   *(float *)g4_m128_ptr<int32_t>(v7) = (float)(*(float *)g4_m128_ptr<int32_t>(v7) * *(float *)g4_m128_ptr<int32_t>(a1)) + 0.5;
 g4_m128_raw(v8) = *((unsigned int *)a3 + 2);
@@ -31352,9 +31352,9 @@ g4_m128_raw(v9) = *((unsigned int *)a3 + 3);
     v13 = _mm_cvtsi128_si32(a1) & 0x7FFFFF | 0x800000;
     v14 = (_mm_cvtsi128_si32(a1) >> 31) | 1;
     if ( v12 > 23 )
-      v15 = v13 << (v11 + 106);
+      v15 = v13 << (((v11 + 106)) & 31);
     else
-      v15 = v13 >> (23 - v12);
+      v15 = v13 >> (((23 - v12)) & 31);
     v244 = v10 & 0x80000000 | (v14 * v15) & 0x7FFFFFFF;
     v224 = v244 * v244;
   }
@@ -31372,9 +31372,9 @@ g4_m128_raw(v9) = *((unsigned int *)a3 + 3);
     v19 = _mm_cvtsi128_si32(v7) & 0x7FFFFF | 0x800000;
     v20 = (_mm_cvtsi128_si32(v7) >> 31) | 1;
     if ( v18 <= 23 )
-      v21 = v19 >> (23 - v18);
+      v21 = v19 >> (((23 - v18)) & 31);
     else
-      v21 = v19 << (v17 + 106);
+      v21 = v19 << (((v17 + 106)) & 31);
     v238 = v16 & 0x80000000 | (v20 * v21) & 0x7FFFFFFF;
     v228 = v238 * v238;
     v203 = v238 * v244;
@@ -31394,9 +31394,9 @@ g4_m128_raw(v9) = *((unsigned int *)a3 + 3);
     v25 = _mm_cvtsi128_si32(v8) & 0x7FFFFF | 0x800000;
     v26 = (_mm_cvtsi128_si32(v8) >> 31) | 1;
     if ( v24 <= 23 )
-      v27 = v25 >> (23 - v24);
+      v27 = v25 >> (((23 - v24)) & 31);
     else
-      v27 = v25 << (v23 + 106);
+      v27 = v25 << (((v23 + 106)) & 31);
     v28 = v22 & 0x80000000 | (v27 * v26) & 0x7FFFFFFF;
     v189 = v28 * v28;
     v211 = v28 * v244;
@@ -31417,9 +31417,9 @@ g4_m128_raw(v9) = *((unsigned int *)a3 + 3);
     v31 = _mm_cvtsi128_si32(v9) & 0x7FFFFF | 0x800000;
     v32 = (_mm_cvtsi128_si32(v9) >> 31) | 1;
     if ( v196 <= 23 )
-      v33 = v31 >> (23 - v196);
+      v33 = v31 >> (((23 - v196)) & 31);
     else
-      v33 = v31 << (v30 + 106);
+      v33 = v31 << (((v30 + 106)) & 31);
     v34 = v29 & 0x80000000 | (v33 * v32) & 0x7FFFFFFF;
     v35 = v34 * v238;
     v36 = v34 * v34;
@@ -31457,9 +31457,9 @@ g4_m128_raw(v45) = *((unsigned int *)a3 + 6);
     v47 = _mm_cvtsi128_si32(v41) & 0x7FFFFF | 0x800000;
     v48 = (_mm_cvtsi128_si32(v41) >> 31) | 1;
     if ( v46 <= 23 )
-      v49 = v47 >> (23 - v46);
+      v49 = v47 >> (((23 - v46)) & 31);
     else
-      v49 = v47 << (v44 + 106);
+      v49 = v47 << (((v44 + 106)) & 31);
     v212 = v43 & 0x80000000 | (v48 * v49) & 0x7FFFFFFF;
   }
   v50 = _mm_cvtsi128_si32(v42);
@@ -31474,9 +31474,9 @@ g4_m128_raw(v45) = *((unsigned int *)a3 + 6);
     v53 = _mm_cvtsi128_si32(v42) & 0x7FFFFF | 0x800000;
     v54 = (_mm_cvtsi128_si32(v42) >> 31) | 1;
     if ( v52 <= 23 )
-      v55 = v53 >> (23 - v52);
+      v55 = v53 >> (((23 - v52)) & 31);
     else
-      v55 = v53 << (v51 + 106);
+      v55 = v53 << (((v51 + 106)) & 31);
     v190 = v50 & 0x80000000 | (v54 * v55) & 0x7FFFFFFF;
   }
   v56 = _mm_cvtsi128_si32(v45);
@@ -31491,9 +31491,9 @@ g4_m128_raw(v45) = *((unsigned int *)a3 + 6);
     v59 = _mm_cvtsi128_si32(v45) & 0x7FFFFF | 0x800000;
     v60 = (_mm_cvtsi128_si32(v45) >> 31) | 1;
     if ( v58 <= 23 )
-      v61 = v59 >> (23 - v58);
+      v61 = v59 >> (((23 - v58)) & 31);
     else
-      v61 = v59 << (v57 + 106);
+      v61 = v59 << (((v57 + 106)) & 31);
     v185 = v56 & 0x80000000 | (v60 * v61) & 0x7FFFFFFF;
   }
 g4_m128_raw(v62) = 0u;
@@ -31514,9 +31514,9 @@ g4_m128_raw(v64) = 0u;
     v68 = _mm_cvtsi128_si32(v62) & 0x7FFFFF | 0x800000;
     v69 = (_mm_cvtsi128_si32(v62) >> 31) | 1;
     if ( v67 <= 23 )
-      v70 = v68 >> (23 - v67);
+      v70 = v68 >> (((23 - v67)) & 31);
     else
-      v70 = v68 << (v66 + 106);
+      v70 = v68 << (((v66 + 106)) & 31);
     v217 = v65 & 0x80000000 | (v69 * v70) & 0x7FFFFFFF;
   }
   v71 = _mm_cvtsi128_si32(v63);
@@ -31531,9 +31531,9 @@ g4_m128_raw(v64) = 0u;
     v74 = _mm_cvtsi128_si32(v63) & 0x7FFFFF | 0x800000;
     v75 = (_mm_cvtsi128_si32(v63) >> 31) | 1;
     if ( v73 <= 23 )
-      v76 = v74 >> (23 - v73);
+      v76 = v74 >> (((23 - v73)) & 31);
     else
-      v76 = v74 << (v72 + 106);
+      v76 = v74 << (((v72 + 106)) & 31);
     v246 = v71 & 0x80000000 | (v75 * v76) & 0x7FFFFFFF;
   }
   v77 = _mm_cvtsi128_si32(v64);
@@ -31548,9 +31548,9 @@ g4_m128_raw(v64) = 0u;
     v80 = _mm_cvtsi128_si32(v64) & 0x7FFFFF | 0x800000;
     v81 = (_mm_cvtsi128_si32(v64) >> 31) | 1;
     if ( v79 <= 23 )
-      v82 = v80 >> (23 - v79);
+      v82 = v80 >> (((23 - v79)) & 31);
     else
-      v82 = v80 << (v78 + 106);
+      v82 = v80 << (((v78 + 106)) & 31);
     v83 = v77 & 0x80000000 | (v81 * v82) & 0x7FFFFFFF;
   }
   v84 = 6;
@@ -32404,7 +32404,7 @@ int hkcdPlanarGeometryPlanesCollection::removePlanes(hkcdPlanarGeometryPlanesCol
     while ( 1 )
     {
       v22 = v9;
-      if ( ((*(uint32_t *)(*(uint32_t *)v27 + 4 * (v8 >> 5)) >> v8) & 1) != 0 )
+      if ( ((*(uint32_t *)(*(uint32_t *)v27 + 4 * (v8 >> 5)) >> ((v8) & 31)) & 1) != 0 )
       {
         if ( ++v8 >= v10 )
           goto LABEL_18;
@@ -33991,8 +33991,8 @@ unsigned int hkcdPlanarGeometry::collectUsedPlaneIds(hkcdPlanarGeometry::Self *s
     }
     v7 = *(uint32_t *)(v5 + 12);
     v8 = v5 + 12;
-    *(uint32_t *)(*(uint32_t *)a2 + ((v7 >> 3) & 0x1FFFFFC)) |= 1 << v7;
-    for ( j = 0; j != v6; *(uint32_t *)(*(uint32_t *)a2 + ((v10 >> 3) & 0x1FFFFFC)) |= 1 << v10 )
+    *(uint32_t *)(*(uint32_t *)a2 + ((v7 >> 3) & 0x1FFFFFC)) |= 1 << ((v7) & 31);
+    for ( j = 0; j != v6; *(uint32_t *)(*(uint32_t *)a2 + ((v10 >> 3) & 0x1FFFFFC)) |= 1 << ((v10) & 31) )
       v10 = *(uint32_t *)(v8 + 8 * j++ + 4);
     v2 = *((hkcdPlanarGeometryPrimitives::Collection<28> **)self + 4);
     result = hkcdPlanarGeometryPrimitives::Collection_28_8c884a::getNextAllocatedAddress(v2, i);
@@ -34020,7 +34020,7 @@ unsigned int hkcdPlanarGeometry::collectUsedMaterialIds(hkcdPlanarGeometry::Self
     v5 = *(uint32_t *)(*((uint32_t *)v3 + 2) + 4 * result);
     if ( (v5 & 0x1FFFFFFFu) <= 0xFFFFFFE )
     {
-      *(uint32_t *)(*(uint32_t *)a2 + 4 * ((v5 & 0x1FFFFFFF) >> 5)) |= 1 << v5;
+      *(uint32_t *)(*(uint32_t *)a2 + 4 * ((v5 & 0x1FFFFFFF) >> 5)) |= 1 << ((v5) & 31);
       v3 = *((hkcdPlanarGeometryPrimitives::Collection<28> **)self + 4);
       v2 = v3;
     }
@@ -34369,15 +34369,15 @@ unsigned int hkcdPlanarGeometryPrimitives::Collection_28_8c884a::create(hkcdPlan
   v20 = 5;
   if ( v23 - 3 <= 4 )
     v20 = v23 - 3;
-  v25 = (v16[6] & (unsigned int)~(1 << (v23 - 1))) >> (v23 - 1 - v20);
+  v25 = (v16[6] & (unsigned int)~(1 << (((v23 - 1)) & 31))) >> (((v23 - 1 - v20)) & 31);
   v21 = &v2[32 * result + v25];
   v22 = v21[32];
   v16[5] = v21[32];
   v16[4] &= 0xE0000000;
   v16[v22] = v16[v22] & 0xE0000000 | 4;
   v21[32] = 4;
-  v2[5] |= 1 << result;
-  v2[result + 6] |= 1 << v25;
+  v2[5] |= 1 << ((result) & 31);
+  v2[result + 6] |= 1 << ((v25) & 31);
   return result;
 }
 
@@ -35324,11 +35324,11 @@ int hkcdPlanarGeometryPrimitives::Collection_28_8c884a::remove(hkcdPlanarGeometr
     {
       LOWORD(v6) = 1;
       v9 = (char *)self + 4 * a3;
-      result = ~(1 << a4);
+      result = ~(1 << ((a4) & 31));
       v10 = (result & *((uint32_t *)v9 + 6)) == 0;
       *((uint32_t *)v9 + 6) &= result;
       if ( v10 )
-        *((uint32_t *)self + 5) &= ~(v6 << a3);
+        *((uint32_t *)self + 5) &= ~(v6 << ((a3) & 31));
     }
   }
   return result;
@@ -35654,7 +35654,7 @@ unsigned int hkcdPlanarGeometryPrimitives::Collection_28_8c884a::expandStorage(h
       v35 = v32;
     v36 = v33 - v35;
     v18 = v40;
-    hkcdPlanarGeometryPrimitives::Collection_28_8c884a::remove(v40, v52, v32, v34 >> v36);
+    hkcdPlanarGeometryPrimitives::Collection_28_8c884a::remove(v40, v52, v32, v34 >> ((v36) & 31));
     v37 = *((uint32_t *)v40 + 2);
     *(uint32_t *)(v37 + v13) = 0;
     *(uint32_t *)(v37 + v50) = 0;
@@ -35713,15 +35713,15 @@ unsigned int hkcdPlanarGeometryPrimitives::Collection_28_8c884a::expandStorage(h
   v27 = 5;
   if ( result <= 4 )
     v27 = result;
-  v51 = (v21[2] & (unsigned int)~(1 << v26)) >> (v26 - v27);
+  v51 = (v21[2] & (unsigned int)~(1 << ((v26) & 31))) >> (((v26 - v27)) & 31);
   v44 = (char *)v18 + 128 * result + 4 * v51;
   v28 = *((uint32_t *)v44 + 32);
   v21[1] = v28;
   *v21 &= 0xE0000000;
   *(uint32_t *)(v46 + 4 * v28) = v52 & 0x1FFFFFFF | *(uint32_t *)(v46 + 4 * v28) & 0xE0000000;
   *((uint32_t *)v44 + 32) = v52;
-  *((uint32_t *)v18 + 5) |= 1 << result;
-  *((uint32_t *)v18 + result + 6) |= 1 << v51;
+  *((uint32_t *)v18 + 5) |= 1 << ((result) & 31);
+  *((uint32_t *)v18 + result + 6) |= 1 << ((v51) & 31);
   return result;
 }
 
@@ -35772,11 +35772,11 @@ unsigned int hkcdPlanarGeometryPrimitives::Collection_28_8c884a::insert(hkcdPlan
        & 0xF0F0F0F)) >> 24;
   v6 = v5 - 3;
   v7 = v5 - 1;
-  v8 = v3 & ~(1 << v7);
+  v8 = v3 & ~(1 << ((v7) & 31));
   v9 = 5;
   if ( v6 <= 4 )
     v9 = v6;
-  result = v8 >> (v7 - v9);
+  result = v8 >> (((v7 - v9)) & 31);
   v13 = (char *)self + 128 * v6 + 4 * result;
   v11 = *((uint32_t *)v13 + 32);
   v12 = *((uint32_t *)self + 2);
@@ -35784,8 +35784,8 @@ unsigned int hkcdPlanarGeometryPrimitives::Collection_28_8c884a::insert(hkcdPlan
   *v2 &= 0xE0000000;
   *(uint32_t *)(v12 + 4 * v11) = a2 & 0x1FFFFFFF | *(uint32_t *)(v12 + 4 * v11) & 0xE0000000;
   *((uint32_t *)v13 + 32) = a2;
-  *((uint32_t *)self + 5) |= 1 << v6;
-  *((uint32_t *)self + v6 + 6) |= 1 << result;
+  *((uint32_t *)self + 5) |= 1 << ((v6) & 31);
+  *((uint32_t *)self + v6 + 6) |= 1 << ((result) & 31);
   return result;
 }
 
@@ -40187,15 +40187,15 @@ int * hkcdPlanarGeometryPredicates::approximateEdgeDirection(int a1, int a2, int
   if ( v10 != 0 )
     LOBYTE(v10) = 4;
   v11 = 2 * (v10 & 7 | (((SHIDWORD(v101) >> 31) & 0xF) != 0) | (((SHIDWORD(v103) >> 31) & 0xF) != 0 ? 2 : 0));
-  v64 = (6442 >> v11) & 3;
-  v59 = (1 << ((6442 >> v11) & 3)) & 3;
+  v64 = (6442 >> ((v11) & 31)) & 3;
+  v59 = (1 << ((6442 >> ((v11) & 31)) & 3)) & 3;
   v12 = &v95[4 * v59 - 2];
   HIDWORD(v13) = v12[3];
   v69 = v12[1];
   *(uint64_t *)&v77 = *(uint64_t *)v12;
   LODWORD(v13) = v12[2];
   *((uint64_t *)&v77 + 1) = v13;
-  v57 = (1 << ((1 << ((6442 >> v11) & 3)) & 3)) & 3;
+  v57 = (1 << ((1 << ((6442 >> ((v11) & 31)) & 3)) & 3)) & 3;
   v14 = (g4_int128_t *)&v95[4 * v57 - 2];
   v78 = *v14;
   v15 = v95[4 * v64 - 2];
@@ -40545,9 +40545,9 @@ uint32_t * hkcdPlanarGeometryPredicates::approximateEdgeDirectionFast(__m128i a1
     v22 = _mm_cvtsi128_si32(a1) & 0x7FFFFF | 0x800000;
     v23 = (_mm_cvtsi128_si32(a1) >> 31) | 1;
     if ( v21 > 23 )
-      v24 = v22 << (v20 + 106);
+      v24 = v22 << (((v20 + 106)) & 31);
     else
-      v24 = v22 >> (23 - v21);
+      v24 = v22 >> (((23 - v21)) & 31);
     v25 = v19 & 0x80000000 | (v24 * v23) & 0x7FFFFFFF;
     v49 = (v25 >> 2) + ((v25 & 2) != 0);
   }
@@ -40566,9 +40566,9 @@ uint32_t * hkcdPlanarGeometryPredicates::approximateEdgeDirectionFast(__m128i a1
     v29 = _mm_cvtsi128_si32(a1) & 0x7FFFFF | 0x800000;
     v30 = (_mm_cvtsi128_si32(a1) >> 31) | 1;
     if ( v27 <= 23 )
-      v31 = v29 >> (23 - v27);
+      v31 = v29 >> (((23 - v27)) & 31);
     else
-      v31 = v29 << (v26 + 106);
+      v31 = v29 << (((v26 + 106)) & 31);
     v32 = v28 & 0x80000000 | (v31 * v30) & 0x7FFFFFFF;
     v48 = (v32 >> 2) + ((v32 & 2) != 0);
   }
@@ -40587,9 +40587,9 @@ uint32_t * hkcdPlanarGeometryPredicates::approximateEdgeDirectionFast(__m128i a1
     v36 = _mm_cvtsi128_si32(a1) & 0x7FFFFF | 0x800000;
     v37 = (_mm_cvtsi128_si32(a1) >> 31) | 1;
     if ( v34 <= 23 )
-      v38 = v36 >> (23 - v34);
+      v38 = v36 >> (((23 - v34)) & 31);
     else
-      v38 = v36 << (v33 + 106);
+      v38 = v36 << (((v33 + 106)) & 31);
     v39 = v35 & 0x80000000 | (v38 * v37) & 0x7FFFFFFF;
     v40 = ((v39 & 2) != 0) + (v39 >> 2);
   }
@@ -40607,9 +40607,9 @@ uint32_t * hkcdPlanarGeometryPredicates::approximateEdgeDirectionFast(__m128i a1
     v43 = _mm_cvtsi128_si32(a1) & 0x7FFFFF | 0x800000;
     v44 = (_mm_cvtsi128_si32(a1) >> 31) | 1;
     if ( v50 <= 23 )
-      v45 = v43 >> (23 - v50);
+      v45 = v43 >> (((23 - v50)) & 31);
     else
-      v45 = v43 << (v41 + 106);
+      v45 = v43 << (((v41 + 106)) & 31);
     v46 = ((v42 & 0x80000000 | (v45 * v44) & 0x7FFFFFFF) >> 2) + (((v45 * v44) & 2) != 0);
   }
   *a4 = v49;
@@ -42420,7 +42420,7 @@ int hkcdPlanarGeometryPredicates::computeExactTriangleWinding(hkcdPlanarGeometry
          (const hkSimdInt<256> *)v32,
          (const hkSimdInt<256> *)v33);
   v23 = (8 * !(v8 & 1)) | (2 * !(((uint8_t)v22 * (uint8_t)v9) & 1)) | ((v22 * v9) >> 1) & 1 | (2 * v8) & 4;
-  v20 = (1381150211 >> (2 * v23)) & 3;
+  v20 = (1381150211 >> (((2 * v23)) & 31)) & 3;
   v10 = -(int64_t)((int64_t)((*(uint64_t *)a4 & 0x8000000000000000LL) >> 13));
   v11 = *((uint32_t *)a4 + 1) >> 14;
   v39 = (*(uint64_t *)a4 >> 14) | v10;
@@ -42854,7 +42854,7 @@ int hkcdPlanarGeometryPredicates::estimateTriangleWinding(hkcdPlanarGeometryPred
           | (2 * !(((uint8_t)v32 * (uint8_t)v29) & 1))
           | ((v32 * v29) >> 1) & 1
           | (2 * (uint8_t)v31 * (uint8_t)v30) & 4;
-      v26 = (1381150211 >> (2 * v24)) & 3;
+      v26 = (1381150211 >> (((2 * v24)) & 31)) & 3;
       sub_15DE940((int)(uintptr_t)(a4), &v75);
       v22 = (unsigned int)*(&v76 + 2 * a7) >> 31;
       if ( v26 == 3 )
@@ -44142,7 +44142,7 @@ int hkcdDynamicSimdTree::refitBranch(hkcdDynamicSimdTree::Self *self, int a2)
     v11 = fminf(fminf(v8[8], v8[9]), fminf(v8[10], v8[11]));
     v74 = v6[23];
     v12 = fmaxf(fmaxf(v8[12], v8[13]), fmaxf(v8[14], v8[15]));
-    v13 = 1 << v3;
+    v13 = 1 << ((v3) & 31);
     v14 = fminf(fminf(v8[16], v8[17]), fminf(v8[18], v8[19]));
     v15 = v13 & 1;
     v55 = v9;
@@ -45125,7 +45125,7 @@ __m128i * hkcdSimdTreeUtils::Build::createChildren(int a1, int *a2, int a3, int 
 
   v32 = g4_to_m128i(0);
   v28 = *(uint32_t *)(a1 + 12);
-  v27 = 1 << v28;
+  v27 = 1 << ((v28) & 31);
   v25 = *(uint32_t *)(a1 + 24);
   if ( a3 > 0 )
   {
@@ -45133,10 +45133,10 @@ __m128i * hkcdSimdTreeUtils::Build::createChildren(int a1, int *a2, int a3, int 
     while ( 1 )
     {
       v12 = a2[1];
-      if ( (v12 + v27 - 1) >> v28 <= 1 )
+      if ( (v12 + v27 - 1) >> ((v28) & 31) <= 1 )
       {
         if ( v28 != 0 )
-          v13 = (*a2 << v28) | (v12 - 1);
+          v13 = (*a2 << ((v28) & 31)) | (v12 - 1);
         else
           v13 = *(uint32_t *)(v25 + 16 * *a2 + 12) & 0xC0FFFFFF;
 g4_m128_lane<int32_t>(*(v31), 0) = 2 * v13 + 1;
@@ -45145,7 +45145,7 @@ g4_m128_lane<int32_t>(*(v31), 0) = 2 * v13 + 1;
       v26 = (uint32_t *)*a6;
       v29 = -1227133513 * (((int32_t)(*a6 - a4)) >> 4);
 g4_m128_lane<int32_t>(*(v31), 0) = 1840700270 * ((*a6 - a4) >> 4);
-      if ( (v12 + v27 - 1) >> v28 <= 4 && v28 == 0 )
+      if ( (v12 + v27 - 1) >> ((v28) & 31) <= 4 && v28 == 0 )
         break;
       v9 = (*a8)++;
       v10 = (uint32_t *)(a7 + 12 * v9);
@@ -45341,8 +45341,8 @@ __m128i * hkcdSimdTreeUtils::Build::buildHierarchy(int a1, int *a2, int a3, uint
 
   v48 = 1;
   v4 = *(uint32_t *)(a1 + 12);
-  v5 = 1 << v4;
-  if ( 1 << v4 <= 3 )
+  v5 = 1 << ((v4) & 31);
+  if ( 1 << ((v4) & 31) <= 3 )
     v5 = 4;
   v6 = a2[1] <= 4;
   v36 = v5;
@@ -45360,7 +45360,7 @@ __m128i * hkcdSimdTreeUtils::Build::buildHierarchy(int a1, int *a2, int a3, uint
     v9 = &v64[3 * v41 - 3];
     v49 = *v9;
     v50 = v9[1];
-    v6 = v50 >> v4 < (int32_t)*(uint32_t *)(v8 + 16);
+    v6 = v50 >> ((v4) & 31) < (int32_t)*(uint32_t *)(v8 + 16);
     v51 = v9[2];
     if ( v6 )
     {
@@ -45440,7 +45440,7 @@ LABEL_16:
     do
     {
       v21 = v16[1];
-      v22 = (v21 + (1 << v44) - 1) >> v44;
+      v22 = (v21 + (1 << ((v44) & 31)) - 1) >> ((v44) & 31);
       if ( v22 > 1 )
       {
         v43 = (uint32_t *)*a4;
@@ -45504,7 +45504,7 @@ LABEL_33:
         goto LABEL_33;
       }
       if ( v44 != 0 )
-        v23 = (*v16 << v44) | (v21 - 1);
+        v23 = (*v16 << ((v44) & 31)) | (v21 - 1);
       else
         v23 = *(uint32_t *)(v39 + 16 * *v16 + 12) & 0xC0FFFFFF;
 g4_m128_lane<int32_t>(v52, v47) = 2 * v23 + 1;
@@ -47050,7 +47050,7 @@ int hkcdSimdTreeUtils::Build::RefitT_hkcdSimdTreeUtils_Build_5e66ec::refitBranch
   {
 g4_m128_lane<int32_t>(v45, 0) = *((uint32_t *)self + 1);
     *(uint64_t *)((char *)g4_m128_ptr<uint64_t>(v45) + 4) = a2;
-g4_m128_lane<int32_t>(v45, 3) = (1 << SBYTE4(a2)) - 1;
+g4_m128_lane<int32_t>(v45, 3) = (1 << ((SBYTE4(a2)) & 31)) - 1;
     if ( a5 != 0 )
     {
       for ( i = (char *)a3 + 112 * a4 + 112 * a5 - 112; ; i = v25 )
@@ -47459,7 +47459,7 @@ g4_m128_lane<uint64_t>(v28, 1) = 0x7F7FFFEE7F7FFFEELL;
   }
 g4_m128_lane<int32_t>(v38, 0) = *((uint32_t *)self + 1);
   *(uint64_t *)((char *)g4_m128_ptr<uint64_t>(v38) + 4) = a2;
-g4_m128_lane<int32_t>(v38, 3) = (1 << SBYTE4(a2)) - 1;
+g4_m128_lane<int32_t>(v38, 3) = (1 << ((SBYTE4(a2)) & 31)) - 1;
   return hkcdSimdTreeUtils::Build::IRefit::refitNode_hkcdSimdTreeUtils_Build_19571c(
            &v38,
            (int)(uintptr_t)(a3),
@@ -47592,7 +47592,7 @@ int hkcdSimdTreeUtils::Build::RefitT_hkcdSimdTreeUtils_Build_1bd04f::refitBranch
   {
 g4_m128_lane<int32_t>(v61, 0) = *((uint32_t *)self + 1);
     *(uint64_t *)((char *)g4_m128_ptr<uint64_t>(v61) + 4) = a2;
-g4_m128_lane<int32_t>(v61, 3) = (1 << SBYTE4(a2)) - 1;
+g4_m128_lane<int32_t>(v61, 3) = (1 << ((SBYTE4(a2)) & 31)) - 1;
     if ( a5 != 0 )
     {
       for ( i = (__m128 *)((char *)a3 + 112 * a4 + 112 * a5 - 112); ; i = v39 )
@@ -48110,7 +48110,7 @@ g4_m128_lane<uint64_t>(v43, 1) = 0x7F7FFFEE7F7FFFEELL;
   }
 g4_m128_lane<int32_t>(v53, 0) = *((uint32_t *)self + 1);
   *(uint64_t *)((char *)g4_m128_ptr<uint64_t>(v53) + 4) = a2;
-g4_m128_lane<int32_t>(v53, 3) = (1 << SBYTE4(a2)) - 1;
+g4_m128_lane<int32_t>(v53, 3) = (1 << ((SBYTE4(a2)) & 31)) - 1;
   return hkcdSimdTreeUtils::Build::IRefit::refitNode_hkcdSimdTreeUtils_Build_80437c(
            (int *)&v53,
            (int)(uintptr_t)(a3),
@@ -48238,7 +48238,7 @@ int hkcdSimdTreeUtils::Build::RefitT_hkcdSimdTreeUtils_Build_60fb8a::refitBranch
   {
 g4_m128_lane<int32_t>(v53, 0) = *((uint32_t *)self + 1);
     *(uint64_t *)((char *)g4_m128_ptr<uint64_t>(v53) + 4) = a2;
-g4_m128_lane<int32_t>(v53, 3) = (1 << SBYTE4(a2)) - 1;
+g4_m128_lane<int32_t>(v53, 3) = (1 << ((SBYTE4(a2)) & 31)) - 1;
     if ( a5 != 0 )
     {
       for ( i = (__m128 *)((char *)a3 + 112 * a4 + 112 * a5 - 112); ; i = v31 )
@@ -48698,7 +48698,7 @@ g4_m128_lane<uint64_t>(v32, 1) = 0x7F7FFFEE7F7FFFEELL;
   }
 g4_m128_lane<int32_t>(v42, 0) = *((uint32_t *)self + 1);
   *(uint64_t *)((char *)g4_m128_ptr<uint64_t>(v42) + 4) = a2;
-g4_m128_lane<int32_t>(v42, 3) = (1 << SBYTE4(a2)) - 1;
+g4_m128_lane<int32_t>(v42, 3) = (1 << ((SBYTE4(a2)) & 31)) - 1;
   return hkcdSimdTreeUtils::Build::IRefit::refitNode_hkcdSimdTreeUtils_Build_f16f63(
            (int *)&v42,
            (int)(uintptr_t)(a3),
@@ -48762,7 +48762,7 @@ int hkcdSimdTreeUtils::Build::IRefit::GetClusterAabb<hkcdSimdTreeUtils::Build::G
   int v44;
 
   v41 = a2 & *((uint32_t *)a1 + 30);
-  v3 = a2 >> *((uint32_t *)a1 + 29);
+  v3 = a2 >> ((*((uint32_t *)a1 + 29)) & 31);
   hkIntSpaceUtil::restoreAabb(
     a1,
     (const hkAabb16::Self *)(*((uint32_t *)a1 + 24)
@@ -48964,7 +48964,7 @@ void hkcdSimdTreeUtils::Build::RefitT_hkcdSimdTreeUtils_Build_aa1cd6::refitBranc
     std::memcpy(v67, (char *)self + 16, sizeof(v67));
     v68 = a2;
     v69 = a3;
-    v70 = (1 << a3) - 1;
+    v70 = (1 << ((a3) & 31)) - 1;
     if ( a6 != 0 )
     {
       for ( i = (__m128 *)((char *)a4 + 112 * a5 + 112 * a6 - 112); ; i = v47 )
@@ -49525,7 +49525,7 @@ g4_m128_lane<uint64_t>(v64, 1) = 0x7F7FFFEE7F7FFFEELL;
   }
   std::memcpy(v74, (char *)self + 16, sizeof(v74));
   v75 = a2;
-  v77 = (1 << a3) - 1;
+  v77 = (1 << ((a3) & 31)) - 1;
   v76 = a3;
   hkcdSimdTreeUtils::Build::IRefit::refitNode_hkcdSimdTreeUtils_Build_c3760f(
     (hkcdSimdTreeUtils::Build::IRefit::Self *)v74,
@@ -57428,7 +57428,7 @@ g4_m128_lane<uint64_t>(v493, 1) = v395;
         {
           v141 = _mm_cvtsi128_si32(v134) & 0x7FFFFF | 0x800000;
           v142 = (_mm_cvtsi128_si32(v134) >> 31) | 1;
-          v143 = v140 <= 23 ? v141 >> (23 - v140) : v141 << (v139 + 106);
+          v143 = v140 <= 23 ? v141 >> (((23 - v140)) & 31) : v141 << (((v139 + 106)) & 31);
           v144 = v137 & 0x80000000 | (v142 * v143) & 0x7FFFFFFF;
         }
         v531 = *(float *)&v144;
@@ -57443,7 +57443,7 @@ g4_m128_lane<uint64_t>(v493, 1) = v395;
         {
           v148 = _mm_cvtsi128_si32(v136) & 0x7FFFFF | 0x800000;
           v149 = (_mm_cvtsi128_si32(v136) >> 31) | 1;
-          v150 = v147 <= 23 ? v148 >> (23 - v147) : v148 << (v146 + 106);
+          v150 = v147 <= 23 ? v148 >> (((23 - v147)) & 31) : v148 << (((v146 + 106)) & 31);
           v151 = v145 & 0x80000000 | (v149 * v150) & 0x7FFFFFFF;
         }
         v532 = *(float *)&v151;
@@ -57458,7 +57458,7 @@ g4_m128_lane<uint64_t>(v493, 1) = v395;
         {
           v155 = _mm_cvtsi128_si32(v135) & 0x7FFFFF | 0x800000;
           v156 = (_mm_cvtsi128_si32(v135) >> 31) | 1;
-          v157 = v154 <= 23 ? v155 >> (23 - v154) : v155 << (v153 + 106);
+          v157 = v154 <= 23 ? v155 >> (((23 - v154)) & 31) : v155 << (((v153 + 106)) & 31);
           v158 = v152 & 0x80000000 | (v156 * v157) & 0x7FFFFFFF;
         }
         v533 = *(float *)&v158;
@@ -57473,7 +57473,7 @@ g4_m128_lane<uint64_t>(v493, 1) = v395;
         {
           v162 = _mm_cvtsi128_si32(v138) & 0x7FFFFF | 0x800000;
           v163 = (_mm_cvtsi128_si32(v138) >> 31) | 1;
-          v164 = v161 <= 23 ? v162 >> (23 - v161) : v162 << (v160 + 106);
+          v164 = v161 <= 23 ? v162 >> (((23 - v161)) & 31) : v162 << (((v160 + 106)) & 31);
           v165 = v159 & 0x80000000 | (v164 * v163) & 0x7FFFFFFF;
         }
         v534 = *(float *)&v165;
@@ -58791,11 +58791,11 @@ int hkcdStaticMeshTreeBase::setKeyFilter(hkcdStaticMeshTreeBase::Self *self, hkA
     v12 = ~(uint8_t)v11;
   }
   v13 = 0;
-  v14 = *(uint32_t *)&v12 & (v17 >> v5) & 3;
+  v14 = *(uint32_t *)&v12 & (v17 >> ((v5) & 31)) & 3;
   if ( a4 )
     v13 = v11;
-  result = v17 & ~(3 << v5);
-  *v7 = result | ((v14 | v13) << v5);
+  result = v17 & ~(3 << ((v5) & 31));
+  *v7 = result | ((v14 | v13) << ((v5) & 31));
   return result;
 }
 
@@ -58858,7 +58858,7 @@ int hkcdStaticMeshTreeBase::setSectionFilter(hkcdStaticMeshTreeBase::Self *self,
       v6 = (2 * BYTE4(v5)) & 0x1F;
       ++HIDWORD(v5);
       v7 = (uint32_t *)(v4 + 4 * v5);
-      LODWORD(v5) = ((a4 ? 3 : 0) << v6) | *v7 & ~(3 << v6);
+      LODWORD(v5) = ((a4 ? 3 : 0) << ((v6) & 31)) | *v7 & ~(3 << ((v6) & 31));
       *v7 = v5;
     }
     while ( v9 != HIDWORD(v5) );
@@ -59047,15 +59047,15 @@ LABEL_27:
   {
     v8 = (v23 << 8) | (2 * v12);
   }
-  v13 = (int)*(uint8_t *)(v11 + 4) >> (2 * v10);
+  v13 = (int)*(uint8_t *)(v11 + 4) >> (((2 * v10)) & 31);
   if ( *(uint8_t *)(v22 + *(uint32_t *)(v25 + 8 * (v8 >> 8)) + 5 * ((uint8_t)v8 >> 1) + 3) == 0xFF )
   {
     v17 = v8 & 0x3FFFFFFF;
-    v16 = ((int)*(uint8_t *)(v11 + 4) >> (2 * v10)) & 3;
+    v16 = ((int)*(uint8_t *)(v11 + 4) >> (((2 * v10)) & 31)) & 3;
   }
   else
   {
-    v14 = (((int)*(uint8_t *)(v11 + 4) >> (2 * v10)) & 3) >> 1;
+    v14 = (((int)*(uint8_t *)(v11 + 4) >> (((2 * v10)) & 31)) & 3) >> 1;
     v15 = v14 | v8;
     v16 = (v13 & 1) + v14;
     v17 = v15 & 0x3FFFFFFF;
@@ -62262,9 +62262,9 @@ g4_m128_raw(v108) = *(unsigned int *)(v103 + 20);
             v111 = _mm_cvtsi128_si32(v104) & 0x7FFFFF | 0x800000;
             v112 = (_mm_cvtsi128_si32(v104) >> 31) | 1;
             if ( v110 <= 23 )
-              v113 = v111 >> (23 - v110);
+              v113 = v111 >> (((23 - v110)) & 31);
             else
-              v113 = v111 << (v109 + 106);
+              v113 = v111 << (((v109 + 106)) & 31);
             v114 = v107 & 0x80000000 | (v112 * v113) & 0x7FFFFFFF;
           }
           v357 = v114;
@@ -62280,9 +62280,9 @@ g4_m128_raw(v108) = *(unsigned int *)(v103 + 20);
             v118 = _mm_cvtsi128_si32(v108) & 0x7FFFFF | 0x800000;
             v119 = (_mm_cvtsi128_si32(v108) >> 31) | 1;
             if ( v117 <= 23 )
-              v120 = v118 >> (23 - v117);
+              v120 = v118 >> (((23 - v117)) & 31);
             else
-              v120 = v118 << (v116 + 106);
+              v120 = v118 << (((v116 + 106)) & 31);
             v121 = v115 & 0x80000000 | (v119 * v120) & 0x7FFFFFFF;
           }
           v358 = *(float *)&v121;
@@ -62298,9 +62298,9 @@ g4_m128_raw(v108) = *(unsigned int *)(v103 + 20);
             v125 = _mm_cvtsi128_si32(v105) & 0x7FFFFF | 0x800000;
             v126 = (_mm_cvtsi128_si32(v105) >> 31) | 1;
             if ( v124 <= 23 )
-              v127 = v125 >> (23 - v124);
+              v127 = v125 >> (((23 - v124)) & 31);
             else
-              v127 = v125 << (v123 + 106);
+              v127 = v125 << (((v123 + 106)) & 31);
             v128 = v122 & 0x80000000 | (v126 * v127) & 0x7FFFFFFF;
           }
           v359 = v128;
@@ -62316,9 +62316,9 @@ g4_m128_raw(v108) = *(unsigned int *)(v103 + 20);
             v132 = _mm_cvtsi128_si32(v106) & 0x7FFFFF | 0x800000;
             v133 = (_mm_cvtsi128_si32(v106) >> 31) | 1;
             if ( v131 <= 23 )
-              v134 = v132 >> (23 - v131);
+              v134 = v132 >> (((23 - v131)) & 31);
             else
-              v134 = v132 << (v130 + 106);
+              v134 = v132 << (((v130 + 106)) & 31);
             v135 = v129 & 0x80000000 | (v134 * v133) & 0x7FFFFFFF;
           }
           v360 = *(float *)&v135;

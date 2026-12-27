@@ -168,9 +168,9 @@ hkpGroupCollisionFilter::Self * hkpGroupCollisionFilter::enableCollisionGroups(h
   {
     do
     {
-      if ( ((unsigned int)a2 & (1 << v2)) != 0 )
+      if ( ((unsigned int)a2 & (1 << ((v2) & 31))) != 0 )
         *((uint32_t *)self + v2 + 13) |= HIDWORD(a2);
-      if ( (HIDWORD(a2) & (1 << v2)) != 0 )
+      if ( (HIDWORD(a2) & (1 << ((v2) & 31))) != 0 )
         *((uint32_t *)self + v2 + 13) |= a2;
       ++v2;
     }
@@ -198,9 +198,9 @@ hkpGroupCollisionFilter::Self * hkpGroupCollisionFilter::disableCollisionGroups(
   {
     do
     {
-      if ( ((unsigned int)a2 & (1 << v2)) != 0 )
+      if ( ((unsigned int)a2 & (1 << ((v2) & 31))) != 0 )
         *((uint32_t *)self + v2 + 13) &= ~HIDWORD(a2);
-      if ( (HIDWORD(a2) & (1 << v2)) != 0 )
+      if ( (HIDWORD(a2) & (1 << ((v2) & 31))) != 0 )
         *((uint32_t *)self + v2 + 13) &= ~(uint32_t)a2;
       ++v2;
     }

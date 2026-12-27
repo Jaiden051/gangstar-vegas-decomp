@@ -119,7 +119,7 @@ char gameswf::instance_info::read(gameswf::instance_info::Self *self, gameswf::S
       v23 = v22;
       ++v21;
       v22 += 20;
-      LOBYTE(v13) = gameswf::traits_info::read((gameswf::traits_info::Self *)(*((uint32_t *)self + 1) + v23), a2);
+      v13 = gameswf::traits_info::read((gameswf::traits_info::Self *)(*((uint32_t *)self + 1) + v23), a2);
     }
     while ( v21 < v14 );
   }

@@ -1474,7 +1474,7 @@ uint8_t * hkpPoweredChainData::enableMotor(hkpPoweredChainData::Self *self, hkpC
   uint8_t *result;
 
   result = (uint8_t *)((char *)a2 + 48 * *(uint32_t *)(*((uint32_t *)self + 3) + 36) + *(uint32_t *)(*((uint32_t *)self + 12) + 28));
-  *result &= ~(3 << (2 * a3));
+  *result &= ~(3 << (((2 * a3)) & 31));
   return result;
 }
 
@@ -1487,7 +1487,7 @@ uint8_t * hkpPoweredChainData::disableMotor(hkpPoweredChainData::Self *self, hkp
   uint8_t *result;
 
   result = (uint8_t *)((char *)a2 + 48 * *(uint32_t *)(*((uint32_t *)self + 3) + 36) + *(uint32_t *)(*((uint32_t *)self + 12) + 28));
-  *result = (2 << (2 * a3)) | *result & ~(3 << (2 * a3));
+  *result = (2 << (((2 * a3)) & 31)) | *result & ~(3 << (((2 * a3)) & 31));
   return result;
 }
 

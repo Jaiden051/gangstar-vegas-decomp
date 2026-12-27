@@ -9535,7 +9535,7 @@ LABEL_13:
     v11 = v9;
     v12 = &v2[v7];
     v15 = v2 + 1;
-    v13 = v10 >> v11;
+    v13 = v10 >> ((v11) & 31);
     do
     {
       v14 = *++v2 & 0x3F;
@@ -9937,7 +9937,7 @@ char * SSEncDec_ByteArray2Blob(uint8_t *a1, int a2)
     v6 = 0;
     while ( 1 )
     {
-      v9 = (int)a1[v6] >> (8 - v5);
+      v9 = (int)a1[v6] >> (((8 - v5)) & 31);
       if ( v5 <= 5 )
       {
         if ( a2 <= ++v6 )
@@ -9948,7 +9948,7 @@ char * SSEncDec_ByteArray2Blob(uint8_t *a1, int a2)
         }
         v7 = v5;
         v5 += 2;
-        s[v4 - 1] = SSEncDec_GetCharFromKeyByIndex(((uint8_t)v9 | (uint8_t)(a1[v6] << v7)) & 0x3F);
+        s[v4 - 1] = SSEncDec_GetCharFromKeyByIndex(((uint8_t)v9 | (uint8_t)(a1[v6] << ((v7) & 31))) & 0x3F);
       }
       else
       {
@@ -10016,7 +10016,7 @@ signed int SSEncDec_Blob2ByteArray(uint8_t **a1, char *s)
   for ( i = 0; i < (int)XP_API_STRLEN(s); ++i )
   {
     KeyFromChar = SSEncDec_GetKeyFromChar(s[i]);
-    v2[v4] |= KeyFromChar << (8 - v9);
+    v2[v4] |= KeyFromChar << (((8 - v9)) & 31);
     if ( v9 > 6 )
     {
       v9 -= 6;
@@ -10026,7 +10026,7 @@ signed int SSEncDec_Blob2ByteArray(uint8_t **a1, char *s)
       v7 = v9;
       ++v4;
       v9 += 2;
-      v2[v4] |= KeyFromChar >> v7;
+      v2[v4] |= KeyFromChar >> ((v7) & 31);
     }
   }
   *a1 = v2;
@@ -10155,7 +10155,7 @@ int XP_API_IP_STR2INT(char *a1)
     v5 = XP_API_ATOI(dest);
     v6 = 8 * v1++;
     a1 = v4 + 1;
-    v9 |= v5 << v6;
+    v9 |= v5 << ((v6) & 31);
     if ( v1 == 4 )
       return v9;
   }
@@ -10164,7 +10164,7 @@ int XP_API_IP_STR2INT(char *a1)
   v12 = 0;
   v13 = 0;
   XP_API_STRCPY(dest, src);
-  return ((uint8_t)XP_API_ATOI(dest) << (8 * v1)) | v9;
+  return ((uint8_t)XP_API_ATOI(dest) << (((8 * v1)) & 31)) | v9;
 }
 
 // ----------------------------------------------------------------------------
