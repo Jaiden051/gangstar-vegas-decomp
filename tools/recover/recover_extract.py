@@ -672,9 +672,13 @@ def mangled_words(ea):
             words += 1
         else:
             return None
-    path = re.sub(r"<.*>", "", d[:i]).split(" ")[-1].split("::")
+    path = d[:i]
+    while re.search(r"<[^<>]*>", path):  # innermost first: A<1>::f<2> must stay A::f
+        path = re.sub(r"<[^<>]*>", "", path)
+    path = path.split(" ")[-1].split("::")
     if len(path) < 2:
-        return words
+        f = ida_funcs.get_func(ea)
+        return words + bool(f and f.argsize)  # a hidden struct return is popped by the callee
     ctor = path[-1].lstrip("~") == path[-2]
     # this, and maybe a hidden struct return, or the VTT of a base-object constructor or destructor
     return words + (1 if ctor and not re.search(r"[CD]2E", name) else 2)

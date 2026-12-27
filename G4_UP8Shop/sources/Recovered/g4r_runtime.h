@@ -155,6 +155,11 @@ static inline float g4r_fsqrt(float x) { return __builtin_sqrtf(x); }
 #define g4r_to128(x) G4R_TO16(__m128, x)
 #define g4r_to128i(x) G4R_TO16(__m128i, x)
 static inline __m128i g4r_mk128i_ones(void) { __m128i r; __builtin_memset(&r, 0xFF, 16); return r; }
+// one argument word for a call without a prototype, where C would widen a float to double
+static inline uint32_t g4r_word_f(float x) { uint32_t r; __builtin_memcpy(&r, &x, 4); return r; }
+static inline uint32_t g4r_word_d(double x) { return g4r_word_f((float)x); }
+static inline uint32_t g4r_word_i(uint32_t x) { return x; }
+#define G4R_WORD(x) _Generic((x), float: g4r_word_f, double: g4r_word_d, default: g4r_word_i)(x)
 // null-based access Hex-Rays prints as MEMORY[x]
 #define MEMORY ((uint8_t *)0)
 

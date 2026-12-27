@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU12_GrapherActorsBatch1.h"
+extern "C" void g4r_81f260(void);
 
 
 
@@ -664,52 +665,7 @@ int (**sub_81F1D0(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 int sub_81F260(int a1)
 {
-  int v1;
-  int result;
-  int v3;
-  int v4;
-
-  result = sub_8F0680(v1);
-  if ( result != 0 )
-  {
-    result = G4_VCALL<int>(result, 428);
-    v3 = result;
-    if ( *(uint32_t *)(a1 + 120) != result )
-    {
-      if ( result != 0 )
-      {
-        if ( sub_5B1A50(result) )
-        {
-          result = sub_5B1820(v3);
-          if ( result >= 0 && result < (unsigned int)dword_20D7DA0 )
-          {
-            v4 = *(uint32_t *)(dword_20D7D90 + (result << 6) + 20);
-            result = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-            if ( result != 0 )
-            {
-              (*(void (**)(uint32_t, void **, int, int, const char *))(*(uint32_t *)result + 44))(
-                *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4),
-                (void **)(&off_1B1FE25),
-                v4,
-                a1 + 24,
-                "weapon_img");
-              result = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-              if ( result != 0 )
-                result = G4_VCALL<int>(result, 44, "mode", "punch", a1 + 24, 0);
-            }
-          }
-        }
-        else
-        {
-          result = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-          if ( result != 0 )
-            result = G4_VCALL<int>(result, 44, "mode", "shoot", a1 + 24, 0);
-        }
-      }
-      *(uint32_t *)(a1 + 120) = v3;
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_81f260)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

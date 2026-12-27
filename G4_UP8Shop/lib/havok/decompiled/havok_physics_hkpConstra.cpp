@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpConstra.h"
+extern "C" void g4r_174a7d0(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1711e60(void);
@@ -493,55 +494,7 @@ int hkpConstraintCollisionFilter::init(hkpConstraintCollisionFilter::Self *self,
 // ----------------------------------------------------------------------------
 void hkpConstraintCollisionFilter::constraintRemovedCallback(hkpConstraintCollisionFilter::Self *self, hkpConstraintInstance::Self *a2)
 {
-  hkpEntity::Self *v2;
-  hkpEntity::Self *v3;
-  int v4;
-  hkpWorld::Self *v5;
-  hkpWorld::Self *v6;
-  typedef hkpWorld::Self *_g4_t_v8;
-  typedef uint8_t _g4_t_v9[25];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (7u + sizeof(_g4_t_v9)) > _g4_s1 ? (7u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 7u);
-
-  if ( a2 != nullptr && (*(int (**)(uint32_t))(**((uint32_t **)a2 + 3) + 20))(*((uint32_t *)a2 + 3)) != 11 )
-  {
-    v2 = *((hkpEntity::Self **)a2 + 5);
-    if ( *((uint32_t *)v2 + 4) != 0 )
-    {
-      v3 = *((hkpEntity::Self **)a2 + 6);
-      if ( *((uint32_t *)v3 + 4) != 0 && (int)hkpPairCollisionFilter::enableCollisionsBetween(self, v2, v3) <= 0 )
-      {
-        v4 = *((uint32_t *)self + 15);
-        if ( v4 == 0 || ((*(void (**)(uint8_t *))(*(uint32_t *)v4 + 24))(v9), v9[0] != 0) )
-        {
-          v5 = *((hkpWorld::Self **)v2 + 2);
-          if ( v5 != nullptr )
-          {
-            ++*((uint32_t *)v5 + 35);
-            v8 = v5;
-            hkpWorld::reenableCollisionBetweenEntityPair(v5, v2, v3);
-            v6 = v8;
-            if ( (*((uint32_t *)v8 + 35))-- == 1 && *((uint8_t *)v8 + 148) == 0 )
-            {
-              if ( *((uint32_t *)v8 + 33) != 0 )
-              {
-                hkpWorld::internal_executePendingOperations(v8);
-                v6 = v8;
-              }
-              if ( *((uint32_t *)v6 + 39) == 1 && *((uint32_t *)v6 + 34) != 0 )
-                hkpWorld::internal_executePendingBodyOperations(v6);
-            }
-          }
-        }
-      }
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_174a7d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

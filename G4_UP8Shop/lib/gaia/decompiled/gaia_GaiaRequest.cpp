@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_GaiaRequest.h"
+extern "C" void g4r_14dbb00(void);
 
 
 // recovered bodies (sources/Recovered)
@@ -806,57 +807,7 @@ void gaia::GaiaRequest::Destroy(gaia::GaiaRequest::Self *self)
 // ----------------------------------------------------------------------------
 int gaia::GaiaRequest::TriggerCallback(gaia::GaiaRequest::Self *self)
 {
-  void (*v1)(uint32_t, char *, int, int);
-  int v2;
-  void (*v4)(uint8_t *);
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef uint8_t _g4_t_v8[80];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (23u + sizeof(_g4_t_v7)) > _g4_s2 ? (23u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v8)) > _g4_s3 ? (28u + sizeof(_g4_t_v8)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 23u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-
-  v1 = *((void (**)(uint32_t, char *, int, int))self + 9);
-  if ( v1 != nullptr )
-  {
-    v2 = *((uint32_t *)self + 1);
-    v5 = *(uint32_t *)(v2 + 40);
-    v6 = *(uint32_t *)(v2 + 64);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v7) + 1, (char *)&unk_1B15112, (int)(uintptr_t)(&v7));
-    v1(*(uint32_t *)(*((uint32_t *)self + 1) + 56), (char *)&v7 + 1, v5, v6);
-    g4_std::string::Destroy((char *)&v7 + 1);
-    return 0;
-  }
-  else
-  {
-    if ( **((uint8_t **)self + 6) != 0 )
-    {
-      gaia::GaiaRequest::SetResponseCode(self, 606);
-      **((uint8_t **)self + 6) = 0;
-    }
-    v4 = *((void (**)(uint8_t *))self + 4);
-    if ( v4 != nullptr )
-    {
-      gaia::GaiaRequest::Construct((gaia::GaiaRequest::Self *)v8, (glwebtools::Mutex::Self **)self);
-      v4(v8);
-      gaia::GaiaRequest::Destroy((gaia::GaiaRequest::Self *)v8);
-      return 0;
-    }
-    else
-    {
-      return -301;
-    }
-  }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_14dbb00)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

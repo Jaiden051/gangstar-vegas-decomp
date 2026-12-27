@@ -185,6 +185,47 @@ def keep_calls(t):
     return t
 
 
+PLAIN = re.compile(r"""[&"]|\((?:const )?(?:unsigned |signed )?[\w ]+ \*+\)|\((?:_?u?int\d*(?:_t)?|unsigned int|_DWORD|char|bool)\)|-?(?:\d+|0x[0-9A-Fa-f]+)[uUlL]*$|G4R_WORD\(|\(float|\(double""")
+
+
+def word_args(t, real):
+    """Wrap the arguments of calls through an unprototyped (*)() in G4R_WORD: C promotes a float there to
+    a double, but the callee takes one word. real(va, macro) gives the callee's parameter classes."""
+    mac = {}
+    for m in re.finditer(r"(?m)^#define G4C_(([0-9a-f]+)(?:_\d+)?) \(\([^\n]*\(\*\)\(\)\)(\(\(void \*\)\w+\)|g4r_fn\(0x\w+\))\)\r?$", t):
+        r = real(int(m.group(2), 16), m.group(3))
+        if r and "~" not in r:
+            mac[m.group(1)] = r
+    if not mac:
+        return t
+    def scan(i, end):
+        out = []
+        while True:
+            m = re.compile(r"\bG4C_([0-9a-f]+(?:_\d+)?)(?=\()").search(t, i, end)
+            if not m:
+                return "".join(out) + t[i:end]
+            if m.group(1) not in mac or t[t.rfind("\n", 0, m.start()) + 1:m.start()].startswith("#"):
+                out.append(t[i:m.end()])
+                i = m.end()
+                continue
+            out.append(t[i:m.end()] + "(")
+            r, d, a0, k, j = mac[m.group(1)], 0, m.end() + 1, 0, m.end()
+            while True:
+                d += (t[j] in "([{") - (t[j] in ")]}")
+                if d == 0 or (d == 1 and t[j] == ","):
+                    x, y = scan(a0, j), t[a0:j].strip()
+                    if k < len(r) and r[k] == "W" and y and not PLAIN.match(y):
+                        lead = len(x) - len(x.lstrip())
+                        x = x[:lead] + "G4R_WORD(" + x[lead:].rstrip() + ")"
+                    out.append(x + t[j])
+                    a0, k = j + 1, k + 1
+                    if d == 0:
+                        break
+                j += 1
+            i = j + 1
+    return scan(0, len(t))
+
+
 def main():
     lib, reloc, files = sys.argv[1], sys.argv[2], sys.argv[3:]
     llvm = os.environ["G4_LLVM_BIN"]
@@ -226,6 +267,8 @@ def main():
                 real = port.get(sym.get(g.group(0)) if g else fnmap.get(va))
             call = shape(re.search(r"\(\*\)\((.*)\)$", m.group(4)[:-1]).group(1))
             argc, keep = KEEP.get(va, (0, None))
+            if va in rec and va in PHANTOM and len(real) == PHANTOM[va][0] - PHANTOM[va][1]:
+                argc, keep = PHANTOM[va][0], list(range(PHANTOM[va][1], PHANTOM[va][0]))  # callers still pass the dropped ones
             args = adapt(call, real, keep if argc == len(call) else None) if real else None
             if args is not None and keep and any(c not in CTYPE for c in call + real):
                 args = None
@@ -239,6 +282,11 @@ def main():
             return pre + m.group(1) + "((void *)%s)" % th
         t2 = re.sub(r"(?m)^(#define G4[CV]_((?:([0-9a-f]+))(?:_\d+)?) \(?((?:\(.*\(\*\)\(.*\)\))?))(\(\(void \*\)\w+\)|g4r_fn\(0x\w+\))(?=\)?\r?$)", line, t)
         t2 = keep_calls(t2)
+
+        def real_of(va, tgt):
+            g = re.search(r"g4sym_\w+", tgt)
+            return None if "g4fix_" in tgt or "g4pad_" in tgt else rec[va] if va in rec else port.get(sym.get(g.group(0)) if g else fnmap.get(va))
+        t2 = word_args(t2, real_of)
         if t2 != open(f, encoding="utf-8", newline="").read():
             open(f, "w", encoding="utf-8", newline="").write(t2)
         print("%s: %d calls adapted, %d linked to a regenerated body" % (os.path.basename(f), *nfix))
@@ -255,6 +303,11 @@ def selftest():
     t = "#define G4C_11b08f0 ((int32_t (*)())((void *)g4rx_11b08f0))\nx = G4C_11b08f0((int)&g, f(a, 1), n, v4, v5);\ny = G4C_11b08f0(a, n);\n"
     r = keep_calls(t)
     assert "x = G4K_11b08f0((uint32_t)(f(a, 1)), (uint32_t)(n));" in r and "y = G4C_11b08f0(a, n);" in r and keep_calls(r) == r
+
+
+    t = "#define G4C_1 ((int32_t (*)())((void *)g4rx_1))\nG4C_1((int *)p, 0.5f, G4C_1(q, v2), 3);\n"
+    r = word_args(t, lambda va, tgt: [W, W, W, W])
+    assert "G4C_1((int *)p, G4R_WORD(0.5f), G4R_WORD(G4C_1(G4R_WORD(q), G4R_WORD(v2))), 3);" in r and word_args(r, lambda va, tgt: [W, W, W, W]) == r
 
 
 if __name__ == "__main__":

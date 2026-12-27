@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpShapeDi.h"
+extern "C" void g4r_183e130(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_181d720(void);
@@ -3779,67 +3780,7 @@ LABEL_5:
 // ----------------------------------------------------------------------------
 int hkpShapeDisplayViewer::inactiveEntityMovedCallback(hkpShapeDisplayViewer::Self *self, hkpEntity::Self *a2)
 {
-  hkpEntity::Self *v2;
-  int v3;
-  uint32_t *v4;
-  int v5;
-  char *v6;
-  int v7;
-  uint32_t *v9;
-  int v10;
-  typedef int (*_g4_t_v11)(uint8_t *, uint32_t, char *, char *, int);
-  typedef uint8_t _g4_t_v12[12];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v11)) > _g4_s0 ? (8u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v12)) > _g4_s1 ? (12u + sizeof(_g4_t_v12)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-
-  v2 = a2;
-  v3 = *((uint32_t *)a2 + 32);
-  if ( v3 <= 0 )
-  {
-LABEL_7:
-    v6 = (char *)v2 + 16;
-  }
-  else
-  {
-    v4 = *((uint32_t **)a2 + 31);
-    if ( *v4 == 4404 )
-    {
-LABEL_13:
-      v6 = (char *)v4[2];
-    }
-    else
-    {
-      v5 = 0;
-      do
-      {
-        if ( ++v5 == v3 )
-        {
-          v2 = a2;
-          goto LABEL_7;
-        }
-      }
-      while ( v4[4 * v5] != 4404 );
-      v9 = v4 + 4;
-      v10 = 0;
-      while ( ++v10 != v3 )
-      {
-        v4 = v9;
-        v9 += 4;
-        if ( *(v9 - 4) == 4404 )
-          goto LABEL_13;
-      }
-      v6 = nullptr;
-    }
-  }
-  v11 = *(int (**)(uint8_t *, uint32_t, char *, char *, int))(**((uint32_t **)self + 6) + 36);
-  v7 = G4_VCALL<int>(self, 40);
-  return v11(v12, *((uint32_t *)self + 6), (char *)a2 + 240, v6, v7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_183e130)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

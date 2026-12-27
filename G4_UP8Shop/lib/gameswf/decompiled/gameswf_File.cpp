@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_File.h"
+extern "C" void g4r_11734a0(void);
 
 // ============================================================================
 // G4_UP8Shop/lib/gameswf/decompiled/gameswf_File.cpp
@@ -367,22 +368,7 @@ int gameswf::File::copyBytes(gameswf::File::Self *self, gameswf::File::Self *a2,
 // ----------------------------------------------------------------------------
 int gameswf::File::writeString(gameswf::File::Self *self, const char *a2)
 {
-  int v3;
-  int (*v4)(uint8_t *, int, int);
-  int result;
-  uint8_t v6[9];
-
-  while ( 1 )
-  {
-    v3 = *(uint32_t *)self;
-    v4 = *((int (**)(uint8_t *, int, int))self + 3);
-    v6[0] = *a2;
-    result = v4(v6, 1, v3);
-    if ( *a2 == 0 )
-      break;
-    ++a2;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_11734a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

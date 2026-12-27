@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU32_MenuControllerPart12.h"
+extern "C" void g4r_c180f0(void);
 
 
 
@@ -5257,17 +5258,7 @@ uint32_t * sub_C180D0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_C180F0(int a1, char a2)
 {
-  int result;
-
-  result = a1;
-  if ( *(uint32_t *)(*(uint32_t *)(a1 + 408) - 12) != 0 )
-  {
-    result = *(uint32_t *)(a1 + 404);
-    if ( result != 0 )
-      return G4_VCALL<int>(result, 60, ((a2 & 0x20) == 0) << ((a2) & 31),
-               ((a2 & 0x20) != 0) << ((a2) & 31));
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c180f0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

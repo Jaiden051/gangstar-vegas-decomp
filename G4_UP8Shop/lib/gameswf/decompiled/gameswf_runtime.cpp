@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_runtime.h"
+extern "C" void g4r_1174220(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_106aa60(void);
@@ -21211,138 +21212,7 @@ gameswf::ImageRGBA::Self * gameswf::readSwfJpeg3(gameswf::Self *self)
 // ----------------------------------------------------------------------------
 gameswf::File::Self * gameswf::writeTGA(gameswf::Self *self, gameswf::File::Self *a2)
 {
-  void (*v2)(uint16_t *, int, uint32_t);
-  void (*v3)(uint16_t *, int, uint32_t);
-  void (*v4)(uint16_t *, int, uint32_t);
-  void (*v5)(uint16_t *, int, uint32_t);
-  void (*v6)(uint16_t *, int, uint32_t);
-  void (*v7)(uint16_t *, int, uint32_t);
-  void (*v8)(uint16_t *, int, uint32_t);
-  void (*v9)(uint16_t *, int, uint32_t);
-  void (*v10)(uint16_t *, int, uint32_t);
-  void (*v11)(uint16_t *, int, uint32_t);
-  void (*v12)(uint16_t *, int, uint32_t);
-  void (*v13)(uint16_t *, int, uint32_t);
-  void (*v14)(uint16_t *, int, uint32_t);
-  void (*v15)(uint16_t *, int, uint32_t);
-  void (*v16)(uint16_t *, int, uint32_t);
-  void (*v17)(uint16_t *, int, uint32_t);
-  void (*v18)(uint16_t *, int, uint32_t);
-  void (*v19)(uint16_t *, int, uint32_t);
-  void (*v20)(uint16_t *, int, uint32_t);
-  void (*v21)(uint16_t *, int, uint32_t);
-  int (*v22)(uint16_t *, int, uint32_t);
-  gameswf::File::Self *result;
-  gameswf::File::Self *v24;
-  int v25;
-  void (*v26)(uint16_t *, int, uint32_t);
-  typedef void (*_g4_t_v27)(uint16_t *, int, uint32_t);
-  typedef void (*_g4_t_v28)(uint16_t *, int, uint32_t);
-  typedef void (*_g4_t_v29)(uint16_t *, int, uint32_t);
-  typedef void (*_g4_t_v30)(uint16_t *, int, uint32_t);
-  typedef gameswf::File::Self *_g4_t_v31;
-  typedef gameswf::ImageBase::Self *_g4_t_v32;
-  typedef uint16_t _g4_t_v33[15];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v27)) > _g4_s0 ? (8u + sizeof(_g4_t_v27)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v28)) > _g4_s1 ? (8u + sizeof(_g4_t_v28)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v29)) > _g4_s2 ? (8u + sizeof(_g4_t_v29)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v30)) > _g4_s3 ? (8u + sizeof(_g4_t_v30)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v31)) > _g4_s4 ? (24u + sizeof(_g4_t_v31)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v32)) > _g4_s5 ? (28u + sizeof(_g4_t_v32)) : _g4_s5,
-    _g4_s7 = (46u + sizeof(_g4_t_v33)) > _g4_s6 ? (46u + sizeof(_g4_t_v33)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 8u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 8u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 8u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 8u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 24u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 28u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 46u);
-
-  LOBYTE(v33[0]) = 0;
-  (*((void (**)(uint16_t *, int, uint32_t))self + 3))(v33, 1, *(uint32_t *)self);
-  v2 = *(void (**)(uint16_t *, int, uint32_t))self;
-  v3 = *((void (**)(uint16_t *, int, uint32_t))self + 3);
-  LOBYTE(v33[0]) = 0;
-  v3(v33, 1, (uint32_t)(uintptr_t)(v2));
-  v4 = *(void (**)(uint16_t *, int, uint32_t))self;
-  v5 = *((void (**)(uint16_t *, int, uint32_t))self + 3);
-  LOBYTE(v33[0]) = 2;
-  v5(v33, 1, (uint32_t)(uintptr_t)(v4));
-  v6 = *(void (**)(uint16_t *, int, uint32_t))self;
-  v7 = *((void (**)(uint16_t *, int, uint32_t))self + 3);
-  v33[0] = 0;
-  v7(v33, 2, (uint32_t)(uintptr_t)(v6));
-  v8 = *(void (**)(uint16_t *, int, uint32_t))self;
-  v9 = *((void (**)(uint16_t *, int, uint32_t))self + 3);
-  v33[0] = 0;
-  v9(v33, 2, (uint32_t)(uintptr_t)(v8));
-  v10 = *(void (**)(uint16_t *, int, uint32_t))self;
-  v11 = *((void (**)(uint16_t *, int, uint32_t))self + 3);
-  LOBYTE(v33[0]) = 0;
-  v11(v33, 1, (uint32_t)(uintptr_t)(v10));
-  v12 = *(void (**)(uint16_t *, int, uint32_t))self;
-  v13 = *((void (**)(uint16_t *, int, uint32_t))self + 3);
-  v33[0] = 0;
-  v13(v33, 2, (uint32_t)(uintptr_t)(v12));
-  v14 = *(void (**)(uint16_t *, int, uint32_t))self;
-  v15 = *((void (**)(uint16_t *, int, uint32_t))self + 3);
-  v33[0] = 0;
-  v15(v33, 2, (uint32_t)(uintptr_t)(v14));
-  v16 = *((void (**)(uint16_t *, int, uint32_t))self + 3);
-  v27 = *(void (**)(uint16_t *, int, uint32_t))self;
-  v33[0] = *((uint32_t *)a2 + 3);
-  v16(v33, 2, (uint32_t)(uintptr_t)(v27));
-  v17 = *(void (**)(uint16_t *, int, uint32_t))self;
-  v18 = *((void (**)(uint16_t *, int, uint32_t))self + 3);
-  v33[0] = *((uint32_t *)a2 + 4);
-  v18(v33, 2, (uint32_t)(uintptr_t)(v17));
-  v19 = *(void (**)(uint16_t *, int, uint32_t))self;
-  v20 = *((void (**)(uint16_t *, int, uint32_t))self + 3);
-  LOBYTE(v33[0]) = 32;
-  v20(v33, 1, (uint32_t)(uintptr_t)(v19));
-  v21 = *(void (**)(uint16_t *, int, uint32_t))self;
-  v22 = *((int (**)(uint16_t *, int, uint32_t))self + 3);
-  LOBYTE(v33[0]) = 0;
-  result = (gameswf::File::Self *)v22(v33, 1, (uint32_t)(uintptr_t)(v21));
-  if ( *((int *)a2 + 4) > 0 )
-  {
-    v32 = nullptr;
-    do
-    {
-      result = (gameswf::File::Self *)gameswf::scanline(a2, v32);
-      v24 = result;
-      if ( *((int *)a2 + 3) > 0 )
-      {
-        v25 = 0;
-        do
-        {
-          v26 = *(void (**)(uint16_t *, int, uint32_t))self;
-          LOBYTE(v33[0]) = *((uint8_t *)v24 + 4 * v25);
-          v31 = v24;
-          (*((void (**)(uint16_t *, int, uint32_t))self + 3))(v33, 1, (uint32_t)(uintptr_t)(v26));
-          v28 = *(void (**)(uint16_t *, int, uint32_t))self;
-          LOBYTE(v33[0]) = *((uint8_t *)v31 + 4 * v25 + 1);
-          (*((void (**)(uint16_t *, int, uint32_t))self + 3))(v33, 1, (uint32_t)(uintptr_t)(v28));
-          v29 = *(void (**)(uint16_t *, int, uint32_t))self;
-          LOBYTE(v33[0]) = *((uint8_t *)v31 + 4 * v25 + 2);
-          (*((void (**)(uint16_t *, int, uint32_t))self + 3))(v33, 1, (uint32_t)(uintptr_t)(v29));
-          v30 = *(void (**)(uint16_t *, int, uint32_t))self;
-          LOBYTE(v33[0]) = *((uint8_t *)v31 + 4 * v25++ + 3);
-          (*((void (**)(uint16_t *, int, uint32_t))self + 3))(v33, 1, (uint32_t)(uintptr_t)(v30));
-          result = a2;
-          v24 = v31;
-        }
-        while ( (int32_t)(*((uint32_t *)a2 + 3)) > v25 );
-      }
-      v32 = (gameswf::ImageBase::Self *)((char *)v32 + 1);
-    }
-    while ( (int32_t)(*((uint32_t *)a2 + 4)) > (int)(uintptr_t)(v32) );
-  }
-  return result;
+  return (gameswf::File::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1174220)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

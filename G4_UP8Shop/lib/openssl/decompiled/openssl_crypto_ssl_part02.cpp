@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_crypto_ssl_part02.h"
+extern "C" void g4r_19ab850(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1997030(void);
@@ -8475,14 +8476,7 @@ void * EC_GFp_simple_method()
 // ----------------------------------------------------------------------------
 int ECDH_compute_key(int a1, int a2, int a3, int a4, int a5)
 {
-  int v5;
-  int result;
-
-  v5 = (int)(uintptr_t)(ecdh_check(a4));
-  result = 0;
-  if ( v5 != 0 )
-    return (*(int (**)(int, int, int, int, int))(*(uint32_t *)(v5 + 12) + 4))(a1, a2, a3, a4, a5);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_19ab850)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------

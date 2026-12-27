@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU20_GLAdsPugixmlAndActorRegistry.h"
+extern "C" void g4r_bcfa00(void);
+extern "C" void g4r_bcfaa0(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_b65a80(void);
@@ -56404,44 +56406,7 @@ int sub_BCF980(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_BCFA00(uint32_t *a1, int a2)
 {
-  int v2;
-  void (*v3)(int *);
-  uint32_t *v4;
-  char *v5;
-  uint32_t *v6;
-  typedef int _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 80u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-
-  v2 = a1[1];
-  if ( v2 != 0 )
-  {
-    v3 = (void (*)(int *))a1[2];
-    if ( v3 != nullptr )
-    {
-      v4 = (uint32_t *)(a1[3] + v2);
-      if ( (uintptr_t)(v3) < 0x10000u && ((uintptr_t)(v3) & 1) != 0 )
-        v3 = *(void (**)(int *))((char *)v3 + *v4 - 1);
-      ((void (*)(int *, uint32_t *))v3)(&v7, v4);
-      g4_std::string::assign_str(a2, &v7);
-      g4_std::string::Destroy(&v7);
-    }
-    else
-    {
-      v5 = (char *)a1[4];
-      if ( v5 != nullptr )
-      {
-        v6 = (uint32_t *)(a1[5] + v2);
-        if ( (uintptr_t)(v5) < 0x10000u && ((uintptr_t)(v5) & 1) != 0 )
-          v5 = *(char **)&v5[*v6 - 1];
-        ((void (*)(uint32_t *, int))v5)(v6, a2);
-      }
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_bcfa00)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -56450,44 +56415,7 @@ void sub_BCFA00(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_BCFAA0(uint32_t *a1, int a2)
 {
-  int v2;
-  void (*v3)(int *);
-  uint32_t *v4;
-  char *v5;
-  uint32_t *v6;
-  typedef int _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 80u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-
-  v2 = a1[1];
-  if ( v2 != 0 )
-  {
-    v3 = (void (*)(int *))a1[2];
-    if ( v3 != nullptr )
-    {
-      v4 = (uint32_t *)(a1[3] + v2);
-      if ( (uintptr_t)(v3) < 0x10000u && ((uintptr_t)(v3) & 1) != 0 )
-        v3 = *(void (**)(int *))((char *)v3 + *v4 - 1);
-      ((void (*)(int *, uint32_t *))v3)(&v7, v4);
-      g4_std::string::assign_str(a2, &v7);
-      g4_std::string::Destroy(&v7);
-    }
-    else
-    {
-      v5 = (char *)a1[4];
-      if ( v5 != nullptr )
-      {
-        v6 = (uint32_t *)(a1[5] + v2);
-        if ( (uintptr_t)(v5) < 0x10000u && ((uintptr_t)(v5) & 1) != 0 )
-          v5 = *(char **)&v5[*v6 - 1];
-        ((void (*)(uint32_t *, int))v5)(v6, a2);
-      }
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_bcfaa0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

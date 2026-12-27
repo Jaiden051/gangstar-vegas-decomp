@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpPointTo.h"
+extern "C" void g4r_1af1bc0(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1721890(void);
@@ -284,134 +285,7 @@ int hkpPointToPlaneDrawer::drawConstraint(hkpPointToPlaneDrawer::Self *self, con
 // ----------------------------------------------------------------------------
 int hkpPointToPathDrawer::drawConstraint(hkpPointToPathDrawer::Self *self, const hkpPointToPathConstraintData::Self *a2, const hkTransformf::Self *a3, const hkTransformf::Self *a4, hkDebugDisplayHandler::Self *a5, int a6, int a7)
 {
-  const hkTransformf::Self *v7;
-  hkDebugDisplayHandler::Self *v8;
-  int result;
-  int v10;
-  int v11;
-  void (*v12)(uint8_t *);
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef hkVector4f::Self *_g4_t_v17;
-  typedef hkVector4f::Self *_g4_t_v18;
-  typedef hkTransformf::Self *_g4_t_v19;
-  typedef uint8_t _g4_t_v20[4];
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef uint8_t _g4_t_v24[16];
-  typedef uint8_t _g4_t_v25[16];
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef uint32_t _g4_t_v30[22];
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (4u + sizeof(_g4_t_v13)) > _g4_s0 ? (4u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v14)) > _g4_s1 ? (8u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v15)) > _g4_s2 ? (12u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v16)) > _g4_s3 ? (16u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v17)) > _g4_s4 ? (24u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v18)) > _g4_s5 ? (28u + sizeof(_g4_t_v18)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v19)) > _g4_s6 ? (32u + sizeof(_g4_t_v19)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v20)) > _g4_s7 ? (36u + sizeof(_g4_t_v20)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v21)) > _g4_s8 ? (40u + sizeof(_g4_t_v21)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v22)) > _g4_s9 ? (44u + sizeof(_g4_t_v22)) : _g4_s9,
-    _g4_s11 = (48u + sizeof(_g4_t_v23)) > _g4_s10 ? (48u + sizeof(_g4_t_v23)) : _g4_s10,
-    _g4_s12 = (56u + sizeof(_g4_t_v24)) > _g4_s11 ? (56u + sizeof(_g4_t_v24)) : _g4_s11,
-    _g4_s13 = (72u + sizeof(_g4_t_v25)) > _g4_s12 ? (72u + sizeof(_g4_t_v25)) : _g4_s12,
-    _g4_s14 = (88u + sizeof(_g4_t_v26)) > _g4_s13 ? (88u + sizeof(_g4_t_v26)) : _g4_s13,
-    _g4_s15 = (92u + sizeof(_g4_t_v27)) > _g4_s14 ? (92u + sizeof(_g4_t_v27)) : _g4_s14,
-    _g4_s16 = (96u + sizeof(_g4_t_v28)) > _g4_s15 ? (96u + sizeof(_g4_t_v28)) : _g4_s15,
-    _g4_s17 = (100u + sizeof(_g4_t_v29)) > _g4_s16 ? (100u + sizeof(_g4_t_v29)) : _g4_s16,
-    _g4_s18 = (104u + sizeof(_g4_t_v30)) > _g4_s17 ? (104u + sizeof(_g4_t_v30)) : _g4_s17
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s18];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 16u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 28u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 32u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 36u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 40u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 44u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 48u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 56u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 72u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 88u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 92u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 96u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 100u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 104u);
-
-  v30[18] = (uint32_t)(uintptr_t)(&self);
-  v7 = a4;
-  v18 = (hkVector4f::Self *)(a2);
-  v19 = (hkTransformf::Self *)(a3);
-  v8 = a5;
-  v14 = a7;
-  v15 = a6;
-  v17 = (hkVector4f::Self *)(self);
-  hkpPrimitiveDrawer::setDisplayHandler((hkpPointToPathDrawer::Self *)((char *)self + 192), a5);
-  hkpConstraintDrawer::updateCommonParameters(v17, v19, v7);
-  *((uint32_t *)v17 + 20) = *((uint32_t *)v7 + 12);
-  *((uint32_t *)v17 + 21) = *((uint32_t *)v7 + 13);
-  *((uint32_t *)v17 + 22) = *((uint32_t *)v7 + 14);
-  *((uint32_t *)v17 + 23) = *((uint32_t *)v7 + 15);
-  hkpPointToPathConstraintData::calcPivot(v18, v19, (hkVector4f::Self *)((char *)v17 + 64));
-  hkpConstraintDrawer::drawBodyFrames(v17, v15, v14);
-  hkpConstraintDrawer::drawPivots(v17, v15, v14);
-  result = (int)(uintptr_t)(v18);
-  if ( *((uint32_t *)v18 + 8) != 0 )
-  {
-    hkTransformf::setMul((hkTransformf::Self *)v30, v7, (hkVector4f::Self *)((char *)v18 + 112));
-    result = *((uint32_t *)v18 + 8);
-    if ( result != 0 )
-    {
-      v21 = 0;
-      v22 = 0;
-      v23 = 0x80000000;
-      G4_VCALL<void>(result, 52, &v21);
-      v13 = v22;
-      if ( v22 > 1 )
-      {
-        v10 = 1;
-        do
-        {
-          v11 = 16 * v10;
-          v16 = v10;
-          v26 = *(uint32_t *)(v21 + 16 * v10);
-          v27 = *(uint32_t *)(v21 + 16 * v10 + 4);
-          v28 = *(uint32_t *)(v21 + 16 * v10 + 8);
-          v29 = *(uint32_t *)(v21 + 16 * v10 + 12);
-          hkVector4f::setTransformedPos((hkVector4f::Self *)v24, (const hkTransformf::Self *)v30, (const hkVector4f::Self *)&v26);
-          v26 = *(uint32_t *)(v21 + v11 - 16);
-          v27 = *(uint32_t *)(v21 + v11 - 12);
-          v28 = *(uint32_t *)(v21 + v11 - 8);
-          v29 = *(uint32_t *)(v21 + v11 - 4);
-          hkVector4f::setTransformedPos((hkVector4f::Self *)v25, (const hkTransformf::Self *)v30, (const hkVector4f::Self *)&v26);
-          v12 = *(void (**)(uint8_t *))(*(uint32_t *)v8 + 72);
-          hkColor::rgbFromFloats(nullptr, 0x3E800000u, 1.0, 0x3F800000u);
-          v12(v20);
-          v10 = v16 + 1;
-        }
-        while ( v16 + 1 != v13 );
-      }
-      result = v23;
-      v22 = 0;
-      if ( v23 >= 0 )
-        return (*(int (**)(uint32_t *, int, int))(hkContainerHeapAllocator::s_alloc + 20))(
-                 (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-                 v21,
-                 16 * v23);
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1af1bc0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)a6, (uint32_t)a7);
 }
 
 

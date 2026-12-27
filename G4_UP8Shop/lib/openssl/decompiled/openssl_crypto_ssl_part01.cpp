@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_crypto_ssl_part01.h"
+extern "C" void g4r_12ec840(void);
+extern "C" void g4r_12f60e0(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_12e7820(void);
@@ -3659,43 +3661,7 @@ int ssl3_do_change_cipher_spec(int a1)
 // ----------------------------------------------------------------------------
 int ssl3_send_alert(uint32_t *a1, int a2, int a3)
 {
-  int v3;
-  char v4;
-  int result;
-  char v6;
-
-  v3 = (*(int (**)(int))(*(uint32_t *)(a1[2] + 100) + 48))(a3);
-  if ( v3 == 70 )
-  {
-    v4 = 40;
-    if ( *a1 == 768 )
-    {
-      if ( a2 != 2 )
-        goto LABEL_4;
-LABEL_9:
-      if ( a1[48] != 0 )
-      {
-        v6 = v4;
-        SSL_CTX_remove_session(a1[57], a1[48]);
-        v4 = v6;
-      }
-      goto LABEL_4;
-    }
-  }
-  result = -1;
-  if ( v3 < 0 )
-    return result;
-  v4 = v3;
-  if ( a2 == 2 )
-    goto LABEL_9;
-LABEL_4:
-  *(uint32_t *)(a1[22] + 396) = 1;
-  *(uint8_t *)(a1[22] + 400) = a2;
-  *(uint8_t *)(a1[22] + 401) = v4;
-  result = -1;
-  if ( *(uint32_t *)(a1[22] + 264) == 0 )
-    return (*(int (**)(uint32_t *))(a1[2] + 60))(a1);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_12ec840)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -7146,57 +7112,7 @@ int ssl_set_peer_cert_type(int a1, int a2)
 // ----------------------------------------------------------------------------
 int ssl_verify_cert_chain(uint32_t *a1, int a2)
 {
-  int v2;
-  int v4;
-  int v5;
-  const char *v6;
-  int v7;
-  int v8;
-  int v9;
-  int (*v10)(uint8_t *, uint32_t);
-  typedef uint8_t _g4_t_v11[100];
-  typedef int _g4_t_v12;
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (8u + sizeof(_g4_t_v11)) > _g4_s0 ? (8u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (108u + sizeof(_g4_t_v12)) > _g4_s1 ? (108u + sizeof(_g4_t_v12)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 108u);
-
-  v2 = 0;
-  if ( a2 != 0 && sk_num(a2) != 0 )
-  {
-    v4 = sk_value(a2, 0);
-    if ( X509_STORE_CTX_init(v11, *(uint32_t *)(a1[57] + 12), v4, a2) != 0 )
-    {
-      v5 = SSL_get_ex_data_X509_STORE_CTX_idx();
-      X509_STORE_CTX_set_ex_data(v11, v5, a1);
-      v6 = "ssl_client";
-      if ( a1[9] == 0 )
-        v6 = "ssl_server";
-      X509_STORE_CTX_set_default(v11, v6);
-      v7 = a1[28];
-      v8 = X509_STORE_CTX_get0_param(v11);
-      X509_VERIFY_PARAM_set1(v8, v7);
-      if ( a1[51] != 0 )
-        X509_STORE_CTX_set_verify_cb(v11, a1[51]);
-      v9 = a1[57];
-      v10 = *(int (**)(uint8_t *, uint32_t))(v9 + 100);
-      if ( v10 != nullptr )
-        v2 = v10(v11, *(uint32_t *)(v9 + 104));
-      else
-        v2 = X509_verify_cert(v11);
-      a1[59] = v12;
-      X509_STORE_CTX_cleanup(v11);
-    }
-    else
-    {
-      ERR_put_error(20, 207, 11, &unk_1B15112, 0);
-    }
-  }
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_12f60e0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

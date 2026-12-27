@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU04_VehicleCollisionEffects.h"
+extern "C" void g4r_6377b0(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_633520(void);
@@ -15135,32 +15136,7 @@ LABEL_11:
 // ----------------------------------------------------------------------------
 int sub_6377B0(uint32_t *a1)
 {
-  int *v1;
-  int v2;
-  uint32_t *v3;
-  char *v4;
-  int (*v5)(char *);
-  typedef uint8_t _g4_t_v7[12];
-  typedef uint32_t _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (8u + sizeof(_g4_t_v7)) > _g4_s0 ? (8u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v8)) > _g4_s1 ? (20u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 20u);
-
-  v1 = *(int **)(a1[9] + 4 * a1[17]);
-  v2 = *v1;
-  if ( *v1 == 0 )
-    v2 = v1[1];
-  v3 = (uint32_t *)G4_VCALL<int>(v2, 72);
-  sub_622320(v8, v3);
-  v4 = *(char **)(a1[16] + 780);
-  v5 = *(int (**)(char *))(*(uint32_t *)&v4[*(uint32_t *)(*(uint32_t *)v4 - 12)] + 84);
-  (*(void (**)(uint8_t *, int))(*(uint32_t *)((char *)a1 - a1[1] + 4) + 52))(v7, (int)(uintptr_t)(a1) - a1[1] + 4);
-  return v5(&v4[*(uint32_t *)(*(uint32_t *)v4 - 12)]);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_6377b0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
