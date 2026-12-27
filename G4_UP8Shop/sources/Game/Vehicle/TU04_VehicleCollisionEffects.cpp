@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU04_VehicleCollisionEffects.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_62fee0(void);
+extern "C" void g4r_643110(void);
+
 
 
 
@@ -9996,90 +10000,7 @@ int * sub_62FCF0()
 // ----------------------------------------------------------------------------
 char * sub_62FEE0()
 {
-  char *result;
-  int v1;
-  int v2;
-  int v3;
-  unsigned int v4;
-  unsigned int i;
-  int v6;
-  unsigned int v7;
-  unsigned int v8;
-  int v9;
-  uint8_t *v10;
-  bool v11;
-  int v12;
-  uint32_t *v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  unsigned int v19;
-
-  result = (char *)dword_20D57C0;
-  if ( dword_20D57C0 == 0 )
-  {
-    result = (char *)(&byte_20DDDF5);
-    if ( byte_20DDDF5 == 0 )
-    {
-      v1 = dword_20D5804;
-      v2 = dword_20D5800;
-      v3 = (dword_20D5804 - dword_20D5800) >> 2;
-      if ( v3 != 0 )
-      {
-        v4 = 0;
-        for ( i = 0; i != v3; v4 = i )
-        {
-          v6 = *(uint32_t *)(dword_20D5800 + 4 * v4);
-          if ( v6 != 0 && *(uint8_t *)(v6 + 2897) != 0 )
-          {
-            *(uint8_t *)(v6 + 2897) = 0;
-            v19 = i;
-            goto LABEL_8;
-          }
-          ++i;
-        }
-        v19 = (dword_20D57F0 + 1) % i;
-        dword_20D57F0 = v19;
-LABEL_8:
-        v7 = 0;
-        v8 = 0;
-        do
-        {
-          v9 = 4 * v7;
-          v10 = *(uint8_t **)(v2 + 4 * v7);
-          if ( v10 != nullptr )
-          {
-            v11 = true;
-            if ( v10[1916] == 0 && v10[1102] == 0 )
-              v11 = (v10[1875] & 0x40) != 0;
-            v12 = sub_8F0680(v2);
-            v13 = (uint32_t *)(dword_20D5800 + v9);
-            v14 = dword_20D58C4;
-            *(uint32_t *)(*v13 + 420) = -(!v11 && v8 != v19 && *(uint32_t *)(v12 + 2296) != *v13);
-            G4_VCALL<void>(*v13, 24, v14);
-            v2 = dword_20D5800;
-            v1 = dword_20D5804;
-          }
-          v7 = ++v8;
-        }
-        while ( v8 < (v1 - v2) >> 2 );
-      }
-      result = (char *)(&byte_20D186E);
-      dword_20D57D0 = 0;
-      dword_20D57D4 = 0;
-      if ( byte_20D186E == 0 )
-      {
-        sub_978270(*(uint32_t *)(dword_20DDDC0 + 868));
-        v16 = sub_8F0680(v15);
-        G4_VCALL<void>(v16, 24, dword_20D58C4);
-        v18 = sub_8F0680(v17);
-        return (char *)G4_VCALL<int>(v18, 352);
-      }
-    }
-  }
-  return result;
+  return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)()>(&g4r_62fee0)();
 }
 
 // ----------------------------------------------------------------------------
@@ -18983,120 +18904,7 @@ int sub_6425E0(int a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_643110()
 {
-  int *v0;
-  uint32_t *v1;
-  int v2;
-  uint32_t *v3;
-  int v4;
-  char *v5;
-  char *v6;
-  char *v7;
-  int v8;
-  int v9;
-  int v10;
-  __m128 v11;
-  __m128 v12;
-  typedef uint32_t *_g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v13)) > _g4_s0 ? (0u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v14)) > _g4_s1 ? (28u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v15)) > _g4_s2 ? (32u + sizeof(_g4_t_v15)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 32u);
-
-  if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-  {
-    sub_976230(&dword_20D5240);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-    __cxa_atexit((void (*)(void *))sub_992DE0, &dword_20D5240, &unk_20D1280);
-  }
-  v0 = nullptr;
-  if ( byte_20D5248 == 0 )
-    v0 = (int *)(&dword_20D5240);
-  if ( (uint8_t)sub_977850(v0) == 0 )
-  {
-    if ( byte_20D5A80 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5A80) != 0 )
-    {
-      dword_20D5A90 = 0;
-      sub_5F76C0(&dword_20D5A90, 0);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5A80);
-      __cxa_atexit((void (*)(void *))sub_656770, &dword_20D5A90, &unk_20D1280);
-    }
-    v1 = (uint32_t *)dword_20D5A90;
-    v2 = dword_20D5AA0;
-    if ( dword_20D5A90 == 0 )
-    {
-      v10 = sub_5B4440(dword_20D58D0, 0);
-g4_m128_raw(v11) = 0;
-g4_m128_lane<float>(v11, 0) = (float)((float)sub_5B3340(v10) * 0.05f) + 1.0;
-      v1 = *(uint32_t **)(*(uint32_t *)(dword_20D58D0 + 32) + 40);
-      v12 = _mm_cmple_ps(G4_BITCAST<__m128>(xmmword_1C7C220), v11);
-      v2 = _mm_cvtsi128_si32(
-             _mm_xor_si128(
-               _mm_cvttps_epi32(_mm_sub_ps(v11, _mm_and_ps(G4_BITCAST<__m128>(xmmword_1C7C220), v12))),
-               _mm_slli_epi32(g4_m128_raw(G4_BITCAST<__m128i>(v12)), 0x1Fu)));
-      dword_20D5AA0 = v2;
-    }
-    v14 = v2;
-    while ( v1 != nullptr )
-    {
-      if ( v14 <= 0 )
-        break;
-      v3 = (uint32_t *)v1[111];
-      if ( G4_VCALL<int>(v1, 168) != 0
-        && (*(uint32_t *)((*(int (**)(uint32_t *))(*v1 + 168))(v1) + 244) & 0x18) == 0x18
-        && (uint32_t *)sub_8F0680(v4) != v1 )
-      {
-        v9 = *v1;
-        v13 = v1;
-        v1 = v3;
-        (*(void (**)(uint32_t *))(v9 + 352))(v13);
-        --v14;
-      }
-      else
-      {
-        v1 = v3;
-      }
-    }
-    v5 = nullptr;
-    if ( v1 != nullptr )
-      v5 = (char *)(v1 + 3);
-    if ( dword_20D5A90 != 0 )
-      sub_5459F0((int)(uintptr_t)(&dword_20D5A90), dword_20D5A90 + 16);
-    if ( v5 != nullptr )
-    {
-      v6 = nullptr;
-      dword_20D5A90 = (int)(uintptr_t)(v5 - 12);
-      v15[0] = (int)(uintptr_t)(&dword_20D5A90);
-      if ( v5 != (char *)(uintptr_t)(&byte_9[3]) )
-        v6 = v5;
-      v7 = *((char **)v6 + 2);
-      if ( v7 == *((char **)v6 + 3) )
-      {
-        g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux((int)(uintptr_t)(v6 + 4), v7, v15);
-      }
-      else
-      {
-        v8 = 0;
-        if ( v7 != nullptr )
-        {
-          *(uint32_t *)v7 = (uint32_t)(uintptr_t)(&dword_20D5A90);
-          v8 = *((uint32_t *)v6 + 2);
-        }
-        *((uint32_t *)v6 + 2) = v8 + 4;
-      }
-    }
-    else
-    {
-      dword_20D5A90 = 0;
-    }
-  }
+  reinterpret_cast<void (*)()>(&g4r_643110)();
 }
 
 // ----------------------------------------------------------------------------

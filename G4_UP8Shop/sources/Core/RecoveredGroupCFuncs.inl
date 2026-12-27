@@ -4,6 +4,9 @@
 #include <alloca.h>
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_9368f0(void);
+
+// recovered bodies (sources/Recovered)
 
 // recovered bodies (sources/Recovered)
 
@@ -2944,132 +2947,7 @@ LABEL_11:
 // Group C [sub_9368F0] (VA 0x9368f0) | bad sp value at call has been detected, the output may be wrong!
 void sub_9368F0(int *a1)
 {
-  int *v1;
-  void *v2;
-  uint32_t *v3;
-  char *v4;
-  int v5;
-  unsigned int v6;
-  unsigned int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11; // [esp-1Ch] [ebp-78h]
-  int v12;
-  int v13;
-  int v14;
-  int v15; // [esp-Ch] [ebp-68h]
-  int v16;
-  int v17;
-  int v18;
-  float v19;
-  void *obj;
-  char *obja;
-  void *v22;
-  g4_cxa_guard_t *v23; // [esp+Ch] [ebp-50h]
-  char *v24;
-  char *v25;
-  char *v26;
-  int v27;
-  int v28;
-  int v29; // [esp+1Ch] [ebp-40h]
-  uint32_t *v30;
-  void *v31;
-  char *v32;
-  int v33; // [esp+2Ch] [ebp-30h]
-  int v34;
-  int v35;
-  uint32_t v36[9];
-  int *savedregs; // [esp+5Ch] [ebp+0h]
-  uint32_t **retaddr;
-
-  v36[5] = (uint32_t)(uintptr_t)(&a1);
-  v1 = a1;
-  sub_8E1420(&v30, nullptr);
-  (*(void ( **)(uint32_t *, int *, int, int, int, int, int, int, int, int, int, int, void *, uint32_t *, g4_cxa_guard_t *, char *, int, int, int, uint32_t *, void *, char *, int, int, int))(*v1 + 52))(
-    v36,
-    v1,
-    v9,
-    v10,
-    v11,
-    v12,
-    v13,
-    v14,
-    v15,
-    v16,
-    v17,
-    v18,
-    obj,
-    v36,
-    v23,
-    v24,
-    v27,
-    v28,
-    v29,
-    v30,
-    v31,
-    v32,
-    v33,
-    v34,
-    v35);
-  v25 = (char *)v1[1678];
-  v2 = v22;
-  if ( byte_20D4B60 == 0 )
-  {
-    v8 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60);
-    v2 = v22;
-    if ( v8 != 0 )
-    {
-      sub_7B3590(v22, &dword_20D4B80);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4B60);
-      __cxa_atexit((void (*)(void *))sub_7B7D00, &dword_20D4B80, &unk_20D1280);
-      v2 = v22;
-    }
-  }
-  v3 = nullptr;
-  v36[8] = (uint32_t)(uintptr_t)(v2);
-  if ( byte_20D4B84 == 0 )
-    v3 = &dword_20D4B80;
-  v36[7] = (uint32_t)(uintptr_t)(v25);
-  v36[6] = (uint32_t)(uintptr_t)(v3);
-  retaddr = &v30;
-  savedregs = v1;
-  sub_7B29B0(&v31);
-  sub_932BC0(v1 + 1680, (int **)&v31);
-  v26 = v32;
-  v4 = (char *)v31;
-  if ( v32 != v31 )
-  {
-    do
-    {
-      obja = v4;
-      sub_5F7820(v4, 0);
-      v4 = obja + 4;
-    }
-    while ( v26 != obja + 4 );
-    v4 = (char *)v31;
-  }
-  if ( v4 != nullptr )
-    operator delete(v4);
-  sub_5EDFE0(&v30);
-  v19 = ((long double ( *)(int *))*(uint32_t *)(*v1 + 216))(v1);
-  if ( v19 >= 5.0 )
-  {
-    v5 = v1[1680];
-    if ( (unsigned int)(v1[1681] - v5) >> 2 != 0 )
-    {
-      v6 = 0;
-      v7 = 0;
-      do
-      {
-        ++v7;
-        sub_7AFD70(*(uint32_t *)(v5 + 4 * v6), "idle");
-        v5 = v1[1680];
-        v6 = v7;
-      }
-      while ( v7 < (v1[1681] - v5) >> 2 );
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_9368f0)((uint32_t)(uintptr_t)a1);
 }
 
 // Group C [sub_936790] (VA 0x936790) | bad sp value at call has been detected, the output may be wrong!

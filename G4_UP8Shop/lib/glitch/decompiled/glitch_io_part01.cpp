@@ -2,6 +2,14 @@
 #include "glitch_io_part01.h"
 #include <algorithm>
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_e944b0(void);
+extern "C" void g4r_e944e0(void);
+extern "C" void g4r_e94600(void);
+extern "C" void g4r_e94630(void);
+extern "C" void g4r_e94750(void);
+extern "C" void g4r_e94780(void);
+
 
 
 
@@ -4402,9 +4410,7 @@ int glitch::io::CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d::getAttributeValu
 // ----------------------------------------------------------------------------
 int glitch::io::CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d::getAttributeValueAsInt(glitch::io::CXMLReaderImpl<unsigned long, glitch::io::IXMLBase> *self, const unsigned int *a2)
 {
-  return (int)(float)((long double (*)(glitch::io::CXMLReaderImpl<unsigned long, glitch::io::IXMLBase> *, const unsigned int *))*(uint32_t *)(*(uint32_t *)self + 48))(
-                       self,
-                       a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_e944b0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -4413,9 +4419,7 @@ int glitch::io::CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d::getAttributeValu
 // ----------------------------------------------------------------------------
 int glitch::io::CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d::getAttributeValueAsInt(glitch::io::CXMLReaderImpl<unsigned long, glitch::io::IXMLBase> *self, int a2)
 {
-  return (int)(float)((long double (*)(glitch::io::CXMLReaderImpl<unsigned long, glitch::io::IXMLBase> *, int))*(uint32_t *)(*(uint32_t *)self + 52))(
-                       self,
-                       a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_e944e0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -4538,9 +4542,7 @@ int glitch::io::CXMLReaderImpl_unsigned_short_io_IXMLBa_8d8a8e::getAttributeValu
 // ----------------------------------------------------------------------------
 int glitch::io::CXMLReaderImpl_unsigned_short_io_IXMLBa_8d8a8e::getAttributeValueAsInt(glitch::io::CXMLReaderImpl<unsigned short, glitch::io::IXMLBase> *self, const uint16_t *a2)
 {
-  return (int)(float)((long double (*)(glitch::io::CXMLReaderImpl<unsigned short, glitch::io::IXMLBase> *, const uint16_t *))*(uint32_t *)(*(uint32_t *)self + 48))(
-                       self,
-                       a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_e94600)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -4549,9 +4551,7 @@ int glitch::io::CXMLReaderImpl_unsigned_short_io_IXMLBa_8d8a8e::getAttributeValu
 // ----------------------------------------------------------------------------
 int glitch::io::CXMLReaderImpl_unsigned_short_io_IXMLBa_8d8a8e::getAttributeValueAsInt(glitch::io::CXMLReaderImpl<unsigned short, glitch::io::IXMLBase> *self, int a2)
 {
-  return (int)(float)((long double (*)(glitch::io::CXMLReaderImpl<unsigned short, glitch::io::IXMLBase> *, int))*(uint32_t *)(*(uint32_t *)self + 52))(
-                       self,
-                       a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_e94630)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -4674,9 +4674,7 @@ int glitch::io::CXMLReaderImpl_char_io_IXMLBase_c7aab1::getAttributeValue(glitch
 // ----------------------------------------------------------------------------
 int glitch::io::CXMLReaderImpl_char_io_IXMLBase_c7aab1::getAttributeValueAsInt(glitch::io::CXMLReaderImpl<char, glitch::io::IXMLBase> *self, const char *a2)
 {
-  return (int)(float)((long double (*)(glitch::io::CXMLReaderImpl<char, glitch::io::IXMLBase> *, const char *))*(uint32_t *)(*(uint32_t *)self + 48))(
-                       self,
-                       a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_e94750)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -4685,9 +4683,7 @@ int glitch::io::CXMLReaderImpl_char_io_IXMLBase_c7aab1::getAttributeValueAsInt(g
 // ----------------------------------------------------------------------------
 int glitch::io::CXMLReaderImpl_char_io_IXMLBase_c7aab1::getAttributeValueAsInt(glitch::io::CXMLReaderImpl<char, glitch::io::IXMLBase> *self, int a2)
 {
-  return (int)(float)((long double (*)(glitch::io::CXMLReaderImpl<char, glitch::io::IXMLBase> *, int))*(uint32_t *)(*(uint32_t *)self + 52))(
-                       self,
-                       a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_e94780)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

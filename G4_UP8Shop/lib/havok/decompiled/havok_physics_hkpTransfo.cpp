@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpTransfo.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16de6d0(void);
+
 
 
 // recovered bodies (sources/Recovered)
@@ -330,42 +333,7 @@ int hkpTransformAgent::registerAgent(hkpTransformAgent::Self *self)
 // ----------------------------------------------------------------------------
 long double hkpTransformShape::getMaximumProjection(hkpTransformShape::Self *self, const hkVector4f::Self *a2)
 {
-  float v2; // xmm4_4
-  int v3;
-  float v4; // xmm2_4
-  float v5; // xmm3_4
-  float v6; // xmm1_4
-  float v7; // xmm0_4
-  float v8; // xmm4_4
-  float v9; // xmm2_4
-  typedef float _g4_t_v11;
-  typedef float _g4_t_v12[6];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v11)) > _g4_s0 ? (12u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v12)) > _g4_s1 ? (16u + sizeof(_g4_t_v12)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 16u);
-
-  v2 = *((float *)a2 + 1);
-  v3 = *((uint32_t *)self + 5);
-  v4 = (float)(*((float *)self + 12) * *(float *)a2) + (float)(*((float *)self + 13) * v2);
-  v5 = *((float *)a2 + 2);
-  v6 = (float)(*((float *)self + 16) * *(float *)a2) + (float)(*((float *)self + 17) * v2);
-  v7 = (float)(*(float *)a2 * *((float *)self + 20)) + (float)(v2 * *((float *)self + 21));
-  v8 = *((float *)self + 22) * v5;
-  v9 = v4 + (float)(v5 * *((float *)self + 14));
-  v12[1] = v6 + (float)(*((float *)self + 18) * v5);
-  v12[2] = v7 + v8;
-  v12[3] = v7 + v8;
-  v12[0] = v9;
-  v11 = ((long double (*)(int, float *))*(uint32_t *)(*(uint32_t *)v3 + 68))(v3, v12);
-  return (float)((float)((float)((float)(*(float *)a2 * *((float *)self + 24))
-                               + (float)(*((float *)a2 + 1) * *((float *)self + 25)))
-                       + (float)(*((float *)a2 + 2) * *((float *)self + 26)))
-               + v11);
+  return reinterpret_cast<double (*)(uint32_t, uint32_t)>(&g4r_16de6d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

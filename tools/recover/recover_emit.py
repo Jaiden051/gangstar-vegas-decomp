@@ -205,6 +205,7 @@ def clean_text(t, types, enums, protect):
 
 
 def clean_code(t, types, enums, protect):
+    t = re.sub(r"(\*\(_OWORD \*\)[^=;,]+ = )0u?(?=[;,])", r"\1(_OWORD){0}", t)  # _OWORD is a struct in C
     t = ARGNAME_RE.sub(lambda m: m.group(1), t)
     t = re.sub(r"#\d+", "void", t)
     t = re.sub(r"\$[0-9A-Fa-f]{32}", "void", t)

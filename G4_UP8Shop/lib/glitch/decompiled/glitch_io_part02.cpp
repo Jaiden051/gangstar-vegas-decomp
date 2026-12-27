@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_io_part02.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_efab70(void);
+extern "C" void g4r_efaba0(void);
+extern "C" void g4r_efacc0(void);
+extern "C" void g4r_efacf0(void);
+
 
 
 
@@ -3432,9 +3438,7 @@ int glitch::io::CXMLReaderImpl_char_IReferenceCounted_10ae10::getAttributeValue(
 // ----------------------------------------------------------------------------
 int glitch::io::CXMLReaderImpl_char_IReferenceCounted_10ae10::getAttributeValueAsInt(glitch::io::CXMLReaderImpl<char, glitch::IReferenceCounted> *self, const char *a2)
 {
-  return (int)(float)((long double (*)(glitch::io::CXMLReaderImpl<char, glitch::IReferenceCounted> *, const char *))*(uint32_t *)(*(uint32_t *)self + 52))(
-                       self,
-                       a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_efab70)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3443,9 +3447,7 @@ int glitch::io::CXMLReaderImpl_char_IReferenceCounted_10ae10::getAttributeValueA
 // ----------------------------------------------------------------------------
 int glitch::io::CXMLReaderImpl_char_IReferenceCounted_10ae10::getAttributeValueAsInt(glitch::io::CXMLReaderImpl<char, glitch::IReferenceCounted> *self, int a2)
 {
-  return (int)(float)((long double (*)(glitch::io::CXMLReaderImpl<char, glitch::IReferenceCounted> *, int))*(uint32_t *)(*(uint32_t *)self + 56))(
-                       self,
-                       a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_efaba0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3568,9 +3570,7 @@ int glitch::io::CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::getAttributeValu
 // ----------------------------------------------------------------------------
 int glitch::io::CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::getAttributeValueAsInt(glitch::io::CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *self, const wchar_t *a2)
 {
-  return (int)(float)((long double (*)(glitch::io::CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *, const wchar_t *))*(uint32_t *)(*(uint32_t *)self + 52))(
-                       self,
-                       a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_efacc0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3579,9 +3579,7 @@ int glitch::io::CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::getAttributeValu
 // ----------------------------------------------------------------------------
 int glitch::io::CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::getAttributeValueAsInt(glitch::io::CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *self, int a2)
 {
-  return (int)(float)((long double (*)(glitch::io::CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *, int))*(uint32_t *)(*(uint32_t *)self + 56))(
-                       self,
-                       a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_efacf0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

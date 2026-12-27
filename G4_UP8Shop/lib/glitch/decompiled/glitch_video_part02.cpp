@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_video_part02.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_e34a20(void);
+
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_e1f6e0(void);
@@ -13962,66 +13965,7 @@ int glitch::video::ITexture::serializeAttributes(int a1, int a2)
 // ----------------------------------------------------------------------------
 int glitch::video::ITexture::deserializeAttributes(glitch::video::ITexture::Self *a1, int a2)
 {
-  int (*v3)(int, const char *, char **);
-  char **StringsInternal;
-  int v5;
-  int (*v6)(int, const char *, char **);
-  char **v7;
-  int v8;
-  int (*v9)(int, const char *, char **);
-  char **v10;
-  int v11;
-  int (*v12)(int, const char *, char **);
-  char **v13;
-  int v14;
-  int (*v15)(int, const char *, char **);
-  char **v16;
-  int v17;
-  char v18;
-  int (*v19)(int, const char *, char **);
-  char **v20;
-  int v21;
-  float v23;
-  float v24;
-  float v25;
-  float v26;
-
-  G4_VCALL<void>(a2, 48, "Sampling State");
-  v3 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
-  StringsInternal = glitch::video::getStringsInternal_eae32a90();
-  v5 = v3(a2, "Min Filter", StringsInternal);
-  glitch::video::ITexture::setMinFilter((int)(uintptr_t)(a1), v5);
-  v6 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
-  v7 = glitch::video::getStringsInternal_eae32a90();
-  v8 = v6(a2, "Max Filter", v7);
-  glitch::video::ITexture::setMagFilter((int)(uintptr_t)(a1), v8);
-  v9 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
-  v10 = glitch::video::getStringsInternal_eae32ab0();
-  v11 = v9(a2, "Wrap S", v10);
-  glitch::video::ITexture::setWrap(a1, 0, v11);
-  v12 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
-  v13 = glitch::video::getStringsInternal_eae32ab0();
-  v14 = v12(a2, "Wrap T", v13);
-  glitch::video::ITexture::setWrap(a1, 1, v14);
-  v15 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
-  v16 = glitch::video::getStringsInternal_eae32ab0();
-  v17 = v15(a2, "Wrap R", v16);
-  glitch::video::ITexture::setWrap(a1, 2, v17);
-  v18 = G4_VCALL<int>(a2, 228, "Compare R To Texture");
-  glitch::video::ITexture::setCompareRToTexture(a1, v18);
-  v19 = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
-  v20 = glitch::video::getStringsInternal_eae25360();
-  v21 = v19(a2, "Compare Mode", v20);
-  glitch::video::ITexture::setCompareMode((int)(uintptr_t)(a1), v21);
-  v23 = ((long double (*)(int, const char *))*(uint32_t *)(*(uint32_t *)a2 + 112))(a2, "Anisotropy");
-  glitch::video::ITexture::setAnisotropy((glitch::video::ITexture::Self **)a1, v23);
-  v24 = ((long double (*)(int, const char *))*(uint32_t *)(*(uint32_t *)a2 + 112))(a2, "LOD Bias");
-  glitch::video::ITexture::setLODBias((glitch::video::ITexture::Self **)a1, v24);
-  v25 = ((long double (*)(int, const char *))*(uint32_t *)(*(uint32_t *)a2 + 112))(a2, "Min LOD");
-  glitch::video::ITexture::setMinLOD((glitch::video::ITexture::Self **)a1, v25);
-  v26 = ((long double (*)(int, const char *))*(uint32_t *)(*(uint32_t *)a2 + 112))(a2, "Max LOD");
-  glitch::video::ITexture::setMaxLOD((glitch::video::ITexture::Self **)a1, v26);
-  return G4_VCALL<int>(a2, 60);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_e34a20)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

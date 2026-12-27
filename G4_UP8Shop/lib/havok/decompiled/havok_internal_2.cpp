@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_internal_2.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16547a0(void);
+
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_16488b0(void);
@@ -1371,14 +1374,7 @@ float sub_16544A0(__m128i a1)
 // ----------------------------------------------------------------------------
 bool IConvexOverlapImpl::checkOverlap(IConvexOverlapImpl::Self *self, const hkgpMesh::IConvexOverlap::IConvexShape *a2, const hkgpMesh::IConvexOverlap::IConvexShape *a3, float a4)
 {
-  float v5;
-
-  v5 = ((long double (*)(IConvexOverlapImpl::Self *, const hkgpMesh::IConvexOverlap::IConvexShape *, const hkgpMesh::IConvexOverlap::IConvexShape *, int))*(uint32_t *)(*(uint32_t *)self + 8))(
-         self,
-         a2,
-         a3,
-         1);
-  return a4 >= v5;
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16547a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, COERCE_UNSIGNED_INT(a4));
 }
 
 // ----------------------------------------------------------------------------

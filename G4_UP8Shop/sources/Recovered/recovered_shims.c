@@ -20193,7 +20193,7 @@ float * g4r_179ff50(int32_t g4p_a1, int32_t g4p_a2, float * g4p_a3, float * g4p_
     if ( v56 != 0 )
       *(__m128i *)v57 = _mm_cvtsi32_si128(((unsigned int)v56 + 243712) << 12);
     else
-      __builtin_memset(&(*(_OWORD *)v57), 0, 16);
+      G4R_SET16(*(_OWORD *)v57, (_OWORD){0});
     v140 = *(float *)(a1 + 8);
     v58 = *(float **)(a2 + 48);
     v59 = *(float **)(a2 + 52);

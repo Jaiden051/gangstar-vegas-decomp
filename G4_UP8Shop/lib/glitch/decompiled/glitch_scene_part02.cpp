@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_scene_part02.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_f496a0(void);
+
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_ec5ca0(void);
@@ -22673,99 +22676,7 @@ int g4_thunk_0xf49690_88(
 // ============================================================================
 void glitch::scene::ISceneNode::serializeAttributes(glitch::scene::ISceneNode::Self *a1, int *a2, uint32_t *a3)
 {
-  unsigned int v3;
-  unsigned int v4;
-  int v5;
-  void (*v6)(int, const char *, int, uint32_t);
-  int v7;
-  void (*v8)(int, const char *, int, uint32_t);
-  int v9;
-  void (*v10)(int, const char *, int, uint32_t);
-  int v11;
-  void (*v12)(int, const char *, int, uint32_t);
-  int v13;
-  void (*v14)(int, const char *, int, uint32_t);
-  int v15;
-  int v16;
-  char **StringsInternal;
-  void (*v18)(int, const char *, bool, uint32_t);
-  bool isDebugObject;
-  void (*v20)(int, const char *, uint32_t, uint32_t);
-  void (*v21)(int, const char *, int, uint32_t);
-  int v22;
-  typedef float _g4_t_v23;
-  typedef int16_t _g4_t_v24;
-  typedef char _g4_t_v25;
-  typedef char _g4_t_v26;
-  typedef char _g4_t_v27;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (5u + sizeof(_g4_t_v23)) > _g4_s0 ? (5u + sizeof(_g4_t_v23)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v24)) > _g4_s1 ? (40u + sizeof(_g4_t_v24)) : _g4_s1,
-    _g4_s3 = (42u + sizeof(_g4_t_v25)) > _g4_s2 ? (42u + sizeof(_g4_t_v25)) : _g4_s2,
-    _g4_s4 = (43u + sizeof(_g4_t_v26)) > _g4_s3 ? (43u + sizeof(_g4_t_v26)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v27)) > _g4_s4 ? (44u + sizeof(_g4_t_v27)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 5u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 40u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 42u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 43u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 44u);
-
-  if ( a2 != nullptr )
-  {
-    v3 = (*(int (**)(glitch::scene::ISceneNode::Self *))(*(uint32_t *)a1 + 212))(a1);
-    v24 = v3;
-    v27 = 0;
-    v4 = HIWORD(v3);
-    v26 = HIBYTE(v3);
-    v5 = *a2;
-    v25 = v4;
-    (*(void (**)(int *, const char *, int16_t *, int))(v5 + 124))(a2, "Type", &v24, 1);
-    (*(void (**)(int *, const char *, uint32_t, uint32_t))(*a2 + 124))(a2, "Name", *((uint32_t *)a1 + 3), 0);
-    v6 = *(void (**)(int, const char *, int, uint32_t))(*a2 + 124);
-    v7 = (*(int (**)(glitch::scene::ISceneNode::Self *))(*(uint32_t *)a1 + 96))(a1);
-    v6((int)(uintptr_t)(a2), "UID", v7, 0);
-    v8 = *(void (**)(int, const char *, int, uint32_t))(*a2 + 124);
-    v9 = (*(int (**)(glitch::scene::ISceneNode::Self *))(*(uint32_t *)a1 + 100))(a1);
-    v8((int)(uintptr_t)(a2), "ScopeID", v9, 0);
-    (*(void (**)(int *, const char *, uint32_t, uint32_t))(*a2 + 76))(a2, "Id", *((uint32_t *)a1 + 57), 0);
-    v10 = *(void (**)(int, const char *, int, uint32_t))(*a2 + 424);
-    v11 = (*(int (**)(glitch::scene::ISceneNode::Self *))(*(uint32_t *)a1 + 180))(a1);
-    v10((int)(uintptr_t)(a2), "Position", v11, 0);
-    v12 = *(void (**)(int, const char *, int, uint32_t))(*a2 + 568);
-    v13 = (*(int (**)(glitch::scene::ISceneNode::Self *))(*(uint32_t *)a1 + 172))(a1);
-    v12((int)(uintptr_t)(a2), "Rotation", v13, 0);
-    v14 = *(void (**)(int, const char *, int, uint32_t))(*a2 + 424);
-    v15 = (*(int (**)(glitch::scene::ISceneNode::Self *))(*(uint32_t *)a1 + 164))(a1);
-    v14((int)(uintptr_t)(a2), "Scale", v15, 0);
-    (*(void (**)(int *, const char *, bool, uint32_t))(*a2 + 216))(
-      a2,
-      "Visible",
-      (*((uint32_t *)a1 + 61) & 0x18) == 24,
-      0);
-    v16 = *((uint32_t *)a1 + 61) & 7;
-    StringsInternal = (char **)(uintptr_t)(glitch::scene::getStringsInternal());
-    (*(void (**)(int *, const char *, int, char **, uint32_t))(*a2 + 244))(
-      a2,
-      "AutomaticCulling",
-      v16,
-      StringsInternal,
-      0);
-    v18 = *(void (**)(int, const char *, bool, uint32_t))(*a2 + 216);
-    isDebugObject = glitch::scene::ISceneNode::isDebugObject(a1);
-    v18((int)(uintptr_t)(a2), "IsDebugObject", isDebugObject, 0);
-    if ( a3 != nullptr && *a3 == 2 )
-    {
-      v20 = *(void (**)(int, const char *, uint32_t, uint32_t))(*a2 + 100);
-      v23 = ((long double (*)(glitch::scene::ISceneNode::Self *))*(uint32_t *)(*(uint32_t *)a1 + 232))(a1);
-      v20((int)(uintptr_t)(a2), "Camera Offset", LODWORD(v23), 0);
-      v21 = *(void (**)(int, const char *, int, uint32_t))(*a2 + 76);
-      v22 = (*(int (**)(glitch::scene::ISceneNode::Self *))(*(uint32_t *)a1 + 240))(a1);
-      v21((int)(uintptr_t)(a2), "Rendering Layer", v22, 0);
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_f496a0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

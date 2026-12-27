@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_collada_part04.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_d8a820(void);
+
 
 
 
@@ -5481,18 +5484,7 @@ long double glitch::collada::CTimelineController::getClipLength(
         glitch::collada::CTimelineController::Self *self,
         int a2)
 {
-  float v3;
-  float v4;
-  float v5;
-
-  v3 = ((long double (*)(glitch::collada::CTimelineController::Self *, int))*(uint32_t *)(*(uint32_t *)self + 40))(
-         self,
-         a2);
-  v5 = v3;
-  v4 = ((long double (*)(glitch::collada::CTimelineController::Self *, int))*(uint32_t *)(*(uint32_t *)self + 36))(
-         self,
-         a2);
-  return (float)(v5 - v4);
+  return reinterpret_cast<double (*)(uint32_t, uint32_t)>(&g4r_d8a820)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 

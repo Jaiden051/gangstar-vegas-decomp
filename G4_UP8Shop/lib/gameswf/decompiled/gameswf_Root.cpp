@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_Root.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_10d1ed0(void);
+extern "C" void g4r_10d1f00(void);
+extern "C" void g4r_10d3ec0(void);
+
 
 
 // recovered bodies (sources/Recovered)
@@ -419,7 +424,7 @@ int gameswf::Root::getMovieVersion(gameswf::Root::Self *self)
 // ----------------------------------------------------------------------------
 int gameswf::Root::getMovieWidth(gameswf::Root::Self *self)
 {
-  return (int)(float)((long double (*)(uint32_t))*(uint32_t *)(**((uint32_t **)self + 3) + 44))(*((uint32_t *)self + 3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_10d1ed0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -428,7 +433,7 @@ int gameswf::Root::getMovieWidth(gameswf::Root::Self *self)
 // ----------------------------------------------------------------------------
 int gameswf::Root::getMovieHeight(gameswf::Root::Self *self)
 {
-  return (int)(float)((long double (*)(uint32_t))*(uint32_t *)(**((uint32_t **)self + 3) + 48))(*((uint32_t *)self + 3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_10d1f00)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1260,179 +1265,7 @@ int gameswf::Root::setCameraFOV(gameswf::Root::Self *self, float a2)
 // ----------------------------------------------------------------------------
 gameswf::Root::Self * gameswf::Root::Construct(gameswf::Root::Self *self, gameswf::Player::Self *a2, gameswf::MovieDefImpl::Self *a3)
 {
-  char *v3;
-  unsigned int v4;
-  char *v5;
-  char *v6;
-  unsigned int v7;
-  char *v8;
-  gameswf::Self *WeakProxy;
-  gameswf::Self *v10;
-  gameswf::ASLoaderManager::Self *v12;
-  gameswf::Root::Self *result;
-  float v14;
-  float v15;
-  float v16;
-  gameswf::Self *v17;
-
-  gameswf::RefCounted::RefCounted(self);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208EFE0);
-  *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)(a3);
-  if ( a3 != nullptr )
-    gameswf::RefCounted::addRef(a3);
-  v3 = (char *)self + 100;
-  *((uint32_t *)self + 4) = 0;
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 6) = 0;
-  *((uint32_t *)self + 7) = 1;
-  *((uint32_t *)self + 8) = 1;
-  *((uint32_t *)self + 9) = 0;
-  *((uint32_t *)self + 10) = 0;
-  *((uint32_t *)self + 11) = 1;
-  *((uint32_t *)self + 12) = 1;
-  *((uint32_t *)self + 13) = 1065353216;
-  *((uint32_t *)self + 14) = 1113325568;
-  *((uint32_t *)self + 15) = 0;
-  *((uint32_t *)self + 16) = 0;
-  *((uint32_t *)self + 17) = 0;
-  *((uint32_t *)self + 18) = 0;
-  *((uint32_t *)self + 19) = 0;
-  *((uint32_t *)self + 20) = 0;
-  *((uint32_t *)self + 21) = 0;
-  *((uint32_t *)self + 22) = 0;
-  *((uint32_t *)self + 23) = 0;
-  *((uint8_t *)self + 96) = 1;
-  v4 = 24;
-  if ( (((unsigned int)(uintptr_t)(self) + 100) & 1) != 0 )
-  {
-    v3 = (char *)self + 101;
-    *((uint8_t *)self + 100) = 0;
-    LOBYTE(v4) = 23;
-    if ( (((unsigned int)(uintptr_t)(self) + 101) & 2) == 0 )
-      goto LABEL_5;
-  }
-  else if ( ((uint8_t)(uintptr_t)v3 & 2) == 0 )
-  {
-    goto LABEL_5;
-  }
-  *(uint16_t *)v3 = 0;
-  v4 -= 2;
-  v3 += 2;
-LABEL_5:
-  memset(v3, 0, 4 * (v4 >> 2));
-  v5 = &v3[4 * (v4 >> 2)];
-  if ( (v4 & 2) != 0 )
-  {
-    *(uint16_t *)v5 = 0;
-    v5 += 2;
-  }
-  if ( (v4 & 1) != 0 )
-    *v5 = 0;
-  v6 = (char *)self + 124;
-  *((uint32_t *)self + 25) = 1065353216;
-  *((uint32_t *)self + 29) = 1065353216;
-  v7 = 24;
-  if ( (((unsigned int)(uintptr_t)(self) + 124) & 1) != 0 )
-  {
-    *((uint8_t *)self + 124) = 0;
-    v6 = (char *)self + 125;
-    LOBYTE(v7) = 23;
-  }
-  if ( ((uint8_t)(uintptr_t)v6 & 2) != 0 )
-  {
-    *(uint16_t *)v6 = 0;
-    v7 -= 2;
-    v6 += 2;
-  }
-  memset(v6, 0, 4 * (v7 >> 2));
-  v8 = &v6[4 * (v7 >> 2)];
-  if ( (v7 & 2) != 0 )
-  {
-    *(uint16_t *)v8 = 0;
-    v8 += 2;
-  }
-  if ( (v7 & 1) != 0 )
-    *v8 = 0;
-  *((uint32_t *)self + 31) = 1065353216;
-  *((uint32_t *)self + 35) = 1065353216;
-  *((uint32_t *)self + 37) = 0;
-  *((uint32_t *)self + 38) = 0;
-  *((uint8_t *)self + 156) = 0;
-  *((uint8_t *)self + 157) = 0;
-  *((uint8_t *)self + 158) = 0;
-  *((uint8_t *)self + 159) = -1;
-  *((uint32_t *)self + 40) = 0;
-  *((uint32_t *)self + 41) = 0;
-  *((uint32_t *)self + 42) = 0;
-  *((uint32_t *)self + 43) = 0;
-  *((uint32_t *)self + 44) = 0;
-  *((uint32_t *)self + 45) = 0;
-  *((uint32_t *)self + 46) = 0;
-  *((uint32_t *)self + 47) = 0;
-  *((uint8_t *)self + 192) = 0;
-  *((uint8_t *)self + 193) = 0;
-  *((uint8_t *)self + 194) = 0;
-  *((uint32_t *)self + 49) = 0;
-  *((uint32_t *)self + 50) = 0;
-  *((uint32_t *)self + 51) = 1065353216;
-  *((uint32_t *)self + 52) = 1065353216;
-  *((uint32_t *)self + 53) = 0;
-  *((uint32_t *)self + 54) = 0;
-  *((uint8_t *)self + 220) = 0;
-  *((uint8_t *)self + 221) = 0;
-  *((uint8_t *)self + 222) = 0;
-  *((uint32_t *)self + 56) = 0;
-  *((uint32_t *)self + 57) = 1065353216;
-  *((uint32_t *)self + 58) = 1065353216;
-  *((uint32_t *)self + 59) = 0;
-  *((uint32_t *)self + 60) = 10;
-  *((uint32_t *)self + 61) = 2000;
-  *((uint32_t *)self + 62) = 256;
-  *((uint32_t *)self + 63) = 0;
-  *((uint32_t *)self + 64) = 0;
-  *((uint32_t *)self + 65) = 0;
-  *((uint32_t *)self + 66) = 0;
-  *((uint32_t *)self + 67) = 0;
-  *((uint32_t *)self + 68) = 0;
-  *((uint32_t *)self + 69) = 0;
-  *((uint32_t *)self + 70) = 0;
-  *((uint32_t *)self + 71) = 0;
-  *((uint32_t *)self + 72) = 0;
-  *((uint32_t *)self + 73) = 0;
-  *((uint32_t *)self + 74) = 0;
-  *((uint32_t *)self + 75) = 0;
-  *((uint32_t *)self + 76) = 0;
-  *((uint32_t *)self + 77) = 0;
-  *((uint32_t *)self + 78) = 0;
-  *((uint32_t *)self + 79) = (uint32_t)(uintptr_t)(a2);
-  if ( a2 != nullptr )
-  {
-    WeakProxy = (gameswf::Self *)gameswf::RefCounted::getWeakProxy(a2);
-    v10 = *((gameswf::Self **)self + 78);
-    if ( WeakProxy != v10 )
-    {
-      if ( v10 != nullptr && (*(uint16_t *)v10)-- == 1 )
-      {
-        v17 = WeakProxy;
-        gameswf::free_internal(v10);
-        WeakProxy = v17;
-      }
-      *((uint32_t *)self + 78) = (uint32_t)(uintptr_t)(WeakProxy);
-      if ( WeakProxy != nullptr )
-        ++*(uint16_t *)WeakProxy;
-    }
-  }
-  gameswf::Root::setCameraFOV(self, *((float *)self + 14));
-  v14 = ((long double (*)(uint32_t))*(uint32_t *)(**((uint32_t **)self + 3) + 48))(*((uint32_t *)self + 3));
-  v16 = v14;
-  v15 = ((long double (*)(uint32_t))*(uint32_t *)(**((uint32_t **)self + 3) + 44))(*((uint32_t *)self + 3));
-  gameswf::Root::setDisplayViewport(self, 0, 0, (char *)(int)v15, (int)v16, 0);
-  *((float *)self + 58) = 1.0f / (float)gameswf::Root::getFrameRate(self);  // seconds per frame
-  gameswf::Player::setRoot(a2, self);
-  v12 = (gameswf::ASLoaderManager::Self *)opNew(0x20u);
-  result = (gameswf::Root::Self *)(gameswf::ASLoaderManager::Construct(v12, a2));
-  *((uint32_t *)self + 77) = (uint32_t)(uintptr_t)(v12);
-  return result;
+  return (gameswf::Root::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_10d3ec0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

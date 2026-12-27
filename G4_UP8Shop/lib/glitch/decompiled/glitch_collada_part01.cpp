@@ -2,6 +2,9 @@
 #include "glitch_collada_part01.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_cfb380(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_d04910(void);
 
 
@@ -69,140 +72,7 @@ namespace CProjectionBasedLODSelector {
 // ----------------------------------------------------------------------------
 int glitch::collada::CParametricController1DBase::getClipWeights(uint32_t *a1, uint32_t *a2, int a3, uint32_t *a4)
 {
-  uint32_t *v4;
-  int v5;
-  uint16_t *v6;
-  uint16_t v7;
-  int v8;
-  int v9;
-  int v10;
-  float *v11;
-  int v12;
-  float v13; // xmm0_4
-  int v14;
-  float v15; // xmm1_4
-  float v16; // xmm2_4
-  int result;
-  uint32_t *v18;
-  float v19; // xmm3_4
-  int v20;
-  int v21;
-  uint32_t *v22;
-  __m128 v23;
-  __m128 v24;
-  __m128 v25;
-  float v26; // xmm0_4
-  float v27; // xmm1_4
-  float v28; // xmm1_4
-  float v39;
-  int v40;
-  int v41;
-  int v42;
-  uint32_t *v43;
-  int v44;
-
-  v39 = ((long double (*)(uint32_t *, uint32_t *))*(uint32_t *)(*a1 + 28))(a1, a2);
-  if ( a4 != nullptr )
-  {
-    *a4 = *a2;
-    a4[1] = a2[1];
-    a4[2] = a2[2];
-  }
-  v4 = (uint32_t *)a1[11];
-  v43 = v4;
-  v5 = v4[5];
-  if ( v5 > 0 )
-  {
-    v6 = (uint16_t *)((char *)&v4[(int)(float)((float)(v5 - 1) * v39) + 6] + v4[6]);
-    v7 = v6[1];
-    if ( v7 != 0 )
-    {
-      v41 = v4[8] + 4;
-      v8 = *v6;
-      v44 = 2 * (v8 + v7);
-      v9 = 2 * v8;
-      v40 = (int)(uintptr_t)(v4) + v4[4] + 16;
-      v10 = (int)(uintptr_t)(v4) + v4[2] + 8;
-      do
-      {
-        v11 = (float *)(v40 + 8 * *(uint16_t *)((char *)v43 + v9 + v41 + 28));
-        v12 = v10 + 20 * *(uint16_t *)v11;
-        v13 = *(float *)(v12 + 16);
-        v14 = v10 + 20 * *((uint16_t *)v11 + 1);
-        v15 = *(float *)(v14 + 16);
-        if ( v13 > v15 )
-        {
-          if ( v39 >= v13 )
-            goto LABEL_12;
-          if ( v15 >= v39 )
-          {
-            v28 = (float)(v15 - v39) * v11[1];
-            *(uint32_t *)a3 = *(uint32_t *)v12;
-            *(float *)(a3 + 4) = v28;
-            *(uint32_t *)(a3 + 8) = *(uint32_t *)v14;
-            *(float *)(a3 + 12) = 1.0 - v28;
-            return 2;
-          }
-        }
-        else if ( v39 >= v13 && v15 >= v39 )
-        {
-LABEL_12:
-          v16 = (float)(v39 - v13) * v11[1];
-          *(uint32_t *)a3 = *(uint32_t *)v12;
-          *(float *)(a3 + 4) = 1.0 - v16;
-          *(uint32_t *)(a3 + 8) = *(uint32_t *)v14;
-          *(float *)(a3 + 12) = v16;
-          return 2;
-        }
-        v9 += 2;
-      }
-      while ( v9 != v44 );
-    }
-  }
-  v42 = v43[1];
-  result = 0;
-  if ( v42 > 0 )
-  {
-    v18 = nullptr;
-    v19 = 3.4028235e38f;
-    v20 = 0;
-    v21 = (int)(uintptr_t)(v43) + v43[2] + 8;
-    while ( 1 )
-    {
-      v22 = (uint32_t *)(v21 + v20);
-g4_m128_raw(v23) = LODWORD(v39);
-g4_m128_lane<float>(v23, 0) = v39 - *(float *)(v21 + v20 + 16);
-      v24 = _mm_and_ps(v23, g4_m128_u32(0x7FFFFFFFu));
-      v25 = _mm_cmplt_ss(g4_m128_u32(0x3F000000u), v24);
-      LODWORD(v26) =g4_m128_lane<uint32_t>(_mm_andnot_ps(v25, v24), 0) | COERCE_UNSIGNED_INT(1.0 -g4_m128_lane<float>(v24, 0)) &g4_m128_lane<int32_t>(v25, 0);
-      if ( v26 >= v19 )
-        v22 = v18;
-      ++result;
-      v20 += 20;
-      v27 = fminf(v26, v19);
-      v18 = v22;
-      if ( result == v42 )
-        break;
-      v19 = v27;
-    }
-    if ( v22 != nullptr )
-    {
-      if ( a4 != nullptr )
-      {
-        *a4 = v22[1];
-        a4[1] = v22[2];
-        a4[2] = v22[3];
-      }
-      *(uint32_t *)a3 = *v22;
-      *(uint32_t *)(a3 + 4) = 1065353216;
-      return 1;
-    }
-    else
-    {
-      return 0;
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_cfb380)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------

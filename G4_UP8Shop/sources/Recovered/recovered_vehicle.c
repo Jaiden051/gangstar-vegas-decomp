@@ -2475,52 +2475,6 @@ LABEL_11:
 #undef v38
 #undef v39
 
-// x86 VA 0x1863f60  _ZNK29hkpVehicleDefaultTransmission19calcTransmissionRPMEPK18hkpVehicleInstanceRN22hkpVehicleTransmission18TransmissionOutputE  (sp fixes: )
-double g4r_1863f60(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3)
-{
-  unsigned char _g4sf[64] __attribute__((aligned(16)));
-  __builtin_memset(_g4sf, 0, sizeof(_g4sf));
-  G4R_ENTER(0x1863f60u);
-#define a1 (*(uint32_t * *)(_g4sf + 48))
-#define a2 (*(int32_t *)(_g4sf + 52))
-#define a3 (*(int32_t *)(_g4sf + 56))
-  double v3;
-  int32_t v4;
-  int32_t v5;
-  int32_t v6;
-  int32_t v7;
-  float v8;
-  float v9;
-  float v10;
-#define v12 (*(float *)(_g4sf + 4))
-  a1 = g4p_a1;
-  a2 = g4p_a2;
-  a3 = g4p_a3;
-  v4 = *(char *)(*(_DWORD *)(a2 + 28) + 32);
-  if ( (char)v4 <= 0 )
-  {
-    v8 = 0.0;
-  }
-  else
-  {
-    v5 = *(_DWORD *)(a2 + 76);
-    v6 = 0;
-    v7 = 4 * v4;
-    v8 = 0.0;
-    do
-    {
-      v9 = *(float *)(v5 + 196);
-      v5 += 224;
-      v10 = (float)((float)(v9 * 60.0) * 0.15915494f) * *(float *)(a1[10] + v6);
-      v6 += 4;
-      v8 = v8 + v10;
-    }
-    while ( v6 != v7 );
-  }
-  (*(void (__cdecl **)(int, int, int))(*a1 + 40))((int)a1, a2, a3);
-  v12 = v3;
-  return fmaxf(0.0, v12 * v8);
-}
 #undef a1
 #undef a2
 #undef a3
@@ -2910,98 +2864,6 @@ int32_t g4r_1867f20(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, uint32_t g4p
 #undef a5
 #undef v12
 
-// x86 VA 0x1868380  _ZN29hkpVehicleDefaultAerodynamics16calcAerodynamicsEfPK18hkpVehicleInstanceRN22hkpVehicleAerodynamics22AerodynamicsDragOutputE  (sp fixes: )
-void g4r_1868380(float * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4)
-{
-  unsigned char _g4sf[96] __attribute__((aligned(16)));
-  __builtin_memset(_g4sf, 0, sizeof(_g4sf));
-  G4R_ENTER(0x1868380u);
-#define a1 (*(float * *)(_g4sf + 80))
-#define a2 (*(int32_t *)(_g4sf + 84))
-#define a3 (*(int32_t *)(_g4sf + 88))
-#define a4 (*(int32_t *)(_g4sf + 92))
-  double v4;
-  float * v5;
-  float v6;
-  uint32_t * v7;
-  float v8;
-  float v9;
-  float v10;
-  float v11;
-  float v12;
-  float v13;
-  float v14;
-  float v15;
-  float v16;
-#define v17 (*(float *)(_g4sf + 4))
-#define v18 (*(float *)(_g4sf + 4))
-#define v19 (*(float *)(_g4sf + 8))
-#define v20 (*(float *)(_g4sf + 12))
-#define v21 (*(float *)(_g4sf + 16))
-#define v22 (*(float *)(_g4sf + 16))
-#define v23 (*(float *)(_g4sf + 20))
-#define v24 (*(int32_t *)(_g4sf + 24))
-#define v25 (*(float *)(_g4sf + 32))
-#define v26 (*(float *)(_g4sf + 36))
-#define v27 (*(float *)(_g4sf + 40))
-#define v28 (*(float *)(_g4sf + 44))
-  a1 = g4p_a1;
-  a2 = g4p_a2;
-  a3 = g4p_a3;
-  a4 = g4p_a4;
-  v5 = *(float **)(a3 + 28);
-  v6 = v5[16];
-  v7 = (unsigned int *)(*(_DWORD *)(a3 + 24) + 224);
-  v8 = v5[17];
-  v9 = *(float *)(*(_DWORD *)(a3 + 24) + 240);
-  v10 = v5[18];
-  v11 = *(float *)(*(_DWORD *)(a3 + 24) + 272);
-  v12 = (float)((float)(v6 * v9) + (float)(*(float *)(*(_DWORD *)(a3 + 24) + 256) * v8)) + (float)(v10 * v11);
-  v13 = *(float *)(*(_DWORD *)(a3 + 24) + 276);
-  v17 = (float)((float)(*(float *)(*(_DWORD *)(a3 + 24) + 260) * v8)
-              + (float)(*(float *)(*(_DWORD *)(a3 + 24) + 244) * v6))
-      + (float)(v10 * v13);
-  v19 = (float)((float)(*(float *)(*(_DWORD *)(a3 + 24) + 264) * v8)
-              + (float)(*(float *)(*(_DWORD *)(a3 + 24) + 248) * v6))
-      + (float)(*(float *)(*(_DWORD *)(a3 + 24) + 280) * v10);
-  v20 = (float)((float)(v8 * *(float *)(*(_DWORD *)(a3 + 24) + 268))
-              + (float)(v6 * *(float *)(*(_DWORD *)(a3 + 24) + 252)))
-      + (float)(v10 * *(float *)(*(_DWORD *)(a3 + 24) + 284));
-  v14 = v5[12];
-  v15 = v5[13];
-  v16 = v5[14];
-  v28 = (float)((float)(v9 * v14) + (float)(*(float *)(*(_DWORD *)(a3 + 24) + 256) * v15)) + (float)(v11 * v16);
-  v27 = (float)((float)(*(float *)(*(_DWORD *)(a3 + 24) + 244) * v14)
-              + (float)(*(float *)(*(_DWORD *)(a3 + 24) + 260) * v15))
-      + (float)(v13 * v16);
-  v26 = (float)((float)(*(float *)(*(_DWORD *)(a3 + 24) + 248) * v14)
-              + (float)(*(float *)(*(_DWORD *)(a3 + 24) + 264) * v15))
-      + (float)(*(float *)(*(_DWORD *)(a3 + 24) + 280) * v16);
-  v25 = (float)((float)(v14 * *(float *)(*(_DWORD *)(a3 + 24) + 252))
-              + (float)(v15 * *(float *)(*(_DWORD *)(a3 + 24) + 268)))
-      + (float)(v16 * *(float *)(*(_DWORD *)(a3 + 24) + 284));
-  *(float *)&v24 = (float)((float)(v12 * *(float *)(*(_DWORD *)(a3 + 24) + 432))
-                         + (float)(v17 * *(float *)(*(_DWORD *)(a3 + 24) + 436)))
-                 + (float)(v19 * *(float *)(*(_DWORD *)(a3 + 24) + 440));
-  (*(void (__cdecl **)(int, int))(*(_DWORD *)a1 + 24))((int)a1, v24);
-  v21 = v4;
-  v23 = v21;
-  (*(void (__cdecl **)(int, int))(*(_DWORD *)a1 + 28))((int)a1, v24);
-  v22 = v4;
-  *(float *)a4 = (float)(v12 * v23) + (float)(v28 * v22);
-  *(float *)(a4 + 4) = (float)(v17 * v23) + (float)(v27 * v22);
-  *(float *)(a4 + 8) = (float)(v19 * v23) + (float)(v26 * v22);
-  *(float *)(a4 + 12) = (float)(v23 * v20) + (float)(v25 * v22);
-  v18 = G4C_1740430((int32_t *)v7);
-  *(float *)a4 = (float)(a1[8] * v18) + *(float *)a4;
-  *(float *)(a4 + 4) = (float)(a1[9] * v18) + *(float *)(a4 + 4);
-  *(float *)(a4 + 8) = (float)(a1[10] * v18) + *(float *)(a4 + 8);
-  *(float *)(a4 + 12) = (float)(v18 * a1[11]) + *(float *)(a4 + 12);
-  *(_DWORD *)(a4 + 16) = 0;
-  *(_DWORD *)(a4 + 20) = 0;
-  *(_DWORD *)(a4 + 24) = 0;
-  *(_DWORD *)(a4 + 28) = 0;
-}
 #undef a1
 #undef a2
 #undef a3
@@ -4750,11 +4612,9 @@ const void *g4_recovered_fn_target_vehicle(uint32_t va)
     case 0x1863130u: return (const void *)&g4r_1863130;
     case 0x1863240u: return (const void *)&g4r_1863240;
     case 0x18636a0u: return (const void *)&g4r_18636a0;
-    case 0x1863f60u: return (const void *)&g4r_1863f60;
     case 0x18646f0u: return (const void *)&g4r_18646f0;
     case 0x1866950u: return (const void *)&g4r_1866950;
     case 0x1867f20u: return (const void *)&g4r_1867f20;
-    case 0x1868380u: return (const void *)&g4r_1868380;
     case 0x18686d0u: return (const void *)&g4r_18686d0;
     case 0x1868d00u: return (const void *)&g4r_1868d00;
     case 0x186a070u: return (const void *)&g4r_186a070;

@@ -7,6 +7,8 @@
 #include "../../../sources/Core/Memory/GameAllocator.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_4e69b0(void);
+
 
 
 
@@ -12675,19 +12677,7 @@ int nativeGetPhoneGPUName()
 // ----------------------------------------------------------------------------
 long double nativeGetPhoneCPUFreq()
 {
-  char *PhoneCPUFreqPointer;
-
-  mEnv = (uint32_t)(uintptr_t)(NVThreadGetCurrentJNIEnv());
-  if ( dword_20D1738 != 0 )
-  {
-    PhoneCPUFreqPointer = GetPhoneCPUFreqPointer();
-    *(float *)PhoneCPUFreqPointer = G4_VCALL<float>(
-                                      mEnv,
-                                      540,
-                                      dword_20D1644,
-                                      dword_20D1738);
-  }
-  return 0.0;
+  return reinterpret_cast<double (*)()>(&g4r_4e69b0)();
 }
 
 // ----------------------------------------------------------------------------

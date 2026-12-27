@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU03_ProjectilesAndInput.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_5c4320(void);
+extern "C" void g4r_5c47a0(void);
+
 
 
 
@@ -20982,19 +20986,7 @@ void sub_5C40F0(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 void sub_5C4320(int a1, uint32_t *a2, char a3)
 {
-  int v3;
-  int v4;
-  float v5;
-
-  if ( a3 != 0
-    || (v5 = ((long double (*)(uint32_t *))*(uint32_t *)(*a2 + 484))(a2),
-        (uint8_t)sub_9E1580(a2, LODWORD(v5)) == 0) )
-  {
-    v3 = a2[283];
-    v4 = G4_VCALL<int>(a2, 428);
-    sub_5B2B10(v4, v3);
-  }
-  sub_5C40F0(*(uint32_t **)(a1 + 804), a2);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_5c4320)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -21095,147 +21087,7 @@ void sub_5C4560(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int sub_5C47A0(uint8_t *a1)
 {
-  glf::Self *v2;
-  int v3;
-  vox::EmitterHandle::Self *v4;
-  int *v5;
-  int v6;
-  char v7;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  char *v14;
-  int v15;
-  typedef vox::EmitterHandle::Self *_g4_t_v16;
-  typedef float _g4_t_v17;
-  typedef float _g4_t_v18;
-  typedef glf::Self *_g4_t_v19;
-  typedef int _g4_t_v20[3];
-  typedef char _g4_t_v21;
-  typedef char _g4_t_v22;
-  typedef uint32_t _g4_t_v23[6];
-  typedef char _g4_t_v24;
-  typedef char _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef char _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef uint32_t _g4_t_v29[6];
-  typedef char _g4_t_v30;
-  typedef char _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef char _g4_t_v33;
-  typedef int _g4_t_v34;
-  enum : size_t {
-    _g4_s0 = 272u,
-    _g4_s1 = (0u + sizeof(_g4_t_v16)) > _g4_s0 ? (0u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v17)) > _g4_s1 ? (0u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v18)) > _g4_s2 ? (0u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v19)) > _g4_s3 ? (16u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v20)) > _g4_s4 ? (20u + sizeof(_g4_t_v20)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v21)) > _g4_s5 ? (32u + sizeof(_g4_t_v21)) : _g4_s5,
-    _g4_s7 = (64u + sizeof(_g4_t_v22)) > _g4_s6 ? (64u + sizeof(_g4_t_v22)) : _g4_s6,
-    _g4_s8 = (96u + sizeof(_g4_t_v23)) > _g4_s7 ? (96u + sizeof(_g4_t_v23)) : _g4_s7,
-    _g4_s9 = (120u + sizeof(_g4_t_v24)) > _g4_s8 ? (120u + sizeof(_g4_t_v24)) : _g4_s8,
-    _g4_s10 = (121u + sizeof(_g4_t_v25)) > _g4_s9 ? (121u + sizeof(_g4_t_v25)) : _g4_s9,
-    _g4_s11 = (124u + sizeof(_g4_t_v26)) > _g4_s10 ? (124u + sizeof(_g4_t_v26)) : _g4_s10,
-    _g4_s12 = (128u + sizeof(_g4_t_v27)) > _g4_s11 ? (128u + sizeof(_g4_t_v27)) : _g4_s11,
-    _g4_s13 = (132u + sizeof(_g4_t_v28)) > _g4_s12 ? (132u + sizeof(_g4_t_v28)) : _g4_s12,
-    _g4_s14 = (136u + sizeof(_g4_t_v29)) > _g4_s13 ? (136u + sizeof(_g4_t_v29)) : _g4_s13,
-    _g4_s15 = (160u + sizeof(_g4_t_v30)) > _g4_s14 ? (160u + sizeof(_g4_t_v30)) : _g4_s14,
-    _g4_s16 = (161u + sizeof(_g4_t_v31)) > _g4_s15 ? (161u + sizeof(_g4_t_v31)) : _g4_s15,
-    _g4_s17 = (164u + sizeof(_g4_t_v32)) > _g4_s16 ? (164u + sizeof(_g4_t_v32)) : _g4_s16,
-    _g4_s18 = (168u + sizeof(_g4_t_v33)) > _g4_s17 ? (168u + sizeof(_g4_t_v33)) : _g4_s17,
-    _g4_s19 = (172u + sizeof(_g4_t_v34)) > _g4_s18 ? (172u + sizeof(_g4_t_v34)) : _g4_s18
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s19];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 0u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 0u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 0u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 20u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 32u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 64u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 96u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 120u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 121u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 124u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 128u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 132u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 136u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 160u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 161u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 164u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 168u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 172u);
-
-  g4_std::string::construct_copy(&v19, a1 + 64);
-  g4_std::string::append_str(&v19, a1 + 108);
-  if ( *((uint32_t *)a1 + 42) == 2 && (v14 = (char *)v19, v15 = (int)(uintptr_t)(sub_5F28E0()), (uint8_t)sub_AB44F0(v15, v14) != 0) )
-  {
-    memset(v29, 0, 12);
-    v29[3] = 1028443341;
-    v29[4] = 1065353216;
-    v29[5] = 1065353216;
-    v30 = 0;
-    v31 = 0;
-    v32 = 0;
-    v33 = 0;
-    v34 = 0;
-    v2 = v19;
-    v3 = (int)(uintptr_t)(sub_5F28E0());
-    v4 = (vox::EmitterHandle::Self *)&v22;
-    v5 = (int *)(v29);
-  }
-  else
-  {
-    memset(v23, 0, 12);
-    v23[3] = 1028443341;
-    v23[4] = 1065353216;
-    v23[5] = 1065353216;
-    v24 = 0;
-    v25 = 0;
-    v26 = 0;
-    v27 = 0;
-    v28 = 0;
-    v2 = *((glf::Self **)a1 + 16);
-    v3 = (int)(uintptr_t)(sub_5F28E0());
-    v4 = (vox::EmitterHandle::Self *)&v21;
-    v5 = (int *)(v23);
-  }
-  v16 = v4;
-  sub_AC3450(v4, v3, 1, v2, v5);
-  vox::EmitterHandle::opAssign((vox::EmitterHandle::Self *)(a1 + 136), v16);
-  vox::EmitterHandle::Destroy(v16);
-  v6 = (int)(uintptr_t)(sub_5F28E0());
-  v7 = sub_AB0DA0(v6, (vox::EmitterHandle::Self *)(a1 + 136));
-  a1[132] = v7;
-  if ( v7 != 0 )
-  {
-    v20[0] = *((uint32_t *)a1 + 17);
-    v20[1] = *((uint32_t *)a1 + 18);
-    v20[2] = *((uint32_t *)a1 + 19);
-    v9 = (int)(uintptr_t)(sub_5F28E0());
-    sub_AB1ED0(v9, (vox::EmitterHandle::Self *)(a1 + 136), (float *)v20);
-    if ( a1[84] != 0 )
-    {
-      v10 = (int)(uintptr_t)(sub_5F28E0());
-      sub_AB0B00(v10, (vox::EmitterHandle::Self *)(a1 + 136), 3.4028235e38f);
-      v11 = (int)(uintptr_t)(sub_5F28E0());
-      sub_AB0B50(v11, (vox::EmitterHandle::Self *)(a1 + 136), 3.4028235e38f);
-    }
-    else
-    {
-      v17 = ((long double (*)(uint8_t *))*(uint32_t *)(*(uint32_t *)a1 + 68))(a1);
-      v12 = (int)(uintptr_t)(sub_5F28E0());
-      sub_AB0B00(v12, (vox::EmitterHandle::Self *)(a1 + 136), v17);
-      v18 = ((long double (*)(uint8_t *))*(uint32_t *)(*(uint32_t *)a1 + 64))(a1);
-      v13 = (int)(uintptr_t)(sub_5F28E0());
-      sub_AB0B50(v13, (vox::EmitterHandle::Self *)(a1 + 136), v18);
-    }
-  }
-  return ((g4_std::string::Destroy(&v19)), (int)0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_5c47a0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------

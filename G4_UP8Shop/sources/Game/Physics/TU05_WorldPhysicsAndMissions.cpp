@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU05_WorldPhysicsAndMissions.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_657dc0(void);
+extern "C" void g4r_6586b0(void);
+extern "C" void g4r_6608f0(void);
+
 
 
 
@@ -401,47 +406,7 @@ int sub_657DA0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_657DC0(uint32_t *a1)
 {
-  uint32_t *v1;
-  int v2;
-  uint32_t *v3;
-  int v5;
-  typedef float _g4_t_v6;
-  typedef float _g4_t_v7;
-  typedef uint8_t _g4_t_v8[8];
-  typedef float _g4_t_v9;
-  typedef uint32_t **_g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v7)) > _g4_s1 ? (12u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v8)) > _g4_s2 ? (24u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v9)) > _g4_s3 ? (32u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (56u + sizeof(_g4_t_v10)) > _g4_s4 ? (56u + sizeof(_g4_t_v10)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 24u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 32u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 56u);
-
-  v10 = &a1;
-  v1 = a1;
-  v2 = 0;
-  (*(void (**)(uint8_t *, int, int))(*(uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12)) + 172))(v8, (int)(uintptr_t)((uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12))), 0);
-  v7 = v9;
-  v3 = (uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 12));
-  if ( v3[10] != 0 && G4_VCALL<int>(v3, 68, 1, 0) != 0 )
-  {
-    v6 = ((long double (*)(char *, int, uint32_t))*(uint32_t *)(*(uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 12)) + 72))(
-           (char *)v1 + *(uint32_t *)(*v1 - 12),
-           2,
-           0);
-    v5 = *(uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 12) + 40);
-    LOBYTE(v5) = fabs((float)(v6 * 100.0) - v7) > *(float *)(v5 + 24);
-    return v5;
-  }
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_657dc0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -1042,21 +1007,7 @@ int sub_658680(int a1)
 // ----------------------------------------------------------------------------
 void sub_6586B0(int a1, int a2, int a3)
 {
-  int v3;
-  float v4;
-
-  v3 = *(uint32_t *)(a1 + 28);
-  if ( v3 != 0 && *(uint32_t *)(v3 + 28) != 0 )
-  {
-    *(uint32_t *)a3 = 0;
-    *(uint32_t *)(a3 + 4) = 0;
-    *(uint32_t *)(a3 + 8) = 1065353216;
-    v4 = ((long double (*)(uint32_t, int, uint32_t))*(uint32_t *)(**(uint32_t **)(a1 + 28) + 72))(
-           *(uint32_t *)(a1 + 28),
-           2,
-           0);
-    *(float *)(a3 + 12) = (float)-(float)(v4 * 100.0) * 0.01f;
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_6586b0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -6160,66 +6111,7 @@ int sub_6608B0(int a1)
 // ----------------------------------------------------------------------------
 float * sub_6608F0(int a1, int a2, int a3, int a4)
 {
-  float *result;
-  int v6;
-  int v7;
-  float *v8;
-  float v9; // xmm0_4
-  float v10; // xmm1_4
-  float v11; // xmm2_4
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  float v20;
-
-  v12 = *(uint32_t *)(**(uint32_t **)a1 - 12) + *(uint32_t *)a1;
-  v20 = ((long double (*)(int, int, int, int, int, int, int, int))*(uint32_t *)(*(uint32_t *)v12 + 180))(
-          v12,
-          v13,
-          v14,
-          v15,
-          v16,
-          v17,
-          v18,
-          v19);
-  result = **(float ***)(a1 + 4);
-  if ( (int)(uintptr_t)(result) > 0 )
-  {
-    result = (float *)(a3 + 16);
-    v6 = a3;
-    v7 = 0;
-    do
-    {
-      while ( fabs(
-                (float)((float)((float)(*result * *result) + (float)(result[1] * result[1])) + -1.0)
-              + (float)(result[2] * result[2])) >= 0.000001f
-           || *(uint32_t *)v6 == 0 )
-      {
-        result += 11;
-        v6 += 44;
-        *(uint32_t *)(a4 + 4 * v7++) = 0;
-        if ( (int32_t)(**(uint32_t **)(a1 + 4)) <= v7 )
-          return result;
-      }
-      v8 = (float *)(*(uint32_t *)(a1 + 12) + 40 * v7);
-      v9 = (float)(*(float *)(v6 + 40) * v8[7]) * (float)(v8[6] - *(float *)(v6 + 32));
-      v10 = *(float *)(v6 + 36);
-      if ( v10 < 0.0 )
-        v11 = v8[8];
-      else
-        v11 = v8[9];
-      result += 11;
-      v6 += 44;
-      *(float *)(a4 + 4 * v7++) = fmaxf(v9 - (float)(v10 * v11), 0.0) * v20;
-    }
-    while ( (int32_t)(**(uint32_t **)(a1 + 4)) > v7 );
-  }
-  return result;
+  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_6608f0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

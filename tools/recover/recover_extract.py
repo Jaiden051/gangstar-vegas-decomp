@@ -610,6 +610,41 @@ def fix_call_returns(ea):
     return changed
 
 
+def fix_vcall_returns(cfunc):
+    """Same for calls through a pointer (vtable getters returning float): the type is
+    on the call site, so start from what Hex-Rays made of it and set the return."""
+    n = [0]
+
+    class V(ida_hexrays.ctree_visitor_t):
+        def __init__(self):
+            super().__init__(ida_hexrays.CV_FAST)
+
+        def visit_expr(self, e):
+            if e.op != ida_hexrays.cot_call or idc.print_insn_mnem(e.ea) != "call" or \
+                    idc.get_operand_type(e.ea, 0) == ida_ua.o_near:
+                return 0
+            t, ftd = ida_typeinf.tinfo_t(e.x.type), ida_typeinf.func_type_data_t()
+            if t.is_ptr():
+                t = t.get_pointed_object()
+            if result_reg(e.ea, idc.get_fchunk_attr(e.ea, idc.FUNCATTR_END)) != "st0" or \
+                    not t.get_func_details(ftd) or ftd.rettype.is_floating() or \
+                    any(x.argloc.is_reg1() for x in ftd):
+                return 0
+            ftd.rettype = ida_typeinf.tinfo_t(ida_typeinf.BTF_DOUBLE)
+            ftd.retloc = ida_typeinf.argloc_t()
+            ftd.set_cc(ida_typeinf.CM_CC_CDECL)
+            for x in ftd:
+                x.argloc = ida_typeinf.argloc_t()
+            nt = ida_typeinf.tinfo_t()
+            if nt.create_func(ftd) and ida_nalt.set_op_tinfo(e.ea, 0, nt):
+                n[0] += 1
+            return 0
+    V().apply_to(cfunc.body, None)
+    if n[0]:
+        print("vcall returns %x: %d" % (cfunc.entry_ea, n[0]), flush=True)
+    return n[0]
+
+
 def fix_ptr_sub(cfunc):
     """C rejects p - q when the pointee types differ (char* vs _BYTE*); MSVC-style
     Hex-Rays output does it all the time. Cast the right operand to the left type."""
@@ -1276,7 +1311,7 @@ def main():
             except Exception:
                 c = None
         good = c or good
-        if c and fix_call_returns(ea):
+        if c and fix_call_returns(ea) + fix_vcall_returns(c):
             try:
                 c = ida_hexrays.decompile(ea, flags=ida_hexrays.DECOMP_NO_CACHE)
             except Exception:

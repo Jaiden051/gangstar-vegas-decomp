@@ -2918,7 +2918,7 @@ int32_t g4r_1aa11e0(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3, int32_
   v94 = 0;
   *(float *)&v113 = v24 * v29;
   v101 = v29 * *(float *)&v111;
-  __builtin_memset(&(*(_OWORD *)v118), 0, 16);
+  G4R_SET16(*(_OWORD *)v118, (_OWORD){0});
   v108 = 10000000.0;
   while ( (float)(v108 * v108) > v96 )
   {
@@ -22577,7 +22577,7 @@ int32_t g4r_1aa2c20(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * * g4p_a3, int3
   v90 = v15 * v23;
   v99 = v16 * v23;
   v85 = v23 * v96;
-  __builtin_memset(&(*(_OWORD *)v103), 0, 16);
+  G4R_SET16(*(_OWORD *)v103, (_OWORD){0});
   v89 = 10000000.0;
   while ( (float)(v89 * v89) > v81 )
   {
@@ -25524,7 +25524,7 @@ int32_t g4r_16be8a0(int32_t g4p_a1, float g4p_a2, int32_t g4p_a3)
   }
   else
   {
-    __builtin_memset(&(*(_OWORD *)(a1 + 32)), 0, 16);
+    G4R_SET16(*(_OWORD *)(a1 + 32), (_OWORD){0});
     *(_DWORD *)(a1 + 24) = -1082130432;
   }
   return result;

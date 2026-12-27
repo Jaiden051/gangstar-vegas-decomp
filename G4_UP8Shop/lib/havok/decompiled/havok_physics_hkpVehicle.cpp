@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpVehicle.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1864030(void);
+
 
 
 
@@ -2111,14 +2114,7 @@ long double hkpVehicleDefaultTransmission::calcTransmissionRPM(uint32_t *a1, int
 // ----------------------------------------------------------------------------
 long double hkpVehicleDefaultTransmission::calcMainTransmittedTorque(int a1, int a2, int a3)
 {
-  float v4;
-  float v5;
-
-  if ( *(uint8_t *)(a3 + 15) != 0 )
-    return 0.0;
-  v4 = *(float *)(a2 + 112);
-  v5 = ((long double (*)(int, int, int))*(uint32_t *)(*(uint32_t *)a1 + 40))(a1, a2, a3);
-  return (float)(v5 * v4);
+  return reinterpret_cast<double (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1864030)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

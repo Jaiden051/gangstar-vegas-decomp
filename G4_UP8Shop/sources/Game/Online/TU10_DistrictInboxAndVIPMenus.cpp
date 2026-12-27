@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU10_DistrictInboxAndVIPMenus.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_7b01c0(void);
+extern "C" void g4r_7e5750(void);
+
 
 
 
@@ -33431,42 +33435,7 @@ int sub_7B0070(int a1, float *a2)
 // ----------------------------------------------------------------------------
 int sub_7B01C0(int a1)
 {
-  int v2;
-  char *s;
-  size_t v4;
-  int result;
-  typedef float _g4_t_v6;
-  typedef float _g4_t_v7;
-  typedef int _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v7)) > _g4_s1 ? (12u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v8)) > _g4_s2 ? (28u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-
-  v2 = (*(int (**)(uint32_t, const char *))(**(uint32_t **)(a1 + 288) + 28))(*(uint32_t *)(a1 + 288), "end");
-  if ( v2 == -1 )
-    v2 = (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 288) + 32))(*(uint32_t *)(a1 + 288)) - 1;
-  s = (char *)(*(int (**)(uint32_t, int))(**(uint32_t **)(a1 + 288) + 68))(*(uint32_t *)(a1 + 288), v2);
-  v4 = strlen(s);
-  g4_std_compat::string_assign(a1 + 244, s, v4);
-  v8[0] = 5;
-  g4_std::deque_VFX_VFXAction_82abfe::push_back(a1 + 44, v8);
-  (*(void (**)(uint32_t, uint32_t))(**(uint32_t **)(a1 + 288) + 72))(*(uint32_t *)(a1 + 288), 0);
-  result = *(uint32_t *)(a1 + 268);
-  if ( result < 0 )
-  {
-    v7 = (float)*(int *)(a1 + 232);
-    v6 = ((long double (*)(uint32_t, int))*(uint32_t *)(**(uint32_t **)(a1 + 288) + 44))(*(uint32_t *)(a1 + 288), v2);
-    result = (int)(float)(v6 + v7);
-    *(uint32_t *)(a1 + 268) = result;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7b01c0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -62900,35 +62869,7 @@ int sub_7E56D0(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_7E5750(uint32_t *a1, float *a2)
 {
-  int v2;
-  long double (*v3)(uint32_t);
-  uint32_t *v4;
-  char *v5;
-  uint32_t *v6;
-
-  v2 = a1[1];
-  if ( v2 != 0 )
-  {
-    v3 = (long double (*)(uint32_t))a1[2];
-    if ( v3 != nullptr )
-    {
-      v4 = (uint32_t *)(a1[3] + v2);
-      if ( (uintptr_t)(v3) < 0x10000u && ((uintptr_t)(v3) & 1) != 0 )
-        v3 = *(long double (**)(uint32_t))((char *)v3 + *v4 - 1);
-      *a2 = v3((uint32_t)(uintptr_t)(v4));
-    }
-    else
-    {
-      v5 = (char *)a1[4];
-      if ( v5 != nullptr )
-      {
-        v6 = (uint32_t *)(a1[5] + v2);
-        if ( G4_PMF_IS_VIRTUAL(v5) )
-          v5 = *(char **)&v5[*v6 - 1];
-        ((void (*)(uint32_t *, float *))v5)(v6, a2);
-      }
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_7e5750)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

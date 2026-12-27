@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpConvexT.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16c7890(void);
+
 
 
 
@@ -219,15 +222,7 @@ int hkpConvexTranslateShape::getAabb(hkpConvexTranslateShape::Self *self, const 
 // ----------------------------------------------------------------------------
 long double hkpConvexTranslateShape::getMaximumProjection(hkpConvexTranslateShape::Self *self, const hkVector4f::Self *a2)
 {
-  float v3;
-
-  v3 = ((long double (*)(uint32_t, const hkVector4f::Self *))*(uint32_t *)(**((uint32_t **)self + 6) + 68))(
-         *((uint32_t *)self + 6),
-         a2);
-  return (float)((float)((float)((float)(*(float *)a2 * *((float *)self + 8))
-                               + (float)(*((float *)a2 + 1) * *((float *)self + 9)))
-                       + (float)(*((float *)a2 + 2) * *((float *)self + 10)))
-               + v3);
+  return reinterpret_cast<double (*)(uint32_t, uint32_t)>(&g4r_16c7890)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

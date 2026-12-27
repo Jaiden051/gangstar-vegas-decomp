@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpStaticC.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_181ac60(void);
+
 
 
 
@@ -4427,57 +4430,7 @@ LABEL_12:
 // ----------------------------------------------------------------------------
 long double hkpStaticCompoundShape_Internals::getTransformedMaximumProjection(hkpStaticCompoundShape_Internals::Self *self, const hkpShape::Self *a2, const hkQsTransformf::Self *a3)
 {
-  float v3; // xmm3_4
-  float v4; // xmm6_4
-  float v5; // xmm4_4
-  float v6; // xmm2_4
-  float v7; // xmm0_4
-  float v8; // xmm7_4
-  float v9; // xmm1_4
-  float v10; // xmm5_4
-  float v11; // xmm2_4
-  float v12; // xmm1_4
-  float v13; // xmm4_4
-  float v14; // xmm2_4
-  float v15; // xmm5_4
-  float v16; // xmm1_4
-  int v17;
-  typedef float _g4_t_v19;
-  typedef float _g4_t_v20[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v19)) > _g4_s0 ? (12u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v20)) > _g4_s1 ? (16u + sizeof(_g4_t_v20)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 12u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 16u);
-
-  v3 = *((float *)a2 + 7);
-  v4 = *((float *)a3 + 2);
-  v5 = (float)(v3 * v3) - 0.5;
-  v6 = (float)((float)(*(float *)a3 * *((float *)a2 + 4)) + (float)(*((float *)a3 + 1) * *((float *)a2 + 5)))
-     + (float)(*((float *)a2 + 6) * v4);
-  v7 = (float)((float)(*((float *)a3 + 3) * v5) + (float)(v3 * v6)) + (float)(0.0 * v3);
-  v8 = *(float *)a3 * *((float *)a2 + 6);
-  v9 = (float)((float)(*(float *)a3 * v5) + (float)(*((float *)a2 + 4) * v6))
-     + (float)((float)((float)(*((float *)a3 + 1) * *((float *)a2 + 6)) - (float)(*((float *)a2 + 5) * v4)) * v3);
-  v10 = *((float *)a2 + 5) * v6;
-  v11 = v6 * *((float *)a2 + 6);
-  v20[0] = (float)(v9 + v9) * *((float *)a2 + 8);
-  v12 = (float)(*((float *)a3 + 1) * v5) + v10;
-  v13 = (float)(v5 * v4) + v11;
-  v14 = *((float *)a3 + 1) * *((float *)a2 + 4);
-  v15 = (float)((float)(*((float *)a2 + 4) * v4) - v8) * v3;
-  v20[1] = (float)((float)(v12 + v15) + (float)(v12 + v15)) * *((float *)a2 + 9);
-  v16 = (float)((float)(*(float *)a3 * *((float *)a2 + 5)) - v14) * v3;
-  v20[2] = (float)((float)(v13 + v16) + (float)(v13 + v16)) * *((float *)a2 + 10);
-  v17 = *(uint32_t *)self;
-  v20[3] = (float)(v7 + v7) * *((float *)a2 + 11);
-  v19 = ((long double (*)(hkpStaticCompoundShape_Internals::Self *, float *))*(uint32_t *)(v17 + 68))(self, v20);
-  return (float)((float)((float)((float)(*(float *)a3 * *(float *)a2) + (float)(*((float *)a3 + 1) * *((float *)a2 + 1)))
-                       + (float)(*((float *)a3 + 2) * *((float *)a2 + 2)))
-               + v19);
+  return reinterpret_cast<double (*)(uint32_t, uint32_t, uint32_t)>(&g4r_181ac60)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

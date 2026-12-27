@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU11_SwfHudAndMinimap.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_80f040(void);
+
 
 
 
@@ -17150,122 +17153,7 @@ int sub_80EDD0(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_80F040(uint32_t *a1, int a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  float v5; // xmm0_4
-  int v6;
-  int v7;
-  int result;
-  int v9;
-  int v10;
-  bool v11;
-  int *v12;
-  int *v13;
-  int v14;
-  int v15;
-  int v16;
-  typedef float _g4_t_v17;
-  typedef float _g4_t_v18;
-  typedef float _g4_t_v19;
-  typedef float _g4_t_v20;
-  typedef float _g4_t_v21;
-  typedef uint32_t _g4_t_v22[8];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v17)) > _g4_s0 ? (12u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v18)) > _g4_s1 ? (12u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v19)) > _g4_s2 ? (16u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v20)) > _g4_s3 ? (16u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v21)) > _g4_s4 ? (32u + sizeof(_g4_t_v21)) : _g4_s4,
-    _g4_s6 = (64u + sizeof(_g4_t_v22)) > _g4_s5 ? (64u + sizeof(_g4_t_v22)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 12u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 16u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 32u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 64u);
-
-  v2 = a1[2];
-  if ( (v2 & 1) != 0 )
-  {
-    v3 = a1[30];
-    if ( v3 != 0 )
-    {
-      v17 = ((long double (*)(uint32_t))*(uint32_t *)(*(uint32_t *)v3 + 216))(a1[30]);
-      v19 = v17;
-      v18 = ((long double (*)(uint32_t))*(uint32_t *)(*(uint32_t *)a1[30] + 668))(a1[30]);
-      v5 = v19 / v18;
-      v6 = (int)(float)(100.0 * (float)(v19 / v18));
-      if ( (a1[2] & 2) != 0 )
-      {
-        if ( byte_20D4980 == 0 )
-        {
-          v20 = v19 / v18;
-          v5 = v20;
-          if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-          {
-            sub_82DAB0(&dword_20D49A0);
-            _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-            __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-            v5 = v20;
-          }
-        }
-        v13 = nullptr;
-        if ( byte_20D49A8 == 0 )
-          v13 = (int *)(&dword_20D49A0);
-        if ( *((uint8_t *)v13 + 72) == 0 )
-        {
-          v14 = a1[33] - a1[32];
-          if ( v14 >= 0 )
-          {
-            v15 = a1[34];
-            if ( v14 < v15 && (float)((float)v14 / (float)v15) > v5 )
-            {
-              v21 = (float)v14 / (float)v15;
-              v16 = sub_8F0680(v4);
-              G4_VCALL<void>(v16, 396, LODWORD(v21));
-            }
-          }
-        }
-      }
-      else if ( v6 <= 0 )
-      {
-        sub_6567A0(a1 + 30, 0);
-      }
-      v7 = *(uint32_t *)(a1[3] + 4);
-      if ( v7 != 0 )
-        G4_VCALL<void>(v7, 40, "value", (float)v6, a1 + 6, "progress");
-      v2 = a1[2];
-    }
-  }
-  result = v2 & 3;
-  if ( result == 3 )
-  {
-    v9 = a1[26];
-    v10 = a1[19] + a2;
-    v11 = byte_20D5480 == 0;
-    a1[19] = v10;
-    v22[1] = 13;
-    v22[0] = (uint32_t)(uintptr_t)(&off_205B640);
-    v22[2] = 1;
-    v22[3] = v9;
-    v22[4] = v10;
-    v22[5] = 0;
-    if ( v11 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-    {
-      sub_A6BF60(&dword_20D54A0);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-      __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-    }
-    v12 = nullptr;
-    if ( byte_20D54A8 == 0 )
-      v12 = (int *)(&dword_20D54A0);
-    return sub_A736A0(v12, v22);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_80f040)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

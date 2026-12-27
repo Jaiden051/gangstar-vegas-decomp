@@ -2,6 +2,9 @@
 #include "glitch_internal_4.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_f26cb0(void);
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_f21440(void);
 extern "C" void g4r_f21ae0(void);
 
@@ -15238,58 +15241,7 @@ LABEL_33:
 // ----------------------------------------------------------------------------
 void sub_F26CB0(int a1, uint8_t *a2, float *a3, int a4, int a5, float *a6, int a7)
 {
-  float v8; // xmm0_4
-  int v9;
-  float *v10;
-  float v11; // xmm1_4
-  float v12; // xmm0_4
-  float v13; // xmm2_4
-  float *v14;
-  float v15;
-
-  *(uint32_t *)(a1 + 4) = a5;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(a2);
-  *(uint32_t *)(a1 + 8) = a4;
-  if ( a7 == 0x7FFFFFFF )
-  {
-    *(uint32_t *)(a1 + 12) = G4_VCALL<int>(a2, 240);
-    a2 = *(uint8_t **)a1;
-    if ( a6 != nullptr )
-      goto LABEL_3;
-  }
-  else
-  {
-    *(uint32_t *)(a1 + 12) = a7;
-    if ( a6 != nullptr )
-    {
-LABEL_3:
-      v8 = (float)((float)((float)(a6[1] - a3[1]) * (float)(a6[1] - a3[1]))
-                 + (float)((float)(*a6 - *a3) * (float)(*a6 - *a3)))
-         + (float)((float)(a6[2] - a3[2]) * (float)(a6[2] - a3[2]));
-      goto LABEL_4;
-    }
-  }
-  v9 = *(uint32_t *)a2;
-  if ( (a2[245] & 8) != 0 )
-  {
-    v14 = (float *)(*(int (**)(uint8_t *))(v9 + 64))(a2);
-    v13 = (float)(v14[3] + *v14) * 0.5;
-    v12 = (float)(v14[4] + v14[1]) * 0.5;
-    v11 = (float)(v14[5] + v14[2]) * 0.5;
-  }
-  else
-  {
-    v10 = (float *)(*(int (**)(uint8_t *))(v9 + 72))(a2);
-    v11 = v10[14];
-    v12 = v10[13];
-    v13 = v10[12];
-  }
-  a2 = *(uint8_t **)a1;
-  v8 = (float)((float)((float)(v12 - a3[1]) * (float)(v12 - a3[1])) + (float)((float)(v13 - *a3) * (float)(v13 - *a3)))
-     + (float)((float)(v11 - a3[2]) * (float)(v11 - a3[2]));
-LABEL_4:
-  v15 = ((long double (*)(uint8_t *))*(uint32_t *)(*(uint32_t *)a2 + 232))(a2);
-  *(float *)(a1 + 16) = v15 + v8;
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_f26cb0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)(uintptr_t)a6, (uint32_t)a7);
 }
 
 // ----------------------------------------------------------------------------

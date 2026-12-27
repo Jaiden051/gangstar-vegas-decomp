@@ -2,6 +2,12 @@
 #include <cstdarg>
 #include <cstdio>
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_aa7860(void);
+extern "C" void g4r_aa79c0(void);
+extern "C" void g4r_aa79f0(void);
+extern "C" void g4r_aa7a20(void);
+
 
 
 
@@ -2833,32 +2839,7 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 long double sub_AA7860(int a1, uint32_t *a2)
 {
-  float v2; // xmm1_4
-  unsigned int v3;
-  float v5;
-  float v7;
-
-  v2 = 0.0;
-  v3 = *(uint32_t *)(a1 + 4);
-  if ( v3 <= 1 )
-    v2 = COERCE_FLOAT(dword_1CA3418[v3]);
-  if ( v3 != 0 )
-  {
-    if ( v3 == 1 )
-    {
-      v7 = ((long double (*)(uint32_t))*(uint32_t *)(*(uint32_t *)*a2 + 64))(*a2);
-      return (float)(v7 + v2);
-    }
-    else
-    {
-      return (float)((long double (*)(uint32_t))*(uint32_t *)(*(uint32_t *)*a2 + 64))(*a2);
-    }
-  }
-  else
-  {
-    v5 = ((long double (*)(uint32_t))*(uint32_t *)(*(uint32_t *)*a2 + 64))(*a2);
-    return (float)(v5 * v2);
-  }
+  return reinterpret_cast<double (*)(uint32_t, uint32_t)>(&g4r_aa7860)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2899,14 +2880,7 @@ const char * sub_AA7990(int a1)
 // ----------------------------------------------------------------------------
 int sub_AA79C0(int a1)
 {
-  int v1;
-  int result;
-
-  v1 = *(uint32_t *)(a1 + 24);
-  result = 0;
-  if ( v1 != 0 )
-    return (int)(float)((long double (*)(uint32_t))*(uint32_t *)(*(uint32_t *)v1 + 76))(*(uint32_t *)(a1 + 24));
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_aa79c0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -2915,14 +2889,7 @@ int sub_AA79C0(int a1)
 // ----------------------------------------------------------------------------
 int sub_AA79F0(int a1)
 {
-  int v1;
-  int result;
-
-  v1 = *(uint32_t *)(a1 + 24);
-  result = 0;
-  if ( v1 != 0 )
-    return (int)(float)((long double (*)(uint32_t))*(uint32_t *)(*(uint32_t *)v1 + 64))(*(uint32_t *)(a1 + 24));
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_aa79f0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -2931,14 +2898,7 @@ int sub_AA79F0(int a1)
 // ----------------------------------------------------------------------------
 int sub_AA7A20(int a1)
 {
-  int v1;
-  int result;
-
-  v1 = *(uint32_t *)(a1 + 24);
-  result = 0;
-  if ( v1 != 0 )
-    return (int)(float)((long double (*)(uint32_t))*(uint32_t *)(*(uint32_t *)v1 + 68))(*(uint32_t *)(a1 + 24));
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_aa7a20)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
