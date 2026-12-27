@@ -2036,9 +2036,9 @@ void gameswf::render_handler_glitch::beginEffect(glitch::video::IVideoDriver::Se
     v18 = (int)(float)((float)v7 * v8);
     v19 = (float)G4_VCALL<int>(v9, 56) * v9[7];
     v10 = (float)G4_VCALL<int>(v9, 52) * v9[6];
-    if ( *(self + 576) - *(self + 574) > v18 )
+    if ( (intptr_t)*(self + 576) - (intptr_t)*(self + 574) > v18 )
       *(self + 576) = (glitch::video::IVideoDriver::Self *)v18;
-    if ( *(self + 577) - *(self + 575) > v6 )
+    if ( (intptr_t)*(self + 577) - (intptr_t)*(self + 575) > v6 )
       *(self + 577) = (glitch::video::IVideoDriver::Self *)v6;
     *(self + 574) = (glitch::video::IVideoDriver::Self *)(int)v10;
     v11 = (int)(uintptr_t)(*(self + 585));

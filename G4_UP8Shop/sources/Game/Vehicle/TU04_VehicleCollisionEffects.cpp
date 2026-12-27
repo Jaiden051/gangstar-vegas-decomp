@@ -13466,7 +13466,7 @@ void sub_638050(int a1)
     v1 = 255;
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v13);
     gameswf::CharacterHandle::gotoAndStop((gameswf::CharacterHandle::Self *)v12, "black");
-    gameswf::CharacterHandle::setAlpha((gameswf::CharacterHandle::Self *)v12, 1.0);
+    gameswf::CharacterHandle::setAlpha((gameswf::CharacterHandle::Self *)v12, COERCE_UNSIGNED_INT(1.0f));
   }
   else
   {

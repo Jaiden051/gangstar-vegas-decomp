@@ -4550,7 +4550,7 @@ extern char g4rx_1afe420[] __asm__("g4r_1afe420");
 #define G4C_4bd29c ((int32_t (*)())((void *)g4imp_glUniform1i))
 #define G4C_4bd2ac ((int32_t (*)(uint32_t, int32_t, int32_t, int32_t))((void *)g4imp_glUniformMatrix4fv))
 #define G4C_4bd2bc ((int32_t (*)(uint32_t, int32_t, int32_t))((void *)g4imp_glUniform4fv))
-#define G4C_4bd2cc ((int32_t (*)(uint32_t))((void *)g4imp_glUniformMatrix3fv))
+#define G4C_4bd2cc ((int32_t (*)(uint32_t, int32_t, int32_t, int32_t))((void *)g4imp_glUniformMatrix3fv))
 #define G4C_4bd2dc ((int32_t (*)(uint32_t, int32_t, int32_t, int32_t))((void *)g4imp_glUniformMatrix2fv))
 #define G4C_4bd2ec ((int32_t (*)(uint32_t, int32_t, int32_t))((void *)g4imp_glUniform3fv))
 #define G4C_4bd2fc ((int32_t (*)(uint32_t, int32_t, int32_t))((void *)g4imp_glUniform2fv))
@@ -54998,10 +54998,11 @@ LABEL_66:
                 v120 = v120 * v53;
                 v118 = v54 * v118;
                 v121 = v53 * v121;
+                v103 = &v117;
               }
             }
           }
-          G4C_4bd2cc(*(_DWORD *)(v9 + 4));
+          G4C_4bd2cc(*(_DWORD *)(v9 + 4), *(unsigned __int16 *)(v9 + 12), 0, (__int32)v103);
           goto LABEL_16;
         case 0xB:
           v109 = *(unsigned __int16 *)(v9 + 12);
@@ -207672,10 +207673,11 @@ LABEL_88:
                 v110 = v110 * v56;
                 v108 = v57 * v108;
                 v111 = v56 * v111;
+                v35 = &v107;
               }
             }
           }
-          G4C_4bd2cc(*(_DWORD *)(v10 + 4));
+          G4C_4bd2cc(*(_DWORD *)(v10 + 4), *(unsigned __int16 *)(v10 + 12), 0, (__int32)v35);
           goto LABEL_19;
         case 0xB:
           v102 = *(unsigned __int16 *)(v10 + 12);

@@ -7699,8 +7699,7 @@ volatile int32_t * glitch::video::CCommonGLDriverBase::drawQuads(int *a1, int *a
 // ----------------------------------------------------------------------------
 // Function: glitch::video::CCommonGLDriverBase::drawQuads(rect<int>, rect<float>, SColor*)  (binary VA: 0xd9bd40)
 // ----------------------------------------------------------------------------
-template <typename T1, typename T3, typename T4>
-static volatile int32_t *g4_drawQuads_recti(T1 a1, const int *intRect, T3 uvRect, T4 color)
+extern "C" volatile int32_t *g4_drawQuads_recti_d9bd40(uint32_t a1, const int *intRect, uint32_t uvRect, uint32_t color)
 {
   float fRect[4];
   fRect[0] = (float)intRect[0];
@@ -7708,7 +7707,13 @@ static volatile int32_t *g4_drawQuads_recti(T1 a1, const int *intRect, T3 uvRect
   fRect[2] = (float)intRect[2];
   fRect[3] = (float)intRect[3];
   return (volatile int32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_d9bab0)(
-      (uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)fRect, (uint32_t)(uintptr_t)uvRect, (uint32_t)(uintptr_t)color);
+      a1, (uint32_t)(uintptr_t)fRect, uvRect, color);
+}
+
+template <typename T1, typename T3, typename T4>
+static volatile int32_t *g4_drawQuads_recti(T1 a1, const int *intRect, T3 uvRect, T4 color)
+{
+  return g4_drawQuads_recti_d9bd40((uint32_t)(uintptr_t)a1, intRect, (uint32_t)(uintptr_t)uvRect, (uint32_t)(uintptr_t)color);
 }
 
 // ----------------------------------------------------------------------------

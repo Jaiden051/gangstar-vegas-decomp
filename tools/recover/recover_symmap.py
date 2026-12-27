@@ -29,6 +29,9 @@ ALIASES = {
         "_ZN6glitch7collada16CColladaDatabase21constructEffectByNameEiPNS1_4SelfEiPcPj",
     "_ZNK6glitch7collada16CColladaDatabase15constructEffectEPNS_5video12IVideoDriverEPNS0_7SEffectERKN5boost13intrusive_ptrINS0_14CRootSceneNodeEEE":
         "_ZN6glitch7collada16CColladaDatabase19constructEffectBaseEiPNS1_4SelfEiiPj",
+    # 0xd9bd40 drawQuads(rect<int>, rect<float>, SColor*) was mislabelled getStringsInternal_ead9bd40 in port
+    "_ZN6glitch5video19CCommonGLDriverBase9drawQuadsERKNS_4core4rectIiEERKNS3_IfEEPKNS0_6SColorE":
+        "g4_drawQuads_recti_d9bd40",
     # x86 global new/delete override to the game's tracked slab-pool allocator (opNew/opDelete)
     "_Znwj": "_Z5opNewj",
     "_Znaj": "_Z10opNewArrayj",

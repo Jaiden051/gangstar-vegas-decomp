@@ -3901,7 +3901,7 @@ extern char g4sym_d95750[] __asm__("_ZN6glitch5video12IVideoDriver19setMaterialI
 extern char g4sym_d97310[] __asm__("_ZN6glitch5video12IVideoDriver22deleteAllDynamicLightsEPNS1_4SelfE");
 extern char g4sym_d97690[] __asm__("_ZN6glitch5video12IVideoDriver4clipEPjPfS2_Ph");
 extern char g4sym_d9b160[] __asm__("_ZN6glitch5video19CCommonGLDriverBase11CBufferBase12swapInternalEPNS2_4SelfE");
-extern char g4sym_d9bd40[] __asm__("_ZN6glitch5video27getStringsInternal_ead9bd40Ev");
+extern char g4sym_d9bd40[] __asm__("g4_drawQuads_recti_d9bd40");
 extern char g4sym_d9f860[] __asm__("_ZN6glitch17indexedIrradiance25CIndexedIrradianceManager13compressIndexEPNS1_4SelfE");
 extern char g4sym_da8620[] __asm__("_ZN6glitch7collada16CColladaDatabase9getEffectEPNS1_4SelfEPc");
 extern char g4sym_da88b0[] __asm__("_ZN6glitch7collada16CColladaDatabase11getGeometryEPNS1_4SelfEPc");
