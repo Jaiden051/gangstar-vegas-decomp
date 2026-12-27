@@ -85558,7 +85558,7 @@ namespace hkpSingleBodyConstraintViewer {
   template <typename A1> inline int registerViewer(A1) { return hkpSingleBodyConstraintViewer::registerViewer(); }
 }
 namespace hkpRagdollConstraintData {
-  template <typename A1, typename A2> inline int setConeLimitStabilization(A1 a1, A2 a2) { return hkpRagdollConstraintData::setConeLimitStabilization(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char>(0)); }
+  template <typename A1, typename A2> inline int setConeLimitStabilization(A1 a1, A2 a2) { return hkpRagdollConstraintData::setConeLimitStabilization(0, g4_arg_cast<int>(a1), g4_arg_cast<char>(a2)); }
 }
 namespace hkpEntityCallbackUtil {
   template <typename A1, typename A2> inline int fireEntitySetMotionType(A1 a1, A2) { return hkpEntityCallbackUtil::fireEntitySetMotionType(g4_arg_cast<hkpEntityCallbackUtil::Self *>(a1)); }
@@ -94012,7 +94012,7 @@ namespace hkpRagdollConstraintData {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpRagdollConstraintData::Self *>::value && g4_can_pass<A2, hkpConstraintMotor::Self *>::value)), int>::type = 0> inline int setTwistMotor(A1 a1, A2 a2) { return hkpRagdollConstraintData::setTwistMotor(g4_arg_cast<hkpRagdollConstraintData::Self *>(a1), g4_arg_cast<hkpConstraintMotor::Self *>(a2)); }
 }
 namespace hkpRagdollLimitsData {
-  template <typename A1, typename A2> inline int setConeLimitStabilization(A1 a1, A2 a2) { return hkpRagdollLimitsData::setConeLimitStabilization(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char>(0)); }
+  template <typename A1, typename A2> inline int setConeLimitStabilization(A1 a1, A2 a2) { return hkpRagdollLimitsData::setConeLimitStabilization(0, g4_arg_cast<int>(a1), g4_arg_cast<char>(a2)); }
 }
 namespace hkpWorld {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, hkpEntity::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int addEntityBatch(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpWorld::addEntityBatch(g4_arg_cast<int>(a1), g4_arg_cast<hkpEntity::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
@@ -94719,7 +94719,7 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, u
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline int FT_Stream_ReadUOffset(A1 a1, A2 a2) { return ::FT_Stream_ReadUOffset(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline int FT_Stream_ReadUShortLE(A1 a1, A2 a2) { return ::FT_Stream_ReadUShortLE(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, char>::value)), int>::type = 0> inline int GENERAL_NAMES_free(A1 a1) { return ::GENERAL_NAMES_free(g4_arg_cast<char>(a1)); }
-template <typename A1, typename A2> inline int GENERAL_NAME_print(A1 a1, A2 a2) { return ::GENERAL_NAME_print(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(0), g4_arg_cast<uint32_t *>(0)); }
+template <typename A1, typename A2> inline int GENERAL_NAME_print(A1 a1, A2 a2) { return ::GENERAL_NAME_print(0, 0, g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline int GameUtils_GetAssetResource(A1 a1, A2 a2) { return ::GameUtils_GetAssetResource(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int *>::value)), int>::type = 0> inline int MD4_Final(A1 a1, A2 a2) { return ::MD4_Final(g4_arg_cast<int *>(a1), g4_arg_cast<int *>(a2)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, size_t>::value)), int>::type = 0> inline int MD4_Update(A1 a1, A2 a2, A3 a3) { return ::MD4_Update(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<size_t>(a3)); }

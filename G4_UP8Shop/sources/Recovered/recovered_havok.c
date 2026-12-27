@@ -376725,7 +376725,7 @@ int32_t * g4r_7fa710(int32_t g4p_a1)
   int32_t v11;
   int32_t v12;
   void * v13;
-  int32_t g4x0;
+  int32_t v14;
   int32_t v15;
 #define v16 (*(uint32_t (*)[5])(_g4sf + 0))
 #define v17 (*(uint8_t (*)[12])(_g4sf + 20))
@@ -376796,8 +376796,8 @@ int32_t * g4r_7fa710(int32_t g4p_a1)
   }
   else
   {
-    g4x0 = G4C_8f0680();
-    result = (unsigned int *)G4C_983c00(g4x0);
+    v14 = G4C_8f0680();
+    result = (unsigned int *)G4C_983c00(v14);
     v15 = *(_DWORD *)(*(_DWORD *)(v9 + 12) + 4);
     if ( v15 != 0 )
       return (int32_t *)(*(int (__cdecl **)(int, int, int, int, int))(*(_DWORD *)v15 + 40))(
@@ -377157,7 +377157,7 @@ void g4r_5e3f20(uint32_t * g4p_a1, char * g4p_a2)
 #define v98 (*(int32_t *)(_g4sf + 68))
 #define v99 (*(int32_t *)(_g4sf + 72))
 #define v100 (*(uint32_t * *)(_g4sf + 76))
-#define v101 (*(uint32_t (*)[3])(_g4sf + 80))
+#define a4 (*(uint32_t (*)[3])(_g4sf + 80))
 #define v102 (*(int32_t (*)[3])(_g4sf + 92))
 #define v103 (*(uint8_t (*)[32])(_g4sf + 104))
 #define v104 (*(uint8_t (*)[64])(_g4sf + 136))
@@ -377625,9 +377625,9 @@ LABEL_96:
           if ( (unsigned __int8)G4C_5f6220(v109, (float *)v110) != 0 )
             qmemcpy(v109, v110, sizeof(v109));
           v100 = ((uint8_t *)0x0ul);
-          *(float *)&v101[2] = v109[14];
-          *(float *)v101 = v109[12];
-          *(float *)&v101[1] = v109[13];
+          *(float *)&a4[2] = v109[14];
+          *(float *)a4 = v109[12];
+          *(float *)&a4[1] = v109[13];
           v95 = *(_DWORD *)v21;
           if ( G4D_20d4b60 == 0 && G4C_1952420((int32_t *)&G4D_20d4b60) != 0 )
           {
@@ -377638,7 +377638,7 @@ LABEL_96:
           v58 = ((uint8_t *)0x0ul);
           if ( G4D_20d4b84 == 0 )
             v58 = &G4D_20d4b80;
-          G4C_7b30d0(&v99, (int)v58, v95, v101, 0, &v100, 0);
+          G4C_7b30d0(&v99, (int)v58, v95, a4, 0, &v100, 0);
           if ( v99 != 0 )
             G4C_5459f0((int)&v99, v99 + 4);
           v99 = 0;
@@ -377744,7 +377744,7 @@ LABEL_96:
 #undef v98
 #undef v99
 #undef v100
-#undef v101
+#undef a4
 #undef v102
 #undef v103
 #undef v104
@@ -381512,30 +381512,33 @@ int32_t * g4r_7ff870(int32_t g4p_a1)
   int32_t v10;
   int32_t v11;
   int32_t v12;
-  int32_t v13;
+  void * v13;
   int32_t g4x0;
   int32_t v15;
 #define v16 (*(uint32_t (*)[5])(_g4sf + 0))
 #define v17 (*(uint8_t (*)[12])(_g4sf + 20))
 #define v18 (*(int32_t (*)[8])(_g4sf + 32))
 #define v19 (*(int32_t (*)[8])(_g4sf + 64))
-#define v20 (*(int32_t (*)[14])(_g4sf + 96))
-#define v21 (*(int32_t *)(_g4sf + 152))
-#define v22 (*(int32_t *)(_g4sf + 156))
-#define retaddr (*(int32_t *)(_g4sf + 160))
+#define v20 (*(uint32_t (*)[9])(_g4sf + 96))
+#define v21 (*(int32_t * *)(_g4sf + 136))
+#define v22 (*(int32_t *)(_g4sf + 140))
+#define v23 (*(void * *)(_g4sf + 144))
+#define v24 (*(int32_t *)(_g4sf + 152))
+#define v25 (*(void * *)(_g4sf + 156))
+#define retaddr (*(void * *)(_g4sf + 160))
   a1 = g4p_a1;
   v9 = a1;
   v10 = G4C_8f0680();
   if ( (*(unsigned __int8 (__cdecl **)(int))(*(_DWORD *)v10 + 740))(v10) != 0 )
   {
     v11 = v9;
-    v12 = v21;
-    v13 = v22;
-    v22 = retaddr;
-    v21 = v8;
-    v20[11] = v12;
-    v20[10] = (__int32)&a1;
-    v20[12] = v13;
+    v12 = v24;
+    v13 = v25;
+    v25 = retaddr;
+    v24 = v8;
+    v22 = v12;
+    v21 = &a1;
+    v23 = v13;
     v1 = v11;
     v2 = G4C_732ce0();
     result = (unsigned int *)G4C_733a60(v2, 1u);
@@ -381602,6 +381605,9 @@ int32_t * g4r_7ff870(int32_t g4p_a1)
 #undef v20
 #undef v21
 #undef v22
+#undef v23
+#undef v24
+#undef v25
 #undef retaddr
 
 // x86 VA 0x93c8f0  sub_93C8F0  (sp fixes: )

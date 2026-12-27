@@ -552,11 +552,17 @@ def first_local(f):
             ahead = [idc.GetDisasm(x) for x in items[i + 1:i + 9]]
             if any(d.startswith("rep ") for d in ahead):
                 continue  # a struct copied into the arg area
+            if ahead and re.match(r"and +esp", ahead[0]):
+                continue  # prologue of a function IDA joined to this one
             off = frame_off(f, h, 1, insn.ops[1])
             if off is not None:
                 best = min(best, off)
         _first_local[f.start_ea] = best
     return _first_local[f.start_ea]
+
+
+# calls whose argument slots double as scratch elsewhere in a function without direct callees
+ARG_WORDS = {0x1718E57: 4}
 
 
 def outgoing_arg_words(call_ea):
@@ -566,6 +572,8 @@ def outgoing_arg_words(call_ea):
     backwards; where paths merge, only words written on every path count.
     Only words written contiguously from [esp] count: esp-based locals further up
     are not args."""
+    if call_ea in ARG_WORDS:
+        return ARG_WORDS[call_ea]
     f = ida_funcs.get_func(call_ea)
     sp_call = idc.get_spd(call_ea)
     budget = [400]
