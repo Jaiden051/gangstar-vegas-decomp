@@ -1,6 +1,14 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glotv3_DNSClient.h"
 
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_133a1c0(void);
+
 void g4_asio_resolver_basic_io_object_construct(void *self, void *io_svc);
 
 // ----------------------------------------------------------------------------
@@ -255,74 +263,7 @@ void glotv3::DNSClient::Construct(glotv3::DNSClient::Self *self, glotv3::Trackin
 // ----------------------------------------------------------------------------
 int glotv3::DNSClient::TryToResolveDNS(glotv3::DNSClient::Self *self)
 {
-  void *v1;
-  int v2;
-  void *v3;
-  int result;
-  void *v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef uint32_t _g4_t_v8[3];
-  typedef uint32_t _g4_t_v9[4];
-  typedef uint32_t _g4_t_v10[8];
-  typedef int _g4_t_v11;
-  typedef uint32_t _g4_t_v12[6];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v7)) > _g4_s1 ? (4u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v8)) > _g4_s2 ? (8u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v9)) > _g4_s3 ? (20u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v10)) > _g4_s4 ? (36u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (68u + sizeof(_g4_t_v11)) > _g4_s5 ? (68u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (72u + sizeof(_g4_t_v12)) > _g4_s6 ? (72u + sizeof(_g4_t_v12)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 20u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 36u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 68u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 72u);
-
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v7), "80", (int)(uintptr_t)(&v6));
-  memset(v10, 0, sizeof(v10));
-  g4_std::string::construct_copy(&v11, *(uint32_t *)self);
-  g4_std::string::construct_copy(v12, &v7);
-  v10[0] = 1024;
-  v10[1] = 0;
-  v10[2] = 1;
-  v10[3] = 6;
-  memset(&v10[4], 0, 16);
-  v1 = (void *)(v7 - 12);
-  if ( (uint32_t *)(v7 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v7 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v1);
-  }
-  sub_1339960(v8, (int)(uintptr_t)(glotv3::DNSClient::HandleResolve), 0, (int)(uintptr_t)(self));
-  v2 = *((uint32_t *)self + 3);
-  std::memcpy(v9, v8, 12);
-  boost::asio::detail::resolver_service<boost::asio::ip::tcp>::async_resolve<boost::_bi::bind_t<void,boost::_mfi::mf1<void,glotv3::DNSClient::Self,boost::system::error_code::Self const&>,boost::_bi::list2<boost::_bi::value<glotv3::DNSClient::Self*>,boost::arg<1> (*)(void)>>>(
-    (int *)(v2 + 20),
-    (int *)self + 4,
-    v10,
-    v9);
-  v3 = (void *)(v12[0] - 12);
-  if ( (uint32_t *)(v12[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v12[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v3);
-  }
-  result = v11;
-  v5 = (void *)(v11 - 12);
-  if ( (uint32_t *)(v11 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v11 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    return ((g4_std::string::Rep::M_destroy(v5)), (int)0);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_133a1c0)((uint32_t)(uintptr_t)self);
 }
 
 

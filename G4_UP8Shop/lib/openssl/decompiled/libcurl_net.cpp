@@ -2,6 +2,14 @@
 #include "libcurl_net.h"
 
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1a72b20(void);
+
+
+
+
+
+
 
 
 
@@ -15603,73 +15611,7 @@ int Curl_base64_decode(uint8_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 size_t Curl_base64_encode(int a1, char *s, size_t a3, char **a4)
 {
-  size_t v4;
-  char *v5;
-  size_t result;
-  char *i;
-  int v8;
-  int j;
-  uint8_t v10;
-  uint8_t v11;
-  uint8_t v12;
-  char *v13;
-  uint8_t v14;
-  uint8_t v15;
-  uint8_t v16;
-
-  v4 = a3;
-  v5 = s;
-  *a4 = nullptr;
-  if ( a3 == 0 )
-    v4 = strlen(s);
-  v13 = (char *)G4_MEM_CALL((uintptr_t)(Curl_cmalloc), 4 * v4 / 3 + 4);
-  result = 0;
-  if ( v13 != nullptr )
-  {
-    for ( i = v13; v4 != 0; i += 4 )
-    {
-      v8 = 0;
-      for ( j = 0; j != 3; ++j )
-      {
-        if ( v4 != 0 )
-        {
-          ++v8;
-          *(&v14 + j) = *v5++;
-          --v4;
-        }
-        else
-        {
-          *(&v14 + j) = 0;
-        }
-      }
-      v12 = v14 >> 2;
-      v10 = (16 * (v14 & 3)) | (v15 >> 4);
-      v11 = (4 * (v15 & 0xF)) | (v16 >> 6);
-      if ( v8 == 1 )
-      {
-        curl_msnprintf((int)(uintptr_t)(i), 5, (int)(uintptr_t)("%c%c=="), byte_1D36320[v12], byte_1D36320[v10]);
-      }
-      else if ( v8 == 2 )
-      {
-        curl_msnprintf((int)(uintptr_t)(i), 5, (int)(uintptr_t)("%c%c%c="), byte_1D36320[v12], byte_1D36320[v10], byte_1D36320[v11]);
-      }
-      else
-      {
-        curl_msnprintf(
-          (int)(uintptr_t)(i),
-          5,
-          (int)(uintptr_t)("%c%c%c%c"),
-          byte_1D36320[v12],
-          byte_1D36320[v10],
-          byte_1D36320[v11],
-          byte_1D36320[v16 & 0x3F]);
-      }
-    }
-    *i = 0;
-    *a4 = v13;
-    return strlen(v13);
-  }
-  return result;
+  return (size_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a72b20)((uint32_t)a1, (uint32_t)(uintptr_t)s, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------

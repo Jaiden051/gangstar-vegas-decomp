@@ -12,6 +12,12 @@ extern "C" uintptr_t g4_compat_map_int_typeinfo_index(void *map_ptr, const int *
 
 
 
+
+
+
+
+
+
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_c77d20(void);
 

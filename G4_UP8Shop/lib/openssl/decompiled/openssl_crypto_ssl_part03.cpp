@@ -1,11 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_crypto_ssl_part03.h"
 
-// recovered bodies (sources/Recovered)
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_19c1740(void);
 
-// recovered bodies (sources/Recovered)
+
+
 
 // recovered from x86 (sources/Recovered)
 extern "C" {
@@ -6188,91 +6189,7 @@ int OBJ_new_nid(int a1)
 // ----------------------------------------------------------------------------
 int OBJ_add_object(int a1)
 {
-  uint32_t *v1;
-  int i;
-  uint32_t *v3;
-  int *v4;
-  int result;
-  uint8_t *v6;
-  int v7;
-  uint8_t *v8;
-  uint8_t *v9;
-  uint8_t *v10;
-  uint8_t *v11;
-
-  v8 = nullptr;
-  v9 = nullptr;
-  v10 = nullptr;
-  v11 = nullptr;
-  if ( dword_2141D10 == 0 )
-  {
-    dword_2141D10 = (int)(uintptr_t)(lh_new((int (*)(char *))sub_19C1460, (int (**)(const char *, const char *))sub_19C1560));
-    if ( dword_2141D10 == 0 )
-      return 0;
-  }
-  v1 = (uint32_t *)OBJ_dup(a1);
-  if ( v1 != nullptr )
-  {
-    v11 = CRYPTO_malloc(8, (int)(uintptr_t)(&unk_1B15112), 0);
-    if ( v11 == nullptr
-      || v1[3] != 0 && *(uint32_t *)(a1 + 16) != 0 && (v8 = CRYPTO_malloc(8, (int)(uintptr_t)(&unk_1B15112), 0)) == nullptr )
-    {
-      v6 = nullptr;
-    }
-    else
-    {
-      if ( (*v1 == 0 || (v9 = CRYPTO_malloc(8, (int)(uintptr_t)(&unk_1B15112), 0)) != nullptr)
-        && (v1[1] == 0 || (v10 = CRYPTO_malloc(8, (int)(uintptr_t)(&unk_1B15112), 0)) != nullptr) )
-      {
-        for ( i = 0; i != 4; ++i )
-        {
-          v3 = (uint32_t *)((&v8)[i]);
-          if ( v3 != nullptr )
-          {
-            *v3 = i;
-            v3[1] = (uint32_t)(uintptr_t)(v1);
-            v4 = lh_insert((uint32_t *)dword_2141D10, (int)(uintptr_t)(v3));
-            if ( v4 != nullptr )
-              CRYPTO_free(v4);
-          }
-        }
-        v1[5] &= 0xFFFFFFF2;
-        return v1[2];
-      }
-      v6 = v8;
-    }
-    ERR_put_error(8, 105, 65, (int)(uintptr_t)(&unk_1B15112), 0);
-  }
-  else
-  {
-    v6 = nullptr;
-  }
-  v7 = 0;
-  if ( v6 == nullptr )
-    goto LABEL_21;
-  while ( 1 )
-  {
-    CRYPTO_free(v6);
-LABEL_21:
-    if ( ++v7 == 4 )
-      break;
-    while ( 1 )
-    {
-      v6 = (&v8)[v7];
-      if ( v6 != nullptr )
-        break;
-      if ( ++v7 == 4 )
-        goto LABEL_24;
-    }
-  }
-LABEL_24:
-  result = 0;
-  if ( v1 != nullptr )
-  {
-    CRYPTO_free(v1);
-    return 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_19c1740)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

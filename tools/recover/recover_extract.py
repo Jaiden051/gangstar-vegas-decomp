@@ -589,7 +589,7 @@ def fix_call_returns(ea):
             continue
         t, ftd = ida_typeinf.tinfo_t(), ida_typeinf.func_type_data_t()
         used = result_reg(h, idc.get_fchunk_attr(h, idc.FUNCATTR_END))
-        if not used or idc.print_insn_mnem(callee) == "mov" and "[esp" in idc.print_operand(callee, 1):
+        if not used or callee == PC_THUNK:
             continue  # result unused, or the get-pc thunk
         if not ida_nalt.get_tinfo(t, callee) or not t.get_func_details(ftd):
             continue

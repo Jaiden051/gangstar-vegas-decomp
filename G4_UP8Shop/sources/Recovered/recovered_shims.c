@@ -375,7 +375,8 @@ extern char g4rx_1afed40[] __asm__("g4r_1afed40");
 #define G4C_1afed40 ((float * (*)(float *, float *, float, uint32_t *, int32_t, float *))((void *)g4rx_1afed40))
 #define G4C_1afffe0 ((int32_t (*)(int32_t, int32_t, int32_t, float, int32_t, int32_t, int32_t, int32_t, int32_t *))((void *)g4sym_1afffe0))
 #define G4C_1b000c0 ((int32_t * (*)(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t *))((void *)g4sym_1b000c0))
-#define G4C_1b004f0 ((int32_t (*)(float *, float *, int32_t, int32_t))((void *)g4sym_1b004f0))
+extern char g4rx_1b004f0[] __asm__("g4r_1b004f0");
+#define G4C_1b004f0 ((int32_t (*)(float *, float *, int32_t, int32_t))((void *)g4rx_1b004f0))
 #define G4C_1b049c0 ((int32_t (*)(int32_t *))((void *)g4sym_1b049c0))
 #define G4C_1b04ad0 ((int32_t (*)(int32_t *, int32_t *, int32_t *, int32_t *, int32_t *, int32_t *, int32_t *))((void *)g4sym_1b04ad0))
 #define G4C_4bc6bc ((void * (*)(uint32_t))((void *)g4imp_pthread_getspecific))
@@ -520,7 +521,8 @@ extern char g4rx_eb1890[] __asm__("g4r_eb1890");
 #define G4C_eb1890 ((int32_t (*)(uint32_t *))((void *)g4rx_eb1890))
 extern char g4rx_eb1900[] __asm__("g4r_eb1900");
 #define G4C_eb1900 ((int32_t (*)(uint32_t *, int32_t))((void *)g4rx_eb1900))
-#define G4C_ec5ca0 ((int32_t (*)(int32_t *))((void *)g4sym_ec5ca0))
+extern char g4rx_ec5ca0[] __asm__("g4r_ec5ca0");
+#define G4C_ec5ca0 ((int32_t (*)(int32_t *))((void *)g4rx_ec5ca0))
 extern char g4rx_ec61c0[] __asm__("g4r_ec61c0");
 #define G4C_ec61c0 ((uint32_t * (*)(uint32_t *, uint32_t *, char, int32_t *, int32_t, int32_t, uint32_t *, int32_t, int32_t, int32_t, int32_t, uint32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t))((void *)g4rx_ec61c0))
 extern char g4rx_ec73b0[] __asm__("g4r_ec73b0");
@@ -789,7 +791,7 @@ extern uint32_t g4sym_20c7054[4] __asm__("g4_emutls_v_hkMonitorStream__m_instanc
 #define G4V_1afed40 ((void *)g4rx_1afed40)
 #define G4V_1afffe0 ((void *)g4sym_1afffe0)
 #define G4V_1b000c0 ((void *)g4sym_1b000c0)
-#define G4V_1b004f0 ((void *)g4sym_1b004f0)
+#define G4V_1b004f0 ((void *)g4rx_1b004f0)
 #define G4V_1b049c0 ((void *)g4sym_1b049c0)
 #define G4V_1b04ad0 ((void *)g4sym_1b04ad0)
 #define G4V_4bc6bc ((void *)g4imp_pthread_getspecific)
@@ -913,7 +915,7 @@ extern uint32_t g4sym_20c7054[4] __asm__("g4_emutls_v_hkMonitorStream__m_instanc
 #define G4V_eb1420 ((void *)g4rx_eb1420)
 #define G4V_eb1890 ((void *)g4rx_eb1890)
 #define G4V_eb1900 ((void *)g4rx_eb1900)
-#define G4V_ec5ca0 ((void *)g4sym_ec5ca0)
+#define G4V_ec5ca0 ((void *)g4rx_ec5ca0)
 #define G4V_ec61c0 ((void *)g4rx_ec61c0)
 #define G4V_ec73b0 ((void *)g4rx_ec73b0)
 #define G4V_ee1b80 ((void *)g4rx_ee1b80)

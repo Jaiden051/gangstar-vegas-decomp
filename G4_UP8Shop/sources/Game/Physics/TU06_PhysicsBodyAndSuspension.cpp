@@ -2,6 +2,14 @@
 #include "TU06_PhysicsBodyAndSuspension.h"
 
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_69c5f0(void);
+
+
+
+
+
+
 
 
 // recovered bodies (sources/Recovered)
@@ -17506,38 +17514,7 @@ extern "C" uint32_t g4_sub_69C140(int a1, const char *a2, unsigned int a3, unsig
 // ----------------------------------------------------------------------------
 int sub_69C5F0(int a1, int a2, int a3, int a4)
 {
-  int result;
-  int v5;
-  int Key;
-  int Value;
-  int address;
-  char v9;
-  char s[1036];
-
-  result = a2;
-  if ( a2 != 0 )
-  {
-    sprintf(s, "%s_%u_%u", a2, a3, a4);
-    v5 = a1 + 248;
-    Key = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::findKey(
-            (hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *)(a1 + 248),
-            (hkString::Self *)s);
-    result = (int)(uintptr_t)(hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid((bool *)&v9, v5, Key));
-    if ( v9 != 0 )
-    {
-      Value = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getValue(v5, Key);
-      if ( Value != 0 )
-      {
-        address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-        (*(void (**)(uint32_t, int, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-          *(uint32_t *)(*(uint32_t *)address + 44),
-          Value,
-          208);
-      }
-      return hkCachedHashMap_hkStringMapOperations_hk_b9db0c::remove(v5, Key);
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_69c5f0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

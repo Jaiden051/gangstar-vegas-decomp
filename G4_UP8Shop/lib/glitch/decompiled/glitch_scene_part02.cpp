@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_scene_part02.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_ec5ca0(void);
+
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_f41280(void);
 extern "C" void g4r_f41450(void);
@@ -1925,42 +1929,7 @@ int g4_std::copy_backward_scene_SMaterialInfo_scen_38caee(int a1, int a2, int a3
 namespace glitch { namespace scene { namespace CRangedBasedLODSelector {
 void computeSQ(glitch::scene::CRangedBasedLODSelector::Self *self)
 {
-  uint8_t *base = reinterpret_cast<uint8_t *>(self);
-  using FloatVec = std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>>;
-  *(uint32_t *)(base + 0x1c) = *(uint32_t *)(base + 0x18);
-  *(uint32_t *)(base + 0x34) = *(uint32_t *)(base + 0x30);
-  uint32_t b0 = *(uint32_t *)(base + 0x0c);
-  uint32_t e0 = *(uint32_t *)(base + 0x10);
-  uint32_t n0 = (e0 - b0) >> 2;
-  for ( uint32_t i = 0; i < n0; ++i )
-  {
-    float v = ((const float *)(uintptr_t)b0)[i];
-    float sq = v * v;
-    g4_std::vector_float_SAllocator_float_m_63bc30::push_back((FloatVec *)(base + 0x18), &sq);
-    b0 = *(uint32_t *)(base + 0x0c);
-    e0 = *(uint32_t *)(base + 0x10);
-    n0 = (uint32_t)((int32_t)(e0 - b0) >> 2);
-  }
-  uint32_t b1 = *(uint32_t *)(base + 0x24);
-  uint32_t e1 = *(uint32_t *)(base + 0x28);
-  uint32_t n1 = (e1 - b1) >> 2;
-  for ( uint32_t i = 0; i < n1; ++i )
-  {
-    float v = ((const float *)(uintptr_t)b1)[i];
-    float sq = v * v;
-    g4_std::vector_float_SAllocator_float_m_63bc30::push_back((FloatVec *)(base + 0x30), &sq);
-    b1 = *(uint32_t *)(base + 0x24);
-    e1 = *(uint32_t *)(base + 0x28);
-    n1 = (uint32_t)((int32_t)(e1 - b1) >> 2);
-  }
-  uint32_t maxBits = 0x7f7fffffu;
-  float maxF;
-  memcpy(&maxF, &maxBits, sizeof(maxF));
-  g4_std::vector_float_SAllocator_float_m_63bc30::push_back((FloatVec *)(base + 0x18), &maxF);
-  float zeroF = 0.0f;
-  g4_std::vector_float_SAllocator_float_m_63bc30::push_back((FloatVec *)(base + 0x30), &zeroF);
-  *(uint32_t *)(base + 0x3c) = *(uint32_t *)(base + 0x18);
-  *(uint32_t *)(base + 0x40) = *(uint32_t *)(base + 0x30);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_ec5ca0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

@@ -2,6 +2,19 @@
 #include "harfbuzz_shaper.h"
 
 
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_12b04c0(void);
+extern "C" void g4r_12b0680(void);
+extern "C" void g4r_12b08e0(void);
+extern "C" void g4r_12b0b00(void);
+extern "C" void g4r_12c6f60(void);
+extern "C" void g4r_12c6fe0(void);
+
+
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_12b02b0(void);
 
@@ -4975,87 +4988,7 @@ int hb_font_get_glyph_origin_for_direction(uint32_t *a1, int a2, int a3, uint32_
 // ----------------------------------------------------------------------------
 int hb_font_add_glyph_origin_for_direction(uint32_t *a1, int a2, int a3, uint32_t *a4, uint32_t *a5)
 {
-  int v5;
-  int v6;
-  int result;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  typedef uint32_t _g4_t_v12[4];
-  typedef uint32_t _g4_t_v13[6];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v13)) > _g4_s1 ? (16u + sizeof(_g4_t_v13)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-
-  v13[0] = 0;
-  v12[0] = 0;
-  v5 = a1[18];
-  if ( (a3 & 0xFFFFFFFE) != 4 )
-  {
-    if ( (*(int (**)(uint32_t *, uint32_t, int, uint32_t *, uint32_t *, uint32_t))(v5 + 64))(
-           a1,
-           a1[19],
-           a2,
-           v12,
-           v13,
-           *(uint32_t *)(v5 + 108)) == 0 )
-    {
-      v11 = a1[18];
-      v13[0] = 0;
-      v12[0] = 0;
-      if ( (*(int (**)(uint32_t *, uint32_t, int, uint32_t *, uint32_t *, uint32_t))(v11 + 60))(
-             a1,
-             a1[19],
-             a2,
-             v12,
-             v13,
-             *(uint32_t *)(v11 + 104)) != 0 )
-      {
-        sub_12B1552(v12, v13);
-        v6 = v12[0];
-        result = v13[0];
-        goto LABEL_4;
-      }
-    }
-LABEL_3:
-    v6 = v12[0];
-    result = v13[0];
-LABEL_4:
-    *a4 += v6;
-    *a5 += result;
-    return result;
-  }
-  if ( (*(int (**)(uint32_t *, uint32_t, int, uint32_t *, uint32_t *, uint32_t))(a1[18] + 60))(
-         a1,
-         a1[19],
-         a2,
-         v12,
-         v13,
-         *(uint32_t *)(v5 + 104)) != 0 )
-    goto LABEL_3;
-  v8 = a1[18];
-  v13[0] = 0;
-  v12[0] = 0;
-  if ( (*(int (**)(uint32_t *, uint32_t, int, uint32_t *, uint32_t *, uint32_t))(v8 + 64))(
-         a1,
-         a1[19],
-         a2,
-         v12,
-         v13,
-         *(uint32_t *)(v8 + 108)) == 0 )
-    goto LABEL_3;
-  v9 = (*(int (**)(uint32_t *, uint32_t, int, uint32_t))(a1[18] + 52))(a1, a1[19], a2, *(uint32_t *)(a1[18] + 96));
-  v10 = v12[0] - v9 / 2;
-  result = v13[0] - a1[15];
-  *a4 += v10;
-  *a5 += result;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_12b04c0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -5064,87 +4997,7 @@ LABEL_4:
 // ----------------------------------------------------------------------------
 int hb_font_subtract_glyph_origin_for_direction(uint32_t *a1, int a2, int a3, uint32_t *a4, uint32_t *a5)
 {
-  int v5;
-  int v6;
-  int result;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  typedef uint32_t _g4_t_v12[4];
-  typedef uint32_t _g4_t_v13[6];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v13)) > _g4_s1 ? (16u + sizeof(_g4_t_v13)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-
-  v13[0] = 0;
-  v12[0] = 0;
-  v5 = a1[18];
-  if ( (a3 & 0xFFFFFFFE) != 4 )
-  {
-    if ( (*(int (**)(uint32_t *, uint32_t, int, uint32_t *, uint32_t *, uint32_t))(v5 + 64))(
-           a1,
-           a1[19],
-           a2,
-           v12,
-           v13,
-           *(uint32_t *)(v5 + 108)) == 0 )
-    {
-      v11 = a1[18];
-      v13[0] = 0;
-      v12[0] = 0;
-      if ( (*(int (**)(uint32_t *, uint32_t, int, uint32_t *, uint32_t *, uint32_t))(v11 + 60))(
-             a1,
-             a1[19],
-             a2,
-             v12,
-             v13,
-             *(uint32_t *)(v11 + 104)) != 0 )
-      {
-        sub_12B1552(v12, v13);
-        v6 = v12[0];
-        result = v13[0];
-        goto LABEL_4;
-      }
-    }
-LABEL_3:
-    v6 = v12[0];
-    result = v13[0];
-LABEL_4:
-    *a4 -= v6;
-    *a5 -= result;
-    return result;
-  }
-  if ( (*(int (**)(uint32_t *, uint32_t, int, uint32_t *, uint32_t *, uint32_t))(a1[18] + 60))(
-         a1,
-         a1[19],
-         a2,
-         v12,
-         v13,
-         *(uint32_t *)(v5 + 104)) != 0 )
-    goto LABEL_3;
-  v8 = a1[18];
-  v13[0] = 0;
-  v12[0] = 0;
-  if ( (*(int (**)(uint32_t *, uint32_t, int, uint32_t *, uint32_t *, uint32_t))(v8 + 64))(
-         a1,
-         a1[19],
-         a2,
-         v12,
-         v13,
-         *(uint32_t *)(v8 + 108)) == 0 )
-    goto LABEL_3;
-  v9 = (*(int (**)(uint32_t *, uint32_t, int, uint32_t))(a1[18] + 52))(a1, a1[19], a2, *(uint32_t *)(a1[18] + 96));
-  v10 = v12[0] - v9 / 2;
-  result = v13[0] - a1[15];
-  *a4 -= v10;
-  *a5 -= result;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_12b0680)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -5186,129 +5039,7 @@ int hb_font_get_glyph_kerning_for_direction(int a1, int a2, int a3, int a4, int 
 // ----------------------------------------------------------------------------
 int hb_font_get_glyph_extents_for_origin(uint32_t *a1, int a2, int a3, uint32_t *a4)
 {
-  int v4;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef uint32_t _g4_t_v19[4];
-  typedef uint32_t _g4_t_v20[6];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v17)) > _g4_s0 ? (12u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v18)) > _g4_s1 ? (12u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v19)) > _g4_s2 ? (16u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v20)) > _g4_s3 ? (32u + sizeof(_g4_t_v20)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 12u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 32u);
-
-  *a4 = 0;
-  a4[1] = 0;
-  a4[2] = 0;
-  a4[3] = 0;
-  v4 = (*(int (**)(uint32_t *, uint32_t, int, uint32_t *, uint32_t))(a1[18] + 76))(
-         a1,
-         a1[19],
-         a2,
-         a4,
-         *(uint32_t *)(a1[18] + 120));
-  if ( v4 == 0 )
-    return 0;
-  v20[0] = 0;
-  v19[0] = 0;
-  v6 = a1[18];
-  if ( (a3 & 0xFFFFFFFE) == 4 )
-  {
-    v18 = v4;
-    v11 = (*(int (**)(uint32_t *, uint32_t, int, uint32_t *, uint32_t *, uint32_t))(a1[18] + 60))(
-            a1,
-            a1[19],
-            a2,
-            v19,
-            v20,
-            *(uint32_t *)(v6 + 104));
-    v8 = v18;
-    if ( v11 == 0 )
-    {
-      v12 = a1[18];
-      v20[0] = 0;
-      v19[0] = 0;
-      v13 = (*(int (**)(int, uint32_t *, uint32_t, int, uint32_t *, uint32_t *, uint32_t))(v12 + 64))(
-              v18,
-              a1,
-              a1[19],
-              a2,
-              v19,
-              v20,
-              *(uint32_t *)(v12 + 108));
-      v8 = v18;
-      if ( v13 != 0 )
-      {
-        v14 = (*(int (**)(uint32_t *, uint32_t, int, uint32_t))(a1[18] + 52))(
-                a1,
-                a1[19],
-                a2,
-                *(uint32_t *)(a1[18] + 96));
-        v8 = v18;
-        v9 = v19[0] - v14 / 2;
-        v10 = v20[0] - a1[15];
-        goto LABEL_6;
-      }
-    }
-  }
-  else
-  {
-    v17 = v4;
-    v7 = (*(int (**)(uint32_t *, uint32_t, int, uint32_t *, uint32_t *, uint32_t))(v6 + 64))(
-           a1,
-           a1[19],
-           a2,
-           v19,
-           v20,
-           *(uint32_t *)(v6 + 108));
-    v8 = v17;
-    if ( v7 == 0 )
-    {
-      v15 = a1[18];
-      v20[0] = 0;
-      v19[0] = 0;
-      v16 = (*(int (**)(uint32_t *, uint32_t, int, uint32_t *, uint32_t *, uint32_t))(v15 + 60))(
-              a1,
-              a1[19],
-              a2,
-              v19,
-              v20,
-              *(uint32_t *)(v15 + 104));
-      v8 = v17;
-      if ( v16 != 0 )
-      {
-        sub_12B1552(v19, v20);
-        v9 = v19[0];
-        v10 = v20[0];
-        v8 = v17;
-        goto LABEL_6;
-      }
-    }
-  }
-  v9 = v19[0];
-  v10 = v20[0];
-LABEL_6:
-  a4[1] -= v10;
-  *a4 -= v9;
-  return v8;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_12b08e0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -5317,100 +5048,7 @@ LABEL_6:
 // ----------------------------------------------------------------------------
 int hb_font_get_glyph_contour_point_for_origin(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5, uint32_t *a6)
 {
-  int v6;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  typedef uint32_t _g4_t_v13[4];
-  typedef uint32_t _g4_t_v14[6];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v13)) > _g4_s0 ? (0u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v14)) > _g4_s1 ? (16u + sizeof(_g4_t_v14)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 16u);
-
-  *a6 = 0;
-  *a5 = 0;
-  v6 = (*(int (**)(uint32_t *, uint32_t, int, int, uint32_t *, uint32_t *, uint32_t))(a1[18] + 80))(
-         a1,
-         a1[19],
-         a2,
-         a3,
-         a5,
-         a6,
-         *(uint32_t *)(a1[18] + 124));
-  if ( v6 == 0 )
-    return 0;
-  v14[0] = 0;
-  v13[0] = 0;
-  if ( (a4 & 0xFFFFFFFE) == 4 )
-  {
-    if ( (*(int (**)(uint32_t *, uint32_t, int, uint32_t *, uint32_t *, uint32_t))(a1[18] + 60))(
-           a1,
-           a1[19],
-           a2,
-           v13,
-           v14,
-           *(uint32_t *)(a1[18] + 104)) == 0 )
-    {
-      v10 = a1[18];
-      v14[0] = 0;
-      v13[0] = 0;
-      if ( (*(int (**)(uint32_t *, uint32_t, int, uint32_t *, uint32_t *, uint32_t))(v10 + 64))(
-             a1,
-             a1[19],
-             a2,
-             v13,
-             v14,
-             *(uint32_t *)(v10 + 108)) != 0 )
-      {
-        v11 = (*(int (**)(uint32_t *, uint32_t, int, uint32_t))(a1[18] + 52))(
-                a1,
-                a1[19],
-                a2,
-                *(uint32_t *)(a1[18] + 96));
-        v8 = v13[0] - v11 / 2;
-        v9 = v14[0] - a1[15];
-        goto LABEL_6;
-      }
-    }
-  }
-  else if ( (*(int (**)(uint32_t *, uint32_t, int, uint32_t *, uint32_t *, uint32_t))(a1[18] + 64))(
-              a1,
-              a1[19],
-              a2,
-              v13,
-              v14,
-              *(uint32_t *)(a1[18] + 108)) == 0 )
-  {
-    v12 = a1[18];
-    v14[0] = 0;
-    v13[0] = 0;
-    if ( (*(int (**)(uint32_t *, uint32_t, int, uint32_t *, uint32_t *, uint32_t))(v12 + 60))(
-           a1,
-           a1[19],
-           a2,
-           v13,
-           v14,
-           *(uint32_t *)(v12 + 104)) != 0 )
-    {
-      sub_12B1552(v13, v14);
-      v8 = v13[0];
-      v9 = v14[0];
-      goto LABEL_6;
-    }
-  }
-  v8 = v13[0];
-  v9 = v14[0];
-LABEL_6:
-  *a5 -= v8;
-  *a6 -= v9;
-  return v6;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_12b0b00)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -10954,29 +10592,7 @@ LABEL_3:
 // ----------------------------------------------------------------------------
 int hb_set_next(int a1, unsigned int *a2)
 {
-  unsigned int v2;
-
-  if ( *a2 == -1 )
-    return (uint8_t)sub_12C711E();
-  v2 = *a2 + 1;
-  if ( v2 > 0xFFFF )
-  {
-LABEL_7:
-    *a2 = 0xFFFFFFFF;
-    return 0;
-  }
-  if ( ((1 << v2) & *(uint32_t *)(a1 + 4 * (v2 >> 5) + 48)) == 0 )
-  {
-    while ( ++v2 != 0x10000 )
-    {
-      if ( ((1 << v2) & *(uint32_t *)(a1 + 4 * (v2 >> 5) + 48)) != 0 )
-        goto LABEL_8;
-    }
-    goto LABEL_7;
-  }
-LABEL_8:
-  *a2 = v2;
-  return 1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_12c6f60)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -10985,78 +10601,7 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 int hb_set_next_range(int a1, unsigned int *a2, unsigned int *a3)
 {
-  unsigned int i;
-  unsigned int v5;
-  unsigned int v6;
-  unsigned int v7;
-  unsigned int v8;
-
-  v8 = *a3;
-  if ( *a3 == -1 )
-  {
-    if ( (uint8_t)sub_12C711E() != 0 )
-    {
-      i = v8;
-      goto LABEL_9;
-    }
-LABEL_7:
-    *a2 = 0xFFFFFFFF;
-    *a3 = 0xFFFFFFFF;
-    return 0;
-  }
-  i = *a3 + 1;
-  if ( i > 0xFFFF )
-    goto LABEL_7;
-  if ( ((1 << i) & *(uint32_t *)(a1 + 4 * (i >> 5) + 48)) == 0 )
-  {
-    while ( ++i != 0x10000 )
-    {
-      if ( ((1 << i) & *(uint32_t *)(a1 + 4 * (i >> 5) + 48)) != 0 )
-        goto LABEL_8;
-    }
-    goto LABEL_7;
-  }
-LABEL_8:
-  v8 = i;
-LABEL_9:
-  *a2 = i;
-  *a3 = i;
-  if ( i == -1 )
-    goto LABEL_20;
-LABEL_10:
-  v5 = i + 1;
-  v7 = v5;
-  v6 = v5;
-  if ( v5 <= 0xFFFF )
-  {
-    if ( ((1 << v5) & *(uint32_t *)(a1 + 4 * (v5 >> 5) + 48)) != 0 )
-    {
-LABEL_17:
-      v8 = v6;
-      for ( i = v7; i == v6; i = *a3 + 1 )
-      {
-        *a3 = v6;
-        if ( i != -1 )
-          goto LABEL_10;
-LABEL_20:
-        if ( (uint8_t)sub_12C711E() == 0 )
-          break;
-        v6 = v8;
-      }
-    }
-    else
-    {
-      while ( ++v5 != 0x10000 )
-      {
-        if ( ((1 << v5) & *(uint32_t *)(a1 + 4 * (v5 >> 5) + 48)) != 0 )
-        {
-          v6 = v5;
-          goto LABEL_17;
-        }
-      }
-    }
-  }
-  return 1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_12c6fe0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

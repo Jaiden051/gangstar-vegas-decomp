@@ -2,6 +2,14 @@
 #include "TU17_CharacterAndAnimation.h"
 
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_9a1c30(void);
+
+
+
+
+
+
 
 
 // recovered bodies (sources/Recovered)
@@ -31273,86 +31281,7 @@ uint32_t * sub_9A16B0(int a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_9A1C30(int a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  char v21;
-
-  sub_67E990((uint32_t *)(a1 + 56), 0);
-  v1 = 0;
-  sub_67E990(&v1, 0);
-  v2 = 0;
-  v3 = 0;
-  v4 = 0;
-  v5 = 0;
-  v6 = 0;
-  v7 = 0;
-  v8 = 0;
-  v9 = 0;
-  v10 = 0;
-  v13 = 0;
-  v14 = 0;
-  v15 = 0;
-  v16 = 0;
-  v17 = 0;
-  v18 = 0;
-  sub_67E990(&v1, 0);
-  *(uint32_t *)(a1 + 84) = -1;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 68) = 0;
-  *(uint32_t *)(a1 + 72) = -1;
-  *(uint32_t *)(a1 + 76) = 3;
-  *(uint32_t *)(a1 + 80) = 0;
-  v19 = 0;
-  v20 = 0;
-  v11 = -1;
-  v12 = -1;
-  v21 = 0;
-  sub_67E990((uint32_t *)(a1 + 88), v1);
-  *(uint32_t *)(a1 + 92) = v2;
-  *(uint32_t *)(a1 + 96) = v3;
-  *(uint32_t *)(a1 + 100) = v4;
-  *(uint32_t *)(a1 + 104) = v5;
-  *(uint32_t *)(a1 + 108) = v6;
-  *(uint32_t *)(a1 + 112) = v7;
-  *(uint32_t *)(a1 + 116) = v8;
-  *(uint32_t *)(a1 + 120) = v9;
-  *(uint32_t *)(a1 + 124) = v10;
-  *(uint32_t *)(a1 + 128) = v11;
-  *(uint32_t *)(a1 + 132) = v12;
-  *(uint32_t *)(a1 + 136) = v13;
-  *(uint32_t *)(a1 + 140) = v14;
-  *(uint32_t *)(a1 + 144) = v15;
-  *(uint32_t *)(a1 + 148) = v16;
-  *(uint32_t *)(a1 + 152) = v17;
-  *(uint32_t *)(a1 + 156) = v18;
-  *(uint32_t *)(a1 + 160) = v19;
-  *(uint32_t *)(a1 + 164) = v20;
-  *(uint8_t *)(a1 + 168) = v21;
-  sub_67E990(&v1, 0);
-  *(uint8_t *)a1 = 0;
-  *(uint8_t *)(a1 + 1) = 0;
-  *(uint8_t *)(a1 + 2) = 0;
-  *(uint8_t *)(a1 + 3) = 1;
-  *(uint32_t *)(a1 + 4) = 4;
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_9a1c30)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

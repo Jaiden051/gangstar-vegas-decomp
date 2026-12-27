@@ -6,6 +6,14 @@
 
 
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1369fb0(void);
+
+
+
+
+
+
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1369750(void);
@@ -862,69 +870,7 @@ LABEL_10:
 // ----------------------------------------------------------------------------
 int glotv3::AsyncHTTPClient::AsyncRequest(int a1, int8_t **a2, int a3, int a4)
 {
-  int v4;
-  int v5;
-  int v7;
-  typedef int _g4_t_v8;
-  typedef uint32_t _g4_t_v9[2];
-  typedef uint32_t _g4_t_v10[3];
-  typedef uint32_t _g4_t_v11[4];
-  typedef uint32_t _g4_t_v12[8];
-  typedef uint8_t _g4_t_v13[4];
-  typedef uint8_t _g4_t_v14[16];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (15u + sizeof(_g4_t_v8)) > _g4_s0 ? (15u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v9)) > _g4_s1 ? (20u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v10)) > _g4_s2 ? (28u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v11)) > _g4_s3 ? (40u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (56u + sizeof(_g4_t_v12)) > _g4_s4 ? (56u + sizeof(_g4_t_v12)) : _g4_s4,
-    _g4_s6 = (88u + sizeof(_g4_t_v13)) > _g4_s5 ? (88u + sizeof(_g4_t_v13)) : _g4_s5,
-    _g4_s7 = (92u + sizeof(_g4_t_v14)) > _g4_s6 ? (92u + sizeof(_g4_t_v14)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 15u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 20u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 40u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 56u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 88u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 92u);
-
-  if ( *((uint32_t *)*a2 - 3) == 0 )
-    return glotv3::Glotv3Logger::WriteLog(&glotv3::errors::EMPTY_DATA_PASSED_TO_NETWORK_CLIENT);
-  glotv3::AsyncHTTPClient::HandleBackup((int *)a1, a2, a3, a4);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8) + 1, "80", (int)(uintptr_t)(&v8));
-  v4 = *(uint32_t *)(a1 + 4);
-  memset(v12, 0, sizeof(v12));
-  g4_std::string::construct_copy(v13, v4);
-  g4_std::string::construct_copy(v14, (char *)&v8 + 1);
-  v12[0] = 1024;
-  v12[1] = 0;
-  v12[2] = 1;
-  v12[3] = 6;
-  memset(&v12[4], 0, 16);
-  g4_std::string::Destroy((char *)&v8 + 1);
-  v9[0] = 15000000;
-  v9[1] = 0;
-  boost::asio::basic_deadline_timer_posix_time_ptime_asio_ti_74b266::expires_from_now(
-    v5,
-    a1 + 68,
-    v9);
-  __atomic_exchange_n((volatile int32_t *)(a1 + 24), 2, __ATOMIC_SEQ_CST);
-  if ( nativeHasAnyInternetConnection() != 0 )
-  {
-    sub_1367360(v10, (int)(uintptr_t)(glotv3::AsyncHTTPClient::HandleResolve), 0, a1);
-    v7 = *(uint32_t *)(a1 + 36);
-    std::memcpy(v11, v10, 12);
-    boost::asio::detail::resolver_service<boost::asio::ip::tcp>::async_resolve<boost::_bi::bind_t<void,boost::_mfi::mf2<void,glotv3::AsyncHTTPClient::Self,boost::system::error_code::Self const&,boost::asio::ip::basic_resolver_iterator<boost::asio::ip::tcp>>,boost::_bi::list3<boost::_bi::value<glotv3::AsyncHTTPClient::Self*>,boost::arg<1> (*)(void),boost::arg<2> (*)(void)>>>(
-      v7 + 20,
-      (int *)(a1 + 40),
-      v12,
-      v11);
-  }
-  g4_std::string::Destroy(v14);
-  return ((g4_std::string::Destroy(v13)), (int)0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1369fb0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

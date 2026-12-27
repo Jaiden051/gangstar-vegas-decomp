@@ -2,6 +2,14 @@
 #include "glitch_internal_1.h"
 
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_d8dd50(void);
+
+
+
+
+
+
 
 
 
@@ -2583,81 +2591,7 @@ LABEL_3:
 // ----------------------------------------------------------------------------
 int sub_D8DD50(int result, int a2, double *a3)
 {
-  float v3; // xmm3_4
-  float v4; // xmm4_4
-  __m128 v5;
-  __m128 v6;
-  __m128 v7;
-  __m128 v8;
-  __m128 v9;
-  float v10; // xmm4_4
-  float v11; // xmm3_4
-  float v12; // xmm7_4
-  float v13; // xmm5_4
-  float v14;
-  unsigned int v15;
-  float v16;
-  float v17;
-
-  v8 = _mm_xor_ps(g4_m128_u32(*(unsigned int *)(result + 16)), g4_m128_from<__m128>(0x80000000));
-g4_m128_raw(v5) = *(unsigned int *)(result + 12);
-  v3 = -*(float *)(result + 20);
-  v4 = -*(float *)(result + 24);
-  v6 = v5;
-g4_m128_lane<float>(v5, 0) = (float)((float)((float)(g4_m128_lane<float>(v5, 0) * *(float *)(result + 28))
-                                 - (float)(*(float *)result *g4_m128_lane<float>(v8, 0)))
-                         - (float)(*(float *)(result + 4) * v3))
-                 - (float)(*(float *)(result + 8) * v4);
-g4_m128_lane<float>(v6, 0) = (float)((float)((float)(g4_m128_lane<float>(v6, 0) * v4) + (float)(*(float *)result * v3))
-                         + (float)(*(float *)(result + 8) * *(float *)(result + 28)))
-                 - (float)(*(float *)(result + 4) *g4_m128_lane<float>(v8, 0));
-g4_m128_raw(v7) = *(unsigned int *)(result + 12);
-g4_m128_lane<float>(v7, 0) = (float)((float)((float)(g4_m128_lane<float>(v7, 0) * v3) + (float)(*(float *)(result + 8) *g4_m128_lane<float>(v8, 0)))
-                         + (float)(*(float *)(result + 4) * *(float *)(result + 28)))
-                 - (float)(*(float *)result * v4);
-g4_m128_lane<float>(v8, 0) = (float)((float)((float)(g4_m128_lane<float>(v8, 0) * *(float *)(result + 12))
-                                 + (float)(v4 * *(float *)(result + 4)))
-                         + (float)(*(float *)result * *(float *)(result + 28)))
-                 - (float)(v3 * *(float *)(result + 8));
-  if ( a2 == 4 )
-  {
-    v10 = (float)((float)((float)(*(float *)(result + 44) *g4_m128_lane<float>(v5, 0))
-                        - (float)(*(float *)(result + 32) *g4_m128_lane<float>(v8, 0)))
-                - (float)(*(float *)(result + 36) *g4_m128_lane<float>(v7, 0)))
-        - (float)(*(float *)(result + 40) *g4_m128_lane<float>(v6, 0));
-    *(float *)&v15 = (float)((float)((float)(*(float *)(result + 40) *g4_m128_lane<float>(v5, 0))
-                                   + (float)(*(float *)(result + 44) *g4_m128_lane<float>(v6, 0)))
-                           + (float)(*(float *)(result + 36) *g4_m128_lane<float>(v8, 0)))
-                   - (float)(*(float *)(result + 32) *g4_m128_lane<float>(v7, 0));
-    v11 = (float)((float)((float)(*(float *)(result + 44) *g4_m128_lane<float>(v7, 0))
-                        + (float)(*(float *)(result + 36) *g4_m128_lane<float>(v5, 0)))
-                + (float)(*(float *)(result + 32) *g4_m128_lane<float>(v6, 0)))
-        - (float)(*(float *)(result + 40) *g4_m128_lane<float>(v8, 0));
-    v12 = -*(float *)(result + 48);
-    v14 = *(float *)(result + 60);
-    v17 = -*(float *)(result + 52);
-    v13 = (float)((float)((float)(g4_m128_lane<float>(v8, 0) * *(float *)(result + 44))
-                        + (float)(g4_m128_lane<float>(v5, 0) * *(float *)(result + 32)))
-                + (float)(g4_m128_lane<float>(v7, 0) * *(float *)(result + 40)))
-        - (float)(g4_m128_lane<float>(v6, 0) * *(float *)(result + 36));
-    v16 = -*(float *)(result + 56);
-g4_m128_raw(v5) = LODWORD(v14);
-g4_m128_raw(v6) = v15;
-g4_m128_lane<float>(v5, 0) = (float)((float)((float)(v14 * v10) - (float)(v13 * v12)) - (float)(v17 * v11))
-                   - (float)(*(float *)&v15 * v16);
-g4_m128_lane<float>(v6, 0) = (float)((float)((float)(*(float *)&v15 * v14) + (float)(v16 * v10)) + (float)(v17 * v13))
-                   - (float)(v11 * v12);
-g4_m128_raw(v7) = LODWORD(v14);
-g4_m128_lane<float>(v7, 0) = (float)((float)((float)(v14 * v11) + (float)(v17 * v10)) + (float)(*(float *)&v15 * v12))
-                   - (float)(v16 * v13);
-g4_m128_lane<float>(v8, 0) = (float)((float)((float)(v13 * v14) + (float)(v10 * v12)) + (float)(v11 * v16))
-                   - (float)(*(float *)&v15 * v17);
-  }
-g4_m128_lane<uint64_t>(v9, 0) =g4_m128_lane<uint64_t>(_mm_unpacklo_ps(v8, v7), 0);
-g4_m128_lane<uint64_t>(v9, 1) =g4_m128_lane<uint64_t>(_mm_unpacklo_ps(v6, v5), 0);
-  _mm_storel_ps(a3, v9);
-  _mm_storeh_ps(a3 + 1, v9);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_d8dd50)((uint32_t)result, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

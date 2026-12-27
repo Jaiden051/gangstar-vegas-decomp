@@ -1,6 +1,14 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glotv3_internal.h"
 
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_134fe20(void);
+
+
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_13217c0(void);
 extern "C" void g4r_1361e10(void);
@@ -8139,164 +8147,7 @@ void std::_Rb_tree<std::string,std::pair<std::string const,rapidjson::GenericVal
         int a1,
         uint32_t *a2)
 {
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  int v9;
-  int v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  uint32_t *v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  uint32_t *v24;
-  uint32_t *v25;
-
-  if ( a2 != nullptr )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)a2[3];
-      v21 = v2;
-      if ( v2 != nullptr )
-      {
-        while ( 1 )
-        {
-          v3 = (uint32_t *)v2[3];
-          v22 = v3;
-          if ( v3 != nullptr )
-          {
-            while ( 1 )
-            {
-              v4 = (uint32_t *)v3[3];
-              v23 = v4;
-              if ( v4 != nullptr )
-              {
-                while ( 1 )
-                {
-                  v5 = (uint32_t *)v4[3];
-                  v24 = v5;
-                  if ( v5 != nullptr )
-                  {
-                    while ( 1 )
-                    {
-                      v6 = (uint32_t *)v5[3];
-                      v25 = v6;
-                      if ( v6 != nullptr )
-                      {
-                        while ( 1 )
-                        {
-                          v7 = (uint32_t *)v6[3];
-                          v20 = v7;
-                          if ( v7 != nullptr )
-                          {
-                            while ( 1 )
-                            {
-                              v8 = (uint32_t *)v7[3];
-                              v19 = v8;
-                              if ( v8 != nullptr )
-                              {
-                                while ( 1 )
-                                {
-                                  v9 = v8[3];
-                                  if ( v9 != 0 )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      std::_Rb_tree<std::string,std::pair<std::string const,rapidjson::GenericValue<rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *>,std::_Select1st<std::pair<std::string const,rapidjson::GenericValue<rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *>>,std::less<std::string>,std::allocator<std::pair<std::string const,rapidjson::GenericValue<rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *>>>::_M_erase(
-                                        a1,
-                                        *(void **)(v9 + 12));
-                                      v10 = *(uint32_t *)(v9 + 8);
-                                      g4_std::string::Destroy(v9 + 16);
-                                      operator delete((void *)v9);
-                                      if ( v10 == 0 )
-                                        break;
-                                      v9 = v10;
-                                    }
-                                  }
-                                  v11 = (uint32_t *)v19[2];
-                                  g4_std::string::Destroy(v19 + 4);
-                                  operator delete(v19);
-                                  if ( v11 == nullptr )
-                                    break;
-                                  v19 = v11;
-                                  v8 = v11;
-                                }
-                              }
-                              v12 = (uint32_t *)v20[2];
-                              g4_std::string::Destroy(v20 + 4);
-                              operator delete(v20);
-                              if ( v12 == nullptr )
-                                break;
-                              v20 = v12;
-                              v7 = v12;
-                            }
-                          }
-                          v13 = (uint32_t *)v25[2];
-                          g4_std::string::Destroy(v25 + 4);
-                          operator delete(v25);
-                          if ( v13 == nullptr )
-                            break;
-                          v25 = v13;
-                          v6 = v13;
-                        }
-                      }
-                      v14 = (uint32_t *)v24[2];
-                      g4_std::string::Destroy(v24 + 4);
-                      operator delete(v24);
-                      if ( v14 == nullptr )
-                        break;
-                      v24 = v14;
-                      v5 = v14;
-                    }
-                  }
-                  v15 = (uint32_t *)v23[2];
-                  g4_std::string::Destroy(v23 + 4);
-                  operator delete(v23);
-                  if ( v15 == nullptr )
-                    break;
-                  v23 = v15;
-                  v4 = v15;
-                }
-              }
-              v16 = (uint32_t *)v22[2];
-              g4_std::string::Destroy(v22 + 4);
-              operator delete(v22);
-              if ( v16 == nullptr )
-                break;
-              v22 = v16;
-              v3 = v16;
-            }
-          }
-          v17 = (uint32_t *)v21[2];
-          g4_std::string::Destroy(v21 + 4);
-          operator delete(v21);
-          if ( v17 == nullptr )
-            break;
-          v21 = v17;
-          v2 = v17;
-        }
-      }
-      v18 = (uint32_t *)a2[2];
-      g4_std::string::Destroy(a2 + 4);
-      operator delete(a2);
-      if ( v18 == nullptr )
-        break;
-      a2 = v18;
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_134fe20)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 

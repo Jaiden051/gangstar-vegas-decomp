@@ -722,7 +722,8 @@ extern uint32_t g4sym_20c7054[4] __asm__("g4_emutls_v_hkMonitorStream__m_instanc
 #define G4V_125e330 ((void *)g4sym_125e330)
 #define G4V_125e920 ((void *)g4sym_125e920)
 #define G4V_125f550 ((void *)g4sym_125f550)
-#define G4V_1260aa0 ((void *)g4sym_1260aa0)
+extern char g4rx_1260aa0[] __asm__("g4r_1260aa0");
+#define G4V_1260aa0 ((void *)g4rx_1260aa0)
 extern char g4rx_1261230[] __asm__("g4r_1261230");
 #define G4V_1261230 ((void *)g4rx_1261230)
 #define G4V_1262ed0 ((void *)g4sym_1262ed0)

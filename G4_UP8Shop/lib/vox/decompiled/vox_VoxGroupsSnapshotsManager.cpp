@@ -3,6 +3,10 @@
 
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_105cfc0(void);
+
+
+// recovered bodies (sources/Recovered)
 extern "C" void g4r_105e960(void);
 
 // ============================================================================
@@ -361,96 +365,7 @@ void vox::VoxGroupsSnapshotsManager::UpdateDebuggerModule()
 // ----------------------------------------------------------------------------
 int vox::VoxGroupsSnapshotsManager::Update(vox::VoxGroupsSnapshotsManager::Self *self, float a2, vox::GroupManager::Self *a3)
 {
-  int v3;
-  vox::VoxGroupsSnapshotsManager::Self *v4;
-  bool IsActive;
-  int result;
-  vox::VoxGroupsSnapshotsManager::Self *v7;
-  vox::VoxGroupsSnapshotsManager::Self *v8;
-  vox::GroupManager::Self *v9;
-  vox::GroupManager::Self *v10;
-  float v11;
-  char v12;
-  char v13;
-  vox::GroupManager::Self *GroupArray;
-
-  vox::VoxGroupsSnapshotsManager::UpdateDebuggerModule();
-  GroupArray = vox::GroupManager::GetGroupArray(a3);
-  v3 = *((uint32_t *)self + 4);
-  *((float *)self + 5) = a2 + *((float *)self + 5);
-  if ( v3 == 0 )
-    *((float *)self + 6) = a2 + *((float *)self + 6);
-  v4 = *(vox::VoxGroupsSnapshotsManager::Self **)self;
-  v13 = 0;
-  if ( *(vox::VoxGroupsSnapshotsManager::Self **)self != self )
-  {
-    v12 = 1;
-    while ( 1 )
-    {
-      while ( 1 )
-      {
-        IsActive = vox::VoxGroupsSnapshot::IsActive((vox::VoxGroupsSnapshotsManager::Self *)((char *)v4 + 8));
-        v11 = *((float *)self + 6);
-        v10 = *((vox::GroupManager::Self **)self + 5);
-        v9 = (vox::GroupManager::Self *)((vox::VoxGroupsSnapshotsManager::Self *)((char *)v4 + 8));
-        if ( IsActive )
-          break;
-        vox::VoxGroupsSnapshot::Update(v9, *(float *)&v10, v11);
-        v4 = *(vox::VoxGroupsSnapshotsManager::Self **)v4;
-        if ( self == v4 )
-          goto LABEL_12;
-      }
-      if ( vox::VoxGroupsSnapshot::Update(v9, *(float *)&v10, v11) )
-        goto LABEL_8;
-      if ( v12 != 0 )
-        break;
-LABEL_9:
-      v4 = *(vox::VoxGroupsSnapshotsManager::Self **)v4;
-      if ( self == v4 )
-        goto LABEL_12;
-    }
-    v13 = 1;
-LABEL_8:
-    v12 = 0;
-    goto LABEL_9;
-  }
-LABEL_12:
-  result = *(uint32_t *)(*((uint32_t *)self + 7) - 12);
-  if ( result == 0 && v13 != 0 )
-  {
-    v7 = *(vox::VoxGroupsSnapshotsManager::Self **)self;
-    if ( self != *(vox::VoxGroupsSnapshotsManager::Self **)self )
-    {
-      v8 = *(vox::VoxGroupsSnapshotsManager::Self **)self;
-      do
-        v8 = *(vox::VoxGroupsSnapshotsManager::Self **)v8;
-      while ( self != v8 );
-      if ( self == v7 )
-      {
-        return vox::VoxGroupsSnapshot::ApplySnapshot(
-                 (vox::VoxGroupsSnapshot::Self *)(*((uint32_t *)self + 1) + 8),
-                 GroupArray,
-                 false);
-      }
-      else
-      {
-        while ( !vox::VoxGroupsSnapshot::IsActive((vox::VoxGroupsSnapshotsManager::Self *)((char *)v7 + 8)) )
-        {
-          v7 = *(vox::VoxGroupsSnapshotsManager::Self **)v7;
-          if ( self == v7 )
-            return vox::VoxGroupsSnapshot::ApplySnapshot(
-                     (vox::VoxGroupsSnapshot::Self *)(*((uint32_t *)self + 1) + 8),
-                     GroupArray,
-                     false);
-        }
-        return vox::VoxGroupsSnapshot::ApplySnapshot(
-                 (vox::VoxGroupsSnapshotsManager::Self *)((char *)v7 + 8),
-                 GroupArray,
-                 false);
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_105cfc0)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2), (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

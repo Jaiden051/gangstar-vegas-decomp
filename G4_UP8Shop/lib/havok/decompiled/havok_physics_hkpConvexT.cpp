@@ -3,6 +3,13 @@
 
 
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16d9490(void);
+
+
+
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_16c8020(void);
 extern "C" void g4r_16d7a70(void);
@@ -1349,18 +1356,7 @@ hkSphere::Self * hkpConvexTransformShape::getCollisionSpheres(hkpConvexTransform
 // ----------------------------------------------------------------------------
 int hkpConvexTransformShape::Construct(uint32_t *a1, int a2, hkTransformf::Self *a3, int a4)
 {
-  int result;
-
-  hkpConvexTransformShapeBase::Construct((int32_t)(uintptr_t)(a1), 11, *(uint32_t *)(a2 + 16), a2, a4);
-  *a1 = ((uint32_t)(uintptr_t)&off_209B2A8);
-  hkQsTransformf::setFromTransformNoScale((hkQsTransformf::Self *)(a1 + 8), a3);
-  a1[20] = 0;
-  a1[21] = 0;
-  a1[22] = 0;
-  a1[23] = 0;
-  result = *(uint32_t *)(a2 + 12);
-  a1[3] = result;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16d9490)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 

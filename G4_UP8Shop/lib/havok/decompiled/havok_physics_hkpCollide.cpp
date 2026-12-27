@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpCollide.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16df2a0(void);
+extern "C" void g4r_16df650(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpCollideTriangleUtil::setupClosestPointTriangleCache  (binary VA: 0x16df080)
 // Original: hkpCollideTriangleUtil::setupClosestPointTriangleCache
@@ -64,114 +69,7 @@ void hkpCollideTriangleUtil::setupClosestPointTriangleCache(float *a1, float *a2
 // ----------------------------------------------------------------------------
 int hkpCollideTriangleUtil::setupPointTriangleDistanceCache(int a1, int a2)
 {
-  __m128i v3;
-  float v4; // xmm5_4
-  float v5; // xmm1_4
-  float v6; // xmm7_4
-  float v7; // xmm3_4
-  float v8; // xmm2_4
-  __m128i v9;
-  __m128i v10;
-  __m128i v11;
-  unsigned int v12;
-  __m128i v13;
-  __m128i v14;
-  int v15;
-  __m128i v16;
-  __m128i v17;
-  float v18;
-  float v19; // xmm3_4
-  int v20;
-  int v21;
-  unsigned int v22;
-  unsigned int v23;
-  float v24;
-  float v25;
-  unsigned int v26;
-
-g4_m128_raw(v3) = *(unsigned int *)(a1 + 16);
-  *(float *)&v23 = *(float *)(a1 + 32) - *(float *)g4_m128_ptr<int32_t>(v3);
-  v4 = *(float *)(a1 + 20);
-  v25 = *(float *)(a1 + 40) - *(float *)(a1 + 24);
-  v5 = *(float *)(a1 + 4);
-  v6 = *(float *)(a1 + 36) - v4;
-  *(float *)&v26 = *(float *)a1 - *(float *)(a1 + 32);
-  v7 = v5 - *(float *)(a1 + 36);
-  v8 = *(float *)(a1 + 8) - *(float *)(a1 + 40);
-  *(float *)g4_m128_ptr<int32_t>(v3) = (float)((float)((float)(*(float *)g4_m128_ptr<int32_t>(v3) - *(float *)a1)
-                                         * (float)(*(float *)g4_m128_ptr<int32_t>(v3) - *(float *)a1))
-                                 + (float)((float)(v4 - v5) * (float)(v4 - v5)))
-                         + (float)((float)(*(float *)(a1 + 24) - *(float *)(a1 + 8))
-                                 * (float)(*(float *)(a1 + 24) - *(float *)(a1 + 8)));
-g4_m128_raw(v9) = v26;
-  *(float *)g4_m128_ptr<int32_t>(v9) = *(float *)g4_m128_ptr<int32_t>(v9) * *(float *)g4_m128_ptr<int32_t>(v9);
-  *(float *)&v22 = (float)((float)((float)((float)(v25 * *(float *)&v26) - (float)(*(float *)&v23 * v8))
-                                 * (float)((float)(v25 * *(float *)&v26) - (float)(*(float *)&v23 * v8)))
-                         + (float)((float)((float)(v6 * v8) - (float)(v25 * v7))
-                                 * (float)((float)(v6 * v8) - (float)(v25 * v7))))
-                 + (float)((float)((float)(*(float *)&v23 * v7) - (float)(v6 * *(float *)&v26))
-                         * (float)((float)(*(float *)&v23 * v7) - (float)(v6 * *(float *)&v26)));
-  v10 = v9;
-g4_m128_raw(v11) = v23;
-  *(float *)g4_m128_ptr<int32_t>(v10) = (float)(*(float *)g4_m128_ptr<int32_t>(v9) + (float)(v7 * v7)) + (float)(v8 * v8);
-  *(float *)g4_m128_ptr<int32_t>(v11) = (float)((float)(*(float *)g4_m128_ptr<int32_t>(v11) * *(float *)g4_m128_ptr<int32_t>(v11))
-                                  + (float)((float)(*(float *)(a1 + 36) - v4) * (float)(*(float *)(a1 + 36) - v4)))
-                          + (float)(v25 * v25);
-  v12 = ((_mm_cvtsi128_si32(v11) + 2139095040) >> 31) & (1597463174 - (_mm_cvtsi128_si32(v11) >> 1));
-  v13 = _mm_cvtsi32_si128(v12);
-  *(float *)g4_m128_ptr<int32_t>(v13) = *(float *)g4_m128_ptr<int32_t>(v13) * 1.5;
-  v14 = v13;
-  v15 = ((_mm_cvtsi128_si32(v10) + 2139095040) >> 31) & (1597463174 - (_mm_cvtsi128_si32(v10) >> 1));
-  *(float *)g4_m128_ptr<int32_t>(v14) = *(float *)g4_m128_ptr<int32_t>(v13)
-                          - (float)((float)((float)(*(float *)g4_m128_ptr<int32_t>(v11) * 0.5) * *(float *)&v12)
-                                  * (float)(*(float *)&v12 * *(float *)&v12));
-  v16 = v14;
-  *(float *)g4_m128_ptr<int32_t>(v16) = (float)(*(float *)g4_m128_ptr<int32_t>(v14) * 1.5)
-                          - (float)((float)((float)(*(float *)g4_m128_ptr<int32_t>(v11) * 0.5) * *(float *)g4_m128_ptr<int32_t>(v14))
-                                  * (float)(*(float *)g4_m128_ptr<int32_t>(v14) * *(float *)g4_m128_ptr<int32_t>(v14)));
-  v17 = v16;
-  *(float *)g4_m128_ptr<int32_t>(v17) = *(float *)g4_m128_ptr<int32_t>(v16) * 1.5;
-  v18 = COERCE_FLOAT(_mm_cvtsi128_si32(v17));
-  v24 = (float)(*(float *)g4_m128_ptr<int32_t>(v16) * *(float *)g4_m128_ptr<int32_t>(v16))
-      * (float)((float)(*(float *)g4_m128_ptr<int32_t>(v11) * 0.5) * *(float *)g4_m128_ptr<int32_t>(v16));
-  *(float *)g4_m128_ptr<int32_t>(v14) = (float)(*(float *)&v15 * 1.5)
-                          - (float)((float)((float)(*(float *)g4_m128_ptr<int32_t>(v10) * 0.5) * *(float *)&v15)
-                                  * (float)(*(float *)&v15 * *(float *)&v15));
-  *(float *)g4_m128_ptr<int32_t>(v16) = (float)(*(float *)g4_m128_ptr<int32_t>(v14) * 1.5)
-                          - (float)((float)((float)(*(float *)g4_m128_ptr<int32_t>(v10) * 0.5) * *(float *)g4_m128_ptr<int32_t>(v14))
-                                  * (float)(*(float *)g4_m128_ptr<int32_t>(v14) * *(float *)g4_m128_ptr<int32_t>(v14)));
-  v19 = (float)(*(float *)g4_m128_ptr<int32_t>(v10) * 0.5) * *(float *)g4_m128_ptr<int32_t>(v16);
-  *(float *)g4_m128_ptr<int32_t>(v17) = *(float *)g4_m128_ptr<int32_t>(v16) * *(float *)g4_m128_ptr<int32_t>(v16);
-g4_m128_lane<int32_t>(v16, 0) = ((_mm_cvtsi128_si32(v3) + 2139095040) >> 31) & (1597463174 - (_mm_cvtsi128_si32(v3) >> 1));
-  *(float *)(a2 + 4) = (float)((float)((float)(*(float *)g4_m128_ptr<int32_t>(v14) * 1.5)
-                                     - (float)((float)((float)(*(float *)g4_m128_ptr<int32_t>(v10) * 0.5) * *(float *)g4_m128_ptr<int32_t>(v14))
-                                             * (float)(*(float *)g4_m128_ptr<int32_t>(v14) * *(float *)g4_m128_ptr<int32_t>(v14))))
-                             * 1.5)
-                     - (float)(*(float *)g4_m128_ptr<int32_t>(v17) * v19);
-  *(float *)g4_m128_ptr<int32_t>(v14) = (float)(*(float *)g4_m128_ptr<int32_t>(v16) * 1.5)
-                          - (float)((float)((float)(*(float *)g4_m128_ptr<int32_t>(v3) * 0.5) * *(float *)g4_m128_ptr<int32_t>(v16))
-                                  * (float)(*(float *)g4_m128_ptr<int32_t>(v16) * *(float *)g4_m128_ptr<int32_t>(v16)));
-  v20 = _mm_cvtsi128_si32(G4_BITCAST<__m128i>(v22));
-  *(float *)g4_m128_ptr<int32_t>(v16) = (float)(*(float *)g4_m128_ptr<int32_t>(v14) * 1.5)
-                          - (float)((float)((float)(*(float *)g4_m128_ptr<int32_t>(v3) * 0.5) * *(float *)g4_m128_ptr<int32_t>(v14))
-                                  * (float)(*(float *)g4_m128_ptr<int32_t>(v14) * *(float *)g4_m128_ptr<int32_t>(v14)));
-  v21 = ((v20 + 2139095040) >> 31) & (1597463174 - (v20 >> 1));
-  *(float *)(a2 + 8) = (float)(*(float *)g4_m128_ptr<int32_t>(v16) * 1.5)
-                     - (float)((float)((float)(*(float *)g4_m128_ptr<int32_t>(v3) * 0.5) * *(float *)g4_m128_ptr<int32_t>(v16))
-                             * (float)(*(float *)g4_m128_ptr<int32_t>(v16) * *(float *)g4_m128_ptr<int32_t>(v16)));
-  *(float *)g4_m128_ptr<int32_t>(v14) = (float)(*(float *)&v21 * 1.5)
-                          - (float)((float)((float)(0.5 * *(float *)&v22) * *(float *)&v21)
-                                  * (float)(*(float *)&v21 * *(float *)&v21));
-  *(float *)g4_m128_ptr<int32_t>(v16) = (float)(*(float *)g4_m128_ptr<int32_t>(v14) * 1.5)
-                          - (float)((float)((float)(0.5 * *(float *)&v22) * *(float *)g4_m128_ptr<int32_t>(v14))
-                                  * (float)(*(float *)g4_m128_ptr<int32_t>(v14) * *(float *)g4_m128_ptr<int32_t>(v14)));
-  *(float *)a2 = v18 - v24;
-  *(float *)g4_m128_ptr<int32_t>(v11) = (float)(1.5 * *(float *)g4_m128_ptr<int32_t>(v16))
-                          - (float)((float)((float)(0.5 * *(float *)&v22) * *(float *)g4_m128_ptr<int32_t>(v16))
-                                  * (float)(*(float *)g4_m128_ptr<int32_t>(v16) * *(float *)g4_m128_ptr<int32_t>(v16)));
-  *(uint32_t *)(a2 + 12) =g4_m128_lane<int32_t>(v11, 0);
-  *(float *)(a2 + 16) = *(float *)g4_m128_ptr<int32_t>(v11) * *(float *)&v22;
-  return a2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16df2a0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -180,108 +78,7 @@ g4_m128_lane<int32_t>(v16, 0) = ((_mm_cvtsi128_si32(v3) + 2139095040) >> 31) & (
 // ----------------------------------------------------------------------------
 int hkpCollideTriangleUtil::calcTrianglePlaneDirections(float *a1, float *a2, int a3, float *a4)
 {
-  float v4; // xmm0_4
-  float v5; // xmm5_4
-  float v7; // xmm4_4
-  float v8; // xmm3_4
-  float v9; // xmm1_4
-  float v10; // xmm7_4
-  float v11; // xmm2_4
-  float v12; // xmm0_4
-  float v13; // xmm6_4
-  float v14; // xmm7_4
-  float v15; // xmm0_4
-  float v16; // xmm3_4
-  float v17; // xmm4_4
-  float v18; // xmm1_4
-  float v19; // xmm3_4
-  __m128i v20;
-  float v21; // xmm4_4
-  __m128i v22;
-  __m128i v23;
-  int v24;
-  __m128i v25;
-  float v26;
-  float v27;
-  float v28;
-  float v29;
-  float v30;
-  float v31;
-  float v32;
-  float v33;
-  float v34;
-  float v35;
-  float v36;
-  float v37;
-  float v38;
-  float v39;
-  unsigned int v40;
-  float v41;
-  float v42;
-
-  v4 = a1[10];
-  v5 = a1[9] - a1[5];
-  v36 = a1[5];
-  v35 = a1[6];
-  v37 = a1[4];
-  v32 = *a1;
-  v31 = a1[1];
-  v39 = a1[8] - v37;
-  v26 = a2[4];
-  v7 = *a1 - a1[8];
-  v8 = v4 - v35;
-  v30 = a1[2];
-  v9 = v31 - a1[9];
-  v10 = (float)(v4 - v35) * v9;
-  v11 = v30 - v4;
-  v41 = *a2;
-  v28 = a2[1];
-  v27 = a2[2];
-  v12 = a2[3];
-  v42 = (float)((float)(v5 * v11) - v10) * v12;
-  v13 = (float)((float)(v8 * v7) - (float)(v39 * v11)) * v12;
-  a4[1] = v13;
-  *a4 = v42;
-  v14 = (float)((float)(v39 * v9) - (float)(v5 * v7)) * v12;
-  v34 = v5 * v41;
-  a4[2] = v14;
-  a4[3] = v12 * 0.0;
-  *(float *)&v40 = v39 * v41;
-  v15 = v8 * v41;
-  v16 = v28;
-  v17 = v7 * v28;
-  v29 = v9 * v28;
-  v18 = v16 * v11;
-  v33 = v17;
-  v19 = (float)(v36 - v31) * v27;
-g4_m128_raw(v20) = LODWORD(v42);
-  *(float *)g4_m128_ptr<int32_t>(v20) = v42 * v15;
-  v38 = (float)(v37 - v32) * v27;
-  v21 = (float)(v35 - v30) * v27;
-  v22 = _mm_cvtsi32_si128(_mm_cvtsi128_si32(v20));
-  *(float *)g4_m128_ptr<int32_t>(v22) = *(float *)g4_m128_ptr<int32_t>(v22) - (float)(*(float *)&v40 * v14);
-g4_m128_raw(v23) = v40;
-  *(float *)g4_m128_ptr<int32_t>(v23) = *(float *)&v40 * v13;
-  v24 = _mm_cvtsi128_si32(v22);
-  v25 = _mm_cvtsi32_si128(_mm_cvtsi128_si32(v23));
-  *(float *)g4_m128_ptr<int32_t>(v25) = *(float *)g4_m128_ptr<int32_t>(v25) - (float)(v42 * v34);
-  *(float *)a3 = (float)(v34 * v14) - (float)(v15 * v13);
-  *(float *)(a3 + 20) = (float)(v18 * v42) - (float)(v33 * v14);
-  *(uint32_t *)(a3 + 16) = v24;
-  *(uint32_t *)(a3 + 32) = _mm_cvtsi128_si32(v25);
-  *(float *)(a3 + 36) = (float)(v33 * v13) - (float)(v29 * v42);
-  *(uint32_t *)(a3 + 48) = 0;
-  *(float *)(a3 + 28) = v13;
-  *(uint32_t *)(a3 + 52) = 0;
-  *(uint32_t *)(a3 + 56) = 0;
-  *(float *)(a3 + 4) = (float)(v29 * v14) - (float)(v13 * v18);
-  *(float *)(a3 + 8) = (float)(v19 * v14) - (float)(v13 * v21);
-  *(float *)(a3 + 40) = (float)(v38 * v13) - (float)(v19 * v42);
-  *(float *)(a3 + 12) = v42;
-  *(float *)(a3 + 24) = (float)(v21 * v42) - (float)(v38 * v14);
-  *(float *)(a3 + 44) = v14;
-  *(float *)(a3 + 60) = (float)-v41 * v26;
-  return a3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16df650)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------

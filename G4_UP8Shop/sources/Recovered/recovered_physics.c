@@ -93,7 +93,8 @@ extern char g4rx_1707fe0[] __asm__("g4r_1707fe0");
 #define G4C_170ca20 ((uint32_t (*)(int32_t * *, int32_t, int32_t, void *))((void *)g4sym_170ca20))
 #define G4C_170d030 ((int32_t (*)(int32_t * *, int32_t, int32_t, int32_t))((void *)g4sym_170d030))
 #define G4C_1711a40 ((void * (*)(void))((void *)g4sym_1711a40))
-#define G4C_172a140 ((int32_t (*)(int32_t, int32_t, int32_t, float))((void *)g4sym_172a140))
+extern char g4rx_172a140[] __asm__("g4r_172a140");
+#define G4C_172a140 ((int32_t (*)(int32_t, int32_t, int32_t, float))((void *)g4rx_172a140))
 #define G4C_172f050 ((int32_t (*)(int32_t *, int32_t *))((void *)g4sym_172f050))
 #define G4C_1734e90 ((int32_t (*)(int32_t *))((void *)g4sym_1734e90))
 #define G4C_17366c0 ((int32_t (*)(int32_t *))((void *)g4sym_17366c0))
@@ -194,7 +195,7 @@ extern uint32_t g4sym_20c7054[4] __asm__("g4_emutls_v_hkMonitorStream__m_instanc
 #define G4V_170ca20 ((void *)g4sym_170ca20)
 #define G4V_170d030 ((void *)g4sym_170d030)
 #define G4V_1711a40 ((void *)g4sym_1711a40)
-#define G4V_172a140 ((void *)g4sym_172a140)
+#define G4V_172a140 ((void *)g4rx_172a140)
 #define G4V_172f050 ((void *)g4sym_172f050)
 #define G4V_1734e90 ((void *)g4sym_1734e90)
 #define G4V_17366c0 ((void *)g4sym_17366c0)

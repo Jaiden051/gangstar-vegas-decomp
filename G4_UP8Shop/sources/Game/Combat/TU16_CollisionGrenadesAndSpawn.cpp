@@ -2,6 +2,14 @@
 #include "TU16_CollisionGrenadesAndSpawn.h"
 
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_8e34e0(void);
+
+
+
+
+
+
 
 
 
@@ -6034,67 +6042,7 @@ long double sub_8E32B0(int a1, float *a2)
 // ----------------------------------------------------------------------------
 void sub_8E34E0(int a1, float *a2)
 {
-  __m128 v2;
-  __m128 v3;
-  __m128 v4;
-  __m128 v5;
-  __m128 v6;
-  float v7; // xmm0_4
-  __m128 v8;
-  double v9;
-  double v10;
-  double v11;
-  double v12;
-  double v13;
-  double v14;
-  double v15;
-  double v16;
-  double v17;
-  __m128 v18;
-  __m128 v19;
-
-  v12 = (float)(*a2 * 0.017453292f) * 0.5;
-  v10 = sin(v12);
-  v17 = cos(v12);
-  v13 = (float)(a2[1] * 0.017453292f) * 0.5;
-  v16 = sin(v13);
-  v14 = cos(v13);
-  v11 = (float)(0.017453292f * a2[2]) * 0.5;
-  v15 = sin(v11);
-  v9 = cos(v11);
-g4_m128_raw(v4) = *(uint64_t *)&v14;
-g4_m128_raw(v3) = *(uint64_t *)&v10;
-g4_m128_lane<uint64_t>(v2, 1) = 0;
-  *(double *)g4_m128_ptr<uint64_t>(v2) = v15 * v16 * v10 + v17 * (v9 * v14);
-g4_m128_raw(v5) = *(uint64_t *)&v17;
-g4_m128_lane<float>(v2, 0) = *(double *)g4_m128_ptr<uint64_t>(v2);
-  *(double *)g4_m128_ptr<uint64_t>(v3) = v10 * (v9 * v14) - v15 * v16 * v17;
-  *(double *)g4_m128_ptr<uint64_t>(v4) = v14 * v15 * v10 + v9 * v16 * v17;
-  *(double *)g4_m128_ptr<uint64_t>(v5) = v17 * (v14 * v15) - v9 * v16 * v10;
-g4_m128_lane<float>(v3, 0) = *(double *)g4_m128_ptr<uint64_t>(v3);
-g4_m128_lane<float>(v4, 0) = *(double *)g4_m128_ptr<uint64_t>(v4);
-g4_m128_lane<float>(v5, 0) = *(double *)g4_m128_ptr<uint64_t>(v5);
-  v6 = v4;
-g4_m128_lane<uint64_t>(v18, 0) = __PAIR64__(g4_m128_lane<uint32_t>(v4, 0),g4_m128_lane<uint32_t>(v3, 0));
-g4_m128_lane<uint64_t>(v18, 1) = __PAIR64__(g4_m128_lane<uint32_t>(v2, 0),g4_m128_lane<uint32_t>(v5, 0));
-g4_m128_lane<float>(v6, 0) = (float)((float)((float)(g4_m128_lane<float>(v4, 0) *g4_m128_lane<float>(v4, 0)) + (float)(g4_m128_lane<float>(v3, 0) *g4_m128_lane<float>(v3, 0)))
-                         + (float)(g4_m128_lane<float>(v5, 0) *g4_m128_lane<float>(v5, 0)))
-                 + (float)(g4_m128_lane<float>(v2, 0) *g4_m128_lane<float>(v2, 0));
-  if (g4_m128_lane<float>(v6, 0) != 0.0 )
-  {
-    v7 = fsqrt(g4_m128_lane<float>(v6, 0));
-g4_m128_lane<float>(v6, 0) = (float)((float)((float)(g4_m128_lane<float>(v6, 0) * (float)(1.0 / v7)) * (float)(1.0 / v7)) + -3.0)
-                   * (float)((float)(1.0 / v7) * -0.5);
-    v19 = _mm_mul_ps(_mm_shuffle_ps(v6, v6, 0), v18);
-g4_m128_raw(v3) =g4_m128_lane<uint32_t>(v19, 0);
-g4_m128_raw(v4) =g4_m128_lane<uint32_t>(v19, 1);
-g4_m128_raw(v5) =g4_m128_lane<uint32_t>(v19, 2);
-g4_m128_raw(v2) =g4_m128_lane<uint32_t>(v19, 3);
-  }
-g4_m128_lane<uint64_t>(v8, 0) =g4_m128_lane<uint64_t>(_mm_unpacklo_ps(v3, v4), 0);
-g4_m128_lane<uint64_t>(v8, 1) =g4_m128_lane<uint64_t>(_mm_unpacklo_ps(v5, v2), 0);
-  _mm_storel_ps((double *)(a1 + 472), v8);
-  _mm_storeh_ps((double *)(a1 + 480), v8);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_8e34e0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
