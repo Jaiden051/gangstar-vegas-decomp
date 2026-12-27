@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_EditTextCharacter.h"
+extern "C" void g4r_11006a0(void);
 extern "C" void g4r_1105b60(void);
 extern "C" void g4r_1104ee0(void);
 
@@ -1917,22 +1918,7 @@ gameswf::Self * gameswf::EditTextCharacter::preloadGlyphs(uint32_t *a1)
 // ----------------------------------------------------------------------------
 gameswf::Self * gameswf::EditTextCharacter::preloadGlyphs(gameswf::EditTextCharacter::Self *self)
 {
-  int v1;
-  int v2;
-
-  if ( *(int *)(*((uint32_t *)self + 18) + 8) > 0 )
-  {
-    v1 = 0;
-    v2 = 0;
-    do
-    {
-      ++v2;
-      v1 += 96;
-      gameswf::EditTextCharacter::preloadGlyphs(self);
-    }
-    while ( (int32_t)(*(uint32_t *)(*((uint32_t *)self + 18) + 8)) > v2 );
-  }
-  return gameswf::EditTextCharacter::preloadGlyphs(self);
+  return (gameswf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_11006a0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

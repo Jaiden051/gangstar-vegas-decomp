@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_RenderFX.h"
+extern "C" void g4r_1115800(void);
+extern "C" void g4r_11198a0(void);
 extern "C" void g4r_1119510(void);
 
 
@@ -151,94 +153,7 @@ gameswf::RenderFX::Self * gameswf::RenderFX::Construct(gameswf::RenderFX::Self *
 // ----------------------------------------------------------------------------
 int gameswf::RenderFX::forceTexturesToVRAM(gameswf::RenderFX::Self *self, bool a2)
 {
-  int v2;
-  gameswf::Player::Self *v3;
-  int v4;
-  int v5;
-  int result;
-  int v7;
-  int v8;
-  gameswf::Self **Root;
-  typedef int _g4_t_v10;
-  typedef gameswf::Player::Self *_g4_t_v11;
-  typedef uint32_t _g4_t_v12[4];
-  typedef uint32_t _g4_t_v13[4];
-  typedef uint32_t _g4_t_v14[13];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (8u + sizeof(_g4_t_v10)) > _g4_s0 ? (8u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v11)) > _g4_s1 ? (44u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (56u + sizeof(_g4_t_v12)) > _g4_s2 ? (56u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (72u + sizeof(_g4_t_v13)) > _g4_s3 ? (72u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (88u + sizeof(_g4_t_v14)) > _g4_s4 ? (88u + sizeof(_g4_t_v14)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 44u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 56u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 72u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 88u);
-
-  v2 = 0;
-  memset(v12, 0, sizeof(v12));
-  memset(v14, 0, 0x18u);
-  v3 = *((gameswf::Player::Self **)self + 9);
-  v13[0] = 0;
-  v13[2] = 0;
-  v13[1] = 1065353216;
-  v13[3] = 1065353216;
-  v14[0] = 1065353216;
-  v14[4] = 1065353216;
-  v11 = v3;
-  if ( v3 != nullptr )
-    v2 = *((uint32_t *)v3 + 3);
-  v4 = *(uint32_t *)(*(uint32_t *)(v2 + 12) + 36);
-  if ( v4 != 0 )
-  {
-    (*(void (**)(uint32_t))(**(uint32_t **)(v4 + 52) + 8))(*(uint32_t *)(v4 + 52));
-    v11 = *((gameswf::Player::Self **)self + 9);
-  }
-  if ( a2 )
-  {
-    Root = (gameswf::Self **)gameswf::Player::getRoot(v11);
-    gameswf::Root::beginDisplay(Root);
-  }
-  v5 = *(uint32_t *)(gameswf::Player::getRoot(v11) + 12);
-  result = a2;
-  if ( *(int *)(v5 + 140) <= 0 )
-  {
-    if ( !a2 )
-      return result;
-LABEL_12:
-    gameswf::Player::getRoot(v11);
-    return (int)(uintptr_t)(gameswf::Root::endDisplay());
-  }
-  v7 = 0;
-  if ( a2 )
-  {
-    do
-    {
-      (*(void (**)(uint32_t))(**(uint32_t **)(*(uint32_t *)(v5 + 136) + 4 * v7) + 8))(*(uint32_t *)(*(uint32_t *)(v5 + 136)
-                                                                                                  + 4 * v7));
-      v10 = *(uint32_t *)(*(uint32_t *)(v5 + 136) + 4 * v7++);
-      (*(void (**)(uint32_t *, uint32_t *, int, uint32_t *, uint32_t *, int))(*gameswf::s_render_handler + 108))(
-        (uint32_t *)(gameswf::s_render_handler),
-        v14,
-        v10,
-        v12,
-        v13,
-        -1);
-    }
-    while ( (int32_t)*(uint32_t *)(v5 + 140) > v7 );
-    goto LABEL_12;
-  }
-  do
-  {
-    v8 = *(uint32_t *)(*(uint32_t *)(v5 + 136) + 4 * v7++);
-    result = G4_VCALL<int>(v8, 8);
-  }
-  while ( v7 < (int32_t)*(uint32_t *)(v5 + 140) );
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1115800)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1813,16 +1728,7 @@ uint32_t * gameswf::RenderFX::beginDisplay(gameswf::Player::Self **self)
 // ----------------------------------------------------------------------------
 uint32_t * gameswf::RenderFX::endDisplay(gameswf::Player::Self **self)
 {
-  gameswf::RefCounted::Self *Root;
-  gameswf::RefCounted::Self *v2;
-
-  Root = (gameswf::RefCounted::Self *)gameswf::Player::getRoot(*(self + 9));
-  v2 = Root;
-  if ( Root == nullptr )
-    return gameswf::Root::endDisplay();
-  gameswf::RefCounted::addRef(Root);
-  gameswf::Root::endDisplay();
-  return (uint32_t *)gameswf::RefCounted::dropRef(v2);
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_11198a0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

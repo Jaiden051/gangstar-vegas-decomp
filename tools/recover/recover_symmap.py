@@ -27,6 +27,8 @@ ALIASES = {
     # constructEffect(int, int) in the port is only a zero-filling shim
     "_ZNK6glitch7collada16CColladaDatabase15constructEffectEPNS_5video12IVideoDriverEPKcRKN5boost13intrusive_ptrINS0_14CRootSceneNodeEEE":
         "_ZN6glitch7collada16CColladaDatabase21constructEffectByNameEiPNS1_4SelfEiPcPj",
+    "_ZNK6glitch7collada16CColladaDatabase15constructEffectEPNS_5video12IVideoDriverEPNS0_7SEffectERKN5boost13intrusive_ptrINS0_14CRootSceneNodeEEE":
+        "_ZN6glitch7collada16CColladaDatabase19constructEffectBaseEiPNS1_4SelfEiiPj",
     # x86 global new/delete override to the game's tracked slab-pool allocator (opNew/opDelete)
     "_Znwj": "_Z5opNewj",
     "_Znaj": "_Z10opNewArrayj",

@@ -2050,7 +2050,8 @@ extern char g4rx_10e6230[] __asm__("g4r_10e6230");
 #define G4C_10fdbd0 ((uint32_t (*)(int32_t *))((void *)g4sym_10fdbd0))
 #define G4C_10fdf70 ((uint32_t (*)(int32_t *))((void *)g4sym_10fdf70))
 #define G4C_10fe720 ((uint32_t (*)(int32_t *, uint8_t))((void *)g4sym_10fe720))
-#define G4C_11006a0 ((uint32_t (*)(int32_t *))((void *)g4sym_11006a0))
+extern char g4rx_11006a0[] __asm__("g4r_11006a0");
+#define G4C_11006a0 ((uint32_t (*)(int32_t *))((void *)g4rx_11006a0))
 #define G4C_1101600 ((int32_t (*)(int32_t *, int32_t *, int32_t, int32_t, int32_t))((void *)g4pad_1101600))
 extern char g4rx_1102730[] __asm__("g4r_1102730");
 #define G4C_1102730 ((int32_t (*)(int32_t *, int32_t, int32_t))((void *)g4rx_1102730))
@@ -10311,7 +10312,7 @@ extern uint32_t g4sym_2116684[4] __asm__("_ZN5boost4asio6detail12service_baseINS
 #define G4V_10fdbd0 ((void *)g4sym_10fdbd0)
 #define G4V_10fdf70 ((void *)g4sym_10fdf70)
 #define G4V_10fe720 ((void *)g4sym_10fe720)
-#define G4V_11006a0 ((void *)g4sym_11006a0)
+#define G4V_11006a0 ((void *)g4rx_11006a0)
 #define G4V_1101600 ((void *)g4pad_1101600)
 #define G4V_1102730 ((void *)g4rx_1102730)
 #define G4V_1108560 ((void *)g4sym_1108560)

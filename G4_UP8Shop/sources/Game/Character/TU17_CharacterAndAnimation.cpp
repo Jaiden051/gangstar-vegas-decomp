@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU17_CharacterAndAnimation.h"
+extern "C" void g4r_9ce6b0(void);
 extern "C" void g4r_965b70(void);
 extern "C" void g4r_97a990(void);
 extern "C" void g4r_9abf10(void);
@@ -43223,78 +43224,7 @@ void sub_9CE5E0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_9CE6B0(int a1)
 {
-  int v1;
-  int *v2;
-  int v4;
-  const char *needle;
-  char v6; // bp
-  void *v7;
-  typedef float _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef void (*_g4_t_v10)(int, char *);
-  typedef char _g4_t_v11[17];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v10)) > _g4_s2 ? (28u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (43u + sizeof(_g4_t_v11)) > _g4_s3 ? (43u + sizeof(_g4_t_v11)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 43u);
-
-  *((uint32_t *)sub_5F2A60() + 106) = 0;
-  if ( *(uint8_t *)(*(uint32_t *)(dword_20DDDC0 + 868) + 34) != 0 )
-  {
-    v4 = *((uint32_t *)sub_5F2A60() + 6);
-    if ( v4 != *((uint32_t *)sub_5F2A60() + 11) )
-    {
-      needle = (const char *)G4_VCALL<int>(v4, 72);
-      if ( strstr("FollowCameraExterior", needle) == nullptr || *((uint32_t *)sub_5F2A60() + 4) != 0 )
-      {
-        v10 = *(void (**)(int, char *))(*(uint32_t *)v4 + 76);
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11[1]), "FollowCameraExterior", (int)(uintptr_t)(v11));
-        v10(v4, &v11[1]);
-        g4_std::string::Destroy(&v11[1]);
-        v6 = *(uint8_t *)(dword_20DA1B0 + 788);
-        v8 = *(float *)(dword_20DA1B0 + 592);
-        v9 = sub_8F0680();
-        v7 = sub_5F2A60();
-        sub_9CBFC0((int)(uintptr_t)(v7), 0, v8, v9, v6);
-      }
-    }
-    if ( *(uint8_t *)(*(uint32_t *)(dword_20DDDC0 + 868) + 34) != 0 )
-    {
-      if ( byte_20D4980 != 0 )
-        goto LABEL_7;
-      goto LABEL_16;
-    }
-  }
-  v1 = *(uint32_t *)(a1 + 4);
-  if ( v1 != 0
-    && ((*(int (**)(uint32_t))(*(uint32_t *)v1 + 168))(*(uint32_t *)(a1 + 4)) == 0
-     || (*(uint32_t *)((*(int (**)(int))(*(uint32_t *)v1 + 168))(v1) + 244) & 0x18) != 0x18) )
-  {
-    (*(void (**)(uint32_t, uint32_t))(**(uint32_t **)(a1 + 4) + 112))(*(uint32_t *)(a1 + 4), 0);
-  }
-  if ( byte_20D4980 == 0 )
-  {
-LABEL_16:
-    if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-    {
-      sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-      __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-    }
-  }
-LABEL_7:
-  v2 = nullptr;
-  if ( byte_20D49A8 == 0 )
-    v2 = (int *)(&dword_20D49A0);
-  return sub_82E090((int)(uintptr_t)(v2), 1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_9ce6b0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

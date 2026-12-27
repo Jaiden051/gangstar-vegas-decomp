@@ -481,7 +481,8 @@ extern char g4sym_fa07c0[] __asm__("_Z14png_read_imageii");
 #define G4C_10b60e0 ((char * (*)(int32_t *))((void *)g4sym_10b60e0))
 #define G4C_10d3480 ((int32_t (*)(int32_t *))((void *)g4sym_10d3480))
 #define G4C_10d3aa0 ((uint32_t * (*)(int32_t * *))((void *)g4sym_10d3aa0))
-#define G4C_10d4430 ((uint32_t * (*)(int32_t))((void *)g4sym_10d4430))
+extern char g4rx_10d4430[] __asm__("g4r_10d4430");
+#define G4C_10d4430 ((uint32_t * (*)(int32_t))((void *)g4rx_10d4430))
 #define G4C_10d5b40 ((uint32_t * (*)(int32_t, uint32_t *, int32_t *, int32_t))((void *)g4sym_10d5b40))
 #define G4C_10d7870 ((int32_t (*)(int32_t *, int32_t *))((void *)g4sym_10d7870))
 extern char g4rx_115bcd0[] __asm__("g4r_115bcd0");
@@ -838,7 +839,8 @@ extern char g4rx_d9ccd0[] __asm__("g4r_d9ccd0");
 #define G4C_da9180 ((int32_t (*)(int32_t *, int32_t))((void *)g4sym_da9180))
 #define G4C_daa180 ((int32_t * * (*)(int32_t * *, int32_t *, char *, int32_t * *))((void *)g4sym_daa180))
 #define G4C_daa320 ((int32_t * * (*)(int32_t * *, int32_t *, char *, int32_t * *))((void *)g4sym_daa320))
-#define G4C_daa4d0 ((int32_t * (*)(int32_t *, int32_t *, char *, char *))((void *)g4sym_daa4d0))
+extern char g4rx_daa4d0[] __asm__("g4r_daa4d0");
+#define G4C_daa4d0 ((int32_t * (*)(int32_t *, int32_t *, char *, char *))((void *)g4rx_daa4d0))
 #define G4C_daa590 ((int32_t * * (*)(int32_t * *, int32_t, int32_t, int32_t, int32_t * *))((void *)g4sym_daa590))
 #define G4C_daa650 ((int32_t * * (*)(int32_t * *, int32_t, int32_t, int32_t, int32_t * *))((void *)g4sym_daa650))
 extern char g4rx_daa710[] __asm__("g4r_daa710");
@@ -847,9 +849,11 @@ extern char g4rx_daa710[] __asm__("g4r_daa710");
 extern char g4rx_daa8f0[] __asm__("g4r_daa8f0");
 #define G4C_daa8f0 ((int32_t * * (*)(int32_t * *, int32_t, int32_t, uint32_t *, int32_t * *))((void *)g4rx_daa8f0))
 #define G4C_daaa40 ((int32_t * * (*)(int32_t * *, int32_t *, int32_t, char *, int32_t * *))((void *)g4sym_daaa40))
-#define G4C_daaba0 ((int32_t * (*)(int32_t *, int32_t *, uint32_t *, int32_t, int32_t))((void *)g4sym_daaba0))
+extern char g4rx_daaba0[] __asm__("g4r_daaba0");
+#define G4C_daaba0 ((int32_t * (*)(int32_t *, int32_t *, uint32_t *, int32_t, int32_t))((void *)g4rx_daaba0))
 #define G4C_daade0 ((int32_t * (*)(int32_t *, int32_t *, int32_t, int32_t, uint32_t * *))((void *)g4sym_daade0))
-#define G4C_dab190 ((uint32_t * (*)(uint32_t *, int32_t *, int32_t, int32_t))((void *)g4sym_dab190))
+extern char g4rx_dab190[] __asm__("g4r_dab190");
+#define G4C_dab190 ((uint32_t * (*)(uint32_t *, int32_t *, int32_t, int32_t))((void *)g4rx_dab190))
 extern char g4rx_dab450[] __asm__("g4r_dab450");
 #define G4C_dab450 ((int32_t (*)(int32_t, int32_t *, int32_t *, int32_t))((void *)g4rx_dab450))
 #define G4C_dab4c0 ((int32_t * (*)(int32_t *, int32_t * *))((void *)g4sym_dab4c0))
@@ -1422,7 +1426,7 @@ extern uint32_t g4sym_20c6d48[4] __asm__("g4_emutls_v__ZN14hkMemoryRouter14s_mem
 #define G4V_10b60e0 ((void *)g4sym_10b60e0)
 #define G4V_10d3480 ((void *)g4sym_10d3480)
 #define G4V_10d3aa0 ((void *)g4sym_10d3aa0)
-#define G4V_10d4430 ((void *)g4sym_10d4430)
+#define G4V_10d4430 ((void *)g4rx_10d4430)
 #define G4V_10d5b40 ((void *)g4sym_10d5b40)
 #define G4V_10d7870 ((void *)g4sym_10d7870)
 #define G4V_1151870 ((void *)g4sym_1151870)
@@ -1701,16 +1705,16 @@ extern char g4rx_167b400[] __asm__("g4r_167b400");
 #define G4V_da9180 ((void *)g4sym_da9180)
 #define G4V_daa180 ((void *)g4sym_daa180)
 #define G4V_daa320 ((void *)g4sym_daa320)
-#define G4V_daa4d0 ((void *)g4sym_daa4d0)
+#define G4V_daa4d0 ((void *)g4rx_daa4d0)
 #define G4V_daa590 ((void *)g4sym_daa590)
 #define G4V_daa650 ((void *)g4sym_daa650)
 #define G4V_daa710 ((void *)g4rx_daa710)
 #define G4V_daa850 ((void *)g4sym_daa850)
 #define G4V_daa8f0 ((void *)g4rx_daa8f0)
 #define G4V_daaa40 ((void *)g4sym_daaa40)
-#define G4V_daaba0 ((void *)g4sym_daaba0)
+#define G4V_daaba0 ((void *)g4rx_daaba0)
 #define G4V_daade0 ((void *)g4sym_daade0)
-#define G4V_dab190 ((void *)g4sym_dab190)
+#define G4V_dab190 ((void *)g4rx_dab190)
 #define G4V_dab450 ((void *)g4rx_dab450)
 #define G4V_dab4c0 ((void *)g4sym_dab4c0)
 #define G4V_dac060 ((void *)g4rx_dac060)

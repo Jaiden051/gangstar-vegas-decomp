@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_runtime.h"
+extern "C" void g4r_109f730(void);
 extern "C" void g4r_1173950(void);
 extern "C" void g4r_1066740(void);
 extern "C" void g4r_1066a90(void);
@@ -5034,21 +5035,7 @@ void * gameswf::setVerboseDlist(gameswf::Self *self)
 // ----------------------------------------------------------------------------
 gameswf::Self * gameswf::executeActions(gameswf::ASEnvironment::Self *a1, int a2)
 {
-  gameswf::Self *result;
-  int v3;
-
-  result = *(gameswf::Self **)(a2 + 4);
-  if ( (int)(uintptr_t)(result) > 0 )
-  {
-    v3 = 0;
-    do
-    {
-      ++v3;
-      gameswf::ActionBuffer::execute_ea106d280();
-    }
-    while ( (int32_t)*(uint32_t *)(a2 + 4) > v3 );
-  }
-  return result;
+  return (gameswf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_109f730)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

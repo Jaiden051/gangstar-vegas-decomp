@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_collada_part01.h"
+extern "C" void g4r_d084e0(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_d19140(void);
@@ -7286,93 +7287,7 @@ volatile int32_t *glitch::collada::CColladaFactory::initParticleSystem(
         int a4,
         uint32_t *a5)
 {
-  volatile int32_t *result;
-  const char *v6;
-  uint32_t *v7;
-  char v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  typedef volatile int32_t *_g4_t_v13;
-  typedef volatile int32_t *_g4_t_v14;
-  typedef volatile int32_t *_g4_t_v15;
-  typedef volatile int32_t *_g4_t_v16;
-  typedef volatile int32_t *_g4_t_v17;
-  typedef uint32_t _g4_t_v18[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v13)) > _g4_s0 ? (8u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v14)) > _g4_s1 ? (12u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v15)) > _g4_s2 ? (16u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v16)) > _g4_s3 ? (20u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v17)) > _g4_s4 ? (24u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v18)) > _g4_s5 ? (28u + sizeof(_g4_t_v18)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 8u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 20u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 28u);
-
-  v18[3] = (uint32_t)(uintptr_t)(&a1);
-  result = (volatile int32_t *)a4;
-  v6 = a3;
-  v7 = a5;
-  v8 = *(uint8_t *)(a4 + 92);
-  if ( v8 != 0 )
-  {
-    if ( v8 == 1 )
-    {
-      glitch::collada::CColladaDatabase::constructGeometry((glitch::collada::CColladaDatabase::Self *)&v17, a2, a3);
-      v14 = v17;
-      if ( v17 != nullptr )
-      {
-        v13 = v17 + 1;
-        sub_8B1B00(v17 + 1);
-        if ( v17 != nullptr )
-          sub_5459C0(v17);
-        v15 = v14;
-        sub_8B1B00(v13);
-      }
-      else
-      {
-        v15 = nullptr;
-      }
-      glitch::collada::CParticleSystemEmitterSceneNode::initParticleSystem(*v7, v6, 0, &v15);
-      result = v15;
-      if ( v15 != nullptr )
-        result = (volatile int32_t *)sub_5459C0(v15);
-      if ( v14 != nullptr )
-        return (volatile int32_t *)sub_5459C0(v14);
-    }
-    else if ( v8 == 2 )
-    {
-      v12 = *a5;
-      v18[0] = 0;
-      glitch::collada::CParticleSystemEmitterSceneNode::initParticleSystem(v12, a3, 131075, v18);
-      result = (volatile int32_t *)v18[0];
-      if ( v18[0] != 0 )
-        return (volatile int32_t *)sub_5459C0(result);
-    }
-  }
-  else
-  {
-    v9 = *(uint32_t *)(a4 + 96);
-    v10 = 0;
-    v16 = nullptr;
-    if ( v9 != 0 )
-      v10 = a4 + v9 + 96;
-    v11 = -(*(uint8_t *)(v10 + 2) == 0);
-    LOWORD(v11) = 0;
-    glitch::collada::CParticleSystemEmitterSceneNode::initParticleSystem(*a5, a3, v11 + 196611, &v16);
-    result = v16;
-    if ( v16 != nullptr )
-      return (volatile int32_t *)sub_5459C0(result);
-  }
-  return result;
+  return (volatile int32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_d084e0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 

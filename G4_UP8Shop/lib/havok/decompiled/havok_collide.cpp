@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_collide.h"
+extern "C" void g4r_1593700(void);
 extern "C" void g4r_15bbae0(void);
 extern "C" void g4r_15929e0(void);
 extern "C" void g4r_1596e70(void);
@@ -888,43 +889,7 @@ volatile int32_t * hkcdPlanarCsgOperand::buildFinalGeometry(volatile int32_t **a
 // ----------------------------------------------------------------------------
 int hkcdPlanarCsgOperand::createGeometryFromGeometrySource(hkcdPlanarCsgOperand::Self *a1, int a2, int a3, int a4, int a5, hkcdPlanarGeometryPlanesCollection::Self *a6)
 {
-  uint32_t *v6;
-  const hkcdPlanarGeometryPlanesCollection::Self *PlanesCollection;
-  int result;
-  hkArray<int, hkContainerHeapAllocator::Self> *v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-
-  v11 = 0;
-  v12 = 0;
-  v13 = 0x80000000;
-  v6 = (uint32_t *)(*((uint32_t *)a1 + 5) + 16 * a2);
-  hkcdPlanarGeometry::getAllPolygons(*v6, &v11);
-  v10 = *(uint32_t *)(*v6 + 12);
-  if ( hkcdPlanarCsgOperand::getPlanesCollection(a1) == v10 )
-  {
-    hkcdPlanarGeometry::appendGeometryPolygons(a3, *v6, &v11, v6[3] != 0);
-  }
-  else
-  {
-    PlanesCollection = (const hkcdPlanarGeometryPlanesCollection::Self *)hkcdPlanarCsgOperand::getPlanesCollection(a1);
-    hkcdPlanarGeometryPlanesCollection::computeMappingBetweenPlaneSets(
-      *(hkcdPlanarGeometryPlanesCollection::Self **)(*v6 + 12),
-      PlanesCollection,
-      a6,
-      v9);
-    hkcdPlanarGeometry::appendGeometryPolygons(a3, *v6, *(uint32_t *)a6, a4, &v11, a5, v6[3] != 0, v6[1]);
-  }
-  result = v13;
-  v12 = 0;
-  if ( v13 >= 0 )
-    return (*(int (**)(uint32_t *, int, int))(hkContainerHeapAllocator::s_alloc + 20))(
-             (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-             v11,
-             4 * v13);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1593700)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------

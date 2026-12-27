@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_collada_part02.h"
+extern "C" void g4r_d40270(void);
 extern "C" void g4r_d3fa70(void);
 extern "C" void g4r_d40800(void);
 extern "C" void g4r_d40890(void);
@@ -15328,17 +15329,7 @@ uint8_t *glitch::collada::CParticleSystemEmitterSceneNode::preRender(
         glitch::collada::CParticleSystemEmitterSceneNode::Self *self,
         bool a2)
 {
-  uint8_t *result;
-
-  result = (uint8_t *)(*(int (**)(uint32_t, int))(**((uint32_t **)self + 71) + 12))(*((uint32_t *)self + 71), 86);
-  if ( *result != 0 )
-  {
-    glitch::collada::ps::CParticleSystemRenderDataModel::updateRenderData((glitch::collada::ps::CParticleSystemRenderDataModel::Self *)(*((uint32_t *)self + 71) + 468));
-    return (uint8_t *)glitch::collada::ps::CParticleSystemRenderDataModel::registerForRendering(
-                      (glitch::collada::ps::CParticleSystemRenderDataModel::Self *)(*((uint32_t *)self + 71) + 468),
-                      a2);
-  }
-  return result;
+  return (uint8_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_d40270)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 

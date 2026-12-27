@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_Root.h"
+extern "C" void g4r_10d50b0(void);
 extern "C" void g4r_10d35a0(void);
 extern "C" void g4r_10d4960(void);
 
@@ -1503,58 +1504,7 @@ int gameswf::Root::advance(gameswf::Root::Self *self, float a2, bool a3)
 // ----------------------------------------------------------------------------
 uint32_t * gameswf::Root::display(gameswf::Root::Self *self)
 {
-  uint32_t *result;
-  int Stage;
-
-  result = *((uint32_t **)self + 4);
-  {
-    static int g4_rd_rc = 0;
-    int f = g4_rd_rc++;
-    if ( (f % 60) == 0 ) {
-      int st = gameswf::Root::getStage(self);
-      int nch = st ? *(int *)(uintptr_t)(st + 216) : -1;
-      uint32_t ch0 = (st && nch > 0) ? *(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(st + 212)) : 0;
-      int ch0_n = ch0 ? *(int *)(uintptr_t)(ch0 + 216) : -1;
-      ::__android_log_print(4, "G4_SWF", "Root::display f=%d vis=%d stage=%p nch=%d ch0=%x ch0_vis=%d ch0_n=%d",
-        f + 1, result ? (int)*((uint8_t *)result + 148) : -1, (void *)(uintptr_t)st, nch, ch0,
-        ch0 ? (int)*(uint8_t *)(uintptr_t)(ch0 + 148) : -1, ch0_n);
-      if ( (f % 300) == 60 && ch0 ) {
-        auto get_name = [](uint32_t obj) -> const char * {
-          uint32_t sp = *(uint32_t *)(uintptr_t)(obj + 60);
-          if ( !sp ) return "(null)";
-          uint8_t tag = *(uint8_t *)(uintptr_t)sp;
-          const char *s = (tag == 0xFF) ? *(const char **)(uintptr_t)(sp + 12) : (const char *)(uintptr_t)(sp + 1);
-          return s ? s : "(empty)";
-        };
-        ::__android_log_print(4, "G4_TREE", "ch0=%x name='%s' nch=%d",
-          ch0, get_name(ch0), ch0_n);
-        uint32_t arr = *(uint32_t *)(uintptr_t)(ch0 + 212);
-        for ( int k = 0; k < ch0_n && k < 16; ++k ) {
-          uint32_t c = *(uint32_t *)(uintptr_t)(arr + 4 * k);
-          uint32_t cx = *(uint32_t *)(uintptr_t)(c + 64);
-          uint8_t isSpr = G4_VCALL<uint8_t>(c, 8, 2);
-          uint8_t isDoc = G4_VCALL<uint8_t>(c, 8, 57);
-          int cn = (isSpr || isDoc) ? *(int *)(uintptr_t)(c + 216) : -1;
-          uint32_t vt = *(uint32_t *)(uintptr_t)c;
-          ::__android_log_print(4, "G4_TREE", "  [%d] c=%x name='%s' vt=%x spr=%d doc=%d vis=%d a=%.2f/%.2f f151=%d f156=%d nch=%d",
-            k, c, get_name(c), vt, (int)isSpr, (int)isDoc, (int)*(uint8_t *)(uintptr_t)(c + 148),
-            cx ? *(float *)(uintptr_t)(cx + 24) : -1.0f, cx ? *(float *)(uintptr_t)(cx + 28) : -1.0f,
-            (int)*(uint8_t *)(uintptr_t)(c + 151), (int)*(uint8_t *)(uintptr_t)(c + 156), cn);
-        }
-      }
-    }
-  }
-  if ( *((uint8_t *)result + 148) != 0 )
-  {
-    if ( *((uint8_t *)self + 220) == 0 )
-      gameswf::Root::advance(self, 1.0, false);
-    gameswf::Root::beginDisplay((gameswf::Self **)self);
-    Stage = gameswf::Root::getStage(self);
-    if ( Stage != 0 )
-      G4_VCALL<void>(Stage, 284);
-    return gameswf::Root::endDisplay();
-  }
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_10d50b0)((uint32_t)(uintptr_t)self);
 }
 
 

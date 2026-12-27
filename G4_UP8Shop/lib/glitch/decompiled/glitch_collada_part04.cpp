@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_collada_part04.h"
+extern "C" void g4r_da9bd0(void);
+extern "C" void g4r_daa4d0(void);
 extern "C" void g4r_db85d0(void);
 
 // recovered bodies (sources/Recovered)
@@ -8336,17 +8338,7 @@ int glitch::collada::CColladaDatabase::constructEffectByName(
         char *a4,
         uint32_t *a5)
 {
-  int v5;
-  int eff = (int)(uintptr_t)glitch::collada::CColladaDatabase::getEffect(a2, a4);
-
-  if ( eff == 0 )
-  {
-    v5 = 0;
-    if ( *(uint32_t *)a2 != 0 )
-      v5 = *(uint32_t *)(*(uint32_t *)a2 + 12);
-    glitch::os::Printer::logf(3, (int)(uintptr_t)"Effect \"%s\" not found in databease \"%s\", using pink wireframe.", a4, v5);
-  }
-  return glitch::collada::CColladaDatabase::constructEffectBase(a1, a2, a3, eff, a5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_da9bd0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 
@@ -8789,11 +8781,7 @@ glitch::collada::CColladaDatabase::Self *glitch::collada::CColladaDatabase::cons
         const char *a3,
         char *a4)
 {
-  const char **Geometry;
-
-  Geometry = (const char **)(uintptr_t)(glitch::collada::CColladaDatabase::getGeometry(a2, a4));
-  glitch::collada::CColladaDatabase::constructGeometry((uint32_t *)self, (int)(uintptr_t)a2, (int)(uintptr_t)a3, (int)(uintptr_t)Geometry);
-  return self;
+  return (glitch::collada::CColladaDatabase::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_daa4d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 
