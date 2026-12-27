@@ -9326,7 +9326,7 @@ uint32_t *glitch::scene::ISceneNode::removeDeferred(glitch::scene::ISceneNode::S
   }
   else
   {
-    v2 = g4_op_new((glf::Task::Self *)&dword_24);
+    v2 = glf::Task::opNew((glf::Task::Self *)&dword_24);
     *v2 = (int)((uint32_t)(uintptr_t)&off_206E678);
     v2[3] = 0;
     *((uint8_t *)v2 + 16) = 0;
@@ -9397,7 +9397,7 @@ int glitch::scene::ISceneNode::addChildDeferred(uint32_t *a1, uint32_t **a2)
   }
   else
   {
-    v4 = g4_op_new((glf::Task::Self *)&dword_24);
+    v4 = glf::Task::opNew((glf::Task::Self *)&dword_24);
     *v4 = (int)((uint32_t)(uintptr_t)&off_206E678);
     v4[3] = 0;
     *((uint8_t *)v4 + 16) = 0;
@@ -15628,7 +15628,7 @@ LABEL_12:
       if ( v12 != nullptr )
         v13 = v12 - 1;
       v27 = (int)(uintptr_t)(v13);
-      v14 = g4_op_new((glf::Task::Self *)&dword_24);
+      v14 = glf::Task::opNew((glf::Task::Self *)&dword_24);
       v14[3] = 0;
       *((uint8_t *)v14 + 16) = 0;
       *v14 = (int)((uint32_t)(uintptr_t)&off_206E678);

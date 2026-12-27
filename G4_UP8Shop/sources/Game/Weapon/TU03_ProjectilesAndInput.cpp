@@ -51976,9 +51976,8 @@ LABEL_18:
     v91 = fminf((float)*(int *)(dword_20D90F0 + 540 * dword_20BAD70 + 64), 30000.0);
     v104 = ((long double (*)(uint32_t))*(uint32_t *)(**(uint32_t **)(v46 + 228) + 316))(*(uint32_t *)(v46 + 228));
     v100 = ((long double (*)(uint32_t))*(uint32_t *)(**(uint32_t **)(v46 + 228) + 328))(*(uint32_t *)(v46 + 228));
-    (*(void (**)(uint32_t))(**(uint32_t **)(v46 + 228) + 324))(*(uint32_t *)(v46 + 228));
+    v97 = ((long double (*)(uint32_t))*(uint32_t *)(**(uint32_t **)(v46 + 228) + 324))(*(uint32_t *)(v46 + 228));
     memset(&v114[9], 0, 0x40u);
-    v97 = v100;
     v114[9] = 1.0;
     v114[14] = 1.0;
     v114[19] = 1.0;
@@ -56841,6 +56840,12 @@ int sub_6194A0(int a1, int *a2, int a3, int a4, int a5, char a6)
 int sub_61A300(int a1)
 {
   return sub_61A310(a1 - 8);
+}
+
+// Exact x86 0x61a300 thunk: subl $8, 4(%esp); jmp 0x61a310 (preserves materialId arg2)
+extern "C" int g4_61a300_thunk(int a1, int a2)
+{
+  return sub_61A310(a1 - 8, a2);
 }
 
 // ----------------------------------------------------------------------------

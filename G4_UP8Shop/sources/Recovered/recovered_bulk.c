@@ -233350,7 +233350,7 @@ int32_t g4r_99c580(int32_t g4p_a1, int32_t g4p_a2)
     v5 = *(_DWORD *)(a1 + 128);
     if ( v5 != 0 )
     {
-      (*(void (__cdecl **)(int))(*(_DWORD *)v5 + 52))(*(_DWORD *)(a1 + 128));
+      v2 = (float)(*(double (__cdecl **)(int))(*(_DWORD *)v5 + 52))(*(_DWORD *)(a1 + 128));
       v6 = *(_DWORD *)(a1 + 128);
       if ( v6 != 0 )
       {

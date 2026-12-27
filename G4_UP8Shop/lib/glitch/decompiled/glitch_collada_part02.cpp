@@ -13439,6 +13439,31 @@ int glitch::collada::CTimelineControllerClone::getCurrentClipLength(
   return (*(int (**)(uint32_t))(**((uint32_t **)self + 6) + 56))(*((uint32_t *)self + 6));
 }
 
+extern "C" long double g4_tcc_getClipStart(void *self, int a2)
+{
+  return (*(long double (**)(uint32_t, int))(**((uint32_t **)self + 6) + 36))(*((uint32_t *)self + 6), a2);
+}
+extern "C" long double g4_tcc_getClipEnd(void *self, int a2)
+{
+  return (*(long double (**)(uint32_t, int))(**((uint32_t **)self + 6) + 40))(*((uint32_t *)self + 6), a2);
+}
+extern "C" long double g4_tcc_getClipLength(void *self, int a2)
+{
+  return (*(long double (**)(uint32_t, int))(**((uint32_t **)self + 6) + 44))(*((uint32_t *)self + 6), a2);
+}
+extern "C" long double g4_tcc_getCurrentClipStart(void *self)
+{
+  return (*(long double (**)(uint32_t))(**((uint32_t **)self + 6) + 48))(*((uint32_t *)self + 6));
+}
+extern "C" long double g4_tcc_getCurrentClipEnd(void *self)
+{
+  return (*(long double (**)(uint32_t))(**((uint32_t **)self + 6) + 52))(*((uint32_t *)self + 6));
+}
+extern "C" long double g4_tcc_getCurrentClipLength(void *self)
+{
+  return (*(long double (**)(uint32_t))(**((uint32_t **)self + 6) + 56))(*((uint32_t *)self + 6));
+}
+
 
 // ============================================================================
 // Address:   0xd3eaf0 (size: 24 bytes)

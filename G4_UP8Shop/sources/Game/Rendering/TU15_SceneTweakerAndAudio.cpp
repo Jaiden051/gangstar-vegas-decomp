@@ -9502,7 +9502,7 @@ LABEL_4:
     v4[12] = 0.0;
     return result;
   }
-  sub_8B3E70(v7);
+  sub_8B3E70(v7, v4);
 g4_m128_raw(v6) = LODWORD(v7[1]);
 g4_m128_lane<float>(v6, 0) = (float)((float)(g4_m128_lane<float>(v6, 0) *g4_m128_lane<float>(v6, 0)) + (float)(v7[0] * v7[0])) + (float)(v8 * v8);
   result = _mm_and_ps(v6, g4_m128_u32(0x7FFFFFFFu));

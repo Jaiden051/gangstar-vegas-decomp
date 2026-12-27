@@ -5457,6 +5457,19 @@ int glitch::collada::CTimelineController::getCurrentClipLength(glitch::collada::
            *((uint32_t *)self + 11));
 }
 
+extern "C" long double g4_tc_getCurrentClipStart(void *self)
+{
+  return (*(long double (**)(void *, uint32_t))(*(uint32_t *)self + 36))(self, *((uint32_t *)self + 11));
+}
+extern "C" long double g4_tc_getCurrentClipEnd(void *self)
+{
+  return (*(long double (**)(void *, uint32_t))(*(uint32_t *)self + 40))(self, *((uint32_t *)self + 11));
+}
+extern "C" long double g4_tc_getCurrentClipLength(void *self)
+{
+  return (*(long double (**)(void *, uint32_t))(*(uint32_t *)self + 44))(self, *((uint32_t *)self + 11));
+}
+
 
 // ============================================================================
 // Address:   0xd8a8f0 (size: 12 bytes)

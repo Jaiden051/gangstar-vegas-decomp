@@ -9563,11 +9563,11 @@ extern "C" {
   void g4_relfn_17980(void) __asm__("_ZN6glitch7collada19CTimelineController13getClipLengthEPNS1_4SelfEi");
   void g4_relfn_17981(void) __asm__("_ZN6glitch7collada19CTimelineController16setEventsManagerEPNS1_4SelfEPNS_5scene14IEventsManager4SelfE");
   void g4_relfn_17982(void) __asm__("_ZN6glitch7collada19CTimelineController16willReachClipEndEPNS1_4SelfEf");
-  void g4_relfn_17983(void) __asm__("_ZN6glitch7collada19CTimelineController17getCurrentClipEndEPNS1_4SelfE");
+  void g4_relfn_17983(void) __asm__("g4_tc_getCurrentClipEnd");
   void g4_relfn_17984(void) __asm__("_ZN6glitch7collada19CTimelineController17setEventsCallbackEiii");
   void g4_relfn_17985(void) __asm__("_ZN6glitch7collada19CTimelineController19getCurrentClipIndexEPNS1_4SelfE");
-  void g4_relfn_17986(void) __asm__("_ZN6glitch7collada19CTimelineController19getCurrentClipStartEPNS1_4SelfE");
-  void g4_relfn_17987(void) __asm__("_ZN6glitch7collada19CTimelineController20getCurrentClipLengthEPNS1_4SelfE");
+  void g4_relfn_17986(void) __asm__("g4_tc_getCurrentClipStart");
+  void g4_relfn_17987(void) __asm__("g4_tc_getCurrentClipLength");
   void g4_relfn_17988(void) __asm__("_ZN6glitch7collada19CTimelineController27getCurrentClipReferenceTimeEPNS1_4SelfE");
   void g4_relfn_17989(void) __asm__("_ZN6glitch7collada19CTimelineController6jumpToEPNS1_4SelfEf");
   void g4_relfn_1799(void) __asm__("_Z10sub_6B1DE0Pj");
@@ -9621,18 +9621,18 @@ extern "C" {
   void g4_relfn_18031(void) __asm__("_ZN6glitch7collada23CParametricController3d14getClipWeightsEPiPjPfS3_");
   void g4_relfn_18032(void) __asm__("_ZN6glitch7collada24CDeflectorForceSceneNode11setAbsoluteEPPNS_5scene10ISceneNode4SelfEb");
   void g4_relfn_18033(void) __asm__("_ZN6glitch7collada24CDeflectorForceSceneNode4bindEPNS1_4SelfEPNS0_31CParticleSystemEmitterSceneNode4SelfE");
-  void g4_relfn_18034(void) __asm__("_ZN6glitch7collada24CTimelineControllerClone10getClipEndEPNS1_4SelfEi");
+  void g4_relfn_18034(void) __asm__("g4_tcc_getClipEnd");
   void g4_relfn_18035(void) __asm__("_ZN6glitch7collada24CTimelineControllerClone11getClipNameEPNS1_4SelfEi");
   void g4_relfn_18036(void) __asm__("_ZN6glitch7collada24CTimelineControllerClone12getClipCountEPNS1_4SelfE");
   void g4_relfn_18037(void) __asm__("_ZN6glitch7collada24CTimelineControllerClone12getClipIndexEPNS1_4SelfEPKc");
-  void g4_relfn_18038(void) __asm__("_ZN6glitch7collada24CTimelineControllerClone12getClipStartEPNS1_4SelfEi");
-  void g4_relfn_18039(void) __asm__("_ZN6glitch7collada24CTimelineControllerClone13getClipLengthEPNS1_4SelfEi");
+  void g4_relfn_18038(void) __asm__("g4_tcc_getClipStart");
+  void g4_relfn_18039(void) __asm__("g4_tcc_getClipLength");
   void g4_relfn_1804(void) __asm__("_Z10sub_6B1E90PN19hkpBroadPhaseBorder4SelfE");
   void g4_relfn_18040(void) __asm__("_ZN6glitch7collada24CTimelineControllerClone16willReachClipEndEPNS1_4SelfEf");
-  void g4_relfn_18041(void) __asm__("_ZN6glitch7collada24CTimelineControllerClone17getCurrentClipEndEPNS1_4SelfE");
+  void g4_relfn_18041(void) __asm__("g4_tcc_getCurrentClipEnd");
   void g4_relfn_18042(void) __asm__("_ZN6glitch7collada24CTimelineControllerClone19getCurrentClipIndexEPNS1_4SelfE");
-  void g4_relfn_18043(void) __asm__("_ZN6glitch7collada24CTimelineControllerClone19getCurrentClipStartEPNS1_4SelfE");
-  void g4_relfn_18044(void) __asm__("_ZN6glitch7collada24CTimelineControllerClone20getCurrentClipLengthEPNS1_4SelfE");
+  void g4_relfn_18043(void) __asm__("g4_tcc_getCurrentClipStart");
+  void g4_relfn_18044(void) __asm__("g4_tcc_getCurrentClipLength");
   void g4_relfn_18045(void) __asm__("_ZN6glitch7collada24CTimelineControllerClone27getCurrentClipReferenceTimeEPNS1_4SelfE");
   void g4_relfn_18046(void) __asm__("_ZN6glitch7collada24CTimelineControllerClone6jumpToEPNS1_4SelfEf");
   void g4_relfn_18047(void) __asm__("_ZN6glitch7collada24CTimelineControllerClone6updateEv");
@@ -19805,7 +19805,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_8977(void) __asm__("_Z11sub_194AA60PjiS_iiiiS_Pi");
   void g4_relfn_8978(void) __asm__("_Z11sub_194B3D0PjiS_iiiiS_S_");
   void g4_relfn_8979(void) __asm__("_Z11sub_194B480PjiS_iiiiS_Pi");
-  void g4_relfn_898(void) __asm__("_Z10sub_61A300i");
+  void g4_relfn_898(void) __asm__("g4_61a300_thunk");
   void g4_relfn_8980(void) __asm__("_Z11sub_194BFB0PjiS_iiiiS_Pi");
   void g4_relfn_8981(void) __asm__("_Z11sub_194CAB0PjiS_iiiiS_S_");
   void g4_relfn_8982(void) __asm__("_Z11sub_194CB10v");
@@ -52941,10 +52941,12 @@ extern "C" {
   void g4_hk_18a6bf0(void); void g4_hk_18a6c20(void); void g4_hk_18a6c40(void);
   void g4_hk_18a6c80(void); void g4_hk_18a6cb0(void); void g4_hk_18a6cd0(void);
   void g4_hk_18a6cf0(void); void g4_hk_18a6d00(void); void g4_hk_18a6d50(void);
+  int g4_4dc660_send_message(void *, void *, int);
 }
 
 static const void *lookup_manual_fn_target(uint32_t orig_va) {
   switch (orig_va) {
+    case 0x4dc660u: return reinterpret_cast<const void *>(&g4_4dc660_send_message);  // SimplifiedPN::SendMessage
     case 0xd54e90u: return reinterpret_cast<const void *>(&g4_animfilter_ctor_cookie);  // CAnimationFilterBase(intrusive_ptr<CAnimationTreeCookie> const&)
     case 0xd5d220u: return reinterpret_cast<const void *>(&g4_animset_prepare_handling2);  // prepareAnimationHandlingValues(float, float, cookie&, CBlendingBuffer&)
     case 0xa20bb0u: return reinterpret_cast<const void *>(&g4_loc_A20BB0);

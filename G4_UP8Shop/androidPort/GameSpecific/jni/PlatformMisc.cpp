@@ -8051,21 +8051,8 @@ int SimplifiedPN::charToString(SimplifiedPN::Self *self)
 // Function: SimplifiedPN::SendMessage  (binary VA: 0x4dc660)
 // Original: SimplifiedPN::SendMessage
 // ----------------------------------------------------------------------------
-int SimplifiedPN::SendMessage(SimplifiedPN::Self *self, std::map<std::string,std::string> *a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, SimplifiedPN::Self *a17, volatile int32_t *a18, volatile int32_t *a19, int (**a20)(int), int a21, int (**a22)(int), int (**a23)(int), int a24, int a25, uint8_t *a26, uint8_t *a27, uint8_t *a28, int a29, int a30, int a31, volatile int32_t *a32, int (**a33)(int), int a34, int a35, int a36, int a37, int a38, int a39, int a40, int a41, int a42, int a43, int a44, int a45, int a46, int a47, int a48, int a49, int a50, int a51, int a52, int a53, int a54, int a55, int a56, int a57, int a58, int a59, int a60, int a61, int16_t a62, int a63, int a64)
+static int g4_send_message_impl(SimplifiedPN::Self *self, std::map<std::string,std::string> *a2, int a3)
 {
-  // Rewritten from x86 0x4dc660. The lift turned the x86 stack frame into ~60
-  // fake params and built the ostringstream through x86 vtables at out-of-object
-  // offsets, which clang optimized into a null deref. Real signature:
-  //   int SendMessage(const std::map<std::string, std::string> &extras, long value, int type)
-  // -> GLGame.SendMessage(Bundle extras, String value, int type).
-  (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a9; (void)a10; (void)a11; (void)a12;
-  (void)a13; (void)a14; (void)a15; (void)a16; (void)a17; (void)a18; (void)a19; (void)a20;
-  (void)a21; (void)a22; (void)a23; (void)a24; (void)a25; (void)a26; (void)a27; (void)a28;
-  (void)a29; (void)a30; (void)a31; (void)a32; (void)a33; (void)a34; (void)a35; (void)a36;
-  (void)a37; (void)a38; (void)a39; (void)a40; (void)a41; (void)a42; (void)a43; (void)a44;
-  (void)a45; (void)a46; (void)a47; (void)a48; (void)a49; (void)a50; (void)a51; (void)a52;
-  (void)a53; (void)a54; (void)a55; (void)a56; (void)a57; (void)a58; (void)a59; (void)a60;
-  (void)a61; (void)a62; (void)a63; (void)a64;
   uint32_t env[4] = {};
   bool attached = false;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, env, 65542) == -2 )  // GetEnv(JNI_VERSION_1_6)
@@ -8086,6 +8073,24 @@ int SimplifiedPN::SendMessage(SimplifiedPN::Self *self, std::map<std::string,std
   if ( attached )
     G4_VCALL<void>(AndroidOS_JavaVM, 20);                          // DetachCurrentThread
   return result;
+}
+
+extern "C" int g4_4dc660_send_message(void *self, void *a2, int a3)
+{
+  return g4_send_message_impl((SimplifiedPN::Self *)self, (std::map<std::string,std::string> *)a2, a3);
+}
+
+int SimplifiedPN::SendMessage(SimplifiedPN::Self *self, std::map<std::string,std::string> *a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, SimplifiedPN::Self *a17, volatile int32_t *a18, volatile int32_t *a19, int (**a20)(int), int a21, int (**a22)(int), int (**a23)(int), int a24, int a25, uint8_t *a26, uint8_t *a27, uint8_t *a28, int a29, int a30, int a31, volatile int32_t *a32, int (**a33)(int), int a34, int a35, int a36, int a37, int a38, int a39, int a40, int a41, int a42, int a43, int a44, int a45, int a46, int a47, int a48, int a49, int a50, int a51, int a52, int a53, int a54, int a55, int a56, int a57, int a58, int a59, int a60, int a61, int16_t a62, int a63, int a64)
+{
+  (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a9; (void)a10; (void)a11; (void)a12;
+  (void)a13; (void)a14; (void)a15; (void)a16; (void)a17; (void)a18; (void)a19; (void)a20;
+  (void)a21; (void)a22; (void)a23; (void)a24; (void)a25; (void)a26; (void)a27; (void)a28;
+  (void)a29; (void)a30; (void)a31; (void)a32; (void)a33; (void)a34; (void)a35; (void)a36;
+  (void)a37; (void)a38; (void)a39; (void)a40; (void)a41; (void)a42; (void)a43; (void)a44;
+  (void)a45; (void)a46; (void)a47; (void)a48; (void)a49; (void)a50; (void)a51; (void)a52;
+  (void)a53; (void)a54; (void)a55; (void)a56; (void)a57; (void)a58; (void)a59; (void)a60;
+  (void)a61; (void)a62; (void)a63; (void)a64;
+  return g4_send_message_impl(self, a2, a3);
 }
 
 // ----------------------------------------------------------------------------

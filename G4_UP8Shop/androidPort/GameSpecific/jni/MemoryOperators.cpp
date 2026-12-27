@@ -245,3 +245,27 @@ int sub_4EBBF0(size_t a1, char a2)
   return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, 0, 0, a2);
 }
 
+void operator delete(void *p) noexcept
+{
+  if ( !p )
+    return;
+  if ( byte_20D1980 == 0 )
+  {
+    free(p);
+    return;
+  }
+  sub_5240B0((int *)p);
+}
+
+void operator delete[](void *p) noexcept
+{
+  if ( !p )
+    return;
+  if ( byte_20D1980 == 0 )
+  {
+    free(p);
+    return;
+  }
+  sub_5240B0((int *)p);
+}
+

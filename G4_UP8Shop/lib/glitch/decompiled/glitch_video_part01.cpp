@@ -16113,7 +16113,7 @@ void glitch::video::CCommonGLDriverBase::CBufferBase::CSubDataImplTask::Destroy_
   if ( *(self + 9) != nullptr )
     sub_5459C0(*(self + 9));
   glf::Task::Destroy((glf::Task::Self *)self);
-  ::operator delete((glf::Self *)self);
+  glf::Task::opDelete((glf::Self *)self);
 }
 
 
@@ -19198,7 +19198,7 @@ int glitch::video::CCommonGLDriver<glitch::video::CProgrammableGLDriver<glitch::
   }
   else
   {
-    v6 = g4_op_new((glf::Task::Self *)&word_28);
+    v6 = glf::Task::opNew((glf::Task::Self *)&word_28);
     v7 = *((uint32_t *)self + 9);
     glf::Task::Construct((glf::Task::Self *)v6, true);
     v6[9] = v7;

@@ -9,7 +9,7 @@ typedef _OWORD g4r_blob16;
 extern char g4imp_cosf[] __asm__("cosf");
 extern char g4imp_sinf[] __asm__("sinf");
 extern char g4sym_4eb8a0[] __asm__("_Znwj");
-extern char g4sym_4ebb90[] __asm__("_ZdlPv");
+extern char g4sym_4ebb90[] __asm__("_Z8opDeletePv");
 extern char g4sym_d14370[] __asm__("_ZN6glitch7collada2ps20IParticleSystemBaker29initVirtualTextureOffsetScaleEPNS2_4SelfEPNS1_15CParticleSystem4SelfE");
 extern char g4sym_d14450[] __asm__("_ZN6glitch7collada2ps20IParticleSystemBaker30applyVirtualTextureOffsetScaleEx");
 extern char g4sym_d24000[] __asm__("_ZN6glitch7collada2ps29CParticleSystemBillboardBaker15getParticleAxisEiPjPfS4_");

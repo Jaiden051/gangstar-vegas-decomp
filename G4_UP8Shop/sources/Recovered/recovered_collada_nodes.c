@@ -12,7 +12,7 @@ extern char g4sym_1900180[] __asm__("_Z11sub_1900180Pc");
 extern char g4sym_1938af0[] __asm__("_Z11sub_1938AF0Pv");
 extern char g4sym_193a910[] __asm__("_ZN6g4_std6string19construct_from_cstrEPjPc");
 extern char g4sym_4eb8a0[] __asm__("_Znwj");
-extern char g4sym_4ebb90[] __asm__("_ZdlPv");
+extern char g4sym_4ebb90[] __asm__("_Z8opDeletePv");
 extern char g4sym_4ebdc0[] __asm__("_Z10sub_4EBDC0j");
 extern char g4sym_4ebe40[] __asm__("_Z10sub_4EBE40i");
 extern char g4sym_5459c0[] __asm__("_Z10sub_5459C0PVi");

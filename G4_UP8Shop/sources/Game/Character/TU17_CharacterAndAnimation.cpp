@@ -27718,7 +27718,7 @@ int sub_99C580(int a1, long double a2, int a3)
     v5 = *(uint32_t *)(a1 + 128);
     if ( v5 != 0 )
     {
-      (*(void (**)(uint32_t))(*(uint32_t *)v5 + 52))(*(uint32_t *)(a1 + 128));
+      a2 = (*(long double (**)(uint32_t))(*(uint32_t *)v5 + 52))(*(uint32_t *)(a1 + 128));
       v6 = *(uint32_t *)(a1 + 128);
       if ( v6 != 0 )
       {

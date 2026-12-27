@@ -81265,7 +81265,7 @@ LABEL_139:
     v74 = *(_DWORD *)(v174 + 132);
     if ( v74 != 0 )
       (*(void (__cdecl **)(int, int))(*(_DWORD *)v74 + 80))(v74, 0);
-    (*(void (__cdecl **)(int))(**(_DWORD **)(v174 + 128) + 48))(*(_DWORD *)(v174 + 128));
+    v5 = (float)(*(double (__cdecl **)(int))(**(_DWORD **)(v174 + 128) + 48))(*(_DWORD *)(v174 + 128));
     v75 = *(_DWORD *)(v174 + 128);
     if ( v75 != 0 )
     {
