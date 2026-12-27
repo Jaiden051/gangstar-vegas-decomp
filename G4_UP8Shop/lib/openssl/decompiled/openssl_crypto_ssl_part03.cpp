@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_crypto_ssl_part03.h"
+extern "C" void g4r_19b03f0(void);
+extern "C" void g4r_19b75b0(void);
+extern "C" void g4r_19c0ca0(void);
 
 
 
@@ -280,58 +283,7 @@ int ERR_remove_state(int a1, int a2)
 // ----------------------------------------------------------------------------
 void * ERR_get_state()
 {
-  int v0;
-  int v1;
-  void *v2;
-  uint8_t *v4;
-  int v5;
-  int i;
-  int v7;
-  typedef uint32_t _g4_t_v8[2];
-  typedef uint32_t _g4_t_v9[103];
-  enum : size_t {
-    _g4_s0 = 512u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-
-  sub_19AF690();
-  CRYPTO_THREADID_current(v1, v0, v8);
-  CRYPTO_THREADID_cpy(v9, v8);
-  v2 = (void *)(*(int (**)(uint32_t *))(dword_2140620 + 28))(v9);
-  if ( v2 == nullptr )
-  {
-    v4 = CRYPTO_malloc(400, (int)(uintptr_t)(&unk_1B15112), 0);
-    v5 = (int)(uintptr_t)(v4);
-    v2 = &unk_2141B20;
-    if ( v4 != nullptr )
-    {
-      CRYPTO_THREADID_cpy(v4, v8);
-      *(uint32_t *)(v5 + 392) = 0;
-      *(uint32_t *)(v5 + 396) = 0;
-      for ( i = 0; i != 16; ++i )
-      {
-        *(uint32_t *)(v5 + 4 * i + 136) = 0;
-        *(uint32_t *)(v5 + 4 * i + 200) = 0;
-      }
-      v7 = (*(int (**)(int))(dword_2140620 + 32))(v5);
-      v2 = (void *)(*(int (**)(int))(dword_2140620 + 28))(v5);
-      if ( v2 == (void *)v5 )
-      {
-        if ( v7 != 0 )
-          sub_19AF260(v7);
-      }
-      else
-      {
-        v2 = &unk_2141B20;
-        sub_19AF260(v5);
-      }
-    }
-  }
-  return v2;
+  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)()>(&g4r_19b03f0)();
 }
 
 // ----------------------------------------------------------------------------
@@ -2234,14 +2186,7 @@ LABEL_6:
 // ----------------------------------------------------------------------------
 int EVP_CIPHER_CTX_free(void *a1)
 {
-  int result;
-
-  if ( a1 != nullptr )
-  {
-    EVP_CIPHER_CTX_cleanup((int)(uintptr_t)(a1));
-    return CRYPTO_free(a1);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_19b75b0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -5920,58 +5865,7 @@ bool OBJ_NAME_init()
 // ----------------------------------------------------------------------------
 int OBJ_NAME_new_index(int a1, int a2, int a3)
 {
-  int v3;
-  int v4;
-  uint32_t *v5;
-  uint32_t *v7;
-  int v8;
-  int v9;
-  int v10;
-
-  v3 = dword_2141D04;
-  if ( dword_2141D04 == 0 )
-  {
-    CRYPTO_mem_ctrl(3);
-    dword_2141D04 = (uint32_t)(uintptr_t)(sk_new_null(v9, v8));
-    CRYPTO_mem_ctrl(2);
-    v3 = dword_2141D04;
-    if ( dword_2141D04 == 0 )
-      return 0;
-  }
-  v10 = dword_20CBECC++;
-  v4 = sk_num(v3);
-  if ( v4 < (int32_t)dword_20CBECC )
-  {
-    while ( 1 )
-    {
-      CRYPTO_mem_ctrl(3);
-      v5 = (uint32_t *)(CRYPTO_malloc(12, (int)(uintptr_t)(&unk_1B15112), 0));
-      CRYPTO_mem_ctrl(2);
-      if ( v5 == nullptr )
-        break;
-      *v5 = (uint32_t)(uintptr_t)(lh_strhash);
-      v5[1] = (uint32_t)(uintptr_t)((int (*)(const char* _Nonnull, const char* _Nonnull))strcmp);
-      v5[2] = 0;
-      CRYPTO_mem_ctrl(3);
-      ++v4;
-      sk_push(dword_2141D04, v5);
-      CRYPTO_mem_ctrl(2);
-      if ( (int32_t)dword_20CBECC <= v4 )
-        goto LABEL_8;
-    }
-    ERR_put_error(8, 106, 65, (int)(uintptr_t)(&unk_1B15112), 0);
-    return 0;
-  }
-LABEL_8:
-  v7 = (uint32_t *)sk_value(dword_2141D04, v10);
-  if ( a1 != 0 )
-    *v7 = a1;
-  if ( a2 != 0 )
-    v7[1] = a2;
-  if ( a3 == 0 )
-    return v10;
-  v7[2] = a3;
-  return v10;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_19c0ca0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

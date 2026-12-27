@@ -1,5 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_internal_1_part02.h"
+extern "C" void g4r_1a296c0(void);
+extern "C" void g4r_1a32140(void);
+extern "C" void g4r_1a32430(void);
+extern "C" void g4r_1a33470(void);
+extern "C" void g4r_1a33610(void);
+extern "C" void g4r_1a33830(void);
+extern "C" void g4r_1a33d20(void);
+extern "C" void g4r_1a469e0(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1a3f230(void);
@@ -1141,38 +1149,7 @@ int sub_1A294E0(int a1, unsigned int *a2)
 // ----------------------------------------------------------------------------
 int sub_1A296C0()
 {
-  int v0;
-  int v1;
-  int v2;
-  int v4;
-  int v5;
-
-  CRYPTO_lock(9, 31, (int)(uintptr_t)(&unk_1B15112), 0);
-  dword_2142584 = 1;
-  dword_2142344 = (int)(uintptr_t)(fopen("/dev/tty", "r"));
-  if ( dword_2142344 == 0 )
-    dword_2142344 = ((int)(uintptr_t)stdin);
-  dword_2142348 = (int)(uintptr_t)(fopen("/dev/tty", "w"));
-  if ( dword_2142348 == 0 )
-    dword_2142348 = ((int)(uintptr_t)stderr);
-  v0 = 1;
-  if ( ioctl(*(int16_t *)(dword_2142344 + 14), 0x5405u, &dword_2142572) == -1 )
-  {
-    if ( *(uint32_t *)__errno(v2, v1) == 25 )
-    {
-      dword_2142584 = 0;
-    }
-    else
-    {
-      v0 = 0;
-      if ( *(uint32_t *)__errno(v5, v4) == 22 )
-      {
-        dword_2142584 = 0;
-        LOWORD(v0) = 1;
-      }
-    }
-  }
-  return v0;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_1a296c0)();
 }
 
 // ----------------------------------------------------------------------------
@@ -4534,34 +4511,7 @@ bool sub_1A320D0(int a1, int a2, int a3, int a4, uint32_t *a5, int a6)
 // ----------------------------------------------------------------------------
 int sub_1A32140(int a1, int *a2, uint32_t *a3, int a4)
 {
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-
-  v5 = 0;
-  if ( BIO_printf((int)(uintptr_t)(&unk_1B15112), v4, (int)(uintptr_t)(a3), "%*sIssuer: ", a4, (const char *)&unk_1B15112) <= 0
-    || X509_NAME_print_ex((int)(uintptr_t)(a3), *a2, 0, (unsigned int)(uintptr_t)(((uint8_t *)(uintptr_t)0x82031Fu))) <= 0 )
-  {
-    return v5;
-  }
-  while ( 1 )
-  {
-    if ( v5 >= sk_num(a2[1]) )
-      return 1;
-    v6 = sk_value((int *)a2[1], v5);
-    if ( BIO_printf((int)(uintptr_t)("\n%*s"), v7, (int)(uintptr_t)(a3), "\n%*s", 2 * a4, &unk_1B15112) <= 0
-      || i2a_ASN1_OBJECT(a3, *(uint32_t *)v6) <= 0
-      || BIO_puts(a3, (int)(uintptr_t)(" - ")) <= 0
-      || GENERAL_NAME_print(v9, v8, a3, *(uint32_t **)(v6 + 4)) <= 0 )
-    {
-      break;
-    }
-    ++v5;
-  }
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a32140)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -4628,32 +4578,7 @@ bool sub_1A323C0(int a1, int a2, int a3, int *a4, uint32_t *a5, int a6)
 // ----------------------------------------------------------------------------
 int sub_1A32430(int a1, int a2, int a3, int a4, uint32_t *a5, int a6)
 {
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-
-  BIO_printf(a2, a1, (int)(uintptr_t)(a5), "%*sPath Length Constraint: ", a6, (const char *)&unk_1B15112);
-  if ( *(uint32_t *)a4 != 0 )
-    i2a_ASN1_INTEGER(a5, *(uint32_t *)a4);
-  else
-    BIO_printf(v6, v7, (int)(uintptr_t)(a5), "infinite");
-  BIO_puts(a5, (int)(uintptr_t)(&a0[1]));
-  BIO_printf(v8, v9, (int)(uintptr_t)(a5), "%*sPolicy Language: ", a6, &unk_1B15112);
-  i2a_ASN1_OBJECT(a5, **(uint32_t **)(a4 + 4));
-  BIO_puts(a5, (int)(uintptr_t)(&a0[1]));
-  v12 = *(uint32_t *)(*(uint32_t *)(a4 + 4) + 4);
-  if ( v12 != 0 )
-  {
-    v13 = *(uint32_t *)(v12 + 8);
-    if ( v13 != 0 )
-      BIO_printf(v10, v11, (int)(uintptr_t)(a5), "%*sPolicy Text: %s\n", a6, &unk_1B15112, v13);
-  }
-  return 1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a32430)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -5117,50 +5042,7 @@ int sub_1A33340(uint32_t *a1, int **a2, int a3, int a4, int a5)
 // ----------------------------------------------------------------------------
 void X509V3_EXT_val_prn(int a1, int a2, uint32_t *a3, int *a4, int a5, int a6)
 {
-  int i;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-
-  if ( a4 != nullptr )
-  {
-    if ( a6 == 0 || sk_num((int)(uintptr_t)(a4)) == 0 )
-    {
-      BIO_printf(a2, a1, (int)(uintptr_t)(a3), "%*s", a5, &unk_1B15112);
-      if ( sk_num((int)(uintptr_t)(a4)) == 0 )
-        BIO_puts(a3, (int)(uintptr_t)("<EMPTY>\n"));
-    }
-    for ( i = 0; i < sk_num((int)(uintptr_t)(a4)); ++i )
-    {
-      if ( a6 != 0 )
-      {
-        BIO_printf(v11, v12, (int)(uintptr_t)(a3), "%*s", a5, &unk_1B15112);
-      }
-      else if ( i > 0 )
-      {
-        BIO_printf(v11, v12, (int)(uintptr_t)(a3), ", ");
-      }
-      v7 = sk_value(a4, i);
-      v9 = *(uint32_t *)(v7 + 4);
-      v10 = *(uint32_t *)(v7 + 8);
-      if ( v9 != 0 )
-      {
-        if ( v10 != 0 )
-          BIO_printf(v9, v8, (int)(uintptr_t)(a3), "%s:%s", v9, v10);
-        else
-          BIO_puts(a3, v9);
-      }
-      else
-      {
-        BIO_puts(a3, v10);
-      }
-      if ( a6 != 0 )
-        BIO_puts(a3, (int)(uintptr_t)(&a0[1]));
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a33470)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -5169,101 +5051,7 @@ void X509V3_EXT_val_prn(int a1, int a2, uint32_t *a3, int *a4, int a5, int a6)
 // ----------------------------------------------------------------------------
 int X509V3_EXT_print(uint32_t *a1, int a2, int a3, int a4)
 {
-  int v4;
-  char **v5;
-  int v6;
-  int (*v7)(int, int);
-  int v8;
-  int v9;
-  void *v10;
-  int v11;
-  uint8_t *v12;
-  int (*v14)(int, int, uint32_t);
-  int *v15;
-  int v16;
-  int (*v17)(int, int, uint32_t *, int);
-  int v18;
-  typedef void *_g4_t_v20;
-  typedef int *_g4_t_v21;
-  typedef char *_g4_t_v22[4];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v20)) > _g4_s0 ? (0u + sizeof(_g4_t_v20)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v21)) > _g4_s1 ? (44u + sizeof(_g4_t_v21)) : _g4_s1,
-    _g4_s3 = (60u + sizeof(_g4_t_v22)) > _g4_s2 ? (60u + sizeof(_g4_t_v22)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 0u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 44u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 60u);
-
-  v4 = X509V3_EXT_get((int *)a2);
-  if ( v4 == 0 )
-    return sub_1A33340(a1, (int **)(a2 + 8), a3, a4, 0);
-  v5 = *(char ***)(a2 + 8);
-  v22[0] = v5[2];
-  if ( *(uint32_t *)(v4 + 8) != 0 )
-    v6 = ASN1_item_d2i(nullptr, v22, (int)(uintptr_t)(*v5), *(uint32_t *)(v4 + 8));
-  else
-    v6 = (*(int (**)(uint32_t, char **, char *))(v4 + 20))(0, v22, *v5);
-  if ( v6 == 0 )
-    return sub_1A33340(a1, (int **)(a2 + 8), a3, a4, 1);
-  v7 = *(int (**)(int, int))(v4 + 28);
-  if ( v7 == nullptr )
-  {
-    v14 = *(int (**)(int, int, uint32_t))(v4 + 36);
-    if ( v14 != nullptr )
-    {
-      v11 = 0;
-      v15 = (int *)v14(v4, v6, 0);
-      if ( v15 != nullptr )
-      {
-        LOWORD(v11) = 1;
-        v21 = v15;
-        X509V3_EXT_val_prn(v16, (int)(uintptr_t)(a1), a1, v15, a4, *(uint32_t *)(v4 + 4) & 4);
-        v15 = v21;
-      }
-    }
-    else
-    {
-      v17 = *(int (**)(int, int, uint32_t *, int))(v4 + 44);
-      v11 = 0;
-      v15 = nullptr;
-      if ( v17 != nullptr )
-      {
-        v18 = -(v17(v4, v6, a1, a4) == 0);
-        v15 = nullptr;
-        v11 = v18 + 1;
-      }
-    }
-LABEL_13:
-    sk_pop_free((void **)v15, (void (*)(uint32_t))X509V3_conf_free);
-    v12 = *(uint8_t **)(v4 + 8);
-    if ( v12 != nullptr )
-      goto LABEL_8;
-LABEL_14:
-    (*(void (**)(int))(v4 + 16))(v6);
-    return v11;
-  }
-  v8 = v7(v4, v6);
-  v10 = (void *)v8;
-  if ( v8 == 0 )
-  {
-    v11 = 0;
-    v15 = nullptr;
-    goto LABEL_13;
-  }
-  BIO_printf(a4, v9, (int)(uintptr_t)(a1), "%*s%s", a4, &unk_1B15112, v8);
-  sk_pop_free(nullptr, (void (*)(uint32_t))X509V3_conf_free);
-  v20 = v10;
-  v11 = 1;
-  CRYPTO_free(v20);
-  v12 = *(uint8_t **)(v4 + 8);
-  if ( v12 == nullptr )
-    goto LABEL_14;
-LABEL_8:
-  ASN1_item_free(v6, v12);
-  return v11;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a33610)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -5272,50 +5060,7 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 int X509V3_extensions_print(uint32_t *a1, int a2, int *a3, int a4, int a5)
 {
-  int v5;
-  int v6;
-  int v7;
-  int i;
-  int v9;
-  int v10;
-  int v11;
-  int object;
-  bool critical;
-  int v14;
-  const char *v15;
-  int v16;
-
-  v5 = sk_num((int)(uintptr_t)(a3));
-  v7 = 1;
-  if ( v5 <= 0 )
-    return v7;
-  if ( a2 != 0 )
-  {
-    BIO_printf(1, v6, (int)(uintptr_t)(a1), "%*s%s:\n", a5, &unk_1B15112, a2);
-    a5 += 4;
-  }
-  for ( i = 0; i < sk_num((int)(uintptr_t)(a3)); ++i )
-  {
-    v11 = sk_value(a3, i);
-    if ( a5 != 0 && BIO_printf(v9, v10, (int)(uintptr_t)(a1), "%*s", a5, &unk_1B15112) <= 0 )
-      return 0;
-    object = X509_EXTENSION_get_object(v11);
-    i2a_ASN1_OBJECT(a1, object);
-    critical = X509_EXTENSION_get_critical(v11);
-    v15 = "critical";
-    if ( !critical )
-      v15 = (const char *)&unk_1B15112;
-    if ( BIO_printf((int)(uintptr_t)(v15), v14, (int)(uintptr_t)(a1), ": %s\n", v15) <= 0 )
-      return 0;
-    if ( X509V3_EXT_print(a1, v11, a4, a5 + 4) == 0 )
-    {
-      BIO_printf(a5 + 4, v16, (int)(uintptr_t)(a1), "%*s", a5 + 4, &unk_1B15112);
-      ASN1_STRING_print(a1, *(int **)(v11 + 8));
-    }
-    if ( BIO_write(a1, (int)(uintptr_t)(&a0[1]), 1) <= 0 )
-      return 0;
-  }
-  return 1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a33830)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -5465,33 +5210,7 @@ LABEL_15:
 // ----------------------------------------------------------------------------
 int sub_1A33D20(int a1, int **a2, uint32_t *a3, int a4)
 {
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int **i;
-  uint32_t **v9;
-  void *v10;
-  int v11;
-  int v12;
-  int **v14;
-
-  v4 = 0;
-  v5 = ASN1_INTEGER_get(*a2);
-  BIO_printf(v6, v7, (int)(uintptr_t)(a3), "%*sVersion: %ld (0x%lX)", a4, &unk_1B15112, v5 + 1, v5);
-  for ( i = a2; ; i = v14 )
-  {
-    v14 = i;
-    if ( v4 >= sk_num((int)(uintptr_t)(i[1])) )
-      break;
-    v9 = (uint32_t **)sk_value(v14[1], v4);
-    v10 = (void *)i2s_ASN1_INTEGER(0, *v9);
-    ++v4;
-    BIO_printf(v11, v12, (int)(uintptr_t)(a3), "\n%*sZone: %s, User: ", a4, &unk_1B15112, v10);
-    CRYPTO_free(v10);
-    ASN1_STRING_print(a3, v9[1]);
-  }
-  return 1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a33d20)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -11416,96 +11135,7 @@ int SMIME_read_ASN1(uint32_t *a1, int *a2, int a3)
 // ----------------------------------------------------------------------------
 int SMIME_crlf_copy(uint32_t *a1, uint32_t *a2, char a3)
 {
-  void *v3;
-  int result;
-  int v5;
-  int v6;
-  int v7;
-  char v8; // di
-  char v9;
-  int v10;
-  typedef uint32_t *_g4_t_v11;
-  typedef uint8_t *_g4_t_v12;
-  typedef const char *_g4_t_v13;
-  typedef uint8_t _g4_t_v14[1052];
-  enum : size_t {
-    _g4_s0 = 1136u,
-    _g4_s1 = (4u + sizeof(_g4_t_v11)) > _g4_s0 ? (4u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v12)) > _g4_s1 ? (8u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v13)) > _g4_s2 ? (12u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v14)) > _g4_s3 ? (16u + sizeof(_g4_t_v14)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 16u);
-
-  v3 = BIO_f_buffer();
-  v12 = BIO_new((int)(uintptr_t)(v3));
-  result = 0;
-  if ( v12 != nullptr )
-  {
-    v11 = BIO_push(v12, a2);
-    if ( a3 < 0 )
-    {
-      while ( 1 )
-      {
-        v10 = BIO_read(a1, (int)(uintptr_t)(v14), 1024);
-        if ( v10 <= 0 )
-          break;
-        BIO_write(v11, (int)(uintptr_t)(v14), v10);
-      }
-    }
-    else
-    {
-      if ( (a3 & 1) != 0 )
-        BIO_printf(v5, v6, (int)(uintptr_t)(v11), "Content-Type: text/plain\r\n\r\n");
-      v13 = "\r\n";
-LABEL_6:
-      while ( 1 )
-      {
-        v7 = BIO_gets(a1, (int)(uintptr_t)(v14), 1024);
-        if ( v7 <= 0 )
-          break;
-        v8 = 0;
-        while ( 1 )
-        {
-          while ( 1 )
-          {
-            v9 = v14[v7 - 1];
-            if ( v9 != 10 )
-              break;
-            --v7;
-            v8 = 1;
-            if ( v7 == 0 )
-            {
-LABEL_12:
-              if ( v8 == 0 )
-                goto LABEL_6;
-              goto LABEL_13;
-            }
-          }
-          if ( v9 != 13 )
-            break;
-          if ( --v7 == 0 )
-            goto LABEL_12;
-        }
-        BIO_write(v11, (int)(uintptr_t)(v14), v7);
-        if ( v8 != 0 )
-        {
-LABEL_13:
-          BIO_write(v11, (int)(uintptr_t)(v13), 2);
-          continue;
-        }
-      }
-    }
-    BIO_ctrl(v11, 11, 0, 0);
-    BIO_pop(v11);
-    BIO_free(v12);
-    return 1;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1a469e0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

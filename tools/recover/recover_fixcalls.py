@@ -290,8 +290,13 @@ def main():
             g = re.search(r"g4sym_\w+", tgt)
             return None if "g4fix_" in tgt or "g4pad_" in tgt else rec[va] if va in rec else port.get(sym.get(g.group(0)) if g else fnmap.get(va))
         t2 = word_args(t2, real_of)
-        if t2 != open(f, encoding="utf-8", newline="").read():
-            open(f, "w", encoding="utf-8", newline="").write(t2)
+        with open(f, encoding="utf-8", newline="") as fp:
+            cur_text = fp.read()
+        if t2 != cur_text:
+            tmp = f + ".tmp"
+            with open(tmp, "w", encoding="utf-8", newline="") as fp:
+                fp.write(t2)
+            os.replace(tmp, f)
         print("%s: %d calls adapted, %d linked to a regenerated body" % (os.path.basename(f), *nfix))
 
 

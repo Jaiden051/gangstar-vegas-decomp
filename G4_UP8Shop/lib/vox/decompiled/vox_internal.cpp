@@ -1,5 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_internal.h"
+extern "C" void g4r_fdfab0(void);
+extern "C" void g4r_fdfb30(void);
+extern "C" void g4r_fdfbc0(void);
+extern "C" void g4r_fdfc50(void);
+extern "C" void g4r_fdfcd0(void);
+extern "C" void g4r_fe9e70(void);
+extern "C" void g4r_fe9f00(void);
+extern "C" void g4r_fe9f80(void);
 extern "C" void g4r_fbc0e0(void);
 extern "C" void g4r_fbc540(void);
 
@@ -6969,19 +6977,7 @@ long double GetTime()
 // ----------------------------------------------------------------------------
 int mpc_tell(int a1)
 {
-  int CurThreadId;
-  int v2;
-  int v3;
-  vox::VoxThread::Self *v5;
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  v2 = 0;
-  v3 = *(uint32_t *)(a1 + 20);
-  if ( v3 != 0 )
-    v2 = (*(int (**)(uint32_t, int))(*(uint32_t *)v3 + 24))(*(uint32_t *)(a1 + 20), CurThreadId);
-  sub_BA06B0();
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fdfab0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -6990,18 +6986,7 @@ int mpc_tell(int a1)
 // ----------------------------------------------------------------------------
 int mpc_read(int a1, int a2, int a3)
 {
-  int v3;
-  int v4;
-  vox::VoxThread::Self *v6;
-
-  vox::VoxThread::GetCurThreadId(v6);
-  sub_BA06A0();
-  v3 = 0;
-  v4 = *(uint32_t *)(a1 + 20);
-  if ( v4 != 0 )
-    v3 = G4_VCALL<int>(v4, 28, a2, a3);
-  sub_BA06B0();
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fdfb30)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -7010,23 +6995,7 @@ int mpc_read(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int mpc_seek(int a1, int a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  vox::VoxThread::Self *v6;
-
-  vox::VoxThread::GetCurThreadId(v6);
-  sub_BA06A0();
-  v2 = 0;
-  v3 = *(uint32_t *)(a1 + 20);
-  if ( v3 != 0 )
-  {
-    v4 = G4_VCALL<int>(v3, 16, a2, 0);
-    LOBYTE(v4) = v4 == 0;
-    v2 = v4;
-  }
-  sub_BA06B0();
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fdfbc0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -7035,19 +7004,7 @@ int mpc_seek(int a1, int a2)
 // ----------------------------------------------------------------------------
 int mpc_getsize(int a1)
 {
-  int CurThreadId;
-  int v2;
-  int v3;
-  vox::VoxThread::Self *v5;
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  v2 = 0;
-  v3 = *(uint32_t *)(a1 + 20);
-  if ( v3 != 0 )
-    v2 = (*(int (**)(uint32_t, int))(*(uint32_t *)v3 + 44))(*(uint32_t *)(a1 + 20), CurThreadId);
-  sub_BA06B0();
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fdfc50)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -7056,12 +7013,7 @@ int mpc_getsize(int a1)
 // ----------------------------------------------------------------------------
 int mpc_canseek()
 {
-  vox::VoxThread::Self *v1;
-
-  vox::VoxThread::GetCurThreadId(v1);
-  sub_BA06A0();
-  sub_BA06B0();
-  return 1;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_fdfcd0)();
 }
 
 // ----------------------------------------------------------------------------
@@ -8516,19 +8468,7 @@ int fgetc(vox::StreamCursorInterface::Self *a1)
 // ----------------------------------------------------------------------------
 unsigned int fread(void *a1, unsigned int a2, unsigned int a3, vox::StreamCursorInterface::Self *a4)
 {
-  unsigned int v4;
-  vox::VoxThread::Self *v6;
-  unsigned int v7;
-
-  vox::VoxThread::GetCurThreadId(v6);
-  sub_BA06A0();
-  v4 = 0;
-  if ( a4 != nullptr )
-    v4 = G4_VCALL<int>(a4, 28, a1, a3 * a2)
-       / a2;
-  v7 = v4;
-  sub_BA06B0();
-  return v7;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fe9e70)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -8537,18 +8477,7 @@ unsigned int fread(void *a1, unsigned int a2, unsigned int a3, vox::StreamCursor
 // ----------------------------------------------------------------------------
 int ftell(vox::StreamCursorInterface::Self *a1)
 {
-  int CurThreadId;
-  int v2;
-  vox::VoxThread::Self *v4;
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( a1 != nullptr )
-    v2 = G4_VCALL<int>(a1, 24, CurThreadId);
-  else
-    v2 = -1;
-  sub_BA06B0();
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fe9f00)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -8557,22 +8486,7 @@ int ftell(vox::StreamCursorInterface::Self *a1)
 // ----------------------------------------------------------------------------
 int fseek(vox::StreamCursorInterface::Self *a1, int a2, int a3)
 {
-  int v3;
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  if ( a1 != nullptr )
-  {
-    v3 = 0;
-    G4_VCALL<void>(a1, 16, a2, a3);
-  }
-  else
-  {
-    v3 = -1;
-  }
-  sub_BA06B0();
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fe9f80)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

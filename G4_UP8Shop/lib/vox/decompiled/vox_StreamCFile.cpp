@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_StreamCFile.h"
+extern "C" void g4r_103b150(void);
 
 // ----------------------------------------------------------------------------
 // Function: vox::StreamCFile::DestroyCursor  (binary VA: 0x103b150)
@@ -7,14 +8,7 @@
 // ----------------------------------------------------------------------------
 int vox::StreamCFile::DestroyCursor(vox::StreamCFile::Self *self, vox::StreamCursorInterface::Self *a2)
 {
-  int result;
-
-  if ( a2 != nullptr )
-  {
-    (**(void (***)(vox::StreamCursorInterface::Self *))a2)(a2);
-    return VoxFreeInternal(a2);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_103b150)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

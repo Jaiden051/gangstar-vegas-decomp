@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_DecoderMPC8Cursor.h"
+extern "C" void g4r_fdfe10(void);
+extern "C" void g4r_fe0c80(void);
 
 
 
@@ -105,22 +107,7 @@ void vox::DecoderMPC8Cursor::Destroy_eafdfdd0(vox::DecoderMPC8Cursor::Self *self
 // ----------------------------------------------------------------------------
 bool vox::DecoderMPC8Cursor::IsSeekable(vox::DecoderMPC8Cursor::Self *self)
 {
-  int CurThreadId;
-  int v2;
-  bool v3;
-  vox::VoxThread::Self *v5;
-  bool v6;
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  v2 = *((uint32_t *)self + 6);
-  v3 = false;
-  if ( v2 != 0 )
-    v3 = *((uint32_t *)self + 4) != 0
-      && G4_VCALL<uint8_t>(v2, 20, CurThreadId) != 0;
-  v6 = v3;
-  sub_BA06B0();
-  return v6;
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fdfe10)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -618,11 +605,7 @@ LABEL_21:
 // ----------------------------------------------------------------------------
 void vox::DecoderMPC8Cursor::ConvertFixedToShort()
 {
-  vox::VoxThread::Self *v0;
-
-  vox::VoxThread::GetCurThreadId(v0);
-  sub_BA06A0();
-  sub_BA06B0();
+  reinterpret_cast<void (*)()>(&g4r_fe0c80)();
 }
 
 

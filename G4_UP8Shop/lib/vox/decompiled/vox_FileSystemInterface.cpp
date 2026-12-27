@@ -1,5 +1,14 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_FileSystemInterface.h"
+extern "C" void g4r_1009050(void);
+extern "C" void g4r_1009130(void);
+extern "C" void g4r_10091d0(void);
+extern "C" void g4r_1009260(void);
+extern "C" void g4r_1009300(void);
+extern "C" void g4r_10094c0(void);
+extern "C" void g4r_1009a90(void);
+extern "C" void g4r_100b2d0(void);
+extern "C" void g4r_100b3e0(void);
 
 
 
@@ -196,17 +205,7 @@ void vox::FileSystemInterface::Destroy_ea1008af0(vox::FileSystemInterface::Self 
 // ----------------------------------------------------------------------------
 int vox::FileSystemInterface::AddFolderArchive(vox::FileSystemInterface::Self *self, const char *a2, int a3, const char **a4, bool a5, bool a6)
 {
-  int v7;
-  vox::Mutex::Self *v9;
-
-  vox::VoxThread::GetCurThreadId(v9);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::FileSystemInterface::Self *)((char *)self + 12));
-  G4_VCALL<void>(self, 76, a2);
-  v7 = G4_VCALL<int>(self, 84, a2, a3, a4, a5, a6, a2);
-  vox::Mutex::Unlock((vox::FileSystemInterface::Self *)((char *)self + 12));
-  sub_BA06B0();
-  return v7;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1009050)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -215,19 +214,7 @@ int vox::FileSystemInterface::AddFolderArchive(vox::FileSystemInterface::Self *s
 // ----------------------------------------------------------------------------
 int vox::FileSystemInterface::RemoveArchive(vox::FileSystemInterface::Self *self, const char *a2)
 {
-  int v2;
-  vox::Mutex::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::FileSystemInterface::Self *)((char *)self + 12));
-  if ( a2 != nullptr )
-    v2 = G4_VCALL<int>(self, 76, a2);
-  else
-    v2 = -1;
-  vox::Mutex::Unlock((vox::FileSystemInterface::Self *)((char *)self + 12));
-  sub_BA06B0();
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1009130)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -236,16 +223,7 @@ int vox::FileSystemInterface::RemoveArchive(vox::FileSystemInterface::Self *self
 // ----------------------------------------------------------------------------
 int vox::FileSystemInterface::CloseFile_ea10091d0(vox::FileSystemInterface::Self *self, vox::FileInterface::Self *a2)
 {
-  int v2;
-  vox::Mutex::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::FileSystemInterface::Self *)((char *)self + 12));
-  v2 = G4_VCALL<int>(self, 68, a2);
-  vox::Mutex::Unlock((vox::FileSystemInterface::Self *)((char *)self + 12));
-  sub_BA06B0();
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_10091d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -254,16 +232,7 @@ int vox::FileSystemInterface::CloseFile_ea10091d0(vox::FileSystemInterface::Self
 // ----------------------------------------------------------------------------
 int vox::FileSystemInterface::OpenFile(int a1, int a2, int a3)
 {
-  int v3;
-  vox::Mutex::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 12));
-  v3 = G4_VCALL<int>(a1, 60, a2, a3);
-  vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 12));
-  sub_BA06B0();
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1009260)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -272,25 +241,7 @@ int vox::FileSystemInterface::OpenFile(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int vox::FileSystemInterface::GetArchiveVoxpackInfo(vox::FileSystemInterface::Self *self, int a2, vox::FileArchive::VoxpackInfo *a3)
 {
-  int CurThreadId;
-  int v4;
-  vox::Mutex::Self *v6;
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(v6);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::FileSystemInterface::Self *)((char *)self + 12));
-  if ( a2 >= 0 && a2 < G4_VCALL<int>(self, 44, CurThreadId) )
-    v4 = (*(int (**)(uint32_t, vox::FileArchive::VoxpackInfo *))(**(uint32_t **)(*(uint32_t *)(*((uint32_t *)self + 2)
-                                                                                               + 8)
-                                                                                   + 4 * a2)
-                                                                     + 36))(
-           *(uint32_t *)(*(uint32_t *)(*((uint32_t *)self + 2) + 8) + 4 * a2),
-           a3);
-  else
-    v4 = 0;
-  vox::Mutex::Unlock((vox::FileSystemInterface::Self *)((char *)self + 12));
-  sub_BA06B0();
-  return v4;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1009300)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -308,52 +259,7 @@ int vox::FileSystemInterface::GetArchiveVoxpackInfo(vox::FileSystemInterface::Se
 // ----------------------------------------------------------------------------
 int vox::FileSystemInterface::PopDirectory(vox::FileSystemInterface::Self *self)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  int v3;
-  vox::Mutex::Self *v4;
-  int v5;
-  uint32_t **v6;
-  uint32_t *i;
-  vox::Mutex::Self *v9;
-  vox::Mutex::Self *v10;
-
-  vox::VoxThread::GetCurThreadId(v9);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::FileSystemInterface::Self *)((char *)self + 12));
-  v1 = *((uint32_t **)self + 2);
-  if ( v1 != nullptr )
-  {
-    v2 = (uint32_t *)*v1;
-    v3 = -1;
-    if ( v1 != (uint32_t *)*v1 )
-    {
-      do
-        v2 = (uint32_t *)*v2;
-      while ( v1 != v2 );
-      v4 = (vox::Mutex::Self *)v1[1];
-      sub_1901940(v4);
-      v5 = *((uint32_t *)v4 + 2);
-      if ( (void *)(v5 - 12) != (void *)g4_empty_rep_vox
-        && __sync_fetch_and_add((volatile int32_t *)(v5 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        VoxFreeInternal((void *)(v5 - 12));
-      }
-      v10 = v4;
-      v3 = 0;
-      VoxFreeInternal(v10);
-      v6 = *((uint32_t ***)self + 2);
-      for ( i = *v6; v6 != (uint32_t **)(uintptr_t)(i); ++v3 )
-        i = (uint32_t *)*i;
-    }
-  }
-  else
-  {
-    v3 = -1;
-  }
-  vox::Mutex::Unlock((vox::FileSystemInterface::Self *)((char *)self + 12));
-  sub_BA06B0();
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_10094c0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -634,339 +540,7 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 int vox::FileSystemInterface::PushDirectory(vox::FileSystemInterface::Self *self, char *src)
 {
-  size_t v2;
-  size_t n;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  uint8_t *v8;
-  unsigned int v9;
-  int v10;
-  unsigned int v11;
-  unsigned int v12;
-  int v13;
-  char v14;
-  size_t v15;
-  unsigned int v16;
-  unsigned int v17;
-  size_t v18;
-  unsigned int v19;
-  int v20;
-  size_t v21;
-  size_t v22;
-  uint8_t *v23;
-  int v24;
-  uint8_t *v25;
-  int v26;
-  unsigned int v28;
-  unsigned int v29;
-  int v30;
-  size_t v31;
-  int v32;
-  int v33;
-  int v34;
-  char *s;
-  int v36;
-  int v37;
-  int v38;
-  size_t v39;
-  size_t v40;
-  size_t v41;
-  size_t v42;
-  size_t v43;
-  size_t v44;
-  int v45;
-  int v46;
-  void *dest;
-  void *desta;
-  char destb;
-  void *destc;
-  size_t v51;
-  size_t v52;
-  size_t v53;
-  size_t v54;
-  void *v55;
-
-  vox::VoxThread::GetCurThreadId((vox::VoxThread::Self *)s);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::FileSystemInterface::Self *)((char *)self + 12));
-  if ( src == nullptr || *((uint32_t *)self + 2) == 0 )
-  {
-    v26 = -1;
-    goto LABEL_61;
-  }
-  v2 = strlen(src);
-  if ( src == &src[v2] )
-  {
-    v8 = (uint8_t *)(&unk_20E1FB4);
-    goto LABEL_13;
-  }
-  n = v2;
-  if ( v2 > 0x3FFFFFFC )
-    goto LABEL_96;
-  if ( v2 + 29 > 0x1000 && v2 != 0 )
-  {
-    v4 = ((uint16_t)v2 + 29) & 0xFFF;
-    v5 = 1073741820;
-    if ( v2 + 4096 - v4 <= 0x3FFFFFFC )
-      v5 = v2 + 4096 - v4;
-    v6 = VoxAllocInternal(v5 + 13, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-    *(uint32_t *)(v6 + 4) = v5;
-    v7 = v6;
-    *(uint32_t *)(v6 + 8) = 0;
-    v8 = (uint8_t *)(v6 + 12);
-    goto LABEL_10;
-  }
-  v7 = VoxAllocInternal(v2 + 13, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-  *(uint32_t *)(v7 + 4) = n;
-  *(uint32_t *)(v7 + 8) = 0;
-  v8 = (uint8_t *)(v7 + 12);
-  if ( n != 1 )
-  {
-LABEL_10:
-    v39 = v7;
-    memcpy(v8, src, n);
-    v7 = v39;
-    goto LABEL_11;
-  }
-  *(uint8_t *)(v7 + 12) = *src;
-LABEL_11:
-  if ( (void *)v7 != (void *)g4_empty_rep_vox )
-  {
-    *(uint32_t *)(v7 + 8) = 0;
-    *(uint32_t *)v7 = n;
-    v8[n] = 0;
-  }
-LABEL_13:
-  v9 = *((uint32_t *)v8 - 3);
-  if ( v9 == 0 )
-    sub_1900210("basic_string::at");
-  v10 = *((uint32_t *)v8 - 1);
-  if ( v10 >= 0
-    && v8 - 12 != (uint8_t *)(void *)g4_empty_rep_vox )
-  {
-    if ( v10 != 0 )
-    {
-      v11 = *((uint32_t *)v8 - 2);
-      if ( v9 > 0x3FFFFFFC )
-        goto LABEL_96;
-      dest = *((void **)v8 - 3);
-      if ( v9 > v11 )
-      {
-        v33 = 2 * v11;
-        if ( 2 * v11 < v9 )
-          v33 = *((uint32_t *)v8 - 3);
-        dest = (void *)v33;
-      }
-      if ( (unsigned int)(uintptr_t)(dest) + 29 <= 0x1000 || v11 >= (unsigned int)(uintptr_t)(dest) )
-      {
-        v51 = (size_t)dest + 13;
-      }
-      else
-      {
-        v12 = (unsigned int)(uintptr_t)(dest) - (((uint16_t)(uintptr_t)(dest) + 29) & 0xFFF) + 4096;
-        if ( v12 > 0x3FFFFFFC )
-          v12 = 1073741820;
-        dest = (void *)v12;
-        v51 = v12 + 13;
-      }
-      v40 = *((uint32_t *)v8 - 3);
-      v13 = VoxAllocInternal(v51, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-      *(uint32_t *)(v13 + 4) = (uint32_t)(uintptr_t)(dest);
-      *(uint32_t *)(v13 + 8) = 0;
-      v9 = v40;
-      desta = (void *)(v13 + 12);
-      if ( v40 == 1 )
-      {
-        *(uint8_t *)(v13 + 12) = *v8;
-      }
-      else
-      {
-        v37 = v13;
-        memcpy(desta, v8, v40);
-        v13 = v37;
-        v9 = v40;
-      }
-      if ( __sync_fetch_and_add((volatile int32_t *)v8 - 1, 0xFFFFFFFF) <= 0 )
-      {
-        v43 = v9;
-        v38 = v13;
-        VoxFreeInternal(v8 - 12);
-        v13 = v38;
-        v9 = v43;
-      }
-      v8 = (uint8_t *)(desta);
-      if ( (void *)v13 != (void *)g4_empty_rep_vox )
-      {
-        *(uint32_t *)(v13 + 8) = 0;
-        *(uint32_t *)v13 = v9;
-        *(uint8_t *)(v13 + v9 + 12) = 0;
-      }
-    }
-    *((uint32_t *)v8 - 1) = -1;
-    v10 = -1;
-  }
-  v14 = v8[v9 - 1];
-  if ( v14 != 92 && v14 != 47 )
-  {
-    destb = vox::FileSystemInterface::s_pathSeparator;
-    if ( v14 != vox::FileSystemInterface::s_pathSeparator )
-    {
-      v15 = *((uint32_t *)v8 - 3);
-      if ( v15 == 1073741820 )
-        sub_1900180("basic_string::append");
-      v52 = v15 + 1;
-      v16 = *((uint32_t *)v8 - 2);
-      if ( v15 + 1 > v16 || v10 > 0 )
-      {
-        v17 = v15 + 1;
-        if ( v52 < v15 )
-          v17 = *((uint32_t *)v8 - 3);
-        if ( v17 > 0x3FFFFFFC )
-          goto LABEL_96;
-        v18 = v17 + 13;
-        if ( v16 < v17 )
-        {
-          if ( v17 < 2 * v16 )
-            v17 = 2 * v16;
-          if ( v17 + 29 > 0x1000 && v16 < v17 )
-          {
-            v19 = v17 + 4096 - (((uint16_t)v17 + 29) & 0xFFF);
-            v17 = 1073741820;
-            if ( v19 <= 0x3FFFFFFC )
-              v17 = v19;
-          }
-          v18 = v17 + 13;
-        }
-        v20 = VoxAllocInternal(v18, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-        *(uint32_t *)(v20 + 4) = v17;
-        *(uint32_t *)(v20 + 8) = 0;
-        v21 = *((uint32_t *)v8 - 3);
-        v22 = v20;
-        v45 = 0;
-        v55 = (void *)(v20 + 12);
-        if ( v21 != 0 )
-        {
-          if ( v21 == 1 )
-          {
-            *(uint8_t *)(v20 + 12) = *v8;
-            v45 = *((uint32_t *)v8 - 3);
-          }
-          else
-          {
-            v42 = v20;
-            memcpy(v55, v8, v21);
-            v45 = *((uint32_t *)v8 - 3);
-            v22 = v42;
-          }
-        }
-        if ( (void *)v22 != (void *)g4_empty_rep_vox )
-        {
-          *(uint32_t *)(v22 + 8) = 0;
-          *(uint32_t *)v22 = v45;
-          *(uint8_t *)(v22 + v45 + 12) = 0;
-        }
-        if ( v8 - 12 != (uint8_t *)(void *)g4_empty_rep_vox
-          && __sync_fetch_and_add((volatile int32_t *)v8 - 1, 0xFFFFFFFF) <= 0 )
-        {
-          v44 = v22;
-          VoxFreeInternal(v8 - 12);
-          v22 = v44;
-        }
-        v15 = *(uint32_t *)v22;
-        v8 = (uint8_t *)(v55);
-      }
-      v8[v15] = destb;
-      if ( v8 - 12 != (uint8_t *)(void *)g4_empty_rep_vox )
-      {
-        *((uint32_t *)v8 - 1) = 0;
-        *((uint32_t *)v8 - 3) = v52;
-        v8[v52] = 0;
-      }
-    }
-  }
-  v23 = v8 - 12;
-  v46 = *((uint32_t *)self + 2);
-  v24 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-  if ( v24 == -8 )
-    goto LABEL_59;
-  if ( *((int *)v8 - 1) < 0 )
-  {
-    v28 = *((uint32_t *)v8 - 3);
-    v53 = *((uint32_t *)v8 - 2);
-    if ( v28 <= 0x3FFFFFFC )
-    {
-      if ( v28 > v53 && v28 < 2 * v53 )
-        v28 = 2 * v53;
-      if ( v28 + 29 > 0x1000 && v53 < v28 )
-      {
-        v29 = v28 + 4096 - (((uint16_t)v28 + 29) & 0xFFF);
-        v28 = 1073741820;
-        if ( v29 <= 0x3FFFFFFC )
-          v28 = v29;
-      }
-      v41 = v24;
-      v30 = VoxAllocInternal(v28 + 13, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-      *(uint32_t *)(v30 + 4) = v28;
-      *(uint32_t *)(v30 + 8) = 0;
-      v31 = *((uint32_t *)v8 - 3);
-      v32 = v30;
-      v54 = 0;
-      destc = (void *)(v30 + 12);
-      v24 = v41;
-      if ( v31 != 0 )
-      {
-        if ( v31 == 1 )
-        {
-          *(uint8_t *)(v30 + 12) = *v8;
-          v54 = *((uint32_t *)v8 - 3);
-        }
-        else
-        {
-          v36 = v30;
-          memcpy(destc, v8, v31);
-          v32 = v36;
-          v54 = *((uint32_t *)v8 - 3);
-          v24 = v41;
-        }
-      }
-      if ( (void *)v32 != (void *)g4_empty_rep_vox )
-      {
-        *(uint32_t *)(v32 + 8) = 0;
-        *(uint32_t *)v32 = v54;
-        *(uint8_t *)(v32 + v54 + 12) = 0;
-      }
-      v25 = (uint8_t *)(destc);
-      v23 = v8 - 12;
-      goto LABEL_58;
-    }
-LABEL_96:
-    sub_1900180("basic_string::_S_create");
-  }
-  v23 = v8 - 12;
-  if ( v8 - 12 != (uint8_t *)(void *)g4_empty_rep_vox )
-    __sync_add_and_fetch((volatile int32_t *)v8 - 1, 1u);
-  v25 = v8;
-LABEL_58:
-  *(uint32_t *)(v24 + 8) = (uint32_t)(uintptr_t)(v25);
-LABEL_59:
-  sub_1901920(v24, v46);
-  if ( v23 == (uint8_t *)(void *)g4_empty_rep_vox )
-  {
-    v26 = 0;
-  }
-  else
-  {
-    v34 = __sync_fetch_and_add((volatile int32_t *)v8 - 1, 0xFFFFFFFF);
-    v26 = 0;
-    if ( v34 <= 0 )
-      VoxFreeInternal(v23);
-  }
-LABEL_61:
-  vox::Mutex::Unlock((vox::FileSystemInterface::Self *)((char *)self + 12));
-  sub_BA06B0();
-  return v26;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1009a90)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)src);
 }
 
 // ----------------------------------------------------------------------------
@@ -1842,45 +1416,7 @@ int vox::FileSystemInterface::DestroyInstance()
 // ----------------------------------------------------------------------------
 int vox::FileSystemInterface::GetDirectory(vox::FileSystemInterface::Self *self, char *a2, char *a3)
 {
-  char *v3;
-  char *v4;
-  int v5;
-  int v6;
-  char *s;
-  int v9;
-
-  vox::VoxThread::GetCurThreadId((vox::VoxThread::Self *)s);
-  sub_BA06A0();
-  if ( a3 != nullptr && self != nullptr )
-  {
-    v3 = strrchr(a3, 47);
-    if ( v3 != nullptr
-      || (v3 = strrchr(a3, 92)) != nullptr
-      || (v3 = strrchr(a3, vox::FileSystemInterface::s_pathSeparator)) != nullptr )
-    {
-      v4 = v3;
-      v5 = -1;
-      v6 = v4 - a3;
-      if ( v6 + 1 < (int)(uintptr_t)(a2) )
-      {
-        memcpy(self, a3, v6 + 1);
-        *((uint8_t *)self + v6 + 1) = 0;
-        v5 = 0;
-      }
-    }
-    else
-    {
-      *(uint8_t *)self = 0;
-      v5 = -1;
-    }
-  }
-  else
-  {
-    v5 = -1;
-  }
-  v9 = v5;
-  sub_BA06B0();
-  return v9;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_100b2d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1889,12 +1425,7 @@ int vox::FileSystemInterface::GetDirectory(vox::FileSystemInterface::Self *self,
 // ----------------------------------------------------------------------------
 void vox::FileSystemInterface::SetPathSeparator(vox::FileSystemInterface::Self *self)
 {
-  vox::VoxThread::Self *v1;
-
-  vox::VoxThread::GetCurThreadId(v1);
-  sub_BA06A0();
-  vox::FileSystemInterface::s_pathSeparator = (uint8_t)(uintptr_t)(self);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_100b3e0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

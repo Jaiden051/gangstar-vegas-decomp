@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_FileLimited.h"
+extern "C" void g4r_1008b30(void);
+extern "C" void g4r_1008ca0(void);
 
 // ----------------------------------------------------------------------------
 // Function: vox::FileLimited::Tell  (binary VA: 0x1008720)
@@ -16,85 +18,7 @@ int vox::FileLimited::Tell(vox::FileLimited::Self *self)
 // ----------------------------------------------------------------------------
 int vox::FileLimited::Seek(uint32_t *a1, int a2, int a3)
 {
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v9;
-  int v10;
-  vox::VoxThread::Self *v11;
-  int v12;
-  int v13;
-  int v14;
-
-  vox::VoxThread::GetCurThreadId(v11);
-  sub_BA06A0();
-  v3 = a1[1];
-  v4 = 0;
-  if ( v3 == 0 )
-    goto LABEL_10;
-  if ( a3 != 1 )
-  {
-    if ( a3 == 2 )
-    {
-      v9 = a1[3];
-      if ( -a2 <= v9 )
-      {
-        if ( a2 > 0 )
-        {
-          a1[4] = v9;
-          v4 = -1;
-          goto LABEL_10;
-        }
-        v10 = v9 + a1[2];
-        v6 = a2 + v9;
-        v7 = a2 + v10;
-        goto LABEL_8;
-      }
-      goto LABEL_20;
-    }
-    if ( a3 != 0 )
-    {
-      v4 = -1;
-      goto LABEL_10;
-    }
-    v5 = a1[3];
-    if ( v5 >= a2 )
-    {
-      if ( a2 >= 0 )
-      {
-        v6 = a2;
-        v7 = a2 + a1[2];
-        goto LABEL_8;
-      }
-LABEL_20:
-      a1[4] = -1;
-      v4 = -1;
-      goto LABEL_10;
-    }
-LABEL_19:
-    a1[4] = v5;
-    v4 = -1;
-    goto LABEL_10;
-  }
-  v12 = a1[4];
-  v6 = a2 + v12;
-  v5 = a1[3];
-  if ( a2 + v12 > v5 )
-    goto LABEL_19;
-  if ( v6 < 0 )
-    goto LABEL_20;
-  v7 = a2 + a1[2] + v12;
-LABEL_8:
-  v13 = v6;
-  v4 = G4_MEM_CALL((uintptr_t)((*(uintptr_t *)unk_20E2068)), *(uint32_t *)(v3 + 4), v7, 0);
-  if ( v4 == 0 )
-    a1[4] = v13;
-LABEL_10:
-  v14 = v4;
-  sub_BA06B0();
-  return v14;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1008b30)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -103,38 +27,7 @@ LABEL_10:
 // ----------------------------------------------------------------------------
 int vox::FileLimited::Read(vox::FileLimited::Self *self, void *a2, int a3, int a4)
 {
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  vox::VoxThread::Self *v9;
-  int v10;
-
-  vox::VoxThread::GetCurThreadId(v9);
-  sub_BA06A0();
-  v4 = *((uint32_t *)self + 1);
-  v10 = 0;
-  if ( v4 != 0 )
-  {
-    v5 = *((uint32_t *)self + 4);
-    v6 = *((uint32_t *)self + 3);
-    if ( v5 + a3 * a4 <= v6 )
-    {
-      v10 = G4_MEM_CALL((uintptr_t)(vox::FileSystemInterface::m_IOFunc), a2, a3, a4, *(uint32_t *)(v4 + 4));
-      *((uint32_t *)self + 4) += v10 * a3;
-    }
-    else
-    {
-      v7 = (v6 - v5) / a3;
-      if ( v7 > 0 )
-      {
-        v10 = G4_MEM_CALL((uintptr_t)(vox::FileSystemInterface::m_IOFunc), a2, a3, v7, *(uint32_t *)(v4 + 4));
-        *((uint32_t *)self + 4) += v10 * a3;
-      }
-    }
-  }
-  sub_BA06B0();
-  return v10;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1008ca0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

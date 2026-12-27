@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_internal_3.h"
+extern "C" void g4r_1b10b10(void);
+extern "C" void g4r_1b10c00(void);
 
 
 
@@ -2404,59 +2406,7 @@ void sub_1B107F0(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_1B10B10(uint32_t *a1, uint32_t *a2)
 {
-  int *v2;
-  int v3;
-  int v4;
-  int v5;
-  int64_t v7; // rax
-  int v8;
-  bool v9;
-  int *v10;
-  int v11;
-  int v12;
-  int *v13;
-  typedef struct timespec _g4_t_tp;
-  typedef int _g4_t_v15[12];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_tp)) > _g4_s0 ? (4u + sizeof(_g4_t_tp)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v15)) > _g4_s1 ? (12u + sizeof(_g4_t_v15)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_tp &tp = *reinterpret_cast<_g4_t_tp *>(_g4_sf + 4u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-
-  if ( clock_gettime(0, &tp) != 0 )
-  {
-    if ( a2 == nullptr )
-    {
-      v10 = sub_18F81E0();
-      v13 = (int *)__errno(v12, v11);
-      sub_1B10610(v15, *v13, (int)(uintptr_t)(v10), "chrono::system_clock");
-      sub_1B107F0((int)(uintptr_t)(v15));
-    }
-    v2 = sub_18F81E0();
-    v5 = *(uint32_t *)__errno(v4, v3);
-    *a1 = 0;
-    *a2 = v5;
-    a2[1] = (uint32_t)(uintptr_t)(v2);
-    a1[1] = 0;
-    return a1;
-  }
-  else
-  {
-    if ( a2 != nullptr )
-    {
-      *a2 = 0;
-      a2[1] = (uint32_t)(uintptr_t)(sub_18F81E0());
-    }
-    v7 = 1000000000LL * tp.tv_sec;
-    v8 = tp.tv_nsec >> 31;
-    v9 = __CFADD__(tp.tv_nsec, (uint32_t)v7);
-    *a1 = tp.tv_nsec + v7;
-    a1[1] = v8 + v9 + HIDWORD(v7);
-    return a1;
-  }
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1b10b10)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2465,59 +2415,7 @@ uint32_t * sub_1B10B10(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_1B10C00(uint32_t *a1, uint32_t *a2)
 {
-  int *v2;
-  int v3;
-  int v4;
-  int v5;
-  int64_t v7; // rax
-  int v8;
-  bool v9;
-  int *v10;
-  int v11;
-  int v12;
-  int *v13;
-  typedef struct timespec _g4_t_tp;
-  typedef int _g4_t_v15[12];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_tp)) > _g4_s0 ? (4u + sizeof(_g4_t_tp)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v15)) > _g4_s1 ? (12u + sizeof(_g4_t_v15)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_tp &tp = *reinterpret_cast<_g4_t_tp *>(_g4_sf + 4u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-
-  if ( clock_gettime(1, &tp) != 0 )
-  {
-    if ( a2 == nullptr )
-    {
-      v10 = sub_18F81E0();
-      v13 = (int *)__errno(v12, v11);
-      sub_1B10610(v15, *v13, (int)(uintptr_t)(v10), "chrono::steady_clock");
-      sub_1B107F0((int)(uintptr_t)(v15));
-    }
-    v2 = sub_18F81E0();
-    v5 = *(uint32_t *)__errno(v4, v3);
-    *a1 = 0;
-    *a2 = v5;
-    a2[1] = (uint32_t)(uintptr_t)(v2);
-    a1[1] = 0;
-    return a1;
-  }
-  else
-  {
-    if ( a2 != nullptr )
-    {
-      *a2 = 0;
-      a2[1] = (uint32_t)(uintptr_t)(sub_18F81E0());
-    }
-    v7 = 1000000000LL * tp.tv_sec;
-    v8 = tp.tv_nsec >> 31;
-    v9 = __CFADD__(tp.tv_nsec, (uint32_t)v7);
-    *a1 = tp.tv_nsec + v7;
-    a1[1] = v8 + v9 + HIDWORD(v7);
-    return a1;
-  }
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1b10c00)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

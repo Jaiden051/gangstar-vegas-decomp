@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glotv3_Porting.h"
+extern "C" void g4r_131cc80(void);
+extern "C" void g4r_131cd20(void);
 
 
 
@@ -165,25 +167,7 @@ glotv3::Porting::Self * glotv3::Porting::GetDeviceAnonymousId(glotv3::Porting::S
 // ----------------------------------------------------------------------------
 glotv3::Porting::Self * glotv3::Porting::GetFederationAccessToken(glotv3::Porting::Self *self)
 {
-  int Instance;
-  int v2;
-  int v3;
-  int v4;
-  gaia::Gaia::Self *v6;
-  gaia::Gaia::Self *v7;
-  gaia::Gaia::Self *v8;
-
-  g4_std::string::construct_copy(self, &glotv3::system::ETS_NOT_AVAILABLE_STRING);
-  Instance = gaia::Gaia::GetInstance(v6);
-  ++*(uint32_t *)(Instance + 236);
-  v2 = gaia::Gaia::GetInstance(v7);
-  if ( gaia::Gaia_Janus::GetJanusToken(*(glwebtools::Mutex::Self **)(v2 + 560), 19, (int)(uintptr_t)(self)) != 0 )
-    g4_std::string::assign_str(self, &glotv3::system::ETS_NOT_AVAILABLE_STRING);
-  v3 = gaia::Gaia::GetInstance(v8);
-  v4 = *(uint32_t *)(v3 + 236);
-  if ( v4 > 0 )
-    *(uint32_t *)(v3 + 236) = v4 - 1;
-  return self;
+  return (glotv3::Porting::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_131cc80)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -192,25 +176,7 @@ glotv3::Porting::Self * glotv3::Porting::GetFederationAccessToken(glotv3::Portin
 // ----------------------------------------------------------------------------
 glotv3::Porting::Self * glotv3::Porting::GetGameloftDeviceIdentifier(glotv3::Porting::Self *self)
 {
-  int Instance;
-  int v2;
-  int v3;
-  int v4;
-  gaia::Gaia::Self *v6;
-  gaia::Gaia::Self *v7;
-  gaia::Gaia::Self *v8;
-
-  g4_std::string::construct_copy(self, &glotv3::configuration::DEFAULT_GDID);
-  Instance = gaia::Gaia::GetInstance(v6);
-  ++*(uint32_t *)(Instance + 236);
-  v2 = gaia::Gaia::GetInstance(v7);
-  if ( gaia::Gaia::GetGameloftDeviceId(v2, self) != 0 )
-    g4_std::string::assign_str(self, &glotv3::configuration::DEFAULT_GDID);
-  v3 = gaia::Gaia::GetInstance(v8);
-  v4 = *(uint32_t *)(v3 + 236);
-  if ( v4 > 0 )
-    *(uint32_t *)(v3 + 236) = v4 - 1;
-  return self;
+  return (glotv3::Porting::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_131cd20)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

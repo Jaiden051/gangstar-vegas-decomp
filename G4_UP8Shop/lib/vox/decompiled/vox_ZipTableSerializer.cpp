@@ -1,5 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_ZipTableSerializer.h"
+extern "C" void g4r_100bf80(void);
+extern "C" void g4r_100c100(void);
+extern "C" void g4r_100c1c0(void);
+extern "C" void g4r_100c260(void);
+extern "C" void g4r_100c310(void);
+extern "C" void g4r_100c3c0(void);
+extern "C" void g4r_100c470(void);
+extern "C" void g4r_100c4e0(void);
 
 // ----------------------------------------------------------------------------
 // Function: vox::ZipTableSerializer::Destroy  (binary VA: 0x100bf80)
@@ -7,11 +15,7 @@
 // ----------------------------------------------------------------------------
 void vox::ZipTableSerializer::Destroy()
 {
-  vox::VoxThread::Self *v0;
-
-  vox::VoxThread::GetCurThreadId(v0);
-  sub_BA06A0();
-  sub_BA06B0();
+  reinterpret_cast<void (*)()>(&g4r_100bf80)();
 }
 
 // ----------------------------------------------------------------------------
@@ -75,20 +79,7 @@ int vox::ZipTableSerializer::ParseExtensionHeader(vox::ZipTableSerializer::Self 
 // ----------------------------------------------------------------------------
 void vox::ZipTableSerializer::Construct(vox::ZipTableSerializer::Self *self, vox::FileInterface::Self *a2)
 {
-  vox::VoxThread::Self *v2;
-
-  *(uint32_t *)self = 0;
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 3) = -1;
-  *((uint32_t *)self + 4) = 0;
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  vox::FileSystemInterface::GetInstance();
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(a2);
-  if ( (uint8_t)vox::ZipTableSerializer::ParseExtensionHeader(self) != 0 )
-    (*(void (**)(uint32_t, int, int))(**(uint32_t **)self + 12))(*(uint32_t *)self, -8 - *((uint32_t *)self + 1), 2);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_100c100)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -97,23 +88,7 @@ void vox::ZipTableSerializer::Construct(vox::ZipTableSerializer::Self *self, vox
 // ----------------------------------------------------------------------------
 unsigned int vox::ZipTableSerializer::Read(vox::ZipTableSerializer::Self *self, void *a2, unsigned int a3)
 {
-  unsigned int v3;
-  vox::VoxThread::Self *v5;
-
-  v3 = a3;
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  if ( *((uint32_t *)self + 3) != 0
-    || a3 != (*(int (**)(uint32_t, void *, int, unsigned int))(**(uint32_t **)self + 8))(*(uint32_t *)self, a2, 1, a3) )
-  {
-    v3 = 0;
-  }
-  else
-  {
-    *((uint32_t *)self + 2) += a3;
-  }
-  sub_BA06B0();
-  return v3;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_100c1c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -122,27 +97,7 @@ unsigned int vox::ZipTableSerializer::Read(vox::ZipTableSerializer::Self *self, 
 // ----------------------------------------------------------------------------
 int vox::ZipTableSerializer::ReadByte(vox::ZipTableSerializer::Self *self, uint8_t *a2)
 {
-  int v2;
-  int v4;
-  vox::VoxThread::Self *v5;
-  int v6;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  v2 = 0;
-  if ( *((uint32_t *)self + 3) == 0 )
-  {
-    v4 = (*(int (**)(uint32_t, uint8_t *, int, int))(**(uint32_t **)self + 8))(*(uint32_t *)self, a2, 1, 1);
-    v2 = 0;
-    if ( v4 == 1 )
-    {
-      ++*((uint32_t *)self + 2);
-      v2 = 1;
-    }
-  }
-  v6 = v2;
-  sub_BA06B0();
-  return v6;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_100c260)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -151,27 +106,7 @@ int vox::ZipTableSerializer::ReadByte(vox::ZipTableSerializer::Self *self, uint8
 // ----------------------------------------------------------------------------
 int vox::ZipTableSerializer::ReadInt(vox::ZipTableSerializer::Self *self, int *a2)
 {
-  int v2;
-  int v4;
-  vox::VoxThread::Self *v5;
-  int v6;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  v2 = 0;
-  if ( *((uint32_t *)self + 3) == 0 )
-  {
-    v4 = (*(int (**)(uint32_t, int *, int, int))(**(uint32_t **)self + 8))(*(uint32_t *)self, a2, 4, 1);
-    v2 = 0;
-    if ( v4 == 1 )
-    {
-      *((uint32_t *)self + 2) += 4;
-      v2 = 1;
-    }
-  }
-  v6 = v2;
-  sub_BA06B0();
-  return v6;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_100c310)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -180,27 +115,7 @@ int vox::ZipTableSerializer::ReadInt(vox::ZipTableSerializer::Self *self, int *a
 // ----------------------------------------------------------------------------
 int vox::ZipTableSerializer::ReadShort(vox::ZipTableSerializer::Self *self, int16_t *a2)
 {
-  int v2;
-  int v4;
-  vox::VoxThread::Self *v5;
-  int v6;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  v2 = 0;
-  if ( *((uint32_t *)self + 3) == 0 )
-  {
-    v4 = (*(int (**)(uint32_t, int16_t *, int, int))(**(uint32_t **)self + 8))(*(uint32_t *)self, a2, 2, 1);
-    v2 = 0;
-    if ( v4 == 1 )
-    {
-      *((uint32_t *)self + 2) += 2;
-      v2 = 1;
-    }
-  }
-  v6 = v2;
-  sub_BA06B0();
-  return v6;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_100c3c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -209,14 +124,7 @@ int vox::ZipTableSerializer::ReadShort(vox::ZipTableSerializer::Self *self, int1
 // ----------------------------------------------------------------------------
 int vox::ZipTableSerializer::GetStatus(vox::ZipTableSerializer::Self *self)
 {
-  int v1;
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  v1 = *((uint32_t *)self + 3);
-  sub_BA06B0();
-  return v1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_100c470)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -225,17 +133,7 @@ int vox::ZipTableSerializer::GetStatus(vox::ZipTableSerializer::Self *self)
 // ----------------------------------------------------------------------------
 int vox::ZipTableSerializer::GetFilePath(vox::ZipTableSerializer::Self *self)
 {
-  int CurThreadId;
-  int v2;
-  vox::VoxThread::Self *v4;
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  v2 = 0;
-  if ( *(uint32_t *)self != 0 )
-    v2 = (*(int (**)(uint32_t, int))(**(uint32_t **)self + 24))(*(uint32_t *)self, CurThreadId);
-  sub_BA06B0();
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_100c4e0)((uint32_t)(uintptr_t)self);
 }
 
 

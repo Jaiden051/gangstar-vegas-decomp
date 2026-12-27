@@ -5,6 +5,7 @@
 
 // ============================================================================
 #include "Core/Utils/DecompTypes.h"
+extern "C" void g4r_fcd8d0(void);
 
 // ----------------------------------------------------------------------------
 // Function: vox::vs::VSBufferPool::Construct  (binary VA: 0xfcd840)
@@ -36,24 +37,7 @@ vox::vs::VSBufferPool::Self * vox::vs::VSBufferPool::Construct(vox::vs::VSBuffer
 // ----------------------------------------------------------------------------
 int vox::vs::VSBufferPool::CreateInstance()
 {
-  int CurThreadId;
-  vox::VoxThread::Self *v2;
-  vox::vs::VSBufferPool::Self *v3;
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0("VSBufferPool::CreateInstance", CurThreadId);
-  if ( vox::vs::VSBufferPool::s_pInstance == 0 )
-  {
-    v3 = (vox::vs::VSBufferPool::Self *)VoxAllocInternal(
-                                    8u,
-                                    0,
-                                    (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/Plugins/VehicleSounds/vehicle_sounds_common.cpp"),
-                                    (int)(uintptr_t)("CreateInstance"),
-                                    92);
-    vox::vs::VSBufferPool::Construct(v3);
-    vox::vs::VSBufferPool::s_pInstance = (uintptr_t)(uintptr_t)(v3);
-  }
-  { sub_BA06B0("VSBufferPool::CreateInstance", CurThreadId); return 0; }
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_fcd8d0)();
 }
 
 

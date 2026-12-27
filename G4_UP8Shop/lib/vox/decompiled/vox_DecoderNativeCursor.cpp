@@ -1,5 +1,14 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_DecoderNativeCursor.h"
+extern "C" void g4r_fea290(void);
+extern "C" void g4r_fea310(void);
+extern "C" void g4r_fea3d0(void);
+extern "C" void g4r_fec070(void);
+extern "C" void g4r_fec120(void);
+extern "C" void g4r_fec1b0(void);
+extern "C" void g4r_fec440(void);
+extern "C" void g4r_fed120(void);
+extern "C" void g4r_fed6c0(void);
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderNativeCursor::HasData  (binary VA: 0xfea290)
@@ -7,19 +16,7 @@
 // ----------------------------------------------------------------------------
 int vox::DecoderNativeCursor::HasData(vox::DecoderNativeCursor::Self *self)
 {
-  int CurThreadId;
-  int v2;
-  int v3;
-  vox::VoxThread::Self *v5;
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  v2 = 0;
-  v3 = *((uint32_t *)self + 19);
-  if ( v3 != 0 )
-    v2 = (*(int (**)(uint32_t, int))(*(uint32_t *)v3 + 8))(*((uint32_t *)self + 19), CurThreadId);
-  sub_BA06B0();
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fea290)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -28,42 +25,7 @@ int vox::DecoderNativeCursor::HasData(vox::DecoderNativeCursor::Self *self)
 // ----------------------------------------------------------------------------
 void vox::DecoderNativeCursor::Reset(vox::DecoderNativeCursor::Self *self)
 {
-  int v1;
-  char *v2;
-  char *v3;
-  char *v4;
-  vox::Mutex::Self *v5;
-  int CurThreadId;
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  v1 = *((uint32_t *)self + 19);
-  if ( v1 != 0 )
-  {
-    (*(void (**)(uint32_t, int))(*(uint32_t *)v1 + 16))(*((uint32_t *)self + 19), CurThreadId);
-    *((uint32_t *)self + 20) = 0;
-    *((uint32_t *)self + 24) = 0;
-    *((uint32_t *)self + 25) = 0;
-    *((uint32_t *)self + 27) = 0;
-    v2 = (char *)self + 68;
-    vox::Mutex::Lock((vox::DecoderNativeCursor::Self *)((char *)self + 112));
-    v3 = *((char **)self + 17);
-    if ( v3 != (char *)self + 68 )
-    {
-      while ( 1 )
-      {
-        v4 = *(char **)v3;
-        VoxFreeInternal(v3);
-        if ( v4 == v2 )
-          break;
-        v3 = v4;
-      }
-    }
-    *((uint32_t *)self + 17) = (uint32_t)(uintptr_t)(v2);
-    *((uint32_t *)self + 18) = (uint32_t)(uintptr_t)(v2);
-    vox::Mutex::Unlock((vox::DecoderNativeCursor::Self *)((char *)self + 112));
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_fea310)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -72,59 +34,7 @@ void vox::DecoderNativeCursor::Reset(vox::DecoderNativeCursor::Self *self)
 // ----------------------------------------------------------------------------
 void vox::DecoderNativeCursor::Destroy(vox::DecoderNativeCursor::Self *self)
 {
-  int CurThreadId;
-  void (***v2)(uint32_t, int);
-  void (***v3)(uint32_t);
-  void (***v4)(uint32_t);
-  vox::DecoderNativeCursor::Self **v5;
-  vox::DecoderNativeCursor::Self *v6;
-  vox::Mutex::Self *v7;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D068);
-  CurThreadId = vox::VoxThread::GetCurThreadId(v7);
-  sub_BA06A0();
-  v2 = *((void (****)(uint32_t, int))self + 19);
-  if ( v2 != nullptr )
-  {
-    (**v2)(*((uint32_t *)self + 19), CurThreadId);
-    VoxFreeInternal(*((void **)self + 19));
-    *((uint32_t *)self + 19) = 0;
-  }
-  v3 = *((void (****)(uint32_t))self + 22);
-  if ( v3 != nullptr )
-  {
-    (**v3)(*((uint32_t *)self + 22));
-    VoxFreeInternal(*((void **)self + 22));
-    *((uint32_t *)self + 22) = 0;
-  }
-  v4 = *((void (****)(uint32_t))self + 23);
-  if ( v4 != nullptr )
-  {
-    (**v4)(*((uint32_t *)self + 23));
-    VoxFreeInternal(*((void **)self + 23));
-    *((uint32_t *)self + 23) = 0;
-  }
-  if ( *((uint32_t *)self + 15) != 0 )
-  {
-    vox::NativePlaylistsManager::Destroy(*((vox::NativePlaylistsManager::Self **)self + 15));
-    VoxFreeInternal(*((void **)self + 15));
-    *((uint32_t *)self + 15) = 0;
-  }
-  sub_BA06B0();
-  vox::Mutex::Destroy((vox::DecoderNativeCursor::Self *)((char *)self + 112));
-  v5 = *((vox::DecoderNativeCursor::Self ***)self + 17);
-  if ( v5 != (vox::DecoderNativeCursor::Self **)((char *)self + 68) )
-  {
-    while ( 1 )
-    {
-      v6 = *v5;
-      VoxFreeInternal(v5);
-      if ( v6 == (vox::DecoderNativeCursor::Self *)((char *)self + 68) )
-        break;
-      v5 = (vox::DecoderNativeCursor::Self **)v6;
-    }
-  }
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CD28);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_fea3d0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -176,16 +86,7 @@ int vox::DecoderNativeCursor::GetStateIndex(vox::DecoderNativeCursor::Self *self
 // ----------------------------------------------------------------------------
 int vox::DecoderNativeCursor::IsInError(vox::VoxNativeSubDecoder::Self **self)
 {
-  int v1;
-  vox::VoxNativeSubDecoder::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  v1 = 0;
-  if ( *(self + 19) != nullptr )
-    v1 = vox::VoxNativeSubDecoder::IsInError(*(self + 19));
-  sub_BA06B0();
-  return v1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fec070)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -203,25 +104,7 @@ int vox::DecoderNativeCursor::SetLoop(vox::VoxNativeSubDecoder::Self **self)
 // ----------------------------------------------------------------------------
 int vox::DecoderNativeCursor::Seek(vox::VoxNativeSubDecoder::Self **self, unsigned int a2)
 {
-  char v2;
-  int v3;
-  int v4;
-  vox::VoxThread::Self *v6;
-  int v7;
-
-  vox::VoxThread::GetCurThreadId(v6);
-  sub_BA06A0();
-  v2 = vox::DecoderNativeCursor::IsInError(self);
-  v3 = -1;
-  if ( v2 == 0 )
-  {
-    v4 = (int)(uintptr_t)(*(self + 19));
-    if ( v4 != 0 )
-      v3 = G4_VCALL<int>(v4, 12, a2);
-  }
-  v7 = v3;
-  sub_BA06B0();
-  return v7;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fec120)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -230,112 +113,7 @@ int vox::DecoderNativeCursor::Seek(vox::VoxNativeSubDecoder::Self **self, unsign
 // ----------------------------------------------------------------------------
 void vox::DecoderNativeCursor::Rewind(vox::DecoderNativeCursor::Self *self, int a2)
 {
-  int v2;
-  int16_t v3;
-  int v4;
-  int v5;
-  int16_t v6;
-  vox::VoxThread::Self *v7;
-  int v8;
-
-  vox::VoxThread::GetCurThreadId(v7);
-  sub_BA06A0();
-  if ( (uint8_t)vox::DecoderNativeCursor::IsInError((vox::VoxNativeSubDecoder::Self **)self) == 0
-    && *((uint32_t *)self + 19) != 0 )
-  {
-    v2 = *((uint32_t *)self + 25);
-    if ( v2 < a2 )
-    {
-      if ( a2 > (int32_t)(*((uint32_t *)self + 24)) )
-        goto LABEL_13;
-      v6 = *(uint16_t *)(*((uint32_t *)self + 8) + 32);
-      if ( v6 == 17 )
-      {
-        vox::VoxNativeSubDecoderIMAADPCM::SetState(
-          *((vox::VoxNativeSubDecoderIMAADPCM::Self **)self + 19),
-          *((vox::NativeSubDecoderIMAADPCMState::Self **)self + 22));
-        v2 = *((uint32_t *)self + 24);
-      }
-      else if ( v6 == 1 )
-      {
-        vox::VoxNativeSubDecoderPCM::SetState(
-          *((vox::VoxNativeSubDecoderPCM::Self **)self + 19),
-          *((vox::NativeSubDecoderPCMState::Self **)self + 22));
-        v2 = *((uint32_t *)self + 24);
-      }
-      else if ( v6 == 2 )
-      {
-        vox::VoxNativeSubDecoderMSADPCM::SetState(
-          *((vox::VoxNativeSubDecoderMSADPCM::Self **)self + 19),
-          *((vox::NativeSubDecoderMSADPCMState::Self **)self + 22));
-        v2 = *((uint32_t *)self + 24);
-      }
-      else
-      {
-        if ( v6 == 2048 )
-          vox::VoxNativeSubDecoderMPC::SetState(
-            *((vox::VoxNativeSubDecoderMPC::Self **)self + 19),
-            *((vox::NativeSubDecoderMPCState::Self **)self + 22));
-        v2 = *((uint32_t *)self + 24);
-      }
-    }
-    else
-    {
-      v3 = *(uint16_t *)(*((uint32_t *)self + 8) + 32);
-      switch ( v3 )
-      {
-        case 17:
-          vox::VoxNativeSubDecoderIMAADPCM::SetState(
-            *((vox::VoxNativeSubDecoderIMAADPCM::Self **)self + 19),
-            *((vox::NativeSubDecoderIMAADPCMState::Self **)self + 23));
-          v2 = *((uint32_t *)self + 25);
-          break;
-        case 1:
-          vox::VoxNativeSubDecoderPCM::SetState(
-            *((vox::VoxNativeSubDecoderPCM::Self **)self + 19),
-            *((vox::NativeSubDecoderPCMState::Self **)self + 23));
-          v2 = *((uint32_t *)self + 25);
-          break;
-        case 2:
-          vox::VoxNativeSubDecoderMSADPCM::SetState(
-            *((vox::VoxNativeSubDecoderMSADPCM::Self **)self + 19),
-            *((vox::NativeSubDecoderMSADPCMState::Self **)self + 23));
-          v2 = *((uint32_t *)self + 25);
-          break;
-        case 2048:
-          vox::VoxNativeSubDecoderMPC::SetState(
-            *((vox::VoxNativeSubDecoderMPC::Self **)self + 19),
-            *((vox::NativeSubDecoderMPCState::Self **)self + 23));
-          v2 = *((uint32_t *)self + 25);
-          break;
-        default:
-          break;
-      }
-    }
-    v4 = v2 - a2;
-    if ( v4 > 0 )
-    {
-      v8 = v4;
-      vox::VoxNativeSubDecoder::EmulateDecode(*((vox::VoxNativeSubDecoder::Self **)self + 19), v4);
-      v4 = v8;
-    }
-    v5 = *((uint32_t *)self + 25);
-    if ( a2 > v5 )
-    {
-      if ( a2 <= (int32_t)(*((uint32_t *)self + 24)) )
-      {
-        *((uint32_t *)self + 24) = v4;
-        *((uint32_t *)self + 25) = v4;
-      }
-    }
-    else
-    {
-      *((uint32_t *)self + 25) = v4;
-      *((uint32_t *)self + 24) += v4 - v5;
-    }
-  }
-LABEL_13:
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fec1b0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -369,88 +147,7 @@ int vox::DecoderNativeCursor::GetRewindLimit(vox::VoxNativeSubDecoder::Self **se
 // ----------------------------------------------------------------------------
 int vox::DecoderNativeCursor::Decode(vox::VoxNativeSubDecoder::Self **self, int16_t *a2, int a3)
 {
-  char v3;
-  int v4;
-  vox::VoxNativeSubDecoderIMAADPCM::Self *v5;
-  vox::NativeSubDecoderIMAADPCMState::Self *v6;
-  int v7;
-  int16_t v8;
-  vox::VoxNativeSubDecoder::Self *v9;
-  int StateIndex;
-  char v11;
-  int v12;
-  vox::VoxThread::Self *v14;
-  char v15;
-  int v16;
-
-  vox::VoxThread::GetCurThreadId(v14);
-  sub_BA06A0();
-  v3 = vox::DecoderNativeCursor::IsInError(self);
-  v4 = 0;
-  if ( v3 != 0 )
-    goto LABEL_15;
-  v5 = (vox::VoxNativeSubDecoderIMAADPCM::Self *)(*(self + 19));
-  if ( v5 == nullptr )
-    goto LABEL_15;
-  if ( *((uint8_t *)self + 84) != 0 || (int)(uintptr_t)(*(self + 25)) + a3 > (int)(uintptr_t)(*(self + 26)) )
-  {
-    v6 = (vox::NativeSubDecoderIMAADPCMState::Self *)(*(self + 22));
-    *(self + 22) = *(self + 23);
-    v7 = (int)(uintptr_t)(*(self + 8));
-    *(self + 23) = (vox::VoxNativeSubDecoder::Self *)(v6);
-    v8 = *(uint16_t *)(v7 + 32);
-    switch ( v8 )
-    {
-      case 17:
-        vox::VoxNativeSubDecoderIMAADPCM::GetState(v5, v6);
-        break;
-      case 1:
-        vox::VoxNativeSubDecoderPCM::GetState(v5, v6);
-        break;
-      case 2:
-        vox::VoxNativeSubDecoderMSADPCM::GetState(v5, v6);
-        break;
-      case 2048:
-        vox::VoxNativeSubDecoderMPC::GetState(v5, v6);
-        break;
-      default:
-        break;
-    }
-    v9 = *(self + 25);
-    *(self + 25) = nullptr;
-    *(self + 24) = v9;
-    StateIndex = vox::DecoderNativeCursor::GetStateIndex((vox::DecoderNativeCursor::Self *)self);
-    if ( StateIndex < 0 )
-      goto LABEL_18;
-LABEL_10:
-    v11 = vox::VoxNativeSubDecoder::SetState(*(self + 19), StateIndex);
-    if ( v11 != 0 )
-      *(self + 27) = nullptr;
-    goto LABEL_12;
-  }
-  StateIndex = vox::DecoderNativeCursor::GetStateIndex((vox::DecoderNativeCursor::Self *)self);
-  if ( StateIndex >= 0 )
-    goto LABEL_10;
-LABEL_18:
-  v11 = 0;
-  if ( *(self + 20) == nullptr )
-    v11 = vox::VoxNativeSubDecoder::SetState(*(self + 19), 0);
-LABEL_12:
-  v15 = v11;
-  v4 = vox::VoxNativeSubDecoder::Decode(*(self + 19), a2, a3);
-  v12 = (int)(uintptr_t)(*(self + 20));
-  if ( v12 != 0 )
-  {
-    *(self + 24) = (vox::VoxNativeSubDecoder::Self *)((char *)*(self + 24) + v4);
-    *(self + 25) = (vox::VoxNativeSubDecoder::Self *)((char *)*(self + 25) + v4);
-    *(self + 27) = (vox::VoxNativeSubDecoder::Self *)((char *)*(self + 27) + v4);
-  }
-  *((uint8_t *)self + 84) = v15;
-  *(self + 20) = (vox::VoxNativeSubDecoder::Self *)(v12 + 1);
-LABEL_15:
-  v16 = v4;
-  sub_BA06B0();
-  return v16;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fec440)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -914,294 +611,7 @@ LABEL_23:
 // ----------------------------------------------------------------------------
 void vox::DecoderNativeCursor::SetImplicitSegmentCues(int **self)
 {
-  vox::DecoderNativeCursor::Self *v1;
-  int v2;
-  int v3;
-  size_t v4;
-  size_t *v5;
-  char *v6;
-  int v7;
-  size_t v8;
-  int v9;
-  unsigned int v10;
-  int *v11;
-  char *v12;
-  uint32_t *v13;
-  char *v14;
-  uint32_t *v15;
-  int v16;
-  unsigned int v17;
-  size_t *v18;
-  char *v19;
-  uint32_t *v20;
-  char *v21;
-  uint32_t *v22;
-  char *v23;
-  uint32_t *v24;
-  char *v25;
-  uint32_t *v26;
-  vox::VoxThread::Self *v27;
-  vox::DecoderNativeCursor::Self *v28;
-  vox::DecoderNativeCursor::Self *v29;
-  vox::DecoderNativeCursor::Self *v30;
-  int v31;
-  int v32;
-  size_t v33;
-  int v34;
-  uint8_t *v35;
-  size_t v36;
-  size_t v37;
-  size_t v38;
-  size_t v39;
-  size_t v40;
-  int v41;
-  size_t v42;
-  int v43;
-  unsigned int v44;
-  uint8_t *v45;
-  char *v46;
-  unsigned int v47;
-  int v48;
-  int v49;
-  unsigned int v50;
-  size_t *v51;
-  size_t *v52;
-
-  vox::VoxThread::GetCurThreadId(v27);
-  sub_BA06A0();
-  v1 = (vox::DecoderNativeCursor::Self *)self;
-  v32 = **(self + 9);
-  if ( v32 > 0 )
-  {
-    v2 = 0;
-    v31 = 0;
-    while ( 1 )
-    {
-      v5 = (size_t *)(**((uint32_t **)v1 + 13) + v2);
-      v6 = (char *)v5[1];
-      v7 = (int)(uintptr_t)(&v6[-*v5]) >> 2;
-      if ( v7 == 1 )
-        break;
-      if ( v7 <= 2 )
-        goto LABEL_11;
-      v3 = 2 * v2;
-LABEL_4:
-      v49 = *(uint32_t *)(*(uint32_t *)(*((uint32_t *)v1 + 9) + 4) + v3 + 8) - 1;
-      if ( v6 == (char *)v5[2] )
-      {
-        v9 = (int)(uintptr_t)(&v6[-*v5]) >> 2;
-        v34 = 4;
-        v38 = v9;
-        if ( v9 != 0 )
-        {
-          v10 = 2 * v9;
-          if ( v38 > v10 || v10 > 0x3FFFFFFF )
-            v34 = -4;
-          else
-            v34 = 8 * v38;
-        }
-        v28 = v1;
-        v43 = VoxAllocInternal(v34, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-        v47 = v43 + 4;
-        v1 = v28;
-        v11 = (int *)(v43 + 4 * v38);
-        if ( v11 != nullptr )
-          *v11 = v49;
-        v12 = (char *)*v5;
-        v39 = *v5;
-        if ( v6 != (char *)*v5 )
-        {
-          v13 = (uint32_t *)v43;
-          do
-          {
-            if ( v13 != nullptr )
-              *v13 = *(uint32_t *)v12;
-            v12 += 4;
-            ++v13;
-          }
-          while ( v6 != v12 );
-          v47 = v43 + 4 * ((unsigned int)(uintptr_t)(&v6[-v39 - 4]) >> 2) + 8;
-        }
-        v40 = v5[1];
-        if ( v6 != (char *)v40 )
-        {
-          v14 = v6;
-          v15 = (uint32_t *)v47;
-          do
-          {
-            if ( v15 != nullptr )
-              *v15 = *(uint32_t *)v14;
-            v14 += 4;
-            ++v15;
-          }
-          while ( (char *)v40 != v14 );
-          v47 += 4 * ((v40 - (unsigned int)(uintptr_t)(v6 + 4)) >> 2) + 4;
-        }
-        if ( *v5 != 0 )
-        {
-          VoxFreeInternal((void *)*v5);
-          v1 = v28;
-        }
-        *v5 = v43;
-        v5[1] = v47;
-        v5[2] = v34 + v43;
-      }
-      else
-      {
-        v4 = 0;
-        if ( v6 != nullptr )
-        {
-          *(uint32_t *)v6 = v49;
-          v4 = v5[1];
-        }
-        v5[1] = v4 + 4;
-      }
-      ++v31;
-      v2 += 12;
-      if ( v31 == v32 )
-        goto LABEL_41;
-    }
-    if ( v6 == (char *)v5[2] )
-    {
-      v30 = v1;
-      v37 = VoxAllocInternal(8u, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-      v42 = v37 + 4;
-      v1 = v30;
-      if ( v37 != -4 )
-        *(uint32_t *)(v37 + 4) = 0;
-      v45 = (uint8_t *)*v5;
-      if ( v6 != (char *)*v5 )
-      {
-        v23 = (char *)*v5;
-        v24 = (uint32_t *)v37;
-        do
-        {
-          if ( v24 != nullptr )
-            *v24 = *(uint32_t *)v23;
-          v23 += 4;
-          ++v24;
-        }
-        while ( v6 != v23 );
-        v42 = v37 + 4 * ((unsigned int)(v6 - (char *)((v45 + 4))) >> 2) + 8;
-      }
-      v46 = (char *)v5[1];
-      if ( v6 != v46 )
-      {
-        v25 = v6;
-        v26 = (uint32_t *)v42;
-        do
-        {
-          if ( v26 != nullptr )
-            *v26 = *(uint32_t *)v25;
-          v25 += 4;
-          ++v26;
-        }
-        while ( v46 != v25 );
-        v42 += 4 * ((unsigned int)(v46 - (v6 + 4)) >> 2) + 4;
-      }
-      if ( *v5 != 0 )
-      {
-        VoxFreeInternal((void *)*v5);
-        v1 = v30;
-      }
-      *v5 = v37;
-      v5[1] = v42;
-      v5[2] = v37 + 8;
-    }
-    else
-    {
-      LOBYTE(v7) = 0;
-      if ( v6 != nullptr )
-      {
-        *(uint32_t *)v6 = 0;
-        v7 = v5[1];
-      }
-      v5[1] = v7 + 4;
-    }
-    v5 = (size_t *)(**((uint32_t **)v1 + 13) + v2);
-    v6 = (char *)v5[1];
-LABEL_11:
-    v33 = *(uint32_t *)(*(uint32_t *)(*((uint32_t *)v1 + 9) + 4) + 2 * v2 + 8) - 1;
-    if ( v6 == (char *)v5[2] )
-    {
-      v16 = (int)(uintptr_t)(&v6[-*v5]) >> 2;
-      v41 = 4;
-      v44 = v16;
-      if ( v16 != 0 )
-      {
-        v17 = 2 * v16;
-        if ( v44 > v17 || v17 > 0x3FFFFFFF )
-          v41 = -4;
-        else
-          v41 = 8 * v44;
-      }
-      v29 = v1;
-      v48 = VoxAllocInternal(v41, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-      v50 = v48 + 4;
-      v1 = v29;
-      v18 = (size_t *)(v48 + 4 * v44);
-      if ( v18 != nullptr )
-        *v18 = v33;
-      v35 = (uint8_t *)*v5;
-      if ( v6 != (char *)*v5 )
-      {
-        v19 = (char *)*v5;
-        v51 = v5;
-        v20 = (uint32_t *)v48;
-        do
-        {
-          if ( v20 != nullptr )
-            *v20 = *(uint32_t *)v19;
-          v19 += 4;
-          ++v20;
-        }
-        while ( v6 != v19 );
-        v5 = v51;
-        v50 = v48 + 4 * ((unsigned int)(v6 - (char *)((v35 + 4))) >> 2) + 8;
-      }
-      v36 = v5[1];
-      if ( v6 != (char *)v36 )
-      {
-        v52 = v5;
-        v21 = v6;
-        v22 = (uint32_t *)v50;
-        do
-        {
-          if ( v22 != nullptr )
-            *v22 = *(uint32_t *)v21;
-          v21 += 4;
-          ++v22;
-        }
-        while ( (char *)v36 != v21 );
-        v5 = v52;
-        v50 += 4 * ((v36 - (unsigned int)(uintptr_t)(v6 + 4)) >> 2) + 4;
-      }
-      if ( *v5 != 0 )
-      {
-        VoxFreeInternal((void *)*v5);
-        v1 = v29;
-      }
-      *v5 = v48;
-      v5[1] = v50;
-      v5[2] = v41 + v48;
-    }
-    else
-    {
-      v8 = 0;
-      if ( v6 != nullptr )
-      {
-        *(uint32_t *)v6 = v33;
-        v8 = v5[1];
-      }
-      v5[1] = v8 + 4;
-    }
-    v3 = 2 * v2;
-    v5 = (size_t *)(**((uint32_t **)v1 + 13) + v2);
-    v6 = (char *)v5[1];
-    goto LABEL_4;
-  }
-LABEL_41:
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_fed120)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1210,142 +620,7 @@ LABEL_41:
 // ----------------------------------------------------------------------------
 void vox::DecoderNativeCursor::SetInteractiveMusicState(vox::VoxNativeSubDecoder::Self **self, char *src)
 {
-  size_t v2;
-  size_t n;
-  unsigned int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  size_t v9;
-  size_t v10;
-  size_t v11;
-  int v12;
-  int v13;
-  size_t v14;
-  size_t v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  char *s;
-  int v21;
-  uint8_t *dest;
-  int v23;
-  vox::Mutex::Self *v24;
-  int v25;
-
-  vox::VoxThread::GetCurThreadId((vox::VoxThread::Self *)s);
-  sub_BA06A0();
-  v24 = (vox::Mutex::Self *)(self + 28);
-  vox::Mutex::Lock((vox::Mutex::Self *)(self + 28));
-  if ( (uint8_t)vox::DecoderNativeCursor::IsInError(self) != 0 )
-  {
-    vox::Mutex::Unlock(v24);
-    goto LABEL_32;
-  }
-  if ( src == nullptr )
-    sub_18FFFD0("basic_string::_S_construct null not valid");
-  v2 = strlen(src);
-  if ( src != &src[v2] )
-  {
-    n = v2;
-    if ( v2 > 0x3FFFFFFC )
-      sub_1900180("basic_string::_S_create");
-    if ( v2 + 29 > 0x1000 && v2 != 0 )
-    {
-      v4 = v2 + 4096 - (((uint16_t)v2 + 29) & 0xFFF);
-      v5 = 1073741820;
-      if ( v4 <= 0x3FFFFFFC )
-        v5 = v4;
-      v21 = v5;
-      v6 = VoxAllocInternal(v5 + 13, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-      *(uint32_t *)(v6 + 4) = v21;
-      *(uint32_t *)(v6 + 8) = 0;
-      dest = (uint8_t *)(v6 + 12);
-    }
-    else
-    {
-      v6 = VoxAllocInternal(v2 + 13, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-      *(uint32_t *)(v6 + 4) = n;
-      *(uint32_t *)(v6 + 8) = 0;
-      dest = (uint8_t *)(v6 + 12);
-      if ( n == 1 )
-      {
-        *(uint8_t *)(v6 + 12) = *src;
-LABEL_11:
-        if ( (void *)v6 != (void *)g4_empty_rep_vox )
-        {
-          *(uint32_t *)(v6 + 8) = 0;
-          *(uint32_t *)v6 = n;
-          dest[n] = 0;
-        }
-        goto LABEL_13;
-      }
-    }
-    memcpy(dest, src, n);
-    goto LABEL_11;
-  }
-  dest = (uint8_t *)(&unk_20E1FB4);
-LABEL_13:
-  v7 = (int)(uintptr_t)(*(self + 14));
-  v8 = *(uint32_t *)(v7 + 8);
-  if ( v8 != 0 )
-  {
-    v25 = v7 + 4;
-    v23 = v7 + 4;
-    v9 = *((uint32_t *)dest - 3);
-    do
-    {
-      while ( 1 )
-      {
-        v10 = v9;
-        v11 = *(uint32_t *)(*(uint32_t *)(v8 + 16) - 12);
-        if ( v11 <= v9 )
-          v10 = *(uint32_t *)(*(uint32_t *)(v8 + 16) - 12);
-        v12 = v11 - v9;
-        v13 = memcmp(*(const void **)(v8 + 16), dest, v10);
-        if ( v13 == 0 )
-          v13 = v12;
-        if ( v13 < 0 )
-          break;
-        v23 = v8;
-        v8 = *(uint32_t *)(v8 + 8);
-        if ( v8 == 0 )
-          goto LABEL_22;
-      }
-      v8 = *(uint32_t *)(v8 + 12);
-    }
-    while ( v8 != 0 );
-LABEL_22:
-    if ( v23 != v25 )
-    {
-      v14 = v9;
-      v15 = *(uint32_t *)(*(uint32_t *)(v23 + 16) - 12);
-      if ( v15 <= v9 )
-        v14 = *(uint32_t *)(*(uint32_t *)(v23 + 16) - 12);
-      v16 = v9 - v15;
-      v17 = memcmp(dest, *(const void **)(v23 + 16), v14);
-      if ( v17 == 0 )
-        v17 = v16;
-      if ( v17 >= 0 )
-      {
-        v18 = (int)(uintptr_t)(*(self + 17));
-        v19 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-        if ( v19 != -8 )
-          *(uint32_t *)(v19 + 8) = *(uint32_t *)(v23 + 20);
-        sub_1901920(v19, v18);
-      }
-    }
-  }
-  vox::Mutex::Unlock(v24);
-  if ( dest - 12 != (uint8_t *)(void *)g4_empty_rep_vox
-    && __sync_fetch_and_add((volatile int32_t *)dest - 1, 0xFFFFFFFF) <= 0 )
-  {
-    VoxFreeInternal(dest - 12);
-  }
-LABEL_32:
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fed6c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)src);
 }
 
 // ----------------------------------------------------------------------------

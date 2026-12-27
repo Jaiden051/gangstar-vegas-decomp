@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_crypto_ssl_part06.h"
+extern "C" void g4r_1a443c0(void);
+extern "C" void g4r_1a46da0(void);
 
 // ----------------------------------------------------------------------------
 // Function: AES_unwrap_key  (binary VA: 0x1a34a10)
@@ -5563,182 +5565,7 @@ int PKCS12_SAFEBAG_free(int a1)
 // ----------------------------------------------------------------------------
 int RAND_query_egd_bytes(char *s, int a2, int a3)
 {
-  unsigned int v3;
-  char *p_addr;
-  char *v5;
-  socklen_t v6;
-  int v7;
-  int v8;
-  int v9;
-  char v10;
-  int v11;
-  ssize_t v12;
-  int v13;
-  int v14;
-  int v15;
-  int v17;
-  ssize_t v18;
-  int v19;
-  int v20;
-  int v21;
-  uint8_t v22;
-  uint8_t *v23;
-  uint8_t *v24;
-  ssize_t v25;
-  int v26;
-  int v27;
-  int v28;
-  typedef int _g4_t_fd;
-  typedef int _g4_t_v30;
-  typedef uint8_t _g4_t_buf[2];
-  typedef struct sockaddr _g4_t_addr;
-  typedef uint8_t _g4_t_v33[283];
-  enum : size_t {
-    _g4_s0 = 480u,
-    _g4_s1 = (8u + sizeof(_g4_t_fd)) > _g4_s0 ? (8u + sizeof(_g4_t_fd)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v30)) > _g4_s1 ? (12u + sizeof(_g4_t_v30)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_buf)) > _g4_s2 ? (16u + sizeof(_g4_t_buf)) : _g4_s2,
-    _g4_s4 = (18u + sizeof(_g4_t_addr)) > _g4_s3 ? (18u + sizeof(_g4_t_addr)) : _g4_s3,
-    _g4_s5 = (129u + sizeof(_g4_t_v33)) > _g4_s4 ? (129u + sizeof(_g4_t_v33)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_fd &fd = *reinterpret_cast<_g4_t_fd *>(_g4_sf + 8u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 12u);
-  _g4_t_buf &buf = *reinterpret_cast<_g4_t_buf *>(_g4_sf + 16u);
-  _g4_t_addr &addr = *reinterpret_cast<_g4_t_addr *>(_g4_sf + 18u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 129u);
-
-  v3 = 110;
-  p_addr = (char *)&addr;
-  if ( ((unsigned int)(uintptr_t)(&addr) & 2) != 0 )
-  {
-    p_addr = addr.sa_data;
-    LOBYTE(v3) = 108;
-  }
-  memset(p_addr, 0, 4 * (v3 >> 2));
-  v5 = &p_addr[4 * (v3 >> 2)];
-  if ( (v3 & 2) != 0 )
-    *(uint16_t *)v5 = 0;
-  addr.sa_family = 1;
-  v30 = -1;
-  if ( strlen(s) > 0x6B )
-    return v30;
-  BUF_strlcpy(addr.sa_data, s, 0x6Cu);
-  v6 = strlen(s) + 2;
-  v7 = socket(1, 1, 0);
-  if ( v7 == -1 )
-    return v30;
-  do
-  {
-    while ( 1 )
-    {
-      if ( connect(v7, &addr, v6) == 0 || (v17 = *(uint32_t *)__errno(v9, v8)) == 106 )
-      {
-        v30 = 0;
-        if ( a3 <= 0 )
-          goto LABEL_18;
-LABEL_9:
-        v10 = -1;
-        if ( a3 <= 255 )
-          v10 = a3;
-        buf[0] = 1;
-        buf[1] = v10;
-        v11 = 0;
-        do
-        {
-          v12 = write(v7, &buf[v11], 2 - v11);
-          if ( v12 >= 0 )
-          {
-            v11 += v12;
-          }
-          else
-          {
-            v15 = *(uint32_t *)__errno(v14, v13);
-            if ( v15 != 4 && v15 != 11 )
-            {
-LABEL_17:
-              v30 = -1;
-              goto LABEL_18;
-            }
-          }
-        }
-        while ( v11 != 2 );
-        LOWORD(v11) = 0;
-        while ( 1 )
-        {
-          while ( 1 )
-          {
-            v18 = read(v7, buf, 1u);
-            if ( v18 == 0 )
-              goto LABEL_18;
-            if ( v18 <= 0 )
-              break;
-            v11 += v18;
-LABEL_29:
-            if ( v11 == 1 )
-            {
-              v22 = buf[0];
-              if ( buf[0] != 0 )
-              {
-                v23 = (uint8_t *)(v30 + a2);
-                if ( a2 == 0 )
-                  v23 = v33;
-                fd = v7;
-                LOWORD(v11) = 0;
-                v24 = v23;
-                while ( v22 != v11 )
-                {
-                  v25 = read(fd, &v24[v11], v22 - v11);
-                  if ( v25 == 0 )
-                  {
-                    v7 = fd;
-                    goto LABEL_18;
-                  }
-                  if ( v25 > 0 )
-                  {
-                    v11 += v25;
-                  }
-                  else
-                  {
-                    v28 = *(uint32_t *)__errno(v27, v26);
-                    if ( v28 != 4 && v28 != 11 )
-                    {
-                      v7 = fd;
-                      goto LABEL_17;
-                    }
-                  }
-                  v22 = buf[0];
-                }
-                v30 += v11;
-                a3 -= v11;
-                v7 = fd;
-                if ( a2 == 0 )
-                  RAND_seed((int)(uintptr_t)(v33), v11);
-                if ( a3 > 0 )
-                  goto LABEL_9;
-              }
-              goto LABEL_18;
-            }
-          }
-          v21 = *(uint32_t *)__errno(v20, v19);
-          if ( v21 == 4 )
-            goto LABEL_29;
-          if ( v21 != 11 )
-            goto LABEL_17;
-        }
-      }
-      if ( v17 <= 106 )
-        break;
-      if ( (unsigned int)(v17 - 114) > 1 )
-        goto LABEL_24;
-    }
-  }
-  while ( v17 == 4 || v17 == 11 );
-LABEL_24:
-  v30 = 0;
-LABEL_18:
-  close(v7);
-  return v30;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1a443c0)((uint32_t)(uintptr_t)s, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -6141,14 +5968,7 @@ int i2d_ASN1_bio_stream(uint32_t *a1, int a2, uint32_t *a3, int16_t a4, int a5)
 // ----------------------------------------------------------------------------
 int PEM_write_bio_ASN1_stream(int a1, int a2, uint32_t *a3, int a4, uint32_t *a5, int16_t a6, const char *a7, int a8)
 {
-  int v8;
-  int v9;
-  int v10;
-
-  BIO_printf(a2, a1, (int)(uintptr_t)(a3), "-----BEGIN %s-----\n", a7);
-  v8 = sub_1A46CB0(a3, a4, a5, a6, a8);
-  BIO_printf(v9, v10, (int)(uintptr_t)(a3), "-----END %s-----\n", a7);
-  return v8;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a46da0)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)a6, (uint32_t)(uintptr_t)a7, (uint32_t)a8);
 }
 
 // ----------------------------------------------------------------------------

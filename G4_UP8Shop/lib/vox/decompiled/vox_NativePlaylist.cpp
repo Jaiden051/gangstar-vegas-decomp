@@ -1,5 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_NativePlaylist.h"
+extern "C" void g4r_ff33d0(void);
+extern "C" void g4r_ff39f0(void);
+extern "C" void g4r_ff3f90(void);
+extern "C" void g4r_ff40f0(void);
+extern "C" void g4r_ff42c0(void);
+extern "C" void g4r_ff4510(void);
 
 
 
@@ -40,255 +46,7 @@ int vox::NativePlaylist::Construct(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 vox::NativePlaylist::Self * vox::NativePlaylist::Construct(vox::NativePlaylist::Self *self, vox::NativePlaylist::Self *a2)
 {
-  vox::SegmentGroup::Self **v2;
-  vox::RandomGroup::Self *v3;
-  vox::RandomGroup::Self **v4;
-  int v5;
-  unsigned int v7;
-  vox::RandomGroup::Self **v8;
-  vox::PlaylistElement::Self *v9;
-  uint32_t *v10;
-  vox::PlaylistElement::Self *v11;
-  uint32_t *v12;
-  vox::PlaylistElement::Self *v13;
-  vox::PlaylistElement::Self **v14;
-  int v15;
-  vox::PlaylistElement::Self *v16;
-  vox::PlaylistElement::Self **v17;
-  unsigned int v18;
-  vox::PlaylistElement::Self **v19;
-  vox::PlaylistElement::Self *v20;
-  uint32_t *v21;
-  vox::PlaylistElement::Self *v22;
-  uint32_t *v23;
-  vox::PlaylistElement::Self *v24;
-  vox::VoxThread::Self *v25;
-  vox::SequentialGroup::Self *v26;
-  vox::RandomGroup::Self *v27;
-  vox::PlaylistElement::Self *v28;
-  vox::PlaylistElement::Self *v29;
-  vox::PlaylistElement::Self *v30;
-  int v31;
-  int v32;
-  vox::SegmentGroup::Self **i;
-  vox::PlaylistElement::Self **v34;
-  int CurThreadId;
-  int v36;
-  int v37;
-  size_t v38;
-  vox::PlaylistElement::Self *v39;
-  vox::PlaylistElement::Self *v40;
-  int v41;
-  vox::PlaylistElement::Self *v42;
-  vox::PlaylistElement::Self *v43;
-  unsigned int v44;
-  int v45;
-
-  *((uint32_t *)self + 9) = 0;
-  *((uint32_t *)self + 10) = 0;
-  *((uint32_t *)self + 11) = 0;
-  *((uint32_t *)self + 12) = 0;
-  *((uint32_t *)self + 13) = 0;
-  *((uint32_t *)self + 14) = 0;
-  CurThreadId = vox::VoxThread::GetCurThreadId(v25);
-  sub_BA06A0("NativePlaylist::NativePlaylist", CurThreadId);
-  *(uint8_t *)self = 1;
-  *((uint32_t *)self + 1) = *((uint32_t *)a2 + 1);
-  *((uint32_t *)self + 2) = *((uint32_t *)a2 + 2);
-  *((uint32_t *)self + 3) = *((uint32_t *)a2 + 3);
-  *((uint32_t *)self + 4) = *((uint32_t *)a2 + 4);
-  *((uint32_t *)self + 5) = *((uint32_t *)a2 + 5);
-  *((uint32_t *)self + 6) = *((uint32_t *)a2 + 6);
-  *((uint32_t *)self + 7) = *((uint32_t *)a2 + 7);
-  *((uint32_t *)self + 8) = *((uint32_t *)a2 + 8);
-  v2 = *((vox::SegmentGroup::Self ***)a2 + 9);
-  for ( i = *((vox::SegmentGroup::Self ***)a2 + 10); i != v2; *((uint32_t *)self + 11) = v37 + v41 )
-  {
-    while ( 1 )
-    {
-      if ( vox::SegmentGroup::GetSelectMode(*v2) != 0 )
-      {
-        v27 = (vox::RandomGroup::Self *)(*v2);
-        v3 = (vox::RandomGroup::Self *)VoxAllocInternal(
-                                   0x6Cu,
-                                   0,
-                                   (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_native_playlists.cpp"),
-                                   (int)(uintptr_t)("NativePlaylist"),
-                                   705);
-        vox::RandomGroup::Construct(v3, v27);
-        if ( v3 == nullptr )
-          goto LABEL_10;
-      }
-      else
-      {
-        v26 = (vox::SequentialGroup::Self *)(*v2);
-        v3 = (vox::RandomGroup::Self *)VoxAllocInternal(
-                                   0x34u,
-                                   0,
-                                   (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_native_playlists.cpp"),
-                                   (int)(uintptr_t)("NativePlaylist"),
-                                   701);
-        vox::SequentialGroup::Construct(v3, v26);
-        if ( v3 == nullptr )
-          goto LABEL_10;
-      }
-      v4 = *((vox::RandomGroup::Self ***)self + 10);
-      if ( v4 == *((vox::RandomGroup::Self ***)self + 11) )
-        break;
-      v5 = 0;
-      if ( v4 != nullptr )
-      {
-        *v4 = v3;
-        v5 = *((uint32_t *)self + 10);
-      }
-      ++v2;
-      *((uint32_t *)self + 10) = v5 + 4;
-      if ( i == v2 )
-        goto LABEL_32;
-    }
-    v37 = 4;
-    v7 = ((int32_t)((int)(uintptr_t)(v4) - *((uint32_t *)self + 9))) >> 2;
-    if ( v7 != 0 )
-    {
-      if ( v7 > 2 * v7 || 2 * v7 > 0x3FFFFFFF )
-        v37 = -4;
-      else
-        v37 = 8 * v7;
-    }
-    v28 = *((vox::PlaylistElement::Self **)self + 10);
-    v31 = ((int32_t)((int)(uintptr_t)(v4) - *((uint32_t *)self + 9))) >> 2;
-    v41 = VoxAllocInternal(v37, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-    v44 = v41 + 4;
-    v8 = (vox::RandomGroup::Self **)(v41 + 4 * v31);
-    if ( v8 != nullptr )
-      *v8 = v3;
-    v39 = *((vox::PlaylistElement::Self **)self + 9);
-    if ( v28 != v39 )
-    {
-      v9 = *((vox::PlaylistElement::Self **)self + 9);
-      v10 = (uint32_t *)v41;
-      do
-      {
-        if ( v10 != nullptr )
-          *v10 = *(uint32_t *)v9;
-        v9 = (vox::PlaylistElement::Self *)((char *)v9 + 4);
-        ++v10;
-      }
-      while ( v28 != v9 );
-      v44 = v41 + 4 * ((unsigned int)(((char *)v28 - (char *)(vox::PlaylistElement::Self *)((char *)v39 + 4))) >> 2) + 8;
-    }
-    v40 = *((vox::PlaylistElement::Self **)self + 10);
-    if ( v28 != v40 )
-    {
-      v11 = *((vox::PlaylistElement::Self **)self + 10);
-      v12 = (uint32_t *)v44;
-      v13 = v28;
-      do
-      {
-        if ( v12 != nullptr )
-          *v12 = *(uint32_t *)v13;
-        v13 = (vox::PlaylistElement::Self *)((char *)v13 + 4);
-        ++v12;
-      }
-      while ( v11 != v13 );
-      v44 += 4 * ((unsigned int)(((char *)v40 - (char *)(vox::PlaylistElement::Self *)((char *)v28 + 4))) >> 2) + 4;
-    }
-    if ( *((uint32_t *)self + 9) != 0 )
-      VoxFreeInternal(*((void **)self + 9));
-    *((uint32_t *)self + 9) = v41;
-    ++v2;
-    *((uint32_t *)self + 10) = v44;
-  }
-LABEL_32:
-  v14 = *((vox::PlaylistElement::Self ***)a2 + 12);
-  v34 = *((vox::PlaylistElement::Self ***)a2 + 13);
-  if ( v14 != v34 )
-  {
-    while ( 1 )
-    {
-      v29 = *v14;
-      v16 = (vox::PlaylistElement::Self *)VoxAllocInternal(
-                                      0x14u,
-                                      0,
-                                      (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_native_playlists.cpp"),
-                                      (int)(uintptr_t)("NativePlaylist"),
-                                      722);
-      vox::PlaylistElement::Construct(v16, v29);
-      if ( v16 == nullptr )
-        break;
-      v17 = *((vox::PlaylistElement::Self ***)self + 13);
-      if ( v17 == *((vox::PlaylistElement::Self ***)self + 14) )
-      {
-        v36 = 4;
-        v18 = ((int32_t)((int)(uintptr_t)(v17) - *((uint32_t *)self + 12))) >> 2;
-        if ( v18 != 0 )
-        {
-          if ( v18 > 2 * v18 || 2 * v18 > 0x3FFFFFFF )
-            v36 = -4;
-          else
-            v36 = 8 * v18;
-        }
-        v30 = *((vox::PlaylistElement::Self **)self + 13);
-        v32 = ((int32_t)((int)(uintptr_t)(v17) - *((uint32_t *)self + 12))) >> 2;
-        v45 = VoxAllocInternal(v36, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-        v38 = v45 + 4;
-        v19 = (vox::PlaylistElement::Self **)(v45 + 4 * v32);
-        if ( v19 != nullptr )
-          *v19 = v16;
-        v42 = *((vox::PlaylistElement::Self **)self + 12);
-        if ( v30 != v42 )
-        {
-          v20 = *((vox::PlaylistElement::Self **)self + 12);
-          v21 = (uint32_t *)v45;
-          do
-          {
-            if ( v21 != nullptr )
-              *v21 = *(uint32_t *)v20;
-            v20 = (vox::PlaylistElement::Self *)((char *)v20 + 4);
-            ++v21;
-          }
-          while ( v30 != v20 );
-          v38 = v45 + 4 * ((unsigned int)(((char *)v30 - (char *)(vox::PlaylistElement::Self *)((char *)v42 + 4))) >> 2) + 8;
-        }
-        v43 = *((vox::PlaylistElement::Self **)self + 13);
-        if ( v30 != v43 )
-        {
-          v22 = *((vox::PlaylistElement::Self **)self + 13);
-          v23 = (uint32_t *)v38;
-          v24 = v30;
-          do
-          {
-            if ( v23 != nullptr )
-              *v23 = *(uint32_t *)v24;
-            v24 = (vox::PlaylistElement::Self *)((char *)v24 + 4);
-            ++v23;
-          }
-          while ( v22 != v24 );
-          v38 += 4 * ((unsigned int)(((char *)v43 - (char *)(vox::PlaylistElement::Self *)((char *)v30 + 4))) >> 2) + 4;
-        }
-        if ( *((uint32_t *)self + 12) != 0 )
-          VoxFreeInternal(*((void **)self + 12));
-        *((uint32_t *)self + 12) = v45;
-        *((uint32_t *)self + 13) = v38;
-        *((uint32_t *)self + 14) = v36 + v45;
-      }
-      else
-      {
-        v15 = 0;
-        if ( v17 != nullptr )
-        {
-          *v17 = v16;
-          v15 = *((uint32_t *)self + 13);
-        }
-        *((uint32_t *)self + 13) = v15 + 4;
-      }
-      if ( v34 == ++v14 )
-        return (sub_BA06B0("NativePlaylist::NativePlaylist", CurThreadId), (vox::NativePlaylist::Self *)0);
-    }
-LABEL_10:
-    *(uint8_t *)self = 0;
-  }
-  return (sub_BA06B0("NativePlaylist::NativePlaylist", CurThreadId), (vox::NativePlaylist::Self *)0);
+  return (vox::NativePlaylist::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_ff33d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -306,111 +64,7 @@ void vox::NativePlaylist::Destroy(vox::NativePlaylist::Self *self)
 // ----------------------------------------------------------------------------
 int vox::NativePlaylist::AddGroup(int a1, int a2)
 {
-  int v2;
-  int *v3;
-  int v4;
-  unsigned int v6;
-  int *v7;
-  int *v8;
-  int *v9;
-  int *v10;
-  int *v11;
-  int *v12;
-  int *v13;
-  int v14;
-  vox::VoxThread::Self *v15;
-  int v16;
-  int CurThreadId;
-  size_t v18;
-  int v19;
-  int *v20;
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(v15);
-  sub_BA06A0("NativePlaylist::AddGroup", CurThreadId);
-  if ( *(uint32_t *)(a2 + 8) == 0 )
-  {
-    v2 = VoxAllocInternal(0x34u, 0, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_native_playlists.cpp"), (int)(uintptr_t)("AddGroup"), 771);
-    vox::SequentialGroup::Construct((uint32_t *)(uintptr_t)v2, (uint32_t *)(uintptr_t)a2);
-    if ( v2 != 0 )
-      goto LABEL_3;
-LABEL_9:
-    *(uint8_t *)a1 = 0;
-    { sub_BA06B0("NativePlaylist::AddGroup", CurThreadId); return 0; }
-  }
-  v2 = VoxAllocInternal(0x6Cu, 0, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_native_playlists.cpp"), (int)(uintptr_t)("AddGroup"), 775);
-  vox::RandomGroup::Construct((uint32_t *)(uintptr_t)v2, (uint32_t *)(uintptr_t)a2);
-  if ( v2 == 0 )
-    goto LABEL_9;
-LABEL_3:
-  v3 = *(int **)(a1 + 40);
-  if ( v3 == *(int **)(a1 + 44) )
-  {
-    v6 = ((int32_t)((int)(uintptr_t)(v3) - *(uint32_t *)(a1 + 36))) >> 2;
-    v18 = 4;
-    if ( v6 != 0 )
-    {
-      v18 = 0xFFFFFFFC;
-      if ( v6 <= 2 * v6 )
-      {
-        v14 = 8 * v6;
-        if ( 2 * v6 > 0x3FFFFFFF )
-          v14 = -4;
-        v18 = v14;
-      }
-    }
-    v16 = ((int32_t)((int)(uintptr_t)(v3) - *(uint32_t *)(a1 + 36))) >> 2;
-    v19 = VoxAllocInternal(v18, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-    v7 = (int *)(v19 + 4 * v16);
-    if ( v7 != nullptr )
-      *v7 = v2;
-    v8 = *(int **)(a1 + 36);
-    v9 = (int *)v19;
-    if ( v3 != v8 )
-    {
-      v10 = *(int **)(a1 + 36);
-      do
-      {
-        if ( v9 != nullptr )
-          *v9 = *v10;
-        ++v10;
-        ++v9;
-      }
-      while ( v3 != v10 );
-      v9 = (int *)(v19 + 4 * ((unsigned int)((char *)v3 - (char *)(v8 + 1)) >> 2) + 4);
-    }
-    v11 = *(int **)(a1 + 40);
-    v12 = v9 + 1;
-    v20 = v12;
-    if ( v3 != v11 )
-    {
-      v13 = v3;
-      do
-      {
-        if ( v12 != nullptr )
-          *v12 = *v13;
-        ++v13;
-        ++v12;
-      }
-      while ( v11 != v13 );
-      v20 += ((unsigned int)((char *)v11 - (char *)(v3 + 1)) >> 2) + 1;
-    }
-    if ( *(uint32_t *)(a1 + 36) != 0 )
-      VoxFreeInternal(*(void **)(a1 + 36));
-    *(uint32_t *)(a1 + 36) = v19;
-    *(uint32_t *)(a1 + 40) = (uint32_t)(uintptr_t)(v20);
-    *(uint32_t *)(a1 + 44) = v18 + v19;
-  }
-  else
-  {
-    v4 = 0;
-    if ( v3 != nullptr )
-    {
-      *v3 = v2;
-      v4 = *(uint32_t *)(a1 + 40);
-    }
-    *(uint32_t *)(a1 + 40) = v4 + 4;
-  }
-  { sub_BA06B0("NativePlaylist::AddGroup", CurThreadId); return 0; }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_ff39f0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -638,56 +292,7 @@ int vox::NativePlaylist::IsValid(vox::NativePlaylist::Self *self)
 // ----------------------------------------------------------------------------
 int vox::NativePlaylist::PeekAtNextElement(vox::NativePlaylist::Self *self)
 {
-  int v1;
-  vox::NativePlaylist::Self *v2;
-  int v3;
-  int v4;
-  int v5;
-  vox::VoxThread::Self *v7;
-  vox::NativePlaylist::Self *v8;
-  vox::NativePlaylist::Self *v9;
-
-  v1 = 0;
-  vox::VoxThread::GetCurThreadId(v7);
-  sub_BA06A0();
-  v2 = self;
-  v3 = -1;
-  v4 = *((uint32_t *)self + 3);
-  v5 = ((int32_t)(*((uint32_t *)v2 + 10) - *((uint32_t *)v2 + 9))) >> 2;
-  if ( *((uint32_t *)self + 5) != 0 )
-  {
-    while ( v1 < v5 )
-    {
-      if ( v3 != -1 )
-        break;
-      ++v1;
-      v8 = v2;
-      v3 = (*(int (**)(uint32_t, uint32_t))(**(uint32_t **)(*((uint32_t *)v2 + 9) + 4 * v4) + 12))(
-             *(uint32_t *)(*((uint32_t *)v2 + 9) + 4 * v4),
-             0);
-      v2 = v8;
-      if ( v3 != -1 )
-        continue;
-      if ( ++v4 >= v5 )
-        v4 = 0;
-    }
-    if ( v3 == -1 )
-    {
-      v1 = 0;
-      if ( *((uint32_t *)v2 + 5) == 1 )
-        goto LABEL_11;
-      v9 = v2;
-      v3 = (*(int (**)(uint32_t, int))(***((uint32_t ***)v2 + 9) + 12))(**((uint32_t **)v2 + 9), 1);
-      v2 = v9;
-    }
-    if ( v3 < 0 )
-      v1 = 0;
-    else
-      v1 = *(uint32_t *)(*((uint32_t *)v2 + 12) + 4 * v3);
-  }
-LABEL_11:
-  sub_BA06B0();
-  return v1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_ff3f90)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -728,20 +333,7 @@ int vox::NativePlaylist::ResetGroups(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 void vox::NativePlaylist::Reset(vox::NativePlaylist::Self *self)
 {
-  int v1;
-  int v2;
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  v1 = *((uint32_t *)self + 4);
-  *((uint32_t *)self + 4) = 0;
-  *((uint32_t *)self + 7) = v1;
-  v2 = *((uint32_t *)self + 2);
-  *((uint32_t *)self + 5) = v2;
-  *((uint32_t *)self + 8) = v2;
-  vox::NativePlaylist::ResetGroups((uint32_t *)(self), 0);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_ff40f0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -759,43 +351,7 @@ int vox::NativePlaylist::GetPlaylistElement(vox::NativePlaylist::Self *self)
 // ----------------------------------------------------------------------------
 void vox::NativePlaylist::SetState(vox::NativePlaylist::Self *self, vox::NativePlaylist::Self *a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  vox::SegmentGroup::Self *v7;
-  int v8;
-
-  vox::VoxThread::GetCurThreadId(v7);
-  sub_BA06A0();
-  v2 = *((uint32_t *)self + 10);
-  *(uint8_t *)self = *(uint8_t *)a2;
-  *((uint32_t *)self + 1) = *((uint32_t *)a2 + 1);
-  *((uint32_t *)self + 2) = *((uint32_t *)a2 + 2);
-  *((uint32_t *)self + 3) = *((uint32_t *)a2 + 3);
-  *((uint32_t *)self + 4) = *((uint32_t *)a2 + 4);
-  *((uint32_t *)self + 5) = *((uint32_t *)a2 + 5);
-  *((uint32_t *)self + 6) = *((uint32_t *)a2 + 6);
-  *((uint32_t *)self + 7) = *((uint32_t *)a2 + 7);
-  *((uint32_t *)self + 8) = *((uint32_t *)a2 + 8);
-  v3 = *((uint32_t *)self + 9);
-  v8 = (v2 - v3) >> 2;
-  if ( v8 != 0 )
-  {
-    v4 = 0;
-    while ( 1 )
-    {
-      vox::SegmentGroup::GetSelectMode(*(vox::SegmentGroup::Self **)(v3 + 4 * v4));
-      v5 = *(uint32_t *)(*((uint32_t *)self + 9) + 4 * v4);
-      v6 = *(uint32_t *)(*((uint32_t *)a2 + 9) + 4 * v4++);
-      G4_VCALL<void>(v5, 32, v6);
-      if ( v4 == v8 )
-        break;
-      v3 = *((uint32_t *)self + 9);
-    }
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_ff42c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -884,18 +440,7 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 void vox::NativePlaylist::SetToPreviousState(vox::NativePlaylist::Self *self)
 {
-  int CurThreadId;
-  vox::VoxThread::Self *v2;
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  (*(void (**)(uint32_t, int))(**(uint32_t **)(*((uint32_t *)self + 9) + 4 * *((uint32_t *)self + 6)) + 24))(
-    *(uint32_t *)(*((uint32_t *)self + 9) + 4 * *((uint32_t *)self + 6)),
-    CurThreadId);
-  *((uint32_t *)self + 3) = *((uint32_t *)self + 6);
-  *((uint32_t *)self + 4) = *((uint32_t *)self + 7);
-  *((uint32_t *)self + 5) = *((uint32_t *)self + 8);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_ff4510)((uint32_t)(uintptr_t)self);
 }
 
 

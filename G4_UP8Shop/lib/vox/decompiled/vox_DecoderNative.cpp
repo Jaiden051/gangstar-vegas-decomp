@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_DecoderNative.h"
+extern "C" void g4r_fea250(void);
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderNative::DestroyCursor  (binary VA: 0xfea250)
@@ -7,14 +8,7 @@
 // ----------------------------------------------------------------------------
 int vox::DecoderNative::DestroyCursor(vox::DecoderNative::Self *self, vox::DecoderCursorInterface::Self *a2)
 {
-  int result;
-
-  if ( a2 != nullptr )
-  {
-    (**(void (***)(vox::DecoderCursorInterface::Self *))a2)(a2);
-    return VoxFreeInternal(a2);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fea250)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

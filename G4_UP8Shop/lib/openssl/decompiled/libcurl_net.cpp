@@ -1,5 +1,16 @@
 #include "Core/Utils/DecompTypes.h"
 #include "libcurl_net.h"
+extern "C" void g4r_1a4adf0(void);
+extern "C" void g4r_1a4bae0(void);
+extern "C" void g4r_1a4d560(void);
+extern "C" void g4r_1a4dfe0(void);
+extern "C" void g4r_1a4e0c0(void);
+extern "C" void g4r_1a53a60(void);
+extern "C" void g4r_1a5ce30(void);
+extern "C" void g4r_1a61b60(void);
+extern "C" void g4r_1a70b30(void);
+extern "C" void g4r_1a70e30(void);
+extern "C" void g4r_1a71190(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1a4f030(void);
@@ -1305,14 +1316,7 @@ uint32_t * Curl_hash_clean_with_criterium(uint32_t *a1, int a2, int (*a3)(int, u
 // ----------------------------------------------------------------------------
 int Curl_hash_destroy(uint32_t *a1)
 {
-  int result;
-
-  if ( a1 != nullptr )
-  {
-    Curl_hash_clean(a1);
-    return ((int (*)(uint32_t *))Curl_cfree)(a1);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1a4adf0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -1963,15 +1967,7 @@ int Curl_llist_remove(int a1, uint32_t *a2, int a3)
 // ----------------------------------------------------------------------------
 int Curl_llist_destroy(int a1, int a2)
 {
-  int result;
-
-  if ( a1 != 0 )
-  {
-    while ( *(uint32_t *)(a1 + 12) != 0 )
-      Curl_llist_remove(a1, *(uint32_t **)(a1 + 4), a2);
-    return ((int (*)(int))Curl_cfree)(a1);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1a4bae0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2288,28 +2284,7 @@ int Curl_write(int a1, int a2, int a3, int a4, int *a5)
 // ----------------------------------------------------------------------------
 int Curl_read_plain(int fd, void *buf, size_t n, ssize_t *a4)
 {
-  ssize_t v4;
-  int v5;
-  int v6;
-  int result;
-  int v8;
-
-  v4 = recv(fd, buf, n, 0);
-  if ( v4 == -1 )
-  {
-    v8 = *(uint32_t *)__errno(v6, v5);
-    if ( v8 == 4 )
-      return 81;
-    result = 56;
-    if ( v8 == 11 )
-      return 81;
-  }
-  else
-  {
-    *a4 = v4;
-    return 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a4d560)((uint32_t)fd, (uint32_t)(uintptr_t)buf, (uint32_t)n, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -2506,32 +2481,7 @@ int (*Curl_client_write(int a1, int a2, char *s, size_t a4))(char *, int, size_t
 // ----------------------------------------------------------------------------
 ssize_t Curl_recv_plain(int *a1, int a2, void *buf, size_t n, uint32_t *a5)
 {
-  int v5;
-  int v6;
-  ssize_t v7;
-  uint32_t *v9;
-  int v10;
-  int v11;
-
-  v7 = recv(a1[a2 + 76], buf, n, 0);
-  *a5 = 0;
-  if ( v7 == -1 )
-  {
-    v9 = (uint32_t *)__errno(v6, v5);
-    if ( *v9 == 4 || *v9 == 11 )
-    {
-      *a5 = 81;
-    }
-    else
-    {
-      v11 = *v9;
-      v10 = Curl_strerror(a1, *v9);
-      Curl_failf(*a1, "Recv failure: %s", v10);
-      *(uint32_t *)(*a1 + 34032) = v11;
-      *a5 = 56;
-    }
-  }
-  return v7;
+  return (ssize_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a4dfe0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)buf, (uint32_t)n, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -2540,33 +2490,7 @@ ssize_t Curl_recv_plain(int *a1, int a2, void *buf, size_t n, uint32_t *a5)
 // ----------------------------------------------------------------------------
 ssize_t Curl_send_plain(int *a1, int a2, void *buf, size_t n, uint32_t *a5)
 {
-  int v5;
-  int v6;
-  ssize_t v7;
-  uint32_t *v9;
-  int v10;
-  int v11;
-
-  v7 = send(a1[a2 + 76], buf, n, 0x4000);
-  *a5 = 0;
-  if ( v7 == -1 )
-  {
-    v9 = (uint32_t *)__errno(v6, v5);
-    if ( *v9 == 4 || *v9 == 11 )
-    {
-      *a5 = 81;
-      return 0;
-    }
-    else
-    {
-      v11 = *v9;
-      v10 = Curl_strerror(a1, *v9);
-      Curl_failf(*a1, "Send failure: %s", v10);
-      *(uint32_t *)(*a1 + 34032) = v11;
-      *a5 = 55;
-    }
-  }
-  return v7;
+  return (ssize_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a4e0c0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)buf, (uint32_t)n, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -4104,34 +4028,7 @@ const char * curl_share_strerror(int a1)
 // ----------------------------------------------------------------------------
 int Curl_strerror(int a1, int a2, int a3, int a4)
 {
-  int v4;
-  int v5;
-  char *v6;
-  char *v7;
-  char *v8;
-  int v9;
-  int v10;
-  int v11;
-
-  v4 = *(uint32_t *)__errno(a1, a2);
-  *(uint8_t *)(a3 + 624) = 0;
-  v5 = a3 + 624;
-  if ( strerror_r(a4, (char *)(uintptr_t)(a3 + 624), 255) != 0 && *(uint8_t *)(a3 + 624) == 0 )
-    curl_msnprintf(a3 + 624, 255, (int)(uintptr_t)("Unknown error %d"), a4);
-  *(uint8_t *)(a3 + 879) = 0;
-  v6 = (char *)(strrchr((const char *)(a3 + 624), 10));
-  if ( v6 != nullptr && (int)(uintptr_t)(&v6[-v5]) > 1 )
-    *v6 = 0;
-  v7 = (char *)(strrchr((const char *)(a3 + 624), 13));
-  if ( v7 != nullptr )
-  {
-    v8 = &v7[-v5];
-    if ( (int)(uintptr_t)(&v7[-v5]) > 0 )
-      *v7 = 0;
-  }
-  if ( *(uint32_t *)__errno(v9, v8) != v4 )
-    *(uint32_t *)__errno(v11, v10) = v4;
-  return a3 + 624;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a53a60)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -7614,72 +7511,7 @@ int Curl_persistconninfo(int *a1)
 // ----------------------------------------------------------------------------
 int Curl_updateconninfo(int a1, int fd)
 {
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  typedef socklen_t _g4_t_len;
-  typedef struct sockaddr _g4_t_addr;
-  typedef struct sockaddr _g4_t_v29;
-  enum : size_t {
-    _g4_s0 = 368u,
-    _g4_s1 = (12u + sizeof(_g4_t_len)) > _g4_s0 ? (12u + sizeof(_g4_t_len)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_addr)) > _g4_s1 ? (16u + sizeof(_g4_t_addr)) : _g4_s1,
-    _g4_s3 = (144u + sizeof(_g4_t_v29)) > _g4_s2 ? (144u + sizeof(_g4_t_v29)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_len &len = *reinterpret_cast<_g4_t_len *>(_g4_sf + 12u);
-  _g4_t_addr &addr = *reinterpret_cast<_g4_t_addr *>(_g4_sf + 16u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 144u);
-
-  v2 = *(uint32_t *)a1;
-  if ( *(uint8_t *)(a1 + 437) != 0 )
-    return Curl_persistconninfo((int *)a1);
-  len = 128;
-  if ( getpeername(fd, &addr, &len) != 0 )
-  {
-    v11 = *(uint32_t *)__errno(v3, &len);
-    v14 = Curl_strerror(v13, v12, a1, v11);
-    return Curl_failf(v2, "getpeername() failed with errno %d: %s", v11, v14);
-  }
-  len = 128;
-  if ( getsockname(fd, &v29, &len) != 0 )
-  {
-    v15 = *(uint32_t *)__errno(v5, v4);
-    v18 = Curl_strerror(v17, v16, a1, v15);
-    return Curl_failf(v2, "getsockname() failed with errno %d: %s", v15, v18);
-  }
-  if ( (uint8_t)sub_1A5CB30((uint8_t *)&addr, (char *)(a1 + 158), v5, (uint32_t *)(a1 + 204)) == 0 )
-  {
-    v19 = *(uint32_t *)__errno(v7, v6);
-    v22 = Curl_strerror(v21, v20, a1, v19);
-    return Curl_failf(v2, "ssrem inet_ntop() failed with errno %d: %s", v19, v22);
-  }
-  if ( (uint8_t)sub_1A5CB30((uint8_t *)&v29, (char *)(a1 + 208), v7, (uint32_t *)(a1 + 256)) != 0 )
-    return Curl_persistconninfo((int *)a1);
-  v23 = *(uint32_t *)__errno(v9, v8);
-  v26 = Curl_strerror(v25, v24, a1, v23);
-  return Curl_failf(v2, "ssloc inet_ntop() failed with errno %d: %s", v23, v26);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1a5ce30)((uint32_t)a1, (uint32_t)fd);
 }
 
 // ----------------------------------------------------------------------------
@@ -9032,15 +8864,7 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 int Curl_fileinfo_dtor(int a1, int a2)
 {
-  int result;
-
-  if ( a2 != 0 )
-  {
-    if ( *(uint32_t *)(a2 + 60) != 0 )
-      ((void (*)(uint32_t))Curl_cfree)(*(uint32_t *)(a2 + 60));
-    return ((int (*)(int))Curl_cfree)(a2);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1a61b60)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -15050,50 +14874,7 @@ LABEL_42:
 // ----------------------------------------------------------------------------
 int Curl_blockread_all(int a1, int a2, char *a3, size_t a4, uint32_t *a5, int a6)
 {
-  int v7;
-  int v8;
-  int result;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11[5];
-  typedef ssize_t _g4_t_v12[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v10)) > _g4_s0 ? (4u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v11)) > _g4_s1 ? (8u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v12)) > _g4_s2 ? (28u + sizeof(_g4_t_v12)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
-
-  v10 = 0;
-  *a5 = 0;
-  while ( 1 )
-  {
-    do
-    {
-      curlx_tvnow(v11);
-      v7 = curlx_tvdiff(v11[0], v11[1], *(uint32_t *)(a1 + 296), *(uint32_t *)(a1 + 300));
-      if ( v7 > a6 )
-        return 28;
-      if ( Curl_socket_ready(v8, a6 - v7, a2, 0xFFFFFFFF, a6 - v7) <= 0 )
-        return -1;
-      result = Curl_read_plain(a2, a3, a4, v12);
-    }
-    while ( result == 81 );
-    if ( result != 0 )
-      return result;
-    if ( a4 == v12[0] )
-      break;
-    if ( v12[0] == 0 )
-      return -1;
-    a4 -= v12[0];
-    a3 += v12[0];
-    v10 += v12[0];
-  }
-  *a5 = v10 + a4;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a71190)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------

@@ -145,9 +145,22 @@ def phantom_pad(params):
     return None, params
 
 
+def _fn_paren(txt, pos):
+    """Return (name_start, param_open_idx) for the first function definition after pos,
+    skipping function-pointer return wrappers like 'void (**foo::bar(int a))(int)'."""
+    i = txt.find("(", pos)
+    if i < 0:
+        return -1, -1
+    if txt[i + 1:].lstrip().startswith("*"):
+        j = txt.find("(", i + 1)
+        if j >= 0:
+            return i + 1, j
+    return pos, i
+
+
 def def_params(txt, pos):
     """Parameter list of the first function definition after pos."""
-    i = txt.find("(", pos)
+    _, i = _fn_paren(txt, pos)
     if i < 0:
         return None
     depth, j = 0, i
@@ -185,9 +198,11 @@ def source_names():
                 names.setdefault(int(m.group(2), 16), {})[m.group(1)] = n
             for m in ADDR_RE.finditer(txt):
                 # '// Address: 0x...' blocks: the name comes from the definition below
-                i = txt.find("(", m.end())
-                head = txt[m.end():i]
-                if i < 0 or "\n{" in head or ";" in head:
+                ns, i = _fn_paren(txt, m.end())
+                if i < 0:
+                    continue
+                head = txt[ns:i]
+                if "\n{" in head or ";" in head:
                     continue
                 name = head.split()[-1].lstrip("*&") if head.split() else ""
                 params = def_params(txt, m.end())

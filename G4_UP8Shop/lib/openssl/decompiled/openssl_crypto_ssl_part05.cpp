@@ -1,5 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_crypto_ssl_part05.h"
+extern "C" void g4r_19fe550(void);
+extern "C" void g4r_19fe5c0(void);
+extern "C" void g4r_1a1bfd0(void);
+extern "C" void g4r_1a23df0(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1a2d4d0(void);
@@ -1589,21 +1593,7 @@ LABEL_4:
 // ----------------------------------------------------------------------------
 int BN_BLINDING_free(void ***a1)
 {
-  int result;
-
-  if ( a1 != nullptr )
-  {
-    if ( *a1 != nullptr )
-      BN_free(*a1);
-    if ( a1[1] != nullptr )
-      BN_free(a1[1]);
-    if ( a1[2] != nullptr )
-      BN_free(a1[2]);
-    if ( a1[3] != nullptr )
-      BN_free(a1[3]);
-    return CRYPTO_free(a1);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_19fe550)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -1612,67 +1602,7 @@ int BN_BLINDING_free(void ***a1)
 // ----------------------------------------------------------------------------
 void *** BN_BLINDING_new(uint32_t *a1, uint32_t *a2, int a3)
 {
-  uint8_t *v3;
-  void ***v4;
-  uint16_t *v5;
-  unsigned int v6;
-  uint16_t *v7;
-  void **v8;
-  void **v9;
-  void **v10;
-  int v11;
-  void ***v13;
-
-  v3 = CRYPTO_malloc(44, (int)(uintptr_t)(&unk_1B15112), 0);
-  v4 = (void ***)v3;
-  if ( v3 == nullptr )
-  {
-    ERR_put_error(3, 102, 65, (int)(uintptr_t)(&unk_1B15112), 0);
-    return v4;
-  }
-  v5 = (uint16_t *)(v3);
-  v6 = 44;
-  if ( ((uint8_t)(uintptr_t)v3 & 1) != 0 )
-  {
-    *v3 = 0;
-    v5 = (uint16_t *)(v3 + 1);
-    LOBYTE(v6) = 43;
-  }
-  if ( ((uint8_t)(uintptr_t)v5 & 2) != 0 )
-  {
-    *v5 = 0;
-    v6 -= 2;
-    ++v5;
-  }
-  memset(v5, 0, 4 * (v6 >> 2));
-  v7 = &v5[2 * (v6 >> 2)];
-  if ( (v6 & 2) == 0 )
-  {
-    if ( (v6 & 1) == 0 )
-      goto LABEL_8;
-    goto LABEL_17;
-  }
-  *v7++ = 0;
-  if ( (v6 & 1) != 0 )
-LABEL_17:
-    *(uint8_t *)v7 = 0;
-LABEL_8:
-  if ( (a1 == nullptr || (v8 = BN_dup(a1), *v4 = v8, v8 != nullptr))
-    && (a2 == nullptr || (v9 = BN_dup(a2), v4[1] = v9, v9 != nullptr))
-    && (v10 = BN_dup((uint32_t *)a3), v4[3] = v10, v10 != nullptr) )
-  {
-    if ( (*(uint8_t *)(a3 + 16) & 4) != 0 )
-      v10[4] = (void *)((unsigned int)(uintptr_t)(v10[4]) | 4);
-    v4[7] = (void **)&dword_20;
-    CRYPTO_THREADID_current(v11, a3, v4 + 5);
-  }
-  else
-  {
-    v13 = v4;
-    v4 = nullptr;
-    BN_BLINDING_free(v13);
-  }
-  return v4;
+  return (void ***)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_19fe5c0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -14732,71 +14662,7 @@ int ENGINE_get_prev(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int ENGINE_add(const char **a1)
 {
-  int v1;
-  const char *s2;
-  int v3;
-  int v4;
-  bool v5;
-  int v6;
-  int v7;
-  int v9;
-
-  if ( a1 == nullptr )
-  {
-    v7 = 0;
-    ERR_put_error(38, 105, 67, (int)(uintptr_t)(&unk_1B15112), 0);
-    return v7;
-  }
-  if ( *a1 == nullptr || a1[1] == nullptr )
-    ERR_put_error(38, 105, 108, (int)(uintptr_t)(&unk_1B15112), 0);
-  CRYPTO_lock(9, 30, (int)(uintptr_t)(&unk_1B15112), 0);
-  v9 = dword_2141E38;
-  if ( dword_2141E38 != 0 )
-  {
-    s2 = *a1;
-    v3 = dword_2141E38;
-    do
-    {
-      v4 = strcmp(*(const char **)v3, s2);
-      v3 = *(uint32_t *)(v3 + 108);
-      v5 = v4 == 0;
-    }
-    while ( !v5 && v3 != 0 );
-    if ( v5 )
-    {
-      ERR_put_error(38, 120, 103, (int)(uintptr_t)(&unk_1B15112), 0);
-      goto LABEL_13;
-    }
-    if ( v9 != 0 )
-    {
-      v6 = dword_2141E3C;
-      if ( dword_2141E3C == 0 || *(uint32_t *)(dword_2141E3C + 108) != 0 )
-        goto LABEL_12;
-      *(uint32_t *)(dword_2141E3C + 108) = (uint32_t)(uintptr_t)(a1);
-      a1[26] = (const char *)v6;
-LABEL_18:
-      ++a1[22];
-      dword_2141E3C = (int)(uintptr_t)(a1);
-      a1[27] = nullptr;
-      v7 = 1;
-      goto LABEL_14;
-    }
-  }
-  if ( dword_2141E3C == 0 )
-  {
-    a1[26] = nullptr;
-    dword_2141E38 = (int)(uintptr_t)(a1);
-    engine_cleanup_add_last(v1, (int)(uintptr_t)(sub_1A1C3B0));
-    goto LABEL_18;
-  }
-LABEL_12:
-  ERR_put_error(38, 120, 110, (int)(uintptr_t)(&unk_1B15112), 0);
-LABEL_13:
-  v7 = 0;
-  ERR_put_error(38, 105, 110, (int)(uintptr_t)(&unk_1B15112), 0);
-LABEL_14:
-  CRYPTO_lock(10, 30, (int)(uintptr_t)(&unk_1B15112), 0);
-  return v7;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1a1bfd0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -18376,115 +18242,7 @@ int (**RAND_SSLeay())(int, int)
 // ----------------------------------------------------------------------------
 int RAND_poll()
 {
-  unsigned int v0;
-  unsigned int v1;
-  signed int v3;
-  char *v4;
-  char **v5;
-  int egd_bytes;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  ssize_t v12;
-  typedef int _g4_t_fd;
-  typedef struct stat *_g4_t_v14;
-  typedef signed int _g4_t_v15;
-  typedef __pid_t _g4_t_v16;
-  typedef __uid_t _g4_t_v17;
-  typedef struct pollfd _g4_t_fds;
-  typedef uint8_t _g4_t_buf[32];
-  typedef struct stat _g4_t_v20[3];
-  enum : size_t {
-    _g4_s0 = 448u,
-    _g4_s1 = (0u + sizeof(_g4_t_fd)) > _g4_s0 ? (0u + sizeof(_g4_t_fd)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v14)) > _g4_s1 ? (4u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v15)) > _g4_s2 ? (8u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v16)) > _g4_s3 ? (12u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v17)) > _g4_s4 ? (20u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_fds)) > _g4_s5 ? (24u + sizeof(_g4_t_fds)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_buf)) > _g4_s6 ? (32u + sizeof(_g4_t_buf)) : _g4_s6,
-    _g4_s8 = (64u + sizeof(_g4_t_v20)) > _g4_s7 ? (64u + sizeof(_g4_t_v20)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_fd &fd = *reinterpret_cast<_g4_t_fd *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 4u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 20u);
-  _g4_t_fds &fds = *reinterpret_cast<_g4_t_fds *>(_g4_sf + 24u);
-  _g4_t_buf &buf = *reinterpret_cast<_g4_t_buf *>(_g4_sf + 32u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 64u);
-
-  v16 = getpid();
-  v15 = 0;
-  memset(v20, 0, sizeof(v20));
-  v0 = 0;
-  do
-  {
-    fd = open((const char *)(uintptr_t)off_2045E88[v0], 2304);
-    if ( fd >= 0 )
-    {
-      v14 = &v20[v0];
-      if ( fstat(fd, v14) == 0 )
-      {
-        if ( v0 == 0 )
-          goto LABEL_23;
-        v1 = 0;
-        while ( v20[v1].st_ino != v14->st_ino || v14->st_dev != v20[v1].st_dev )
-        {
-          ++v1;
-          if ( v1 == v0 )
-            goto LABEL_23;
-        }
-        if ( v1 >= v0 )
-        {
-LABEL_23:
-          fds.fd = fd;
-          fds.events = 1;
-          fds.revents = 0;
-          if ( poll(&fds, 1u, 10) >= 0 && (fds.revents & 1) != 0 && (v12 = read(fd, &buf[v15], 32 - v15)) > 0 )
-          {
-            v15 += v12;
-          }
-          else if ( *(uint32_t *)__errno(v9, v8) != 4 )
-          {
-            __errno(v11, v10);
-          }
-        }
-      }
-      close(fd);
-    }
-    ++v0;
-  }
-  while ( v15 <= 31 && v0 <= 2 );
-  v3 = v15;
-  v4 = (char *)(uintptr_t)(off_20CF7E0[0]);
-  if ( v15 <= 31 && off_20CF7E0[0] != 0 )
-  {
-    v5 = (char **)(off_20CF7E0);
-    do
-    {
-      ++v5;
-      egd_bytes = RAND_query_egd_bytes(v4, (int)(uintptr_t)(&buf[v3]), 32 - v3);
-      if ( egd_bytes > 0 )
-        v3 += egd_bytes;
-      v4 = *v5;
-    }
-    while ( v3 <= 31 && v4 != nullptr );
-  }
-  if ( v3 != 0 )
-  {
-    RAND_add((int)(uintptr_t)(buf), 32, COERCE__INT64((double)v3));
-    OPENSSL_cleanse(buf, v3);
-  }
-  v17 = v16;
-  RAND_add((int)(uintptr_t)(&v17), 4, 0);
-  v17 = getuid();
-  RAND_add((int)(uintptr_t)(&v17), 4, 0);
-  v17 = time(nullptr);
-  RAND_add((int)(uintptr_t)(&v17), 4, 0);
-  return 1;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_1a23df0)();
 }
 
 // ----------------------------------------------------------------------------

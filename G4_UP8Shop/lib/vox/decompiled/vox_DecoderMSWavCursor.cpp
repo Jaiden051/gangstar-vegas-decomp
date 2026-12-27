@@ -1,5 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_DecoderMSWavCursor.h"
+extern "C" void g4r_fe59d0(void);
+extern "C" void g4r_fe5a50(void);
+extern "C" void g4r_fe5ad0(void);
+extern "C" void g4r_fe5b50(void);
+extern "C" void g4r_fe5be0(void);
+extern "C" void g4r_fe67d0(void);
+extern "C" void g4r_fe6da0(void);
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderMSWavCursor::SetLoop  (binary VA: 0xfe5970)
@@ -21,19 +28,7 @@ int vox::DecoderMSWavCursor::SetLoop(vox::DecoderMSWavCursor::Self *self, bool a
 // ----------------------------------------------------------------------------
 int vox::DecoderMSWavCursor::HasData(vox::DecoderMSWavCursor::Self *self)
 {
-  int CurThreadId;
-  int v2;
-  int v3;
-  vox::VoxThread::Self *v5;
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  v2 = 0;
-  v3 = *((uint32_t *)self + 9);
-  if ( v3 != 0 )
-    v2 = (*(int (**)(uint32_t, int))(*(uint32_t *)v3 + 16))(*((uint32_t *)self + 9), CurThreadId);
-  sub_BA06B0();
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fe59d0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -42,19 +37,7 @@ int vox::DecoderMSWavCursor::HasData(vox::DecoderMSWavCursor::Self *self)
 // ----------------------------------------------------------------------------
 int vox::DecoderMSWavCursor::Seek(vox::DecoderMSWavCursor::Self *self, unsigned int a2)
 {
-  int v2;
-  int v3;
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  v2 = *((uint32_t *)self + 9);
-  if ( v2 != 0 )
-    v3 = G4_VCALL<int>(v2, 12, a2);
-  else
-    v3 = -1;
-  sub_BA06B0();
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fe5a50)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -63,21 +46,7 @@ int vox::DecoderMSWavCursor::Seek(vox::DecoderMSWavCursor::Self *self, unsigned 
 // ----------------------------------------------------------------------------
 int vox::DecoderMSWavCursor::IsSeekable(vox::DecoderMSWavCursor::Self *self)
 {
-  int CurThreadId;
-  int v2;
-  uint8_t v3;
-  vox::VoxThread::Self *v5;
-  uint8_t v6;
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  v2 = *((uint32_t *)self + 6);
-  v3 = 0;
-  if ( v2 != 0 && *((uint32_t *)self + 4) != 0 )
-    v3 = (*(int (**)(uint32_t, int))(*(uint32_t *)v2 + 20))(*((uint32_t *)self + 6), CurThreadId);
-  v6 = v3;
-  sub_BA06B0();
-  return v6;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fe5ad0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -86,18 +55,7 @@ int vox::DecoderMSWavCursor::IsSeekable(vox::DecoderMSWavCursor::Self *self)
 // ----------------------------------------------------------------------------
 int vox::DecoderMSWavCursor::Decode(vox::DecoderMSWavCursor::Self *self, void *a2, int a3)
 {
-  int v3;
-  int v4;
-  vox::VoxThread::Self *v6;
-
-  vox::VoxThread::GetCurThreadId(v6);
-  sub_BA06A0();
-  v3 = 0;
-  v4 = *((uint32_t *)self + 9);
-  if ( v4 != 0 )
-    v3 = G4_VCALL<int>(v4, 8, a2, a3);
-  sub_BA06B0();
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fe5b50)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -106,21 +64,7 @@ int vox::DecoderMSWavCursor::Decode(vox::DecoderMSWavCursor::Self *self, void *a
 // ----------------------------------------------------------------------------
 void vox::DecoderMSWavCursor::Destroy(vox::DecoderMSWavCursor::Self *self)
 {
-  int CurThreadId;
-  void (***v2)(uint32_t, int);
-  vox::VoxThread::Self *v3;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CE68);
-  CurThreadId = vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  v2 = *((void (****)(uint32_t, int))self + 9);
-  if ( v2 != nullptr )
-  {
-    (**v2)(*((uint32_t *)self + 9), CurThreadId);
-    VoxFreeInternal(*((void **)self + 9));
-  }
-  sub_BA06B0();
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CD28);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_fe5be0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -346,18 +290,7 @@ LABEL_11:
 // ----------------------------------------------------------------------------
 bool vox::DecoderMSWavCursor::ValidateTrackParams(int a1, uint32_t *a2)
 {
-  bool v2;
-  vox::VoxThread::Self *v4;
-  bool v5;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  v2 = false;
-  if ( a2[2] == 16 && a2[3] != 0 && (unsigned int)(*a2 - 1) <= 1 )
-    v2 = (int32_t)a2[1] > 0;
-  v5 = v2;
-  sub_BA06B0();
-  return v5;
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fe67d0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -609,118 +542,7 @@ LABEL_18:
 // ----------------------------------------------------------------------------
 void vox::DecoderMSWavCursor::Construct(vox::DecoderMSWavCursor::Self *a1, int a2, int a3)
 {
-  int v3;
-  uint16_t *v4;
-  int16_t v5;
-  vox::VoxMSWavSubDecoder::Self *v6;
-  int v7;
-  int v8;
-  int v9;
-  const void *v10;
-  vox::VoxThread::Self *v11;
-  bool v12;
-
-  *((uint32_t *)a1 + 5) = a2;
-  *((uint32_t *)a1 + 6) = a3;
-  *((uint32_t *)a1 + 1) = 0;
-  *((uint32_t *)a1 + 2) = 0;
-  *((uint32_t *)a1 + 3) = 0;
-  *((uint32_t *)a1 + 4) = 0;
-  *((uint8_t *)a1 + 28) = 0;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_208CE68);
-  *((uint32_t *)a1 + 9) = 0;
-  vox::VoxThread::GetCurThreadId(v11);
-  sub_BA06A0();
-  v3 = *((uint32_t *)a1 + 5);
-  v4 = (uint16_t *)(v3 + 4);
-  *((uint32_t *)a1 + 8) = v3 + 4;
-  if ( *(uint8_t *)(v3 + 68) != 0 )
-  {
-    if ( (uint8_t)vox::DecoderMSWavCursor::ParseFile(a1) == 0 )
-    {
-LABEL_18:
-      *((uint32_t *)a1 + 1) = 0;
-      *((uint32_t *)a1 + 2) = 0;
-      *((uint32_t *)a1 + 3) = 0;
-      *((uint32_t *)a1 + 4) = 0;
-      goto LABEL_10;
-    }
-    *(uint8_t *)(*((uint32_t *)a1 + 5) + 68) = 0;
-    v4 = *((uint16_t **)a1 + 8);
-  }
-  v12 = false;
-  if ( memcmp(v4, "RIFF", 4u) == 0 )
-  {
-    v10 = v4 + 4;
-    v5 = v4[10];
-    v12 = memcmp(v10, "WAVE", 4u) == 0;
-    if ( v5 != 1 )
-    {
-LABEL_4:
-      if ( v5 == 17 )
-      {
-        if ( v12 )
-        {
-          v6 = (vox::VoxMSWavSubDecoder::Self *)VoxAllocInternal(
-                                            0x8Cu,
-                                            0,
-                                            (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_mswav.cpp"),
-                                            (int)(uintptr_t)("DecoderMSWavCursor"),
-                                            97);
-          vox::VoxMSWavSubDecoderIMAADPCM::Construct(v6, a3, *((uint32_t *)a1 + 8));
-          *((uint32_t *)a1 + 9) = (uint32_t)(uintptr_t)(v6);
-          goto LABEL_8;
-        }
-      }
-      else if ( v5 == 2 && v12 )
-      {
-        v6 = (vox::VoxMSWavSubDecoder::Self *)VoxAllocInternal(
-                                          0x454u,
-                                          0,
-                                          (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_mswav.cpp"),
-                                          (int)(uintptr_t)("DecoderMSWavCursor"),
-                                          102);
-        vox::VoxMSWavSubDecoderMSADPCM::Construct(v6, a3, *((uint32_t *)a1 + 8));
-        *((uint32_t *)a1 + 9) = (uint32_t)(uintptr_t)(v6);
-        goto LABEL_8;
-      }
-      goto LABEL_7;
-    }
-  }
-  else
-  {
-    v5 = v4[10];
-    if ( v5 != 1 )
-      goto LABEL_4;
-  }
-  if ( v12 )
-  {
-    v6 = (vox::VoxMSWavSubDecoder::Self *)VoxAllocInternal(
-                                      0x3Cu,
-                                      0,
-                                      (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_mswav.cpp"),
-                                      (int)(uintptr_t)("DecoderMSWavCursor"),
-                                      93);
-    vox::VoxMSWavSubDecoderPCM::Construct(v6, a3, *((uint32_t *)a1 + 8));
-    *((uint32_t *)a1 + 9) = (uint32_t)(uintptr_t)(v6);
-    goto LABEL_8;
-  }
-LABEL_7:
-  v6 = *((vox::VoxMSWavSubDecoder::Self **)a1 + 9);
-LABEL_8:
-  if ( v6 == nullptr )
-    goto LABEL_18;
-  v7 = *((uint32_t *)v6 + 6);
-  v8 = *((uint32_t *)v6 + 4);
-  v9 = *((uint32_t *)v6 + 5);
-  *((uint32_t *)a1 + 4) = *((uint32_t *)v6 + 7);
-  *((uint32_t *)a1 + 3) = v7;
-  *((uint32_t *)a1 + 1) = v8;
-  *((uint32_t *)a1 + 2) = v9;
-  if ( !vox::DecoderMSWavCursor::ValidateTrackParams((int)(uintptr_t)(a1), (uint32_t *)a1 + 1) )
-    goto LABEL_18;
-LABEL_10:
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fe6da0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 

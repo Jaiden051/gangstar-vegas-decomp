@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_DecoderStbVorbis.h"
+extern "C" void g4r_fe9390(void);
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderStbVorbis::Destroy  (binary VA: 0xfe9300)
@@ -29,14 +30,7 @@ void vox::DecoderStbVorbis::Destroy_eafe9350(vox::DecoderStbVorbis::Self *self)
 // ----------------------------------------------------------------------------
 int vox::DecoderStbVorbis::DestroyCursor(vox::DecoderStbVorbis::Self *self, vox::DecoderCursorInterface::Self *a2)
 {
-  int result;
-
-  if ( a2 != nullptr )
-  {
-    (**(void (***)(vox::DecoderCursorInterface::Self *))a2)(a2);
-    return VoxFreeInternal(a2);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fe9390)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_DecoderMPC8.h"
+extern "C" void g4r_fdf920(void);
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderMPC8::DestroyCursor  (binary VA: 0xfdf920)
@@ -7,14 +8,7 @@
 // ----------------------------------------------------------------------------
 int vox::DecoderMPC8::DestroyCursor(vox::DecoderMPC8::Self *self, vox::DecoderCursorInterface::Self *a2)
 {
-  int result;
-
-  if ( a2 != nullptr )
-  {
-    (**(void (***)(vox::DecoderCursorInterface::Self *))a2)(a2);
-    return VoxFreeInternal(a2);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fdf920)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

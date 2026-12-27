@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_StreamMemoryBuffer.h"
+extern "C" void g4r_103c230(void);
+extern "C" void g4r_103ca30(void);
 
 // ----------------------------------------------------------------------------
 // Function: vox::StreamMemoryBuffer::DestroyCursor  (binary VA: 0x103c230)
@@ -7,14 +9,7 @@
 // ----------------------------------------------------------------------------
 int vox::StreamMemoryBuffer::DestroyCursor(vox::StreamMemoryBuffer::Self *self, vox::StreamCursorInterface::Self *a2)
 {
-  int result;
-
-  if ( a2 != nullptr )
-  {
-    (**(void (***)(vox::StreamCursorInterface::Self *))a2)(a2);
-    return VoxFreeInternal(a2);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_103c230)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -72,54 +67,7 @@ void vox::StreamMemoryBuffer::Destroy_ea103c4b0(void **self)
 // ----------------------------------------------------------------------------
 int vox::StreamMemoryBuffer::Construct(int a1, int a2)
 {
-  signed int v2;
-  void *v3;
-  vox::VoxThread::Self *dest;
-  int CurThreadId;
-
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_208DA48);
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint8_t *)(a1 + 12) = 1;
-  CurThreadId = vox::VoxThread::GetCurThreadId(dest);
-  sub_BA06A0("StreamMemoryBuffer::StreamMemoryBuffer", CurThreadId);
-  if ( a2 == 0 )
-    { sub_BA06B0("StreamMemoryBuffer::StreamMemoryBuffer", CurThreadId); return 0; }
-  v2 = *(uint32_t *)(a2 + 4);
-  *(uint32_t *)(a1 + 4) = v2;
-  if ( *(uint8_t *)(a2 + 8) != 0 )
-  {
-    *(uint8_t *)(a1 + 12) = 1;
-    if ( *(uint8_t *)(a2 + 8) == 0 )
-    {
-LABEL_8:
-      *(uint32_t *)(a1 + 8) = *(uint32_t *)a2;
-      { sub_BA06B0("StreamMemoryBuffer::StreamMemoryBuffer", CurThreadId); return 0; }
-    }
-  }
-  else
-  {
-    *(uint8_t *)(a1 + 12) = *(uint8_t *)(a2 + 9);
-    if ( *(uint8_t *)(a2 + 8) == 0 )
-      goto LABEL_8;
-  }
-  if ( *(uint8_t *)(a2 + 9) != 0 )
-    goto LABEL_8;
-  if ( v2 > 0 )
-  {
-    v3 = (void *)VoxAllocInternal(
-                   v2,
-                   0,
-                   (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_stream_memorybuffer.cpp"),
-                   (int)(uintptr_t)("StreamMemoryBuffer"),
-                   42);
-    *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(v3);
-    if ( v3 != nullptr )
-      memcpy(v3, *(const void **)a2, *(uint32_t *)(a1 + 4));
-    else
-      *(uint32_t *)(a1 + 4) = 0;
-  }
-  { sub_BA06B0("StreamMemoryBuffer::StreamMemoryBuffer", CurThreadId); return 0; }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_103ca30)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

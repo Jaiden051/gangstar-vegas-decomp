@@ -1,5 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_DecoderRawCursor.h"
+extern "C" void g4r_fdeb10(void);
+extern "C" void g4r_fdebc0(void);
+extern "C" void g4r_fdec60(void);
+extern "C" void g4r_fded70(void);
+extern "C" void g4r_fdee40(void);
+extern "C" void g4r_fdf5e0(void);
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderRawCursor::HasData  (binary VA: 0xfdeb10)
@@ -7,28 +13,7 @@
 // ----------------------------------------------------------------------------
 int vox::DecoderRawCursor::HasData(vox::DecoderRawCursor::Self *self)
 {
-  int CurThreadId;
-  uint8_t v2;
-  vox::VoxThread::Self *v4;
-  uint8_t v5;
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  v2 = 0;
-  if ( *((uint8_t *)self + 29) == 0 )
-  {
-    if ( *((uint8_t *)self + 28) != 0
-      && (*(uint8_t (**)(uint32_t, int))(**((uint32_t **)self + 6) + 36))(
-           *((uint32_t *)self + 6),
-           CurThreadId) != 0 )
-    {
-      G4_VCALL<void>(self, 44, 0);
-    }
-    v2 = (*(int (**)(uint32_t))(**((uint32_t **)self + 6) + 36))(*((uint32_t *)self + 6)) ^ 1;
-  }
-  v5 = v2;
-  sub_BA06B0();
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fdeb10)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -37,24 +22,7 @@ int vox::DecoderRawCursor::HasData(vox::DecoderRawCursor::Self *self)
 // ----------------------------------------------------------------------------
 int vox::DecoderRawCursor::Seek(vox::DecoderRawCursor::Self *self, unsigned int a2)
 {
-  int v2;
-  vox::VoxThread::Self *v4;
-  int v5;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  v2 = -1;
-  if ( *((uint32_t *)self + 4) >= a2 )
-  {
-    (*(void (**)(uint32_t, unsigned int, uint32_t))(**((uint32_t **)self + 6) + 16))(
-      *((uint32_t *)self + 6),
-      a2 * *((uint32_t *)self + 1) * (*((int *)self + 3) >> 3),
-      0);
-    v2 = 0;
-  }
-  v5 = v2;
-  sub_BA06B0();
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fdebc0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -63,39 +31,7 @@ int vox::DecoderRawCursor::Seek(vox::DecoderRawCursor::Self *self, unsigned int 
 // ----------------------------------------------------------------------------
 int vox::DecoderRawCursor::DecodeRef(vox::DecoderRawCursor::Self *self, void **a2, int a3)
 {
-  int CurThreadId;
-  int v4;
-  char v6;
-  vox::VoxThread::Self *v7;
-  int v8;
-  int v9;
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(v7);
-  sub_BA06A0();
-  if ( (*(uint8_t (**)(uint32_t, int))(**((uint32_t **)self + 6) + 40))(*((uint32_t *)self + 6), CurThreadId) != 0 )
-  {
-    v4 = (*(int (**)(uint32_t, void **, int))(**((uint32_t **)self + 6) + 32))(*((uint32_t *)self + 6), a2, a3);
-    if ( *((uint8_t *)self + 28) != 0 )
-    {
-      v9 = v4;
-      v6 = (*(int (**)(uint32_t))(**((uint32_t **)self + 6) + 36))(*((uint32_t *)self + 6));
-      v4 = v9;
-      if ( v6 != 0 )
-      {
-        (*(void (**)(uint32_t, uint32_t, uint32_t))(**((uint32_t **)self + 6) + 16))(*((uint32_t *)self + 6), 0, 0);
-        v4 = v9;
-      }
-    }
-  }
-  else
-  {
-    v4 = G4_VCALL<int>(self, 16, *a2, a3);
-  }
-  if ( v4 == 0 )
-    *((uint8_t *)self + 29) = 1;
-  v8 = v4;
-  sub_BA06B0();
-  return v8;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fdec60)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -104,35 +40,7 @@ int vox::DecoderRawCursor::DecodeRef(vox::DecoderRawCursor::Self *self, void **a
 // ----------------------------------------------------------------------------
 int vox::DecoderRawCursor::Decode(vox::DecoderRawCursor::Self *self, char *a2, int a3)
 {
-  int v3;
-  int v4;
-  int v5;
-  vox::VoxThread::Self *v7;
-
-  v3 = 0;
-  vox::VoxThread::GetCurThreadId(v7);
-  sub_BA06A0();
-  if ( a3 > 0 )
-  {
-    v4 = a3;
-    do
-    {
-      v5 = (*(int (**)(uint32_t, char *, int))(**((uint32_t **)self + 6) + 28))(*((uint32_t *)self + 6), &a2[v3], v4);
-      if ( v5 <= 0 )
-        break;
-      v4 -= v5;
-      v3 += v5;
-      if ( *((uint8_t *)self + 28) != 0
-        && (*(uint8_t (**)(uint32_t))(**((uint32_t **)self + 6) + 36))(*((uint32_t *)self + 6)) != 0
-        && (*(int (**)(uint32_t, uint32_t, uint32_t))(**((uint32_t **)self + 6) + 16))(*((uint32_t *)self + 6), 0, 0) != 0 )
-      {
-        break;
-      }
-    }
-    while ( a3 > v3 );
-  }
-  sub_BA06B0();
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fded70)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -141,22 +49,7 @@ int vox::DecoderRawCursor::Decode(vox::DecoderRawCursor::Self *self, char *a2, i
 // ----------------------------------------------------------------------------
 bool vox::DecoderRawCursor::IsSeekable(vox::DecoderRawCursor::Self *self)
 {
-  int CurThreadId;
-  int v2;
-  bool v3;
-  vox::VoxThread::Self *v5;
-  bool v6;
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  v2 = *((uint32_t *)self + 6);
-  v3 = false;
-  if ( v2 != 0 )
-    v3 = *((uint32_t *)self + 4) != 0
-      && (*(uint8_t (**)(uint32_t, int))(*(uint32_t *)v2 + 20))(*((uint32_t *)self + 6), CurThreadId) != 0;
-  v6 = v3;
-  sub_BA06B0();
-  return v6;
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fdee40)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -367,24 +260,7 @@ LABEL_16:
 // ----------------------------------------------------------------------------
 void vox::DecoderRawCursor::Construct(int a1, uint32_t *a2, int a3)
 {
-  vox::VoxThread::Self *v3;
-
-  *(uint32_t *)(a1 + 24) = a3;
-  *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(a2);
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint8_t *)(a1 + 28) = 0;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_208CCC8);
-  *(uint8_t *)(a1 + 29) = 0;
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  *(uint32_t *)(a1 + 4) = a2[1];
-  *(uint32_t *)(a1 + 8) = a2[2];
-  *(uint32_t *)(a1 + 12) = a2[3];
-  *(uint32_t *)(a1 + 16) = a2[4];
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fdf5e0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

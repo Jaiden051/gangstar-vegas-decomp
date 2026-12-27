@@ -1,5 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_FileInterface.h"
+extern "C" void g4r_1008da0(void);
+extern "C" void g4r_1008e60(void);
+extern "C" void g4r_1008ef0(void);
+extern "C" void g4r_1008f90(void);
 
 // ----------------------------------------------------------------------------
 // Function: vox::FileInterface::GetFilePath  (binary VA: 0x10086e0)
@@ -72,36 +76,7 @@ void vox::FileInterface::Destroy_ea1008870(vox::FileInterface::Self *self)
 // ----------------------------------------------------------------------------
 int vox::FileInterface::Write(vox::FileInterface::Self *self, const void *a2, int a3, int a4)
 {
-  int v4;
-  int v5;
-  int v6;
-  vox::VoxThread::Self *v8;
-  int v9;
-
-  vox::VoxThread::GetCurThreadId(v8);
-  sub_BA06A0();
-  v4 = *((uint32_t *)self + 1);
-  if ( v4 != 0 )
-  {
-    v5 = *(uint32_t *)(v4 + 4);
-    if ( a2 != nullptr && v5 != 0 )
-    {
-      v6 = 0;
-      if ( dword_20E2064 != 0 )
-        v6 = ((int (*)(const void *, int, int, int))dword_20E2064)(a2, a3, a4, v5);
-    }
-    else
-    {
-      v6 = 0;
-    }
-  }
-  else
-  {
-    v6 = -1;
-  }
-  v9 = v6;
-  sub_BA06B0();
-  return v9;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1008da0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -110,23 +85,7 @@ int vox::FileInterface::Write(vox::FileInterface::Self *self, const void *a2, in
 // ----------------------------------------------------------------------------
 int vox::FileInterface::Tell(vox::FileInterface::Self *self)
 {
-  int CurThreadId;
-  int v2;
-  int v3;
-  int v4;
-  vox::VoxThread::Self *v6;
-  int v7;
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(v6);
-  sub_BA06A0();
-  v2 = *((uint32_t *)self + 1);
-  if ( v2 != 0 && (v3 = *(uint32_t *)(v2 + 4)) != 0 && dword_20E206C != 0 )
-    v4 = ((int (*)(int, int))dword_20E206C)(v3, CurThreadId);
-  else
-    v4 = -1;
-  v7 = v4;
-  sub_BA06B0();
-  return v7;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1008e60)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -135,22 +94,7 @@ int vox::FileInterface::Tell(vox::FileInterface::Self *self)
 // ----------------------------------------------------------------------------
 int vox::FileInterface::Seek(int a1, int a2, int a3)
 {
-  int v3;
-  int v4;
-  int v5;
-  vox::VoxThread::Self *v7;
-  int v8;
-
-  vox::VoxThread::GetCurThreadId(v7);
-  sub_BA06A0();
-  v3 = *(uint32_t *)(a1 + 4);
-  if ( v3 != 0 && (v4 = *(uint32_t *)(v3 + 4)) != 0 && dword_20E2068 != 0 )
-    v5 = ((int (*)(int, int, int))dword_20E2068)(v4, a2, a3);
-  else
-    v5 = -1;
-  v8 = v5;
-  sub_BA06B0();
-  return v8;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1008ef0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -159,36 +103,7 @@ int vox::FileInterface::Seek(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int vox::FileInterface::Read(vox::FileInterface::Self *self, void *a2, int a3, int a4)
 {
-  int v4;
-  int v5;
-  int v6;
-  vox::VoxThread::Self *v8;
-  int v9;
-
-  vox::VoxThread::GetCurThreadId(v8);
-  sub_BA06A0();
-  v4 = *((uint32_t *)self + 1);
-  if ( v4 != 0 )
-  {
-    v5 = *(uint32_t *)(v4 + 4);
-    if ( a2 != nullptr && v5 != 0 )
-    {
-      v6 = 0;
-      if ( vox::FileSystemInterface::m_IOFunc != 0 )
-        v6 = ((int (*)(void *, int, int, int))vox::FileSystemInterface::m_IOFunc)(a2, a3, a4, v5);
-    }
-    else
-    {
-      v6 = 0;
-    }
-  }
-  else
-  {
-    v6 = -1;
-  }
-  v9 = v6;
-  sub_BA06B0();
-  return v9;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1008f90)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

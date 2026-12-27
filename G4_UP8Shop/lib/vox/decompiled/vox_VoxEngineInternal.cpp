@@ -1,5 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_VoxEngineInternal.h"
+extern "C" void g4r_1021810(void);
+extern "C" void g4r_10218e0(void);
+extern "C" void g4r_1023670(void);
+extern "C" void g4r_1029d80(void);
+extern "C" void g4r_102ab10(void);
+extern "C" void g4r_102ac30(void);
+extern "C" void g4r_102acf0(void);
 
 extern "C" void g4r_1030a10(void);
 extern "C" void g4r_102e920(void);
@@ -63,11 +70,7 @@ int vox::VoxEngineInternal::GetPriorityBankId(vox::PriorityBankManager::Self **s
 // ----------------------------------------------------------------------------
 vox::FileSystemStdio::Self * vox::VoxEngineInternal::Initialize(vox::VoxEngineInternal::Self *self)
 {
-  vox::Self *v2;
-
-  if ( *((uint32_t *)self + 170) == 0 )
-    *((uint32_t *)self + 170) = (uint32_t)(uintptr_t)(vox::CreateDriver(v2));
-  return vox::FileSystemInterface::GetInstance();
+  return (vox::FileSystemStdio::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1021810)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -96,15 +99,7 @@ int vox::VoxEngineInternal::SetMicrophoneCallback(int a1, int a2)
 // ----------------------------------------------------------------------------
 pthread_mutex_t * vox::VoxEngineInternal::RemoveMicrophoneCallback(pthread_mutex_t **self)
 {
-  pthread_mutex_t *result;
-
-  if ( *(self + 170) != nullptr )
-  {
-    vox::Mutex::Lock(self + 55);
-    (*(void (**)(uint32_t))(G4_MUTEX_LOCK((*(self + 170))) + 72))((uint32_t)(uintptr_t)(*(self + 170)));
-    return vox::Mutex::Unlock(self + 55);
-  }
-  return result;
+  return (pthread_mutex_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_10218e0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1352,219 +1347,7 @@ void vox::VoxEngineInternal::SetDefault3DParameters()
 // ----------------------------------------------------------------------------
 vox::VoxEngineInternal::Self * vox::VoxEngineInternal::Construct(long double a1, vox::VoxEngineInternal::Self *self)
 {
-  uint32_t *v2;
-  unsigned int v3;
-  uint32_t *v4;
-  int i;
-  vox::GroupManager::Self *v6;
-  char *v7;
-  unsigned int v8;
-  char *v9;
-  vox::VoxEngineInternal::Self *result;
-  uint32_t *v11;
-  int v12;
-  uint32_t *v13;
-  void *v14;
-  int v15;
-  unsigned int v16;
-  uint32_t *v17;
-  int v18;
-  uint32_t *v19;
-  void *v20;
-  vox::Self *v21;
-  vox::PriorityBankManager::Self *v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)((char *)self + 4);
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)((char *)self + 4);
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 11) = (uint32_t)(uintptr_t)((char *)self + 36);
-  *((uint32_t *)self + 12) = (uint32_t)(uintptr_t)((char *)self + 36);
-  *((uint32_t *)self + 6) = 1;
-  *((uint32_t *)self + 7) = 0;
-  *((uint32_t *)self + 9) = 0;
-  *((uint32_t *)self + 10) = 0;
-  *((uint32_t *)self + 13) = 0;
-  *((uint32_t *)self + 14) = 1;
-  *((uint32_t *)self + 15) = 0;
-  *((uint32_t *)self + 16) = 0;
-  *((uint32_t *)self + 17) = 0;
-  *((uint32_t *)self + 18) = 0;
-  *((uint32_t *)self + 19) = 0;
-  *((uint32_t *)self + 20) = 0;
-  vox::Mutex::Construct((vox::VoxEngineInternal::Self *)((char *)self + 84));
-  *((uint32_t *)self + 22) = 0;
-  *((uint32_t *)self + 23) = 0;
-  vox::Mutex::Construct((vox::VoxEngineInternal::Self *)((char *)self + 96));
-  *((uint32_t *)self + 25) = (uint32_t)(uintptr_t)((char *)self + 100);
-  *((uint32_t *)self + 26) = (uint32_t)(uintptr_t)((char *)self + 100);
-  vox::Mutex::Construct((vox::VoxEngineInternal::Self *)((char *)self + 108));
-  *((uint32_t *)self + 29) = 0;
-  *((uint32_t *)self + 31) = (uint32_t)(uintptr_t)((char *)self + 116);
-  *((uint32_t *)self + 32) = (uint32_t)(uintptr_t)((char *)self + 116);
-  *((uint32_t *)self + 30) = 0;
-  *((uint32_t *)self + 33) = 0;
-  *((uint32_t *)self + 39) = (uint32_t)(uintptr_t)((char *)self + 148);
-  *((uint32_t *)self + 40) = (uint32_t)(uintptr_t)((char *)self + 148);
-  *((uint32_t *)self + 34) = 1;
-  *((uint32_t *)self + 35) = 0;
-  *((uint32_t *)self + 37) = 0;
-  *((uint32_t *)self + 38) = 0;
-  *((uint32_t *)self + 41) = 0;
-  *((uint32_t *)self + 42) = 1;
-  *((uint32_t *)self + 43) = 0;
-  *((uint32_t *)self + 44) = 0;
-  *((uint32_t *)self + 45) = 0;
-  *((uint32_t *)self + 46) = 0;
-  *((uint32_t *)self + 47) = 0;
-  *((uint32_t *)self + 48) = 0;
-  vox::Mutex::Construct((vox::VoxEngineInternal::Self *)((char *)self + 196));
-  *((uint32_t *)self + 50) = 0;
-  *((uint32_t *)self + 51) = 0;
-  vox::Mutex::Construct((vox::VoxEngineInternal::Self *)((char *)self + 208));
-  vox::Mutex::Construct((vox::VoxEngineInternal::Self *)((char *)self + 220));
-  *((uint32_t *)self + 56) = 0;
-  *((uint32_t *)self + 57) = 0;
-  *((uint32_t *)self + 58) = 0;
-  *((uint32_t *)self + 59) = 0;
-  *((uint32_t *)self + 60) = 0;
-  *((uint32_t *)self + 61) = 0;
-  *((uint32_t *)self + 62) = 0;
-  *((uint32_t *)self + 63) = 0;
-  *((uint32_t *)self + 64) = 0;
-  *((uint32_t *)self + 65) = 0;
-  *((uint32_t *)self + 66) = 0;
-  *((uint32_t *)self + 67) = 0;
-  vox::Vox3DGeneralParameters::Construct((vox::VoxEngineInternal::Self *)((char *)self + 272));
-  v2 = *((uint32_t **)self + 44);
-  *((uint32_t *)self + 102) = (uint32_t)(uintptr_t)((char *)self + 408);
-  *((uint32_t *)self + 103) = (uint32_t)(uintptr_t)((char *)self + 408);
-  *((uint32_t *)self + 188) = (uint32_t)(uintptr_t)((char *)self + 752);
-  *((uint32_t *)self + 189) = (uint32_t)(uintptr_t)((char *)self + 752);
-  v3 = *((uint32_t *)self + 46) - (uint32_t)(uintptr_t)(v2);
-  *((uint32_t *)self + 136) = 0;
-  *((uint32_t *)self + 169) = 0;
-  if ( v3 > 0x1FF )
-  {
-    v4 = *((uint32_t **)self + 16);
-    if ( (unsigned int)(*((uint32_t *)self + 18) - (uint32_t)(uintptr_t)(v4)) > 0x1FF )
-      goto LABEL_3;
-    goto LABEL_22;
-  }
-  v11 = *((uint32_t **)self + 45);
-  v25 = v11 - v2;
-  v12 = VoxAllocInternal(0x200u, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-  if ( v2 != v11 )
-  {
-    v13 = (uint32_t *)v12;
-    do
-    {
-      if ( v13 != nullptr )
-        *v13 = *v2;
-      ++v2;
-      ++v13;
-    }
-    while ( v11 != v2 );
-  }
-  v14 = *((void **)self + 44);
-  if ( v14 != nullptr )
-  {
-    v23 = v12;
-    VoxFreeInternal(v14);
-    v12 = v23;
-  }
-  *((uint32_t *)self + 44) = v12;
-  v4 = *((uint32_t **)self + 16);
-  v15 = v12 + 4 * v25;
-  *((uint32_t *)self + 46) = v12 + 512;
-  v16 = *((uint32_t *)self + 18) - (uint32_t)(uintptr_t)(v4);
-  *((uint32_t *)self + 45) = v15;
-  if ( v16 <= 0x1FF )
-  {
-LABEL_22:
-    v17 = *((uint32_t **)self + 17);
-    v26 = v17 - v4;
-    v18 = VoxAllocInternal(0x200u, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-    if ( v4 != v17 )
-    {
-      v19 = (uint32_t *)v18;
-      do
-      {
-        if ( v19 != nullptr )
-          *v19 = *v4;
-        ++v4;
-        ++v19;
-      }
-      while ( v17 != v4 );
-    }
-    v20 = *((void **)self + 16);
-    if ( v20 != nullptr )
-    {
-      v24 = v18;
-      VoxFreeInternal(v20);
-      v18 = v24;
-    }
-    *((uint32_t *)self + 16) = v18;
-    *((uint32_t *)self + 17) = v18 + 4 * v26;
-    *((uint32_t *)self + 18) = v18 + 512;
-  }
-LABEL_3:
-  vox::neonInstructionsPresent(v21);
-  for ( i = 0; i != 25; ++i )
-    *((uint8_t *)self + i + 380) = 0;
-  vox::VoxEngineInternal::SetDefault3DParameters(self);
-  v22 = (vox::PriorityBankManager::Self *)VoxAllocInternal(
-                                      0x10u,
-                                      0,
-                                      (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_internal.cpp"),
-                                      (int)(uintptr_t)("VoxEngineInternal"),
-                                      61);
-  vox::PriorityBankManager::Construct(v22);
-  *((uint32_t *)self + 53) = (uint32_t)(uintptr_t)(v22);
-  v6 = (vox::GroupManager::Self *)VoxAllocInternal(
-                              0x10u,
-                              0,
-                              (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_internal.cpp"),
-                              (int)(uintptr_t)("VoxEngineInternal"),
-                              62);
-  vox::GroupManager::Construct(v6);
-  *((uint32_t *)self + 54) = (uint32_t)(uintptr_t)(v6);
-  v7 = (char *)self + 684;
-  *((uint32_t *)self + 170) = 0;
-  v8 = 64;
-  if ( (((unsigned int)(uintptr_t)(self) + 684) & 1) != 0 )
-  {
-    *((uint8_t *)self + 684) = 0;
-    v7 = (char *)self + 685;
-    LOBYTE(v8) = 63;
-  }
-  if ( ((uint8_t)(uintptr_t)(v7) & 2) != 0 )
-  {
-    *(uint16_t *)v7 = 0;
-    v8 -= 2;
-    v7 += 2;
-  }
-  memset(v7, 0, 4 * (v8 >> 2));
-  v9 = &v7[4 * (v8 >> 2)];
-  if ( (v8 & 2) != 0 )
-  {
-    *(uint16_t *)v9 = 0;
-    v9 += 2;
-  }
-  if ( (v8 & 1) != 0 )
-    *v9 = 0;
-  *((uint32_t *)self + 187) = 0;
-  *((uint32_t *)self + 190) = 0;
-  (void)GetTime();
-  result = self;
-  *(double *)((char *)self + 772) = a1;
-  *((uint32_t *)self + 191) = 0;
-  return result;
+  return (vox::VoxEngineInternal::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1023670)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3307,16 +3090,7 @@ void vox::VoxEngineInternal::ReleaseDatasource(vox::VoxEngineInternal::Self *sel
 // ----------------------------------------------------------------------------
 pthread_mutex_t * vox::VoxEngineInternal::Stop(vox::PriorityBankManager::Self **self, vox::EmitterObj::Self *a2, float a3)
 {
-  pthread_mutex_t *result;
-
-  if ( a2 != nullptr )
-  {
-    if ( *((uint8_t *)a2 + 48) != 0 )
-      vox::PriorityBankManager::RemoveEmitter(*(self + 53), *((uint32_t *)a2 + 11), a2);
-    *((uint8_t *)a2 + 48) = 0;
-    return vox::EmitterObj::Stop((pthread_mutex_t **)a2, a3);
-  }
-  return result;
+  return (pthread_mutex_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1029d80)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -3577,15 +3351,7 @@ int vox::VoxEngineInternal::SetKillOnResume(vox::VoxEngineInternal::Self *self, 
 // ----------------------------------------------------------------------------
 pthread_mutex_t * vox::VoxEngineInternal::Resume(vox::VoxEngineInternal::Self *self, pthread_mutex_t **a2)
 {
-  pthread_mutex_t *result;
-  float FadeOnPlay;
-
-  if ( a2 != nullptr )
-  {
-    FadeOnPlay = vox::EmitterObj::GetFadeOnPlay(a2);
-    return vox::VoxEngineInternal::Resume(self, a2, FadeOnPlay);
-  }
-  return result;
+  return (pthread_mutex_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_102ab10)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3608,15 +3374,7 @@ int vox::VoxEngineInternal::Resume(vox::VoxEngineInternal::Self *self, vox::Emit
 // ----------------------------------------------------------------------------
 pthread_mutex_t * vox::VoxEngineInternal::Pause(vox::VoxEngineInternal::Self *self, pthread_mutex_t **a2)
 {
-  pthread_mutex_t *result;
-  float FadeOnStop;
-
-  if ( a2 != nullptr )
-  {
-    FadeOnStop = vox::EmitterObj::GetFadeOnStop(a2);
-    return vox::VoxEngineInternal::Pause(self, a2, FadeOnStop);
-  }
-  return result;
+  return (pthread_mutex_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_102ac30)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3639,15 +3397,7 @@ int vox::VoxEngineInternal::Pause(vox::VoxEngineInternal::Self *self, vox::Emitt
 // ----------------------------------------------------------------------------
 pthread_mutex_t * vox::VoxEngineInternal::Stop(vox::PriorityBankManager::Self **self, pthread_mutex_t **a2)
 {
-  pthread_mutex_t *result;
-  float FadeOnStop;
-
-  if ( a2 != nullptr )
-  {
-    FadeOnStop = vox::EmitterObj::GetFadeOnStop(a2);
-    return vox::VoxEngineInternal::Stop(self, (vox::EmitterObj::Self *)a2, FadeOnStop);
-  }
-  return result;
+  return (pthread_mutex_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_102acf0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

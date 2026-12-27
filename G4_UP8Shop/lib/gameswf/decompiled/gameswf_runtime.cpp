@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_runtime.h"
+extern "C" void g4r_1173950(void);
 extern "C" void g4r_1066740(void);
 extern "C" void g4r_1066a90(void);
 extern "C" void g4r_1066ae0(void);
@@ -20173,7 +20174,7 @@ int gameswf::scanline(gameswf::Self *self, gameswf::ImageBase::Self *a2)
 // ----------------------------------------------------------------------------
 int gameswf::scanline(gameswf::Self *self, const gameswf::ImageBase::Self *a2)
 {
-  return *((uint32_t *)self + 2) + *((uint32_t *)self + 5) * (uint32_t)(uintptr_t)(a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1173950)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

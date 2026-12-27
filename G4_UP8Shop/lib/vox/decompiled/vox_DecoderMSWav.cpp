@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_DecoderMSWav.h"
+extern "C" void g4r_fe5990(void);
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderMSWav::DestroyCursor  (binary VA: 0xfe5990)
@@ -7,14 +8,7 @@
 // ----------------------------------------------------------------------------
 int vox::DecoderMSWav::DestroyCursor(vox::DecoderMSWav::Self *self, vox::DecoderCursorInterface::Self *a2)
 {
-  int result;
-
-  if ( a2 != nullptr )
-  {
-    (**(void (***)(vox::DecoderCursorInterface::Self *))a2)(a2);
-    return VoxFreeInternal(a2);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fe5990)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

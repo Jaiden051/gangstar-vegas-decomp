@@ -1,5 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_DriverCallbackInterface.h"
+extern "C" void g4r_fff8b0(void);
+extern "C" void g4r_1003340(void);
+extern "C" void g4r_1003440(void);
+extern "C" void g4r_1003660(void);
+extern "C" void g4r_1003a30(void);
+extern "C" void g4r_1003c70(void);
+extern "C" void g4r_1003d10(void);
+extern "C" void g4r_1006470(void);
 
 
 
@@ -30,18 +38,7 @@ void vox::DriverCallbackInterface::DestroyDriverSource(vox::DriverCallbackInterf
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackInterface::SetDSPParameter(vox::DriverCallbackInterface::Self *self, int a2, void *a3)
 {
-  vox::MiniBusManager::Self *Instance;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( a2 == 0 )
-  {
-    Instance = vox::MiniBusManager::GetInstance();
-    if ( Instance != nullptr )
-      vox::MiniBusManager::SetBusRoutingVolumeChange((int)(uintptr_t)(Instance), (int)(uintptr_t)(a3));
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fff8b0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -109,31 +106,7 @@ void * vox::DriverCallbackInterface::Init()
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackInterface::Destroy(vox::DriverCallbackInterface::Self *self)
 {
-  vox::DriverCallbackInterface::Self **v1;
-  vox::DriverCallbackInterface::Self *v2;
-  vox::Mutex::Self *v3;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D4C8);
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::DriverCallbackInterface::Self *)((char *)self + 4));
-  vox::DriverCallbackInterface::ResetStaticBuffers();
-  vox::Mutex::Unlock((vox::DriverCallbackInterface::Self *)((char *)self + 4));
-  sub_BA06B0();
-  v1 = *((vox::DriverCallbackInterface::Self ***)self + 4);
-  if ( v1 != (vox::DriverCallbackInterface::Self **)((char *)self + 16) )
-  {
-    while ( 1 )
-    {
-      v2 = *v1;
-      VoxFreeInternal(v1);
-      if ( v2 == (vox::DriverCallbackInterface::Self *)((char *)self + 16) )
-        break;
-      v1 = (vox::DriverCallbackInterface::Self **)v2;
-    }
-  }
-  vox::Mutex::Destroy((vox::DriverCallbackInterface::Self *)((char *)self + 4));
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D5C8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1003340)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -161,100 +134,7 @@ void vox::DriverCallbackInterface::Update_ea1003430()
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackInterface::Set3DParameter(vox::DriverCallbackInterface::Self *self, int a2, uint32_t *a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  switch ( a2 )
-  {
-    case 0:
-      *((uint32_t *)self + 6) = *a3;
-      break;
-    case 1:
-      *((uint32_t *)self + 7) = *a3;
-      break;
-    case 2:
-      *((uint32_t *)self + 8) = *a3;
-      break;
-    case 3:
-      *((uint32_t *)self + 9) = *a3;
-      break;
-    case 4:
-      *((uint32_t *)self + 33) = *a3;
-      *((uint32_t *)self + 34) = a3[1];
-      *((uint32_t *)self + 35) = a3[2];
-      break;
-    case 5:
-      *((uint32_t *)self + 36) = *a3;
-      *((uint32_t *)self + 37) = a3[1];
-      *((uint32_t *)self + 38) = a3[2];
-      break;
-    case 6:
-      *((uint32_t *)self + 39) = *a3;
-      *((uint32_t *)self + 40) = a3[1];
-      *((uint32_t *)self + 41) = a3[2];
-      *((uint32_t *)self + 42) = a3[3];
-      *((uint32_t *)self + 43) = a3[4];
-      *((uint32_t *)self + 44) = a3[5];
-      break;
-    case 7:
-      *((uint32_t *)self + 15) = *a3;
-      break;
-    case 8:
-      *((uint32_t *)self + 16) = *a3;
-      break;
-    case 9:
-      *((uint32_t *)self + 17) = *a3;
-      break;
-    case 10:
-      *((uint32_t *)self + 18) = *a3;
-      break;
-    case 11:
-      *((uint32_t *)self + 19) = *a3;
-      break;
-    case 12:
-      *((uint32_t *)self + 20) = *a3;
-      break;
-    case 13:
-      *((uint32_t *)self + 21) = *a3;
-      break;
-    case 14:
-      *((uint32_t *)self + 22) = *a3;
-      break;
-    case 15:
-      *((uint32_t *)self + 23) = *a3;
-      break;
-    case 16:
-      *((uint32_t *)self + 24) = *a3;
-      break;
-    case 17:
-      *((uint32_t *)self + 25) = *a3;
-      break;
-    case 18:
-      *((uint32_t *)self + 26) = *a3;
-      break;
-    case 19:
-      *((uint32_t *)self + 27) = *a3;
-      break;
-    case 20:
-      *((uint32_t *)self + 28) = *a3;
-      break;
-    case 21:
-      *((uint32_t *)self + 29) = *a3;
-      break;
-    case 22:
-      *((uint32_t *)self + 30) = *a3;
-      break;
-    case 23:
-      *((uint32_t *)self + 31) = *a3;
-      break;
-    case 24:
-      *((uint32_t *)self + 32) = *a3;
-      break;
-    default:
-      break;
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1003440)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -263,14 +143,7 @@ void vox::DriverCallbackInterface::Set3DParameter(vox::DriverCallbackInterface::
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackInterface::Set3DParameter_ea1003660(vox::DriverCallbackInterface::Self *self, int a2, uint32_t *a3)
 {
-  vox::Mutex::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::DriverCallbackInterface::Self *)((char *)self + 4));
-  vox::DriverCallbackInterface::Set3DParameter(self, a2, a3);
-  vox::Mutex::Unlock((vox::DriverCallbackInterface::Self *)((char *)self + 4));
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1003660)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -368,118 +241,7 @@ void vox::DriverCallbackInterface::SetDefaultParameter(vox::DriverCallbackInterf
 // ----------------------------------------------------------------------------
 int vox::DriverCallbackInterface::FillBuffer(vox::DriverCallbackInterface::Self *self, int16_t *a2, int a3)
 {
-  int v3;
-  int v4;
-  vox::MiniBusManager::Self *Instance;
-  int v6;
-  int v7;
-  int i;
-  int v9;
-  vox::VoxThread::Self *s;
-  vox::MiniBusManager::Self *sa;
-  uint32_t v13[29];
-  int v14;
-  int v15;
-  int CurThreadId;
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(s);
-  sub_BA06A0("DriverCallbackInterface::_FillBuffer", CurThreadId);
-  std::memcpy(v13, (char *)self + 24, 108);
-  vox::DriverCallbackSourceInterface::Set3DParameters(
-    *((uint32_t *)self + 33),
-    *((uint32_t *)self + 34),
-    *((uint32_t *)self + 35),
-    *((uint32_t *)self + 36),
-    *((uint32_t *)self + 37),
-    *((uint32_t *)self + 38),
-    *((uint32_t *)self + 39),
-    *((uint32_t *)self + 40),
-    *((uint32_t *)self + 41),
-    *((uint32_t *)self + 42),
-    *((uint32_t *)self + 43),
-    *((uint32_t *)self + 44),
-    COERCE_FLOAT(v13[0]),
-    COERCE_FLOAT(v13[1]),
-    v13[2],
-    v13[3],
-    v13[4],
-    v13[5],
-    v13[6],
-    v13[7],
-    v13[8],
-    v13[9],
-    v13[10],
-    v13[11],
-    v13[12],
-    v13[13],
-    v13[14],
-    v13[15],
-    v13[16],
-    v13[17],
-    v13[18],
-    v13[19],
-    v13[20],
-    v13[21],
-    v13[22],
-    v13[23],
-    v13[24],
-    v13[25],
-    v13[26]);
-  v3 = 2 * a3;
-  v4 = vox::DriverCallbackInterface::m_sMixingBuffer[0];
-  if ( a3 > vox::DriverCallbackInterface::m_sMixingBuffer[0] )
-  {
-    if ( vox::DriverCallbackInterface::m_sMixingBuffer[1] != 0 )
-    {
-      VoxFreeInternal((void *)vox::DriverCallbackInterface::m_sMixingBuffer[1]);
-      v3 = 2 * a3;
-    }
-    v14 = v3;
-    vox::DriverCallbackInterface::m_sMixingBuffer[1] = VoxAllocInternal(
-                                                         4 * v3,
-                                                         0,
-                                                         (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_driver_callback_template.cpp"),
-                                                         (int)(uintptr_t)("_FillBuffer"),
-                                                         3955);
-    v3 = v14;
-    if ( vox::DriverCallbackInterface::m_sMixingBuffer[1] == 0 )
-    {
-      vox::DriverCallbackInterface::m_sMixingBuffer[0] = 0;
-      return ((sub_BA06B0("DriverCallbackInterface::_FillBuffer", CurThreadId)), (int)0);
-    }
-    vox::DriverCallbackInterface::m_sMixingBuffer[0] = a3;
-    v4 = a3;
-  }
-  if ( v4 > 0 )
-  {
-    v15 = v3;
-    memset((void *)vox::DriverCallbackInterface::m_sMixingBuffer[1], 0, 4 * v3);
-    Instance = (vox::MiniBusManager::Self *)vox::MiniBusManager::GetInstance(sa);
-    v6 = v15;
-    if ( Instance != nullptr )
-    {
-      vox::MiniBusManager::FillBuffer(Instance, (int *)vox::DriverCallbackInterface::m_sMixingBuffer[1], a3);
-      v6 = v15;
-    }
-    v7 = vox::DriverCallbackInterface::m_sMixingBuffer[1];
-    if ( v6 > 0 )
-    {
-      for ( i = 0; i != v6; ++i )
-      {
-        while ( 1 )
-        {
-          v9 = *(uint32_t *)(v7 + 4 * i);
-          if ( (unsigned int)(v9 + 0x8000) <= 0xFFFF )
-            break;
-          a2[i++] = ((v9 >> 31) & 1) + 0x7FFF;
-          if ( i == v6 )
-            return ((sub_BA06B0("DriverCallbackInterface::_FillBuffer", CurThreadId)), (int)0);
-        }
-        a2[i] = v9;
-      }
-    }
-  }
-  return ((sub_BA06B0("DriverCallbackInterface::_FillBuffer", CurThreadId)), (int)0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1003a30)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -488,20 +250,7 @@ int vox::DriverCallbackInterface::FillBuffer(vox::DriverCallbackInterface::Self 
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackInterface::FillBuffer_ea1003c70(vox::DriverCallbackInterface::Self *self, int16_t *a2, int a3)
 {
-  vox::Mutex::Self *v3;
-  vox::Mutex::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::DriverCallbackInterface::Self *)((char *)self + 4));
-  v3 = (vox::Mutex::Self *)((vox::DriverCallbackInterface::Self *)((char *)self + 4));
-  if ( *((uint8_t *)self + 8) != 0 )
-  {
-    vox::DriverCallbackInterface::FillBuffer(self, a2, a3);
-    v3 = (vox::Mutex::Self *)((vox::DriverCallbackInterface::Self *)((char *)self + 4));
-  }
-  vox::Mutex::Unlock(v3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1003c70)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -510,31 +259,7 @@ void vox::DriverCallbackInterface::FillBuffer_ea1003c70(vox::DriverCallbackInter
 // ----------------------------------------------------------------------------
 int * vox::DriverCallbackInterface::GetWorkBuffer(int self)
 {
-  int v1;
-  int v2;
-  vox::VoxThread::Self *v4;
-  int CurThreadId;
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0("DriverCallbackInterface::GetWorkBuffer", CurThreadId);
-  if ( vox::DriverCallbackInterface::m_sWorkBuffer[0] < self )
-  {
-    if ( vox::DriverCallbackInterface::m_sWorkBuffer[1] != 0 )
-      VoxFreeInternal((void *)vox::DriverCallbackInterface::m_sWorkBuffer[1]);
-    v1 = VoxAllocInternal(
-           self,
-           0,
-           (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_driver_callback_template.cpp"),
-           (int)(uintptr_t)("GetWorkBuffer"),
-           4003);
-    v2 = 0;
-    vox::DriverCallbackInterface::m_sWorkBuffer[1] = v1;
-    if ( v1 != 0 )
-      v2 = self;
-    vox::DriverCallbackInterface::m_sWorkBuffer[0] = v2;
-  }
-  sub_BA06B0("DriverCallbackInterface::GetWorkBuffer", CurThreadId);
-  return (int *)(vox::DriverCallbackInterface::m_sWorkBuffer);
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1003d10)((uint32_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1196,30 +921,7 @@ LABEL_14:
 // ----------------------------------------------------------------------------
 vox::DriverCallbackSourceInterface::Self * vox::DriverCallbackInterface::CreateDriverSource(vox::DriverCallbackInterface::Self *self)
 {
-  vox::DriverCallbackSourceInterface::Self *v1;
-  vox::VoxThread::Self *v3;
-  vox::DriverCallbackSourceInterface::Self *v4;
-  vox::DriverCallbackSourceInterface::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  v1 = nullptr;
-  if ( *((uint8_t *)self + 8) != 0 )
-  {
-    v4 = (vox::DriverCallbackSourceInterface::Self *)VoxAllocInternal(
-                                                 0x270u,
-                                                 0,
-                                                 (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_driver_callback_template.cpp"),
-                                                 (int)(uintptr_t)("CreateDriverSource"),
-                                                 3573);
-    vox::DriverCallbackSourceInterface::Construct(v4, *((uint32_t *)self + 3));
-    v1 = v4;
-    if ( v4 != nullptr )
-      ++*((uint32_t *)self + 3);
-  }
-  v5 = v1;
-  sub_BA06B0();
-  return v5;
+  return (vox::DriverCallbackSourceInterface::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1006470)((uint32_t)(uintptr_t)self);
 }
 
 

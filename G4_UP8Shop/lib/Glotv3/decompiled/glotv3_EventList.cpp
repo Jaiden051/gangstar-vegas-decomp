@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glotv3_EventList.h"
+extern "C" void g4r_1379210(void);
 
 int sub_1376070(int *a1, uint8_t *src, uint32_t *a3);
 void **sub_1377840(void **a1, int a2, uint32_t *a3, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *a4);

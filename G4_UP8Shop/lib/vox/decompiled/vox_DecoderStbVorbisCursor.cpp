@@ -1,5 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_DecoderStbVorbisCursor.h"
+extern "C" void g4r_fe9420(void);
+extern "C" void g4r_fe94c0(void);
+extern "C" void g4r_fe9590(void);
+extern "C" void g4r_fe96c0(void);
 
 
 // recovered bodies (sources/Recovered)
@@ -40,22 +44,7 @@ bool vox::DecoderStbVorbisCursor::HasData(vox::DecoderStbVorbisCursor::Self *sel
 // ----------------------------------------------------------------------------
 int vox::DecoderStbVorbisCursor::Seek(vox::DecoderStbVorbisCursor::Self *self, unsigned int a2)
 {
-  int v2;
-  vox::VoxThread::Self *v4;
-  int v5;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  v2 = -1;
-  if ( *((uint32_t *)self + 4) >= a2 && a2 == 0 && *((uint32_t *)self + 8) != 0 )
-  {
-    stb_vorbis_seek_start(*((uint32_t *)self + 8));
-    *((uint32_t *)self + 9) = 0;
-    v2 = 0;
-  }
-  v5 = v2;
-  sub_BA06B0();
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fe9420)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -64,15 +53,7 @@ int vox::DecoderStbVorbisCursor::Seek(vox::DecoderStbVorbisCursor::Self *self, u
 // ----------------------------------------------------------------------------
 void vox::DecoderStbVorbisCursor::Destroy(vox::DecoderStbVorbisCursor::Self *self)
 {
-  vox::VoxThread::Self *v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CFC8);
-  vox::VoxThread::GetCurThreadId(v1);
-  sub_BA06A0();
-  if ( *((uint32_t *)self + 8) != 0 )
-    stb_vorbis_close(*((uint32_t *)self + 8));
-  sub_BA06B0();
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CD28);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_fe94c0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -91,50 +72,7 @@ void vox::DecoderStbVorbisCursor::Destroy_eafe9550(vox::DecoderStbVorbisCursor::
 // ----------------------------------------------------------------------------
 int vox::DecoderStbVorbisCursor::Decode(vox::DecoderStbVorbisCursor::Self *self, void *a2, unsigned int a3)
 {
-  int v3;
-  int v4;
-  int samples_float_interleaved;
-  int v6;
-  vox::VoxThread::Self *v8;
-  int v9;
-  int v10;
-
-  vox::VoxThread::GetCurThreadId(v8);
-  sub_BA06A0();
-  v3 = *((uint32_t *)self + 8);
-  v4 = 0;
-  if ( v3 != 0 )
-  {
-    if ( *((uint32_t *)self + 3) == 32 )
-      samples_float_interleaved = stb_vorbis_get_samples_float_interleaved(v3, *((uint32_t *)self + 1), a2, a3 >> 2);
-    else
-      samples_float_interleaved = stb_vorbis_get_samples_short_interleaved(v3, *((uint32_t *)self + 1), a2, a3 >> 1);
-    v6 = samples_float_interleaved + *((uint32_t *)self + 9);
-    *((uint32_t *)self + 9) = v6;
-    if ( samples_float_interleaved != 0 && v6 != *((uint32_t *)self + 4) )
-      goto LABEL_6;
-    if ( *((uint8_t *)self + 28) != 0 )
-    {
-      v10 = samples_float_interleaved;
-      G4_VCALL<void>(self, 44, 0);
-      v4 = v10 * *((uint32_t *)self + 1) * (*((int *)self + 3) >> 3);
-      goto LABEL_10;
-    }
-    if ( samples_float_interleaved != 0 )
-    {
-LABEL_6:
-      v4 = samples_float_interleaved * *((uint32_t *)self + 1) * (*((int *)self + 3) >> 3);
-    }
-    else
-    {
-      *((uint8_t *)self + 40) = 1;
-      v4 = 0;
-    }
-  }
-LABEL_10:
-  v9 = v4;
-  sub_BA06B0();
-  return v9;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fe9590)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -143,22 +81,7 @@ LABEL_10:
 // ----------------------------------------------------------------------------
 bool vox::DecoderStbVorbisCursor::IsSeekable(vox::DecoderStbVorbisCursor::Self *self)
 {
-  int CurThreadId;
-  int v2;
-  bool v3;
-  vox::VoxThread::Self *v5;
-  bool v6;
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  v2 = *((uint32_t *)self + 6);
-  v3 = false;
-  if ( v2 != 0 )
-    v3 = *((uint32_t *)self + 4) != 0
-      && (*(uint8_t (**)(uint32_t, int))(*(uint32_t *)v2 + 20))(*((uint32_t *)self + 6), CurThreadId) != 0;
-  v6 = v3;
-  sub_BA06B0();
-  return v6;
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fe96c0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

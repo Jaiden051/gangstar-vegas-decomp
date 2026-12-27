@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_DecoderRaw.h"
+extern "C" void g4r_fdead0(void);
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderRaw::DestroyCursor  (binary VA: 0xfdead0)
@@ -7,14 +8,7 @@
 // ----------------------------------------------------------------------------
 int vox::DecoderRaw::DestroyCursor(vox::DecoderRaw::Self *self, vox::DecoderCursorInterface::Self *a2)
 {
-  int result;
-
-  if ( a2 != nullptr )
-  {
-    (**(void (***)(vox::DecoderCursorInterface::Self *))a2)(a2);
-    return VoxFreeInternal(a2);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fdead0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

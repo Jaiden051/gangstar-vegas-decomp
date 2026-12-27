@@ -1,5 +1,31 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_DriverCallbackSourceInterface.h"
+extern "C" void g4r_ffeeb0(void);
+extern "C" void g4r_ffef30(void);
+extern "C" void g4r_fff0b0(void);
+extern "C" void g4r_fff160(void);
+extern "C" void g4r_fff210(void);
+extern "C" void g4r_fff2a0(void);
+extern "C" void g4r_fff340(void);
+extern "C" void g4r_fff410(void);
+extern "C" void g4r_fff650(void);
+extern "C" void g4r_fff6d0(void);
+extern "C" void g4r_fff760(void);
+extern "C" void g4r_fff830(void);
+extern "C" void g4r_fff930(void);
+extern "C" void g4r_fffab0(void);
+extern "C" void g4r_fffd50(void);
+extern "C" void g4r_1000010(void);
+extern "C" void g4r_10016f0(void);
+extern "C" void g4r_1001990(void);
+extern "C" void g4r_1002540(void);
+extern "C" void g4r_1002b70(void);
+extern "C" void g4r_1002de0(void);
+extern "C" void g4r_1002e60(void);
+extern "C" void g4r_1002f10(void);
+extern "C" void g4r_1002fc0(void);
+extern "C" void g4r_1004330(void);
+extern "C" void g4r_1008140(void);
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::FreeDisposableData  (binary VA: 0xffe730)
@@ -265,14 +291,7 @@ void vox::DriverCallbackSourceInterface::Init(vox::DriverCallbackSourceInterface
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::Cleanup(vox::DriverCallbackSourceInterface::Self *self)
 {
-  vox::Mutex::Self *v1;
-
-  vox::VoxThread::GetCurThreadId(v1);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  *((uint32_t *)self + 30) = *((uint32_t *)self + 29);
-  vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_ffeeb0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -281,18 +300,7 @@ void vox::DriverCallbackSourceInterface::Cleanup(vox::DriverCallbackSourceInterf
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::Destroy(void **self)
 {
-  vox::DriverCallbackSourceInterface::Self *v1;
-
-  *self = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_208D448));
-  vox::VoxThread::GetCurThreadId(v1);
-  sub_BA06A0();
-  vox::DriverCallbackSourceInterface::Cleanup((vox::DriverCallbackSourceInterface::Self *)self);
-  sub_BA06B0();
-  if ( *(self + 29) != nullptr )
-    VoxFreeInternal(*(self + 29));
-  vox::Mutex::Destroy((vox::Mutex::Self *)(self + 5));
-  *(self + 2) = &off_206AF10;
-  *self = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_208D528));
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_ffef30)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -311,23 +319,7 @@ void vox::DriverCallbackSourceInterface::Destroy_eaffefe0(void **self)
 // ----------------------------------------------------------------------------
 int vox::DriverCallbackSourceInterface::NeedData(vox::DriverCallbackSourceInterface::Self *self)
 {
-  int v1;
-  vox::Mutex::Self *v3;
-  uint8_t v4;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  v4 = 0;
-  if ( *((uint32_t *)self + 25) != -1 )
-  {
-    v1 = *((uint32_t *)self + 29);
-    if ( -1431655765 * (((int32_t)(*((uint32_t *)self + 30) - v1)) >> 3) != 0 )
-      v4 = *(uint8_t *)(v1 + 24 * *((uint32_t *)self + 23) + 20);
-  }
-  vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  sub_BA06B0();
-  return v4;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fff0b0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -336,18 +328,7 @@ int vox::DriverCallbackSourceInterface::NeedData(vox::DriverCallbackSourceInterf
 // ----------------------------------------------------------------------------
 int vox::DriverCallbackSourceInterface::GetState(vox::DriverCallbackSourceInterface::Self *self)
 {
-  int v1;
-  vox::Mutex::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  v1 = *((uint32_t *)self + 25);
-  if ( v1 == 1 && *(uint8_t *)(*((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 24) + 20) != 0 )
-    v1 = 3;
-  vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  sub_BA06B0();
-  return v1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fff160)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -356,15 +337,7 @@ int vox::DriverCallbackSourceInterface::GetState(vox::DriverCallbackSourceInterf
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::Play(vox::DriverCallbackSourceInterface::Self *self)
 {
-  vox::Mutex::Self *v1;
-
-  vox::VoxThread::GetCurThreadId(v1);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  if ( *((uint32_t *)self + 25) != -1 )
-    *((uint32_t *)self + 25) = 1;
-  vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_fff210)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -373,19 +346,7 @@ void vox::DriverCallbackSourceInterface::Play(vox::DriverCallbackSourceInterface
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::Pause(vox::DriverCallbackSourceInterface::Self *self)
 {
-  vox::Mutex::Self *v1;
-
-  vox::VoxThread::GetCurThreadId(v1);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  if ( *((uint32_t *)self + 25) == 1 )
-  {
-    *((uint32_t *)self + 25) = 2;
-    *((uint32_t *)self + 15) = 0;
-    *((uint32_t *)self + 14) = 0;
-  }
-  vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_fff2a0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -394,24 +355,7 @@ void vox::DriverCallbackSourceInterface::Pause(vox::DriverCallbackSourceInterfac
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::SetGain(vox::DriverCallbackSourceInterface::Self *self, float a2)
 {
-  vox::Mutex::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  if ( a2 <= 1.0 )
-  {
-    if ( a2 < 0.0 )
-      *((uint32_t *)self + 13) = 0;
-    else
-      *((uint32_t *)self + 13) = (int)(float)(a2 * 16384.0);
-  }
-  else
-  {
-    *((uint32_t *)self + 13) = 0x4000;
-  }
-  vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fff340)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -420,44 +364,7 @@ void vox::DriverCallbackSourceInterface::SetGain(vox::DriverCallbackSourceInterf
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::SetPitch(vox::DriverCallbackSourceInterface::Self *self, float a2)
 {
-  float v2; // xmm0_4
-  int v3;
-  bool v4;
-  float v5; // xmm0_4
-  int v6;
-  float v7; // xmm0_4
-  vox::Mutex::Self *v8;
-
-  vox::VoxThread::GetCurThreadId(v8);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  v2 = *((float *)self + 21);
-  if ( a2 <= v2 )
-  {
-    v3 = 1;
-    if ( a2 <= 0.0 )
-      goto LABEL_5;
-    v2 = a2;
-  }
-  v3 = (int)(float)(v2 * 16384.0);
-LABEL_5:
-  v4 = *((uint32_t *)self + 25) == 1;
-  *((uint32_t *)self + 16) = v3;
-  if ( v4 )
-  {
-    v5 = (float)(int32_t)((v3 - *((uint32_t *)self + 17)));
-    v6 = *((uint32_t *)self + 4);
-    v7 = v5 * 0.000061035156f;
-    if ( v6 > vox::DriverCallbackSourceInterface::s_driverCallbackPeriod )
-      v7 = v7 * (float)((float)vox::DriverCallbackSourceInterface::s_driverCallbackPeriod / (float)v6);
-    *((uint32_t *)self + 18) = (int)(float)(v7 * 16384.0);
-  }
-  else
-  {
-    *((uint32_t *)self + 17) = v3;
-  }
-  vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fff410)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -502,16 +409,7 @@ long double vox::DriverCallbackSourceInterface::GetPitch(vox::DriverCallbackSour
 // ----------------------------------------------------------------------------
 int vox::DriverCallbackSourceInterface::GetByteOffset(vox::DriverCallbackSourceInterface::Self *self)
 {
-  int v1;
-  vox::Mutex::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  v1 = *((uint32_t *)self + 27);
-  vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  sub_BA06B0();
-  return v1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fff650)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -520,16 +418,7 @@ int vox::DriverCallbackSourceInterface::GetByteOffset(vox::DriverCallbackSourceI
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::SetByteOffset(vox::DriverCallbackSourceInterface::Self *self, int a2)
 {
-  vox::Mutex::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  *((uint32_t *)self + 27) = a2;
-  if ( a2 > 0 )
-    *((uint8_t *)self + 49) = 1;
-  vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fff6d0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -538,26 +427,7 @@ void vox::DriverCallbackSourceInterface::SetByteOffset(vox::DriverCallbackSource
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::SetDSPParameter(vox::DriverCallbackSourceInterface::Self *self, int a2, char *a3)
 {
-  int v3;
-  int v4;
-  vox::MiniBusManager::Self *Instance;
-  char *s1;
-  int v7;
-
-  vox::VoxThread::GetCurThreadId((vox::VoxThread::Self *)s1);
-  sub_BA06A0();
-  if ( *((int *)self + 26) >= 0 && a2 == 0 )
-  {
-    v3 = strcasecmp(a3, "AUX1");
-    v4 = 0;
-    if ( v3 != 0 )
-      v4 = 2 - (strcasecmp(a3, "AUX2") == 0);
-    v7 = v4;
-    Instance = vox::MiniBusManager::GetInstance();
-    if ( Instance != nullptr )
-      vox::MiniBusManager::AttachDataGeneratorToBus((int)(uintptr_t)(Instance), v7, (int)(uintptr_t)(self) + 8);
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fff760)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -566,12 +436,7 @@ void vox::DriverCallbackSourceInterface::SetDSPParameter(vox::DriverCallbackSour
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::Update(vox::DriverCallbackSourceInterface::Self *self, float a2)
 {
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  *((uint32_t *)self + 4) += ((int32_t)((int)(float)(a2 * 16384.0) - *((uint32_t *)self + 4))) >> 3;
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fff830)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -580,57 +445,7 @@ void vox::DriverCallbackSourceInterface::Update(vox::DriverCallbackSourceInterfa
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::Set3DParameter(vox::DriverCallbackSourceInterface::Self *self, int a2, uint32_t *a3)
 {
-  vox::Mutex::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  if ( *((uint32_t *)self + 26) != 0 )
-  {
-    switch ( a2 )
-    {
-      case 0:
-        *((uint32_t *)self + 41) = *a3;
-        break;
-      case 1:
-        *((uint32_t *)self + 42) = *a3;
-        break;
-      case 2:
-        *((uint32_t *)self + 43) = *a3;
-        break;
-      case 3:
-        *((uint32_t *)self + 44) = *a3;
-        break;
-      case 4:
-        *((uint32_t *)self + 45) = *a3;
-        break;
-      case 5:
-        *((uint32_t *)self + 46) = *a3;
-        break;
-      case 6:
-        *((uint32_t *)self + 47) = *a3;
-        break;
-      case 7:
-        *((uint32_t *)self + 32) = *a3;
-        *((uint32_t *)self + 33) = a3[1];
-        *((uint32_t *)self + 34) = a3[2];
-        break;
-      case 8:
-        *((uint32_t *)self + 35) = *a3;
-        *((uint32_t *)self + 36) = a3[1];
-        *((uint32_t *)self + 37) = a3[2];
-        break;
-      case 9:
-        *((uint32_t *)self + 38) = *a3;
-        *((uint32_t *)self + 39) = a3[1];
-        *((uint32_t *)self + 40) = a3[2];
-        break;
-      default:
-        break;
-    }
-  }
-  vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fff930)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -639,31 +454,7 @@ void vox::DriverCallbackSourceInterface::Set3DParameter(vox::DriverCallbackSourc
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::UploadData(vox::DriverCallbackSourceInterface::Self *self, void *a2, int a3)
 {
-  uint32_t *v3;
-  vox::Mutex::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  if ( a3 > 0
-    && *((uint32_t *)self + 25) != -1
-    && *((uint8_t *)(v3 = (uint32_t *)(*((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 23))) + 20) != 0 )
-  {
-    *v3 = (uint32_t)(uintptr_t)(a2);
-    *(uint32_t *)(*((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 23) + 4) = a3;
-    *(uint32_t *)(*((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 23) + 8) = a3;
-    *(uint8_t *)(*((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 23) + 20) = 0;
-    *(uint32_t *)(*((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 23) + 12) = 0;
-    *(uint32_t *)(*((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 23) + 16) = 0;
-    *((uint32_t *)self + 23) = ((int32_t)(*((uint32_t *)self + 23) + 1)) % (int32_t)(*((uint32_t *)self + 22));
-    vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-    sub_BA06B0();
-  }
-  else
-  {
-    vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-    sub_BA06B0();
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fffab0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -672,85 +463,7 @@ void vox::DriverCallbackSourceInterface::UploadData(vox::DriverCallbackSourceInt
 // ----------------------------------------------------------------------------
 int vox::DriverCallbackSourceInterface::GetDirectionalGain(vox::DriverCallbackSourceInterface::Self *self)
 {
-  float v1; // xmm0_4
-  int v2;
-  float v4; // xmm5_4
-  float v5; // xmm6_4
-  float v6; // xmm4_4
-  float v7; // xmm2_4
-  float v8; // xmm3_4
-  float v9; // xmm2_4
-  float v10; // xmm2_4
-  float v11; // xmm0_4
-  float v12; // xmm1_4
-  vox::VoxThread::Self *v13;
-  float v14;
-  float v15;
-
-  vox::VoxThread::GetCurThreadId(v13);
-  sub_BA06A0();
-  v1 = *((float *)self + 45);
-  if ( v1 >= 360.0 )
-    goto LABEL_2;
-  v4 = *((float *)self + 38);
-  v5 = *((float *)self + 39);
-  if ( v4 == 0.0 )
-  {
-    if ( v5 == 0.0 )
-    {
-      v15 = *((float *)self + 40);
-      if ( v15 == 0.0 )
-        goto LABEL_2;
-    }
-    else
-    {
-      v15 = *((float *)self + 40);
-    }
-    if ( *((uint32_t *)self + 41) != 0 )
-      goto LABEL_8;
-LABEL_16:
-    v6 = vox::DriverCallbackSourceInterface::s_listenerParameters - *((float *)self + 32);
-    v7 = (*(const float *)&unk_20E2024) - *((float *)self + 33);
-    v8 = (*(const float *)&unk_20E2028) - *((float *)self + 34);
-    goto LABEL_9;
-  }
-  v15 = *((float *)self + 40);
-  if ( *((uint32_t *)self + 41) == 0 )
-    goto LABEL_16;
-LABEL_8:
-  v6 = -*((float *)self + 32);
-  v7 = -*((float *)self + 33);
-  v8 = -*((float *)self + 34);
-LABEL_9:
-  v14 = (float)((float)(v7 * v5) + (float)(v6 * v4)) + (float)(v15 * v8);
-  v9 = acos(sqrt((float)((float)(v14 * v14)
-                       / (float)((float)((float)((float)(v7 * v7) + (float)(v6 * v6)) + (float)(v8 * v8))
-                               * (float)((float)((float)(v5 * v5) + (float)(v15 * v15)) + (float)(v4 * v4))))));
-  v10 = (float)(v9 * 180.0) * 0.3183098861837907;
-  if ( v14 < 0.0 )
-    v10 = 180.0 - v10;
-  v11 = v1 * 0.5;
-  if ( v10 > v11 )
-  {
-    v12 = 0.5 * *((float *)self + 46);
-    if ( v12 <= v10 )
-    {
-      v2 = (int)(float)(16384.0 * *((float *)self + 47));
-      goto LABEL_3;
-    }
-    if ( (float)(v12 - v11) > 0.0 )
-    {
-      v2 = (int)(float)((float)((float)((float)(v12 - v10) + (float)((float)(v10 - v11) * *((float *)self + 47)))
-                              / (float)(v12 - v11))
-                      * 16384.0);
-      goto LABEL_3;
-    }
-  }
-LABEL_2:
-  v2 = 0x4000;
-LABEL_3:
-  sub_BA06B0();
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fffd50)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -759,112 +472,7 @@ LABEL_3:
 // ----------------------------------------------------------------------------
 int vox::DriverCallbackSourceInterface::GetDistanceGain(vox::DriverCallbackSourceInterface::Self *self)
 {
-  float v1; // xmm3_4
-  int v2;
-  float v3; // xmm1_4
-  float v4; // xmm0_4
-  float v5; // xmm2_4
-  float v6; // xmm0_4
-  int v7;
-  float v9; // xmm1_4
-  float v10; // xmm0_4
-  float v11; // xmm1_4
-  float v12; // xmm4_4
-  float v13; // xmm0_4
-  float v14; // xmm4_4
-  float v15; // xmm2_4
-  float v16; // xmm1_4
-  float v17; // xmm0_4
-  vox::VoxThread::Self *v18;
-  int v19;
-
-  vox::VoxThread::GetCurThreadId(v18);
-  sub_BA06A0();
-  v1 = *((float *)self + 44);
-  v2 = *((uint32_t *)self + 41);
-  v3 = *((float *)self + 32);
-  if ( *((uint32_t *)self + 7) == 1 )
-  {
-    if ( v2 != 0 )
-    {
-      v4 = *((float *)self + 33);
-      v5 = *((float *)self + 34);
-      if ( v3 == 0.0 && v4 == 0.0 && v5 == 0.0 )
-        goto LABEL_5;
-    }
-    else
-    {
-      v4 = *((float *)self + 33);
-      v5 = *((float *)self + 34);
-    }
-    v1 = v1 * (*(const float *)&unk_20C28A4);
-  }
-  else
-  {
-    v4 = *((float *)self + 33);
-    v5 = *((float *)self + 34);
-  }
-  if ( v2 == 0 )
-  {
-    v3 = v3 - vox::DriverCallbackSourceInterface::s_listenerParameters;
-    v4 = v4 - (*(const float *)&unk_20E2024);
-    v5 = v5 - (*(const float *)&unk_20E2028);
-  }
-LABEL_5:
-  v6 = sqrt((float)((float)((float)(v4 * v4) + (float)(v3 * v3)) + (float)(v5 * v5)));
-  if ( vox::DriverCallbackSourceInterface::s_distanceModel == 1 )
-  {
-    v9 = *((float *)self + 43);
-    if ( v9 > v6 )
-    {
-      v10 = v9 + 0.0;
-      if ( (float)(v9 + 0.0) <= 0.0 )
-        goto LABEL_24;
-    }
-    else
-    {
-      v10 = (float)((float)(fminf(v6, *((float *)self + 42)) - v9) * v1) + v9;
-      if ( v10 <= 0.0 )
-        goto LABEL_24;
-    }
-    v7 = (int)(float)((float)(v9 / v10) * 16384.0);
-    goto LABEL_8;
-  }
-  if ( vox::DriverCallbackSourceInterface::s_distanceModel == 2 )
-  {
-    v11 = *((float *)self + 43);
-    v12 = *((float *)self + 42);
-    if ( v11 > v6 )
-      v13 = *((float *)self + 43);
-    else
-      v13 = fminf(v6, v12);
-    v14 = v12 - v11;
-    if ( v14 > 0.0 )
-    {
-      v7 = (int)(float)(fmaxf(1.0 - (float)((float)((float)(v13 - v11) * v1) / v14), 0.0) * 16384.0);
-      goto LABEL_8;
-    }
-LABEL_24:
-    v7 = 0x4000;
-    goto LABEL_8;
-  }
-  v7 = 0x4000;
-  if ( vox::DriverCallbackSourceInterface::s_distanceModel == 3 && v1 > 0.0 )
-  {
-    v15 = *((float *)self + 43);
-    if ( v15 > 0.0 )
-    {
-      v16 = *((float *)self + 43);
-      if ( v15 <= v6 )
-        v16 = fminf(*((float *)self + 42), v6);
-      v17 = pow((float)(v16 / v15), (float)-v1);
-      v7 = (int)(float)(v17 * 16384.0);
-    }
-  }
-LABEL_8:
-  v19 = v7;
-  sub_BA06B0();
-  return v19;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1000010)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1432,74 +1040,7 @@ LABEL_15:
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::GetStereoPanning(vox::DriverCallbackSourceInterface::Self *self, int *a2, int *a3)
 {
-  float v3; // xmm2_4
-  float v4; // xmm0_4
-  float v5; // xmm0_4
-  float v6; // xmm1_4
-  int v7;
-  int v8;
-  float v9; // xmm1_4
-  float v10; // xmm3_4
-  float v11; // xmm0_4
-  float v12; // xmm2_4
-  float v13; // xmm2_4
-  float v14; // xmm4_4
-  float v15; // xmm5_4
-  float v16; // xmm6_4
-  float v17; // xmm3_4
-  float v18; // xmm0_4
-  vox::VoxThread::Self *v19;
-  double v20;
-  float v21;
-
-  vox::VoxThread::GetCurThreadId(v19);
-  sub_BA06A0();
-  if ( *((uint32_t *)self + 41) == 0 )
-  {
-    v9 = *((float *)self + 32) - vox::DriverCallbackSourceInterface::s_listenerParameters;
-    v10 = *((float *)self + 33) - (*(const float *)&unk_20E2024);
-    v11 = *((float *)self + 34) - (*(const float *)&unk_20E2028);
-    v12 = sqrt((float)((float)((float)(v10 * v10) + (float)(v9 * v9)) + (float)(v11 * v11)));
-    v21 = v12;
-    v13 = (float)((*(const int *)&unk_20E203C) * (*(const int *)&unk_20E204C)) - (float)((*(const int *)&unk_20E2048) * (*(const int *)&unk_20E2040));
-    v14 = (float)((*(const int *)&unk_20E2040) * (*(const int *)&unk_20E2044)) - (float)((*(const int *)&unk_20E204C) * (*(const int *)&unk_20E2038));
-    v15 = (float)((*(const int *)&unk_20E2048) * (*(const int *)&unk_20E2038)) - (float)((*(const int *)&unk_20E2044) * (*(const int *)&unk_20E203C));
-    v20 = sqrt((float)((float)((float)(v14 * v14) + (float)(v13 * v13)) + (float)(v15 * v15)));
-    if ( v21 > 0.0 )
-    {
-      v16 = v20;
-      if ( v16 > 0.0 )
-      {
-        v17 = sqrt((float)((float)((float)((float)((float)((float)((float)(v10 * v14) + (float)(v9 * v13))
-                                                         + (float)(v15 * v11))
-                                                 / v16)
-                                         / v21)
-                                 + 1.0)
-                         * 0.5));
-        v18 = sqrt((float)(1.0 - (float)(v17 * v17)));
-        v7 = (int)(float)(v17 * 16384.0);
-        v8 = (int)(float)(v18 * 16384.0);
-        goto LABEL_7;
-      }
-    }
-LABEL_8:
-    v7 = 11585;
-    v8 = 11585;
-    goto LABEL_7;
-  }
-  v3 = *((float *)self + 32);
-  v4 = sqrt((float)((float)((float)(*((float *)self + 33) * *((float *)self + 33)) + (float)(v3 * v3))
-                  + (float)(*((float *)self + 34) * *((float *)self + 34))));
-  if ( v4 <= 0.0 )
-    goto LABEL_8;
-  v5 = sqrt((float)((float)((float)(v3 / v4) + 1.0) * 0.5));
-  v6 = sqrt((float)(1.0 - (float)(v5 * v5)));
-  v7 = (int)(float)(v5 * 16384.0);
-  v8 = (int)(float)(v6 * 16384.0);
-LABEL_7:
-  *a2 = v8;
-  *a3 = v7;
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_10016f0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1508,90 +1049,7 @@ LABEL_7:
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::GetNormalizedPosition(vox::DriverCallbackSourceInterface::Self *self, float *a2, float *a3, float *a4)
 {
-  float v4; // xmm2_4
-  float v5; // xmm1_4
-  float v6; // xmm0_4
-  float v7; // xmm0_4
-  float v8; // xmm1_4
-  float v9; // xmm2_4
-  float v10; // xmm0_4
-  double v11; // xmm5_8
-  double v12; // xmm4_8
-  double v13; // xmm6_8
-  float v14; // xmm5_4
-  float v15; // xmm6_4
-  float v16; // xmm4_4
-  float v17; // xmm7_4
-  float v18; // xmm4_4
-  float v19; // xmm3_4
-  vox::VoxThread::Self *v20;
-  float v21;
-  float v22;
-  float v23;
-  float v24;
-  float v25;
-  float v26;
-  float v27;
-  float v28;
-
-  vox::VoxThread::GetCurThreadId(v20);
-  sub_BA06A0();
-  if ( *((uint32_t *)self + 41) != 0 )
-  {
-    v4 = *((float *)self + 32);
-    v5 = 0.0;
-    v6 = sqrt((float)((float)((float)(*((float *)self + 33) * *((float *)self + 33)) + (float)(v4 * v4))
-                    + (float)(*((float *)self + 34) * *((float *)self + 34))));
-    if ( v6 <= 0.0 )
-    {
-      *a2 = 0.0;
-      *a3 = 0.0;
-    }
-    else
-    {
-      *a2 = v4 * (float)(1.0 / v6);
-      *a3 = *((float *)self + 33) * (float)(1.0 / v6);
-      v5 = (float)(1.0 / v6) * *((float *)self + 34);
-    }
-    *a4 = v5;
-  }
-  else
-  {
-    v21 = *((float *)self + 32) - vox::DriverCallbackSourceInterface::s_listenerParameters;
-    v23 = *((float *)self + 34) - (*(const float *)&unk_20E2028);
-    v22 = *((float *)self + 33) - (*(const float *)&unk_20E2024);
-    v7 = sqrt((float)((float)((float)(v22 * v22) + (float)(v21 * v21)) + (float)(v23 * v23)));
-    v27 = v7;
-    v8 = (float)((*(const int *)&unk_20E204C) * (*(const int *)&unk_20E203C)) - (float)((*(const int *)&unk_20E2048) * (*(const int *)&unk_20E2040));
-    v9 = (float)((*(const int *)&unk_20E2044) * (*(const int *)&unk_20E2040)) - (float)((*(const int *)&unk_20E204C) * (*(const int *)&unk_20E2038));
-    v10 = (float)((*(const int *)&unk_20E2048) * (*(const int *)&unk_20E2038)) - (float)((*(const int *)&unk_20E2044) * (*(const int *)&unk_20E203C));
-    v24 = (float)(v9 * (*(const float *)&unk_20E2040)) - (float)(v10 * (*(const float *)&unk_20E203C));
-    v25 = (float)(v10 * (*(const float *)&unk_20E2038)) - (float)(v8 * (*(const float *)&unk_20E2040));
-    v26 = (float)(v8 * (*(const float *)&unk_20E203C)) - (float)(v9 * (*(const float *)&unk_20E2038));
-    v11 = sqrt((float)((float)((float)((*(const int *)&unk_20E203C) * (*(const int *)&unk_20E203C)) + (float)((*(const int *)&unk_20E2038) * (*(const int *)&unk_20E2038)))
-                     + (float)((*(const int *)&unk_20E2040) * (*(const int *)&unk_20E2040))));
-    v12 = sqrt((float)((float)((float)(v9 * v9) + (float)(v8 * v8)) + (float)(v10 * v10)));
-    v13 = sqrt((float)((float)((float)(v25 * v25) + (float)(v24 * v24)) + (float)(v26 * v26)));
-    if ( v27 <= 0.0 || (v14 = v11) <= 0.0 || (v15 = v13) <= 0.0 || (v16 = v12, v28 = v16, v16 <= 0.0) )
-    {
-      *a2 = 0.0;
-      *a3 = 0.0;
-      *a4 = 0.0;
-    }
-    else
-    {
-      v17 = v21 * (float)(1.0 / v27);
-      v18 = v22 * (float)(1.0 / v27);
-      v19 = (float)(1.0 / v27) * v23;
-      *a2 = (float)((float)(v9 * v18) + (float)(v8 * v17)) + (float)(v10 * v19);
-      *a3 = (float)((float)(v25 * v18) + (float)(v24 * v17)) + (float)(v26 * v19);
-      *a4 = (float)((float)(v18 * (*(const float *)&unk_20E203C)) + (float)(v17 * (*(const float *)&unk_20E2038))) + (float)(v19 * (*(const float *)&unk_20E2040));
-      *a2 = *a2 / v28;
-      *a3 = *a3 / v15;
-      *a4 = *a4 / v14;
-    }
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1001990)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -2029,320 +1487,7 @@ LABEL_32:
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::FillBufferStereo16NoInter(vox::DriverCallbackSourceInterface::Self *self, int *a2, int a3)
 {
-  int v4;
-  int NbAvailableSamples;
-  int v6;
-  char v7;
-  signed int v8;
-  int v9;
-  uint32_t *v10;
-  int v11;
-  int v12;
-  int16_t *v13;
-  int *v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  __m128i v20;
-  unsigned int v21;
-  __m128i v22;
-  __m128i v23;
-  __m128i v24;
-  __m128i v25;
-  __m128i v26;
-  __m128i v27;
-  __m128i v28;
-  __m128i v29;
-  __m128i v30;
-  __m128i v31;
-  __m128i v32;
-  __m128i v33;
-  __m128i v34;
-  __m128i v35;
-  __m128i v36;
-  __m128i v37;
-  __m128i v38;
-  __m128i v39;
-  __m128i v40;
-  __m128i v41;
-  __m128i v42;
-  __m128i v43;
-  signed int v44;
-  signed int v45;
-  int v46;
-  int v47;
-  int v48;
-  vox::VoxThread::Self *v49;
-  int v50;
-  unsigned int v51;
-  int *v52;
-  int v53;
-  int v54;
-  int v55;
-  __m128i v56;
-  int *v57;
-  int v58;
-  int v59;
-  signed int v60;
-  signed int v61;
-  int v62;
-  __m128i v63;
-
-  vox::VoxThread::GetCurThreadId(v49);
-  sub_BA06A0();
-  if ( *((uint32_t *)self + 25) == 1 )
-  {
-    v4 = *((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 24);
-    if ( *(uint8_t *)(v4 + 20) == 0 )
-    {
-      if ( *(uint32_t *)(v4 + 12) != 0 )
-      {
-        ++*(uint32_t *)(v4 + 16);
-        *(uint32_t *)(*((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 24) + 12) = 0;
-      }
-      NbAvailableSamples = vox::DriverCallbackSourceInterface::GetNbAvailableSamples(self, a3);
-      if ( a3 > NbAvailableSamples )
-      {
-        v6 = *((uint32_t *)self + 11);
-        v59 = NbAvailableSamples - v6;
-        if ( NbAvailableSamples - v6 < 0 )
-        {
-          v50 = NbAvailableSamples;
-          v59 = 0;
-        }
-        else
-        {
-          v50 = *((uint32_t *)self + 11);
-        }
-      }
-      else
-      {
-        v6 = *((uint32_t *)self + 11);
-        v50 = 0;
-        v59 = a3 + 1;
-      }
-      v7 = *((uint8_t *)self + 49);
-      if ( v7 != 0 )
-      {
-        *((uint32_t *)self + 14) = 0;
-        v61 = 0;
-      }
-      else
-      {
-        v61 = *((uint32_t *)self + 14);
-      }
-      v54 = v59;
-      if ( v59 >= v6 )
-      {
-        if ( v6 > a3 )
-          v6 = a3;
-        v54 = v6;
-      }
-      if ( *((uint8_t *)self + 48) != 0 || v7 != 0 )
-      {
-        *((uint8_t *)self + 49) = 0;
-        v55 = 0;
-        if ( v54 > 0 )
-        {
-          v48 = *((uint32_t *)self + 13);
-          v55 = (v48 - v61) / v54;
-          if ( v55 == 0 )
-          {
-            if ( v48 > v61 )
-            {
-              v54 = v48 - v61;
-              v55 = 1;
-            }
-            else if ( v48 < v61 )
-            {
-              v55 = -1;
-              v54 = v61 - v48;
-            }
-          }
-        }
-      }
-      else
-      {
-        v8 = *((uint32_t *)self + 13);
-        *((uint8_t *)self + 48) = 1;
-        v61 = v8;
-        v55 = 0;
-      }
-      if ( a3 > 0 )
-      {
-        v53 = 0;
-        do
-        {
-          v9 = *((uint32_t *)self + 24);
-          v10 = (uint32_t *)(*((uint32_t *)self + 29) + 24 * v9);
-          v11 = v10[4];
-          v12 = ((int)v10[1] >> 2) - v11;
-          v58 = v12;
-          if ( a3 <= v12 )
-            v12 = a3;
-          v60 = v12;
-          v13 = (int16_t *)(*v10 + 4 * v11);
-          if ( v55 != 0 || v50 > 0 )
-          {
-            if ( v12 > 0 )
-            {
-              v14 = a2;
-              v57 = a2;
-              v62 = 0;
-              v15 = v55;
-              v16 = v53;
-              do
-              {
-                if ( v16 == v59 )
-                  v15 = ((v61 / v50) >> 31) - (((v61 / v50) >> 31) ^ (v61 / v50));
-                if ( v16 >= v59 || v16 < v54 )
-                  v61 += v15;
-                ++v16;
-                ++v62;
-                *v14 += (v61 * *v13) >> 14;
-                v17 = v13[1];
-                v13 += 2;
-                v14[1] += (v61 * v17) >> 14;
-                v14 += 2;
-              }
-              while ( v62 != v60 );
-              v55 = v15;
-              v53 += v60;
-              a2 = &v57[2 * v60];
-              v9 = *((uint32_t *)self + 24);
-            }
-          }
-          else
-          {
-            v55 = 0;
-            v61 = *((uint32_t *)self + 13);
-            if ( v61 != 0 && v12 > 0 )
-            {
-              v52 = &a2[2 * v12];
-              v51 = 8 * ((unsigned int)(v12 - 1) >> 3);
-              if ( v51 != 0
-                && (a2 > (int *)&v13[2 * v12 + 1] || v13 + 1 > (int16_t *)v52)
-                && (v13 > (int16_t *)v52 || a2 > (int *)&v13[2 * v12])
-                && (unsigned int)v12 > 7 )
-              {
-                v19 = 0;
-                v20 = _mm_shuffle_epi32(_mm_cvtsi32_si128(v61), 0);
-                v21 = 0;
-                do
-                {
-                  v63 = *(__m128i *)&a2[v19 + 8];
-                  v22 = *(__m128i *)&v13[v19];
-                  v23 = *(__m128i *)&v13[v19 + 8];
-                  v24 = _mm_unpacklo_epi16(v22, v23);
-                  v25 = _mm_unpackhi_epi16(v22, v23);
-                  ++v21;
-                  v26 = _mm_unpacklo_epi16(_mm_unpacklo_epi16(v24, v25), _mm_unpackhi_epi16(v24, v25));
-                  v27 = _mm_cmpgt_epi16(g4_m128_from<__m128i>(0LL), v26);
-                  v28 = _mm_unpacklo_epi16(v26, v27);
-                  v56 = *(__m128i *)&a2[v19 + 12];
-                  v29 = _mm_unpackhi_epi16(v26, v27);
-                  v30 = *(__m128i *)&a2[v19 + 4];
-g4_m128_raw(v31) = (g4_int128_t)_mm_shuffle_ps(*(__m128 *)&a2[v19],g4_m128_raw(G4_BITCAST<__m128>(v30)), 221);
-                  v32 = _mm_add_epi32(
-                          g4_m128_from<__m128i>(_mm_shuffle_ps(*(__m128 *)&a2[v19],g4_m128_raw(G4_BITCAST<__m128>(v30)), 136)),
-                          _mm_srai_epi32(
-                            _mm_unpacklo_epi32(
-                              _mm_shuffle_epi32(_mm_mul_epu32(v28, v20), 8),
-                              _mm_shuffle_epi32(_mm_mul_epu32(_mm_srli_si128(v20, 4), _mm_srli_si128(v28, 4)), 8)),
-                            0xEu));
-                  v33 = *(__m128i *)&v13[v19 + 9];
-                  v34 = _mm_add_epi32(
-                          g4_m128_from<__m128i>(_mm_shuffle_ps(g4_m128_raw(G4_BITCAST<__m128>(v63)),g4_m128_raw(G4_BITCAST<__m128>(v56)), 136)),
-                          _mm_srai_epi32(
-                            _mm_unpacklo_epi32(
-                              _mm_shuffle_epi32(_mm_mul_epu32(v29, v20), 8),
-                              _mm_shuffle_epi32(_mm_mul_epu32(_mm_srli_si128(v29, 4), _mm_srli_si128(v20, 4)), 8)),
-                            0xEu));
-                  v35 = *(__m128i *)&v13[v19 + 1];
-                  v36 = _mm_unpacklo_epi16(v35, v33);
-                  v37 = _mm_unpackhi_epi16(v35, v33);
-                  v38 = _mm_unpacklo_epi16(_mm_unpacklo_epi16(v36, v37), _mm_unpackhi_epi16(v36, v37));
-                  v39 = _mm_cmpgt_epi16(g4_m128_from<__m128i>(0LL), v38);
-                  v40 = _mm_unpacklo_epi16(v38, v39);
-                  v41 = _mm_add_epi32(
-                          v31,
-                          _mm_srai_epi32(
-                            _mm_unpacklo_epi32(
-                              _mm_shuffle_epi32(_mm_mul_epu32(v40, v20), 8),
-                              _mm_shuffle_epi32(_mm_mul_epu32(_mm_srli_si128(v20, 4), _mm_srli_si128(v40, 4)), 8)),
-                            0xEu));
-                  v42 = _mm_unpackhi_epi16(v38, v39);
-                  v43 = _mm_add_epi32(
-                          g4_m128_from<__m128i>(_mm_shuffle_ps(g4_m128_raw(G4_BITCAST<__m128>(v63)),g4_m128_raw(G4_BITCAST<__m128>(v56)), 221)),
-                          _mm_srai_epi32(
-                            _mm_unpacklo_epi32(
-                              _mm_shuffle_epi32(_mm_mul_epu32(v42, v20), 8),
-                              _mm_shuffle_epi32(_mm_mul_epu32(_mm_srli_si128(v20, 4), _mm_srli_si128(v42, 4)), 8)),
-                            0xEu));
-                  *(__m128i *)&a2[v19] = _mm_unpacklo_epi32(v32, v41);
-                  *(__m128i *)&a2[v19 + 4] = _mm_unpackhi_epi32(v32, v41);
-                  *(__m128i *)&a2[v19 + 8] = _mm_unpacklo_epi32(v34, v43);
-                  *(__m128i *)&a2[v19 + 12] = _mm_unpackhi_epi32(v34, v43);
-                  v19 += 16;
-                }
-                while ( v21 < (unsigned int)(v12 - 1) >> 3 );
-                v44 = 8 * ((unsigned int)(v12 - 1) >> 3);
-                a2 += 16 * ((unsigned int)(v12 - 1) >> 3);
-                v13 += 16 * ((unsigned int)(v12 - 1) >> 3);
-                if ( v12 != v51 )
-                {
-                  v45 = v61;
-                  do
-                  {
-LABEL_44:
-                    ++v44;
-                    *a2 += (v45 * *v13) >> 14;
-                    v46 = v13[1];
-                    v13 += 2;
-                    a2[1] += (v45 * v46) >> 14;
-                    a2 += 2;
-                  }
-                  while ( v60 > v44 );
-                }
-                a2 = v52;
-                v55 = 0;
-                v9 = *((uint32_t *)self + 24);
-                goto LABEL_32;
-              }
-              v44 = 0;
-              v45 = *((uint32_t *)self + 13);
-              goto LABEL_44;
-            }
-          }
-LABEL_32:
-          *((uint32_t *)self + 27) += 4 * v60;
-          v18 = *((uint32_t *)self + 29) + 24 * v9;
-          if ( v58 == v60 )
-          {
-            *(uint8_t *)(v18 + 20) = 1;
-            v47 = ((int32_t)(*((uint32_t *)self + 24) + 1)) % (int32_t)(*((uint32_t *)self + 22));
-            *((uint32_t *)self + 24) = v47;
-            if ( *(uint8_t *)(*((uint32_t *)self + 29) + 24 * v47 + 20) != 0 )
-            {
-              *((uint32_t *)self + 14) = v61;
-              goto LABEL_2;
-            }
-          }
-          else
-          {
-            *(uint32_t *)(v18 + 16) += v60;
-          }
-          a3 -= v60;
-        }
-        while ( a3 > 0 );
-      }
-      *((uint32_t *)self + 14) = v61;
-    }
-  }
-LABEL_2:
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1002540)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -2351,108 +1496,7 @@ LABEL_2:
 // ----------------------------------------------------------------------------
 int vox::DriverCallbackSourceInterface::GetWorkData(vox::DriverCallbackSourceInterface::Self *self, uint8_t *a2, int a3, int a4)
 {
-  int v5;
-  int v6;
-  uint32_t *v7;
-  int v8;
-  signed int v9;
-  const void *src;
-  int v11;
-  int v12;
-  int v13;
-  int v15;
-  int v16;
-  int v17;
-  unsigned int v18;
-  int v19;
-  vox::VoxThread::Self *dest;
-  int n;
-  int v22;
-  int v23;
-  signed int v24;
-  int v25;
-
-  vox::VoxThread::GetCurThreadId(dest);
-  sub_BA06A0();
-  v5 = *((uint32_t *)self + 24);
-  v6 = *((uint32_t *)self + 29);
-  if ( *(uint8_t *)(v6 + 24 * v5 + 20) != 0 )
-  {
-    a3 = 0;
-  }
-  else
-  {
-    if ( a3 <= 0 )
-    {
-      a3 = 0;
-    }
-    else
-    {
-      n = a3;
-      while ( 1 )
-      {
-        v7 = (uint32_t *)(v6 + 24 * v5);
-        v8 = v7[4] * *((uint32_t *)self + 28);
-        v22 = a3 - n;
-        v9 = v7[1] - v8;
-        src = (const void *)(*v7 + v8);
-        if ( v9 > n )
-        {
-          memcpy(&a2[a3 - n], src, n);
-          v11 = *((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 24);
-          *(uint32_t *)(v11 + 12) += a4;
-          v12 = *((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 24);
-          *(uint32_t *)(v12 + 16) += *(int *)(v12 + 12) >> 14;
-          v13 = *((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 24);
-          *(uint32_t *)(v13 + 12) &= 0x3FFFu;
-          goto LABEL_6;
-        }
-        memcpy(&a2[a3 - n], src, v9);
-        n -= v9;
-        *(uint32_t *)(*((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 24) + 12) += a4;
-        v15 = *((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 24);
-        *(uint32_t *)(v15 + 16) += *(int *)(v15 + 12) >> 14;
-        v16 = *((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 24);
-        *(uint32_t *)(v16 + 12) &= 0x3FFFu;
-        v23 = *((uint32_t *)self + 24);
-        v25 = *((uint32_t *)self + 29);
-        v17 = v25 + 24 * v23;
-        v24 = *((uint32_t *)self + 28);
-        v18 = (int32_t)*(uint32_t *)(v17 + 4) / v24;
-        a4 = *(uint32_t *)(v17 + 12) + ((*(uint32_t *)(v17 + 16) - v18) << 14);
-        if ( *(uint32_t *)(v17 + 16) < v18 )
-          break;
-        *(uint8_t *)(v17 + 20) = 1;
-        v5 = ((int32_t)(*((uint32_t *)self + 24) + 1)) % (int32_t)(*((uint32_t *)self + 22));
-        v6 = *((uint32_t *)self + 29);
-        *((uint32_t *)self + 24) = v5;
-        if ( *(uint8_t *)(v6 + 24 * v5 + 20) != 0 || n <= 0 )
-          goto LABEL_11;
-      }
-      v19 = v25 + 24 * ((v23 + 1) % (int32_t)(*((uint32_t *)self + 22)));
-      if ( *(uint8_t *)(v19 + 20) != 0 )
-      {
-        *(uint8_t *)(v17 + 20) = 1;
-        a3 -= n;
-        *((uint32_t *)self + 24) = ((int32_t)(*((uint32_t *)self + 24) + 1)) % (int32_t)(*((uint32_t *)self + 22));
-      }
-      else
-      {
-        if ( n <= 0 )
-        {
-LABEL_11:
-          a3 -= n;
-          goto LABEL_6;
-        }
-        memcpy(&a2[v9 + v22], *(const void **)v19, v24);
-        a3 -= n - *((uint32_t *)self + 28);
-      }
-    }
-LABEL_6:
-    *((uint32_t *)self + 27) += a3;
-  }
-  sub_BA06B0();
-  return a3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1002b70)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -2461,29 +1505,7 @@ LABEL_6:
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::FreeAllBuffer(vox::DriverCallbackSourceInterface::Self *self)
 {
-  int v1;
-  int v2;
-  bool v3; // cc
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( *((int *)self + 22) > 0 )
-  {
-    v1 = 0;
-    v2 = 0;
-    do
-    {
-      ++v2;
-      *(uint8_t *)(*((uint32_t *)self + 29) + v1 + 20) = 1;
-      v3 = (int32_t)(*((uint32_t *)self + 22)) <= v2;
-      *((uint32_t *)self + 24) = 0;
-      *((uint32_t *)self + 23) = 0;
-      v1 += 24;
-    }
-    while ( !v3 );
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1002de0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2492,21 +1514,7 @@ void vox::DriverCallbackSourceInterface::FreeAllBuffer(vox::DriverCallbackSource
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::Stop(vox::DriverCallbackSourceInterface::Self *self)
 {
-  vox::Mutex::Self *v1;
-
-  vox::VoxThread::GetCurThreadId(v1);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  if ( *((uint32_t *)self + 25) != -1 )
-  {
-    *((uint32_t *)self + 25) = 3;
-    vox::DriverCallbackSourceInterface::FreeAllBuffer(self);
-    *((uint32_t *)self + 27) = 0;
-    *((uint32_t *)self + 15) = 0;
-    *((uint32_t *)self + 14) = 0;
-  }
-  vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1002e60)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2515,22 +1523,7 @@ void vox::DriverCallbackSourceInterface::Stop(vox::DriverCallbackSourceInterface
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::Reset(vox::DriverCallbackSourceInterface::Self *self)
 {
-  vox::Mutex::Self *v1;
-  vox::Mutex::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  v1 = (vox::Mutex::Self *)((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  if ( -1431655765 * (((int32_t)(*((uint32_t *)self + 30) - *((uint32_t *)self + 29))) >> 3) != 0 )
-  {
-    *((uint32_t *)self + 25) = 0;
-    vox::DriverCallbackSourceInterface::FreeAllBuffer(self);
-    *((uint32_t *)self + 27) = 0;
-    v1 = (vox::Mutex::Self *)((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  }
-  vox::Mutex::Unlock(v1);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1002f10)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2539,48 +1532,7 @@ void vox::DriverCallbackSourceInterface::Reset(vox::DriverCallbackSourceInterfac
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::Set3DParameters(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, float a13, float a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37, int a38, int a39)
 {
-  vox::VoxThread::Self *v39;
-
-  vox::VoxThread::GetCurThreadId(v39);
-  sub_BA06A0();
-  vox::DriverCallbackSourceInterface::s_listenerParameters = COERCE_FLOAT(a1);
-  *(uintptr_t *)(unk_20E2024) = (uintptr_t)(a2);
-  *(uintptr_t *)(unk_20E2028) = (uintptr_t)(a3);
-  *(uintptr_t *)(unk_20E202C) = (uintptr_t)(a4);
-  *(uintptr_t *)(unk_20E2030) = (uintptr_t)(a5);
-  *(uintptr_t *)(unk_20E2034) = (uintptr_t)(a6);
-  *(uintptr_t *)(unk_20E2038) = (uintptr_t)(a7);
-  *(uintptr_t *)(unk_20E203C) = (uintptr_t)(a8);
-  *(uintptr_t *)(unk_20E2040) = (uintptr_t)(a9);
-  *(uintptr_t *)(unk_20E2044) = (uintptr_t)(a10);
-  *(uintptr_t *)(unk_20E2048) = (uintptr_t)(a11);
-  *(uintptr_t *)(unk_20E204C) = (uintptr_t)(a12);
-  vox::DriverCallbackSourceInterface::s_distanceModel = a15;
-  vox::DriverCallbackSourceInterface::s_dopplerFactor = LODWORD(a13);
-  vox::DriverCallbackSourceInterface::s_enable3dSimulation = a16;
-  vox::DriverCallbackSourceInterface::s_tweakParameters = a22;
-  *(uintptr_t *)(unk_20C2864) = (uintptr_t)(a23);
-  *(uintptr_t *)(unk_20C2868) = (uintptr_t)(a24);
-  *(uintptr_t *)(unk_20C286C) = (uintptr_t)(a25);
-  *(uintptr_t *)(unk_20C2870) = (uintptr_t)(a26);
-  *(uintptr_t *)(unk_20C2874) = (uintptr_t)(a27);
-  *(uintptr_t *)(unk_20C2878) = (uintptr_t)(a28);
-  *(uintptr_t *)(unk_20C287C) = (uintptr_t)(a29);
-  *(uintptr_t *)(unk_20C2880) = (uintptr_t)(a30);
-  *(uintptr_t *)(unk_20C2884) = (uintptr_t)(a31);
-  *(uintptr_t *)(unk_20C2888) = (uintptr_t)(a32);
-  *(uintptr_t *)(unk_20C288C) = (uintptr_t)(a33);
-  *(uintptr_t *)(unk_20C2890) = (uintptr_t)(a34);
-  *(uintptr_t *)(unk_20C2894) = (uintptr_t)(a35);
-  *(uintptr_t *)(unk_20C2898) = (uintptr_t)(a36);
-  *(uintptr_t *)(unk_20C289C) = (uintptr_t)(a37);
-  *(uintptr_t *)(unk_20C28A0) = (uintptr_t)(a38);
-  *(uintptr_t *)(unk_20C28A4) = (uintptr_t)(a39);
-  if ( a13 <= 0.0 )
-    vox::DriverCallbackSourceInterface::s_alteredSpeedOfSound = a14;
-  else
-    vox::DriverCallbackSourceInterface::s_alteredSpeedOfSound = a14 / a13;
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1002fc0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7, (uint32_t)a8, (uint32_t)a9, (uint32_t)a10, (uint32_t)a11, (uint32_t)a12, COERCE_UNSIGNED_INT(a13), COERCE_UNSIGNED_INT(a14), (uint32_t)a15, (uint32_t)a16, (uint32_t)a17, (uint32_t)a18, (uint32_t)a19, (uint32_t)a20, (uint32_t)a21, (uint32_t)a22, (uint32_t)a23, (uint32_t)a24, (uint32_t)a25, (uint32_t)a26, (uint32_t)a27, (uint32_t)a28, (uint32_t)a29, (uint32_t)a30, (uint32_t)a31, (uint32_t)a32, (uint32_t)a33, (uint32_t)a34, (uint32_t)a35, (uint32_t)a36, (uint32_t)a37, (uint32_t)a38, (uint32_t)a39);
 }
 
 // ----------------------------------------------------------------------------
@@ -2918,186 +1870,7 @@ LABEL_2:
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::FillBufferStereo16(vox::DriverCallbackSourceInterface::Self *self, int *a2, int a3)
 {
-  int v4;
-  int v5;
-  int *WorkBuffer;
-  int *v7;
-  int v8;
-  int v9;
-  int v10;
-  char v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  vox::VoxThread::Self *v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  bool v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-
-  vox::VoxThread::GetCurThreadId(v19);
-  sub_BA06A0();
-  if ( *((uint32_t *)self + 25) == 1 )
-  {
-    v4 = *((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 24);
-    if ( *(uint8_t *)(v4 + 20) == 0 )
-    {
-      v5 = *(uint32_t *)(v4 + 12);
-      v20 = *((uint32_t *)self + 19) * a3;
-      WorkBuffer = vox::DriverCallbackInterface::GetWorkBuffer(4 * (v20 >> 14) + 12);
-      v7 = WorkBuffer;
-      if ( *WorkBuffer == 0 )
-      {
-        *((uint32_t *)self + 25) = -1;
-        goto LABEL_2;
-      }
-      v8 = ((vox::DriverCallbackSourceInterface::GetWorkData(
-               self,
-               (uint8_t *)WorkBuffer[1],
-               4 * (v20 >> 14) + 12,
-               v20)
-           / 4) << 14)
-         / (int32_t)(*((uint32_t *)self + 19));
-      v9 = v7[1];
-      if ( a3 > v8 )
-      {
-        v29 = v8 - 1;
-        v10 = *((uint32_t *)self + 11);
-        v27 = v29 - v10;
-        if ( v29 - v10 < 0 )
-        {
-          v32 = v29;
-          v24 = v29 > 0;
-          v27 = 0;
-        }
-        else
-        {
-          v32 = *((uint32_t *)self + 11);
-          v24 = v10 > 0;
-        }
-      }
-      else
-      {
-        v24 = false;
-        v32 = 0;
-        v27 = a3 + 1;
-        v10 = *((uint32_t *)self + 11);
-        v29 = a3;
-      }
-      v11 = *((uint8_t *)self + 49);
-      if ( v11 != 0 )
-      {
-        *((uint32_t *)self + 14) = 0;
-        v23 = 0;
-      }
-      else
-      {
-        v23 = *((uint32_t *)self + 14);
-      }
-      v30 = v27;
-      if ( v27 >= v10 )
-      {
-        if ( v10 > a3 )
-          v10 = a3;
-        v30 = v10;
-      }
-      if ( *((uint8_t *)self + 48) != 0 || v11 != 0 )
-      {
-        *((uint8_t *)self + 49) = 0;
-        if ( v30 <= 0 )
-        {
-          v31 = 0;
-        }
-        else
-        {
-          v16 = *((uint32_t *)self + 13);
-          v31 = (v16 - v23) / v30;
-          if ( v31 != 0 )
-            goto LABEL_17;
-          if ( v16 > v23 )
-          {
-            v31 = 1;
-            v30 = v16 - v23;
-            goto LABEL_17;
-          }
-          if ( v16 < v23 )
-          {
-            v31 = -1;
-            v30 = v23 - v16;
-            goto LABEL_17;
-          }
-        }
-      }
-      else
-      {
-        v12 = *((uint32_t *)self + 13);
-        *((uint8_t *)self + 48) = 1;
-        v23 = v12;
-        v31 = 0;
-      }
-      if ( !v24 )
-      {
-        v23 = *((uint32_t *)self + 13);
-        if ( v23 != 0 && v29 > 0 )
-        {
-          v22 = 0;
-          do
-          {
-            v26 = v5 & 0x3FFF;
-            ++v22;
-            v17 = (v5 >> 14) + 1;
-            v28 = *(int16_t *)(v9 + 4 * (v5 >> 14));
-            *a2 += (v23 * (v28 + ((v26 * (*(int16_t *)(v9 + 4 * v17) - v28)) >> 14))) >> 14;
-            v18 = *(int16_t *)(v9 + 4 * (v5 >> 14) + 2);
-            a2[1] += (v23 * (((v26 * (*(int16_t *)(v9 + 4 * v17 + 2) - v18)) >> 14) + v18)) >> 14;
-            a2 += 2;
-            v5 += *((uint32_t *)self + 19);
-          }
-          while ( v22 != v29 );
-        }
-        goto LABEL_25;
-      }
-LABEL_17:
-      if ( v29 > 0 )
-      {
-        v21 = v5;
-        v13 = 0;
-        do
-        {
-          if ( v13 == v27 )
-            v31 = ((v23 / v32) >> 31) - (((v23 / v32) >> 31) ^ (v23 / v32));
-          if ( v13 >= v27 || v13 < v30 )
-            v23 += v31;
-          v25 = v21 & 0x3FFF;
-          ++v13;
-          v14 = *(int16_t *)(v9 + 4 * (v21 >> 14));
-          *a2 += (v23 * (v14 + ((v25 * (*(int16_t *)(v9 + 4 * ((v21 >> 14) + 1)) - v14)) >> 14))) >> 14;
-          v15 = *(int16_t *)(v9 + 4 * (v21 >> 14) + 2);
-          a2[1] += (v23 * (((v25 * (*(int16_t *)(v9 + 4 * ((v21 >> 14) + 1) + 2) - v15)) >> 14) + v15)) >> 14;
-          a2 += 2;
-          v21 += *((uint32_t *)self + 19);
-        }
-        while ( v13 != v29 );
-      }
-LABEL_25:
-      *((uint32_t *)self + 14) = v23;
-    }
-  }
-LABEL_2:
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1004330)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -4064,92 +2837,7 @@ void vox::DriverCallbackSourceInterface::FillBufferMono16Biquad(vox::DriverCallb
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::FillBuffer(vox::DriverCallbackSourceInterface::Self *self, int *a2, int a3)
 {
-  int v3;
-  int v4;
-  float v5; // xmm0_4
-  int v6;
-  vox::Mutex::Self *v7;
-  float DopplerPitch;
-  int v9;
-  int v10;
-
-  vox::VoxThread::GetCurThreadId(v7);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  if ( *((uint32_t *)self + 25) != 1 || *(uint8_t *)(*((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 24) + 20) != 0 )
-    goto LABEL_2;
-  v3 = *((uint32_t *)self + 16);
-  v10 = *((uint32_t *)self + 17);
-  if ( v10 != v3 )
-  {
-    v9 = *((uint32_t *)self + 18);
-    if ( (int)__builtin_abs(v3 - v10) >= (int)__builtin_abs(v9) )
-      v3 = v9 + v10;
-    *((uint32_t *)self + 17) = v3;
-  }
-  v4 = *((uint32_t *)self + 7);
-  v5 = 1.0;
-  if ( v4 == 1 )
-  {
-    DopplerPitch = vox::DriverCallbackSourceInterface::GetDopplerPitch(self);
-    v3 = *((uint32_t *)self + 17);
-    v5 = DopplerPitch;
-    v4 = *((uint32_t *)self + 7);
-  }
-  v6 = (int)(float)(fminf(
-                      (float)((float)(v5 * *((float *)self + 6)) * 0.000061035156f) * (float)v3,
-                      *((float *)self + 20))
-                  * 16384.0);
-  *((uint32_t *)self + 19) = v6;
-  if ( v6 == 0 )
-  {
-    *((uint32_t *)self + 19) = 1;
-LABEL_12:
-    if ( v4 != 1 )
-    {
-      if ( v4 == 2 && *((uint32_t *)self + 9) == 16 )
-        vox::DriverCallbackSourceInterface::FillBufferStereo16(self, a2, a3);
-      goto LABEL_2;
-    }
-    if ( *((uint32_t *)self + 9) != 16 )
-      goto LABEL_2;
-    if ( *((uint32_t *)self + 41) != 0
-      && *((float *)self + 32) == 0.0
-      && *((float *)self + 33) == 0.0
-      && *((float *)self + 34) == 0.0
-      || vox::DriverCallbackSourceInterface::s_enable3dSimulation == 0
-      || *((uint8_t *)self + 4) == 0 )
-    {
-      vox::DriverCallbackSourceInterface::FillBufferMono16(self, a2, a3);
-      goto LABEL_2;
-    }
-LABEL_35:
-    vox::DriverCallbackSourceInterface::FillBufferMono16Biquad(self, a2, a3);
-    goto LABEL_2;
-  }
-  if ( v6 != 0x4000 )
-    goto LABEL_12;
-  if ( v4 == 1 )
-  {
-    if ( *((uint32_t *)self + 9) != 16 )
-      goto LABEL_2;
-    if ( *((uint32_t *)self + 41) != 0
-      && *((float *)self + 32) == 0.0
-      && *((float *)self + 33) == 0.0
-      && *((float *)self + 34) == 0.0
-      || vox::DriverCallbackSourceInterface::s_enable3dSimulation == 0
-      || *((uint8_t *)self + 4) == 0 )
-    {
-      vox::DriverCallbackSourceInterface::FillBufferMono16NoInter(self, a2, a3);
-      goto LABEL_2;
-    }
-    goto LABEL_35;
-  }
-  if ( v4 == 2 && *((uint32_t *)self + 9) == 16 )
-    vox::DriverCallbackSourceInterface::FillBufferStereo16NoInter(self, a2, a3);
-LABEL_2:
-  vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1008140)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

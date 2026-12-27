@@ -1,5 +1,172 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_VoxEngine.h"
+extern "C" void g4r_fd3da0(void);
+extern "C" void g4r_fd4050(void);
+extern "C" void g4r_fd41e0(void);
+extern "C" void g4r_fd4260(void);
+extern "C" void g4r_fd42f0(void);
+extern "C" void g4r_fd4380(void);
+extern "C" void g4r_fd4400(void);
+extern "C" void g4r_fd4480(void);
+extern "C" void g4r_fd44f0(void);
+extern "C" void g4r_fd4590(void);
+extern "C" void g4r_fd4610(void);
+extern "C" void g4r_fd4680(void);
+extern "C" void g4r_fd46f0(void);
+extern "C" void g4r_fd4770(void);
+extern "C" void g4r_fd47e0(void);
+extern "C" void g4r_fd4840(void);
+extern "C" void g4r_fd48a0(void);
+extern "C" void g4r_fd4900(void);
+extern "C" void g4r_fd49d0(void);
+extern "C" void g4r_fd4ac0(void);
+extern "C" void g4r_fd4bc0(void);
+extern "C" void g4r_fd4c90(void);
+extern "C" void g4r_fd4d80(void);
+extern "C" void g4r_fd4e80(void);
+extern "C" void g4r_fd4f60(void);
+extern "C" void g4r_fd5040(void);
+extern "C" void g4r_fd50d0(void);
+extern "C" void g4r_fd5210(void);
+extern "C" void g4r_fd52a0(void);
+extern "C" void g4r_fd5330(void);
+extern "C" void g4r_fd53d0(void);
+extern "C" void g4r_fd5470(void);
+extern "C" void g4r_fd54f0(void);
+extern "C" void g4r_fd5560(void);
+extern "C" void g4r_fd55f0(void);
+extern "C" void g4r_fd5690(void);
+extern "C" void g4r_fd5720(void);
+extern "C" void g4r_fd57b0(void);
+extern "C" void g4r_fd58d0(void);
+extern "C" void g4r_fd59b0(void);
+extern "C" void g4r_fd5aa0(void);
+extern "C" void g4r_fd5b80(void);
+extern "C" void g4r_fd5d00(void);
+extern "C" void g4r_fd5db0(void);
+extern "C" void g4r_fd5e30(void);
+extern "C" void g4r_fd5f10(void);
+extern "C" void g4r_fd6070(void);
+extern "C" void g4r_fd6110(void);
+extern "C" void g4r_fd6270(void);
+extern "C" void g4r_fd6300(void);
+extern "C" void g4r_fd6390(void);
+extern "C" void g4r_fd6430(void);
+extern "C" void g4r_fd64d0(void);
+extern "C" void g4r_fd6570(void);
+extern "C" void g4r_fd6620(void);
+extern "C" void g4r_fd66a0(void);
+extern "C" void g4r_fd6730(void);
+extern "C" void g4r_fd67c0(void);
+extern "C" void g4r_fd6850(void);
+extern "C" void g4r_fd68d0(void);
+extern "C" void g4r_fd6960(void);
+extern "C" void g4r_fd69e0(void);
+extern "C" void g4r_fd6a70(void);
+extern "C" void g4r_fd6af0(void);
+extern "C" void g4r_fd6b80(void);
+extern "C" void g4r_fd6c00(void);
+extern "C" void g4r_fd6c90(void);
+extern "C" void g4r_fd6d10(void);
+extern "C" void g4r_fd6da0(void);
+extern "C" void g4r_fd6e20(void);
+extern "C" void g4r_fd6eb0(void);
+extern "C" void g4r_fd6f30(void);
+extern "C" void g4r_fd6fc0(void);
+extern "C" void g4r_fd7030(void);
+extern "C" void g4r_fd70c0(void);
+extern "C" void g4r_fd7130(void);
+extern "C" void g4r_fd71c0(void);
+extern "C" void g4r_fd7230(void);
+extern "C" void g4r_fd72c0(void);
+extern "C" void g4r_fd7330(void);
+extern "C" void g4r_fd73c0(void);
+extern "C" void g4r_fd7440(void);
+extern "C" void g4r_fd74d0(void);
+extern "C" void g4r_fd7570(void);
+extern "C" void g4r_fd7600(void);
+extern "C" void g4r_fd7680(void);
+extern "C" void g4r_fd7710(void);
+extern "C" void g4r_fd77a0(void);
+extern "C" void g4r_fd7840(void);
+extern "C" void g4r_fd78d0(void);
+extern "C" void g4r_fd7970(void);
+extern "C" void g4r_fd7a20(void);
+extern "C" void g4r_fd7aa0(void);
+extern "C" void g4r_fd7b20(void);
+extern "C" void g4r_fd7ba0(void);
+extern "C" void g4r_fd7d30(void);
+extern "C" void g4r_fd7dc0(void);
+extern "C" void g4r_fd7e50(void);
+extern "C" void g4r_fd7f80(void);
+extern "C" void g4r_fd8010(void);
+extern "C" void g4r_fd80a0(void);
+extern "C" void g4r_fd8130(void);
+extern "C" void g4r_fd81c0(void);
+extern "C" void g4r_fd8250(void);
+extern "C" void g4r_fd82d0(void);
+extern "C" void g4r_fd8360(void);
+extern "C" void g4r_fd8400(void);
+extern "C" void g4r_fd8490(void);
+extern "C" void g4r_fd8510(void);
+extern "C" void g4r_fd8610(void);
+extern "C" void g4r_fd8690(void);
+extern "C" void g4r_fd87b0(void);
+extern "C" void g4r_fd8830(void);
+extern "C" void g4r_fd8cb0(void);
+extern "C" void g4r_fd8d40(void);
+extern "C" void g4r_fd8e60(void);
+extern "C" void g4r_fd8ee0(void);
+extern "C" void g4r_fd8f70(void);
+extern "C" void g4r_fd9010(void);
+extern "C" void g4r_fd90b0(void);
+extern "C" void g4r_fd9150(void);
+extern "C" void g4r_fd91e0(void);
+extern "C" void g4r_fd9270(void);
+extern "C" void g4r_fd9300(void);
+extern "C" void g4r_fd93a0(void);
+extern "C" void g4r_fd9440(void);
+extern "C" void g4r_fd94e0(void);
+extern "C" void g4r_fd9570(void);
+extern "C" void g4r_fd9600(void);
+extern "C" void g4r_fd9690(void);
+extern "C" void g4r_fd9710(void);
+extern "C" void g4r_fd9790(void);
+extern "C" void g4r_fd9830(void);
+extern "C" void g4r_fd98a0(void);
+extern "C" void g4r_fd9920(void);
+extern "C" void g4r_fd99a0(void);
+extern "C" void g4r_fd9a20(void);
+extern "C" void g4r_fd9aa0(void);
+extern "C" void g4r_fd9b40(void);
+extern "C" void g4r_fd9bb0(void);
+extern "C" void g4r_fd9c30(void);
+extern "C" void g4r_fd9cb0(void);
+extern "C" void g4r_fd9d40(void);
+extern "C" void g4r_fd9dc0(void);
+extern "C" void g4r_fd9ec0(void);
+extern "C" void g4r_fd9f50(void);
+extern "C" void g4r_fd9fe0(void);
+extern "C" void g4r_fda080(void);
+extern "C" void g4r_fda110(void);
+extern "C" void g4r_fda1a0(void);
+extern "C" void g4r_fda220(void);
+extern "C" void g4r_fda2a0(void);
+extern "C" void g4r_fda320(void);
+extern "C" void g4r_fda390(void);
+extern "C" void g4r_fda400(void);
+extern "C" void g4r_fda490(void);
+extern "C" void g4r_fda520(void);
+extern "C" void g4r_fda5c0(void);
+extern "C" void g4r_fda670(void);
+extern "C" void g4r_fda6a0(void);
+extern "C" void g4r_fda710(void);
+extern "C" void g4r_fda740(void);
+extern "C" void g4r_fda7c0(void);
+extern "C" void g4r_fda840(void);
+extern "C" void g4r_fda8d0(void);
+extern "C" void g4r_fda960(void);
+extern "C" void g4r_fda9f0(void);
 extern "C" void g4r_fd5180(void);
 extern "C" void g4r_fd5c70(void);
 
@@ -9,19 +176,7 @@ extern "C" void g4r_fd5c70(void);
 // ----------------------------------------------------------------------------
 vox::VoxEngine::Self * vox::VoxEngine::Construct(vox::VoxEngine::Self *self)
 {
-  vox::Mutex::Self *v1;
-  vox::VoxEngine::Self *result;
-  vox::VoxEngineInternal::Self *v3;
-
-  *((uint64_t *)self + 1) = 0;
-  *((uint8_t *)self + 20) = 0;
-  *(uint32_t *)self = 0;
-  v1 = (vox::Mutex::Self *)VoxAllocInternal(4u, 0, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox.cpp"), (int)(uintptr_t)("VoxEngine"), 159);
-  vox::Mutex::Construct(v1);
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(v1);
-  result = (vox::VoxEngine::Self *)vox::VoxEngineInternal::GetVoxEngineInternal(v3);
-  vox::VoxEngine::m_internal[0] = (uintptr_t)(result);
-  return result;
+  return (vox::VoxEngine::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fd3da0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -138,45 +293,7 @@ int vox::VoxEngine::RegisterDecoderType(int a1, int a2)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Initialize(vox::VoxEngine::Self *self)
 {
-  vox::VoxEngineInternal::Self *v1;
-  vox::VoxThread::Self *v2;
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  v1 = (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0];
-  if ( (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0] != 0 && *((uint8_t *)self + 20) == 0 )
-  {
-    *((uint8_t *)self + 20) = 1;
-    vox::VoxEngineInternal::Initialize(v1);
-    vox::VoxEngine::RegisterStreamType(self, (vox::StreamInterface::Self *(*)(void *))vox::StreamMemoryBufferFactory);
-    vox::VoxEngine::RegisterStreamType(self, (vox::StreamInterface::Self *(*)(void *))vox::StreamCFileFactory);
-    vox::VoxEngine::RegisterDecoderType((int)(uintptr_t)(self), (int)(uintptr_t)(vox::DecoderRawFactory));
-    vox::VoxEngine::RegisterDecoderType((int)(uintptr_t)(self), (int)(uintptr_t)(vox::DecoderMSWavFactory));
-    vox::VoxEngine::RegisterDecoderType((int)(uintptr_t)(self), (int)(uintptr_t)(vox::DecoderStbVorbisFactory));
-    vox::VoxEngine::RegisterDecoderType((int)(uintptr_t)(self), (int)(uintptr_t)(vox::DecoderMPC8Factory));
-    vox::VoxEngine::RegisterDecoderType((int)(uintptr_t)(self), (int)(uintptr_t)(vox::DecoderNativeFactory));
-    vox::VoxEngine::RegisterDecoderType((int)(uintptr_t)(self), 0);
-    v3 = (vox::VoxThread::Self *)VoxAllocInternal(
-                             0x60u,
-                             0,
-                             (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox.cpp"),
-                             (int)(uintptr_t)("Initialize"),
-                             228);
-    vox::VoxThread::Construct(
-      v3,
-      (void (*)(void *, void *))((void (*)(vox::VoxEngine::Self *))vox::VoxEngine::UpdateThreaded),
-      self,
-      nullptr,
-      "Vox::UpdEmtrs");
-    *(uint32_t *)self = (uint32_t)(uintptr_t)(v3);
-    *((double *)self + 1) = GetTime();
-    sub_BA06B0();
-  }
-  else
-  {
-    sub_BA06B0();
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_fd4050)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -185,16 +302,7 @@ void vox::VoxEngine::Initialize(vox::VoxEngine::Self *self)
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::AddPriorityBank(int a1, int a2)
 {
-  int v2;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  v2 = 0;
-  if ( (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0] != 0 )
-    v2 = vox::VoxEngineInternal::AddPriorityBank((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd41e0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -203,16 +311,7 @@ int vox::VoxEngine::AddPriorityBank(int a1, int a2)
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::ReconfigurePriorityBank(int a1, unsigned int a2, int a3)
 {
-  int v3;
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  v3 = 0;
-  if ( (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0] != 0 )
-    v3 = vox::VoxEngineInternal::ReconfigurePriorityBank((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd4260)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -221,21 +320,7 @@ int vox::VoxEngine::ReconfigurePriorityBank(int a1, unsigned int a2, int a3)
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::IsPriorityBankPresent(vox::VoxEngine::Self *self, char *a2)
 {
-  int v2;
-  int PriorityBankId;
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  v2 = 0;
-  if ( (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0] != 0 )
-  {
-    PriorityBankId = vox::VoxEngineInternal::GetPriorityBankId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-    LOBYTE(PriorityBankId) = PriorityBankId != -1;
-    v2 = PriorityBankId;
-  }
-  sub_BA06B0();
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd42f0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -244,16 +329,7 @@ int vox::VoxEngine::IsPriorityBankPresent(vox::VoxEngine::Self *self, char *a2)
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::GetPriorityBankIdFromName(vox::VoxEngine::Self *self, char *a2)
 {
-  int PriorityBankId;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  PriorityBankId = -1;
-  if ( (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0] != 0 )
-    PriorityBankId = vox::VoxEngineInternal::GetPriorityBankId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
-  return PriorityBankId;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd4380)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -262,16 +338,7 @@ int vox::VoxEngine::GetPriorityBankIdFromName(vox::VoxEngine::Self *self, char *
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::SetMicrophoneCallback(int a1, int a2)
 {
-  int v2;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  v2 = 0;
-  if ( (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0] != 0 )
-    v2 = vox::VoxEngineInternal::SetMicrophoneCallback((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd4400)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -280,13 +347,7 @@ int vox::VoxEngine::SetMicrophoneCallback(int a1, int a2)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::RemoveMicrophoneCallback()
 {
-  vox::VoxThread::Self *v0;
-
-  vox::VoxThread::GetCurThreadId(v0);
-  sub_BA06A0();
-  if ( (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::RemoveMicrophoneCallback((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0]);
-  sub_BA06B0();
+  reinterpret_cast<void (*)()>(&g4r_fd4480)();
 }
 
 // ----------------------------------------------------------------------------
@@ -295,16 +356,7 @@ void vox::VoxEngine::RemoveMicrophoneCallback()
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::RegisterAudioDataSink(int a1, int a2, int a3, int a4, int a5)
 {
-  int v5;
-  vox::VoxThread::Self *v7;
-
-  vox::VoxThread::GetCurThreadId(v7);
-  sub_BA06A0();
-  v5 = 0;
-  if ( (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0] != 0 )
-    v5 = vox::VoxEngineInternal::RegisterAudioDataSink((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3, a4, a5);
-  sub_BA06B0();
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd44f0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -313,13 +365,7 @@ int vox::VoxEngine::RegisterAudioDataSink(int a1, int a2, int a3, int a4, int a5
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::UnregisterAudioDataSink(int a1, int a2, int a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::UnregisterAudioDataSink((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd4590)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -328,13 +374,7 @@ void vox::VoxEngine::UnregisterAudioDataSink(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SuspendEngine()
 {
-  vox::VoxThread::Self *v0;
-
-  vox::VoxThread::GetCurThreadId(v0);
-  sub_BA06A0();
-  if ( (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::Suspend((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0]);
-  sub_BA06B0();
+  reinterpret_cast<void (*)()>(&g4r_fd4610)();
 }
 
 // ----------------------------------------------------------------------------
@@ -343,13 +383,7 @@ void vox::VoxEngine::SuspendEngine()
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::ResumeEngine()
 {
-  vox::VoxThread::Self *v0;
-
-  vox::VoxThread::GetCurThreadId(v0);
-  sub_BA06A0();
-  if ( (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::Resume((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0]);
-  sub_BA06B0();
+  reinterpret_cast<void (*)()>(&g4r_fd4680)();
 }
 
 // ----------------------------------------------------------------------------
@@ -358,16 +392,7 @@ void vox::VoxEngine::ResumeEngine()
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::IsEngineSuspended()
 {
-  int IsSuspended;
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  IsSuspended = 1;
-  if ( (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0] != 0 )
-    IsSuspended = vox::VoxEngineInternal::IsSuspended((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0]);
-  sub_BA06B0();
-  return IsSuspended;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_fd46f0)();
 }
 
 // ----------------------------------------------------------------------------
@@ -376,13 +401,7 @@ int vox::VoxEngine::IsEngineSuspended()
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::ResetDriver()
 {
-  vox::VoxThread::Self *v0;
-
-  vox::VoxThread::GetCurThreadId(v0);
-  sub_BA06A0();
-  if ( (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::ResetDriver((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0]);
-  sub_BA06B0();
+  reinterpret_cast<void (*)()>(&g4r_fd4770)();
 }
 
 // ----------------------------------------------------------------------------
@@ -391,11 +410,7 @@ void vox::VoxEngine::ResetDriver()
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Update()
 {
-  vox::VoxThread::Self *v0;
-
-  vox::VoxThread::GetCurThreadId(v0);
-  sub_BA06A0();
-  sub_BA06B0();
+  reinterpret_cast<void (*)()>(&g4r_fd47e0)();
 }
 
 // ----------------------------------------------------------------------------
@@ -404,11 +419,7 @@ void vox::VoxEngine::Update()
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::UpdateSources()
 {
-  vox::VoxThread::Self *v0;
-
-  vox::VoxThread::GetCurThreadId(v0);
-  sub_BA06A0();
-  sub_BA06B0();
+  reinterpret_cast<void (*)()>(&g4r_fd4840)();
 }
 
 // ----------------------------------------------------------------------------
@@ -417,11 +428,7 @@ void vox::VoxEngine::UpdateSources()
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::UpdateEmitters()
 {
-  vox::VoxThread::Self *v0;
-
-  vox::VoxThread::GetCurThreadId(v0);
-  sub_BA06A0();
-  sub_BA06B0();
+  reinterpret_cast<void (*)()>(&g4r_fd48a0)();
 }
 
 // ----------------------------------------------------------------------------
@@ -430,19 +437,7 @@ void vox::VoxEngine::UpdateEmitters()
 // ----------------------------------------------------------------------------
 vox::VoxEngine::Self * vox::VoxEngine::LoadDataSource(vox::VoxEngine::Self *self, vox::VoxEngine::Self *a2, const vox::data_source::CreationSettings::Self *a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::LoadDataSource(
-      (vox::VoxEngineInternal::Self *)self,
-      (const vox::data_source::CreationSettings::Self *)vox::VoxEngine::m_internal[0],
-      (int *)a3);
-  else
-    vox::DataHandle::Construct(self, -1, nullptr, nullptr, 0, 0);
-  sub_BA06B0();
-  return self;
+  return (vox::VoxEngine::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd4900)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -451,23 +446,7 @@ vox::VoxEngine::Self * vox::VoxEngine::LoadDataSource(vox::VoxEngine::Self *self
 // ----------------------------------------------------------------------------
 vox::VoxEngine::Self * vox::VoxEngine::LoadDataSource(vox::VoxEngine::Self *self, int a2, int a3, void *a4, int a5, void *a6, unsigned int a7)
 {
-  vox::VoxThread::Self *v7;
-
-  vox::VoxThread::GetCurThreadId(v7);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::LoadDataSource(
-      (vox::VoxEngineInternal::Self *)self,
-      (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-      a3,
-      (int)(uintptr_t)a4,
-      a5,
-      (unsigned int)(uintptr_t)a6,
-      a7);
-  else
-    vox::DataHandle::Construct(self, -1, nullptr, nullptr, 0, 0);
-  sub_BA06B0();
-  return self;
+  return (vox::VoxEngine::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd49d0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)(uintptr_t)a6, (uint32_t)a7);
 }
 
 // ----------------------------------------------------------------------------
@@ -476,28 +455,7 @@ vox::VoxEngine::Self * vox::VoxEngine::LoadDataSource(vox::VoxEngine::Self *self
 // ----------------------------------------------------------------------------
 vox::VoxEngine::Self * vox::VoxEngine::LoadDataSource(vox::VoxEngine::Self *self, int a2, int a3, void *a4, int a5, void *a6, char *a7)
 {
-  vox::VoxThread::Self *v8;
-
-  vox::VoxThread::GetCurThreadId(v8);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    unsigned int gid = (unsigned int)vox::VoxEngineInternal::GetGroupId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a7);
-    vox::VoxEngineInternal::LoadDataSource(
-      (vox::VoxEngineInternal::Self *)self,
-      (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-      a3,
-      (int)(uintptr_t)a4,
-      a5,
-      (unsigned int)(uintptr_t)a6,
-      gid);
-  }
-  else
-  {
-    vox::DataHandle::Construct(self, -1, nullptr, nullptr, 0, 0);
-  }
-  sub_BA06B0();
-  return self;
+  return (vox::VoxEngine::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd4ac0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)(uintptr_t)a6, (uint32_t)(uintptr_t)a7);
 }
 
 // ----------------------------------------------------------------------------
@@ -506,19 +464,7 @@ vox::VoxEngine::Self * vox::VoxEngine::LoadDataSource(vox::VoxEngine::Self *self
 // ----------------------------------------------------------------------------
 vox::VoxEngine::Self * vox::VoxEngine::LoadDataSourceAsync(vox::VoxEngine::Self *self, vox::VoxEngine::Self *a2, const vox::data_source::CreationSettings::Self *a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::LoadDataSourceAsync(
-      (vox::VoxEngineInternal::Self *)self,
-      (const vox::data_source::CreationSettings::Self *)vox::VoxEngine::m_internal[0],
-      (int)(uintptr_t)a3);
-  else
-    vox::DataHandle::Construct(self, -1, nullptr, nullptr, 0, 0);
-  sub_BA06B0();
-  return self;
+  return (vox::VoxEngine::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd4bc0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -527,19 +473,7 @@ vox::VoxEngine::Self * vox::VoxEngine::LoadDataSourceAsync(vox::VoxEngine::Self 
 // ----------------------------------------------------------------------------
 vox::DataHandle::Self * vox::VoxEngine::LoadDataSourceAsync(vox::DataHandle::Self *a1, int a2, int a3, int a4, int a5, int a6, unsigned int a7, uint16_t a8)
 {
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::LoadDataSourceAsync(
-      a1,
-      (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-      a3, a4, a5, a6, a7, a8);
-  else
-    vox::DataHandle::Construct(a1, -1, nullptr, nullptr, 0, 0);
-  sub_BA06B0();
-  return a1;
+  return (vox::DataHandle::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd4c90)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7, (uint32_t)a8);
 }
 
 // ----------------------------------------------------------------------------
@@ -548,24 +482,7 @@ vox::DataHandle::Self * vox::VoxEngine::LoadDataSourceAsync(vox::DataHandle::Sel
 // ----------------------------------------------------------------------------
 vox::DataHandle::Self * vox::VoxEngine::LoadDataSourceAsync(vox::DataHandle::Self *a1, int a2, int a3, int a4, int a5, int a6, char *a7, uint16_t a8)
 {
-  vox::VoxThread::Self *v8;
-
-  vox::VoxThread::GetCurThreadId(v8);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    unsigned int gid = (unsigned int)vox::VoxEngineInternal::GetGroupId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a7);
-    vox::VoxEngineInternal::LoadDataSourceAsync(
-      a1,
-      (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-      a3, a4, a5, a6, gid, a8);
-  }
-  else
-  {
-    vox::DataHandle::Construct(a1, -1, nullptr, nullptr, 0, 0);
-  }
-  sub_BA06B0();
-  return a1;
+  return (vox::DataHandle::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd4d80)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)(uintptr_t)a7, (uint32_t)a8);
 }
 
 // ----------------------------------------------------------------------------
@@ -574,19 +491,7 @@ vox::DataHandle::Self * vox::VoxEngine::LoadDataSourceAsync(vox::DataHandle::Sel
 // ----------------------------------------------------------------------------
 vox::VoxEngine::Self * vox::VoxEngine::ConvertToRawSource(vox::VoxEngine::Self *self, vox::DataHandle::Self *a2, int a3)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*(uint32_t *)(a3 + 8) & *(uint32_t *)(a3 + 4)) != -1 )
-    vox::VoxEngineInternal::ConvertToRawSource(
-      (vox::VoxEngineInternal::Self *)self,
-      (vox::DataHandle::Self *)vox::VoxEngine::m_internal[0],
-      (int *)(uintptr_t)a3);
-  else
-    vox::DataHandle::Construct(self, -1, nullptr, nullptr, 0, 0);
-  sub_BA06B0();
-  return self;
+  return (vox::VoxEngine::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd4e80)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -595,19 +500,7 @@ vox::VoxEngine::Self * vox::VoxEngine::ConvertToRawSource(vox::VoxEngine::Self *
 // ----------------------------------------------------------------------------
 vox::VoxEngine::Self * vox::VoxEngine::ConvertToRamBufferSource(vox::VoxEngine::Self *self, vox::DataHandle::Self *a2, int a3)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*(uint32_t *)(a3 + 8) & *(uint32_t *)(a3 + 4)) != -1 )
-    vox::VoxEngineInternal::ConvertToRamBufferSource(
-      (vox::VoxEngineInternal::Self *)self,
-      (vox::DataHandle::Self *)vox::VoxEngine::m_internal[0],
-      (int *)(uintptr_t)a3);
-  else
-    vox::DataHandle::Construct(self, -1, nullptr, nullptr, 0, 0);
-  sub_BA06B0();
-  return self;
+  return (vox::VoxEngine::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd4f60)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -616,13 +509,7 @@ vox::VoxEngine::Self * vox::VoxEngine::ConvertToRamBufferSource(vox::VoxEngine::
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetUserData(int a1, int a2, int a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*(uint32_t *)(a2 + 8) & *(uint32_t *)(a2 + 4)) != -1 )
-    vox::VoxEngineInternal::SetUserData((vox::HandlableContainer::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd5040)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -631,24 +518,7 @@ void vox::VoxEngine::SetUserData(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 vox::VoxEngine::Self * vox::VoxEngine::GetUserData(vox::VoxEngine::Self *self, vox::DataHandle::Self *a2, int a3)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*(uint32_t *)(a3 + 8) & *(uint32_t *)(a3 + 4)) != -1 )
-  {
-    vox::VoxEngineInternal::GetUserData(
-      (vox::VoxEngineInternal::Self *)self,
-      (vox::DataHandle::Self *)vox::VoxEngine::m_internal[0],
-      (int *)(uintptr_t)a3);
-  }
-  else
-  {
-    *(uint32_t *)self = -1;
-    *((uint8_t *)self + 4) = 0;
-  }
-  sub_BA06B0();
-  return self;
+  return (vox::VoxEngine::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd50d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -666,13 +536,7 @@ void vox::VoxEngine::SetPriorityBankId(vox::VoxEngine::Self *self, vox::DataHand
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetPriorityBankId(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, unsigned int a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::SetPriorityBankId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd5210)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -681,13 +545,7 @@ void vox::VoxEngine::SetPriorityBankId(vox::VoxEngine::Self *self, vox::EmitterH
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetUid(vox::VoxEngine::Self *self, vox::DataHandle::Self *a2, int a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::SetUid((vox::HandlableContainer::Self *)vox::VoxEngine::m_internal[0], (int)(uintptr_t)(a2), a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd52a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -696,25 +554,7 @@ void vox::VoxEngine::SetUid(vox::VoxEngine::Self *self, vox::DataHandle::Self *a
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::GetUid(vox::VoxEngine::Self *self, vox::DataHandle::Self *a2)
 {
-  int Uid;
-  vox::VoxThread::Self *v4;
-  int v5;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    Uid = -1;
-    if ( (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-      Uid = vox::VoxEngineInternal::GetUid((vox::HandlableContainer::Self *)vox::VoxEngine::m_internal[0], (int)(uintptr_t)(a2));
-  }
-  else
-  {
-    Uid = -1;
-  }
-  v5 = Uid;
-  sub_BA06B0();
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd5330)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -723,25 +563,7 @@ int vox::VoxEngine::GetUid(vox::VoxEngine::Self *self, vox::DataHandle::Self *a2
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::GetUid(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2)
 {
-  int Uid;
-  vox::VoxThread::Self *v4;
-  int v5;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    Uid = -1;
-    if ( (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-      Uid = vox::VoxEngineInternal::GetUid((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  }
-  else
-  {
-    Uid = -1;
-  }
-  v5 = Uid;
-  sub_BA06B0();
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd53d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -750,13 +572,7 @@ int vox::VoxEngine::GetUid(vox::VoxEngine::Self *self, vox::EmitterHandle::Self 
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::ReleaseDatasource(vox::VoxEngine::Self *self, vox::DataHandle::Self *a2)
 {
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::ReleaseDatasource((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fd5470)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -765,13 +581,7 @@ void vox::VoxEngine::ReleaseDatasource(vox::VoxEngine::Self *self, vox::DataHand
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::ReleaseDatasourceGroup(vox::VoxEngine::Self *self, unsigned int a2)
 {
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::ReleaseDatasourceGroup((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fd54f0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -780,17 +590,7 @@ void vox::VoxEngine::ReleaseDatasourceGroup(vox::VoxEngine::Self *self, unsigned
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::ReleaseDatasourceGroup(vox::VoxEngine::Self *self, char *a2)
 {
-  unsigned int GroupId;
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    GroupId = vox::VoxEngineInternal::GetGroupId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-    vox::VoxEngineInternal::ReleaseDatasourceGroup((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], GroupId);
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fd5560)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -799,22 +599,7 @@ void vox::VoxEngine::ReleaseDatasourceGroup(vox::VoxEngine::Self *self, char *a2
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::GetEmitterHandles(vox::VoxEngine::Self *self, vox::DataHandle::Self *a2, vox::EmitterHandle::Self *a3, int a4)
 {
-  int EmitterHandles;
-  vox::VoxThread::Self *v6;
-  int v7;
-
-  vox::VoxThread::GetCurThreadId(v6);
-  sub_BA06A0();
-  EmitterHandles = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    EmitterHandles = vox::VoxEngineInternal::GetEmitterHandles(
-                       (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-                       a2,
-                       a3,
-                       a4);
-  v7 = EmitterHandles;
-  sub_BA06B0();
-  return v7;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd55f0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -823,19 +608,7 @@ int vox::VoxEngine::GetEmitterHandles(vox::VoxEngine::Self *self, vox::DataHandl
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::GetAllDataSources(vox::VoxEngine::Self *self, vox::DataHandle::Self *a2, int a3)
 {
-  int AllDataSources;
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  AllDataSources = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    AllDataSources = vox::VoxEngineInternal::GetAllDataSources(
-                       (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-                       a2,
-                       a3);
-  sub_BA06B0();
-  return AllDataSources;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd5690)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -844,18 +617,7 @@ int vox::VoxEngine::GetAllDataSources(vox::VoxEngine::Self *self, vox::DataHandl
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::IsReady(vox::VoxEngine::Self *self, vox::DataHandle::Self *a2)
 {
-  uint8_t IsReady;
-  vox::VoxThread::Self *v4;
-  uint8_t v5;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  IsReady = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    IsReady = vox::VoxEngineInternal::IsReady((vox::HandlableContainer::Self *)vox::VoxEngine::m_internal[0], (int)(uintptr_t)(a2));
-  v5 = IsReady;
-  sub_BA06B0();
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd5720)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -864,18 +626,7 @@ int vox::VoxEngine::IsReady(vox::VoxEngine::Self *self, vox::DataHandle::Self *a
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::IsValid(vox::VoxEngine::Self *self, vox::DataHandle::Self *a2)
 {
-  uint8_t IsValid;
-  vox::VoxThread::Self *v4;
-  uint8_t v5;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  IsValid = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    IsValid = vox::VoxEngineInternal::IsValid((vox::HandlableContainer::Self *)vox::VoxEngine::m_internal[0], (int)(uintptr_t)(a2));
-  v5 = IsValid;
-  sub_BA06B0();
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd57b0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -901,20 +652,7 @@ long double vox::VoxEngine::GetDuration(vox::VoxEngine::Self *self, vox::DataHan
 // ----------------------------------------------------------------------------
 vox::VoxEngine::Self * vox::VoxEngine::CreateEmitter(vox::VoxEngine::Self *self, vox::VoxEngine::Self *a2, vox::DataHandle::Self *a3, const vox::emitter::CreationSettings::Self *a4)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a3 + 2) & *((uint32_t *)a3 + 1)) != -1 )
-    vox::VoxEngineInternal::CreateEmitter(
-      (vox::VoxEngineInternal::Self *)self,
-      (vox::DataHandle::Self *)vox::VoxEngine::m_internal[0],
-      (const vox::emitter::CreationSettings::Self *)a3,
-      (vox::emitter::CreationSettings::Self *)a4);
-  else
-    vox::EmitterHandle::Construct(self, -1, nullptr, nullptr, 0, 0);
-  sub_BA06B0();
-  return self;
+  return (vox::VoxEngine::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd58d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -923,21 +661,7 @@ vox::VoxEngine::Self * vox::VoxEngine::CreateEmitter(vox::VoxEngine::Self *self,
 // ----------------------------------------------------------------------------
 vox::VoxEngine::Self * vox::VoxEngine::CreateEmitter(vox::VoxEngine::Self *self, vox::VoxEngine::Self *a2, vox::DataHandle::Self *a3, int a4, void *a5)
 {
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a3 + 2) & *((uint32_t *)a3 + 1)) != -1 )
-    vox::VoxEngineInternal::CreateEmitter(
-      (vox::VoxEngineInternal::Self *)self,
-      (vox::DataHandle::Self *)vox::VoxEngine::m_internal[0],
-      (int *)a3,
-      (void *)(uintptr_t)a4,
-      (int)(uintptr_t)a5);
-  else
-    vox::EmitterHandle::Construct(self, -1, nullptr, nullptr, 0, 0);
-  sub_BA06B0();
-  return self;
+  return (vox::VoxEngine::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd59b0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -946,20 +670,7 @@ vox::VoxEngine::Self * vox::VoxEngine::CreateEmitter(vox::VoxEngine::Self *self,
 // ----------------------------------------------------------------------------
 vox::VoxEngine::Self * vox::VoxEngine::CreateEmitterAsync(vox::VoxEngine::Self *self, vox::VoxEngine::Self *a2, vox::DataHandle::Self *a3, const vox::emitter::CreationSettings::Self *a4)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a3 + 2) & *((uint32_t *)a3 + 1)) != -1 )
-    vox::VoxEngineInternal::CreateEmitterAsync(
-      (vox::VoxEngineInternal::Self *)self,
-      (vox::DataHandle::Self *)vox::VoxEngine::m_internal[0],
-      (const vox::emitter::CreationSettings::Self *)a3,
-      (vox::emitter::CreationSettings::Self *)a4);
-  else
-    vox::EmitterHandle::Construct(self, -1, nullptr, nullptr, 0, 0);
-  sub_BA06B0();
-  return self;
+  return (vox::VoxEngine::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd5aa0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -968,21 +679,7 @@ vox::VoxEngine::Self * vox::VoxEngine::CreateEmitterAsync(vox::VoxEngine::Self *
 // ----------------------------------------------------------------------------
 vox::VoxEngine::Self * vox::VoxEngine::CreateEmitterAsync(vox::VoxEngine::Self *self, vox::VoxEngine::Self *a2, vox::DataHandle::Self *a3, int a4, void *a5)
 {
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a3 + 2) & *((uint32_t *)a3 + 1)) != -1 )
-    vox::VoxEngineInternal::CreateEmitterAsync(
-      (vox::VoxEngineInternal::Self *)self,
-      (vox::DataHandle::Self *)vox::VoxEngine::m_internal[0],
-      (int *)a3,
-      (void *)(uintptr_t)a4,
-      (int)(uintptr_t)a5);
-  else
-    vox::EmitterHandle::Construct(self, -1, nullptr, nullptr, 0, 0);
-  sub_BA06B0();
-  return self;
+  return (vox::VoxEngine::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd5b80)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1000,24 +697,7 @@ void vox::VoxEngine::SetUserData_eafd5c70(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 vox::VoxEngine::Self * vox::VoxEngine::GetUserData(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, int a3)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*(uint32_t *)(a3 + 8) & *(uint32_t *)(a3 + 4)) != -1 )
-  {
-    vox::VoxEngineInternal::GetUserData(
-      (vox::VoxEngineInternal::Self *)self,
-      (vox::EmitterHandle::Self *)vox::VoxEngine::m_internal[0],
-      (vox::EmitterHandle::Self *)(uintptr_t)a3);
-  }
-  else
-  {
-    *(uint32_t *)self = -1;
-    *((uint8_t *)self + 4) = 0;
-  }
-  sub_BA06B0();
-  return self;
+  return (vox::VoxEngine::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd5d00)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1026,13 +706,7 @@ vox::VoxEngine::Self * vox::VoxEngine::GetUserData(vox::VoxEngine::Self *self, v
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::ReleaseEmitter(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2)
 {
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::ReleaseEmitter((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fd5db0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1041,19 +715,7 @@ void vox::VoxEngine::ReleaseEmitter(vox::VoxEngine::Self *self, vox::EmitterHand
 // ----------------------------------------------------------------------------
 vox::VoxEngine::Self * vox::VoxEngine::GetData(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, int a3)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*(uint32_t *)(a3 + 8) & *(uint32_t *)(a3 + 4)) != -1 )
-    vox::VoxEngineInternal::GetData(
-      (vox::VoxEngineInternal::Self *)self,
-      (vox::EmitterHandle::Self *)vox::VoxEngine::m_internal[0],
-      (vox::EmitterHandle::Self *)(uintptr_t)a3);
-  else
-    vox::DataHandle::Construct(self, -1, nullptr, nullptr, 0, 0);
-  sub_BA06B0();
-  return self;
+  return (vox::VoxEngine::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd5e30)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1062,13 +724,7 @@ vox::VoxEngine::Self * vox::VoxEngine::GetData(vox::VoxEngine::Self *self, vox::
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetGain(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, float a3, float a4)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::SetGain((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3, a4);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd5f10)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3), COERCE_UNSIGNED_INT(a4));
 }
 
 // ----------------------------------------------------------------------------
@@ -1103,13 +759,7 @@ long double vox::VoxEngine::GetGain(vox::VoxEngine::Self *self, vox::EmitterHand
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetLoop(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, bool a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::SetLoop((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd6070)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1118,13 +768,7 @@ void vox::VoxEngine::SetLoop(vox::VoxEngine::Self *self, vox::EmitterHandle::Sel
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetPitch(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, float a3, float a4)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::SetPitch((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3, a4);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd6110)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3), COERCE_UNSIGNED_INT(a4));
 }
 
 // ----------------------------------------------------------------------------
@@ -1159,18 +803,7 @@ long double vox::VoxEngine::GetPitch(vox::VoxEngine::Self *self, vox::EmitterHan
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::GetLoop(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2)
 {
-  uint8_t Loop;
-  vox::VoxThread::Self *v4;
-  uint8_t v5;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  Loop = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    Loop = vox::VoxEngineInternal::GetLoop((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  v5 = Loop;
-  sub_BA06B0();
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd6270)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1179,13 +812,7 @@ int vox::VoxEngine::GetLoop(vox::VoxEngine::Self *self, vox::EmitterHandle::Self
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetPriority(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, int a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::SetPriority((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd6300)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1194,25 +821,7 @@ void vox::VoxEngine::SetPriority(vox::VoxEngine::Self *self, vox::EmitterHandle:
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::GetPriority(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2)
 {
-  int Priority;
-  vox::VoxThread::Self *v4;
-  int v5;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    Priority = -1073741824;
-    if ( (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-      Priority = vox::VoxEngineInternal::GetPriority((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  }
-  else
-  {
-    Priority = -1073741824;
-  }
-  v5 = Priority;
-  sub_BA06B0();
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd6390)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1221,13 +830,7 @@ int vox::VoxEngine::GetPriority(vox::VoxEngine::Self *self, vox::EmitterHandle::
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Play(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, bool a3, float a4)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::Play((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3, a4);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd6430)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, COERCE_UNSIGNED_INT(a4));
 }
 
 // ----------------------------------------------------------------------------
@@ -1236,13 +839,7 @@ void vox::VoxEngine::Play(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Play(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, bool a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::Play((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd64d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1251,17 +848,7 @@ void vox::VoxEngine::Play(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Play(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, float a3)
 {
-  char Loop;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-  {
-    Loop = vox::VoxEngineInternal::GetLoop((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-    vox::VoxEngineInternal::Play((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, Loop, a3);
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd6570)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -1270,13 +857,7 @@ void vox::VoxEngine::Play(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Play(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2)
 {
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::Play((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fd6620)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1285,13 +866,7 @@ void vox::VoxEngine::Play(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::PlayInteractiveMusic(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, const char *a3, float a4)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::PlayInteractiveMusic((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3, a4);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd66a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, COERCE_UNSIGNED_INT(a4));
 }
 
 // ----------------------------------------------------------------------------
@@ -1300,13 +875,7 @@ void vox::VoxEngine::PlayInteractiveMusic(vox::VoxEngine::Self *self, vox::Emitt
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::PlayInteractiveMusic(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, const char *a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::PlayInteractiveMusic((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd6730)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1315,13 +884,7 @@ void vox::VoxEngine::PlayInteractiveMusic(vox::VoxEngine::Self *self, vox::Emitt
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Stop(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, float a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::Stop((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd67c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -1330,13 +893,7 @@ void vox::VoxEngine::Stop(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Stop(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2)
 {
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::Stop((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fd6850)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1345,13 +902,7 @@ void vox::VoxEngine::Stop(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Pause(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, float a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::Pause((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd68d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -1360,13 +911,7 @@ void vox::VoxEngine::Pause(vox::VoxEngine::Self *self, vox::EmitterHandle::Self 
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Pause(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2)
 {
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::Pause((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fd6960)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1375,13 +920,7 @@ void vox::VoxEngine::Pause(vox::VoxEngine::Self *self, vox::EmitterHandle::Self 
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Resume(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, float a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::Resume((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd69e0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -1390,13 +929,7 @@ void vox::VoxEngine::Resume(vox::VoxEngine::Self *self, vox::EmitterHandle::Self
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Resume(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2)
 {
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::Resume((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fd6a70)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1405,19 +938,7 @@ void vox::VoxEngine::Resume(vox::VoxEngine::Self *self, vox::EmitterHandle::Self
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::GetAllEmitters(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, int a3)
 {
-  int AllEmitters;
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  AllEmitters = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    AllEmitters = vox::VoxEngineInternal::GetAllEmitters(
-                    (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-                    a2,
-                    a3);
-  sub_BA06B0();
-  return AllEmitters;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd6af0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1426,13 +947,7 @@ int vox::VoxEngine::GetAllEmitters(vox::VoxEngine::Self *self, vox::EmitterHandl
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::PlayGroup(vox::VoxEngine::Self *self, unsigned int a2, float a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::PlayGroup((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd6b80)((uint32_t)(uintptr_t)self, (uint32_t)a2, COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -1441,17 +956,7 @@ void vox::VoxEngine::PlayGroup(vox::VoxEngine::Self *self, unsigned int a2, floa
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::PlayGroup(vox::VoxEngine::Self *self, char *a2, float a3)
 {
-  unsigned int GroupId;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    GroupId = vox::VoxEngineInternal::GetGroupId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-    vox::VoxEngineInternal::PlayGroup((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], GroupId, a3);
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd6c00)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -1460,13 +965,7 @@ void vox::VoxEngine::PlayGroup(vox::VoxEngine::Self *self, char *a2, float a3)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::StopGroup(vox::VoxEngine::Self *self, unsigned int a2, float a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::StopGroup((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd6c90)((uint32_t)(uintptr_t)self, (uint32_t)a2, COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -1475,17 +974,7 @@ void vox::VoxEngine::StopGroup(vox::VoxEngine::Self *self, unsigned int a2, floa
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::StopGroup(vox::VoxEngine::Self *self, char *a2, float a3)
 {
-  unsigned int GroupId;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    GroupId = vox::VoxEngineInternal::GetGroupId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-    vox::VoxEngineInternal::StopGroup((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], GroupId, a3);
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd6d10)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -1494,13 +983,7 @@ void vox::VoxEngine::StopGroup(vox::VoxEngine::Self *self, char *a2, float a3)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::PauseGroup(vox::VoxEngine::Self *self, unsigned int a2, float a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::PauseGroup((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd6da0)((uint32_t)(uintptr_t)self, (uint32_t)a2, COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -1509,17 +992,7 @@ void vox::VoxEngine::PauseGroup(vox::VoxEngine::Self *self, unsigned int a2, flo
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::PauseGroup(vox::VoxEngine::Self *self, char *a2, float a3)
 {
-  unsigned int GroupId;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    GroupId = vox::VoxEngineInternal::GetGroupId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-    vox::VoxEngineInternal::PauseGroup((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], GroupId, a3);
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd6e20)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -1528,13 +1001,7 @@ void vox::VoxEngine::PauseGroup(vox::VoxEngine::Self *self, char *a2, float a3)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::ResumeGroup(vox::VoxEngine::Self *self, unsigned int a2, float a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::ResumeGroup((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd6eb0)((uint32_t)(uintptr_t)self, (uint32_t)a2, COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -1543,17 +1010,7 @@ void vox::VoxEngine::ResumeGroup(vox::VoxEngine::Self *self, unsigned int a2, fl
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::ResumeGroup(vox::VoxEngine::Self *self, char *a2, float a3)
 {
-  unsigned int GroupId;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    GroupId = vox::VoxEngineInternal::GetGroupId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-    vox::VoxEngineInternal::ResumeGroup((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], GroupId, a3);
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd6f30)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -1562,13 +1019,7 @@ void vox::VoxEngine::ResumeGroup(vox::VoxEngine::Self *self, char *a2, float a3)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::PlayGroup(vox::VoxEngine::Self *self, unsigned int a2)
 {
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::PlayGroup((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fd6fc0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1577,17 +1028,7 @@ void vox::VoxEngine::PlayGroup(vox::VoxEngine::Self *self, unsigned int a2)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::PlayGroup(vox::VoxEngine::Self *self, char *a2)
 {
-  unsigned int GroupId;
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    GroupId = vox::VoxEngineInternal::GetGroupId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-    vox::VoxEngineInternal::PlayGroup((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], GroupId);
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fd7030)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1596,13 +1037,7 @@ void vox::VoxEngine::PlayGroup(vox::VoxEngine::Self *self, char *a2)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::StopGroup(vox::VoxEngine::Self *self, unsigned int a2)
 {
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::StopGroup((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fd70c0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1611,17 +1046,7 @@ void vox::VoxEngine::StopGroup(vox::VoxEngine::Self *self, unsigned int a2)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::StopGroup(vox::VoxEngine::Self *self, char *a2)
 {
-  unsigned int GroupId;
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    GroupId = vox::VoxEngineInternal::GetGroupId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-    vox::VoxEngineInternal::StopGroup((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], GroupId);
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fd7130)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1630,13 +1055,7 @@ void vox::VoxEngine::StopGroup(vox::VoxEngine::Self *self, char *a2)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::PauseGroup(vox::VoxEngine::Self *self, unsigned int a2)
 {
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::PauseGroup((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fd71c0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1645,17 +1064,7 @@ void vox::VoxEngine::PauseGroup(vox::VoxEngine::Self *self, unsigned int a2)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::PauseGroup(vox::VoxEngine::Self *self, char *a2)
 {
-  unsigned int GroupId;
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    GroupId = vox::VoxEngineInternal::GetGroupId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-    vox::VoxEngineInternal::PauseGroup((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], GroupId);
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fd7230)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1664,13 +1073,7 @@ void vox::VoxEngine::PauseGroup(vox::VoxEngine::Self *self, char *a2)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::ResumeGroup(vox::VoxEngine::Self *self, unsigned int a2)
 {
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::ResumeGroup((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fd72c0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1679,17 +1082,7 @@ void vox::VoxEngine::ResumeGroup(vox::VoxEngine::Self *self, unsigned int a2)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::ResumeGroup(vox::VoxEngine::Self *self, char *a2)
 {
-  unsigned int GroupId;
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    GroupId = vox::VoxEngineInternal::GetGroupId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-    vox::VoxEngineInternal::ResumeGroup((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], GroupId);
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fd7330)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1698,16 +1091,7 @@ void vox::VoxEngine::ResumeGroup(vox::VoxEngine::Self *self, char *a2)
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::AddGroup(int a1, int a2)
 {
-  int v2;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  v2 = -1;
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    v2 = vox::VoxEngineInternal::AddGroup(vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd73c0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1716,16 +1100,7 @@ int vox::VoxEngine::AddGroup(int a1, int a2)
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::ReconfigureGroup(int a1, int a2, int a3)
 {
-  int v3;
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  v3 = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    v3 = vox::VoxEngineInternal::ReconfigureGroup(vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd7440)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1734,22 +1109,7 @@ int vox::VoxEngine::ReconfigureGroup(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::ReconfigureGroup(int a1, char *a2, int a3)
 {
-  uint8_t v3;
-  int GroupId;
-  vox::VoxThread::Self *v6;
-  uint8_t v7;
-
-  vox::VoxThread::GetCurThreadId(v6);
-  sub_BA06A0();
-  v3 = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    GroupId = vox::VoxEngineInternal::GetGroupId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-    v3 = vox::VoxEngineInternal::ReconfigureGroup(vox::VoxEngine::m_internal[0], GroupId, a3);
-  }
-  v7 = v3;
-  sub_BA06B0();
-  return v7;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd74d0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1758,21 +1118,7 @@ int vox::VoxEngine::ReconfigureGroup(int a1, char *a2, int a3)
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::IsGroupPresent(vox::VoxEngine::Self *self, char *a2)
 {
-  int v2;
-  int GroupId;
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  v2 = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    GroupId = vox::VoxEngineInternal::GetGroupId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-    LOBYTE(GroupId) = GroupId != -1;
-    v2 = GroupId;
-  }
-  sub_BA06B0();
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd7570)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1781,16 +1127,7 @@ int vox::VoxEngine::IsGroupPresent(vox::VoxEngine::Self *self, char *a2)
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::GetGroupId(vox::VoxEngine::Self *self, char *a2)
 {
-  int GroupId;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  GroupId = -1;
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    GroupId = vox::VoxEngineInternal::GetGroupId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
-  return GroupId;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd7600)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1799,20 +1136,7 @@ int vox::VoxEngine::GetGroupId(vox::VoxEngine::Self *self, char *a2)
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::GetGroupName(vox::VoxEngine::Self *self, unsigned int a2, char *a3, size_t a4)
 {
-  int GroupName;
-  vox::VoxThread::Self *v6;
-
-  vox::VoxThread::GetCurThreadId(v6);
-  sub_BA06A0();
-  GroupName = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    GroupName = vox::VoxEngineInternal::GetGroupName(
-                  (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-                  a2,
-                  a3,
-                  a4);
-  sub_BA06B0();
-  return GroupName;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd7680)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1821,13 +1145,7 @@ int vox::VoxEngine::GetGroupName(vox::VoxEngine::Self *self, unsigned int a2, ch
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetGroup(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, unsigned int a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::SetGroup((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd7710)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1836,17 +1154,7 @@ void vox::VoxEngine::SetGroup(vox::VoxEngine::Self *self, vox::EmitterHandle::Se
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetGroup(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, char *a3)
 {
-  unsigned int GroupId;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-  {
-    GroupId = vox::VoxEngineInternal::GetGroupId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a3);
-    vox::VoxEngineInternal::SetGroup((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, GroupId);
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd77a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1855,18 +1163,7 @@ void vox::VoxEngine::SetGroup(vox::VoxEngine::Self *self, vox::EmitterHandle::Se
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::GetGroup(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2)
 {
-  int Group;
-  vox::VoxThread::Self *v4;
-  int v5;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  Group = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    Group = vox::VoxEngineInternal::GetGroup((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  v5 = Group;
-  sub_BA06B0();
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd7840)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1875,22 +1172,7 @@ int vox::VoxEngine::GetGroup(vox::VoxEngine::Self *self, vox::EmitterHandle::Sel
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::IsMemberOfGroupById(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, unsigned int a3, bool a4)
 {
-  uint8_t IsMemberOfGroup;
-  vox::VoxThread::Self *v6;
-  uint8_t v7;
-
-  vox::VoxThread::GetCurThreadId(v6);
-  sub_BA06A0();
-  IsMemberOfGroup = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    IsMemberOfGroup = vox::VoxEngineInternal::IsMemberOfGroup(
-                        (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-                        a2,
-                        a3,
-                        a4);
-  v7 = IsMemberOfGroup;
-  sub_BA06B0();
-  return v7;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd78d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1899,26 +1181,7 @@ int vox::VoxEngine::IsMemberOfGroupById(vox::VoxEngine::Self *self, vox::Emitter
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::IsMemberOfGroupByName(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, char *a3, bool a4)
 {
-  uint8_t IsMemberOfGroup;
-  unsigned int GroupId;
-  vox::VoxThread::Self *v7;
-  uint8_t v8;
-
-  vox::VoxThread::GetCurThreadId(v7);
-  sub_BA06A0();
-  IsMemberOfGroup = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    GroupId = vox::VoxEngineInternal::GetGroupId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a3);
-    IsMemberOfGroup = vox::VoxEngineInternal::IsMemberOfGroup(
-                        (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-                        a2,
-                        GroupId,
-                        a4);
-  }
-  v8 = IsMemberOfGroup;
-  sub_BA06B0();
-  return v8;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd7970)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1927,18 +1190,7 @@ int vox::VoxEngine::IsMemberOfGroupByName(vox::VoxEngine::Self *self, vox::Emitt
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::LoadGroupSnapshotConfiguration(vox::VoxEngine::Self *self, const char *a2)
 {
-  int GroupSnapshotConfiguration;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  GroupSnapshotConfiguration = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    GroupSnapshotConfiguration = vox::VoxEngineInternal::LoadGroupSnapshotConfiguration(
-                                   (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-                                   a2);
-  sub_BA06B0();
-  return GroupSnapshotConfiguration;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd7a20)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1947,16 +1199,7 @@ int vox::VoxEngine::LoadGroupSnapshotConfiguration(vox::VoxEngine::Self *self, c
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::PushGroupSnapshot(vox::VoxEngine::Self *self, char *a2)
 {
-  int v2;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  v2 = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    v2 = vox::VoxEngineInternal::PushGroupSnapshot((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd7aa0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1965,16 +1208,7 @@ int vox::VoxEngine::PushGroupSnapshot(vox::VoxEngine::Self *self, char *a2)
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::PopGroupSnapshot(vox::VoxEngine::Self *self, char *a2)
 {
-  int v2;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  v2 = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    v2 = vox::VoxEngineInternal::PopGroupSnapshot((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd7b20)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1983,13 +1217,7 @@ int vox::VoxEngine::PopGroupSnapshot(vox::VoxEngine::Self *self, char *a2)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::ResetGroupSnapshot()
 {
-  vox::VoxThread::Self *v0;
-
-  vox::VoxThread::GetCurThreadId(v0);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::ResetGroupSnapshot((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0]);
-  sub_BA06B0();
+  reinterpret_cast<void (*)()>(&g4r_fd7ba0)();
 }
 
 // ----------------------------------------------------------------------------
@@ -2032,13 +1260,7 @@ long double vox::VoxEngine::GetTotalPlayTime(vox::VoxEngine::Self *self, vox::Em
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetPlayCursor(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, float a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::SetPlayCursor((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd7d30)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -2047,20 +1269,7 @@ void vox::VoxEngine::SetPlayCursor(vox::VoxEngine::Self *self, vox::EmitterHandl
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::GetRandomStartPositionMode(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2)
 {
-  uint8_t RandomStartPositionMode;
-  vox::VoxThread::Self *v4;
-  uint8_t v5;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  RandomStartPositionMode = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    RandomStartPositionMode = vox::VoxEngineInternal::GetRandomStartPositionMode(
-                                (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-                                a2);
-  v5 = RandomStartPositionMode;
-  sub_BA06B0();
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd7dc0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2069,13 +1278,7 @@ int vox::VoxEngine::GetRandomStartPositionMode(vox::VoxEngine::Self *self, vox::
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetRandomStartPositionMode(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, bool a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::SetRandomStartPositionMode((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd7e50)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -2101,13 +1304,7 @@ long double vox::VoxEngine::GetPlaybackDelay(vox::VoxEngine::Self *self, vox::Em
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetPlaybackDelay(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, float a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::SetPlaybackDelay((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd7f80)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -2116,18 +1313,7 @@ void vox::VoxEngine::SetPlaybackDelay(vox::VoxEngine::Self *self, vox::EmitterHa
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::IsReady(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2)
 {
-  uint8_t IsReady;
-  vox::VoxThread::Self *v4;
-  uint8_t v5;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  IsReady = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    IsReady = vox::VoxEngineInternal::IsReady((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  v5 = IsReady;
-  sub_BA06B0();
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd8010)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2136,18 +1322,7 @@ int vox::VoxEngine::IsReady(vox::VoxEngine::Self *self, vox::EmitterHandle::Self
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::IsValid(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2)
 {
-  uint8_t IsValid;
-  vox::VoxThread::Self *v4;
-  uint8_t v5;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  IsValid = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    IsValid = vox::VoxEngineInternal::IsValid((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  v5 = IsValid;
-  sub_BA06B0();
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd80a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2156,18 +1331,7 @@ int vox::VoxEngine::IsValid(vox::VoxEngine::Self *self, vox::EmitterHandle::Self
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::IsAlive(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2)
 {
-  uint8_t IsAlive;
-  vox::VoxThread::Self *v4;
-  uint8_t v5;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  IsAlive = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    IsAlive = vox::VoxEngineInternal::IsAlive((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  v5 = IsAlive;
-  sub_BA06B0();
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd8130)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2176,18 +1340,7 @@ int vox::VoxEngine::IsAlive(vox::VoxEngine::Self *self, vox::EmitterHandle::Self
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::IsPlaying(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2)
 {
-  uint8_t IsPlaying;
-  vox::VoxThread::Self *v4;
-  uint8_t v5;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  IsPlaying = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    IsPlaying = vox::VoxEngineInternal::IsPlaying((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  v5 = IsPlaying;
-  sub_BA06B0();
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd81c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2196,16 +1349,7 @@ int vox::VoxEngine::IsPlaying(vox::VoxEngine::Self *self, vox::EmitterHandle::Se
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::CanPlay(vox::VoxEngine::Self *self, const vox::emitter::CreationSettings::Self *a2)
 {
-  int CanPlay;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  CanPlay = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    CanPlay = vox::VoxEngineInternal::CanPlay((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
-  return CanPlay;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd8250)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2214,18 +1358,7 @@ int vox::VoxEngine::CanPlay(vox::VoxEngine::Self *self, const vox::emitter::Crea
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::IsDone(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2)
 {
-  char IsDone;
-  vox::VoxThread::Self *v4;
-  uint8_t v5;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  IsDone = 1;
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    IsDone = vox::VoxEngineInternal::IsDone((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  v5 = IsDone;
-  sub_BA06B0();
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd82d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2234,25 +1367,7 @@ int vox::VoxEngine::IsDone(vox::VoxEngine::Self *self, vox::EmitterHandle::Self 
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::GetPauseCount(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2)
 {
-  int PauseCount;
-  vox::VoxThread::Self *v4;
-  int v5;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    PauseCount = -1;
-    if ( (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-      PauseCount = vox::VoxEngineInternal::GetPauseCount((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  }
-  else
-  {
-    PauseCount = -1;
-  }
-  v5 = PauseCount;
-  sub_BA06B0();
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd8360)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2261,18 +1376,7 @@ int vox::VoxEngine::GetPauseCount(vox::VoxEngine::Self *self, vox::EmitterHandle
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::GetStatus(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2)
 {
-  int Status;
-  vox::VoxThread::Self *v4;
-  int v5;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  Status = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    Status = vox::VoxEngineInternal::GetStatus((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  v5 = Status;
-  sub_BA06B0();
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd8400)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2281,13 +1385,7 @@ int vox::VoxEngine::GetStatus(vox::VoxEngine::Self *self, vox::EmitterHandle::Se
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetMasterGain(vox::VoxEngine::Self *self, float a2, float a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::SetMasterGain((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd8490)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2), COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -2296,13 +1394,7 @@ void vox::VoxEngine::SetMasterGain(vox::VoxEngine::Self *self, float a2, float a
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetMasterGain(vox::VoxEngine::Self *self, float a2)
 {
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::SetMasterGain((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, 0.05f);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fd8510)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -2328,13 +1420,7 @@ long double vox::VoxEngine::GetMasterGain()
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetGroupVolume(vox::VoxEngine::Self *self, unsigned int a2, float a3, float a4)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::SetGroupVolume((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3, a4);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd8610)((uint32_t)(uintptr_t)self, (uint32_t)a2, COERCE_UNSIGNED_INT(a3), COERCE_UNSIGNED_INT(a4));
 }
 
 // ----------------------------------------------------------------------------
@@ -2343,17 +1429,7 @@ void vox::VoxEngine::SetGroupVolume(vox::VoxEngine::Self *self, unsigned int a2,
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetGroupVolume(vox::VoxEngine::Self *self, char *a2, float a3, float a4)
 {
-  unsigned int GroupId;
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    GroupId = vox::VoxEngineInternal::GetGroupId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-    vox::VoxEngineInternal::SetGroupVolume((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], GroupId, a3, a4);
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd8690)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3), COERCE_UNSIGNED_INT(a4));
 }
 
 // ----------------------------------------------------------------------------
@@ -2380,13 +1456,7 @@ void vox::VoxEngine::SetGroupVolume(vox::VoxEngine::Self *self, char *a2, float 
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetGroupPitch(vox::VoxEngine::Self *self, unsigned int a2, float a3, float a4)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::SetGroupPitch((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3, a4);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd87b0)((uint32_t)(uintptr_t)self, (uint32_t)a2, COERCE_UNSIGNED_INT(a3), COERCE_UNSIGNED_INT(a4));
 }
 
 // ----------------------------------------------------------------------------
@@ -2395,17 +1465,7 @@ void vox::VoxEngine::SetGroupPitch(vox::VoxEngine::Self *self, unsigned int a2, 
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetGroupPitch(vox::VoxEngine::Self *self, char *a2, float a3, float a4)
 {
-  unsigned int GroupId;
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    GroupId = vox::VoxEngineInternal::GetGroupId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-    vox::VoxEngineInternal::SetGroupPitch((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], GroupId, a3, a4);
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd8830)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3), COERCE_UNSIGNED_INT(a4));
 }
 
 // ----------------------------------------------------------------------------
@@ -2546,13 +1606,7 @@ long double vox::VoxEngine::GetGroupPitch(vox::VoxEngine::Self *self, char *a2)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetGroupEnable(vox::VoxEngine::Self *self, unsigned int a2, bool a3, float a4)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::SetGroupEnable((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3, a4);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd8cb0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3, COERCE_UNSIGNED_INT(a4));
 }
 
 // ----------------------------------------------------------------------------
@@ -2561,17 +1615,7 @@ void vox::VoxEngine::SetGroupEnable(vox::VoxEngine::Self *self, unsigned int a2,
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetGroupEnable(vox::VoxEngine::Self *self, char *a2, bool a3, float a4)
 {
-  unsigned int GroupId;
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    GroupId = vox::VoxEngineInternal::GetGroupId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-    vox::VoxEngineInternal::SetGroupEnable((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], GroupId, a3, a4);
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd8d40)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, COERCE_UNSIGNED_INT(a4));
 }
 
 // ----------------------------------------------------------------------------
@@ -2598,16 +1642,7 @@ void vox::VoxEngine::SetGroupEnable(vox::VoxEngine::Self *self, char *a2, bool a
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::GetGroupEnable(vox::VoxEngine::Self *self, unsigned int a2)
 {
-  int GroupEnable;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  GroupEnable = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    GroupEnable = vox::VoxEngineInternal::GetGroupEnable((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
-  return GroupEnable;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd8e60)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2616,24 +1651,7 @@ int vox::VoxEngine::GetGroupEnable(vox::VoxEngine::Self *self, unsigned int a2)
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::GetGroupEnable(vox::VoxEngine::Self *self, char *a2)
 {
-  uint8_t GroupEnable;
-  unsigned int GroupId;
-  vox::VoxThread::Self *v5;
-  uint8_t v6;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  GroupEnable = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    GroupId = vox::VoxEngineInternal::GetGroupId((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-    GroupEnable = vox::VoxEngineInternal::GetGroupEnable(
-                    (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-                    GroupId);
-  }
-  v6 = GroupEnable;
-  sub_BA06B0();
-  return v6;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd8ee0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2642,18 +1660,7 @@ int vox::VoxEngine::GetGroupEnable(vox::VoxEngine::Self *self, char *a2)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Set3DEmitterPosition(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, float a3, float a4, float a5)
 {
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::Set3DEmitterPosition(
-      (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-      a2,
-      a3,
-      a4,
-      a5);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd8f70)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3), COERCE_UNSIGNED_INT(a4), COERCE_UNSIGNED_INT(a5));
 }
 
 // ----------------------------------------------------------------------------
@@ -2662,18 +1669,7 @@ void vox::VoxEngine::Set3DEmitterPosition(vox::VoxEngine::Self *self, vox::Emitt
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Set3DEmitterVelocity(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, float a3, float a4, float a5)
 {
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::Set3DEmitterVelocity(
-      (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-      a2,
-      a3,
-      a4,
-      a5);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd9010)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3), COERCE_UNSIGNED_INT(a4), COERCE_UNSIGNED_INT(a5));
 }
 
 // ----------------------------------------------------------------------------
@@ -2682,18 +1678,7 @@ void vox::VoxEngine::Set3DEmitterVelocity(vox::VoxEngine::Self *self, vox::Emitt
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Set3DEmitterDirection(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, float a3, float a4, float a5)
 {
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::Set3DEmitterDirection(
-      (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-      a2,
-      a3,
-      a4,
-      a5);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd90b0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3), COERCE_UNSIGNED_INT(a4), COERCE_UNSIGNED_INT(a5));
 }
 
 // ----------------------------------------------------------------------------
@@ -2702,13 +1687,7 @@ void vox::VoxEngine::Set3DEmitterDirection(vox::VoxEngine::Self *self, vox::Emit
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Set3DEmitterParameters(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, const vox::Vox3DEmitterParameters::Self *a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::Set3DEmitterParameters((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd9150)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -2717,13 +1696,7 @@ void vox::VoxEngine::Set3DEmitterParameters(vox::VoxEngine::Self *self, vox::Emi
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Set3DEmitterParameterf(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, int a3, float a4)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::Set3DEmitterParameterf((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3, a4);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd91e0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, COERCE_UNSIGNED_INT(a4));
 }
 
 // ----------------------------------------------------------------------------
@@ -2732,13 +1705,7 @@ void vox::VoxEngine::Set3DEmitterParameterf(vox::VoxEngine::Self *self, vox::Emi
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Set3DEmitterParameteri(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, int a3, int a4)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::Set3DEmitterParameteri((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3, a4);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd9270)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -2747,18 +1714,7 @@ void vox::VoxEngine::Set3DEmitterParameteri(vox::VoxEngine::Self *self, vox::Emi
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Get3DEmitterPosition(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, float *a3, float *a4, float *a5)
 {
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::Get3DEmitterPosition(
-      (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-      a2,
-      a3,
-      a4,
-      a5);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd9300)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -2767,18 +1723,7 @@ void vox::VoxEngine::Get3DEmitterPosition(vox::VoxEngine::Self *self, vox::Emitt
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Get3DEmitterVelocity(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, float *a3, float *a4, float *a5)
 {
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::Get3DEmitterVelocity(
-      (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-      a2,
-      a3,
-      a4,
-      a5);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd93a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -2787,18 +1732,7 @@ void vox::VoxEngine::Get3DEmitterVelocity(vox::VoxEngine::Self *self, vox::Emitt
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Get3DEmitterDirection(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, float *a3, float *a4, float *a5)
 {
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::Get3DEmitterDirection(
-      (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-      a2,
-      a3,
-      a4,
-      a5);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd9440)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -2807,13 +1741,7 @@ void vox::VoxEngine::Get3DEmitterDirection(vox::VoxEngine::Self *self, vox::Emit
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Get3DEmitterParameters(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, vox::Vox3DEmitterParameters::Self *a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::Get3DEmitterParameters((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd94e0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -2822,13 +1750,7 @@ void vox::VoxEngine::Get3DEmitterParameters(vox::VoxEngine::Self *self, vox::Emi
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Get3DEmitterParameterf(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, int a3, float *a4)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::Get3DEmitterParameterf((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3, a4);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd9570)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -2837,13 +1759,7 @@ void vox::VoxEngine::Get3DEmitterParameterf(vox::VoxEngine::Self *self, vox::Emi
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Get3DEmitterParameteri(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, int a3, int *a4)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::Get3DEmitterParameteri((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3, a4);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd9600)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -2852,13 +1768,7 @@ void vox::VoxEngine::Get3DEmitterParameteri(vox::VoxEngine::Self *self, vox::Emi
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Set3DListenerPosition(vox::VoxEngine::Self *self, float a2, float a3, float a4)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::Set3DListenerPosition((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3, a4);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd9690)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2), COERCE_UNSIGNED_INT(a3), COERCE_UNSIGNED_INT(a4));
 }
 
 // ----------------------------------------------------------------------------
@@ -2867,13 +1777,7 @@ void vox::VoxEngine::Set3DListenerPosition(vox::VoxEngine::Self *self, float a2,
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Set3DListenerVelocity(vox::VoxEngine::Self *self, float a2, float a3, float a4)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::Set3DListenerVelocity((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3, a4);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd9710)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2), COERCE_UNSIGNED_INT(a3), COERCE_UNSIGNED_INT(a4));
 }
 
 // ----------------------------------------------------------------------------
@@ -2882,20 +1786,7 @@ void vox::VoxEngine::Set3DListenerVelocity(vox::VoxEngine::Self *self, float a2,
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Set3DListenerOrientation(vox::VoxEngine::Self *self, float a2, float a3, float a4, float a5, float a6, float a7)
 {
-  vox::VoxThread::Self *v7;
-
-  vox::VoxThread::GetCurThreadId(v7);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::Set3DListenerOrientation(
-      (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-      a2,
-      a3,
-      a4,
-      a5,
-      a6,
-      a7);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd9790)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2), COERCE_UNSIGNED_INT(a3), COERCE_UNSIGNED_INT(a4), COERCE_UNSIGNED_INT(a5), COERCE_UNSIGNED_INT(a6), COERCE_UNSIGNED_INT(a7));
 }
 
 // ----------------------------------------------------------------------------
@@ -2904,13 +1795,7 @@ void vox::VoxEngine::Set3DListenerOrientation(vox::VoxEngine::Self *self, float 
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Set3DGeneralParameter(vox::VoxEngine::Self *self, const vox::Vox3DGeneralParameters *a2)
 {
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::Set3DGeneralParameter((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fd9830)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2919,13 +1804,7 @@ void vox::VoxEngine::Set3DGeneralParameter(vox::VoxEngine::Self *self, const vox
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Set3DGeneralParameterf(vox::VoxEngine::Self *self, int a2, float a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::Set3DGeneralParameterf((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd98a0)((uint32_t)(uintptr_t)self, (uint32_t)a2, COERCE_UNSIGNED_INT(a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -2934,13 +1813,7 @@ void vox::VoxEngine::Set3DGeneralParameterf(vox::VoxEngine::Self *self, int a2, 
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Set3DGeneralParameteri(vox::VoxEngine::Self *self, int a2, int a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::Set3DGeneralParameteri((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd9920)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -2949,13 +1822,7 @@ void vox::VoxEngine::Set3DGeneralParameteri(vox::VoxEngine::Self *self, int a2, 
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Get3DListenerPosition(vox::VoxEngine::Self *self, float *a2, float *a3, float *a4)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::Get3DListenerPosition((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3, a4);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd99a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -2964,13 +1831,7 @@ void vox::VoxEngine::Get3DListenerPosition(vox::VoxEngine::Self *self, float *a2
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Get3DListenerVelocity(vox::VoxEngine::Self *self, float *a2, float *a3, float *a4)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::Get3DListenerVelocity((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3, a4);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd9a20)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -2979,20 +1840,7 @@ void vox::VoxEngine::Get3DListenerVelocity(vox::VoxEngine::Self *self, float *a2
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Get3DListenerOrientation(vox::VoxEngine::Self *self, float *a2, float *a3, float *a4, float *a5, float *a6, float *a7)
 {
-  vox::VoxThread::Self *v7;
-
-  vox::VoxThread::GetCurThreadId(v7);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::Get3DListenerOrientation(
-      (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-      a2,
-      a3,
-      a4,
-      a5,
-      a6,
-      a7);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd9aa0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6, (uint32_t)(uintptr_t)a7);
 }
 
 // ----------------------------------------------------------------------------
@@ -3001,13 +1849,7 @@ void vox::VoxEngine::Get3DListenerOrientation(vox::VoxEngine::Self *self, float 
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Get3DGeneralParameter(vox::VoxEngine::Self *self, vox::Vox3DGeneralParameters *a2)
 {
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::Get3DGeneralParameter((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fd9b40)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3016,13 +1858,7 @@ void vox::VoxEngine::Get3DGeneralParameter(vox::VoxEngine::Self *self, vox::Vox3
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Get3DGeneralParameterf(vox::VoxEngine::Self *self, int a2, float *a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::Get3DGeneralParameterf((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd9bb0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3031,13 +1867,7 @@ void vox::VoxEngine::Get3DGeneralParameterf(vox::VoxEngine::Self *self, int a2, 
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::Get3DGeneralParameteri(vox::VoxEngine::Self *self, int a2, int *a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::Get3DGeneralParameteri((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd9c30)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3046,16 +1876,7 @@ void vox::VoxEngine::Get3DGeneralParameteri(vox::VoxEngine::Self *self, int a2, 
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::AttachDSP(vox::VoxEngine::Self *self, char *a2, vox::CustomDSP::Self *a3)
 {
-  int v3;
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  v3 = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    v3 = vox::VoxEngineInternal::AttachDSP((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd9cb0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3064,14 +1885,7 @@ int vox::VoxEngine::AttachDSP(vox::VoxEngine::Self *self, char *a2, vox::CustomD
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::DetachDSP(vox::VoxEngine::Self *self, char *a2)
 {
-  vox::VoxThread::Self *v3;
-  uint8_t v4;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  v4 = vox::VoxEngine::AttachDSP(self, a2, nullptr);
-  sub_BA06B0();
-  return v4;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd9d40)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3080,13 +1894,7 @@ int vox::VoxEngine::DetachDSP(vox::VoxEngine::Self *self, char *a2)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetRoutingVolume(int a1, char *a2, char *a3, char *a4, char *a5, char *a6, char *a7)
 {
-  vox::VoxThread::Self *v7;
-
-  vox::VoxThread::GetCurThreadId(v7);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::SetRoutingVolume(vox::VoxEngine::m_internal[0], a2, a3, a4, a5, a6, a7);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd9dc0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6, (uint32_t)(uintptr_t)a7);
 }
 
 // ----------------------------------------------------------------------------
@@ -3104,13 +1912,7 @@ void vox::VoxEngine::SetRoutingVolume(int a1, char *a2, char *a3, char *a4, char
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetDSPEmitterParameter(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, int a3, char *a4)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::SetDSPEmitterParameter((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3, a4);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fd9ec0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -3119,13 +1921,7 @@ void vox::VoxEngine::SetDSPEmitterParameter(vox::VoxEngine::Self *self, vox::Emi
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetInteractiveMusicState(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, const char *a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::SetInteractiveMusicState((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd9f50)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3134,13 +1930,7 @@ void vox::VoxEngine::SetInteractiveMusicState(vox::VoxEngine::Self *self, vox::E
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::SetKillOnResume(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2, bool a3)
 {
-  vox::VoxThread::Self *v3;
-
-  vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::SetKillOnResume((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fd9fe0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3149,18 +1939,7 @@ void vox::VoxEngine::SetKillOnResume(vox::VoxEngine::Self *self, vox::EmitterHan
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::GetKillOnResume(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2)
 {
-  uint8_t KillOnResume;
-  vox::VoxThread::Self *v4;
-  uint8_t v5;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  KillOnResume = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    KillOnResume = vox::VoxEngineInternal::GetKillOnResume((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  v5 = KillOnResume;
-  sub_BA06B0();
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fda080)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3169,13 +1948,7 @@ int vox::VoxEngine::GetKillOnResume(vox::VoxEngine::Self *self, vox::EmitterHand
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::RegisterForEmitterStateChangeNotification(int a1, int a2, int a3, int a4)
 {
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*(uint32_t *)(a2 + 8) & *(uint32_t *)(a2 + 4)) != -1 )
-    vox::VoxEngineInternal::RegisterForEmitterStateChangeNotification(vox::VoxEngine::m_internal[0], a2, a3, a4);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fda110)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -3184,15 +1957,7 @@ void vox::VoxEngine::RegisterForEmitterStateChangeNotification(int a1, int a2, i
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::UnregisterForEmitterStateChangeNotification(vox::VoxEngine::Self *self, vox::EmitterHandle::Self *a2)
 {
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 && (*((uint32_t *)a2 + 2) & *((uint32_t *)a2 + 1)) != -1 )
-    vox::VoxEngineInternal::UnregisterForEmitterStateChangeNotification(
-      (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-      a2);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fda1a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3201,17 +1966,7 @@ void vox::VoxEngine::UnregisterForEmitterStateChangeNotification(vox::VoxEngine:
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::GetOutputMode()
 {
-  int OutputMode;
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    OutputMode = vox::VoxEngineInternal::GetOutputMode((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0]);
-  else
-    OutputMode = -1;
-  sub_BA06B0();
-  return OutputMode;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_fda220)();
 }
 
 // ----------------------------------------------------------------------------
@@ -3220,16 +1975,7 @@ int vox::VoxEngine::GetOutputMode()
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::SetOutputMode(int a1, int a2)
 {
-  int v2;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  v2 = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    v2 = vox::VoxEngineInternal::SetOutputMode(vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fda2a0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3238,13 +1984,7 @@ int vox::VoxEngine::SetOutputMode(int a1, int a2)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::PrintDebug()
 {
-  vox::VoxThread::Self *v0;
-
-  vox::VoxThread::GetCurThreadId(v0);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::PrintDebug((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0]);
-  sub_BA06B0();
+  reinterpret_cast<void (*)()>(&g4r_fda320)();
 }
 
 // ----------------------------------------------------------------------------
@@ -3253,13 +1993,7 @@ void vox::VoxEngine::PrintDebug()
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::GetDebugInfo(int a1, int a2)
 {
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::GetDebugInfo(vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fda390)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3268,17 +2002,7 @@ void vox::VoxEngine::GetDebugInfo(int a1, int a2)
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::RegisterExternalDataGenerator(int a1, int a2, char *a3)
 {
-  int v3;
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  if ( a2 != 0 && vox::VoxEngine::m_internal[0] != 0 )
-    v3 = vox::VoxEngineInternal::RegisterExternalDataGenerator(vox::VoxEngine::m_internal[0], a2, a3);
-  else
-    v3 = 0;
-  sub_BA06B0();
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fda400)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3287,13 +2011,7 @@ int vox::VoxEngine::RegisterExternalDataGenerator(int a1, int a2, char *a3)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::UnregisterExternalDataGenerator(int a1, int a2)
 {
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  if ( a2 != 0 && vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::UnregisterExternalDataGenerator(vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fda490)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3302,13 +2020,7 @@ void vox::VoxEngine::UnregisterExternalDataGenerator(int a1, int a2)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::UpdateSourcesThreaded()
 {
-  vox::VoxThread::Self *v0;
-
-  vox::VoxThread::GetCurThreadId(v0);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::UpdateSources((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0]);
-  sub_BA06B0();
+  reinterpret_cast<void (*)()>(&g4r_fda520)();
 }
 
 // ----------------------------------------------------------------------------
@@ -3330,20 +2042,7 @@ void vox::VoxEngine::UpdateSourcesThreaded_eafda590()
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::UpdateEmittersThreaded(vox::VoxEngine::Self *self)
 {
-  float TimeDT; // xmm0_4
-  vox::VoxThread::Self *v2;
-  double Time;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-  {
-    Time = GetTime();
-    TimeDT = GetTimeDT(*((double *)self + 1), Time);
-    *((double *)self + 1) = Time;
-    vox::VoxEngineInternal::UpdateEmitters((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], TimeDT);
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_fda5c0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3352,11 +2051,7 @@ void vox::VoxEngine::UpdateEmittersThreaded(vox::VoxEngine::Self *self)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::UpdateEmittersThreaded_eafda670(vox::VoxEngine::Self *self)
 {
-  vox::VoxThread::Self *v1;
-
-  vox::VoxThread::GetCurThreadId(v1);
-  sub_BA0690();
-  vox::VoxEngine::UpdateEmittersThreaded(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_fda670)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3365,13 +2060,7 @@ void vox::VoxEngine::UpdateEmittersThreaded_eafda670(vox::VoxEngine::Self *self)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::UpdateThreaded(vox::VoxEngine::Self *self)
 {
-  vox::VoxThread::Self *v1;
-
-  vox::VoxThread::GetCurThreadId(v1);
-  sub_BA06A0();
-  vox::VoxEngine::UpdateSourcesThreaded();
-  vox::VoxEngine::UpdateEmittersThreaded(self);
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_fda6a0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3380,11 +2069,7 @@ void vox::VoxEngine::UpdateThreaded(vox::VoxEngine::Self *self)
 // ----------------------------------------------------------------------------
 void vox::VoxEngine::UpdateThreaded_eafda710(vox::VoxEngine::Self *self)
 {
-  vox::VoxThread::Self *v1;
-
-  vox::VoxThread::GetCurThreadId(v1);
-  sub_BA0690();
-  vox::VoxEngine::UpdateThreaded(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_fda710)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3393,17 +2078,7 @@ void vox::VoxEngine::UpdateThreaded_eafda710(vox::VoxEngine::Self *self)
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::DebugStreamCreate()
 {
-  int v0;
-  vox::VoxThread::Self *v2;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    v0 = vox::VoxEngineInternal::DebugStreamCreate((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0]);
-  else
-    v0 = -1;
-  sub_BA06B0();
-  return v0;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_fda740)();
 }
 
 // ----------------------------------------------------------------------------
@@ -3412,16 +2087,7 @@ int vox::VoxEngine::DebugStreamCreate()
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::DebugStreamDestroy(vox::VoxEngine::Self *self, int a2)
 {
-  int v2;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  v2 = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    v2 = vox::VoxEngineInternal::DebugStreamDestroy((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2);
-  sub_BA06B0();
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fda7c0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3430,19 +2096,7 @@ int vox::VoxEngine::DebugStreamDestroy(vox::VoxEngine::Self *self, int a2)
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::DebugStreamGetMessageCount(vox::VoxEngine::Self *self, int a2)
 {
-  int MessageCount;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    MessageCount = vox::VoxEngineInternal::DebugStreamGetMessageCount(
-                     (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-                     a2);
-  else
-    MessageCount = -1;
-  sub_BA06B0();
-  return MessageCount;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fda840)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3451,19 +2105,7 @@ int vox::VoxEngine::DebugStreamGetMessageCount(vox::VoxEngine::Self *self, int a
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::DebugStreamGetTopMessageSize(vox::VoxEngine::Self *self, int a2)
 {
-  int TopMessageSize;
-  vox::VoxThread::Self *v4;
-
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    TopMessageSize = vox::VoxEngineInternal::DebugStreamGetTopMessageSize(
-                       (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-                       a2);
-  else
-    TopMessageSize = -1;
-  sub_BA06B0();
-  return TopMessageSize;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fda8d0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3472,20 +2114,7 @@ int vox::VoxEngine::DebugStreamGetTopMessageSize(vox::VoxEngine::Self *self, int
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::DebugStreamGetMessage(vox::VoxEngine::Self *self, int a2, char *a3, int a4)
 {
-  int Message;
-  vox::VoxThread::Self *v6;
-
-  vox::VoxThread::GetCurThreadId(v6);
-  sub_BA06A0();
-  Message = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    Message = vox::VoxEngineInternal::DebugStreamGetMessage(
-                (vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0],
-                a2,
-                a3,
-                a4);
-  sub_BA06B0();
-  return Message;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_fda960)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -3494,16 +2123,7 @@ int vox::VoxEngine::DebugStreamGetMessage(vox::VoxEngine::Self *self, int a2, ch
 // ----------------------------------------------------------------------------
 int vox::VoxEngine::DebugStreamSendCommand(vox::VoxEngine::Self *self, int a2, const char *a3)
 {
-  int v3;
-  vox::VoxThread::Self *v5;
-
-  vox::VoxThread::GetCurThreadId(v5);
-  sub_BA06A0();
-  v3 = 0;
-  if ( vox::VoxEngine::m_internal[0] != 0 )
-    v3 = vox::VoxEngineInternal::DebugStreamSendCommand((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0], a2, a3);
-  sub_BA06B0();
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fda9f0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

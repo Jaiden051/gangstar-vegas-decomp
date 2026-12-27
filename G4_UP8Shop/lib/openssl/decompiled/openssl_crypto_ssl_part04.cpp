@@ -1,5 +1,14 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_crypto_ssl_part04.h"
+extern "C" void g4r_19cbb00(void);
+extern "C" void g4r_19cbc20(void);
+extern "C" void g4r_19d0eb0(void);
+extern "C" void g4r_19e5d70(void);
+extern "C" void g4r_19e7cd0(void);
+extern "C" void g4r_19f5c10(void);
+extern "C" void g4r_19f5e70(void);
+extern "C" void g4r_19f6050(void);
+extern "C" void g4r_19f6710(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_19cb4a0(void);
@@ -1776,40 +1785,7 @@ bool PKCS7_add_signer(int a1, int a2)
 // ----------------------------------------------------------------------------
 int PKCS7_add_certificate(int a1, int a2)
 {
-  int v2;
-  int v3;
-  int result;
-  int *v5;
-  int v6;
-  int v7;
-
-  v2 = OBJ_obj2nid(*(uint32_t *)(a1 + 16));
-  if ( v2 == 22 || v2 == 24 )
-  {
-    v5 = (int *)(*(uint32_t *)(a1 + 20) + 8);
-    if ( *v5 != 0 || (v7 = (int)(uintptr_t)(sk_new_null(v3, 0)), *v5 = v7, v7 != 0) )
-    {
-      CRYPTO_add_lock((uint32_t *)(a2 + 16), 1, 3, (int)(uintptr_t)(&unk_1B15112), 0);
-      v6 = sk_push(*v5, a2);
-      result = 1;
-      if ( v6 == 0 )
-      {
-        X509_free(a2);
-        return 0;
-      }
-    }
-    else
-    {
-      ERR_put_error(33, 100, 65, (int)(uintptr_t)(&unk_1B15112), 0);
-      return 0;
-    }
-  }
-  else
-  {
-    ERR_put_error(33, 100, 113, (int)(uintptr_t)(&unk_1B15112), 0);
-    return 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_19cbb00)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1818,40 +1794,7 @@ int PKCS7_add_certificate(int a1, int a2)
 // ----------------------------------------------------------------------------
 int PKCS7_add_crl(int a1, int a2)
 {
-  int v2;
-  int v3;
-  int result;
-  int *v5;
-  int v6;
-  int v7;
-
-  v2 = OBJ_obj2nid(*(uint32_t *)(a1 + 16));
-  if ( v2 == 22 || v2 == 24 )
-  {
-    v5 = (int *)(*(uint32_t *)(a1 + 20) + 12);
-    if ( *v5 != 0 || (v7 = (int)(uintptr_t)(sk_new_null(0, v3)), *v5 = v7, v7 != 0) )
-    {
-      CRYPTO_add_lock((uint32_t *)(a2 + 12), 1, 6, (int)(uintptr_t)(&unk_1B15112), 0);
-      v6 = sk_push(*v5, a2);
-      result = 1;
-      if ( v6 == 0 )
-      {
-        X509_CRL_free(a2);
-        return 0;
-      }
-    }
-    else
-    {
-      ERR_put_error(33, 101, 65, (int)(uintptr_t)(&unk_1B15112), 0);
-      return 0;
-    }
-  }
-  else
-  {
-    ERR_put_error(33, 101, 113, (int)(uintptr_t)(&unk_1B15112), 0);
-    return 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_19cbc20)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -8902,37 +8845,7 @@ int d2i_PUBKEY_bio(int a1, int a2)
 // ----------------------------------------------------------------------------
 int X509_policy_tree_free(void ***a1)
 {
-  void **v1;
-  int v2;
-  int result;
-
-  if ( a1 != nullptr )
-  {
-    sk_free(a1[3]);
-    sk_pop_free(a1[4], (void (*)(uint32_t))sub_19E5C80);
-    v1 = *a1;
-    if ( (int)(uintptr_t)(a1[1]) > 0 )
-    {
-      v2 = 0;
-      do
-      {
-        if ( *v1 != nullptr )
-          X509_free((char)(uintptr_t)(*v1));
-        if ( v1[1] != nullptr )
-          sk_pop_free((void **)v1[1], (void (*)(uint32_t))policy_node_free);
-        if ( v1[2] != nullptr )
-          policy_node_free(v1[2]);
-        ++v2;
-        v1 += 4;
-      }
-      while ( (int)(uintptr_t)(a1[1]) > v2 );
-    }
-    if ( a1[2] != nullptr )
-      sk_pop_free(a1[2], (void (*)(uint32_t))policy_data_free);
-    CRYPTO_free(*a1);
-    return CRYPTO_free(a1);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_19e5d70)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -9649,26 +9562,7 @@ int i2d_NOTICEREF(int a1, void **a2)
 // ----------------------------------------------------------------------------
 int X509_POLICY_NODE_print(uint32_t *a1, int *a2, int a3)
 {
-  int v3;
-  int v4;
-  const char *v5;
-  int *v6;
-  int v8;
-
-  v4 = *a2;
-  BIO_printf(a3, v3, (int)(uintptr_t)(a1), "%*sPolicy: ", a3, (const char *)&unk_1B15112);
-  i2a_ASN1_OBJECT(a1, *(uint32_t *)(v4 + 4));
-  BIO_puts(a1, (int)(uintptr_t)(&a0[1]));
-  v5 = "Critical";
-  if ( (*(uint8_t *)v4 & 0x10) == 0 )
-    v5 = "Non Critical";
-  v8 = a3 + 2;
-  BIO_printf(a3, v8, (int)(uintptr_t)(a1), "%*s%s\n", v8, &unk_1B15112, v5);
-  v6 = *(int **)(v4 + 8);
-  if ( v6 != nullptr )
-    return sub_19E6AE0(a1, v6, v8);
-  else
-    return BIO_printf(0, v8, (int)(uintptr_t)(a1), "%*sNo Qualifiers\n", v8, &unk_1B15112);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_19e7cd0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -13771,78 +13665,7 @@ int i2d_NETSCAPE_CERT_SEQUENCE(int a1, void **a2)
 // ----------------------------------------------------------------------------
 bool ASN1_bn_print(uint32_t *a1, int a2, uint32_t **a3, uint8_t *a4, int a5)
 {
-  int v5;
-  const char *v6;
-  int v7;
-  int v9;
-  bool v10;
-  const char *v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  void *v16;
-  int v17;
-
-  v5 = 1;
-  if ( a3 != nullptr )
-  {
-    v6 = "-";
-    if ( a3[3] == nullptr )
-      v6 = (const char *)&unk_1B15112;
-    LOWORD(v5) = 0;
-    if ( BIO_indent(a1, a5, 128) != 0 )
-    {
-      if ( a3[1] != nullptr )
-      {
-        if ( BN_num_bits(a3) <= 32 )
-        {
-          return BIO_printf(a2, v9, (int)(uintptr_t)(a1), "%s %s%lu (%s0x%lx)\n", a2, v6, **a3, v6, **a3) > 0;
-        }
-        else
-        {
-          v10 = *v6 == 45;
-          *a4 = 0;
-          v11 = " (Negative)";
-          if ( !v10 )
-            v11 = (const char *)&unk_1B15112;
-          if ( BIO_printf((int)(uintptr_t)(a3), v9, (int)(uintptr_t)(a1), "%s%s", a2, v11) > 0 )
-          {
-            v17 = (int)(uintptr_t)(a4 + 1);
-            v12 = BN_bn2bin(a3, a4 + 1);
-            v14 = v12;
-            if ( (char)a4[1] < 0 )
-            {
-              v14 = v12 + 1;
-              v17 = (int)(uintptr_t)(a4);
-            }
-            if ( v14 <= 0 )
-            {
-              return BIO_write(a1, (int)(uintptr_t)(&a0[1]), 1) > 0;
-            }
-            else
-            {
-              v15 = 0;
-              while ( v15 != 15 * (v15 / 15) || BIO_puts(a1, (int)(uintptr_t)(&a0[1])) > 0 && BIO_indent(a1, a5 + 4, 128) != 0 )
-              {
-                v16 = (void *)(++v15 == v14 ? (const char *)&unk_1B15112 : ":");
-                if ( BIO_printf(v17, v13, (int)(uintptr_t)(a1), "%02x%s", *(uint8_t *)(v17 + v15 - 1), v16) <= 0 )
-                  break;
-                if ( v15 == v14 )
-                  return BIO_write(a1, (int)(uintptr_t)(&a0[1]), 1) > 0;
-              }
-              return false;
-            }
-          }
-        }
-      }
-      else
-      {
-        return BIO_printf(a2, v7, (int)(uintptr_t)(a1), "%s 0\n", a2) > 0;
-      }
-    }
-  }
-  return v5;
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_19f5c10)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -13851,75 +13674,7 @@ bool ASN1_bn_print(uint32_t *a1, int a2, uint32_t **a3, uint8_t *a4, int a5)
 // ----------------------------------------------------------------------------
 int X509_ocspid_print(int a1, int a2, int a3, int a4)
 {
-  int v4;
-  uint32_t *v5;
-  const char *v6;
-  int v7;
-  int v8;
-  uint32_t *v9;
-  int *v10;
-  int v11;
-  int v12;
-  typedef size_t _g4_t_v14;
-  typedef uint8_t *_g4_t_v15;
-  typedef void *_g4_t_v16;
-  typedef uint8_t _g4_t_v17[48];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v14)) > _g4_s0 ? (8u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v15)) > _g4_s1 ? (12u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v16)) > _g4_s2 ? (24u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v17)) > _g4_s3 ? (28u + sizeof(_g4_t_v17)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 28u);
-
-  v4 = 0;
-  if ( BIO_printf(a2, a1, a3, "        Subject OCSP hash: ") > 0 )
-  {
-    v14 = i2d_X509_NAME(*(uint32_t *)(*(uint32_t *)a4 + 20), nullptr);
-    v15 = CRYPTO_malloc(v14, (int)(uintptr_t)(&unk_1B15112), 0);
-    v16 = v15;
-    if ( v15 != nullptr )
-    {
-      i2d_X509_NAME(*(uint32_t *)(*(uint32_t *)a4 + 20), &v16);
-      v5 = (uint32_t *)(EVP_sha1());
-      EVP_Digest((int)(uintptr_t)(v15), v14, (int)(uintptr_t)(v17), nullptr, v5, nullptr);
-      v6 = "%02X";
-      do
-      {
-        if ( BIO_printf((int)(uintptr_t)(v6), (int)(uintptr_t)("%02X"), a3, "%02X", (uint8_t)v17[v4]) <= 0 )
-        {
-          CRYPTO_free(v15);
-          return 0;
-        }
-        ++v4;
-      }
-      while ( v4 != 20 );
-      LOWORD(v4) = 0;
-      CRYPTO_free(v15);
-      if ( BIO_printf(v7, v8, a3, "\n        Public key OCSP hash: ") > 0 )
-      {
-        v9 = (uint32_t *)(EVP_sha1());
-        v10 = *(int **)(*(uint32_t *)(*(uint32_t *)a4 + 24) + 4);
-        EVP_Digest(v10[2], *v10, (int)(uintptr_t)(v17), nullptr, v9, nullptr);
-        while ( BIO_printf((int)(uintptr_t)("%02X"), v11, a3, "%02X", (uint8_t)v17[v4]) > 0 )
-        {
-          if ( ++v4 == 20 )
-          {
-            LOWORD(v4) = 1;
-            BIO_printf(v12, v11, a3, (char *)&a0[1]);
-            return v4;
-          }
-        }
-        return 0;
-      }
-    }
-  }
-  return v4;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_19f5e70)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -13928,30 +13683,7 @@ int X509_ocspid_print(int a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 bool X509_signature_print(uint32_t *a1, int *a2, int *a3)
 {
-  int v3;
-  int v4;
-  int v5;
-  void *v6;
-  int v8;
-
-  v3 = 0;
-  if ( BIO_puts(a1, (int)(uintptr_t)("    Signature Algorithm: ")) <= 0 || i2a_ASN1_OBJECT(a1, *a2) <= 0 )
-    return false;
-  v5 = *a3;
-  v8 = a3[2];
-  if ( *a3 > 0 )
-  {
-    while ( v3 != 18 * (v3 / 18) || BIO_write(a1, (int)(uintptr_t)("\n        "), 9) > 0 )
-    {
-      v6 = (void *)(++v3 == v5 ? (const char *)&unk_1B15112 : ":");
-      if ( BIO_printf(v8, v4, (int)(uintptr_t)(a1), "%02x%s", *(uint8_t *)(v8 + v3 - 1), v6) <= 0 )
-        break;
-      if ( v3 == v5 )
-        return BIO_write(a1, (int)(uintptr_t)(&a0[1]), 1) == 1;
-    }
-    return false;
-  }
-  return BIO_write(a1, (int)(uintptr_t)(&a0[1]), 1) == 1;
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_19f6050)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -14172,168 +13904,7 @@ bool ASN1_TIME_print(uint32_t *a1, int *a2)
 // ----------------------------------------------------------------------------
 bool X509_print_ex(uint32_t *a1, int a2, unsigned int a3, int a4)
 {
-  int v4;
-  int v5;
-  int v6;
-  char v7;
-  int v8;
-  int v10;
-  int *serialNumber;
-  int v12;
-  bool v13;
-  const char *v14;
-  int v15;
-  int issuer_name;
-  int v17;
-  uint32_t *pubkey;
-  int v19;
-  void *v20;
-  int subject_name;
-  int v22;
-  int v23;
-  const char *v24;
-  int *v25;
-  char v26;
-  int **v27;
-
-  v4 = 0;
-  v5 = a3;
-  v6 = a4;
-  if ( (a3 & 0xF0000) == 0x40000 )
-    v4 = 12;
-  v7 = 32;
-  if ( (a3 & 0xF0000) == 0x40000 )
-    v7 = 10;
-  v26 = v7;
-  if ( a3 == 0 )
-    v4 = 16;
-  v27 = *(int ***)a2;
-  if ( (a4 & 1) != 0 )
-  {
-    if ( (a4 & 2) != 0 )
-      goto LABEL_9;
-LABEL_24:
-    v8 = 0;
-    v10 = ASN1_INTEGER_get(**(int ***)a2);
-    if ( BIO_printf((int)(uintptr_t)(a1), (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(a1), "%8sVersion: %lu (0x%lx)\n", &unk_1B15112, v10 + 1, v10) <= 0 )
-      return v8;
-    if ( (a4 & 4) != 0 )
-      goto LABEL_10;
-    goto LABEL_26;
-  }
-  v8 = 0;
-  if ( BIO_write(a1, (int)(uintptr_t)("Certificate:\n"), 13) <= 0 || BIO_write(a1, (int)(uintptr_t)("    Data:\n"), 10) <= 0 )
-    return v8;
-  if ( (a4 & 2) == 0 )
-    goto LABEL_24;
-LABEL_9:
-  if ( (a4 & 4) != 0 )
-    goto LABEL_10;
-LABEL_26:
-  v8 = 0;
-  if ( BIO_write(a1, (int)(uintptr_t)("        Serial Number:"), 22) <= 0 )
-    return v8;
-  serialNumber = (int *)X509_get_serialNumber(a2);
-  v12 = (int)(uintptr_t)(serialNumber);
-  if ( *serialNumber > 4 )
-  {
-    v13 = serialNumber[1] == 258;
-    v14 = " (Negative)";
-    if ( !v13 )
-      v14 = (const char *)&unk_1B15112;
-    v25 = (int *)v12;
-    v8 = 0;
-    if ( BIO_printf(v12, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(a1), "\n%12s%s", &unk_1B15112, v14) > 0 )
-    {
-      do
-      {
-        if ( v8 >= *v25 )
-        {
-          v6 = a4;
-          goto LABEL_10;
-        }
-        ++v8;
-        v15 = 10;
-        if ( *v25 != v8 )
-          v15 = 58;
-      }
-      while ( BIO_printf((int)(uintptr_t)("%02x%c"), v5, (int)(uintptr_t)(a1), "%02x%c", *(uint8_t *)(v25[2] + v8 - 1), v15) > 0 );
-      return false;
-    }
-    return v8;
-  }
-  v22 = ASN1_INTEGER_get(serialNumber);
-  v24 = (const char *)&unk_1B15112;
-  if ( v22 < 0 )
-  {
-    v22 = -v22;
-    v24 = "-";
-  }
-  v8 = 0;
-  if ( BIO_printf((int)(uintptr_t)(a1), v23, (int)(uintptr_t)(a1), " %s%lu (%s0x%lx)\n", v24, v22, v24, v22) <= 0 )
-    return v8;
-LABEL_10:
-  if ( (v6 & 8) != 0
-    || (v8 = 0, BIO_printf((int)(uintptr_t)(a1), v5, (int)(uintptr_t)(a1), "%8sSignature Algorithm: ", &unk_1B15112) > 0)
-    && i2a_ASN1_OBJECT(a1, *v27[2]) > 0
-    && BIO_puts(a1, (int)(uintptr_t)(&a0[1])) > 0 )
-  {
-    if ( (v6 & 0x10) != 0
-      || (v8 = 0, BIO_printf((int)(uintptr_t)(a1), v5, (int)(uintptr_t)(a1), "        Issuer:%c", v26) > 0)
-      && (issuer_name = X509_get_issuer_name(a2), X509_NAME_print_ex((int)(uintptr_t)(a1), issuer_name, v4, a3) >= 0)
-      && BIO_write(a1, (int)(uintptr_t)(&a0[1]), 1) > 0 )
-    {
-      if ( (v6 & 0x20) != 0
-        || (v8 = 0, BIO_write(a1, (int)(uintptr_t)("        Validity\n"), 17) > 0)
-        && BIO_write(a1, (int)(uintptr_t)("            Not Before: "), 24) > 0
-        && ASN1_TIME_print(a1, **(int ***)(*(uint32_t *)a2 + 16))
-        && BIO_write(a1, (int)(uintptr_t)("\n            Not After : "), 25) > 0
-        && ASN1_TIME_print(a1, *(int **)(*(uint32_t *)(*(uint32_t *)a2 + 16) + 4))
-        && BIO_write(a1, (int)(uintptr_t)(&a0[1]), 1) > 0 )
-      {
-        if ( (v6 & 0x40) != 0
-          || (v8 = 0, BIO_printf((int)(uintptr_t)(a1), v5, (int)(uintptr_t)(a1), "        Subject:%c", v26) > 0)
-          && (subject_name = X509_get_subject_name(a2), X509_NAME_print_ex((int)(uintptr_t)(a1), subject_name, v4, a3) >= 0)
-          && BIO_write(a1, (int)(uintptr_t)(&a0[1]), 1) > 0 )
-        {
-          if ( (v6 & 0x80) == 0 )
-          {
-            v8 = 0;
-            if ( BIO_write(a1, (int)(uintptr_t)("        Subject Public Key Info:\n"), 33) <= 0 )
-              return v8;
-            v8 = v6 & 0x80;
-            if ( BIO_printf((int)(uintptr_t)(a1), v17, (int)(uintptr_t)(a1), "%12sPublic Key Algorithm: ", &unk_1B15112) <= 0
-              || i2a_ASN1_OBJECT(a1, *(uint32_t *)*v27[6]) <= 0
-              || BIO_puts(a1, (int)(uintptr_t)(&a0[1])) <= 0 )
-            {
-              return v8;
-            }
-            pubkey = (uint32_t *)X509_get_pubkey(a2);
-            v20 = pubkey;
-            if ( pubkey != nullptr )
-            {
-              EVP_PKEY_print_public(a1, pubkey, 16, 0);
-              EVP_PKEY_free(v20);
-            }
-            else
-            {
-              BIO_printf((int)(uintptr_t)(a1), v19, (int)(uintptr_t)(a1), "%12sUnable to load Public Key\n", &unk_1B15112);
-              ERR_print_errors(a1);
-            }
-          }
-          if ( (v6 & 0x100) == 0 )
-            X509V3_extensions_print(a1, "X509v3 extensions", v27[9], v6, 8);
-          if ( (v6 & 0x200) != 0 || (v8 = 0, X509_signature_print(a1, *(int **)(a2 + 4), *(int **)(a2 + 8)) > 0) )
-          {
-            v8 = 1;
-            if ( (v6 & 0x400) == 0 )
-              return X509_CERT_AUX_print(a1, *(uint32_t *)(a2 + 100), 0) != 0;
-          }
-        }
-      }
-    }
-  }
-  return v8;
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_19f6710)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

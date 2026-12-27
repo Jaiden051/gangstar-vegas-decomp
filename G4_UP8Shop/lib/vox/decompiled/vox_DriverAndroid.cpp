@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_DriverAndroid.h"
+extern "C" void g4r_1055c40(void);
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverAndroid::PrintDebug  (binary VA: 0x10554d0)
@@ -380,15 +381,7 @@ size_t vox::DriverAndroid::DoCallbackOSL(vox::DriverAndroid::Self *self)
 // ----------------------------------------------------------------------------
 pthread_mutex_t * vox::DriverAndroid::CallbackOSL(int a1, pthread_mutex_t **a2)
 {
-  pthread_mutex_t *result;
-
-  if ( a2 != nullptr )
-  {
-    vox::Mutex::Lock(a2 + 1);
-    vox::DriverAndroid::DoCallbackOSL((vox::DriverAndroid::Self *)a2);
-    return vox::Mutex::Unlock(a2 + 1);
-  }
-  return result;
+  return (pthread_mutex_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1055c40)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

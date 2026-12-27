@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glotv3_Event.h"
+extern "C" void g4r_1341100(void);
 
 
 

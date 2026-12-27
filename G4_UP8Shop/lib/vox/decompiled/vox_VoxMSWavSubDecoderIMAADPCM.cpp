@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_VoxMSWavSubDecoderIMAADPCM.h"
+extern "C" void g4r_fe7220(void);
 
 // recovered bodies (sources/Recovered)
 
@@ -109,99 +110,7 @@ bool vox::VoxMSWavSubDecoderIMAADPCM::HasData(vox::VoxMSWavSubDecoderIMAADPCM::S
 // ----------------------------------------------------------------------------
 int vox::VoxMSWavSubDecoderIMAADPCM::Construct(vox::VoxMSWavSubDecoder::Self *a1, int a2, int a3)
 {
-  int v3;
-  int v4;
-  uint16_t v5;
-  int v7;
-  unsigned int v8;
-  vox::VoxThread::Self *v9;
-  int CurThreadId;
-
-  *((uint32_t *)a1 + 1) = a2;
-  *((uint32_t *)a1 + 2) = a3;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_208CEC0);
-  *((uint32_t *)a1 + 3) = 0;
-  *((uint32_t *)a1 + 4) = 0;
-  *((uint32_t *)a1 + 5) = 0;
-  *((uint32_t *)a1 + 6) = 0;
-  *((uint32_t *)a1 + 7) = 0;
-  *((uint32_t *)a1 + 8) = 0;
-  *((uint32_t *)a1 + 9) = 0;
-  *((uint8_t *)a1 + 40) = 0;
-  *((uint8_t *)a1 + 41) = 0;
-  AdpcmState::Construct((vox::VoxMSWavSubDecoder::Self *)((char *)a1 + 48));
-  AdpcmState::Construct((vox::VoxMSWavSubDecoder::Self *)((char *)a1 + 52));
-  AdpcmState::Construct((vox::VoxMSWavSubDecoder::Self *)((char *)a1 + 56));
-  AdpcmState::Construct((vox::VoxMSWavSubDecoder::Self *)((char *)a1 + 60));
-  AdpcmState::Construct((vox::VoxMSWavSubDecoder::Self *)((char *)a1 + 64));
-  AdpcmState::Construct((vox::VoxMSWavSubDecoder::Self *)((char *)a1 + 68));
-  AdpcmState::Construct((vox::VoxMSWavSubDecoder::Self *)((char *)a1 + 72));
-  AdpcmState::Construct((vox::VoxMSWavSubDecoder::Self *)((char *)a1 + 76));
-  *((uint32_t *)a1 + 20) = 0;
-  *((uint32_t *)a1 + 23) = 0;
-  *((uint32_t *)a1 + 25) = 0;
-  *((uint32_t *)a1 + 26) = 0;
-  *((uint32_t *)a1 + 27) = 0;
-  *((uint32_t *)a1 + 28) = 0;
-  *((uint32_t *)a1 + 29) = 0;
-  *((uint32_t *)a1 + 30) = 0;
-  *((uint32_t *)a1 + 31) = 0;
-  *((uint32_t *)a1 + 32) = 0;
-  *((uint32_t *)a1 + 33) = 0;
-  *((uint32_t *)a1 + 34) = 0;
-  CurThreadId = vox::VoxThread::GetCurThreadId(v9);
-  sub_BA06A0("VoxMSWavSubDecoderIMAADPCM::VoxMSWavSubDecoderIMAADPCM", CurThreadId);
-  vox::VoxMSWavSubDecoder::SetDataSize(a1);
-  vox::VoxMSWavSubDecoder::GoToNextDataChunk(a1);
-  *((uint32_t *)a1 + 24) = (*(int (**)(uint32_t))(**((uint32_t **)a1 + 1) + 24))(*((uint32_t *)a1 + 1));
-  v3 = VoxAllocInternal(
-         4 * *(uint16_t *)(a3 + 32),
-         0,
-         (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_mswav_subdecoder_imaadpcm.cpp"),
-         (int)(uintptr_t)("VoxMSWavSubDecoderIMAADPCM"),
-         44);
-  *((uint32_t *)a1 + 20) = v3;
-  if ( v3 == 0 )
-    goto LABEL_4;
-  v4 = VoxAllocInternal(
-         *(uint16_t *)(a3 + 32),
-         0,
-         (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_mswav_subdecoder_imaadpcm.cpp"),
-         (int)(uintptr_t)("VoxMSWavSubDecoderIMAADPCM"),
-         52);
-  *((uint32_t *)a1 + 28) = v4;
-  if ( v4 == 0 )
-  {
-    VoxFreeInternal(*((void **)a1 + 20));
-    *((uint32_t *)a1 + 20) = 0;
-    goto LABEL_4;
-  }
-  v5 = *(uint16_t *)(a3 + 22);
-  if ( v5 == 0 )
-  {
-LABEL_4:
-    *((uint32_t *)a1 + 4) = 0;
-    *((uint32_t *)a1 + 5) = 0;
-    *((uint32_t *)a1 + 6) = 0;
-    *((uint32_t *)a1 + 7) = 0;
-    { sub_BA06B0("VoxMSWavSubDecoderIMAADPCM::VoxMSWavSubDecoderIMAADPCM", CurThreadId); return 0; }
-  }
-  v7 = *(uint16_t *)(a3 + 32);
-  *((uint32_t *)a1 + 6) = 16;
-  *((uint32_t *)a1 + 22) = 2 * (v7 - 4 * v5) / v5 + 1;
-  v8 = *(uint16_t *)(a3 + 22);
-  *((uint32_t *)a1 + 4) = v8;
-  *((uint32_t *)a1 + 5) = *(uint32_t *)(a3 + 24);
-  *((uint32_t *)a1 + 7) = *(uint32_t *)(a3 + 52);
-  if ( v8 > 8 )
-  {
-    *((uint32_t *)a1 + 4) = 0;
-    *((uint32_t *)a1 + 5) = 0;
-    *((uint32_t *)a1 + 6) = 0;
-    *((uint32_t *)a1 + 7) = 0;
-  }
-  *((uint8_t *)a1 + 84) = 0;
-  { sub_BA06B0("VoxMSWavSubDecoderIMAADPCM::VoxMSWavSubDecoderIMAADPCM", CurThreadId); return 0; }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fe7220)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
