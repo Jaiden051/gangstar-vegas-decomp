@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_base_part03.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1584b60(void);
+
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1581ec0(void);
@@ -5515,38 +5518,7 @@ hkMatrix3f::Self * hkMatrix3f::setTransposeMul(hkMatrix3f::Self *self, const hkM
 // ----------------------------------------------------------------------------
 float * hkMatrix3f::mul(float *a1, float *a2)
 {
-  float v3; // xmm0_4
-  float v4; // xmm1_4
-  float v5; // xmm0_4
-  float v6; // xmm0_4
-  float v7; // xmm1_4
-  float v8; // xmm0_4
-  float v9; // xmm0_4
-  float v10; // xmm1_4
-  float v11; // xmm0_4
-
-  v3 = *a2;
-  *a1 = *a1 * *a2;
-  a1[1] = a1[1] * v3;
-  v4 = a1[2] * v3;
-  v5 = v3 * a1[3];
-  a1[2] = v4;
-  a1[3] = v5;
-  v6 = *a2;
-  a1[4] = a1[4] * *a2;
-  a1[5] = a1[5] * v6;
-  v7 = a1[6] * v6;
-  v8 = v6 * a1[7];
-  a1[6] = v7;
-  a1[7] = v8;
-  v9 = *a2;
-  a1[8] = a1[8] * *a2;
-  a1[9] = a1[9] * v9;
-  v10 = a1[10] * v9;
-  v11 = v9 * a1[11];
-  a1[10] = v10;
-  a1[11] = v11;
-  return a1;
+  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1584b60)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

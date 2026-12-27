@@ -1,6 +1,14 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_base_part09.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1afcb10(void);
+extern "C" void g4r_1afce80(void);
+extern "C" void g4r_1afd300(void);
+extern "C" void g4r_1afd360(void);
+extern "C" void g4r_1afd4e0(void);
+extern "C" void g4r_1afd660(void);
+
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1afa6d0(void);
@@ -3965,58 +3973,7 @@ int hkPoweredChainBuildJacobian(int a1, int a2, int *a3)
 // ----------------------------------------------------------------------------
 int hkPoweredChain_UpdateLuDecomposition(int a1, int a2, int a3, int a4)
 {
-  int result;
-  uint8_t *v5;
-  int v6;
-  char *v7;
-  int v8;
-  typedef int _g4_t_v9;
-  typedef uint8_t *_g4_t_v10;
-  typedef uint8_t _g4_t_v11[204];
-  enum : size_t {
-    _g4_s0 = 304u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v10)) > _g4_s1 ? (16u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v11)) > _g4_s2 ? (32u + sizeof(_g4_t_v11)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 32u);
-
-  if ( a1 <= 1 )
-  {
-    v5 = v11;
-    memset(v11, 0, 192);
-    result = 0;
-  }
-  else
-  {
-    result = a1 - 1;
-    v5 = (uint8_t *)(a4 + 960 * (a1 - 1) - 960 + 384);
-    std::memcpy(v11, (const void *)(a4 + 960 * (a1 - 1) - 960 + 768), 192);
-  }
-  v10 = v5;
-  if ( result < a2 )
-  {
-    v6 = 960 * result + a4;
-    v7 = (char *)((result << 6) + a3);
-    v8 = result;
-    do
-    {
-      v9 = v6;
-      result = (int)(uintptr_t)hkPoweredChain_ComputeConstraintMatrixLuDecomposition_ForOneRow(
-                      v8++ != a2 - 1,
-                      v6,
-                      v7,
-                      (hkMatrix3f::Self *)v11,
-                      &v10);
-      v6 = v9 + 960;
-      v7 += 64;
-    }
-    while ( v8 != a2 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1afcb10)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -4025,134 +3982,7 @@ int hkPoweredChain_UpdateLuDecomposition(int a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 int hkPoweredChain_CalculateVelocities(int a1, int a2, int a3)
 {
-  int result;
-  int v4;
-  int v5;
-  float *v6;
-  float *v7;
-  int v8;
-  int v9;
-  int v10;
-  float v11; // xmm0_4
-  float v12; // xmm7_4
-  float v13; // xmm5_4
-  float v14; // xmm2_4
-  float v15; // xmm7_4
-  float v16; // xmm3_4
-  int v17;
-  float v18;
-  float v19;
-  float *v20;
-  float *v21;
-  int v22;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-
-  result = *(uint32_t *)(a2 + 20);
-  if ( *(int *)(a2 + 4) > 0 )
-  {
-    v25 = result + 16;
-    v22 = *(uint32_t *)(a2 + 16) + 16;
-    v27 = 0;
-    do
-    {
-      v4 = *(uint32_t *)(a2 + 24);
-      v21 = (float *)(v25 - 16);
-      v5 = *(uint32_t *)(a2 + 28);
-      v6 = (float *)(v5 + *(uint32_t *)(v4 + 4 * v27));
-      v7 = (float *)(*(uint32_t *)(v4 + 4 * v27 + 4) + v5);
-      v8 = v22 - 16;
-      v26 = v22 + 16;
-      v9 = 0;
-      v20 = (float *)(*(uint32_t *)(a2 + 36) + (v27 << 6));
-      v10 = 0;
-      do
-      {
-        v8 += 48;
-        v18 = *(float *)(v26 + v9 + 8);
-        v11 = *(float *)(a2 + 8) * *(float *)(*(uint32_t *)a2 + 64);
-        v12 = *(float *)(a2 + 12);
-        v24 = v9;
-        v13 = (float)((float)((float)((float)((float)(v6[21] * *(float *)(v22 + v9 + 4))
-                                            + (float)(*(float *)(v26 + v9 + 4) * v7[21]))
-                                    + (float)((float)(v6[17] - v7[17]) * *(float *)(v8 - 44)))
-                            * v11)
-                    + (float)((float)((float)((float)((float)(v6[9] - v6[21]) * *(float *)(v22 + v9 + 4))
-                                            + (float)((float)(v7[9] - v7[21]) * *(float *)(v26 + v9 + 4)))
-                                    + (float)((float)((float)(v6[5] - v6[17]) - (float)(v7[5] - v7[17]))
-                                            * *(float *)(v8 - 44)))
-                            * v12))
-            + (float)((float)((float)((float)((float)(v6[20] * *(float *)(v22 + v9))
-                                            + (float)(*(float *)(v26 + v9) * v7[20]))
-                                    + (float)((float)(v6[16] - v7[16]) * *(float *)(v8 - 48)))
-                            * v11)
-                    + (float)((float)((float)((float)((float)(v6[8] - v6[20]) * *(float *)(v22 + v9))
-                                            + (float)((float)(v7[8] - v7[20]) * *(float *)(v26 + v9)))
-                                    + (float)((float)((float)(v6[4] - v6[16]) - (float)(v7[4] - v7[16]))
-                                            * *(float *)(v8 - 48)))
-                            * v12));
-        *(float *)(a3 + v10) = (float)(*(float *)(a2 + 8) * *(float *)(v22 - 16 + v9 + 12))
-                             - (float)((float)((float)((float)((float)((float)(v6[22] * *(float *)(v22 + v9 + 8))
-                                                                     + (float)(v18 * v7[22]))
-                                                             + (float)((float)(v6[18] - v7[18]) * *(float *)(v8 - 40)))
-                                                     * v11)
-                                             + (float)((float)((float)((float)((float)(v6[10] - v6[22])
-                                                                             * *(float *)(v22 + v9 + 8))
-                                                                     + (float)((float)(v7[10] - v7[22]) * v18))
-                                                             + (float)((float)((float)(v6[6] - v6[18])
-                                                                             - (float)(v7[6] - v7[18]))
-                                                                     * *(float *)(v8 - 40)))
-                                                     * v12))
-                                     + v13);
-        v14 = v20[5];
-        v15 = v20[4];
-        v19 = v21[1];
-        v16 = *(float *)(*(uint32_t *)a2 + 64) * v15;
-        *(float *)(a3 + 16 + v10) = (float)((float)((float)(v20[3] * *(float *)(a1 + 4))
-                                                  + *(float *)(v25 - 16 + 8 * v10 + 28))
-                                          * v15)
-                                  - (float)((float)((float)((float)((float)(v6[22] * v21[2])
-                                                                  + (float)(v7[22] * *(float *)(v25 + 8 * v10 + 8)))
-                                                          * v16)
-                                                  + (float)((float)((float)((float)(v6[10] - v6[22]) * v21[2])
-                                                                  + (float)((float)(v7[10] - v7[22])
-                                                                          * *(float *)(v25 + 8 * v10 + 8)))
-                                                          * v14))
-                                          + (float)((float)((float)((float)((float)(v6[21] * v19)
-                                                                          + (float)(*(float *)(v25 + 8 * v10 + 4)
-                                                                                  * v7[21]))
-                                                                  * v16)
-                                                          + (float)((float)((float)((float)(v6[9] - v6[21]) * v19)
-                                                                          + (float)((float)(v7[9] - v7[21])
-                                                                                  * *(float *)(v25 + 8 * v10 + 4)))
-                                                                  * v14))
-                                                  + (float)((float)((float)((float)(*v21 * v6[20])
-                                                                          + (float)(v7[20] * *(float *)(v25 + 8 * v10)))
-                                                                  * v16)
-                                                          + (float)((float)((float)((float)(v6[8] - v6[20]) * *v21)
-                                                                          + (float)((float)(v7[8] - v7[20])
-                                                                                  * *(float *)(v25 + 8 * v10)))
-                                                                  * v14))));
-        v9 += 48;
-        v20 += 5;
-        v10 += 4;
-        v21 += 8;
-      }
-      while ( v24 != 96 );
-      v17 = a3;
-      ++v27;
-      v22 += 144;
-      a3 += 32;
-      v25 += 96;
-      *(uint32_t *)(v17 + 12) = 0;
-      *(uint32_t *)(v17 + 28) = 0;
-      result = v27;
-    }
-    while ( v27 < (int32_t)*(uint32_t *)(a2 + 4) );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1afce80)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -4161,20 +3991,7 @@ int hkPoweredChain_CalculateVelocities(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int hkPoweredChain_OverwriteVelocityWithExplicitImpulse(int a1, int a2, int a3, int a4)
 {
-  uint8_t *v4;
-  int v5;
-  uint8_t *v6;
-  int result;
-
-  v4 = (uint8_t *)(a3 + (a1 << 6));
-  v5 = a4 + 32 * a1;
-  v6 = &v4[20 * a2];
-  result = ((int)*v4 >> (((2 * a2)) & 31)) & 3;
-  if ( result == 1 )
-    *(uint32_t *)(v5 + 4 * a2 + 16) = *((uint32_t *)v6 + 1);
-  else
-    *(uint32_t *)(v5 + 4 * a2 + 16) = *((uint32_t *)v6 + 2);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1afd300)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -4183,44 +4000,7 @@ int hkPoweredChain_OverwriteVelocityWithExplicitImpulse(int a1, int a2, int a3, 
 // ----------------------------------------------------------------------------
 int hkPoweredChain_RestoreVelocityValue(int a1, int a2, uint32_t *a3, int a4)
 {
-  int v4;
-  int v5;
-  float *v6;
-  float *v7;
-  int v8;
-  float v9; // xmm2_4
-  float v10; // xmm7_4
-  float *v11;
-  float v12; // xmm3_4
-  float v13; // xmm0_4
-  float v14; // xmm5_4
-  float v16;
-
-  v4 = a3[6];
-  v5 = a3[7];
-  v6 = (float *)(v5 + *(uint32_t *)(v4 + 4 * a1));
-  v7 = (float *)(*(uint32_t *)(v4 + 4 * a1 + 4) + v5);
-  v16 = v7[22];
-  v8 = a3[9] + (a1 << 6) + 20 * a2;
-  v9 = *(float *)(v8 + 20);
-  v10 = *(float *)(v8 + 16);
-  v11 = (float *)(a3[5] + 32 * (a2 + 3 * a1));
-  v12 = *(float *)(*a3 + 64) * v10;
-  v13 = (float)((float)((float)((float)(v6[21] * v11[1]) + (float)(v7[21] * v11[5])) * v12)
-              + (float)((float)((float)((float)(v6[9] - v6[21]) * v11[1]) + (float)((float)(v7[9] - v7[21]) * v11[5]))
-                      * v9))
-      + (float)((float)((float)((float)(v6[20] * *v11) + (float)(v7[20] * v11[4])) * v12)
-              + (float)((float)((float)((float)(v6[8] - v6[20]) * *v11) + (float)((float)(v7[8] - v7[20]) * v11[4])) * v9));
-  v14 = v7[10];
-  *(float *)(a4 + 32 * a1 + 4 * a2 + 16) = (float)(v10 * v11[7])
-                                         - (float)((float)((float)((float)((float)(v11[2] * v6[22])
-                                                                         + (float)(v16 * v11[6]))
-                                                                 * v12)
-                                                         + (float)((float)((float)((float)(v6[10] - v6[22]) * v11[2])
-                                                                         + (float)((float)(v14 - v16) * v11[6]))
-                                                                 * v9))
-                                                 + v13);
-  return a2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1afd360)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -4229,81 +4009,7 @@ int hkPoweredChain_RestoreVelocityValue(int a1, int a2, uint32_t *a3, int a4)
 // ----------------------------------------------------------------------------
 void hkPoweredChain_SolveConstraintMatrix_ComputeVectorG(uint32_t *a1, uint32_t *a2)
 {
-  int v2;
-  float *v3;
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef uint32_t *_g4_t_i;
-  typedef float _g4_t_v8;
-  typedef float _g4_t_v9;
-  typedef float _g4_t_v10;
-  typedef float _g4_t_v11;
-  typedef float _g4_t_v12;
-  typedef float _g4_t_v13;
-  typedef float _g4_t_v14;
-  typedef float _g4_t_v15;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v4)) > _g4_s0 ? (4u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v5)) > _g4_s1 ? (16u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v6)) > _g4_s2 ? (20u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_i)) > _g4_s3 ? (28u + sizeof(_g4_t_i)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v8)) > _g4_s4 ? (32u + sizeof(_g4_t_v8)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v9)) > _g4_s5 ? (36u + sizeof(_g4_t_v9)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_v10)) > _g4_s6 ? (40u + sizeof(_g4_t_v10)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v11)) > _g4_s7 ? (44u + sizeof(_g4_t_v11)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v12)) > _g4_s8 ? (48u + sizeof(_g4_t_v12)) : _g4_s8,
-    _g4_s10 = (52u + sizeof(_g4_t_v13)) > _g4_s9 ? (52u + sizeof(_g4_t_v13)) : _g4_s9,
-    _g4_s11 = (56u + sizeof(_g4_t_v14)) > _g4_s10 ? (56u + sizeof(_g4_t_v14)) : _g4_s10,
-    _g4_s12 = (60u + sizeof(_g4_t_v15)) > _g4_s11 ? (60u + sizeof(_g4_t_v15)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 16u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 20u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 36u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 40u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 44u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 48u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 52u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 56u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 60u);
-
-  *a2 = 0;
-  a2[1] = 0;
-  a2[2] = 0;
-  a2[3] = 0;
-  a2[4] = 0;
-  a2[5] = 0;
-  a2[6] = 0;
-  a2[7] = 0;
-  if ( (int)a1[1] > 0 )
-  {
-    v2 = 0;
-    for ( i = a2; ; i += 8 )
-    {
-      v5 = v2;
-      v6 = 960 * v2;
-      v3 = (float *)(a1[11] + 32 * v2);
-      hkMatrix6fSetMulV(&v8, a1[8] + 960 * v2, i);
-      v8 = *v3 - v8;
-      v9 = v3[1] - v9;
-      v10 = v3[2] - v10;
-      v11 = v3[3] - v11;
-      v12 = v3[4] - v12;
-      v13 = v3[5] - v13;
-      v14 = v3[6] - v14;
-      v4 = a1[8] + v6 + 192;
-      v15 = v3[7] - v15;
-      hkMatrix6fSetMulV(i + 8, v4, &v8);
-      v2 = v5 + 1;
-      if ( v5 + 1 >= (int32_t)a1[1] )
-        break;
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_1afd4e0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -4312,140 +4018,7 @@ void hkPoweredChain_SolveConstraintMatrix_ComputeVectorG(uint32_t *a1, uint32_t 
 // ----------------------------------------------------------------------------
 int * hkPoweredChain_ScanAndDisableMotors(uint32_t *a1, int *a2, int *a3, float *a4)
 {
-  int *result;
-  char *v5;
-  float *v6;
-  int v7;
-  float *v8;
-  float v9; // xmm4_4
-  int v10;
-  int v11;
-  float v12; // xmm2_4
-  float v13; // xmm1_4
-  float v14; // xmm0_4
-  float v15; // xmm5_4
-  float v16; // xmm3_4
-  float v17; // xmm2_4
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef char _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef g4_int128_t _g4_t_v24;
-  typedef g4_int128_t _g4_t_v25;
-  typedef float _g4_t_v26[12];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v18)) > _g4_s0 ? (0u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v19)) > _g4_s1 ? (4u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v20)) > _g4_s2 ? (20u + sizeof(_g4_t_v20)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v21)) > _g4_s3 ? (24u + sizeof(_g4_t_v21)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v22)) > _g4_s4 ? (24u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v23)) > _g4_s5 ? (28u + sizeof(_g4_t_v23)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v24)) > _g4_s6 ? (32u + sizeof(_g4_t_v24)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v25)) > _g4_s7 ? (48u + sizeof(_g4_t_v25)) : _g4_s7,
-    _g4_s9 = (64u + sizeof(_g4_t_v26)) > _g4_s8 ? (64u + sizeof(_g4_t_v26)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 0u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 4u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 20u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 24u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 24u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 28u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 32u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 48u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 64u);
-
-  v24 = 0;
-  v25 = 0;
-  result = (int *)a1[1];
-  v5 = (char *)result - 1;
-  v23 = (int)(uintptr_t)(result) - 1;
-  if ( (int)(uintptr_t)(result) - 1 >= 0 )
-  {
-    v6 = (float *)(32 * (uint32_t)(uintptr_t)(result) + a1[10]);
-    v7 = (uint32_t)(uintptr_t)(v5) << 6;
-    v20 = 960 * (uint32_t)(uintptr_t)(v5);
-    v8 = v6 + 4;
-    v19 = -1;
-    v18 = -1;
-    v9 = 0.0;
-    do
-    {
-      v21 = v7;
-      hkMatrix6fSetMulV(v26, a1[8] + v20 + 384, &v24);
-      v10 = v21;
-      v11 = a1[9];
-      *(float *)&v24 = *v6 - v26[0];
-      result = (int *)(v11 + v21);
-      *((float *)&v24 + 1) = v6[1] - v26[1];
-      *((float *)&v24 + 2) = v6[2] - v26[2];
-      *((float *)&v24 + 3) = v6[3] - v26[3];
-      v12 = *v8 - v26[4];
-      *(float *)&v25 = v12;
-      v13 = v8[1] - v26[5];
-      *((float *)&v25 + 1) = v13;
-      v14 = v8[2] - v26[6];
-      *((float *)&v25 + 2) = v14;
-      *((float *)&v25 + 3) = v8[3] - v26[7];
-      v22 = *(uint8_t *)result;
-      if ( (*(uint8_t *)result & 3) == 0 )
-      {
-        v15 = fmaxf(v12 - (float)(1.05f * *((float *)result + 1)), (float)(1.05f * *((float *)result + 2)) - v12);
-        if ( v15 > v9 )
-        {
-          *a4 = v12;
-          v9 = v15;
-          v19 = 0;
-          result = (int *)(a1[9] + v10);
-          v22 = *(uint8_t *)result;
-          v18 = v23;
-        }
-      }
-      if ( (v22 & 0xC) == 0 )
-      {
-        v16 = fmaxf(v13 - (float)(1.05f * *((float *)result + 6)), (float)(*((float *)result + 7) * 1.05f) - v13);
-        if ( v16 > v9 )
-        {
-          *a4 = v13;
-          v9 = v16;
-          v19 = 1;
-          result = (int *)(a1[9] + v10);
-          v22 = *(uint8_t *)result;
-          v18 = v23;
-        }
-      }
-      if ( (v22 & 0x30) == 0 )
-      {
-        v17 = fmaxf(v14 - (float)(1.05f * *((float *)result + 11)), (float)(*((float *)result + 12) * 1.05f) - v14);
-        if ( v17 > v9 )
-        {
-          v9 = v17;
-          *a4 = v14;
-          result = (int *)v23;
-          v18 = v23;
-          v19 = 2;
-        }
-      }
-      --v23;
-      v20 -= 960;
-      v6 -= 8;
-      v8 -= 8;
-      v7 = v10 - 64;
-    }
-    while ( v23 != -1 );
-    if ( v18 != -1 )
-    {
-      *(uint8_t *)(a1[9] + (v18 << 6)) = ((2 * (*a4 <= *(float *)(a1[9] + (v18 << 6) + 20 * v19 + 4)) + 1) << (((2 * v19)) & 31))
-                                     | *(uint8_t *)(a1[9] + (v18 << 6)) & ~(3 << (((2 * v19)) & 31));
-      *a2 = v18;
-      *a3 = v19;
-      return a3;
-    }
-  }
-  return result;
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1afd660)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
