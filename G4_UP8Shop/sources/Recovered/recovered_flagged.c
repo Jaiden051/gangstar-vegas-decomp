@@ -80528,7 +80528,7 @@ uint32_t * g4r_15bd190(uint32_t * g4p_this, uint32_t * g4p_a2)
   int32_t v23;
 #define v24 (*(int32_t *)(_g4sf + 8))
 #define v25 (*(uint8_t (*)[28])(_g4sf + 12))
-#define v26 (*(uint32_t * *)(_g4sf + 52))
+  uint32_t * v26 = 0;
   this = g4p_this;
   a2 = g4p_a2;
   v2 = a2;
@@ -80656,7 +80656,6 @@ LABEL_11:
 #undef a2
 #undef v24
 #undef v25
-#undef v26
 
 // x86 VA 0x15d2010  sub_15D2010  (sp fixes: )
 int32_t * g4r_15d2010(int32_t * * g4p_a1, int32_t g4p_a2)
@@ -163342,7 +163341,7 @@ int32_t g4r_1548410(int32_t g4p_a1, uint32_t * g4p_a2)
 #define v21 (*(int32_t *)(_g4sf + 44))
 #define v22 (*(int32_t *)(_g4sf + 48))
 #define v23 (*(int32_t *)(_g4sf + 52))
-#define v24 (*(int32_t *)(_g4sf + 84))
+  int32_t v24 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   v2 = a1;
@@ -163443,7 +163442,6 @@ LABEL_6:
 #undef v21
 #undef v22
 #undef v23
-#undef v24
 
 // x86 VA 0x15510d0  _ZN22hkBufferedStreamWriter4seekEiN14hkStreamWriter10SeekWhenceE  (sp fixes: )
 int32_t * g4r_15510d0(int32_t * g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3, int32_t g4p_a4)
@@ -220931,7 +220929,7 @@ void g4r_9ce370(int32_t g4p_a1, float g4p_a2)
   uint32_t * v5;
   float v6;
   uint32_t v7;
-#define v8 (*(int32_t *)(_g4sf + 0))
+  int32_t v8 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   v3 = G4C_8f0680();
@@ -220953,7 +220951,6 @@ void g4r_9ce370(int32_t g4p_a1, float g4p_a2)
 }
 #undef a1
 #undef a2
-#undef v8
 
 // x86 VA 0x9eace0  sub_9EACE0  (sp fixes: )
 int32_t g4r_9eace0(int32_t g4p_eax0, int32_t g4p_arg0)
@@ -225515,7 +225512,7 @@ void g4r_9d9ed0(int32_t g4p_a1, int32_t g4p_a2)
   uint8_t * v7;
   int32_t v8;
   uint32_t * v9;
-#define v10 (*(int32_t *)(_g4sf + 8))
+  int32_t v10 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   switch ( *(_DWORD *)(a2 + 12) )
@@ -225591,7 +225588,6 @@ LABEL_20:
 }
 #undef a1
 #undef a2
-#undef v10
 
 // x86 VA 0xa94f40  sub_A94F40  (sp fixes: )
 void g4r_a94f40()

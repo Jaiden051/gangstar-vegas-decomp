@@ -2901,8 +2901,8 @@ int32_t g4r_11d6980(int32_t g4p_face, int32_t g4p_stream)
   uint32_t v9;
 #define v10 (*(int32_t (*)[7])(_g4sf + 0))
 #define savedregs (*(int32_t *)(_g4sf + 28))
-#define streamb (*(int16_t *)(_g4sf + 40))
-#define streama (*(int32_t *)(_g4sf + 40))
+  int16_t streamb = 0;
+  int32_t streama = 0;
 #define ULong (*(uint32_t *)(_g4sf + 44))
 #define Frame (*(int32_t *)(_g4sf + 76))
 #define UShort (*(int16_t *)(_g4sf + 76))
@@ -3013,8 +3013,6 @@ LABEL_16:
 #undef stream
 #undef v10
 #undef savedregs
-#undef streamb
-#undef streama
 #undef ULong
 #undef Frame
 #undef UShort

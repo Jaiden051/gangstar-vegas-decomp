@@ -19213,7 +19213,7 @@ int32_t g4r_e22fc0(uint32_t * g4p_this, char * g4p_s, int32_t g4p_a3)
 #define v19 (*(uint8_t *)(_g4sf + 39))
 #define v20 (*(uint32_t *)(_g4sf + 40))
 #define v21 (*(uint32_t (*)[8])(_g4sf + 44))
-#define sa (*(char * *)(_g4sf + 84))
+  char * sa = 0;
   this = g4p_this;
   s = g4p_s;
   *(int32_t *)&a3 = g4p_a3;
@@ -19378,7 +19378,6 @@ LABEL_27:
 #undef v19
 #undef v20
 #undef v21
-#undef sa
 
 // x86 VA 0xe27220  _ZN6glitch5video15CTextureManager19createImageFromFileERKN5boost13intrusive_ptrINS_2io9IReadFileEEE  (sp fixes: )
 uint32_t * g4r_e27220(uint32_t * g4p_this, uint32_t * g4p_a2, int32_t * g4p_a3)

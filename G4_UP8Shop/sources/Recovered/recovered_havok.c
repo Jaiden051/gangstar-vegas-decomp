@@ -33315,7 +33315,7 @@ uint32_t * g4r_1585cf0(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3
 #define v50 (*(uint8_t (*)[32])(_g4sf + 128))
 #define v51 (*(uint32_t (*)[4])(_g4sf + 160))
 #define _FFFFFFE0 (*(uint32_t (*)[12])(_g4sf + 176))
-#define v53 (*(float *)(_g4sf + 248))
+  float v53 = 0;
   this = g4p_this;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -33499,7 +33499,6 @@ uint32_t * g4r_1585cf0(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3
 #undef v50
 #undef v51
 #undef _FFFFFFE0
-#undef v53
 
 // x86 VA 0x1587c10  _ZN11hkArrayBaseIN22hkRefCountedProperties5EntryEE7_appendER17hkMemoryAllocatorPKS1_i  (sp fixes: )
 uint32_t * g4r_1587c10(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3, int32_t g4p_a4)
@@ -34503,7 +34502,7 @@ uint32_t g4r_170fe50(uint32_t * g4p_a1, uint32_t * g4p_a2, float * g4p_a3, uint3
 #define v241 (*(float (*)[4])(_g4sf + 224))
 #define v242 (*(float (*)[4])(_g4sf + 240))
 #define v243 (*(uint32_t (*)[11])(_g4sf + 256))
-#define v244 (*(int32_t *)(_g4sf + 316))
+  int32_t v244 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -35305,7 +35304,6 @@ LABEL_66:
 #undef v241
 #undef v242
 #undef v243
-#undef v244
 
 // x86 VA 0x17435f0  _Z61hkLs_toiActivateConstraintsLinkingToFixedAndKeyframedEntitiesR7hkArrayI23hkpConstraintSchemaInfo24hkContainerHeapAllocatorERii  (sp fixes: )
 void g4r_17435f0(uint32_t * g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3)
@@ -43383,7 +43381,7 @@ uint32_t * g4r_1a83910(int32_t g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3)
 #define i (*(int32_t *)(_g4sf + 36))
 #define v29 (*(int32_t *)(_g4sf + 40))
 #define v30 (*(int32_t *)(_g4sf + 44))
-#define v31 (*(int32_t *)(_g4sf + 84))
+  int32_t v31 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -43534,7 +43532,6 @@ uint32_t * g4r_1a83910(int32_t g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3)
 #undef i
 #undef v29
 #undef v30
-#undef v31
 
 // x86 VA 0x1a88090  _ZN23hkFourTransposedPointsf24setTransformedInverseDirERK10hkMatrix3fRKS_  (sp fixes: )
 uint32_t * g4r_1a88090(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3)
@@ -65060,7 +65057,7 @@ uint32_t * g4r_1697950(uint32_t * g4p_this, uint32_t * g4p_a2, float g4p_a3, uin
 #define v39 (*(float *)(_g4sf + 72))
 #define v40 (*(float *)(_g4sf + 76))
 #define v41 (*(float *)(_g4sf + 80))
-#define v42 (*(float *)(_g4sf + 112))
+  float v42 = 0;
   this = g4p_this;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -65140,7 +65137,6 @@ uint32_t * g4r_1697950(uint32_t * g4p_this, uint32_t * g4p_a2, float g4p_a3, uin
 #undef v39
 #undef v40
 #undef v41
-#undef v42
 
 // x86 VA 0x1697d40  _ZN15hkpCapsuleShape27closestInfLineSegInfLineSegERK10hkVector4fS2_S2_S2_RfS3_S3_RS0_S4_  (sp fixes: )
 uint32_t * g4r_1697d40(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3, uint32_t * g4p_a4, uint32_t * g4p_a5, float * g4p_a6, float * g4p_a7, float * g4p_a8, uint32_t * g4p_a9)
@@ -67635,7 +67631,7 @@ void g4r_17003b0(uint32_t * g4p_this)
 #define v36 (*(uint32_t *)(_g4sf + 20))
 #define v37 (*(uint32_t *)(_g4sf + 24))
 #define v38 (*(int32_t *)(_g4sf + 28))
-#define thisa (*(uint32_t * *)(_g4sf + 64))
+  uint32_t * thisa = 0;
   this = g4p_this;
   v1 = this;
   *(this + 4) = (unsigned int)G4D_209bcd8;
@@ -67835,7 +67831,6 @@ void g4r_17003b0(uint32_t * g4p_this)
 #undef v36
 #undef v37
 #undef v38
-#undef thisa
 
 // x86 VA 0x1700e90  _ZNK22hkpCompressedMeshShape5Chunk11getTriangleEiiifR10hkVector4fS2_S2_  (sp fixes: )
 uint32_t * g4r_1700e90(uint32_t * g4p_this, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, float g4p_a5, uint32_t * g4p_a6, uint32_t * g4p_a7, uint32_t * g4p_a8)
@@ -70469,7 +70464,7 @@ int32_t g4r_17446f0(uint32_t * g4p_a1, float * g4p_a2)
 #define v37 (*(int32_t *)(_g4sf + 0))
 #define v38 (*(uint32_t * *)(_g4sf + 4))
 #define v39 (*(uint32_t * *)(_g4sf + 8))
-#define v40 (*(uint32_t * *)(_g4sf + 48))
+  uint32_t * v40 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   v2 = a1;
@@ -70658,7 +70653,6 @@ LABEL_16:
 #undef v37
 #undef v38
 #undef v39
-#undef v40
 
 // x86 VA 0x16c93d0  _ZNK18hkpConvexListShape19getSupportingVertexERK10hkVector4fR10hkcdVertex  (sp fixes: )
 int32_t g4r_16c93d0(int32_t g4p_a1, float * g4p_a2, float * g4p_a3)
@@ -82093,7 +82087,7 @@ int32_t g4r_1aec080(uint32_t * g4p_this, uint32_t * g4p_a2, float g4p_a3, uint32
 #define v80 (*(float * *)(_g4sf + 32))
 #define v81 (*(float * *)(_g4sf + 36))
 #define i (*(int32_t *)(_g4sf + 44))
-#define thisa (*(uint32_t * *)(_g4sf + 68))
+  uint32_t * thisa = 0;
   this = g4p_this;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -82318,7 +82312,6 @@ int32_t g4r_1aec080(uint32_t * g4p_this, uint32_t * g4p_a2, float g4p_a3, uint32
 #undef v80
 #undef v81
 #undef i
-#undef thisa
 
 // x86 VA 0x16c8cb0  _ZN12hkpMoppAgentD2Ev  (sp fixes: )
 void g4r_16c8cb0(uint32_t * g4p_this)
@@ -84758,7 +84751,7 @@ int32_t * g4r_1b0f4e0(uint32_t * g4p_a1, uint32_t * g4p_a2, uint32_t * * g4p_a3,
 #define v45 (*(int32_t (*)[3])(_g4sf + 100))
 #define v46 (*(int32_t *)(_g4sf + 112))
 #define v47 (*(uint8_t (*)[520])(_g4sf + 116))
-#define v48 (*(int32_t *)(_g4sf + 652))
+  int32_t v48 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -85034,7 +85027,6 @@ LABEL_52:
 #undef v45
 #undef v46
 #undef v47
-#undef v48
 
 // x86 VA 0x17f8160  _ZN33hkpMoppEarlyExitObbVirtualMachine21generateQueryFromNodeERK10hkVector4fRK12hkTransformfRKfR38hkpMoppEarlyExitObbVirtualMachineQuery  (sp fixes: )
 int32_t g4r_17f8160(int32_t g4p_a1, float * g4p_a2, int32_t g4p_a3, float * g4p_a4, uint32_t * g4p_a5)
@@ -91826,8 +91818,8 @@ void g4r_1849030(uint32_t * g4p_this)
   int32_t v16;
   int32_t v17;
   int32_t v18;
-#define thisa (*(uint32_t * *)(_g4sf + 0))
-#define thisb (*(uint32_t * *)(_g4sf + 0))
+  uint32_t * thisa = 0;
+  uint32_t * thisb = 0;
   this = g4p_this;
   v1 = 0;
   v2 = this;
@@ -91911,8 +91903,6 @@ void g4r_1849030(uint32_t * g4p_this)
   *v2 = (unsigned int)G4D_2054cb8;
 }
 #undef this
-#undef thisa
-#undef thisb
 
 // x86 VA 0x18493d0  _ZN21hkpPoweredChainMapper9setMotorsEiiP18hkpConstraintMotor  (sp fixes: )
 uint32_t * g4r_18493d0(uint32_t * g4p_this, int32_t g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4)
@@ -112223,7 +112213,7 @@ uint32_t g4r_174eec0(int32_t g4p_a1, uint32_t * g4p_a2)
 #define v15 (*(int32_t *)(_g4sf + 20))
 #define v16 (*(int32_t *)(_g4sf + 20))
 #define v17 (*(uint32_t * *)(_g4sf + 24))
-#define v18 (*(int32_t *)(_g4sf + 64))
+  int32_t v18 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   v2 = a1;
@@ -112322,7 +112312,6 @@ uint32_t g4r_174eec0(int32_t g4p_a1, uint32_t * g4p_a2)
 #undef v15
 #undef v16
 #undef v17
-#undef v18
 
 // x86 VA 0x174f3b0  _ZN21hkpWorldOperationUtil18markIslandInactiveEP8hkpWorldP19hkpSimulationIsland  (sp fixes: )
 int32_t g4r_174f3b0(uint32_t * g4p_this, uint32_t * g4p_a2)
@@ -113384,7 +113373,7 @@ int32_t g4r_1548640(uint32_t * g4p_this, void * * g4p_a2, int32_t g4p_a3, int32_
 #define mutex (*(uint32_t (*)[10])(_g4sf + 4))
 #define v28 (*(uint32_t *)(_g4sf + 8))
 #define v29 (*(uint32_t *)(_g4sf + 12))
-#define thisa (*(uint32_t * *)(_g4sf + 48))
+  uint32_t * thisa = 0;
   this = g4p_this;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -113532,7 +113521,6 @@ LABEL_6:
 #undef mutex
 #undef v28
 #undef v29
-#undef thisa
 
 // x86 VA 0x15493d0  _ZN19hkFreeListAllocator12_newFreeListEjjj  (sp fixes: )
 uint32_t * g4r_15493d0(uint32_t * g4p_this, uint32_t g4p_a2, uint32_t g4p_a3, uint32_t g4p_a4)
@@ -116118,7 +116106,7 @@ uint32_t * g4r_1586350(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3
 #define v86 (*(float (*)[4])(_g4sf + 192))
 #define v87 (*(uint32_t (*)[12])(_g4sf + 208))
 #define v88 (*(uint8_t (*)[60])(_g4sf + 256))
-#define v89 (*(float *)(_g4sf + 344))
+  float v89 = 0;
   this = g4p_this;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -116388,7 +116376,6 @@ LABEL_22:
 #undef v86
 #undef v87
 #undef v88
-#undef v89
 
 // x86 VA 0x15897c0  _ZN19hkArrayStreamWriter5writeEPKvi  (sp fixes: )
 int32_t g4r_15897c0(uint32_t * g4p_this, void * g4p_a2, int32_t g4p_a3)
@@ -137095,8 +137082,8 @@ uint32_t g4r_15fc0f0(int32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3)
 #define v131 (*(float *)(_g4sf + 148))
 #define v132 (*(float *)(_g4sf + 152))
 #define v133 (*(float *)(_g4sf + 156))
-#define v134 (*(uint32_t * *)(_g4sf + 188))
-#define v135 (*(uint32_t * *)(_g4sf + 188))
+  uint32_t * v134 = 0;
+  uint32_t * v135 = 0;
   uint64_t v136;
   uint64_t v137;
   uint64_t v138;
@@ -137529,8 +137516,6 @@ LABEL_17:
 #undef v131
 #undef v132
 #undef v133
-#undef v134
-#undef v135
 
 // x86 VA 0x160e610  _ZNK15hkcdDynamicTree4TreeINS_16DynamicStorage32EE6copyToIS2_EEvRT_  (sp fixes: )
 uint32_t g4r_160e610(uint32_t * g4p_this, uint32_t * g4p_a2)
@@ -145092,7 +145077,7 @@ uint32_t * g4r_17c31c0(int32_t g4p_a1, uint32_t g4p_a2, int32_t g4p_a3)
 #define v206 (*(float *)(_g4sf + 324))
 #define v207 (*(float *)(_g4sf + 328))
 #define v208 (*(float *)(_g4sf + 332))
-#define v209 (*(uint32_t * *)(_g4sf + 812))
+  uint32_t * v209 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -145669,7 +145654,6 @@ LABEL_9:
 #undef v206
 #undef v207
 #undef v208
-#undef v209
 
 // x86 VA 0x170c2c0  _ZN14hkpBvTreeAgentD2Ev  (sp fixes: )
 void g4r_170c2c0(uint32_t * g4p_this)
@@ -148459,7 +148443,7 @@ int32_t g4r_16c4160(uint32_t * g4p_this, uint32_t * g4p_a2, int32_t g4p_a3, int3
   int32_t v17;
   int32_t v18;
   int32_t v19;
-#define v20 (*(uint32_t * *)(_g4sf + 4))
+  uint32_t * v20 = 0;
   this = g4p_this;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -148533,7 +148517,6 @@ int32_t g4r_16c4160(uint32_t * g4p_this, uint32_t * g4p_a2, int32_t g4p_a3, int3
 #undef a2
 #undef a3
 #undef a4
-#undef v20
 
 // x86 VA 0x16f3e40  _ZNK22hkpCollisionFilterList18isCollisionEnabledERK13hkpCollidableS2_  (sp fixes: )
 uint32_t * g4r_16f3e40(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3, int32_t g4p_a4)
@@ -162309,7 +162292,7 @@ int32_t g4r_17e1170(uint32_t * g4p_a1, g4r_blob16 * g4p_a2, uint8_t * g4p_a3)
 #define v43 (*(int32_t *)(_g4sf + 76))
 #define v44 (*(int32_t *)(_g4sf + 80))
 #define v45 (*(int32_t *)(_g4sf + 84))
-#define v46 (*(uint8_t * *)(_g4sf + 124))
+  uint8_t * v46 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -162788,7 +162771,6 @@ LABEL_14:
 #undef v43
 #undef v44
 #undef v45
-#undef v46
 
 // x86 VA 0x1797e90  _ZN35hkpMoppUsingFloatAabbVirtualMachineI23hkpMoppPlanesQueryInput32hkMoppPlanesQueryObjectOptimizedE13queryMoppTreeEPKNS2_43hkpMoppUsingFloatAabbVirtualMachineQueryIntEPKhRNS2_15hkpMoppTempAabbE  (sp fixes: )
 char g4r_1797e90(int32_t g4p_a1, int32_t * g4p_a2, uint8_t * g4p_a3, int32_t g4p_a4)
@@ -164784,7 +164766,7 @@ int32_t g4r_186e680(int32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4
 #define v30 (*(int32_t *)(_g4sf + 100))
 #define v31 (*(int32_t *)(_g4sf + 104))
 #define v32 (*(int32_t *)(_g4sf + 108))
-#define v33 (*(int32_t * *)(_g4sf + 140))
+  int32_t * v33 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -164884,7 +164866,6 @@ int32_t g4r_186e680(int32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4
 #undef v30
 #undef v31
 #undef v32
-#undef v33
 
 // x86 VA 0x186ea40  _ZN30hkpMultithreadedVehicleManager25stepVehiclesSynchronouslyEP8hkpWorldRK10hkStepInfoP12hkThreadPoolP10hkJobQueuei  (sp fixes: )
 int32_t g4r_186ea40(uint32_t * g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3, int32_t g4p_a4, uint32_t * g4p_a5, int32_t g4p_a6)
@@ -171693,7 +171674,7 @@ void g4r_180d3f0(uint32_t * g4p_this)
   int32_t v10;
   int32_t v11;
   int32_t v12;
-#define thisa (*(uint32_t * *)(_g4sf + 0))
+  uint32_t * thisa = 0;
   this = g4p_this;
   v1 = this;
   *(this + 5) = (unsigned int)G4D_20a127c;
@@ -171758,7 +171739,6 @@ void g4r_180d3f0(uint32_t * g4p_this)
   *v1 = (unsigned int)G4D_2054cb8;
 }
 #undef this
-#undef thisa
 
 // x86 VA 0x180d940  _ZN32hkpStaticCompoundShape_Internals13AabbCastQuery24AabbCastCollectorWrapper6addHitEj  (sp fixes: )
 int32_t g4r_180d940(uint32_t * g4p_this, uint32_t g4p_a2)
@@ -172969,7 +172949,7 @@ void g4r_16bb8b0(uint32_t * g4p_this, uint32_t * g4p_a2)
 #define v18 (*(int32_t *)(_g4sf + 24))
 #define v19 (*(uint32_t *)(_g4sf + 28))
 #define v20 (*(int32_t *)(_g4sf + 32))
-#define thisa (*(uint32_t * *)(_g4sf + 68))
+  uint32_t * thisa = 0;
   this = g4p_this;
   a2 = g4p_a2;
   v2 = a2;
@@ -173108,7 +173088,6 @@ void g4r_16bb8b0(uint32_t * g4p_this, uint32_t * g4p_a2)
 #undef v18
 #undef v19
 #undef v20
-#undef thisa
 
 // x86 VA 0x1ae9b80  _ZN19hkpStorageMeshShape14SubpartStorageD0Ev  (sp fixes: )
 void g4r_1ae9b80(uint32_t * g4p_this)
@@ -184157,7 +184136,7 @@ int32_t g4r_177d340(uint32_t * g4p_this)
 #define v12 (*(int32_t *)(_g4sf + 4))
 #define v13 (*(int32_t *)(_g4sf + 12))
 #define v14 (*(uint32_t (*)[7])(_g4sf + 16))
-#define thisa (*(uint32_t * *)(_g4sf + 52))
+  uint32_t * thisa = 0;
   this = g4p_this;
   v1 = this;
   G4C_173c790((int32_t *)this);
@@ -184235,7 +184214,6 @@ LABEL_13:
 #undef v12
 #undef v13
 #undef v14
-#undef thisa
 
 // x86 VA 0x1748190  _ZN14hkpWorldObjectD0Ev  (sp fixes: )
 void g4r_1748190(uint32_t * g4p_this)
@@ -185089,8 +185067,8 @@ uint32_t * g4r_174fb20(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_ar
 #define mutexf (*(uint32_t * *)(_g4sf + 40))
 #define mutexh (*(uint32_t * *)(_g4sf + 40))
 #define v54 (*(uint32_t (*)[7])(_g4sf + 44))
-#define v55 (*(uint32_t * *)(_g4sf + 84))
-#define v56 (*(uint32_t * *)(_g4sf + 88))
+  uint32_t * v55 = 0;
+  uint32_t * v56 = 0;
   this = g4p_this;
   a2 = g4p_a2;
   arg8 = g4p_arg8;
@@ -185411,8 +185389,6 @@ LABEL_53:
 #undef mutexf
 #undef mutexh
 #undef v54
-#undef v55
-#undef v56
 
 // x86 VA 0x17503d0  _ZN21hkpWorldOperationUtil22internalActivateIslandEP8hkpWorldP19hkpSimulationIsland6hkBool  (sp fixes: )
 int32_t g4r_17503d0(uint32_t * g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3)
@@ -191598,7 +191574,7 @@ uint32_t * g4r_18e6420(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3
 #define v44 (*(float *)(_g4sf + 40))
 #define v45 (*(float *)(_g4sf + 44))
 #define v46 (*(uint32_t (*)[16])(_g4sf + 48))
-#define v47 (*(float *)(_g4sf + 136))
+  float v47 = 0;
   this = g4p_this;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -191722,7 +191698,6 @@ uint32_t * g4r_18e6420(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3
 #undef v44
 #undef v45
 #undef v46
-#undef v47
 
 // x86 VA 0x18e6e30  _ZN10hkDrawUtil22displayAxisAngleWidgetERK10hkVector4fS2_S2_S2_fffiji  (sp fixes: )
 void g4r_18e6e30(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p__11C, uint32_t * g4p_a4, uint32_t * g4p_a5, float g4p_a6, float g4p_a7, float g4p_a8, int32_t g4p_a9, uint32_t g4p_a10, int32_t g4p_a11)
@@ -209804,9 +209779,9 @@ uint32_t g4r_15f9c70(int32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3)
 #define v185 (*(float *)(_g4sf + 164))
 #define v186 (*(float *)(_g4sf + 168))
 #define v187 (*(float *)(_g4sf + 172))
-#define v188 (*(uint32_t * *)(_g4sf + 204))
-#define v189 (*(uint32_t * *)(_g4sf + 204))
-#define v190 (*(uint32_t * *)(_g4sf + 204))
+  uint32_t * v188 = 0;
+  uint32_t * v189 = 0;
+  uint32_t * v190 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -210309,9 +210284,6 @@ LABEL_17:
 #undef v185
 #undef v186
 #undef v187
-#undef v188
-#undef v189
-#undef v190
 
 // x86 VA 0x15fdcc0  _ZN17hkcdSimdTreeUtils5Build6IRefit10_refitNodeINS1_14GetClusterAabbINS0_22GetLeafAabbFromAabbs16EEEEEvRKT_PKN12hkcdSimdTree4NodeEPSA_  (sp fixes: )
 void g4r_15fdcc0(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3)
@@ -213204,7 +213176,7 @@ uint32_t g4r_16adc10(int32_t g4p_a1, uint32_t g4p_a2, int32_t g4p_a3, uint16_t *
 #define v19 (*(int32_t *)(_g4sf + 4))
 #define v20 (*(uint16_t *)(_g4sf + 8))
 #define v21 (*(uint16_t *)(_g4sf + 12))
-#define v22 (*(int32_t *)(_g4sf + 44))
+  int32_t v22 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -213251,7 +213223,6 @@ uint32_t g4r_16adc10(int32_t g4p_a1, uint32_t g4p_a2, int32_t g4p_a3, uint16_t *
 #undef v19
 #undef v20
 #undef v21
-#undef v22
 
 // x86 VA 0x16af110  _ZN13hkp3AxisSweep22updateNodesAfterDeleteEPNS_9hkpBpNodeEiRS0_  (sp fixes: )
 int32_t g4r_16af110(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, uint16_t * g4p_a4)
@@ -213271,7 +213242,7 @@ int32_t g4r_16af110(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, uint16_t * g
 #define v9 (*(int32_t *)(_g4sf + 4))
 #define v10 (*(uint16_t *)(_g4sf + 12))
 #define v11 (*(uint16_t *)(_g4sf + 22))
-#define v12 (*(int32_t *)(_g4sf + 48))
+  int32_t v12 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -213316,7 +213287,6 @@ int32_t g4r_16af110(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, uint16_t * g
 #undef v9
 #undef v10
 #undef v11
-#undef v12
 
 // x86 VA 0x16af6e0  _ZNK13hkp3AxisSweep24querySingleAabbAddObjectEP19hkpBroadPhaseHandleiPKjRNS_9hkpBpNodeER7hkArrayI23hkpBroadPhaseHandlePair24hkContainerHeapAllocatorE  (sp fixes: )
 uint32_t * g4r_16af6e0(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4, uint32_t * g4p_a5, uint32_t * g4p_a6)
@@ -221734,8 +221704,8 @@ uint32_t * * g4r_16c42a0(uint32_t * g4p_this, uint32_t * g4p_a2, int32_t g4p_a3)
   int32_t v22;
 #define v23 (*(uint32_t * *)(_g4sf + 8))
 #define v24 (*(uint32_t * *)(_g4sf + 12))
-#define v25 (*(uint32_t * *)(_g4sf + 36))
-#define v26 (*(uint32_t * *)(_g4sf + 36))
+  uint32_t * v25 = 0;
+  uint32_t * v26 = 0;
   this = g4p_this;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -221821,8 +221791,6 @@ uint32_t * * g4r_16c42a0(uint32_t * g4p_this, uint32_t * g4p_a2, int32_t g4p_a3)
 #undef a3
 #undef v23
 #undef v24
-#undef v25
-#undef v26
 
 // x86 VA 0x16f41e0  _ZN22hkpCollisionFilterListD2Ev  (sp fixes: )
 void g4r_16f41e0(uint32_t * g4p_this)
@@ -247578,8 +247546,8 @@ void g4r_16b9890(uint32_t * g4p_this)
   int32_t v17;
   int32_t v18;
   int32_t v19;
-#define thisa (*(uint32_t * *)(_g4sf + 0))
-#define thisb (*(uint32_t * *)(_g4sf + 0))
+  uint32_t * thisa = 0;
+  uint32_t * thisb = 0;
   this = g4p_this;
   v1 = 0;
   v2 = this;
@@ -247669,8 +247637,6 @@ void g4r_16b9890(uint32_t * g4p_this)
   G4C_16e7e30((int32_t *)v2);
 }
 #undef this
-#undef thisa
-#undef thisb
 
 // x86 VA 0x1ae60c0  _ZN33hkpStorageSampledHeightFieldShapeD0Ev  (sp fixes: )
 void g4r_1ae60c0(uint32_t * g4p_this)
@@ -259281,7 +259247,7 @@ int32_t g4r_1778730(uint32_t * g4p_a1, uint32_t * g4p_a2)
 #define v182 (*(uint32_t *)(_g4sf + 28))
 #define v183 (*(uint32_t *)(_g4sf + 28))
 #define v184 (*(uint32_t *)(_g4sf + 28))
-#define v185 (*(uint32_t * *)(_g4sf + 56))
+  uint32_t * v185 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   G4C_154c590();
@@ -260095,7 +260061,6 @@ LABEL_10:
 #undef v182
 #undef v183
 #undef v184
-#undef v185
 
 // x86 VA 0x169a530  _ZN17hkpWorldRayCaster19addBroadPhaseHandleEPK19hkpBroadPhaseHandlei  (sp fixes: )
 double g4r_169a530(uint32_t * g4p_this, uint32_t * g4p_a2, int32_t g4p_a3)
@@ -276498,7 +276463,7 @@ void g4r_175c420(uint32_t * g4p_this, uint32_t * g4p_a2)
 #define v22 (*(float *)(_g4sf + 12))
 #define v23 (*(uint32_t *)(_g4sf + 40))
 #define v24 (*(float (*)[7])(_g4sf + 48))
-#define thisa (*(uint32_t * *)(_g4sf + 84))
+  uint32_t * thisa = 0;
   this = g4p_this;
   a2 = g4p_a2;
   v2 = this;
@@ -276643,7 +276608,6 @@ LABEL_18:
 #undef v22
 #undef v23
 #undef v24
-#undef thisa
 
 // x86 VA 0x1a82420  _Z20hkAndroidGetCpuCountv  (sp fixes: )
 int32_t g4r_1a82420()
@@ -277109,7 +277073,7 @@ int32_t g4r_1a76440(int32_t * * g4p_this, int32_t g4p_a2, int32_t g4p_a3)
 #define v19 (*(int32_t *)(_g4sf + 4))
 #define v20 (*(int32_t *)(_g4sf + 8))
 #define v21 (*(int32_t *)(_g4sf + 12))
-#define thisa (*(uint32_t * *)(_g4sf + 32))
+  uint32_t * thisa = 0;
   this = g4p_this;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -277196,7 +277160,6 @@ int32_t g4r_1a76440(int32_t * * g4p_this, int32_t g4p_a2, int32_t g4p_a3)
 #undef v19
 #undef v20
 #undef v21
-#undef thisa
 
 // x86 VA 0x1546440  sub_1546440  (sp fixes: )
 int32_t g4r_1546440(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3)
@@ -286869,8 +286832,8 @@ void g4r_15ae680(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3, uint
   int32_t v11;
   int32_t v12;
   int32_t v13;
-#define thisa (*(uint32_t * *)(_g4sf + 8))
-#define thisb (*(uint32_t * *)(_g4sf + 8))
+  uint32_t * thisa = 0;
+  uint32_t * thisb = 0;
   this = g4p_this;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -286941,8 +286904,6 @@ void g4r_15ae680(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3, uint
 #undef a2
 #undef a3
 #undef a4
-#undef thisa
-#undef thisb
 
 // x86 VA 0x17e2680  sub_17E2680  (sp fixes: )
 int32_t g4r_17e2680(uint32_t * g4p_a1, uint32_t * g4p_a2, float * g4p_a3)
@@ -288142,7 +288103,7 @@ uint32_t * g4r_154c700(uint32_t * g4p_this, uint32_t * g4p_a2, int32_t g4p_a3)
   uint32_t v7;
   int32_t v8;
   uint32_t * v9;
-#define thisa (*(uint32_t * *)(_g4sf + 0))
+  uint32_t * thisa = 0;
   this = g4p_this;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -288180,7 +288141,6 @@ uint32_t * g4r_154c700(uint32_t * g4p_this, uint32_t * g4p_a2, int32_t g4p_a3)
 #undef this
 #undef a2
 #undef a3
-#undef thisa
 
 // x86 VA 0x169c700  _ZN27hkpSymmetricAgentLinearCastI23hkpShapeCollectionAgentE27updateShapeCollectionFilterERK9hkpCdBodyS4_RK17hkpCollisionInputR18hkpConstraintOwner  (sp fixes: )
 int32_t g4r_169c700(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3, int32_t g4p_a4, int32_t g4p_a5)
@@ -290704,7 +290664,7 @@ int32_t g4r_154c770(uint32_t * g4p_this, uint32_t * g4p_a2, int32_t g4p_a3)
   int32_t v9;
   int32_t result;
   int32_t v11;
-#define thisa (*(uint32_t * *)(_g4sf + 0))
+  uint32_t * thisa = 0;
   this = g4p_this;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -290742,7 +290702,6 @@ int32_t g4r_154c770(uint32_t * g4p_this, uint32_t * g4p_a2, int32_t g4p_a3)
 #undef this
 #undef a2
 #undef a3
-#undef thisa
 
 // x86 VA 0x156a770  _ZNK14hkQsTransformf20isApproximatelyEqualERKS_f  (sp fixes: )
 uint8_t g4r_156a770(uint32_t * g4p_this, uint32_t * g4p_a2, float g4p_a3)
@@ -298082,8 +298041,8 @@ int32_t g4r_1734960(uint32_t * g4p_a1, uint32_t * g4p_a2)
   int32_t v33;
 #define v34 (*(uint32_t *)(_g4sf + 12))
 #define v35 (*(float *)(_g4sf + 12))
-#define v36 (*(int32_t *)(_g4sf + 52))
-#define v37 (*(int32_t *)(_g4sf + 52))
+  int32_t v36 = 0;
+  int32_t v37 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   v2 = a2;
@@ -298263,8 +298222,6 @@ int32_t g4r_1734960(uint32_t * g4p_a1, uint32_t * g4p_a2)
 #undef a2
 #undef v34
 #undef v35
-#undef v36
-#undef v37
 
 // x86 VA 0x159a960  _ZN18hkcdVertexGeometry18VPolygonCollectionD2Ev  (sp fixes: )
 void g4r_159a960(uint32_t * g4p_this)
@@ -303419,7 +303376,7 @@ int32_t g4r_158cb30(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3, int32_
 #define v93 (*(uint32_t *)(_g4sf + 12))
 #define v94 (*(uint32_t *)(_g4sf + 12))
 #define v95 (*(uint32_t *)(_g4sf + 12))
-#define v96 (*(uint32_t * *)(_g4sf + 44))
+  uint32_t * v96 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -303941,7 +303898,6 @@ LABEL_29:
 #undef v93
 #undef v94
 #undef v95
-#undef v96
 
 // x86 VA 0x1690b30  _ZN25hkpClosestRayHitCollectorD0Ev  (sp fixes: )
 void g4r_1690b30(uint32_t * g4p_this)
@@ -334851,7 +334807,7 @@ void g4r_15513f0(uint32_t * g4p_this, uint32_t * g4p_a2)
   int32_t v9;
 #define v10 (*(uint32_t * *)(_g4sf + 4))
 #define v11 (*(uint8_t (*)[44])(_g4sf + 16))
-#define thisa (*(uint32_t * *)(_g4sf + 64))
+  uint32_t * thisa = 0;
   this = g4p_this;
   a2 = g4p_a2;
   v2 = a2;
@@ -334911,7 +334867,6 @@ LABEL_14:
 #undef a2
 #undef v10
 #undef v11
-#undef thisa
 
 // x86 VA 0x17333f0  _ZN17hkpNullContactMgrD0Ev  (sp fixes: )
 void g4r_17333f0(uint32_t * g4p_this)
@@ -344905,7 +344860,7 @@ int32_t g4r_16c3610(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_
 #define v38 (*(int32_t *)(_g4sf + 40))
 #define v39 (*(int32_t *)(_g4sf + 44))
 #define v40 (*(char (*)[1052])(_g4sf + 48))
-#define v41 (*(int32_t *)(_g4sf + 1136))
+  int32_t v41 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -345098,7 +345053,6 @@ LABEL_12:
 #undef v38
 #undef v39
 #undef v40
-#undef v41
 
 // x86 VA 0x16b7610  _ZN33hkpConvexVerticesConnectivityUtil14createGeometryEPK22hkpConvexVerticesShapePK29hkpConvexVerticesConnectivityRK12hkTransformf  (sp fixes: )
 uint32_t * g4r_16b7610(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3)
@@ -345508,7 +345462,7 @@ int32_t g4r_1a83620(int32_t g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3, int32_t g
 #define v21 (*(uint32_t * *)(_g4sf + 32))
 #define v22 (*(int32_t *)(_g4sf + 36))
 #define v23 (*(uint32_t * *)(_g4sf + 40))
-#define v24 (*(int32_t *)(_g4sf + 64))
+  int32_t v24 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -345637,7 +345591,6 @@ int32_t g4r_1a83620(int32_t g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3, int32_t g
 #undef v21
 #undef v22
 #undef v23
-#undef v24
 
 // x86 VA 0x15f1620  sub_15F1620  (sp fixes: )
 int32_t g4r_15f1620(uint32_t * g4p_a1)
@@ -358505,8 +358458,8 @@ int32_t g4r_18d39f0(uint8_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3, uint32_
 #define v252 (*(int32_t *)(_g4sf + 92))
 #define v253 (*(uint8_t (*)[12])(_g4sf + 100))
 #define v254 (*(uint32_t (*)[131])(_g4sf + 112))
-#define v255 (*(uint8_t * *)(_g4sf + 644))
-#define v256 (*(uint8_t * *)(_g4sf + 644))
+  uint8_t * v255 = 0;
+  uint8_t * v256 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -359592,8 +359545,6 @@ LABEL_44:
 #undef v252
 #undef v253
 #undef v254
-#undef v255
-#undef v256
 
 // x86 VA 0x17139f0  _ZN22hkpFixedConstraintData29setInertiaStabilizationFactorEf  (sp fixes: )
 uint32_t * g4r_17139f0(uint32_t * g4p_this, float g4p_a2, float g4p_a3)
@@ -359768,7 +359719,7 @@ void g4r_1a799f0(uint32_t * g4p_this)
 #define address (*(uint32_t * *)(_g4sf + 20))
 #define v64 (*(int32_t *)(_g4sf + 24))
 #define n (*(uint32_t *)(_g4sf + 28))
-#define thisa (*(uint32_t * *)(_g4sf + 64))
+  uint32_t * thisa = 0;
   this = g4p_this;
   v1 = 1;
   v2 = this;
@@ -360070,7 +360021,6 @@ LABEL_89:
 #undef address
 #undef v64
 #undef n
-#undef thisa
 
 // x86 VA 0x16e99f0  _ZN32hkpMapPointsToSubShapeContactMgr24reserveContactPointsImplEi  (sp fixes: )
 uint32_t * g4r_16e99f0(uint32_t * g4p_this, int32_t g4p_a2, int32_t g4p_a3)
@@ -363988,7 +363938,7 @@ uint32_t * g4r_1551b50(uint32_t * g4p_this)
   int32_t v12;
   int32_t v13;
 #define v14 (*(uint8_t (*)[28])(_g4sf + 12))
-#define thisa (*(uint32_t * *)(_g4sf + 48))
+  uint32_t * thisa = 0;
   this = g4p_this;
   v1 = this;
   v2 = G4D_2120950 == 0;
@@ -364045,7 +363995,6 @@ uint32_t * g4r_1551b50(uint32_t * g4p_this)
 }
 #undef this
 #undef v14
-#undef thisa
 
 // x86 VA 0x1a73b60  _ZNK10hkMultiMapImm20hkMultiMapOperationsImE24hkContainerHeapAllocatorE6hasKeyEm  (sp fixes: )
 uint32_t * g4r_1a73b60(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t g4p_a3)
@@ -372722,7 +372671,7 @@ uint32_t * g4r_1ad5e60(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3
 #define v52 (*(float *)(_g4sf + 44))
 #define v53 (*(float *)(_g4sf + 48))
 #define v54 (*(uint32_t * *)(_g4sf + 60))
-#define v55 (*(float *)(_g4sf + 104))
+  float v55 = 0;
   this = g4p_this;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -372902,7 +372851,6 @@ LABEL_7:
 #undef v52
 #undef v53
 #undef v54
-#undef v55
 
 // x86 VA 0x169be70  _ZN20hkpBvTreeStreamAgent15getPenetrationsERK9hkpCdBodyS2_RK17hkpCollisionInputR22hkpCdBodyPairCollector  (sp fixes: )
 int32_t g4r_169be70(int32_t g4p_a1, uint32_t * g4p_a2, uint32_t * g4p_a3, uint32_t * g4p_a4, int32_t g4p_a5)
@@ -435808,7 +435756,7 @@ int32_t g4r_b8b430(int32_t g4p_a1, uint32_t g4p_a2, int32_t g4p_a3)
 #define v85 (*(int32_t *)(_g4sf + 104))
 #define v86 (*(float *)(_g4sf + 104))
 #define v87 (*(int64_t *)(_g4sf + 112))
-#define v88 (*(uint32_t *)(_g4sf + 152))
+  uint32_t v88 = 0;
   uint64_t v89;
   a1 = g4p_a1;
   a2 = g4p_a2;
@@ -436173,7 +436121,6 @@ LABEL_33:
 #undef v85
 #undef v86
 #undef v87
-#undef v88
 
 // x86 VA 0x15bd430  _ZN15hkcdPlanarSolid11buildConvexEPK8hkHandleIjLj268435455EN28hkcdPlanarGeometryPrimitives19PlaneIdDiscriminantEEi  (sp fixes: )
 int32_t g4r_15bd430(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3)
@@ -440770,7 +440717,7 @@ uint32_t * g4r_15594f0(uint32_t * g4p_this, char * g4p_a2, uint32_t * g4p_a3, ui
   int32_t v12;
   int32_t v13;
 #define v14 (*(int32_t *)(_g4sf + 12))
-#define v15 (*(int32_t *)(_g4sf + 60))
+  int32_t v15 = 0;
   this = g4p_this;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -440826,7 +440773,6 @@ uint32_t * g4r_15594f0(uint32_t * g4p_this, char * g4p_a2, uint32_t * g4p_a3, ui
 #undef a4
 #undef a5
 #undef v14
-#undef v15
 
 // x86 VA 0x6694f0  sub_6694F0  (sp fixes: )
 int32_t g4r_6694f0(uint32_t * g4p_a1, int32_t g4p_a2)
@@ -484444,7 +484390,7 @@ char * g4r_e3ab10(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, uint32_t g4p_a
   char * v16;
   char * i;
 #define maxlen (*(uint32_t *)(_g4sf + 12))
-#define v20 (*(void * *)(_g4sf + 64))
+  void * v20 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -484499,7 +484445,6 @@ LABEL_16:
 #undef a8
 #undef a9
 #undef maxlen
-#undef v20
 
 // x86 VA 0x66cb10  sub_66CB10  (sp fixes: )
 int32_t g4r_66cb10(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4)
@@ -488322,7 +488267,7 @@ int32_t g4r_965b70(int32_t g4p_a1, float g4p_a2, float g4p_a3)
   float v6;
   float v7;
   int32_t result;
-#define v9 (*(float *)(_g4sf + 4))
+  float v9 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -488344,7 +488289,6 @@ int32_t g4r_965b70(int32_t g4p_a1, float g4p_a2, float g4p_a3)
 #undef a1
 #undef a2
 #undef a3
-#undef v9
 
 // x86 VA 0xb84b70  sub_B84B70  (sp fixes: )
 int32_t g4r_b84b70(int32_t g4p_a1, int32_t g4p_a2)
@@ -556674,7 +556618,7 @@ void g4r_18c5a40(uint32_t * g4p_this, uint32_t * g4p_a2)
   uint32_t v17;
   int32_t v18;
   int32_t v19;
-#define thisa (*(uint32_t * *)(_g4sf + 0))
+  uint32_t * thisa = 0;
   this = g4p_this;
   a2 = g4p_a2;
   v2 = this;
@@ -556758,7 +556702,6 @@ LABEL_9:
 }
 #undef this
 #undef a2
-#undef thisa
 
 // x86 VA 0x18aa240  _ZNK27ArrayOfTuplesImplementation19swizzleObjectMemberEPKc  (sp fixes: )
 int32_t g4r_18aa240(uint32_t * g4p_this, char * g4p_a2)

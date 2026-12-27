@@ -1739,7 +1739,7 @@ uint32_t * g4r_1026b50(uint32_t * g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3, int
 #define v17 (*(__typeof__(void (*)(int32_t)) * * *)(_g4sf + 8))
 #define v18 (*(int32_t *)(_g4sf + 12))
 #define v19 (*(uint8_t (*)[60])(_g4sf + 16))
-#define v20 (*(uint32_t *)(_g4sf + 104))
+  uint32_t v20 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -1838,7 +1838,6 @@ LABEL_10:
 #undef v17
 #undef v18
 #undef v19
-#undef v20
 
 // x86 VA 0x1026f10  _ZN3vox17VoxEngineInternal14LoadDataSourceEiPviS1_j  (sp fixes: )
 uint32_t * g4r_1026f10(uint32_t * g4p_this, uint32_t * g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5, uint32_t g4p_a6, uint32_t g4p_a7)
@@ -1872,7 +1871,7 @@ uint32_t * g4r_1026f10(uint32_t * g4p_this, uint32_t * g4p_a2, int32_t g4p_a3, i
 #define v24 (*(uint32_t *)(_g4sf + 24))
 #define v25 (*(uint32_t *)(_g4sf + 28))
 #define v26 (*(uint8_t (*)[60])(_g4sf + 32))
-#define v27 (*(uint32_t *)(_g4sf + 120))
+  uint32_t v27 = 0;
   this = g4p_this;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -2008,7 +2007,6 @@ uint32_t * g4r_1026f10(uint32_t * g4p_this, uint32_t * g4p_a2, int32_t g4p_a3, i
 #undef v24
 #undef v25
 #undef v26
-#undef v27
 
 // x86 VA 0x13120a0  deflate  (sp fixes: )
 int32_t g4r_13120a0(int32_t g4p_a1, int32_t g4p_a2)

@@ -35,7 +35,7 @@ int gameswf::SceneNode::getCullingData(gameswf::SceneNode::Self *self, glitch::s
 // ----------------------------------------------------------------------------
 void gameswf::SceneNode::vthunk_Destroy(gameswf::SceneNode::Self *self)
 {
-  gameswf::SceneNode::Destroy((gameswf::SceneNode::Self *)((char *)self + *(uint32_t *)(*(uint32_t *)self - 24)));
+  gameswf::SceneNode::Destroy((gameswf::SceneNode::Self *)((char *)self + *(uint32_t *)(*(uint32_t *)self - 12)));
 }
 
 // ----------------------------------------------------------------------------

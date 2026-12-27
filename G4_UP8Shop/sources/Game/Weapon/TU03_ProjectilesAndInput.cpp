@@ -30303,9 +30303,9 @@ LABEL_18:
 // Function: sub_5E7070  (binary VA: 0x5e7070)
 // Original: sub_5E7070
 // ----------------------------------------------------------------------------
-int sub_5E7070(int a1, int a2)
+int sub_5E7070(int a1, int a2, int a3)
 {
-  (*(void (**)(int, int, int))(**(uint32_t **)(a2 + 260) + 24))(a1, (int)(uintptr_t)(*(uint32_t **)(a2 + 260)), (int)(uintptr_t)(a3));
+  (*(void (**)(int, int, int))(**(uint32_t **)(a2 + 260) + 24))(a1, (int)(uintptr_t)(*(uint32_t **)(a2 + 260)), a3);
   return a1;
 }
 

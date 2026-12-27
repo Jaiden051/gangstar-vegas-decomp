@@ -428,6 +428,11 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
             entry.append("  %s = %s;" % (lv["name"], pname))
         else:
             decl.append("  %s %s = %s;" % (base, lv["name"], pname))
+    arg_ranges = [
+        (lv["stk"], lv["stk"] + max(lv["width"], 4))
+        for lv in f["lvars"]
+        if lv["is_arg"] and "stk" in lv and lv["name"]
+    ]
     for lv in f["lvars"]:
         if not lv["name"]:
             continue
@@ -442,11 +447,18 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
             continue
         base, arr = split_decl(lv["ctype"])
         if "stk" in lv:
-            if arr:
+            l0, l1 = lv["stk"], lv["stk"] + max(lv["width"], 1)
+            is_ptr = lv["ctype"].rstrip().endswith("*") and not arr
+            addr_pat = r"(?<![&\w\)\]])&\s*" + re.escape(lv["name"]) + (r"(?!\s*\[)\b" if is_ptr else r"\b")
+            overlaps_arg = any(not (l1 <= a0 or l0 >= a1) for a0, a1 in arg_ranges)
+            if overlaps_arg and not arr and not re.search(addr_pat, btxt):
+                decl.append("  %s %s = 0;" % (base, lv["name"]))
+            elif arr:
                 decl.append("#define %s (*(%s (*)%s)(_g4sf + %d))" % (lv["name"], base, arr, lv["stk"] - lo))
+                undef.append(lv["name"])
             else:
                 decl.append("#define %s (*(%s *)(_g4sf + %d))" % (lv["name"], base, lv["stk"] - lo))
-            undef.append(lv["name"])
+                undef.append(lv["name"])
         else:
             decl.append("  %s %s%s;" % (base, lv["name"], arr))
     ret = f["sig"]["ret"]

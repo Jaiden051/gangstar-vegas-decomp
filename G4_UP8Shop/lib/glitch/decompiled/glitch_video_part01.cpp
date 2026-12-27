@@ -18348,8 +18348,8 @@ unsigned int glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableSh
   // Hand port of x86 0xde6f50 (IDA re-decompiled with real GL prototypes).
   typedef glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHandler::Self>> Drv;
   static const float noScaleOffset[4] = {1.0f, 1.0f, 0.0f, 0.0f};
-  static const float noScale[2] = {1.0f, 1.0f};
-  static const float noOffset[2] = {0.0f, 0.0f};
+  static const float noScale[3] = {1.0f, 1.0f, 1.0f};
+  static const float noOffset[3] = {0.0f, 0.0f, 0.0f};
   const int *streamCompCount = (const int *)((const uint8_t *)&dword_1CAB684 + (0x1cab898 - 0x1cab684));
   uint8_t *d = (uint8_t *)a1;
   float *df = (float *)a1;

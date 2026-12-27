@@ -532,7 +532,7 @@
 // [0x68bbd0] (18 bytes) sub_68BBD0
 // int sub_68BBD0(int a1);
 // [0x68bbf0] (752 bytes) sub_68BBF0
-// int sub_68BBF0(signed int a1, int a2, int a3, int a4);
+// int sub_68BBF0(int sret, int self, int shapeKey);
 // [0x68bee0] (201 bytes) sub_68BEE0
 // int sub_68BEE0(int a1, int a2, int a3);
 // [0x68bfb0] (18 bytes) sub_68BFB0

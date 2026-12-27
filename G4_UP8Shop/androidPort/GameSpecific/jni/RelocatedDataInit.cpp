@@ -6274,7 +6274,7 @@ extern "C" {
   void g4_relfn_15117(void) __asm__("_ZN5boost6detail31sp_counted_impl_p_thread_5aea3c11get_deleterEv");
   void g4_relfn_15118(void) __asm__("_ZN5boost6detail31sp_counted_impl_p_thread_5aea3c17Destroy_ea131fbc0EPNS0_17sp_counted_impl_pINS_6thread4SelfEEE");
   void g4_relfn_15119(void) __asm__("_ZN5boost6detail31sp_counted_impl_p_thread_5aea3c19get_untyped_deleterEv");
-  void g4_relfn_1512(void) __asm__("_Z10sub_68BBF0iiii");
+  void g4_relfn_1512(void) __asm__("_Z10sub_68BBF0iii");
   void g4_relfn_15120(void) __asm__("_ZN5boost6detail31sp_counted_impl_p_thread_5aea3c7DestroyEPNS0_17sp_counted_impl_pINS_6thread4SelfEEE");
   void g4_relfn_15121(void) __asm__("_ZN5boost6detail31sp_counted_impl_p_thread_5aea3c7disposeEPNS0_17sp_counted_impl_pINS_6thread4SelfEEE");
   void g4_relfn_15122(void) __asm__("_ZN5boost6detail41sp_counted_impl_p_asio_posix_mutex_9fd27011get_deleterEv");
@@ -16661,7 +16661,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_6147(void) __asm__("_Z10sub_A88A90ii");
   void g4_relfn_6148(void) __asm__("_Z10sub_A890B0ii");
   void g4_relfn_6149(void) __asm__("_Z10sub_A89750PN3glf8debugger9Tweakable4SelfE");
-  void g4_relfn_615(void) __asm__("_Z10sub_5E7070ii");
+  void g4_relfn_615(void) __asm__("_Z10sub_5E7070iii");
   void g4_relfn_6150(void) __asm__("_Z10sub_A89810iPPKv");
   void g4_relfn_6151(void) __asm__("_Z10sub_A8D8E0i");
   void g4_relfn_6152(void) __asm__("_Z10sub_A8D950i");

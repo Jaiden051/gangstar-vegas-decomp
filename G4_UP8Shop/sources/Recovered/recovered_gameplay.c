@@ -30868,7 +30868,7 @@ int32_t g4r_8a8880(uint32_t * g4p_a1, uint32_t * g4p_a2, float g4p_a3, uint32_t 
 #define v29 (*(float *)(_g4sf + 60))
 #define v30 (*(float *)(_g4sf + 64))
 #define v31 (*(float *)(_g4sf + 68))
-#define v32 (*(float *)(_g4sf + 112))
+  float v32 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -31045,7 +31045,6 @@ LABEL_23:
 #undef v29
 #undef v30
 #undef v31
-#undef v32
 
 // x86 VA 0x8b33a0  sub_8B33A0  (sp fixes: )
 void g4r_8b33a0(uint32_t * g4p_a1)

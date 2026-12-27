@@ -39582,8 +39582,8 @@ int32_t g4r_1583760(uint32_t * g4p_this)
   uint32_t v16;
 #define v18 (*(uint32_t * *)(_g4sf + 4))
 #define v19 (*(uint32_t (*)[7])(_g4sf + 12))
-#define thisa (*(uint32_t * *)(_g4sf + 48))
-#define thisb (*(uint32_t * *)(_g4sf + 48))
+  uint32_t * thisa = 0;
+  uint32_t * thisb = 0;
   this = g4p_this;
   v1 = this;
   v18 = this + 3;
@@ -39649,8 +39649,6 @@ LABEL_18:
 #undef this
 #undef v18
 #undef v19
-#undef thisa
-#undef thisb
 
 // x86 VA 0x15ac580  _ZN28hkndPlanarSimplificationImpl10Simplifier36buildSimplifyingSolidForBoundedGroupER15hkcdPlanarSolidRK7hkArrayI8hkHandleIjLj0EN18hkcdVertexGeometry22VPolygonCollectionBase22VPolygonIdDiscriminantEE24hkContainerHeapAllocatorER12hkLocalArrayIS4_IjLj0EN35hkcdPlanarGeometryPolygonCollection21PolygonIdDiscriminantEEERS4_IjLj268435455EN28hkcdPlanarGeometryPrimitives19PlaneIdDiscriminantEEj  (sp fixes: )
 int32_t g4r_15ac580(int32_t * g4p_a1, uint32_t * g4p_a2, uint32_t * g4p_arg8, uint32_t * g4p_a4, int32_t * g4p_a5)
@@ -158318,9 +158316,9 @@ void g4r_155d760(uint32_t * g4p_this, uint32_t * g4p_a2, char * g4p_a3, uint32_t
 #define v88 (*(int32_t *)(_g4sf + 208))
 #define v89 (*(int16_t *)(_g4sf + 212))
 #define v90 (*(int16_t *)(_g4sf + 214))
-#define thisa (*(uint32_t * *)(_g4sf + 244))
-#define thisb (*(uint32_t * *)(_g4sf + 244))
-#define thisc (*(uint32_t * *)(_g4sf + 244))
+  uint32_t * thisa = 0;
+  uint32_t * thisb = 0;
+  uint32_t * thisc = 0;
   this = g4p_this;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -158828,9 +158826,6 @@ LABEL_23:
 #undef v88
 #undef v89
 #undef v90
-#undef thisa
-#undef thisb
-#undef thisc
 
 // x86 VA 0x15788e0  _ZN5hkMapIyy15hkMapOperationsIyE24hkContainerHeapAllocatorE15findOrInsertKeyEyy  (sp fixes: )
 uint32_t g4r_15788e0(uint32_t * g4p_this, uint64_t g4p_a2, uint64_t g4p_a3)
@@ -212987,8 +212982,8 @@ void g4r_173ce50(void * g4p_self, void * g4p_info, uint32_t g4p_sdkversion)
 #define v247 (*(char *)(_g4sf + 507))
 #define v248 (*(int32_t *)(_g4sf + 608))
 #define v249 (*(char *)(_g4sf + 644))
-#define v250 (*(uint32_t * *)(_g4sf + 1000))
-#define v251 (*(uint32_t * *)(_g4sf + 1000))
+  uint32_t * v250 = 0;
+  uint32_t * v251 = 0;
   self = g4p_self;
   info = g4p_info;
   sdkversion = g4p_sdkversion;
@@ -214194,8 +214189,6 @@ LABEL_82:
 #undef v247
 #undef v248
 #undef v249
-#undef v250
-#undef v251
 
 // x86 VA 0x18f5e60  sub_18F5E60  (sp fixes: )
 int32_t g4r_18f5e60(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3)
@@ -217546,7 +217539,7 @@ int32_t g4r_1b06440(int32_t * g4p_a1, uint32_t * g4p_a2, uint32_t * g4p_a3, int3
 #define v36 (*(int32_t *)(_g4sf + 36))
 #define v37 (*(int32_t *)(_g4sf + 40))
 #define v38 (*(uint32_t * *)(_g4sf + 44))
-#define v39 (*(uint32_t * *)(_g4sf + 80))
+  uint32_t * v39 = 0;
   a3 = g4p_a3;
   a4 = g4p_a4;
   v5 = a3;
@@ -217676,7 +217669,6 @@ int32_t g4r_1b06440(int32_t * g4p_a1, uint32_t * g4p_a2, uint32_t * g4p_a3, int3
 #undef v36
 #undef v37
 #undef v38
-#undef v39
 
 // x86 VA 0x584930  sub_584930  (sp fixes: )
 void g4r_584930(int32_t g4p_a1, int32_t g4p_a2)
@@ -272961,8 +272953,8 @@ int32_t g4r_1622410(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3)
 #define v103 (*(int32_t *)(_g4sf + 164))
 #define v104 (*(int32_t *)(_g4sf + 168))
 #define v105 (*(int32_t *)(_g4sf + 172))
-#define v106 (*(uint32_t * *)(_g4sf + 696))
-#define v107 (*(uint32_t * *)(_g4sf + 696))
+  uint32_t * v106 = 0;
+  uint32_t * v107 = 0;
   this = g4p_this;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -273469,8 +273461,6 @@ LABEL_32:
 #undef v103
 #undef v104
 #undef v105
-#undef v106
-#undef v107
 
 // x86 VA 0x1633a30  _ZN18hkgpConvexHullImpl19buildMassPropertiesINS_19PositionAsTransformEEE8hkResultv  (sp fixes: )
 int32_t * g4r_1633a30(int32_t * g4p_a1, int32_t g4p_a2)

@@ -45650,7 +45650,7 @@ uint32_t * g4r_18a6970(uint32_t * g4p_this, int32_t g4p_a2, uint32_t * g4p_a3)
 #define v25 (*(int32_t *)(_g4sf + 8))
 #define v26 (*(int32_t *)(_g4sf + 28))
 #define j (*(int32_t *)(_g4sf + 28))
-#define v28 (*(int32_t *)(_g4sf + 68))
+  int32_t v28 = 0;
   this = g4p_this;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -45794,7 +45794,6 @@ uint32_t * g4r_18a6970(uint32_t * g4p_this, int32_t g4p_a2, uint32_t * g4p_a3)
 #undef v25
 #undef v26
 #undef j
-#undef v28
 
 // x86 VA 0x18a6d90  _ZN22VecArrayImplementationD2Ev  (sp fixes: )
 void g4r_18a6d90(uint32_t * g4p_this)
@@ -64131,7 +64130,7 @@ uint32_t * g4r_cf7630(int32_t g4p_a1, uint32_t * g4p_a2, uint32_t * g4p_a3, int3
   int32_t v13;
   int32_t v14;
   int32_t * v15;
-#define v16 (*(uint32_t *)(_g4sf + 0))
+  uint32_t v16 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -64232,7 +64231,6 @@ uint32_t * g4r_cf7630(int32_t g4p_a1, uint32_t * g4p_a2, uint32_t * g4p_a3, int3
 #undef a2
 #undef a3
 #undef a4
-#undef v16
 
 // x86 VA 0xcf7850  _ZN6glitch4core13CIntMapHelperINS0_11SIntMapItemIjPNS_9streaming24CModifierStreamingModule7SObjectEEEN5boost19fast_pool_allocatorIS7_NS_6memory21SDefaultPoolAllocatorENSA_10SPoolMutexIN3glf8SpinLockEEELj32ELj0EEEE6insertERVPS7_RKjRKS6_  (sp fixes: )
 int32_t g4r_cf7850(int32_t g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3, int32_t g4p_a4)
@@ -122740,7 +122738,7 @@ int32_t g4r_1222d70(uint32_t * g4p_a1, uint8_t * * g4p_a2, int32_t g4p_a3)
 #define v219 (*(uint8_t *)(_g4sf + 68))
 #define v220 (*(uint8_t * *)(_g4sf + 72))
 #define v221 (*(uint8_t * *)(_g4sf + 76))
-#define v222 (*(int32_t *)(_g4sf + 112))
+  int32_t v222 = 0;
   a3 = g4p_a3;
   v3 = a1;
   v208 = (unsigned __int8 *)a1[1];
@@ -123837,7 +123835,6 @@ LABEL_25:
 #undef v219
 #undef v220
 #undef v221
-#undef v222
 
 // x86 VA 0x12240e0  sub_12240E0  (sp fixes: )
 int32_t g4r_12240e0(uint32_t * g4p_a1, int32_t g4p_a2)
@@ -168684,7 +168681,6 @@ const void *g4_recovered_fn_target_vslots(uint32_t va)
     case 0x1201ce0u: return (const void *)&g4r_1201ce0;
     case 0x1202870u: return (const void *)&g4r_1202870;
     case 0x12042c0u: return (const void *)&g4r_12042c0;
-    case 0x1206ea0u: return (const void *)&g4r_1206ea0;
     case 0x1206eb0u: return (const void *)&g4r_1206eb0;
     case 0x1207370u: return (const void *)&g4r_1207370;
     case 0x1207a30u: return (const void *)&g4r_1207a30;

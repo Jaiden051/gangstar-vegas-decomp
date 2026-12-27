@@ -909,6 +909,28 @@ G4T_ADJ0(1aed210, 8)  // -> 0x1aed200 _ZN25hkpNullBroadPhaseListener19removeColl
 G4T_ADJ0(1aed250, 8)  // -> 0x1aed220 _ZN25hkpNullBroadPhaseListenerD2Ev
 G4T_ADJ0(1aed2d0, 8)  // -> 0x1aed260 _ZN25hkpNullBroadPhaseListenerD0Ev
 G4T_ADJ0(1b103c0, 20)  // -> 0x1b10300 _ZN5boost16exception_detail19error_info_injectorINS_6system12system_errorEED0Ev
+// Group 9B: 21 x86-verified live vtable thunks (7 dropped-arg, 1 wrong voff, 13 mislabelled kFnMap)
+G4T_VIRT0(65a100, 36)  // -> 0x65a110 sub_65A110
+G4T_VIRT0(65a960, 36)  // -> 0x65a970 sub_65A970
+G4T_VIRT0(65fbe0, 36)  // -> 0x65fbf0 sub_65FBF0
+G4T_VIRT0(68d160, 36)  // -> 0x68d170 sub_68D170
+G4T_VIRT0(6a4790, 36)  // -> 0x6a47a0 sub_6A47A0
+G4T_ADJ0(868f10, 4)  // -> 0x868f20 sub_868F20
+G4T_VIRT0(f4ab40, 20)  // -> 0xf4ab50 CSceneManager::deserializeAttributes
+G4T_VIRT0(10d5310, 12)  // -> 0x10d5330 gameswf::SceneNode::~SceneNode
+G4T_VIRT0(653ea0, 12)  // -> 0x653ec0 basic_stringstream::~basic_stringstream
+G4T_VIRT0(c7b610, 12)  // -> 0xc7b630 glf::basic_fstream::~basic_fstream
+G4T_ADJ0(cdce20, 8)  // -> 0xcdce30 glitch::streaming::CLodCache::~CLodCache
+G4T_VIRT0(d61d30, 12)  // -> 0xd61d50 glitch::collada::CSceneNodeAnimatorBlender::~CSceneNodeAnimatorBlender
+G4T_VIRT0(d7dd00, 12)  // -> 0xd7dd10 glitch::scene::ITimeController::~ITimeController
+G4T_VIRT0(f51ca0, 20)  // -> 0xf51cb0 glitch::scene::ISceneNode::deserializeAttributes
+G4T_ADJ0(11134a0, 340)  // -> 0x11134b0 gameswf::FlashFX::onClassInitialized
+G4T_ADJ0(15477f0, 4)  // -> 0x15477c0 hkFreeListAllocator::getApproxTotalAllocated
+G4T_ADJ0(16c9650, 20)  // -> 0x16c9640 hkpConvexListShape::getNumChildShapes
+G4T_ADJ0(174a710, 8)  // -> 0x174a6b0 hkpConstraintCollisionFilter::~hkpConstraintCollisionFilter
+G4T_ADJ0(17e3380, 20)  // -> 0x17e2ff0 hkpBvCompressedMeshShape::~hkpBvCompressedMeshShape
+G4T_ADJ0(1846000, 8)  // -> 0x1845fe0 hkpMousePickingViewer::getProcessTag
+G4T_ADJ0(18d9580, 12)  // -> 0x18d9560 hkServerProcessHandler::getProcessTag
 
 #define G4T_CASE(va, target) \
   case 0x##va##u: g4t_cell_##va = g4r_fn_lookup(target); return (const void *)&g4t_##va;
@@ -1805,6 +1827,27 @@ const void *g4_recovered_thunk_target(uint32_t va)
     G4T_CASE(1aed250, 0x1aed220u)
     G4T_CASE(1aed2d0, 0x1aed260u)
     G4T_CASE(1b103c0, 0x1b10300u)
+    G4T_CASE(65a100, 0x65a110u)
+    G4T_CASE(65a960, 0x65a970u)
+    G4T_CASE(65fbe0, 0x65fbf0u)
+    G4T_CASE(68d160, 0x68d170u)
+    G4T_CASE(6a4790, 0x6a47a0u)
+    G4T_CASE(868f10, 0x868f20u)
+    G4T_CASE(f4ab40, 0xf4ab50u)
+    G4T_CASE(10d5310, 0x10d5330u)
+    G4T_CASE(653ea0, 0x653ec0u)
+    G4T_CASE(c7b610, 0xc7b630u)
+    G4T_CASE(cdce20, 0xcdce30u)
+    G4T_CASE(d61d30, 0xd61d50u)
+    G4T_CASE(d7dd00, 0xd7dd10u)
+    G4T_CASE(f51ca0, 0xf51cb0u)
+    G4T_CASE(11134a0, 0x11134b0u)
+    G4T_CASE(15477f0, 0x15477c0u)
+    G4T_CASE(16c9650, 0x16c9640u)
+    G4T_CASE(174a710, 0x174a6b0u)
+    G4T_CASE(17e3380, 0x17e2ff0u)
+    G4T_CASE(1846000, 0x1845fe0u)
+    G4T_CASE(18d9580, 0x18d9560u)
     default: return 0;
   }
 }

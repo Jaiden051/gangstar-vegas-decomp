@@ -16443,7 +16443,7 @@ int32_t g4r_175fdc0(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g
 #define v25 (*(uint32_t * *)(_g4sf + 8))
 #define v26 (*(int32_t *)(_g4sf + 8))
 #define v27 (*(uint8_t (*)[25])(_g4sf + 15))
-#define v28 (*(uint32_t * *)(_g4sf + 48))
+  uint32_t * v28 = 0;
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
@@ -16557,7 +16557,6 @@ LABEL_4:
 #undef v25
 #undef v26
 #undef v27
-#undef v28
 
 // x86 VA 0x1763520  _ZN11hkAlgorithm18quickSortRecursiveIN22hkpCachingShapePhantom15CollisionDetailENS1_10OrderByUidEEEvPT_iiT0_  (sp fixes: )
 int32_t g4r_1763520(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_g4x0)
