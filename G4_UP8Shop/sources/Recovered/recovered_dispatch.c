@@ -55,6 +55,7 @@ extern char g4sym_cd70f0[] __asm__("_ZN6glitch22getInitializationStepsEv");
 extern char g4sym_d3f740[] __asm__("_ZN6glitch7collada18ISceneNodeAnimator10updateTimeEPNS1_4SelfEf");
 extern char g4sym_d434a0[] __asm__("_Z10sub_D434A0iPjc");
 extern char g4sym_d460d0[] __asm__("_ZN6glitch7collada20CAnimationFilterBase7DestroyEPPVi");
+extern char g4sym_d54e90[] __asm__("_ZN6glitch7collada20CAnimationFilterBase9ConstructEPVii");
 extern char g4sym_d54f50[] __asm__("_ZN6glitch7collada20CAnimationFilterBase21getMaskAllocationSizeEPNS1_4SelfE");
 extern char g4sym_d54fe0[] __asm__("_ZN6glitch7collada20CAnimationFilterBase3setEPNS1_4SelfEPKS2_");
 extern char g4sym_d550a0[] __asm__("_ZN6glitch7collada20CAnimationFilterBase9intersectEPNS1_4SelfEPKS2_");

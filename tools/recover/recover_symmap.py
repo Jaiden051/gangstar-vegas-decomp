@@ -93,8 +93,15 @@ def norm(base):
     return base
 
 
+STDINT = {"int8_t": "signed char", "uint8_t": "unsigned char", "int16_t": "short", "uint16_t": "unsigned short",
+          "int32_t": "int", "uint32_t": "unsigned int", "int64_t": "long long", "uint64_t": "unsigned long long",
+          "size_t": "unsigned int"}
+
+
 def ptype(t):
-    t = t.replace("::Self", "").replace(" const", "").replace("const ", "")
+    # source spelling and demangled spelling of one type have to compare equal
+    t = re.sub(r"\b(?:const|volatile)\b", "", t.replace("::Self", ""))
+    t = re.sub(r"\bu?int(?:8|16|32|64)_t\b|\bsize_t\b", lambda m: STDINT[m.group(0)], t)
     return re.sub(r"\s+", "", t).replace("&", "*")
 
 

@@ -293,6 +293,7 @@ extern char g4sym_daade0[] __asm__("_ZN6glitch7collada16CColladaDatabase20constr
 extern char g4sym_dab190[] __asm__("_ZN6glitch7collada16CColladaDatabase23constructForce_eadab190EPjPNS1_4SelfEi");
 extern char g4sym_dab450[] __asm__("_ZN6glitch7collada16CColladaDatabase20constructCommandNodeEiPNS1_4SelfEPi");
 extern char g4sym_dab4c0[] __asm__("_ZN6glitch7collada15COnDemandReader15COnDemandReaderEPNS1_4SelfEPPVi");
+extern char g4sym_dac060[] __asm__("_ZN6glitch7collada16CColladaDatabase7DestroyEPPPVi");
 extern char g4sym_db7f00[] __asm__("_ZN6glitch7collada15CResFileManager3getEPNS1_4SelfEPcPNS0_16CColladaDatabase4SelfES7_c");
 extern char g4sym_db8380[] __asm__("_ZN6glitch7collada15CResFileManager4loadEPNS1_4SelfEPcPNS0_16CColladaDatabase4SelfES7_c");
 extern char g4sym_db83f0[] __asm__("_ZN6glitch7collada16CColladaDatabase17constructAnimatorEPNS1_4SelfES3_PNS0_15CColladaFactory4SelfE");
@@ -419,6 +420,7 @@ extern char g4sym_e8a9e0[] __asm__("_ZN6glitch5video27getStringsInternal_eae8a9e
 extern char g4sym_e8ab70[] __asm__("_ZN6glitch5video17getPrimitiveCountEij");
 extern char g4sym_e8b940[] __asm__("_ZN6glitch5video27getStringsInternal_eae8b940Ev");
 extern char g4sym_e92370[] __asm__("_ZN6glitch2io8toStringEPNS0_4SelfEPKN5boost13intrusive_ptrINS_5video8ITexture4SelfEEEPPNS5_15CTextureManager4SelfE");
+extern char g4sym_e95ab0[] __asm__("_ZN6glitch2os24byteswap_float_id_889d70EPjS1_");
 extern char g4sym_ea0970[] __asm__("_Z10sub_EA0970jj");
 extern char g4sym_ea0df0[] __asm__("_Z10sub_EA0DF0PPKwS0_");
 extern char g4sym_ea1040[] __asm__("_Z10sub_EA1040PjS_");

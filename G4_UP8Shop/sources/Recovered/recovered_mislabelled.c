@@ -70,6 +70,7 @@ extern char g4sym_154f5d0[] __asm__("_ZN9hkOstream7DestroyEPNS_4SelfE");
 extern char g4sym_154f6b0[] __asm__("_ZN9hkOstream9ConstructEPNS_4SelfEPN14hkStreamWriter4SelfE");
 extern char g4sym_1550620[] __asm__("_ZN9hkOstream5writeEPNS_4SelfEPKci");
 extern char g4sym_15524d0[] __asm__("_ZN10hkOArchive7DestroyEPNS_4SelfE");
+extern char g4sym_15525b0[] __asm__("_ZN10hkOArchive9ConstructEiih");
 extern char g4sym_1553a70[] __asm__("_ZN10hkOArchive4isOkEPNS_4SelfEi");
 extern char g4sym_1561760[] __asm__("_ZN13hkStackTracer7DestroyEPNS_4SelfE");
 extern char g4sym_1562040[] __asm__("_ZN13hkStackTracer9ConstructEPNS_4SelfE");
