@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_Gaia_Hestia.h"
+extern "C" void g4r_1453210(void);
+extern "C" void g4r_1453470(void);
 extern "C" void g4r_1445780(void);
 extern "C" void g4r_1492b70(void);
 
@@ -727,113 +729,7 @@ void gaia::Gaia_Hestia::Destroy_ea14531d0(gaia::Gaia_Hestia::Self *self)
 // ----------------------------------------------------------------------------
 int gaia::Gaia_Hestia::GetCurrentConfig(int a1, int a2)
 {
-  int v2;
-  int v3;
-  void *v4;
-  void *ptr;
-  size_t n;
-  int v7;
-  volatile int32_t *v8;
-  typedef FILE *_g4_t_stream;
-  typedef size_t _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef volatile int32_t *_g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef size_t _g4_t_v15;
-  typedef void *_g4_t_v16;
-  typedef void *_g4_t_src;
-  typedef int _g4_t_v18;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_stream)) > _g4_s0 ? (8u + sizeof(_g4_t_stream)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v12)) > _g4_s2 ? (20u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v13)) > _g4_s3 ? (24u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v14)) > _g4_s4 ? (28u + sizeof(_g4_t_v14)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v15)) > _g4_s5 ? (32u + sizeof(_g4_t_v15)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v16)) > _g4_s6 ? (36u + sizeof(_g4_t_v16)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_src)) > _g4_s7 ? (40u + sizeof(_g4_t_src)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v18)) > _g4_s8 ? (44u + sizeof(_g4_t_v18)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_stream &stream = *reinterpret_cast<_g4_t_stream *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 20u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 24u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 32u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 36u);
-  _g4_t_src &src = *reinterpret_cast<_g4_t_src *>(_g4_sf + 40u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 44u);
-
-  v16 = nullptr;
-  src = nullptr;
-  v18 = 0;
-  v13 = (volatile int32_t *)&dword_213B814;
-  v2 = *(uint32_t *)(a1 + 76);
-  if ( v2 == a1 + 68 )
-  {
-    v8 = (volatile int32_t *)&dword_213B814;
-    v7 = -12;
-  }
-  else
-  {
-    if ( *(uint32_t *)(*(uint32_t *)(v2 + 20) - 12) == 0 )
-      __assert2(
-        "../../../../../lib/gaia/include/../source/GaiaImplementation/Gaia_Hestia.cpp",
-        1549,
-        "int gaia::Gaia_Hestia::GetCurrentConfig(std::string&)",
-        "arr.fileName.size()");
-    v3 = v2 + 20;
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), "rb", (int)(uintptr_t)(&v12));
-    stream = (FILE *)gaia::IStorageWrapper::OpenFile(a1 + 48, v3, &v14);
-    v4 = (void *)(v14 - 12);
-    if ( (uint32_t *)(v14 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v14 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v4);
-    }
-    if ( stream != nullptr )
-    {
-      g4_std::string::assign_str(&v13, v3);
-      gaia::IStorageWrapper::GetFileSize(a1 + 48, &v13, &v15);
-      ptr = v16;
-      n = v15;
-      BYTE2(v12) = 0;
-      if ( v15 > (uint8_t *)src - (uint8_t *)v16 )
-      {
-        g4_std_compat::vector_fill_insert((int)(uintptr_t)(&v16), src, v15 - ((uint8_t *)src - (uint8_t *)v16), (int)(uintptr_t)(&v12) + 2);
-        ptr = v16;
-      }
-      else if ( v15 < (uint8_t *)src - (uint8_t *)v16 )
-      {
-        src = (char *)v16 + v15;
-      }
-      v11 = fread(ptr, 1u, n, stream);
-      gaia::IStorageWrapper::CloseFile(a1 + 48, stream);
-      if ( v11 == n )
-      {
-        v7 = (int)(uintptr_t)(gaia::Gaia_Hestia::DecryptConfig(a1, &v16, a2));
-        v8 = v13;
-      }
-      else
-      {
-        v8 = v13;
-        src = v16;
-        v7 = -5;
-      }
-    }
-    else
-    {
-      v8 = v13;
-      v7 = -12;
-    }
-  }
-  if ( v8 - 3 != (volatile int32_t *)(uintptr_t)(dword_213B808) && __sync_fetch_and_add(v8 - 1, 0xFFFFFFFF) <= 0 )
-    g4_std::string::Rep::M_destroy((void *)(v8 - 3));
-  if ( v16 != nullptr )
-    opDelete(v16);
-  return v7;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1453210)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -842,75 +738,7 @@ int gaia::Gaia_Hestia::GetCurrentConfig(int a1, int a2)
 // ----------------------------------------------------------------------------
 unsigned int gaia::Gaia_Hestia::EncryptConfig(int a1, const void **a2, glwebtools::Codec::Self **a3)
 {
-  size_t *s;
-  glwebtools::Codec::Self *EncryptedXXTEADataSize;
-  size_t *v5;
-  glwebtools::Codec::Self *v6;
-  size_t v7;
-  glwebtools::Codec::Self *v8;
-  glwebtools::Codec::Self *v9;
-  glwebtools::Codec::Self *v10;
-  unsigned int v11;
-  typedef size_t _g4_t_n;
-  typedef char _g4_t_v14;
-  typedef uint32_t _g4_t_v15[15];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (8u + sizeof(_g4_t_n)) > _g4_s0 ? (8u + sizeof(_g4_t_n)) : _g4_s0,
-    _g4_s2 = (31u + sizeof(_g4_t_v14)) > _g4_s1 ? (31u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v15)) > _g4_s2 ? (32u + sizeof(_g4_t_v15)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_n &n = *reinterpret_cast<_g4_t_n *>(_g4_sf + 8u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 31u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 32u);
-
-  s = nullptr;
-  n = *((uint32_t *)*a2 - 3);
-  EncryptedXXTEADataSize = glwebtools::Codec::GetEncryptedXXTEADataSize((glwebtools::Codec::Self *)(n + 36));
-  v5 = nullptr;
-  v6 = EncryptedXXTEADataSize;
-  if ( EncryptedXXTEADataSize != nullptr )
-  {
-    s = (size_t *)opNew((size_t)EncryptedXXTEADataSize);
-    v5 = s;
-  }
-  memset(s, 0, ((char *)(glwebtools::Codec::Self *)((char *)v6 + (uint32_t)(uintptr_t)(s)) - (char *)(glwebtools::Codec::Self *)v5));
-  *s = n;
-  memcpy(s + 1, *a2, n);
-  v7 = n + 4;
-  glwebtools::Codec::GenerateMD5((glwebtools::Codec::Self *)s, n + 4, (unsigned int)(uintptr_t)(v15));
-  *(size_t *)((char *)s + n + 4) = v15[0];
-  *(size_t *)((char *)s + v7 + 4) = v15[1];
-  *(size_t *)((char *)s + v7 + 8) = v15[2];
-  *(size_t *)((char *)s + v7 + 12) = v15[3];
-  *(size_t *)((char *)s + v7 + 16) = v15[4];
-  *(size_t *)((char *)s + v7 + 20) = v15[5];
-  *(size_t *)((char *)s + v7 + 24) = v15[6];
-  *(size_t *)((char *)s + v7 + 28) = v15[7];
-  v8 = a3[1];
-  v9 = *a3;
-  v10 = (glwebtools::Codec::Self *)(v8 - *a3);
-  v14 = 0;
-  if ( v6 > v10 )
-  {
-    g4_std_compat::vector_fill_insert((int)(uintptr_t)(a3), v8, ((char *)v6 - (char *)v10), (int)(uintptr_t)(&v14));
-    v9 = *a3;
-  }
-  else if ( v6 < v10 )
-  {
-    a3[1] = (glwebtools::Codec::Self *)((char *)v6 + (uint32_t)(uintptr_t)(v9));
-  }
-  v11 = (uint8_t)glwebtools::Codec::EncryptXXTEA(
-                           (glwebtools::Codec::Self *)s,
-                           n + 36,
-                           v9,
-                           v6,
-                           (unsigned int)(uintptr_t)(&unk_20C68A0)) == 0
-      ? 0xFFFFFFFE
-      : 0;
-  opDelete(s);
-  return v11;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1453470)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

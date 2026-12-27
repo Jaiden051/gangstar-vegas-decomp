@@ -1,6 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_internal_3.h"
 #include <algorithm>
+extern "C" void g4r_e97d10(void);
+extern "C" void g4r_e97e60(void);
 
 
 
@@ -5281,14 +5283,7 @@ LABEL_13:
 static void g4_basic_string_u16_destroy(
         std::basic_string<unsigned short, std::char_traits<unsigned short>, glitch::core::SAllocator<unsigned short, (glitch::memory::E_MEMORY_HINT)0>> *self)
 {
-  void *v1;
-
-  v1 = (void *)(*(uint32_t *)self - 12);
-  if ( v1 != (void *)g4_empty_rep_glt
-    && __sync_fetch_and_add((volatile int32_t *)(*(uint32_t *)self - 4), 0xFFFFFFFF) <= 0 )
-  {
-    gll_operator_delete_arr((int)(uintptr_t)(v1));
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_e97d10)((uint32_t)(uintptr_t)self);
 }
 
 
@@ -5301,14 +5296,7 @@ static void g4_basic_string_u16_destroy(
 static void g4_basic_string_u32_destroy(
         std::basic_string<unsigned long, std::char_traits<unsigned long>, glitch::core::SAllocator<unsigned long, (glitch::memory::E_MEMORY_HINT)0>> *self)
 {
-  void *v1;
-
-  v1 = (void *)(*(uint32_t *)self - 12);
-  if ( v1 != (void *)g4_empty_rep_glm
-    && __sync_fetch_and_add((volatile int32_t *)(*(uint32_t *)self - 4), 0xFFFFFFFF) <= 0 )
-  {
-    gll_operator_delete_arr((int)(uintptr_t)(v1));
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_e97e60)((uint32_t)(uintptr_t)self);
 }
 
 

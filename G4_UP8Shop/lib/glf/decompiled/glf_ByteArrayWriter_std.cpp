@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_ByteArrayWriter_std.h"
+extern "C" void g4r_c7cd60(void);
 
 // ----------------------------------------------------------------------------
 // Function: glf::ByteArrayWriter_vector_unsigned_char_aa9b8e::GetData  (binary VA: 0xc7b180)
@@ -69,31 +70,7 @@ void glf::ByteArrayWriter_vector_unsigned_char_aa9b8e::Destroy_eac7b4c0(void **s
 // ----------------------------------------------------------------------------
 glf::ByteArrayWriter<std::vector<unsigned char>> * glf::ByteArrayWriter_vector_unsigned_char_aa9b8e::Write(glf::ByteArrayWriter<std::vector<unsigned char>> *self, char a2)
 {
-  int v2;
-  char *src;
-  int v4;
-  unsigned int v5;
-  unsigned int v6;
-  int v8[3];
-
-  v2 = *((uint32_t *)self + 4);
-  src = *((char **)self + 2);
-  v4 = *((uint32_t *)self + 1);
-  if ( v2 + 1 > (unsigned int)(uintptr_t)(&src[-v4]) )
-  {
-    LOBYTE(v8[0]) = 0;
-    g4_std_compat::vector_fill_insert((int)(uintptr_t)(self) + 4, src, v2 + 1 - (uint32_t)(uintptr_t)(&src[-v4]), (uint8_t *)v8);
-    v4 = *((uint32_t *)self + 1);
-    v2 = *((uint32_t *)self + 4);
-  }
-  *(uint8_t *)(v4 + v2) = a2;
-  v5 = *((uint32_t *)self + 5);
-  v6 = *((uint32_t *)self + 4) + 1;
-  *((uint32_t *)self + 4) = v6;
-  if ( v6 < v5 )
-    v6 = v5;
-  *((uint32_t *)self + 5) = v6;
-  return self;
+  return (glf::ByteArrayWriter<std::vector<unsigned char>> *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c7cd60)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 

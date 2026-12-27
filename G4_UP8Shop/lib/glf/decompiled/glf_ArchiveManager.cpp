@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_ArchiveManager.h"
+extern "C" void g4r_cb6bf0(void);
 
 
 
@@ -412,34 +413,7 @@ bool glf::ArchiveManager::IsUsingArchive(glf::ArchiveManager::Self *self, int16_
 // ----------------------------------------------------------------------------
 int glf::ArchiveManager::LoadCityArchive(uint32_t *a1, char *a2, int a3, int a4)
 {
-  char Archive;
-  int v5;
-  uint32_t *v7;
-  int v8;
-  int v9;
-  int v10;
-
-  Archive = glf::ArchiveManager::LoadArchive((int)(uintptr_t)(a1), a2, a3, a4);
-  v5 = 0;
-  if ( Archive == 0 )
-    return v5;
-  v7 = (uint32_t *)a1[5];
-  v8 = a1[2];
-  if ( v7 == (uint32_t *)a1[6] )
-  {
-    g4_std_compat::vector_insert_aux(a1 + 4, v7, v8 - 8);
-    return 1;
-  }
-  v9 = 0;
-  if ( v7 != nullptr )
-  {
-    v10 = *(uint32_t *)(v8 - 8);
-    v7[1] = *(uint32_t *)(v8 - 4);
-    *v7 = v10;
-    v9 = a1[5];
-  }
-  a1[5] = v9 + 8;
-  return 1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_cb6bf0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

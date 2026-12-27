@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_MultiStream.h"
+extern "C" void g4r_c921a0(void);
 
 // ----------------------------------------------------------------------------
 // Function: glf::MultiStream::Print  (binary VA: 0xc90cc0)
@@ -189,28 +190,7 @@ LABEL_32:
 // ----------------------------------------------------------------------------
 int glf::MultiStream::AddStream(int a1, int *a2)
 {
-  int result;
-  int *v3;
-  int v4;
-  int v5;
-  bool v6;
-
-  result = a1;
-  v3 = *(int **)(a1 + 20);
-  if ( v3 == *(int **)(a1 + 24) )
-    return g4_std_compat::vector_fill_insert(a1 + 16, v3, a2);
-  v4 = 0;
-  if ( v3 != nullptr )
-  {
-    v5 = *a2;
-    v6 = *a2 == 0;
-    *v3 = *a2;
-    if ( !v6 )
-      __sync_add_and_fetch((volatile int32_t *)(v5 + 4), 1u);
-    v4 = *(uint32_t *)(a1 + 20);
-  }
-  *(uint32_t *)(a1 + 20) = v4 + 4;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c921a0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

@@ -20234,7 +20234,7 @@ int glitch::collada::ps::CParticleSystemSizeModel::applyPSize(float *a1, int a2,
       v5 = *(float *)(*(uint32_t *)(*(uint32_t *)((char *)a1 + *(uint32_t *)(LODWORD(v4) - 12) + 84) + 32) + 16);
       v28 = v3;
       v29 = v5;
-      v30 = COERCE_FLOAT(v31);
+      v30 = COERCE_FLOAT((uint32_t)(uintptr_t)v31); // G4_PTR32
       v21 = v3;
       v23 = 0;
       v6 = sub_CFF380((int *)&v28);

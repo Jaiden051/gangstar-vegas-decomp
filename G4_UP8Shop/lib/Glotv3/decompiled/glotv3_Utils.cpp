@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glotv3_Utils.h"
+extern "C" void g4r_1338cd0(void);
 extern "C" void g4r_1338860(void);
 
 
@@ -3341,123 +3342,7 @@ int glotv3::Utils::UnZipIt(glotv3::Utils::Self *self, const std::vector<char> *a
 // ----------------------------------------------------------------------------
 int glotv3::Utils::ZipIt(glotv3::Utils::Self *self, const std::vector<char> *a2, std::vector<char> *a3)
 {
-  int v3;
-  int v4;
-  int v5;
-  char *v6;
-  size_t v7;
-  char *v8;
-  size_t v9;
-  char *v10;
-  void *v11;
-  typedef int _g4_t_v13;
-  typedef size_t _g4_t_v14;
-  typedef size_t _g4_t_v15;
-  typedef char *_g4_t_v16;
-  typedef char *_g4_t_v17;
-  typedef size_t _g4_t_v18;
-  typedef uint8_t *_g4_t_v19;
-  typedef size_t _g4_t_v20[16];
-  typedef char _g4_t_v21[4108];
-  enum : size_t {
-    _g4_s0 = 4272u,
-    _g4_s1 = (4u + sizeof(_g4_t_v13)) > _g4_s0 ? (4u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v14)) > _g4_s1 ? (8u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v15)) > _g4_s2 ? (8u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v16)) > _g4_s3 ? (12u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v17)) > _g4_s4 ? (12u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (16u + sizeof(_g4_t_v18)) > _g4_s5 ? (16u + sizeof(_g4_t_v18)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v19)) > _g4_s6 ? (24u + sizeof(_g4_t_v19)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v20)) > _g4_s7 ? (32u + sizeof(_g4_t_v20)) : _g4_s7,
-    _g4_s9 = (96u + sizeof(_g4_t_v21)) > _g4_s8 ? (96u + sizeof(_g4_t_v21)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 12u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 16u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 24u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 32u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 96u);
-
-  v3 = 0;
-  if ( *(uint32_t *)self == *((uint32_t *)self + 1) )
-    return v3;
-  memset(v20, 0, 0x38u);
-  if ( deflateInit_(v20, (unsigned int)(uintptr_t)(a3), "1.2.3", 56) == 0 )
-  {
-    v4 = *((uint32_t *)self + 1) - *(uint32_t *)self;
-    v20[0] = *(uint32_t *)self;
-    v20[1] = v4;
-    while ( 1 )
-    {
-      v20[3] = (size_t)v21;
-      v20[4] = 4096;
-      v5 = deflate((int)(uintptr_t)(v20), 4);
-      v13 = v5;
-      v6 = *((char **)a2 + 1);
-      v19 = *(uint8_t **)a2;
-      v7 = v20[5];
-      v18 = (size_t)&v6[-*(uint32_t *)a2];
-      if ( v20[5] > v18 )
-      {
-        if ( v20[5] > *((uint32_t *)a2 + 2) - (int)(uintptr_t)(v19) )
-          break;
-LABEL_4:
-        g4_std_compat::vector_range_insert((int)(uintptr_t)(a2), v6, v21, &v21[v7 - v18]);
-      }
-      if ( v13 != 0 )
-      {
-        deflateEnd((void *)(uintptr_t)((int)(uintptr_t)(v20)));
-        v3 = 1;
-        if ( v13 != 1 )
-        {
-          glotv3::Glotv3Logger::WriteLog(&glotv3::errors::EXCEPTION_IN_ZLIB_STREAM);
-          return 0;
-        }
-        return v3;
-      }
-    }
-    v14 = v6 - (char *)(v19);
-    v8 = (char *)opNew(v20[5]);
-    v9 = v14;
-    v10 = v8;
-    if ( v14 != 0 )
-    {
-      v17 = v8;
-      memmove(v8, v19, v14);
-      v11 = *(void **)a2;
-      v10 = v17;
-      v9 = v14;
-      if ( *(uint32_t *)a2 == 0 )
-        goto LABEL_11;
-    }
-    else
-    {
-      v11 = *(void **)a2;
-      if ( *(uint32_t *)a2 == 0 )
-      {
-LABEL_11:
-        v6 = &v10[v9];
-        *((uint32_t *)a2 + 2) = (uint32_t)(uintptr_t)(&v10[v7]);
-        *(uint32_t *)a2 = (uint32_t)(uintptr_t)(v10);
-        *((uint32_t *)a2 + 1) = (uint32_t)(uintptr_t)(&v10[v9]);
-        v7 = v20[5];
-        v18 = v9;
-        goto LABEL_4;
-      }
-    }
-    v15 = v9;
-    v16 = v10;
-    opDelete(v11);
-    v10 = v16;
-    v9 = v15;
-    goto LABEL_11;
-  }
-  glotv3::Glotv3Logger::WriteLog(&glotv3::errors::FAILED_TO_ACQUIRE_ZLIB_BUFFER);
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1338cd0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glwebtools_SecureBuffer.h"
+extern "C" void g4r_13e7f90(void);
 
 // ----------------------------------------------------------------------------
 // Function: glwebtools::SecureBuffer::encrypt  (binary VA: 0x13e69b0)
@@ -448,85 +449,7 @@ glwebtools::Self * glwebtools::SecureBuffer::write(glwebtools::SecureBuffer::Sel
 // ----------------------------------------------------------------------------
 uint32_t * glwebtools::SecureBuffer::decrypt(uint32_t *a1, int *a2, int a3)
 {
-  size_t n;
-  uint8_t *v5;
-  size_t v6;
-  void *src;
-  size_t v8;
-  char *dest;
-  bool v10;
-  size_t v11;
-  typedef size_t _g4_t_v12;
-  typedef uint8_t _g4_t_v13[5];
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef char _g4_t_v16[76];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v12)) > _g4_s0 ? (12u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (19u + sizeof(_g4_t_v13)) > _g4_s1 ? (19u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v14)) > _g4_s2 ? (24u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v15)) > _g4_s3 ? (28u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v16)) > _g4_s4 ? (32u + sizeof(_g4_t_v16)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 19u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 24u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 28u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 32u);
-
-  if ( *(uint32_t *)(*a2 - 12) != 0 )
-  {
-    glwebtools::Codec::GenerateBase64CustomKey((glwebtools::Codec::Self *)v16, *(char **)a3, *(uint32_t *)(a3 + 4));
-    n = glwebtools::Codec::GetDecodedBase64DataSize(a2, 0);
-    v5 = nullptr;
-    v14 = 0;
-    v15 = 0;
-    memset(v13, 0, sizeof(v13));
-    if ( n != 0 )
-    {
-      g4_std_compat::vector_fill_insert((int)(uintptr_t)(&v13[1]), nullptr, n, v13);
-      v5 = *(uint8_t **)&v13[1];
-    }
-    v6 = 0;
-    glwebtools::Codec::DecodeBase64Custom((glwebtools::Codec::Self **)a2, v5, v16);
-    src = *(void **)&v13[1];
-    v8 = v14 - *(uint32_t *)&v13[1];
-    dest = nullptr;
-    v10 = v14 == *(uint32_t *)&v13[1];
-    v11 = v14 - *(uint32_t *)&v13[1];
-    *a1 = 0;
-    a1[1] = 0;
-    a1[2] = 0;
-    if ( !v10 )
-    {
-      v12 = v8;
-      dest = (char *)opNew(v8);
-      src = *(void **)&v13[1];
-      v11 = v12;
-      v8 = v14 - *(uint32_t *)&v13[1];
-      v6 = v14 - *(uint32_t *)&v13[1];
-    }
-    *a1 = (uint32_t)(uintptr_t)(dest);
-    a1[1] = (uint32_t)(uintptr_t)(dest);
-    a1[2] = (uint32_t)(uintptr_t)(&dest[v11]);
-    if ( v8 != 0 )
-    {
-      memmove(dest, src, v6);
-      src = *(void **)&v13[1];
-    }
-    a1[1] = (uint32_t)(uintptr_t)(&dest[v6]);
-    if ( src != nullptr )
-      opDelete(src);
-  }
-  else
-  {
-    *a1 = 0;
-    a1[1] = 0;
-    a1[2] = 0;
-  }
-  return a1;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_13e7f90)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 

@@ -1224,7 +1224,7 @@ LABEL_41:
         v29 = v96 + *(float *)(v87 + 8);
         v30 = v94 + *(float *)v87;
         v31 = (float)(v95 + *(float *)(v87 + 4)) * 0.33333334f;
-        v98 = COERCE_FLOAT(v101);
+        v98 = COERCE_FLOAT((uint32_t)(uintptr_t)v101); // G4_PTR32
         v100 = -2147483520;
         v95 = v31;
         v99 = 1;

@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_DebugDisplay.h"
+extern "C" void g4r_c88ae0(void);
+extern "C" void g4r_c88c40(void);
+extern "C" void g4r_c88dc0(void);
 
 // ----------------------------------------------------------------------------
 // Function: glf::DebugDisplay::Construct  (binary VA: 0xc88500)
@@ -185,78 +188,7 @@ int glf::DebugDisplay::flush(glf::DebugDisplay::Self *self)
 // ----------------------------------------------------------------------------
 int glf::DebugDisplay::fillRect(glf::DebugDisplay::Self *self, int a2, int a3, int a4, int a5)
 {
-  int v5;
-  unsigned int v6;
-  unsigned int v7;
-  bool v8;
-  uint32_t *v9;
-  int v10;
-  int v11;
-  int v12;
-  int result;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef uint32_t _g4_t_v16[11];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v14)) > _g4_s0 ? (4u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v15)) > _g4_s1 ? (8u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v16)) > _g4_s2 ? (32u + sizeof(_g4_t_v16)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 4u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 32u);
-
-  memset(v16, 0, 0x20u);
-  v16[7] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v5 = *((uint32_t *)self + 1);
-  v6 = ((int32_t)(v5 - *(uint32_t *)self)) >> 5;
-  v7 = v6 + 1;
-  v8 = v6 + 1 < v6;
-  if ( v6 + 1 >= v6 )
-  {
-    g4_std_compat::vector_fill_insert(self, v5, 1, v16);
-    v9 = (uint32_t *)v16[7];
-  }
-  else
-  {
-    v9 = &dword_213B814;
-    if ( v8 )
-    {
-      v10 = *(uint32_t *)self + 32 * v7;
-      v15 = v10;
-      if ( v5 != v10 )
-      {
-        v11 = v10;
-        v14 = v10 + 28;
-        do
-        {
-          v12 = *(uint32_t *)(v14 + v11 - v15);
-          if ( (uint32_t *)(v12 - 12) != dword_213B808
-            && __sync_fetch_and_add((volatile int32_t *)(v12 - 4), 0xFFFFFFFF) <= 0 )
-          {
-            g4_std::string::Rep::M_destroy((void *)(v12 - 12));
-          }
-          v11 += 32;
-        }
-        while ( v5 != v11 );
-        v9 = (uint32_t *)v16[7];
-        v10 = v15;
-      }
-      *((uint32_t *)self + 1) = v10;
-    }
-  }
-  if ( v9 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v9 - 1, 0xFFFFFFFF) <= 0 )
-    g4_std::string::Rep::M_destroy(v9 - 3);
-  result = *((uint32_t *)self + 1);
-  *(uint32_t *)(result - 28) = a2;
-  *(uint32_t *)(result - 24) = a3;
-  *(uint32_t *)(result - 20) = a4;
-  *(uint32_t *)(result - 32) = 2;
-  *(uint32_t *)(result - 16) = a5;
-  *(uint32_t *)(result - 12) = *((uint32_t *)self + 4);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_c88ae0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -265,81 +197,7 @@ int glf::DebugDisplay::fillRect(glf::DebugDisplay::Self *self, int a2, int a3, i
 // ----------------------------------------------------------------------------
 int glf::DebugDisplay::drawGlyphs(glf::DebugDisplay::Self *self, char *s, int a3, int a4)
 {
-  int v4;
-  unsigned int v5;
-  unsigned int v6;
-  bool v7;
-  uint32_t *v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  size_t v13;
-  int result;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef uint32_t _g4_t_v17[11];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v15)) > _g4_s0 ? (4u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v16)) > _g4_s1 ? (8u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v17)) > _g4_s2 ? (32u + sizeof(_g4_t_v17)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 4u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 32u);
-
-  memset(v17, 0, 0x20u);
-  v17[7] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v4 = *((uint32_t *)self + 1);
-  v5 = ((int32_t)(v4 - *(uint32_t *)self)) >> 5;
-  v6 = v5 + 1;
-  v7 = v5 + 1 < v5;
-  if ( v5 + 1 >= v5 )
-  {
-    g4_std_compat::vector_fill_insert(self, v4, 1, v17);
-    v8 = (uint32_t *)v17[7];
-  }
-  else
-  {
-    v8 = &dword_213B814;
-    if ( v7 )
-    {
-      v9 = *(uint32_t *)self + 32 * v6;
-      v16 = v9;
-      if ( v4 != v9 )
-      {
-        v10 = v9;
-        v15 = v9 + 28;
-        do
-        {
-          v11 = *(uint32_t *)(v15 + v10 - v16);
-          if ( (uint32_t *)(v11 - 12) != dword_213B808
-            && __sync_fetch_and_add((volatile int32_t *)(v11 - 4), 0xFFFFFFFF) <= 0 )
-          {
-            g4_std::string::Rep::M_destroy((void *)(v11 - 12));
-          }
-          v10 += 32;
-        }
-        while ( v4 != v10 );
-        v8 = (uint32_t *)v17[7];
-        v9 = v16;
-      }
-      *((uint32_t *)self + 1) = v9;
-    }
-  }
-  if ( v8 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v8 - 1, 0xFFFFFFFF) <= 0 )
-    g4_std::string::Rep::M_destroy(v8 - 3);
-  v12 = *((uint32_t *)self + 1);
-  *(uint32_t *)(v12 - 32) = 0;
-  v13 = strlen(s);
-  g4_std_compat::string_assign(v12 - 4, s, v13);
-  *(uint32_t *)(v12 - 28) = a3;
-  *(uint32_t *)(v12 - 24) = a4;
-  result = *((uint32_t *)self + 4);
-  *(uint32_t *)(v12 - 12) = result;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_c88c40)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)s, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -348,77 +206,7 @@ int glf::DebugDisplay::drawGlyphs(glf::DebugDisplay::Self *self, char *s, int a3
 // ----------------------------------------------------------------------------
 int glf::DebugDisplay::drawCharacter(glf::DebugDisplay::Self *self, char a2, int a3, int a4)
 {
-  int v4;
-  unsigned int v5;
-  unsigned int v6;
-  bool v7;
-  uint32_t *v8;
-  int v9;
-  int v10;
-  int v11;
-  int result;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef uint32_t _g4_t_v15[11];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v13)) > _g4_s0 ? (4u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v14)) > _g4_s1 ? (8u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v15)) > _g4_s2 ? (32u + sizeof(_g4_t_v15)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 32u);
-
-  memset(v15, 0, 0x20u);
-  v15[7] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v4 = *((uint32_t *)self + 1);
-  v5 = ((int32_t)(v4 - *(uint32_t *)self)) >> 5;
-  v6 = v5 + 1;
-  v7 = v5 + 1 < v5;
-  if ( v5 + 1 >= v5 )
-  {
-    g4_std_compat::vector_fill_insert(self, v4, 1, v15);
-    v8 = (uint32_t *)v15[7];
-  }
-  else
-  {
-    v8 = &dword_213B814;
-    if ( v7 )
-    {
-      v9 = *(uint32_t *)self + 32 * v6;
-      v14 = v9;
-      if ( v4 != v9 )
-      {
-        v10 = v9;
-        v13 = v9 + 28;
-        do
-        {
-          v11 = *(uint32_t *)(v13 + v10 - v14);
-          if ( (uint32_t *)(v11 - 12) != dword_213B808
-            && __sync_fetch_and_add((volatile int32_t *)(v11 - 4), 0xFFFFFFFF) <= 0 )
-          {
-            g4_std::string::Rep::M_destroy((void *)(v11 - 12));
-          }
-          v10 += 32;
-        }
-        while ( v4 != v10 );
-        v8 = (uint32_t *)v15[7];
-        v9 = v14;
-      }
-      *((uint32_t *)self + 1) = v9;
-    }
-  }
-  if ( v8 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v8 - 1, 0xFFFFFFFF) <= 0 )
-    g4_std::string::Rep::M_destroy(v8 - 3);
-  result = *((uint32_t *)self + 1);
-  *(uint8_t *)(result - 8) = a2;
-  *(uint32_t *)(result - 28) = a3;
-  *(uint32_t *)(result - 32) = 1;
-  *(uint32_t *)(result - 24) = a4;
-  *(uint32_t *)(result - 12) = *((uint32_t *)self + 4);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_c88dc0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

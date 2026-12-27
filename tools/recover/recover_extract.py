@@ -263,7 +263,7 @@ def retype_callee_at(call_ea):
     """'call analysis failed': give the callee the type its own decompilation infers,
     or drop its type so Hex-Rays guesses from the call site."""
     tgt = idc.get_operand_value(call_ea, 0)
-    if not ida_funcs.get_func(tgt):
+    if tgt in PC_THUNKS or not ida_funcs.get_func(tgt):
         return False
     try:
         cc = ida_hexrays.decompile(tgt)
@@ -804,6 +804,8 @@ def fix_call_arity(cfunc):
         if not nt.create_func(ftd):
             continue
         callee = idc.get_operand_value(ea, 0) if idc.get_operand_type(ea, 0) == ida_ua.o_near else ida_idaapi.BADADDR
+        if callee in PC_THUNKS:
+            continue
         if callee != ida_idaapi.BADADDR and ida_funcs.get_func(callee):
             # direct call: Hex-Rays prefers the callee's own type to the call type
             if ida_typeinf.apply_tinfo(callee, nt, ida_typeinf.TINFO_DEFINITE):
@@ -841,7 +843,7 @@ def fix_call_returns(ea):
             continue
         t, ftd = ida_typeinf.tinfo_t(), ida_typeinf.func_type_data_t()
         used = result_reg(h, idc.get_fchunk_attr(h, idc.FUNCATTR_END))
-        if not used or callee == PC_THUNK:
+        if not used or callee in PC_THUNKS:
             continue  # result unused, or the get-pc thunk
         if not ida_nalt.get_tinfo(t, callee) or not t.get_func_details(ftd):
             continue
@@ -990,6 +992,7 @@ def loc_desc(a):
 
 
 PC_THUNK = 0x4bf512
+PC_THUNKS = {0x4bf512, 0x4c8b92}
 _ZERO_IDIOM = {"xorps", "pxor", "xorpd", "pcmpeqb", "pcmpeqw", "pcmpeqd"}
 _xmm_live = {}
 
@@ -1018,7 +1021,7 @@ def xmm_inputs(ea):
             while q < b.end_ea and q != idc.BADADDR:
                 mn = idc.print_insn_mnem(q)
                 if mn == "call":
-                    if idc.get_operand_value(q, 0) != PC_THUNK:  # it leaves xmm registers alone
+                    if idc.get_operand_value(q, 0) not in PC_THUNKS:  # it leaves xmm registers alone
                         done |= set(range(8))
                 else:
                     o = [idc.print_operand(q, i) for i in (0, 1)]
@@ -1132,7 +1135,7 @@ def fix_callee_types(cfunc):
             return 0
     V().apply_to(cfunc.body, None)
     for ea in set(calls):
-        if ea == PC_THUNK or ea in _callee_done or seg_kind(ea) != "code" or not ida_funcs.get_func(ea):
+        if ea in PC_THUNKS or ea in _callee_done or seg_kind(ea) != "code" or not ida_funcs.get_func(ea):
             continue
         cur = ida_typeinf.tinfo_t()
         has = ida_nalt.get_tinfo(cur, ea)
@@ -1535,7 +1538,7 @@ def restore_regparms(ea):
     for f in fs - _typed:
         _typed.add(f)
         old, new = ida_typeinf.tinfo_t(), ida_typeinf.tinfo_t()
-        if f == PC_THUNK or not ida_name.get_name(f).startswith("sub_") or \
+        if f in PC_THUNKS or not ida_name.get_name(f).startswith("sub_") or \
                 not ida_nalt.get_tinfo(old, f) or "@<" in str(old).split(">", 1)[-1]:
             continue
         ida_nalt.del_tinfo(f)

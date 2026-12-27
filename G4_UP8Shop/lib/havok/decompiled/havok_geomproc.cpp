@@ -12844,7 +12844,7 @@ LABEL_4:
 LABEL_16:
         if ( v62 < *v42 || v42[1] < fabs(v63 - v64) )
           goto LABEL_26;
-        v65 = COERCE_FLOAT(v68);
+        v65 = COERCE_FLOAT((uint32_t)(uintptr_t)v68); // G4_PTR32
         v66 = 0.0;
         v67 = -2147483632;
         g4_hkgpTopology_Edge_MeshBase::applyFan<g4_hkgpMesh_FanEdgeCollector>(

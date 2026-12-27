@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU09_SpawnZonesAndSwfManager.h"
+extern "C" void g4r_75c7f0(void);
 extern "C" void g4r_765480(void);
 extern "C" void g4r_715050(void);
 extern "C" void g4r_717d20(void);
@@ -37448,94 +37449,7 @@ int sub_75C7C0(gameswf::ASValue::Self **a1)
 // ----------------------------------------------------------------------------
 void sub_75C7F0(int a1, std::list<int, GameAllocator<int>> *a2)
 {
-  std::list<int, GameAllocator<int>> *v2;
-  std::list<int, GameAllocator<int>> *v3;
-  std::list<int, GameAllocator<int>> *v4;
-  int *v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  uint32_t *v13;
-  int v14;
-  int v15;
-  int v16;
-
-  v2 = a2;
-  v3 = *(std::list<int, GameAllocator<int>> **)a2;
-  if ( *(std::list<int, GameAllocator<int>> **)a2 != a2 )
-  {
-    while ( 1 )
-    {
-      v4 = *(std::list<int, GameAllocator<int>> **)v3;
-      sub_4EB870((int)(uintptr_t)(v3));
-      if ( v4 == a2 )
-        break;
-      v3 = v4;
-    }
-  }
-  *(uint32_t *)a2 = (uint32_t)(uintptr_t)(a2);
-  *((uint32_t *)a2 + 1) = (uint32_t)(uintptr_t)(a2);
-  v15 = *((uint32_t *)sub_656420() + 18);
-  v5 = (int *)(uintptr_t)(sub_655F30());
-  v16 = sub_632470((int)(uintptr_t)(v5), v15);
-  v6 = dword_20D7E50 + 104 * a1;
-  v7 = *(uint32_t *)(v6 + 20);
-  if ( v7 > 0 )
-  {
-    v8 = 0;
-    while ( 1 )
-    {
-      v9 = *(uint32_t *)(*(uint32_t *)(v6 + 16) + 4 * v8);
-      if ( v9 >= 0 && v9 < (unsigned int)dword_20D7E60 )
-      {
-        if ( v16 <= 0 || v9 == 1 )
-          goto LABEL_10;
-        v12 = *(uint32_t *)(dword_20D9970 + 164 * v15 + 68);
-        if ( v12 >= 0 && v12 < (unsigned int)dword_20D9A80 )
-          break;
-      }
-LABEL_13:
-      if ( v7 <= ++v8 )
-      {
-        v2 = a2;
-        goto LABEL_15;
-      }
-    }
-    v13 = *(uint32_t **)(dword_20D9A70 + 20 * v12 + 8);
-    if ( v9 != *v13 )
-    {
-      v14 = 0;
-      while ( v16 > ++v14 )
-      {
-        if ( v9 == v13[v14] )
-          goto LABEL_10;
-      }
-      goto LABEL_13;
-    }
-LABEL_10:
-    v10 = sub_4EB830(0xCu);
-    if ( v10 != -8 )
-      *(uint32_t *)(v10 + 8) = v9;
-    sub_1901920(v10, a2);
-    v6 = dword_20D7E50 + 104 * a1;
-    v7 = *(uint32_t *)(v6 + 20);
-    goto LABEL_13;
-  }
-LABEL_15:
-  if ( v16 <= 0 || (uint8_t)sub_723ED0(a1, v15, v16, 0) != 0 )
-  {
-    v11 = sub_4EB830(0xCu);
-    if ( v11 != -8 )
-      *(uint32_t *)(v11 + 8) = a1;
-    sub_1901920(v11, v2);
-  }
-  g4_std_compat::list_sort(
-    v2,
-    (bool (*)(const int *, const int *))sub_714B20);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_75c7f0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

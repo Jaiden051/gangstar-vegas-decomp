@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU18_TemplateLoaderAndAICamera.h"
+extern "C" void g4r_a77b20(void);
 extern "C" void g4r_a444e0(void);
 extern "C" void g4r_a37740(void);
 extern "C" void g4r_a378b0(void);
@@ -48880,47 +48881,7 @@ LABEL_22:
 // ----------------------------------------------------------------------------
 size_t sub_A77B20(uint32_t *a1, glwebtools::UrlResponse::Self *a2)
 {
-  size_t result;
-  uint8_t *v3;
-  uint8_t *v4;
-  unsigned int v5;
-  typedef int _g4_t_v6[4];
-  typedef void *_g4_t_v7;
-  typedef unsigned int _g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v7)) > _g4_s1 ? (16u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v8)) > _g4_s2 ? (28u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-
-  glwebtools::UrlResponse::GetData(a2, (const void **)&v7, &v8);
-  result = v8;
-  if ( v8 != 0 )
-  {
-    v3 = (uint8_t *)a1[19];
-    v4 = (uint8_t *)a1[18];
-    LOBYTE(v6[0]) = 0;
-    v5 = v3 - v4;
-    if ( v8 > v3 - v4 )
-    {
-      g4_std_compat::vector_fill_insert((int)(uintptr_t)(a1 + 18), v3, v8 - v5, (int)(uintptr_t)(v6));
-      result = v8;
-      v4 = (uint8_t *)a1[18];
-    }
-    else if ( v8 < v5 )
-    {
-      a1[19] = (uint32_t)(uintptr_t)(&v4[v8]);
-    }
-    if ( result != 0 )
-      result = (size_t)memmove(v4, v7, result);
-  }
-  a1[4] = 1;
-  return result;
+  return (size_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_a77b20)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

@@ -263,7 +263,8 @@ extern char g4rx_f4e2f0[] __asm__("g4r_f4e2f0");
 extern char g4rx_f761d0[] __asm__("g4r_f761d0");
 #define G4C_f761d0 ((int32_t (*)(uint32_t *, uint32_t *))((void *)g4rx_f761d0))
 #define G4C_f80610 ((void (*)(uint32_t *, uint32_t *, uint32_t *))((void *)g4sym_f80610))
-#define G4C_f819c0 ((int32_t (*)(char *, int32_t *, int32_t))((void *)g4sym_f819c0))
+extern char g4rx_f819c0[] __asm__("g4r_f819c0");
+#define G4C_f819c0 ((int32_t (*)(char *, int32_t *, int32_t))((void *)g4rx_f819c0))
 #define G4D_1b15112 (*(int32_t *)g4r_data(0x1b15112u))
 #define G4D_1b15267 ((char *)g4r_data(0x1b15267u))
 #define G4D_1b1aace ((char *)g4r_data(0x1b1aaceu))
@@ -446,7 +447,7 @@ extern char g4rx_f761d0[] __asm__("g4r_f761d0");
 #define G4V_f4e2f0 ((void *)g4rx_f4e2f0)
 #define G4V_f761d0 ((void *)g4rx_f761d0)
 #define G4V_f80610 ((void *)g4sym_f80610)
-#define G4V_f819c0 ((void *)g4sym_f819c0)
+#define G4V_f819c0 ((void *)g4rx_f819c0)
 extern char g4sym_1900210[] __asm__("_Z11sub_1900210Pc");
 extern char g4sym_5fd6d0[] __asm__("_ZN6g4_std38vector_float_SAllocator_float_m_63bc3013M_fill_insertEPiPcjPj");
 extern char g4sym_8ca7d0[] __asm__("_ZN6g4_std38vector_unsigned_char_SAllocator_a27ac813M_fill_insertEPiPcjS2_");

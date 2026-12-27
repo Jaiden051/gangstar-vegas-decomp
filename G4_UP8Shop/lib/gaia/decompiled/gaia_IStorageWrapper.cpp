@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_IStorageWrapper.h"
+extern "C" void g4r_14e5e90(void);
 
 // ----------------------------------------------------------------------------
 // Function: gaia::IStorageWrapper::CloseFile  (binary VA: 0x14d5ad0)
@@ -207,98 +208,7 @@ int gaia::IStorageWrapper::GetFileSize(void (***a1)(int *), int a2, __off_t *a3)
 // ----------------------------------------------------------------------------
 int gaia::IStorageWrapper::char2pathString_t(int a1, const char **a2, int a3)
 {
-  wchar_t *pwcs;
-  const char *s;
-  unsigned int n;
-  int v6;
-  int *v8;
-  int *v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  int v12;
-  uint32_t *v13;
-  int v14;
-  typedef int _g4_t_v15;
-  typedef uint32_t *_g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef void *_g4_t_v18;
-  typedef int *_g4_t_v19;
-  typedef int _g4_t_v20;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v15)) > _g4_s0 ? (12u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v16)) > _g4_s1 ? (28u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v17)) > _g4_s2 ? (32u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v18)) > _g4_s3 ? (36u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v19)) > _g4_s4 ? (40u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v20)) > _g4_s5 ? (44u + sizeof(_g4_t_v20)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 28u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 32u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 36u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 40u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 44u);
-
-  pwcs = nullptr;
-  s = *a2;
-  n = *((uint32_t *)*a2 - 3);
-  v18 = nullptr;
-  v19 = nullptr;
-  v20 = 0;
-  v17 = 0;
-  if ( n != 0 )
-  {
-    g4_std_compat::vector_fill_insert((int)(uintptr_t)(&v18), nullptr, n, &v17);
-    pwcs = (wchar_t *)v18;
-    s = *a2;
-  }
-  v6 = 0;
-  if ( mbstowcs(pwcs, s, n) == n )
-  {
-    v8 = v19;
-    v9 = (int *)v18;
-    if ( v19 == v18 )
-    {
-      v10 = (uint32_t *)(&unk_213B8B4);
-    }
-    else
-    {
-      v15 = ((char *)v19 - (char *)((uint8_t *)v18)) >> 2;
-      v12 = sub_194DEB0(v15, 0);
-      v10 = (uint32_t *)(v12 + 12);
-      v13 = (uint32_t *)(v12 + 12);
-      do
-      {
-        v14 = *v9++;
-        *v13++ = v14;
-      }
-      while ( v8 != v9 );
-      if ( (void *)v12 != &unk_213B8A8 )
-      {
-        *(uint32_t *)(v12 + 8) = 0;
-        *(uint32_t *)v12 = v15;
-        v10[v15] = 0;
-      }
-    }
-    v16 = v10;
-    sub_194F8F0(a3, &v16);
-    v11 = v16 - 3;
-    if ( v16 - 3 == (uint32_t *)&unk_213B8A8 )
-    {
-      v6 = 1;
-    }
-    else
-    {
-      v6 = 1;
-      if ( (int32_t)__sync_fetch_and_add(v16 - 1, 0xFFFFFFFF) <= 0 )
-        sub_194E070(v11);
-    }
-  }
-  if ( v18 != nullptr )
-    opDelete(v18);
-  return v6;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_14e5e90)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 
